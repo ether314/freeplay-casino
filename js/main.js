@@ -32,6 +32,7 @@ import * as horses from './games/horses.js';
 import * as baccarat from './games/baccarat.js';
 import * as gemstack from './games/gemstack.js';
 import * as coinpusher from './games/coinpusher.js';
+import * as craps from './games/craps.js';
 
 const GAMES = [
   { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: slots, art: lobby.artSlots },
@@ -57,6 +58,7 @@ const GAMES = [
   { id: 'chuckaluck', name: 'Chuck-a-luck', cat: 'table', blurb: 'Three dice · pick your number · 96% return', mod: chuckaluck, art: lobby.artChuck },
   { id: 'horses', name: 'Horse Race', cat: 'table', blurb: 'Six horses · one in six · 96% return', mod: horses, art: lobby.artHorses },
   { id: 'baccarat', name: 'Baccarat', cat: 'table', blurb: 'Player, Banker or Tie · 98.9% best bet', mod: baccarat, art: lobby.artBaccarat },
+  { id: 'craps', name: 'Craps', cat: 'table', blurb: 'Pass line · come-out and point · 98.6% return', mod: craps, art: lobby.artCraps },
   { id: 'gemstack', name: 'Gem Stack', cat: 'arcade', blurb: 'Free play · no tokens · stack the gems', mod: gemstack, art: lobby.artGemStack },
   { id: 'coinpusher', name: 'Coin Pusher', cat: 'arcade', blurb: 'Free play · no tokens · push the coins off', mod: coinpusher, art: lobby.artCoinPusher },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
@@ -72,6 +74,7 @@ TRACK_FOR.horses = 'gem';
 TRACK_FOR.baccarat = 'lounge';
 TRACK_FOR.gemstack = 'gem';
 TRACK_FOR.coinpusher = 'vault';
+TRACK_FOR.craps = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
@@ -273,6 +276,7 @@ function route() {
   view.replaceChildren();
   const id = location.hash.replace(/^#\//, '');
   const game = GAMES.find((g) => g.id === id);
+  if (game) lobby.rememberGame(game.id);
   current = (game ? game.mod : lobby).mount(view, ctx);
   setTrack(TRACK_FOR[game ? game.id : 'lobby']);
   window.scrollTo(0, 0);

@@ -5,7 +5,7 @@ import { webglAvailable } from './three-kit.js';
 
 const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbols/${n}.svg`, alt: '', draggable: 'false' });
 const miniCard = (r, suit, red) => h('div', { class: 'mini-card' + (red ? ' red' : '') }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
-const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW', horses: 'NEW', baccarat: 'NEW', gemstack: 'FREE PLAY', coinpusher: 'FREE PLAY', pride: 'SIN', greed: 'SIN', wrath: 'SIN', envy: 'SIN', sloth: 'SIN', gluttony: 'SIN', lust: 'SIN', gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW', boostdice: 'BOOSTED', slotsboost: 'BOOSTED', vaultboost: 'BOOSTED', coinflip: 'BOOSTED', wheel: 'BOOSTED', hilo: 'CLASSIC', scratch: 'NEW', plinko: 'NEW', mines: 'NEW', keno: 'NEW' };
+const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW', horses: 'NEW', baccarat: 'NEW', gemstack: 'FREE PLAY', coinpusher: 'FREE PLAY', craps: 'NEW', pride: 'SIN', greed: 'SIN', wrath: 'SIN', envy: 'SIN', sloth: 'SIN', gluttony: 'SIN', lust: 'SIN', gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW', boostdice: 'BOOSTED', slotsboost: 'BOOSTED', vaultboost: 'BOOSTED', coinflip: 'BOOSTED', wheel: 'BOOSTED', hilo: 'CLASSIC', scratch: 'NEW', plinko: 'NEW', mines: 'NEW', keno: 'NEW' };
 
 export const artSlots = () => h('div', { class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('cherry', 'l'), sym('diamond', 'c'), sym('bell', 'r'));
 export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym('crown', 'l'), sym('diamond', 'c'), sym('seven', 'r'));
@@ -50,7 +50,32 @@ export const artHorses = () => h('div', { class: 'art art-horses' }, h('div', { 
 export const artBaccarat = () => h('div', { class: 'art art-baccarat' }, h('div', { class: 'art-rays' }), h('div', { class: 'bac-tile' }, h('div', { class: 'bac-mini tilt-l', text: '9' }), h('div', { class: 'bac-mini red tilt-r', text: '8' })));
 export const artGemStack = () => h('div', { class: 'art art-gemstack' }, h('div', { class: 'art-rays' }), h('div', { class: 'gs-mini' }, h('span'), h('span'), h('span')));
 export const artCoinPusher = () => h('div', { class: 'art art-coinpusher' }, h('div', { class: 'art-rays' }), h('div', { class: 'cp-shelf' }, h('span'), h('span'), h('span'), h('i')));
+const crapsDie = (cls, face) => {
+  const PIPS = { 1: [5], 3: [1, 5, 9], 5: [1, 3, 5, 7, 9] };
+  return h('div', { class: 'cr-die ' + cls }, Array.from({ length: 9 }, (_, i) => h('i', { class: PIPS[face].includes(i + 1) ? 'on' : '' })));
+};
+export const artCraps = () => h('div', { class: 'art art-craps' }, h('div', { class: 'art-rays' }), h('div', { class: 'cr-dice' }, crapsDie('l', 5), crapsDie('r', 3)));
 export const artRoulette = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), h('div', { class: 'mini-wheel' }));
+
+// "Jump back in": the last few games opened on this device. It is a convenience kept in this browser only.
+const RECENT_KEY = 'freeplay.recent';
+const RECENT_MAX = 4;
+export function recentIds() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    return Array.isArray(ids) ? ids.filter((x) => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+export function rememberGame(id) {
+  try {
+    const ids = [id, ...recentIds().filter((x) => x !== id)].slice(0, RECENT_MAX);
+    localStorage.setItem(RECENT_KEY, JSON.stringify(ids));
+  } catch {
+    /* storage blocked: the row just does not appear */
+  }
+}
 
 export function mount(root, ctx) {
   const { store, games } = ctx;
@@ -120,6 +145,18 @@ export function mount(root, ctx) {
   renderTiles();
   renderClaim();
 
+  const recent = recentIds()
+    .map((id) => games.find((g) => g.id === id))
+    .filter(Boolean);
+  const jump = recent.length
+    ? h(
+        'div',
+        { class: 'jump' },
+        h('span', { class: 'label', text: 'JUMP BACK IN' }),
+        h('div', { class: 'jump-list' }, recent.map((g) => h('a', { class: 'jump-chip', href: '#/' + g.id }, h('span', { class: 'jump-name', text: g.name }), h('span', { class: 'jump-cat', text: g.cat === 'slots' ? 'Slots' : g.cat === 'table' ? 'Table' : g.cat === 'arcade' ? 'Free play' : 'Player-favoured' })))),
+      )
+    : null;
+
   root.append(
     h(
       'section',
@@ -137,6 +174,7 @@ export function mount(root, ctx) {
         ),
         claim,
       ),
+      jump,
       h('div', { class: 'section-head' }, h('h2', { class: 'section-title', text: 'Games' }), filterBar),
       tiles,
     ),

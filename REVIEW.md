@@ -29,6 +29,12 @@ was done, what has not been checked, and who should check it. Tick an item only 
       Check the chips, the balance and the coin icon read as a currency mark.
 - [ ] Lobby tile artwork for the new games reads clearly.
 
+## Craps and the lobby (nobody has played them)
+
+- [ ] Craps: the dice rattle (`dice` sound) and the point chime are audible and not harsh.
+- [ ] Craps: the dice tumble reads as a roll, and the log reads clearly on a phone.
+- [ ] "Jump back in": the chips wrap well on a phone, and the order (newest first) is what a person expects.
+
 ## Free play (nobody has played Gem Stack)
 
 - [ ] Gem Stack: the sway feels fair. A quarter-second reaction should be about 20 px of error, and the bot's runs reach about

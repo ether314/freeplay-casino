@@ -3,6 +3,33 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: Craps, a dice sound and "Jump back in"
+
+### Added: Craps (pass line)
+
+- One pass-line bet, resolved in one press of Roll. The come-out and every point roll are shown in turn in the roll log.
+- The round is decided first (`js/games/craps-rules.js`, no DOM), then each roll is animated, so a round cannot be left half
+  done when the player leaves.
+- Odds: `tools/simulate-craps.mjs`. The chance of winning is 244/495 (exact), so the return is 98.5859% (house edge 1.41%).
+  A million rounds through the same rules agree within 0.02 points.
+- Sound: a new dice rattle (`dice` in `js/audio.js`), plus the existing point chime.
+
+### Added: "Jump back in" in the lobby
+
+- The last four games opened on this device are shown above the game list. It is kept in local storage only, and the row
+  does not appear if storage is blocked.
+
+### How it was checked
+
+- Math: the enumeration above and the Monte Carlo cross-check.
+- Browser (headless Chromium): twelve craps rounds played through the real buttons, the balance moved with the wins and losses,
+  and there were no page errors. The jump row listed the last four games I opened, newest first. All 34 screens mount.
+
+### Not verified
+
+- The dice rattle and the point chime have not been listened to.
+- The roll animation and the log have been checked from screenshots only.
+
 ## Unreleased: Gem Stack (free play) and Matter.js
 
 ### Added: Gem Stack, a free-play arcade game

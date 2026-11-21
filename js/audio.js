@@ -662,6 +662,10 @@ const SFX = {
   scratch(t) {
     noise(t, 0.09, fxBus, { type: 'bandpass', freq: 2600, sweep: 1200, q: 0.8, gain: 0.16, a: 0.005 });
   },
+  // dice: a few short rattles, like dice tumbling in a cup
+  dice(t) {
+    [0, 0.045, 0.1, 0.135, 0.19].forEach((dt, i) => noise(t + dt, 0.035, fxBus, { type: 'bandpass', freq: 1900 + i * 260, q: 1.4, gain: 0.2 - i * 0.02, a: 0.001 }));
+  },
   // a cash out: a quick rising bell run
   cashout(t) {
     [72, 76, 79, 84].forEach((m, i) => INST.bell(t + i * 0.06, m, 0.35, 0.7, fxBus));
