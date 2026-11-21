@@ -16,7 +16,7 @@ const CARD_MS = 380;
 // Cards are sized inline to fit a phone row (the card styles in css/hilo.css are for one big card).
 const SIZE = 'width:78px;height:116px;padding:6px 8px;';
 
-const cardEl = (c) => h('div', { class: 'hl-card flip-in' + (Math.floor(c / 13) % 3 === 1 ? ' red' : ''), style: SIZE, 'aria-label': `${RANK[c % 13]} of ${['spades', 'hearts', 'diamonds', 'clubs'][Math.floor(c / 13)]}` }, h('span', { class: 'hl-r', style: 'font-size:28px', text: RANK[c % 13] }), h('span', { class: 'hl-s', style: 'font-size:22px', text: SUITS[Math.floor(c / 13)] }));
+const cardEl = (c) => h('div', { class: 'hl-card flip-in' + (Math.floor(c / 13) === 1 || Math.floor(c / 13) === 2 ? ' red' : ''), style: SIZE, 'aria-label': `${RANK[c % 13]} of ${['spades', 'hearts', 'diamonds', 'clubs'][Math.floor(c / 13)]}` }, h('span', { class: 'hl-r', style: 'font-size:28px', text: RANK[c % 13] }), h('span', { class: 'hl-s', style: 'font-size:22px', text: SUITS[Math.floor(c / 13)] }));
 const ghost = () => h('div', { class: 'hl-slot', style: 'width:78px;height:116px' }, h('div', { class: 'hl-card ghost', style: SIZE }));
 
 /** Shared by Red Dog (96%) and Red Dog Boost (102%): same table, different spread, same-rank payout and labels. */

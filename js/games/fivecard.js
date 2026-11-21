@@ -14,7 +14,7 @@ const DEAL_MS = 220;
 
 // Five cards must fit one row at 390px, so the hand is sized inline (the card styles in css/hilo.css are for one big card).
 const SIZE = 'width:64px;height:92px;padding:6px 7px;';
-const cardEl = (c) => h('div', { class: 'hl-card flip-in' + (Math.floor(c / 13) % 3 === 1 ? ' red' : ''), style: SIZE, 'aria-label': `${RANK_LABEL[c % 13]} of ${['spades', 'hearts', 'diamonds', 'clubs'][Math.floor(c / 13)]}` }, h('span', { class: 'hl-r', style: 'font-size:24px', text: RANK_LABEL[c % 13] }), h('span', { class: 'hl-s', style: 'font-size:20px', text: SUITS[Math.floor(c / 13)] }));
+const cardEl = (c) => h('div', { class: 'hl-card flip-in' + (Math.floor(c / 13) === 1 || Math.floor(c / 13) === 2 ? ' red' : ''), style: SIZE, 'aria-label': `${RANK_LABEL[c % 13]} of ${['spades', 'hearts', 'diamonds', 'clubs'][Math.floor(c / 13)]}` }, h('span', { class: 'hl-r', style: 'font-size:24px', text: RANK_LABEL[c % 13] }), h('span', { class: 'hl-s', style: 'font-size:20px', text: SUITS[Math.floor(c / 13)] }));
 
 export function mount(root, ctx) {
   const { store } = ctx;
