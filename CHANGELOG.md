@@ -28,6 +28,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - The Gem Rush 3D HD and Vault Rush 3D paytables show the same rendered sprites as their reels. Gem Rush 3D keeps the flat
   art, because its reels do. Screenshots of both paytables were checked with no page errors.
 
+### Changed: dialogs and the Gem Rush 3D paytable
+
+- The Gem Rush 3D paytable has a Star row: its scatter pays (×2, ×12, ×60) match the text beneath the table.
+- Dialogs no longer scroll themselves to the foot on open. Focusing the button there hid a tall dialog's title on a 900 px
+  screen. The action row is now a sticky footer, so Close stays in reach while the dialog scrolls.
+
 ### Changed: gems and the lobby
 
 - The five gems (ruby, emerald, topaz, amethyst, diamond) are now round brilliant cuts built from their real proportions: a 16-sided

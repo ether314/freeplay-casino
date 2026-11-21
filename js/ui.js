@@ -72,7 +72,8 @@ export function modal({ title, body, actions = [{ label: 'OK', value: true, prim
     const backdrop = h('div', { class: 'modal-backdrop', onclick: (e) => e.target === backdrop && dismissible && close(undefined) }, box);
     document.body.append(backdrop);
     document.addEventListener('keydown', onKey);
-    box.querySelector('button')?.focus();
+    // preventScroll: focusing the button at the foot would scroll a tall dialog past its title
+  box.querySelector('button')?.focus({ preventScroll: true });
   });
 }
 
