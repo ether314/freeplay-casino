@@ -1,0 +1,21 @@
+/* Dragon Tiger: the two card slots, the VS mark and the Dragon / Tiger choice. Loaded after girls.css. */
+.dt-felt { display: grid; gap: 14px; justify-items: center; padding: 22px 18px 18px; }
+.dt-row { display: flex; gap: 18px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.dt-slot { display: grid; gap: 8px; justify-items: center; }
+.dt-label { font-family: var(--display); font-size: 16px; letter-spacing: 0.12em; color: var(--gold2); }
+.dt-vs { font-family: var(--display); font-size: 28px; color: var(--muted); }
+.dt-card { position: relative; width: 116px; height: 166px; border-radius: 14px; background: linear-gradient(180deg, #fffdf6, #efe7d0); color: #1b1230; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px; box-shadow: 0 12px 22px rgba(0, 0, 0, 0.45); font-family: var(--display); }
+.dt-card.red { color: #c1202f; }
+.dt-card.ghost { background: rgba(255, 255, 255, 0.04); border: 2px dashed var(--line); box-shadow: none; }
+.dt-card.flip-in { animation: dtFlip 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.dt-r { font-size: 40px; line-height: 1; }
+.dt-s { font-size: 34px; align-self: flex-end; line-height: 1; }
+@keyframes dtFlip { 0% { transform: rotateY(90deg) scale(0.9); opacity: 0; } 100% { transform: rotateY(0) scale(1); opacity: 1; } }
+
+.art-dragontiger { background: radial-gradient(circle at 50% 42%, #b03a2a, #3a0c08 72%); }
+.art-dragontiger .dt-tile { position: relative; z-index: 2; display: flex; gap: 10px; }
+.art-dragontiger .dt-mini { width: 62px; height: 92px; border-radius: 10px; background: linear-gradient(180deg, #fffdf6, #efe7d0); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45); font-family: var(--display); color: #1b1230; display: grid; place-items: center; font-size: 26px; }
+.art-dragontiger .dt-mini.red { color: #c1202f; }
+.art-dragontiger .dt-mini.tilt-l { transform: rotate(-8deg); }
+.art-dragontiger .dt-mini.tilt-r { transform: rotate(8deg); }
+.dt-felt::before { content: none; } /* the shared table label is blackjack-specific */
