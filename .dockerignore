@@ -1,0 +1,7 @@
+tools
+package.json
+README.md
+Dockerfile
+docker-compose.yml
+.dockerignore
+*.log

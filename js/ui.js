@@ -1,0 +1,100 @@
+// Small DOM and effects helpers (no framework, no build step).
+
+// Amounts are stored as integer units: 100 units = $1.00 of play-money "dollar tokens".
+export const fmt = (n) => '$' + (Math.abs(n) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const fmtNum = (n) => Math.round(n).toLocaleString('en-US');
+export const fmtSigned = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
+export const fmtDuration = (ms) => {
+  const t = Math.max(0, Math.ceil(ms / 1000));
+  const hh = Math.floor(t / 3600);
+  const mm = Math.floor((t % 3600) / 60);
+  const ss = t % 60;
+  return hh ? `${hh}h ${mm}m` : mm ? `${mm}m ${String(ss).padStart(2, '0')}s` : `${ss}s`;
+};
+
+/** h('div', { class, text, onclick, ...attrs }, ...children) */
+export function h(tag, props = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2).toLowerCase(), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat(Infinity)) {
+    if (kid == null || kid === false) continue;
+    el.append(kid.nodeType ? kid : document.createTextNode(kid));
+  }
+  return el;
+}
+
+/** SVG element helper. */
+export function s(tag, attrs = {}, ...kids) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) el.setAttribute(k, v);
+  for (const kid of kids.flat(Infinity)) if (kid) el.append(kid);
+  return el;
+}
+
+export const isModalOpen = () => !!document.querySelector('.modal-backdrop');
+export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export function modal({ title, body, actions = [{ label: 'OK', value: true, primary: true }], dismissible = true, className = '' }) {
+  return new Promise((resolve) => {
+    const close = (value) => {
+      backdrop.remove();
+      document.removeEventListener('keydown', onKey);
+      resolve(value);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape' && dismissible) close(undefined);
+    };
+    const box = h(
+      'div',
+      { class: 'modal ' + className, role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
+      h('h2', { text: title }),
+      h('div', { class: 'modal-body' }, body),
+      h(
+        'div',
+        { class: 'modal-actions' },
+        actions.map((a) =>
+          h('button', {
+            class: 'btn ' + (a.primary ? 'btn-primary' : a.subtle ? 'btn-subtle' : 'btn-ghost'),
+            text: a.label,
+            onclick: () => close(a.value),
+          }),
+        ),
+      ),
+    );
+    const backdrop = h('div', { class: 'modal-backdrop', onclick: (e) => e.target === backdrop && dismissible && close(undefined) }, box);
+    document.body.append(backdrop);
+    document.addEventListener('keydown', onKey);
+    box.querySelector('button')?.focus();
+  });
+}
+
+export function toast(msg) {
+  const t = h('div', { class: 'toast', text: msg });
+  document.body.append(t);
+  setTimeout(() => t.classList.add('out'), 2200);
+  setTimeout(() => t.remove(), 2700);
+}
+
+/** Animate an element's number from its last shown value to `to`. */
+export function countUp(el, to, ms = 700) {
+  const from = Number(el.dataset.v || 0);
+  el.dataset.v = String(to);
+  if (reducedMotion() || from === to) {
+    el.textContent = fmt(to);
+    return;
+  }
+  const t0 = performance.now();
+  (function step(now) {
+    const k = Math.min(1, (now - t0) / ms);
+    el.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+export const sleep = (ms) => new Promise((r) => setTimeout(r, reducedMotion() ? Math.min(ms, 60) : ms));

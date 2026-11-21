@@ -1,0 +1,115 @@
+// Shared 3D helpers. Three.js (MIT, self-hosted in assets/vendor/three) is only fetched when a 3D scene opens.
+
+let threePromise = null;
+export const loadThree = () => (threePromise ??= import('../assets/vendor/three/three.module.js'));
+
+export function webglAvailable() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
+
+/** A renderer appended to `container`. Returns { THREE, renderer }. */
+export async function createStageRenderer(container, { alpha = true } = {}) {
+  const THREE = await loadThree();
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+  container.append(renderer.domElement);
+  return { THREE, renderer };
+}
+
+/** A tiny studio of glowing panels, baked into an environment map so gold and glass get real reflections. */
+export function makeEnvironment(THREE, renderer) {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x1a1033);
+  const panel = (w, h, color, k, pos) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), side: THREE.DoubleSide }));
+    m.position.set(...pos);
+    m.lookAt(0, 0, 0);
+    scene.add(m);
+  };
+  panel(10, 3, 0xfff1c8, 7, [0, 7, 4]);
+  panel(4, 7, 0xcfe0ff, 3.5, [-8, 1, 3]);
+  panel(4, 7, 0xffc2f0, 3.5, [8, 1, 3]);
+  panel(12, 2, 0xffffff, 2.5, [0, -6, 6]);
+  panel(6, 6, 0xffe6a0, 2, [0, 1, 9]);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const texture = pmrem.fromScene(scene, 0.04).texture;
+  pmrem.dispose();
+  return texture;
+}
+
+/** Render one of our SVG symbols to a crisp texture. */
+export function symbolTexture(THREE, renderer, name, size = 384) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      c.getContext('2d').drawImage(img, 0, 0, size, size);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      resolve(t);
+    };
+    img.onerror = () => resolve(null);
+    img.src = `assets/symbols/${name}.svg`;
+  });
+}
+
+/** Soft radial glow for additive sprites. */
+export function glowTexture(THREE, rgb = '255,232,150') {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grad.addColorStop(0, `rgba(${rgb},1)`);
+  grad.addColorStop(0.35, `rgba(${rgb},0.45)`);
+  grad.addColorStop(1, `rgba(${rgb},0)`);
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/** Rounded-rectangle path (centered) for Shapes and holes. */
+export function roundedRect(path, w, h, r) {
+  const x = -w / 2;
+  const y = -h / 2;
+  path.moveTo(x + r, y);
+  path.lineTo(x + w - r, y);
+  path.quadraticCurveTo(x + w, y, x + w, y + r);
+  path.lineTo(x + w, y + h - r);
+  path.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  path.lineTo(x + r, y + h);
+  path.quadraticCurveTo(x, y + h, x, y + h - r);
+  path.lineTo(x, y + r);
+  path.quadraticCurveTo(x, y, x + r, y);
+  return path;
+}
+
+/** Keep a renderer and camera sized to a container. Returns a disconnect function. */
+export function fitToContainer(container, renderer, onSize) {
+  const apply = () => {
+    const w = Math.max(1, container.clientWidth);
+    const h = Math.max(1, container.clientHeight);
+    renderer.setSize(w, h, true);
+    onSize(w, h);
+  };
+  apply();
+  const ro = new ResizeObserver(apply);
+  ro.observe(container);
+  return () => ro.disconnect();
+}
+
+export const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+export const easeOutBack = (t, c1 = 1.15) => 1 + (c1 + 1) * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+export const mod = (n, m) => ((n % m) + m) % m;

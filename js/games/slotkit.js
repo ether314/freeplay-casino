@@ -1,0 +1,142 @@
+// Shared slot presentation: reel mechanics, cabinet/stage layout, payline overlay, win highlights.
+import { h, s, countUp } from '../ui.js';
+import { burst } from '../fx.js';
+import { sfx } from '../audio.js';
+
+export const LINE_COLORS = ['#ffe27a', '#7be8ff', '#ff8ad0', '#9dffb0', '#ffb36b', '#c4a3ff', '#ff7b7b', '#8ab4ff', '#f6ff8a', '#7bffe0'];
+
+/** Five reels, each a column strip of <img> cells. rest = idle (static) state; spinReel animates one reel. */
+export function createReels({ img, filler }) {
+  const reels = [0, 1, 2, 3, 4].map(() => {
+    const strip = h('div', { class: 'strip' });
+    return { strip, el: h('div', { class: 'reel' }, strip) };
+  });
+  const reelsEl = h('div', { class: 'reels' }, reels.map((r) => r.el));
+
+  function rest(i, col) {
+    const { strip } = reels[i];
+    strip.replaceChildren(img(filler()), ...col.map(img));
+    strip.style.transform = 'translateY(-25%)';
+    strip.style.filter = '';
+  }
+
+  function spinReel(i, finalCol, currentCol, duration) {
+    const { strip, el } = reels[i];
+    const list = [filler(), ...finalCol, ...Array.from({ length: 12 + i * 6 }, filler), ...currentCol];
+    strip.replaceChildren(...list.map(img));
+    const total = list.length;
+    const from = -((total - 3) / total) * 100;
+    const to = -(1 / total) * 100;
+    el.classList.add('spinning');
+    if (i === 0) sfx('spin');
+    const anim = strip.animate(
+      [
+        { transform: `translateY(${from}%)`, filter: 'blur(0px)' },
+        { transform: `translateY(${from * 0.55}%)`, filter: 'blur(3px)', offset: 0.45 },
+        { transform: `translateY(${to}%)`, filter: 'blur(0px)' },
+      ],
+      { duration, easing: 'cubic-bezier(.3,.85,.35,1.1)', fill: 'forwards' },
+    );
+    return anim.finished.then(() => {
+      anim.cancel();
+      rest(i, finalCol);
+      el.classList.remove('spinning');
+      el.classList.add('thud');
+      sfx('stop');
+      setTimeout(() => el.classList.remove('thud'), 360);
+    });
+  }
+
+  const cell = (reel, row) => reels[reel].strip.children[row + 1];
+  return { reels, reelsEl, rest, spinReel, cell };
+}
+
+/** The stage: animated backdrop, cabinet frame with chasing lights, title plaque, HUD with balance/win/bet/spin. */
+export function buildStage({ title, tagline, theme = 'gem', bare = false, reelsEl, winEl, betEl, spinBtn, bump, store, tools = null }) {
+  const balEl = h('span', { class: 'hud-val' });
+  const syncBalance = () => countUp(balEl, store.getState().balance, 500);
+  syncBalance();
+  const unsub = store.subscribe(syncBalance);
+
+  const winLines = h('div', { class: 'win-lines', text: tagline });
+  const paylines = s('svg', { class: 'paylines', 'aria-hidden': 'true' });
+  const fxLayer = h('div', { class: 'fx-layer' });
+  const reelsWrap = h('div', { class: 'reels-wrap' }, reelsEl, paylines, fxLayer);
+  const cabinet = h(
+    'div',
+    { class: 'cabinet' + (bare ? ' bare' : '') },
+    h('div', { class: 'plaque' }, h('span', { class: 'logo', text: title })),
+    h('div', { class: 'frame' }, reelsWrap),
+    winLines,
+    tools,
+    h(
+      'div',
+      { class: 'hud' },
+      h('div', { class: 'hud-cell' }, h('span', { class: 'label', text: 'BALANCE' }), balEl),
+      h('div', { class: 'hud-cell win' }, h('span', { class: 'label', text: 'WIN' }), winEl),
+      h('div', { class: 'hud-cell bet' }, h('span', { class: 'label', text: 'TOTAL BET' }), h('div', { class: 'bet-stepper' }, h('button', { class: 'step', 'aria-label': 'Lower bet', text: '−', onclick: () => bump(-1) }), betEl, h('button', { class: 'step', 'aria-label': 'Raise bet', text: '+', onclick: () => bump(1) }))),
+      spinBtn,
+    ),
+  );
+  const stage = h('div', { class: 'stage ' + theme }, h('div', { class: 'rays' }), h('div', { class: 'glints' }), cabinet);
+  return { stage, cabinet, winLines, paylines, fxLayer, reelsWrap, destroy: unsub };
+}
+
+function geometry(kit, rl) {
+  const box = kit.reelsWrap.getBoundingClientRect();
+  const rects = rl.reels.map((r) => r.el.getBoundingClientRect());
+  const cellH = rects[0].height / 3;
+  const center = (reel, row) => [rects[reel].left - box.left + rects[reel].width / 2, rects[reel].top - box.top + cellH * row + cellH / 2];
+  return { box, center };
+}
+
+export function clearWins(kit, rl) {
+  kit.paylines.replaceChildren();
+  kit.paylines.classList.remove('quiet');
+  kit.cabinet.classList.remove('winning');
+  for (const r of rl.reels) r.strip.querySelectorAll('.win, .win-soft').forEach((n) => n.classList.remove('win', 'win-soft'));
+}
+
+/**
+ * Glowing lines through the winning cells, pulsing symbols, and sparkles.
+ * quiet = the win pays no more than the bet: show which lines paid, but with no sound, sparkles or pulsing.
+ */
+export function showWins(kit, rl, wins, { quiet = false } = {}) {
+  const { box, center } = geometry(kit, rl);
+  kit.paylines.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+  kit.paylines.classList.toggle('quiet', quiet);
+  if (!quiet) {
+    kit.cabinet.classList.add('winning');
+    sfx('win', wins.length);
+  }
+  const seen = new Set();
+  for (const w of wins) {
+    if (w.type === 'line') {
+      const pts = w.cells.map(([reel, row]) => center(reel, row));
+      const d = pts.map((p, k) => `${k ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+      const color = LINE_COLORS[w.line % LINE_COLORS.length];
+      kit.paylines.append(s('path', { d, class: 'pl-glow', stroke: color }), s('path', { d, class: 'pl-core' }));
+    }
+    for (const [reel, row] of w.cells) {
+      const key = reel * 3 + row;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      rl.cell(reel, row)?.classList.add('win');
+    }
+  }
+  [...seen].slice(0, 7).forEach((key) => {
+    const [x, y] = center(Math.floor(key / 3), key % 3);
+    burst(kit.fxLayer, x, y, 7);
+  });
+}
+
+/** Highlight arbitrary cells (e.g. the bonus coins that trigger Hold & Win). */
+export function flashCells(kit, rl, cells) {
+  const { center } = geometry(kit, rl);
+  kit.cabinet.classList.add('winning');
+  for (const [reel, row] of cells) {
+    rl.cell(reel, row)?.classList.add('win');
+    const [x, y] = center(reel, row);
+    burst(kit.fxLayer, x, y, 6);
+  }
+}

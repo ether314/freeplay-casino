@@ -1,0 +1,6 @@
+{
+  "name": "freeplay",
+  "private": true,
+  "type": "module",
+  "description": "Local, play-money casino floor. No accounts, no purchases, no cash-out."
+}

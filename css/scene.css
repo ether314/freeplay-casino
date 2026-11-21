@@ -1,0 +1,56 @@
+/* ---------- 3D scenes, hero coin, sound control, illustrated backdrops (loaded after app.css) ---------- */
+
+/* illustrated stage backdrops */
+.stage.gem { background: url('../assets/bg-gem.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #6a2fc9 0%, #321a80 40%, #120a38 80%); }
+.stage.vault { background: url('../assets/bg-vault.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #a65a0a 0%, #4a2608 45%, #160a10 85%); }
+
+/* 3D slot */
+.scene3d { position: relative; width: 100%; aspect-ratio: 7.66 / 5.24; border-radius: 16px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #3a1f86, #0e0830 80%); }
+.scene3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scene3d-loading { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 22px; letter-spacing: 0.12em; color: var(--gold2); animation: twinkle 1.2s ease-in-out infinite alternate; }
+.cabinet.bare .frame { padding: 0; background: none; box-shadow: none; }
+.cabinet.bare .frame::before { display: none; }
+.cabinet.bare .plaque { margin-bottom: 10px; }
+.cabinet.bare .reels-wrap { border-radius: 18px; box-shadow: 0 0 0 3px #2a1700, 0 24px 56px rgba(0, 0, 0, 0.55); }
+.cabinet.bare .reels-wrap::after { display: none; }
+.cabinet.bare.winning .reels-wrap { box-shadow: 0 0 0 3px #2a1700, 0 0 60px rgba(255, 226, 138, 0.55); }
+.art-3d .sym.c { animation: float 4s ease-in-out infinite; }
+
+/* 3D roulette wheel */
+.wheel-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+.wheel-wrap.is3d::before, .wheel-wrap.is3d::after { display: none; }
+.wheel-wrap.is3d svg.wheel, .wheel-wrap.is3d .ball-orbit, .wheel-wrap.is3d .wheel-pointer { display: none; }
+
+/* lobby hero coin */
+.hero-3d { position: absolute; right: 0; top: 0; bottom: 0; width: 46%; z-index: 1; pointer-events: none; }
+.hero-3d canvas { width: 100%; height: 100%; display: block; }
+.hero-card.has3d .hero-gems { display: none; }
+@container (max-width: 620px) {
+  .hero-3d { opacity: 0.32; width: 80%; }
+}
+
+/* sound control */
+.sound { position: relative; }
+.sound-btn { display: flex; align-items: center; gap: 8px; }
+.eq { display: inline-flex; align-items: flex-end; gap: 2px; width: 16px; height: 16px; }
+.eq i { width: 4px; height: calc(var(--h, 0.2) * 100%); min-height: 3px; border-radius: 2px; background: linear-gradient(180deg, var(--gold2), var(--gold3)); transition: height 0.08s linear; }
+.sound:not(.on) .eq i { background: #7468ae; height: 3px; }
+.snd-panel { position: absolute; right: 0; top: calc(100% + 12px); z-index: 30; width: 270px; padding: 16px 18px; display: grid; gap: 12px; border-radius: 18px; border: 2px solid transparent; background: linear-gradient(180deg, #2a1769, #150c3a) padding-box, linear-gradient(145deg, #fff1b0, #c88a14 40%, #6a4000 70%, #f0c13a) border-box; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6); }
+.snd-panel label { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; }
+.snd-panel input[type='checkbox'] { width: 20px; height: 20px; accent-color: #f7c948; }
+.snd-panel input[type='range'] { flex: 1; accent-color: #f7c948; }
+.snd-panel p { margin: 0; }
+.snd-now { min-height: 18px; }
+@media (max-width: 760px) {
+  .icon-btn.sound-btn { display: flex; padding: 8px 10px; }
+  .sound-label { display: none; }
+  .snd-panel { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; }
+}
+
+/* keep the top bar tidy at medium widths */
+.icon-btn, .sound-btn { white-space: nowrap; }
+.brand-tag { white-space: nowrap; }
+@media (max-width: 1040px) {
+  .brand-tag { display: none; }
+  .pill { font-size: 19px; }
+}

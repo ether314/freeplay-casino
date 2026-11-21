@@ -1,0 +1,303 @@
+// European roulette (single zero). Straight-up pays 35:1, dozens/columns 2:1, even-money 1:1.
+import { h, s, fmt, sleep, toast, reducedMotion } from '../ui.js';
+import { coinShower, winBanner } from '../fx.js';
+import { createWheel3D } from '../wheel3d.js';
+import { webglAvailable } from '../three-kit.js';
+import { sfx } from '../audio.js';
+import { randInt } from '../rng.js';
+
+const ORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
+const REDS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
+const colorOf = (n) => (n === 0 ? 'green' : REDS.has(n) ? 'red' : 'black');
+const CHIPS = [100, 500, 1000, 5000];
+const STEP = 360 / 37;
+const SPIN_MS = 5200;
+
+/** Total return multiple of the stake (stake included) when `key` is bet on and `n` comes up. */
+function returnMultiple(key, n) {
+  if (key.startsWith('n:')) return Number(key.slice(2)) === n ? 36 : 0;
+  if (n === 0) return 0;
+  switch (key) {
+    case 'red': return colorOf(n) === 'red' ? 2 : 0;
+    case 'black': return colorOf(n) === 'black' ? 2 : 0;
+    case 'even': return n % 2 === 0 ? 2 : 0;
+    case 'odd': return n % 2 === 1 ? 2 : 0;
+    case 'low': return n <= 18 ? 2 : 0;
+    case 'high': return n >= 19 ? 2 : 0;
+    case 'd1': return n <= 12 ? 3 : 0;
+    case 'd2': return n > 12 && n <= 24 ? 3 : 0;
+    case 'd3': return n > 24 ? 3 : 0;
+    case 'c1': return n % 3 === 1 ? 3 : 0;
+    case 'c2': return n % 3 === 2 ? 3 : 0;
+    case 'c3': return n % 3 === 0 ? 3 : 0;
+    default: return 0;
+  }
+}
+
+const polar = (r, deg) => {
+  const a = (deg * Math.PI) / 180;
+  return [100 + r * Math.sin(a), 100 - r * Math.cos(a)];
+};
+
+function buildWheel() {
+  const svg = s('svg', { class: 'wheel', viewBox: '0 0 200 200', role: 'img', 'aria-label': 'Roulette wheel' });
+  svg.append(s('circle', { cx: 100, cy: 100, r: 99, fill: '#3a2410' }), s('circle', { cx: 100, cy: 100, r: 96, fill: '#7a5320' }));
+  ORDER.forEach((n, i) => {
+    const a0 = i * STEP - STEP / 2;
+    const a1 = i * STEP + STEP / 2;
+    const [ox0, oy0] = polar(93, a0);
+    const [ox1, oy1] = polar(93, a1);
+    const [ix1, iy1] = polar(62, a1);
+    const [ix0, iy0] = polar(62, a0);
+    const fill = n === 0 ? '#0e8a4a' : REDS.has(n) ? '#c1202f' : '#14121c';
+    svg.append(s('path', { d: `M${ox0} ${oy0} A93 93 0 0 1 ${ox1} ${oy1} L${ix1} ${iy1} A62 62 0 0 0 ${ix0} ${iy0} Z`, fill, stroke: '#d9b25a', 'stroke-width': 0.6 }));
+    const t = s('text', { x: 100, y: 100 - 80, 'text-anchor': 'middle', 'font-size': 7.4, 'font-weight': 700, fill: '#fff', transform: `rotate(${i * STEP} 100 100)`, 'font-family': 'system-ui, sans-serif' });
+    t.textContent = String(n);
+    svg.append(t);
+  });
+  svg.append(
+    s('circle', { cx: 100, cy: 100, r: 60, fill: '#1b1230', stroke: '#d9b25a', 'stroke-width': 1.5 }),
+    s('circle', { cx: 100, cy: 100, r: 46, fill: 'none', stroke: '#6a4fb3', 'stroke-width': 0.8 }),
+    s('circle', { cx: 100, cy: 100, r: 14, fill: '#d9b25a' }),
+    s('path', { d: 'M100 56V144M56 100H144', stroke: '#d9b25a', 'stroke-width': 3, 'stroke-linecap': 'round' }),
+    s('circle', { cx: 100, cy: 100, r: 7, fill: '#7a5320' }),
+  );
+  return svg;
+}
+
+export function mount(root, ctx) {
+  const { store } = ctx;
+  let chip = 500;
+  let busy = false;
+  let wheelAngle = 0;
+  let orbitAngle = 0;
+  const bets = new Map();
+  const placedLog = [];
+  let lastBets = new Map();
+  const spots = new Map();
+  const historyNums = [];
+
+  const total = () => [...bets.values()].reduce((a, b) => a + b, 0);
+
+  const wheel = buildWheel();
+  const ball = h('div', { class: 'ball' });
+  const orbit = h('div', { class: 'ball-orbit' }, ball);
+  const wheelWrap = h('div', { class: 'wheel-wrap' }, h('div', { class: 'wheel-pointer' }), wheel, orbit);
+  let wheel3d = null;
+  let alive = true;
+  if (webglAvailable()) {
+    createWheel3D(wheelWrap, { order: ORDER, reds: REDS })
+      .then((w) => {
+        if (!alive) return w.dispose();
+        wheel3d = w;
+        wheelWrap.classList.add('is3d');
+      })
+      .catch((err) => console.error('3D wheel failed', err));
+  }
+  const resultEl = h('div', { class: 'rl-result', text: '—' });
+  const msgEl = h('div', { class: 'rl-msg', text: 'Place your chips, then spin.' });
+  const historyEl = h('div', { class: 'rl-history' });
+  const totalEl = h('span', { class: 'bet-amount', text: '0' });
+  const spinBtn = h('button', { class: 'btn btn-primary big', text: 'Spin', onclick: () => spin() });
+  const undoBtn = h('button', { class: 'btn btn-ghost', text: 'Undo', onclick: () => undo() });
+  const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => clearBets() });
+  const rebetBtn = h('button', { class: 'btn btn-ghost', text: 'Repeat last', onclick: () => rebet() });
+
+  function makeSpot(key, label, cls, col, row) {
+    const stack = h('span', { class: 'stack', hidden: true });
+    const btn = h('button', { class: 'spot ' + cls, 'data-key': key, 'aria-label': 'Bet on ' + label, onclick: () => place(key) }, h('span', { class: 'lbl', text: label }), stack);
+    btn.style.gridColumn = col;
+    btn.style.gridRow = row;
+    spots.set(key, { btn, stack });
+    return btn;
+  }
+
+  const grid = h('div', { class: 'rt-grid' });
+  grid.append(makeSpot('n:0', '0', 'green', '1', '1 / span 3'));
+  for (let c = 0; c < 12; c++) {
+    for (let r = 0; r < 3; r++) {
+      const n = c * 3 + (3 - r);
+      grid.append(makeSpot('n:' + n, String(n), colorOf(n), String(c + 2), String(r + 1)));
+    }
+  }
+  grid.append(makeSpot('c3', '2:1', 'outside', '14', '1'), makeSpot('c2', '2:1', 'outside', '14', '2'), makeSpot('c1', '2:1', 'outside', '14', '3'));
+  grid.append(makeSpot('d1', '1st 12', 'outside', '2 / span 4', '4'), makeSpot('d2', '2nd 12', 'outside', '6 / span 4', '4'), makeSpot('d3', '3rd 12', 'outside', '10 / span 4', '4'));
+  grid.append(
+    makeSpot('low', '1–18', 'outside', '2 / span 2', '5'),
+    makeSpot('even', 'Even', 'outside', '4 / span 2', '5'),
+    makeSpot('red', 'Red', 'outside red', '6 / span 2', '5'),
+    makeSpot('black', 'Black', 'outside black', '8 / span 2', '5'),
+    makeSpot('odd', 'Odd', 'outside', '10 / span 2', '5'),
+    makeSpot('high', '19–36', 'outside', '12 / span 2', '5'),
+  );
+
+  function refresh() {
+    for (const [key, { stack }] of spots) {
+      const amt = bets.get(key) || 0;
+      stack.hidden = !amt;
+      stack.textContent = '$' + amt / 100;
+    }
+    totalEl.textContent = fmt(total());
+    spinBtn.disabled = busy || total() === 0;
+    undoBtn.disabled = busy || placedLog.length === 0;
+    clearBtn.disabled = busy || total() === 0;
+    rebetBtn.disabled = busy || total() > 0 || lastBets.size === 0;
+  }
+
+  function place(key) {
+    if (busy) return;
+    if (total() + chip > store.getState().balance) return toast('Not enough dollar tokens for that chip.');
+    bets.set(key, (bets.get(key) || 0) + chip);
+    sfx('chip');
+    placedLog.push([key, chip]);
+    clearHits();
+    refresh();
+  }
+  function undo() {
+    const last = placedLog.pop();
+    if (!last) return;
+    const [key, amt] = last;
+    const left = (bets.get(key) || 0) - amt;
+    if (left > 0) bets.set(key, left);
+    else bets.delete(key);
+    refresh();
+  }
+  function clearBets() {
+    bets.clear();
+    placedLog.length = 0;
+    refresh();
+  }
+  function rebet() {
+    if (busy || total() > 0) return;
+    let sum = 0;
+    for (const v of lastBets.values()) sum += v;
+    if (sum > store.getState().balance) return toast('Not enough dollar tokens to repeat that.');
+    for (const [k, v] of lastBets) {
+      bets.set(k, v);
+      placedLog.push([k, v]);
+    }
+    clearHits();
+    refresh();
+  }
+  function clearHits() {
+    grid.querySelectorAll('.hit').forEach((n) => n.classList.remove('hit'));
+  }
+
+  function addHistory(n) {
+    historyNums.unshift(n);
+    historyNums.length = Math.min(historyNums.length, 12);
+    historyEl.replaceChildren(...historyNums.map((v) => h('span', { class: 'hn ' + colorOf(v), text: v })));
+  }
+
+  async function animateSpin(n) {
+    const idx = ORDER.indexOf(n);
+    if (wheel3d) {
+      await wheel3d.spinTo(idx, SPIN_MS);
+      return;
+    }
+    const dur = reducedMotion() ? 250 : SPIN_MS;
+    sfx('wheel', dur);
+    // reset the ball to the outer track without animating
+    ball.style.transition = 'none';
+    ball.style.top = '0.8%';
+    void ball.offsetWidth;
+    const target = (((-idx * STEP) % 360) + 360) % 360;
+    const cur = ((wheelAngle % 360) + 360) % 360;
+    wheelAngle += 360 * 6 + ((target - cur + 360) % 360);
+    orbitAngle -= 360 * 8;
+    wheel.style.transition = `transform ${dur}ms cubic-bezier(.12,.62,.12,1)`;
+    orbit.style.transition = `transform ${dur}ms cubic-bezier(.25,.55,.2,1)`;
+    ball.style.transition = `top ${dur}ms cubic-bezier(.5,0,.9,.6)`;
+    wheel.style.transform = `rotate(${wheelAngle}deg)`;
+    orbit.style.transform = `rotate(${orbitAngle}deg)`;
+    ball.style.top = '8.3%';
+    await sleep(dur + 120);
+  }
+
+  async function spin() {
+    if (busy || total() === 0) return;
+    if (!ctx.ensurePlayable()) return;
+    const stake = total();
+    if (!store.placeBet(stake)) return toast('Not enough dollar tokens for those bets.');
+    busy = true;
+    lastBets = new Map(bets);
+    msgEl.textContent = 'No more bets…';
+    resultEl.textContent = '…';
+    resultEl.className = 'rl-result';
+    refresh();
+    clearHits();
+
+    const n = randInt(37);
+    await animateSpin(n);
+
+    let ret = 0;
+    for (const [key, amt] of bets) {
+      const m = returnMultiple(key, n);
+      if (m) {
+        ret += amt * m;
+        spots.get(key).btn.classList.add('hit');
+      }
+    }
+    spots.get('n:' + n).btn.classList.add('hit');
+    if (ret > 0) store.payout(ret);
+    store.finishRound();
+    sfx(ret > 0 ? 'win' : 'lose');
+    resultEl.textContent = String(n);
+    resultEl.className = 'rl-result ' + colorOf(n);
+    addHistory(n);
+    const profit = ret - stake;
+    msgEl.textContent = ret === 0 ? `${n} ${colorOf(n)}. No win this time.` : profit > 0 ? `${n} ${colorOf(n)}. You win ${fmt(ret)}.` : `${n} ${colorOf(n)}. You get ${fmt(ret)} back.`;
+    if (ret >= stake * 8) {
+      coinShower(120);
+      winBanner('BIG WIN', ret);
+    }
+    bets.clear();
+    placedLog.length = 0;
+    busy = false;
+    refresh();
+  }
+
+  root.append(
+    h(
+      'section',
+      { class: 'game roulette' },
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'European Roulette' }), h('span', { class: 'muted small', text: 'Single zero · 35:1' })),
+      h(
+        'div',
+        { class: 'rl-top' },
+        wheelWrap,
+        h('div', { class: 'rl-side' }, resultEl, msgEl, historyEl),
+      ),
+      h('div', { class: 'rt-wrap' }, grid),
+      h(
+        'div',
+        { class: 'bj-panel' },
+        h(
+          'div',
+          { class: 'chips' },
+          CHIPS.map((v) =>
+            h('button', {
+              class: 'chip c' + v + (v === chip ? ' sel' : ''),
+              'aria-label': 'Chip ' + v,
+              text: '$' + v / 100,
+              onclick: (e) => {
+                chip = v;
+                e.currentTarget.parentElement.querySelectorAll('.chip').forEach((c) => c.classList.toggle('sel', c === e.currentTarget));
+              },
+            }),
+          ),
+        ),
+        h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'TOTAL BET' }), totalEl, undoBtn, clearBtn, rebetBtn, spinBtn),
+      ),
+      h('p', { class: 'hint', text: 'Zero beats every outside bet · The house edge is 2.7% on every bet, always · Play money only' }),
+    ),
+  );
+  refresh();
+
+  return {
+    unmount() {
+      alive = false;
+      wheel3d?.dispose();
+    },
+  };
+}

@@ -1,0 +1,526 @@
+// "Gem Rush 3D": the same math as Gem Rush (slots-math.js) on real 3D drum reels.
+// Each reel is a 16-face drum; the three faces in front are the visible rows. Falls back to the flat game without WebGL.
+import { h, fmt, modal, countUp, reducedMotion, isModalOpen, toast } from '../ui.js';
+import { coinShower, winBanner } from '../fx.js';
+import { sfx } from '../audio.js';
+import { randInt } from '../rng.js';
+import { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, PAYTABLE, SCATTER_PAY, LINES, WILD } from './slots-math.js';
+import { buildStage, LINE_COLORS } from './slotkit.js';
+import { createPlayControls, pace, isQuietWin, quietLine } from './playmode.js';
+import * as flat from './slots.js';
+import { createStageRenderer, makeEnvironment, symbolTexture, glowTexture, roundedRect, fitToContainer, easeOutBack, mod, webglAvailable } from '../three-kit.js';
+
+const BETS = [100, 200, 500, 1000, 2500, 5000];
+const LABEL = { cherry: 'Ruby', lemon: 'Topaz', grape: 'Amethyst', bell: 'Emerald', bar: 'Gold bars', seven: 'Lucky 7', diamond: 'Diamond', star: 'Star', crown: 'Crown' };
+
+const FACES = 16;
+const DELTA = (Math.PI * 2) / FACES;
+const CELL = 1.1; // arc length of one face
+const R = CELL / DELTA; // drum radius so faces sit edge to edge
+const PITCH = 1.12; // distance between reels
+const HOLE_W = 5 * PITCH + 0.16;
+const HOLE_H = 3.34;
+const FRONT_Z = R + 0.1;
+const rowY = (row) => R * Math.sin(DELTA * (1 - row)); // row 0 = top
+const faceAt = (m, row) => mod(m + 1 - row, FACES); // which face sits in a row when face m is centered
+const circ = (a, b) => {
+  const d = mod(a - b, FACES);
+  return Math.min(d, FACES - d);
+};
+const flatImg = (name) => h('img', { src: `assets/symbols/${name}.svg`, alt: LABEL[name] || name, draggable: 'false' });
+
+const DEFAULT_CFG = {
+  title: 'GEM RUSH 3D',
+  tagline: 'Real 3D drum reels. Match 3 or more from the left on any of 10 lines.',
+  theme: 'gem',
+  SYMBOLS,
+  STRIP_LENGTH,
+  gridAt,
+  evaluate,
+  LABEL,
+  fallback: flat,
+};
+
+/** cfg lets another game reuse the 3D reels: symbols, math, labels, fallback, and optional paytable() / bonus() hooks. */
+export function mount(root, ctx, cfg = DEFAULT_CFG) {
+  const { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, LABEL } = cfg;
+  const rndSym = () => SYMBOLS[randInt(SYMBOLS.length)];
+  if (!webglAvailable()) return cfg.fallback.mount(root, ctx);
+  const { store } = ctx;
+  let betIdx = 2;
+  let busy = false;
+  let alive = true;
+  let S = null; // scene state once the 3D side is ready
+  let grid = gridAt([0, 0, 0, 0, 0].map(() => randInt(STRIP_LENGTH)));
+
+  const sceneEl = h('div', { class: 'scene3d' }, h('div', { class: 'scene3d-loading', text: 'Loading 3D…' }));
+  const betEl = h('span', { class: 'bet-amount', text: fmt(BETS[betIdx]) });
+  const winEl = h('span', { class: 'win-amount', text: fmt(0) });
+  const spinBtn = h('button', { class: 'btn-spin', text: 'SPIN', disabled: true, onclick: () => controls.press() });
+
+  function setBet(delta) {
+    if (busy || controls.isAuto()) return;
+    betIdx = Math.max(0, Math.min(BETS.length - 1, betIdx + delta));
+    betEl.textContent = fmt(BETS[betIdx]);
+  }
+  const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx], ready: () => !!S });
+  const kit = buildStage({ title: cfg.title, tagline: cfg.tagline, theme: cfg.theme, reelsEl: sceneEl, winEl, betEl, spinBtn, bump: setBet, store, bare: true, tools: controls.el });
+  controls.attach(kit.cabinet);
+
+  // ------------------------------------------------------------------------------------------
+  async function init() {
+    const { THREE, renderer } = await createStageRenderer(sceneEl);
+    const discard = () => {
+      renderer.dispose();
+      renderer.domElement.remove();
+    };
+    if (!alive) return discard();
+
+    const scene = new THREE.Scene();
+    scene.environment = makeEnvironment(THREE, renderer);
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+    const key = new THREE.DirectionalLight(0xffeccc, 2.6);
+    key.position.set(3, 6, 10);
+    scene.add(key);
+    const fillL = new THREE.PointLight(0xb68cff, 40, 30, 2);
+    fillL.position.set(-6, 2, 8);
+    scene.add(fillL);
+    const rimL = new THREE.PointLight(0xff9ad8, 30, 30, 2);
+    rimL.position.set(6, -2, 8);
+    scene.add(rimL);
+
+    const texList = await Promise.all(SYMBOLS.map((n) => symbolTexture(THREE, renderer, n)));
+    if (!alive) return discard();
+    const tex = Object.fromEntries(SYMBOLS.map((n, i) => [n, texList[i]]));
+
+    const gold = new THREE.MeshStandardMaterial({ color: 0xf2b830, metalness: 1, roughness: 0.26, envMapIntensity: 1.5 });
+
+    // drums
+    const planeGeo = new THREE.PlaneGeometry(CELL * 0.94, CELL * 0.94);
+    const drumMat = new THREE.MeshStandardMaterial({ color: 0x140a38, roughness: 0.7, metalness: 0.15 });
+    const reels = [];
+    for (let i = 0; i < 5; i++) {
+      const group = new THREE.Group();
+      group.position.x = (i - 2) * PITCH;
+      scene.add(group);
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.06, R - 0.06, 1.02, 64, 1), drumMat);
+      body.rotation.z = Math.PI / 2;
+      group.add(body);
+      const drum = new THREE.Group();
+      group.add(drum);
+      const faces = [];
+      for (let k = 0; k < FACES; k++) {
+        const phi = k * DELTA;
+        const mat = new THREE.MeshBasicMaterial({ map: tex[SYMBOLS[0]], transparent: true, depthWrite: false });
+        const mesh = new THREE.Mesh(planeGeo, mat);
+        mesh.position.set(0, R * Math.sin(phi), R * Math.cos(phi));
+        mesh.rotation.x = -phi;
+        drum.add(mesh);
+        faces.push(mesh);
+      }
+      reels.push({ group, drum, faces, theta: 0, m: 0, tween: null });
+    }
+    // gold dividers between the reels
+    const dividerGeo = new THREE.BoxGeometry(0.05, HOLE_H, 0.5);
+    for (let i = 1; i < 5; i++) {
+      const d = new THREE.Mesh(dividerGeo, gold);
+      d.position.set((i - 2.5) * PITCH, 0, R + 0.02);
+      scene.add(d);
+    }
+
+    // front panel with a window, patterned
+    const pc = document.createElement('canvas');
+    pc.width = pc.height = 128;
+    const pg = pc.getContext('2d');
+    const grad = pg.createLinearGradient(0, 0, 128, 128);
+    grad.addColorStop(0, '#2c1771');
+    grad.addColorStop(1, '#1a0d4a');
+    pg.fillStyle = grad;
+    pg.fillRect(0, 0, 128, 128);
+    pg.strokeStyle = 'rgba(255,220,120,.16)';
+    pg.lineWidth = 2;
+    pg.beginPath();
+    pg.moveTo(0, 64);
+    pg.lineTo(64, 0);
+    pg.lineTo(128, 64);
+    pg.lineTo(64, 128);
+    pg.closePath();
+    pg.stroke();
+    pg.fillStyle = 'rgba(255,220,120,.3)';
+    pg.beginPath();
+    pg.arc(64, 64, 3, 0, 6.283);
+    pg.fill();
+    const panelTex = new THREE.CanvasTexture(pc);
+    panelTex.wrapS = panelTex.wrapT = THREE.RepeatWrapping;
+    panelTex.colorSpace = THREE.SRGBColorSpace;
+    const panelShape = new THREE.Shape();
+    panelShape.moveTo(-40, -30);
+    panelShape.lineTo(40, -30);
+    panelShape.lineTo(40, 30);
+    panelShape.lineTo(-40, 30);
+    panelShape.closePath();
+    const hole = new THREE.Path();
+    roundedRect(hole, HOLE_W, HOLE_H, 0.18);
+    panelShape.holes.push(hole);
+    const panel = new THREE.Mesh(new THREE.ShapeGeometry(panelShape, 24), new THREE.MeshStandardMaterial({ map: panelTex, roughness: 0.5, metalness: 0.35, envMapIntensity: 0.7 }));
+    panel.position.z = FRONT_Z;
+    scene.add(panel);
+
+    // beveled gold bezel
+    const bezelShape = new THREE.Shape();
+    roundedRect(bezelShape, HOLE_W + 0.95, HOLE_H + 0.95, 0.4);
+    const bezelHole = new THREE.Path();
+    roundedRect(bezelHole, HOLE_W + 0.22, HOLE_H + 0.22, 0.2);
+    bezelShape.holes.push(bezelHole);
+    const bezel = new THREE.Mesh(new THREE.ExtrudeGeometry(bezelShape, { depth: 0.18, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.1, bevelSegments: 5, curveSegments: 32 }), gold);
+    bezel.position.z = FRONT_Z + 0.02;
+    scene.add(bezel);
+
+    // chasing bulbs around the bezel
+    const bulbOn = new THREE.MeshBasicMaterial({ color: 0xfff6c8 });
+    const bulbOff = new THREE.MeshBasicMaterial({ color: 0x9a7420 });
+    const bulbGeo = new THREE.SphereGeometry(0.075, 12, 10);
+    const bulbs = [];
+    const bx = HOLE_W / 2 + 0.47;
+    const by = HOLE_H / 2 + 0.47;
+    const addBulb = (x, y) => {
+      const b = new THREE.Mesh(bulbGeo, bulbOff);
+      b.position.set(x, y, FRONT_Z + 0.27);
+      scene.add(b);
+      bulbs.push(b);
+    };
+    for (let i = 0; i <= 16; i++) addBulb(-bx + (2 * bx * i) / 16, by);
+    for (let j = 1; j <= 8; j++) addBulb(bx, by - (2 * by * j) / 9);
+    for (let i = 16; i >= 0; i--) addBulb(-bx + (2 * bx * i) / 16, -by);
+    for (let j = 8; j >= 1; j--) addBulb(-bx, by - (2 * by * j) / 9);
+
+    // ---- face / drum helpers ----
+    const setFace = (r, k, name) => {
+      r.faces[k].userData.sym = name;
+      r.faces[k].material.map = tex[name];
+    };
+    const place = (r, m, col) => {
+      r.m = m;
+      r.theta = m * DELTA;
+      for (let k = 0; k < FACES; k++) setFace(r, k, rndSym());
+      for (let row = 0; row < 3; row++) setFace(r, faceAt(m, row), col[row]);
+      r.drum.rotation.x = r.theta;
+    };
+    const shade = (r) => {
+      for (let k = 0; k < FACES; k++) {
+        const f = r.faces[k];
+        const eff = k * DELTA - r.theta;
+        const c = Math.cos(eff);
+        f.visible = c > 0.02;
+        if (f.visible) f.material.color.setScalar(0.38 + 0.62 * Math.pow(c, 0.9));
+      }
+    };
+    reels.forEach((r, i) => {
+      place(r, randInt(FACES), grid[i]);
+      shade(r);
+    });
+
+    // ---- win effects ----
+    const glowTex = glowTexture(THREE);
+    const winObjs = [];
+    const winFaces = [];
+    const sparks = [];
+    let winning = false;
+    const burst = (x, y, z, n = 8) => {
+      if (reducedMotion()) return;
+      for (let i = 0; i < n; i++) {
+        const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffe9a0, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }));
+        s.position.set(x, y, z);
+        s.scale.setScalar(0.22 + Math.random() * 0.3);
+        scene.add(s);
+        sparks.push({ s, vx: (Math.random() - 0.5) * 2.4, vy: (Math.random() - 0.2) * 2.4 + 0.5, vz: Math.random() * 1.4, life: 0, max: 0.8 + Math.random() * 0.6 });
+      }
+    };
+    const clearWins3d = () => {
+      for (const o of winObjs.splice(0)) {
+        scene.remove(o);
+        o.geometry?.dispose?.();
+        o.material?.dispose?.();
+      }
+      for (const f of winFaces.splice(0)) f.scale.setScalar(1);
+      winning = false;
+      kit.cabinet.classList.remove('winning');
+    };
+    // quiet = the win pays no more than the bet: thin lines only, no sound, sparkles, glow or pulsing.
+    const showWins3d = (wins, { quiet = false } = {}) => {
+      if (!quiet) {
+        winning = true;
+        kit.cabinet.classList.add('winning');
+        sfx('win', wins.length);
+      }
+      const seen = new Set();
+      for (const w of wins) {
+        if (w.type === 'line') {
+          const pts = w.cells.map(([reel, row]) => new THREE.Vector3((reel - 2) * PITCH, rowY(row), FRONT_Z + 0.16));
+          const path = new THREE.CurvePath();
+          for (let i = 0; i < pts.length - 1; i++) path.add(new THREE.LineCurve3(pts[i], pts[i + 1]));
+          const color = new THREE.Color(LINE_COLORS[w.line % LINE_COLORS.length]);
+          const strokes = quiet ? [[0.02, 0.6, false]] : [[0.09, 0.28, true], [0.028, 0.95, false]];
+          for (const [radius, opacity, additive] of strokes) {
+            const tube = new THREE.Mesh(new THREE.TubeGeometry(path, Math.max(2, pts.length * 8), radius, 8, false), new THREE.MeshBasicMaterial({ color: additive ? color : 0xffffff, transparent: true, opacity, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending, depthWrite: false }));
+            scene.add(tube);
+            winObjs.push(tube);
+          }
+        }
+        if (quiet) continue;
+        for (const [reel, row] of w.cells) {
+          const kk = reel * 3 + row;
+          if (seen.has(kk)) continue;
+          seen.add(kk);
+          const r = reels[reel];
+          winFaces.push(r.faces[faceAt(r.m, row)]);
+          const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffe9a0, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }));
+          glow.position.set((reel - 2) * PITCH, rowY(row), FRONT_Z + 0.12);
+          glow.scale.setScalar(2.1);
+          glow.userData.glow = true;
+          scene.add(glow);
+          winObjs.push(glow);
+          if (seen.size <= 7) burst((reel - 2) * PITCH, rowY(row), FRONT_Z + 0.3, 7);
+        }
+      }
+    };
+
+    // ---- reel spin ----
+    const spinReel = (i, col, dur, delay) => {
+      const r = reels[i];
+      let m2;
+      do m2 = randInt(FACES);
+      while (circ(m2, r.m) < 3);
+      for (let k = 0; k < FACES; k++) {
+        if (circ(k, r.m) <= 1 || circ(k, m2) <= 1) continue;
+        setFace(r, k, rndSym());
+      }
+      for (let row = 0; row < 3; row++) setFace(r, faceAt(m2, row), col[row]);
+      if (i === 0) sfx('spin');
+      const turns = (reducedMotion() ? 1 : 3) + i;
+      const from = r.theta;
+      const to = from + turns * Math.PI * 2 + mod(m2 * DELTA - from, Math.PI * 2);
+      return new Promise((resolve) => {
+        r.tween = { start: performance.now() + delay, dur, from, to, m2, resolve };
+      });
+    };
+
+    // ---- camera, parallax, render loop ----
+    const pointer = { x: 0, y: 0 };
+    const onMove = (e) => {
+      const b = sceneEl.getBoundingClientRect();
+      pointer.x = ((e.clientX - b.left) / b.width - 0.5) * 2;
+      pointer.y = -(((e.clientY - b.top) / b.height) - 0.5) * 2;
+    };
+    const onLeave = () => {
+      pointer.x = 0;
+      pointer.y = 0;
+    };
+    sceneEl.addEventListener('pointermove', onMove);
+    sceneEl.addEventListener('pointerleave', onLeave);
+
+    const VIS_W = HOLE_W + 1.9;
+    const VIS_H = HOLE_H + 1.9;
+    let baseZ = 20;
+    const stopFit = fitToContainer(sceneEl, renderer, (w, hgt) => {
+      camera.aspect = w / hgt;
+      camera.updateProjectionMatrix();
+      const tan = Math.tan((camera.fov * Math.PI) / 360);
+      baseZ = FRONT_Z + 0.2 + Math.max(VIS_W / 2 / (tan * camera.aspect), VIS_H / 2 / tan);
+      camera.position.z = baseZ;
+    });
+
+    const t0 = performance.now();
+    let last = t0;
+    let raf = 0;
+    const loop = (now) => {
+      raf = requestAnimationFrame(loop);
+      const t = (now - t0) / 1000;
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const sway = reducedMotion() ? 0 : 1;
+      camera.position.x += (pointer.x * 0.7 + Math.sin(t * 0.5) * 0.2 * sway - camera.position.x) * 0.05;
+      camera.position.y += (pointer.y * 0.4 + Math.cos(t * 0.4) * 0.09 * sway - camera.position.y) * 0.05;
+      camera.lookAt(0, 0, R);
+
+      for (const r of reels) {
+        const tw = r.tween;
+        if (!tw) continue;
+        const p = (now - tw.start) / tw.dur;
+        if (p < 0) continue;
+        if (p >= 1) {
+          r.theta = tw.to;
+          r.m = tw.m2;
+          r.drum.rotation.x = r.theta;
+          shade(r);
+          r.tween = null;
+          sfx('stop');
+          const fin = tw.resolve;
+          fin();
+          continue;
+        }
+        r.theta = tw.from + (tw.to - tw.from) * easeOutBack(p, 1.05);
+        r.drum.rotation.x = r.theta;
+        shade(r);
+      }
+
+      const phase = Math.floor(t * (winning ? 6 : 2.5));
+      for (let i = 0; i < bulbs.length; i++) bulbs[i].material = (i + phase) % 2 ? bulbOn : bulbOff;
+
+      const k = 1 + 0.12 * Math.sin(t * 7);
+      for (const f of winFaces) f.scale.setScalar(k);
+      for (const o of winObjs) if (o.userData.glow) o.scale.setScalar(2.0 + 0.3 * Math.sin(t * 6));
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.life += dt;
+        sp.vy -= 2.4 * dt;
+        sp.s.position.x += sp.vx * dt;
+        sp.s.position.y += sp.vy * dt;
+        sp.s.position.z += sp.vz * dt;
+        sp.s.material.opacity = Math.max(0, 1 - sp.life / sp.max);
+        if (sp.life >= sp.max) {
+          scene.remove(sp.s);
+          sp.s.material.dispose();
+          sparks.splice(i, 1);
+        }
+      }
+      renderer.render(scene, camera);
+    };
+    raf = requestAnimationFrame(loop);
+
+    const dispose = () => {
+      cancelAnimationFrame(raf);
+      stopFit();
+      sceneEl.removeEventListener('pointermove', onMove);
+      sceneEl.removeEventListener('pointerleave', onLeave);
+      scene.traverse((o) => {
+        o.geometry?.dispose?.();
+        for (const m of Array.isArray(o.material) ? o.material : o.material ? [o.material] : []) {
+          m.map?.dispose?.();
+          m.dispose();
+        }
+      });
+      scene.environment?.dispose?.();
+      renderer.dispose();
+      renderer.domElement.remove();
+    };
+
+    sceneEl.querySelector('.scene3d-loading')?.remove();
+    S = { reels, spinReel, showWins3d, clearWins3d, dispose };
+    if (!alive) return S.dispose();
+    controls.refresh();
+  }
+  init().catch((err) => {
+    console.error('3D init failed', err);
+    sceneEl.replaceChildren(h('div', { class: 'scene3d-loading', text: '3D could not start on this device.' }));
+  });
+
+  // ------------------------------------------------------------------------------------------
+  const describe = (w) => (w.type === 'scatter' ? `${w.count} Stars` : `${w.count}× ${LABEL[w.symbol]}`);
+
+  /** Plays one round. Resolves { spun, bet, total, feature } so an Auto run can decide whether to keep going. */
+  async function spin({ auto = false } = {}) {
+    if (busy || !S) return { spun: false };
+    if (!ctx.ensurePlayable()) return { spun: false };
+    const bet = BETS[betIdx];
+    if (!store.placeBet(bet)) {
+      toast('Not enough dollar tokens for that bet. Lower it.');
+      return { spun: false };
+    }
+    busy = true;
+    controls.busy(true);
+    S.clearWins3d();
+    kit.winLines.textContent = 'Spinning…';
+    countUp(winEl, 0, 200);
+
+    const p = pace();
+    const next = gridAt([0, 0, 0, 0, 0].map(() => randInt(STRIP_LENGTH)));
+    const base = reducedMotion() ? Math.min(200, p.reel3d) : p.reel3d;
+    await Promise.all(next.map((col, i) => S.spinReel(i, col, base + i * p.stagger3d, i * p.delay3d)));
+    grid = next;
+
+    const result = evaluate(grid, bet);
+    let total = result.total;
+    if (result.total > 0) {
+      store.payout(result.total);
+      const quiet = isQuietWin(result.total, bet);
+      S.showWins3d(result.wins, { quiet });
+      countUp(winEl, result.total, p.count);
+      if (quiet) {
+        kit.winLines.textContent = quietLine(result.total, bet);
+      } else {
+        const shown = result.wins.slice(0, 3).map(describe).join(' · ');
+        kit.winLines.textContent = shown + (result.wins.length > 3 ? ` · +${result.wins.length - 3} more` : '');
+        const mult = result.total / bet;
+        if (mult >= 10) {
+          coinShower(mult >= 30 ? 150 : 90);
+          winBanner(mult >= 30 ? 'MEGA WIN' : 'BIG WIN', result.total);
+        }
+      }
+    } else {
+      kit.winLines.textContent = 'No win this spin.';
+    }
+    let feature = false;
+    if (cfg.bonus) {
+      const b = await cfg.bonus({ grid, bet, S, kit, sceneEl, spinBtn, winEl, store, total: result.total });
+      if (b) {
+        feature = true;
+        total += b.total || 0;
+      }
+    }
+    controls.finish({ auto });
+    busy = false;
+    controls.busy(false);
+    return { spun: true, bet, total, feature };
+  }
+
+  function showPaytable() {
+    if (cfg.paytable) return cfg.paytable();
+    const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
+      h('tr', {}, h('td', {}, flatImg(n)), h('td', { text: LABEL[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + PAYTABLE[n][k] }))),
+    );
+    modal({
+      title: 'Gem Rush 3D paytable',
+      className: 'wide',
+      body: h(
+        'div',
+        { class: 'paytable' },
+        h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), h('th', { text: '3' }), h('th', { text: '4' }), h('th', { text: '5' }))), h('tbody', {}, rows)),
+        h('p', { class: 'muted', text: `Values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The Crown is wild and replaces every symbol except the Star.` }),
+        h('p', { class: 'muted', text: `Star pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${SCATTER_PAY[3]}, 4 → ×${SCATTER_PAY[4]}, 5 → ×${SCATTER_PAY[5]}.` }),
+        h('p', { class: 'honest', text: 'Same math as Gem Rush: long-run return is about 93%, so on average the machine keeps about $7 of every $100 wagered.' }),
+      ),
+      actions: [{ label: 'Close', value: true, primary: true }],
+    });
+  }
+
+  const onKey = (e) => {
+    if (e.code === 'Space' && e.target === document.body && !isModalOpen()) {
+      e.preventDefault();
+      if (!e.repeat) controls.press(); // one press, one spin: holding the key does not repeat
+    }
+  };
+  document.addEventListener('keydown', onKey);
+
+  root.append(
+    h(
+      'section',
+      { class: 'game slots' },
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: 'Gem Rush 3D' }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
+      kit.stage,
+      h('p', { class: 'hint', text: 'Move your pointer over the machine to look around · Space to spin · Turbo and Auto spins are optional and come with limits · Dollar tokens are play money' }),
+    ),
+  );
+
+  return {
+    unmount() {
+      alive = false;
+      controls.destroy();
+      kit.destroy();
+      document.removeEventListener('keydown', onKey);
+      S?.dispose();
+    },
+  };
+}

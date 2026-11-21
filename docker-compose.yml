@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    image: freeplay:latest
+    ports:
+      - "${PORT:-8082}:8080"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

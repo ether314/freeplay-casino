@@ -1,0 +1,90 @@
+# Freeplay
+
+A private, local, **play-money** casino floor. Amounts are shown as dollar tokens ($), which have
+no cash value. No accounts, no store, no cash-out, no prizes.
+Plain HTML, CSS and JavaScript: no build step, nothing leaves your machine.
+
+```powershell
+docker compose up -d --build     # http://localhost:8082
+docker compose down
+```
+
+Any static file server works too (serve this folder). Use `$env:PORT = 9000` to change the port.
+After changing files, hard-refresh the page (Ctrl+F5): a change after the `#` in the address does not reload scripts.
+
+## Games
+
+Every table and machine is now real 3D (Three.js) with an automatic flat fallback if WebGL is unavailable.
+
+| Game | Rules | Honest long-run return |
+|---|---|---|
+| Gem Rush (slots) | 5 reels, 10 paylines, crown wild, star scatter. Flat version, plus **Gem Rush 3D** on real 3D drum reels | about 93.4% (simulated, 10M spins) |
+| Vault Rush (Hold & Win) | 3D drum reels, same lines, plus bonus coins: 6+ start respins, 3 respins reset by each new coin, MINI/MINOR/MAJOR coins, GRAND for a full grid | about 93.2% (simulated, 8M spins) |
+| Blackjack | 3D table: 6 decks, dealer stands on all 17s, 3:2, double any two cards, no split yet | about 99% with perfect basic strategy |
+| European Roulette | 3D wheel and ball; single zero, straight 35:1, dozens/columns 2:1, even money 1:1 | 97.3% |
+
+Outcomes use the browser's crypto RNG (`js/rng.js`). Check the slot math any time with
+`node tools/simulate-slots.mjs` and `node tools/simulate-holdwin.mjs`.
+
+Vault Rush uses the generic Hold & Win respin mechanic with an original name, theme and art. It is
+not a copy of any commercial game, and the exact rules of any specific game were not verified.
+
+## Look and feel
+
+- **Art:** every symbol is hand-built vector art in `assets/symbols/` (faceted gems, gold bars, lucky seven,
+  crown, star, coin). The file names keep the original internal keys (`cherry` is the ruby, `lemon` the topaz,
+  `grape` the amethyst, `bell` the emerald, `bar` the gold bars); the labels in the game use the gem names.
+  Illustrated stage backdrops are in `assets/bg-gem.svg` and `assets/bg-vault.svg`.
+- **3D:** [Three.js](https://threejs.org) 0.187 (MIT, self-hosted in `assets/vendor/three/` with its license),
+  loaded only when a 3D scene opens.
+  - **Slots** (`js/games/gem3d.js`, reused by `vault3d.js`): 16-face drum reels, a beveled gold bezel with chasing
+    bulbs, glowing 3D paylines, pointer parallax.
+  - **Blackjack** (`js/bj3d.js`): a padded leather rail with a gold inlay, felt with arched lettering, cards dealt
+    from a shoe with soft shadows, a flipping hole card, chip stacks that pay out or get swept.
+  - **Roulette** (`js/wheel3d.js`): wooden bowl, gold frets, a ball that spirals in and bounces into its pocket.
+  - **Lobby** (`js/hero3d.js`): a spinning gold coin with orbiting gems.
+- **Slots (flat):** gold-bevel cabinet, animated sunburst stage, payline overlay, sparkle bursts, big-win screen
+  with a coin fountain (`js/games/slotkit.js`, `js/fx.js`).
+- **Type:** [Lilita One](https://fonts.google.com/specimen/Lilita+One) (SIL Open Font License 1.1), self-hosted in
+  `assets/fonts/` with its license. No external fonts, scripts or CDNs.
+- **Motion** respects the system "reduce motion" setting.
+
+## Music and sound effects
+
+All original, synthesized live in the browser with the Web Audio API (`js/audio.js`): no samples, no existing songs.
+
+- **Off by default.** Use the Sound button in the top bar: Music, Sound effects, and a volume slider. Your choice is
+  remembered, and it quiets itself during reality-check, break and limit dialogs.
+- **Four tracks:** *Lobby Groove* (jazzy funk), *Gem Rush Anthem* (driving arcade electro), *Vault Heist* (funk,
+  brass stabs), *Velvet Table* (lounge swing for blackjack and roulette). The track changes with the screen.
+- **Effects:** reel spin and stop, win jingles, a big-win fanfare, coin showers, chips, cards, roulette ball ticks.
+- The equalizer bars on the Sound button follow the real output level.
+
+## Built-in guardrails
+
+- **Daily tokens, once a day, no instant refill.** The balance tops up to $100.00 when you collect.
+  Hit zero and you are done until tomorrow.
+- **Daily round limit** (default 300). Lowering it works immediately; raising it only takes effect tomorrow.
+- **Reality check** every 20 minutes of play, with "I am done for today" as the first option.
+- **Take a break** (30 minutes, 2 hours, rest of today) locks every table.
+- **Your numbers**: lifetime wagered, paid back, net, time played, so the house edge is visible in your own data.
+- **Turbo and Auto spins (slots only) are opt-in tools with limits.** Turbo is about twice as fast, never instant.
+  An Auto run has a spin count (10, 25 or 50), a loss limit it can never go past, a locked bet, and it stops on a big
+  win, a bonus, a dialog, a reality check or when you leave the tab. Both count toward the daily round limit.
+  One switch in Your numbers turns both off at once; turning them back on only takes effect tomorrow.
+  Wins that pay no more than the bet are shown quietly, with no win sound or sparkles.
+- **Left out on purpose:** sound that starts by itself, buying tokens, redeeming, fake winner tickers,
+  jackpot counters, streak bonuses.
+
+These are speed bumps, not a lock: they live in this browser's storage, so clearing site data resets them.
+They work best if you treat that as a line you do not cross.
+
+## Support
+
+In the US, call or text **1-800-GAMBLER** (1-800-426-2537), free, confidential, 24/7.
+
+## Notes
+
+All art, music and code here are original, apart from the two open-licensed pieces above (Three.js, Lilita One).
+Nothing is copied from any casino site or game provider.
+Amounts are stored as integer units internally (100 units = $1.00).

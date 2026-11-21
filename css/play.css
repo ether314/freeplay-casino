@@ -1,0 +1,48 @@
+/* Turbo, Auto spins and quiet (no-fanfare) small wins. Loaded after app.css. */
+
+.pm-tools { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 10px; }
+.pm-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.pm-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 18px; border-radius: 99px; border: 1.5px solid rgba(247, 201, 72, 0.5); background: linear-gradient(180deg, #3a2390, #1a0f4a); color: var(--gold2); font-weight: 800; font-size: 14px; letter-spacing: 0.02em; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45); transition: transform 0.1s, filter 0.1s; }
+.pm-btn svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.pm-btn:hover:not(:disabled) { filter: brightness(1.18); transform: translateY(-1px); }
+.pm-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); }
+.pm-btn.on { color: #3a2000; border-color: #fff0b8; background: linear-gradient(180deg, #fff3b0, #ffd24a 45%, #f0a516 55%, #c77f00); box-shadow: 0 3px 0 #8a5200, 0 0 18px rgba(247, 201, 72, 0.4); }
+.pm-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.pm-tools.off .pm-btn { filter: grayscale(0.6); }
+
+.pm-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; padding: 8px 14px; border-radius: 16px; background: rgba(0, 0, 0, 0.42); border: 1.5px solid rgba(123, 232, 255, 0.5); font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
+.pm-status .tag { font-family: var(--display); font-weight: 400; letter-spacing: 0.14em; color: #7be8ff; text-shadow: 0 0 10px rgba(123, 232, 255, 0.6); }
+.pm-net.up { color: #9dffb0; }
+.pm-net.down { color: #ff9ea8; }
+.pm-time { color: var(--muted); }
+.pm-stop { min-height: 32px; padding: 4px 16px; border-radius: 99px; border: 1.5px solid #ffb3bb; background: linear-gradient(180deg, #ff6f7e, #c42b3d); color: #fff; font-weight: 800; }
+.pm-stop:hover { filter: brightness(1.12); }
+.pm-note { min-height: 18px; max-width: 560px; text-align: center; font-size: 13px; color: var(--muted); }
+
+/* the big button turns into STOP during an auto run */
+.btn-spin.is-stop { color: #fff; border-color: #ffd0d5; background: radial-gradient(ellipse at 50% 18%, #ff9aa6 0%, #ff4d62 42%, #c42b3d 72%, #8c1226 100%); box-shadow: 0 7px 0 #5e0b1a, 0 12px 28px rgba(255, 77, 98, 0.4), inset 0 3px 0 rgba(255, 255, 255, 0.55), inset 0 -6px 12px rgba(90, 0, 20, 0.45); text-shadow: 0 2px 0 rgba(90, 0, 20, 0.6); animation: none; }
+.btn-spin.is-stop:disabled { filter: saturate(0.6) brightness(0.85); }
+.cabinet.auto-on .step { opacity: 0.35; pointer-events: none; }
+
+/* auto-spin setup dialog */
+.pm-modal { max-width: 560px; }
+.pm-setup { display: grid; gap: 14px; text-align: left; }
+.pm-group { display: grid; gap: 6px; }
+.pm-label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; color: var(--muted); }
+.pm-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pm-opt { min-width: 64px; min-height: 40px; padding: 6px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text); font-weight: 800; }
+.pm-opt:hover { background: rgba(255, 255, 255, 0.12); }
+.pm-opt[aria-pressed='true'] { color: #3a2000; border-color: #fff0b8; background: linear-gradient(180deg, #fff3b0, #ffd24a 55%, #f0a516); }
+.pm-check { display: flex; align-items: center; gap: 8px; font-weight: 700; min-height: 32px; }
+.pm-check input { width: 20px; height: 20px; accent-color: #f7c948; }
+.pm-summary { margin: 0; }
+
+/* a win that pays no more than the bet: shown, but with no fanfare */
+.strip img.win-soft { position: relative; z-index: 2; filter: drop-shadow(0 0 5px rgba(255, 226, 138, 0.4)); }
+.paylines.quiet .pl-glow { opacity: 0.2; filter: none; stroke-width: 7; }
+.paylines.quiet .pl-core { animation: none; stroke-dasharray: none; stroke-opacity: 0.55; stroke-width: 2.5; }
+
+@media (max-width: 560px) {
+  .pm-btn { padding: 8px 14px; }
+  .pm-status { font-size: 13px; }
+}

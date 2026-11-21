@@ -1,0 +1,158 @@
+// Visual effects: ambient background, sparkle bursts, coin fountain, big-win overlay.
+// Everything is canvas/DOM + CSS, no libraries. All motion respects prefers-reduced-motion.
+import { h, fmt, countUp, reducedMotion } from './ui.js';
+import { sfx } from './audio.js';
+
+// ---- ambient floating gold dust behind everything ----
+let ambientOn = false;
+export function startAmbient() {
+  if (ambientOn || reducedMotion()) return;
+  ambientOn = true;
+  const canvas = h('canvas', { class: 'ambient', 'aria-hidden': 'true' });
+  document.body.prepend(canvas);
+  const g = canvas.getContext('2d');
+  let w = 0;
+  let ht = 0;
+  const resize = () => {
+    w = canvas.width = innerWidth;
+    ht = canvas.height = innerHeight;
+  };
+  resize();
+  addEventListener('resize', resize);
+  const spawn = (anywhere) => ({
+    x: Math.random() * w,
+    y: anywhere ? Math.random() * ht : ht + 12,
+    r: 1 + Math.random() * 3,
+    vy: 0.15 + Math.random() * 0.45,
+    vx: (Math.random() - 0.5) * 0.25,
+    a: 0.18 + Math.random() * 0.45,
+    tw: Math.random() * 6.28,
+    hue: Math.random() < 0.72 ? 44 : 285,
+  });
+  const dust = Array.from({ length: 44 }, () => spawn(true));
+  let raf = 0;
+  const frame = () => {
+    g.clearRect(0, 0, w, ht);
+    g.globalCompositeOperation = 'lighter';
+    for (const p of dust) {
+      p.y -= p.vy;
+      p.x += p.vx;
+      p.tw += 0.025;
+      if (p.y < -12) Object.assign(p, spawn(false));
+      const a = p.a * (0.6 + 0.4 * Math.sin(p.tw));
+      const grad = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+      grad.addColorStop(0, `hsla(${p.hue},95%,72%,${a})`);
+      grad.addColorStop(1, `hsla(${p.hue},95%,60%,0)`);
+      g.fillStyle = grad;
+      g.beginPath();
+      g.arc(p.x, p.y, p.r * 4, 0, 6.283);
+      g.fill();
+    }
+    raf = requestAnimationFrame(frame);
+  };
+  raf = requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange', () => {
+    cancelAnimationFrame(raf);
+    if (document.visibilityState === 'visible') raf = requestAnimationFrame(frame);
+  });
+}
+
+// ---- sparkle burst inside a positioned layer ----
+export function burst(layer, x, y, n = 10) {
+  if (reducedMotion() || !layer) return;
+  for (let i = 0; i < n; i++) {
+    const p = h('span', { class: 'spark' });
+    const a = Math.random() * Math.PI * 2;
+    const d = 26 + Math.random() * 62;
+    p.style.left = x + 'px';
+    p.style.top = y + 'px';
+    p.style.setProperty('--dx', Math.cos(a) * d + 'px');
+    p.style.setProperty('--dy', Math.sin(a) * d + 'px');
+    p.style.setProperty('--s', (0.6 + Math.random() * 0.9).toFixed(2));
+    layer.append(p);
+    setTimeout(() => p.remove(), 950);
+  }
+}
+
+// ---- coin fountain from both bottom corners, drawn with the real coin art ----
+const coinImg = new Image();
+coinImg.src = 'assets/symbols/coin.svg';
+
+export function coinShower(count = 110) {
+  sfx('coins', count);
+  if (reducedMotion()) return;
+  const canvas = h('canvas', { class: 'fx-canvas' });
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  document.body.append(canvas);
+  const g = canvas.getContext('2d');
+  const coins = Array.from({ length: count }, (_, i) => {
+    const left = i % 2 === 0;
+    return {
+      x: left ? -10 : canvas.width + 10,
+      y: canvas.height * (0.55 + Math.random() * 0.5),
+      vx: (left ? 1 : -1) * (3 + Math.random() * 8),
+      vy: -(9 + Math.random() * 13),
+      size: 26 + Math.random() * 30,
+      rot: Math.random() * 6.28,
+      vr: (Math.random() - 0.5) * 0.2,
+      spin: Math.random() * 6.28,
+      vs: 0.1 + Math.random() * 0.18,
+      delay: Math.random() * 500,
+    };
+  });
+  const t0 = performance.now();
+  let last = t0;
+  (function frame(now) {
+    const dt = Math.min(2, (now - last) / 16.7);
+    last = now;
+    g.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = 0;
+    for (const c of coins) {
+      if (now - t0 < c.delay) {
+        alive++;
+        continue;
+      }
+      c.vy += 0.42 * dt;
+      c.x += c.vx * dt;
+      c.y += c.vy * dt;
+      c.rot += c.vr * dt;
+      c.spin += c.vs * dt;
+      if (c.y < canvas.height + 80) alive++;
+      g.save();
+      g.translate(c.x, c.y);
+      g.rotate(c.rot);
+      g.scale(Math.max(0.14, Math.abs(Math.cos(c.spin))), 1);
+      if (coinImg.complete && coinImg.naturalWidth) g.drawImage(coinImg, -c.size / 2, -c.size / 2, c.size, c.size);
+      else {
+        g.fillStyle = '#f7c948';
+        g.beginPath();
+        g.arc(0, 0, c.size / 2.4, 0, 6.283);
+        g.fill();
+      }
+      g.restore();
+    }
+    if (alive && now - t0 < 5200) requestAnimationFrame(frame);
+    else canvas.remove();
+  })(t0);
+}
+
+// ---- big win overlay: rotating sunburst, metallic title, rolling amount, screen shake ----
+export function winBanner(title, amount) {
+  sfx('big');
+  const amt = h('div', { class: 'bw-amount', text: fmt(0) });
+  let timer = 0;
+  const close = () => {
+    clearTimeout(timer);
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 500);
+  };
+  const el = h('div', { class: 'bw', onclick: close }, h('div', { class: 'bw-rays' }), h('div', { class: 'bw-glow' }), h('div', { class: 'bw-inner' }, h('div', { class: 'bw-title', text: title }), amt));
+  document.body.append(el);
+  if (!reducedMotion()) {
+    document.body.classList.add('shake');
+    setTimeout(() => document.body.classList.remove('shake'), 520);
+  }
+  countUp(amt, amount, 1900);
+  timer = setTimeout(close, 3800);
+}

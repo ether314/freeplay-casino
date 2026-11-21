@@ -1,0 +1,10 @@
+# Firebase CLI cache
+.firebase/
+
+# tooling and local files
+node_modules/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db

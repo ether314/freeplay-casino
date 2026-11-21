@@ -1,0 +1,243 @@
+// App shell: wallet bar, routing, limits, break lock and the "your numbers" panel.
+import * as store from './store.js';
+import { h, s, fmt, fmtNum, fmtSigned, fmtDuration, modal, toast, countUp } from './ui.js';
+import * as lobby from './lobby.js';
+import { startAmbient } from './fx.js';
+import * as slots from './games/slots.js';
+import * as vaultrush from './games/vaultrush.js';
+import * as gem3d from './games/gem3d.js';
+import * as vault3d from './games/vault3d.js';
+import * as audio from './audio.js';
+import { setTrack, duck } from './audio.js';
+import * as blackjack from './games/blackjack.js';
+import * as roulette from './games/roulette.js';
+
+const GAMES = [
+  { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: slots, art: lobby.artSlots },
+  { id: 'gem3d', name: 'Gem Rush 3D', cat: 'slots', blurb: 'Real 3D drum reels \u00b7 10 lines \u00b7 wild & scatter', mod: gem3d, art: lobby.artGem3d },
+  { id: 'vaultrush', name: 'Vault Rush', cat: 'slots', blurb: 'Hold & Win respins · 4 jackpots', mod: vault3d, art: lobby.artVault },
+  { id: 'blackjack', name: 'Blackjack', cat: 'table', blurb: '6 decks · pays 3:2 · double down', mod: blackjack, art: lobby.artBlackjack },
+  { id: 'roulette', name: 'European Roulette', cat: 'table', blurb: 'Single zero · all the classic bets', mod: roulette, art: lobby.artRoulette },
+];
+
+const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge' };
+
+const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
+
+// ---- lock screen (break, daily limit, out of coins) -------------------------------------------
+function showLock(r) {
+  const timer = h('div', { class: 'lock-timer' });
+  const upd = () => {
+    const ms = r.until - Date.now();
+    timer.textContent = ms > 0 ? 'Back in ' + fmtDuration(ms) : 'You can play again now.';
+  };
+  upd();
+  const iv = setInterval(upd, 1000);
+  duck(true);
+  modal({
+    title: r.title,
+    className: 'lock',
+    dismissible: false,
+    body: h('div', {}, h('p', { text: r.text }), timer, h('p', { class: 'muted small', text: HELP_LINE })),
+    actions: [{ label: 'Back to lobby', value: true, primary: true }],
+  }).then(() => {
+    clearInterval(iv);
+    duck(false);
+    location.hash = '#/';
+  });
+}
+function ensurePlayable() {
+  const r = store.lockReason();
+  if (!r) return true;
+  showLock(r);
+  return false;
+}
+
+// ---- wallet bar -------------------------------------------------------------------------------
+const balEl = h('span', { class: 'bal-num' });
+const netEl = h('span', { class: 'net' });
+function renderWallet() {
+  const st = store.getState();
+  countUp(balEl, st.balance);
+  const net = store.getSession().net;
+  netEl.textContent = 'Session ' + fmtSigned(net);
+  netEl.className = 'net ' + (net > 0 ? 'up' : net < 0 ? 'down' : '');
+}
+
+const crown = () =>
+  s('svg', { class: 'crown-ico', viewBox: '0 0 64 64', 'aria-hidden': 'true' }, s('path', { d: 'M6 50 2 18l16 14 14-22 14 22 16-14-4 32Z', fill: 'currentColor' }), s('rect', { x: 8, y: 52, width: 48, height: 6, rx: 3, fill: 'currentColor' }));
+
+// ---- "your numbers" panel -----------------------------------------------------------------------
+function openNumbers() {
+  const st = store.getState();
+  const se = store.getSession();
+  const returned = st.stats.wagered ? ((100 * st.stats.won) / st.stats.wagered).toFixed(1) + '%' : '—';
+  const row = (k, v) => h('tr', {}, h('th', { text: k }), h('td', { text: v }));
+
+  const capInput = h('input', { type: 'number', min: 10, max: 2000, step: 10, value: st.nextRoundCap ?? st.roundCap, 'aria-label': 'Daily round limit' });
+  const capNote = h('p', { class: 'muted small', text: 'Lowering the limit works immediately. Raising it only takes effect tomorrow.' });
+  const realitySel = h('select', { 'aria-label': 'Reality check interval' }, [10, 20, 30, 60].map((m) => h('option', { value: m, text: m + ' minutes', selected: m === st.realityMinutes })));
+
+  // Master switch for Turbo and Auto spins: OFF works at once, ON only takes effect tomorrow.
+  const quickState = h('strong', {});
+  const quickBtn = h('button', { class: 'btn btn-ghost', onclick: () => {
+    if (store.quickAllowed()) {
+      store.setQuickAllowed(false);
+      toast('Turbo and Auto spins are off');
+    } else {
+      store.setQuickAllowed(true);
+      toast('They come back tomorrow');
+    }
+    paintQuick();
+  } });
+  const paintQuick = () => {
+    const on = store.quickAllowed();
+    const waiting = store.getState().nextQuickAllowed === true;
+    quickState.textContent = on ? 'On' : waiting ? 'Off, comes back tomorrow' : 'Off';
+    quickBtn.textContent = on ? 'Turn off' : waiting ? 'Waiting for tomorrow' : 'Turn on (from tomorrow)';
+    quickBtn.disabled = !on && waiting;
+  };
+  paintQuick();
+  const pace = se.seconds >= 120 ? (se.rounds / (se.seconds / 60)).toFixed(1) + ' rounds a minute' : '—';
+
+  const body = h(
+    'div',
+    { class: 'numbers' },
+    h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)}· ${se.rounds} rounds · ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} of ${st.roundCap} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per $1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
+    h('p', { class: 'honest', text: 'Every game here pays back less than you put in, on average (slots about 93%, roulette 97.3%, blackjack about 99% at best). Short runs can look very different. Long runs do not.' }),
+    h('h3', { text: 'Your limits' }),
+    h('div', { class: 'setting' }, h('label', {}, 'Rounds per day ', capInput), h('button', { class: 'btn btn-ghost', text: 'Save', onclick: () => {
+      const r = store.setRoundCap(Number(capInput.value) || 300);
+      toast(r.applied ? `Daily limit set to ${r.cap}` : `Limit rises to ${r.next} tomorrow`);
+    } })),
+    capNote,
+    h('div', { class: 'setting' }, h('label', {}, 'Reality check every ', realitySel), h('button', { class: 'btn btn-ghost', text: 'Save', onclick: () => {
+      store.setRealityMinutes(Number(realitySel.value));
+      toast('Saved');
+    } })),
+    h('h3', { text: 'Speed tools' }),
+    h('div', { class: 'setting' }, h('span', {}, 'Turbo and Auto spins: ', quickState), quickBtn),
+    h('p', { class: 'muted small', text: 'Real-money sites in the UK and Ontario ban both because speed means more rounds an hour. Turning them off works right away. Turning them back on only takes effect tomorrow, so a bad session cannot talk you into it.' }),
+    h('h3', { text: 'Take a break' }),
+    h('div', { class: 'setting wrap' }, [['30 minutes', 30], ['2 hours', 120], ['Rest of today', 'day']].map(([label, v]) => h('button', { class: 'btn btn-ghost', text: label, onclick: () => {
+      store.startBreak(v);
+      toast('Break started');
+      location.hash = '#/';
+      document.querySelector('.modal-backdrop')?.remove();
+    } }))),
+    h('p', { class: 'muted small', text: HELP_LINE }),
+  );
+  modal({ title: 'Your numbers', body, className: 'wide', actions: [{ label: 'Close', value: true, primary: true }] });
+}
+
+// ---- reality check ------------------------------------------------------------------------------
+let realityOpen = false;
+async function reality() {
+  realityOpen = true;
+  duck(true);
+  store.ackReality();
+  const st = store.getState();
+  const se = store.getSession();
+  const choice = await modal({
+    title: `${st.realityMinutes} minutes of play`,
+    dismissible: false,
+    body: h('div', {}, h('p', { text: `This session: ${fmtSigned(se.net)}over ${se.rounds} rounds.` }), h('p', { class: 'muted', text: 'Is this still how you want to spend the next while?' })),
+    actions: [
+      { label: 'I am done for today', value: 'day', primary: true },
+      { label: 'Take 30 minutes', value: 30 },
+      { label: 'Keep playing', value: 'go', subtle: true },
+    ],
+  });
+  duck(false);
+  if (choice === 'day' || choice === 30) {
+    store.startBreak(choice);
+    location.hash = '#/';
+    showLock(store.lockReason());
+  }
+  realityOpen = false;
+}
+
+// ---- sound control: one button, a small panel, and equalizer bars that follow the real output level ----
+function soundControl() {
+  const bars = [0, 1, 2].map(() => h('i'));
+  const label = h('span', { class: 'sound-label', text: 'Sound' });
+  const btn = h('button', { class: 'icon-btn sound-btn', 'aria-haspopup': 'true', 'aria-expanded': 'false', title: 'Music and sound effects' }, h('span', { class: 'eq', 'aria-hidden': 'true' }, bars), label);
+  const music = h('input', { type: 'checkbox' });
+  const fx = h('input', { type: 'checkbox' });
+  const vol = h('input', { type: 'range', min: 0, max: 100, step: 1, 'aria-label': 'Volume' });
+  const now = h('div', { class: 'snd-now muted small' });
+  const panel = h('div', { class: 'snd-panel', hidden: true }, h('label', {}, music, 'Music'), h('label', {}, fx, 'Sound effects'), h('label', { class: 'vol' }, 'Volume', vol), now, h('p', { class: 'muted small', text: 'All music is original and made live in your browser. Both start off.' }));
+  const wrap = h('div', { class: 'sound' }, btn, panel);
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  };
+  btn.addEventListener('click', () => setOpen(panel.hidden));
+  document.addEventListener('pointerdown', (e) => {
+    if (!panel.hidden && !wrap.contains(e.target)) setOpen(false);
+  });
+  music.addEventListener('change', () => audio.setMusic(music.checked));
+  fx.addEventListener('change', () => audio.setFx(fx.checked));
+  vol.addEventListener('input', () => audio.setVolume(vol.value / 100));
+  const sync = (st) => {
+    music.checked = st.music;
+    fx.checked = st.fx;
+    vol.value = Math.round(st.vol * 100);
+    const on = st.music || st.fx;
+    label.textContent = on ? 'Sound on' : 'Sound off';
+    wrap.classList.toggle('on', on);
+    now.textContent = st.music ? (st.track ? 'Now playing: ' + st.track : 'Starting\u2026') : 'Music is off';
+  };
+  audio.onChange(sync);
+  sync(audio.getState());
+  (function animate() {
+    const lv = audio.getLevel();
+    const t = performance.now();
+    bars.forEach((b, i) => b.style.setProperty('--h', (0.2 + lv * (0.55 + 0.45 * Math.sin(t / (170 + i * 60) + i * 2))).toFixed(2)));
+    requestAnimationFrame(animate);
+  })();
+  return wrap;
+}
+
+// ---- shell + routing ----------------------------------------------------------------------------
+const view = h('main', { class: 'view', id: 'main' });
+const app = document.getElementById('app');
+app.append(
+  h(
+    'header',
+    { class: 'topbar' },
+    h('a', { class: 'brand', href: '#/' }, crown(), h('span', { class: 'brand-name', text: 'Freeplay' }), h('span', { class: 'brand-tag', text: 'play money only' })),
+    h('div', { class: 'pills' }, h('div', { class: 'pill coin', title: 'Dollar tokens are play money. They have no cash value.' }, h('img', { class: 'coin-ico', src: 'assets/symbols/coin.svg', alt: '', draggable: 'false' }), balEl), h('div', { class: 'pill', id: 'net' }, netEl)),
+    soundControl(),
+    h('button', { class: 'icon-btn', text: 'Your numbers', onclick: openNumbers }),
+  ),
+  view,
+  h('footer', { class: 'footer' }, h('p', { text: 'For adults (18+). Dollar tokens are play money with no cash value. No purchases, no cash-out, no prizes.' }), h('p', { text: HELP_LINE })),
+);
+
+const ctx = { store, games: GAMES, ensurePlayable };
+let current = null;
+function route() {
+  current?.unmount?.();
+  view.replaceChildren();
+  const id = location.hash.replace(/^#\//, '');
+  const game = GAMES.find((g) => g.id === id);
+  current = (game ? game.mod : lobby).mount(view, ctx);
+  setTrack(TRACK_FOR[game ? game.id : 'lobby']);
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+store.subscribe(renderWallet);
+renderWallet();
+route();
+startAmbient();
+
+setInterval(() => {
+  if (document.visibilityState !== 'visible') return;
+  store.tickSecond();
+  if (store.realityDue() && !realityOpen) reality();
+}, 1000);
+
+// If a break or limit is already active when the page loads, say so right away.
+const initial = store.lockReason();
+if (initial && initial.kind !== 'broke') showLock(initial);
