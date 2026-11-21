@@ -3,7 +3,7 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
-## Unreleased: games lane, twenty-seven new games
+## Unreleased: games lane, thirty-four new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -55,6 +55,20 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   exact over all 8,000 stops (`tools/simulate-wildtriple.mjs`).
 - **Bell Bonus** (slot): three reels, one payline; three bells give one free spin on the same reels. Return 96.0275%, exact
   over all 8,000 stops with the free spin added (`tools/simulate-bellbonus.mjs`).
+- **Star Double** (slot): three reels, one payline; stars are wild and double any win on their line. Return 96.1750%, exact
+  over all 8,000 stops (`tools/simulate-stardouble.mjs`).
+- **Rising Three** (table, card): three cards dealt one at a time; each must rank higher than the one before. A win pays
+  5.95:1. Return 95.9373%, exact over all 132,600 ordered draws (`tools/simulate-rising.mjs`).
+- **Twin Cards** (table, card): two cards face up; a matching rank pays 15.32:1. Return 96.0000%, exact over all 2,652
+  ordered pairs (`tools/simulate-twin.mjs`).
+- **Twin Reels** (slot): two reels, one payline; two matching symbols win (sevens 36:1, bars 16:1, bells 5:1, cherries 1:1).
+  Return 96.0000%, exact over all 100 stops (`tools/simulate-tworeel.mjs`).
+- **Twin Reels Boost** (player-favoured, slot): Twin Reels on a boosted paytable (sevens 38:1, bars 18:1, bells 5.5:1, cherries
+  1:1). Return 102.0000%, exact over all 100 stops (`tools/simulate-tworeel.mjs`).
+- **Neighbour Dice** (table, dice): two dice; faces that differ by exactly one pay 2.46:1 (10 of 36 rolls). Return 96.1111%,
+  exact over all 36 rolls (`tools/simulate-neighbour.mjs`).
+- **All Different** (table, dice): three dice; three different faces (120 of 216 rolls) pay 0.73:1. Return 96.1111%,
+  exact over all 216 rolls (`tools/simulate-alldiff.mjs`).
 - **Two Dice Total** (dice): pick a total of two dice from 2 to 12; each total pays its odds. Return 96.00% on most totals and
   95.97% on 5 and 9, because payouts are rounded down to whole cents (`tools/simulate-twodice.mjs`).
 - **Lucky Five** (slot): five reels, three paylines, each line pays its own bet from the left. Return 96.1906%, exact over all

@@ -64,6 +64,13 @@ import * as aceHunt from './games/acehunt.js';
 import * as suitHunt from './games/suithunt.js';
 import * as wildTriple from './games/wildtriple.js';
 import * as bellBonus from './games/bellbonus.js';
+import * as starDouble from './games/stardouble.js';
+import * as rising from './games/rising.js';
+import * as twin from './games/twin.js';
+import * as twoReel from './games/tworeel.js';
+import * as twoReelBoost from './games/tworeel-boost.js';
+import * as neighbour from './games/neighbour.js';
+import * as allDifferent from './games/alldiff.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
@@ -133,6 +140,13 @@ const GAMES = [
   { id: 'suithunt', name: 'Suit Hunt', cat: 'table', blurb: 'Pick a suit · one card · 2.84× · 96% return', mod: suitHunt, art: lobby.artSuitHunt },
   { id: 'wildtriple', name: 'Crown Wild Triple', cat: 'slots', blurb: 'Three reels · one line · crowns are wild · 95.90% return', mod: wildTriple, art: lobby.artWildTriple },
   { id: 'bellbonus', name: 'Bell Bonus', cat: 'slots', blurb: 'Three reels · three bells give a free spin · 96.03% return', mod: bellBonus, art: lobby.artBellBonus },
+  { id: 'stardouble', name: 'Star Double', cat: 'slots', blurb: 'Three reels · stars are wild and double a win · 96.18% return', mod: starDouble, art: lobby.artStarDouble },
+  { id: 'rising', name: 'Rising Three', cat: 'table', blurb: 'Three cards · each higher than the last · 95.94% return', mod: rising, art: lobby.artRising },
+  { id: 'twin', name: 'Twin Cards', cat: 'table', blurb: 'Two cards · matching rank pays 15.32× · 96% return', mod: twin, art: lobby.artTwin },
+  { id: 'tworeel', name: 'Twin Reels', cat: 'slots', blurb: 'Two reels · one line · matching pair wins · 96% return', mod: twoReel, art: lobby.artTwoReel },
+  { id: 'tworeelboost', name: 'Twin Reels Boost', cat: 'bonus', blurb: 'Player-favoured · two reels · 102% return', mod: twoReelBoost, art: lobby.artTwoReel },
+  { id: 'neighbour', name: 'Neighbour Dice', cat: 'table', blurb: 'Two dice · faces one apart win 2.46× · 96% return', mod: neighbour, art: lobby.artNeighbour },
+  { id: 'alldiff', name: 'All Different', cat: 'table', blurb: 'Three dice · three different faces win 0.73× · 96% return', mod: allDifferent, art: lobby.artAllDiff },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
 ];
 
@@ -183,6 +197,13 @@ TRACK_FOR.acehunt = 'lounge';
 TRACK_FOR.suithunt = 'lounge';
 TRACK_FOR.wildtriple = 'gem';
 TRACK_FOR.bellbonus = 'gem';
+TRACK_FOR.stardouble = 'gem';
+TRACK_FOR.rising = 'lounge';
+TRACK_FOR.twin = 'lounge';
+TRACK_FOR.tworeel = 'gem';
+TRACK_FOR.tworeelboost = 'gem';
+TRACK_FOR.neighbour = 'lounge';
+TRACK_FOR.alldiff = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
