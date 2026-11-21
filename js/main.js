@@ -35,6 +35,7 @@ import * as pickbox from './games/pickbox.js';
 import * as triple from './games/triple.js';
 import * as pickboxBoost from './games/pickbox-boost.js';
 import * as twodice from './games/twodice.js';
+import * as lucky5 from './games/lucky5.js';
 
 const GAMES = [
   { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: slots, art: lobby.artSlots },
@@ -65,6 +66,7 @@ const GAMES = [
   { id: 'pickbox', name: 'Pick a Box', cat: 'table', blurb: 'Instant win · six boxes · 96% return', mod: pickbox, art: lobby.artPickBox },
   { id: 'pickboxboost', name: 'Pick a Box Boost', cat: 'bonus', blurb: 'Player-favoured · six boxes · 102% return', mod: pickboxBoost, art: lobby.artPickBox },
   { id: 'twodice', name: 'Two Dice Total', cat: 'table', blurb: 'Pick the total of two dice · about 96% return', mod: twodice, art: lobby.artTwoDice },
+  { id: 'lucky5', name: 'Lucky Five', cat: 'slots', blurb: 'Five reels · three lines · 96.19% return', mod: lucky5, art: lobby.artLucky5 },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
 ];
 
@@ -81,6 +83,7 @@ TRACK_FOR.pickbox = 'vault';
 TRACK_FOR.triple = 'gem';
 TRACK_FOR.pickboxboost = 'vault';
 TRACK_FOR.twodice = 'lounge';
+TRACK_FOR.lucky5 = 'gem';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 

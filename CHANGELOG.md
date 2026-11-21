@@ -3,7 +3,7 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
-## Games lane: six new games
+## Games lane: seven new games
 
 - **Sic Bo, Big or Small** (table, dice): three dice; Big (11 to 17) or Small (4 to 10) pays 1:1, and a triple loses both.
   Return 97.2222%, exact over all 216 rolls (`tools/simulate-sicbo.mjs`).
@@ -14,6 +14,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   10:1; a cherry on the first reel pays 3:1. Return 96.1125%, exact over all 8,000 stops (`tools/simulate-triple.mjs`).
 - **Pick a Box Boost** (player-favoured, instant win): Pick a Box on prizes scaled by 1.02/0.96, so the return is exactly 102.0000%
   (`tools/simulate-pickbox.mjs`).
+- **Lucky Five** (slot): five reels, three paylines, each line pays its own bet from the left. Return 96.1906%, exact over all
+  3,200,000 stops (`tools/simulate-lucky5.mjs`).
 - **Two Dice Total** (table, dice): pick a total of two dice from 2 to 12; each total pays its odds. Return 96.00% on most totals
   and 95.97% on 5 and 9, because payouts are rounded down to whole cents (exact, `tools/simulate-twodice.mjs`).
 - **Pick a Box** (table, instant win): six boxes hold 0×, 0.96×, 1.92× or 2.88×; the prizes are shuffled when you deal.
