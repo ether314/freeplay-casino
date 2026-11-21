@@ -387,4 +387,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .brand-name { font-size: 23px; }
   .crown-ico { width: 28px; height: 28px; }
   .topbar { gap: 8px; }
+  /* keep the hero eyebrow on one line and the filter chips to two short rows */
+  .hero-eyebrow { font-size: 10px; letter-spacing: 0.12em; padding: 3px 10px; }
+  .filters { gap: 6px; }
+  .filter { font-size: 13px; padding: 6px 13px; }
 }
