@@ -31,6 +31,7 @@ Done when each mini-game and feature works in the lobby, survives a page reload,
 - [x] Settings: reduced effects in mini-games, reset progress
 - [x] Whack-a-Gem: 30-second mini-game, gems, a crown, bombs
 - [x] Stack Tower: a stacking game, drop on the beat, cut the overhang
+- [x] Quiet achievement pop-ups setting (achievements still recorded, XP still counts); browser-checked, persists after reload
 - [x] Arcade bests table on the Progress page: best per mini-game and total plays (browser-checked at 390px)
 - [x] Quick Draw: reaction test, five rounds, tap on green; browser-checked (early-tap restart, scoring, reload, 390px)
 - [x] Gem Pairs: a memory match, 4×4, eight pairs; fewer attempts score more; browser-checked to a perfect run

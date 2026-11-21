@@ -41,7 +41,7 @@ const fresh = () => ({
   history: [], // chip ledger, oldest first: { t, k: 'bet' | 'win' | 'claim', g: game id, a: amount, b: balance after }
   arcade: { best: {}, plays: 0 }, // best score per mini-game id
   dailyBonusDay: null, // the day the XP daily bonus was last claimed
-  settings: { reducedEffects: false }, // mini-games: fewer flashes and shakes (the system reduce-motion setting is always honoured too)
+  settings: { reducedEffects: false, quietToasts: false }, // mini-games: fewer flashes and shakes (the system reduce-motion setting is always honoured too)
 });
 
 function rollover(s) {

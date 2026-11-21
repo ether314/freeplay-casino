@@ -91,6 +91,7 @@ export function mount(root, ctx) {
       );
     });
 
+    const quiet = h('input', { type: 'checkbox', checked: !!st.settings.quietToasts, onchange: (e) => store.setSetting('quietToasts', e.target.checked) });
     const calm = h('input', { type: 'checkbox', checked: !!st.settings.reducedEffects, onchange: (e) => store.setSetting('reducedEffects', e.target.checked) });
 
     page.replaceChildren(
@@ -129,6 +130,7 @@ export function mount(root, ctx) {
         : h('p', { class: 'muted', text: 'No chips have moved yet. Your first bet will show up here.' }),
       h('h3', { class: 'pg-h3', text: 'Settings' }),
       h('label', { class: 'pg-setting' }, calm, h('span', { text: 'Fewer flashes and shakes in mini-games (your system reduce-motion setting is always respected)' })),
+      h('label', { class: 'pg-setting' }, quiet, h('span', { text: 'Quiet achievement pop-ups (they are still recorded, and their XP still counts)' })),
       h('div', { class: 'pg-setting' }, h('button', { class: 'btn btn-ghost', text: 'Reset progress…', onclick: confirmReset }), h('span', { class: 'muted small', text: 'Clears XP, level, chip history, arcade bests and today’s bonus. Keeps your balance, limits, breaks, lifetime stats and achievements.' })),
     );
   }

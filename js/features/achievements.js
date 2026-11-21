@@ -35,7 +35,7 @@ function sweep() {
   for (const a of ACHIEVEMENTS) {
     if (store.hasAchievement(a.id) || !a.test(st)) continue;
     // Unlocking emits a change, which runs sweep() again; the achievement is already recorded by then, so nothing repeats.
-    if (store.unlockAchievement(a.id, a.xp) && ready) toast(`Achievement unlocked: ${a.name} (+${a.xp} XP)`);
+    if (store.unlockAchievement(a.id, a.xp) && ready && !store.getState().settings.quietToasts) toast(`Achievement unlocked: ${a.name} (+${a.xp} XP)`);
   }
 }
 
