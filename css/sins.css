@@ -13,3 +13,5 @@
 .art-sin .sin-side { position: relative; z-index: 2; width: 62px; height: 62px; opacity: 0.9; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5)); }
 .art-sin .sin-side.l { transform: translateX(14px) rotate(-10deg); }
 .art-sin .sin-side.r { transform: translateX(-14px) rotate(10deg); }
+/* the rose's artwork has more empty space round it than the others, so it is drawn larger to read at the same size */
+.art-sin.sin-lust .sin-main { width: 160px; height: 160px; }

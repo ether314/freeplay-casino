@@ -40,7 +40,7 @@ const SIN_TILE = {
 export const artSin = (id) => () => {
   const [a, b, file] = SIN_TILE[id];
   const sinImg = (n, cls) => h('img', { class: 'sym ' + cls, src: `assets/sins/${n}.svg`, alt: '', draggable: 'false' });
-  return h('div', { class: 'art art-sin', style: `--sin-a:${a};--sin-b:${b}` }, h('div', { class: 'art-rays' }), sinImg('star', 'sin-side l'), sinImg(file, 'sin-main'), sinImg('halo', 'sin-side r'));
+  return h('div', { class: 'art art-sin sin-' + id, style: `--sin-a:${a};--sin-b:${b}` }, h('div', { class: 'art-rays' }), sinImg('star', 'sin-side l'), sinImg(file, 'sin-main'), sinImg('halo', 'sin-side r'));
 };
 export const artGirls = () => {
   const gImg = (n, cls) => h('img', { class: 'sym ' + cls, src: `assets/girls/${n}.svg`, alt: '', draggable: 'false' });

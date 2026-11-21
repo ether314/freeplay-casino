@@ -50,6 +50,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - The hero diamond was tilted toward the camera and enlarged a little (0.8 to 0.95), so its table and facets show, instead of the thin edge
   it showed while it spun. Checked at 1280 px in headless Chromium.
 
+### Changed: the Lust tile's rose is the same size as the other sins
+
+- The rose's artwork has more empty space round it than the apple or the eye, so it drew at about half their size. It is drawn
+  at 160 px against 112 px for the others. Checked in a headless Chromium screenshot at 1280 px.
+
 ### Changed: the Crash tile shows a multiplier
 
 - The Crash tile had a curve and a generic star under its NEW badge. The star is now a ×3.42 multiplier bubble at the end of the
