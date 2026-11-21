@@ -71,6 +71,9 @@ import * as twoReel from './games/tworeel.js';
 import * as twoReelBoost from './games/tworeel-boost.js';
 import * as neighbour from './games/neighbour.js';
 import * as allDifferent from './games/alldiff.js';
+import * as redFive from './games/redfive.js';
+import * as faceCards from './games/faces.js';
+import * as redFiveBoost from './games/redfive-boost.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
@@ -153,6 +156,9 @@ const GAMES = [
   { id: 'tworeelboost', name: 'Twin Reels Boost', cat: 'bonus', blurb: 'Player-favoured · two reels · 102% return', mod: twoReelBoost, art: lobby.artTwoReel },
   { id: 'neighbour', name: 'Neighbour Dice', cat: 'table', blurb: 'Two dice · faces one apart win 2.46× · 96% return', mod: neighbour, art: lobby.artNeighbour },
   { id: 'alldiff', name: 'All Different', cat: 'table', blurb: 'Three dice · three different faces win 0.73× · 96% return', mod: allDifferent, art: lobby.artAllDiff },
+  { id: 'redfive', name: 'Red Five', cat: 'table', blurb: 'Five cards · four or five reds pay · 96% return', mod: redFive, art: lobby.artRedFive },
+  { id: 'faces', name: 'Face Cards', cat: 'table', blurb: 'Three cards · two or three faces pay · 96% return', mod: faceCards, art: lobby.artFaces },
+  { id: 'redfiveboost', name: 'Red Five Boost', cat: 'bonus', blurb: 'Player-favoured · five cards · about 102% return', mod: redFiveBoost, art: lobby.artRedFive },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -219,6 +225,9 @@ TRACK_FOR.tworeel = 'gem';
 TRACK_FOR.tworeelboost = 'gem';
 TRACK_FOR.neighbour = 'lounge';
 TRACK_FOR.alldiff = 'lounge';
+TRACK_FOR.redfive = 'lounge';
+TRACK_FOR.faces = 'lounge';
+TRACK_FOR.redfiveboost = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
