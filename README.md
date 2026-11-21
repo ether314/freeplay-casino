@@ -26,6 +26,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Seven Deadly Sins (7 machines) | Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust: one slot machine each, sharing nine symbols (a halo wild, a star scatter) | 99.0000% each (same paytable as Gem Rush) |
 | Gem Rush 3D HD | Gem Rush 3D with five of its symbols rendered from Blender models (tools/assets/): ruby, topaz, amethyst, emerald and diamond. Same math as Gem Rush 3D | 99.0000% (same paytable) |
 | Horse Race | Back one of six horses; each has a one-in-six chance and a win returns 5.76 times the stake | 96.0000% exact (`node tools/simulate-horses.mjs`) |
+| Baccarat | Bet on the Player, the Banker or a Tie. Two cards each, closest to nine wins. Player pays 1 to 1, Banker 0.95 to 1 (5% commission), Tie 8 to 1 | Banker 98.94%, Player 98.77%, Tie 85.88% (exact on an endless deck, `node tools/simulate-baccarat.mjs`) |
 | Chuck-a-luck | Bet on a number from 1 to 6; three dice are rolled. One match pays 1:1, two 2:1, three 11.36:1 | 96.0000% exact (`node tools/simulate-chuck.mjs`) |
 | Dragon Tiger | One card to the Dragon and one to the Tiger; higher card wins, ties return half the stake | 96.15% (exact, `node tools/simulate-dragon.mjs`) |
 | Gem Rush (slots) | 5 reels, 10 paylines, crown wild, star scatter. Flat version, plus **Gem Rush 3D** on real 3D drum reels | 99.0000% exact (`node tools/simulate-slots-exact.mjs`, enumerates all 79 million reel stops) |
@@ -45,7 +46,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
 
 Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time with
-`node tools/simulate-slots.mjs`, `node tools/simulate-holdwin.mjs`, `node tools/simulate-dice.mjs`, `node tools/simulate-crash.mjs`, `node tools/simulate-hilo.mjs`, `node tools/simulate-scratch.mjs`, `node tools/simulate-plinko.mjs`, `node tools/simulate-mines.mjs`, `node tools/simulate-keno.mjs` and `node tools/simulate-bonus.mjs`.
+`node tools/simulate-slots.mjs`, `node tools/simulate-holdwin.mjs`, `node tools/simulate-dice.mjs`, `node tools/simulate-crash.mjs`, `node tools/simulate-hilo.mjs`, `node tools/simulate-scratch.mjs`, `node tools/simulate-plinko.mjs`, `node tools/simulate-mines.mjs`, `node tools/simulate-keno.mjs`, `node tools/simulate-baccarat.mjs` and `node tools/simulate-bonus.mjs`.
 
 Vault Rush uses the generic Hold & Win respin mechanic with an original name, theme and art. It is
 not a copy of any commercial game, and the exact rules of any specific game were not verified.

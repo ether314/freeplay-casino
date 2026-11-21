@@ -3,6 +3,31 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: Baccarat
+
+### Added: Baccarat (punto banco)
+
+- Bet on the Player (pays 1 to 1), the Banker (pays 0.95 to 1 after a 5% commission) or a Tie (pays 8 to 1). A Player or
+  Banker bet is returned on a tie.
+- Both hands are dealt one card at a time in deal order, with running totals, a natural call-out, and a winning-hand glow.
+- A road of the last 30 results (session only, not saved) sits under the table.
+- Odds: `tools/simulate-baccarat.mjs` enumerates every possible hand exactly on an endless deck. Banker 98.94%, Player 98.77%,
+  Tie 85.88%. A Monte Carlo of one million hands through the same rules agrees to within 0.04 points.
+- The rules live in `js/games/baccarat-rules.js` with no DOM, so the game and the math check share one implementation.
+  Hand-traced checks covered the natural rule, the player's third-card draw and the banker's third-card table.
+
+### How it was checked
+
+- Math: the enumeration above (total probability 1.000000000000), and the Monte Carlo cross-check.
+- Browser (headless Chromium): the smoke test deals six rounds with no page or console errors. Screenshots at 1280px and
+  390px show no sideways overflow.
+
+### Not verified
+
+- Sound: the card and win sounds on this table have not been listened to.
+- Motion: the card reveal has been measured from screenshots only; nobody has watched it.
+- The road and the zone glow have not been checked on a touch device.
+
 ## PR 1: new games, rebalanced slots, themed machines, 3D asset pipeline
 
 ### Added: table games (each has a math check in `tools/`)

@@ -16,6 +16,8 @@ was done, what has not been checked, and who should check it. Tick an item only 
 - [ ] Horse Race: the horses cross their lanes, the winner is shown, and the lanes reset.
 - [ ] Plinko: the ball drops through the pegs and lands in the bin it is supposed to.
 - [ ] Coin Flip: the coin turns and shows the face it landed on.
+- [ ] Baccarat: the two hands are dealt one card at a time, in the order Player, Banker, Player, Banker, then the third cards. The
+      totals update as each card lands, and the winning hand glows.
 
 ## Visual polish (no full pass has been done)
 
