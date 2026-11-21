@@ -412,7 +412,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   /* paytable on phones: smaller symbols and tighter cells so the last column stays inside the dialog */
   .paytable img { width: 36px; height: 36px; }
   .paytable th, .paytable td { padding: 3px 4px; }
-  .paytable td { font-size: 14px; }
+  .paytable td { font-size: 13px; }
   .crash-autos .crash-auto { min-height: 44px; }
   .btn-ghost { min-width: 44px; }
   .brand, .game-head a.back, .link { display: inline-flex; align-items: center; }
