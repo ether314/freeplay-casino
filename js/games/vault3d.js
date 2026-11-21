@@ -10,16 +10,18 @@ import * as gem from './gem3d.js';
 import * as flat from './vaultrush.js';
 
 const SYMBOLS = ['cherry', 'lemon', 'grape', 'bell', 'bar', 'seven', 'diamond', 'crown', 'coin'];
+// Blender-rendered sprites in assets/symbols-3d/, so the reels show the same gold and glass as the lobby tiles.
+const SPRITES = { cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven', diamond: 'diamond', crown: 'crown', coin: 'coin' };
 const LABEL = { cherry: 'Ruby', lemon: 'Topaz', grape: 'Amethyst', bell: 'Emerald', bar: 'Gold bars', seven: 'Lucky 7', diamond: 'Diamond', crown: 'Crown', coin: 'Bonus coin' };
-const img = (name) => h('img', { src: `assets/symbols/${name}.svg`, alt: LABEL[name] || name, draggable: 'false' });
+const img = (name) => h('img', { class: 'pt-sprite', src: `assets/symbols-3d/${SPRITES[name]}.png`, alt: LABEL[name] || name, draggable: 'false' });
 
-function paytable(pay = PAYTABLE) {
+function paytable(pay = PAYTABLE, name = 'Vault Rush 3D') {
   const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
     h('tr', {}, h('td', {}, img(n)), h('td', { text: LABEL[n] + (n === 'crown' ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
   );
   const jackpots = COIN_TABLE.filter((c) => c.jackpot).map((c) => `${c.jackpot} ×${c.mult}`).join(', ');
   modal({
-    title: 'Vault Rush 3D paytable',
+    title: `${name} paytable`,
     className: 'wide',
     body: h(
       'div',
@@ -27,7 +29,7 @@ function paytable(pay = PAYTABLE) {
       h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), h('th', { text: '3' }), h('th', { text: '4' }), h('th', { text: '5' }))), h('tbody', {}, rows)),
       h('p', { class: 'muted', text: `Line values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The Crown is wild.` }),
       h('p', { class: 'muted', text: `Hold & Win: ${TRIGGER} or more bonus coins anywhere lock in place and start the feature with ${START_RESPINS} respins. Each new coin resets the respins to ${START_RESPINS}. It ends when you run out of respins or all ${CELLS} cells are full. Coins pay between 0.5× and 10× your bet, plus ${jackpots}. Filling every cell adds the GRAND, ×${GRAND} your bet.` }),
-      h('p', { class: 'honest', text: 'Same math as the flat Vault Rush: long-run return is about 99%, so on average the game keeps about $1 of every $100 wagered. About a third of the return comes from Hold & Win, which lands roughly once in 120 spins.' }),
+      h('p', { class: 'honest', text: 'Same math as the flat Vault Rush: long-run return is about 99%, so on average the game keeps about ₿1 of every ₿100 wagered. About a third of the return comes from Hold & Win, which lands roughly once in 120 spins.' }),
     ),
     actions: [{ label: 'Close', value: true, primary: true }],
   });
@@ -112,9 +114,11 @@ async function playBoard(grid, bet, swapIn, swapOut, scale = 1) {
 
 const cfg = {
   title: 'VAULT RUSH 3D',
+  paytableName: 'Vault Rush 3D',
   tagline: `Real 3D drum reels. ${TRIGGER} or more bonus coins start Hold & Win.`,
   theme: 'vault',
   SYMBOLS,
+  sprites: SPRITES,
   STRIP_LENGTH,
   gridAt,
   evaluate,
@@ -123,7 +127,7 @@ const cfg = {
   pay: PAYTABLE,
   scale: 1,
   paytable() {
-    return paytable(this.pay);
+    return paytable(this.pay, this.paytableName);
   },
   async bonus({ grid, bet, S, kit, sceneEl, spinBtn, winEl, store, total }) {
     const cells = coinCells(grid);
@@ -160,7 +164,7 @@ export function mount(root, ctx) {
 }
 
 // Vault Rush Boost 3D: the same drum reels on the boosted paytable and coin scale (about 102% return).
-export const boostCfg = { ...cfg, title: 'VAULT RUSH BOOST 3D', pay: BOOST_PAYTABLE, scatterPay: BOOST_SCATTER_PAY, scale: 1.0314 };
+export const boostCfg = { ...cfg, title: 'VAULT RUSH BOOST 3D', paytableName: 'Vault Rush Boost 3D', pay: BOOST_PAYTABLE, scatterPay: BOOST_SCATTER_PAY, scale: 1.0314 };
 export function mountBoost(root, ctx) {
   return gem.mount(root, ctx, boostCfg);
 }

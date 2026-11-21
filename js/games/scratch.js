@@ -1,7 +1,7 @@
 // Scratch Card: buy a card, then scratch the foil off a 3×3 grid. Three of a kind anywhere on the grid wins.
 // The prize tier is drawn when you buy, so scratching only reveals a result that was already decided.
 // Tier weights are out of 1000 and the prizes add up to a 96% return: 0.707×0 + 0.180×1.5 + 0.080×3 + 0.030×10 + 0.003×50 = 0.96.
-import { h, s, fmt, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, s, fmt, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt, shuffle } from '../rng.js';
@@ -83,7 +83,7 @@ export function mount(root, ctx) {
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
-  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
+  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: CURRENCY + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
   function setBet(v) {
     if (busy || (card && !card.done)) return;
@@ -108,7 +108,7 @@ export function mount(root, ctx) {
     if (busy || (card && !card.done)) return;
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
-    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
     const tier = tierFor(randInt(1000));
     card = { tier, grid: buildGrid(tier), stake: bet, revealed: new Set(), done: false };
     cells.forEach((c, i) => {

@@ -1,7 +1,7 @@
 // High-Low: a card is shown. Call higher or lower for the next card. Ranks run Ace (1) to King (13), drawn with replacement.
 // A tie (same rank) pushes and returns the stake. The payout is set from the exact odds so that every call returns 96%
 // with ties counted in: payout = (0.96 − P(tie)) / P(win).
-import { h, s, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -48,7 +48,7 @@ export function mount(root, ctx) {
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
-  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
+  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: CURRENCY + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
   function setBet(v) {
     if (busy || current) return;
@@ -81,7 +81,7 @@ export function mount(root, ctx) {
     if (busy || current) return;
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
-    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
     current = { rank: randInt(13) + 1, suit: SUITS[randInt(4)], stake: bet };
     cardSlot.replaceChildren(cardEl(current.rank, current.suit));
     nextSlot.replaceChildren(h('div', { class: 'hl-card ghost' }));

@@ -11,7 +11,7 @@ const ROW = { dealer: -2.0, player: 1.5 };
 const SHOE = [5.4, 0.9, -3.3];
 const BET_POS = [0, 0, 3.55];
 const SUIT_COLOR = { '♠': '#14121c', '♣': '#14121c', '♥': '#d11f3a', '♦': '#d11f3a' };
-const CHIP = { 100: ['#2563eb', '$1'], 500: ['#c1202f', '$5'], 1000: ['#15803d', '$10'], 5000: ['#6d28d9', '$50'] };
+const CHIP = { 100: ['#2563eb', '₿1'], 500: ['#c1202f', '₿5'], 1000: ['#15803d', '₿10'], 5000: ['#6d28d9', '₿50'] };
 const DENOMS = [5000, 1000, 500, 100];
 const PIPS = {
   2: [[0.5, 0.2], [0.5, 0.8]],
@@ -362,6 +362,8 @@ export async function createBlackjackScene(container) {
   scene.add(inlay);
   const body = new THREE.Mesh(new THREE.ExtrudeGeometry(tableShape(2.0), { depth: 1.0, bevelEnabled: false, curveSegments: 48 }).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x1c0e08, roughness: 0.7 }));
   body.position.y = -1.1;
+  body.castShadow = true;
+  body.receiveShadow = true;
   scene.add(body);
 
   // the shoe
@@ -376,16 +378,10 @@ export async function createBlackjackScene(container) {
   scene.add(shoeTrim);
 
   // soft contact shadow + drifting warm bokeh
-  const sc = document.createElement('canvas');
-  sc.width = sc.height = 256;
-  const sg = sc.getContext('2d');
-  const sgrad = sg.createRadialGradient(128, 128, 70, 128, 128, 128);
-  sgrad.addColorStop(0, 'rgba(0,0,0,.6)');
-  sgrad.addColorStop(1, 'rgba(0,0,0,0)');
-  sg.fillStyle = sgrad;
-  sg.fillRect(0, 0, 256, 256);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(26, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  // The floor only shows the table's shadow (ShadowMaterial draws nothing else), so there is no edge to see at the canvas border.
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(26, 20).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: 0.5 }));
   floor.position.y = -1.2;
+  floor.receiveShadow = true;
   scene.add(floor);
   const glow = glowTexture(THREE, '255,214,140');
   const bokeh = Array.from({ length: 14 }, () => {
@@ -634,9 +630,10 @@ export async function createBlackjackScene(container) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     const tan = Math.tan((camera.fov * Math.PI) / 360);
-    dist = Math.max(9.3 / (tan * camera.aspect), 5.9 / tan) * 1.04;
+    dist = Math.max(9.3 / (tan * camera.aspect), 5.9 / tan) * 1.16; // a margin for the near rail, which sits below the centre
   });
   const dir = new THREE.Vector3(0, Math.sin(0.92), Math.cos(0.92));
+  const FOCUS_Z = 1.7; // look a little toward the player's rail, so the whole table fits the frame
   const t0 = performance.now();
   let raf = 0;
   const loop = (now) => {
@@ -645,8 +642,8 @@ export async function createBlackjackScene(container) {
     const sway = reducedMotion() ? 0 : 1;
     const tx = pointer.x * 1.1 + Math.sin(t * 0.3) * 0.25 * sway;
     const ty = pointer.y * 0.5;
-    camera.position.set(tx, dir.y * dist + ty, dir.z * dist + 0.7);
-    camera.lookAt(0, 0, 0.7);
+    camera.position.set(tx, dir.y * dist + ty, dir.z * dist + FOCUS_Z);
+    camera.lookAt(0, 0, FOCUS_Z);
     for (let i = anims.length - 1; i >= 0; i--) {
       const a = anims[i];
       const p = (now - a.t0) / a.dur;

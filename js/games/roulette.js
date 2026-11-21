@@ -1,5 +1,5 @@
 // European roulette (single zero). Straight-up pays 35:1, dozens/columns 2:1, even-money 1:1.
-import { h, s, fmt, sleep, toast, reducedMotion } from '../ui.js';
+import { h, s, fmt, sleep, toast, reducedMotion, CURRENCY } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { createWheel3D } from '../wheel3d.js';
 import { webglAvailable } from '../three-kit.js';
@@ -135,7 +135,7 @@ export function mount(root, ctx) {
     for (const [key, { stack }] of spots) {
       const amt = bets.get(key) || 0;
       stack.hidden = !amt;
-      stack.textContent = '$' + amt / 100;
+      stack.textContent = CURRENCY + amt / 100;
     }
     totalEl.textContent = fmt(total());
     spinBtn.disabled = busy || total() === 0;
@@ -146,7 +146,7 @@ export function mount(root, ctx) {
 
   function place(key) {
     if (busy) return;
-    if (total() + chip > store.getState().balance) return toast('Not enough dollar tokens for that chip.');
+    if (total() + chip > store.getState().balance) return toast('Not enough crypto tokens for that chip.');
     bets.set(key, (bets.get(key) || 0) + chip);
     sfx('chip');
     placedLog.push([key, chip]);
@@ -171,7 +171,7 @@ export function mount(root, ctx) {
     if (busy || total() > 0) return;
     let sum = 0;
     for (const v of lastBets.values()) sum += v;
-    if (sum > store.getState().balance) return toast('Not enough dollar tokens to repeat that.');
+    if (sum > store.getState().balance) return toast('Not enough crypto tokens to repeat that.');
     for (const [k, v] of lastBets) {
       bets.set(k, v);
       placedLog.push([k, v]);
@@ -218,7 +218,7 @@ export function mount(root, ctx) {
     if (busy || total() === 0) return;
     if (!ctx.ensurePlayable()) return;
     const stake = total();
-    if (!store.placeBet(stake)) return toast('Not enough dollar tokens for those bets.');
+    if (!store.placeBet(stake)) return toast('Not enough crypto tokens for those bets.');
     busy = true;
     lastBets = new Map(bets);
     msgEl.textContent = 'No more bets…';
@@ -279,7 +279,7 @@ export function mount(root, ctx) {
             h('button', {
               class: 'chip c' + v + (v === chip ? ' sel' : ''),
               'aria-label': 'Chip ' + v,
-              text: '$' + v / 100,
+              text: CURRENCY + v / 100,
               onclick: (e) => {
                 chip = v;
                 e.currentTarget.parentElement.querySelectorAll('.chip').forEach((c) => c.classList.toggle('sel', c === e.currentTarget));

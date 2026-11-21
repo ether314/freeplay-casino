@@ -13,7 +13,7 @@ export const START_RESPINS = 3;
 export const RESPIN_PER_10000 = 900; // chance a still-empty cell lands a coin on each respin
 export const GRAND = 257; // x total bet for filling all 15 cells (before a variant's scale)
 
-// Coin values as a multiple of the TOTAL bet (round amounts, so a $5 bet shows $2.50, $5, $10 ...); w = weight.
+// Coin values as a multiple of the TOTAL bet (round amounts, so a ₿5 bet shows ₿2.50, ₿5, ₿10 ...); w = weight.
 export const COIN_TABLE = [
   { mult: 0.5, w: 300 },
   { mult: 1, w: 280 },

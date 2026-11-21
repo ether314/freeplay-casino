@@ -40,3 +40,4 @@
 .art-crash { background: radial-gradient(circle at 50% 42%, #1c6fb0, #0a2a55 72%); }
 .art-crash .crash-art { position: relative; z-index: 2; width: 150px; height: 112px; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5)); }
 .art-crash .sym.c { position: absolute; z-index: 3; width: 44px; left: 18px; top: 14px; }
+.art-crash .crash-x { right: 14%; top: 18px; font-size: 16px; }

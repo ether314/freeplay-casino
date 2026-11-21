@@ -1,0 +1,45 @@
+/* Free-play arcade screens (Gem Stack, Coin Pusher): the height readout, the play area and the lobby tiles. Loaded after baccarat.css. */
+.gemstack { display: grid; gap: 12px; justify-items: center; }
+.gs-hud { width: min(380px, 100%); display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.gs-stat { display: grid; gap: 2px; }
+.gs-score { font-family: var(--display); font-size: 36px; line-height: 1; font-variant-numeric: tabular-nums; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gs-best { font-family: var(--display); font-size: 16px; color: var(--muted); }
+.gs-screen { width: min(380px, 100%); border-radius: 22px; overflow: hidden; border: 3px solid rgba(247, 201, 72, 0.45); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); touch-action: manipulation; }
+.gs-canvas { display: block; width: 100%; height: auto; cursor: pointer; user-select: none; }
+.gs-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.gemstack .hint { max-width: 420px; }
+
+.art-gemstack { background: radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art-gemstack .gs-mini { position: relative; z-index: 2; display: grid; gap: 4px; justify-items: center; }
+.art-gemstack .gs-mini span { display: block; width: 74px; height: 16px; border-radius: 6px; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45); }
+.art-gemstack .gs-mini span:nth-child(1) { background: linear-gradient(#22d283, #0b6a43); width: 58px; }
+.art-gemstack .gs-mini span:nth-child(2) { background: linear-gradient(#ffd24a, #8a5a00); width: 70px; }
+.art-gemstack .gs-mini span:nth-child(3) { background: linear-gradient(#ff5d6c, #8a1a2a); width: 82px; }
+
+.art-coinpusher { background: radial-gradient(circle at 50% 42%, #3a2a7a, #07041a 72%); }
+.art-coinpusher .cp-shelf { position: relative; z-index: 2; width: 150px; height: 34px; }
+.art-coinpusher .cp-shelf span { position: absolute; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #f7c948 55%, #8a5a00); box-shadow: 0 6px 10px rgba(0, 0, 0, 0.45); }
+.art-coinpusher .cp-shelf span:nth-child(1) { left: 0; }
+.art-coinpusher .cp-shelf span:nth-child(2) { left: 40px; }
+.art-coinpusher .cp-shelf span:nth-child(3) { left: 80px; }
+.art-coinpusher .cp-shelf i { position: absolute; right: 0; bottom: 0; width: 14px; height: 60px; margin-bottom: -26px; border-radius: 4px; background: linear-gradient(90deg, #ff8ad0, #ff4fa3); box-shadow: 0 6px 10px rgba(0, 0, 0, 0.4); }
+
+.art-breaker { background: radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art-breaker .gb-wall { position: absolute; z-index: 2; left: 50%; top: 34%; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(4, 30px); gap: 5px; }
+.art-breaker .gb-wall span { height: 13px; border-radius: 4px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); }
+.art-breaker .gb-ball { position: absolute; z-index: 3; left: 64%; top: 60%; width: 14px; height: 14px; border-radius: 50%; background: #fffbe0; box-shadow: 0 0 14px rgba(255, 226, 138, 0.9); }
+.art-breaker .gb-paddle { position: absolute; z-index: 3; left: 50%; bottom: 22%; transform: translateX(-50%); width: 84px; height: 12px; border-radius: 7px; background: linear-gradient(#fff3b0, #b8780a); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); }
+
+/* Pachinko: the bin histogram under the board. */
+.pc-bins { width: min(380px, 100%); display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.pc-bin { display: grid; justify-items: center; gap: 3px; }
+.pc-count { font-family: var(--display); font-size: 14px; color: var(--gold2); font-variant-numeric: tabular-nums; }
+.pc-bar { width: 100%; height: 64px; background: rgba(255, 255, 255, 0.06); border-radius: 8px; display: flex; align-items: flex-end; overflow: hidden; }
+.pc-bar i { display: block; width: 100%; min-height: 0; background: linear-gradient(#ffe28a, #b8780a); border-radius: 8px 8px 0 0; transition: height 0.25s ease; }
+.pc-label { font-size: 11px; color: var(--muted); font-weight: 800; }
+
+.art-pachinko { background: radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art-pachinko .pk-board { position: relative; z-index: 2; width: 150px; height: 90px; display: grid; gap: 14px; align-content: center; }
+.art-pachinko .pk-row { display: flex; justify-content: space-around; }
+.art-pachinko .pk-row span { width: 8px; height: 8px; border-radius: 50%; background: #ffe28a; box-shadow: 0 0 6px rgba(255, 226, 138, 0.6); }
+.art-pachinko .pk-ball { position: absolute; z-index: 3; left: 58%; top: 28%; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #7be8ff 60%, #1b5f7a); box-shadow: 0 0 12px rgba(123, 232, 255, 0.8); }
