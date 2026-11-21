@@ -74,6 +74,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Rising Three | Three cards dealt one at a time; each must rank higher than the one before (13.80% of draws). A rising run pays 5.95:1 (stake back too) | 95.9373% exact (`node tools/simulate-rising.mjs`, enumerates all 132,600 ordered draws) |
 | Twin Cards | Two cards face up. A matching rank pays 15.32:1 (stake back too); different ranks lose | 96.0000% exact (`node tools/simulate-twin.mjs`, enumerates all 2,652 ordered pairs) |
 | Twin Reels | Two reels, one payline. Two matching symbols win: sevens 36:1, bars 16:1, bells 5:1, cherries 1:1 | 96.0000% exact (`node tools/simulate-tworeel.mjs`, enumerates all 100 stops) |
+| Twin Reels Boost (player-favoured) | Twin Reels on a boosted paytable: sevens 38:1, bars 18:1, bells 5.5:1, cherries 1:1 | 102.0000% exact (`node tools/simulate-tworeel.mjs`, enumerates all 100 stops) |
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
 
 Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time with
