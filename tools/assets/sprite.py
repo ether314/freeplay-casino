@@ -13,9 +13,14 @@ bpy.context.view_layer.objects.active = objs[0]
 bpy.ops.object.origin_set(type="ORIGIN_GEOMETRY", center="BOUNDS")
 for o in objs:
     o.location = (0, 0, 0)
+# scale so the largest side is 2 units, so every symbol fills the frame the same way
+size = max(max(o.dimensions) for o in objs)
+for o in objs:
+    o.scale = o.scale * (2.0 / size)
+bpy.context.view_layer.update()
 cam = bpy.data.objects.new("Cam", bpy.data.cameras.new("Cam"))
 bpy.context.collection.objects.link(cam)
-cam.location = (2.6, -3.4, 2.0)
+cam.location = (3.0, -3.8, 2.6)
 cam.rotation_euler = (Vector((0, 0, 0)) - cam.location).to_track_quat("-Z", "Y").to_euler()
 bpy.context.scene.camera = cam
 for loc, power in (((3, -3, 4), 2400), ((-3, 2, 2), 700), ((0, 3, 1), 500)):
