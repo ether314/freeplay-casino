@@ -20,6 +20,8 @@ was done, what has not been checked, and who should check it. Tick an item only 
 ## Visual polish (no full pass has been done)
 
 - [ ] Phone width (390px): every new game screen fits without sideways scrolling.
+      Measured in a headless browser: 18 game screens have no sideways overflow at 390px. Keno was screenshot and looks fine.
+      Not yet checked on a real phone or by a person.
 - [ ] The 3D and flat symbol art on Gem Rush 3D HD looks deliberate, not mixed by accident.
 - [ ] Lobby tile artwork for the new games reads clearly.
 
