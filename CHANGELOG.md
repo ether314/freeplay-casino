@@ -19,7 +19,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Vault Rush 3D (and Vault Rush Boost) draws its reels from `assets/symbols-3d/`, the same Blender sprites as Gem Rush 3D HD.
   Its paytable still uses the flat SVG icons.
 - The coin sprite is re-rendered larger (visible width about 290 of 384 px, up from 198) and the crown slightly larger
-  (about 245 of 384, up from 225), so the reel symbols are closer to one size.
+  (about 245 of 384, up from 225), so the reel symbols are closer to one size. The bars, the 7 and the coin were then
+  enlarged a few percent more (bars 294 px, 7 202 px, coin 312 px wide); the diamond stays small on purpose, because it
+  dominated the lobby tiles.
 
 ### Changed: paytables show the reel symbols
 
