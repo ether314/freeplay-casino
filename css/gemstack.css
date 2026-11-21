@@ -1,0 +1,17 @@
+/* Gem Stack (free play): the height readout, the play area and the lobby tile. Loaded after baccarat.css. */
+.gemstack { display: grid; gap: 12px; justify-items: center; }
+.gs-hud { width: min(380px, 100%); display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.gs-stat { display: grid; gap: 2px; }
+.gs-score { font-family: var(--display); font-size: 36px; line-height: 1; font-variant-numeric: tabular-nums; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gs-best { font-family: var(--display); font-size: 16px; color: var(--muted); }
+.gs-screen { width: min(380px, 100%); border-radius: 22px; overflow: hidden; border: 3px solid rgba(247, 201, 72, 0.45); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); touch-action: manipulation; }
+.gs-canvas { display: block; width: 100%; height: auto; cursor: pointer; user-select: none; }
+.gs-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.gemstack .hint { max-width: 420px; }
+
+.art-gemstack { background: radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art-gemstack .gs-mini { position: relative; z-index: 2; display: grid; gap: 4px; justify-items: center; }
+.art-gemstack .gs-mini span { display: block; width: 74px; height: 16px; border-radius: 6px; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45); }
+.art-gemstack .gs-mini span:nth-child(1) { background: linear-gradient(#22d283, #0b6a43); width: 58px; }
+.art-gemstack .gs-mini span:nth-child(2) { background: linear-gradient(#ffd24a, #8a5a00); width: 70px; }
+.art-gemstack .gs-mini span:nth-child(3) { background: linear-gradient(#ff5d6c, #8a1a2a); width: 82px; }

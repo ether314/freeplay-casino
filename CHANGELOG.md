@@ -3,6 +3,34 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: Gem Stack (free play) and Matter.js
+
+### Added: Gem Stack, a free-play arcade game
+
+- Drop gem blocks onto a tower. Each one that lands on the stack adds a level; a miss or a tower that leans past its base
+  ends the run. A drop placed close to the middle of the tower earns a "Perfect!".
+- Physics from Matter.js 0.20.0 (MIT), vendored in `assets/vendor/matter/` with its licence. It loads the first time the
+  screen opens.
+- Free play: no tokens are staked or paid, and rounds do not count toward the daily limit. The only stored value is your best
+  height, in local storage (and kept in memory if storage is blocked).
+- A new "Free play" filter in the lobby.
+- The collapse test judges sideways slide and tilt, not total movement, because blocks sink a few pixels under load and that is
+  normal. The first version counted the sinking and ended runs early; the bot test exposed it.
+
+### How it was checked
+
+- Physics harness (Node, the same Matter.js build): centred drops stack 12 blocks with at most 5 px of drift. A 12 px random
+  error per drop is what separates a stable tower from one that leans.
+- Browser (headless Chromium): an aiming bot that predicts the sway over its click latency reached a height of 11 and ended on
+  a real lean. A random dropper fell at 6, set a new best, and Play again restarted at zero with no page errors.
+- The lobby's "Free play" filter shows only Gem Stack, with its tile art.
+
+### Not verified
+
+- Feel: how the sway and the difficulty curve play for a person. The sway is slowed so a quarter-second reaction is about 20 px,
+  but nobody has played it yet.
+- Touch: tapping the play area drops a block, but only the headless browser has tried it.
+
 ## Unreleased: crypto currency symbol
 
 ### Changed: ₿ instead of $

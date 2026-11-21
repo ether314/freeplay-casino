@@ -29,6 +29,13 @@ was done, what has not been checked, and who should check it. Tick an item only 
       Check the chips, the balance and the coin icon read as a currency mark.
 - [ ] Lobby tile artwork for the new games reads clearly.
 
+## Free play (nobody has played Gem Stack)
+
+- [ ] Gem Stack: the sway feels fair. A quarter-second reaction should be about 20 px of error, and the bot's runs reach about
+      11 to 13 blocks. Check whether a person can aim it by eye and whether the best height feels worth chasing.
+- [ ] Gem Stack: the "Perfect!" popup and the coin sound on a centred drop, and the collapse sound when a tower falls.
+- [ ] Gem Stack on a phone: a tap on the play area drops a block, and the page does not scroll or zoom during play.
+
 ## Art (open)
 
 - [ ] The seven Seven Deadly Sins machines still share their seven regular symbols. Each has its own halo wild and seal scatter.

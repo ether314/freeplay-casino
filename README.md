@@ -51,6 +51,15 @@ Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time wit
 Vault Rush uses the generic Hold & Win respin mechanic with an original name, theme and art. It is
 not a copy of any commercial game, and the exact rules of any specific game were not verified.
 
+## Free play
+
+Not every game here is for money. **Gem Stack** (the lobby's "Free play" filter) is an arcade game with no tokens: you stack
+gem blocks on a tower with real physics, and your best height is kept in this browser. It does not stake or pay anything, so
+there is no return to measure, and its rounds do not count toward the daily limit.
+
+Its physics come from [Matter.js](https://brm.io/matter-js/) 0.20.0 (MIT), self-hosted in `assets/vendor/matter/` with its
+licence and loaded only when the game opens.
+
 ## Look and feel
 
 - **Art:** every symbol is hand-built vector art in `assets/symbols/` (faceted gems, gold bars, lucky seven,
@@ -115,6 +124,6 @@ In the US, call or text **1-800-GAMBLER** (1-800-426-2537), free, confidential, 
 
 ## Notes
 
-All art, music and code here are original, apart from the two open-licensed pieces above (Three.js, Lilita One).
+All art, music and code here are original, apart from the open-licensed libraries above (Three.js, Matter.js, Lilita One).
 Nothing is copied from any casino site or game provider.
 Amounts are stored as integer units internally (100 units = ₿1.00).
