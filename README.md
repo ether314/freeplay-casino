@@ -37,7 +37,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Vault Rush (Hold & Win) | 3D drum reels, same lines, plus bonus coins: 6+ start respins, 3 respins reset by each new coin, MINI/MINOR/MAJOR coins, GRAND for a full grid | about 99% (lines exact at 67.514%, Hold & Win simulated at about 31.5%, ±0.1 points) |
 | Blackjack | 3D table: 6 decks, dealer stands on all 17s, 3:2, double any two cards, no split yet | about 99% with perfect basic strategy |
 | European Roulette | 3D wheel and ball; single zero, straight 35:1, dozens/columns 2:1, even money 1:1 | 97.3% |
-| Boost Dice (player-favoured) | Dice Roll at a 102% return. The house loses money on average here | 101.99% to 102.00% (exact, `node tools/simulate-bonus.mjs`, `node tools/simulate-fivecard.mjs`, `node tools/simulate-pickbox.mjs`, `node tools/simulate-triple.mjs`, `node tools/simulate-twodice.mjs` and `node tools/simulate-lucky5.mjs` and `node tools/simulate-reddog.mjs`) |
+| Boost Dice (player-favoured) | Dice Roll at a 102% return. The house loses money on average here | 101.99% to 102.00% (exact, `node tools/simulate-bonus.mjs`, `node tools/simulate-fivecard.mjs`, `node tools/simulate-pickbox.mjs`, `node tools/simulate-triple.mjs`, `node tools/simulate-twodice.mjs` and `node tools/simulate-lucky5.mjs` and `node tools/simulate-reddog.mjs` and `node tools/simulate-overunder.mjs`) |
 | Coin Flip (player-favoured) | Call heads or tails; a right call pays 2.04×. Calls are right half the time | 102% (exact) |
 | Lucky Wheel (player-favoured) | One spin, five segments: 0×, 1.25×, 2.2×, 4.5× and 12×, with a 102% return | 102% (exact, all 100 draws) |
 | Keno | Pick 10 of 80; 20 are drawn. Pay depends on how many of your picks come up. The top prize is about one round in nine million | 96% (exact, `node tools/simulate-keno.mjs`) |
@@ -59,6 +59,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Two Dice Total Boost (player-favoured) | Two Dice Total with each payout 2% richer | 101.94% to 102.00% by total (exact, cents rounded down, `node tools/simulate-twodice.mjs`) |
 | Ladder | Climb up to five rungs; each holds 4 times in 5. Cash out after any rung to keep its multiplier (1.2× to 2.93×); a failed rung loses the stake | 95.85% to 96.26% by cash-out point (exact, cents rounded to nearest, `node tools/simulate-ladder.mjs`) |
 | Ladder Boost (player-favoured) | Ladder with richer multipliers for a 102% target | 101.76% to 102.40% by cash-out point (exact, cents rounded to nearest, `node tools/simulate-ladder.mjs`) |
+| Over or Under Seven | Two dice. Over wins on 8 to 12, Under on 2 to 6; a seven loses both. A win pays 1.3:1 (stake back too) | 95.8333% exact (`node tools/simulate-overunder.mjs`, enumerates all 36 rolls) |
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
 
 Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time with

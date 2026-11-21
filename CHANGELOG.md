@@ -3,7 +3,7 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
-## Unreleased: games lane, fourteen new games
+## Unreleased: games lane, fifteen new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -30,6 +30,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   depending on the cash-out point, exact, cents rounded to the nearest (`tools/simulate-ladder.mjs`).
 - **Ladder Boost** (player-favoured, climb): Ladder with a 102% target. Return 101.76% to 102.40% by cash-out point
   (`tools/simulate-ladder.mjs`).
+- **Over or Under Seven** (table, dice): over (8 to 12) or under (2 to 6) on two dice; a seven loses both. A win pays 1.3:1.
+  Return 95.8333%, exact over all 36 rolls (`tools/simulate-overunder.mjs`).
 - **Two Dice Total** (dice): pick a total of two dice from 2 to 12; each total pays its odds. Return 96.00% on most totals and
   95.97% on 5 and 9, because payouts are rounded down to whole cents (`tools/simulate-twodice.mjs`).
 - **Lucky Five** (slot): five reels, three paylines, each line pays its own bet from the left. Return 96.1906%, exact over all
