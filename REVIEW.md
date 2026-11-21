@@ -29,6 +29,13 @@ was done, what has not been checked, and who should check it. Tick an item only 
       Check the chips, the balance and the coin icon read as a currency mark.
 - [ ] Lobby tile artwork for the new games reads clearly.
 
+## Three Card Poker (nobody has played it)
+
+- [ ] Three Card Poker: the play and fold decision is clear, and the suggested play hint helps rather than gives the game away.
+- [ ] Three Card Poker: the two hands read clearly on a phone, and the dealer's cards flip in a way that feels like a reveal.
+- [ ] Three Card Poker: the return (97.99% with the suggested play) is the figure the game says it is; a person should check the
+      rules in the text match the table's payouts.
+
 ## Gem Breaker (nobody has played it)
 
 - [ ] Gem Breaker: the paddle angle feels controllable, and the ball does not get stuck bouncing flat.

@@ -3,6 +3,33 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: Three Card Poker
+
+### Added: Three Card Poker (ante, then play or fold)
+
+- An ante, then a decision: play (a second bet equal to the ante) or fold. The dealer's hand is revealed after the decision.
+  Hands are named (for example "pair" or "straight") and the table shows the suggested play.
+- Rules (`js/games/tcp-rules.js`, no DOM): the dealer qualifies with Queen high or better; if not, the ante pays 1 to 1 and the
+  play bet is returned. The ante bonus pays on your own hand whether you play or fold: straight flush 5 to 1, three of a kind
+  4 to 1, straight 1 to 1. The suggested rule is to play on Queen-6-4 or better, and fold otherwise.
+- Leaving the page during a decision folds the hand: the ante is settled (the bonus still pays) rather than lost without a result.
+- Odds: `tools/simulate-tcp.mjs` deals every player hand (22,100) against every dealer hand from the 49 cards left (407 million
+  deals), scoring each with the same rules. The return is 97.9853% on the total wagered, with the ante bonus and the suggested
+  play. The hand-category counts match the known distribution of three-card hands exactly, and a random-sampling cross-check
+  through the same rules agrees (98.0%).
+
+### How it was checked
+
+- Math: the exact enumeration above, the category counts, the sampling cross-check, and a check of the fast score table
+  against the rules on 20,000 random deals (the tool exits with an error if they ever disagree).
+- Browser (headless Chromium): 25 hands played through the real buttons, following the suggestion, with no page errors; a
+  hand left mid-decision was settled as one round.
+
+### Not verified
+
+- Nobody has played it, and the 97.99% figure assumes the suggested play rule is followed. It is higher than a typical casino
+  game. That is what these rules compute; it has not been compared with a published figure.
+
 ## Unreleased: Gem Breaker (free play)
 
 ### Added: Gem Breaker, a breakout game
