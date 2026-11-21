@@ -316,7 +316,7 @@ app.append(
     h('a', { class: 'brand', href: '#/' }, crown(), h('span', { class: 'brand-name', text: 'Freeplay' }), h('span', { class: 'brand-tag', text: 'play money only' })),
     h('div', { class: 'pills' }, h('div', { class: 'pill coin', title: 'Crypto tokens are play money. They have no cash value.' }, h('img', { class: 'coin-ico', src: 'assets/symbols/coin.svg', alt: '', draggable: 'false' }), balEl), h('div', { class: 'pill', id: 'net' }, netEl)),
     soundControl(),
-    h('button', { class: 'icon-btn', text: 'Your numbers', onclick: openNumbers }),
+    h('button', { class: 'icon-btn numbers-btn', text: 'Your numbers', onclick: openNumbers }),
   ),
   view,
   h('footer', { class: 'footer' }, h('p', { text: 'For adults (18+). Crypto tokens are play money with no cash value. No purchases, no cash-out, no prizes.' }), h('p', { text: HELP_LINE })),

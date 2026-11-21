@@ -34,6 +34,15 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Dialogs no longer scroll themselves to the foot on open. Focusing the button there hid a tall dialog's title on a 900 px
   screen. The action row is now a sticky footer, so Close stays in reach while the dialog scrolls.
 
+### Fixed: phone top bar hid "Your numbers" and the sound options
+
+- Below 760 px the top bar hid every icon button. That removed "Your numbers" (the balance history, the session and the
+  pace figures) and the "⋯" button that opens the music, sound-effects and volume controls. Phones could turn sound on and
+  off, but could not reach the music, effects or volume. Both buttons now show. On screens 560 px and narrower, "Your numbers"
+  sits on its own right-aligned second row, the brand and balance shrink a little, and the sound panel opens below the bar.
+- Checked at 360 and 390 px: the top bar has no overflow, "Your numbers" opens and fits, and the sound panel shows Music,
+  Sound effects and Volume below the bar.
+
 ### Checked: every game at phone width
 
 - All 35 game routes were loaded at 390 px wide (phone emulation). None overflowed horizontally, and none threw a page error.

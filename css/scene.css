@@ -42,9 +42,13 @@
 .snd-panel p { margin: 0; }
 .snd-now { min-height: 18px; }
 @media (max-width: 760px) {
-  .icon-btn.sound-btn { display: flex; padding: 8px 10px; }
+  .icon-btn.sound-btn, .icon-btn.sound-more { display: flex; padding: 8px 10px; }
   .sound-label { display: none; }
   .snd-panel { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; }
+}
+/* on phones the top bar has a second row for "Your numbers", so the panel sits below it */
+@media (max-width: 560px) {
+  .snd-panel { top: 116px; }
 }
 
 /* keep the top bar tidy at medium widths */
