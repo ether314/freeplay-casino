@@ -14,7 +14,8 @@ const TICK_MS = 60;
 const REEL = 'width:96px;height:96px;display:grid;place-items:center;border-radius:16px;background:#fff8e6;box-shadow:inset 0 0 0 2px #d9b25a,0 10px 20px rgba(0,0,0,.4);';
 const symImg = (name) => (name ? h('img', { src: `assets/symbols/${name}.svg`, alt: name, draggable: 'false', style: 'width:72%;height:72%' }) : h('span', { class: 'muted', text: '—' }));
 
-export function mount(root, ctx) {
+/** Shared by Twin Reels (96%) and Twin Reels Boost (102%): same reels, different paytable and labels. */
+export function mountTwoReel(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -28,7 +29,7 @@ export function mount(root, ctx) {
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
-  const payRows = [`Two sevens · ${PAY.seven}:1`, `Two bars · ${PAY.bar}:1`, `Two bells · ${PAY.bell}:1`, `Two cherries · ${PAY.cherry}:1`].map((text) => h('span', { class: 'ck-pay', text }));
+  const payRows = [`Two sevens · ${pay.seven}:1`, `Two bars · ${pay.bar}:1`, `Two bells · ${pay.bell}:1`, `Two cherries · ${pay.cherry}:1`].map((text) => h('span', { class: 'ck-pay', text }));
 
   function setBet(v) {
     if (busy) return;
@@ -66,7 +67,7 @@ export function mount(root, ctx) {
     reelCells.forEach((cell, i) => cell.replaceChildren(symImg(row[i])));
     sfx('spin');
     await sleep(reducedMotion() ? 0 : 250);
-    const ret = returnFor(stake, row);
+    const ret = returnFor(stake, row, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (ret === 0) {
@@ -96,12 +97,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game tworeel' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Twin Reels' }), h('span', { class: 'muted small', text: 'Two reels · one line · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'tw-reels', style: 'display:flex;gap:14px;justify-content:center;margin:18px 0' }, reelCells),
       message,
       h('div', { class: 'ck-pays' }, payRows),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), spinBtn)),
-      h('p', { class: 'hint', text: 'Two reels, one payline. Two matching symbols win: sevens 36 to 1, bars 16 to 1, bells 5 to 1, cherries 1 to 1. The return is 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
@@ -109,4 +110,13 @@ export function mount(root, ctx) {
       offSpace();
     },
   };
+}
+
+export function mount(root, ctx) {
+  return mountTwoReel(root, ctx, {
+    pay: PAY,
+    title: 'Twin Reels',
+    subtitle: 'Two reels · one line · 96% return',
+    note: 'Two reels, one payline. Two matching symbols win: sevens 36 to 1, bars 16 to 1, bells 5 to 1, cherries 1 to 1. The return is 96% on average. Play money.',
+  });
 }
