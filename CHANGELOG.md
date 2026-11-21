@@ -3,6 +3,39 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Features lane: mini-games and player progress
+
+### Added: arcade mini-games (points and XP only, no tokens)
+
+- **Whack-a-Gem:** nine holes, 30 seconds. Gems are worth 10, crowns 30, bombs cost 15. Misses are free.
+- **Stack Tower:** drop each slab on the one below. The overhang is cut away, a perfect drop keeps its full width, and a
+  miss ends the tower. Press, tap or Space to drop.
+- Both are in the lobby under a new **Arcade** filter, keep their best score across reloads, and respect the same
+  break and limit lock as the tables.
+
+### Added: progress
+
+- **Progress page** (`#/progress`, also linked from a card at the top of the lobby): level and XP bar, the daily bonus,
+  17 achievements, and chip history (the last 200 bets, wins and daily top-ups, with the game each one was placed in).
+- **Level:** one XP per round, plus XP from mini-games and achievements. Level L starts at 25 × (L−1)² XP.
+- **Daily bonus:** one claim a day for 25 XP. It is XP, not tokens, and there are no streaks.
+- **Achievements** are permanent. Each one grants a little XP, and a toast announces it when it unlocks.
+- **Settings:** fewer flashes and shakes in mini-games (the system reduce-motion setting is always honoured), and
+  **Reset progress**, which clears XP, level, chip history, arcade bests and the daily bonus day. It keeps the balance,
+  limits, breaks, lifetime stats and achievements.
+
+### How it was checked
+
+- `tools/playtest/smoke.cjs` on Whack-a-Gem, Stack Tower, Dice Roll and Blackjack: no page errors.
+- A headless-browser run of the features (not committed): both mini-games play to the end, best scores survive a reload,
+  the daily bonus and Progress page work, reset keeps the balance and limits, and the new screens have no sideways scroll
+  at 390px.
+
+### Not checked
+
+- Nobody has played either mini-game for feel. Timing, hit size and the Stack Tower drop window need a person (see `REVIEW.md`).
+- The Progress page has not been checked on a real phone.
+
 ## PR 1: new games, rebalanced slots, themed machines, 3D asset pipeline
 
 ### Added: table games (each has a math check in `tools/`)

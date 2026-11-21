@@ -29,6 +29,10 @@ import * as gemHd from './games/gem-hd.js';
 import * as dragonTiger from './games/dragontiger.js';
 import * as chuckaluck from './games/chuckaluck.js';
 import * as horses from './games/horses.js';
+import * as whack from './minigames/whack.js';
+import * as stack from './minigames/stack.js';
+import * as progress from './features/progress.js';
+import { startAchievements } from './features/achievements.js';
 
 const GAMES = [
   { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: slots, art: lobby.artSlots },
@@ -54,6 +58,8 @@ const GAMES = [
   { id: 'chuckaluck', name: 'Chuck-a-luck', cat: 'table', blurb: 'Three dice · pick your number · 96% return', mod: chuckaluck, art: lobby.artChuck },
   { id: 'horses', name: 'Horse Race', cat: 'table', blurb: 'Six horses · one in six · 96% return', mod: horses, art: lobby.artHorses },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
+  { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
+  { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
 ];
 
 const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', dice: 'lounge', crash: 'gem', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault', hilo: 'lounge', scratch: 'vault', plinko: 'gem', mines: 'lounge', keno: 'gem', slotsboost: 'gem', vaultboost: 'vault' };
@@ -63,6 +69,9 @@ TRACK_FOR.gemhd = 'gem';
 TRACK_FOR.dragontiger = 'lounge';
 TRACK_FOR.chuckaluck = 'lounge';
 TRACK_FOR.horses = 'gem';
+TRACK_FOR.whack = 'gem';
+TRACK_FOR.stack = 'vault';
+TRACK_FOR.progress = 'lobby';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
@@ -264,13 +273,16 @@ function route() {
   view.replaceChildren();
   const id = location.hash.replace(/^#\//, '');
   const game = GAMES.find((g) => g.id === id);
-  current = (game ? game.mod : lobby).mount(view, ctx);
-  setTrack(TRACK_FOR[game ? game.id : 'lobby']);
+  const page = !game && id === 'progress' ? progress : null;
+  current = (game ? game.mod : page || lobby).mount(view, ctx);
+  store.setCurrentGame(game ? game.id : null);
+  setTrack(TRACK_FOR[game ? game.id : page ? 'progress' : 'lobby']);
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
 store.subscribe(renderWallet);
 renderWallet();
+startAchievements();
 route();
 startAmbient();
 

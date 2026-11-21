@@ -1,0 +1,150 @@
+// Whack-a-Gem: nine holes, 30 seconds. Gems pop up for +10, crowns for +30, bombs cost 15.
+// Points and XP only. Nothing here touches the dollar-token balance.
+import * as store from '../store.js';
+import { h } from '../ui.js';
+import { frame } from './frame.js';
+
+const ID = 'whack';
+const ROUND_MS = 30000;
+const PTS = { gem: 10, crown: 30, bomb: -15 };
+const ICON = { gem: 'assets/symbols/diamond.svg', crown: 'assets/symbols/crown.svg' };
+
+export function mount(root, ctx) {
+  const fr = frame({
+    title: 'Whack-a-Gem',
+    rules: 'Tap a gem while it is up: +10. A crown is worth +30. Bombs cost 15. Misses are free. You have 30 seconds.',
+  });
+  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
+  root.append(fr.el);
+
+  const holes = [];
+  const grid = h('div', { class: 'wg-grid' });
+  for (let i = 0; i < 9; i++) {
+    const item = h('span', { class: 'wg-item' });
+    const hole = h('button', { class: 'wg-hole', 'aria-label': `Hole ${i + 1}`, onclick: () => hit(i) }, h('span', { class: 'wg-mound' }), item);
+    holes.push({ hole, item, kind: null, timer: 0 });
+    grid.append(hole);
+  }
+  fr.board.append(grid);
+  fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
+  fr.time.textContent = '30.0s';
+
+  let score = 0;
+  let endAt = 0;
+  let running = false;
+  let tick = 0;
+  let spawnTimer = 0;
+
+  const kindAt = () => {
+    const r = Math.random();
+    return r < 0.66 ? 'gem' : r < 0.84 ? 'crown' : 'bomb';
+  };
+
+  function clearHole(x) {
+    clearTimeout(x.timer);
+    x.kind = null;
+    x.hole.classList.remove('up');
+    x.item.replaceChildren();
+    x.item.className = 'wg-item';
+  }
+
+  function spawn() {
+    const free = holes.filter((x) => !x.kind);
+    if (!free.length) return;
+    const x = free[Math.floor(Math.random() * free.length)];
+    const kind = kindAt();
+    const elapsed = ROUND_MS - (endAt - Date.now());
+    const life = Math.max(550, 950 - (elapsed / ROUND_MS) * 400);
+    x.kind = kind;
+    x.item.className = 'wg-item ' + kind;
+    x.item.replaceChildren(kind === 'bomb' ? h('span', { class: 'wg-bomb', 'aria-hidden': 'true' }) : h('img', { src: ICON[kind], alt: '', draggable: 'false' }));
+    x.hole.classList.add('up');
+    x.timer = setTimeout(() => clearHole(x), life);
+  }
+
+  function scheduleSpawn() {
+    if (!running) return;
+    const elapsed = ROUND_MS - (endAt - Date.now());
+    const gap = Math.max(330, 800 - (elapsed / ROUND_MS) * 450);
+    spawnTimer = setTimeout(() => {
+      spawn();
+      scheduleSpawn();
+    }, gap);
+  }
+
+  function popText(hole, text, kind) {
+    const p = h('span', { class: 'wg-pop ' + kind, text });
+    hole.append(p);
+    setTimeout(() => p.remove(), 650);
+  }
+
+  function hit(i) {
+    if (!running) return;
+    const x = holes[i];
+    if (!x.kind) return;
+    const kind = x.kind;
+    const pts = PTS[kind];
+    score = Math.max(0, score + pts);
+    popText(x.hole, (pts > 0 ? '+' : '') + pts, kind);
+    clearHole(x);
+    fr.score.textContent = String(score);
+  }
+
+  function update() {
+    const left = Math.max(0, endAt - Date.now());
+    fr.time.textContent = (left / 1000).toFixed(1) + 's';
+    if (left <= 0) finish();
+  }
+
+  function start() {
+    if (!ctx.ensurePlayable()) return;
+    holes.forEach(clearHole);
+    score = 0;
+    fr.score.textContent = '0';
+    fr.hide();
+    endAt = Date.now() + ROUND_MS;
+    running = true;
+    update();
+    clearInterval(tick);
+    tick = setInterval(update, 100);
+    scheduleSpawn();
+    spawn();
+  }
+
+  function finish() {
+    if (!running) return;
+    running = false;
+    clearInterval(tick);
+    clearTimeout(spawnTimer);
+    holes.forEach(clearHole);
+    fr.time.textContent = '0.0s';
+    const xp = 10 + Math.min(40, Math.floor(score / 10));
+    const r = store.recordArcade(ID, score, xp);
+    fr.best.textContent = String(r.best);
+    const heading = r.newBest && score > 0 ? 'New best!' : 'Time!';
+    fr.show(heading, `You scored ${score} and earned ${xp} XP.`, [
+      { label: 'Play again', primary: true, onClick: start },
+      { label: 'Lobby', onClick: () => (location.hash = '#/') },
+    ]);
+  }
+
+  fr.show('Whack-a-Gem', 'Gems pop out of nine holes. Tap them before they hide. Bombs cost points, so watch for the black ones.', [{ label: 'Start', primary: true, onClick: start }]);
+
+  return {
+    unmount() {
+      running = false;
+      clearInterval(tick);
+      clearTimeout(spawnTimer);
+      holes.forEach(clearHole);
+    },
+  };
+}
+
+/** Tile art for the lobby. */
+export const art = () =>
+  h(
+    'div',
+    { class: 'art art-whack' },
+    h('div', { class: 'art-rays' }),
+    h('div', { class: 'wg-tile' }, [0, 1, 2, 3].map((i) => h('span', { class: 'wg-tile-hole' + (i === 1 ? ' up' : i === 2 ? ' bomb' : '') }))),
+  );

@@ -1,0 +1,41 @@
+# Lane: features
+
+## Goal
+
+Give players reasons to come back. Small skill or arcade mini-games, plus platform features: achievements, a player
+level, a daily bonus, chip history and settings. Everything stays play money and local-only.
+
+Owns: `js/store.js`, `js/features/`, `js/minigames/`, `css/minigames.css`.
+Does not touch: `js/games/` (except adding a hook), `css/app.css`, `js/audio.js`.
+
+Done when each mini-game and feature works in the lobby, survives a page reload, and passes `tools/playtest/smoke.cjs`.
+
+## Design rules this lane keeps
+
+- Mini-games and the daily bonus pay **XP and arcade points, never dollar tokens**. Tokens keep their one daily top-up
+  and no instant refill, so the play-money guardrails in the README still hold.
+- **No streak bonuses.** The README lists them as left out on purpose.
+- Achievements are permanent. "Reset progress" clears XP, level, chip history, arcade bests and the daily bonus
+  day. It does not touch the balance, limits, breaks or lifetime stats, so it cannot be used to get around self-limits.
+- Mini-games do not change the balance or the daily round count. They are still blocked by the same lock screen as
+  the tables (break, daily limit, out of tokens), because the floor closes as a whole.
+- Arcade mini-games use `Math.random`. They pay no money, so they do not need the money RNG in `js/rng.js`.
+
+## Backlog
+
+- [x] Store: XP and level, achievements, chip history (ledger), arcade bests, daily bonus day, settings, reset progress
+- [x] Achievements: 16 definitions, checked on every state change, toast on unlock
+- [x] Level: derived from XP (level L starts at 25 × (L−1)² XP)
+- [x] Daily bonus: one claim per day for XP, shown on the Progress page
+- [x] Chip history: last 200 bets, wins, claims, newest first, on the Progress page
+- [x] Settings: reduced effects in mini-games, reset progress
+- [x] Whack-a-Gem: 30-second mini-game, gems, a crown, bombs
+- [x] Stack Tower: a stacking game, drop on the beat, cut the overhang
+- [ ] A third mini-game (memory match) if time allows
+- [ ] Phone-width check of the Progress page and both mini-games (not yet done)
+
+## Goal changes
+
+- Initial goal set from the lane plan in `docs/lanes/README.md`.
+- Decision: the daily bonus is XP, not tokens, and there are no streaks (see the design rules above). This follows
+  from the README's "left out on purpose" list.

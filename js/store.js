@@ -1,9 +1,12 @@
-// Wallet, stats and self-limits. Everything lives in this browser's localStorage:
+// Wallet, stats, self-limits and player progress. Everything lives in this browser's localStorage:
 // there is no account, no purchase, no cash-out, and no instant refill.
+// Progress (XP, level, achievements, chip history, arcade bests, daily bonus) never adds dollar tokens.
 
 const KEY = 'freeplay.v1';
 export const DAILY_COINS = 10000;
 export const MIN_BET = 100;
+export const DAILY_BONUS_XP = 25;
+export const HISTORY_MAX = 200;
 
 const pad = (n) => String(n).padStart(2, '0');
 export const today = () => {
@@ -15,6 +18,10 @@ export const nextMidnight = () => {
   d.setHours(24, 0, 0, 0);
   return d.getTime();
 };
+
+/** Level L starts at 25 × (L−1)² XP: level 2 at 25, level 3 at 100, level 5 at 400, level 10 at 2025. */
+export const levelFor = (xp) => Math.floor(Math.sqrt(Math.max(0, xp) / 25)) + 1;
+export const xpForLevel = (level) => 25 * (level - 1) ** 2;
 
 const fresh = () => ({
   balance: DAILY_COINS,
@@ -28,7 +35,13 @@ const fresh = () => ({
   quickAllowed: true, // master switch for Turbo and Auto spins; switching it back ON only applies tomorrow
   nextQuickAllowed: null,
   turbo: false,
-  stats: { wagered: 0, won: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0 },
+  stats: { wagered: 0, won: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0, dailyClaims: 0 },
+  xp: 0,
+  achievements: {}, // id -> unlock time; achievements are never removed
+  history: [], // chip ledger, oldest first: { t, k: 'bet' | 'win' | 'claim', g: game id, a: amount, b: balance after }
+  arcade: { best: {}, plays: 0 }, // best score per mini-game id
+  dailyBonusDay: null, // the day the XP daily bonus was last claimed
+  settings: { reducedEffects: false }, // mini-games: fewer flashes and shakes (the system reduce-motion setting is always honoured too)
 });
 
 function rollover(s) {
@@ -50,8 +63,14 @@ function rollover(s) {
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    const s = raw ? { ...fresh(), ...JSON.parse(raw) } : fresh();
-    s.stats = { ...fresh().stats, ...(s.stats || {}) };
+    const base = fresh();
+    const s = raw ? { ...base, ...JSON.parse(raw) } : base;
+    s.stats = { ...base.stats, ...(s.stats || {}) };
+    s.arcade = { ...base.arcade, ...(s.arcade || {}), best: { ...((s.arcade && s.arcade.best) || {}) } };
+    s.settings = { ...base.settings, ...(s.settings || {}) };
+    s.achievements = s.achievements && typeof s.achievements === 'object' ? s.achievements : {};
+    s.history = Array.isArray(s.history) ? s.history : [];
+    s.xp = Number.isFinite(s.xp) ? s.xp : 0;
     return rollover(s);
   } catch {
     return fresh();
@@ -59,6 +78,7 @@ function load() {
 }
 
 let state = load();
+let currentGame = null; // which game or mini-game is open, so chip history can say where a bet was placed
 const listeners = new Set();
 const session = { wagered: 0, won: 0, rounds: 0, seconds: 0, lastRealityAt: 0, fast: 0, auto: 0 };
 let unsavedSeconds = 0;
@@ -73,12 +93,21 @@ function save() {
 function emit() {
   listeners.forEach((fn) => fn(state));
 }
+function log(k, a) {
+  state.history.push({ t: Date.now(), k, g: currentGame, a, b: state.balance });
+  if (state.history.length > HISTORY_MAX) state.history.splice(0, state.history.length - HISTORY_MAX);
+}
 
 export const getState = () => rollover(state);
 export const getSession = () => ({ ...session, net: session.won - session.wagered });
 export function subscribe(fn) {
   listeners.add(fn);
   return () => listeners.delete(fn);
+}
+
+/** The lobby, a game or a mini-game calls this on open, so chip history records where each bet was placed. */
+export function setCurrentGame(id) {
+  currentGame = id || null;
 }
 
 export const canClaimDaily = () => rollover(state).claimedDay !== today();
@@ -89,6 +118,8 @@ export function claimDaily() {
   const gained = Math.max(0, DAILY_COINS - state.balance);
   state.balance += gained;
   state.claimedDay = today();
+  state.stats.dailyClaims += 1;
+  if (gained > 0) log('claim', gained);
   save();
   emit();
   return gained;
@@ -115,6 +146,7 @@ export function placeBet(amount) {
   state.balance -= amount;
   state.stats.wagered += amount;
   session.wagered += amount;
+  log('bet', amount);
   save();
   emit();
   return true;
@@ -126,6 +158,7 @@ export function payout(amount) {
   state.stats.won += amount;
   state.stats.biggestWin = Math.max(state.stats.biggestWin, amount);
   session.won += amount;
+  log('win', amount);
   save();
   emit();
 }
@@ -135,6 +168,7 @@ export function finishRound(kind = {}) {
   rollover(state);
   state.roundsToday += 1;
   state.stats.rounds += 1;
+  state.xp += 1; // one XP per round
   session.rounds += 1;
   if (kind.fast) {
     state.stats.fastRounds += 1;
@@ -210,5 +244,62 @@ export const realityDue = () =>
 export const ackReality = () => {
   session.lastRealityAt = session.seconds;
 };
+
+// ---- player progress (XP, achievements, daily bonus, arcade) -------------------------------------
+
+export const hasAchievement = (id) => !!state.achievements[id];
+
+/** Unlocks an achievement once and grants its XP. Returns true only the first time. */
+export function unlockAchievement(id, xp = 0) {
+  if (state.achievements[id]) return false;
+  state.achievements[id] = Date.now();
+  state.xp += xp;
+  save();
+  emit();
+  return true;
+}
+
+export const canClaimDailyBonus = () => state.dailyBonusDay !== today();
+
+/** The daily bonus is XP, not tokens. Returns the XP granted (0 if already claimed today). */
+export function claimDailyBonus() {
+  if (!canClaimDailyBonus()) return 0;
+  state.dailyBonusDay = today();
+  state.xp += DAILY_BONUS_XP;
+  save();
+  emit();
+  return DAILY_BONUS_XP;
+}
+
+/** Records a finished mini-game: best score per game, play count and XP. Mini-games never touch the balance. */
+export function recordArcade(gameId, score, xp) {
+  const prev = state.arcade.best[gameId] ?? 0;
+  const newBest = score > prev;
+  state.arcade.best[gameId] = Math.max(prev, score);
+  state.arcade.plays += 1;
+  state.xp += xp;
+  save();
+  emit();
+  return { newBest, best: state.arcade.best[gameId] };
+}
+
+export function setSetting(key, value) {
+  state.settings = { ...state.settings, [key]: value };
+  save();
+  emit();
+}
+
+/** Clears XP and level, chip history, arcade bests and the daily bonus day. Keeps the balance, limits, breaks,
+ *  lifetime stats and achievements, so this cannot be used to get around the self-limits. */
+export function resetProgress() {
+  state.xp = 0;
+  state.history = [];
+  state.arcade = { best: {}, plays: 0 };
+  state.dailyBonusDay = null;
+  save();
+  emit();
+}
+
+export const getHistory = () => [...state.history].reverse();
 
 window.addEventListener('pagehide', save);

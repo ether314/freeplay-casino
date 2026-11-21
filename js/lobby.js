@@ -2,10 +2,11 @@
 import { h, s, fmt, toast } from './ui.js';
 import { DAILY_COINS } from './store.js';
 import { webglAvailable } from './three-kit.js';
+import { progressCard } from './features/progress.js';
 
 const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbols/${n}.svg`, alt: '', draggable: 'false' });
 const miniCard = (r, suit, red) => h('div', { class: 'mini-card' + (red ? ' red' : '') }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
-const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW', horses: 'NEW', pride: 'SIN', greed: 'SIN', wrath: 'SIN', envy: 'SIN', sloth: 'SIN', gluttony: 'SIN', lust: 'SIN', gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW', boostdice: 'BOOSTED', slotsboost: 'BOOSTED', vaultboost: 'BOOSTED', coinflip: 'BOOSTED', wheel: 'BOOSTED', hilo: 'CLASSIC', scratch: 'NEW', plinko: 'NEW', mines: 'NEW', keno: 'NEW' };
+const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW', horses: 'NEW', pride: 'SIN', greed: 'SIN', wrath: 'SIN', envy: 'SIN', sloth: 'SIN', gluttony: 'SIN', lust: 'SIN', gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW', boostdice: 'BOOSTED', slotsboost: 'BOOSTED', vaultboost: 'BOOSTED', coinflip: 'BOOSTED', wheel: 'BOOSTED', hilo: 'CLASSIC', scratch: 'NEW', plinko: 'NEW', mines: 'NEW', keno: 'NEW', whack: 'ARCADE', stack: 'ARCADE' };
 
 export const artSlots = () => h('div', { class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('cherry', 'l'), sym('diamond', 'c'), sym('bell', 'r'));
 export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym('crown', 'l'), sym('diamond', 'c'), sym('seven', 'r'));
@@ -76,6 +77,7 @@ export function mount(root, ctx) {
         ['slots', 'Slots'],
         ['table', 'Table games'],
         ['bonus', 'Player-favoured'],
+        ['arcade', 'Arcade'],
       ].map(([id, label]) =>
         h('button', {
           class: 'filter' + (filter === id ? ' on' : ''),
@@ -115,6 +117,7 @@ export function mount(root, ctx) {
   renderFilters();
   renderTiles();
   renderClaim();
+  const progress = progressCard();
 
   root.append(
     h(
@@ -133,6 +136,7 @@ export function mount(root, ctx) {
         ),
         claim,
       ),
+      progress.el,
       h('div', { class: 'section-head' }, h('h2', { class: 'section-title', text: 'Games' }), filterBar),
       tiles,
     ),
@@ -155,6 +159,7 @@ export function mount(root, ctx) {
     unmount() {
       alive = false;
       hero?.dispose();
+      progress.dispose();
     },
   };
 }

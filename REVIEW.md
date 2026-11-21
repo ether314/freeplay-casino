@@ -17,6 +17,12 @@ was done, what has not been checked, and who should check it. Tick an item only 
 - [ ] Plinko: the ball drops through the pegs and lands in the bin it is supposed to.
 - [ ] Coin Flip: the coin turns and shows the face it landed on.
 
+## Mini-games (features lane: nobody has played them)
+
+- [ ] Whack-a-Gem: gems, crowns and bombs are easy to tell apart; the 30-second pace feels right; the hit area is big enough on a phone.
+- [ ] Stack Tower: the slab speed rises fairly; a perfect drop reads as perfect; the falling offcuts look right; Space and taps both drop.
+- [ ] Progress page: the chip history reads clearly; the achievement toast appears once per unlock and not on reload.
+
 ## Visual polish (no full pass has been done)
 
 - [ ] Phone width (390px): every new game screen fits without sideways scrolling.
