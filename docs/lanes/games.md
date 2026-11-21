@@ -11,6 +11,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Sic Bo: the version on main (another session's, with single-number bets too). This lane's copy was dropped in the merge.
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+- Six Count (dice): 95.9877% exact over all 1,296 rolls. `js/games/sixcount.js`, `sixcount-math.js`, `tools/simulate-sixcount.mjs`.
 - Same Colour Pair (card): 96.0784% exact over all 2,652 ordered pairs. `js/games/samecolor.js`, `samecolor-math.js`, `tools/simulate-samecolor.mjs`.
 - Lucky Five Boost (player-favoured five-reel slot): 101.9506% exact. `js/games/lucky5-boost.js`, shares `mountLucky5` in `lucky5.js`.
 - Lucky Five (five-reel slot, three paylines): 96.1906% exact over 3,200,000 stops. `js/games/lucky5.js`, `lucky5-math.js`, `tools/simulate-lucky5.mjs`.
