@@ -62,6 +62,7 @@ import * as pickThree from './games/pickthree.js';
 import * as doubles from './games/doubles.js';
 import * as aceHunt from './games/acehunt.js';
 import * as suitHunt from './games/suithunt.js';
+import * as wildTriple from './games/wildtriple.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
@@ -129,6 +130,7 @@ const GAMES = [
   { id: 'doubles', name: 'Lucky Doubles', cat: 'table', blurb: 'Two dice · matching faces win 4.76× · 96% return', mod: doubles, art: lobby.artDoubles },
   { id: 'acehunt', name: 'Ace Hunt', cat: 'table', blurb: 'One card · find an ace · 11.5× · 96% return', mod: aceHunt, art: lobby.artAceHunt },
   { id: 'suithunt', name: 'Suit Hunt', cat: 'table', blurb: 'Pick a suit · one card · 2.84× · 96% return', mod: suitHunt, art: lobby.artSuitHunt },
+  { id: 'wildtriple', name: 'Crown Wild Triple', cat: 'slots', blurb: 'Three reels · one line · crowns are wild · 95.90% return', mod: wildTriple, art: lobby.artWildTriple },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
 ];
 
@@ -177,6 +179,7 @@ TRACK_FOR.pickthree = 'lounge';
 TRACK_FOR.doubles = 'lounge';
 TRACK_FOR.acehunt = 'lounge';
 TRACK_FOR.suithunt = 'lounge';
+TRACK_FOR.wildtriple = 'gem';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
