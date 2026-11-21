@@ -58,7 +58,7 @@ A visible keyboard focus ring. The background gradient no longer stops at the fi
 - Math: the `tools/simulate-*.mjs` scripts above. All return figures match the stated values.
 - Static: every import, stylesheet link, asset path and lobby tile resolves.
 - Browser (headless Chromium): the lobby and every new game screen load without console errors. Each game takes rounds
-  without page errors. A forced Hold & Win round on the 3D Vault Rush was played through: reels spin, eight coins trigger
+  without page errors, including all seven sin machines, Gem Rush 3D HD and Pretty Girls (6 rounds each, 4 on HD). A forced Hold & Win round on the 3D Vault Rush was played through: reels spin, eight coins trigger
   the feature, the board fills, the reels return and the win is paid. Screenshots are in `screenshots/`.
 
 - Motion (measured, not watched): frame-to-frame change in the 3D reel area during a forced Hold & Win round is high for
