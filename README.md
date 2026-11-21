@@ -52,6 +52,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Pick a Box Boost (player-favoured) | Pick a Box on a boosted prize list: 3.06×, 2.04×, 1.02× or empty, three of six boxes empty | 102.0000% exact (`node tools/simulate-pickbox.mjs`) |
 | Two Dice Total | Two dice; pick a total from 2 to 12. Each total pays its odds (2 or 12 pays 34.56×, 7 pays 5.76×) | About 96%: 96.00% on most totals, 95.97% on 5 and 9 (cents rounded down; exact, `node tools/simulate-twodice.mjs`) |
 | Lucky Five | Five reels, three paylines (top, middle, bottom). Each line takes its own bet and pays from the left: three or more of one symbol. Diamonds pay 200:1 for three, 2000:1 for five | 96.1906% exact (`node tools/simulate-lucky5.mjs`, enumerates all 3,200,000 stops) |
+| Triple Seven Boost (player-favoured) | Triple Seven on a boosted paytable: cherries 17:1, bells 16:1, sevens 200:1 | 102.0500% exact (`node tools/simulate-triple.mjs`) |
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
 
 Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time with

@@ -1,6 +1,6 @@
 // Exact check of Triple Seven: enumerates all 20 × 20 × 20 = 8,000 reel stops.
 // The strip, paytable and row rule come from js/games/triple-math.js, the same code the game runs.
-import { STRIP, STOPS, returnFor } from '../js/games/triple-math.js';
+import { STRIP, STOPS, returnFor, BOOST_PAY, rtpFor } from '../js/games/triple-math.js';
 
 let back = 0;
 let wins = 0;
@@ -15,3 +15,4 @@ for (const a of STRIP)
 console.log(`reel stops: ${n} (${STOPS} per reel)`);
 console.log(`winning stops: ${wins} (${((wins / n) * 100).toFixed(3)}%)`);
 console.log(`Triple Seven return: ${((back / 100 / n) * 100).toFixed(4)}%`);
+console.log(`Triple Seven Boost return: ${(rtpFor(BOOST_PAY) * 100).toFixed(4)}%  (player-favoured paytable, same strips)`);

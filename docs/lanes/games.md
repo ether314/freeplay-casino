@@ -14,6 +14,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Lucky Five (five-reel slot, three paylines): 96.1906% exact over 3,200,000 stops. `js/games/lucky5.js`, `lucky5-math.js`, `tools/simulate-lucky5.mjs`.
 - Two Dice Total (dice): about 96% (96.00% or 95.97% by total after cent rounding). `js/games/twodice.js`, `twodice-math.js`, `tools/simulate-twodice.mjs`.
 - Pick a Box Boost (player-favoured): 102.0000% exact. `js/games/pickbox-boost.js`, shares `pickbox.js` and `BOOST_PRIZES` in `pickbox-math.js`.
+- Triple Seven Boost (player-favoured slot): 102.0500% exact. `js/games/triple-boost.js`, shares `mountTriple` in `triple.js`.
 - Triple Seven (slot): 96.1125% exact over all 8,000 stops. `js/games/triple.js`, `triple-math.js`, `tools/simulate-triple.mjs`.
 
 ## Done-condition check (games lane)

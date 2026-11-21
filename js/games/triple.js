@@ -20,7 +20,8 @@ const symImg = (name) =>
     ? h('img', { src: `assets/symbols/${name}.svg`, alt: name, draggable: 'false', style: 'width:72%;height:72%' })
     : h('span', { class: 'muted', text: '—' });
 
-export function mount(root, ctx) {
+/** Shared by Triple Seven (96%) and Triple Seven Boost (102%): same reels, different paytable and labels. */
+export function mountTriple(root, ctx, { pay, title, subtitle, pays, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -34,13 +35,7 @@ export function mount(root, ctx) {
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
-  const payRows = [
-    `Three sevens · ${PAY.seven}:1`,
-    `Three bars · ${PAY.bar}:1`,
-    `Three bells · ${PAY.bell}:1`,
-    `Three cherries · ${PAY.cherry}:1`,
-    `Cherry on the first reel · ${PAY.firstCherry}:1`,
-  ].map((text) => h('span', { class: 'ck-pay', text }));
+  const payRows = pays.map((text) => h('span', { class: 'ck-pay', text }));
 
   function setBet(v) {
     if (busy) return;
@@ -80,10 +75,10 @@ export function mount(root, ctx) {
     sfx('spin');
     await sleep(reducedMotion() ? 0 : 250);
 
-    const ret = returnFor(stake, row);
+    const ret = returnFor(stake, row, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
-    const profit = profitFor(row);
+    const profit = profitFor(row, pay);
     if (ret === 0) {
       sfx('lose');
       message.className = 'dice-message lose';
@@ -96,9 +91,9 @@ export function mount(root, ctx) {
       sfx('win');
       message.className = 'dice-message win';
       message.textContent = `Win! You win ${fmt(ret - stake)}.`;
-      if (profit >= PAY.bell) {
-        coinShower(profit >= PAY.seven ? 120 : 60);
-        winBanner(profit >= PAY.seven ? 'TRIPLE SEVEN' : 'TRIPLE', ret - stake);
+      if (profit >= pay.bell) {
+        coinShower(profit >= pay.seven ? 120 : 60);
+        winBanner(profit >= pay.seven ? 'TRIPLE SEVEN' : 'TRIPLE', ret - stake);
       }
     }
     busy = false;
@@ -111,7 +106,7 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game triple' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Triple Seven' }), h('span', { class: 'muted small', text: 'Three reels · one line · 96.11% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'tr-reels', style: 'display:flex;gap:12px;justify-content:center;margin:18px 0' }, reelCells),
       message,
       h('div', { class: 'ck-pays' }, payRows),
@@ -121,7 +116,7 @@ export function mount(root, ctx) {
         chipRow,
         h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), spinBtn),
       ),
-      h('p', { class: 'hint', text: 'Three reels, one payline. Each reel has 20 stops; the stops are drawn when you spin. The return is 96.11% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
@@ -129,4 +124,14 @@ export function mount(root, ctx) {
       offSpace();
     },
   };
+}
+
+export function mount(root, ctx) {
+  return mountTriple(root, ctx, {
+    pay: PAY,
+    title: 'Triple Seven',
+    subtitle: 'Three reels · one line · 96.11% return',
+    pays: [`Three sevens · ${PAY.seven}:1`, `Three bars · ${PAY.bar}:1`, `Three bells · ${PAY.bell}:1`, `Three cherries · ${PAY.cherry}:1`, `Cherry on the first reel · ${PAY.firstCherry}:1`],
+    note: 'Three reels, one payline. Each reel has 20 stops; the stops are drawn when you spin. The return is 96.11% on average. Play money.',
+  });
 }
