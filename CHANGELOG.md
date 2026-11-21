@@ -21,7 +21,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 ### Added: progress
 
 - **Progress page** (`#/progress`, also linked from a card at the top of the lobby): level and XP bar, the daily bonus,
-  19 achievements (Sharp eyes for Gem Pairs, Lightning for Quick Draw), and chip history (the last 200 bets, wins and daily top-ups, with the game each one was placed in).
+  20 achievements (Sharp eyes for Gem Pairs, Lightning for Quick Draw, Sampler for playing all four mini-games), and chip history (the last 200 bets, wins and daily top-ups, with the game each one was placed in).
 - **Level:** one XP per round, plus XP from mini-games and achievements. Level L starts at 25 × (L−1)² XP.
 - **Daily bonus:** one claim a day for 25 XP. It is XP, not tokens, and there are no streaks.
 - **Achievements** are permanent. Each one grants a little XP, and a toast announces it when it unlocks.

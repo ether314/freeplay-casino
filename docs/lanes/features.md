@@ -31,6 +31,7 @@ Done when each mini-game and feature works in the lobby, survives a page reload,
 - [x] Settings: reduced effects in mini-games, reset progress
 - [x] Whack-a-Gem: 30-second mini-game, gems, a crown, bombs
 - [x] Stack Tower: a stacking game, drop on the beat, cut the overhang
+- [x] Sampler achievement: play all four mini-games once; browser-checked
 - [x] Chip history filters on the Progress page (All, Bets, Wins, Daily tokens); browser-checked
 - [x] Quiet achievement pop-ups setting (achievements still recorded, XP still counts); browser-checked, persists after reload
 - [x] Arcade bests table on the Progress page: best per mini-game and total plays (browser-checked at 390px)
