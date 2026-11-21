@@ -34,6 +34,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Dialogs no longer scroll themselves to the foot on open. Focusing the button there hid a tall dialog's title on a 900 px
   screen. The action row is now a sticky footer, so Close stays in reach while the dialog scrolls.
 
+### In progress: the lobby hero uses the Blender models
+
+- The lobby hero's 3D scene now loads the Blender coin (`assets/3d/coin-gold.glb`) and the diamond and ruby (`gem-*.glb`), in place of
+  the procedural placeholders. GLTFLoader and its two helpers are vendored from three.js r187 (MIT) in `assets/vendor/three/`.
+- Checked in headless Chromium at 1280 px: the scene loads with no errors. Not yet done: the hero is still dim and the coin still
+  sits near the body copy; both need a look at a screenshot before this is called finished.
+
 ### Checked: tablet widths
 
 - All 35 game routes were loaded at 768 and 834 px. At 768 px every route overflowed by 4 px, from the top bar: "Your numbers"
