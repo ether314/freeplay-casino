@@ -29,6 +29,11 @@ was done, what has not been checked, and who should check it. Tick an item only 
       Check the chips, the balance and the coin icon read as a currency mark.
 - [ ] Lobby tile artwork for the new games reads clearly.
 
+## Pachinko (nobody has played it)
+
+- [ ] Pachinko: the spread of balls feels fair (the tuning was on the headless physics; nobody has dropped balls by hand).
+- [ ] Pachinko: the tick and coin sounds are not harsh; the tick is rate-limited so a busy board does not buzz.
+
 ## 3D tables (checked in screenshots only)
 
 - [ ] Blackjack: the table reads as a table on a real phone and on a real GPU (the headless check used software WebGL).

@@ -3,6 +3,32 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: Pachinko (free play)
+
+### Added: Pachinko, a free-play board
+
+- Tap the board to drop a ball. It bounces down through the staggered pins into one of seven bins. Each bin keeps a count,
+  and a histogram under the board shows where the balls land. Nothing is staked or paid.
+- Physics: Matter.js, the shared loader. Pins and balls have low bounce and some air drag, and each drop gets a little random
+  spawn offset and sideways push, so no two balls take the same path.
+
+### Fixed while tuning
+
+- The first version bounced too hard. Balls clipped the central pin, were kicked sideways, and ricocheted off the walls into
+  the two outer bins: 153 of 200 test balls dropped at the centre landed in the outer bins. Lower bounce and drag, plus a small
+  random start, moved the spread to the middle (in the browser test, the middle three bins held 24 of 36 balls).
+
+### How it was checked
+
+- Physics harness in Node (same Matter build): the bounce and drag sweep, the spawn-offset and sideways-push variants, and a
+  per-ball trace that showed the wall ricochet.
+- Browser (headless Chromium): 36 balls dropped at the centre; all 36 landed, the bin counts summed to 36, nothing was left in
+  play, and there were no page errors.
+
+### Not verified
+
+- Whether the spread feels fair to play, and whether the bin counts make players want to keep dropping.
+
 ## Unreleased: 3D table visual pass
 
 ### Fixed: the 3D Blackjack table

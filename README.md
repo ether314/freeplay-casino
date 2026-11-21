@@ -63,6 +63,8 @@ anything, so there is no return to measure, and their rounds do not count toward
   pushed off is counted for the visit.
 - **Gem Breaker:** a breakout game. Steer the paddle with the pointer or the arrow keys, break the gems, and clear the wall
   for a faster level. Three lives.
+- **Pachinko:** tap the board to drop balls through the pins into seven bins. The bins keep a count, so the histogram shows
+  where the balls land.
 
 The lobby's **Jump back in** row lists the last four games you opened on this device (kept in this browser only).
 
