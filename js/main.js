@@ -37,6 +37,40 @@ import * as gembreaker from './games/gembreaker.js';
 import * as threecard from './games/threecard.js';
 import * as pachinko from './games/pachinko.js';
 import * as sicbo from './games/sicbo.js';
+import * as fivecard from './games/fivecard.js';
+import * as pickbox from './games/pickbox.js';
+import * as triple from './games/triple.js';
+import * as pickboxBoost from './games/pickbox-boost.js';
+import * as twodice from './games/twodice.js';
+import * as lucky5 from './games/lucky5.js';
+import * as tripleBoost from './games/triple-boost.js';
+import * as reddog from './games/reddog.js';
+import * as reddogBoost from './games/reddog-boost.js';
+import * as sixSymbols from './games/symbols.js';
+import * as sixSymbolsBoost from './games/symbols-boost.js';
+import * as twodiceBoost from './games/twodice-boost.js';
+import * as ladder from './games/ladder.js';
+import * as ladderBoost from './games/ladder-boost.js';
+import * as overunder from './games/overunder.js';
+import * as overunderBoost from './games/overunder-boost.js';
+import * as lucky5Boost from './games/lucky5-boost.js';
+import * as sameColour from './games/samecolor.js';
+import * as sixCount from './games/sixcount.js';
+import * as coinStreak from './games/coinstreak.js';
+import * as diceDuel from './games/diceduel.js';
+import * as pickThree from './games/pickthree.js';
+import * as doubles from './games/doubles.js';
+import * as aceHunt from './games/acehunt.js';
+import * as suitHunt from './games/suithunt.js';
+import * as wildTriple from './games/wildtriple.js';
+import * as bellBonus from './games/bellbonus.js';
+import * as starDouble from './games/stardouble.js';
+import * as rising from './games/rising.js';
+import * as twin from './games/twin.js';
+import * as twoReel from './games/tworeel.js';
+import * as twoReelBoost from './games/tworeel-boost.js';
+import * as neighbour from './games/neighbour.js';
+import * as allDifferent from './games/alldiff.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
@@ -79,6 +113,40 @@ const GAMES = [
   { id: 'gemswap', name: 'Gem Swap', cat: 'arcade', blurb: 'Free play · match three · cascades', mod: gemswap, art: lobby.artGemSwap },
   { id: 'pachinko', name: 'Pachinko', cat: 'arcade', blurb: 'Free play · drop the balls · watch the bins fill', mod: pachinko, art: lobby.artPachinko },
   { id: 'coinpusher', name: 'Coin Pusher', cat: 'arcade', blurb: 'Free play · no tokens · push the coins off', mod: coinpusher, art: lobby.artCoinPusher },
+  { id: 'fivecard', name: 'Five Card Deal', cat: 'table', blurb: 'Five cards · best hand pays · 96.18% return', mod: fivecard, art: lobby.artFiveCard },
+  { id: 'triple', name: 'Triple Seven', cat: 'slots', blurb: 'Three reels · one line · 96.11% return', mod: triple, art: lobby.artTriple },
+  { id: 'pickbox', name: 'Pick a Box', cat: 'table', blurb: 'Instant win · six boxes · 96% return', mod: pickbox, art: lobby.artPickBox },
+  { id: 'pickboxboost', name: 'Pick a Box Boost', cat: 'bonus', blurb: 'Player-favoured · six boxes · 102% return', mod: pickboxBoost, art: lobby.artPickBox },
+  { id: 'twodice', name: 'Two Dice Total', cat: 'table', blurb: 'Pick the total of two dice · about 96% return', mod: twodice, art: lobby.artTwoDice },
+  { id: 'lucky5', name: 'Lucky Five', cat: 'slots', blurb: 'Five reels · three lines · 96.19% return', mod: lucky5, art: lobby.artLucky5 },
+  { id: 'tripleboost', name: 'Triple Seven Boost', cat: 'bonus', blurb: 'Player-favoured · three reels · 102% return', mod: tripleBoost, art: lobby.artTriple },
+  { id: 'reddog', name: 'Red Dog', cat: 'table', blurb: 'Two cards, then a spread · 96% return', mod: reddog, art: lobby.artRedDog },
+  { id: 'reddogboost', name: 'Red Dog Boost', cat: 'bonus', blurb: 'Player-favoured · two-card spread · 102% return', mod: reddogBoost, art: lobby.artRedDog },
+  { id: 'sixsymbols', name: 'Six Symbols', cat: 'table', blurb: 'Three dice · six symbols · 96.13% return', mod: sixSymbols, art: lobby.artSixSymbols },
+  { id: 'sixsymbolsboost', name: 'Six Symbols Boost', cat: 'bonus', blurb: 'Player-favoured · three dice · 102% return', mod: sixSymbolsBoost, art: lobby.artSixSymbols },
+  { id: 'twodiceboost', name: 'Two Dice Total Boost', cat: 'bonus', blurb: 'Player-favoured · two dice · about 102% return', mod: twodiceBoost, art: lobby.artTwoDice },
+  { id: 'ladder', name: 'Ladder', cat: 'table', blurb: 'Climb five rungs · cash out any time · 96% return', mod: ladder, art: lobby.artLadder },
+  { id: 'ladderboost', name: 'Ladder Boost', cat: 'bonus', blurb: 'Player-favoured · climb five rungs · 102% return', mod: ladderBoost, art: lobby.artLadder },
+  { id: 'overunder', name: 'Over or Under Seven', cat: 'table', blurb: 'Two dice · over or under · a seven loses both · 95.83% return', mod: overunder, art: lobby.artOverUnder },
+  { id: 'overunderboost', name: 'Over or Under Seven Boost', cat: 'bonus', blurb: 'Player-favoured · two dice · 102% return', mod: overunderBoost, art: lobby.artOverUnder },
+  { id: 'lucky5boost', name: 'Lucky Five Boost', cat: 'bonus', blurb: 'Player-favoured · five reels · three lines · 102% return', mod: lucky5Boost, art: lobby.artLucky5 },
+  { id: 'samecolor', name: 'Same Colour Pair', cat: 'table', blurb: 'Two cards · both red or both black · 96.08% return', mod: sameColour, art: lobby.artSameColour },
+  { id: 'sixcount', name: 'Six Count', cat: 'table', blurb: 'Four dice · count the sixes · 95.99% return', mod: sixCount, art: lobby.artSixCount },
+  { id: 'coinstreak', name: 'Coin Streak', cat: 'table', blurb: 'Five coin flips · cash out any time · 96% return', mod: coinStreak, art: lobby.artCoinStreak },
+  { id: 'diceduel', name: 'Dice Duel', cat: 'table', blurb: 'You vs the house · two dice each · push on a tie · 96% return', mod: diceDuel, art: lobby.artDiceDuel },
+  { id: 'pickthree', name: 'Pick Three of Ten', cat: 'table', blurb: 'Pick three of ten · two or three matches pay · 96% return', mod: pickThree, art: lobby.artPickThree },
+  { id: 'doubles', name: 'Lucky Doubles', cat: 'table', blurb: 'Two dice · matching faces win 4.76× · 96% return', mod: doubles, art: lobby.artDoubles },
+  { id: 'acehunt', name: 'Ace Hunt', cat: 'table', blurb: 'One card · find an ace · 11.5× · 96% return', mod: aceHunt, art: lobby.artAceHunt },
+  { id: 'suithunt', name: 'Suit Hunt', cat: 'table', blurb: 'Pick a suit · one card · 2.84× · 96% return', mod: suitHunt, art: lobby.artSuitHunt },
+  { id: 'wildtriple', name: 'Crown Wild Triple', cat: 'slots', blurb: 'Three reels · one line · crowns are wild · 95.90% return', mod: wildTriple, art: lobby.artWildTriple },
+  { id: 'bellbonus', name: 'Bell Bonus', cat: 'slots', blurb: 'Three reels · three bells give a free spin · 96.03% return', mod: bellBonus, art: lobby.artBellBonus },
+  { id: 'stardouble', name: 'Star Double', cat: 'slots', blurb: 'Three reels · stars are wild and double a win · 96.18% return', mod: starDouble, art: lobby.artStarDouble },
+  { id: 'rising', name: 'Rising Three', cat: 'table', blurb: 'Three cards · each higher than the last · 95.94% return', mod: rising, art: lobby.artRising },
+  { id: 'twin', name: 'Twin Cards', cat: 'table', blurb: 'Two cards · matching rank pays 15.32× · 96% return', mod: twin, art: lobby.artTwin },
+  { id: 'tworeel', name: 'Twin Reels', cat: 'slots', blurb: 'Two reels · one line · matching pair wins · 96% return', mod: twoReel, art: lobby.artTwoReel },
+  { id: 'tworeelboost', name: 'Twin Reels Boost', cat: 'bonus', blurb: 'Player-favoured · two reels · 102% return', mod: twoReelBoost, art: lobby.artTwoReel },
+  { id: 'neighbour', name: 'Neighbour Dice', cat: 'table', blurb: 'Two dice · faces one apart win 2.46× · 96% return', mod: neighbour, art: lobby.artNeighbour },
+  { id: 'alldiff', name: 'All Different', cat: 'table', blurb: 'Three dice · three different faces win 0.73× · 96% return', mod: allDifferent, art: lobby.artAllDiff },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
 ];
 
@@ -102,6 +170,40 @@ TRACK_FOR.penalty = 'vault';
 TRACK_FOR.lottery = 'lounge';
 TRACK_FOR.marbles = 'vault';
 TRACK_FOR.bingo = 'lounge';
+TRACK_FOR.fivecard = 'lounge';
+TRACK_FOR.pickbox = 'vault';
+TRACK_FOR.triple = 'gem';
+TRACK_FOR.pickboxboost = 'vault';
+TRACK_FOR.twodice = 'lounge';
+TRACK_FOR.lucky5 = 'gem';
+TRACK_FOR.tripleboost = 'gem';
+TRACK_FOR.reddog = 'lounge';
+TRACK_FOR.reddogboost = 'lounge';
+TRACK_FOR.sixsymbols = 'lounge';
+TRACK_FOR.sixsymbolsboost = 'lounge';
+TRACK_FOR.twodiceboost = 'lounge';
+TRACK_FOR.ladder = 'gem';
+TRACK_FOR.ladderboost = 'gem';
+TRACK_FOR.overunder = 'lounge';
+TRACK_FOR.overunderboost = 'lounge';
+TRACK_FOR.lucky5boost = 'gem';
+TRACK_FOR.samecolor = 'lounge';
+TRACK_FOR.sixcount = 'lounge';
+TRACK_FOR.coinstreak = 'lounge';
+TRACK_FOR.diceduel = 'lounge';
+TRACK_FOR.pickthree = 'lounge';
+TRACK_FOR.doubles = 'lounge';
+TRACK_FOR.acehunt = 'lounge';
+TRACK_FOR.suithunt = 'lounge';
+TRACK_FOR.wildtriple = 'gem';
+TRACK_FOR.bellbonus = 'gem';
+TRACK_FOR.stardouble = 'gem';
+TRACK_FOR.rising = 'lounge';
+TRACK_FOR.twin = 'lounge';
+TRACK_FOR.tworeel = 'gem';
+TRACK_FOR.tworeelboost = 'gem';
+TRACK_FOR.neighbour = 'lounge';
+TRACK_FOR.alldiff = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 

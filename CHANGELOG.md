@@ -19,6 +19,80 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
+## Unreleased: games lane, thirty-four new games
+
+- **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
+  three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
+  Return 96.1768%, exact over all 2,598,960 hands (`tools/simulate-fivecard.mjs`).
+- **Pick a Box** (instant win): six boxes hold 0×, 0.96×, 1.92× or 2.88×; the prizes are shuffled when you deal.
+  Return 96.0000%, exact over all 720 arrangements (`tools/simulate-pickbox.mjs`).
+- **Pick a Box Boost** (player-favoured, instant win): Pick a Box on prizes scaled by 1.02/0.96, so the return is exactly
+  102.0000% (`tools/simulate-pickbox.mjs`).
+- **Triple Seven** (slot): three reels, one payline, 20 stops per reel. Return 96.1125%, exact over all 8,000 stops
+  (`tools/simulate-triple.mjs`).
+- **Triple Seven Boost** (player-favoured, slot): Triple Seven on a boosted paytable. Return 102.0500%, exact over all 8,000 stops
+  (`tools/simulate-triple.mjs`).
+- **Red Dog** (table, card): two cards face up; same rank pays 5:1, adjacent ranks push, and a third card landing between them
+  pays by the gap. Return 96.0014%, exact over all 132,600 three-card draws (`tools/simulate-reddog.mjs`).
+- **Red Dog Boost** (player-favoured, card): Red Dog on a boosted spread. Return 102.0748%, exact over all 132,600 draws
+  (`tools/simulate-reddog.mjs`).
+- **Six Symbols** (table, dice): bet on one of six symbols; each of three dice showing it pays 1.08:1. Return 96.1296%,
+  exact over all 216 rolls (`tools/simulate-symbols.mjs`).
+- **Six Symbols Boost** (player-favoured, dice): Six Symbols at 1.2:1 per matching die. Return 102.1296%, exact over all
+  216 rolls (`tools/simulate-symbols.mjs`).
+- **Two Dice Total Boost** (player-favoured, dice): Two Dice Total with payouts 2% richer. Return 101.94% to 102.00% by total,
+  exact (`tools/simulate-twodice.mjs`).
+- **Ladder** (table): climb up to five rungs (each holds 4 times in 5) and cash out after any rung. Return 95.85% to 96.26%
+  depending on the cash-out point, exact, cents rounded to the nearest (`tools/simulate-ladder.mjs`).
+- **Ladder Boost** (player-favoured, climb): Ladder with a 102% target. Return 101.76% to 102.40% by cash-out point
+  (`tools/simulate-ladder.mjs`).
+- **Over or Under Seven** (table, dice): over (8 to 12) or under (2 to 6) on two dice; a seven loses both. A win pays 1.3:1.
+  Return 95.8333%, exact over all 36 rolls (`tools/simulate-overunder.mjs`).
+- **Over or Under Seven Boost** (player-favoured, dice): the same bets at 1.45:1. Return 102.0833%, exact (`tools/simulate-overunder.mjs`).
+- **Lucky Five Boost** (player-favoured, slot): Lucky Five with lemons paying 29:1 for three in a row. Return 101.9506%, exact over
+  all 3,200,000 stops (`tools/simulate-lucky5.mjs`).
+- **Same Colour Pair** (table, card): two cards; both red or both black pays 0.96:1, a mixed pair loses. Return 96.0784%,
+  exact over all 2,652 ordered pairs (`tools/simulate-samecolor.mjs`).
+- **Six Count** (table, dice): roll four dice and bet on sixes: one pays 0.2:1, two 1.62:1, three 9:1, four 50:1. Return
+  95.9877%, exact over all 1,296 rolls (`tools/simulate-sixcount.mjs`).
+- **Coin Streak** (table): five fair coin flips; cash out after any flip. 96.0000% at every cash-out point, exact
+  (`tools/simulate-coinstreak.mjs`). Shares the Ladder screen, which now takes its hold chance and rung count as options.
+- **Dice Duel** (table, dice): you and the house each roll two dice; higher wins 0.91:1, equal pushes. Return 96.0069%,
+  exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`).
+- **Pick Three of Ten** (table): pick three numbers from 1 to 10; two of yours among three drawn pay 4:1, all three 9.2:1.
+  Return 96.0000%, exact over all 14,400 pick-and-draw pairs (`tools/simulate-pickthree.mjs`).
+- **Lucky Doubles** (table, dice): roll two dice; a matching pair pays 4.76:1 (6 of 36 rolls). Return 96.0000%, exact
+  over all 36 rolls (`tools/simulate-doubles.mjs`).
+- **Ace Hunt** (table, card): one card from a fresh deck; an ace pays 11.5:1. Return 96.1538%, exact over all 52 cards
+  (`tools/simulate-acehunt.mjs`).
+- **Suit Hunt** (table, card): pick a suit; one card from a fresh deck. Your suit (13 of 52) pays 2.84:1. Return 96.0000%,
+  exact over every card for every suit (`tools/simulate-suithunt.mjs`).
+- **Crown Wild Triple** (slot): three reels, one payline; the crown is wild and stands in for any symbol. Return 95.9000%,
+  exact over all 8,000 stops (`tools/simulate-wildtriple.mjs`).
+- **Bell Bonus** (slot): three reels, one payline; three bells give one free spin on the same reels. Return 96.0275%, exact
+  over all 8,000 stops with the free spin added (`tools/simulate-bellbonus.mjs`).
+- **Star Double** (slot): three reels, one payline; stars are wild and double any win on their line. Return 96.1750%, exact
+  over all 8,000 stops (`tools/simulate-stardouble.mjs`).
+- **Rising Three** (table, card): three cards dealt one at a time; each must rank higher than the one before. A win pays
+  5.95:1. Return 95.9373%, exact over all 132,600 ordered draws (`tools/simulate-rising.mjs`).
+- **Twin Cards** (table, card): two cards face up; a matching rank pays 15.32:1. Return 96.0000%, exact over all 2,652
+  ordered pairs (`tools/simulate-twin.mjs`).
+- **Twin Reels** (slot): two reels, one payline; two matching symbols win (sevens 36:1, bars 16:1, bells 5:1, cherries 1:1).
+  Return 96.0000%, exact over all 100 stops (`tools/simulate-tworeel.mjs`).
+- **Twin Reels Boost** (player-favoured, slot): Twin Reels on a boosted paytable (sevens 38:1, bars 18:1, bells 5.5:1, cherries
+  1:1). Return 102.0000%, exact over all 100 stops (`tools/simulate-tworeel.mjs`).
+- **Neighbour Dice** (table, dice): two dice; faces that differ by exactly one pay 2.46:1 (10 of 36 rolls). Return 96.1111%,
+  exact over all 36 rolls (`tools/simulate-neighbour.mjs`).
+- **All Different** (table, dice): three dice; three different faces (120 of 216 rolls) pay 0.73:1. Return 96.1111%,
+  exact over all 216 rolls (`tools/simulate-alldiff.mjs`).
+- **Two Dice Total** (dice): pick a total of two dice from 2 to 12; each total pays its odds. Return 96.00% on most totals and
+  95.97% on 5 and 9, because payouts are rounded down to whole cents (`tools/simulate-twodice.mjs`).
+- **Lucky Five** (slot): five reels, three paylines, each line pays its own bet from the left. Return 96.1906%, exact over all
+  3,200,000 stops (`tools/simulate-lucky5.mjs`).
+
+Not checked by a person yet: how the screens look on a phone, the lobby tiles by eye, and the sounds (the games reuse
+existing effects). Sic Bo is the version already on main; the games lane did not add a second one.
+
 ## Unreleased: the slots checked, brilliant-cut gems, and 3D art on the lobby
 
 ### Checked: the slots and the new symbols on the reels
@@ -568,6 +642,34 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Sound: the card and win sounds on this table have not been listened to.
 - Motion: the card reveal has been measured from screenshots only; nobody has watched it.
 - The road and the zone glow have not been checked on a touch device.
+
+## UI lane
+
+### Changed: phone-width lobby
+
+- The hero eyebrow ("Dollar tokens · play money only") stays on one line at phone width.
+- Filter chips are smaller on phones, so they take fewer rows.
+- The sound button shows a speaker icon while sound is off, instead of three flat bars that read as "...".
+- Blackjack and roulette on desktop: the 3D scenes no longer sit on a faint dark rectangle. The contact shadow under the table or wheel is smaller, so it no longer tints the whole canvas.
+- Blackjack on desktop: the 3D table shows its whole rail instead of being cut off along the bottom (the felt is 16:12 rather than 16:10).
+- On phones the crown logo (the link back to the lobby) is a 44px square target.
+- Paytables on 320px phones: the symbol column is hidden and the dialog is tighter, so the boosted machines' biggest prizes fit.
+- On a 320px phone the lobby no longer scrolls sideways: "Your numbers" wraps onto two lines inside its button.
+- Chuck-a-luck on a 360px phone: the three dice fit on the screen (they overflowed by 10px).
+- Paytables on phones: the last column (the biggest prizes) no longer runs past the edge of the dialog.
+- "Your numbers" is back in the top bar on phones. It had been hidden on every screen 760px wide or narrower, so phone players could not open their numbers from the lobby.
+- The top bar no longer runs past the edge of the screen on phones: the word "Freeplay" is hidden below 640px (the crown stays).
+- Keno on phones: the 80 numbers sit in 8 columns instead of 10, so the cells are 38px at 390px (was 30px). They are still under the 44px target: 44px cells would need a scrolling board.
+- Crash: the auto cash-out buttons are 44px tall on phones.
+- Phone touch targets: the filter chips, sound button, brand link, back and Paytable links, all buttons, bet steppers and the slot Turbo and Auto buttons are at least 44px.
+- Keyboard focus on a game tile is a lavender ring that keeps the tile's rounded corners (the old focus style squared them off).
+- The hero coin is narrower and sits at the right edge, so less of it shows behind the title.
+- Lobby tile titles and PLAY buttons line up across a row, even when one description wraps to two lines.
+- Lobby tiles in a row share one height: no gold gap under tiles with short descriptions.
+- European Roulette: the betting grid scales down to fit phone widths instead of scrolling sideways and cutting off the right-hand columns. Cells are smaller on phones; a tap target redesign would be a games-lane change.
+
+How it was checked: headless Chromium at 390px and 1280px, with no page errors and no sideways overflow.
+`tools/playtest/smoke.cjs` passed on dice, keno, slots and blackjack. Not checked on a real phone.
 
 ## PR 1: new games, rebalanced slots, themed machines, 3D asset pipeline
 

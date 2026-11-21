@@ -118,9 +118,13 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .filter.on { background: linear-gradient(180deg, #9a63ff, #5a2cc0); border-color: #c5a8ff; box-shadow: 0 0 18px rgba(154, 99, 255, 0.5); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
 .tile { position: relative; display: block; border-radius: 22px; padding: 3px; background: linear-gradient(145deg, #fff1b0, #c88a14 35%, #6a4000 60%, #f0c13a 85%, #fff1b0); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5); transition: transform 0.2s, box-shadow 0.2s; }
+/* keyboard focus keeps the card's own rounded corners (the global focus ring would square them off) */
+.tile:focus-visible { border-radius: 22px; outline: 3px solid #c5a8ff; outline-offset: 5px; }
 .tile:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 36px rgba(247, 201, 72, 0.35); }
 .tile-frame { position: relative; overflow: hidden; border-radius: 19px 19px 0 0; }
-.tile-info { position: relative; padding: 14px 16px 16px; border-radius: 0 0 19px 19px; background: linear-gradient(180deg, #24135e, #130a38); display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+/* tiles in a row share one height: the info panel fills whatever the frame leaves, so no gold gap shows under short blurbs */
+.tile { display: flex; flex-direction: column; }
+.tile-info { flex: 1; position: relative; padding: 14px 16px 16px; border-radius: 0 0 19px 19px; background: linear-gradient(180deg, #24135e, #130a38); display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-content: start; gap: 2px 10px; align-items: center; }
 .tile-title { font-family: var(--display); font-size: 22px; letter-spacing: 0.03em; }
 .tile-blurb { grid-column: 1; color: var(--muted); font-size: 12.5px; line-height: 1.3; min-height: 2.6em; } /* two lines reserved, so every PLAY button lines up */
 .tile-play { grid-row: 1 / span 2; grid-column: 2; font-family: var(--display); letter-spacing: 0.06em; padding: 8px 18px; border-radius: 99px; color: #3a2000; border: 2px solid #fff0b8; background: linear-gradient(180deg, #fff3b0, #ffd24a 45%, #f0a516 55%, #c77f00); box-shadow: 0 4px 0 #8a5200, 0 6px 14px rgba(247, 201, 72, 0.3); }
@@ -395,6 +399,25 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
+/* the tightest phones: smaller paytable values so the boosted machines' decimal prizes stay inside the dialog */
+@media (max-width: 360px) {
+  .paytable th:first-child, .paytable td:first-child { display: none; }
+  .modal { padding: 16px 12px; }
+  .modal-actions { margin: 18px -12px -16px; padding: 16px 12px 16px; bottom: -16px; }
+  .paytable table { margin: 0 -6px; width: calc(100% + 12px); }
+  .paytable th, .paytable td { padding: 3px 2px; }
+  .paytable td { font-size: 12px; }
+}
+/* narrow phones: "Your numbers" wraps onto two lines instead of running past its button */
+@media (max-width: 400px) {
+  .topbar .icon-btn { white-space: normal; line-height: 1.15; text-align: center; }
+  .topbar { gap: 6px; }
+  .topbar .pill { font-size: 15px; }
+}
+/* small screens: the crown logo stays, the word "Freeplay" goes, so the top bar and "Your numbers" fit */
+@media (max-width: 640px) {
+  .brand-name { display: none; }
+}
 /* narrow hero card: let the text use the full width and fade the floating gems behind it */
 @container (max-width: 620px) {
   .hero-gems { opacity: 0.2; width: 80%; }
@@ -410,6 +433,9 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .icon-btn.numbers-btn { order: 9; margin-left: auto; }
 }
 /* small phones: keep the top bar inside the screen. "Your numbers" drops to a second row, so it stays reachable. */
+@media (max-width: 480px) { .rt-grid { zoom: 0.5; min-width: 0; } .rt-wrap { overflow-x: hidden; } }
+@media (max-width: 380px) { .rt-grid { zoom: 0.46; } }
+@media (min-width: 481px) and (max-width: 700px) { .rt-grid { zoom: 0.7; min-width: 0; } .rt-wrap { overflow-x: hidden; } }
 @media (max-width: 560px) {
   #net { display: none; }
   .topbar { flex-wrap: wrap; row-gap: 6px; }
@@ -420,6 +446,37 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .brand-name { font-size: 23px; }
   .crown-ico { width: 28px; height: 28px; }
   .topbar { gap: 8px; }
+  /* keep the hero eyebrow on one line and the filter chips to two short rows */
+  .hero-eyebrow { font-size: 10px; letter-spacing: 0.12em; padding: 3px 10px; }
+  .filters { gap: 6px; }
+  .filter { font-size: 13px; padding: 6px 13px; min-height: 44px; display: inline-flex; align-items: center; }
+  /* touch targets: at least 44px tall on phones (brand, back and Paytable links, buttons) */
+  .icon-btn, .btn, .brand { min-height: 44px; }
+  .icon-btn { min-width: 44px; }
+  .step { width: 44px; height: 44px; }
+  /* paytable on phones: smaller symbols and tighter cells so the last column stays inside the dialog */
+  .paytable img { width: 36px; height: 36px; }
+  .paytable th, .paytable td { padding: 3px 4px; }
+  .paytable td { font-size: 13px; }
+  .crash-autos .crash-auto { min-height: 44px; }
+  /* keno: 80 numbers in 8 columns of 10 rows (not 10 columns) so the cells are bigger on a phone; still no sideways scroll */
+  body .kn-board { grid-template-columns: repeat(8, 1fr); }
+  /* chuck-a-luck: three dice must fit a 360px phone (16px gutters) */
+  .ck-dice .ck-die { width: 92px; height: 92px; font-size: 70px; }
+  /* four dice (six count) set their own inline size, so this needs !important on the tightest phones */
+  .ck-dice .ck-die { width: 60px !important; height: 60px !important; font-size: 44px !important; }
+/* the tightest phones (320px): lucky five's grid and five-card deal's cards are set inline, so these use !important */
+@media (max-width: 340px) {
+  .lk-grid { grid-template-columns: repeat(5, 50px) !important; gap: 6px !important; }
+  .lk-cell { width: 50px !important; height: 50px !important; }
+  .fc-hand .hl-slot { width: 54px !important; }
+  .fc-hand .hl-card { transform: scale(0.45); }
+}
+  .ck-dice { gap: 10px; }
+  .btn-ghost { min-width: 44px; }
+  .brand, .game-head a.back, .link { display: inline-flex; align-items: center; }
+  .brand { min-width: 44px; justify-content: center; }
+  .game-head a.back, .link { min-height: 44px; }
 }
 
 /* "Jump back in": the last few games opened on this device. */

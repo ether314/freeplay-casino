@@ -43,6 +43,6 @@
 .paylines.quiet .pl-core { animation: none; stroke-dasharray: none; stroke-opacity: 0.55; stroke-width: 2.5; }
 
 @media (max-width: 560px) {
-  .pm-btn { padding: 8px 14px; }
+  .pm-btn { padding: 8px 14px; min-height: 44px; }
   .pm-status { font-size: 13px; }
 }

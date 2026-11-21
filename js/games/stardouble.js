@@ -1,0 +1,121 @@
+// Star Double: three reels on one payline. The star is wild and stands in for any symbol; a winning line with a star pays
+// double. Three stars pay the top prize. Return 96.18%, exact over all 8,000 stops (tools/simulate-stardouble.mjs).
+import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { coinShower, winBanner } from '../fx.js';
+import { sfx } from '../audio.js';
+import { randInt } from '../rng.js';
+import { MIN_BET } from '../store.js';
+import { isQuietWin, quietLine } from './playmode.js';
+import { STRIP, STOPS, PAY, DOUBLE, returnFor, profitFor } from './stardouble-math.js';
+
+const CHIPS = [100, 500, 1000, 5000];
+const SPIN_TICKS = 14;
+const TICK_MS = 70;
+const REEL = 'width:96px;height:96px;display:grid;place-items:center;border-radius:16px;background:#fff8e6;box-shadow:inset 0 0 0 2px #d9b25a,0 10px 20px rgba(0,0,0,.4);';
+const symImg = (name) => (name ? h('img', { src: `assets/symbols/${name}.svg`, alt: name, draggable: 'false', style: 'width:72%;height:72%' }) : h('span', { class: 'muted', text: '—' }));
+
+export function mount(root, ctx) {
+  const { store } = ctx;
+  let bet = 500;
+  let busy = false;
+  const offSpace = onSpace(() => spin());
+
+  const reelCells = [0, 1, 2].map(() => h('div', { class: 'sd-reel', style: REEL }, symImg(null)));
+  const message = h('div', { class: 'dice-message', text: 'Set your stake, then spin. Stars are wild and double a win.' });
+  const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
+  const spinBtn = h('button', { class: 'btn btn-primary big', text: 'Spin', onclick: () => spin() });
+  const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
+  const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
+  const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
+  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
+  const payRows = [
+    `Three stars · ${PAY.star}:1`,
+    `Three sevens · ${PAY.seven}:1`,
+    `Three bars · ${PAY.bar}:1`,
+    `Three bells · ${PAY.bell}:1`,
+    `Three cherries · ${PAY.cherry}:1`,
+    `A win with a star pays ${DOUBLE}×`,
+  ].map((text) => h('span', { class: 'ck-pay', text }));
+
+  function setBet(v) {
+    if (busy) return;
+    bet = Math.max(0, Math.min(v, Math.floor(store.getState().balance / 100) * 100));
+    betEl.textContent = fmt(bet);
+    paint();
+  }
+
+  function paint() {
+    spinBtn.disabled = busy || bet < MIN_BET;
+    clearBtn.disabled = busy || bet === 0;
+    halfBtn.disabled = busy || bet < MIN_BET * 2;
+    dblBtn.disabled = busy || bet === 0;
+    chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
+  }
+
+  async function spin() {
+    if (busy) return;
+    if (!ctx.ensurePlayable()) return;
+    if (bet < MIN_BET) return toast('Pick a bet first.');
+    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    busy = true;
+    const stake = bet;
+    paint();
+    message.className = 'dice-message';
+    message.textContent = 'Spinning…';
+    const row = [randInt(STOPS), randInt(STOPS), randInt(STOPS)].map((s) => STRIP[s]);
+    if (!reducedMotion()) {
+      for (let t = 0; t < SPIN_TICKS; t++) {
+        reelCells.forEach((cell) => cell.replaceChildren(symImg(STRIP[randInt(STOPS)])));
+        sfx('tick');
+        await sleep(TICK_MS);
+      }
+    }
+    reelCells.forEach((cell, i) => cell.replaceChildren(symImg(row[i])));
+    sfx('spin');
+    await sleep(reducedMotion() ? 0 : 250);
+    const ret = returnFor(stake, row);
+    if (ret > 0) store.payout(ret);
+    store.finishRound();
+    const profit = profitFor(row);
+    const doubled = row.includes('star') && profit > 0 && profit !== PAY.star;
+    if (ret === 0) {
+      sfx('lose');
+      message.className = 'dice-message lose';
+      message.textContent = 'No win on this spin. Not this time.';
+    } else if (isQuietWin(ret, stake)) {
+      sfx('click');
+      message.className = 'dice-message';
+      message.textContent = quietLine(ret, stake) + '.';
+    } else {
+      sfx('win');
+      message.className = 'dice-message win';
+      message.textContent = `Win! You win ${fmt(ret - stake)}.${doubled ? ' Doubled by a star.' : ''}`;
+      if (profit >= PAY.star || doubled) {
+        coinShower(profit >= PAY.star ? 120 : 70);
+        winBanner(profit >= PAY.star ? 'THREE STARS' : 'STAR DOUBLE', ret - stake);
+      }
+    }
+    busy = false;
+    setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
+    paint();
+  }
+
+  paint();
+  root.append(
+    h(
+      'section',
+      { class: 'game stardouble' },
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Star Double' }), h('span', { class: 'muted small', text: 'Stars wild and double · 96.18% return' })),
+      h('div', { class: 'sd-reels', style: 'display:flex;gap:12px;justify-content:center;margin:18px 0' }, reelCells),
+      message,
+      h('div', { class: 'ck-pays' }, payRows),
+      h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), spinBtn)),
+      h('p', { class: 'hint', text: 'Three reels, one payline. Stars are wild: they stand in for any symbol. A winning line with a star pays double, and three stars pay the top prize. The return is 96.18% on average. Play money.' }),
+    ),
+  );
+  return {
+    unmount() {
+      offSpace();
+    },
+  };
+}
