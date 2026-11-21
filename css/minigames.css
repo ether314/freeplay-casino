@@ -662,3 +662,19 @@
   background: radial-gradient(circle at 40% 35%, #c9ffe0, #22d283 60%, #0d7a48);
   box-shadow: 0 0 22px #22d283, 0 0 0 5px #1a0c33, 0 0 0 7px #d9b25a;
 }
+
+/* Chip history filters */
+.pg-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0 10px;
+}
+.pg-filter {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+.pg-filter.on {
+  background: rgba(255, 226, 138, 0.2);
+  border-color: #ffe28a;
+}

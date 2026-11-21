@@ -50,11 +50,15 @@ export function progressCard() {
 export function mount(root, ctx) {
   const page = h('section', { class: 'pg-page' });
   root.append(page);
+  let filter = 'all'; // chip history filter: all | bet | win | claim
 
   function render() {
     const st = store.getState();
     const lb = levelBar(st.xp);
-    const history = store.getHistory().slice(0, 40);
+    const history = store.getHistory().filter((e) => filter === 'all' || e.k === filter).slice(0, 40);
+    const filterBtns = [['all', 'All'], ['bet', 'Bets'], ['win', 'Wins'], ['claim', 'Daily tokens']].map(([id, label]) =>
+      h('button', { class: 'btn btn-ghost pg-filter' + (filter === id ? ' on' : ''), 'aria-pressed': filter === id ? 'true' : 'false', text: label, onclick: () => { filter = id; render(); } }),
+    );
     const claimBtn = h('button', {
       class: 'btn btn-primary',
       text: store.canClaimDailyBonus() ? 'Claim 25 XP' : 'Claimed today',
@@ -124,10 +128,11 @@ export function mount(root, ctx) {
         ),
       ),
       h('h3', { class: 'pg-h3', text: 'Chip history' }),
-      h('p', { class: 'muted small', text: `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser, newest first. Shows the last 40.` }),
+      h('p', { class: 'muted small', text: `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser, newest first. Shows up to 40.` }),
+      h('div', { class: 'pg-filters' }, filterBtns),
       history.length
         ? h('div', { class: 'pg-table-wrap' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'When' }), h('th', { text: 'Move' }), h('th', { text: 'Where' }), h('th', { text: 'Amount' }), h('th', { text: 'Balance after' }))), h('tbody', {}, rows)))
-        : h('p', { class: 'muted', text: 'No chips have moved yet. Your first bet will show up here.' }),
+        : h('p', { class: 'muted', text: filter === 'all' ? 'No chips have moved yet. Your first bet will show up here.' : 'No moves of this kind yet.' }),
       h('h3', { class: 'pg-h3', text: 'Settings' }),
       h('label', { class: 'pg-setting' }, calm, h('span', { text: 'Fewer flashes and shakes in mini-games (your system reduce-motion setting is always respected)' })),
       h('label', { class: 'pg-setting' }, quiet, h('span', { text: 'Quiet achievement pop-ups (they are still recorded, and their XP still counts)' })),
