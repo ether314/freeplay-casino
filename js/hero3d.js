@@ -60,10 +60,11 @@ export async function mountHero3D(container) {
     coin.rotation.y = t * 0.8 * k + 0.4;
     coin.rotation.x = 0.28 + Math.sin(t * 0.7) * 0.08 * k;
     coin.position.y = Math.sin(t * 1.3) * 0.1 * k;
-    diamond.position.set(Math.cos(t * 0.8) * 1.9, Math.sin(t * 1.1) * 0.6 + 0.5, Math.sin(t * 0.8) * 1.0);
+    diamond.position.set(Math.cos(t * 0.8) * 1.4 + 0.2, Math.sin(t * 1.1) * 0.6 + 0.5, Math.sin(t * 0.8) * 0.9);
     // tilted toward the camera so the table and facets show, rather than the thin edge
     diamond.rotation.set(-0.45, t * 0.9 * k, 0.1);
-    ruby.position.set(Math.cos(t * 0.7 + 3) * 1.45, Math.sin(t * 0.9 + 2) * 0.5 - 0.6, Math.sin(t * 0.7 + 3) * 0.8);
+    // a smaller orbit, centred a little left, so the ruby never reaches the card's edge
+    ruby.position.set(Math.cos(t * 0.7 + 3) * 1.15 - 0.35, Math.sin(t * 0.9 + 2) * 0.5 - 0.6, Math.sin(t * 0.7 + 3) * 0.8);
     ruby.rotation.set(0, t * 0.7 * k + 1, 0.1);
     renderer.render(scene, camera);
   };
