@@ -11,6 +11,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Sic Bo: the version on main (another session's, with single-number bets too). This lane's copy was dropped in the merge.
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+- Thirteen (two cards, values add to 13): 96.0000% exact over all 2,652 ordered pairs. `js/games/thirteen.js`, `thirteen-math.js`, `tools/simulate-thirteen.mjs`.
 - Five Card Aces (five cards, count the aces): 96.1732% exact over all 2,598,960 hands. `js/games/aces5.js`, `aces5-math.js`, `tools/simulate-aces5.mjs`.
 - Red Five Boost (player-favoured five cards): 102.0228% exact. `js/games/redfive-boost.js`, shares `mountRedFive` in `redfive.js`.
 - Face Cards (three cards, count the faces): 96.0633% exact over all 22,100 hands. `js/games/faces.js`, `faces-math.js`, `tools/simulate-faces.mjs`.
