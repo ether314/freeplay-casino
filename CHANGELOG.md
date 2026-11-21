@@ -43,8 +43,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   at full brightness.
 - Checked in headless Chromium at 1280 px: the scene loads with no errors, the coin is clear beside the copy, and the ruby is
   no longer clipped at the card's edge.
-- At 390 px the 3D layer moves up and to the right, behind the title, so the body copy stays clear. Not yet checked: the diamond
-  reads small and pale against the rays.
+- At 390 px the 3D layer moves up and to the right, behind the title, so the body copy stays clear.
+- The hero diamond was tilted toward the camera and enlarged a little (0.8 to 0.95), so its table and facets show, instead of the thin edge
+  it showed while it spun. Checked at 1280 px in headless Chromium.
 
 ### Checked: tablet widths
 

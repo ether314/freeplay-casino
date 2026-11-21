@@ -41,7 +41,7 @@ export async function mountHero3D(container) {
   for (const m of [coinModel, diamondModel, rubyModel]) m.traverse((o) => { if (o.material && 'envMapIntensity' in o.material) o.material.envMapIntensity = 3.2; });
   const coin = normalised(THREE, coinModel, 2.0);
   scene.add(coin);
-  const diamond = normalised(THREE, diamondModel, 0.8);
+  const diamond = normalised(THREE, diamondModel, 0.95);
   const ruby = normalised(THREE, rubyModel, 0.7);
   scene.add(diamond, ruby);
 
@@ -61,7 +61,8 @@ export async function mountHero3D(container) {
     coin.rotation.x = 0.28 + Math.sin(t * 0.7) * 0.08 * k;
     coin.position.y = Math.sin(t * 1.3) * 0.1 * k;
     diamond.position.set(Math.cos(t * 0.8) * 1.9, Math.sin(t * 1.1) * 0.6 + 0.5, Math.sin(t * 0.8) * 1.0);
-    diamond.rotation.set(0, t * 0.9 * k, 0.1);
+    // tilted toward the camera so the table and facets show, rather than the thin edge
+    diamond.rotation.set(-0.45, t * 0.9 * k, 0.1);
     ruby.position.set(Math.cos(t * 0.7 + 3) * 1.45, Math.sin(t * 0.9 + 2) * 0.5 - 0.6, Math.sin(t * 0.7 + 3) * 0.8);
     ruby.rotation.set(0, t * 0.7 * k + 1, 0.1);
     renderer.render(scene, camera);
