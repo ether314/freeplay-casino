@@ -1,0 +1,23 @@
+/* Keno: the 80-number board, picked and drawn numbers, the drawn-ball row and the pay table. Loaded after mines.css. */
+
+.kn-screen { width: min(520px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.kn-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; width: 100%; }
+.kn-count { font-family: var(--display); font-weight: 400; font-size: 20px; color: var(--gold2); font-variant-numeric: tabular-nums; }
+.kn-board { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; width: 100%; padding: 10px; border-radius: 18px; background: linear-gradient(180deg, #2a1a6a, #120a33); border: 2px solid rgba(247, 201, 72, 0.35); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45); }
+.kn-cell { aspect-ratio: 1; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.06); color: var(--text); font-weight: 800; font-size: clamp(10px, 2.4vw, 14px); font-variant-numeric: tabular-nums; padding: 0; transition: transform 0.08s, background 0.15s; }
+.kn-cell:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
+.kn-cell:disabled { cursor: default; }
+.kn-cell.pick { background: linear-gradient(180deg, #9a63ff, #5a2cc0); border-color: #c5a8ff; color: #fff; box-shadow: 0 0 10px rgba(154, 99, 255, 0.5); }
+.kn-cell.drawn.hit { background: linear-gradient(180deg, #2fe0a0, #0e8a4a); border-color: #9dffb0; color: #fff; animation: knPop 0.3s ease-out; }
+.kn-cell.drawn.miss { background: rgba(255, 93, 108, 0.25); color: #ffb3bb; }
+@keyframes knPop { from { transform: scale(0.7); } to { transform: scale(1); } }
+.kn-drawn { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-height: 38px; width: 100%; }
+.kn-ball { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: radial-gradient(circle at 35% 30%, #fff, #c7cbd8 60%, #7a7f92); color: #1b1230; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4); }
+.kn-ball.hit { background: radial-gradient(circle at 35% 30%, #d9ffe8, #2fe0a0 60%, #0e8a4a); color: #06331c; }
+.kn-pays { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.kn-pay { padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 800; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.art-keno { background: radial-gradient(circle at 50% 42%, #1f9a6a, #0a3a2c 72%); }
+.kn-tile { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 22px); gap: 5px; padding: 10px; border-radius: 14px; background: rgba(0, 0, 0, 0.35); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45); }
+.kn-t { width: 22px; height: 22px; border-radius: 6px; background: rgba(255, 255, 255, 0.14); }
+.kn-t.on { background: linear-gradient(180deg, #2fe0a0, #0e8a4a); }
