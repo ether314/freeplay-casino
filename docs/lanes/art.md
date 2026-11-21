@@ -44,8 +44,10 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - [ ] Lobby hero: the coin is dim and violet behind the banner text. The tint comes from `makeEnvironment` in
       `js/three-kit.js`, which the other 3D games share, so changing it needs a check of every 3D game.
 - [x] Backdrops: both redrawn from `backdrops.py`.
-- [ ] Girls (`assets/girls/`): the eight illustrations are unchanged. Redrawing them is a larger job.
-- [ ] Coin: main's ₿ coin conflicts with the app's `$` dollar tokens. Ask before changing it.
+- [x] Girls: all eight redrawn from `tools/assets/girls.py` (see `screenshots/girls-busts.png`).
+- [ ] Currency: main now shows ₿ across the app, but the README says dollar tokens ($). Ask the owner which is intended.
+- [ ] Crown on main reads as a cake with gems rather than a crown, and is about 5 MB. Needs a design pass.
+- [ ] GIMP polish: not run, because GIMP is not installed and installing it needs permission.
 - [ ] Crown GLB on main is about 5 MB and the star about 0.5 MB. Check the file sizes against the lobby's load time.
 - [ ] Sapphire is in `gem.py` but no game uses it.
 
@@ -58,6 +60,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - Gem glints softened and the coin file cut to 86 KB.
 - Redrew both stage backdrops from `backdrops.py`.
 - Merged main, which had its own art track; main's versions of the shared art files were kept.
+- Redrew the eight girls from `girls.py`, and regenerated the model screenshots from main's GLBs.
 - The lobby hero loads the Blender coin, with the old flat coin as a fallback.
 
 ## Goal changes

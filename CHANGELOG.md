@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the eight Pretty Girls redrawn
+
+- All eight heroines (mage, archer, explorer, chef, astronaut, musician, painter, queen) are redrawn from one template,
+  `tools/assets/girls.py`: soft face shading, a rim light down one side, and a distinct hair, headgear and accessory each.
+- `screenshots/girls-busts.png` shows all eight; the game's Pretty Girls reels use them unchanged in path.
+- Checked: `smoke.cjs` on girls, gemhd, vaultrush, blackjack and roulette with no page errors.
+
 ## Art lane: stage backdrops redrawn
 
 - **Gem Rush stage:** the backdrop has light beams, soft bokeh, a perspective stage floor, and faceted crystal clusters
