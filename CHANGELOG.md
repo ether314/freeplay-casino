@@ -10,6 +10,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - The hero eyebrow ("Dollar tokens · play money only") stays on one line at phone width.
 - Filter chips are smaller on phones, so they take fewer rows.
 - The sound button shows a speaker icon while sound is off, instead of three flat bars that read as "...".
+- Blackjack and roulette on desktop: the 3D scenes no longer sit on a faint dark rectangle. The contact shadow under the table or wheel is smaller, so it no longer tints the whole canvas.
 - Blackjack on desktop: the 3D table shows its whole rail instead of being cut off along the bottom (the felt is 16:12 rather than 16:10).
 - On phones the crown logo (the link back to the lobby) is a 44px square target.
 - Paytables on 320px phones: the symbol column is hidden and the dialog is tighter, so the boosted machines' biggest prizes fit.

@@ -379,7 +379,7 @@ export async function createBlackjackScene(container) {
   const sc = document.createElement('canvas');
   sc.width = sc.height = 256;
   const sg = sc.getContext('2d');
-  const sgrad = sg.createRadialGradient(128, 128, 70, 128, 128, 128);
+  const sgrad = sg.createRadialGradient(128, 128, 56, 128, 128, 84);
   sgrad.addColorStop(0, 'rgba(0,0,0,.6)');
   sgrad.addColorStop(1, 'rgba(0,0,0,0)');
   sg.fillStyle = sgrad;
