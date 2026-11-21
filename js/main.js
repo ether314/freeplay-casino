@@ -48,6 +48,7 @@ import * as reddog from './games/reddog.js';
 import * as reddogBoost from './games/reddog-boost.js';
 import * as sixSymbols from './games/symbols.js';
 import * as sixSymbolsBoost from './games/symbols-boost.js';
+import * as twodiceBoost from './games/twodice-boost.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
@@ -101,6 +102,7 @@ const GAMES = [
   { id: 'reddogboost', name: 'Red Dog Boost', cat: 'bonus', blurb: 'Player-favoured · two-card spread · 102% return', mod: reddogBoost, art: lobby.artRedDog },
   { id: 'sixsymbols', name: 'Six Symbols', cat: 'table', blurb: 'Three dice · six symbols · 96.13% return', mod: sixSymbols, art: lobby.artSixSymbols },
   { id: 'sixsymbolsboost', name: 'Six Symbols Boost', cat: 'bonus', blurb: 'Player-favoured · three dice · 102% return', mod: sixSymbolsBoost, art: lobby.artSixSymbols },
+  { id: 'twodiceboost', name: 'Two Dice Total Boost', cat: 'bonus', blurb: 'Player-favoured · two dice · about 102% return', mod: twodiceBoost, art: lobby.artTwoDice },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
 ];
 
@@ -135,6 +137,7 @@ TRACK_FOR.reddog = 'lounge';
 TRACK_FOR.reddogboost = 'lounge';
 TRACK_FOR.sixsymbols = 'lounge';
 TRACK_FOR.sixsymbolsboost = 'lounge';
+TRACK_FOR.twodiceboost = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 

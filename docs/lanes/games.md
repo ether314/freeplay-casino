@@ -12,6 +12,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
 - Lucky Five (five-reel slot, three paylines): 96.1906% exact over 3,200,000 stops. `js/games/lucky5.js`, `lucky5-math.js`, `tools/simulate-lucky5.mjs`.
+- Two Dice Total Boost (player-favoured dice): 101.94% to 102.00% by total. `js/games/twodice-boost.js`, shares `mountTwoDice` in `twodice.js`.
 - Two Dice Total (dice): about 96% (96.00% or 95.97% by total after cent rounding). `js/games/twodice.js`, `twodice-math.js`, `tools/simulate-twodice.mjs`.
 - Pick a Box Boost (player-favoured): 102.0000% exact. `js/games/pickbox-boost.js`, shares `pickbox.js` and `BOOST_PRIZES` in `pickbox-math.js`.
 - Six Symbols Boost (player-favoured dice): 102.1296% exact. `js/games/symbols-boost.js`, shares `mountSymbols` in `symbols.js`.

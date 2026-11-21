@@ -1,6 +1,6 @@
 // Exact check of Two Dice Total: enumerates all 36 rolls and every total a player can bet on.
 // Payouts come from js/games/twodice-math.js, the same code the game runs. Stake of 100 units ($1.00).
-import { TOTALS, ways, returnFor } from '../js/games/twodice-math.js';
+import { TOTALS, ways, returnFor, BOOST_NUM } from '../js/games/twodice-math.js';
 
 const STAKE = 100;
 let rolls = 0;
@@ -24,3 +24,7 @@ for (const t of TOTALS) {
 const worst = Math.min(...TOTALS.map((t) => (ways(t) * returnFor(STAKE, t)) / rolls / STAKE));
 const best = Math.max(...TOTALS.map((t) => (ways(t) * returnFor(STAKE, t)) / rolls / STAKE));
 console.log(`return per total: lowest ${(worst * 100).toFixed(4)}%, highest ${(best * 100).toFixed(4)}% (target 96%, rounded down to whole cents)`);
+
+// Player-favoured variant: the same totals on the boosted numerator. Each total's return is ways/36 × payout (stake 100).
+const boostReturns = TOTALS.map((t) => (ways(t) * returnFor(100, t, BOOST_NUM)) / rolls / STAKE * 100);
+console.log(`Two Dice Total Boost return per total: lowest ${Math.min(...boostReturns).toFixed(4)}%, highest ${Math.max(...boostReturns).toFixed(4)}% (target 102%, rounded down to whole cents)`);

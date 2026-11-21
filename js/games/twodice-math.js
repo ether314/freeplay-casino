@@ -12,4 +12,7 @@ export const ways = (total) => 6 - Math.abs(total - 7);
  * Units returned for a stake (in units, so $1.00 = 100) on a total, rounded down to whole units.
  * The exact return is stake × 0.96 × 36 / ways = stake × 3456 / (100 × ways).
  */
-export const returnFor = (stake, total) => Math.floor((stake * 3456) / (100 * ways(total)));
+export const returnFor = (stake, total, num = 3456) => Math.floor((stake * num) / (100 * ways(total)));
+
+// Player-favoured: 102% before rounding (3672 = 3456 × 1.02 / 0.96). Rounding down to cents gives a little under 102%.
+export const BOOST_NUM = 3672;
