@@ -10,6 +10,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - The hero eyebrow ("Dollar tokens · play money only") stays on one line at phone width.
 - Filter chips are smaller on phones, so they take fewer rows.
 - The sound button shows a speaker icon while sound is off, instead of three flat bars that read as "...".
+- Blackjack on desktop: the 3D table shows its whole rail instead of being cut off along the bottom (the felt is 16:12 rather than 16:10).
 - Phone touch targets: the filter chips, sound button, brand link, back and Paytable links, all buttons, bet steppers and the slot Turbo and Auto buttons are at least 44px.
 - Keyboard focus on a game tile is a lavender ring that keeps the tile's rounded corners (the old focus style squared them off).
 - The hero coin is narrower and sits at the right edge, so less of it shows behind the title.
