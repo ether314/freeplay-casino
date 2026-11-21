@@ -26,8 +26,9 @@ export function sinMount(sin) {
       title: sin.name.toUpperCase(),
       heading: `${sin.name} · Seven Sins`,
       assetDir: 'assets/sins',
-      files: SIN_FILES,
-      labels: SIN_LABELS,
+      // each machine's scatter is its own seal, a medallion that is not one of its regular symbols
+      files: { ...SIN_FILES, star: `${sin.id}-seal` },
+      labels: { ...SIN_LABELS, star: `${sin.name} Seal` },
     });
 }
 
