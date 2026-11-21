@@ -17,6 +17,13 @@ const levelBar = (xp) => {
   return { level, pct, now: xp - from, need: to - from };
 };
 
+function challengeLine() {
+  const c = store.challenge();
+  if (c.done) return 'Done today. The next challenge is tomorrow.';
+  if (c.ready) return 'Complete: claim your XP.';
+  return `${c.rounds} of ${c.goal} table rounds today.`;
+}
+
 function dailyLine() {
   return store.canClaimDailyBonus() ? 'Ready: claim your daily XP bonus' : 'Claimed today. The next bonus is tomorrow.';
 }
@@ -109,6 +116,22 @@ export function mount(root, ctx) {
         'div',
         { class: 'pg-top' },
         h('div', { class: 'pg-level-box' }, h('span', { class: 'pg-eyebrow', text: 'LEVEL' }), h('strong', { class: 'pg-big', text: String(lb.level) }), h('div', { class: 'pg-bar' }, h('i', { style: `width:${lb.pct}%` })), h('p', { class: 'muted small', text: `${lb.now} of ${lb.need} XP to level ${lb.level + 1} · ${st.xp} XP total` })),
+        h(
+          'div',
+          { class: 'pg-daily' },
+          h('span', { class: 'pg-eyebrow', text: 'TODAY\u2019S CHALLENGE' }),
+          h('p', { text: challengeLine() }),
+          h('button', {
+            class: 'btn btn-primary',
+            text: `Claim ${store.CHALLENGE_XP} XP`,
+            disabled: !store.challenge().ready,
+            onclick: () => {
+              const xp = store.claimChallenge();
+              if (xp) toast(`+${xp} XP for today's challenge`);
+            },
+          }),
+          h('p', { class: 'muted small', text: `Play ${store.CHALLENGE_ROUNDS} table rounds in one day (mini-games do not count). Once a day, for XP.` }),
+        ),
         h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' })),
       ),
       h('h3', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),

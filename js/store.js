@@ -7,6 +7,8 @@ export const DAILY_COINS = 10000;
 export const MIN_BET = 100;
 export const DAILY_BONUS_XP = 25;
 export const HISTORY_MAX = 200;
+export const CHALLENGE_ROUNDS = 10;
+export const CHALLENGE_XP = 30;
 
 const pad = (n) => String(n).padStart(2, '0');
 export const today = () => {
@@ -41,6 +43,7 @@ const fresh = () => ({
   history: [], // chip ledger, oldest first: { t, k: 'bet' | 'win' | 'claim', g: game id, a: amount, b: balance after }
   arcade: { best: {}, plays: 0 }, // best score per mini-game id
   dailyBonusDay: null, // the day the XP daily bonus was last claimed
+  challengeDay: null, // the day today's challenge was claimed
   settings: { reducedEffects: false, quietToasts: false }, // mini-games: fewer flashes and shakes (the system reduce-motion setting is always honoured too)
 });
 
@@ -296,8 +299,24 @@ export function resetProgress() {
   state.history = [];
   state.arcade = { best: {}, plays: 0 };
   state.dailyBonusDay = null;
+  state.challengeDay = null;
   save();
   emit();
+}
+
+/** Today's challenge: play CHALLENGE_ROUNDS table rounds in one day for CHALLENGE_XP. Once a day. */
+export function challenge() {
+  const s = rollover(state);
+  const done = s.challengeDay === today();
+  return { rounds: s.roundsToday, goal: CHALLENGE_ROUNDS, done, ready: !done && s.roundsToday >= CHALLENGE_ROUNDS };
+}
+export function claimChallenge() {
+  if (!challenge().ready) return 0;
+  state.challengeDay = today();
+  state.xp += CHALLENGE_XP;
+  save();
+  emit();
+  return CHALLENGE_XP;
 }
 
 export const getHistory = () => [...state.history].reverse();
