@@ -57,7 +57,8 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Red Dog Boost (player-favoured) | Red Dog on a boosted spread: same rank 5.7:1, gap 1 pays 3.5:1 down to 0.09:1 for gap 11 | 102.0748% exact (`node tools/simulate-reddog.mjs`) |
 | Six Symbols Boost (player-favoured) | Six Symbols at 1.2:1 per matching die | 102.1296% exact (`node tools/simulate-symbols.mjs`) |
 | Two Dice Total Boost (player-favoured) | Two Dice Total with each payout 2% richer | 101.94% to 102.00% by total (exact, cents rounded down, `node tools/simulate-twodice.mjs`) |
-| Ladder | Climb up to five rungs; each holds 4 times in 5. Cash out after any rung to keep its multiplier (1.2× to 2.93×); a failed rung loses the stake | 95.68% to 96.00% by cash-out point (exact, cents rounded down, `node tools/simulate-ladder.mjs`) |
+| Ladder | Climb up to five rungs; each holds 4 times in 5. Cash out after any rung to keep its multiplier (1.2× to 2.93×); a failed rung loses the stake | 95.85% to 96.26% by cash-out point (exact, cents rounded to nearest, `node tools/simulate-ladder.mjs`) |
+| Ladder Boost (player-favoured) | Ladder with richer multipliers for a 102% target | 101.76% to 102.40% by cash-out point (exact, cents rounded to nearest, `node tools/simulate-ladder.mjs`) |
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
 
 Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time with

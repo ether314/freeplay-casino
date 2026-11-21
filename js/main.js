@@ -50,6 +50,7 @@ import * as sixSymbols from './games/symbols.js';
 import * as sixSymbolsBoost from './games/symbols-boost.js';
 import * as twodiceBoost from './games/twodice-boost.js';
 import * as ladder from './games/ladder.js';
+import * as ladderBoost from './games/ladder-boost.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
@@ -105,6 +106,7 @@ const GAMES = [
   { id: 'sixsymbolsboost', name: 'Six Symbols Boost', cat: 'bonus', blurb: 'Player-favoured · three dice · 102% return', mod: sixSymbolsBoost, art: lobby.artSixSymbols },
   { id: 'twodiceboost', name: 'Two Dice Total Boost', cat: 'bonus', blurb: 'Player-favoured · two dice · about 102% return', mod: twodiceBoost, art: lobby.artTwoDice },
   { id: 'ladder', name: 'Ladder', cat: 'table', blurb: 'Climb five rungs · cash out any time · 96% return', mod: ladder, art: lobby.artLadder },
+  { id: 'ladderboost', name: 'Ladder Boost', cat: 'bonus', blurb: 'Player-favoured · climb five rungs · 102% return', mod: ladderBoost, art: lobby.artLadder },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
 ];
 
@@ -141,6 +143,7 @@ TRACK_FOR.sixsymbols = 'lounge';
 TRACK_FOR.sixsymbolsboost = 'lounge';
 TRACK_FOR.twodiceboost = 'lounge';
 TRACK_FOR.ladder = 'gem';
+TRACK_FOR.ladderboost = 'gem';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 

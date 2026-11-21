@@ -6,19 +6,20 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { RUNGS, P_HOLD, multiplierAt, returnFor } from './ladder-math.js';
+import { RUNGS, P_HOLD, multiplierAt, returnFor, TARGET, BOOST_TARGET } from './ladder-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const RUNG_MS = 420;
 
-export function mount(root, ctx) {
+/** Shared by Ladder (96%) and Ladder Boost (102%): same climb, different cash-out multipliers and labels. */
+export function mountLadder(root, ctx, { target, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
   let climbing = null; // { stake, rungs } while a climb is live
   const offSpace = onSpace(() => (climbing ? cashOut() : start()));
 
-  const rungEls = Array.from({ length: RUNGS }, (_, i) => h('div', { class: 'ck-num lad-rung', style: 'width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 14px', 'aria-label': `Rung ${i + 1}` }, h('span', { text: `Rung ${i + 1}` }), h('strong', { text: `${multiplierAt(i + 1).toFixed(2)}×` })));
+  const rungEls = Array.from({ length: RUNGS }, (_, i) => h('div', { class: 'ck-num lad-rung', style: 'width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 14px', 'aria-label': `Rung ${i + 1}` }, h('span', { text: `Rung ${i + 1}` }), h('strong', { text: `${multiplierAt(i + 1, target).toFixed(2)}×` })));
   const ladderEl = h('div', { class: 'lad-ladder', style: 'display:grid;gap:8px;width:min(340px,100%);margin:0 auto' }, rungEls.slice().reverse());
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then start the climb.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
@@ -78,7 +79,7 @@ export function mount(root, ctx) {
     if (!held) return lose();
     climbing.rungs++;
     sfx('tick');
-    message.textContent = `Rung ${climbing.rungs} held: ${multiplierAt(climbing.rungs).toFixed(2)}×.`;
+    message.textContent = `Rung ${climbing.rungs} held: ${multiplierAt(climbing.rungs, target).toFixed(2)}×.`;
     busy = false;
     if (climbing.rungs === RUNGS) return settle(climbing.rungs, true); // the top rung cashes out itself
     paint();
@@ -103,7 +104,7 @@ export function mount(root, ctx) {
 
   function settle(k, top) {
     const stake = climbing.stake;
-    const ret = returnFor(stake, k);
+    const ret = returnFor(stake, k, target);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     climbing = null;
@@ -130,11 +131,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game ladder' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Ladder' }), h('span', { class: 'muted small', text: 'Climb 5 rungs · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       ladderEl,
       message,
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), startBtn), h('div', { class: 'dice-bet-tools', style: 'justify-content:center;margin-top:10px' }, climbBtn, cashBtn)),
-      h('p', { class: 'hint', text: 'Each rung holds 4 times in 5. Cash out after any rung to keep its multiplier; a failed rung loses the stake. Cashing out at any rung returns about 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
@@ -142,4 +143,13 @@ export function mount(root, ctx) {
       offSpace();
     },
   };
+}
+
+export function mount(root, ctx) {
+  return mountLadder(root, ctx, {
+    target: TARGET,
+    title: 'Ladder',
+    subtitle: 'Climb 5 rungs · 96% return',
+    note: 'Each rung holds 4 times in 5. Cash out after any rung to keep its multiplier; a failed rung loses the stake. Cashing out at any rung returns about 96% on average. Play money.',
+  });
 }
