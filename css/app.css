@@ -392,6 +392,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 /* narrow phones: "Your numbers" wraps onto two lines instead of running past its button */
 @media (max-width: 400px) {
   .topbar .icon-btn { white-space: normal; line-height: 1.15; text-align: center; }
+  .topbar { gap: 6px; }
+  .topbar .pill { font-size: 15px; }
 }
 /* small screens: the crown logo stays, the word "Freeplay" goes, so the top bar and "Your numbers" fit */
 @media (max-width: 640px) {
@@ -431,5 +433,6 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .ck-dice { gap: 10px; }
   .btn-ghost { min-width: 44px; }
   .brand, .game-head a.back, .link { display: inline-flex; align-items: center; }
+  .brand { min-width: 44px; justify-content: center; }
   .game-head a.back, .link { min-height: 44px; }
 }
