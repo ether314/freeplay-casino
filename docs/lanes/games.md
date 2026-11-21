@@ -11,6 +11,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Sic Bo: the version on main (another session's, with single-number bets too). This lane's copy was dropped in the merge.
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+- All Different (three dice): 96.1111% exact over all 216 rolls. `js/games/alldiff.js`, `alldiff-math.js`, `tools/simulate-alldiff.mjs`.
 - Neighbour Dice (dice): 96.1111% exact over all 36 rolls. `js/games/neighbour.js`, `neighbour-math.js`, `tools/simulate-neighbour.mjs`.
 - Twin Reels Boost (player-favoured two-reel slot): 102.0000% exact. `js/games/tworeel-boost.js`, shares `mountTwoReel` in `tworeel.js`.
 - Twin Reels (two-reel slot): 96.0000% exact over all 100 stops. `js/games/tworeel.js`, `tworeel-math.js`, `tools/simulate-tworeel.mjs`.
