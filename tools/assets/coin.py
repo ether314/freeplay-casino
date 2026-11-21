@@ -1,92 +1,85 @@
-# Builds a play-money gold token: a bevelled disc, a raised rim, and a raised dollar sign on both faces.
-# Exports assets/3d/coin-gold.glb. Run with: python tools/assets/coin.py   (needs the `bpy` package)
-# The disc is kept at 64 sides: it repeats on every reel, so the triangle count stays low.
-import os, sys, math, bpy
+# Builds the gold coin: a bevelled disc, a raised rim bead on each face, and a raised ₿ on the face (set in Inter ExtraBold,
+# SIL Open Font License). PBR gold. Exports assets/3d/coin-gold.glb.
+# Run with Python that has the bpy package installed (pip install bpy), for example:  python tools/assets/coin.py
+import os
+import bpy
 from mathutils import Vector
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "assets", "3d", "coin-gold.glb")
-sys.path.insert(0, HERE)
-import rig
-
-DISC_R, DISC_H = 1.0, 0.14
-RIM_R, RIM_MINOR = 0.9, 0.055
-
-rig.new_scene()
+# Inter ExtraBold carries U+20BF (the bitcoin sign). Set COIN_FONT to its path if it is not in the default place.
+FONT = os.environ.get("COIN_FONT", "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf")
+R = 1.0  # coin radius
+T = 0.16  # coin thickness
+bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def gold(name, colour=(1.0, 0.74, 0.25, 1), roughness=0.2):
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    b = m.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = colour
-    b.inputs["Metallic"].default_value = 1.0
-    b.inputs["Roughness"].default_value = roughness
-    return m
+def gold(name, color, roughness):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True  # bpy 5 deprecates this for new materials; it still works
+    bsdf = mat.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = (*color, 1)
+    bsdf.inputs["Metallic"].default_value = 1.0
+    bsdf.inputs["Roughness"].default_value = roughness
+    return mat
 
 
-def apply_bevel(obj, width, segments=3):
-    bpy.context.view_layer.objects.active = obj
-    obj.select_set(True)
-    mod = obj.modifiers.new("Bevel", "BEVEL")
-    mod.width = width
-    mod.segments = segments
-    bpy.ops.object.modifier_apply(modifier="Bevel")
+GOLD = gold("Gold", (1.0, 0.72, 0.22), 0.22)
+BRIGHT = gold("Gold Emblem", (1.0, 0.8, 0.36), 0.3)
 
-
-def smooth(obj):
-    bpy.context.view_layer.objects.active = obj
-    bpy.ops.object.shade_smooth()
-
-
-disc_mat = gold("Gold")
-bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=DISC_R, depth=DISC_H)
+# 1. The disc: 64 sides, with a small bevel so the edge catches the light.
+bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=R, depth=T)
 disc = bpy.context.active_object
 disc.name = "Coin"
-apply_bevel(disc, 0.035)
-smooth(disc)
-disc.data.materials.append(disc_mat)
+bpy.ops.object.shade_smooth()
+bpy.ops.object.modifier_add(type="BEVEL")
+disc.modifiers["Bevel"].width = 0.03
+disc.modifiers["Bevel"].segments = 3
+bpy.ops.object.modifier_apply(modifier="Bevel")
+disc.data.materials.append(GOLD)
 
-# Raised rim on each face: a torus sitting just inside the bevel
-relief_mat = gold("Gold-relief", (1.0, 0.66, 0.18, 1), 0.3)
-for z in (DISC_H / 2 + 0.005, -(DISC_H / 2 + 0.005)):
-    bpy.ops.mesh.primitive_torus_add(major_radius=RIM_R, minor_radius=RIM_MINOR, major_segments=56, minor_segments=8, location=(0, 0, z))
-    rim = bpy.context.active_object
-    rim.name = "Rim"
-    smooth(rim)
-    rim.data.materials.append(disc_mat)
+# 2. A raised bead around each face, close to the edge: a reeded rim that reads as a real coin.
+parts = [disc]
+for z in (T / 2, -T / 2):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R * 0.9, minor_radius=0.035, major_segments=80, minor_segments=10, location=(0, 0, z))
+    bead = bpy.context.active_object
+    bead.name = "Rim"
+    bpy.ops.object.shade_smooth()
+    bead.data.materials.append(GOLD)
+    parts.append(bead)
 
+# 3. The ₿ on the front face, extruded a little, then fitted to about 60% of the diameter.
+if not os.path.exists(FONT):
+    raise SystemExit(f"Missing font for the coin face: {FONT}")
+font = bpy.data.fonts.load(FONT)
+bpy.ops.object.text_add(location=(0, 0, T / 2))
+sign = bpy.context.active_object
+sign.name = "Bitcoin sign"
+sign.data.body = "₿"
+sign.data.font = font
+sign.data.extrude = 0.02
+sign.data.bevel_depth = 0.006
+sign.data.bevel_resolution = 2
+sign.data.align_x = "CENTER"
+sign.data.align_y = "CENTER"
+bpy.ops.object.convert(target="MESH")
+sign.data.materials.append(BRIGHT)
+bpy.ops.object.origin_set(type="ORIGIN_GEOMETRY", center="BOUNDS")
+sign.location = (0, 0, T / 2)
+height = max(sign.dimensions.x, sign.dimensions.y)
+sign.scale = sign.scale * (1.2 / height)  # the glyph's larger side becomes 1.2 units (about 60% of the coin)
+bpy.context.view_layer.update()
+parts.append(sign)
 
-# Dollar sign on both faces, extruded, bevelled and centred on the disc
-def dollar(z, flip):
-    bpy.ops.object.text_add(location=(0, 0, 0))
-    t = bpy.context.active_object
-    t.name = "Dollar"
-    t.data.body = "$"
-    t.data.align_x = "CENTER"
-    t.data.align_y = "CENTER"
-    t.data.extrude = 0.03
-    t.data.bevel_depth = 0.008
-    t.data.bevel_resolution = 0
-    t.data.resolution_u = 2
-    bpy.ops.object.convert(target="MESH")
-    t = bpy.context.active_object
-    bpy.ops.object.origin_set(type="ORIGIN_GEOMETRY", center="BOUNDS")
-    # fit the glyph to about 1.1 units tall and centre it on the face
-    scale = 1.05 / max(t.dimensions)
-    t.scale = (scale, scale, scale)
-    t.location = (0, 0, z)
-    if flip:
-        t.rotation_euler = (0, math.pi, 0)  # reads correctly from the back
-    t.data.materials.clear()
-    t.data.materials.append(relief_mat)
-    bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
-    return t
+# Join everything into one mesh. The sprite script moves each mesh in a file to the origin, so separate parts would lose
+# their raised offsets (the emblem and the rims would sink into the disc); one joined mesh keeps its shape.
+bpy.ops.object.select_all(action="DESELECT")
+for p in parts:
+    p.select_set(True)
+bpy.context.view_layer.objects.active = disc
+bpy.ops.object.join()
+disc.name = "Coin"
 
-
-dollar(DISC_H / 2 + 0.01, flip=False)
-dollar(-(DISC_H / 2 + 0.01), flip=True)
-
-os.makedirs(os.path.dirname(os.path.abspath(OUT)), exist_ok=True)
-bpy.ops.object.select_all(action="SELECT")
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
 bpy.ops.export_scene.gltf(filepath=os.path.abspath(OUT), export_format="GLB", use_selection=True)
-print("EXPORTED", os.path.abspath(OUT), os.path.getsize(os.path.abspath(OUT)), "bytes")
+print("EXPORTED", os.path.abspath(OUT), os.path.getsize(os.path.abspath(OUT)), "bytes", "parts joined", len(parts))

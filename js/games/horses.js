@@ -1,6 +1,6 @@
 // Horse Race: back one of six horses. Each horse has a 1-in-6 chance to win; a winning bet returns 5.76 times the stake.
-// Return: (1/6) × 5.76 = 96.0000%, checked in tools/simulate-horses.mjs. Whole cents for whole-dollar stakes.
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+// Return: (1/6) × 5.76 = 96.0000%, checked in tools/simulate-horses.mjs. Whole cents for whole-token stakes.
+import { h, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -36,7 +36,7 @@ export function mount(root, ctx) {
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
-  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
+  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: CURRENCY + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
   function setPick(i) {
     if (busy) return;
@@ -68,7 +68,7 @@ export function mount(root, ctx) {
     if (busy) return;
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
-    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
     busy = true;
     const stake = bet;
     paint();

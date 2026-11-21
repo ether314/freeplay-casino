@@ -6,10 +6,10 @@ const binom = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - 
 const exact = MULTS.reduce((a, m, k) => a + (binom(ROWS, k) / 2 ** ROWS) * m, 0);
 console.log(`exact return: ${(exact * 100).toFixed(3)}%`);
 
-// Every stake that is a whole number of dollars gives whole-cent payouts, so no rounding is lost.
+// Every stake that is a whole number of tokens gives whole-cent payouts, so no rounding is lost.
 const stakes = [100, 500, 1000, 5000];
 const allExact = stakes.every((st) => MULTS.every((m) => Math.abs(st * m - Math.round(st * m)) < 1e-6));
-console.log(`payouts are whole cents for every whole-dollar stake: ${allExact}`);
+console.log(`payouts are whole cents for every whole-token stake: ${allExact}`);
 
 // Bin draw from 8 random bits: check the frequency of each bin over 2,000,000 drops.
 const binFor = (draw) => { let n = 0; for (let b = draw; b; b &= b - 1) n++; return n; };

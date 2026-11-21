@@ -1,0 +1,31 @@
+/* Lucky Numbers: the number grid, your picks, the draw and the odds table, plus the lobby tile. Loaded after penalty.css. */
+.lottery { display: grid; gap: 12px; justify-items: center; }
+.lt-panel { width: min(380px, 100%); padding: 14px; border-radius: 22px; background: linear-gradient(180deg, #24135e, #130a38); border: 3px solid rgba(247, 201, 72, 0.4); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); }
+.lt-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.lt-num { aspect-ratio: 1; border-radius: 10px; border: 2px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.06); color: var(--text); font-family: var(--display); font-size: 15px; display: grid; place-items: center; padding: 0; transition: transform 0.12s, background 0.2s, border-color 0.2s; }
+.lt-num:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
+.lt-num:disabled { opacity: 0.4; cursor: default; }
+.lt-num:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.lt-num.on { background: linear-gradient(180deg, #fff3b0, #ffd24a 55%, #f0a516); color: #3a2000; border-color: #fff0b8; box-shadow: 0 3px 0 #8a5200; transform: translateY(-1px); }
+.lt-num.drawn { border-color: #9dffc8; box-shadow: 0 0 10px rgba(34, 210, 131, 0.5); }
+.lt-num.on.hit { animation: ltHit 0.8s ease 2; }
+@keyframes ltHit { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); box-shadow: 0 0 20px rgba(255, 226, 138, 0.9); } }
+.lt-picks { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.lt-pick { width: 36px; height: 36px; border-radius: 50%; border: 2px dashed rgba(255, 255, 255, 0.25); display: grid; place-items: center; font-family: var(--display); font-size: 15px; color: var(--muted); }
+.lt-pick.set { border: 2px solid #fff0b8; background: linear-gradient(180deg, #fff3b0, #f0a516); color: #3a2000; }
+.lt-draw-wrap { width: min(380px, 100%); display: grid; gap: 8px; justify-items: center; min-height: 66px; }
+.lt-draw { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; min-height: 56px; }
+.lt-ball { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 20px; color: #1b1230; background: radial-gradient(circle at 35% 30%, #fff, #e8e0ff 55%, #9b8ccf); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45); animation: ltDrop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.lt-ball.hit { background: radial-gradient(circle at 35% 30%, #fff8d0, #ffd24a 55%, #b8780a); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 226, 138, 0.8); }
+@keyframes ltDrop { 0% { transform: translateY(-14px) scale(0.8); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.lt-odds { width: min(380px, 100%); display: grid; gap: 6px; padding: 12px 14px; border-radius: 16px; background: rgba(0, 0, 0, 0.22); border: 1px solid var(--line); }
+.lt-odds table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.lt-odds th, .lt-odds td { padding: 4px 0; text-align: left; font-weight: 800; }
+.lt-odds td { text-align: right; font-variant-numeric: tabular-nums; color: var(--gold2); }
+
+.art-lottery { background: radial-gradient(circle at 50% 42%, #3a2a7a, #0a0620 72%); }
+.art-lottery .lt-tile { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 26px); gap: 5px; }
+.art-lottery .lt-tile span { width: 26px; height: 26px; border-radius: 6px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); }
+.art-lottery .lt-tile span.on { background: linear-gradient(180deg, #fff3b0, #f0a516); }
+.art-lottery .lt-balls { position: absolute; z-index: 3; bottom: 18%; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+.art-lottery .lt-balls i { width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #e8e0ff 55%, #9b8ccf); box-shadow: 0 6px 10px rgba(0, 0, 0, 0.45); }

@@ -6,7 +6,7 @@ was done, what has not been checked, and who should check it. Tick an item only 
 ## Sound (nobody has listened)
 
 - [ ] New synthesized effects in `js/audio.js`: `flip`, `tick`, `bust`, `cashout`, `scratch`. Check they are audible, not too loud,
-      and not harsh. Turn Sound on in the top bar first.
+      and not harsh. Sound is on by default now: the first tap starts the music, and M turns it off and on.
 - [ ] Music tracks on the new table games (Dragon Tiger, Chuck-a-luck, Horse Race use the lounge or gem track).
 
 ## Motion (nobody has watched)
@@ -16,6 +16,8 @@ was done, what has not been checked, and who should check it. Tick an item only 
 - [ ] Horse Race: the horses cross their lanes, the winner is shown, and the lanes reset.
 - [ ] Plinko: the ball drops through the pegs and lands in the bin it is supposed to.
 - [ ] Coin Flip: the coin turns and shows the face it landed on.
+- [ ] Baccarat: the two hands are dealt one card at a time, in the order Player, Banker, Player, Banker, then the third cards. The
+      totals update as each card lands, and the winning hand glows.
 
 ## Visual polish (no full pass has been done)
 
@@ -23,13 +25,102 @@ was done, what has not been checked, and who should check it. Tick an item only 
       Measured in a headless browser: 18 game screens have no sideways overflow at 390px. Keno was screenshot and looks fine.
       Not yet checked on a real phone or by a person.
 - [ ] The 3D and flat symbol art on Gem Rush 3D HD looks deliberate, not mixed by accident.
+- [ ] The ₿ symbol renders on a real phone and on Windows and macOS (it showed correctly in headless Chromium on Linux, with a fallback font).
+      Check the chips, the balance and the coin icon read as a currency mark.
 - [ ] Lobby tile artwork for the new games reads clearly.
+
+## Bingo (nobody has played it)
+
+- [ ] Bingo: the caller ball and the card read clearly, and the bingo highlight is easy to spot.
+- [ ] Bingo: the auto-dab default is what a player expects, and the manual mode is clear about when a number may be tapped.
+
+## Marble Race (nobody has watched it)
+
+- [ ] Marble Race: the marbles read as separate and the one you backed is easy to find; the standings read at a glance.
+- [ ] Marble Race: the ramps look like a track, and the wait for a race is not too long (14 to 21 seconds in the headless runs).
+
+## Lucky Numbers (nobody has played it)
+
+- [ ] Lucky Numbers: the draw reads clearly as six balls coming out, and the matched numbers are easy to spot on the grid.
+
+## Penalty Shootout (nobody has played it)
+
+- [ ] Penalty Shootout: the keeper's dive and the ball's flight read clearly, and a save feels like a save.
+- [ ] Penalty Shootout: random diving feels fair, not arbitrary. If it does not, consider a keeper who learns a player's habits.
+
+## Gem Swap (nobody has played it)
+
+- [ ] Gem Swap: the clear and cascade timing reads clearly; a cascade is visibly different from a first clear.
+- [ ] Gem Swap on a phone: the 6x6 board is easy to tap without mis-tapping a neighbour.
+
+## Gems and the lobby (rendered, not judged by an artist)
+
+- [ ] The brilliant-cut gems read as gems at reel size; the diamond is not so bright that it dominates the tiles that show it.
+- [ ] The 3D symbols on the lobby tiles and the hero read as part of the same set as the reels.
+
+## Reel symbols (rendered, not judged by an artist)
+
+- [ ] The seven, crown, star, bars and coin: an artist should judge whether they read as premium gold and gems at reel size.
+- [ ] The gem sprites (ruby, emerald, topaz, amethyst, diamond) still use the older render; they should get the same studio.
+
+## Sic Bo (nobody has played it)
+
+- [ ] Sic Bo: the readout (the dice, the total and any triple) is read at a glance, and the bet that hit is obvious.
+- [ ] Sic Bo: the eight bet buttons are easy to tell apart on a phone.
+
+## Pachinko (nobody has played it)
+
+- [ ] Pachinko: the spread of balls feels fair (the tuning was on the headless physics; nobody has dropped balls by hand).
+- [ ] Pachinko: the tick and coin sounds are not harsh; the tick is rate-limited so a busy board does not buzz.
+
+## 3D tables (checked in screenshots only)
+
+- [ ] Blackjack: the table reads as a table on a real phone and on a real GPU (the headless check used software WebGL).
+- [ ] Blackjack on a phone: the table could be larger; it fits but is small next to the bet controls.
+
+## Three Card Poker (nobody has played it)
+
+- [ ] Three Card Poker: the play and fold decision is clear, and the suggested play hint helps rather than gives the game away.
+- [ ] Three Card Poker: the two hands read clearly on a phone, and the dealer's cards flip in a way that feels like a reveal.
+- [ ] Three Card Poker: the return (97.99% with the suggested play) is the figure the game says it is; a person should check the
+      rules in the text match the table's payouts.
+
+## Gem Breaker (nobody has played it)
+
+- [ ] Gem Breaker: the paddle angle feels controllable, and the ball does not get stuck bouncing flat.
+- [ ] Gem Breaker: the level-up speed-up is fun rather than sudden, and the bounce and brick-break sounds are not harsh.
+
+## Lobby search (nobody has used it)
+
+- [ ] The search box is easy to find on a phone, and the per-filter counts read as useful rather than noisy.
+- [ ] The keyboard focus ring on a game tile is visible on every tile colour.
+
+## Music (nobody has listened to Coin Rush)
+
+- [ ] Coin Rush: the loop sounds bright and not tinny, and the lead line reads as a tune. It plays on Gem Stack and Coin Pusher.
+      Checked only that it starts and shows its name in the Sound panel.
+
+## Craps and the lobby (nobody has played them)
+
+- [ ] Craps: the dice rattle (`dice` sound) and the point chime are audible and not harsh.
+- [ ] Craps: the dice tumble reads as a roll, and the log reads clearly on a phone.
+- [ ] "Jump back in": the chips wrap well on a phone, and the order (newest first) is what a person expects.
+
+## Free play (nobody has played Gem Stack)
+
+- [ ] Gem Stack: the sway feels fair. A quarter-second reaction should be about 20 px of error, and the bot's runs reach about
+      11 to 13 blocks. Check whether a person can aim it by eye and whether the best height feels worth chasing.
+- [ ] Gem Stack: the "Perfect!" popup and the coin sound on a centred drop, and the collapse sound when a tower falls.
+- [ ] Gem Stack on a phone: a tap on the play area drops a block, and the page does not scroll or zoom during play.
+- [ ] Coin Pusher: the plate pushes coins off the edge at a pace that feels right, and the coins read as coins on the shelf.
+      Headless tapping pushed off 46 coins in 40 seconds; nobody has played it.
+- [ ] Coin Pusher: a coin dropped right on the plate or on a pile does not stick in the pile or pass through the plate.
 
 ## Art (open)
 
 - [ ] The seven Seven Deadly Sins machines still share their seven regular symbols. Each has its own halo wild and seal scatter.
-- [ ] The Blender models (`assets/3d/`) are second passes: the gems have a 16-facet cut, the coin has a raised rim and `$`. The gem glass (glints softened, still worth a look) and the coin's look in the lobby still need an artist's review.
-- [ ] The GIMP polish (`tools/assets/gimp/polish.sh`) has not run: GIMP is not installed here, so no sprite has been polished. It is a light sharpen and has not been judged against a stronger brief.
+- [ ] The Blender models (`assets/3d/`) are first passes: the gem glass needs artist review. The coin now has a design (a raised ₿ on the face, a rim bead on each side) and is rendered on the Vault Rush reels; it has not been judged by an artist.
+- [ ] The GIMP polish (`tools/assets/gimp/polish.sh`) is a light sharpen; it has not been judged against a stronger brief.
 
 ## Pull requests
 

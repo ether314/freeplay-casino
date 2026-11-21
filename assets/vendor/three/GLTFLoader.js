@@ -1,3 +1,7 @@
+/**
+ * Vendored from three.js r187 (examples/jsm), MIT License, Copyright 2010-2026 three.js authors.
+ * Imports rewritten to the self-hosted three.module.js. Do not edit; replace the whole file to upgrade.
+ */
 import {
 	AnimationClip,
 	Bone,
@@ -64,7 +68,7 @@ import {
 	VectorKeyframeTrack,
 	SRGBColorSpace,
 	InstancedBufferAttribute
-} from '../three.module.js';
+} from './three.module.js';
 import { toTrianglesDrawMode } from './BufferGeometryUtils.js';
 import { clone } from './SkeletonUtils.js';
 

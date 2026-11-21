@@ -1,6 +1,6 @@
 # Builds the remaining Gem Rush symbols as beveled, extruded 3D shapes: star, seven, crown and gold bars.
 # Each becomes assets/3d/<name>.glb. Run: python tools/assets/symbols3d.py   (needs the `bpy` package)
-import os, math, bpy, bmesh, mathutils
+import os, math, bpy, bmesh
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "assets", "3d")
 
@@ -11,7 +11,7 @@ SHAPES = {
     "crown": [(-0.8, -0.6), (0.8, -0.6), (0.9, 0.3), (0.6, 0.05), (0.4, 0.6), (0.0, 0.1), (-0.4, 0.6), (-0.6, 0.05), (-0.9, 0.3)],
 }
 MATERIALS = {
-    "gold": ((1.0, 0.72, 0.24, 1), 0.92, 0.2),  # metal: the stage world is lit now, so the gold reflects it and reads gold, not black
+    "gold": ((1.0, 0.78, 0.30, 1), 0.55, 0.3),  # partly metallic: a fully metallic gold reflects the dark stage and reads black
     "ruby": ((0.42, 0.01, 0.04, 1), 0.0, 0.1),
 }
 
@@ -38,9 +38,6 @@ def extrude_outline(points, depth=0.45):
     me = bpy.data.meshes.new("Shape")
     bm.to_mesh(me)
     bm.free()
-    # the outline is drawn in the XY plane, which is flat on the ground in Blender (Z up). Stand it up, so the
-    # letter faces the front (-Y) and reads upright in the sprite and the preview.
-    me.transform(mathutils.Matrix.Rotation(math.pi / 2, 4, "X"))
     return me
 
 def finish(name, obj, mat, bevel=0.05):

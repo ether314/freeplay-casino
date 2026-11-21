@@ -4,7 +4,7 @@
 // 96% / x for every x of 1.00× or more. Cashing out at x therefore returns 96% of the stake on average, whatever
 // target you pick. A crash point under 1.00× (about 4% of rounds) is a bust.
 // The climb is just the display: the outcome is fixed the moment the round starts, and it is never affected by timing.
-import { h, s, fmt, toast, onSpace } from '../ui.js';
+import { h, s, fmt, toast, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -78,7 +78,7 @@ export function mount(root, ctx) {
       h('button', {
         class: 'chip c' + v,
         'aria-label': 'Add ' + fmt(v),
-        text: '$' + v / 100,
+        text: CURRENCY + v / 100,
         onclick: () => {
           sfx('chip');
           setBet(bet + v);
@@ -141,7 +141,7 @@ export function mount(root, ctx) {
     if (round) return;
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
-    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
 
     const crash = drawCrashPoint();
     round = { stake: bet, crash, startedAt: performance.now(), cashedAt: null, cashMult: 0, raf: 0 };

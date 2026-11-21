@@ -1,19 +1,26 @@
 // Original music + sound effects, synthesized live with the Web Audio API (no samples, no existing songs).
-// Everything is OFF until the player turns it on (browsers require a click, and quiet is the default here).
-//   setTrack('lobby' | 'gem' | 'vault' | 'lounge' | null)   sfx(name, arg)   getLevel()
+// Sound is ON by default. Browsers only let audio start after the visitor interacts with the page, so the first press, tap
+// or key starts it (listenForFirstGesture). After that the music follows the screen.
+//   setTrack('lobby' | 'gem' | 'vault' | 'lounge' | 'arcade' | null)   sfx(name, arg)   getLevel()
+//   soundOn() / setSoundOn(on): the one switch the top bar and the M key use
 
 const KEY = 'freeplay.audio';
+const SETTINGS_VERSION = 2; // version 1 stored "off" by default; version 2 is on by default
+const DEFAULTS = { v: SETTINGS_VERSION, music: true, fx: true, vol: 0.7 };
 const state = (() => {
   try {
-    return { music: false, fx: false, vol: 0.7, ...JSON.parse(localStorage.getItem(KEY) || '{}') };
+    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved && saved.v === SETTINGS_VERSION) return { ...DEFAULTS, ...saved };
+    // an older saved choice was made against the old "off" default, so take the new default and keep only the volume
+    return { ...DEFAULTS, vol: saved && typeof saved.vol === 'number' ? saved.vol : DEFAULTS.vol };
   } catch {
-    return { music: false, fx: false, vol: 0.7 };
+    return { ...DEFAULTS };
   }
 })();
 const listeners = new Set();
 const save = () => {
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    localStorage.setItem(KEY, JSON.stringify({ ...state, v: SETTINGS_VERSION }));
   } catch {
     /* ignore */
   }
@@ -367,6 +374,40 @@ const TRACKS = {
     ]),
   },
 
+  // bright arcade pulse, C major: for the free-play games (Gem Stack, Coin Pusher)
+  arcade: {
+    title: 'Coin Rush',
+    bpm: 138,
+    swing: 0,
+    bars: 8,
+    pump: 0.5,
+    chords: [
+      { root: 48, notes: [60, 64, 67] },
+      { root: 45, notes: [57, 60, 64] },
+      { root: 53, notes: [65, 69, 72] },
+      { root: 55, notes: [67, 71, 74] },
+      { root: 48, notes: [60, 64, 67] },
+      { root: 45, notes: [57, 60, 64] },
+      { root: 53, notes: [65, 69, 72] },
+      { root: 55, notes: [67, 71, 74] },
+    ],
+    drums: { kick: 'x...x...x...x...', clap: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.', ohat: '..o...o...o...o.', shaker: 'g.g.g.g.g.g.g.g.' },
+    bass: (c, nc, s) => (s % 4 === 0 ? [c.root, 1] : s % 4 === 2 ? [c.root + 7, 1] : null),
+    bassInst: 'bass',
+    leadInst: 'lead',
+    arp: (c, s) => (s % 2 === 1 ? c.notes[(s >> 1) % c.notes.length] + 12 : null),
+    melody: parseMelody([
+      'C5 . E5 . G5 . C6 . G5 . E5 . C5 . . .',
+      'D5 . E5 . G5 . A5 . G5 . E5 . D5 . C5 - -',
+      'A4 . C5 . E5 . A5 . E5 . C5 . A4 . . .',
+      'G4 . A4 . C5 . E5 - - . D5 . C5 . A4 .',
+      'F5 . A5 . C6 . A5 . F5 . A5 . C6 . . .',
+      'G5 . B5 . D6 . B5 . G5 . D5 . G5 - - .',
+      'E5 . G5 . C6 . G5 . E5 . C5 - - . . .',
+      'G5 . D5 . B4 . D5 . G4 . B4 . D5 - - .',
+    ]),
+  },
+
   // heist funk, D minor
   vault: {
     title: 'Vault Heist',
@@ -662,11 +703,18 @@ const SFX = {
   scratch(t) {
     noise(t, 0.09, fxBus, { type: 'bandpass', freq: 2600, sweep: 1200, q: 0.8, gain: 0.16, a: 0.005 });
   },
+  // dice: a few short rattles, like dice tumbling in a cup
+  dice(t) {
+    [0, 0.045, 0.1, 0.135, 0.19].forEach((dt, i) => noise(t + dt, 0.035, fxBus, { type: 'bandpass', freq: 1900 + i * 260, q: 1.4, gain: 0.2 - i * 0.02, a: 0.001 }));
+  },
   // a cash out: a quick rising bell run
   cashout(t) {
     [72, 76, 79, 84].forEach((m, i) => INST.bell(t + i * 0.06, m, 0.35, 0.7, fxBus));
   },
 };
+
+/** The track definitions, for the checks in tools/ (the melodies must have 16 steps a bar). */
+export const TRACK_DEFS = TRACKS;
 
 export function sfx(name, arg) {
   if (!state.fx || !ctx || ctx.state !== 'running') return;
@@ -708,6 +756,34 @@ export function setMusic(on) {
   save();
   return apply();
 }
+
+/** The one switch: music and effects together. */
+export const soundOn = () => state.music || state.fx;
+export function setSoundOn(on) {
+  state.music = !!on;
+  state.fx = !!on;
+  save();
+  return apply();
+}
+
+/**
+ * Browsers start audio only after a gesture. The first press, tap or key creates the audio context and starts the current
+ * screen's music, so sound is on for everyone from their first interaction, on every screen.
+ */
+let gestureListening = false;
+export function listenForFirstGesture() {
+  if (gestureListening || typeof window === 'undefined') return;
+  gestureListening = true;
+  const unlock = () => {
+    for (const ev of ['pointerdown', 'keydown', 'touchend']) document.removeEventListener(ev, unlock, true);
+    if (!ensure()) return;
+    ctx.resume().then(() => {
+      if (state.music && wanted) startTrack(wanted);
+      notify();
+    }, () => {});
+  };
+  for (const ev of ['pointerdown', 'keydown', 'touchend']) document.addEventListener(ev, unlock, true);
+}
 export function setFx(on) {
   state.fx = !!on;
   save();
@@ -746,13 +822,5 @@ export function getLevel() {
   return Math.min(1, Math.sqrt(sum / levelData.length) * 3.2);
 }
 
-// If the player turned sound on in an earlier visit, resume on their first click (browsers need a gesture).
-if (state.music || state.fx) {
-  const resume = () => {
-    document.removeEventListener('pointerdown', resume);
-    document.removeEventListener('keydown', resume);
-    apply();
-  };
-  document.addEventListener('pointerdown', resume);
-  document.addEventListener('keydown', resume);
-}
+// Sound is on by default: the first press, tap or key starts it (browsers need a gesture before audio can play).
+listenForFirstGesture();
