@@ -34,6 +34,20 @@ export const PAYTABLE = {
   crown:   { 3: 25, 4: 871, 5: 25718 },
 };
 
+// Boosted variant: every payout scaled by 1.02 / 0.99, so the exact return is 102% (player-favoured).
+// Crown five-of-a-kind is solved after rounding to the cent. See tools/simulate-slots-exact.mjs.
+export const BOOST_PAYTABLE = {
+  cherry:  { 3: 0, 4: 20.61, 5: 89.64 },
+  lemon:   { 3: 0, 4: 20.61, 5: 89.64 },
+  grape:   { 3: 2.06, 4: 37.09, 5: 158.67 },
+  bell:    { 3: 3.09, 4: 69.03, 5: 358.55 },
+  bar:     { 3: 5.15, 4: 137.03, 5: 718.12 },
+  seven:   { 3: 8.24, 4: 221.52, 5: 1583.58 },
+  diamond: { 3: 12.36, 4: 400.79, 5: 3168.18 },
+  crown:   { 3: 25.76, 4: 897.39, 5: 26550.79 },
+};
+export const BOOST_SCATTER_PAY = { 3: 2.06, 4: 12.36, 5: 61.82 };
+
 // Scatter pays anywhere on the grid, as a multiple of the TOTAL bet.
 export const SCATTER_PAY = { 3: 2, 4: 12, 5: 60 };
 
@@ -69,7 +83,7 @@ export function gridAt(stops) {
 }
 
 /** Evaluate a grid. Returns { total, wins: [{ type, symbol, count, amount, line?, cells }] } */
-export function evaluate(grid, totalBet) {
+export function evaluate(grid, totalBet, pay = PAYTABLE, scatterPay = SCATTER_PAY) {
   const lineBet = totalBet / LINES;
   const wins = [];
   let total = 0;
@@ -79,14 +93,14 @@ export function evaluate(grid, totalBet) {
 
     let wildCount = 0;
     while (wildCount < 5 && syms[wildCount] === WILD) wildCount++;
-    const wildPay = PAYTABLE[WILD][wildCount] || 0;
+    const wildPay = pay[WILD][wildCount] || 0;
 
     const target = syms.find((s) => s !== WILD);
     let count = 0;
     let symPay = 0;
     if (target && target !== SCATTER) {
       while (count < 5 && (syms[count] === target || syms[count] === WILD)) count++;
-      symPay = PAYTABLE[target]?.[count] || 0; // symbols with no paytable entry (e.g. bonus coins) pay nothing
+      symPay = pay[target]?.[count] || 0; // symbols with no paytable entry (e.g. bonus coins) pay nothing
     }
 
     if (!wildPay && !symPay) return;
@@ -108,7 +122,7 @@ export function evaluate(grid, totalBet) {
   const scatterCells = [];
   grid.forEach((col, reel) => col.forEach((s, row) => { if (s === SCATTER) scatterCells.push([reel, row]); }));
   if (scatterCells.length >= 3) {
-    const amount = SCATTER_PAY[Math.min(5, scatterCells.length)] * totalBet;
+    const amount = scatterPay[Math.min(5, scatterCells.length)] * totalBet;
     wins.push({ type: 'scatter', symbol: SCATTER, count: scatterCells.length, amount, cells: scatterCells });
     total += amount;
   }

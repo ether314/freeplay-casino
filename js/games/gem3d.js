@@ -490,7 +490,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), h('th', { text: '3' }), h('th', { text: '4' }), h('th', { text: '5' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted', text: `Values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The Crown is wild and replaces every symbol except the Star.` }),
         h('p', { class: 'muted', text: `Star pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${SCATTER_PAY[3]}, 4 → ×${SCATTER_PAY[4]}, 5 → ×${SCATTER_PAY[5]}.` }),
-        h('p', { class: 'honest', text: 'Same math as Gem Rush: long-run return is about 93%, so on average the machine keeps about $7 of every $100 wagered.' }),
+        h('p', { class: 'honest', text: 'Same math as Gem Rush: long-run return is 99%, so on average the machine keeps about $1 of every $100 wagered.' }),
       ),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
