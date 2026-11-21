@@ -1,0 +1,7 @@
+/* Pretty Girls: the stage colours and the lobby tile. Loaded after sins.css. */
+.stage.girls { background: radial-gradient(ellipse at 50% 30%, #c0488a 0%, #5a1c5a 45%, #160818 85%); }
+.art-girls { background: radial-gradient(circle at 50% 42%, #e46aa8, #5a1c5a 72%); }
+.art-girls .girl-main { position: relative; z-index: 2; width: 112px; height: 112px; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.5)); }
+.art-girls .girl-side { position: relative; z-index: 2; width: 66px; height: 66px; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45)); }
+.art-girls .girl-side.l { transform: translateX(14px) rotate(-8deg); }
+.art-girls .girl-side.r { transform: translateX(-14px) rotate(8deg); }
