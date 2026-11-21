@@ -45,6 +45,7 @@ import * as twodice from './games/twodice.js';
 import * as lucky5 from './games/lucky5.js';
 import * as tripleBoost from './games/triple-boost.js';
 import * as reddog from './games/reddog.js';
+import * as reddogBoost from './games/reddog-boost.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
@@ -95,6 +96,7 @@ const GAMES = [
   { id: 'lucky5', name: 'Lucky Five', cat: 'slots', blurb: 'Five reels · three lines · 96.19% return', mod: lucky5, art: lobby.artLucky5 },
   { id: 'tripleboost', name: 'Triple Seven Boost', cat: 'bonus', blurb: 'Player-favoured · three reels · 102% return', mod: tripleBoost, art: lobby.artTriple },
   { id: 'reddog', name: 'Red Dog', cat: 'table', blurb: 'Two cards, then a spread · 96% return', mod: reddog, art: lobby.artRedDog },
+  { id: 'reddogboost', name: 'Red Dog Boost', cat: 'bonus', blurb: 'Player-favoured · two-card spread · 102% return', mod: reddogBoost, art: lobby.artRedDog },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
 ];
 
@@ -126,6 +128,7 @@ TRACK_FOR.twodice = 'lounge';
 TRACK_FOR.lucky5 = 'gem';
 TRACK_FOR.tripleboost = 'gem';
 TRACK_FOR.reddog = 'lounge';
+TRACK_FOR.reddogboost = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 

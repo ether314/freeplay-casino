@@ -54,6 +54,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Lucky Five | Five reels, three paylines (top, middle, bottom). Each line takes its own bet and pays from the left: three or more of one symbol. Diamonds pay 200:1 for three, 2000:1 for five | 96.1906% exact (`node tools/simulate-lucky5.mjs`, enumerates all 3,200,000 stops) |
 | Triple Seven Boost (player-favoured) | Triple Seven on a boosted paytable: cherries 17:1, bells 16:1, sevens 200:1 | 102.0500% exact (`node tools/simulate-triple.mjs`) |
 | Red Dog | Two cards face up. Same rank pays 5:1; adjacent ranks push; otherwise a third card between them pays by the gap (3.5:1 for one rank between, down to 0.08:1 for ten). Outside or on an edge loses | 96.0014% exact (`node tools/simulate-reddog.mjs`, enumerates all 132,600 three-card draws) |
+| Red Dog Boost (player-favoured) | Red Dog on a boosted spread: same rank 5.7:1, gap 1 pays 3.5:1 down to 0.09:1 for gap 11 | 102.0748% exact (`node tools/simulate-reddog.mjs`) |
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
 
 Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time with

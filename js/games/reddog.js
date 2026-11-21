@@ -7,7 +7,7 @@ import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { resolve, returnFor, SPREAD, SAME_RANK } from './reddog-math.js';
+import { resolve, returnFor, SPREAD, SAME_RANK, BOOST_SPREAD, BOOST_SAME_RANK } from './reddog-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const SUITS = ['♠', '♥', '♦', '♣'];
@@ -19,7 +19,8 @@ const SIZE = 'width:78px;height:116px;padding:6px 8px;';
 const cardEl = (c) => h('div', { class: 'hl-card flip-in' + (Math.floor(c / 13) % 3 === 1 ? ' red' : ''), style: SIZE, 'aria-label': `${RANK[c % 13]} of ${['spades', 'hearts', 'diamonds', 'clubs'][Math.floor(c / 13)]}` }, h('span', { class: 'hl-r', style: 'font-size:28px', text: RANK[c % 13] }), h('span', { class: 'hl-s', style: 'font-size:22px', text: SUITS[Math.floor(c / 13)] }));
 const ghost = () => h('div', { class: 'hl-slot', style: 'width:78px;height:116px' }, h('div', { class: 'hl-card ghost', style: SIZE }));
 
-export function mount(root, ctx) {
+/** Shared by Red Dog (96%) and Red Dog Boost (102%): same table, different spread, same-rank payout and labels. */
+export function mountRedDog(root, ctx, { spread, same, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -35,7 +36,7 @@ export function mount(root, ctx) {
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
-  const payRows = [`Same rank · ${SAME_RANK}:1`, 'Adjacent ranks · push', `Gap 1 · ${SPREAD[1]}:1`, `Gap 2 · ${SPREAD[2]}:1`, `Gap 3 · ${SPREAD[3]}:1`, 'Outside or on an edge · lose'].map((text) => h('span', { class: 'ck-pay', text }));
+  const payRows = [`Same rank · ${same}:1`, 'Adjacent ranks · push', `Gap 1 · ${spread[1]}:1`, `Gap 2 · ${spread[2]}:1`, `Gap 3 · ${spread[3]}:1`, 'Outside or on an edge · lose'].map((text) => h('span', { class: 'ck-pay', text }));
 
   function setBet(v) {
     if (busy) return;
@@ -66,7 +67,7 @@ export function mount(root, ctx) {
     show();
     const deck = shuffle(Array.from({ length: 52 }, (_, i) => i));
     const [c1, c2, c3] = deck;
-    const first = resolve(c1, c2, -1);
+    const first = resolve(c1, c2, -1, spread, same);
     const reveal = (i, c) => {
       slots[i] = cardEl(c);
       show();
@@ -84,7 +85,7 @@ export function mount(root, ctx) {
       reveal(2, c3);
       sfx('card');
       await sleep(CARD_MS);
-      res = resolve(c1, c2, c3);
+      res = resolve(c1, c2, c3, spread, same);
     }
     const ret = returnFor(stake, res);
     if (ret > 0) store.payout(ret);
@@ -121,7 +122,7 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game reddog' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Red Dog' }), h('span', { class: 'muted small', text: 'Card spread · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       rowEl,
       message,
       h('div', { class: 'ck-pays' }, payRows),
@@ -131,7 +132,7 @@ export function mount(root, ctx) {
         chipRow,
         h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn),
       ),
-      h('p', { class: 'hint', text: 'Two cards, then a third if the first two can spread. Your third card has to land strictly between them. The wider the gap, the bigger the payout. Return is 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
@@ -139,4 +140,14 @@ export function mount(root, ctx) {
       offSpace();
     },
   };
+}
+
+export function mount(root, ctx) {
+  return mountRedDog(root, ctx, {
+    spread: SPREAD,
+    same: SAME_RANK,
+    title: 'Red Dog',
+    subtitle: 'Card spread · 96% return',
+    note: 'Two cards, then a third if the first two can spread. Your third card has to land strictly between them. The wider the gap, the bigger the payout. Return is 96% on average. Play money.',
+  });
 }
