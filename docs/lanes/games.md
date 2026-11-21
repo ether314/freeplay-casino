@@ -11,6 +11,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Sic Bo: the version on main (another session's, with single-number bets too). This lane's copy was dropped in the merge.
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+- Twin Cards (card pair): 96.0000% exact over all 2,652 ordered pairs. `js/games/twin.js`, `twin-math.js`, `tools/simulate-twin.mjs`.
 - Rising Three (card sequence): 95.9373% exact over all 132,600 ordered draws. `js/games/rising.js`, `rising-math.js`, `tools/simulate-rising.mjs`.
 - Star Double (slot: wild star that doubles a win): 96.1750% exact. `js/games/stardouble.js`, `stardouble-math.js`, `tools/simulate-stardouble.mjs`.
 - Bell Bonus (slot with a free spin): 96.0275% exact. `js/games/bellbonus.js`, `bellbonus-math.js`, `tools/simulate-bellbonus.mjs`.
