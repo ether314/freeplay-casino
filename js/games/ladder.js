@@ -12,14 +12,15 @@ const CHIPS = [100, 500, 1000, 5000];
 const RUNG_MS = 420;
 
 /** Shared by Ladder (96%) and Ladder Boost (102%): same climb, different cash-out multipliers and labels. */
-export function mountLadder(root, ctx, { target, title, subtitle, note }) {
+export function mountLadder(root, ctx, { target, title, subtitle, note, p = P_HOLD, rungs = RUNGS }) {
   const { store } = ctx;
+  const HOLD_PER_1000 = Math.round(p * 1000);
   let bet = 500;
   let busy = false;
   let climbing = null; // { stake, rungs } while a climb is live
   const offSpace = onSpace(() => (climbing ? cashOut() : start()));
 
-  const rungEls = Array.from({ length: RUNGS }, (_, i) => h('div', { class: 'ck-num lad-rung', style: 'width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 14px', 'aria-label': `Rung ${i + 1}` }, h('span', { text: `Rung ${i + 1}` }), h('strong', { text: `${multiplierAt(i + 1, target).toFixed(2)}×` })));
+  const rungEls = Array.from({ length: rungs }, (_, i) => h('div', { class: 'ck-num lad-rung', style: 'width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 14px', 'aria-label': `Rung ${i + 1}` }, h('span', { text: `Rung ${i + 1}` }), h('strong', { text: `${multiplierAt(i + 1, target, p).toFixed(2)}×` })));
   const ladderEl = h('div', { class: 'lad-ladder', style: 'display:grid;gap:8px;width:min(340px,100%);margin:0 auto' }, rungEls.slice().reverse());
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then start the climb.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
@@ -49,7 +50,7 @@ export function mountLadder(root, ctx, { target, title, subtitle, note }) {
 
   function paint() {
     startBtn.disabled = busy || !!climbing || bet < MIN_BET;
-    climbBtn.disabled = busy || !climbing || climbing.rungs >= RUNGS;
+    climbBtn.disabled = busy || !climbing || climbing.rungs >= rungs;
     cashBtn.disabled = busy || !climbing || climbing.rungs === 0;
     clearBtn.disabled = busy || !!climbing || bet === 0;
     halfBtn.disabled = busy || !!climbing || bet < MIN_BET * 2;
@@ -75,13 +76,13 @@ export function mountLadder(root, ctx, { target, title, subtitle, note }) {
     busy = true;
     paint();
     if (!reducedMotion()) await sleep(RUNG_MS / 2);
-    const held = randInt(5) < 4; // 4 in 5 to hold
+    const held = randInt(1000) < HOLD_PER_1000; // the chance to hold a rung is p
     if (!held) return lose();
     climbing.rungs++;
     sfx('tick');
-    message.textContent = `Rung ${climbing.rungs} held: ${multiplierAt(climbing.rungs, target).toFixed(2)}×.`;
+    message.textContent = `Rung ${climbing.rungs} held: ${multiplierAt(climbing.rungs, target, p).toFixed(2)}×.`;
     busy = false;
-    if (climbing.rungs === RUNGS) return settle(climbing.rungs, true); // the top rung cashes out itself
+    if (climbing.rungs === rungs) return settle(climbing.rungs, true); // the top rung cashes out itself
     paint();
   }
 
@@ -104,7 +105,7 @@ export function mountLadder(root, ctx, { target, title, subtitle, note }) {
 
   function settle(k, top) {
     const stake = climbing.stake;
-    const ret = returnFor(stake, k, target);
+    const ret = returnFor(stake, k, target, p);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     climbing = null;
