@@ -34,7 +34,7 @@
 @container (max-width: 420px) {
   .hero-text { max-width: none; }
   /* up and to the right, behind the title, so the body copy stays clear */
-  .hero-3d { opacity: 0.5; width: 72%; height: 52%; top: -4%; bottom: auto; right: -8%; }
+  .hero-3d { opacity: 0.5; width: 56%; height: 40%; top: -10%; bottom: auto; right: -14%; }
 }
 
 /* sound control */
