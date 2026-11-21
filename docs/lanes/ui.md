@@ -14,6 +14,7 @@ REVIEW.md are updated.
 
 - [x] Phone width: hero eyebrow stays on one line; filter chips tighter (done, see CHANGELOG "UI lane").
 - [x] Lobby checked at 390px and 1280px: no page errors, no sideways overflow.
+- [x] All 29 game screens at 768px (tablet): no sideways overflow.
 - [ ] Real-phone check (not possible from the cloud session; needs a person).
 - [x] Game screens at 390px: all 29 game routes measured in headless Chromium. No document-level sideways overflow on any of them. Slots and Blackjack screenshots look right.
 - [x] European Roulette at 390px: the grid now scales to fit phones (CSS in app.css). Tap targets are small: a person should judge them; a redesign would be a games-lane change. Previous note:: the betting grid (`.rt-grid`, min-width 660px) scrolls sideways inside `.rt-wrap`, so the right-hand columns are cut off. Fixing it means changing the cell placement in `js/games/roulette.js` (games lane), because the cells use inline grid positions. CSS alone would leave cells about 21px wide, too small to tap. Needs a decision from the games lane or the user.
