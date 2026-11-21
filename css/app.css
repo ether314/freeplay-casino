@@ -353,6 +353,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .paytable td { padding: 3px 8px; text-align: right; font-weight: 800; }
 .paytable td:nth-child(2) { text-align: left; }
 .paytable img { width: 48px; height: 48px; display: block; }
+.paytable img.pt-sprite { width: 68px; height: 68px; object-fit: contain; margin: -10px 0; }
 .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 90; padding: 10px 20px; border-radius: 99px; background: linear-gradient(180deg, #2c1868, #170c3e); border: 1px solid rgba(247, 201, 72, 0.6); font-weight: 800; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); animation: fadein 0.2s; }
 .toast.out { opacity: 0; transition: opacity 0.4s; }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }

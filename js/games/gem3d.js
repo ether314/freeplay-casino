@@ -28,6 +28,11 @@ const circ = (a, b) => {
   return Math.min(d, FACES - d);
 };
 const flatImg = (name) => h('img', { src: `assets/symbols/${name}.svg`, alt: LABEL[name] || name, draggable: 'false' });
+// The paytable icon matches the reel: a rendered sprite when the game has one (cfg.sprites), otherwise the flat art.
+const paytableIcon = (name, sprites) =>
+  sprites?.[name]
+    ? h('img', { class: 'pt-sprite', src: `assets/symbols-3d/${sprites[name]}.png`, alt: LABEL[name] || name, draggable: 'false' })
+    : flatImg(name);
 
 export const DEFAULT_CFG = {
   title: 'GEM RUSH 3D',
@@ -482,7 +487,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
   function showPaytable() {
     if (cfg.paytable) return cfg.paytable();
     const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
-      h('tr', {}, h('td', {}, flatImg(n)), h('td', { text: LABEL[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + PAYTABLE[n][k] }))),
+      h('tr', {}, h('td', {}, paytableIcon(n, cfg.sprites)), h('td', { text: LABEL[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + PAYTABLE[n][k] }))),
     );
     modal({
       title: 'Gem Rush 3D paytable',

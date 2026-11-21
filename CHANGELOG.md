@@ -21,6 +21,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - The coin sprite is re-rendered larger (visible width about 290 of 384 px, up from 198) and the crown slightly larger
   (about 245 of 384, up from 225), so the reel symbols are closer to one size.
 
+### Changed: paytables show the reel symbols
+
+- The Gem Rush 3D HD and Vault Rush 3D paytables show the same rendered sprites as their reels. Gem Rush 3D keeps the flat
+  art, because its reels do. Screenshots of both paytables were checked with no page errors.
+
 ### Changed: gems and the lobby
 
 - The five gems (ruby, emerald, topaz, amethyst, diamond) are now round brilliant cuts built from their real proportions: a 16-sided
