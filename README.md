@@ -14,6 +14,9 @@ After changing files, hard-refresh the page (Ctrl+F5): a change after the `#` in
 
 ## Games
 
+Most games here pay the house's edge. Three **Player-favoured** games (the lobby's "Player-favoured" filter) return 102%
+on average, so the house loses money on them over time. They are there for fun and are marked as such.
+
 Every table and machine is now real 3D (Three.js) with an automatic flat fallback if WebGL is unavailable.
 
 | Game | Rules | Honest long-run return |
@@ -22,11 +25,14 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Vault Rush (Hold & Win) | 3D drum reels, same lines, plus bonus coins: 6+ start respins, 3 respins reset by each new coin, MINI/MINOR/MAJOR coins, GRAND for a full grid | about 93.2% (simulated, 8M spins) |
 | Blackjack | 3D table: 6 decks, dealer stands on all 17s, 3:2, double any two cards, no split yet | about 99% with perfect basic strategy |
 | European Roulette | 3D wheel and ball; single zero, straight 35:1, dozens/columns 2:1, even money 1:1 | 97.3% |
+| Boost Dice (player-favoured) | Dice Roll at a 102% return. The house loses money on average here | 101.99% to 102.00% (exact, `node tools/simulate-bonus.mjs`) |
+| Coin Flip (player-favoured) | Call heads or tails; a right call pays 2.04×. Calls are right half the time | 102% (exact) |
+| Lucky Wheel (player-favoured) | One spin, five segments: 0×, 1.25×, 2.2×, 4.5× and 12×, with a 102% return | 102% (exact, all 100 draws) |
 | Crash | A multiplier climbs from 1.00×; cash out before it crashes. Auto cash out at 1.5×, 2×, 5× or 10×. The crash point is drawn before the climb | 96% at any cash-out target (simulated, `node tools/simulate-crash.mjs`) |
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
 
 Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time with
-`node tools/simulate-slots.mjs`, `node tools/simulate-holdwin.mjs`, `node tools/simulate-dice.mjs` and `node tools/simulate-crash.mjs`.
+`node tools/simulate-slots.mjs`, `node tools/simulate-holdwin.mjs`, `node tools/simulate-dice.mjs`, `node tools/simulate-crash.mjs` and `node tools/simulate-bonus.mjs`.
 
 Vault Rush uses the generic Hold & Win respin mechanic with an original name, theme and art. It is
 not a copy of any commercial game, and the exact rules of any specific game were not verified.

@@ -1,0 +1,27 @@
+/* Player-favoured games: Coin Flip coin, Lucky Wheel, lobby art and the wheel table. Loaded after crash.css. */
+
+/* Coin Flip */
+.cf-screen { width: min(640px, 100%); margin: 0 auto; display: grid; gap: 14px; justify-items: center; padding: 10px 0; }
+.coin3d { position: relative; width: 170px; height: 170px; transform-style: preserve-3d; transform: rotateX(0deg); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.coin-face { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; backface-visibility: hidden; font-family: var(--display); font-size: 74px; color: #3a2000; background: radial-gradient(circle at 35% 30%, #fff7c2, #ffd24a 45%, #d98f0c 80%, #8a5200); border: 6px solid #fff0b8; box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5), inset 0 -8px 14px rgba(120, 70, 0, 0.45); text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6); }
+.coin-face.back { transform: rotateX(180deg); background: radial-gradient(circle at 35% 30%, #e7f7ff, #7be8ff 45%, #2a8fb8 80%, #134a66); border-color: #d6f6ff; color: #0a2a3a; }
+.coin3d:not(.is-flip) { filter: drop-shadow(0 0 16px rgba(247, 201, 72, 0.35)); }
+
+/* Lucky Wheel */
+.wheel-screen { width: min(520px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.wheel-stage { position: relative; width: min(340px, 84vw); aspect-ratio: 1; }
+.wheel-spin { position: absolute; inset: 0; transition: transform 4.2s cubic-bezier(0.12, 0.7, 0.1, 1); }
+.wheel-spin svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.5)); }
+.wheel-pointer { position: absolute; left: 50%; top: -8px; width: 0; height: 0; transform: translateX(-50%); border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 26px solid var(--gold2); filter: drop-shadow(0 3px 0 #8a5200); z-index: 2; }
+.wheel-table { width: min(520px, 100%); border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.wheel-table th, .wheel-table td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+.wheel-table th { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.wheel-table td:last-child, .wheel-table th:last-child { text-align: right; }
+
+/* lobby art for the three Player-favoured games */
+.art-bonus { background: radial-gradient(circle at 50% 42%, #f0a516, #7a3b00 70%); }
+.art-bonus .wheel-art { position: relative; z-index: 2; width: 128px; height: 128px; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5)); }
+.art-bonus .sym.c { width: 112px; z-index: 3; }
+.art-bonus .die { position: relative; z-index: 2; width: 86px; height: 86px; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5)); }
+.art-bonus .die.l { transform: translateX(16px) translateY(8px) rotate(-12deg); }
+.art-bonus .die.r { transform: translateX(-16px) translateY(-6px) rotate(10deg); }

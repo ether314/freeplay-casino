@@ -17,9 +17,9 @@ const MAX_CHANCE = 98;
 const ROLL_MS = 900;
 
 /** Payout multiple (stake included) shown on screen for a win chance in whole percent, rounded down to 2 decimals. */
-export const multiplierFor = (chance) => Math.floor((RTP * 100 * 100) / chance) / 100;
+export const multiplierFor = (chance, rtp = RTP) => Math.floor((rtp * 100 * 100) / chance) / 100;
 /** Payout in units for a stake: the exact 96 / chance, floored to the unit. Only the final unit is rounded, so the return stays at 96%. */
-export const payoutFor = (stake, chance) => Math.floor((stake * RTP * 100) / chance);
+export const payoutFor = (stake, chance, rtp = RTP) => Math.floor((stake * rtp * 100) / chance);
 /** Does roll (1 to 100) win for this mode and chance? */
 export const isWin = (mode, chance, roll) => (mode === 'under' ? roll <= chance : roll > 100 - chance);
 
@@ -37,6 +37,7 @@ function buildTrack() {
 
 export function mount(root, ctx) {
   const { store } = ctx;
+  const rtp = ctx.rtp ?? RTP; // the boosted variant passes its own return
   let mode = 'under';
   let chance = 50;
   let bet = 500;
@@ -107,11 +108,11 @@ export function mount(root, ctx) {
 
   /** Redraws the odds, the track and the buttons from the current choices. */
   function paint() {
-    const m = multiplierFor(chance);
+    const m = multiplierFor(chance, rtp);
     multEl.textContent = fmtMult(m);
     chanceEl.textContent = fmtPct(chance);
-    payoutEl.textContent = fmt(payoutFor(bet, chance));
-    profitEl.textContent = '+' + fmt(payoutFor(bet, chance) - bet);
+    payoutEl.textContent = fmt(payoutFor(bet, chance, rtp));
+    profitEl.textContent = '+' + fmt(payoutFor(bet, chance, rtp) - bet);
     targetEl.textContent = mode === 'under' ? `Win if the roll is ${chance} or less` : `Win if the roll is above ${100 - chance}`;
     track.zone.setAttribute('x', mode === 'under' ? 0 : 100 - chance);
     track.zone.setAttribute('width', chance);
@@ -164,7 +165,7 @@ export function mount(root, ctx) {
     await animateRoll(r);
 
     const won = isWin(mode, chance, r);
-    const ret = won ? payoutFor(stake, chance) : 0;
+    const ret = won ? payoutFor(stake, chance, rtp) : 0;
     if (ret > 0) store.payout(ret);
     store.finishRound();
 
@@ -211,7 +212,7 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game dice' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Dice Roll' }), h('span', { class: 'muted small', text: '1 to 100 · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: ctx.title || 'Dice Roll' }), h('span', { class: 'muted small', text: `1 to 100 · ${Math.round(rtp * 100)}% return` })),
       table,
       h(
         'div',
@@ -226,7 +227,7 @@ export function mount(root, ctx) {
         chipRow,
         h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, doubleBtn, maxBtn, clearBtn), rollBtn),
       ),
-      h('p', { class: 'hint', text: 'Every roll is random from your browser’s crypto RNG. The payout is 96 divided by the win chance, so the return is 96% on average whatever you pick. Short runs swing a lot. Long runs always return less than you staked.' }),
+      h('p', { class: 'hint', text: `Every roll is random from your browser\u2019s crypto RNG. The payout is ${Math.round(rtp * 100)} divided by the win chance, so the return is ${Math.round(rtp * 100)}% on average whatever you pick.${rtp > 1 ? ' This is a player-favoured game: over time the house pays back more than you stake.' : ' Short runs swing a lot. Long runs always return less than you staked.'}` }),
     ),
   );
 

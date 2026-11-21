@@ -13,6 +13,9 @@ import * as blackjack from './games/blackjack.js';
 import * as roulette from './games/roulette.js';
 import * as dice from './games/dice.js';
 import * as crash from './games/crash.js';
+import * as boostDice from './games/boost-dice.js';
+import * as coinflip from './games/coinflip.js';
+import * as wheel from './games/wheel.js';
 
 const GAMES = [
   { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: slots, art: lobby.artSlots },
@@ -22,9 +25,12 @@ const GAMES = [
   { id: 'roulette', name: 'European Roulette', cat: 'table', blurb: 'Single zero · all the classic bets', mod: roulette, art: lobby.artRoulette },
   { id: 'dice', name: 'Dice Roll', cat: 'table', blurb: 'Pick your odds · 1 to 100 · 96% return', mod: dice, art: lobby.artDice },
   { id: 'crash', name: 'Crash', cat: 'table', blurb: 'Cash out before it crashes · auto cash out', mod: crash, art: lobby.artCrash },
+  { id: 'boostdice', name: 'Boost Dice', cat: 'bonus', blurb: 'Player-favoured · 102% return', mod: boostDice, art: lobby.artBoostDice },
+  { id: 'coinflip', name: 'Coin Flip', cat: 'bonus', blurb: 'Player-favoured · right call pays 2.04×', mod: coinflip, art: lobby.artCoinFlip },
+  { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
 ];
 
-const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', dice: 'lounge', crash: 'gem' };
+const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', dice: 'lounge', crash: 'gem', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault' };
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
@@ -108,7 +114,7 @@ function openNumbers() {
     'div',
     { class: 'numbers' },
     h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)}· ${se.rounds} rounds · ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} of ${st.roundCap} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per $1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
-    h('p', { class: 'honest', text: 'Every game here pays back less than you put in, on average (slots about 93%, roulette 97.3%, blackjack about 99% at best). Short runs can look very different. Long runs do not.' }),
+    h('p', { class: 'honest', text: 'Most games here pay back less than you put in, on average (slots about 93%, roulette 97.3%, blackjack about 99% at best). Short runs can look very different. Long runs do not. The three Player-favoured games (Boost Dice, Coin Flip, Lucky Wheel) pay back 102% on average, so over time the house loses money on them. They are here for fun, and their numbers show up in your totals like any other game.' }),
     h('h3', { text: 'Your limits' }),
     h('div', { class: 'setting' }, h('label', {}, 'Rounds per day ', capInput), h('button', { class: 'btn btn-ghost', text: 'Save', onclick: () => {
       const r = store.setRoundCap(Number(capInput.value) || 300);

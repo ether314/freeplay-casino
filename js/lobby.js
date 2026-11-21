@@ -5,7 +5,7 @@ import { webglAvailable } from './three-kit.js';
 
 const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbols/${n}.svg`, alt: '', draggable: 'false' });
 const miniCard = (r, suit, red) => h('div', { class: 'mini-card' + (red ? ' red' : '') }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
-const BADGE = { gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW' };
+const BADGE = { gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW', boostdice: 'BOOSTED', coinflip: 'BOOSTED', wheel: 'BOOSTED' };
 
 export const artSlots = () => h('div', { class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('cherry', 'l'), sym('diamond', 'c'), sym('bell', 'r'));
 export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym('crown', 'l'), sym('diamond', 'c'), sym('seven', 'r'));
@@ -17,6 +17,9 @@ const die = (cls, face) => {
 };
 export const artDice = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 5), die('r', 3));
 export const artCrash = () => h('div', { class: 'art art-crash' }, h('div', { class: 'art-rays' }), s('svg', { class: 'crash-art', viewBox: '0 0 120 90', 'aria-hidden': 'true' }, s('path', { d: 'M4 84 C40 80 60 70 74 44 S100 10 116 6', fill: 'none', stroke: '#ffe28a', 'stroke-width': 4, 'stroke-linecap': 'round' })), sym('star', 'c'));
+export const artBoostDice = () => h('div', { class: 'art art-bonus' }, h('div', { class: 'art-rays' }), die('l', 6), die('r', 4));
+export const artCoinFlip = () => h('div', { class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'c'));
+export const artWheel = () => h('div', { class: 'art art-bonus' }, h('div', { class: 'art-rays' }), s('svg', { class: 'wheel-art', viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('path', { d: 'M50 50 L50 6 A44 44 0 0 1 88 28 Z', fill: '#1fa874' }), s('path', { d: 'M50 50 L88 28 A44 44 0 0 1 88 72 Z', fill: '#7b3fe4' }), s('path', { d: 'M50 50 L88 72 A44 44 0 0 1 50 94 Z', fill: '#f0a516' }), s('path', { d: 'M50 50 L50 94 A44 44 0 0 1 12 72 Z', fill: '#2a1648' }), s('path', { d: 'M50 50 L12 72 A44 44 0 0 1 50 6 Z', fill: '#ff4fa3' }), s('circle', { cx: 50, cy: 50, r: 7, fill: '#d9b25a' })));
 export const artRoulette = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), h('div', { class: 'mini-wheel' }));
 
 export function mount(root, ctx) {
@@ -45,6 +48,7 @@ export function mount(root, ctx) {
         ['all', 'All games'],
         ['slots', 'Slots'],
         ['table', 'Table games'],
+        ['bonus', 'Player-favoured'],
       ].map(([id, label]) =>
         h('button', {
           class: 'filter' + (filter === id ? ' on' : ''),
