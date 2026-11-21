@@ -12,7 +12,6 @@ in `tools/assets/`.
 - Every model's source script is in `tools/assets/`.
 
 Status (2026-11-21): every goal item is done: the HD symbols, the lobby coin, the backdrops, the girls and the GIMP pass. The open items below are design judgements, not missing pieces.
-and the girls and backdrops, which have not been touched yet.
 
 ## Tools (checked 2026-11-21)
 
