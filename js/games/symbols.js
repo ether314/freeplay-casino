@@ -12,7 +12,8 @@ const CHIPS = [100, 500, 1000, 5000];
 const ROLL_MS = 900;
 const symImg = (name, size = '72%') => h('img', { src: `assets/symbols/${name}.svg`, alt: name, draggable: 'false', style: `width:${size};height:${size}` });
 
-export function mount(root, ctx) {
+/** Shared by Six Symbols (96%) and Six Symbols Boost (102%): same dice, different payout per match and labels. */
+export function mountSymbols(root, ctx, { perMatch, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let pick = 0;
@@ -76,7 +77,7 @@ export function mount(root, ctx) {
     }
     faces.forEach((f, i) => dice[i].replaceChildren(symImg(SYMBOLS[f], '70%')));
     const k = matches(pick, faces);
-    const ret = returnFor(stake, k);
+    const ret = returnFor(stake, k, perMatch);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     const name = SYMBOLS[pick];
@@ -107,12 +108,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game symbols' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Six Symbols' }), h('span', { class: 'muted small', text: 'Three dice · 96.13% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, dice), message),
       h('div', { class: 'ck-picks' }, h('span', { class: 'label', text: 'YOUR SYMBOL' }), pickBtns),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Each match · ${PER_MATCH}:1` }), h('span', { class: 'ck-pay', text: 'No match · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Each match · ${perMatch}:1` }), h('span', { class: 'ck-pay', text: 'No match · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'Three dice, six symbols. Each die showing your symbol pays 1.08 to 1 on your stake, and the stake comes back. The return is 96.13% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
@@ -120,4 +121,13 @@ export function mount(root, ctx) {
       offSpace();
     },
   };
+}
+
+export function mount(root, ctx) {
+  return mountSymbols(root, ctx, {
+    perMatch: PER_MATCH,
+    title: 'Six Symbols',
+    subtitle: 'Three dice · 96.13% return',
+    note: 'Three dice, six symbols. Each die showing your symbol pays 1.08 to 1 on your stake, and the stake comes back. The return is 96.13% on average. Play money.',
+  });
 }
