@@ -143,7 +143,7 @@ export function mount(root, ctx) {
       const v = i === steps - 1 ? target : randInt(100) + 1;
       rollEl.textContent = String(v);
       placeMarker(v);
-      sfx('click');
+      sfx('tick');
       await sleep(ROLL_MS / steps);
     }
   }

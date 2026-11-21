@@ -203,7 +203,7 @@ export function mount(root, ctx) {
         message.className = 'crash-message';
         message.textContent = `Cashed out at ${fmtX(cashMult)}. ${quietLine(paid, stake)}.`;
       } else {
-        sfx('win');
+        sfx('cashout');
         message.className = 'crash-message win';
         message.textContent = `Cashed out at ${fmtX(cashMult)}. You win ${fmt(paid - stake)}!`;
         if (paid >= stake * 10) {
@@ -213,7 +213,7 @@ export function mount(root, ctx) {
       }
       profitEl.textContent = '+' + fmt(paid - stake);
     } else {
-      sfx('lose');
+      sfx('bust');
       message.className = 'crash-message lose';
       message.textContent = crash === 0 ? 'Busted at 1.00×. The stake is lost.' : `Crashed at ${fmtX(crash)} before you cashed out.`;
       profitEl.textContent = '−' + fmt(stake);

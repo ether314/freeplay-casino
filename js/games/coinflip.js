@@ -73,7 +73,7 @@ export function mount(root, ctx) {
     message.className = 'dice-message';
     message.textContent = 'Flipping…';
     const result = randInt(2) === 0 ? 'heads' : 'tails';
-    sfx('chip');
+    sfx('flip');
     // Four full turns, then half a turn for tails: the coin always spins forward and lands on the drawn face.
     // Heads sits at 0° mod 360 and tails at 180°, so the target is rebuilt from the last whole turn each time.
     spun = Math.floor(spun / 360) * 360 + 4 * 360 + (result === 'tails' ? 180 : 0);
