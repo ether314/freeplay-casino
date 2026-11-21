@@ -3,6 +3,33 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: sound on by default, and realistic reel symbols
+
+### Changed: sound
+
+- Music and sound effects are on by default. The first tap, click or key press starts the music on every screen (browsers allow
+  no audio before that).
+- One clear switch in the top bar turns sound on and off (a speaker with waves, or a slashed speaker), and M does the same from
+  anywhere except a text field. The "..." button beside it opens music, effects and volume.
+- A visitor with an older "off" setting gets the new default once (the settings are versioned).
+
+### Changed: the reel symbols (3D)
+
+- The seven, crown, star and gold bars were plain. They are rebuilt in Blender (`tools/assets/symbols-studio.py`, with the shared
+  studio in `tools/assets/studio.py`): a gold-rimmed red 7 from a bold glyph, a crown with smooth gold spikes, glass stones with
+  each stone's real refractive index, a bevelled star, and gold bars stamped with ₿.
+- Materials are physically based: gold uses its real reflectance (F0 in linear light) with a clear coat and fine surface grain;
+  lacquer is a dielectric with a coat; gems are glass with their own IOR.
+- Rendered at 1152 pixels with 1024 samples, denoised, caustics through glass on, then downscaled to 384 with Lanczos, so the
+  edges are anti-aliased.
+- The coin is re-rendered under the same studio, so the reels match.
+
+### Not verified
+
+- An artist's judgement. These are procedural: the studio is lit by soft boxes, not a photographed environment, and the gems are
+  simple cut shapes rather than scanned stones. The gem sprites (ruby, emerald, topaz, amethyst, diamond) still use the older
+  render.
+
 ## Unreleased: Bingo (free play, a card game)
 
 ### Added: Bingo
