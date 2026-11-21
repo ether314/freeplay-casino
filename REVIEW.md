@@ -29,6 +29,11 @@ was done, what has not been checked, and who should check it. Tick an item only 
       Check the chips, the balance and the coin icon read as a currency mark.
 - [ ] Lobby tile artwork for the new games reads clearly.
 
+## Bingo (nobody has played it)
+
+- [ ] Bingo: the caller ball and the card read clearly, and the bingo highlight is easy to spot.
+- [ ] Bingo: the auto-dab default is what a player expects, and the manual mode is clear about when a number may be tapped.
+
 ## Marble Race (nobody has watched it)
 
 - [ ] Marble Race: the marbles read as separate and the one you backed is easy to find; the standings read at a glance.

@@ -3,6 +3,31 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: Bingo (free play, a card game)
+
+### Added: Bingo
+
+- A 5x5 card (B 1 to 15, I 16 to 30, N 31 to 45, G 46 to 60, O 61 to 75; the centre is free) and balls called from 1 to 75,
+  either one at a time or by the caller. A row, column or diagonal of five is a BINGO, and its squares light up.
+- Auto-dab (on by default) marks each called number on your card. Turn it off and tap your own squares once they are called; a
+  bingo then depends on your own marks.
+- Free play: no prizes. The quickest bingo, in balls called, is kept in this browser.
+- Rules in `js/games/bingo-rules.js` (no DOM).
+
+### How it was checked
+
+- Properties, `tools/check-bingo.mjs`, over 20,000 random cards: the column ranges, the free centre and distinct numbers on every
+  card; every draw order is a permutation of 1 to 75; the twelve lines are right; the line detection agrees with a direct test.
+  A line completes after 41.5 balls on average.
+- Browser (headless Chromium): two games, one with auto-dab and one with manual dabs. Each ended in a bingo (42 and 46 balls),
+  and the page's own marks formed a complete line in both. No page errors.
+- The first version of the test read the whole card's text, where the letters B, I, N, G, O run together into "BINGO", so it
+  stopped before calling anything. Fixed in the test by reading the message line.
+
+### Not verified
+
+- How the caller's pace and the auto-dab default feel to a person.
+
 ## Unreleased: Marble Race (free play, a race)
 
 ### Added: Marble Race
