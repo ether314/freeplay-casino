@@ -25,7 +25,7 @@ export const artScratch = () => h('div', { class: 'art art-scratch' }, h('div', 
 export const artPlinko = () => h('div', { class: 'art art-plinko' }, h('div', { class: 'art-rays' }), h('div', { class: 'pl-tile' }, s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, [0, 1, 2].flatMap((r) => Array.from({ length: r + 2 }, (_, c) => s('circle', { cx: 50 + (c - (r + 1) / 2) * 18, cy: 18 + r * 16, r: 3.2, fill: '#ffe28a' })))), sym('coin', 'c')));
 export const artMines = () => h('div', { class: 'art art-mines' }, h('div', { class: 'art-rays' }), h('div', { class: 'mn-tile' }, [0, 1, 2, 3].flatMap((r) => [0, 1, 2].map((c) => h('span', { class: 'mn-t' + ((r * 3 + c) % 5 === 0 ? ' gem' : ((r + c) % 4 === 0 ? ' bomb' : '')) })))));
 export const artKeno = () => h('div', { class: 'art art-keno' }, h('div', { class: 'art-rays' }), h('div', { class: 'kn-tile' }, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => h('span', { class: 'kn-t' + (n % 4 === 0 ? ' on' : '') }))));
-// The seven sin tiles: the sin's own symbol large, with the sigil and devil on either side, on that sin's colours.
+// The seven sin tiles: the sin's own symbol large, with a star and a halo on either side, on that sin's colours.
 const SIN_TILE = {
   pride: ['#4a3a9a', '#1c1446', 'pride'],
   greed: ['#2a8a5a', '#0c3a24', 'greed'],
@@ -38,7 +38,7 @@ const SIN_TILE = {
 export const artSin = (id) => () => {
   const [a, b, file] = SIN_TILE[id];
   const sinImg = (n, cls) => h('img', { class: 'sym ' + cls, src: `assets/sins/${n}.svg`, alt: '', draggable: 'false' });
-  return h('div', { class: 'art art-sin', style: `--sin-a:${a};--sin-b:${b}` }, h('div', { class: 'art-rays' }), sinImg('sigil', 'sin-side l'), sinImg(file, 'sin-main'), sinImg('devil', 'sin-side r'));
+  return h('div', { class: 'art art-sin', style: `--sin-a:${a};--sin-b:${b}` }, h('div', { class: 'art-rays' }), sinImg('star', 'sin-side l'), sinImg(file, 'sin-main'), sinImg('halo', 'sin-side r'));
 };
 export const artRoulette = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), h('div', { class: 'mini-wheel' }));
 

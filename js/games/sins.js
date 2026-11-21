@@ -1,10 +1,10 @@
 // The Seven Deadly Sins: seven slot machines on the Gem Rush engine. Each has its own name, colours and tagline.
-// They share nine symbols (the seven sins, a devil wild and a sigil scatter) and the same 99% paytable, so the house
+// They share nine symbols (the seven sins, a halo wild and a star scatter) and the same 99% paytable, so the house
 // edge is identical on every machine. The machines differ in look, not in odds.
 import * as slots from './slots.js';
 
-export const SIN_FILES = { cherry: 'sloth', lemon: 'gluttony', grape: 'envy', bell: 'greed', bar: 'wrath', seven: 'pride', diamond: 'lust', star: 'sigil', crown: 'devil' };
-export const SIN_LABELS = { cherry: 'Sloth', lemon: 'Gluttony', grape: 'Envy', bell: 'Greed', bar: 'Wrath', seven: 'Pride', diamond: 'Lust', star: 'Sigil', crown: 'Devil' };
+export const SIN_FILES = { cherry: 'sloth', lemon: 'gluttony', grape: 'envy', bell: 'greed', bar: 'wrath', seven: 'pride', diamond: 'lust', star: 'star', crown: 'halo' };
+export const SIN_LABELS = { cherry: 'Sloth', lemon: 'Gluttony', grape: 'Envy', bell: 'Greed', bar: 'Wrath', seven: 'Pride', diamond: 'Lust', star: 'Star', crown: 'Halo' };
 
 export const SINS = [
   { id: 'pride', name: 'Pride', theme: 'sin-pride', tagline: 'Pride goes before the fall. Match 3 or more on any of 10 lines.' },
