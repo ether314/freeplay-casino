@@ -442,5 +442,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 
 /* Rendered 3D symbols on the tiles: the PNGs have more empty space around them than the vector art, so they are drawn a little larger. */
 .art .sym.sym3d { width: 108px; }
-.art-slots .sym.sym3d.c { width: 136px; }
-.art-vault .sym.sym3d.c { width: 128px; }
+.art-slots .sym.sym3d.c { width: 124px; }
+.art-slots .sym.sym3d.l, .art-slots .sym.sym3d.r { width: 92px; }
+.art-vault .sym.sym3d.c { width: 116px; }
+.art-vault .sym.sym3d.l, .art-vault .sym.sym3d.r { width: 92px; }

@@ -50,6 +50,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - The hero diamond was tilted toward the camera and enlarged a little (0.8 to 0.95), so its table and facets show, instead of the thin edge
   it showed while it spun. Checked at 1280 px in headless Chromium.
 
+### Changed: lobby tile art fits inside its tile
+
+- On the Gem Rush and Vault Rush tiles, the side symbols touched or passed the tile edges: three 108 px symbols plus a larger centre
+  need about 340 px, and the art area is about 318 px. The side symbols are now 92 px and the centre is 124 px (Gem Rush) or 116 px
+  (Vault Rush). Measured in headless Chromium at 1280 px: every tile's symbols sit at least 6 px inside the edge.
+
 ### Checked: tablet widths
 
 - All 35 game routes were loaded at 768 and 834 px. At 768 px every route overflowed by 4 px, from the top bar: "Your numbers"
