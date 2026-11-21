@@ -658,6 +658,10 @@ const SFX = {
     DRUM.kick(t + 0.75, 0.9, fxBus);
     noise(t + 0.75, 0.5, fxBus, { freq: 900, gain: 0.12, rev: 0.2 });
   },
+  // a scratch: a short, rough burst of filtered noise
+  scratch(t) {
+    noise(t, 0.09, fxBus, { type: 'bandpass', freq: 2600, sweep: 1200, q: 0.8, gain: 0.16, a: 0.005 });
+  },
   // a cash out: a quick rising bell run
   cashout(t) {
     [72, 76, 79, 84].forEach((m, i) => INST.bell(t + i * 0.06, m, 0.35, 0.7, fxBus));
