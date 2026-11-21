@@ -367,6 +367,9 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .card .ctr { font-size: 30px; }
   .felt::before { font-size: 11px; }
 }
+/* keyboard focus: a clear gold ring, shown only for keyboard users (mouse clicks do not show it) */
+:focus-visible { outline: 3px solid var(--gold2); outline-offset: 3px; border-radius: 6px; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

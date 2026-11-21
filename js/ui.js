@@ -103,7 +103,20 @@ export const sleep = (ms) => new Promise((r) => setTimeout(r, reducedMotion() ? 
  * Space bar as the main action of a game screen. Ignored while a button, field or link has focus (so those keep
  * their own Space behaviour), and while a dialog is open. Returns a function that removes the listener.
  */
+let blurAfterClick = false;
+/** A mouse click on a big action button leaves it focused, which would swallow Space. Drop that focus after a mouse click only. */
+function installBlurAfterClick() {
+  if (blurAfterClick) return;
+  blurAfterClick = true;
+  document.addEventListener('click', (e) => {
+    if (e.detail === 0) return; // keyboard activation keeps focus
+    const b = e.target?.closest?.('button.big, button.btn-primary');
+    if (b) b.blur();
+  });
+}
+
 export function onSpace(fn) {
+  installBlurAfterClick();
   const handler = (e) => {
     if (e.key !== ' ' && e.code !== 'Space') return;
     if (e.target?.closest?.('button, input, select, textarea, a, [contenteditable]')) return;
