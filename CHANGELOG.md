@@ -50,6 +50,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - The hero diamond was tilted toward the camera and enlarged a little (0.8 to 0.95), so its table and facets show, instead of the thin edge
   it showed while it spun. Checked at 1280 px in headless Chromium.
 
+### Changed: the Crash tile shows a multiplier
+
+- The Crash tile had a curve and a generic star under its NEW badge. The star is now a ×3.42 multiplier bubble at the end of the
+  curve, in the same style as the Vault tiles' coin bubbles. Checked in a headless Chromium screenshot at 1280 px.
+
 ### Changed: lobby tile art fits inside its tile
 
 - On the Gem Rush and Vault Rush tiles, the side symbols touched or passed the tile edges: three 108 px symbols plus a larger centre
