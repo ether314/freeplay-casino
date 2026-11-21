@@ -32,7 +32,11 @@ Done when each mini-game and feature works in the lobby, survives a page reload,
 - [x] Whack-a-Gem: 30-second mini-game, gems, a crown, bombs
 - [x] Stack Tower: a stacking game, drop on the beat, cut the overhang
 - [ ] A third mini-game (memory match) if time allows
-- [ ] Phone-width check of the Progress page and both mini-games (not yet done)
+- [x] Browser-checked: both mini-games play to the end and keep best scores across reloads; the daily bonus adds exactly 25 XP
+      and no tokens; the first-round achievement toasts once and not again after reload; level 2 appears on the lobby card
+      at 25 XP; the reduced-effects setting reaches the mini-game frame; reset keeps balance, limits and achievements
+- [x] Phone width (390px): no sideways scroll on the lobby, Progress, Whack-a-Gem or Stack Tower (headless, not a real phone)
+- [ ] Mini-game feel and the Progress page on a real phone: a person needs to check (see REVIEW.md)
 
 ## Goal changes
 
