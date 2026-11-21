@@ -34,6 +34,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Dialogs no longer scroll themselves to the foot on open. Focusing the button there hid a tall dialog's title on a 900 px
   screen. The action row is now a sticky footer, so Close stays in reach while the dialog scrolls.
 
+### Checked: tablet widths
+
+- All 35 game routes were loaded at 768 and 834 px. At 768 px every route overflowed by 4 px, from the top bar: "Your numbers"
+  sat past the right edge. Between 761 and 900 px the top bar now wraps, so "Your numbers" drops to a second row. Re-checked:
+  all 35 routes at 768 px, and five routes at 768, 834, 900 and 1024 px, with no overflow and no page errors.
+- The lobby's decorative ray elements extend past the screen, but each sits inside a box that clips it, so nothing overflows.
+
 ### Fixed: phone top bar hid "Your numbers" and the sound options
 
 - Below 760 px the top bar hid every icon button. That removed "Your numbers" (the balance history, the session and the
