@@ -26,25 +26,27 @@ and the girls and backdrops, which have not been touched yet.
 
 ## Pipeline
 
-`python tools/assets/build.py` rebuilds:
+- **Symbols and the coin:** `tools/assets/studio.py` (shared studio) and `symbols-studio.py` on main. They build
+  the gems, seven, crown, star, bars and coin as GLB files and render the reel sprites. Main owns this; the older
+  `gem.py`, `coin.py`, `sprite.py` and `preview.py` are kept for reference.
+- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg` and `assets/bg-vault.svg`. Seeded, so the
+  output is stable.
+- **Previews:** `node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...` renders SVG to PNG with the
+  Playwright Chromium (ImageMagick here has no SVG renderer).
 
-1. `assets/3d/`: gem-{ruby,topaz,amethyst,emerald,diamond}.glb (`gem.py`), coin-gold.glb (`coin.py`), star, seven,
-   crown, bars (`symbols3d.py`).
-2. `assets/symbols-3d/`: one transparent 512px sprite per glb (`sprite.py`).
-3. `screenshots/asset-<name>.png`: one preview per model (`preview.py`).
-4. GIMP polish on each sprite, when GIMP is installed.
-
-`rig.py` is the shared studio rig. It has soft-box lights, the Cycles settings, and a camera per model (`VIEWS`).
-Gems get a dark violet backdrop, so the glass shows a deep colour; metal gets a lit one, so gold does not read brown.
+An earlier `build.py` and `rig.py` were removed in favour of main's studio pipeline, so there is one art pipeline.
 
 ## Backlog
 
 - [ ] GIMP: install it where possible, run the polish pass, and judge the sharpen against a stronger brief.
 - [x] Gem glass: the white patches are softened (overhead strip dimmed for gems, table roughness 0.06). Still worth an artist's eye.
-- [x] Coin: 130 KB down to 86 KB by simplifying the `$` glyph and the rim.
+- [x] Coin: 130 KB down to 86 KB on this branch. Main has since replaced the coin with its own design (a raised ₿), so this is moot.
 - [ ] Lobby hero: the coin is dim and violet behind the banner text. The tint comes from `makeEnvironment` in
       `js/three-kit.js`, which the other 3D games share, so changing it needs a check of every 3D game.
-- [ ] Girls (`assets/girls/`) and backdrops (`assets/bg-*.svg`): no pass yet.
+- [x] Backdrops: both redrawn from `backdrops.py`.
+- [ ] Girls (`assets/girls/`): the eight illustrations are unchanged. Redrawing them is a larger job.
+- [ ] Coin: main's ₿ coin conflicts with the app's `$` dollar tokens. Ask before changing it.
+- [ ] Crown GLB on main is about 5 MB and the star about 0.5 MB. Check the file sizes against the lobby's load time.
 - [ ] Sapphire is in `gem.py` but no game uses it.
 
 ## Done this session
@@ -54,6 +56,8 @@ Gems get a dark violet backdrop, so the glass shows a deep colour; metal gets a 
 - Stood the seven, star and crown upright (they had been built flat), and centred each model on its whole bounds.
 - Added `rig.py` and `build.py`, and a screenshot for each model.
 - Gem glints softened and the coin file cut to 86 KB.
+- Redrew both stage backdrops from `backdrops.py`.
+- Merged main, which had its own art track; main's versions of the shared art files were kept.
 - The lobby hero loads the Blender coin, with the old flat coin as a fallback.
 
 ## Goal changes
