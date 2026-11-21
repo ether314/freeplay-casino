@@ -4,7 +4,7 @@ const choose = (n, k) => { if (k < 0 || k > n) return 0; let r = 1; for (let i =
 export const P = (m) => (choose(10, m) * choose(70, 20 - m)) / choose(80, 20);
 export const PAY = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 1, 5: 3, 6: 15, 7: 100, 8: 1000, 9: 10000 };
 const fixed = Object.entries(PAY).reduce((a, [m, pay]) => a + P(Number(m)) * pay, 0);
-export const JACKPOT = Math.round(((0.96 - fixed) / P(10)) * 100) / 100; // rounded to the cent of a $1 stake
+export const JACKPOT = Math.round(((0.96 - fixed) / P(10)) * 100) / 100; // rounded to the cent of a ₿1 stake
 export const RTP = fixed + P(10) * JACKPOT;
 
 if (import.meta.url === `file://${process.argv[1]}`) {

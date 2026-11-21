@@ -2,7 +2,7 @@
 // so the bin follows a binomial distribution: bin k has C(8,k)/256 chance. The bin is drawn when you drop, and the
 // ball's path is built to land there, so the animation only shows a result that was already decided.
 // Multipliers (on the stake): edges 6.08×, then 2.0×, 1.1×, 1.0×, 0.4× in the centre. Return = 96% exactly.
-import { h, s, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -84,7 +84,7 @@ export function mount(root, ctx) {
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
-  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
+  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: CURRENCY + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
   const lastRow = h('div', { class: 'pl-last' });
   const history = [];
 
@@ -107,7 +107,7 @@ export function mount(root, ctx) {
     if (busy) return;
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
-    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
     busy = true;
     const stake = bet;
     paint();

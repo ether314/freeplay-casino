@@ -1,0 +1,27 @@
+/* Craps: the two dice, the roll log and the lobby tile. Loaded after arcade.css. */
+.craps-felt { gap: 14px; justify-items: center; padding: 22px 18px 18px; }
+.craps-felt::before { content: none; } /* the shared table label is blackjack-specific */
+.craps-dice { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; padding-top: 6px; }
+.craps-die { width: 96px; height: 96px; border-radius: 22px; background: linear-gradient(180deg, #fffdf6, #efe7d0); box-shadow: 0 14px 22px rgba(0, 0, 0, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.08); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 14px; box-sizing: border-box; }
+.craps-die.rolling { animation: crapsTumble 0.42s linear; }
+.craps-die .pip { width: 16px; height: 16px; border-radius: 50%; justify-self: center; align-self: center; background: transparent; }
+.craps-die .pip.on { background: radial-gradient(circle at 35% 30%, #5a3a86, #2a1648 70%); box-shadow: inset 0 -2px 2px rgba(0, 0, 0, 0.4); }
+@keyframes crapsTumble {
+  0% { transform: rotate(0deg) translateY(-10px); }
+  35% { transform: rotate(160deg) translateY(4px); }
+  70% { transform: rotate(300deg) translateY(-4px); }
+  100% { transform: rotate(360deg) translateY(0); }
+}
+.craps-log { min-height: 34px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 560px; }
+.craps-step { padding: 5px 12px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line); font-weight: 800; font-size: 14px; }
+.craps-step.point { color: #3a2000; background: linear-gradient(180deg, #fff3b0, #ffd24a); border-color: #fff0b8; }
+.craps-step.win { color: var(--green); border-color: rgba(34, 210, 131, 0.55); }
+.craps-step.lose { color: #ff9ea8; border-color: rgba(255, 93, 108, 0.5); }
+
+.art-craps { background: radial-gradient(circle at 50% 42%, #2a7a4a, #0a2a18 72%); }
+.art-craps .cr-dice { position: relative; z-index: 2; display: flex; gap: 10px; }
+.art-craps .cr-die { width: 62px; height: 62px; border-radius: 14px; background: linear-gradient(180deg, #fffdf6, #efe7d0); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 9px; box-sizing: border-box; }
+.art-craps .cr-die i { width: 10px; height: 10px; border-radius: 50%; justify-self: center; align-self: center; }
+.art-craps .cr-die i.on { background: #2a1648; }
+.art-craps .cr-die.l { transform: rotate(-10deg); }
+.art-craps .cr-die.r { transform: rotate(9deg); }

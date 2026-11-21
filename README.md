@@ -1,6 +1,6 @@
 # Freeplay
 
-A private, local, **play-money** casino floor. Amounts are shown as dollar tokens ($), which have
+A private, local, **play-money** casino floor. Amounts are shown as crypto tokens (₿), which have
 no cash value. No accounts, no store, no cash-out, no prizes.
 Plain HTML, CSS and JavaScript: no build step, nothing leaves your machine.
 
@@ -26,6 +26,10 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Seven Deadly Sins (7 machines) | Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust: one slot machine each, sharing nine symbols (a halo wild, a star scatter) | 99.0000% each (same paytable as Gem Rush) |
 | Gem Rush 3D HD | Gem Rush 3D with five of its symbols rendered from Blender models (tools/assets/): ruby, topaz, amethyst, emerald and diamond. Same math as Gem Rush 3D | 99.0000% (same paytable) |
 | Horse Race | Back one of six horses; each has a one-in-six chance and a win returns 5.76 times the stake | 96.0000% exact (`node tools/simulate-horses.mjs`) |
+| Three Card Poker | Ante, then play (a second bet equal to the ante) or fold. Dealer needs Queen high or better; the ante pays 1 to 1 if the dealer does not qualify. An ante bonus pays on your hand either way: straight flush 5 to 1, three of a kind 4 to 1, straight 1 to 1. Suggested play: Queen-6-4 or better | 97.9853% exact with the suggested play and the ante bonus (`node tools/simulate-tcp.mjs`) |
+| Sic Bo | Three dice, one bet a roll. Small (total 4 to 10) and Big (11 to 17) pay 1 to 1 and lose on any triple. A single number pays 1 to 1 for each die showing it (2 to 1 for two, 3 to 1 for three) | Small and Big 97.2222%; a single number 92.1296% (exact, `node tools/simulate-sicbo.mjs`) |
+| Craps | Pass line: a 7 or 11 on the come-out wins, 2, 3 or 12 loses; otherwise roll the point again before a 7. Pays 1 to 1 | 98.5859% exact (chance of winning 244/495, `node tools/simulate-craps.mjs`) |
+| Baccarat | Bet on the Player, the Banker or a Tie. Two cards each, closest to nine wins. Player pays 1 to 1, Banker 0.95 to 1 (5% commission), Tie 8 to 1 | Banker 98.94%, Player 98.77%, Tie 85.88% (exact on an endless deck, `node tools/simulate-baccarat.mjs`) |
 | Chuck-a-luck | Bet on a number from 1 to 6; three dice are rolled. One match pays 1:1, two 2:1, three 11.36:1 | 96.0000% exact (`node tools/simulate-chuck.mjs`) |
 | Dragon Tiger | One card to the Dragon and one to the Tiger; higher card wins, ties return half the stake | 96.15% (exact, `node tools/simulate-dragon.mjs`) |
 | Gem Rush (slots) | 5 reels, 10 paylines, crown wild, star scatter. Flat version, plus **Gem Rush 3D** on real 3D drum reels | 99.0000% exact (`node tools/simulate-slots-exact.mjs`, enumerates all 79 million reel stops) |
@@ -45,10 +49,36 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
 
 Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time with
-`node tools/simulate-slots.mjs`, `node tools/simulate-holdwin.mjs`, `node tools/simulate-dice.mjs`, `node tools/simulate-crash.mjs`, `node tools/simulate-hilo.mjs`, `node tools/simulate-scratch.mjs`, `node tools/simulate-plinko.mjs`, `node tools/simulate-mines.mjs`, `node tools/simulate-keno.mjs` and `node tools/simulate-bonus.mjs`.
+`node tools/simulate-slots.mjs`, `node tools/simulate-holdwin.mjs`, `node tools/simulate-dice.mjs`, `node tools/simulate-crash.mjs`, `node tools/simulate-hilo.mjs`, `node tools/simulate-scratch.mjs`, `node tools/simulate-plinko.mjs`, `node tools/simulate-mines.mjs`, `node tools/simulate-keno.mjs`, `node tools/simulate-baccarat.mjs`, `node tools/simulate-craps.mjs`, `node tools/simulate-tcp.mjs`, `node tools/simulate-sicbo.mjs`, `node tools/check-lottery.mjs` and `node tools/simulate-bonus.mjs`.
 
 Vault Rush uses the generic Hold & Win respin mechanic with an original name, theme and art. It is
 not a copy of any commercial game, and the exact rules of any specific game were not verified.
+
+## Free play
+
+Not every game here is for money. The lobby's "Free play" filter holds arcade games with no tokens. They do not stake or pay
+anything, so there is no return to measure, and their rounds do not count toward the daily limit.
+
+- **Gem Stack:** stack gem blocks on a tower with real physics. Your best height is kept in this browser.
+- **Coin Pusher:** tap the shelf to drop coins; a plate sweeps back and forth and pushes them off the front edge. The number
+  pushed off is counted for the visit.
+- **Gem Breaker:** a breakout game. Steer the paddle with the pointer or the arrow keys, break the gems, and clear the wall
+  for a faster level. Three lives.
+- **Pachinko:** tap the board to drop balls through the pins into seven bins. The bins keep a count, so the histogram shows
+  where the balls land.
+- **Gem Swap:** a match-three puzzle. Swap neighbouring gems to make lines of three; the gems fall and cascades score more.
+  Hint shows a legal move.
+- **Penalty Shootout:** a sports mini game. Shoot at one of six zones; the keeper dives one way at random. Build a streak of goals.
+- **Bingo:** a 5x5 card and 75 balls. Call the balls (or let the caller run) and complete a row, column or diagonal. Auto-dab marks
+  your numbers for you, or turn it off and tap them yourself. Free play: no prizes.
+- **Marble Race:** back one of five marbles and watch them roll down a zig-zag of ramps. Free play: the physics decides.
+- **Lucky Numbers:** a lottery-style game. Pick six of forty-nine, then watch six balls come out. The screen shows the exact
+  odds of each number of matches (six matches is 1 in 13,983,816). Free play: no prize money.
+
+The lobby's **Jump back in** row lists the last four games you opened on this device (kept in this browser only).
+
+Their physics come from [Matter.js](https://brm.io/matter-js/) 0.20.0 (MIT), self-hosted in `assets/vendor/matter/` with its
+licence and loaded only when one of these games opens.
 
 ## Look and feel
 
@@ -74,24 +104,31 @@ not a copy of any commercial game, and the exact rules of any specific game were
 
 The 3D assets in `assets/3d/` and the sprites in `assets/symbols-3d/` are built from scripts in `tools/assets/`:
 
-- **Blender (open source), as a Python module:** `pip install bpy` in a virtual environment, then run `python tools/assets/gem.py ruby`, `coin.py`, `symbols3d.py`, and `sprite.py` to build and render.
+- **Blender (open source), as a Python module:** `pip install bpy` in a virtual environment. The reel symbols (seven, crown, star, bars, and the coin) are built and rendered with `python tools/assets/symbols-studio.py` (shared studio and materials in `tools/assets/studio.py`), at high quality: it takes a few minutes per symbol. `coin.py` builds the coin model. The gems are built inside `symbols-studio.py` as round brilliant cuts (`build_brilliant`), so `gem.py` is no longer needed. `symbols3d.py` was written for an older `bpy` that provided a `bmesh` module, which this Blender does not, so it needs porting before it runs.
 - **GIMP (open source, the free alternative to Photoshop):** `sudo apt-get install gimp`, then `tools/assets/gimp/polish.sh input.png [output.png]` polishes a sprite in batch mode.
 - **ImageMagick and Inkscape** are installed for scripted raster and SVG work.
+- **The coin** (`tools/assets/coin.py`) is built with `pip install bpy`, then `python tools/assets/coin.py`. Its raised ₿ is set in
+  Inter ExtraBold (SIL Open Font License 1.1, licence in `assets/fonts/INTER-OFL.txt`): install the `fonts-inter` package or set
+  `COIN_FONT` to the font file. The reel sprite is then re-rendered with `python tools/assets/sprite.py assets/3d/coin-gold.glb assets/symbols-3d/coin.png`.
 
 ## Music and sound effects
 
 All original, synthesized live in the browser with the Web Audio API (`js/audio.js`): no samples, no existing songs.
 
-- **Off by default.** Use the Sound button in the top bar: Music, Sound effects, and a volume slider. Your choice is
-  remembered, and it quiets itself during reality-check, break and limit dialogs.
-- **Four tracks:** *Lobby Groove* (jazzy funk), *Gem Rush Anthem* (driving arcade electro), *Vault Heist* (funk,
-  brass stabs), *Velvet Table* (lounge swing for blackjack and roulette). The track changes with the screen.
+- **On by default.** Music and sound effects start with your first tap, click or key press, on every screen. The Sound
+  button in the top bar turns both off and on; press **M** from anywhere (except a text field) to do the same. The small
+  ⋯ button beside it opens Music, Sound effects and a volume slider. Your choice is remembered, and sound quiets itself
+  during reality-check, break and limit dialogs.
+- **Five tracks:** *Lobby Groove* (jazzy funk), *Gem Rush Anthem* (driving arcade electro), *Vault Heist* (funk,
+  brass stabs), *Velvet Table* (lounge swing for blackjack and roulette) and *Coin Rush* (a bright 138 bpm pulse for the
+  free-play games). The track changes with the screen.
 - **Effects:** reel spin and stop, win jingles, a big-win fanfare, coin showers, chips, cards, roulette ball ticks.
-- The equalizer bars on the Sound button follow the real output level.
+- The equalizer bars on the Sound button follow the real output level. Browsers allow no sound before a visitor's first
+  interaction with the page, so the music starts at that first press rather than at page load.
 
 ## Built-in guardrails
 
-- **Daily tokens, once a day, no instant refill.** The balance tops up to $100.00 when you collect.
+- **Daily tokens, once a day, no instant refill.** The balance tops up to ₿100.00 when you collect.
   Hit zero and you are done until tomorrow.
 - **Daily round limit** (default 300). Lowering it works immediately; raising it only takes effect tomorrow.
 - **Reality check** every 20 minutes of play, with "I am done for today" as the first option.
@@ -102,7 +139,7 @@ All original, synthesized live in the browser with the Web Audio API (`js/audio.
   win, a bonus, a dialog, a reality check or when you leave the tab. Both count toward the daily round limit.
   One switch in Your numbers turns both off at once; turning them back on only takes effect tomorrow.
   Wins that pay no more than the bet are shown quietly, with no win sound or sparkles.
-- **Left out on purpose:** sound that starts by itself, buying tokens, redeeming, fake winner tickers,
+- **Left out on purpose:** buying tokens, redeeming, fake winner tickers,
   jackpot counters, streak bonuses.
 
 These are speed bumps, not a lock: they live in this browser's storage, so clearing site data resets them.
@@ -114,6 +151,6 @@ In the US, call or text **1-800-GAMBLER** (1-800-426-2537), free, confidential, 
 
 ## Notes
 
-All art, music and code here are original, apart from the two open-licensed pieces above (Three.js, Lilita One).
+All art, music and code here are original, apart from the open-licensed libraries above (Three.js, Matter.js, Lilita One). The coin's ₿ is drawn from Inter (SIL OFL 1.1).
 Nothing is copied from any casino site or game provider.
-Amounts are stored as integer units internally (100 units = $1.00).
+Amounts are stored as integer units internally (100 units = ₿1.00).

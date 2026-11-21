@@ -1,7 +1,9 @@
 // Small DOM and effects helpers (no framework, no build step).
 
-// Amounts are stored as integer units: 100 units = $1.00 of play-money "dollar tokens".
-export const fmt = (n) => '$' + (Math.abs(n) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// Amounts are stored as integer units: 100 units = ₿1.00 of play-money "crypto tokens".
+// Change CURRENCY to change the symbol everywhere it is shown (chips, balances, copy).
+export const CURRENCY = '₿';
+export const fmt = (n) => CURRENCY +(Math.abs(n) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export const fmtNum = (n) => Math.round(n).toLocaleString('en-US');
 export const fmtSigned = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
 export const fmtDuration = (ms) => {
@@ -70,7 +72,8 @@ export function modal({ title, body, actions = [{ label: 'OK', value: true, prim
     const backdrop = h('div', { class: 'modal-backdrop', onclick: (e) => e.target === backdrop && dismissible && close(undefined) }, box);
     document.body.append(backdrop);
     document.addEventListener('keydown', onKey);
-    box.querySelector('button')?.focus();
+    // preventScroll: focusing the button at the foot would scroll a tall dialog past its title
+  box.querySelector('button')?.focus({ preventScroll: true });
   });
 }
 

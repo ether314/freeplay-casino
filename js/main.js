@@ -29,6 +29,19 @@ import * as gemHd from './games/gem-hd.js';
 import * as dragonTiger from './games/dragontiger.js';
 import * as chuckaluck from './games/chuckaluck.js';
 import * as horses from './games/horses.js';
+import * as baccarat from './games/baccarat.js';
+import * as gemstack from './games/gemstack.js';
+import * as coinpusher from './games/coinpusher.js';
+import * as craps from './games/craps.js';
+import * as gembreaker from './games/gembreaker.js';
+import * as threecard from './games/threecard.js';
+import * as pachinko from './games/pachinko.js';
+import * as sicbo from './games/sicbo.js';
+import * as gemswap from './games/gemswap.js';
+import * as penalty from './games/penalty.js';
+import * as lottery from './games/lottery.js';
+import * as marbles from './games/marbles.js';
+import * as bingo from './games/bingo.js';
 
 const GAMES = [
   { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: slots, art: lobby.artSlots },
@@ -53,6 +66,19 @@ const GAMES = [
   { id: 'dragontiger', name: 'Dragon Tiger', cat: 'table', blurb: 'Higher card wins · ties return half · 96% return', mod: dragonTiger, art: lobby.artDragonTiger },
   { id: 'chuckaluck', name: 'Chuck-a-luck', cat: 'table', blurb: 'Three dice · pick your number · 96% return', mod: chuckaluck, art: lobby.artChuck },
   { id: 'horses', name: 'Horse Race', cat: 'table', blurb: 'Six horses · one in six · 96% return', mod: horses, art: lobby.artHorses },
+  { id: 'baccarat', name: 'Baccarat', cat: 'table', blurb: 'Player, Banker or Tie · 98.9% best bet', mod: baccarat, art: lobby.artBaccarat },
+  { id: 'threecard', name: 'Three Card Poker', cat: 'table', blurb: 'Ante, then play or fold · ante bonus · 98% return', mod: threecard, art: lobby.artThreeCard },
+  { id: 'sicbo', name: 'Sic Bo', cat: 'table', blurb: 'Three dice · small, big or a single number · 97% return', mod: sicbo, art: lobby.artSicBo },
+  { id: 'craps', name: 'Craps', cat: 'table', blurb: 'Pass line · come-out and point · 98.6% return', mod: craps, art: lobby.artCraps },
+  { id: 'gemstack', name: 'Gem Stack', cat: 'arcade', blurb: 'Free play · no tokens · stack the gems', mod: gemstack, art: lobby.artGemStack },
+  { id: 'gembreaker', name: 'Gem Breaker', cat: 'arcade', blurb: 'Free play · breakout · break the gems', mod: gembreaker, art: lobby.artGemBreaker },
+  { id: 'bingo', name: 'Bingo', cat: 'arcade', blurb: 'Free play · call the balls · complete a line', mod: bingo, art: lobby.artBingo },
+  { id: 'marbles', name: 'Marble Race', cat: 'arcade', blurb: 'Free play · back a marble · the ramps decide', mod: marbles, art: lobby.artMarbles },
+  { id: 'lottery', name: 'Lucky Numbers', cat: 'arcade', blurb: 'Free play · six of forty-nine · the exact odds', mod: lottery, art: lobby.artLottery },
+  { id: 'penalty', name: 'Penalty Shootout', cat: 'arcade', blurb: 'Free play · beat the keeper · build a streak', mod: penalty, art: lobby.artPenalty },
+  { id: 'gemswap', name: 'Gem Swap', cat: 'arcade', blurb: 'Free play · match three · cascades', mod: gemswap, art: lobby.artGemSwap },
+  { id: 'pachinko', name: 'Pachinko', cat: 'arcade', blurb: 'Free play · drop the balls · watch the bins fill', mod: pachinko, art: lobby.artPachinko },
+  { id: 'coinpusher', name: 'Coin Pusher', cat: 'arcade', blurb: 'Free play · no tokens · push the coins off', mod: coinpusher, art: lobby.artCoinPusher },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
 ];
 
@@ -63,6 +89,19 @@ TRACK_FOR.gemhd = 'gem';
 TRACK_FOR.dragontiger = 'lounge';
 TRACK_FOR.chuckaluck = 'lounge';
 TRACK_FOR.horses = 'gem';
+TRACK_FOR.baccarat = 'lounge';
+TRACK_FOR.gemstack = 'arcade';
+TRACK_FOR.coinpusher = 'arcade';
+TRACK_FOR.craps = 'lounge';
+TRACK_FOR.gembreaker = 'arcade';
+TRACK_FOR.threecard = 'lounge';
+TRACK_FOR.pachinko = 'gem';
+TRACK_FOR.sicbo = 'lounge';
+TRACK_FOR.gemswap = 'gem';
+TRACK_FOR.penalty = 'vault';
+TRACK_FOR.lottery = 'lounge';
+TRACK_FOR.marbles = 'vault';
+TRACK_FOR.bingo = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
@@ -145,7 +184,7 @@ function openNumbers() {
   const body = h(
     'div',
     { class: 'numbers' },
-    h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)}· ${se.rounds} rounds · ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} of ${st.roundCap} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per $1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
+    h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)}· ${se.rounds} rounds · ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} of ${st.roundCap} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per ₿1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
     h('p', { class: 'honest', text: 'Most games here pay back less than you put in, on average (slots about 99%, roulette 97.3%, blackjack about 99% at best). Short runs can look very different. Long runs do not. The three Player-favoured games (Boost Dice, Coin Flip, Lucky Wheel) pay back 102% on average, so over time the house loses money on them. They are here for fun, and their numbers show up in your totals like any other game.' }),
     h('h3', { text: 'Your limits' }),
     h('div', { class: 'setting' }, h('label', {}, 'Rounds per day ', capInput), h('button', { class: 'btn btn-ghost', text: 'Save', onclick: () => {
@@ -199,22 +238,37 @@ async function reality() {
   realityOpen = false;
 }
 
-// ---- sound control: one button, a small panel, and equalizer bars that follow the real output level ----
+// ---- sound: one big switch (music and effects together), a small options panel, and the M key ---------------------------
+const SPEAKER = 'M4 9h4l5-4v14l-5-4H4z';
+const SOUND_WAVES = 'M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12';
+const SOUND_OFF = 'M16 9l6 6m0-6-6 6';
+function speakerIcon(on) {
+  return s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', class: 'snd-svg' }, s('path', { d: SPEAKER, fill: 'currentColor' }), on ? s('path', { d: SOUND_WAVES, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round' }) : s('path', { d: SOUND_OFF, fill: 'none', stroke: 'currentColor', 'stroke-width': 2.2, 'stroke-linecap': 'round' }));
+}
+
 function soundControl() {
   const bars = [0, 1, 2].map(() => h('i'));
+  const eq = h('span', { class: 'eq', 'aria-hidden': 'true' }, bars);
+  const iconOn = h('span', { class: 'snd-on' }, speakerIcon(true));
+  const iconOff = h('span', { class: 'snd-off' }, speakerIcon(false));
   const label = h('span', { class: 'sound-label', text: 'Sound' });
-  const btn = h('button', { class: 'icon-btn sound-btn', 'aria-haspopup': 'true', 'aria-expanded': 'false', title: 'Music and sound effects' }, h('span', { class: 'eq', 'aria-hidden': 'true' }, bars), label);
+  const toggle = h('button', { class: 'icon-btn sound-btn', type: 'button', 'aria-pressed': 'true', title: 'Turn sound on or off (press M)' }, eq, iconOn, iconOff, label);
+  const more = h('button', { class: 'icon-btn sound-more', type: 'button', 'aria-label': 'Music, effects and volume', 'aria-haspopup': 'true', 'aria-expanded': 'false', title: 'Music, effects and volume' }, h('span', { 'aria-hidden': 'true', text: '⋯' }));
   const music = h('input', { type: 'checkbox' });
   const fx = h('input', { type: 'checkbox' });
   const vol = h('input', { type: 'range', min: 0, max: 100, step: 1, 'aria-label': 'Volume' });
   const now = h('div', { class: 'snd-now muted small' });
-  const panel = h('div', { class: 'snd-panel', hidden: true }, h('label', {}, music, 'Music'), h('label', {}, fx, 'Sound effects'), h('label', { class: 'vol' }, 'Volume', vol), now, h('p', { class: 'muted small', text: 'All music is original and made live in your browser. Both start off.' }));
-  const wrap = h('div', { class: 'sound' }, btn, panel);
+  const panel = h('div', { class: 'snd-panel', hidden: true }, h('label', {}, music, 'Music'), h('label', {}, fx, 'Sound effects'), h('label', { class: 'vol' }, 'Volume', vol), now, h('p', { class: 'muted small', text: 'All music is original and made live in your browser. Press M any time to turn sound on or off.' }));
+  const wrap = h('div', { class: 'sound' }, toggle, more, panel);
   const setOpen = (open) => {
     panel.hidden = !open;
-    btn.setAttribute('aria-expanded', String(open));
+    more.setAttribute('aria-expanded', String(open));
   };
-  btn.addEventListener('click', () => setOpen(panel.hidden));
+  toggle.addEventListener('click', () => {
+    audio.setSoundOn(!audio.soundOn());
+    toast(audio.soundOn() ? 'Sound on' : 'Sound off (press M to turn it back on)');
+  });
+  more.addEventListener('click', () => setOpen(panel.hidden));
   document.addEventListener('pointerdown', (e) => {
     if (!panel.hidden && !wrap.contains(e.target)) setOpen(false);
   });
@@ -227,11 +281,22 @@ function soundControl() {
     vol.value = Math.round(st.vol * 100);
     const on = st.music || st.fx;
     label.textContent = on ? 'Sound on' : 'Sound off';
+    toggle.setAttribute('aria-pressed', String(on));
+    toggle.title = on ? 'Sound is on. Click or press M to turn it off.' : 'Sound is off. Click or press M to turn it on.';
     wrap.classList.toggle('on', on);
+    wrap.classList.toggle('off', !on);
     now.textContent = st.music ? (st.track ? 'Now playing: ' + st.track : 'Starting\u2026') : 'Music is off';
   };
   audio.onChange(sync);
   sync(audio.getState());
+  // M turns sound on and off from anywhere, except while typing in a field
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'm' && e.key !== 'M') return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target?.closest?.('input, textarea, select, [contenteditable]')) return;
+    audio.setSoundOn(!audio.soundOn());
+    toast(audio.soundOn() ? 'Sound on' : 'Sound off (press M to turn it back on)');
+  });
   (function animate() {
     const lv = audio.getLevel();
     const t = performance.now();
@@ -249,12 +314,12 @@ app.append(
     'header',
     { class: 'topbar' },
     h('a', { class: 'brand', href: '#/' }, crown(), h('span', { class: 'brand-name', text: 'Freeplay' }), h('span', { class: 'brand-tag', text: 'play money only' })),
-    h('div', { class: 'pills' }, h('div', { class: 'pill coin', title: 'Dollar tokens are play money. They have no cash value.' }, h('img', { class: 'coin-ico', src: 'assets/symbols/coin.svg', alt: '', draggable: 'false' }), balEl), h('div', { class: 'pill', id: 'net' }, netEl)),
+    h('div', { class: 'pills' }, h('div', { class: 'pill coin', title: 'Crypto tokens are play money. They have no cash value.' }, h('img', { class: 'coin-ico', src: 'assets/symbols/coin.svg', alt: '', draggable: 'false' }), balEl), h('div', { class: 'pill', id: 'net' }, netEl)),
     soundControl(),
-    h('button', { class: 'icon-btn', text: 'Your numbers', onclick: openNumbers }),
+    h('button', { class: 'icon-btn numbers-btn', text: 'Your numbers', onclick: openNumbers }),
   ),
   view,
-  h('footer', { class: 'footer' }, h('p', { text: 'For adults (18+). Dollar tokens are play money with no cash value. No purchases, no cash-out, no prizes.' }), h('p', { text: HELP_LINE })),
+  h('footer', { class: 'footer' }, h('p', { text: 'For adults (18+). Crypto tokens are play money with no cash value. No purchases, no cash-out, no prizes.' }), h('p', { text: HELP_LINE })),
 );
 
 const ctx = { store, games: GAMES, ensurePlayable };
@@ -264,6 +329,7 @@ function route() {
   view.replaceChildren();
   const id = location.hash.replace(/^#\//, '');
   const game = GAMES.find((g) => g.id === id);
+  if (game) lobby.rememberGame(game.id);
   current = (game ? game.mod : lobby).mount(view, ctx);
   setTrack(TRACK_FOR[game ? game.id : 'lobby']);
   window.scrollTo(0, 0);

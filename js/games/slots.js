@@ -52,7 +52,7 @@ export function mount(root, ctx) {
     if (!ctx.ensurePlayable()) return { spun: false };
     const bet = BETS[betIdx];
     if (!store.placeBet(bet)) {
-      toast('Not enough dollar tokens for that bet. Lower it.');
+      toast('Not enough crypto tokens for that bet. Lower it.');
       return { spun: false };
     }
     busy = true;
@@ -106,7 +106,7 @@ export function mount(root, ctx) {
         h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), h('th', { text: '3' }), h('th', { text: '4' }), h('th', { text: '5' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted', text: `Values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The Crown is wild and replaces every symbol except the Star.` }),
         h('p', { class: 'muted', text: `Star pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${scatterPay[3]}, 4 → ×${scatterPay[4]}, 5 → ×${scatterPay[5]}.` }),
-        h('p', { class: 'honest', text: 'Long-run return is 99%: on average the machine keeps about $1 of every $100 wagered. Any single session swings far from that, and the more you play, the closer you get to it.' }),
+        h('p', { class: 'honest', text: 'Long-run return is 99%: on average the machine keeps about ₿1 of every ₿100 wagered. Any single session swings far from that, and the more you play, the closer you get to it.' }),
       ),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
@@ -126,7 +126,7 @@ export function mount(root, ctx) {
       { class: 'game slots' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: heading }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       kit.stage,
-      h('p', { class: 'hint', text: 'Space to spin · Turbo and Auto spins are optional and come with limits · Dollar tokens are play money' }),
+      h('p', { class: 'hint', text: 'Space to spin · Turbo and Auto spins are optional and come with limits · Crypto tokens are play money' }),
     ),
   );
 

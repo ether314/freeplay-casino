@@ -1,0 +1,29 @@
+/* Bingo: the caller ball and history, the card, the marks and the lobby tile. Loaded after marbles.css. */
+.bingo { display: grid; gap: 12px; justify-items: center; }
+.bg-caller { width: min(380px, 100%); display: flex; gap: 14px; align-items: center; }
+.bg-ballwrap { flex: 0 0 auto; }
+.bg-ball { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 26px; color: #1b1230; background: radial-gradient(circle at 35% 30%, #fff, #e8e0ff 55%, #9b8ccf); box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45); }
+.bg-ball.pop { animation: bgPop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes bgPop { 0% { transform: scale(0.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.bg-history { display: flex; gap: 6px; flex-wrap: wrap; min-height: 34px; align-content: flex-start; }
+.bg-chip { padding: 4px 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line); font-weight: 800; font-size: 13px; color: var(--muted); }
+.bg-history .bg-chip:first-child { color: var(--gold2); border-color: rgba(255, 226, 138, 0.6); }
+.bg-card { width: min(380px, 100%); padding: 12px; border-radius: 22px; background: linear-gradient(180deg, #24135e, #130a38); border: 3px solid rgba(247, 201, 72, 0.45); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); display: grid; gap: 6px; }
+.bg-head, .bg-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.bg-letter { text-align: center; font-family: var(--display); font-size: 22px; color: var(--gold2); letter-spacing: 0.1em; }
+.bg-cell { aspect-ratio: 1; border-radius: 12px; border: 2px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.06); color: var(--text); font-family: var(--display); font-size: 17px; padding: 0; transition: transform 0.1s, background 0.2s, border-color 0.2s; }
+.bg-cell:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
+.bg-cell.called { border-color: rgba(255, 226, 138, 0.45); }
+.bg-cell.marked { background: linear-gradient(180deg, #fff3b0, #ffd24a 55%, #f0a516); color: #3a2000; border-color: #fff0b8; box-shadow: 0 3px 0 #8a5200; }
+.bg-cell.free { background: linear-gradient(180deg, #9dffc8, #22d283); color: #073a24; font-size: 13px; }
+.bg-cell.won { animation: bgWin 0.8s ease 3; }
+@keyframes bgWin { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); box-shadow: 0 0 20px rgba(255, 226, 138, 0.95); } }
+.bg-cell:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.bg-toggle { display: flex; gap: 8px; align-items: center; font-weight: 800; color: var(--muted); font-size: 14px; }
+.bg-toggle input { width: 18px; height: 18px; accent-color: #f7c948; }
+
+.art-bingo { background: radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art-bingo .bo-card { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 34px); gap: 5px; padding: 8px; border-radius: 12px; background: rgba(0, 0, 0, 0.3); }
+.art-bingo .bo-card span { height: 34px; border-radius: 7px; background: rgba(255, 255, 255, 0.12); }
+.art-bingo .bo-card span.on { background: linear-gradient(180deg, #fff3b0, #f0a516); }
+.art-bingo .bo-ball { position: absolute; z-index: 3; right: 16%; bottom: 14%; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #e8e0ff 55%, #9b8ccf); box-shadow: 0 6px 10px rgba(0, 0, 0, 0.45); }
