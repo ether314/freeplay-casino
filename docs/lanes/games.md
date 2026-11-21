@@ -11,6 +11,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Sic Bo: the version on main (another session's, with single-number bets too). This lane's copy was dropped in the merge.
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+- Lucky Doubles (dice): 96.0000% exact over all 36 rolls. `js/games/doubles.js`, `doubles-math.js`, `tools/simulate-doubles.mjs`.
 - Pick Three of Ten (lottery-style pick): 96.0000% exact over all 14,400 pick-and-draw pairs. `js/games/pickthree.js`, `pickthree-math.js`, `tools/simulate-pickthree.mjs`.
 - Dice Duel (dice, you vs the house): 96.0069% exact over all 1,296 pairs. `js/games/diceduel.js`, `diceduel-math.js`, `tools/simulate-diceduel.mjs`.
 - Coin Streak (flip-and-cash-out): 96.0000% at every cash-out point, exact. `js/games/coinstreak.js`, `coinstreak-math.js`, `tools/simulate-coinstreak.mjs`; shares `mountLadder`.
