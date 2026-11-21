@@ -3,6 +3,20 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Feel lane
+
+### Added
+
+- **Result glow on every game:** a round that returns more than the stake gets a short gold glow on its stage; a round
+  that returns less gets a brief dim. A push shows nothing. Off with reduced motion.
+- **Spin shimmer:** the slot machines (Gem Rush, the Sins, Vault Rush) get a light sheen across the cabinet while a spin runs.
+- Sound stays as before: each game already had its win and loss sounds, and the Sound button still mutes everything.
+
+### Checked
+
+- Smoke test (`tools/playtest/smoke.cjs`) over the games listed in the lane notes: see the lane notes for the result.
+- Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
+
 ## PR 1: new games, rebalanced slots, themed machines, 3D asset pipeline
 
 ### Added: table games (each has a math check in `tools/`)

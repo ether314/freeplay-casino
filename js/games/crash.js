@@ -5,7 +5,7 @@
 // target you pick. A crash point under 1.00× (about 4% of rounds) is a bust.
 // The climb is just the display: the outcome is fixed the moment the round starts, and it is never affected by timing.
 import { h, s, fmt, toast, onSpace } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -194,6 +194,7 @@ export function mount(root, ctx) {
     round = null;
     if (paid > 0) store.payout(paid);
     store.finishRound({ auto: why === 'auto' });
+    resultGlow(root, paid, stake);
     record(crash);
 
     if (cashMult) {

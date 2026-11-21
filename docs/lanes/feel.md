@@ -1,0 +1,33 @@
+# Feel lane: notes and backlog
+
+## Goal (set 2026-11-21)
+
+Make the casino feel alive: sound effects, music loops, animations, particles, win celebrations and transitions.
+Prefer procedural Web Audio over sound files, since there's no build step. Any audio or media file goes in
+`assets/audio/` with its licence in a credits note. Games get one-line fx hooks in `js/games/`.
+
+Done when each major game has a sound and an animation for its win, loss and spin events, with a mute toggle
+and reduced-motion support.
+
+## Owned files
+
+`js/audio.js`, `js/fx.js`, `css/motion.css`, `assets/audio/`. Shared-file edits (`index.html`) are kept to one line.
+
+## State
+
+Already in place before this lane started: procedural audio engine and four music tracks, a Sound panel with
+music, effects and volume (muted by default), sfx for reel spin and stop, win and loss, coin showers and a big-win
+banner, and reduced-motion checks in `fx.js`.
+
+## Backlog
+
+- [x] Result glow and loss dim on a game's stage (`resultGlow` in `js/fx.js`, `css/motion.css`).
+- [x] Spin shimmer while a round runs (`spinning` in `js/fx.js`).
+- [ ] Hook each game's result point to `resultGlow` (in progress).
+- [ ] Spin events for games without reels: plinko drop, horse race start, keno draws, crash climb.
+- [ ] Check reduced-motion in a headless browser (animations off, sound still on).
+- [ ] Credits note for any file added to `assets/audio/` (none so far: all sound is synthesized).
+
+## Changes to goal
+
+None yet.

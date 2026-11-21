@@ -1,7 +1,7 @@
 // Coin Flip: call heads or tails. A right call pays 2.04× the stake, a 102% return (player-favoured).
 // Stakes are whole multiples of $1.00, so the payout stays a whole number of cents.
 import { h, s, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -86,6 +86,7 @@ export function mount(root, ctx) {
     const ret = won ? payoutFor(stake) : 0;
     if (ret > 0) store.payout(ret);
     store.finishRound();
+    resultGlow(root, ret, stake);
     if (!won) {
       sfx('lose');
       message.className = 'dice-message lose';

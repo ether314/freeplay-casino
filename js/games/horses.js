@@ -1,7 +1,7 @@
 // Horse Race: back one of six horses. Each horse has a 1-in-6 chance to win; a winning bet returns 5.76 times the stake.
 // Return: (1/6) × 5.76 = 96.0000%, checked in tools/simulate-horses.mjs. Whole cents for whole-dollar stakes.
 import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -90,6 +90,7 @@ export function mount(root, ctx) {
     const ret = won ? returnFor(stake) : 0;
     if (ret > 0) store.payout(ret);
     store.finishRound();
+    resultGlow(root, ret, stake);
     lanes.forEach((l, i) => l.lane.classList.toggle('winner', i === winner));
     if (!won) {
       sfx('lose');

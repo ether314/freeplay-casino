@@ -1,7 +1,7 @@
 // "Gem Rush 3D": the same math as Gem Rush (slots-math.js) on real 3D drum reels.
 // Each reel is a 16-face drum; the three faces in front are the visible rows. Falls back to the flat game without WebGL.
 import { h, fmt, modal, countUp, reducedMotion, isModalOpen, toast } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, PAYTABLE, SCATTER_PAY, LINES, WILD } from './slots-math.js';
@@ -434,6 +434,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     }
     busy = true;
     controls.busy(true);
+    spinning(kit.cabinet, true);
     S.clearWins3d();
     kit.winLines.textContent = 'Spinning…';
     countUp(winEl, 0, 200);
@@ -475,6 +476,8 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     }
     controls.finish({ auto });
     busy = false;
+    spinning(kit.cabinet, false);
+    resultGlow(kit.cabinet, result.total, bet);
     controls.busy(false);
     return { spun: true, bet, total, feature };
   }

@@ -2,7 +2,7 @@
 // A tie (same rank) pushes and returns the stake. The payout is set from the exact odds so that every call returns 96%
 // with ties counted in: payout = (0.96 − P(tie)) / P(win).
 import { h, s, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -125,6 +125,7 @@ export function mount(root, ctx) {
     }
     if (ret > 0) store.payout(ret);
     store.finishRound();
+    resultGlow(root, ret, stake);
     current = null;
     busy = false;
 
