@@ -428,6 +428,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .paytable th, .paytable td { padding: 3px 4px; }
   .paytable td { font-size: 13px; }
   .crash-autos .crash-auto { min-height: 44px; }
+  /* keno: 80 numbers in 8 columns of 10 rows (not 10 columns) so the cells are bigger on a phone; still no sideways scroll */
+  body .kn-board { grid-template-columns: repeat(8, 1fr); }
   /* chuck-a-luck: three dice must fit a 360px phone (16px gutters) */
   .ck-dice .ck-die { width: 92px; height: 92px; font-size: 70px; }
   .ck-dice { gap: 10px; }

@@ -19,6 +19,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Paytables on phones: the last column (the biggest prizes) no longer runs past the edge of the dialog.
 - "Your numbers" is back in the top bar on phones. It had been hidden on every screen 760px wide or narrower, so phone players could not open their numbers from the lobby.
 - The top bar no longer runs past the edge of the screen on phones: the word "Freeplay" is hidden below 640px (the crown stays).
+- Keno on phones: the 80 numbers sit in 8 columns instead of 10, so the cells are 38px at 390px (was 30px). They are still under the 44px target: 44px cells would need a scrolling board.
 - Crash: the auto cash-out buttons are 44px tall on phones.
 - Phone touch targets: the filter chips, sound button, brand link, back and Paytable links, all buttons, bet steppers and the slot Turbo and Auto buttons are at least 44px.
 - Keyboard focus on a game tile is a lavender ring that keeps the tile's rounded corners (the old focus style squared them off).
