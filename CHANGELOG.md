@@ -61,10 +61,14 @@ A visible keyboard focus ring. The background gradient no longer stops at the fi
   without page errors. A forced Hold & Win round on the 3D Vault Rush was played through: reels spin, eight coins trigger
   the feature, the board fills, the reels return and the win is paid. Screenshots are in `screenshots/`.
 
+- Motion (measured, not watched): frame-to-frame change in the 3D reel area during a forced Hold & Win round is high for
+  the first few half-second frames (the reels spinning), drops to near-still as the reels stop, then rises again for the
+  bonus animation. A person still needs to watch it.
+
 ### Not verified
 
 - Sound: nobody has listened to the new effects or the music on the new screens.
-- Motion: spin and reveal animations were captured as still frames, not watched as motion.
+- Motion: spin and reveal animations were measured from still frames, not watched as motion.
 - Touch devices and phone widths beyond what the layout CSS implies.
 - The 3D and flat symbol art mix on the HD reels, and the shared regular symbols on the seven sin machines.
 - The boosted Vault Rush bonus (about 102%) and the default Vault Rush bonus are simulated, not exact.
