@@ -3,6 +3,36 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: rebuilt 3D symbols and a Blender coin in the lobby
+
+### Changed
+
+- **Gem Rush 3D HD:** all nine symbols are re-rendered from Blender. The gems have a 16-facet brilliant cut with a
+  star-offset crown, so they sparkle. The seven, star and crown stand upright, facing the camera, and the gold pieces
+  are metal with a lit studio backdrop. (`assets/symbols-3d/`, 512px transparent sprites.)
+- **Lobby hero:** the spinning coin is now the Blender model (`assets/3d/coin-gold.glb`): a raised rim and a raised
+  dollar sign on both faces. It loads through GLTFLoader, and falls back to the old flat coin if the model fails.
+
+### Pipeline
+
+- `python tools/assets/build.py` rebuilds every model, sprite and screenshot in one go. `tools/assets/rig.py` is the
+  shared studio lighting and camera. Each model has its source script in `tools/assets/`.
+- Screenshots of every model are in `screenshots/asset-<name>.png`, and `screenshots/gem-hd-sprites.png` shows the new
+  symbols on the reels.
+
+### Checked
+
+- `tools/playtest/smoke.cjs` on gemhd, gem3d, vaultrush, roulette and blackjack: no page errors.
+- The lobby loads with no console errors, and the hero coin renders (headless Chromium, software WebGL).
+
+### Not done yet
+
+- GIMP is not installed in this environment, so no sprite has had the GIMP polish pass. `build.py` runs it
+  automatically once `gimp` is on the PATH.
+- The lobby's hero lighting is dim and violet, the same as before this change. Retuning it belongs with the environment
+  in `js/three-kit.js`, which is shared with the other 3D games.
+- No person has looked at these on a phone or judged the art yet.
+
 ## PR 1: new games, rebalanced slots, themed machines, 3D asset pipeline
 
 ### Added: table games (each has a math check in `tools/`)

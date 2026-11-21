@@ -24,7 +24,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Gem Rush Boost (player-favoured) | Gem Rush on a boosted paytable: every payout scaled by 1.02/0.99, so the house pays back more than it takes | 102.0000% exact (`node tools/simulate-slots-exact.mjs`) |
 | Pretty Girls | Slot machine with illustrated heroines (mage, archer, explorer, chef, astronaut, musician, painter), a queen wild and a star scatter | 99.0000% (same paytable as Gem Rush) |
 | Seven Deadly Sins (7 machines) | Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust: one slot machine each, sharing nine symbols (a halo wild, a star scatter) | 99.0000% each (same paytable as Gem Rush) |
-| Gem Rush 3D HD | Gem Rush 3D with five of its symbols rendered from Blender models (tools/assets/): ruby, topaz, amethyst, emerald and diamond. Same math as Gem Rush 3D | 99.0000% (same paytable) |
+| Gem Rush 3D HD | Gem Rush 3D with every symbol rendered from Blender models (tools/assets/): the five gems, bars, seven, star and crown. Same math as Gem Rush 3D | 99.0000% (same paytable) |
 | Horse Race | Back one of six horses; each has a one-in-six chance and a win returns 5.76 times the stake | 96.0000% exact (`node tools/simulate-horses.mjs`) |
 | Chuck-a-luck | Bet on a number from 1 to 6; three dice are rolled. One match pays 1:1, two 2:1, three 11.36:1 | 96.0000% exact (`node tools/simulate-chuck.mjs`) |
 | Dragon Tiger | One card to the Dragon and one to the Tiger; higher card wins, ties return half the stake | 96.15% (exact, `node tools/simulate-dragon.mjs`) |
@@ -74,8 +74,10 @@ not a copy of any commercial game, and the exact rules of any specific game were
 
 The 3D assets in `assets/3d/` and the sprites in `assets/symbols-3d/` are built from scripts in `tools/assets/`:
 
-- **Blender (open source), as a Python module:** `pip install bpy` in a virtual environment, then run `python tools/assets/gem.py ruby`, `coin.py`, `symbols3d.py`, and `sprite.py` to build and render.
-- **GIMP (open source, the free alternative to Photoshop):** `sudo apt-get install gimp`, then `tools/assets/gimp/polish.sh input.png [output.png]` polishes a sprite in batch mode.
+- **Rebuild everything:** `python tools/assets/build.py`, run with a Python that has `bpy`. It rebuilds the models in `assets/3d/`, the sprites in `assets/symbols-3d/`, and a screenshot of each model in `screenshots/`. `tools/assets/rig.py` is the shared studio lighting and camera.
+- **Blender (open source), as a Python module:** `pip install bpy` in a virtual environment (Python 3.11 to 3.13; bpy 5.x was tested). Each model script can also be run alone, e.g. `python tools/assets/gem.py ruby` or `coin.py`.
+- **GIMP (open source, the free alternative to Photoshop):** `sudo apt-get install gimp`, then `tools/assets/gimp/polish.sh input.png [output.png]` polishes a sprite in batch mode. `build.py` runs it on every sprite when GIMP is on the PATH.
+- **Three.js addons:** `assets/vendor/three/addons/` holds GLTFLoader and its two utilities from three@0.187.0 (MIT, see `LICENSE-three.txt`), so the lobby hero can load the Blender coin.
 - **ImageMagick and Inkscape** are installed for scripted raster and SVG work.
 
 ## Music and sound effects

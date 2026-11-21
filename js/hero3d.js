@@ -1,4 +1,5 @@
-// The lobby hero: a spinning gold coin with two orbiting gems, in real 3D.
+// The lobby hero: a spinning gold coin (the Blender model in assets/3d/coin-gold.glb) with two orbiting gems, in real 3D.
+// If the model cannot load, the coin falls back to a plain gold disc with the flat coin artwork on its faces.
 import { createStageRenderer, makeEnvironment, fitToContainer } from './three-kit.js';
 import { reducedMotion } from './ui.js';
 
@@ -20,6 +21,18 @@ function coinFaceTexture(THREE, renderer) {
   });
 }
 
+// The Blender coin: its disc axis is glTF +Y, so it is turned to face the camera along Z, the way the spin expects.
+async function loadCoinModel() {
+  try {
+    const { GLTFLoader } = await import('../assets/vendor/three/addons/GLTFLoader.js');
+    return await new Promise((resolve, reject) => {
+      new GLTFLoader().load('assets/3d/coin-gold.glb', (g) => resolve(g.scene), undefined, reject);
+    });
+  } catch {
+    return null;
+  }
+}
+
 export async function mountHero3D(container) {
   const { THREE, renderer } = await createStageRenderer(container);
   const scene = new THREE.Scene();
@@ -31,17 +44,30 @@ export async function mountHero3D(container) {
   key.position.set(3, 4, 6);
   scene.add(key);
 
-  const gold = new THREE.MeshStandardMaterial({ color: 0xf2b830, metalness: 1, roughness: 0.22, envMapIntensity: 1.6 });
-  const face = await coinFaceTexture(THREE, renderer);
   const coin = new THREE.Group();
-  coin.add(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.2, 72).rotateX(Math.PI / 2), gold));
-  const faceMat = new THREE.MeshStandardMaterial({ map: face, roughness: 0.3, metalness: 0.5, envMapIntensity: 1.2 });
-  const front = new THREE.Mesh(new THREE.CircleGeometry(0.995, 72), faceMat);
-  front.position.z = 0.101;
-  const back = new THREE.Mesh(new THREE.CircleGeometry(0.995, 72), faceMat);
-  back.position.z = -0.101;
-  back.rotation.y = Math.PI;
-  coin.add(front, back);
+  const model = await loadCoinModel();
+  if (model) {
+    // the lobby's environment is dark and violet: lift the gold's reflections so the coin reads as gold
+    model.traverse((o) => {
+      if (o.isMesh) for (const m of [o.material].flat()) m.envMapIntensity = 1.8;
+    });
+    const holder = new THREE.Group();
+    holder.add(model);
+    holder.rotation.x = Math.PI / 2;
+    // the glTF coin has a radius of about 1 unit, the same as the fallback disc
+    coin.add(holder);
+  } else {
+    const gold = new THREE.MeshStandardMaterial({ color: 0xf2b830, metalness: 1, roughness: 0.22, envMapIntensity: 1.6 });
+    const face = await coinFaceTexture(THREE, renderer);
+    coin.add(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.2, 72).rotateX(Math.PI / 2), gold));
+    const faceMat = new THREE.MeshStandardMaterial({ map: face, roughness: 0.3, metalness: 0.5, envMapIntensity: 1.2 });
+    const front = new THREE.Mesh(new THREE.CircleGeometry(0.995, 72), faceMat);
+    front.position.z = 0.101;
+    const back = new THREE.Mesh(new THREE.CircleGeometry(0.995, 72), faceMat);
+    back.position.z = -0.101;
+    back.rotation.y = Math.PI;
+    coin.add(front, back);
+  }
   coin.scale.setScalar(1.35);
   scene.add(coin);
 
