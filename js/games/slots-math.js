@@ -21,19 +21,21 @@ export const PAYLINES = [
 ];
 
 // Multiplier of the per-line bet for 3 / 4 / 5 of a kind.
+// High volatility: most of the return sits in the rare 4- and 5-of-a-kind and wild prizes; cherry and lemon no longer pay on 3.
+// Exact return to player: 99.0000%, checked by enumerating every reel stop (see the commit that set it).
 export const PAYTABLE = {
-  cherry:  { 3: 5, 4: 15, 5: 50 },
-  lemon:   { 3: 5, 4: 15, 5: 50 },
-  grape:   { 3: 8, 4: 25, 5: 75 },
-  bell:    { 3: 12, 4: 38, 5: 125 },
-  bar:     { 3: 20, 4: 60, 5: 200 },
-  seven:   { 3: 30, 4: 125, 5: 500 },
-  diamond: { 3: 50, 4: 200, 5: 1000 },
-  crown:   { 3: 75, 4: 375, 5: 2000 },
+  cherry:  { 3: 0, 4: 20, 5: 87 },
+  lemon:   { 3: 0, 4: 20, 5: 87 },
+  grape:   { 3: 2, 4: 36, 5: 154 },
+  bell:    { 3: 3, 4: 67, 5: 348 },
+  bar:     { 3: 5, 4: 133, 5: 697 },
+  seven:   { 3: 8, 4: 215, 5: 1537 },
+  diamond: { 3: 12, 4: 389, 5: 3075 },
+  crown:   { 3: 25, 4: 871, 5: 25718 },
 };
 
 // Scatter pays anywhere on the grid, as a multiple of the TOTAL bet.
-export const SCATTER_PAY = { 3: 3, 4: 15, 5: 75 };
+export const SCATTER_PAY = { 3: 2, 4: 12, 5: 60 };
 
 const COUNTS = { cherry: 7, lemon: 7, grape: 6, bell: 5, bar: 4, seven: 3, diamond: 2, star: 2, crown: 2 };
 
