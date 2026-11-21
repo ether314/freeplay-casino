@@ -49,7 +49,7 @@ disc.data.materials.append(disc_mat)
 # Raised rim on each face: a torus sitting just inside the bevel
 relief_mat = gold("Gold-relief", (1.0, 0.66, 0.18, 1), 0.3)
 for z in (DISC_H / 2 + 0.005, -(DISC_H / 2 + 0.005)):
-    bpy.ops.mesh.primitive_torus_add(major_radius=RIM_R, minor_radius=RIM_MINOR, major_segments=64, minor_segments=10, location=(0, 0, z))
+    bpy.ops.mesh.primitive_torus_add(major_radius=RIM_R, minor_radius=RIM_MINOR, major_segments=56, minor_segments=8, location=(0, 0, z))
     rim = bpy.context.active_object
     rim.name = "Rim"
     smooth(rim)
@@ -66,8 +66,8 @@ def dollar(z, flip):
     t.data.align_y = "CENTER"
     t.data.extrude = 0.03
     t.data.bevel_depth = 0.008
-    t.data.bevel_resolution = 2
-    t.data.resolution_u = 4
+    t.data.bevel_resolution = 0
+    t.data.resolution_u = 2
     bpy.ops.object.convert(target="MESH")
     t = bpy.context.active_object
     bpy.ops.object.origin_set(type="ORIGIN_GEOMETRY", center="BOUNDS")

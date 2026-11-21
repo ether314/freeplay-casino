@@ -73,10 +73,10 @@ mat.use_nodes = True
 bsdf = mat.node_tree.nodes["Principled BSDF"]
 r, g, b = COLOURS[name]
 bsdf.inputs["Base Color"].default_value = (r, g, b, 1)
-bsdf.inputs["Roughness"].default_value = 0.02
+bsdf.inputs["Roughness"].default_value = 0.06
 bsdf.inputs["Metallic"].default_value = 0.0
 bsdf.inputs["Transmission Weight"].default_value = 0.92
-bsdf.inputs["Coat Weight"].default_value = 0.6
+bsdf.inputs["Coat Weight"].default_value = 0.3
 # a little inner glow in the stone's own colour, so the gem reads as lit from within
 bsdf.inputs["Emission Color"].default_value = (r, g, b, 1)
 bsdf.inputs["Emission Strength"].default_value = 0.10

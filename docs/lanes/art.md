@@ -40,8 +40,8 @@ Gems get a dark violet backdrop, so the glass shows a deep colour; metal gets a 
 ## Backlog
 
 - [ ] GIMP: install it where possible, run the polish pass, and judge the sharpen against a stronger brief.
-- [ ] Gem glass: the table still has white patches under the key light. Tone the key or the coat down.
-- [ ] Coin: 130 KB, mostly the `$` glyph mesh. Decimate or simplify it.
+- [x] Gem glass: the white patches are softened (overhead strip dimmed for gems, table roughness 0.06). Still worth an artist's eye.
+- [x] Coin: 130 KB down to 86 KB by simplifying the `$` glyph and the rim.
 - [ ] Lobby hero: the coin is dim and violet behind the banner text. The tint comes from `makeEnvironment` in
       `js/three-kit.js`, which the other 3D games share, so changing it needs a check of every 3D game.
 - [ ] Girls (`assets/girls/`) and backdrops (`assets/bg-*.svg`): no pass yet.
@@ -53,6 +53,7 @@ Gems get a dark violet backdrop, so the glass shows a deep colour; metal gets a 
 - Rebuilt the coin with a raised rim and a `$` on both faces.
 - Stood the seven, star and crown upright (they had been built flat), and centred each model on its whole bounds.
 - Added `rig.py` and `build.py`, and a screenshot for each model.
+- Gem glints softened and the coin file cut to 86 KB.
 - The lobby hero loads the Blender coin, with the old flat coin as a fallback.
 
 ## Goal changes

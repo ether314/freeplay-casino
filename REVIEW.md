@@ -28,7 +28,7 @@ was done, what has not been checked, and who should check it. Tick an item only 
 ## Art (open)
 
 - [ ] The seven Seven Deadly Sins machines still share their seven regular symbols. Each has its own halo wild and seal scatter.
-- [ ] The Blender models (`assets/3d/`) are second passes: the gems have a 16-facet cut, the coin has a raised rim and `$`. The gem glass (white patches under the key light) and the coin's look in the lobby still need an artist's review.
+- [ ] The Blender models (`assets/3d/`) are second passes: the gems have a 16-facet cut, the coin has a raised rim and `$`. The gem glass (glints softened, still worth a look) and the coin's look in the lobby still need an artist's review.
 - [ ] The GIMP polish (`tools/assets/gimp/polish.sh`) has not run: GIMP is not installed here, so no sprite has been polished. It is a light sharpen and has not been judged against a stronger brief.
 
 ## Pull requests

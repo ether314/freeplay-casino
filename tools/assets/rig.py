@@ -63,12 +63,13 @@ def _area(name, loc, energy, size, colour=(1, 1, 1)):
     bpy.context.collection.objects.link(obj)
 
 
-def studio_lights():
+def studio_lights(gem=False):
     """A warm key soft-box, a cool rim from behind, a fill and an overhead strip for the table facets."""
     _area("Key", (2.6, -3.4, 3.6), 900, 3.0, (1.0, 0.95, 0.88))
     _area("Rim", (-3.2, 2.8, 2.6), 650, 2.2, (0.85, 0.9, 1.0))
     _area("Fill", (3.6, 0.8, 0.6), 160, 3.0, (1.0, 0.85, 0.95))
-    _area("Top", (0.0, 0.0, 5.0), 260, 4.0, (1.0, 1.0, 1.0))
+    # the overhead strip sits straight above the table facets, so for gems it is dimmed: it is what blows them out
+    _area("Top", (0.0, 0.0, 5.0), 70 if gem else 260, 4.0, (1.0, 1.0, 1.0))
 
 
 def frame_camera(size_radius=1.0, elevation_deg=18, azimuth_deg=-28, fov_deg=32):
