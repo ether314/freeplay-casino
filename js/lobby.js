@@ -9,7 +9,7 @@ const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW'
 
 export const artSlots = () => h('div', { class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('cherry', 'l'), sym('diamond', 'c'), sym('bell', 'r'));
 export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym('crown', 'l'), sym('diamond', 'c'), sym('seven', 'r'));
-export const artVault = () => h('div', { class: 'art art-vault' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), sym('crown', 'c'), sym('coin', 'r'), h('span', { class: 'bubble b1', text: '$2.50' }), h('span', { class: 'bubble b2', text: 'MINI' }));
+export const artVault = () => h('div', { class: 'art art-vault' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), sym('crown', 'c'), sym('coin', 'r'), h('span', { class: 'bubble b1', text: '₿2.50' }), h('span', { class: 'bubble b2', text: 'MINI' }));
 export const artBlackjack = () => h('div', { class: 'art art-bj' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false), miniCard('K', '♥', true), h('div', { class: 'mini-chips' }, h('i'), h('i'), h('i')));
 const die = (cls, face) => {
   const pips = { 1: [[50, 50]], 2: [[30, 30], [70, 70]], 3: [[30, 30], [50, 50], [70, 70]], 4: [[30, 30], [70, 30], [30, 70], [70, 70]], 5: [[30, 30], [70, 30], [50, 50], [30, 70], [70, 70]], 6: [[30, 28], [70, 28], [30, 50], [70, 50], [30, 72], [70, 72]] }[face];
@@ -130,7 +130,7 @@ export function mount(root, ctx) {
           h('div', { class: 'hero-rays' }),
           h('div', { class: 'hero-gems' }, sym('diamond', 'g1'), sym('crown', 'g2'), sym('coin', 'g3'), sym('seven', 'g4')),
           h('div', { class: 'hero-3d' }),
-          h('div', { class: 'hero-text' }, h('span', { class: 'hero-eyebrow', text: 'DOLLAR TOKENS · PLAY MONEY ONLY' }), h('h1', { text: 'Your private casino floor' }), h('p', { text: 'Everything here is play money. There is no store, no cash-out and no instant refill, so the worst thing that can happen is you run out of dollar tokens. They have no cash value.' })),
+          h('div', { class: 'hero-text' }, h('span', { class: 'hero-eyebrow', text: 'CRYPTO TOKENS · PLAY MONEY ONLY' }), h('h1', { text: 'Your private casino floor' }), h('p', { text: 'Everything here is play money. There is no store, no cash-out and no instant refill, so the worst thing that can happen is you run out of crypto tokens. They have no cash value.' })),
         ),
         claim,
       ),

@@ -12,7 +12,7 @@ import { h, s, fmt, fmtSigned, fmtDuration, modal, toast, isModalOpen } from '..
 import * as store from '../store.js';
 
 export const SPIN_CHOICES = [10, 25, 50];
-export const LOSS_CHOICES = [500, 1000, 2000, 5000]; // units: $5, $10, $20, $50
+export const LOSS_CHOICES = [500, 1000, 2000, 5000]; // units: ₿5, ₿10, ₿20, ₿50
 export const WIN_STOP_CHOICES = [10, 25, 50, 0]; // x the bet; 0 = never stop on a win
 
 // Milliseconds. Turbo is about twice as fast as normal, never instant.

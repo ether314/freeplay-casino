@@ -1,6 +1,6 @@
 # Freeplay
 
-A private, local, **play-money** casino floor. Amounts are shown as dollar tokens ($), which have
+A private, local, **play-money** casino floor. Amounts are shown as crypto tokens (₿), which have
 no cash value. No accounts, no store, no cash-out, no prizes.
 Plain HTML, CSS and JavaScript: no build step, nothing leaves your machine.
 
@@ -92,7 +92,7 @@ All original, synthesized live in the browser with the Web Audio API (`js/audio.
 
 ## Built-in guardrails
 
-- **Daily tokens, once a day, no instant refill.** The balance tops up to $100.00 when you collect.
+- **Daily tokens, once a day, no instant refill.** The balance tops up to ₿100.00 when you collect.
   Hit zero and you are done until tomorrow.
 - **Daily round limit** (default 300). Lowering it works immediately; raising it only takes effect tomorrow.
 - **Reality check** every 20 minutes of play, with "I am done for today" as the first option.
@@ -117,4 +117,4 @@ In the US, call or text **1-800-GAMBLER** (1-800-426-2537), free, confidential, 
 
 All art, music and code here are original, apart from the two open-licensed pieces above (Three.js, Lilita One).
 Nothing is copied from any casino site or game provider.
-Amounts are stored as integer units internally (100 units = $1.00).
+Amounts are stored as integer units internally (100 units = ₿1.00).

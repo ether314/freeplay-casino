@@ -3,6 +3,28 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: crypto currency symbol
+
+### Changed: ₿ instead of $
+
+- Every amount in the app now shows the ₿ symbol: chips, balances, payouts, the coin icon, the "Your numbers" panel and the
+  copy. The unit is called "crypto tokens" in the text. Play money, no cash value, is unchanged.
+- The symbol is one constant, `CURRENCY` in `js/ui.js`. Change it there to change it everywhere.
+- The two coin artworks (`assets/symbols/coin.svg` and `assets/sins/greed.svg`) show ₿ instead of $.
+- Older entries below still say $ and "dollar tokens": they describe what shipped at the time, so they are left as written.
+
+### How it was checked
+
+- Syntax: every module under `js/` and `tools/` parses (`node --check`).
+- Browser (headless Chromium): all 31 screens (the lobby and every game) mount with no page or console errors, and the
+  lobby and the chip row show ₿. The glyph renders in the fallback font used here.
+- Math: the dice, plinko, bonus and Baccarat checks still give their stated figures (the change touched strings only).
+
+### Not verified
+
+- Whether ₿ renders on every phone and operating system: the glyph is in the fallback font here, not in the game's font.
+- `screenshots/` still shows the old $ screens. They were not regenerated.
+
 ## Unreleased: Baccarat
 
 ### Added: Baccarat (punto banco)

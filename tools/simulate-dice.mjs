@@ -9,7 +9,7 @@ let worst = { rtp: Infinity };
 let best = { rtp: -Infinity };
 for (const mode of ['under', 'over']) {
   for (let chance = 1; chance <= 98; chance++) {
-    const stake = 10000; // $100.00 in units, so the floor to the cent barely matters
+    const stake = 10000; // ₿100.00 in units, so the floor to the cent barely matters
     let back = 0;
     for (let roll = 1; roll <= 100; roll++) if (isWin(mode, chance, roll)) back += payoutFor(stake, chance);
     const rtp = back / (100 * stake);

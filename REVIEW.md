@@ -25,6 +25,8 @@ was done, what has not been checked, and who should check it. Tick an item only 
       Measured in a headless browser: 18 game screens have no sideways overflow at 390px. Keno was screenshot and looks fine.
       Not yet checked on a real phone or by a person.
 - [ ] The 3D and flat symbol art on Gem Rush 3D HD looks deliberate, not mixed by accident.
+- [ ] The ₿ symbol renders on a real phone and on Windows and macOS (it showed correctly in headless Chromium on Linux, with a fallback font).
+      Check the chips, the balance and the coin icon read as a currency mark.
 - [ ] Lobby tile artwork for the new games reads clearly.
 
 ## Art (open)
