@@ -441,7 +441,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     await Promise.all(next.map((col, i) => S.spinReel(i, col, base + i * p.stagger3d, i * p.delay3d)));
     grid = next;
 
-    const result = evaluate(grid, bet);
+    const result = evaluate(grid, bet, cfg.pay ?? PAYTABLE, cfg.scatterPay ?? SCATTER_PAY);
     let total = result.total;
     if (result.total > 0) {
       store.payout(result.total);

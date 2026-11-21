@@ -4,7 +4,7 @@ import { h, fmt, modal, countUp, sleep } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
-import { PAYTABLE, LINES } from './slots-math.js';
+import { PAYTABLE, LINES, BOOST_PAYTABLE, BOOST_SCATTER_PAY } from './slots-math.js';
 import { STRIP_LENGTH, gridAt, evaluate, coinCells, pickCoin, runBonus, TRIGGER, CELLS, START_RESPINS, GRAND, COIN_TABLE } from './holdwin-math.js';
 import * as gem from './gem3d.js';
 import * as flat from './vaultrush.js';
@@ -13,9 +13,9 @@ const SYMBOLS = ['cherry', 'lemon', 'grape', 'bell', 'bar', 'seven', 'diamond', 
 const LABEL = { cherry: 'Ruby', lemon: 'Topaz', grape: 'Amethyst', bell: 'Emerald', bar: 'Gold bars', seven: 'Lucky 7', diamond: 'Diamond', crown: 'Crown', coin: 'Bonus coin' };
 const img = (name) => h('img', { src: `assets/symbols/${name}.svg`, alt: LABEL[name] || name, draggable: 'false' });
 
-function paytable() {
+function paytable(pay = PAYTABLE) {
   const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
-    h('tr', {}, h('td', {}, img(n)), h('td', { text: LABEL[n] + (n === 'crown' ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + PAYTABLE[n][k] }))),
+    h('tr', {}, h('td', {}, img(n)), h('td', { text: LABEL[n] + (n === 'crown' ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
   );
   const jackpots = COIN_TABLE.filter((c) => c.jackpot).map((c) => `${c.jackpot} ×${c.mult}`).join(', ');
   modal({
@@ -34,7 +34,7 @@ function paytable() {
 }
 
 /** Builds the Hold & Win board and plays the whole feature. Returns { total, grand }. */
-async function playBoard(grid, bet, swapIn, swapOut) {
+async function playBoard(grid, bet, swapIn, swapOut, scale = 1) {
   const cellEls = Array.from({ length: CELLS }, () => h('div', { class: 'hw-cell' }));
   const dots = [0, 1, 2].map(() => h('span', { class: 'dot' }));
   const hwTotal = h('span', { class: 'hw-total', text: fmt(0) });
@@ -42,7 +42,7 @@ async function playBoard(grid, bet, swapIn, swapOut) {
   const jackpotRow = h(
     'div',
     { class: 'hw-jackpots' },
-    [...COIN_TABLE.filter((c) => c.jackpot).map((c) => [c.jackpot, c.mult]), ['GRAND', GRAND]].map(([name, mult]) => {
+    [...COIN_TABLE.filter((c) => c.jackpot).map((c) => [c.jackpot, c.mult * scale]), ['GRAND', GRAND * scale]].map(([name, mult]) => {
       const el = h('div', { class: 'jp-plaque jp-' + name.toLowerCase() }, h('span', { class: 'jp-name', text: name }), h('span', { class: 'jp-val', text: fmt(mult * bet) }));
       jackpotEls[name] = el;
       return el;
@@ -69,8 +69,8 @@ async function playBoard(grid, bet, swapIn, swapOut) {
   };
 
   const start = new Array(CELLS).fill(null);
-  for (const idx of coinCells(grid)) start[idx] = pickCoin(randInt);
-  const result = runBonus(start, randInt);
+  for (const idx of coinCells(grid)) start[idx] = pickCoin(randInt, scale);
+  const result = runBonus(start, randInt, scale);
   let running = 0;
   setDots(START_RESPINS);
   swapIn(board);
@@ -98,11 +98,11 @@ async function playBoard(grid, bet, swapIn, swapOut) {
     await sleep(step.landed.length ? 700 : 350);
   }
   if (result.grand) {
-    running += GRAND * bet;
+    running += GRAND * scale * bet;
     hwTotal.textContent = fmt(running);
     jackpotEls.GRAND.classList.add('hit');
     coinShower(180);
-    winBanner('GRAND JACKPOT', GRAND * bet);
+    winBanner('GRAND JACKPOT', GRAND * scale * bet);
     await sleep(1800);
   }
   await sleep(600);
@@ -120,7 +120,11 @@ const cfg = {
   evaluate,
   LABEL,
   fallback: flat,
-  paytable,
+  pay: PAYTABLE,
+  scale: 1,
+  paytable() {
+    return paytable(this.pay);
+  },
   async bonus({ grid, bet, S, kit, sceneEl, spinBtn, winEl, store, total }) {
     const cells = coinCells(grid);
     if (cells.length < TRIGGER) return null;
@@ -136,6 +140,7 @@ const cfg = {
       bet,
       (board) => sceneEl.replaceWith(board),
       (board) => board.replaceWith(sceneEl),
+      this.scale ?? 1,
     );
     kit.cabinet.classList.remove('bonus');
     store.payout(out.total);
@@ -152,4 +157,10 @@ const cfg = {
 
 export function mount(root, ctx) {
   return gem.mount(root, ctx, cfg);
+}
+
+// Vault Rush Boost 3D: the same drum reels on the boosted paytable and coin scale (about 102% return).
+export const boostCfg = { ...cfg, title: 'VAULT RUSH BOOST 3D', pay: BOOST_PAYTABLE, scatterPay: BOOST_SCATTER_PAY, scale: 1.0314 };
+export function mountBoost(root, ctx) {
+  return gem.mount(root, ctx, boostCfg);
 }

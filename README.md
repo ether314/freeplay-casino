@@ -25,7 +25,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Pretty Girls | Slot machine with illustrated heroines (mage, archer, explorer, chef, astronaut, musician, painter), a queen wild and a star scatter | 99.0000% (same paytable as Gem Rush) |
 | Seven Deadly Sins (7 machines) | Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust: one slot machine each, sharing nine symbols (a halo wild, a star scatter) | 99.0000% each (same paytable as Gem Rush) |
 | Gem Rush (slots) | 5 reels, 10 paylines, crown wild, star scatter. Flat version, plus **Gem Rush 3D** on real 3D drum reels | 99.0000% exact (`node tools/simulate-slots-exact.mjs`, enumerates all 79 million reel stops) |
-| Vault Rush Boost (player-favoured) | Vault Rush on a boosted paytable and coin scale. Line pays exact at 69.56%; Hold & Win about 32.43% (simulated, ±0.05 points) | about 102% (flat reels only) |
+| Vault Rush Boost (player-favoured) | Vault Rush 3D on a boosted paytable and coin scale. Line pays exact at 69.56%; Hold & Win about 32.43% (simulated, ±0.05 points) | about 102% |
 | Vault Rush (Hold & Win) | 3D drum reels, same lines, plus bonus coins: 6+ start respins, 3 respins reset by each new coin, MINI/MINOR/MAJOR coins, GRAND for a full grid | about 99% (lines exact at 67.514%, Hold & Win simulated at about 31.45%) |
 | Blackjack | 3D table: 6 decks, dealer stands on all 17s, 3:2, double any two cards, no split yet | about 99% with perfect basic strategy |
 | European Roulette | 3D wheel and ball; single zero, straight 35:1, dozens/columns 2:1, even money 1:1 | 97.3% |
