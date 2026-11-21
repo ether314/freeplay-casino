@@ -1,7 +1,7 @@
 /* ---------- 3D blackjack table (the flat felt is the fallback) ---------- */
 .bj3d { position: absolute; inset: 0; z-index: 0; display: none; border-radius: 28px; overflow: hidden; }
 .bj3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.felt.is3d { display: block; padding: 0; border: 0; background: none; box-shadow: none; max-width: 900px; aspect-ratio: 16 / 10; border-radius: 28px; }
+.felt.is3d { display: block; padding: 0; border: 0; background: none; box-shadow: none; max-width: 900px; aspect-ratio: 16 / 12; border-radius: 28px; }
 .felt.is3d .bj3d { display: block; }
 .felt.is3d::before { display: none; }
 .felt.is3d .cards { display: none; }

@@ -1,7 +1,7 @@
 // Blackjack: 6 decks, dealer stands on all 17s, blackjack pays 3:2, double on any two cards.
 // (No split, insurance or surrender yet.)
 import { h, fmt, sleep, toast, CURRENCY } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { sfx } from '../audio.js';
 import { createBlackjackScene } from '../bj3d.js';
 import { webglAvailable } from '../three-kit.js';
@@ -235,6 +235,7 @@ export function mount(root, ctx) {
 
     if (ret > 0) store.payout(ret);
     store.finishRound();
+    resultGlow(root, ret, wager);
     sfx(kind === 'win' ? 'win' : kind === 'lose' ? 'lose' : 'click');
     if (kind === 'win') scene?.celebrate();
     const profit = ret - wager;

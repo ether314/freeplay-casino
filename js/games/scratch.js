@@ -2,7 +2,7 @@
 // The prize tier is drawn when you buy, so scratching only reveals a result that was already decided.
 // Tier weights are out of 1000 and the prizes add up to a 96% return: 0.707×0 + 0.180×1.5 + 0.080×3 + 0.030×10 + 0.003×50 = 0.96.
 import { h, s, fmt, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt, shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -147,6 +147,7 @@ export function mount(root, ctx) {
     const ret = prize.mult ? Math.floor(stake * prize.mult) : 0;
     if (ret > 0) store.payout(ret);
     store.finishRound();
+    resultGlow(root, ret, stake);
     if (prize.mult) {
       cells.forEach((c, i) => {
         if (card.grid.filter((g) => g === card.grid[i]).length === 3) c.cell.classList.add('win-cell');

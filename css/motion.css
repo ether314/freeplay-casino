@@ -1,0 +1,35 @@
+/* Feel lane: result glow (win), dim (loss) and spin shimmer on a game's stage.
+   Every animation here is switched off by prefers-reduced-motion. Owner: feel lane. */
+
+.fx-win { animation: fx-win 0.8s ease-out; }
+.fx-lose { animation: fx-lose 0.7s ease-in-out; }
+
+.fx-spinning { position: relative; }
+.fx-spinning::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 226, 140, 0.12) 50%, transparent 65%);
+  background-size: 240% 100%;
+  animation: fx-sheen 1.2s linear infinite;
+}
+
+@keyframes fx-win {
+  0% { box-shadow: 0 0 0 0 rgba(255, 210, 90, 0); }
+  30% { box-shadow: 0 0 0 4px rgba(255, 210, 90, 0.55), 0 0 56px rgba(255, 210, 90, 0.4); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 210, 90, 0); }
+}
+@keyframes fx-lose {
+  0%, 100% { filter: none; }
+  35% { filter: brightness(0.72) saturate(0.75); }
+}
+@keyframes fx-sheen {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-win, .fx-lose, .fx-spinning::after { animation: none !important; }
+}
