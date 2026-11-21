@@ -6,12 +6,13 @@ import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { BOXES, PRIZES, returnFor } from './pickbox-math.js';
+import { BOXES, PRIZES, BOOST_PRIZES, returnFor } from './pickbox-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const REVEAL_MS = 120;
 
-export function mount(root, ctx) {
+/** Shared by Pick a Box (96%) and Pick a Box Boost (102%): same screen, different prize list and labels. */
+export function mountBox(root, ctx, { prizes: prizeList, title, subtitle, pays, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -52,7 +53,7 @@ export function mount(root, ctx) {
     if (bet < MIN_BET) return toast('Pick a bet first.');
     if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
     stakeOut = bet;
-    prizes = shuffle([...PRIZES]);
+    prizes = shuffle([...prizeList]);
     boxes.forEach((b) => {
       delete b.dataset.open;
       b.replaceChildren(h('span', { class: 'sc-symbol', text: '?' }));
@@ -108,17 +109,17 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game pickbox' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Pick a Box' }), h('span', { class: 'muted small', text: 'Instant win · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'sc-grid pb-grid' }, boxes),
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: '2.88× · 1 box in 6' }), h('span', { class: 'ck-pay', text: '1.92× · 1 in 6' }), h('span', { class: 'ck-pay', text: '0.96× · 1 in 6' }), h('span', { class: 'ck-pay', text: 'Empty · 3 in 6' })),
+      h('div', { class: 'ck-pays' }, pays.map((t) => h('span', { class: 'ck-pay', text: t }))),
       h(
         'div',
         { class: 'bj-panel' },
         chipRow,
         h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn),
       ),
-      h('p', { class: 'hint', text: 'Six boxes; three are empty. Each box holds the prize shown when you open it, and the prizes are shuffled when you deal. The return is 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
@@ -126,4 +127,14 @@ export function mount(root, ctx) {
       offSpace();
     },
   };
+}
+
+export function mount(root, ctx) {
+  return mountBox(root, ctx, {
+    prizes: PRIZES,
+    title: 'Pick a Box',
+    subtitle: 'Instant win · 96% return',
+    pays: ['2.88× · 1 box in 6', '1.92× · 1 in 6', '0.96× · 1 in 6', 'Empty · 3 in 6'],
+    note: 'Six boxes; three are empty. Each box holds the prize shown when you open it, and the prizes are shuffled when you deal. The return is 96% on average. Play money.',
+  });
 }

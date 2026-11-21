@@ -16,3 +16,9 @@ const rtp = back / 100 / perms.length;
 console.log(`arrangements: ${perms.length} (${BOXES} boxes, ${PRIZES.length} prizes)`);
 console.log(`prize multiples: ${PRIZES.join(', ')}; sum ${PRIZES.reduce((a, b) => a + b, 0).toFixed(2)} over ${BOXES} boxes`);
 console.log(`Pick a Box return: ${(rtp * 100).toFixed(4)}%`);
+
+// Player-favoured variant: the same arrangement check on the boosted prize list (1.02 / 0.96 scale).
+import { BOOST_PRIZES } from '../js/games/pickbox-math.js';
+let boostBack = 0;
+for (const perm of perms) boostBack += returnFor(100, BOOST_PRIZES[perm[0]]);
+console.log(`Pick a Box Boost return: ${((boostBack / 100 / perms.length) * 100).toFixed(4)}%`);

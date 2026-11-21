@@ -11,12 +11,13 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Sic Bo, Big or Small (dice): 97.2222% exact. `js/games/sicbo.js`, `sicbo-math.js`, `tools/simulate-sicbo.mjs`.
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+- Pick a Box Boost (player-favoured): 102.0000% exact. `js/games/pickbox-boost.js`, shares `pickbox.js` and `BOOST_PRIZES` in `pickbox-math.js`.
 - Triple Seven (slot): 96.1125% exact over all 8,000 stops. `js/games/triple.js`, `triple-math.js`, `tools/simulate-triple.mjs`.
 
 ## Backlog
 
 - A five-reel slot with paylines would be the next slot type (Triple Seven is one payline, three reels).
-- Player-favoured variant of Sic Bo or Five Card Deal, if it fits the 102% pattern (Boost Dice, Coin Flip, Lucky Wheel).
+- Player-favoured variant of Sic Bo or Five Card Deal, if it fits the 102% pattern (Boost Dice, Coin Flip, Lucky Wheel, Pick a Box Boost).
 - Baccarat or Three Card Poker, if an exact enumeration can be written for the rules used.
 
 ## Constraints I work within
