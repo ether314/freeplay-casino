@@ -51,6 +51,17 @@ banner, and reduced-motion checks in `fx.js`.
   blackjack, crash, mines, slots, slotsboost, gemhd, vaultrush, vaultboost and pride (loss).
 - No page errors. Roulette's reduced-motion loss was checked separately.
 
+## Win hunt (headless, up to 60 rounds per route, stop at the first win glow)
+
+- Win glow seen (any pass): dice, coinflip, blackjack, chuckaluck, dragontiger, plinko, scratch, hilo, mines,
+  boostdice, horses, slotsboost, pride, wheel and gem3d (the last two in the reduced-motion pass).
+- Win glow NOT seen in up to 60 rounds: keno, slots, gemhd, vaultrush, vaultboost, crash. The `vault3d` module runs on
+  the `vaultrush` route, so it is covered there.
+- Loss glow seen on every route except roulette, which was checked by hand earlier.
+- Roulette win glow: not seen. Its losing spin was checked by hand in a real round.
+- Still open for the goal: the win glow on the six routes above, and any listening check of the sounds (the audio
+  is synthesized and has not been heard by a person).
+
 ## Changes to goal
 
 None yet.
