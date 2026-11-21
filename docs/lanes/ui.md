@@ -24,5 +24,5 @@ REVIEW.md are updated.
 
 - None yet.
 - [x] Phone touch targets on the shared chrome: 44px for chips, buttons, links, steppers and the slot Turbo and Auto buttons.
-- [ ] Left for the games lane (their stylesheets, not mine): keno cells (30x30 on phone), roulette number and outside spots (the 0 is 28x84, the reds 22x27), and the crash auto cash-out buttons (58x38). The dice and coin-flip "½" and "2×" buttons are now 44px through the shared `.btn` rule.
+- [ ] Left for the games lane (keno cells and roulette spots only) (their stylesheets, not mine): keno cells (30x30 on phone), roulette number and outside spots (the 0 is 28x84, the reds 22x27), and the crash auto cash-out buttons (now 44px through an override in app.css). The dice and coin-flip "½" and "2×" buttons are now 44px through the shared `.btn` rule.
 - [x] Blackjack on desktop (1280px): the 3D table was clipped along its bottom edge. Fixed by changing the felt aspect ratio in `css/bj3d.css` from 16:10 to 16:12 (a one-value cross-lane edit; no change to `js/bj3d.js`). The canvas edge still shows faintly as a darker rectangle; that is the canvas clear colour in `js/bj3d.js`, left for its owner.
