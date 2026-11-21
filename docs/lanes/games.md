@@ -54,6 +54,10 @@ Not checked by a person: how the tiles and screens look by eye, the sounds, and 
   (`ck-*` dice, `hl-*` cards, `sc-*` grid, `dice-mode`, `bj-panel`).
 - Lobby art functions live in `js/lobby.js` (shared). Each new game adds one `art*` function and one `BADGE` entry.
 
+## Merging
+
+- The user authorised merging lane branches to `main` without asking. After each push to `claude/wonderful-planck-r6l76f`, fast-forward `main` to the same commit (no pull requests).
+
 ## Goal changes
 
 - None. The slot type was missing in the first pass; Triple Seven fills it, so the goal is unchanged.
