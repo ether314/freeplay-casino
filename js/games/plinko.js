@@ -3,7 +3,7 @@
 // ball's path is built to land there, so the animation only shows a result that was already decided.
 // Multipliers (on the stake): edges 6.08×, then 2.0×, 1.1×, 1.0×, 0.4× in the centre. Return = 96% exactly.
 import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -140,6 +140,7 @@ export function mount(root, ctx) {
     const ret = Math.round(stake * m); // exact whole cents by design; round removes float noise
     if (ret > 0) store.payout(ret);
     store.finishRound();
+    resultGlow(root, ret, stake);
     history.unshift(m);
     history.length = Math.min(history.length, 10);
     lastRow.replaceChildren(...history.map((x) => h('span', { class: 'pl-chip' + (x >= 2 ? ' hi' : x < 1 ? ' lo' : ''), text: x.toFixed(x % 1 ? 2 : 1) + '×' })));

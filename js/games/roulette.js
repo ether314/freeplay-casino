@@ -1,6 +1,6 @@
 // European roulette (single zero). Straight-up pays 35:1, dozens/columns 2:1, even-money 1:1.
 import { h, s, fmt, sleep, toast, reducedMotion, CURRENCY } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { createWheel3D } from '../wheel3d.js';
 import { webglAvailable } from '../three-kit.js';
 import { sfx } from '../audio.js';
@@ -241,6 +241,7 @@ export function mount(root, ctx) {
     spots.get('n:' + n).btn.classList.add('hit');
     if (ret > 0) store.payout(ret);
     store.finishRound();
+    resultGlow(root, ret, stake);
     sfx(ret > 0 ? 'win' : 'lose');
     resultEl.textContent = String(n);
     resultEl.className = 'rl-result ' + colorOf(n);
