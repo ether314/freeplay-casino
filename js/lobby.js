@@ -140,6 +140,12 @@ export function mount(root, ctx) {
     );
   }
 
+  // A featured game for the day: the same pick all day, a different one tomorrow. It is only a shortcut to a game.
+  const featured = () => {
+    const f = games[Math.floor(Date.now() / 86400000) % games.length];
+    return h('a', { class: 'featured', href: '#/' + f.id }, h('span', { class: 'label', text: 'FEATURED TODAY' }), h('span', { class: 'featured-name', text: f.name }), h('span', { class: 'featured-blurb', text: f.blurb }));
+  };
+
   function renderClaim() {
     if (store.canClaimDaily()) {
       claim.replaceChildren(
@@ -154,9 +160,10 @@ export function mount(root, ctx) {
             renderClaim();
           },
         }),
+        featured(),
       );
     } else {
-      claim.replaceChildren(h('div', { class: 'claim-title', text: 'Daily tokens collected' }), h('p', { class: 'muted', text: 'The next top-up is tomorrow. There is no way to get more today, and that is the point.' }));
+      claim.replaceChildren(h('div', { class: 'claim-title', text: 'Daily tokens collected' }), h('p', { class: 'muted', text: 'The next top-up is tomorrow. There is no way to get more today, and that is the point.' }), featured());
     }
   }
 

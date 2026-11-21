@@ -3,6 +3,24 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: lobby polish
+
+### Changed: the lobby
+
+- Every game tile reserves two lines for its description, so the PLAY buttons line up across a row. Before, a two-line
+  description (Gem Rush 3D) pushed its PLAY button about nine pixels lower than its neighbours.
+- The daily-tokens card now shows a **featured game** for the day: one pick all day, a different one tomorrow. It is only a
+  shortcut to a game.
+
+### How it was checked
+
+- Browser (headless Chromium, 1280px and 390px): across all 37 tiles, the PLAY button sits at the same height in every row (zero
+  spread). The featured link opens the game it names. No page errors and no sideways overflow.
+
+### Not verified
+
+- Whether the featured pick is useful to anyone, or just decoration.
+
 ## Unreleased: Sic Bo
 
 ### Added: Sic Bo, three dice
