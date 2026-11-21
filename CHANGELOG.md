@@ -1,0 +1,70 @@
+# Changelog
+
+Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
+long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
+
+## PR 1: new games, rebalanced slots, themed machines, 3D asset pipeline
+
+### Added: table games (each has a math check in `tools/`)
+
+| Game | Return | Check |
+|---|---|---|
+| Dice Roll | 96% at every win chance | exact, `tools/simulate-dice.mjs` |
+| Crash | 96% at every cash-out target | simulated, `tools/simulate-crash.mjs` |
+| High-Low | 96% on every call (ties counted) | exact, `tools/simulate-hilo.mjs` |
+| Scratch Card | 96% | exact, `tools/simulate-scratch.mjs` |
+| Plinko | 96% | exact, `tools/simulate-plinko.mjs` |
+| Mines | 96% at every cash-out point | exact, `tools/simulate-mines.mjs` |
+| Keno | 96% | exact, `tools/simulate-keno.mjs` |
+| Dragon Tiger | 96.15% (a tie returns half the stake) | exact, `tools/simulate-dragon.mjs` |
+
+### Added: player-favoured games (return above 100%, marked in the lobby)
+
+Boost Dice, Coin Flip and Lucky Wheel at 102% (exact, `tools/simulate-bonus.mjs`), Gem Rush Boost at exactly 102.0000%
+and Vault Rush Boost at about 102%. The "Your numbers" note says these pay back more than they take.
+
+### Changed: slots rebalanced for high volatility
+
+- **Gem Rush and Gem Rush 3D:** exactly 99.0000%, from enumerating all 79,235,168 reel-stop combinations
+  (`tools/simulate-slots-exact.mjs`). Cherry and lemon no longer pay on three of a kind. Hit rate fell from about 36% to
+  about 25%. The top prize is 25,718 per line bet for five wild crowns.
+- **Vault Rush:** line pays are exact at 67.514%. The Hold & Win bonus is simulated at about 31.5% (grand prize 257x the
+  bet, round coin values), so the total is about 99%, within about 0.1 points. An exact figure would need the bonus
+  enumerated too.
+
+### Added: themed machines
+
+- **Seven Deadly Sins:** one slot machine per sin on the Gem Rush engine, with its own colours and its own scatter seal.
+  They share the same nine symbols and the same 99% paytable, so the odds are identical. No demonic imagery.
+- **Pretty Girls:** illustrated heroines in clothing (mage, archer, explorer, chef, astronaut, musician, painter), a queen
+  wild and a star scatter. 99%, same paytable.
+- **Gem Rush 3D HD:** the 3D reels with every symbol rendered from a Blender model.
+
+### Added: sound, interaction and layout
+
+New synthesized effects (coin flip, dice tick, bust, cash-out, scratch). Space is the main action on the new games.
+A visible keyboard focus ring. The background gradient no longer stops at the first screen height on long pages.
+
+### Added: asset and test tooling
+
+- `tools/assets/`: Blender (via the `bpy` package) builds the gem, coin, star, seven, crown and gold-bar models as
+  `.glb` files in `assets/3d/` and renders sprites to `assets/symbols-3d/`. `tools/assets/gimp/polish.sh` polishes a
+  sprite with GIMP in batch mode.
+- `tools/playtest/smoke.cjs` plays rounds on any game in a headless browser and reports page errors.
+  `tools/playtest/bonus.cjs` forces a Hold & Win round on the 3D Vault Rush and screenshots it frame by frame.
+
+### How it was checked
+
+- Math: the `tools/simulate-*.mjs` scripts above. All return figures match the stated values.
+- Static: every import, stylesheet link, asset path and lobby tile resolves.
+- Browser (headless Chromium): the lobby and every new game screen load without console errors. Each game takes rounds
+  without page errors. A forced Hold & Win round on the 3D Vault Rush was played through: reels spin, eight coins trigger
+  the feature, the board fills, the reels return and the win is paid. Screenshots are in `screenshots/`.
+
+### Not verified
+
+- Sound: nobody has listened to the new effects or the music on the new screens.
+- Motion: spin and reveal animations were captured as still frames, not watched as motion.
+- Touch devices and phone widths beyond what the layout CSS implies.
+- The 3D and flat symbol art mix on the HD reels, and the shared regular symbols on the seven sin machines.
+- The boosted Vault Rush bonus (about 102%) and the default Vault Rush bonus are simulated, not exact.
