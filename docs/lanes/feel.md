@@ -33,6 +33,17 @@ banner, and reduced-motion checks in `fx.js`.
 - f60b5f8, full run (23 routes): no page or console errors. Roulette got 0 clicks and the `sins` route is not a real
   route (use `pride`), so neither result hook was exercised. Pushed before the run finished, on the owner's instruction.
 
+## Glow pass (headless, about 10 rounds per route, 22 routes)
+
+- Win glow seen: dice, coinflip, blackjack.
+- Loss glow seen: chuckaluck, dragontiger, horses, keno, plinko, wheel, scratch, crash, mines, slots, slotsboost,
+  gem3d, gemhd, vaultrush, vaultboost, boostdice, pride.
+- Not seen: hilo (one click only), roulette (no bets in this script; its loss was checked by hand earlier).
+- Win glow not yet seen on: 15 routes. The slot machines are high-volatility, so 10 spins is short.
+- Not routed here: the 3D Vault (`vault3d.js`) has no route id in this pass.
+- No page errors on any route.
+- The observer counts each element once, so the figures show that a class appeared, not how often.
+
 ## Changes to goal
 
 None yet.
