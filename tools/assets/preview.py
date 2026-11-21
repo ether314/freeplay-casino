@@ -20,7 +20,7 @@ cam.location = (2.4, -3.2, 1.8)
 cam.rotation_euler = (Vector((0, 0, 0)) - cam.location).to_track_quat("-Z", "Y").to_euler()
 bpy.context.scene.camera = cam
 # key and fill lights plus a dark backdrop so the glass shows its colour
-for loc, power in (((3, -3, 4), 900), ((-3, 2, 2), 250)):
+for loc, power in (((3, -3, 4), 2400), ((-3, 2, 2), 700), ((0, 3, 1), 500)):
     l = bpy.data.lights.new("L", "POINT"); l.energy = power
     lo = bpy.data.objects.new("L", l); lo.location = loc; bpy.context.collection.objects.link(lo)
 world = bpy.data.worlds.new("W"); world.use_nodes = True

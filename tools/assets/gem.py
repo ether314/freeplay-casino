@@ -5,7 +5,7 @@ import sys, os, math, bpy, bmesh
 from mathutils import Vector
 
 COLOURS = {
-    "ruby": (0.75, 0.03, 0.10),
+    "ruby": (0.55, 0.01, 0.06),
     "emerald": (0.05, 0.62, 0.30),
     "sapphire": (0.05, 0.22, 0.85),
     "diamond": (0.92, 0.95, 1.0),
@@ -70,6 +70,9 @@ bsdf.inputs["Roughness"].default_value = 0.02
 bsdf.inputs["Metallic"].default_value = 0.0
 bsdf.inputs["Transmission Weight"].default_value = 0.9
 bsdf.inputs["Coat Weight"].default_value = 0.6
+# a small inner glow in the stone's own colour, so the gem reads as lit from within
+bsdf.inputs["Emission Color"].default_value = (r, g, b, 1)
+bsdf.inputs["Emission Strength"].default_value = 0.12
 bsdf.inputs["IOR"].default_value = 2.1 if name != "diamond" else 2.42
 obj.data.materials.append(mat)
 
