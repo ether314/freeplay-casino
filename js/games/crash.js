@@ -164,6 +164,8 @@ export function mount(root, ctx) {
     multEl.textContent = fmtX(m);
     profitEl.textContent = '+' + fmt(Math.floor(round.stake * m) - round.stake);
     drawGraph(Math.max(m, 2));
+    // a soft tick every 0.4 s while the multiplier climbs (sound only, so it is fine with reduced motion)
+    if (performance.now() - (round.lastTick || 0) > 400) { round.lastTick = performance.now(); sfx('tick'); }
     round.raf = requestAnimationFrame(tick);
   }
 

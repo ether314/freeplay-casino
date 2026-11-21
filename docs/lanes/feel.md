@@ -23,9 +23,9 @@ banner, and reduced-motion checks in `fx.js`.
 
 - [x] Result glow and loss dim on a game's stage (`resultGlow` in `js/fx.js`, `css/motion.css`).
 - [x] Spin shimmer while a round runs (`spinning` in `js/fx.js`).
-- [x] Hook each game's result point to `resultGlow` (commit f60b5f8; roulette not yet verified in a real round).
-- [ ] Spin events for games without reels: plinko drop, horse race start, keno draws, crash climb.
-- [ ] Check reduced-motion in a headless browser (animations off, sound still on).
+- [x] Hook each game's result point to `resultGlow` (f60b5f8). Roulette verified in a real round (losing spin shows the dim).
+- [x] Spin events for games without reels: plinko (a tick per peg), keno (a tick per draw), horses (spin at start), crash (new climb tick every 0.4 s).
+- [x] Reduced motion in a headless browser: roulette glow animation is `none`, class still applied; sound not gated.
 - [ ] Credits note for any file added to `assets/audio/` (none so far: all sound is synthesized).
 
 ## Smoke runs
