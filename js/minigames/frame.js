@@ -1,0 +1,38 @@
+// Shared layout for the arcade mini-games: header, score line, a stage, and an overlay for start and results.
+import { h } from '../ui.js';
+
+const stat = (label, val) => h('div', { class: 'mg-stat' }, h('span', { text: label }), val);
+
+/** Builds the frame. The game draws into `board`; `show()` puts a message over the stage. */
+export function frame({ title, rules }) {
+  const score = h('strong', { class: 'mg-score', text: '0' });
+  const time = h('strong', { class: 'mg-time', text: '' });
+  const best = h('strong', { class: 'mg-best', text: '0' });
+  const board = h('div', { class: 'mg-board' });
+  const overlay = h('div', { class: 'mg-overlay' });
+  const stage = h('div', { class: 'mg-stage' }, board, overlay);
+  const el = h(
+    'section',
+    { class: 'mg', 'aria-label': title },
+    h('header', { class: 'mg-head' }, h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }), h('h2', { text: title })),
+    h('div', { class: 'mg-hud' }, stat('Score', score), stat('Time', time), stat('Best', best)),
+    stage,
+    h('p', { class: 'mg-rules muted small', text: rules }),
+  );
+  const show = (heading, text, buttons) => {
+    overlay.replaceChildren(
+      h('h3', { text: heading }),
+      h('p', { text }),
+      h(
+        'div',
+        { class: 'mg-actions' },
+        buttons.map((b) => h('button', { class: 'btn ' + (b.primary ? 'btn-primary' : 'btn-ghost'), text: b.label, onclick: b.onClick })),
+      ),
+    );
+    overlay.hidden = false;
+  };
+  const hide = () => {
+    overlay.hidden = true;
+  };
+  return { el, board, stage, score, time, best, show, hide };
+}

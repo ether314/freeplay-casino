@@ -19,6 +19,13 @@ was done, what has not been checked, and who should check it. Tick an item only 
 - [ ] Baccarat: the two hands are dealt one card at a time, in the order Player, Banker, Player, Banker, then the third cards. The
       totals update as each card lands, and the winning hand glows.
 
+## Mini-games (features lane: nobody has played them)
+
+- [ ] Whack-a-Gem: gems, crowns and bombs are easy to tell apart; the 30-second pace feels right; the hit area is big enough on a phone.
+- [ ] Stack Tower: the slab speed rises fairly; a perfect drop reads as perfect; the falling offcuts look right; Space and taps both drop.
+- [ ] Touch (headless phone profile, real touch events): Whack-a-Gem, Stack Tower, Gem Pairs and Quick Draw respond to taps, and no sideways scroll at 390px. Checked headless only; a person still needs to try it on a phone.
+- [ ] Progress page: the chip history reads clearly; the achievement toast appears once per unlock and not on reload.
+
 ## Visual polish (no full pass has been done)
 
 - [ ] Phone width (390px): every new game screen fits without sideways scrolling.
@@ -130,7 +137,7 @@ was done, what has not been checked, and who should check it. Tick an item only 
 
 - [ ] The seven Seven Deadly Sins machines still share their seven regular symbols. Each has its own halo wild and seal scatter.
 - [ ] The Blender models (`assets/3d/`) are first passes: the gem glass needs artist review. The coin now has a design (a raised ₿ on the face, a rim bead on each side) and is rendered on the Vault Rush reels; it has not been judged by an artist.
-- [ ] The GIMP polish (`tools/assets/gimp/polish.sh`) is a light sharpen; it has not been judged against a stronger brief.
+- [ ] The GIMP polish (`tools/assets/gimp/polish.scm`) has run on all ten reel sprites (sharpen and a saturation lift). It has not been judged by a person against a stronger brief.
 
 ## Pull requests
 
