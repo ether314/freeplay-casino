@@ -29,6 +29,11 @@ was done, what has not been checked, and who should check it. Tick an item only 
       Check the chips, the balance and the coin icon read as a currency mark.
 - [ ] Lobby tile artwork for the new games reads clearly.
 
+## Gem Swap (nobody has played it)
+
+- [ ] Gem Swap: the clear and cascade timing reads clearly; a cascade is visibly different from a first clear.
+- [ ] Gem Swap on a phone: the 6x6 board is easy to tap without mis-tapping a neighbour.
+
 ## Sic Bo (nobody has played it)
 
 - [ ] Sic Bo: the readout (the dice, the total and any triple) is read at a glance, and the bet that hit is obvious.

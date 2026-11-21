@@ -66,6 +66,8 @@ anything, so there is no return to measure, and their rounds do not count toward
   for a faster level. Three lives.
 - **Pachinko:** tap the board to drop balls through the pins into seven bins. The bins keep a count, so the histogram shows
   where the balls land.
+- **Gem Swap:** a match-three puzzle. Swap neighbouring gems to make lines of three; the gems fall and cascades score more.
+  Hint shows a legal move.
 
 The lobby's **Jump back in** row lists the last four games you opened on this device (kept in this browser only).
 

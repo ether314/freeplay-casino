@@ -3,6 +3,28 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: Gem Swap (free play, a puzzle)
+
+### Added: Gem Swap, a match-three puzzle
+
+- Tap a gem, then a neighbour to swap them. Three or more in a row or column clear, the gems above fall, and new matches cascade
+  for more points (ten per gem, times the cascade level). Hint shows a legal swap; a board with no moves reshuffles.
+- Free play: no tokens, no payout, and rounds do not count toward the daily limit. Your best score is kept in this browser.
+- Rules in `js/games/swap-rules.js` (no DOM). `resolve()` returns the board after each clear, so the screen replays exactly what
+  was computed rather than re-rolling new gems.
+
+### How it was checked
+
+- Property checks, `tools/check-swap.mjs`, over 3,000 random boards: no board starts with a match, every board has a legal move
+  (9.1 on average, at least 2), every resolved swap ends with no match left, the replayed steps end where the rules say, and a
+  legal swap always makes a match while an illegal one never does. The tool fails if any of these breaks.
+- Browser (headless Chromium): a bot played 20 hinted swaps (score 1,660), the board stayed full, and an illegal swap was refused
+  with a nudge and a message. No page errors.
+
+### Not verified
+
+- How it feels to play by hand, and whether the cascade animation reads clearly. The timings were not tuned by a person.
+
 ## Unreleased: lobby polish
 
 ### Changed: the lobby
