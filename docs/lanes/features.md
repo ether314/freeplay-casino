@@ -31,6 +31,7 @@ Done when each mini-game and feature works in the lobby, survives a page reload,
 - [x] Settings: reduced effects in mini-games, reset progress
 - [x] Whack-a-Gem: 30-second mini-game, gems, a crown, bombs
 - [x] Stack Tower: a stacking game, drop on the beat, cut the overhang
+- [x] Quick Draw: reaction test, five rounds, tap on green; browser-checked (early-tap restart, scoring, reload, 390px)
 - [x] Gem Pairs: a memory match, 4×4, eight pairs; fewer attempts score more; browser-checked to a perfect run
 - [x] Browser-checked: both mini-games play to the end and keep best scores across reloads; the daily bonus adds exactly 25 XP
       and no tokens; the first-round achievement toasts once and not again after reload; level 2 appears on the lobby card
@@ -39,6 +40,8 @@ Done when each mini-game and feature works in the lobby, survives a page reload,
 - [ ] Mini-game feel and the Progress page on a real phone: a person needs to check (see REVIEW.md)
 
 ## Goal changes
+
+- Owner said "keep going forever" after the core goal was met. The lane keeps adding small, verified mini-games and features, and records each one here. Feel and real-phone checks stay with a person.
 
 - Initial goal set from the lane plan in `docs/lanes/README.md`.
 - Decision: the daily bonus is XP, not tokens, and there are no streaks (see the design rules above). This follows

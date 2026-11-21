@@ -32,6 +32,7 @@ import * as horses from './games/horses.js';
 import * as whack from './minigames/whack.js';
 import * as stack from './minigames/stack.js';
 import * as memory from './minigames/memory.js';
+import * as reaction from './minigames/reaction.js';
 import * as progress from './features/progress.js';
 import { startAchievements } from './features/achievements.js';
 
@@ -61,6 +62,7 @@ const GAMES = [
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
+  { id: 'reaction', name: 'Quick Draw', cat: 'arcade', blurb: 'Arcade · tap on green · five rounds · points and XP only', mod: reaction, art: reaction.art },
   { id: 'memory', name: 'Gem Pairs', cat: 'arcade', blurb: 'Arcade · find the pairs in few attempts · points and XP only', mod: memory, art: memory.art },
 ];
 
@@ -74,6 +76,7 @@ TRACK_FOR.horses = 'gem';
 TRACK_FOR.whack = 'gem';
 TRACK_FOR.stack = 'vault';
 TRACK_FOR.memory = 'lounge';
+TRACK_FOR.reaction = 'gem';
 TRACK_FOR.progress = 'lobby';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
