@@ -3,13 +3,15 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
-## Games lane: three new games
+## Games lane: four new games
 
 - **Sic Bo, Big or Small** (table, dice): three dice; Big (11 to 17) or Small (4 to 10) pays 1:1, and a triple loses both.
   Return 97.2222%, exact over all 216 rolls (`tools/simulate-sicbo.mjs`).
 - **Five Card Deal** (table, cards): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
   Return 96.1768%, exact over all 2,598,960 hands (`tools/simulate-fivecard.mjs`). The hand classifier matches the known hand counts.
+- **Triple Seven** (slot): three reels, one payline, 20 stops per reel. Three sevens 200:1, bars 25:1, bells 15:1, cherries
+  10:1; a cherry on the first reel pays 3:1. Return 96.1125%, exact over all 8,000 stops (`tools/simulate-triple.mjs`).
 - **Pick a Box** (table, instant win): six boxes hold 0×, 0.96×, 1.92× or 2.88×; the prizes are shuffled when you deal.
   Return 96.0000%, exact over all 720 arrangements (`tools/simulate-pickbox.mjs`).
 

@@ -45,10 +45,11 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Sic Bo, Big or Small | Three dice. Big is a total of 11 to 17, Small 4 to 10, each 1:1. Any triple loses both | 97.2222% exact (`node tools/simulate-sicbo.mjs`) |
 | Five Card Deal | Five cards dealt face up, no draw. Best hand pays: pair of jacks or better 2:1 up to straight flush 500:1. A pair below jacks loses | 96.1768% exact (`node tools/simulate-fivecard.mjs`, enumerates all 2,598,960 hands) |
 | Pick a Box | Six boxes hold 0×, 0.96×, 1.92× or 2.88× of the stake (three empty). Prizes are shuffled when you deal; you open one box | 96.0000% exact (`node tools/simulate-pickbox.mjs`) |
+| Triple Seven | Three reels, one payline, 20 stops each. Three sevens 200:1, bars 25:1, bells 15:1, cherries 10:1; a cherry on the first reel pays 3:1 | 96.1125% exact (`node tools/simulate-triple.mjs`, enumerates all 8,000 stops) |
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
 
 Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time with
-`node tools/simulate-slots.mjs`, `node tools/simulate-holdwin.mjs`, `node tools/simulate-dice.mjs`, `node tools/simulate-crash.mjs`, `node tools/simulate-hilo.mjs`, `node tools/simulate-scratch.mjs`, `node tools/simulate-plinko.mjs`, `node tools/simulate-mines.mjs`, `node tools/simulate-keno.mjs`, `node tools/simulate-bonus.mjs`, `node tools/simulate-sicbo.mjs`, `node tools/simulate-fivecard.mjs` and `node tools/simulate-pickbox.mjs`.
+`node tools/simulate-slots.mjs`, `node tools/simulate-holdwin.mjs`, `node tools/simulate-dice.mjs`, `node tools/simulate-crash.mjs`, `node tools/simulate-hilo.mjs`, `node tools/simulate-scratch.mjs`, `node tools/simulate-plinko.mjs`, `node tools/simulate-mines.mjs`, `node tools/simulate-keno.mjs`, `node tools/simulate-bonus.mjs`, `node tools/simulate-sicbo.mjs`, `node tools/simulate-fivecard.mjs`, `node tools/simulate-pickbox.mjs` and `node tools/simulate-triple.mjs`.
 
 Vault Rush uses the generic Hold & Win respin mechanic with an original name, theme and art. It is
 not a copy of any commercial game, and the exact rules of any specific game were not verified.
