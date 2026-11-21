@@ -1,7 +1,7 @@
 // Lucky Wheel: one spin, five segments. The segment chances and multipliers are fixed below and add up to a 102% return.
 // Player-favoured: over time the house pays back more than it takes. Stakes are whole tokens so payouts are exact cents.
 import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -124,6 +124,7 @@ export function mount(root, ctx) {
     const ret = seg.mult ? Math.floor(stake * seg.mult) : 0;
     if (ret > 0) store.payout(ret);
     store.finishRound();
+    resultGlow(root, ret, stake);
     if (!ret) {
       sfx('lose');
       message.className = 'dice-message lose';

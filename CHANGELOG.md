@@ -3,6 +3,22 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Feel lane
+
+### Added
+
+- **Result glow on every game:** a round that returns more than the stake gets a short gold glow on its stage; a round
+  that returns less gets a brief dim. A push shows nothing. Off with reduced motion.
+- **Spin shimmer:** the slot machines (Gem Rush, the Sins, Vault Rush) get a light sheen across the cabinet while a spin runs.
+- **Crash climb tick:** a soft tick every 0.4 s while the multiplier climbs, so the climb has sound.
+- Sound stays as before: each game already had its win and loss sounds, and the Sound button still mutes everything.
+
+### Checked
+
+- Smoke test (`tools/playtest/smoke.cjs`): 23 routes with no page errors (f60b5f8); crash, roulette, plinko, keno and dice again after the crash tick.
+- Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
+- Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
+
 ## Unreleased: the slots checked, brilliant-cut gems, and 3D art on the lobby
 
 ### Checked: the slots and the new symbols on the reels

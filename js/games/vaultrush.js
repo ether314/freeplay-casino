@@ -2,7 +2,7 @@
 // coins lock, 3 respins, every new coin resets the respins, fill all 15 cells for the GRAND.
 // Math lives in holdwin-math.js (simulated, see tools/simulate-holdwin.mjs).
 import { h, fmt, modal, countUp, reducedMotion, isModalOpen, toast, sleep } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { PAYTABLE, LINES } from './slots-math.js';
@@ -143,6 +143,7 @@ export function mount(root, ctx) {
     }
     busy = true;
     controls.busy(true);
+    spinning(kit.cabinet, true);
     clearWins(kit, rl);
     kit.winLines.textContent = 'Spinning…';
     countUp(winEl, 0, 200);
@@ -190,6 +191,8 @@ export function mount(root, ctx) {
 
     controls.finish({ auto });
     busy = false;
+    spinning(kit.cabinet, false);
+    resultGlow(kit.cabinet, total, bet);
     controls.busy(false);
     return { spun: true, bet, total, feature };
   }

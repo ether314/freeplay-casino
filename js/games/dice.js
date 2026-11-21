@@ -4,7 +4,7 @@
 // over mode wins when the roll is above 100 minus the chance. Either way the payout is 96 / chance, so the
 // return to player is 96% for every chance you can pick. Rolls use the same crypto RNG as the other games.
 import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -169,6 +169,7 @@ export function mount(root, ctx) {
     const ret = won ? payoutFor(stake, chance, rtp) : 0;
     if (ret > 0) store.payout(ret);
     store.finishRound();
+    resultGlow(root, ret, stake);
 
     rollEl.classList.add(won ? 'win' : 'lose');
     if (!won) {

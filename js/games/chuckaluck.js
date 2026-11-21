@@ -1,7 +1,7 @@
 // Chuck-a-luck: bet on a number from 1 to 6, then three dice are rolled. One match pays 1:1, two matches 2:1, three matches
 // 11.36:1. The stake comes back on a win too. Odds and return are checked in tools/simulate-chuck.mjs: 96.0000% exactly.
 import { h, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -82,6 +82,7 @@ export function mount(root, ctx) {
     const ret = returnFor(stake, matches);
     if (ret > 0) store.payout(ret);
     store.finishRound();
+    resultGlow(root, ret, stake);
     if (matches === 0) {
       sfx('lose');
       message.className = 'dice-message lose';

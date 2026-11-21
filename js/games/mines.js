@@ -2,7 +2,7 @@
 // After k safe reveals with M mines among N cells, the multiplier is 0.96 ÷ P(k safe picks) = 0.96 × C(N,k) / C(N−M,k),
 // so cashing out at any point returns 96% on average.
 import { h, s, fmt, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -121,6 +121,7 @@ export function mount(root, ctx) {
       message.className = 'dice-message lose';
       message.textContent = `A mine! You lose ${fmt(game.stake)}.`;
       store.finishRound();
+      resultGlow(root, 0, game.stake);
       paint();
       setBet(Math.min(game.stake, Math.floor(store.getState().balance / 100) * 100));
       return;
@@ -154,6 +155,7 @@ export function mount(root, ctx) {
     const ret = Math.round(game.stake * m);
     store.payout(ret);
     store.finishRound();
+    resultGlow(root, ret, game.stake);
     reveal(true);
     const stake = game.stake;
     if (isQuietWin(ret, stake)) {
