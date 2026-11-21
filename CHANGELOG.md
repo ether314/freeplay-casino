@@ -3,6 +3,29 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: 3D table visual pass
+
+### Fixed: the 3D Blackjack table
+
+- A dark rectangle showed behind the table, with hard edges at the canvas border. The cause was a floor plane that drew a
+  radial shadow, still dark at the canvas edges. It is now a shadow-only plane (`ShadowMaterial`), so the table's own shadow
+  falls on it and nothing else is drawn.
+- The near rail was cut off flat at the bottom of the canvas. The camera now looks a little toward the player's rail and sits
+  further back, so the whole table fits the frame.
+- The table body now casts a shadow, like the rail and the shoe already did.
+
+### How it was checked
+
+- Screenshots at 1280px and 390px for Blackjack, Roulette, Gem Rush 3D and Vault Rush. The rectangle is gone, and the table
+  fits at both widths. No page errors.
+- Pixel samples of the Roulette screen with and without its canvas: the only difference is the soft contact shadow under the
+  wheel (2 to 6 units darker), not a box.
+
+### Not verified
+
+- The phone view of Blackjack is smaller than the desktop one. It fits, but the table could be larger on a phone; that is a
+  layout choice nobody has made yet.
+
 ## Unreleased: Three Card Poker
 
 ### Added: Three Card Poker (ante, then play or fold)

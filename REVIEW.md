@@ -29,6 +29,11 @@ was done, what has not been checked, and who should check it. Tick an item only 
       Check the chips, the balance and the coin icon read as a currency mark.
 - [ ] Lobby tile artwork for the new games reads clearly.
 
+## 3D tables (checked in screenshots only)
+
+- [ ] Blackjack: the table reads as a table on a real phone and on a real GPU (the headless check used software WebGL).
+- [ ] Blackjack on a phone: the table could be larger; it fits but is small next to the bet controls.
+
 ## Three Card Poker (nobody has played it)
 
 - [ ] Three Card Poker: the play and fold decision is clear, and the suggested play hint helps rather than gives the game away.
