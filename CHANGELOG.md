@@ -3,6 +3,32 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: the slots checked, brilliant-cut gems, and 3D art on the lobby
+
+### Checked: the slots and the new symbols on the reels
+
+- Gem Rush 3D HD: eight spins through the SPIN button, then four more, with no errors. The 7, bars, crown and star render on the
+  reels. The 7 and the bars read small next to the gems, so their sprites were measured (visible footprint) and re-rendered
+  larger; the gold was too pale (clipping), so the view exposure was lowered.
+- Vault Rush 3D: five spins, no errors. Its coin is the new 3D render. Its 7 and crown are still the older flat art.
+
+### Changed: gems and the lobby
+
+- The five gems (ruby, emerald, topaz, amethyst, diamond) are now round brilliant cuts built from their real proportions: a 16-sided
+  table, crown, girdle, pavilion and culet with sharp flat facets, each stone with its own refractive index. They are rendered from
+  above, so the table and the facets show, and at a larger size to match the other symbols.
+- The slot tiles and the lobby hero use the rendered 3D symbols instead of the flat vector art.
+
+### How it was checked
+
+- Normals: every face of the brilliant points outward, with the table facing up.
+- Browser: spins on both 3D slots with no errors; the reel screenshots show the new symbols in their cells; the lobby renders with
+  the new tiles; all 43 screens mount.
+
+### Not verified
+
+- An artist's judgement, and the diamond: it renders very bright and dominates the tiles that show it.
+
 ## Unreleased: sound on by default, and realistic reel symbols
 
 ### Changed: sound

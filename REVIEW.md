@@ -53,6 +53,11 @@ was done, what has not been checked, and who should check it. Tick an item only 
 - [ ] Gem Swap: the clear and cascade timing reads clearly; a cascade is visibly different from a first clear.
 - [ ] Gem Swap on a phone: the 6x6 board is easy to tap without mis-tapping a neighbour.
 
+## Gems and the lobby (rendered, not judged by an artist)
+
+- [ ] The brilliant-cut gems read as gems at reel size; the diamond is not so bright that it dominates the tiles that show it.
+- [ ] The 3D symbols on the lobby tiles and the hero read as part of the same set as the reels.
+
 ## Reel symbols (rendered, not judged by an artist)
 
 - [ ] The seven, crown, star, bars and coin: an artist should judge whether they read as premium gold and gems at reel size.

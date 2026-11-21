@@ -41,6 +41,7 @@ def reset():
     scene.render.image_settings.color_depth = "16"
     scene.view_settings.view_transform = "Standard"  # true colour: AgX pulls gold toward cream and red toward brick
     scene.view_settings.look = "None"
+    scene.view_settings.exposure = -0.35  # a touch darker: the highlights on gold stop clipping to cream
     world = bpy.data.worlds.new("Studio")
     world.use_nodes = True
     bg = world.node_tree.nodes["Background"]

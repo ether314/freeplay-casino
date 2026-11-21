@@ -15,8 +15,9 @@ import studio  # noqa: E402
 ASSETS = studio.ASSETS
 STAR = [(0.5 * math.cos(math.radians(90 + 36 * i)) * (1.0 if i % 2 == 0 else 0.5), 0.5 * math.sin(math.radians(90 + 36 * i)) * (1.0 if i % 2 == 0 else 0.5)) for i in range(10)]
 FLAT_EYE = (1.5, -4.2, 1.3)  # a near-frontal view, for the flat symbols
-EYE = {"seven": FLAT_EYE, "star": FLAT_EYE, "crown": (1.8, -4.4, 1.9)}
-SIZE = {"bars": 2.6, "crown": 2.2}
+GEM_EYE = (2.2, -2.9, 3.6)  # above, at about 45 degrees, so the table and the facets show
+EYE = {"seven": FLAT_EYE, "star": FLAT_EYE, "crown": (1.8, -4.4, 1.9), "ruby": GEM_EYE, "emerald": GEM_EYE, "topaz": GEM_EYE, "amethyst": GEM_EYE, "diamond": GEM_EYE}
+SIZE = {"bars": 3.2, "crown": 2.2, "seven": 2.15, "star": 2.15, "ruby": 2.55, "emerald": 2.55, "topaz": 2.55, "amethyst": 2.55, "diamond": 2.55}  # gems are wide and shallow, so they are drawn larger to match the footprint  # sized so the visible footprint matches the gems
 
 
 def build_seven():
@@ -175,7 +176,54 @@ def build_bars():
     return parts
 
 
+
+# ---- gems: a round brilliant cut, built from its real proportions ----------------------------------------------------------------
+GEM_COLOURS = {"ruby": ("Ruby", (0.72, 0.02, 0.06)), "emerald": ("Emerald", (0.04, 0.58, 0.30)), "topaz": ("Topaz", (0.95, 0.60, 0.12)),
+               "amethyst": ("Amethyst", (0.50, 0.18, 0.85)), "diamond": ("Diamond", (0.92, 0.95, 1.0))}
+
+
+def build_brilliant(name):
+    """A round brilliant: a 16-sided table, a crown, a girdle, a pavilion and a culet, with sharp flat facets. The faces are
+    triangles and quads on rings at alternating angles, the way a cut stone is put together."""
+    n = 16
+    half = math.pi / n
+    ring = lambda r, z, off: [(r * math.cos(k * 2 * math.pi / n + off), r * math.sin(k * 2 * math.pi / n + off), z) for k in range(n)]
+    table = ring(0.56, 0.18, 0.0)
+    crown = ring(0.86, 0.10, half)
+    girdle_top = ring(1.0, 0.0, 0.0)
+    girdle_bot = ring(1.0, -0.02, 0.0)
+    pavilion = ring(0.52, -0.58, half)
+    culet = [(0.0, 0.0, -0.92)]
+    verts = table + crown + girdle_top + girdle_bot + pavilion + culet
+    T, C, G, B, P, CU = 0, n, 2 * n, 3 * n, 4 * n, 5 * n
+    faces = [list(range(T, T + n))]  # the table
+    for k in range(n):
+        k1 = (k + 1) % n
+        faces.append([T + k, T + k1, C + k])  # table to crown
+        faces.append([C + k, T + k1, C + k1])
+        faces.append([C + k, G + k, G + k1])  # crown to girdle
+        faces.append([C + k, G + k1, C + k1])
+        faces.append([G + k, G + k1, B + k1, B + k])  # the girdle band
+        faces.append([B + k, B + k1, P + k])  # girdle to pavilion
+        faces.append([P + k, B + k1, P + k1])
+        faces.append([P + k, P + k1, CU])  # pavilion to culet
+    me = bpy.data.meshes.new(f"Gem {name}")
+    me.from_pydata(verts, [], faces)
+    me.update()
+    obj = bpy.data.objects.new(f"Gem {name}", me)
+    bpy.context.collection.objects.link(obj)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.normals_make_consistent(inside=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    # flat facets on purpose: smooth shading would blur the sparkle that makes a stone read as a gem
+    obj.data.materials.append(studio.gem(GEM_COLOURS[name][0], GEM_COLOURS[name][1]))
+    return [obj]
+
+
 BUILDERS = {"seven": build_seven, "crown": build_crown, "star": build_star, "bars": build_bars}
+BUILDERS.update({g: (lambda g=g: build_brilliant(g)) for g in GEM_COLOURS})
 
 
 def stand_up(obj):
@@ -197,7 +245,9 @@ def render_symbol(name):
     joined.name = name
     if name in ("seven", "star"):
         stand_up(joined)
-    if name != "coin":
+    if name in GEM_COLOURS:
+        studio.export_glb([joined], os.path.join(ASSETS, "3d", f"gem-{name}.glb"))
+    elif name != "coin":
         studio.export_glb([joined], os.path.join(ASSETS, "3d", f"{name}.glb"))
     studio.normalise_and_frame([joined], size=SIZE.get(name, 2.0), eye=EYE.get(name, (3.0, -3.8, 2.6)))
     studio.render(os.path.join(ASSETS, "symbols-3d", f"{name}.png"))
@@ -205,6 +255,6 @@ def render_symbol(name):
 
 if __name__ == "__main__":
     names = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    names = names or ["seven", "crown", "star", "bars", "coin"]
+    names = names or ["seven", "crown", "star", "bars", "coin"]  # the gems: pass ruby emerald topaz amethyst diamond
     for name in names:
         render_symbol(name)

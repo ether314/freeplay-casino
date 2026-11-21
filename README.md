@@ -104,7 +104,7 @@ licence and loaded only when one of these games opens.
 
 The 3D assets in `assets/3d/` and the sprites in `assets/symbols-3d/` are built from scripts in `tools/assets/`:
 
-- **Blender (open source), as a Python module:** `pip install bpy` in a virtual environment. The reel symbols (seven, crown, star, bars, and the coin) are built and rendered with `python tools/assets/symbols-studio.py` (shared studio and materials in `tools/assets/studio.py`), at high quality: it takes a few minutes per symbol. `coin.py` builds the coin model. The gem scripts (`gem.py`, `symbols3d.py`) were written for an older `bpy` that provided a `bmesh` module; this Blender does not, so they need porting before they run.
+- **Blender (open source), as a Python module:** `pip install bpy` in a virtual environment. The reel symbols (seven, crown, star, bars, and the coin) are built and rendered with `python tools/assets/symbols-studio.py` (shared studio and materials in `tools/assets/studio.py`), at high quality: it takes a few minutes per symbol. `coin.py` builds the coin model. The gems are built inside `symbols-studio.py` as round brilliant cuts (`build_brilliant`), so `gem.py` is no longer needed. `symbols3d.py` was written for an older `bpy` that provided a `bmesh` module, which this Blender does not, so it needs porting before it runs.
 - **GIMP (open source, the free alternative to Photoshop):** `sudo apt-get install gimp`, then `tools/assets/gimp/polish.sh input.png [output.png]` polishes a sprite in batch mode.
 - **ImageMagick and Inkscape** are installed for scripted raster and SVG work.
 - **The coin** (`tools/assets/coin.py`) is built with `pip install bpy`, then `python tools/assets/coin.py`. Its raised ₿ is set in
