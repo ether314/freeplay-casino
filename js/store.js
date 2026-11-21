@@ -41,7 +41,7 @@ const fresh = () => ({
   xp: 0,
   achievements: {}, // id -> unlock time; achievements are never removed
   history: [], // chip ledger, oldest first: { t, k: 'bet' | 'win' | 'claim', g: game id, a: amount, b: balance after }
-  arcade: { best: {}, plays: 0 }, // best score per mini-game id
+  arcade: { best: {}, plays: 0, counts: {} }, // best score and play count per mini-game id
   dailyBonusDay: null, // the day the XP daily bonus was last claimed
   challengeDay: null, // the day today's challenge was claimed
   settings: { reducedEffects: false, quietToasts: false }, // mini-games: fewer flashes and shakes (the system reduce-motion setting is always honoured too)
@@ -69,7 +69,7 @@ function load() {
     const base = fresh();
     const s = raw ? { ...base, ...JSON.parse(raw) } : base;
     s.stats = { ...base.stats, ...(s.stats || {}) };
-    s.arcade = { ...base.arcade, ...(s.arcade || {}), best: { ...((s.arcade && s.arcade.best) || {}) } };
+    s.arcade = { ...base.arcade, ...(s.arcade || {}), best: { ...((s.arcade && s.arcade.best) || {}) }, counts: { ...((s.arcade && s.arcade.counts) || {}) } };
     s.settings = { ...base.settings, ...(s.settings || {}) };
     s.achievements = s.achievements && typeof s.achievements === 'object' ? s.achievements : {};
     s.history = Array.isArray(s.history) ? s.history : [];
@@ -280,6 +280,7 @@ export function recordArcade(gameId, score, xp) {
   const newBest = score > prev;
   state.arcade.best[gameId] = Math.max(prev, score);
   state.arcade.plays += 1;
+  state.arcade.counts = { ...(state.arcade.counts || {}), [gameId]: ((state.arcade.counts || {})[gameId] || 0) + 1 };
   state.xp += xp;
   save();
   emit();
@@ -297,7 +298,7 @@ export function setSetting(key, value) {
 export function resetProgress() {
   state.xp = 0;
   state.history = [];
-  state.arcade = { best: {}, plays: 0 };
+  state.arcade = { best: {}, plays: 0, counts: {} };
   state.dailyBonusDay = null;
   state.challengeDay = null;
   save();

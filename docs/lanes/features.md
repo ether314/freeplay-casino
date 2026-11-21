@@ -31,6 +31,7 @@ Done when each mini-game and feature works in the lobby, survives a page reload,
 - [x] Settings: reduced effects in mini-games, reset progress
 - [x] Whack-a-Gem: 30-second mini-game, gems, a crown, bombs
 - [x] Stack Tower: a stacking game, drop on the beat, cut the overhang
+- [x] Per-game play counts in the Arcade bests table; browser-checked (seeded count shows, a full Quick Draw game counts 1)
 - [x] Daily challenge: 10 table rounds in a day for 30 XP, once a day; browser-checked (9 vs 10 rounds, claim once, survives reload)
 - [x] Lobby card names the next locked achievement; browser-checked
 - [x] Sampler achievement: play all four mini-games once; browser-checked

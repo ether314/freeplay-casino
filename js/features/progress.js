@@ -143,13 +143,13 @@ export function mount(root, ctx) {
         h(
           'table',
           { class: 'pg-table' },
-          h('thead', {}, h('tr', {}, h('th', { text: 'Mini-game' }), h('th', { text: 'Best' }))),
+          h('thead', {}, h('tr', {}, h('th', { text: 'Mini-game' }), h('th', { text: 'Best' }), h('th', { class: 'num', text: 'Plays' }))),
           h(
             'tbody',
             {},
             ARCADE_IDS.map((id) => {
               const best = st.arcade.best[id];
-              return h('tr', {}, h('td', { text: GAME_NAMES[id] }), h('td', { class: 'num', text: best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}` }));
+              return h('tr', {}, h('td', { text: GAME_NAMES[id] }), h('td', { text: best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}` }), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
             }),
           ),
         ),
