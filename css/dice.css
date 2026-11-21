@@ -1,0 +1,57 @@
+/* Dice Roll: the screen, track, odds readout and mode switch. Loaded after play.css. */
+
+.dice .dice-felt { display: grid; gap: 14px; justify-items: center; padding: 22px 18px 20px; }
+.dice-screen { width: min(640px, 100%); display: grid; gap: 14px; justify-items: center; }
+
+.dice-roll { min-width: 220px; padding: 6px 28px 4px; border-radius: 18px; text-align: center; font-family: var(--display); font-size: clamp(56px, 11vw, 96px); line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--gold2); background: radial-gradient(ellipse at 50% 0%, rgba(255, 226, 138, 0.16), rgba(0, 0, 0, 0.45) 70%); border: 1.5px solid rgba(247, 201, 72, 0.35); box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.55), 0 8px 24px rgba(0, 0, 0, 0.35); text-shadow: 0 3px 0 rgba(90, 54, 0, 0.7); transition: color 0.2s, box-shadow 0.2s; }
+.dice-roll.win { color: #9dffb0; text-shadow: 0 0 18px rgba(34, 210, 131, 0.7), 0 3px 0 rgba(0, 60, 30, 0.6); box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.55), 0 0 28px rgba(34, 210, 131, 0.35); }
+.dice-roll.lose { color: #ff9ea8; text-shadow: 0 3px 0 rgba(90, 0, 20, 0.6); }
+
+.dice-track-wrap { width: 100%; display: grid; gap: 6px; }
+.dice-track { width: 100%; height: 26px; display: block; border-radius: 99px; background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(30, 14, 70, 0.6)); border: 1px solid var(--line); overflow: visible; }
+.dice-track .zone { fill: #22d283; opacity: 0.55; }
+.dice-track .marker { fill: var(--gold2); filter: drop-shadow(0 0 4px rgba(255, 226, 138, 0.9)); }
+.dice-scale { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.06em; padding: 0 4px; }
+.dice-target { text-align: center; color: var(--muted); font-weight: 700; font-size: 14px; min-height: 18px; }
+
+.dice-message { min-height: 22px; text-align: center; font-weight: 800; font-size: 16px; }
+.dice-message.win { color: var(--green); }
+.dice-message.lose { color: #ff9ea8; }
+
+.dice-panel { width: min(640px, 100%); display: grid; gap: 14px; }
+.dice-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dice-mode { min-height: 46px; border-radius: 14px; border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.05); color: var(--text); font-weight: 800; font-size: 16px; transition: transform 0.1s, filter 0.1s; }
+.dice-mode:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
+.dice-mode.on { color: #3a2000; border-color: #fff0b8; background: linear-gradient(180deg, #fff3b0, #ffd24a 55%, #f0a516); box-shadow: 0 4px 0 #8a5200; }
+.dice-mode:disabled { opacity: 0.5; }
+
+.dice-slider { display: grid; gap: 8px; padding: 12px 14px; border-radius: 16px; background: rgba(0, 0, 0, 0.32); border: 1px solid var(--line); }
+.dice-slider-top { display: flex; align-items: baseline; justify-content: space-between; }
+.dice-chance { font-family: var(--display); font-size: 22px; color: var(--gold2); }
+.dice-slider input[type='range'] { width: 100%; accent-color: #f7c948; min-height: 28px; }
+.dice-slider input[type='range']:disabled { opacity: 0.5; }
+
+.dice-readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.dice-stat { display: grid; gap: 4px; justify-items: center; padding: 10px 6px; border-radius: 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); }
+.dice-stat strong { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--gold2); font-variant-numeric: tabular-nums; }
+.dice-profit { color: var(--green) !important; }
+
+.dice-bet-tools { display: flex; gap: 6px; }
+.dice-bet-tools .btn { padding: 8px 12px; }
+.dice .bet-line { flex-wrap: wrap; justify-content: center; }
+.dice .dice-chips { justify-content: center; }
+
+.dice-chance { font-family: var(--display); font-weight: 400; font-size: 22px; color: var(--gold2); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 560px) {
+  .dice-readout { grid-template-columns: 1fr 1fr; }
+  .dice-stat strong { font-size: 20px; }
+}
+
+/* lobby tile art: two dice, sized like the other tiles' symbols */
+.art-dice { background: radial-gradient(circle at 50% 42%, #7b3fe4, #2a1260 70%); }
+.art-dice .die { position: relative; z-index: 2; width: 92px; height: 92px; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5)); transition: transform 0.3s; }
+.art-dice .die.l { transform: translateX(16px) translateY(8px) rotate(-12deg); }
+.art-dice .die.r { transform: translateX(-16px) translateY(-6px) rotate(10deg); }
+.tile:hover .art-dice .die.l { transform: translateX(16px) translateY(2px) rotate(-18deg); }
+.tile:hover .art-dice .die.r { transform: translateX(-16px) translateY(-10px) rotate(14deg); }

@@ -1,16 +1,21 @@
 // The lobby: hero banner, once-a-day tokens card, category filter and the game tiles.
-import { h, fmt, toast } from './ui.js';
+import { h, s, fmt, toast } from './ui.js';
 import { DAILY_COINS } from './store.js';
 import { webglAvailable } from './three-kit.js';
 
 const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbols/${n}.svg`, alt: '', draggable: 'false' });
 const miniCard = (r, suit, red) => h('div', { class: 'mini-card' + (red ? ' red' : '') }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
-const BADGE = { gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC' };
+const BADGE = { gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW' };
 
 export const artSlots = () => h('div', { class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('cherry', 'l'), sym('diamond', 'c'), sym('bell', 'r'));
 export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym('crown', 'l'), sym('diamond', 'c'), sym('seven', 'r'));
 export const artVault = () => h('div', { class: 'art art-vault' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), sym('crown', 'c'), sym('coin', 'r'), h('span', { class: 'bubble b1', text: '$2.50' }), h('span', { class: 'bubble b2', text: 'MINI' }));
 export const artBlackjack = () => h('div', { class: 'art art-bj' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false), miniCard('K', '♥', true), h('div', { class: 'mini-chips' }, h('i'), h('i'), h('i')));
+const die = (cls, face) => {
+  const pips = { 1: [[50, 50]], 2: [[30, 30], [70, 70]], 3: [[30, 30], [50, 50], [70, 70]], 4: [[30, 30], [70, 30], [30, 70], [70, 70]], 5: [[30, 30], [70, 30], [50, 50], [30, 70], [70, 70]], 6: [[30, 28], [70, 28], [30, 50], [70, 50], [30, 72], [70, 72]] }[face];
+  return s('svg', { class: 'die ' + cls, viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('rect', { x: 4, y: 4, width: 92, height: 92, rx: 20, fill: '#fff7e0', stroke: '#fff0b8', 'stroke-width': 3 }), ...pips.map(([x, y]) => s('circle', { cx: x, cy: y, r: 8.5, fill: '#2a1648' })));
+};
+export const artDice = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 5), die('r', 3));
 export const artRoulette = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), h('div', { class: 'mini-wheel' }));
 
 export function mount(root, ctx) {
