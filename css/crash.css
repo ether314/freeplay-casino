@@ -1,0 +1,42 @@
+/* Crash: the climbing graph, the big multiplier, auto cash-out row and recent results. Loaded after dice.css. */
+
+.crash .crash-screen { width: min(640px, 100%); margin: 0 auto; display: grid; gap: 12px; justify-items: center; }
+.crash-view { position: relative; width: 100%; aspect-ratio: 300 / 160; border-radius: 18px; overflow: hidden; background: radial-gradient(ellipse at 50% 100%, rgba(123, 63, 228, 0.35), rgba(0, 0, 0, 0.55) 70%); border: 1.5px solid rgba(247, 201, 72, 0.3); box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.6); }
+.crash-graph { position: absolute; inset: 0; width: 100%; height: 100%; }
+.crash-graph .grid { stroke: rgba(255, 255, 255, 0.07); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.crash-graph .line { stroke: #7be8ff; stroke-width: 3; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px rgba(123, 232, 255, 0.7)); }
+.crash-graph .area { fill: rgba(123, 232, 255, 0.12); }
+.crash-graph.won .line { stroke: #9dffb0; filter: drop-shadow(0 0 8px rgba(34, 210, 131, 0.8)); }
+.crash-graph.won .area { fill: rgba(34, 210, 131, 0.16); }
+.crash-graph.crashed .line { stroke: #ff5d6c; filter: drop-shadow(0 0 8px rgba(255, 93, 108, 0.8)); }
+.crash-graph.crashed .area { fill: rgba(255, 93, 108, 0.14); }
+
+.crash-mult { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: clamp(54px, 12vw, 104px); color: var(--gold2); font-variant-numeric: tabular-nums; text-shadow: 0 4px 0 rgba(90, 54, 0, 0.7), 0 0 26px rgba(255, 226, 138, 0.25); pointer-events: none; }
+.crash-mult.won { color: #9dffb0; text-shadow: 0 4px 0 rgba(0, 60, 30, 0.6), 0 0 26px rgba(34, 210, 131, 0.5); }
+.crash-mult.crashed { color: #ff7d88; text-shadow: 0 4px 0 rgba(90, 0, 20, 0.6), 0 0 26px rgba(255, 93, 108, 0.5); animation: crashShake 0.4s ease-out; }
+@keyframes crashShake { 0%, 100% { transform: translate(0); } 25% { transform: translate(-4px, 2px); } 75% { transform: translate(4px, -2px); } }
+
+.crash-message { min-height: 22px; text-align: center; font-weight: 800; font-size: 16px; }
+.crash-message.win { color: var(--green); }
+.crash-message.lose { color: #ff9ea8; }
+
+.crash-autos { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
+.crash-auto { min-width: 58px; min-height: 36px; padding: 6px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.05); color: var(--text); font-weight: 800; }
+.crash-auto[aria-pressed='true'] { color: #3a2000; border-color: #fff0b8; background: linear-gradient(180deg, #fff3b0, #ffd24a 55%, #f0a516); }
+.crash-auto:disabled { opacity: 0.5; }
+
+.crash-history-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+.crash-history { display: flex; flex-wrap: wrap; gap: 6px; }
+.crash-chip { padding: 3px 10px; border-radius: 99px; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line); }
+.crash-chip.low { color: #ff9ea8; }
+.crash-chip.high { color: #9dffb0; }
+
+.crash-panel { display: grid; gap: 12px; }
+.crash-panel .chips { justify-content: center; }
+.crash-live { color: var(--muted); font-size: 13px; font-weight: 700; }
+.crash-live strong { color: var(--gold2); font-variant-numeric: tabular-nums; }
+.crash-cash { min-width: 170px; }
+
+.art-crash { background: radial-gradient(circle at 50% 42%, #1c6fb0, #0a2a55 72%); }
+.art-crash .crash-art { position: relative; z-index: 2; width: 150px; height: 112px; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5)); }
+.art-crash .sym.c { position: absolute; z-index: 3; width: 44px; left: 18px; top: 14px; }
