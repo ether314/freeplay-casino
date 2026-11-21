@@ -5,7 +5,7 @@ import { webglAvailable } from './three-kit.js';
 
 const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbols/${n}.svg`, alt: '', draggable: 'false' });
 const miniCard = (r, suit, red) => h('div', { class: 'mini-card' + (red ? ' red' : '') }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
-const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW', horses: 'NEW', baccarat: 'NEW', gemstack: 'FREE PLAY', coinpusher: 'FREE PLAY', gembreaker: 'FREE PLAY', pachinko: 'FREE PLAY', gemswap: 'FREE PLAY', craps: 'NEW', threecard: 'NEW', pride: 'SIN', greed: 'SIN', wrath: 'SIN', envy: 'SIN', sloth: 'SIN', gluttony: 'SIN', lust: 'SIN', gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW', boostdice: 'BOOSTED', slotsboost: 'BOOSTED', vaultboost: 'BOOSTED', coinflip: 'BOOSTED', wheel: 'BOOSTED', hilo: 'CLASSIC', scratch: 'NEW', plinko: 'NEW', mines: 'NEW', keno: 'NEW' };
+const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW', horses: 'NEW', baccarat: 'NEW', gemstack: 'FREE PLAY', coinpusher: 'FREE PLAY', gembreaker: 'FREE PLAY', pachinko: 'FREE PLAY', gemswap: 'FREE PLAY', penalty: 'FREE PLAY', craps: 'NEW', threecard: 'NEW', pride: 'SIN', greed: 'SIN', wrath: 'SIN', envy: 'SIN', sloth: 'SIN', gluttony: 'SIN', lust: 'SIN', gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW', boostdice: 'BOOSTED', slotsboost: 'BOOSTED', vaultboost: 'BOOSTED', coinflip: 'BOOSTED', wheel: 'BOOSTED', hilo: 'CLASSIC', scratch: 'NEW', plinko: 'NEW', mines: 'NEW', keno: 'NEW' };
 
 export const artSlots = () => h('div', { class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('cherry', 'l'), sym('diamond', 'c'), sym('bell', 'r'));
 export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym('crown', 'l'), sym('diamond', 'c'), sym('seven', 'r'));
@@ -61,6 +61,7 @@ const pkRow = (n) => h('div', { class: 'pk-row' }, Array.from({ length: n }, () 
 export const artPachinko = () => h('div', { class: 'art art-pachinko' }, h('div', { class: 'art-rays' }), h('div', { class: 'pk-board' }, pkRow(4), pkRow(3), pkRow(4)), h('i', { class: 'pk-ball' }));
 export const artSicBo = () => h('div', { class: 'art art-sicbo' }, h('div', { class: 'art-rays' }), h('div', { class: 'cr-dice' }, crapsDie('l', 6), crapsDie('r', 2)));
 export const artGemSwap = () => h('div', { class: 'art art-gemswap' }, h('div', { class: 'art-rays' }), h('div', { class: 'gw-mini' }, ['cherry', 'diamond', 'bell', 'lemon', 'diamond', 'grape', 'bell', 'cherry', 'lemon'].map((g, i) => h('img', { src: `assets/symbols/${g}.svg`, alt: '', class: i % 4 === 3 ? 'dim' : '' }))));
+export const artPenalty = () => h('div', { class: 'art art-penalty' }, h('div', { class: 'art-rays' }), h('div', { class: 'pn-goal' }), h('i', { class: 'pn-ball' }));
 export const artRoulette = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), h('div', { class: 'mini-wheel' }));
 
 // "Jump back in": the last few games opened on this device. It is a convenience kept in this browser only.

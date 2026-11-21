@@ -29,6 +29,11 @@ was done, what has not been checked, and who should check it. Tick an item only 
       Check the chips, the balance and the coin icon read as a currency mark.
 - [ ] Lobby tile artwork for the new games reads clearly.
 
+## Penalty Shootout (nobody has played it)
+
+- [ ] Penalty Shootout: the keeper's dive and the ball's flight read clearly, and a save feels like a save.
+- [ ] Penalty Shootout: random diving feels fair, not arbitrary. If it does not, consider a keeper who learns a player's habits.
+
 ## Gem Swap (nobody has played it)
 
 - [ ] Gem Swap: the clear and cascade timing reads clearly; a cascade is visibly different from a first clear.

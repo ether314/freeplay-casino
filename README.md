@@ -68,6 +68,7 @@ anything, so there is no return to measure, and their rounds do not count toward
   where the balls land.
 - **Gem Swap:** a match-three puzzle. Swap neighbouring gems to make lines of three; the gems fall and cascades score more.
   Hint shows a legal move.
+- **Penalty Shootout:** a sports mini game. Shoot at one of six zones; the keeper dives one way at random. Build a streak of goals.
 
 The lobby's **Jump back in** row lists the last four games you opened on this device (kept in this browser only).
 

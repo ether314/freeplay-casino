@@ -3,6 +3,28 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: Penalty Shootout (free play, a sports mini game)
+
+### Added: Penalty Shootout
+
+- Shoot at one of six zones of the goal (high or low, left, centre or right). The keeper dives one way at random. A shot into the
+  side he dives to is saved 80% of the time if it is low, 60% if high; every other shot is a goal. Build a streak; your best
+  streak is kept in this browser. Free play: nothing is staked or paid.
+- The kick rule is in `js/games/penalty-rules.js` (no DOM). `tools/check-penalty.mjs` plays 300,000 kicks per zone and checks the
+  save rates (79.9% to 80.1% low, 59.8% to 60.3% high) and that every off-side shot is a goal.
+- The keeper and the ball are SVG; the first version used the HTML helper for SVG, so nothing drew. That was caught in a screenshot
+  and fixed (`s()` is the SVG helper).
+
+### How it was checked
+
+- Odds: `tools/check-penalty.mjs`, 300,000 kicks for each of the six zones.
+- Browser (headless Chromium): 20 kicks through the real zone buttons, with the goal counter agreeing with every banner, and the
+  streak and best streak reading correctly. The keeper and ball are visible mid-kick. No page errors.
+
+### Not verified
+
+- How the keeper feels: he dives at random, so a player cannot read him. Whether that is fun or frustrating is for a person to decide.
+
 ## Unreleased: the coin, with a raised ₿
 
 ### Changed: the 3D coin
