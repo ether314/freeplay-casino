@@ -18,6 +18,9 @@ const img = (name) => h('img', { src: `assets/symbols/${name}.svg`, alt: LABEL[n
 const rndSym = () => FILLER[randInt(FILLER.length)];
 
 export function mount(root, ctx) {
+  const pay = ctx.pay ?? PAYTABLE; // the boosted variant passes its own paytable and coin scale
+  const scale = ctx.scale ?? 1;
+  const title = ctx.title ?? 'VAULT RUSH';
   const { store } = ctx;
   let betIdx = 2;
   let busy = false;
@@ -37,7 +40,7 @@ export function mount(root, ctx) {
   }
 
   const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx] });
-  const kit = buildStage({ theme: 'vault', title: 'VAULT RUSH', tagline: `${TRIGGER} or more bonus coins start Hold & Win.`, reelsEl: rl.reelsEl, winEl, betEl, spinBtn, bump: setBet, store, tools: controls.el });
+  const kit = buildStage({ theme: 'vault', title, tagline: `${TRIGGER} or more bonus coins start Hold & Win.`, reelsEl: rl.reelsEl, winEl, betEl, spinBtn, bump: setBet, store, tools: controls.el });
   controls.attach(kit.cabinet);
 
   // ---- Hold & Win board (swapped in for the reels during the feature) ----
@@ -48,7 +51,7 @@ export function mount(root, ctx) {
   const jackpotRow = h(
     'div',
     { class: 'hw-jackpots' },
-    [...COIN_TABLE.filter((c) => c.jackpot).map((c) => [c.jackpot, c.mult]), ['GRAND', GRAND]].map(([name, mult]) => {
+    [...COIN_TABLE.filter((c) => c.jackpot).map((c) => [c.jackpot, c.mult * scale]), ['GRAND', GRAND * scale]].map(([name, mult]) => {
       const val = h('span', { class: 'jp-val', text: fmt(0) });
       const el = h('div', { class: 'jp-plaque jp-' + name.toLowerCase() }, h('span', { class: 'jp-name', text: name }), val);
       jackpotEls[name] = { el, val, mult };
@@ -77,8 +80,8 @@ export function mount(root, ctx) {
 
   async function playBonus(base, bet) {
     const start = new Array(CELLS).fill(null);
-    for (const idx of coinCells(base)) start[idx] = pickCoin(randInt);
-    const result = runBonus(start, randInt);
+    for (const idx of coinCells(base)) start[idx] = pickCoin(randInt, scale);
+    const result = runBonus(start, randInt, scale);
     cellEls.forEach((c) => {
       c.className = 'hw-cell';
       c.replaceChildren();
@@ -116,11 +119,11 @@ export function mount(root, ctx) {
       await sleep(step.landed.length ? 700 : 350);
     }
     if (result.grand) {
-      running += GRAND * bet;
+      running += GRAND * scale * bet;
       hwTotal.textContent = fmt(running);
       jackpotEls.GRAND.el.classList.add('hit');
       coinShower(180);
-      winBanner('GRAND JACKPOT', GRAND * bet);
+      winBanner('GRAND JACKPOT', GRAND * scale * bet);
       await sleep(1800);
     }
     await sleep(600);
@@ -150,7 +153,7 @@ export function mount(root, ctx) {
     await Promise.all(next.map((col, i) => rl.spinReel(i, col, grid[i], base + i * p.stagger)));
     grid = next;
 
-    const res = evaluate(grid, bet);
+    const res = evaluate(grid, bet, pay);
     let total = res.total;
     if (res.total > 0) {
       store.payout(res.total);
@@ -193,7 +196,7 @@ export function mount(root, ctx) {
 
   function showPaytable() {
     const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
-      h('tr', {}, h('td', {}, img(n)), h('td', { text: LABEL[n] + (n === 'crown' ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + PAYTABLE[n][k] }))),
+      h('tr', {}, h('td', {}, img(n)), h('td', { text: LABEL[n] + (n === 'crown' ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
     );
     const jackpots = COIN_TABLE.filter((c) => c.jackpot).map((c) => `${c.jackpot} ×${c.mult}`).join(', ');
     modal({
@@ -223,7 +226,7 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game slots' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: 'Vault Rush' }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: ctx.title ? 'Vault Rush Boost' : 'Vault Rush' }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       kit.stage,
       h('p', { class: 'hint', text: 'Space to spin · Turbo and Auto spins are optional and come with limits · Dollar tokens are play money' }),
     ),
