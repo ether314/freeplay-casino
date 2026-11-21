@@ -26,6 +26,8 @@ was done, what has not been checked, and who should check it. Tick an item only 
       The 29 game screens were measured at 390px with no page-level sideways overflow. European Roulette was the exception; the UI lane now scales its grid to fit phones (no games-lane change). Its cells are small, so a person should judge the tap targets. Earlier:
       its betting grid scrolls sideways inside its own box, so the right-hand columns are cut off. The fix is in the games
       lane's `js/games/roulette.js` (cell placement), not in CSS.
+      UI lane, widths 320 to 1280px (headless Chromium): no sideways overflow on the lobby, the top bar, the sound panel,
+      the Your numbers and Paytable dialogs, or any of the 29 game screens. Still unchecked by a person on a device.
       UI lane, touch targets at 390px: the shared controls (filter chips, sound button, brand, back and Paytable links,
       buttons, bet steppers, slot Turbo and Auto) are now at least 44px. Still under 44px in the games lane's own
       stylesheets: keno cells, roulette spots, crash auto cash-out buttons. A person should judge these by touch.
