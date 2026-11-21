@@ -7,12 +7,12 @@ OUT = os.path.join(HERE, "..", "..", "assets", "3d")
 SHAPES = {
     "star": [(0.5 * math.cos(math.radians(90 + 36 * i)) * (1.0 if i % 2 == 0 else 0.45),
               0.5 * math.sin(math.radians(90 + 36 * i)) * (1.0 if i % 2 == 0 else 0.45)) for i in range(10)],
-    "seven": [(-0.55, 0.95), (0.55, 0.95), (0.55, 0.75), (0.05, -1.0), (-0.2, -1.0), (0.25, 0.72), (-0.55, 0.72)],
+    "seven": [(-0.62, 0.95), (0.62, 0.95), (0.62, 0.58), (0.16, -1.0), (-0.22, -1.0), (0.2, 0.58), (-0.62, 0.58)],
     "crown": [(-0.8, -0.6), (0.8, -0.6), (0.9, 0.3), (0.6, 0.05), (0.4, 0.6), (0.0, 0.1), (-0.4, 0.6), (-0.6, 0.05), (-0.9, 0.3)],
 }
 MATERIALS = {
-    "gold": ((1.0, 0.72, 0.22, 1), 1.0, 0.2),
-    "ruby": ((0.75, 0.04, 0.08, 1), 0.0, 0.12),
+    "gold": ((1.0, 0.78, 0.30, 1), 0.55, 0.3),  # partly metallic: a fully metallic gold reflects the dark stage and reads black
+    "ruby": ((0.42, 0.01, 0.04, 1), 0.0, 0.1),
 }
 
 def material(name, colour, metal, rough):
@@ -24,7 +24,7 @@ def material(name, colour, metal, rough):
     b.inputs["Roughness"].default_value = rough
     return m
 
-def extrude_outline(points, depth=0.3):
+def extrude_outline(points, depth=0.45):
     bm = bmesh.new()
     front = [bm.verts.new((x, y, depth / 2)) for x, y in points]
     back = [bm.verts.new((x, y, -depth / 2)) for x, y in points]
@@ -78,4 +78,4 @@ for cx, cz in ((-0.55, -0.12), (0.55, -0.12), (0.0, 0.22)):
 bm.to_mesh(mesh_bars)
 bm.free()
 bars = bpy.data.objects.new("bars", mesh_bars)
-finish("bars", bars, material("gold", MATERIALS["gold"][0], 1.0, 0.2), bevel=0.03)
+finish("bars", bars, material("gold", MATERIALS["gold"][0], MATERIALS["gold"][1], MATERIALS["gold"][2]), bevel=0.03)
