@@ -42,9 +42,10 @@ function lcg(seed) {
   return () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296;
 }
 
-function makeStrip(seed) {
+/** A shuffled reel strip with the given symbol counts. Deterministic for a seed, so the browser and the simulator agree. */
+export function makeStripFrom(counts, seed) {
   const strip = [];
-  for (const sym of SYMBOLS) for (let i = 0; i < COUNTS[sym]; i++) strip.push(sym);
+  for (const sym of SYMBOLS) for (let i = 0; i < (counts[sym] || 0); i++) strip.push(sym);
   const rnd = lcg(seed);
   for (let i = strip.length - 1; i > 0; i--) {
     const j = Math.floor(rnd() * (i + 1));
@@ -52,6 +53,7 @@ function makeStrip(seed) {
   }
   return strip;
 }
+const makeStrip = (seed) => makeStripFrom(COUNTS, seed);
 
 // Fixed, deterministic reel strips (same in the browser and in the simulator).
 export const STRIPS = [11, 23, 37, 41, 59].map(makeStrip);
@@ -66,8 +68,14 @@ export function gridAt(stops) {
   });
 }
 
-/** Evaluate a grid. Returns { total, wins: [{ type, symbol, count, amount, line?, cells }] } */
-export function evaluate(grid, totalBet) {
+/**
+ * Evaluate a grid. Returns { total, wins: [{ type, symbol, count, amount, line?, cells }] }.
+ * opts.paytable / opts.scatterPay let another machine reuse this evaluator with its own numbers
+ * (the defaults are Vault Rush's, which share this file).
+ */
+export function evaluate(grid, totalBet, opts = {}) {
+  const paytable = opts.paytable || PAYTABLE;
+  const scatterPay = opts.scatterPay || SCATTER_PAY;
   const lineBet = totalBet / LINES;
   const wins = [];
   let total = 0;
@@ -77,14 +85,14 @@ export function evaluate(grid, totalBet) {
 
     let wildCount = 0;
     while (wildCount < 5 && syms[wildCount] === WILD) wildCount++;
-    const wildPay = PAYTABLE[WILD][wildCount] || 0;
+    const wildPay = paytable[WILD][wildCount] || 0;
 
     const target = syms.find((s) => s !== WILD);
     let count = 0;
     let symPay = 0;
     if (target && target !== SCATTER) {
       while (count < 5 && (syms[count] === target || syms[count] === WILD)) count++;
-      symPay = PAYTABLE[target]?.[count] || 0; // symbols with no paytable entry (e.g. bonus coins) pay nothing
+      symPay = paytable[target]?.[count] || 0; // symbols with no paytable entry (e.g. bonus coins) pay nothing
     }
 
     if (!wildPay && !symPay) return;
@@ -106,7 +114,7 @@ export function evaluate(grid, totalBet) {
   const scatterCells = [];
   grid.forEach((col, reel) => col.forEach((s, row) => { if (s === SCATTER) scatterCells.push([reel, row]); }));
   if (scatterCells.length >= 3) {
-    const amount = SCATTER_PAY[Math.min(5, scatterCells.length)] * totalBet;
+    const amount = (scatterPay[Math.min(5, scatterCells.length)] || 0) * totalBet;
     wins.push({ type: 'scatter', symbol: SCATTER, count: scatterCells.length, amount, cells: scatterCells });
     total += amount;
   }

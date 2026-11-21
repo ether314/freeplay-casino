@@ -33,8 +33,8 @@ function paytable() {
   });
 }
 
-/** Builds the Hold & Win board and plays the whole feature. Returns { total, grand }. */
-async function playBoard(grid, bet, swapIn, swapOut) {
+/** Plays the Hold & Win feature from a plan drawn before the reels moved. Returns { total, grand }. */
+async function playBoard(plan, bet, swapIn, swapOut) {
   const cellEls = Array.from({ length: CELLS }, () => h('div', { class: 'hw-cell' }));
   const dots = [0, 1, 2].map(() => h('span', { class: 'dot' }));
   const hwTotal = h('span', { class: 'hw-total', text: fmt(0) });
@@ -68,9 +68,7 @@ async function playBoard(grid, bet, swapIn, swapOut) {
     el.replaceChildren(h('div', { class: 'hw-coin' }, coin.jackpot ? h('span', { class: 'jp', text: coin.jackpot }) : null, h('span', { class: 'amt', text: fmt(coin.mult * bet) })));
   };
 
-  const start = new Array(CELLS).fill(null);
-  for (const idx of coinCells(grid)) start[idx] = pickCoin(randInt);
-  const result = runBonus(start, randInt);
+  const { start, result } = plan;
   let running = 0;
   setDots(START_RESPINS);
   swapIn(board);
@@ -121,9 +119,18 @@ const cfg = {
   LABEL,
   fallback: flat,
   paytable,
-  async bonus({ grid, bet, S, kit, sceneEl, spinBtn, winEl, store, total }) {
+  // The whole feature is drawn before the reels move; bonus() only replays it.
+  plan(grid, bet) {
     const cells = coinCells(grid);
     if (cells.length < TRIGGER) return null;
+    const start = new Array(CELLS).fill(null);
+    for (const idx of cells) start[idx] = pickCoin(randInt);
+    const result = runBonus(start, randInt);
+    return { cells, start, result, owed: result.totalMult * bet };
+  },
+  async bonus({ plan, bet, S, kit, sceneEl, spinBtn, winEl, controls, total }) {
+    if (!plan) return null;
+    const cells = plan.cells;
     S.showWins3d([{ type: 'bonus', count: cells.length, cells: cells.map((i) => [i % 5, Math.floor(i / 5)]) }]);
     kit.winLines.textContent = `${cells.length} bonus coins! Hold & Win starts…`;
     spinBtn.textContent = 'BONUS';
@@ -132,13 +139,13 @@ const cfg = {
     S.clearWins3d();
     kit.cabinet.classList.add('bonus');
     const out = await playBoard(
-      grid,
+      plan,
       bet,
       (board) => sceneEl.replaceWith(board),
       (board) => board.replaceWith(sceneEl),
     );
     kit.cabinet.classList.remove('bonus');
-    store.payout(out.total);
+    controls.pay(out.total);
     countUp(winEl, total + out.total, 900);
     kit.winLines.textContent = `Hold & Win paid ${fmt(out.total)}.`;
     kit.cabinet.classList.add('winning');

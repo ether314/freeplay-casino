@@ -11,16 +11,22 @@ import * as audio from './audio.js';
 import { setTrack, duck } from './audio.js';
 import * as blackjack from './games/blackjack.js';
 import * as roulette from './games/roulette.js';
+import * as plinko from './games/plinko.js';
+import * as wheel from './games/wheel.js';
+import * as scratch from './games/scratch.js';
 
 const GAMES = [
-  { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: slots, art: lobby.artSlots },
-  { id: 'gem3d', name: 'Gem Rush 3D', cat: 'slots', blurb: 'Real 3D drum reels \u00b7 10 lines \u00b7 wild & scatter', mod: gem3d, art: lobby.artGem3d },
+  { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild · Free Spins with a climbing multiplier', mod: slots, art: lobby.artSlots },
+  { id: 'gem3d', name: 'Gem Rush 3D', cat: 'slots', blurb: 'Real 3D drum reels \u00b7 10 lines \u00b7 Free Spins', mod: gem3d, art: lobby.artGem3d },
   { id: 'vaultrush', name: 'Vault Rush', cat: 'slots', blurb: 'Hold & Win respins · 4 jackpots', mod: vault3d, art: lobby.artVault },
   { id: 'blackjack', name: 'Blackjack', cat: 'table', blurb: '6 decks · pays 3:2 · double down', mod: blackjack, art: lobby.artBlackjack },
   { id: 'roulette', name: 'European Roulette', cat: 'table', blurb: 'Single zero · all the classic bets', mod: roulette, art: lobby.artRoulette },
+  { id: 'plinko', name: 'Plinko', cat: 'arcade', blurb: 'Drop the ball · 8 or 12 rows · low or medium risk', mod: plinko, art: lobby.artPlinko },
+  { id: 'wheel', name: 'Fortune Wheel', cat: 'arcade', blurb: '32 equal wedges · pays up to 10×', mod: wheel, art: lobby.artWheel },
+  { id: 'scratch', name: 'Gem Scratch', cat: 'arcade', blurb: 'Scratch a card · match 3 prizes to win', mod: scratch, art: lobby.artScratch },
 ];
 
-const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge' };
+const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', plinko: 'gem', wheel: 'gem', scratch: 'lobby' };
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 

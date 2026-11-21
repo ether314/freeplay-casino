@@ -75,10 +75,16 @@ export function mount(root, ctx) {
     el.replaceChildren(h('div', { class: 'hw-coin' }, coin.jackpot ? h('span', { class: 'jp', text: coin.jackpot }) : null, h('span', { class: 'amt', text: fmt(coin.mult * bet) })));
   }
 
-  async function playBonus(base, bet) {
+  // The whole Hold & Win feature is drawn before the reels move; playBonus only replays it.
+  function planBonus(cells, bet) {
     const start = new Array(CELLS).fill(null);
-    for (const idx of coinCells(base)) start[idx] = pickCoin(randInt);
+    for (const idx of cells) start[idx] = pickCoin(randInt);
     const result = runBonus(start, randInt);
+    return { start, result, owed: result.totalMult * bet };
+  }
+
+  async function playBonus(plan, bet) {
+    const { start, result } = plan;
     cellEls.forEach((c) => {
       c.className = 'hw-cell';
       c.replaceChildren();
@@ -144,16 +150,20 @@ export function mount(root, ctx) {
     kit.winLines.textContent = 'Spinning…';
     countUp(winEl, 0, 200);
 
+    // The outcome (and any Hold & Win) is drawn first; the reels only replay it. Leaving mid-round still pays it.
     const p = pace();
     const next = gridAt([0, 0, 0, 0, 0].map(() => randInt(STRIP_LENGTH)));
+    const res = evaluate(next, bet);
+    const coins = coinCells(next);
+    const plan = coins.length >= TRIGGER ? planBonus(coins, bet) : null;
+    controls.owe(res.total + (plan ? plan.owed : 0));
     const base = reducedMotion() ? Math.min(120, p.reel) : p.reel;
     await Promise.all(next.map((col, i) => rl.spinReel(i, col, grid[i], base + i * p.stagger)));
     grid = next;
 
-    const res = evaluate(grid, bet);
     let total = res.total;
     if (res.total > 0) {
-      store.payout(res.total);
+      controls.pay(res.total);
       const quiet = isQuietWin(res.total, bet);
       showWins(kit, rl, res.wins, { quiet });
       countUp(winEl, res.total, Math.min(700, p.count));
@@ -162,16 +172,15 @@ export function mount(root, ctx) {
       kit.winLines.textContent = 'No win this spin.';
     }
 
-    const coins = coinCells(grid);
-    const feature = coins.length >= TRIGGER;
+    const feature = !!plan;
     if (feature) {
       flashCells(kit, rl, coins.map((i) => [i % 5, Math.floor(i / 5)]));
       kit.winLines.textContent = `${coins.length} bonus coins! Hold & Win starts…`;
       spinBtn.textContent = 'BONUS';
       sfx('bonus');
       await sleep(1500);
-      const bonus = await playBonus(grid, bet);
-      store.payout(bonus.total);
+      const bonus = await playBonus(plan, bet);
+      controls.pay(bonus.total);
       total += bonus.total;
       countUp(winEl, total, 900);
       kit.winLines.textContent = `Hold & Win paid ${fmt(bonus.total)}.`;

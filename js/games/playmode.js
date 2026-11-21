@@ -11,13 +11,13 @@
 import { h, s, fmt, fmtSigned, fmtDuration, modal, toast, isModalOpen } from '../ui.js';
 import * as store from '../store.js';
 
-export const SPIN_CHOICES = [10, 25, 50];
+export const SPIN_CHOICES = [10, 25]; // the research suggests 25 as a ceiling; a small set also keeps runs short
 export const LOSS_CHOICES = [500, 1000, 2000, 5000]; // units: $5, $10, $20, $50
 export const WIN_STOP_CHOICES = [10, 25, 50, 0]; // x the bet; 0 = never stop on a win
 
 // Milliseconds. Turbo is about twice as fast as normal, never instant.
 const PACE = {
-  normal: { reel: 900, stagger: 280, reel3d: 1500, stagger3d: 380, delay3d: 60, count: 900, gap: 900, gapMiss: 450 },
+  normal: { reel: 1050, stagger: 340, reel3d: 1500, stagger3d: 380, delay3d: 60, count: 900, gap: 900, gapMiss: 450 }, // about 2.5 s a spin, the regulators' floor
   turbo: { reel: 480, stagger: 90, reel3d: 800, stagger3d: 140, delay3d: 25, count: 450, gap: 380, gapMiss: 160 },
 };
 export const isTurbo = () => store.turboOn();
@@ -58,6 +58,7 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
   let isBusy = false;
   let cabinet = null;
   let timer = 0;
+  let owed = 0; // winnings that are decided but not yet paid out (see owe / pay)
 
   const turboBtn = h('button', { class: 'pm-btn pm-turbo', type: 'button', 'aria-pressed': 'false', title: 'Turbo: reels spin about twice as fast', onclick: toggleTurbo }, bolt(), h('span', { text: 'Turbo' }));
   const autoBtn = h('button', { class: 'pm-btn pm-auto', type: 'button', title: 'Play a set number of spins for you, with a loss limit', onclick: openSetup }, repeat(), h('span', { text: 'Auto spins' }));
@@ -295,7 +296,25 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
     finish(opts = {}) {
       store.finishRound({ fast: store.turboOn(), auto: !!opts.auto });
     },
+    /**
+     * Outcomes are drawn before the reels move; the animation only replays them. owe() records winnings that are
+     * decided but not yet shown, pay() credits them as they are shown, and leaving the machine mid-round pays the rest.
+     */
+    owe(amount) {
+      if (amount > 0) owed += amount;
+    },
+    pay(amount) {
+      const a = Math.min(amount, owed);
+      if (a > 0) {
+        owed -= a;
+        store.payout(a);
+      }
+    },
     destroy() {
+      if (owed > 0) {
+        store.payout(owed);
+        owed = 0;
+      }
       dead = true;
       run?.wake?.();
       if (run) run.stop = 'user';

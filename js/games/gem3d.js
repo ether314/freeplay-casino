@@ -1,10 +1,12 @@
 // "Gem Rush 3D": the same math as Gem Rush (slots-math.js) on real 3D drum reels.
 // Each reel is a 16-face drum; the three faces in front are the visible rows. Falls back to the flat game without WebGL.
-import { h, fmt, modal, countUp, reducedMotion, isModalOpen, toast } from '../ui.js';
+import { h, fmt, modal, countUp, reducedMotion, isModalOpen, toast, sleep } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
-import { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, PAYTABLE, SCATTER_PAY, LINES, WILD } from './slots-math.js';
+import { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, PAYTABLE, SCATTER_PAY, LINES, WILD, starCount, starCells } from './gem-math.js';
+import { runFreeSpins, FS_AWARD, FS_MULT_CAP, FS_RETRIGGER, FS_MAX_SPINS } from './freespins-math.js';
+import { playFreeSpins } from './freespins.js';
 import { buildStage, LINE_COLORS } from './slotkit.js';
 import { createPlayControls, pace, isQuietWin, quietLine } from './playmode.js';
 import * as flat from './slots.js';
@@ -31,7 +33,7 @@ const flatImg = (name) => h('img', { src: `assets/symbols/${name}.svg`, alt: LAB
 
 const DEFAULT_CFG = {
   title: 'GEM RUSH 3D',
-  tagline: 'Real 3D drum reels. Match 3 or more from the left on any of 10 lines.',
+  tagline: 'Real 3D drum reels. Match 3 or more from the left on any of 10 lines. 3 Stars start Free Spins.',
   theme: 'gem',
   SYMBOLS,
   STRIP_LENGTH,
@@ -39,9 +41,36 @@ const DEFAULT_CFG = {
   evaluate,
   LABEL,
   fallback: flat,
+  // Free Spins are drawn before the reels move (plan) and replayed afterwards (bonus).
+  plan(grid, bet) {
+    const stars = starCount(grid);
+    if (stars < 3) return null;
+    const fs = runFreeSpins(stars, bet, { gridAt, STRIP_LENGTH, evaluate, starCount }, randInt);
+    return { stars, fs, owed: fs.total };
+  },
+  async bonus({ plan, bet, S, kit, winEl, controls, total, spinTo, alive }) {
+    if (!plan) return null;
+    await sleep(pace().gap + 500);
+    const out = await playFreeSpins({
+      fs: plan.fs,
+      bet,
+      stars: plan.stars,
+      base: total,
+      controls,
+      kit,
+      winEl,
+      starCells,
+      alive,
+      spinTo,
+      showWins: (wins, o) => S.showWins3d(wins, o),
+      clear: () => S.clearWins3d(),
+      flash: (cells) => S.showWins3d([{ type: 'bonus', count: cells.length, cells }]),
+    });
+    return { total: out.total };
+  },
 };
 
-/** cfg lets another game reuse the 3D reels: symbols, math, labels, fallback, and optional paytable() / bonus() hooks. */
+/** cfg lets another game reuse the 3D reels: symbols, math, labels, fallback, and optional paytable() / plan() / bonus() hooks. */
 export function mount(root, ctx, cfg = DEFAULT_CFG) {
   const { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, LABEL } = cfg;
   const rndSym = () => SYMBOLS[randInt(SYMBOLS.length)];
@@ -420,6 +449,14 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
   // ------------------------------------------------------------------------------------------
   const describe = (w) => (w.type === 'scatter' ? `${w.count} Stars` : `${w.count}× ${LABEL[w.symbol]}`);
 
+  /** Spin all five drums to a grid and resolve when the last one stops. */
+  const spinTo = async (g) => {
+    const q = pace();
+    const base = reducedMotion() ? Math.min(200, q.reel3d) : q.reel3d;
+    await Promise.all(g.map((col, i) => S.spinReel(i, col, base + i * q.stagger3d, i * q.delay3d)));
+    grid = g;
+  };
+
   /** Plays one round. Resolves { spun, bet, total, feature } so an Auto run can decide whether to keep going. */
   async function spin({ auto = false } = {}) {
     if (busy || !S) return { spun: false };
@@ -435,16 +472,17 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     kit.winLines.textContent = 'Spinning…';
     countUp(winEl, 0, 200);
 
-    const p = pace();
+    // The outcome (and any feature) is drawn first; the reels only replay it. Leaving mid-round still pays it.
     const next = gridAt([0, 0, 0, 0, 0].map(() => randInt(STRIP_LENGTH)));
-    const base = reducedMotion() ? Math.min(200, p.reel3d) : p.reel3d;
-    await Promise.all(next.map((col, i) => S.spinReel(i, col, base + i * p.stagger3d, i * p.delay3d)));
-    grid = next;
+    const result = evaluate(next, bet);
+    const plan = cfg.plan ? cfg.plan(next, bet) : null;
+    controls.owe(result.total + (plan ? plan.owed : 0));
+    const p = pace();
+    await spinTo(next);
 
-    const result = evaluate(grid, bet);
     let total = result.total;
     if (result.total > 0) {
-      store.payout(result.total);
+      controls.pay(result.total);
       const quiet = isQuietWin(result.total, bet);
       S.showWins3d(result.wins, { quiet });
       countUp(winEl, result.total, p.count);
@@ -464,7 +502,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     }
     let feature = false;
     if (cfg.bonus) {
-      const b = await cfg.bonus({ grid, bet, S, kit, sceneEl, spinBtn, winEl, store, total: result.total });
+      const b = await cfg.bonus({ grid, bet, S, kit, sceneEl, spinBtn, winEl, store, controls, plan, spinTo, alive: () => alive, total: result.total });
       if (b) {
         feature = true;
         total += b.total || 0;
@@ -489,8 +527,9 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         { class: 'paytable' },
         h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), h('th', { text: '3' }), h('th', { text: '4' }), h('th', { text: '5' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted', text: `Values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The Crown is wild and replaces every symbol except the Star.` }),
-        h('p', { class: 'muted', text: `Star pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${SCATTER_PAY[3]}, 4 → ×${SCATTER_PAY[4]}, 5 → ×${SCATTER_PAY[5]}.` }),
-        h('p', { class: 'honest', text: 'Same math as Gem Rush: long-run return is about 93%, so on average the machine keeps about $7 of every $100 wagered.' }),
+        h('p', { class: 'muted', text: `Stars pay anywhere on the reels, as a multiple of your whole bet: 3 → ×${SCATTER_PAY[3]}, 4 → ×${SCATTER_PAY[4]}, 5 → ×${SCATTER_PAY[5]}.` }),
+        h('p', { class: 'muted', text: `Free Spins: 3 Stars award ${FS_AWARD[3]} free spins, 4 award ${FS_AWARD[4]}, 5 award ${FS_AWARD[5]}. They cost nothing. The multiplier on line wins starts at ×1 and climbs by 1 on every free spin, up to ×${FS_MULT_CAP}. 3 or more Stars during the feature add ${FS_RETRIGGER} spins (${FS_MAX_SPINS} at most).` }),
+        h('p', { class: 'honest', text: 'Same math as Gem Rush: long-run return is about 93%, so on average the machine keeps about $7 of every $100 wagered. About 30% of that return comes from Free Spins, which start roughly once in 95 spins.' }),
       ),
       actions: [{ label: 'Close', value: true, primary: true }],
     });

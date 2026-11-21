@@ -1,0 +1,79 @@
+/* Arcade games (Plinko, Fortune Wheel, Gem Scratch), the Free Spins bar, and their lobby tiles. Loaded after app.css. */
+
+/* ---------- stage themes ---------- */
+.stage.plinko { background: radial-gradient(ellipse at 50% 30%, #2a7be0 0%, #173f94 42%, #070f36 84%); }
+.stage.wheel { background: radial-gradient(ellipse at 50% 30%, #e0407a 0%, #7c1656 42%, #25082d 86%); }
+.stage.scratch { background: radial-gradient(ellipse at 50% 30%, #1fb394 0%, #0e5f5a 42%, #05262f 86%); }
+
+/* ---------- shared arcade bits ---------- */
+.arcade-tools { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 10px; }
+.arcade-opts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
+.arcade-odds { margin: 0; max-width: 620px; text-align: center; font-size: 13px; color: var(--muted); }
+.arcade-h3 { margin: 16px 0 6px; font-size: 15px; color: var(--gold2); }
+.arcade-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: center; font-variant-numeric: tabular-nums; }
+.arcade-table th, .arcade-table td { padding: 4px 6px; border: 1px solid var(--line); }
+.arcade-table th { color: var(--muted); font-weight: 800; text-align: left; white-space: nowrap; }
+.arcade-table.wide th, .arcade-table.wide td { text-align: center; }
+.modal .paytable { overflow-x: auto; }
+
+/* ---------- plinko ---------- */
+.plinko-wrap { padding: 12px 8px 8px; border-radius: 18px; background: linear-gradient(180deg, rgba(8, 15, 60, 0.78), rgba(5, 8, 36, 0.92)); }
+.plinko-canvas { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+
+/* ---------- fortune wheel ---------- */
+.fw-wrap { padding: 16px 8px 10px; border-radius: 18px; background: radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.1), rgba(10, 2, 30, 0.88) 72%); }
+.fw-canvas { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+
+/* ---------- gem scratch ---------- */
+.scratch-wrap { display: flex; justify-content: center; padding: 18px 12px; border-radius: 18px; background: radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.12), rgba(2, 20, 28, 0.9) 72%); }
+.sc-card { width: min(100%, 420px); padding: 14px 14px 16px; border-radius: 20px; background: linear-gradient(160deg, #fff4c4, #f0b83a 40%, #b97a0c 70%, #ffe08a); box-shadow: 0 0 0 3px #3a2200, 0 20px 40px rgba(0, 0, 0, 0.5); }
+.sc-title { margin-bottom: 10px; text-align: center; font-family: var(--display); font-size: 20px; letter-spacing: 0.14em; color: #3a2000; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55); }
+.sc-field { position: relative; overflow: hidden; border-radius: 14px; background: #1a0f45; box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.7); }
+.sc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px; }
+.sc-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; aspect-ratio: 1 / 1.05; border-radius: 10px; background: linear-gradient(180deg, #2c1868, #170c40); border: 1.5px solid rgba(247, 201, 72, 0.35); transition: opacity 0.3s, box-shadow 0.3s; }
+.sc-gem { width: 56%; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.5)); }
+.sc-amt { font-family: var(--display); font-size: clamp(13px, 3.4vw, 18px); color: var(--gold2); font-variant-numeric: tabular-nums; }
+.sc-cell.hit { border-color: #fff3b0; background: linear-gradient(180deg, #5b3bc0, #2c1868); box-shadow: 0 0 0 2px #fff3b0, 0 0 22px rgba(255, 226, 138, 0.9); animation: scpop 0.9s ease-in-out infinite; }
+.sc-cell.dim { opacity: 0.4; }
+@keyframes scpop { 0%, 100% { transform: scale(1.03); } 50% { transform: scale(1.09); } }
+.sc-foil { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; transition: opacity 0.45s ease; }
+.sc-foil.gone { opacity: 0; pointer-events: none; }
+
+/* ---------- free spins bar (inside the slot cabinet) ---------- */
+.fs-bar { position: relative; z-index: 3; display: grid; grid-template-columns: auto 1fr 1fr 1.3fr; align-items: center; gap: 8px 14px; margin: 6px auto 12px; max-width: 640px; padding: 8px 16px; border-radius: 16px; background: linear-gradient(180deg, #14325a, #081a36); border: 2px solid #7be8ff; box-shadow: 0 0 26px rgba(123, 232, 255, 0.45), inset 0 0 16px rgba(0, 0, 0, 0.55); }
+.fs-title { font-family: var(--display); font-size: 22px; letter-spacing: 0.12em; color: #7be8ff; text-shadow: 0 0 14px rgba(123, 232, 255, 0.8); }
+.fs-cell { display: flex; flex-direction: column; align-items: center; gap: 0; min-width: 0; }
+.fs-val { font-family: var(--display); font-size: 26px; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 0 10px rgba(123, 232, 255, 0.6); }
+.fs-mult.pop { animation: fspop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes fspop { 0% { transform: scale(0.6); color: #ffe27a; } 60% { transform: scale(1.35); color: #ffe27a; } 100% { transform: scale(1); } }
+.cabinet.fs .win-lines { color: #bff4ff; }
+
+/* ---------- lobby tiles ---------- */
+.art-plinko { background: radial-gradient(circle at 50% 45%, #2a7be0, #173f94 58%, #070f36); }
+.pk-board { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.pk-row { display: flex; gap: 18px; }
+.pk-row i { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fffbe0, #c79a3a); box-shadow: 0 0 7px rgba(255, 226, 138, 0.7); }
+.pk-ball { position: absolute; z-index: 3; left: calc(50% - 8px); top: 18px; width: 17px; height: 17px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #ffb347 40%, #c2410c); box-shadow: 0 0 14px rgba(255, 190, 80, 0.95); animation: pkdrop 2.6s ease-in infinite; }
+@keyframes pkdrop { 0% { transform: translate(0, 0); } 20% { transform: translate(10px, 30px); } 40% { transform: translate(0, 60px); } 60% { transform: translate(-10px, 88px); } 80% { transform: translate(0, 116px); } 100% { transform: translate(0, 150px); opacity: 0; } }
+
+.art-wheel { background: radial-gradient(circle at 50% 45%, #e0407a, #7c1656 58%, #25082d); }
+.fw-wheel { position: relative; z-index: 2; width: 140px; height: 140px; border-radius: 50%; background: repeating-conic-gradient(#2b1659 0 11.25deg, #ffd166 11.25deg 22.5deg, #2b1659 22.5deg 33.75deg, #ff9f43 33.75deg 45deg, #2b1659 45deg 56.25deg, #4f8cff 56.25deg 67.5deg, #2b1659 67.5deg 78.75deg, #ff6b6b 78.75deg 90deg); border: 7px solid #c8921a; box-shadow: 0 0 0 3px #5a3600, 0 12px 26px rgba(0, 0, 0, 0.5), inset 0 0 18px rgba(0, 0, 0, 0.55); animation: spin 26s linear infinite; }
+.fw-wheel::after { content: ''; position: absolute; inset: 31%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fffbe0, #e9b92f 60%, #7a4b00); border: 3px solid #3a2200; }
+.fw-pointer { position: absolute; z-index: 4; left: 50%; top: 14px; margin-left: -10px; border: 10px solid transparent; border-top: 26px solid #fff3b0; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.6)); }
+
+.art-scratch { background: radial-gradient(circle at 50% 45%, #1fb394, #0e5f5a 58%, #05262f); }
+.sc-mini { position: relative; z-index: 2; width: 132px; padding: 8px; border-radius: 12px; background: linear-gradient(160deg, #fff4c4, #f0b83a 45%, #b97a0c); box-shadow: 0 0 0 2px #3a2200, 0 12px 24px rgba(0, 0, 0, 0.5); transform: rotate(-6deg); }
+.sc-mini .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.sc-mini .g i { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 6px; background: #1a0f45; overflow: hidden; }
+.sc-mini .g i.f { background: linear-gradient(135deg, #e4e7f0, #8f96ab 60%, #cfd3e0); }
+.sc-mini .g img { width: 78%; }
+
+@media (max-width: 560px) {
+  .fs-bar { grid-template-columns: 1fr 1fr 1fr; }
+  .fs-title { grid-column: 1 / -1; text-align: center; }
+  .fs-val { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-cell.hit, .pk-ball, .fw-wheel, .fs-mult.pop { animation: none; }
+  .sc-foil { transition: none; }
+}
