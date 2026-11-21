@@ -3,7 +3,6 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
-<<<<<<< HEAD
 ## Art lane: a crown that reads as a crown
 
 - The crown symbol is rebuilt: slimmer spikes, a taller centre point, wider spacing, and sharper jewelled tips. It no
@@ -36,7 +35,6 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   Chromium.
 - Checked: both stages render behind the reels in headless Chromium, and `smoke.cjs` shows no page errors on the
   affected games.
-=======
 ## Unreleased: games lane, thirty new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
@@ -102,7 +100,6 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 Not checked by a person yet: how the screens look on a phone, the lobby tiles by eye, and the sounds (the games reuse
 existing effects). Sic Bo is the version already on main; the games lane did not add a second one.
->>>>>>> origin/main
 
 ## Unreleased: the slots checked, brilliant-cut gems, and 3D art on the lobby
 
