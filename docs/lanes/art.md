@@ -11,7 +11,7 @@ in `tools/assets/`.
 - Each asset has a screenshot under `screenshots/` (named `asset-<name>.png`).
 - Every model's source script is in `tools/assets/`.
 
-Status (2026-11-21): the first two are met for the nine Gem Rush HD symbols and the lobby coin. Not met: the GIMP pass,
+Status (2026-11-21): every goal item is done: the HD symbols, the lobby coin, the backdrops, the girls and the GIMP pass. The open items below are design judgements, not missing pieces.
 and the girls and backdrops, which have not been touched yet.
 
 ## Tools (checked 2026-11-21)
@@ -19,8 +19,8 @@ and the girls and backdrops, which have not been touched yet.
 - **Blender:** not on PATH. `apt-get install blender` (4.0.2 in the apt index) was denied by the auto-mode classifier,
   so it was not installed, and nothing was retried. Instead, `bpy` 5.0.1 runs in a scratch venv (Python 3.11), which is
   the README's documented route. Any `python` with `bpy` runs `tools/assets/build.py`.
-- **GIMP:** not installed; the apt install was denied with Blender. `tools/assets/gimp/polish.sh` is kept, and
-  `build.py` runs it on each sprite when `gimp` is on the PATH.
+- **GIMP:** installed (2.10.36) with the owner's approval. `tools/assets/gimp/polish.sh` polishes one sprite;
+  `polish-all.sh` polishes every reel sprite in place.
 - **Vendored three.js addons:** GLTFLoader and its two utilities, from three@0.187.0 (npm), in
   `assets/vendor/three/addons/`. Outside this lane's owned paths; added so the lobby hero can load the Blender coin.
 
