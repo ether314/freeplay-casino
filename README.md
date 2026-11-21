@@ -79,6 +79,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | All Different | Roll three dice; three different faces (120 of 216 rolls) pay 0.73:1 (stake back too); any match loses | 96.1111% exact (`node tools/simulate-alldiff.mjs`, enumerates all 216 rolls) |
 | Red Five | Five cards; four red cards pay 4:1, five red cards pay 7.4:1 (stake back too); anything else loses | 96.0404% exact (`node tools/simulate-redfive.mjs`, enumerates all 2,598,960 hands) |
 | Face Cards | Three cards; two jacks, queens or kings pay 6:1, three pay 11.5:1 (stake back too); anything else loses | 96.0633% exact (`node tools/simulate-faces.mjs`, enumerates all 22,100 hands) |
+| Red Five Boost (player-favoured) | Red Five with four reds paying 4.4:1 (five reds 7.4:1) | 102.0228% exact (`node tools/simulate-redfive.mjs`) |
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
 
 Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time with
