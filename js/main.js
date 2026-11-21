@@ -69,6 +69,7 @@ import * as rising from './games/rising.js';
 import * as twin from './games/twin.js';
 import * as twoReel from './games/tworeel.js';
 import * as twoReelBoost from './games/tworeel-boost.js';
+import * as neighbour from './games/neighbour.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
@@ -143,6 +144,7 @@ const GAMES = [
   { id: 'twin', name: 'Twin Cards', cat: 'table', blurb: 'Two cards · matching rank pays 15.32× · 96% return', mod: twin, art: lobby.artTwin },
   { id: 'tworeel', name: 'Twin Reels', cat: 'slots', blurb: 'Two reels · one line · matching pair wins · 96% return', mod: twoReel, art: lobby.artTwoReel },
   { id: 'tworeelboost', name: 'Twin Reels Boost', cat: 'bonus', blurb: 'Player-favoured · two reels · 102% return', mod: twoReelBoost, art: lobby.artTwoReel },
+  { id: 'neighbour', name: 'Neighbour Dice', cat: 'table', blurb: 'Two dice · faces one apart win 2.46× · 96% return', mod: neighbour, art: lobby.artNeighbour },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
 ];
 
@@ -198,6 +200,7 @@ TRACK_FOR.rising = 'lounge';
 TRACK_FOR.twin = 'lounge';
 TRACK_FOR.tworeel = 'gem';
 TRACK_FOR.tworeelboost = 'gem';
+TRACK_FOR.neighbour = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
