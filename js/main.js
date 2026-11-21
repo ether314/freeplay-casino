@@ -54,6 +54,7 @@ import * as ladderBoost from './games/ladder-boost.js';
 import * as overunder from './games/overunder.js';
 import * as overunderBoost from './games/overunder-boost.js';
 import * as lucky5Boost from './games/lucky5-boost.js';
+import * as sameColour from './games/samecolor.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
@@ -113,6 +114,7 @@ const GAMES = [
   { id: 'overunder', name: 'Over or Under Seven', cat: 'table', blurb: 'Two dice · over or under · a seven loses both · 95.83% return', mod: overunder, art: lobby.artOverUnder },
   { id: 'overunderboost', name: 'Over or Under Seven Boost', cat: 'bonus', blurb: 'Player-favoured · two dice · 102% return', mod: overunderBoost, art: lobby.artOverUnder },
   { id: 'lucky5boost', name: 'Lucky Five Boost', cat: 'bonus', blurb: 'Player-favoured · five reels · three lines · 102% return', mod: lucky5Boost, art: lobby.artLucky5 },
+  { id: 'samecolor', name: 'Same Colour Pair', cat: 'table', blurb: 'Two cards · both red or both black · 96.08% return', mod: sameColour, art: lobby.artSameColour },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
 ];
 
@@ -153,6 +155,7 @@ TRACK_FOR.ladderboost = 'gem';
 TRACK_FOR.overunder = 'lounge';
 TRACK_FOR.overunderboost = 'lounge';
 TRACK_FOR.lucky5boost = 'gem';
+TRACK_FOR.samecolor = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
