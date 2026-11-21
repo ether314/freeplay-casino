@@ -29,6 +29,11 @@ was done, what has not been checked, and who should check it. Tick an item only 
       Check the chips, the balance and the coin icon read as a currency mark.
 - [ ] Lobby tile artwork for the new games reads clearly.
 
+## Music (nobody has listened to Coin Rush)
+
+- [ ] Coin Rush: the loop sounds bright and not tinny, and the lead line reads as a tune. It plays on Gem Stack and Coin Pusher.
+      Checked only that it starts and shows its name in the Sound panel.
+
 ## Craps and the lobby (nobody has played them)
 
 - [ ] Craps: the dice rattle (`dice` sound) and the point chime are audible and not harsh.

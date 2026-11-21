@@ -100,8 +100,9 @@ All original, synthesized live in the browser with the Web Audio API (`js/audio.
 
 - **Off by default.** Use the Sound button in the top bar: Music, Sound effects, and a volume slider. Your choice is
   remembered, and it quiets itself during reality-check, break and limit dialogs.
-- **Four tracks:** *Lobby Groove* (jazzy funk), *Gem Rush Anthem* (driving arcade electro), *Vault Heist* (funk,
-  brass stabs), *Velvet Table* (lounge swing for blackjack and roulette). The track changes with the screen.
+- **Five tracks:** *Lobby Groove* (jazzy funk), *Gem Rush Anthem* (driving arcade electro), *Vault Heist* (funk,
+  brass stabs), *Velvet Table* (lounge swing for blackjack and roulette) and *Coin Rush* (a bright 138 bpm pulse for the
+  free-play games). The track changes with the screen.
 - **Effects:** reel spin and stop, win jingles, a big-win fanfare, coin showers, chips, cards, roulette ball ticks.
 - The equalizer bars on the Sound button follow the real output level.
 

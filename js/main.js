@@ -72,8 +72,8 @@ TRACK_FOR.dragontiger = 'lounge';
 TRACK_FOR.chuckaluck = 'lounge';
 TRACK_FOR.horses = 'gem';
 TRACK_FOR.baccarat = 'lounge';
-TRACK_FOR.gemstack = 'gem';
-TRACK_FOR.coinpusher = 'vault';
+TRACK_FOR.gemstack = 'arcade';
+TRACK_FOR.coinpusher = 'arcade';
 TRACK_FOR.craps = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';

@@ -1,6 +1,6 @@
 // Original music + sound effects, synthesized live with the Web Audio API (no samples, no existing songs).
 // Everything is OFF until the player turns it on (browsers require a click, and quiet is the default here).
-//   setTrack('lobby' | 'gem' | 'vault' | 'lounge' | null)   sfx(name, arg)   getLevel()
+//   setTrack('lobby' | 'gem' | 'vault' | 'lounge' | 'arcade' | null)   sfx(name, arg)   getLevel()
 
 const KEY = 'freeplay.audio';
 const state = (() => {
@@ -367,6 +367,40 @@ const TRACKS = {
     ]),
   },
 
+  // bright arcade pulse, C major: for the free-play games (Gem Stack, Coin Pusher)
+  arcade: {
+    title: 'Coin Rush',
+    bpm: 138,
+    swing: 0,
+    bars: 8,
+    pump: 0.5,
+    chords: [
+      { root: 48, notes: [60, 64, 67] },
+      { root: 45, notes: [57, 60, 64] },
+      { root: 53, notes: [65, 69, 72] },
+      { root: 55, notes: [67, 71, 74] },
+      { root: 48, notes: [60, 64, 67] },
+      { root: 45, notes: [57, 60, 64] },
+      { root: 53, notes: [65, 69, 72] },
+      { root: 55, notes: [67, 71, 74] },
+    ],
+    drums: { kick: 'x...x...x...x...', clap: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.', ohat: '..o...o...o...o.', shaker: 'g.g.g.g.g.g.g.g.' },
+    bass: (c, nc, s) => (s % 4 === 0 ? [c.root, 1] : s % 4 === 2 ? [c.root + 7, 1] : null),
+    bassInst: 'bass',
+    leadInst: 'lead',
+    arp: (c, s) => (s % 2 === 1 ? c.notes[(s >> 1) % c.notes.length] + 12 : null),
+    melody: parseMelody([
+      'C5 . E5 . G5 . C6 . G5 . E5 . C5 . . .',
+      'D5 . E5 . G5 . A5 . G5 . E5 . D5 . C5 - -',
+      'A4 . C5 . E5 . A5 . E5 . C5 . A4 . . .',
+      'G4 . A4 . C5 . E5 - - . D5 . C5 . A4 .',
+      'F5 . A5 . C6 . A5 . F5 . A5 . C6 . . .',
+      'G5 . B5 . D6 . B5 . G5 . D5 . G5 - - .',
+      'E5 . G5 . C6 . G5 . E5 . C5 - - . . .',
+      'G5 . D5 . B4 . D5 . G4 . B4 . D5 - - .',
+    ]),
+  },
+
   // heist funk, D minor
   vault: {
     title: 'Vault Heist',
@@ -671,6 +705,9 @@ const SFX = {
     [72, 76, 79, 84].forEach((m, i) => INST.bell(t + i * 0.06, m, 0.35, 0.7, fxBus));
   },
 };
+
+/** The track definitions, for the checks in tools/ (the melodies must have 16 steps a bar). */
+export const TRACK_DEFS = TRACKS;
 
 export function sfx(name, arg) {
   if (!state.fx || !ctx || ctx.state !== 'running') return;

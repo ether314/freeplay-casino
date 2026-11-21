@@ -3,6 +3,24 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: Coin Rush music
+
+### Added: a fifth track, Coin Rush
+
+- A bright 138 bpm arcade pulse in C major (C, Am, F, G), with straight sixteenths, a bass pulse, plucked arpeggios and an
+  8-bar lead line. The free-play games (Gem Stack, Coin Pusher) use it in place of the Gem Rush and Vault tracks.
+- `TRACK_DEFS` is now exported from `js/audio.js` so a check can read the tracks.
+
+### How it was checked
+
+- Structure: every track's melody has 16 steps a bar and matches its bar count (a Node check on the exported definitions).
+- Browser (headless Chromium): with music on, Coin Pusher and Gem Stack show "Now playing: Coin Rush" in the Sound panel, and
+  craps keeps its lounge track. Three craps rolls ran with no failed sound effects and no page errors.
+
+### Not verified
+
+- Nobody has listened to Coin Rush. Its loudness and its mix with the sound effects are untested.
+
 ## Unreleased: Craps, a dice sound and "Jump back in"
 
 ### Added: Craps (pass line)
