@@ -3,7 +3,7 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
-## Unreleased: games lane, nine new games
+## Unreleased: games lane, ten new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -20,6 +20,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   pays by the gap. Return 96.0014%, exact over all 132,600 three-card draws (`tools/simulate-reddog.mjs`).
 - **Red Dog Boost** (player-favoured, card): Red Dog on a boosted spread. Return 102.0748%, exact over all 132,600 draws
   (`tools/simulate-reddog.mjs`).
+- **Six Symbols** (table, dice): bet on one of six symbols; each of three dice showing it pays 1.08:1. Return 96.1296%,
+  exact over all 216 rolls (`tools/simulate-symbols.mjs`).
 - **Two Dice Total** (dice): pick a total of two dice from 2 to 12; each total pays its odds. Return 96.00% on most totals and
   95.97% on 5 and 9, because payouts are rounded down to whole cents (`tools/simulate-twodice.mjs`).
 - **Lucky Five** (slot): five reels, three paylines, each line pays its own bet from the left. Return 96.1906%, exact over all
