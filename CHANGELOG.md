@@ -10,13 +10,14 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Whack-a-Gem:** nine holes, 30 seconds. Gems are worth 10, crowns 30, bombs cost 15. Misses are free.
 - **Stack Tower:** drop each slab on the one below. The overhang is cut away, a perfect drop keeps its full width, and a
   miss ends the tower. Press, tap or Space to drop.
-- Both are in the lobby under a new **Arcade** filter, keep their best score across reloads, and respect the same
+- **Gem Pairs:** a 4×4 memory game with eight pairs of the casino symbols. Fewer attempts score more (120 for a perfect run).
+- All three are in the lobby under a new **Arcade** filter, keep their best score across reloads, and respect the same
   break and limit lock as the tables.
 
 ### Added: progress
 
 - **Progress page** (`#/progress`, also linked from a card at the top of the lobby): level and XP bar, the daily bonus,
-  17 achievements, and chip history (the last 200 bets, wins and daily top-ups, with the game each one was placed in).
+  18 achievements (one for Gem Pairs), and chip history (the last 200 bets, wins and daily top-ups, with the game each one was placed in).
 - **Level:** one XP per round, plus XP from mini-games and achievements. Level L starts at 25 × (L−1)² XP.
 - **Daily bonus:** one claim a day for 25 XP. It is XP, not tokens, and there are no streaks.
 - **Achievements** are permanent. Each one grants a little XP, and a toast announces it when it unlocks.

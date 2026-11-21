@@ -22,6 +22,7 @@ export const ACHIEVEMENTS = [
   { id: 'whack-30', name: 'Quick hands', text: 'Score 30 or more in Whack-a-Gem.', xp: 25, test: (st) => (st.arcade.best.whack ?? 0) >= 30 },
   { id: 'whack-100', name: 'Gem hunter', text: 'Score 100 or more in Whack-a-Gem.', xp: 60, test: (st) => (st.arcade.best.whack ?? 0) >= 100 },
   { id: 'stack-10', name: 'Steady hand', text: 'Stack 10 slabs in Stack Tower.', xp: 25, test: (st) => (st.arcade.best.stack ?? 0) >= 10 },
+  { id: 'match-100', name: 'Sharp eyes', text: 'Score 100 or more in Gem Pairs.', xp: 40, test: (st) => (st.arcade.best.memory ?? 0) >= 100 },
   { id: 'stack-25', name: 'Skyscraper', text: 'Stack 25 slabs in Stack Tower.', xp: 60, test: (st) => (st.arcade.best.stack ?? 0) >= 25 },
 ];
 

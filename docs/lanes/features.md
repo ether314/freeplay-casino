@@ -31,7 +31,7 @@ Done when each mini-game and feature works in the lobby, survives a page reload,
 - [x] Settings: reduced effects in mini-games, reset progress
 - [x] Whack-a-Gem: 30-second mini-game, gems, a crown, bombs
 - [x] Stack Tower: a stacking game, drop on the beat, cut the overhang
-- [ ] A third mini-game (memory match) if time allows
+- [x] Gem Pairs: a memory match, 4×4, eight pairs; fewer attempts score more; browser-checked to a perfect run
 - [x] Browser-checked: both mini-games play to the end and keep best scores across reloads; the daily bonus adds exactly 25 XP
       and no tokens; the first-round achievement toasts once and not again after reload; level 2 appears on the lobby card
       at 25 XP; the reduced-effects setting reaches the mini-game frame; reset keeps balance, limits and achievements
