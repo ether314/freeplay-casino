@@ -3,7 +3,7 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
-## Unreleased: games lane, twenty-one new games
+## Unreleased: games lane, twenty-two new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -43,6 +43,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   (`tools/simulate-coinstreak.mjs`). Shares the Ladder screen, which now takes its hold chance and rung count as options.
 - **Dice Duel** (table, dice): you and the house each roll two dice; higher wins 0.91:1, equal pushes. Return 96.0069%,
   exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`).
+- **Pick Three of Ten** (table): pick three numbers from 1 to 10; two of yours among three drawn pay 4:1, all three 9.2:1.
+  Return 96.0000%, exact over all 14,400 pick-and-draw pairs (`tools/simulate-pickthree.mjs`).
 - **Two Dice Total** (dice): pick a total of two dice from 2 to 12; each total pays its odds. Return 96.00% on most totals and
   95.97% on 5 and 9, because payouts are rounded down to whole cents (`tools/simulate-twodice.mjs`).
 - **Lucky Five** (slot): five reels, three paylines, each line pays its own bet from the left. Return 96.1906%, exact over all

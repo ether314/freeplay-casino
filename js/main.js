@@ -58,6 +58,7 @@ import * as sameColour from './games/samecolor.js';
 import * as sixCount from './games/sixcount.js';
 import * as coinStreak from './games/coinstreak.js';
 import * as diceDuel from './games/diceduel.js';
+import * as pickThree from './games/pickthree.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
@@ -121,6 +122,7 @@ const GAMES = [
   { id: 'sixcount', name: 'Six Count', cat: 'table', blurb: 'Four dice · count the sixes · 95.99% return', mod: sixCount, art: lobby.artSixCount },
   { id: 'coinstreak', name: 'Coin Streak', cat: 'table', blurb: 'Five coin flips · cash out any time · 96% return', mod: coinStreak, art: lobby.artCoinStreak },
   { id: 'diceduel', name: 'Dice Duel', cat: 'table', blurb: 'You vs the house · two dice each · push on a tie · 96% return', mod: diceDuel, art: lobby.artDiceDuel },
+  { id: 'pickthree', name: 'Pick Three of Ten', cat: 'table', blurb: 'Pick three of ten · two or three matches pay · 96% return', mod: pickThree, art: lobby.artPickThree },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
 ];
 
@@ -165,6 +167,7 @@ TRACK_FOR.samecolor = 'lounge';
 TRACK_FOR.sixcount = 'lounge';
 TRACK_FOR.coinstreak = 'lounge';
 TRACK_FOR.diceduel = 'lounge';
+TRACK_FOR.pickthree = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
