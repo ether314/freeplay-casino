@@ -10,6 +10,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - The hero eyebrow ("Dollar tokens · play money only") stays on one line at phone width.
 - Filter chips are smaller on phones, so they take fewer rows.
 - The sound button shows a speaker icon while sound is off, instead of three flat bars that read as "...".
+- Keyboard focus on a game tile is a lavender ring that keeps the tile's rounded corners (the old focus style squared them off).
 - The hero coin is narrower and sits at the right edge, so less of it shows behind the title.
 - Lobby tile titles and PLAY buttons line up across a row, even when one description wraps to two lines.
 - Lobby tiles in a row share one height: no gold gap under tiles with short descriptions.
