@@ -13,17 +13,17 @@ export const START_RESPINS = 3;
 export const RESPIN_PER_10000 = 900; // chance a still-empty cell lands a coin on each respin
 export const GRAND = 250; // x total bet for filling all 15 cells
 
-// Coin values as a multiple of the TOTAL bet; w = weight.
+// Coin values as a multiple of the TOTAL bet; w = weight. Scaled so the Vault Rush total return is about 99%: lines 67.514% exact plus Hold & Win about 31.45% (simulated, ±0.05 points).
 export const COIN_TABLE = [
-  { mult: 0.5, w: 300 },
-  { mult: 1, w: 280 },
-  { mult: 2, w: 200 },
-  { mult: 3, w: 100 },
-  { mult: 5, w: 60 },
-  { mult: 10, w: 30 },
-  { mult: 20, w: 20, jackpot: 'MINI' },
-  { mult: 50, w: 8, jackpot: 'MINOR' },
-  { mult: 150, w: 2, jackpot: 'MAJOR' },
+  { mult: 0.5016, w: 300 },
+  { mult: 1.0031, w: 280 },
+  { mult: 2.0062, w: 200 },
+  { mult: 3.0093, w: 100 },
+  { mult: 5.0155, w: 60 },
+  { mult: 10.031, w: 30 },
+  { mult: 20.063, w: 20, jackpot: 'MINI' },
+  { mult: 50.1571, w: 8, jackpot: 'MINOR' },
+  { mult: 150.4713, w: 2, jackpot: 'MAJOR' },
 ];
 const TOTAL_W = COIN_TABLE.reduce((a, c) => a + c.w, 0);
 
