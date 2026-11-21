@@ -98,3 +98,19 @@ export function countUp(el, to, ms = 700) {
 }
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, reducedMotion() ? Math.min(ms, 60) : ms));
+
+/**
+ * Space bar as the main action of a game screen. Ignored while a button, field or link has focus (so those keep
+ * their own Space behaviour), and while a dialog is open. Returns a function that removes the listener.
+ */
+export function onSpace(fn) {
+  const handler = (e) => {
+    if (e.key !== ' ' && e.code !== 'Space') return;
+    if (e.target?.closest?.('button, input, select, textarea, a, [contenteditable]')) return;
+    if (isModalOpen() || e.repeat) return;
+    e.preventDefault();
+    fn();
+  };
+  document.addEventListener('keydown', handler);
+  return () => document.removeEventListener('keydown', handler);
+}

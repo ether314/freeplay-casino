@@ -1,6 +1,6 @@
 // Coin Flip: call heads or tails. A right call pays 2.04× the stake, a 102% return (player-favoured).
 // Stakes are whole multiples of $1.00, so the payout stays a whole number of cents.
-import { h, s, fmt, sleep, toast, reducedMotion } from '../ui.js';
+import { h, s, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -21,6 +21,7 @@ export function mount(root, ctx) {
   let call = 'heads';
   let busy = false;
   let spun = 0; // total degrees the coin has turned
+  const offSpace = onSpace(() => flip());
 
   const coin = h('div', { class: 'coin3d' }, h('div', { class: 'coin-face front', text: 'H' }), h('div', { class: 'coin-face back', text: 'T' }));
   const message = h('div', { class: 'dice-message', text: 'Call it, set your stake, then flip.' });
@@ -126,7 +127,7 @@ export function mount(root, ctx) {
   );
   return {
     unmount() {
-      busy = false;
+      offSpace();
     },
   };
 }

@@ -1,6 +1,6 @@
 // Lucky Wheel: one spin, five segments. The segment chances and multipliers are fixed below and add up to a 102% return.
 // Player-favoured: over time the house pays back more than it takes. Stakes are whole dollars so payouts are exact cents.
-import { h, s, fmt, sleep, toast, reducedMotion } from '../ui.js';
+import { h, s, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -70,6 +70,7 @@ export function mount(root, ctx) {
   let busy = false;
   let angle = 0;
   const centre = centres();
+  const offSpace = onSpace(() => spin());
 
   const wheel = buildWheel();
   const spinBox = h('div', { class: 'wheel-spin' }, wheel.svg);
@@ -159,7 +160,7 @@ export function mount(root, ctx) {
   );
   return {
     unmount() {
-      busy = false;
+      offSpace();
     },
   };
 }

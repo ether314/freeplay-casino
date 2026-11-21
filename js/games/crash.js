@@ -4,7 +4,7 @@
 // 96% / x for every x of 1.00× or more. Cashing out at x therefore returns 96% of the stake on average, whatever
 // target you pick. A crash point under 1.00× (about 4% of rounds) is a bust.
 // The climb is just the display: the outcome is fixed the moment the round starts, and it is never affected by timing.
-import { h, s, fmt, toast } from '../ui.js';
+import { h, s, fmt, toast, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -45,6 +45,7 @@ export function mount(root, ctx) {
   let round = null; // { stake, crash, startedAt, cashedAt, cashMult, raf }
   let alive = true;
 
+  const offSpace = onSpace(() => (round ? cashOut('manual') : start()));
   const graph = buildGraph();
   const multEl = h('div', { class: 'crash-mult', text: '1.00×', 'aria-live': 'polite' });
   const message = h('div', { class: 'crash-message', text: 'Place a bet, then start the climb.' });
@@ -265,6 +266,7 @@ export function mount(root, ctx) {
     unmount() {
       alive = false;
       document.removeEventListener('visibilitychange', onHide);
+      offSpace();
       if (round && !round.cashedAt) cashOut('leave');
     },
   };
