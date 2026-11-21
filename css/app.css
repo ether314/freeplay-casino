@@ -114,7 +114,9 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .tile { position: relative; display: block; border-radius: 22px; padding: 3px; background: linear-gradient(145deg, #fff1b0, #c88a14 35%, #6a4000 60%, #f0c13a 85%, #fff1b0); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5); transition: transform 0.2s, box-shadow 0.2s; }
 .tile:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 36px rgba(247, 201, 72, 0.35); }
 .tile-frame { position: relative; overflow: hidden; border-radius: 19px 19px 0 0; }
-.tile-info { position: relative; padding: 14px 16px 16px; border-radius: 0 0 19px 19px; background: linear-gradient(180deg, #24135e, #130a38); display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+/* tiles in a row share one height: the info panel fills whatever the frame leaves, so no gold gap shows under short blurbs */
+.tile { display: flex; flex-direction: column; }
+.tile-info { flex: 1; position: relative; padding: 14px 16px 16px; border-radius: 0 0 19px 19px; background: linear-gradient(180deg, #24135e, #130a38); display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
 .tile-title { font-family: var(--display); font-size: 22px; letter-spacing: 0.03em; }
 .tile-blurb { grid-column: 1; color: var(--muted); font-size: 12.5px; }
 .tile-play { grid-row: 1 / span 2; grid-column: 2; font-family: var(--display); letter-spacing: 0.06em; padding: 8px 18px; border-radius: 99px; color: #3a2000; border: 2px solid #fff0b8; background: linear-gradient(180deg, #fff3b0, #ffd24a 45%, #f0a516 55%, #c77f00); box-shadow: 0 4px 0 #8a5200, 0 6px 14px rgba(247, 201, 72, 0.3); }

@@ -10,6 +10,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - The hero eyebrow ("Dollar tokens · play money only") stays on one line at phone width.
 - Filter chips are smaller on phones, so they take fewer rows.
 - The sound button shows a speaker icon while sound is off, instead of three flat bars that read as "...".
+- Lobby tiles in a row share one height: no gold gap under tiles with short descriptions.
 - European Roulette: the betting grid scales down to fit phone widths instead of scrolling sideways and cutting off the right-hand columns. Cells are smaller on phones; a tap target redesign would be a games-lane change.
 
 How it was checked: headless Chromium at 390px and 1280px, with no page errors and no sideways overflow.
