@@ -1,19 +1,26 @@
 // Original music + sound effects, synthesized live with the Web Audio API (no samples, no existing songs).
-// Everything is OFF until the player turns it on (browsers require a click, and quiet is the default here).
+// Sound is ON by default. Browsers only let audio start after the visitor interacts with the page, so the first press, tap
+// or key starts it (listenForFirstGesture). After that the music follows the screen.
 //   setTrack('lobby' | 'gem' | 'vault' | 'lounge' | 'arcade' | null)   sfx(name, arg)   getLevel()
+//   soundOn() / setSoundOn(on): the one switch the top bar and the M key use
 
 const KEY = 'freeplay.audio';
+const SETTINGS_VERSION = 2; // version 1 stored "off" by default; version 2 is on by default
+const DEFAULTS = { v: SETTINGS_VERSION, music: true, fx: true, vol: 0.7 };
 const state = (() => {
   try {
-    return { music: false, fx: false, vol: 0.7, ...JSON.parse(localStorage.getItem(KEY) || '{}') };
+    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved && saved.v === SETTINGS_VERSION) return { ...DEFAULTS, ...saved };
+    // an older saved choice was made against the old "off" default, so take the new default and keep only the volume
+    return { ...DEFAULTS, vol: saved && typeof saved.vol === 'number' ? saved.vol : DEFAULTS.vol };
   } catch {
-    return { music: false, fx: false, vol: 0.7 };
+    return { ...DEFAULTS };
   }
 })();
 const listeners = new Set();
 const save = () => {
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    localStorage.setItem(KEY, JSON.stringify({ ...state, v: SETTINGS_VERSION }));
   } catch {
     /* ignore */
   }
@@ -749,6 +756,34 @@ export function setMusic(on) {
   save();
   return apply();
 }
+
+/** The one switch: music and effects together. */
+export const soundOn = () => state.music || state.fx;
+export function setSoundOn(on) {
+  state.music = !!on;
+  state.fx = !!on;
+  save();
+  return apply();
+}
+
+/**
+ * Browsers start audio only after a gesture. The first press, tap or key creates the audio context and starts the current
+ * screen's music, so sound is on for everyone from their first interaction, on every screen.
+ */
+let gestureListening = false;
+export function listenForFirstGesture() {
+  if (gestureListening || typeof window === 'undefined') return;
+  gestureListening = true;
+  const unlock = () => {
+    for (const ev of ['pointerdown', 'keydown', 'touchend']) document.removeEventListener(ev, unlock, true);
+    if (!ensure()) return;
+    ctx.resume().then(() => {
+      if (state.music && wanted) startTrack(wanted);
+      notify();
+    }, () => {});
+  };
+  for (const ev of ['pointerdown', 'keydown', 'touchend']) document.addEventListener(ev, unlock, true);
+}
 export function setFx(on) {
   state.fx = !!on;
   save();
@@ -787,13 +822,5 @@ export function getLevel() {
   return Math.min(1, Math.sqrt(sum / levelData.length) * 3.2);
 }
 
-// If the player turned sound on in an earlier visit, resume on their first click (browsers need a gesture).
-if (state.music || state.fx) {
-  const resume = () => {
-    document.removeEventListener('pointerdown', resume);
-    document.removeEventListener('keydown', resume);
-    apply();
-  };
-  document.addEventListener('pointerdown', resume);
-  document.addEventListener('keydown', resume);
-}
+// Sound is on by default: the first press, tap or key starts it (browsers need a gesture before audio can play).
+listenForFirstGesture();

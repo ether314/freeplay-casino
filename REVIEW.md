@@ -6,7 +6,7 @@ was done, what has not been checked, and who should check it. Tick an item only 
 ## Sound (nobody has listened)
 
 - [ ] New synthesized effects in `js/audio.js`: `flip`, `tick`, `bust`, `cashout`, `scratch`. Check they are audible, not too loud,
-      and not harsh. Turn Sound on in the top bar first.
+      and not harsh. Sound is on by default now: the first tap starts the music, and M turns it off and on.
 - [ ] Music tracks on the new table games (Dragon Tiger, Chuck-a-luck, Horse Race use the lounge or gem track).
 
 ## Motion (nobody has watched)

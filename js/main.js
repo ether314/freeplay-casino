@@ -238,22 +238,37 @@ async function reality() {
   realityOpen = false;
 }
 
-// ---- sound control: one button, a small panel, and equalizer bars that follow the real output level ----
+// ---- sound: one big switch (music and effects together), a small options panel, and the M key ---------------------------
+const SPEAKER = 'M4 9h4l5-4v14l-5-4H4z';
+const SOUND_WAVES = 'M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12';
+const SOUND_OFF = 'M16 9l6 6m0-6-6 6';
+function speakerIcon(on) {
+  return s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', class: 'snd-svg' }, s('path', { d: SPEAKER, fill: 'currentColor' }), on ? s('path', { d: SOUND_WAVES, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round' }) : s('path', { d: SOUND_OFF, fill: 'none', stroke: 'currentColor', 'stroke-width': 2.2, 'stroke-linecap': 'round' }));
+}
+
 function soundControl() {
   const bars = [0, 1, 2].map(() => h('i'));
+  const eq = h('span', { class: 'eq', 'aria-hidden': 'true' }, bars);
+  const iconOn = h('span', { class: 'snd-on' }, speakerIcon(true));
+  const iconOff = h('span', { class: 'snd-off' }, speakerIcon(false));
   const label = h('span', { class: 'sound-label', text: 'Sound' });
-  const btn = h('button', { class: 'icon-btn sound-btn', 'aria-haspopup': 'true', 'aria-expanded': 'false', title: 'Music and sound effects' }, h('span', { class: 'eq', 'aria-hidden': 'true' }, bars), label);
+  const toggle = h('button', { class: 'icon-btn sound-btn', type: 'button', 'aria-pressed': 'true', title: 'Turn sound on or off (press M)' }, eq, iconOn, iconOff, label);
+  const more = h('button', { class: 'icon-btn sound-more', type: 'button', 'aria-label': 'Music, effects and volume', 'aria-haspopup': 'true', 'aria-expanded': 'false', title: 'Music, effects and volume' }, h('span', { 'aria-hidden': 'true', text: '⋯' }));
   const music = h('input', { type: 'checkbox' });
   const fx = h('input', { type: 'checkbox' });
   const vol = h('input', { type: 'range', min: 0, max: 100, step: 1, 'aria-label': 'Volume' });
   const now = h('div', { class: 'snd-now muted small' });
-  const panel = h('div', { class: 'snd-panel', hidden: true }, h('label', {}, music, 'Music'), h('label', {}, fx, 'Sound effects'), h('label', { class: 'vol' }, 'Volume', vol), now, h('p', { class: 'muted small', text: 'All music is original and made live in your browser. Both start off.' }));
-  const wrap = h('div', { class: 'sound' }, btn, panel);
+  const panel = h('div', { class: 'snd-panel', hidden: true }, h('label', {}, music, 'Music'), h('label', {}, fx, 'Sound effects'), h('label', { class: 'vol' }, 'Volume', vol), now, h('p', { class: 'muted small', text: 'All music is original and made live in your browser. Press M any time to turn sound on or off.' }));
+  const wrap = h('div', { class: 'sound' }, toggle, more, panel);
   const setOpen = (open) => {
     panel.hidden = !open;
-    btn.setAttribute('aria-expanded', String(open));
+    more.setAttribute('aria-expanded', String(open));
   };
-  btn.addEventListener('click', () => setOpen(panel.hidden));
+  toggle.addEventListener('click', () => {
+    audio.setSoundOn(!audio.soundOn());
+    toast(audio.soundOn() ? 'Sound on' : 'Sound off (press M to turn it back on)');
+  });
+  more.addEventListener('click', () => setOpen(panel.hidden));
   document.addEventListener('pointerdown', (e) => {
     if (!panel.hidden && !wrap.contains(e.target)) setOpen(false);
   });
@@ -266,11 +281,22 @@ function soundControl() {
     vol.value = Math.round(st.vol * 100);
     const on = st.music || st.fx;
     label.textContent = on ? 'Sound on' : 'Sound off';
+    toggle.setAttribute('aria-pressed', String(on));
+    toggle.title = on ? 'Sound is on. Click or press M to turn it off.' : 'Sound is off. Click or press M to turn it on.';
     wrap.classList.toggle('on', on);
+    wrap.classList.toggle('off', !on);
     now.textContent = st.music ? (st.track ? 'Now playing: ' + st.track : 'Starting\u2026') : 'Music is off';
   };
   audio.onChange(sync);
   sync(audio.getState());
+  // M turns sound on and off from anywhere, except while typing in a field
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'm' && e.key !== 'M') return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target?.closest?.('input, textarea, select, [contenteditable]')) return;
+    audio.setSoundOn(!audio.soundOn());
+    toast(audio.soundOn() ? 'Sound on' : 'Sound off (press M to turn it back on)');
+  });
   (function animate() {
     const lv = audio.getLevel();
     const t = performance.now();

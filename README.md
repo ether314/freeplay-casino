@@ -115,13 +115,16 @@ The 3D assets in `assets/3d/` and the sprites in `assets/symbols-3d/` are built 
 
 All original, synthesized live in the browser with the Web Audio API (`js/audio.js`): no samples, no existing songs.
 
-- **Off by default.** Use the Sound button in the top bar: Music, Sound effects, and a volume slider. Your choice is
-  remembered, and it quiets itself during reality-check, break and limit dialogs.
+- **On by default.** Music and sound effects start with your first tap, click or key press, on every screen. The Sound
+  button in the top bar turns both off and on; press **M** from anywhere (except a text field) to do the same. The small
+  ⋯ button beside it opens Music, Sound effects and a volume slider. Your choice is remembered, and sound quiets itself
+  during reality-check, break and limit dialogs.
 - **Five tracks:** *Lobby Groove* (jazzy funk), *Gem Rush Anthem* (driving arcade electro), *Vault Heist* (funk,
   brass stabs), *Velvet Table* (lounge swing for blackjack and roulette) and *Coin Rush* (a bright 138 bpm pulse for the
   free-play games). The track changes with the screen.
 - **Effects:** reel spin and stop, win jingles, a big-win fanfare, coin showers, chips, cards, roulette ball ticks.
-- The equalizer bars on the Sound button follow the real output level.
+- The equalizer bars on the Sound button follow the real output level. Browsers allow no sound before a visitor's first
+  interaction with the page, so the music starts at that first press rather than at page load.
 
 ## Built-in guardrails
 
@@ -136,7 +139,7 @@ All original, synthesized live in the browser with the Web Audio API (`js/audio.
   win, a bonus, a dialog, a reality check or when you leave the tab. Both count toward the daily round limit.
   One switch in Your numbers turns both off at once; turning them back on only takes effect tomorrow.
   Wins that pay no more than the bet are shown quietly, with no win sound or sparkles.
-- **Left out on purpose:** sound that starts by itself, buying tokens, redeeming, fake winner tickers,
+- **Left out on purpose:** buying tokens, redeeming, fake winner tickers,
   jackpot counters, streak bonuses.
 
 These are speed bumps, not a lock: they live in this browser's storage, so clearing site data resets them.

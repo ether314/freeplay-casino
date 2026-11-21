@@ -54,3 +54,15 @@
   .brand-tag { display: none; }
   .pill { font-size: 19px; }
 }
+
+/* Sound switch: a clear on and off state, the speaker icon, and a small options button beside it. */
+.sound { display: flex; align-items: center; gap: 6px; position: relative; }
+.sound-btn { border-width: 2px; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; }
+.sound.on .sound-btn { border-color: rgba(247, 201, 72, 0.75); background: linear-gradient(180deg, rgba(255, 226, 138, 0.28), rgba(255, 226, 138, 0.06)); box-shadow: 0 0 14px rgba(247, 201, 72, 0.25); }
+.sound.off .sound-btn { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.04); color: var(--muted); }
+.snd-svg { width: 20px; height: 20px; display: block; }
+.snd-off { display: none; }
+.sound.off .snd-off { display: inline-flex; }
+.sound.off .snd-on, .sound.off .eq { display: none; }
+.sound-more { padding: 6px 12px; font-size: 20px; line-height: 1; border-radius: 99px; }
+.sound-more[aria-expanded='true'] { border-color: rgba(247, 201, 72, 0.7); }
