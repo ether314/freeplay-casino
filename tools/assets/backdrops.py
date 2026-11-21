@@ -1,0 +1,179 @@
+# Generates the two stage backdrops as SVG: assets/bg-gem.svg (Gem Rush) and assets/bg-vault.svg (Vault Rush).
+# Run with: python tools/assets/backdrops.py   (plain Python, no bpy needed). The layers, from back to front:
+# a glow behind the reels, light beams from above, soft bokeh, a faint grid of light on the floor, then the
+# foreground: faceted crystals (gem) or coin stacks and a vault wheel (vault). Seeded, so the output is stable.
+import math, os, random
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ASSETS = os.path.join(HERE, "..", "..", "assets")
+W, H = 1200, 800
+
+
+def f(v):
+    return f"{v:.1f}".rstrip("0").rstrip(".")
+
+
+def sparkle(x, y, r, colour, opacity):
+    k = r * 0.22
+    d = f"M{f(x)} {f(y - r)} Q{f(x + k)} {f(y - k)} {f(x + r)} {f(y)} Q{f(x + k)} {f(y + k)} {f(x)} {f(y + r)} Q{f(x - k)} {f(y + k)} {f(x - r)} {f(y)} Q{f(x - k)} {f(y - k)} {f(x)} {f(y - r)}Z"
+    return f'<path d="{d}" fill="{colour}" opacity="{opacity}"/>'
+
+
+def bokeh(rng, colours, count, rmin, rmax, ymax):
+    out = []
+    for _ in range(count):
+        x, y = rng.uniform(0, W), rng.uniform(0, ymax)
+        r = rng.uniform(rmin, rmax)
+        c = rng.choice(colours)
+        out.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" fill="{c}" opacity="{f(rng.uniform(0.18, 0.5))}"/>')
+    return "\n".join(out)
+
+
+def beams(rng, colour, count):
+    out = []
+    for i in range(count):
+        cx = W * (i + 0.5) / count + rng.uniform(-60, 60)
+        spread = rng.uniform(40, 110)
+        out.append(f'<polygon points="{f(cx - 14)},0 {f(cx + 14)},0 {f(cx + spread * 2.4)},{H} {f(cx - spread * 2.4)},{H}" fill="{colour}" opacity="{f(rng.uniform(0.10, 0.22))}"/>')
+    return "\n".join(out)
+
+
+def floor_grid(colour):
+    # perspective lines converging on a point above the frame, on the lower third: a stage floor catching light
+    out = []
+    vx, vy = W / 2, 430
+    for i in range(-9, 10):
+        bx = W / 2 + i * 160
+        out.append(f'<line x1="{f(vx)}" y1="{vy}" x2="{f(bx)}" y2="{H}" stroke="{colour}" stroke-width="1.4" opacity="0.16"/>')
+    for k in range(1, 9):
+        y = vy + (H - vy) * (k / 8) ** 1.7
+        out.append(f'<line x1="0" y1="{f(y)}" x2="{W}" y2="{f(y)}" stroke="{colour}" stroke-width="1.2" opacity="0.14"/>')
+    return "\n".join(out)
+
+
+def crystal(x, base_y, w, h, lean, light, dark, edge):
+    """A faceted crystal: a pointed prism whose left face is lit and right face shaded, with a bright edge."""
+    apex = (x + lean, base_y - h)
+    bl, br = (x - w / 2, base_y), (x + w / 2, base_y)
+    mid = (x + w * 0.08, base_y)  # the ridge where the two faces meet, just right of centre
+    left = f'<polygon points="{f(apex[0])},{f(apex[1])} {f(bl[0])},{f(bl[1])} {f(mid[0])},{f(mid[1])}" fill="{light}"/>'
+    right = f'<polygon points="{f(apex[0])},{f(apex[1])} {f(mid[0])},{f(mid[1])} {f(br[0])},{f(br[1])}" fill="{dark}"/>'
+    ridge = f'<line x1="{f(apex[0])}" y1="{f(apex[1])}" x2="{f(mid[0])}" y2="{f(mid[1])}" stroke="{edge}" stroke-width="2" opacity="0.7"/>'
+    glint = f'<polygon points="{f(apex[0] - w * 0.06)},{f(apex[1] + h * 0.18)} {f(apex[0] - w * 0.18)},{f(apex[1] + h * 0.42)} {f(apex[0] - w * 0.04)},{f(apex[1] + h * 0.40)}" fill="#fff" opacity="0.45"/>'
+    return left + right + ridge + glint
+
+
+def gem_svg():
+    rng = random.Random(7)
+    crystals = []
+    # left cluster and right cluster, tall centre crystal in each, shorter ones around it
+    spec = [
+        (40, 800, 150, 470, 30, "#b57cff", "#6a2ad6", "#e9d4ff"),
+        (165, 800, 120, 300, -20, "#4fd0ff", "#1f6fd6", "#d8f6ff"),
+        (250, 800, 90, 190, 14, "#ff6fc1", "#a3186e", "#ffd6ee"),
+        (-10, 800, 90, 260, -10, "#ff6fc1", "#8a1666", "#ffd6ee"),
+        (1160, 800, 150, 490, -28, "#4fd0ff", "#1f5fc0", "#d8f6ff"),
+        (1035, 800, 120, 290, 18, "#b57cff", "#5a1fb8", "#e9d4ff"),
+        (950, 800, 90, 185, -12, "#ff6fc1", "#a3186e", "#ffd6ee"),
+        (1210, 800, 90, 250, 10, "#ff6fc1", "#8a1666", "#ffd6ee"),
+    ]
+    for s in spec:
+        crystals.append(crystal(*s))
+    # small crystals rising out of the floor between the clusters, for depth
+    for x in (430, 520, 680, 770):
+        crystals.append(crystal(x, 800, rng.uniform(40, 60), rng.uniform(70, 120), rng.uniform(-8, 8), "#c9a7ff", "#7b45e0", "#f4eaff"))
+    sparks = "\n".join(sparkle(rng.uniform(60, 1140), rng.uniform(40, 520), rng.uniform(5, 13), "#ffe9a0", f(rng.uniform(0.4, 0.9))) for _ in range(14))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMax slice">
+<defs>
+<radialGradient id="core" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".55"/><stop offset=".5" stop-color="#c77dff" stop-opacity=".18"/><stop offset="1" stop-color="#c77dff" stop-opacity="0"/></radialGradient>
+<radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd0ff" stop-opacity=".5"/><stop offset="1" stop-color="#ffd0ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="bokehblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/></filter>
+</defs>
+<rect width="{W}" height="{H}" fill="#1b0b3f"/>
+<ellipse cx="600" cy="260" rx="720" ry="520" fill="url(#core)"/>
+<g filter="url(#soft)" fill="url(#beam)">{beams(rng, "#fff3c4", 5)}</g>
+<g filter="url(#bokehblur)">{bokeh(rng, ["#ffd76a", "#b57cff", "#4fd0ff", "#ff6fc1"], 22, 14, 46, 560)}</g>
+<g>{floor_grid("#e9d4ff")}</g>
+<ellipse cx="600" cy="800" rx="520" ry="150" fill="url(#pool)"/>
+<g>{sparks}</g>
+<g>{"".join(crystals)}</g>
+<rect width="{W}" height="{H}" filter="url(#grain)"/>
+</svg>
+'''
+
+
+def vault_svg():
+    rng = random.Random(11)
+    # a vault wheel, faint, behind the reels: a ring, spokes and rivets
+    wheel = []
+    cx, cy, R = 600, 400, 330
+    wheel.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#ffcf5a" stroke-width="18" opacity=".12"/>')
+    wheel.append(f'<circle cx="{cx}" cy="{cy}" r="{R - 60}" fill="none" stroke="#ffcf5a" stroke-width="8" opacity=".10"/>')
+    for k in range(8):
+        a = 2 * math.pi * k / 8
+        wheel.append(f'<line x1="{f(cx + 70 * math.cos(a))}" y1="{f(cy + 70 * math.sin(a))}" x2="{f(cx + (R - 60) * math.cos(a))}" y2="{f(cy + (R - 60) * math.sin(a))}" stroke="#ffcf5a" stroke-width="14" stroke-linecap="round" opacity=".10"/>')
+    for k in range(24):
+        a = 2 * math.pi * k / 24
+        wheel.append(f'<circle cx="{f(cx + (R - 9) * math.cos(a))}" cy="{f(cy + (R - 9) * math.sin(a))}" r="5" fill="#ffe08a" opacity=".16"/>')
+    wheel.append(f'<circle cx="{cx}" cy="{cy}" r="64" fill="#ffcf5a" opacity=".08"/>')
+
+    def coin_stack(x, y, count, rx=62, ry=20, t=16):
+        parts = []
+        for i in range(count):
+            yy = y - i * t
+            parts.append(f'<ellipse cx="{x}" cy="{yy + t}" rx="{rx}" ry="{ry}" fill="#8a5a12"/>')
+            parts.append(f'<rect x="{x - rx}" y="{yy}" width="{2 * rx}" height="{t}" fill="#c98a1e"/>')
+            parts.append(f'<ellipse cx="{x}" cy="{yy}" rx="{rx}" ry="{ry}" fill="#ffd45c"/>')
+            parts.append(f'<ellipse cx="{x}" cy="{yy}" rx="{rx - 12}" ry="{ry - 6}" fill="none" stroke="#fff0a8" stroke-width="2" opacity=".6"/>')
+        return "".join(parts)
+
+    def gold_bar(x, y, w=170, h=54, d=24):
+        """A gold bar as a box: a front face, a lit top and a shaded right side. (x, y) is the front bottom-left."""
+        return (f'<rect x="{x}" y="{y - h}" width="{w}" height="{h}" fill="#e8a52a"/>'
+                f'<polygon points="{x},{y - h} {x + w},{y - h} {x + w + d},{y - h - d * 0.8} {x + d},{y - h - d * 0.8}" fill="#ffe08a"/>'
+                f'<polygon points="{x + w},{y - h} {x + w + d},{y - h - d * 0.8} {x + w + d},{y - d * 0.8} {x + w},{y}" fill="#b5741a"/>'
+                f'<rect x="{x + 10}" y="{y - h + 8}" width="{w - 20}" height="5" fill="#fff3c4" opacity=".55"/>')
+
+    foreground = [
+        coin_stack(120, 800, 6), coin_stack(230, 800, 4), coin_stack(1080, 800, 6), coin_stack(975, 800, 3),
+        gold_bar(320, 786), gold_bar(346, 732), gold_bar(790, 786), gold_bar(816, 732),
+    ]
+    coins = []
+    for _ in range(26):
+        x, y = rng.uniform(0, W), rng.uniform(0, 740)
+        r = rng.uniform(6, 12)
+        coins.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" fill="#ffd45c" opacity="{f(rng.uniform(0.08, 0.2))}"/>')
+    sparks = "\n".join(sparkle(rng.uniform(60, 1140), rng.uniform(40, 500), rng.uniform(5, 12), "#fff3c4", f(rng.uniform(0.4, 0.9))) for _ in range(12))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMax slice">
+<defs>
+<radialGradient id="core" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#ffd45c" stop-opacity=".5"/><stop offset=".55" stop-color="#e07a10" stop-opacity=".16"/><stop offset="1" stop-color="#e07a10" stop-opacity="0"/></radialGradient>
+<radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe08a" stop-opacity=".45"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="{W}" height="{H}" fill="#2a1406"/>
+<ellipse cx="600" cy="300" rx="720" ry="520" fill="url(#core)"/>
+<g filter="url(#soft)" fill="url(#beam)" opacity=".8">{beams(rng, "#ffe49a", 4)}</g>
+<g>{"".join(wheel)}</g>
+<g>{"".join(coins)}</g>
+<ellipse cx="600" cy="800" rx="520" ry="150" fill="url(#pool)"/>
+<g>{sparks}</g>
+<g>{"".join(foreground)}</g>
+</svg>
+'''
+
+
+def main():
+    os.makedirs(ASSETS, exist_ok=True)
+    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg())):
+        path = os.path.join(ASSETS, name)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(svg)
+        print("WROTE", os.path.abspath(path), os.path.getsize(path), "bytes")
+
+
+if __name__ == "__main__":
+    main()

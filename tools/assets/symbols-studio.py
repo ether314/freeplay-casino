@@ -54,19 +54,19 @@ def build_crown():
     rim.data.materials.append(studio.gold("Crown rim gold"))
     parts.append(rim)
     tips = [("Ruby", (0.75, 0.02, 0.05)), ("Emerald", (0.05, 0.62, 0.30)), ("Topaz", (0.95, 0.62, 0.10)), ("Diamond", (0.88, 0.94, 1.0)), ("Amethyst", (0.45, 0.18, 0.80))]
-    spikes = [(-62, 0.42), (-31, 0.6), (0, 0.74), (31, 0.6), (62, 0.42)]
+    spikes = [(-66, 0.62), (-33, 0.9), (0, 1.12), (33, 0.9), (66, 0.62)]  # tall centre, slimmer spikes, wide spacing: a crown, not a cake
     for i, (deg, height) in enumerate(spikes):
         a = math.radians(deg)
         x, y = 0.6 * math.sin(a), -0.6 * math.cos(a)
         # a broad, pointed spike that rises from the band, with a gold cap and a jewel seated on the cap
-        bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.27, radius2=0.05, depth=height, location=(x, y, 0.36 + height / 2 - 0.02))
+        bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.2, radius2=0.018, depth=height, location=(x, y, 0.36 + height / 2 - 0.02))
         cone = bpy.context.active_object
         cone.name = f"Spike {i}"
-        studio.smooth(cone, 2)
+        studio.smooth(cone, 1)
         cone.data.materials.append(studio.gold(f"Spike gold {i}"))
         parts.append(cone)
         top = 0.36 + height - 0.02
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.1, segments=48, ring_count=24, location=(x, y, top))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.075, segments=32, ring_count=16, location=(x, y, top))
         cap = bpy.context.active_object
         cap.name = f"Cap {i}"
         cap.scale = (1.0, 1.0, 0.55)
@@ -76,7 +76,7 @@ def build_crown():
         cap.data.materials.append(studio.gold(f"Cap gold {i}"))
         parts.append(cap)
         name, colour = tips[i]
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.085, segments=64, ring_count=32, location=(x, y, top + 0.05))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.065, segments=32, ring_count=16, location=(x, y, top + 0.03))
         tip = bpy.context.active_object
         tip.name = f"{name} tip"
         studio.smooth(tip, 1)
