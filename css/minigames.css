@@ -592,3 +592,18 @@
   height: 100%;
   object-fit: contain;
 }
+
+/* Chip history fits a phone without sideways scrolling inside the table. */
+@media (max-width: 560px) {
+  .pg-table {
+    font-size: 0.8rem;
+  }
+  .pg-table th,
+  .pg-table td {
+    padding: 7px 6px;
+  }
+  .pg-table th,
+  .pg-table td {
+    white-space: normal;
+  }
+}
