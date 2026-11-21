@@ -15,6 +15,12 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Pick a Box Boost (player-favoured): 102.0000% exact. `js/games/pickbox-boost.js`, shares `pickbox.js` and `BOOST_PRIZES` in `pickbox-math.js`.
 - Triple Seven (slot): 96.1125% exact over all 8,000 stops. `js/games/triple.js`, `triple-math.js`, `tools/simulate-triple.mjs`.
 
+## Done-condition check (games lane)
+
+Checked in a headless browser at 390px, each lobby tile opens its own screen with no page errors and no sideways overflow:
+Triple Seven, Sic Bo, Five Card Deal, Pick a Box, Pick a Box Boost, Two Dice Total. Each simulator matches its README row.
+Not checked by a person: how the tiles and screens look by eye, the sounds, and a real phone.
+
 ## Backlog
 
 - A five-reel slot with paylines would be the next slot type (Triple Seven is one payline, three reels).
