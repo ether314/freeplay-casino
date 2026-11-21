@@ -3,6 +3,25 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: lobby search and polish
+
+### Changed: the lobby
+
+- A **search box** above the game list filters tiles by name and blurb, together with the category filter. A message appears
+  when nothing matches.
+- Each filter tab shows how many games it holds (for example "Table games · 14").
+- Game tiles have a visible keyboard focus ring.
+
+### How it was checked
+
+- Browser (headless Chromium, 390px wide): searching "craps" shows only Craps; "coin" shows Coin Flip and Coin Pusher; a query
+  with no match shows the message and no tiles; the Table filter shows 14 tiles; Tab moves focus onto a tile with a solid
+  outline; no page errors.
+
+### Not verified
+
+- How the search and counts read to a person, and whether the focus ring is easy to see on every tile colour.
+
 ## Unreleased: Coin Rush music
 
 ### Added: a fifth track, Coin Rush

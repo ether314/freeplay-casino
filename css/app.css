@@ -397,3 +397,12 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .jump-chip:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 .jump-name { font-family: var(--display); font-size: 15px; letter-spacing: 0.02em; }
 .jump-cat { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Lobby: search, the per-filter counts' spacing, and a visible keyboard focus on the game tiles. */
+.search-row { display: flex; margin: -4px 0 16px; }
+.game-search { width: min(360px, 100%); padding: 10px 16px; border-radius: 99px; border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; font-weight: 700; }
+.game-search::placeholder { color: var(--muted); font-weight: 600; }
+.game-search:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.no-match { text-align: center; margin: 24px 0; }
+.tile:focus-visible { outline: 3px solid var(--gold2); outline-offset: 5px; }
+.filter:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }

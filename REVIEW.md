@@ -29,6 +29,11 @@ was done, what has not been checked, and who should check it. Tick an item only 
       Check the chips, the balance and the coin icon read as a currency mark.
 - [ ] Lobby tile artwork for the new games reads clearly.
 
+## Lobby search (nobody has used it)
+
+- [ ] The search box is easy to find on a phone, and the per-filter counts read as useful rather than noisy.
+- [ ] The keyboard focus ring on a game tile is visible on every tile colour.
+
 ## Music (nobody has listened to Coin Rush)
 
 - [ ] Coin Rush: the loop sounds bright and not tinny, and the lead line reads as a tune. It plays on Gem Stack and Coin Pusher.

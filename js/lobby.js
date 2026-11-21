@@ -84,6 +84,18 @@ export function mount(root, ctx) {
   const tiles = h('div', { class: 'tiles' });
   const claim = h('div', { class: 'claim' });
   const filterBar = h('div', { class: 'filters', role: 'tablist' });
+  let query = '';
+  const search = h('input', {
+    class: 'game-search',
+    type: 'search',
+    placeholder: 'Search games',
+    'aria-label': 'Search games',
+    oninput: (e) => {
+      query = e.target.value.trim().toLowerCase();
+      renderTiles();
+    },
+  });
+  const noMatch = h('p', { class: 'muted no-match', text: 'No games match that search.', hidden: true });
 
   const tile = (g) =>
     h(
@@ -94,7 +106,9 @@ export function mount(root, ctx) {
     );
 
   function renderTiles() {
-    tiles.replaceChildren(...games.filter((g) => filter === 'all' || g.cat === filter).map(tile));
+    const shown = games.filter((g) => (filter === 'all' || g.cat === filter) && (!query || `${g.name} ${g.blurb}`.toLowerCase().includes(query)));
+    tiles.replaceChildren(...shown.map(tile));
+    noMatch.hidden = shown.length > 0;
   }
 
   function renderFilters() {
@@ -110,7 +124,7 @@ export function mount(root, ctx) {
           class: 'filter' + (filter === id ? ' on' : ''),
           role: 'tab',
           'aria-selected': filter === id ? 'true' : 'false',
-          text: label,
+          text: `${label} · ${id === 'all' ? games.length : games.filter((g) => g.cat === id).length}`,
           onclick: () => {
             filter = id;
             renderFilters();
@@ -176,6 +190,8 @@ export function mount(root, ctx) {
       ),
       jump,
       h('div', { class: 'section-head' }, h('h2', { class: 'section-title', text: 'Games' }), filterBar),
+      h('div', { class: 'search-row' }, search),
+      noMatch,
       tiles,
     ),
   );
