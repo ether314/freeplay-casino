@@ -101,7 +101,7 @@ export async function createWheel3D(container, { order, reds }) {
   const sc = document.createElement('canvas');
   sc.width = sc.height = 256;
   const sg = sc.getContext('2d');
-  const sgrad = sg.createRadialGradient(128, 128, 60, 128, 128, 128);
+  const sgrad = sg.createRadialGradient(128, 128, 56, 128, 128, 96);
   sgrad.addColorStop(0, 'rgba(0,0,0,.55)');
   sgrad.addColorStop(1, 'rgba(0,0,0,0)');
   sg.fillStyle = sgrad;

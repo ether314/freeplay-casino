@@ -1,0 +1,33 @@
+# UI lane notes
+
+Owns: `index.html`, `css/app.css`, `css/scene.css`, `css/play.css`, `js/ui.js`, `js/lobby.js`.
+
+## Goal (current)
+
+Make the UI stunning, realistic and pleasant: lighting, materials, typography, spacing, lobby layout, and
+responsive layout at phone width (16px gutter, no horizontal scroll, per REVIEW.md).
+
+Done when: screenshots at phone and desktop widths have been checked (run skill, port 8082) and the UI items in
+REVIEW.md are updated.
+
+## Backlog
+
+- [x] Phone width: hero eyebrow stays on one line; filter chips tighter (done, see CHANGELOG "UI lane").
+- [x] Lobby checked at 390px and 1280px: no page errors, no sideways overflow.
+- [x] All 29 game screens at 768px (tablet): no sideways overflow.
+- [ ] Real-phone check (not possible from the cloud session; needs a person).
+- [x] Game screens at 390px: all 29 game routes measured in headless Chromium. No document-level sideways overflow on any of them. Slots and Blackjack screenshots look right.
+- [x] European Roulette at 390px: the grid now scales to fit phones (CSS in app.css). Tap targets are small: a person should judge them; a redesign would be a games-lane change. Previous note:: the betting grid (`.rt-grid`, min-width 660px) scrolls sideways inside `.rt-wrap`, so the right-hand columns are cut off. Fixing it means changing the cell placement in `js/games/roulette.js` (games lane), because the cells use inline grid positions. CSS alone would leave cells about 21px wide, too small to tap. Needs a decision from the games lane or the user.
+- [ ] Lobby tile and hero polish (lighting and spacing) if a person judges it needs more.
+
+## Goal changes
+
+- None yet.
+- [x] Phone touch targets on the shared chrome: 44px for chips, buttons, links, steppers and the slot Turbo and Auto buttons.
+- [ ] Left for the games lane (keno cells and roulette spots only) (their stylesheets, not mine): keno cells (30x30 on phone), roulette number and outside spots (the 0 is 28x84, the reds 22x27), and the crash auto cash-out buttons (now 44px through an override in app.css). The dice and coin-flip "½" and "2×" buttons are now 44px through the shared `.btn` rule.
+- [x] Blackjack 3D canvas edge: the faint rectangle came from the floor shadow plane in `js/bj3d.js`, which tinted the whole canvas. Its gradient is smaller now, so the tint stays under the table. Also fixed the earlier clipping, as below.
+- [x] Blackjack on desktop (1280px): the 3D table was clipped along its bottom edge. Fixed by changing the felt aspect ratio in `css/bj3d.css` from 16:10 to 16:12 (a one-value cross-lane edit; no change to `js/bj3d.js`). The canvas edge still shows faintly as a darker rectangle; that is the canvas clear colour in `js/bj3d.js`, left for its owner.
+- [x] Keno cells on phone (decision made): the board is 8 columns wide on phones, so cells are 38px at 390px, 35px at 360px and 30px at 320px (before: 30, 27, 23). 44px cells would need a scrolling board, which the phone rule rules out, so 44px is not reached. A person should judge whether 38px is comfortable to tap.
+- [x] Phone widths 320, 360, 390 (and 768, 1024, 1280): lobby, top bar, sound panel, Your numbers and Paytable dialogs, and all 29 game screens have no sideways overflow. Paytables: no clipped cell at 320 or 390px.
+- [x] Chuck-a-luck fits at 360px (dice are smaller on phones).
+- [x] Roulette on desktop (1280px): the 3D wheel no longer sits on a faint rectangular canvas edge (fixed; see the next note). Previous note:, the same kind as blackjack. The cause is the canvas clear colour in `js/wheel3d.js`, not in any lane's list. Needs an owner for that file. Keno at 1280px: no issues found.
