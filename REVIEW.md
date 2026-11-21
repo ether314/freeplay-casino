@@ -29,6 +29,11 @@ was done, what has not been checked, and who should check it. Tick an item only 
       Check the chips, the balance and the coin icon read as a currency mark.
 - [ ] Lobby tile artwork for the new games reads clearly.
 
+## Sic Bo (nobody has played it)
+
+- [ ] Sic Bo: the readout (the dice, the total and any triple) is read at a glance, and the bet that hit is obvious.
+- [ ] Sic Bo: the eight bet buttons are easy to tell apart on a phone.
+
 ## Pachinko (nobody has played it)
 
 - [ ] Pachinko: the spread of balls feels fair (the tuning was on the headless physics; nobody has dropped balls by hand).

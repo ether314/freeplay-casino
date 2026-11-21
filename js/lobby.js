@@ -51,7 +51,7 @@ export const artBaccarat = () => h('div', { class: 'art art-baccarat' }, h('div'
 export const artGemStack = () => h('div', { class: 'art art-gemstack' }, h('div', { class: 'art-rays' }), h('div', { class: 'gs-mini' }, h('span'), h('span'), h('span')));
 export const artCoinPusher = () => h('div', { class: 'art art-coinpusher' }, h('div', { class: 'art-rays' }), h('div', { class: 'cp-shelf' }, h('span'), h('span'), h('span'), h('i')));
 const crapsDie = (cls, face) => {
-  const PIPS = { 1: [5], 3: [1, 5, 9], 5: [1, 3, 5, 7, 9] };
+  const PIPS = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
   return h('div', { class: 'cr-die ' + cls }, Array.from({ length: 9 }, (_, i) => h('i', { class: PIPS[face].includes(i + 1) ? 'on' : '' })));
 };
 export const artCraps = () => h('div', { class: 'art art-craps' }, h('div', { class: 'art-rays' }), h('div', { class: 'cr-dice' }, crapsDie('l', 5), crapsDie('r', 3)));
@@ -59,6 +59,7 @@ export const artGemBreaker = () => h('div', { class: 'art art-breaker' }, h('div
 export const artThreeCard = () => h('div', { class: 'art art-threecard' }, h('div', { class: 'art-rays' }), h('div', { class: 'tc-tile' }, h('div', { class: 'tc-mini back tilt-l', text: '♣' }), h('div', { class: 'tc-mini red', text: 'Q' }), h('div', { class: 'tc-mini tilt-r', text: 'K' })));
 const pkRow = (n) => h('div', { class: 'pk-row' }, Array.from({ length: n }, () => h('span')));
 export const artPachinko = () => h('div', { class: 'art art-pachinko' }, h('div', { class: 'art-rays' }), h('div', { class: 'pk-board' }, pkRow(4), pkRow(3), pkRow(4)), h('i', { class: 'pk-ball' }));
+export const artSicBo = () => h('div', { class: 'art art-sicbo' }, h('div', { class: 'art-rays' }), h('div', { class: 'cr-dice' }, crapsDie('l', 6), crapsDie('r', 2)));
 export const artRoulette = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), h('div', { class: 'mini-wheel' }));
 
 // "Jump back in": the last few games opened on this device. It is a convenience kept in this browser only.

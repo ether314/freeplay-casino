@@ -3,6 +3,26 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: Sic Bo
+
+### Added: Sic Bo, three dice
+
+- Three bets, one a roll: Small (total 4 to 10), Big (11 to 17), or a single number 1 to 6. Small and Big pay 1 to 1 and lose on
+  any triple. A single number pays 1 to 1 for each die showing it.
+- The dice roll first and then show in turn, with the total and any triple read out. The bet that hit lights up.
+- Odds: `tools/simulate-sicbo.mjs` enumerates all 216 outcomes. Small and Big return 97.2222% (210 of 216 counted with the stake),
+  and a single number 92.1296% (199 of 216). These are the standard figures for these bets.
+
+### How it was checked
+
+- Math: the exact enumeration above, and the Small and Big counts must agree (the tool exits with an error if not).
+- Browser (headless Chromium): 30 rounds through the real controls, cycling through all eight bets. Each round's dice were read
+  from the screen and the win or loss shown was checked against the rules: no mismatches, no page errors.
+
+### Not verified
+
+- Nobody has played it. The dice animation and the bet highlight have been checked from screenshots only.
+
 ## Unreleased: Pachinko (free play)
 
 ### Added: Pachinko, a free-play board
