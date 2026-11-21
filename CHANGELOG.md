@@ -34,6 +34,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Dialogs no longer scroll themselves to the foot on open. Focusing the button there hid a tall dialog's title on a 900 px
   screen. The action row is now a sticky footer, so Close stays in reach while the dialog scrolls.
 
+### Checked: every game at phone width
+
+- All 35 game routes were loaded at 390 px wide (phone emulation). None overflowed horizontally, and none threw a page error.
+- On the phone lobby, the hero's eyebrow wrapped, leaving "ONLY" alone on a second line inside its pill. It now fits on one
+  line at phone width, with slightly tighter type. Desktop is unchanged.
+
 ### Changed: gems and the lobby
 
 - The five gems (ruby, emerald, topaz, amethyst, diamond) are now round brilliant cuts built from their real proportions: a 16-sided
