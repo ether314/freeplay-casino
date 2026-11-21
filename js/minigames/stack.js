@@ -1,0 +1,190 @@
+// Stack Tower: a slab slides across the stage. Drop it on the one below; the overhang is cut away.
+// A perfect drop keeps its full width. Miss the tower completely and it ends. Points and XP only.
+import * as store from '../store.js';
+import { h } from '../ui.js';
+import { frame } from './frame.js';
+
+const ID = 'stack';
+const STAGE_W = 300;
+const VIEW_H = 380;
+const BLOCK_H = 26;
+const BASE_W = 180;
+const PERFECT_PX = 2.5;
+
+export function mount(root, ctx) {
+  const fr = frame({
+    title: 'Stack Tower',
+    rules: 'Tap, click or press Space to drop each slab onto the one below. The overhang falls away. A perfect drop keeps its full width. Miss the tower completely and it ends.',
+  });
+  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
+  root.append(fr.el);
+
+  const tower = h('div', { class: 'st-tower' });
+  fr.board.classList.add('st-board');
+  fr.board.append(tower);
+  fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
+  fr.time.textContent = '';
+
+  let blocks = [];
+  let mover = null;
+  let score = 0;
+  let running = false;
+  let raf = 0;
+  let last = 0;
+  let timers = [];
+
+  const place = (el, left, width, idx) => {
+    el.style.left = left + 'px';
+    el.style.width = width + 'px';
+    el.style.bottom = idx * BLOCK_H + 'px';
+  };
+
+  // Keep the top of the tower in view: once it is taller than the stage, slide the whole tower down.
+  function camera() {
+    const need = (blocks.length + 2) * BLOCK_H;
+    tower.style.transform = `translateY(${Math.max(0, need - VIEW_H)}px)`;
+  }
+
+  function newMover() {
+    const top = blocks[blocks.length - 1];
+    const el = h('div', { class: 'st-block st-moving' });
+    tower.append(el);
+    // Alternate the starting side so the slab always crosses the whole stage.
+    mover = { el, width: top.width, x: score % 2 ? STAGE_W - top.width : 0, dir: score % 2 ? -1 : 1 };
+    place(el, mover.x, mover.width, blocks.length);
+  }
+
+  function chip(left, width, bottom) {
+    const el = h('div', { class: 'st-chip' });
+    el.style.left = left + 'px';
+    el.style.width = width + 'px';
+    el.style.bottom = bottom + 'px';
+    tower.append(el);
+    timers.push(setTimeout(() => el.remove(), 700));
+  }
+
+  function frameLoop(now) {
+    if (!running) return;
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    const speed = Math.min(420, 140 + score * 9);
+    mover.x += mover.dir * speed * dt;
+    if (mover.x <= 0) {
+      mover.x = 0;
+      mover.dir = 1;
+    }
+    if (mover.x + mover.width >= STAGE_W) {
+      mover.x = STAGE_W - mover.width;
+      mover.dir = -1;
+    }
+    mover.el.style.left = mover.x + 'px';
+    raf = requestAnimationFrame(frameLoop);
+  }
+
+  function drop() {
+    if (!running || !mover) return;
+    const top = blocks[blocks.length - 1];
+    const topEnd = top.left + top.width;
+    const mEnd = mover.x + mover.width;
+    const a = Math.max(top.left, mover.x);
+    const b = Math.min(topEnd, mEnd);
+    const overlap = b - a;
+    const bottom = blocks.length * BLOCK_H;
+
+    if (overlap <= 0.5) {
+      // Missed the tower: the slab falls and the round ends.
+      mover.el.classList.add('st-fall');
+      end();
+      return;
+    }
+
+    const perfect = Math.abs(mover.x - top.left) < PERFECT_PX && Math.abs(mEnd - topEnd) < PERFECT_PX;
+    if (!perfect) {
+      if (mover.x < top.left) chip(mover.x, top.left - mover.x, bottom);
+      if (mEnd > topEnd) chip(topEnd, mEnd - topEnd, bottom);
+    }
+    const left = perfect ? top.left : a;
+    const width = perfect ? top.width : overlap;
+    mover.el.classList.remove('st-moving');
+    if (perfect) mover.el.classList.add('st-perfect');
+    place(mover.el, left, width, blocks.length);
+    blocks.push({ el: mover.el, left, width });
+    score = blocks.length - 1;
+    fr.score.textContent = String(score);
+    camera();
+    newMover();
+  }
+
+  function end() {
+    running = false;
+    cancelAnimationFrame(raf);
+    const xp = 10 + Math.min(40, score * 2);
+    const r = store.recordArcade(ID, score, xp);
+    fr.best.textContent = String(r.best);
+    const heading = r.newBest && score > 0 ? 'New best!' : 'The tower fell';
+    timers.push(
+      setTimeout(() => {
+        fr.show(heading, `You stacked ${score} slab${score === 1 ? '' : 's'} and earned ${xp} XP.`, [
+          { label: 'Try again', primary: true, onClick: start },
+          { label: 'Lobby', onClick: () => (location.hash = '#/') },
+        ]);
+      }, 650),
+    );
+  }
+
+  function start() {
+    if (!ctx.ensurePlayable()) return;
+    timers.forEach(clearTimeout);
+    timers = [];
+    tower.replaceChildren();
+    tower.style.transform = 'translateY(0px)';
+    blocks = [];
+    const base = h('div', { class: 'st-block' });
+    tower.append(base);
+    place(base, (STAGE_W - BASE_W) / 2, BASE_W, 0);
+    blocks.push({ el: base, left: (STAGE_W - BASE_W) / 2, width: BASE_W });
+    score = 0;
+    fr.score.textContent = '0';
+    fr.hide();
+    newMover();
+    running = true;
+    last = performance.now();
+    raf = requestAnimationFrame(frameLoop);
+  }
+
+  // Taps on the stage drop the slab, except taps on the overlay buttons.
+  const onPointer = (e) => {
+    if (e.target.closest('.mg-overlay')) return;
+    drop();
+  };
+  const onKey = (e) => {
+    if (e.code !== 'Space' || e.repeat) return;
+    if (e.target.closest && e.target.closest('button, a, input')) return;
+    if (!running) return;
+    e.preventDefault();
+    drop();
+  };
+  fr.stage.addEventListener('pointerdown', onPointer);
+  window.addEventListener('keydown', onKey);
+
+  fr.show('Stack Tower', 'Drop each slab on the one below and keep the tower lined up. Press, tap or Space to drop.', [{ label: 'Start', primary: true, onClick: start }]);
+
+  return {
+    unmount() {
+      running = false;
+      cancelAnimationFrame(raf);
+      timers.forEach(clearTimeout);
+      window.removeEventListener('keydown', onKey);
+      fr.stage.removeEventListener('pointerdown', onPointer);
+    },
+  };
+}
+
+/** Tile art for the lobby: a small tower of slabs. */
+export const art = () =>
+  h(
+    'div',
+    { class: 'art art-stack' },
+    h('div', { class: 'art-rays' }),
+    h('div', { class: 'st-tile' }, h('i', { class: 'a' }), h('i', { class: 'b' }), h('i', { class: 'c' })),
+  );

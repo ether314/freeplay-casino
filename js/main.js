@@ -71,6 +71,12 @@ import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
 import * as marbles from './games/marbles.js';
 import * as bingo from './games/bingo.js';
+import * as whack from './minigames/whack.js';
+import * as stack from './minigames/stack.js';
+import * as memory from './minigames/memory.js';
+import * as reaction from './minigames/reaction.js';
+import * as progress from './features/progress.js';
+import { startAchievements } from './features/achievements.js';
 
 const GAMES = [
   { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: slots, art: lobby.artSlots },
@@ -138,6 +144,10 @@ const GAMES = [
   { id: 'stardouble', name: 'Star Double', cat: 'slots', blurb: 'Three reels · stars are wild and double a win · 96.18% return', mod: starDouble, art: lobby.artStarDouble },
   { id: 'rising', name: 'Rising Three', cat: 'table', blurb: 'Three cards · each higher than the last · 95.94% return', mod: rising, art: lobby.artRising },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
+  { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
+  { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
+  { id: 'reaction', name: 'Quick Draw', cat: 'arcade', blurb: 'Arcade · tap on green · five rounds · points and XP only', mod: reaction, art: reaction.art },
+  { id: 'memory', name: 'Gem Pairs', cat: 'arcade', blurb: 'Arcade · find the pairs in few attempts · points and XP only', mod: memory, art: memory.art },
 ];
 
 const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', dice: 'lounge', crash: 'gem', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault', hilo: 'lounge', scratch: 'vault', plinko: 'gem', mines: 'lounge', keno: 'gem', slotsboost: 'gem', vaultboost: 'vault' };
@@ -189,6 +199,11 @@ TRACK_FOR.wildtriple = 'gem';
 TRACK_FOR.bellbonus = 'gem';
 TRACK_FOR.stardouble = 'gem';
 TRACK_FOR.rising = 'lounge';
+TRACK_FOR.whack = 'gem';
+TRACK_FOR.stack = 'vault';
+TRACK_FOR.memory = 'lounge';
+TRACK_FOR.reaction = 'gem';
+TRACK_FOR.progress = 'lobby';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
@@ -417,13 +432,16 @@ function route() {
   const id = location.hash.replace(/^#\//, '');
   const game = GAMES.find((g) => g.id === id);
   if (game) lobby.rememberGame(game.id);
-  current = (game ? game.mod : lobby).mount(view, ctx);
-  setTrack(TRACK_FOR[game ? game.id : 'lobby']);
+  const page = !game && id === 'progress' ? progress : null;
+  current = (game ? game.mod : page || lobby).mount(view, ctx);
+  store.setCurrentGame(game ? game.id : null);
+  setTrack(TRACK_FOR[game ? game.id : page ? 'progress' : 'lobby']);
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
 store.subscribe(renderWallet);
 renderWallet();
+startAchievements();
 route();
 startAmbient();
 
