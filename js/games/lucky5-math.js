@@ -24,13 +24,16 @@ export const PAY = {
   star: [10, 30, 60],
 };
 
+// Player-favoured paytable: the lemon three-of-a-kind raised from 20 to 29, a 101.9506% return (tools/simulate-lucky5.mjs).
+export const BOOST_PAY = { ...PAY, lemon: [29, 50, 150] };
+
 /** Profit multiple for one payline of five symbols. A run must start on the first reel. */
-export function linePay(symbols) {
+export function linePay(symbols, PAY_TABLE = PAY) {
   const first = symbols[0];
   let run = 1;
   while (run < symbols.length && symbols[run] === first) run++;
   if (run < 3) return 0;
-  return PAY[first][run - 3];
+  return PAY_TABLE[first][run - 3];
 }
 
 /** The three payline symbol rows for reel stops, row 0 = top. Reel i shows STRIP[(stop + row) % STOPS]. */
@@ -39,8 +42,8 @@ export function lines(stops) {
 }
 
 /** Total profit multiple over the three lines (each line pays its own bet). */
-export function spinProfit(stops) {
-  return lines(stops).reduce((a, l) => a + linePay(l), 0);
+export function spinProfit(stops, pay = PAY) {
+  return lines(stops).reduce((a, l) => a + linePay(l, pay), 0);
 }
 
 /** Units paid for one line: the line's bet back plus its profit. */

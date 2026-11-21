@@ -7,7 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { STRIP, STOPS, REELS, ROWS, lines, linePay, lineReturn, spinProfit } from './lucky5-math.js';
+import { STRIP, STOPS, REELS, ROWS, lines, linePay, lineReturn, spinProfit, PAY, BOOST_PAY } from './lucky5-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const SPIN_TICKS = 12;
@@ -16,7 +16,8 @@ const CELL = 'width:58px;height:58px;display:grid;place-items:center;border-radi
 const WIN_CELL = 'box-shadow:inset 0 0 0 3px #ffe27a,0 0 14px rgba(255,226,138,.9);';
 const symImg = (name) => h('img', { src: `assets/symbols/${name}.svg`, alt: name, draggable: 'false', style: 'width:72%;height:72%' });
 
-export function mount(root, ctx) {
+/** Shared by Lucky Five (96%) and Lucky Five Boost (102%): same reels and lines, different paytable and labels. */
+export function mountLucky5(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 100;
   let busy = false;
@@ -80,7 +81,7 @@ export function mount(root, ctx) {
     let ret = 0;
     let winLines = 0;
     syms.forEach((line, r) => {
-      const p = linePay(line);
+      const p = linePay(line, pay);
       if (p > 0) {
         winLines++;
         ret += lineReturn(stake, p);
@@ -102,7 +103,7 @@ export function mount(root, ctx) {
       sfx('win');
       message.className = 'dice-message win';
       message.textContent = `${winLines} line${winLines > 1 ? 's' : ''} pay! You win ${fmt(profit)}.`;
-      if (spinProfit(stops) >= 40) {
+      if (spinProfit(stops, pay) >= 40) {
         coinShower(90);
         winBanner('LUCKY FIVE', profit);
       }
@@ -117,11 +118,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game lucky5' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Lucky Five' }), h('span', { class: 'muted small', text: 'Five reels · three lines · 96.19% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       gridEl,
       message,
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET PER LINE' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), spinBtn), wagerEl),
-      h('p', { class: 'hint', text: 'Five reels, three lines. Each line pays from the left: three or more of one symbol in a row. Each line takes the full bet, so a spin costs three bets. The return is 96.19% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
@@ -129,4 +130,13 @@ export function mount(root, ctx) {
       offSpace();
     },
   };
+}
+
+export function mount(root, ctx) {
+  return mountLucky5(root, ctx, {
+    pay: PAY,
+    title: 'Lucky Five',
+    subtitle: 'Five reels · three lines · 96.19% return',
+    note: 'Five reels, three lines. Each line pays from the left: three or more of one symbol in a row. Each line takes the full bet, so a spin costs three bets. The return is 96.19% on average. Play money.',
+  });
 }
