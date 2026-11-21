@@ -44,6 +44,13 @@ banner, and reduced-motion checks in `fx.js`.
 - No page errors on any route.
 - The observer counts each element once, so the figures show that a class appeared, not how often.
 
+## Reduced motion pass (headless, 12 rounds per route, 21 routes)
+
+- Every glow that appeared computes to animation `none` under `prefers-reduced-motion: reduce`. Seen with reduce:
+  wheel, gem3d and boostdice (win); dice, coinflip, chuckaluck, dragontiger, horses, keno, plinko, scratch, hilo,
+  blackjack, crash, mines, slots, slotsboost, gemhd, vaultrush, vaultboost and pride (loss).
+- No page errors. Roulette's reduced-motion loss was checked separately.
+
 ## Changes to goal
 
 None yet.
