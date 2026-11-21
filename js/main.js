@@ -11,6 +11,20 @@ import * as audio from './audio.js';
 import { setTrack, duck } from './audio.js';
 import * as blackjack from './games/blackjack.js';
 import * as roulette from './games/roulette.js';
+import * as dice from './games/dice.js';
+import * as crash from './games/crash.js';
+import * as boostDice from './games/boost-dice.js';
+import * as coinflip from './games/coinflip.js';
+import * as wheel from './games/wheel.js';
+import * as hilo from './games/hilo.js';
+import * as scratch from './games/scratch.js';
+import * as plinko from './games/plinko.js';
+import * as mines from './games/mines.js';
+import * as keno from './games/keno.js';
+import * as slotsBoost from './games/slots-boost.js';
+import * as vaultBoost from './games/vault-boost.js';
+import { mounts as sinMounts, SINS } from './games/sins.js';
+import * as girls from './games/girls.js';
 
 const GAMES = [
   { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: slots, art: lobby.artSlots },
@@ -18,9 +32,25 @@ const GAMES = [
   { id: 'vaultrush', name: 'Vault Rush', cat: 'slots', blurb: 'Hold & Win respins · 4 jackpots', mod: vault3d, art: lobby.artVault },
   { id: 'blackjack', name: 'Blackjack', cat: 'table', blurb: '6 decks · pays 3:2 · double down', mod: blackjack, art: lobby.artBlackjack },
   { id: 'roulette', name: 'European Roulette', cat: 'table', blurb: 'Single zero · all the classic bets', mod: roulette, art: lobby.artRoulette },
+  { id: 'dice', name: 'Dice Roll', cat: 'table', blurb: 'Pick your odds · 1 to 100 · 96% return', mod: dice, art: lobby.artDice },
+  { id: 'crash', name: 'Crash', cat: 'table', blurb: 'Cash out before it crashes · auto cash out', mod: crash, art: lobby.artCrash },
+  { id: 'slotsboost', name: 'Gem Rush Boost', cat: 'bonus', blurb: 'Player-favoured slots · 102% return · high volatility', mod: slotsBoost, art: lobby.artSlots },
+  { id: 'vaultboost', name: 'Vault Rush Boost', cat: 'bonus', blurb: 'Player-favoured Hold & Win · about 102% return', mod: vaultBoost, art: lobby.artVault },
+  ...SINS.map((sin) => ({ id: sin.id, name: `${sin.name}`, cat: 'slots', blurb: `Seven Sins · ${sin.name.toLowerCase()} machine · 99% return`, mod: sinMounts[sin.id], art: lobby.artSin(sin.id) })),
+  { id: 'girls', name: 'Pretty Girls', cat: 'slots', blurb: 'Heroines and a queen · 10 lines · 99% return', mod: girls, art: lobby.artGirls },
+  { id: 'boostdice', name: 'Boost Dice', cat: 'bonus', blurb: 'Player-favoured · 102% return', mod: boostDice, art: lobby.artBoostDice },
+  { id: 'coinflip', name: 'Coin Flip', cat: 'bonus', blurb: 'Player-favoured · right call pays 2.04×', mod: coinflip, art: lobby.artCoinFlip },
+  { id: 'hilo', name: 'High-Low', cat: 'table', blurb: 'Higher or lower · ties push · 96% return', mod: hilo, art: lobby.artHilo },
+  { id: 'scratch', name: 'Scratch Card', cat: 'table', blurb: 'Scratch three of a kind · 96% return', mod: scratch, art: lobby.artScratch },
+  { id: 'plinko', name: 'Plinko', cat: 'table', blurb: 'Drop a ball · nine bins · 96% return', mod: plinko, art: lobby.artPlinko },
+  { id: 'mines', name: 'Mines', cat: 'table', blurb: 'Reveal safe cells · cash out any time · 96% return', mod: mines, art: lobby.artMines },
+  { id: 'keno', name: 'Keno', cat: 'table', blurb: 'Pick 10 of 80 · 96% return', mod: keno, art: lobby.artKeno },
+  { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
 ];
 
-const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge' };
+const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', dice: 'lounge', crash: 'gem', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault', hilo: 'lounge', scratch: 'vault', plinko: 'gem', mines: 'lounge', keno: 'gem', slotsboost: 'gem', vaultboost: 'vault' };
+for (const sin of SINS) TRACK_FOR[sin.id] = 'gem';
+TRACK_FOR.girls = 'gem';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
@@ -104,7 +134,7 @@ function openNumbers() {
     'div',
     { class: 'numbers' },
     h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)}· ${se.rounds} rounds · ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} of ${st.roundCap} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per $1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
-    h('p', { class: 'honest', text: 'Every game here pays back less than you put in, on average (slots about 93%, roulette 97.3%, blackjack about 99% at best). Short runs can look very different. Long runs do not.' }),
+    h('p', { class: 'honest', text: 'Most games here pay back less than you put in, on average (slots about 99%, roulette 97.3%, blackjack about 99% at best). Short runs can look very different. Long runs do not. The three Player-favoured games (Boost Dice, Coin Flip, Lucky Wheel) pay back 102% on average, so over time the house loses money on them. They are here for fun, and their numbers show up in your totals like any other game.' }),
     h('h3', { text: 'Your limits' }),
     h('div', { class: 'setting' }, h('label', {}, 'Rounds per day ', capInput), h('button', { class: 'btn btn-ghost', text: 'Save', onclick: () => {
       const r = store.setRoundCap(Number(capInput.value) || 300);

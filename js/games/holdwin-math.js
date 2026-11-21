@@ -11,19 +11,19 @@ export const TRIGGER = 6; // coins on screen that start Hold & Win
 export const CELLS = 15; // 5 reels x 3 rows
 export const START_RESPINS = 3;
 export const RESPIN_PER_10000 = 900; // chance a still-empty cell lands a coin on each respin
-export const GRAND = 250; // x total bet for filling all 15 cells
+export const GRAND = 250; // x total bet for filling all 15 cells (before a variant's scale)
 
-// Coin values as a multiple of the TOTAL bet; w = weight.
+// Coin values as a multiple of the TOTAL bet; w = weight. Scaled so the Vault Rush total return is about 99%: lines 67.514% exact plus Hold & Win about 31.45% (simulated, ±0.05 points).
 export const COIN_TABLE = [
-  { mult: 0.5, w: 300 },
-  { mult: 1, w: 280 },
-  { mult: 2, w: 200 },
-  { mult: 3, w: 100 },
-  { mult: 5, w: 60 },
-  { mult: 10, w: 30 },
-  { mult: 20, w: 20, jackpot: 'MINI' },
-  { mult: 50, w: 8, jackpot: 'MINOR' },
-  { mult: 150, w: 2, jackpot: 'MAJOR' },
+  { mult: 0.5016, w: 300 },
+  { mult: 1.0031, w: 280 },
+  { mult: 2.0062, w: 200 },
+  { mult: 3.0093, w: 100 },
+  { mult: 5.0155, w: 60 },
+  { mult: 10.031, w: 30 },
+  { mult: 20.063, w: 20, jackpot: 'MINI' },
+  { mult: 50.1571, w: 8, jackpot: 'MINOR' },
+  { mult: 150.4713, w: 2, jackpot: 'MAJOR' },
 ];
 const TOTAL_W = COIN_TABLE.reduce((a, c) => a + c.w, 0);
 
@@ -60,19 +60,19 @@ export function coinCells(grid) {
 }
 
 /** rand(n) must return a uniform integer in [0, n). */
-export function pickCoin(rand) {
+export function pickCoin(rand, scale = 1) {
   let r = rand(TOTAL_W);
   for (const c of COIN_TABLE) {
-    if ((r -= c.w) < 0) return { mult: c.mult, jackpot: c.jackpot || null };
+    if ((r -= c.w) < 0) return { mult: c.mult * scale, jackpot: c.jackpot || null };
   }
-  return { mult: COIN_TABLE[0].mult, jackpot: null };
+  return { mult: COIN_TABLE[0].mult * scale, jackpot: null };
 }
 
 /**
  * Play the whole Hold & Win feature up front so the UI can animate it step by step.
  * startCells: array(15) of null | coin. Returns { steps, cells, totalMult, grand }.
  */
-export function runBonus(startCells, rand) {
+export function runBonus(startCells, rand, scale = 1) {
   const cells = startCells.slice();
   let respins = START_RESPINS;
   let filled = cells.filter(Boolean).length;
@@ -82,7 +82,7 @@ export function runBonus(startCells, rand) {
     const landed = [];
     for (let i = 0; i < CELLS; i++) {
       if (!cells[i] && rand(10000) < RESPIN_PER_10000) {
-        cells[i] = pickCoin(rand);
+        cells[i] = pickCoin(rand, scale);
         landed.push(i);
       }
     }
@@ -91,6 +91,6 @@ export function runBonus(startCells, rand) {
     steps.push({ landed, respins });
   }
   const grand = filled === CELLS;
-  const totalMult = cells.reduce((a, c) => a + (c ? c.mult : 0), 0) + (grand ? GRAND : 0);
+  const totalMult = cells.reduce((a, c) => a + (c ? c.mult : 0), 0) + (grand ? GRAND * scale : 0);
   return { steps, cells, totalMult, grand };
 }

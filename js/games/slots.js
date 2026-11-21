@@ -10,10 +10,18 @@ import { createPlayControls, pace, isQuietWin, quietLine } from './playmode.js';
 const BETS = [100, 200, 500, 1000, 2500, 5000];
 const LABEL = { cherry: 'Ruby', lemon: 'Topaz', grape: 'Amethyst', bell: 'Emerald', bar: 'Gold bars', seven: 'Lucky 7', diamond: 'Diamond', star: 'Star', crown: 'Crown' };
 
-const img = (name) => h('img', { src: `assets/symbols/${name}.svg`, alt: LABEL[name] || name, draggable: 'false' });
+// Symbol art and names come from the context, so the sin machines can reuse this screen with their own pictures.
 const rndSym = () => SYMBOLS[randInt(SYMBOLS.length)];
 
 export function mount(root, ctx) {
+  const pay = ctx.pay ?? PAYTABLE; // the boosted variant passes its own paytable
+  const scatterPay = ctx.scatterPay ?? SCATTER_PAY;
+  const title = ctx.title ?? 'GEM RUSH';
+  const labels = ctx.labels ?? LABEL;
+  const files = ctx.files ?? {};
+  const dir = ctx.assetDir ?? 'assets/symbols';
+  const img = (name) => h('img', { src: `${dir}/${files[name] ?? name}.svg`, alt: labels[name] || name, draggable: 'false' });
+  const heading = ctx.heading ?? (title === 'GEM RUSH' ? 'Gem Rush' : 'Gem Rush Boost');
   const { store } = ctx;
   let betIdx = 2;
   let busy = false;
@@ -33,10 +41,10 @@ export function mount(root, ctx) {
   }
 
   const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx] });
-  const kit = buildStage({ title: 'GEM RUSH', tagline: 'Match 3 or more from the left on any of 10 lines.', reelsEl: rl.reelsEl, winEl, betEl, spinBtn, bump: setBet, store, tools: controls.el });
+  const kit = buildStage({ theme: ctx.theme ?? 'gem', title, tagline: ctx.tagline ?? 'Match 3 or more from the left on any of 10 lines.', reelsEl: rl.reelsEl, winEl, betEl, spinBtn, bump: setBet, store, tools: controls.el });
   controls.attach(kit.cabinet);
 
-  const describe = (w) => (w.type === 'scatter' ? `${w.count} Stars` : `${w.count}× ${LABEL[w.symbol]}`);
+  const describe = (w) => (w.type === 'scatter' ? `${w.count} ${labels.star ?? 'Stars'}` : `${w.count}× ${labels[w.symbol]}`);
 
   /** Plays one round. Resolves { spun, bet, total, feature } so an Auto run can decide whether to keep going. */
   async function spin({ auto = false } = {}) {
@@ -59,7 +67,7 @@ export function mount(root, ctx) {
     await Promise.all(next.map((col, i) => rl.spinReel(i, col, grid[i], base + i * p.stagger)));
     grid = next;
 
-    const result = evaluate(grid, bet);
+    const result = evaluate(grid, bet, pay, scatterPay);
     if (result.total > 0) {
       store.payout(result.total);
       const quiet = isQuietWin(result.total, bet);
@@ -87,18 +95,18 @@ export function mount(root, ctx) {
 
   function showPaytable() {
     const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
-      h('tr', {}, h('td', {}, img(n)), h('td', { text: LABEL[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + PAYTABLE[n][k] }))),
+      h('tr', {}, h('td', {}, img(n)), h('td', { text: labels[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
     );
     modal({
-      title: 'Gem Rush paytable',
+      title: `${heading} paytable`,
       className: 'wide',
       body: h(
         'div',
         { class: 'paytable' },
         h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), h('th', { text: '3' }), h('th', { text: '4' }), h('th', { text: '5' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted', text: `Values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The Crown is wild and replaces every symbol except the Star.` }),
-        h('p', { class: 'muted', text: `Star pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${SCATTER_PAY[3]}, 4 → ×${SCATTER_PAY[4]}, 5 → ×${SCATTER_PAY[5]}.` }),
-        h('p', { class: 'honest', text: 'Long-run return is about 93%: on average the machine keeps about $7 of every $100 wagered. Any single session swings far from that, and the more you play, the closer you get to it.' }),
+        h('p', { class: 'muted', text: `Star pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${scatterPay[3]}, 4 → ×${scatterPay[4]}, 5 → ×${scatterPay[5]}.` }),
+        h('p', { class: 'honest', text: 'Long-run return is 99%: on average the machine keeps about $1 of every $100 wagered. Any single session swings far from that, and the more you play, the closer you get to it.' }),
       ),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
@@ -116,7 +124,7 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game slots' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: 'Gem Rush' }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: heading }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       kit.stage,
       h('p', { class: 'hint', text: 'Space to spin · Turbo and Auto spins are optional and come with limits · Dollar tokens are play money' }),
     ),

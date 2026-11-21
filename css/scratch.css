@@ -1,0 +1,19 @@
+/* Scratch Card: the 3×3 grid, the gold foil over each cell, and the win glow. Loaded after hilo.css. */
+
+.sc-screen { width: min(460px, 100%); margin: 0 auto; display: grid; gap: 14px; justify-items: center; }
+.sc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(380px, 92vw); padding: 16px; border-radius: 22px; background: linear-gradient(180deg, #3a2390, #1a0f4a); border: 2px solid rgba(247, 201, 72, 0.5); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.08); user-select: none; touch-action: none; }
+.sc-grid.live { cursor: crosshair; }
+.sc-cell { position: relative; aspect-ratio: 1; border-radius: 14px; background: #fff8e6; display: grid; place-items: center; overflow: hidden; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25); }
+.sc-symbol { display: grid; place-items: center; width: 100%; height: 100%; }
+.sc-symbol img { width: 70%; height: 70%; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.3)); }
+.sc-foil { position: absolute; inset: 0; border-radius: 14px; background: linear-gradient(135deg, #fff3b0 0%, #d9b25a 28%, #f0d27a 48%, #a9772a 70%, #e7c26a 100%); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4); transition: opacity 0.25s, transform 0.25s; }
+.sc-foil::after { content: ''; position: absolute; inset: 0; border-radius: 14px; background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.18) 0 4px, transparent 4px 9px); }
+.sc-foil.gone { opacity: 0; transform: scale(1.08) rotate(-3deg); pointer-events: none; }
+.sc-grid:not(.live) .sc-foil { display: none; }
+.sc-cell:hover .sc-foil:not(.gone) { filter: brightness(1.08); }
+.sc-cell.win-cell { animation: scWin 0.9s ease-in-out infinite alternate; box-shadow: 0 0 0 3px #ffe28a, 0 0 18px rgba(255, 226, 138, 0.8), inset 0 2px 6px rgba(0, 0, 0, 0.25); }
+@keyframes scWin { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+.art-scratch { background: radial-gradient(circle at 50% 42%, #b03fd0, #3a0f6a 72%); }
+.sc-tile { position: relative; z-index: 2; width: 150px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px; border-radius: 14px; background: #fff8e6; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45); transform: rotate(-4deg); }
+.sc-tile .sym { width: 100%; height: auto; }

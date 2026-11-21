@@ -1,16 +1,49 @@
 // The lobby: hero banner, once-a-day tokens card, category filter and the game tiles.
-import { h, fmt, toast } from './ui.js';
+import { h, s, fmt, toast } from './ui.js';
 import { DAILY_COINS } from './store.js';
 import { webglAvailable } from './three-kit.js';
 
 const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbols/${n}.svg`, alt: '', draggable: 'false' });
 const miniCard = (r, suit, red) => h('div', { class: 'mini-card' + (red ? ' red' : '') }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
-const BADGE = { gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC' };
+const BADGE = { girls: 'NEW', pride: 'SIN', greed: 'SIN', wrath: 'SIN', envy: 'SIN', sloth: 'SIN', gluttony: 'SIN', lust: 'SIN', gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW', boostdice: 'BOOSTED', slotsboost: 'BOOSTED', vaultboost: 'BOOSTED', coinflip: 'BOOSTED', wheel: 'BOOSTED', hilo: 'CLASSIC', scratch: 'NEW', plinko: 'NEW', mines: 'NEW', keno: 'NEW' };
 
 export const artSlots = () => h('div', { class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('cherry', 'l'), sym('diamond', 'c'), sym('bell', 'r'));
 export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym('crown', 'l'), sym('diamond', 'c'), sym('seven', 'r'));
 export const artVault = () => h('div', { class: 'art art-vault' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), sym('crown', 'c'), sym('coin', 'r'), h('span', { class: 'bubble b1', text: '$2.50' }), h('span', { class: 'bubble b2', text: 'MINI' }));
 export const artBlackjack = () => h('div', { class: 'art art-bj' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false), miniCard('K', '♥', true), h('div', { class: 'mini-chips' }, h('i'), h('i'), h('i')));
+const die = (cls, face) => {
+  const pips = { 1: [[50, 50]], 2: [[30, 30], [70, 70]], 3: [[30, 30], [50, 50], [70, 70]], 4: [[30, 30], [70, 30], [30, 70], [70, 70]], 5: [[30, 30], [70, 30], [50, 50], [30, 70], [70, 70]], 6: [[30, 28], [70, 28], [30, 50], [70, 50], [30, 72], [70, 72]] }[face];
+  return s('svg', { class: 'die ' + cls, viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('rect', { x: 4, y: 4, width: 92, height: 92, rx: 20, fill: '#fff7e0', stroke: '#fff0b8', 'stroke-width': 3 }), ...pips.map(([x, y]) => s('circle', { cx: x, cy: y, r: 8.5, fill: '#2a1648' })));
+};
+export const artDice = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 5), die('r', 3));
+export const artCrash = () => h('div', { class: 'art art-crash' }, h('div', { class: 'art-rays' }), s('svg', { class: 'crash-art', viewBox: '0 0 120 90', 'aria-hidden': 'true' }, s('path', { d: 'M4 84 C40 80 60 70 74 44 S100 10 116 6', fill: 'none', stroke: '#ffe28a', 'stroke-width': 4, 'stroke-linecap': 'round' })), sym('star', 'c'));
+export const artBoostDice = () => h('div', { class: 'art art-bonus' }, h('div', { class: 'art-rays' }), die('l', 6), die('r', 4));
+export const artCoinFlip = () => h('div', { class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'c'));
+export const artWheel = () => h('div', { class: 'art art-bonus' }, h('div', { class: 'art-rays' }), s('svg', { class: 'wheel-art', viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('path', { d: 'M50 50 L50 6 A44 44 0 0 1 88 28 Z', fill: '#1fa874' }), s('path', { d: 'M50 50 L88 28 A44 44 0 0 1 88 72 Z', fill: '#7b3fe4' }), s('path', { d: 'M50 50 L88 72 A44 44 0 0 1 50 94 Z', fill: '#f0a516' }), s('path', { d: 'M50 50 L50 94 A44 44 0 0 1 12 72 Z', fill: '#2a1648' }), s('path', { d: 'M50 50 L12 72 A44 44 0 0 1 50 6 Z', fill: '#ff4fa3' }), s('circle', { cx: 50, cy: 50, r: 7, fill: '#d9b25a' })));
+export const artHilo = () => h('div', { class: 'art art-hilo' }, h('div', { class: 'art-rays' }), h('div', { class: 'hl-card tile-card c1' }, h('span', { class: 'hl-r', text: 'Q' }), h('span', { class: 'hl-s', text: '♥' })), h('div', { class: 'hl-card tile-card c2' }, h('span', { class: 'hl-r', text: '7' }), h('span', { class: 'hl-s', text: '♠' })));
+export const artScratch = () => h('div', { class: 'art art-scratch' }, h('div', { class: 'art-rays' }), h('div', { class: 'sc-tile' }, sym('star', ''), sym('bell', ''), sym('seven', ''), sym('diamond', ''), sym('crown', ''), sym('coin', '')));
+export const artPlinko = () => h('div', { class: 'art art-plinko' }, h('div', { class: 'art-rays' }), h('div', { class: 'pl-tile' }, s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, [0, 1, 2].flatMap((r) => Array.from({ length: r + 2 }, (_, c) => s('circle', { cx: 50 + (c - (r + 1) / 2) * 18, cy: 18 + r * 16, r: 3.2, fill: '#ffe28a' })))), sym('coin', 'c')));
+export const artMines = () => h('div', { class: 'art art-mines' }, h('div', { class: 'art-rays' }), h('div', { class: 'mn-tile' }, [0, 1, 2, 3].flatMap((r) => [0, 1, 2].map((c) => h('span', { class: 'mn-t' + ((r * 3 + c) % 5 === 0 ? ' gem' : ((r + c) % 4 === 0 ? ' bomb' : '')) })))));
+export const artKeno = () => h('div', { class: 'art art-keno' }, h('div', { class: 'art-rays' }), h('div', { class: 'kn-tile' }, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => h('span', { class: 'kn-t' + (n % 4 === 0 ? ' on' : '') }))));
+// The seven sin tiles: the sin's own symbol large, with a star and a halo on either side, on that sin's colours.
+const SIN_TILE = {
+  pride: ['#4a3a9a', '#1c1446', 'pride'],
+  greed: ['#2a8a5a', '#0c3a24', 'greed'],
+  wrath: ['#c0461a', '#4a0e0a', 'wrath'],
+  envy: ['#5a9a3a', '#1f4016', 'envy'],
+  sloth: ['#3e8a8a', '#163a3c', 'sloth'],
+  gluttony: ['#9a4a7a', '#3c1632', 'gluttony'],
+  lust: ['#b8265a', '#4a0c24', 'lust'],
+};
+export const artSin = (id) => () => {
+  const [a, b, file] = SIN_TILE[id];
+  const sinImg = (n, cls) => h('img', { class: 'sym ' + cls, src: `assets/sins/${n}.svg`, alt: '', draggable: 'false' });
+  return h('div', { class: 'art art-sin', style: `--sin-a:${a};--sin-b:${b}` }, h('div', { class: 'art-rays' }), sinImg('star', 'sin-side l'), sinImg(file, 'sin-main'), sinImg('halo', 'sin-side r'));
+};
+export const artGirls = () => {
+  const gImg = (n, cls) => h('img', { class: 'sym ' + cls, src: `assets/girls/${n}.svg`, alt: '', draggable: 'false' });
+  return h('div', { class: 'art art-girls' }, h('div', { class: 'art-rays' }), gImg('mage', 'girl-side l'), gImg('queen', 'girl-main'), gImg('painter', 'girl-side r'));
+};
 export const artRoulette = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), h('div', { class: 'mini-wheel' }));
 
 export function mount(root, ctx) {
@@ -39,6 +72,7 @@ export function mount(root, ctx) {
         ['all', 'All games'],
         ['slots', 'Slots'],
         ['table', 'Table games'],
+        ['bonus', 'Player-favoured'],
       ].map(([id, label]) =>
         h('button', {
           class: 'filter' + (filter === id ? ' on' : ''),

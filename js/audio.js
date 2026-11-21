@@ -636,6 +636,36 @@ const SFX = {
     tone(t + total - 0.35, 0.15, fxBus, { f: 260, slide: 110, gain: 0.3, d: 0.1, s: 0.001, r: 0.05 });
     for (let i = 0; i < 3; i++) tone(t + total - 0.2 + i * 0.07, 0.04, fxBus, { f: 700 - i * 150, gain: 0.12 - i * 0.03, d: 0.03, s: 0.001, r: 0.02 });
   },
+  // a coin spinning in the air: quickening metallic ticks, then a ring when it lands
+  flip(t) {
+    let at = 0;
+    let rate = 9;
+    while (at < 0.8) {
+      tone(t + at, 0.025, fxBus, { type: 'square', f: 2600 + Math.random() * 300, gain: 0.04, d: 0.02, s: 0.001, r: 0.01 });
+      at += 1 / rate;
+      rate *= 1.12;
+    }
+    INST.bell(t + 0.85, 84, 0.6, 0.7, fxBus);
+  },
+  // a dice tick: a short dry click, with a hint of wood
+  tick(t) {
+    noise(t, 0.02, fxBus, { type: 'bandpass', freq: 2400, q: 2, gain: 0.16 });
+    tone(t, 0.03, fxBus, { type: 'triangle', f: 1200, gain: 0.06, d: 0.02, s: 0.001, r: 0.01 });
+  },
+  // a crash: a fast falling siren and a low thud
+  bust(t) {
+    tone(t, 0.9, fxBus, { type: 'sawtooth', f: 520, slide: 70, gain: 0.1, a: 0.01, d: 0.6, s: 0.1, r: 0.25, lp: 1400 });
+    DRUM.kick(t + 0.75, 0.9, fxBus);
+    noise(t + 0.75, 0.5, fxBus, { freq: 900, gain: 0.12, rev: 0.2 });
+  },
+  // a scratch: a short, rough burst of filtered noise
+  scratch(t) {
+    noise(t, 0.09, fxBus, { type: 'bandpass', freq: 2600, sweep: 1200, q: 0.8, gain: 0.16, a: 0.005 });
+  },
+  // a cash out: a quick rising bell run
+  cashout(t) {
+    [72, 76, 79, 84].forEach((m, i) => INST.bell(t + i * 0.06, m, 0.35, 0.7, fxBus));
+  },
 };
 
 export function sfx(name, arg) {
