@@ -37,6 +37,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 ### Checked: every game at phone width
 
 - All 35 game routes were loaded at 390 px wide (phone emulation). None overflowed horizontally, and none threw a page error.
+- The 3D slots' paytables (Gem Rush 3D HD and Vault Rush) were wider than a phone dialog, so the ×5 column was cut off. On
+  screens 480 px and narrower the table shrinks (icons, type, padding), and it now fits with all five columns visible.
+  The spin button and the Auto spins dialog were also checked at 390 px: no overflow and no page errors.
 - On the phone lobby, the hero's eyebrow wrapped, leaving "ONLY" alone on a second line inside its pill. It now fits on one
   line at phone width, with slightly tighter type. Desktop is unchanged.
 
