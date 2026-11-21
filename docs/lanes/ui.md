@@ -23,3 +23,5 @@ REVIEW.md are updated.
 ## Goal changes
 
 - None yet.
+- [x] Phone touch targets on the shared chrome: 44px for chips, buttons, links, steppers and the slot Turbo and Auto buttons.
+- [ ] Left for the games lane (their stylesheets, not mine): keno cells (30x30 on phone), roulette number and outside spots (the 0 is 28x84, the reds 22x27), and the crash auto cash-out buttons (58x38). The dice and coin-flip "½" and "2×" buttons are now 44px through the shared `.btn` rule.
