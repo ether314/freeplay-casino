@@ -27,6 +27,7 @@ import { mounts as sinMounts, SINS } from './games/sins.js';
 import * as girls from './games/girls.js';
 import * as gemHd from './games/gem-hd.js';
 import * as dragonTiger from './games/dragontiger.js';
+import * as chuckaluck from './games/chuckaluck.js';
 
 const GAMES = [
   { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: slots, art: lobby.artSlots },
@@ -49,6 +50,7 @@ const GAMES = [
   { id: 'mines', name: 'Mines', cat: 'table', blurb: 'Reveal safe cells · cash out any time · 96% return', mod: mines, art: lobby.artMines },
   { id: 'keno', name: 'Keno', cat: 'table', blurb: 'Pick 10 of 80 · 96% return', mod: keno, art: lobby.artKeno },
   { id: 'dragontiger', name: 'Dragon Tiger', cat: 'table', blurb: 'Higher card wins · ties return half · 96% return', mod: dragonTiger, art: lobby.artDragonTiger },
+  { id: 'chuckaluck', name: 'Chuck-a-luck', cat: 'table', blurb: 'Three dice · pick your number · 96% return', mod: chuckaluck, art: lobby.artChuck },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
 ];
 
@@ -57,6 +59,7 @@ for (const sin of SINS) TRACK_FOR[sin.id] = 'gem';
 TRACK_FOR.girls = 'gem';
 TRACK_FOR.gemhd = 'gem';
 TRACK_FOR.dragontiger = 'lounge';
+TRACK_FOR.chuckaluck = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 

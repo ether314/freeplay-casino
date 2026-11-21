@@ -1,0 +1,125 @@
+// Chuck-a-luck: bet on a number from 1 to 6, then three dice are rolled. One match pays 1:1, two matches 2:1, three matches
+// 11.36:1. The stake comes back on a win too. Odds and return are checked in tools/simulate-chuck.mjs: 96.0000% exactly.
+import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { coinShower, winBanner } from '../fx.js';
+import { sfx } from '../audio.js';
+import { randInt } from '../rng.js';
+import { MIN_BET } from '../store.js';
+import { isQuietWin, quietLine } from './playmode.js';
+
+export const PROFIT = { 1: 1, 2: 2, 3: 11.36 }; // profit multiple by the number of matches
+const CHIPS = [100, 500, 1000, 5000];
+const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+const ROLL_MS = 900;
+
+/** Units returned on a win: the stake plus the profit. Whole cents for whole-dollar stakes. */
+export const returnFor = (stake, matches) => (matches === 0 ? 0 : Math.round(stake * (PROFIT[matches] + 1)));
+
+export function mount(root, ctx) {
+  const { store } = ctx;
+  let bet = 500;
+  let pick = 1;
+  let busy = false;
+  const offSpace = onSpace(() => roll());
+
+  const diceEls = [0, 1, 2].map(() => h('div', { class: 'ck-die', text: FACES[0] }));
+  const message = h('div', { class: 'dice-message', text: 'Pick a number, set your stake, then roll.' });
+  const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
+  const pickBtns = [1, 2, 3, 4, 5, 6].map((n) => h('button', { class: 'ck-num' + (n === pick ? ' on' : ''), 'aria-pressed': String(n === pick), text: String(n), onclick: () => setPick(n) }));
+  const rollBtn = h('button', { class: 'btn btn-primary big', text: 'Roll', onclick: () => roll() });
+  const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
+  const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
+  const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
+  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
+  const payRow = h('div', { class: 'ck-pays' }, [['1 match', '1:1'], ['2 matches', '2:1'], ['3 matches', '11.36:1']].map(([a, b]) => h('span', { class: 'ck-pay', text: `${a} · ${b}` })));
+
+  function setPick(n) {
+    if (busy) return;
+    pick = n;
+    pickBtns.forEach((b, i) => {
+      const on = i + 1 === n;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  function setBet(v) {
+    if (busy) return;
+    bet = Math.max(0, Math.min(v, Math.floor(store.getState().balance / 100) * 100));
+    betEl.textContent = fmt(bet);
+    paint();
+  }
+
+  function paint() {
+    rollBtn.disabled = busy || bet < MIN_BET;
+    clearBtn.disabled = busy || bet === 0;
+    halfBtn.disabled = busy || bet < MIN_BET * 2;
+    dblBtn.disabled = busy || bet === 0;
+    pickBtns.forEach((b) => (b.disabled = busy));
+    chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
+  }
+
+  async function roll() {
+    if (busy) return;
+    if (!ctx.ensurePlayable()) return;
+    if (bet < MIN_BET) return toast('Pick a bet first.');
+    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    busy = true;
+    const stake = bet;
+    paint();
+    message.className = 'dice-message';
+    message.textContent = 'Rolling…';
+    const faces = [randInt(6) + 1, randInt(6) + 1, randInt(6) + 1];
+    if (!reducedMotion()) {
+      for (let i = 0; i < 8; i++) {
+        diceEls.forEach((d) => (d.textContent = FACES[randInt(6)]));
+        sfx('tick');
+        await sleep(ROLL_MS / 8);
+      }
+    }
+    faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
+    const matches = faces.filter((f) => f === pick).length;
+    const ret = returnFor(stake, matches);
+    if (ret > 0) store.payout(ret);
+    store.finishRound();
+    if (matches === 0) {
+      sfx('lose');
+      message.className = 'dice-message lose';
+      message.textContent = `${faces.join(' · ')}. No ${pick}s. Not this time.`;
+    } else if (isQuietWin(ret, stake)) {
+      sfx('click');
+      message.className = 'dice-message';
+      message.textContent = `${faces.join(' · ')}. ${matches} match${matches > 1 ? 'es' : ''}. ${quietLine(ret, stake)}.`;
+    } else {
+      sfx('cashout');
+      message.className = 'dice-message win';
+      message.textContent = `${faces.join(' · ')}. ${matches} match${matches > 1 ? 'es' : ''}! You win ${fmt(ret - stake)}.`;
+      if (matches === 3) {
+        coinShower(90);
+        winBanner('TRIPLE', ret - stake);
+      }
+    }
+    busy = false;
+    setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
+    paint();
+  }
+
+  paint();
+  root.append(
+    h(
+      'section',
+      { class: 'game chuck' },
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Chuck-a-luck' }), h('span', { class: 'muted small', text: 'Three dice · 96% return' })),
+      h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, diceEls), message),
+      h('div', { class: 'ck-picks' }, h('span', { class: 'label', text: 'YOUR NUMBER' }), pickBtns),
+      payRow,
+      h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
+      h('p', { class: 'hint', text: 'Pick a number from 1 to 6. Roll three dice. Each die that shows your number is a match. The return is 96% on average.' }),
+    ),
+  );
+  return {
+    unmount() {
+      offSpace();
+    },
+  };
+}
