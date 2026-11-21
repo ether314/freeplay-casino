@@ -37,7 +37,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Vault Rush (Hold & Win) | 3D drum reels, same lines, plus bonus coins: 6+ start respins, 3 respins reset by each new coin, MINI/MINOR/MAJOR coins, GRAND for a full grid | about 99% (lines exact at 67.514%, Hold & Win simulated at about 31.5%, ±0.1 points) |
 | Blackjack | 3D table: 6 decks, dealer stands on all 17s, 3:2, double any two cards, no split yet | about 99% with perfect basic strategy |
 | European Roulette | 3D wheel and ball; single zero, straight 35:1, dozens/columns 2:1, even money 1:1 | 97.3% |
-| Boost Dice (player-favoured) | Dice Roll at a 102% return. The house loses money on average here | 101.99% to 102.00% (exact, `node tools/simulate-bonus.mjs`, `node tools/simulate-fivecard.mjs`, `node tools/simulate-pickbox.mjs`, `node tools/simulate-triple.mjs`, `node tools/simulate-twodice.mjs` and `node tools/simulate-lucky5.mjs`) |
+| Boost Dice (player-favoured) | Dice Roll at a 102% return. The house loses money on average here | 101.99% to 102.00% (exact, `node tools/simulate-bonus.mjs`, `node tools/simulate-fivecard.mjs`, `node tools/simulate-pickbox.mjs`, `node tools/simulate-triple.mjs`, `node tools/simulate-twodice.mjs` and `node tools/simulate-lucky5.mjs` and `node tools/simulate-reddog.mjs`) |
 | Coin Flip (player-favoured) | Call heads or tails; a right call pays 2.04×. Calls are right half the time | 102% (exact) |
 | Lucky Wheel (player-favoured) | One spin, five segments: 0×, 1.25×, 2.2×, 4.5× and 12×, with a 102% return | 102% (exact, all 100 draws) |
 | Keno | Pick 10 of 80; 20 are drawn. Pay depends on how many of your picks come up. The top prize is about one round in nine million | 96% (exact, `node tools/simulate-keno.mjs`) |
@@ -53,6 +53,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Two Dice Total | Two dice; pick a total from 2 to 12. Each total pays its odds (2 or 12 pays 34.56×, 7 pays 5.76×) | About 96%: 96.00% on most totals, 95.97% on 5 and 9 (cents rounded down; exact, `node tools/simulate-twodice.mjs`) |
 | Lucky Five | Five reels, three paylines (top, middle, bottom). Each line takes its own bet and pays from the left: three or more of one symbol. Diamonds pay 200:1 for three, 2000:1 for five | 96.1906% exact (`node tools/simulate-lucky5.mjs`, enumerates all 3,200,000 stops) |
 | Triple Seven Boost (player-favoured) | Triple Seven on a boosted paytable: cherries 17:1, bells 16:1, sevens 200:1 | 102.0500% exact (`node tools/simulate-triple.mjs`) |
+| Red Dog | Two cards face up. Same rank pays 5:1; adjacent ranks push; otherwise a third card between them pays by the gap (3.5:1 for one rank between, down to 0.08:1 for ten). Outside or on an edge loses | 96.0014% exact (`node tools/simulate-reddog.mjs`, enumerates all 132,600 three-card draws) |
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
 
 Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time with
