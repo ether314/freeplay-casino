@@ -678,3 +678,8 @@
   background: rgba(255, 226, 138, 0.2);
   border-color: #ffe28a;
 }
+
+.pg-next {
+  color: #ffe28a;
+  margin: 4px 0 0;
+}

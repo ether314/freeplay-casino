@@ -13,6 +13,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Gem Pairs:** a 4×4 memory game with eight pairs of the casino symbols. Fewer attempts score more (120 for a perfect run).
 - **Quick Draw:** five rounds of tap-on-green. Tapping early restarts the round. Score is 600 minus your average reaction in ms.
 - **Settings:** a "Quiet achievement pop-ups" switch. Achievements are still recorded and their XP still counts.
+- **Lobby:** the progress card names your next locked achievement.
 - **Progress page:** chip history can be filtered to All, Bets, Wins or Daily tokens.
 - **Progress page:** an Arcade bests table lists each mini-game's best score and the total number of plays.
 - All four are in the lobby under a new **Arcade** filter, keep their best score across reloads, and respect the same

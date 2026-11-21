@@ -26,12 +26,15 @@ export function progressCard() {
   const levelEl = h('strong', { class: 'pg-level' });
   const bar = h('i');
   const line = h('p', { class: 'muted small' });
+  const nextLine = h('p', { class: 'pg-next small' });
   const render = () => {
     const st = store.getState();
     const lb = levelBar(st.xp);
     levelEl.textContent = `Level ${lb.level}`;
     bar.style.width = lb.pct + '%';
+    const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
+    nextLine.textContent = next ? `Next: ${next.name}. ${next.text}` : 'Every achievement is unlocked.';
   };
   const off = store.subscribe(render);
   render();
@@ -41,6 +44,7 @@ export function progressCard() {
     h('div', { class: 'pg-card-top' }, h('span', { class: 'pg-eyebrow', text: 'YOUR PROGRESS' }), levelEl),
     h('div', { class: 'pg-bar', role: 'presentation' }, bar),
     line,
+    nextLine,
     h('a', { class: 'btn btn-ghost pg-open', href: '#/progress', text: 'Achievements, chip history and settings' }),
   );
   return { el, dispose: off };
