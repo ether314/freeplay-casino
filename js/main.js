@@ -29,6 +29,9 @@ import * as gemHd from './games/gem-hd.js';
 import * as dragonTiger from './games/dragontiger.js';
 import * as chuckaluck from './games/chuckaluck.js';
 import * as horses from './games/horses.js';
+import * as sicbo from './games/sicbo.js';
+import * as fivecard from './games/fivecard.js';
+import * as pickbox from './games/pickbox.js';
 
 const GAMES = [
   { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: slots, art: lobby.artSlots },
@@ -53,6 +56,9 @@ const GAMES = [
   { id: 'dragontiger', name: 'Dragon Tiger', cat: 'table', blurb: 'Higher card wins · ties return half · 96% return', mod: dragonTiger, art: lobby.artDragonTiger },
   { id: 'chuckaluck', name: 'Chuck-a-luck', cat: 'table', blurb: 'Three dice · pick your number · 96% return', mod: chuckaluck, art: lobby.artChuck },
   { id: 'horses', name: 'Horse Race', cat: 'table', blurb: 'Six horses · one in six · 96% return', mod: horses, art: lobby.artHorses },
+  { id: 'sicbo', name: 'Sic Bo', cat: 'table', blurb: 'Big or small · three dice · triples lose · 97.22% return', mod: sicbo, art: lobby.artSicBo },
+  { id: 'fivecard', name: 'Five Card Deal', cat: 'table', blurb: 'Five cards · best hand pays · 96.18% return', mod: fivecard, art: lobby.artFiveCard },
+  { id: 'pickbox', name: 'Pick a Box', cat: 'table', blurb: 'Instant win · six boxes · 96% return', mod: pickbox, art: lobby.artPickBox },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
 ];
 
@@ -63,6 +69,9 @@ TRACK_FOR.gemhd = 'gem';
 TRACK_FOR.dragontiger = 'lounge';
 TRACK_FOR.chuckaluck = 'lounge';
 TRACK_FOR.horses = 'gem';
+TRACK_FOR.sicbo = 'lounge';
+TRACK_FOR.fivecard = 'lounge';
+TRACK_FOR.pickbox = 'vault';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 

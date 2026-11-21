@@ -5,7 +5,7 @@ import { webglAvailable } from './three-kit.js';
 
 const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbols/${n}.svg`, alt: '', draggable: 'false' });
 const miniCard = (r, suit, red) => h('div', { class: 'mini-card' + (red ? ' red' : '') }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
-const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW', horses: 'NEW', pride: 'SIN', greed: 'SIN', wrath: 'SIN', envy: 'SIN', sloth: 'SIN', gluttony: 'SIN', lust: 'SIN', gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW', boostdice: 'BOOSTED', slotsboost: 'BOOSTED', vaultboost: 'BOOSTED', coinflip: 'BOOSTED', wheel: 'BOOSTED', hilo: 'CLASSIC', scratch: 'NEW', plinko: 'NEW', mines: 'NEW', keno: 'NEW' };
+const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW', horses: 'NEW', pride: 'SIN', greed: 'SIN', wrath: 'SIN', envy: 'SIN', sloth: 'SIN', gluttony: 'SIN', lust: 'SIN', gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW', boostdice: 'BOOSTED', slotsboost: 'BOOSTED', vaultboost: 'BOOSTED', coinflip: 'BOOSTED', wheel: 'BOOSTED', hilo: 'CLASSIC', scratch: 'NEW', plinko: 'NEW', mines: 'NEW', keno: 'NEW', sicbo: 'NEW', fivecard: 'NEW', pickbox: 'NEW' };
 
 export const artSlots = () => h('div', { class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('cherry', 'l'), sym('diamond', 'c'), sym('bell', 'r'));
 export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym('crown', 'l'), sym('diamond', 'c'), sym('seven', 'r'));
@@ -47,6 +47,9 @@ export const artGirls = () => {
 export const artDragonTiger = () => h('div', { class: 'art art-dragontiger' }, h('div', { class: 'art-rays' }), h('div', { class: 'dt-tile' }, h('div', { class: 'dt-mini red tilt-l', text: 'Q' }), h('div', { class: 'dt-mini tilt-r', text: 'K' })));
 export const artChuck = () => h('div', { class: 'art art-chuck' }, h('div', { class: 'art-rays' }), h('div', { class: 'ck-tile' }, h('div', { class: 'ck-mini tilt-l', text: '⚄' }), h('div', { class: 'ck-mini', text: '⚂' }), h('div', { class: 'ck-mini tilt-r', text: '⚅' })));
 export const artHorses = () => h('div', { class: 'art art-horses' }, h('div', { class: 'art-rays' }), h('div', { class: 'hr-tile' }, ['#ff5d6c', '#ffd24a', '#22d283', '#7be8ff'].map((c) => h('span', { style: `background:${c};margin-left:${Math.floor(Math.random() * 40)}px` }))));
+export const artSicBo = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 2), die('r', 6));
+export const artFiveCard = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false), miniCard('K', '♥', true), miniCard('Q', '♦', true));
+export const artPickBox = () => h('div', { class: 'art art-keno' }, h('div', { class: 'art-rays' }), h('div', { class: 'kn-tile' }, [1, 2, 3, 4, 5, 6].map((n) => h('span', { class: 'kn-t' + (n === 3 ? ' on' : '') }))));
 export const artRoulette = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), h('div', { class: 'mini-wheel' }));
 
 export function mount(root, ctx) {

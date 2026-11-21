@@ -1,0 +1,29 @@
+# Games lane: notes and backlog
+
+Owns: `js/games/`, `tools/simulate-*.mjs`, the README game table.
+Goal (set by the user): grow the library with new games of different types (table, slot, card, dice, instant-win), plus
+player-favoured variants where they fit the existing pattern. For each new game: `js/games/<name>.js`, a simulator in
+`tools/simulate-<name>.mjs` that proves the return (exact enumeration preferred), a README row and a lobby entry.
+Done when each new game plays in the lobby and its simulator output matches the README claim.
+
+## Done
+
+- Sic Bo, Big or Small (dice): 97.2222% exact. `js/games/sicbo.js`, `sicbo-math.js`, `tools/simulate-sicbo.mjs`.
+- Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
+- Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+
+## Backlog
+
+- A slot game (no slot yet in this lane). Reuse `slots-math.js` / `slotkit.js` if the reel maths can be enumerated exactly.
+- Player-favoured variant of Sic Bo or Five Card Deal, if it fits the 102% pattern (Boost Dice, Coin Flip, Lucky Wheel).
+- Baccarat or Three Card Poker, if an exact enumeration can be written for the rules used.
+
+## Constraints I work within
+
+- No new stylesheet: `css/` belongs to the ui and feel lanes, so the new games reuse existing classes
+  (`ck-*` dice, `hl-*` cards, `sc-*` grid, `dice-mode`, `bj-panel`).
+- Lobby art functions live in `js/lobby.js` (shared). Each new game adds one `art*` function and one `BADGE` entry.
+
+## Goal changes
+
+- None yet.
