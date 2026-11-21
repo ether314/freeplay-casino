@@ -34,7 +34,7 @@ and Vault Rush Boost at about 102%. The "Your numbers" note says these pay back 
 
 ### Added: themed machines
 
-- **Seven Deadly Sins:** one slot machine per sin on the Gem Rush engine, with its own colours and its own scatter seal.
+- **Seven Deadly Sins:** one slot machine per sin on the Gem Rush engine, with its own colours, its own scatter seal and its own halo wild.
   They share the same nine symbols and the same 99% paytable, so the odds are identical. No demonic imagery.
 - **Pretty Girls:** illustrated heroines in clothing (mage, archer, explorer, chef, astronaut, musician, painter), a queen
   wild and a star scatter. 99%, same paytable.

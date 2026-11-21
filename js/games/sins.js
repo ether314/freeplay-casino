@@ -27,8 +27,8 @@ export function sinMount(sin) {
       heading: `${sin.name} · Seven Sins`,
       assetDir: 'assets/sins',
       // each machine's scatter is its own seal, a medallion that is not one of its regular symbols
-      files: { ...SIN_FILES, star: `${sin.id}-seal` },
-      labels: { ...SIN_LABELS, star: `${sin.name} Seal` },
+      files: { ...SIN_FILES, star: `${sin.id}-seal`, crown: `${sin.id}-halo` },
+      labels: { ...SIN_LABELS, star: `${sin.name} Seal`, crown: `${sin.name} Halo` },
     });
 }
 
