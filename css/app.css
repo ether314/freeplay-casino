@@ -382,6 +382,10 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 }
 
 /* small phones: keep the top bar inside the screen (session result lives in "Your numbers") */
+/* roulette betting grid is 660px wide: scale it to fit phones instead of scrolling sideways */
+@media (max-width: 480px) { .rt-grid { zoom: 0.5; min-width: 0; } .rt-wrap { overflow-x: hidden; } }
+@media (max-width: 380px) { .rt-grid { zoom: 0.46; } }
+@media (min-width: 481px) and (max-width: 700px) { .rt-grid { zoom: 0.7; min-width: 0; } .rt-wrap { overflow-x: hidden; } }
 @media (max-width: 560px) {
   #net { display: none; }
   .brand-name { font-size: 23px; }

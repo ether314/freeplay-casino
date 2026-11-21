@@ -23,7 +23,7 @@ was done, what has not been checked, and who should check it. Tick an item only 
       Measured in a headless browser: 18 game screens have no sideways overflow at 390px. Keno was screenshot and looks fine.
       Not yet checked on a real phone or by a person.
       UI lane, headless Chromium at 390px: the lobby has no sideways overflow, and the hero eyebrow stays on one line. The
-      The 29 game screens were measured at 390px with no page-level sideways overflow. European Roulette is the exception:
+      The 29 game screens were measured at 390px with no page-level sideways overflow. European Roulette was the exception; the UI lane now scales its grid to fit phones (no games-lane change). Its cells are small, so a person should judge the tap targets. Earlier:
       its betting grid scrolls sideways inside its own box, so the right-hand columns are cut off. The fix is in the games
       lane's `js/games/roulette.js` (cell placement), not in CSS.
 - [ ] The 3D and flat symbol art on Gem Rush 3D HD looks deliberate, not mixed by accident.
