@@ -90,7 +90,7 @@ was done, what has not been checked, and who should check it. Tick an item only 
 ## Art (open)
 
 - [ ] The seven Seven Deadly Sins machines still share their seven regular symbols. Each has its own halo wild and seal scatter.
-- [ ] The Blender models (`assets/3d/`) are first passes: the gem glass and the coin (which has no design yet) need artist review.
+- [ ] The Blender models (`assets/3d/`) are first passes: the gem glass needs artist review. The coin now has a design (a raised ₿ on the face, a rim bead on each side) and is rendered on the Vault Rush reels; it has not been judged by an artist.
 - [ ] The GIMP polish (`tools/assets/gimp/polish.sh`) is a light sharpen; it has not been judged against a stronger brief.
 
 ## Pull requests

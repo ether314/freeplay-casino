@@ -101,6 +101,9 @@ The 3D assets in `assets/3d/` and the sprites in `assets/symbols-3d/` are built 
 - **Blender (open source), as a Python module:** `pip install bpy` in a virtual environment, then run `python tools/assets/gem.py ruby`, `coin.py`, `symbols3d.py`, and `sprite.py` to build and render.
 - **GIMP (open source, the free alternative to Photoshop):** `sudo apt-get install gimp`, then `tools/assets/gimp/polish.sh input.png [output.png]` polishes a sprite in batch mode.
 - **ImageMagick and Inkscape** are installed for scripted raster and SVG work.
+- **The coin** (`tools/assets/coin.py`) is built with `pip install bpy`, then `python tools/assets/coin.py`. Its raised ₿ is set in
+  Inter ExtraBold (SIL Open Font License 1.1, licence in `assets/fonts/INTER-OFL.txt`): install the `fonts-inter` package or set
+  `COIN_FONT` to the font file. The reel sprite is then re-rendered with `python tools/assets/sprite.py assets/3d/coin-gold.glb assets/symbols-3d/coin.png`.
 
 ## Music and sound effects
 
@@ -139,6 +142,6 @@ In the US, call or text **1-800-GAMBLER** (1-800-426-2537), free, confidential, 
 
 ## Notes
 
-All art, music and code here are original, apart from the open-licensed libraries above (Three.js, Matter.js, Lilita One).
+All art, music and code here are original, apart from the open-licensed libraries above (Three.js, Matter.js, Lilita One). The coin's ₿ is drawn from Inter (SIL OFL 1.1).
 Nothing is copied from any casino site or game provider.
 Amounts are stored as integer units internally (100 units = ₿1.00).

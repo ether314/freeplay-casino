@@ -3,6 +3,25 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: the coin, with a raised ₿
+
+### Changed: the 3D coin
+
+- The gold coin had no design. It now has a raised ₿ on the face (set in Inter ExtraBold, SIL OFL 1.1) and a raised rim bead on
+  each side, so the coin on the Vault Rush reels shows the same mark as the rest of the app.
+- The model is built by `tools/assets/coin.py` with the `bpy` package. The parts are joined into one mesh first: the sprite script
+  moves each mesh in a file to the origin, which had sunk the emblem and the rims into the disc in the first attempt.
+- `symbols-3d/coin.png` is re-rendered from the new model.
+
+### How it was checked
+
+- The exported file was inspected in Blender (four meshes before joining, one after; the ₿ is 1.2 units tall).
+- The reel sprite was rendered and viewed; the Vault Rush 3D screen was screenshotted at 1280px with no errors and no overflow.
+
+### Not verified
+
+- An artist's judgement of the coin. This is a first design built from a font glyph.
+
 ## Unreleased: Gem Swap (free play, a puzzle)
 
 ### Added: Gem Swap, a match-three puzzle
