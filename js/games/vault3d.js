@@ -15,13 +15,13 @@ const SPRITES = { cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emer
 const LABEL = { cherry: 'Ruby', lemon: 'Topaz', grape: 'Amethyst', bell: 'Emerald', bar: 'Gold bars', seven: 'Lucky 7', diamond: 'Diamond', crown: 'Crown', coin: 'Bonus coin' };
 const img = (name) => h('img', { class: 'pt-sprite', src: `assets/symbols-3d/${SPRITES[name]}.png`, alt: LABEL[name] || name, draggable: 'false' });
 
-function paytable(pay = PAYTABLE) {
+function paytable(pay = PAYTABLE, name = 'Vault Rush 3D') {
   const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
     h('tr', {}, h('td', {}, img(n)), h('td', { text: LABEL[n] + (n === 'crown' ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
   );
   const jackpots = COIN_TABLE.filter((c) => c.jackpot).map((c) => `${c.jackpot} ×${c.mult}`).join(', ');
   modal({
-    title: 'Vault Rush 3D paytable',
+    title: `${name} paytable`,
     className: 'wide',
     body: h(
       'div',
@@ -114,6 +114,7 @@ async function playBoard(grid, bet, swapIn, swapOut, scale = 1) {
 
 const cfg = {
   title: 'VAULT RUSH 3D',
+  paytableName: 'Vault Rush 3D',
   tagline: `Real 3D drum reels. ${TRIGGER} or more bonus coins start Hold & Win.`,
   theme: 'vault',
   SYMBOLS,
@@ -126,7 +127,7 @@ const cfg = {
   pay: PAYTABLE,
   scale: 1,
   paytable() {
-    return paytable(this.pay);
+    return paytable(this.pay, this.paytableName);
   },
   async bonus({ grid, bet, S, kit, sceneEl, spinBtn, winEl, store, total }) {
     const cells = coinCells(grid);
@@ -163,7 +164,7 @@ export function mount(root, ctx) {
 }
 
 // Vault Rush Boost 3D: the same drum reels on the boosted paytable and coin scale (about 102% return).
-export const boostCfg = { ...cfg, title: 'VAULT RUSH BOOST 3D', pay: BOOST_PAYTABLE, scatterPay: BOOST_SCATTER_PAY, scale: 1.0314 };
+export const boostCfg = { ...cfg, title: 'VAULT RUSH BOOST 3D', paytableName: 'Vault Rush Boost 3D', pay: BOOST_PAYTABLE, scatterPay: BOOST_SCATTER_PAY, scale: 1.0314 };
 export function mountBoost(root, ctx) {
   return gem.mount(root, ctx, boostCfg);
 }

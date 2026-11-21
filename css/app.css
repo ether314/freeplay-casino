@@ -359,8 +359,9 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 /* phones: the paytable has five columns, so the icons and type shrink to fit inside the dialog */
 @media (max-width: 480px) {
   .modal:has(.paytable) { padding: 20px 16px; }
-  .paytable table { font-size: 14px; }
+  .paytable table { font-size: 13px; }
   .paytable td, .paytable th { padding: 3px 4px; }
+  .paytable td:first-child { padding: 3px 2px 3px 0; }
   .paytable td:nth-child(2) { padding-left: 6px; }
   .paytable img { width: 40px; height: 40px; }
   .paytable img.pt-sprite { width: 52px; height: 52px; margin: -6px 0; }
