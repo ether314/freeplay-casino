@@ -1,7 +1,7 @@
 // Dragon Tiger: one card goes to the Dragon and one to the Tiger. Bet on the higher card. A tie returns half the stake.
 // Odds and return are checked in tools/simulate-dragon.mjs: 96.1538% on either side.
 import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -104,6 +104,7 @@ export function mount(root, ctx) {
     }
     if (ret > 0) store.payout(ret);
     store.finishRound();
+    resultGlow(root, ret, stake);
     if (kind === 'lose') sfx('lose');
     else if (kind === 'push' || isQuietWin(ret, stake)) sfx('click');
     else {

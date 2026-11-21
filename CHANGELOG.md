@@ -3,6 +3,22 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Feel lane
+
+### Added
+
+- **Result glow on every game:** a round that returns more than the stake gets a short gold glow on its stage; a round
+  that returns less gets a brief dim. A push shows nothing. Off with reduced motion.
+- **Spin shimmer:** the slot machines (Gem Rush, the Sins, Vault Rush) get a light sheen across the cabinet while a spin runs.
+- **Crash climb tick:** a soft tick every 0.4 s while the multiplier climbs, so the climb has sound.
+- Sound stays as before: each game already had its win and loss sounds, and the Sound button still mutes everything.
+
+### Checked
+
+- Smoke test (`tools/playtest/smoke.cjs`): 23 routes with no page errors (f60b5f8); crash, roulette, plinko, keno and dice again after the crash tick.
+- Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
+- Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
+
 ## Unreleased: games lane, thirty-four new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
@@ -666,6 +682,34 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 
 - Nobody has played either mini-game for feel. Timing, hit size and the Stack Tower drop window need a person (see `REVIEW.md`).
 - The Progress page has not been checked on a real phone.
+
+## UI lane
+
+### Changed: phone-width lobby
+
+- The hero eyebrow ("Dollar tokens · play money only") stays on one line at phone width.
+- Filter chips are smaller on phones, so they take fewer rows.
+- The sound button shows a speaker icon while sound is off, instead of three flat bars that read as "...".
+- Blackjack and roulette on desktop: the 3D scenes no longer sit on a faint dark rectangle. The contact shadow under the table or wheel is smaller, so it no longer tints the whole canvas.
+- Blackjack on desktop: the 3D table shows its whole rail instead of being cut off along the bottom (the felt is 16:12 rather than 16:10).
+- On phones the crown logo (the link back to the lobby) is a 44px square target.
+- Paytables on 320px phones: the symbol column is hidden and the dialog is tighter, so the boosted machines' biggest prizes fit.
+- On a 320px phone the lobby no longer scrolls sideways: "Your numbers" wraps onto two lines inside its button.
+- Chuck-a-luck on a 360px phone: the three dice fit on the screen (they overflowed by 10px).
+- Paytables on phones: the last column (the biggest prizes) no longer runs past the edge of the dialog.
+- "Your numbers" is back in the top bar on phones. It had been hidden on every screen 760px wide or narrower, so phone players could not open their numbers from the lobby.
+- The top bar no longer runs past the edge of the screen on phones: the word "Freeplay" is hidden below 640px (the crown stays).
+- Keno on phones: the 80 numbers sit in 8 columns instead of 10, so the cells are 38px at 390px (was 30px). They are still under the 44px target: 44px cells would need a scrolling board.
+- Crash: the auto cash-out buttons are 44px tall on phones.
+- Phone touch targets: the filter chips, sound button, brand link, back and Paytable links, all buttons, bet steppers and the slot Turbo and Auto buttons are at least 44px.
+- Keyboard focus on a game tile is a lavender ring that keeps the tile's rounded corners (the old focus style squared them off).
+- The hero coin is narrower and sits at the right edge, so less of it shows behind the title.
+- Lobby tile titles and PLAY buttons line up across a row, even when one description wraps to two lines.
+- Lobby tiles in a row share one height: no gold gap under tiles with short descriptions.
+- European Roulette: the betting grid scales down to fit phone widths instead of scrolling sideways and cutting off the right-hand columns. Cells are smaller on phones; a tap target redesign would be a games-lane change.
+
+How it was checked: headless Chromium at 390px and 1280px, with no page errors and no sideways overflow.
+`tools/playtest/smoke.cjs` passed on dice, keno, slots and blackjack. Not checked on a real phone.
 
 ## PR 1: new games, rebalanced slots, themed machines, 3D asset pipeline
 

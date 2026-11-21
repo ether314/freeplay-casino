@@ -1,7 +1,7 @@
 // "Gem Rush": 5 reels x 3 rows, 10 paylines, wild crown, scatter star. Math lives in slots-math.js.
 // (Internal symbol keys keep their original names; the art and labels are gems.)
 import { h, fmt, modal, countUp, reducedMotion, isModalOpen, toast } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { randInt } from '../rng.js';
 import { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, PAYTABLE, SCATTER_PAY, LINES, WILD } from './slots-math.js';
 import { createReels, buildStage, clearWins, showWins } from './slotkit.js';
@@ -57,6 +57,7 @@ export function mount(root, ctx) {
     }
     busy = true;
     controls.busy(true);
+    spinning(kit.cabinet, true);
     clearWins(kit, rl);
     kit.winLines.textContent = 'Spinning…';
     countUp(winEl, 0, 200);
@@ -89,6 +90,8 @@ export function mount(root, ctx) {
     }
     controls.finish({ auto });
     busy = false;
+    spinning(kit.cabinet, false);
+    resultGlow(kit.cabinet, result.total, bet);
     controls.busy(false);
     return { spun: true, bet, total: result.total, feature: false };
   }
