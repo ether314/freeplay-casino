@@ -12,7 +12,8 @@ const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const ROLL_MS = 900;
 
-export function mount(root, ctx) {
+/** Shared by Over or Under Seven (95.83%) and its Boost (102.08%): same bets, different payout and labels. */
+export function mountOverUnder(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let side = 'over';
@@ -79,7 +80,7 @@ export function mount(root, ctx) {
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
     const total = faces[0] + faces[1];
     const won = wins(total, side);
-    const ret = returnFor(stake, total, side);
+    const ret = returnFor(stake, total, side, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     const label = `${faces.join(' · ')} = ${total}`;
@@ -110,12 +111,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game overunder' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Over or Under Seven' }), h('span', { class: 'muted small', text: 'Two dice · 95.83% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, diceEls), message),
       h('div', { class: 'dice-panel' }, h('div', { class: 'dice-modes' }, ...sideBtns)),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Win · ${PAY + 1}:1 total` }), h('span', { class: 'ck-pay', text: 'A seven · both lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Win · ${pay + 1}:1 total` }), h('span', { class: 'ck-pay', text: 'A seven · both lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'Two dice. Over wins on 8 to 12, Under on 2 to 6, and a total of 7 loses both. A win pays 1.3 to 1 on your stake, and the stake comes back. The return is 95.83% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
@@ -123,4 +124,13 @@ export function mount(root, ctx) {
       offSpace();
     },
   };
+}
+
+export function mount(root, ctx) {
+  return mountOverUnder(root, ctx, {
+    pay: PAY,
+    title: 'Over or Under Seven',
+    subtitle: 'Two dice · 95.83% return',
+    note: 'Two dice. Over wins on 8 to 12, Under on 2 to 6, and a total of 7 loses both. A win pays 1.3 to 1 on your stake, and the stake comes back. The return is 95.83% on average. Play money.',
+  });
 }

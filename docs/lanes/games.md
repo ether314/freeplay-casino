@@ -12,6 +12,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
 - Lucky Five (five-reel slot, three paylines): 96.1906% exact over 3,200,000 stops. `js/games/lucky5.js`, `lucky5-math.js`, `tools/simulate-lucky5.mjs`.
+- Over or Under Seven Boost (player-favoured dice): 102.0833% exact. `js/games/overunder-boost.js`, shares `mountOverUnder` in `overunder.js`.
 - Over or Under Seven (dice): 95.8333% exact over all 36 rolls. `js/games/overunder.js`, `overunder-math.js`, `tools/simulate-overunder.mjs`.
 - Ladder (climb with cash-out): 95.85% to 96.26% by cash-out point, cents rounded to nearest.
 - Ladder Boost (player-favoured climb): 101.76% to 102.40%. `js/games/ladder-boost.js`, shares `mountLadder` in `ladder.js`. `js/games/ladder.js`, `ladder-math.js`, `tools/simulate-ladder.mjs`.
