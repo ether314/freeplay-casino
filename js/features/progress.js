@@ -4,7 +4,9 @@ import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
 import { ACHIEVEMENTS, achievementCount } from './achievements.js';
 
-const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower' };
+const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw' };
+const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction'];
+const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points' };
 const KIND = { bet: 'Bet', win: 'Won', claim: 'Daily tokens' };
 
 const levelBar = (xp) => {
@@ -102,6 +104,24 @@ export function mount(root, ctx) {
       ),
       h('h3', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
       h('ul', { class: 'pg-achs' }, badges),
+      h('h3', { class: 'pg-h3', text: `Arcade bests · ${st.arcade.plays} plays` }),
+      h(
+        'div',
+        { class: 'pg-table-wrap' },
+        h(
+          'table',
+          { class: 'pg-table' },
+          h('thead', {}, h('tr', {}, h('th', { text: 'Mini-game' }), h('th', { text: 'Best' }))),
+          h(
+            'tbody',
+            {},
+            ARCADE_IDS.map((id) => {
+              const best = st.arcade.best[id];
+              return h('tr', {}, h('td', { text: GAME_NAMES[id] }), h('td', { class: 'num', text: best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}` }));
+            }),
+          ),
+        ),
+      ),
       h('h3', { class: 'pg-h3', text: 'Chip history' }),
       h('p', { class: 'muted small', text: `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser, newest first. Shows the last 40.` }),
       history.length
