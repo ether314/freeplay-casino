@@ -45,7 +45,8 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - [x] Backdrops: both redrawn from `backdrops.py`.
 - [x] Girls: all eight redrawn from `tools/assets/girls.py` (see `screenshots/girls-busts.png`).
 - [ ] Currency: main now shows ₿ across the app, but the README says dollar tokens ($). Ask the owner which is intended.
-- [ ] Crown on main reads as a cake with gems rather than a crown, and is about 5 MB. Needs a design pass.
+- [x] Crown: rebuilt with slimmer, taller spikes and sharper tips (about 3 MB).
+- [ ] Crown GLB export: the gold's roughness comes out as 1.0 (the micro-detail bump does not survive export), so GLB viewers show it matte. The sprites are unaffected. Fix in `studio.py`'s `gold()` when convenient.
 - [x] GIMP polish: GIMP 2.10.36 installed with your approval. All ten reel sprites are polished with `polish-all.sh`.
 - [ ] Crown GLB on main is about 5 MB and the star about 0.5 MB. Check the file sizes against the lobby's load time.
 - [ ] Sapphire is in `gem.py` but no game uses it.
@@ -59,6 +60,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - Gem glints softened and the coin file cut to 86 KB.
 - Redrew both stage backdrops from `backdrops.py`.
 - Merged main, which had its own art track; main's versions of the shared art files were kept.
+- Rebuilt the crown (`symbols-studio.py -- crown`), re-polished its sprite, and made its screenshot from that sprite.
 - Installed GIMP (with your approval), added a saturation lift to `polish.scm`, and polished all ten reel sprites.
 - Redrew the eight girls from `girls.py`, and regenerated the model screenshots from main's GLBs.
 - The lobby hero loads the Blender coin, with the old flat coin as a fallback.

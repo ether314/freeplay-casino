@@ -1,0 +1,115 @@
+// Five Card Deal: five cards are dealt face up from a fresh deck and paid by the best hand they make.
+// No draw and no choices. Paytable and hand ranks are in fivecard-math.js; checked in tools/simulate-fivecard.mjs: 96.1768%.
+import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { coinShower, winBanner } from '../fx.js';
+import { sfx } from '../audio.js';
+import { shuffle } from '../rng.js';
+import { MIN_BET } from '../store.js';
+import { isQuietWin, quietLine } from './playmode.js';
+import { classify, returnFor, RANK_LABEL, PAY, HAND } from './fivecard-math.js';
+
+const CHIPS = [100, 500, 1000, 5000];
+const SUITS = ['♠', '♥', '♦', '♣'];
+const DEAL_MS = 220;
+
+// Five cards must fit one row at 390px, so the hand is sized inline (the card styles in css/hilo.css are for one big card).
+const SIZE = 'width:64px;height:92px;padding:6px 7px;';
+const cardEl = (c) => h('div', { class: 'hl-card flip-in' + (Math.floor(c / 13) % 3 === 1 ? ' red' : ''), style: SIZE, 'aria-label': `${RANK_LABEL[c % 13]} of ${['spades', 'hearts', 'diamonds', 'clubs'][Math.floor(c / 13)]}` }, h('span', { class: 'hl-r', style: 'font-size:24px', text: RANK_LABEL[c % 13] }), h('span', { class: 'hl-s', style: 'font-size:20px', text: SUITS[Math.floor(c / 13)] }));
+
+export function mount(root, ctx) {
+  const { store } = ctx;
+  let bet = 500;
+  let busy = false;
+  const offSpace = onSpace(() => deal());
+
+  const slots = [0, 1, 2, 3, 4].map(() => h('div', { class: 'hl-slot', style: 'width:64px;height:92px' }, h('div', { class: 'hl-card ghost', style: SIZE })));
+  const message = h('div', { class: 'dice-message', text: 'Set your stake, then deal five cards.' });
+  const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
+  const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
+  const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
+  const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
+  const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
+  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
+  const payRows = ['PAIR', 'TWO_PAIR', 'TRIPS', 'STRAIGHT', 'FLUSH', 'FULL', 'QUADS', 'STRAIGHT_FLUSH'].map((k) => h('span', { class: 'ck-pay', text: `${HAND[k]} · ${PAY[k]}:1` }));
+
+  function setBet(v) {
+    if (busy) return;
+    bet = Math.max(0, Math.min(v, Math.floor(store.getState().balance / 100) * 100));
+    betEl.textContent = fmt(bet);
+    paint();
+  }
+
+  function paint() {
+    dealBtn.disabled = busy || bet < MIN_BET;
+    clearBtn.disabled = busy || bet === 0;
+    halfBtn.disabled = busy || bet < MIN_BET * 2;
+    dblBtn.disabled = busy || bet === 0;
+    chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
+  }
+
+  async function deal() {
+    if (busy) return;
+    if (!ctx.ensurePlayable()) return;
+    if (bet < MIN_BET) return toast('Pick a bet first.');
+    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    busy = true;
+    const stake = bet;
+    paint();
+    message.className = 'dice-message';
+    message.textContent = 'Dealing…';
+    const hand = shuffle(Array.from({ length: 52 }, (_, i) => i)).slice(0, 5);
+    for (let i = 0; i < 5; i++) {
+      slots[i].replaceChildren(cardEl(hand[i]));
+      sfx('card');
+      await sleep(DEAL_MS);
+    }
+    const { key, name } = classify(hand);
+    const ret = returnFor(stake, key);
+    if (ret > 0) store.payout(ret);
+    store.finishRound();
+    if (ret === 0) {
+      sfx('lose');
+      message.className = 'dice-message lose';
+      message.textContent = `${name}. Not a paying hand this time.`;
+    } else if (isQuietWin(ret, stake)) {
+      sfx('click');
+      message.className = 'dice-message';
+      message.textContent = `${name}. ${quietLine(ret, stake)}.`;
+    } else {
+      sfx('win');
+      message.className = 'dice-message win';
+      message.textContent = `${name}! You win ${fmt(ret - stake)}.`;
+      if (PAY[key] >= 40) {
+        coinShower(90);
+        winBanner(key === 'STRAIGHT_FLUSH' ? 'STRAIGHT FLUSH' : 'BIG HAND', ret - stake);
+      }
+    }
+    busy = false;
+    setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
+    paint();
+  }
+
+  paint();
+  root.append(
+    h(
+      'section',
+      { class: 'game fivecard' },
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Five Card Deal' }), h('span', { class: 'muted small', text: 'Best five-card hand · 96.18% return' })),
+      h('div', { class: 'hl-row fc-hand', style: 'flex-wrap:nowrap;gap:6px' }, slots),
+      message,
+      h('div', { class: 'ck-pays fc-pays' }, payRows),
+      h(
+        'div',
+        { class: 'bj-panel' },
+        chipRow,
+        h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn),
+      ),
+      h('p', { class: 'hint', text: 'Five cards, no draw. A pair pays only when it is jacks or better; a pair below jacks loses, like high card. Every deal is random from your browser’s crypto RNG. Play money.' }),
+    ),
+  );
+  return {
+    unmount() {
+      offSpace();
+    },
+  };
+}
