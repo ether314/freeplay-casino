@@ -1,0 +1,34 @@
+// The Seven Deadly Sins: seven slot machines on the Gem Rush engine. Each has its own name, colours and tagline.
+// They share nine symbols (the seven sins, a devil wild and a sigil scatter) and the same 99% paytable, so the house
+// edge is identical on every machine. The machines differ in look, not in odds.
+import * as slots from './slots.js';
+
+export const SIN_FILES = { cherry: 'sloth', lemon: 'gluttony', grape: 'envy', bell: 'greed', bar: 'wrath', seven: 'pride', diamond: 'lust', star: 'sigil', crown: 'devil' };
+export const SIN_LABELS = { cherry: 'Sloth', lemon: 'Gluttony', grape: 'Envy', bell: 'Greed', bar: 'Wrath', seven: 'Pride', diamond: 'Lust', star: 'Sigil', crown: 'Devil' };
+
+export const SINS = [
+  { id: 'pride', name: 'Pride', theme: 'sin-pride', tagline: 'Pride goes before the fall. Match 3 or more on any of 10 lines.' },
+  { id: 'greed', name: 'Greed', theme: 'sin-greed', tagline: 'Greed always wants a little more. Match 3 or more on any of 10 lines.' },
+  { id: 'wrath', name: 'Wrath', theme: 'sin-wrath', tagline: 'Wrath burns everything down. Match 3 or more on any of 10 lines.' },
+  { id: 'envy', name: 'Envy', theme: 'sin-envy', tagline: 'Envy wants what the others have. Match 3 or more on any of 10 lines.' },
+  { id: 'sloth', name: 'Sloth', theme: 'sin-sloth', tagline: 'Sloth waits for the big win. Match 3 or more on any of 10 lines.' },
+  { id: 'gluttony', name: 'Gluttony', theme: 'sin-gluttony', tagline: 'Gluttony takes another bite. Match 3 or more on any of 10 lines.' },
+  { id: 'lust', name: 'Lust', theme: 'sin-lust', tagline: 'Lust wants the rarest prize. Match 3 or more on any of 10 lines.' },
+];
+
+/** A mount function for one sin's machine. */
+export function sinMount(sin) {
+  return (root, ctx) =>
+    slots.mount(root, {
+      ...ctx,
+      theme: sin.theme,
+      tagline: sin.tagline,
+      title: sin.name.toUpperCase(),
+      heading: `${sin.name} · Seven Sins`,
+      assetDir: 'assets/sins',
+      files: SIN_FILES,
+      labels: SIN_LABELS,
+    });
+}
+
+export const mounts = Object.fromEntries(SINS.map((sin) => [sin.id, { mount: sinMount(sin) }]));

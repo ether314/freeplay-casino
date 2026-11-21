@@ -10,13 +10,18 @@ import { createPlayControls, pace, isQuietWin, quietLine } from './playmode.js';
 const BETS = [100, 200, 500, 1000, 2500, 5000];
 const LABEL = { cherry: 'Ruby', lemon: 'Topaz', grape: 'Amethyst', bell: 'Emerald', bar: 'Gold bars', seven: 'Lucky 7', diamond: 'Diamond', star: 'Star', crown: 'Crown' };
 
-const img = (name) => h('img', { src: `assets/symbols/${name}.svg`, alt: LABEL[name] || name, draggable: 'false' });
+// Symbol art and names come from the context, so the sin machines can reuse this screen with their own pictures.
 const rndSym = () => SYMBOLS[randInt(SYMBOLS.length)];
 
 export function mount(root, ctx) {
   const pay = ctx.pay ?? PAYTABLE; // the boosted variant passes its own paytable
   const scatterPay = ctx.scatterPay ?? SCATTER_PAY;
   const title = ctx.title ?? 'GEM RUSH';
+  const labels = ctx.labels ?? LABEL;
+  const files = ctx.files ?? {};
+  const dir = ctx.assetDir ?? 'assets/symbols';
+  const img = (name) => h('img', { src: `${dir}/${files[name] ?? name}.svg`, alt: labels[name] || name, draggable: 'false' });
+  const heading = ctx.heading ?? (title === 'GEM RUSH' ? 'Gem Rush' : 'Gem Rush Boost');
   const { store } = ctx;
   let betIdx = 2;
   let busy = false;
@@ -36,10 +41,10 @@ export function mount(root, ctx) {
   }
 
   const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx] });
-  const kit = buildStage({ title, tagline: 'Match 3 or more from the left on any of 10 lines.', reelsEl: rl.reelsEl, winEl, betEl, spinBtn, bump: setBet, store, tools: controls.el });
+  const kit = buildStage({ theme: ctx.theme ?? 'gem', title, tagline: ctx.tagline ?? 'Match 3 or more from the left on any of 10 lines.', reelsEl: rl.reelsEl, winEl, betEl, spinBtn, bump: setBet, store, tools: controls.el });
   controls.attach(kit.cabinet);
 
-  const describe = (w) => (w.type === 'scatter' ? `${w.count} Stars` : `${w.count}× ${LABEL[w.symbol]}`);
+  const describe = (w) => (w.type === 'scatter' ? `${w.count} ${labels.star ?? 'Stars'}` : `${w.count}× ${labels[w.symbol]}`);
 
   /** Plays one round. Resolves { spun, bet, total, feature } so an Auto run can decide whether to keep going. */
   async function spin({ auto = false } = {}) {
@@ -90,10 +95,10 @@ export function mount(root, ctx) {
 
   function showPaytable() {
     const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
-      h('tr', {}, h('td', {}, img(n)), h('td', { text: LABEL[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
+      h('tr', {}, h('td', {}, img(n)), h('td', { text: labels[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
     );
     modal({
-      title: `${title === 'GEM RUSH' ? 'Gem Rush' : 'Gem Rush Boost'} paytable`,
+      title: `${heading} paytable`,
       className: 'wide',
       body: h(
         'div',
@@ -119,7 +124,7 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game slots' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: ctx.title ? 'Gem Rush Boost' : 'Gem Rush' }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: heading }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       kit.stage,
       h('p', { class: 'hint', text: 'Space to spin · Turbo and Auto spins are optional and come with limits · Dollar tokens are play money' }),
     ),
