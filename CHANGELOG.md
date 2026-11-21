@@ -11,6 +11,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Filter chips are smaller on phones, so they take fewer rows.
 - The sound button shows a speaker icon while sound is off, instead of three flat bars that read as "...".
 - Blackjack on desktop: the 3D table shows its whole rail instead of being cut off along the bottom (the felt is 16:12 rather than 16:10).
+- Paytables on 320px phones: the symbol column is hidden and the dialog is tighter, so the boosted machines' biggest prizes fit.
 - On a 320px phone the lobby no longer scrolls sideways: "Your numbers" wraps onto two lines inside its button.
 - Chuck-a-luck on a 360px phone: the three dice fit on the screen (they overflowed by 10px).
 - Paytables on phones: the last column (the biggest prizes) no longer runs past the edge of the dialog.
