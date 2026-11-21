@@ -1,0 +1,138 @@
+// Horse Race: back one of six horses. Each horse has a 1-in-6 chance to win; a winning bet returns 5.76 times the stake.
+// Return: (1/6) × 5.76 = 96.0000%, checked in tools/simulate-horses.mjs. Whole cents for whole-dollar stakes.
+import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { coinShower, winBanner } from '../fx.js';
+import { sfx } from '../audio.js';
+import { randInt } from '../rng.js';
+import { MIN_BET } from '../store.js';
+import { isQuietWin, quietLine } from './playmode.js';
+
+export const HORSES = 6;
+export const MULTIPLE = 5.76;
+const COLOURS = ['#ff5d6c', '#ffd24a', '#22d283', '#7be8ff', '#b07aff', '#ff9ac8'];
+const CHIPS = [100, 500, 1000, 5000];
+const RACE_MS = 3200;
+
+/** Units returned on a win. */
+export const returnFor = (stake) => Math.round(stake * MULTIPLE);
+
+export function mount(root, ctx) {
+  const { store } = ctx;
+  let bet = 500;
+  let pick = 0;
+  let busy = false;
+  const offSpace = onSpace(() => race());
+
+  const lanes = COLOURS.map((c, i) => {
+    const horse = h('div', { class: 'hr-horse', style: `background:${c}`, text: String(i + 1) });
+    const lane = h('div', { class: 'hr-lane' + (i === pick ? ' mine' : '') }, horse);
+    return { lane, horse };
+  });
+  const track = h('div', { class: 'hr-track' }, lanes.map((l) => l.lane));
+  const message = h('div', { class: 'dice-message', text: 'Back a horse, set your stake, then race.' });
+  const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
+  const pickBtns = COLOURS.map((c, i) => h('button', { class: 'hr-pick' + (i === pick ? ' on' : ''), 'aria-pressed': String(i === pick), text: String(i + 1), style: `--c:${c}`, onclick: () => setPick(i) }));
+  const raceBtn = h('button', { class: 'btn btn-primary big', text: 'Race', onclick: () => race() });
+  const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
+  const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
+  const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
+  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
+
+  function setPick(i) {
+    if (busy) return;
+    pick = i;
+    pickBtns.forEach((b, k) => {
+      b.classList.toggle('on', k === i);
+      b.setAttribute('aria-pressed', String(k === i));
+    });
+    lanes.forEach((l, k) => l.lane.classList.toggle('mine', k === i));
+  }
+
+  function setBet(v) {
+    if (busy) return;
+    bet = Math.max(0, Math.min(v, Math.floor(store.getState().balance / 100) * 100));
+    betEl.textContent = fmt(bet);
+    paint();
+  }
+
+  function paint() {
+    raceBtn.disabled = busy || bet < MIN_BET;
+    clearBtn.disabled = busy || bet === 0;
+    halfBtn.disabled = busy || bet < MIN_BET * 2;
+    dblBtn.disabled = busy || bet === 0;
+    pickBtns.forEach((b) => (b.disabled = busy));
+    chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
+  }
+
+  async function race() {
+    if (busy) return;
+    if (!ctx.ensurePlayable()) return;
+    if (bet < MIN_BET) return toast('Pick a bet first.');
+    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    busy = true;
+    const stake = bet;
+    paint();
+    message.className = 'dice-message';
+    message.textContent = 'They’re off…';
+    const winner = randInt(HORSES);
+    sfx('spin');
+    // each horse runs to its own finish; the winner is decided before the race starts
+    lanes.forEach((l, i) => {
+      const dist = i === winner ? 0.92 : 0.6 + (((i * 37) % 23) / 100);
+      // move the horse across its lane: left is a share of the lane, less the horse's own width
+      l.horse.style.transition = reducedMotion() ? 'none' : `left ${RACE_MS}ms cubic-bezier(.25,.6,.3,1)`;
+      requestAnimationFrame(() => (l.horse.style.left = `calc(4px + ${dist} * (100% - 38px))`));
+    });
+    if (!reducedMotion()) await sleep(RACE_MS + 150);
+    else await sleep(50);
+
+    const won = winner === pick;
+    const ret = won ? returnFor(stake) : 0;
+    if (ret > 0) store.payout(ret);
+    store.finishRound();
+    lanes.forEach((l, i) => l.lane.classList.toggle('winner', i === winner));
+    if (!won) {
+      sfx('lose');
+      message.className = 'dice-message lose';
+      message.textContent = `Horse ${winner + 1} wins. Not this time.`;
+    } else if (isQuietWin(ret, stake)) {
+      sfx('click');
+      message.className = 'dice-message';
+      message.textContent = `Horse ${winner + 1} wins. ${quietLine(ret, stake)}.`;
+    } else {
+      sfx('cashout');
+      message.className = 'dice-message win';
+      message.textContent = `Horse ${winner + 1} wins! You win ${fmt(ret - stake)}.`;
+      if (ret >= stake * 5) {
+        coinShower(70);
+        winBanner('PHOTO FINISH', ret - stake);
+      }
+    }
+    busy = false;
+    setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
+    lanes.forEach((l) => {
+      l.horse.style.transition = 'none';
+      l.horse.style.left = '4px';
+      l.lane.classList.remove('winner');
+    });
+    paint();
+  }
+
+  paint();
+  root.append(
+    h(
+      'section',
+      { class: 'game horses' },
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Horse Race' }), h('span', { class: 'muted small', text: 'Six horses · 96% return' })),
+      h('div', { class: 'hr-screen' }, track, message),
+      h('div', { class: 'hr-picks' }, h('span', { class: 'label', text: 'YOUR HORSE' }), pickBtns),
+      h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), raceBtn)),
+      h('p', { class: 'hint', text: 'Each horse has a one-in-six chance. A winning bet returns 5.76 times the stake, so the return is 96% on average.' }),
+    ),
+  );
+  return {
+    unmount() {
+      offSpace();
+    },
+  };
+}

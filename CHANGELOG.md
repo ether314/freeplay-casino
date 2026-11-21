@@ -16,6 +16,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 | Plinko | 96% | exact, `tools/simulate-plinko.mjs` |
 | Mines | 96% at every cash-out point | exact, `tools/simulate-mines.mjs` |
 | Keno | 96% | exact, `tools/simulate-keno.mjs` |
+| Horse Race | 96.0000% (one in six, win returns 5.76x) | exact, `tools/simulate-horses.mjs` |
 | Chuck-a-luck | 96.0000% (one match 1:1, two 2:1, three 11.36:1) | exact, `tools/simulate-chuck.mjs` |
 | Dragon Tiger | 96.15% (a tie returns half the stake) | exact, `tools/simulate-dragon.mjs` |
 
