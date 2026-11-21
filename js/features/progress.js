@@ -1,0 +1,192 @@
+// The Progress page (#/progress) and the small progress card in the lobby: level, daily bonus, achievements,
+// chip history and settings. Everything here is local and play money: XP and points never become tokens.
+import * as store from '../store.js';
+import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
+import { ACHIEVEMENTS, achievementCount } from './achievements.js';
+
+const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw' };
+const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction'];
+const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points' };
+const KIND = { bet: 'Bet', win: 'Won', claim: 'Daily tokens' };
+
+const levelBar = (xp) => {
+  const level = store.levelFor(xp);
+  const from = store.xpForLevel(level);
+  const to = store.xpForLevel(level + 1);
+  const pct = Math.min(100, Math.round(((xp - from) / (to - from)) * 100));
+  return { level, pct, now: xp - from, need: to - from };
+};
+
+function challengeLine() {
+  const c = store.challenge();
+  if (c.done) return 'Done today. The next challenge is tomorrow.';
+  if (c.ready) return 'Complete: claim your XP.';
+  return `${c.rounds} of ${c.goal} table rounds today.`;
+}
+
+function dailyLine() {
+  return store.canClaimDailyBonus() ? 'Ready: claim your daily XP bonus' : 'Claimed today. The next bonus is tomorrow.';
+}
+
+/** Compact card for the lobby. Returns { el, dispose } so the lobby can stop listening when it unmounts. */
+export function progressCard() {
+  const levelEl = h('strong', { class: 'pg-level' });
+  const bar = h('i');
+  const line = h('p', { class: 'muted small' });
+  const nextLine = h('p', { class: 'pg-next small' });
+  const render = () => {
+    const st = store.getState();
+    const lb = levelBar(st.xp);
+    levelEl.textContent = `Level ${lb.level}`;
+    bar.style.width = lb.pct + '%';
+    const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
+    line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
+    nextLine.textContent = next ? `Next: ${next.name}. ${next.text}` : 'Every achievement is unlocked.';
+  };
+  const off = store.subscribe(render);
+  render();
+  const el = h(
+    'section',
+    { class: 'pg-card', 'aria-label': 'Your progress' },
+    h('div', { class: 'pg-card-top' }, h('span', { class: 'pg-eyebrow', text: 'YOUR PROGRESS' }), levelEl),
+    h('div', { class: 'pg-bar', role: 'presentation' }, bar),
+    line,
+    nextLine,
+    h('a', { class: 'btn btn-ghost pg-open', href: '#/progress', text: 'Achievements, chip history and settings' }),
+  );
+  return { el, dispose: off };
+}
+
+/** The full page. Re-renders itself on every store change while it is open. */
+export function mount(root, ctx) {
+  const page = h('section', { class: 'pg-page' });
+  root.append(page);
+  let filter = 'all'; // chip history filter: all | bet | win | claim
+
+  function render() {
+    const st = store.getState();
+    const lb = levelBar(st.xp);
+    const history = store.getHistory().filter((e) => filter === 'all' || e.k === filter).slice(0, 40);
+    const filterBtns = [['all', 'All'], ['bet', 'Bets'], ['win', 'Wins'], ['claim', 'Daily tokens']].map(([id, label]) =>
+      h('button', { class: 'btn btn-ghost pg-filter' + (filter === id ? ' on' : ''), 'aria-pressed': filter === id ? 'true' : 'false', text: label, onclick: () => { filter = id; render(); } }),
+    );
+    const claimBtn = h('button', {
+      class: 'btn btn-primary',
+      text: store.canClaimDailyBonus() ? 'Claim 25 XP' : 'Claimed today',
+      disabled: !store.canClaimDailyBonus(),
+      onclick: () => {
+        const xp = store.claimDailyBonus();
+        if (xp) toast(`+${xp} XP daily bonus`);
+      },
+    });
+
+    const badges = ACHIEVEMENTS.map((a) => {
+      const when = st.achievements[a.id];
+      return h(
+        'li',
+        { class: 'pg-ach' + (when ? ' on' : '') },
+        h('strong', { text: a.name }),
+        h('span', { class: 'muted small', text: a.text }),
+        h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${new Date(when).toLocaleDateString()} · +${a.xp} XP` : `Locked · ${a.xp} XP` }),
+      );
+    });
+
+    const rows = history.map((e) => {
+      const game = e.g ? (ctx.games.find((g) => g.id === e.g)?.name ?? GAME_NAMES[e.g] ?? e.g) : 'Lobby';
+      const signed = e.k === 'bet' ? -e.a : e.a;
+      const time = new Date(e.t);
+      return h(
+        'tr',
+        {},
+        h('td', { class: 'small muted', text: time.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) }),
+        h('td', { text: KIND[e.k] || e.k }),
+        h('td', { text: game }),
+        h('td', { class: 'num ' + (signed > 0 ? 'up' : signed < 0 ? 'down' : ''), text: fmtSigned(signed) }),
+        h('td', { class: 'num', text: fmt(e.b) }),
+      );
+    });
+
+    const quiet = h('input', { type: 'checkbox', checked: !!st.settings.quietToasts, onchange: (e) => store.setSetting('quietToasts', e.target.checked) });
+    const calm = h('input', { type: 'checkbox', checked: !!st.settings.reducedEffects, onchange: (e) => store.setSetting('reducedEffects', e.target.checked) });
+
+    page.replaceChildren(
+      h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }),
+      h('header', { class: 'pg-head' }, h('h2', { text: 'Your progress' }), h('p', { class: 'muted', text: 'Play money only. XP, level and achievements never add dollar tokens and never cash out.' })),
+      h(
+        'div',
+        { class: 'pg-top' },
+        h('div', { class: 'pg-level-box' }, h('span', { class: 'pg-eyebrow', text: 'LEVEL' }), h('strong', { class: 'pg-big', text: String(lb.level) }), h('div', { class: 'pg-bar' }, h('i', { style: `width:${lb.pct}%` })), h('p', { class: 'muted small', text: `${lb.now} of ${lb.need} XP to level ${lb.level + 1} · ${st.xp} XP total` })),
+        h(
+          'div',
+          { class: 'pg-daily' },
+          h('span', { class: 'pg-eyebrow', text: 'TODAY\u2019S CHALLENGE' }),
+          h('p', { text: challengeLine() }),
+          h('button', {
+            class: 'btn btn-primary',
+            text: `Claim ${store.CHALLENGE_XP} XP`,
+            disabled: !store.challenge().ready,
+            onclick: () => {
+              const xp = store.claimChallenge();
+              if (xp) toast(`+${xp} XP for today's challenge`);
+            },
+          }),
+          h('p', { class: 'muted small', text: `Play ${store.CHALLENGE_ROUNDS} table rounds in one day (mini-games do not count). Once a day, for XP.` }),
+        ),
+        h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' })),
+      ),
+      h('h3', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
+      h('ul', { class: 'pg-achs' }, badges),
+      h('h3', { class: 'pg-h3', text: `Arcade bests · ${st.arcade.plays} plays` }),
+      h(
+        'div',
+        { class: 'pg-table-wrap' },
+        h(
+          'table',
+          { class: 'pg-table' },
+          h('thead', {}, h('tr', {}, h('th', { text: 'Mini-game' }), h('th', { text: 'Best' }), h('th', { class: 'num', text: 'Plays' }))),
+          h(
+            'tbody',
+            {},
+            ARCADE_IDS.map((id) => {
+              const best = st.arcade.best[id];
+              return h('tr', {}, h('td', { text: GAME_NAMES[id] }), h('td', { text: best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}` }), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
+            }),
+          ),
+        ),
+      ),
+      h('h3', { class: 'pg-h3', text: 'Chip history' }),
+      h('p', { class: 'muted small', text: `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser, newest first. Shows up to 40.` }),
+      h('div', { class: 'pg-filters' }, filterBtns),
+      history.length
+        ? h('div', { class: 'pg-table-wrap' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'When' }), h('th', { text: 'Move' }), h('th', { text: 'Where' }), h('th', { text: 'Amount' }), h('th', { text: 'Balance after' }))), h('tbody', {}, rows)))
+        : h('p', { class: 'muted', text: filter === 'all' ? 'No chips have moved yet. Your first bet will show up here.' : 'No moves of this kind yet.' }),
+      h('h3', { class: 'pg-h3', text: 'Settings' }),
+      h('label', { class: 'pg-setting' }, calm, h('span', { text: 'Fewer flashes and shakes in mini-games (your system reduce-motion setting is always respected)' })),
+      h('label', { class: 'pg-setting' }, quiet, h('span', { text: 'Quiet achievement pop-ups (they are still recorded, and their XP still counts)' })),
+      h('div', { class: 'pg-setting' }, h('button', { class: 'btn btn-ghost', text: 'Reset progress…', onclick: confirmReset }), h('span', { class: 'muted small', text: 'Clears XP, level, chip history, arcade bests and today’s bonus. Keeps your balance, limits, breaks, lifetime stats and achievements.' })),
+    );
+  }
+
+  async function confirmReset() {
+    const choice = await modal({
+      title: 'Reset progress?',
+      body: h('p', { text: 'This clears your XP and level, chip history, arcade bests and the daily bonus day. Achievements stay. Your balance, limits and breaks are not touched.' }),
+      actions: [
+        { label: 'Keep it', value: false, subtle: true },
+        { label: 'Reset progress', value: true, primary: true },
+      ],
+    });
+    if (choice) {
+      store.resetProgress();
+      toast('Progress reset');
+    }
+  }
+
+  const off = store.subscribe(render);
+  render();
+  return {
+    unmount() {
+      off();
+    },
+  };
+}

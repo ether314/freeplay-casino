@@ -51,7 +51,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, thirty-six new games
+## Unreleased: games lane, thirty-seven new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -121,6 +121,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   hands (`tools/simulate-redfive.mjs`).
 - **Face Cards** (table, card): three cards; two faces pay 6:1, three faces 11.5:1. Return 96.0633%, exact over all 22,100
   hands (`tools/simulate-faces.mjs`).
+- **Red Five Boost** (player-favoured, card): Red Five with four reds paying 4.4:1. Return 102.0228%, exact
+  (`tools/simulate-redfive.mjs`).
 - **Two Dice Total** (dice): pick a total of two dice from 2 to 12; each total pays its odds. Return 96.00% on most totals and
   95.97% on 5 and 9, because payouts are rounded down to whole cents (`tools/simulate-twodice.mjs`).
 - **Lucky Five** (slot): five reels, three paylines, each line pays its own bet from the left. Return 96.1906%, exact over all
@@ -678,6 +680,46 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - Sound: the card and win sounds on this table have not been listened to.
 - Motion: the card reveal has been measured from screenshots only; nobody has watched it.
 - The road and the zone glow have not been checked on a touch device.
+## Features lane: mini-games and player progress
+
+### Added: arcade mini-games (points and XP only, no tokens)
+
+- **Whack-a-Gem:** nine holes, 30 seconds. Gems are worth 10, crowns 30, bombs cost 15. Misses are free.
+- **Stack Tower:** drop each slab on the one below. The overhang is cut away, a perfect drop keeps its full width, and a
+  miss ends the tower. Press, tap or Space to drop.
+- **Gem Pairs:** a 4×4 memory game with eight pairs of the casino symbols. Fewer attempts score more (120 for a perfect run).
+- **Quick Draw:** five rounds of tap-on-green. Tapping early restarts the round. Score is 600 minus your average reaction in ms.
+- **Settings:** a "Quiet achievement pop-ups" switch. Achievements are still recorded and their XP still counts.
+- **Progress page:** the Arcade bests table shows how many times each mini-game has been played.
+- **Daily challenge:** play 10 table rounds in one day to claim 30 XP, once a day. Mini-games do not count.
+- **Lobby:** the progress card names your next locked achievement.
+- **Progress page:** chip history can be filtered to All, Bets, Wins or Daily tokens.
+- **Progress page:** an Arcade bests table lists each mini-game's best score and the total number of plays.
+- All four are in the lobby under the **Free play** filter, next to the other points-only games, keep their best score across reloads, and respect the same
+  break and limit lock as the tables.
+
+### Added: progress
+
+- **Progress page** (`#/progress`, also linked from a card at the top of the lobby): level and XP bar, the daily bonus,
+  20 achievements (Sharp eyes for Gem Pairs, Lightning for Quick Draw, Sampler for playing all four mini-games), and chip history (the last 200 bets, wins and daily top-ups, with the game each one was placed in).
+- **Level:** one XP per round, plus XP from mini-games and achievements. Level L starts at 25 × (L−1)² XP.
+- **Daily bonus:** one claim a day for 25 XP. It is XP, not tokens, and there are no streaks.
+- **Achievements** are permanent. Each one grants a little XP, and a toast announces it when it unlocks.
+- **Settings:** fewer flashes and shakes in mini-games (the system reduce-motion setting is always honoured), and
+  **Reset progress**, which clears XP, level, chip history, arcade bests and the daily bonus day. It keeps the balance,
+  limits, breaks, lifetime stats and achievements.
+
+### How it was checked
+
+- `tools/playtest/smoke.cjs` on Whack-a-Gem, Stack Tower, Dice Roll and Blackjack: no page errors.
+- A headless-browser run of the features (not committed): both mini-games play to the end, best scores survive a reload,
+  the daily bonus and Progress page work, reset keeps the balance and limits, and the new screens have no sideways scroll
+  at 390px.
+
+### Not checked
+
+- Nobody has played either mini-game for feel. Timing, hit size and the Stack Tower drop window need a person (see `REVIEW.md`).
+- The Progress page has not been checked on a real phone.
 
 ## UI lane
 

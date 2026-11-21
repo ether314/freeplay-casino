@@ -1,0 +1,137 @@
+// Gem Pairs: a 4×4 memory game with eight pairs of the casino symbols. Fewer attempts score more.
+// Points and XP only. Nothing here touches the dollar-token balance.
+import * as store from '../store.js';
+import { h } from '../ui.js';
+import { frame } from './frame.js';
+
+const ID = 'memory';
+const SYMBOLS = ['diamond', 'cherry', 'bell', 'coin', 'crown', 'seven', 'star', 'bar'];
+const IDEAL = 8; // attempts if every pair is found at once
+const top = 120; // score for the ideal run; each extra attempt costs 4
+
+const shuffle = (a) => {
+  const b = a.slice();
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+};
+
+export function scoreFor(attempts) {
+  return Math.max(0, top - 4 * Math.max(0, attempts - IDEAL));
+}
+
+export function mount(root, ctx) {
+  const fr = frame({
+    title: 'Gem Pairs',
+    rules: 'Find the eight matching pairs. Each attempt costs a little, so fewer attempts score more. The top score is 120.',
+  });
+  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
+  root.append(fr.el);
+  fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
+  fr.time.textContent = '';
+
+  const grid = h('div', { class: 'gp-grid' });
+  fr.board.append(grid);
+
+  let cards = [];
+  let open = [];
+  let matched = 0;
+  let attempts = 0;
+  let busy = false;
+  let running = false;
+  let timers = [];
+
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+  function flip(c) {
+    if (!running || busy || c.up || c.gone) return;
+    c.up = true;
+    c.el.classList.add('up');
+    open.push(c);
+    if (open.length < 2) return;
+    attempts += 1;
+    fr.score.textContent = String(scoreFor(attempts));
+    busy = true;
+    const [a, b] = open;
+    if (a.sym === b.sym) {
+      later(() => {
+        a.gone = b.gone = true;
+        a.el.classList.add('match');
+        b.el.classList.add('match');
+        matched += 1;
+        open = [];
+        busy = false;
+        if (matched === SYMBOLS.length) finish();
+      }, 380);
+    } else {
+      later(() => {
+        a.up = b.up = false;
+        a.el.classList.remove('up');
+        b.el.classList.remove('up');
+        open = [];
+        busy = false;
+      }, 800);
+    }
+  }
+
+  function deal() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    grid.replaceChildren();
+    const deck = shuffle([...SYMBOLS, ...SYMBOLS]);
+    cards = deck.map((sym) => {
+      const img = h('img', { src: `assets/symbols/${sym}.svg`, alt: '', draggable: 'false' });
+      const el = h('button', { class: 'gp-card', 'aria-label': 'Hidden card', onclick: () => flip(c) }, h('span', { class: 'gp-back' }), h('span', { class: 'gp-front' }, img));
+      const c = { sym, el, up: false, gone: false };
+      return c;
+    });
+    grid.replaceChildren(...cards.map((c) => c.el));
+    open = [];
+    matched = 0;
+    attempts = 0;
+    busy = false;
+  }
+
+  function start() {
+    if (!ctx.ensurePlayable()) return;
+    deal();
+    fr.hide();
+    fr.score.textContent = String(scoreFor(0));
+    running = true;
+  }
+
+  function finish() {
+    running = false;
+    const score = scoreFor(attempts);
+    const xp = 10 + Math.min(40, Math.floor(score / 5));
+    const r = store.recordArcade(ID, score, xp);
+    fr.best.textContent = String(r.best);
+    const heading = r.newBest && score > 0 ? 'New best!' : 'All pairs found';
+    later(() => {
+      fr.show(heading, `You found every pair in ${attempts} attempts: ${score} points and ${xp} XP.`, [
+        { label: 'Play again', primary: true, onClick: start },
+        { label: 'Lobby', onClick: () => (location.hash = '#/') },
+      ]);
+    }, 500);
+  }
+
+  fr.show('Gem Pairs', 'Turn two cards at a time. Find all eight pairs in as few attempts as you can.', [{ label: 'Start', primary: true, onClick: start }]);
+
+  return {
+    unmount() {
+      running = false;
+      timers.forEach(clearTimeout);
+    },
+  };
+}
+
+/** Tile art for the lobby: two face-down cards and one face-up gem. */
+export const art = () =>
+  h(
+    'div',
+    { class: 'art art-memory' },
+    h('div', { class: 'art-rays' }),
+    h('div', { class: 'gp-tile' }, h('span', { class: 'gp-t back' }), h('span', { class: 'gp-t front' }, h('img', { src: 'assets/symbols/diamond.svg', alt: '', draggable: 'false' })), h('span', { class: 'gp-t back' })),
+  );

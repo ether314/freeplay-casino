@@ -1,0 +1,116 @@
+// Quick Draw: five rounds. The stage waits, then turns green. Tap as soon as it does.
+// Tapping early restarts that round. Score = 600 minus your average reaction in milliseconds (never below 0).
+// Points and XP only. Nothing here touches the dollar-token balance.
+import * as store from '../store.js';
+import { h } from '../ui.js';
+import { frame } from './frame.js';
+
+const ID = 'reaction';
+const ROUNDS = 5;
+const CEIL = 600;
+
+export const scoreFor = (avgMs) => Math.max(0, Math.round(CEIL - avgMs));
+
+export function mount(root, ctx) {
+  const fr = frame({
+    title: 'Quick Draw',
+    rules: 'Wait for the green. Tap as soon as it shows. Tapping early restarts that round. Five rounds; a quick average scores higher.',
+  });
+  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
+  root.append(fr.el);
+  fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
+  fr.time.textContent = '';
+
+  const pad = h('button', { class: 'qd-pad', 'aria-label': 'Reaction pad', onpointerdown: onTap, onclick: (e) => { if (e.detail === 0) onTap(e); } });
+  const label = h('span', { class: 'qd-label', text: '' });
+  pad.append(label);
+  fr.board.append(pad);
+
+  let times = [];
+  let phase = 'idle'; // idle | wait | go | done
+  let goAt = 0;
+  let timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+  function setPad(state, text) {
+    pad.className = 'qd-pad ' + state;
+    label.textContent = text;
+  }
+
+  function startRound() {
+    phase = 'wait';
+    setPad('wait', 'Wait for green…');
+    fr.score.textContent = String(scoreFor(avg()));
+    later(
+      () => {
+        if (phase !== 'wait') return;
+        phase = 'go';
+        goAt = performance.now();
+        setPad('go', 'TAP!');
+      },
+      1200 + Math.random() * 2800,
+    );
+  }
+
+  const avg = () => (times.length ? times.reduce((a, b) => a + b, 0) / times.length : 0);
+
+  function onTap(e) {
+    if (e && e.button) return;
+    if (phase === 'wait') {
+      // Too early: restart this round.
+      timers.forEach(clearTimeout);
+      timers = [];
+      setPad('early', 'Too early. Wait for green…');
+      later(startRound, 700);
+      return;
+    }
+    if (phase !== 'go') return;
+    const ms = performance.now() - goAt;
+    times.push(ms);
+    setPad('hit', `${Math.round(ms)} ms`);
+    fr.score.textContent = String(scoreFor(avg()));
+    phase = 'idle';
+    if (times.length === ROUNDS) {
+      later(finish, 700);
+    } else {
+      later(startRound, 900);
+    }
+  }
+
+  function start() {
+    if (!ctx.ensurePlayable()) return;
+    timers.forEach(clearTimeout);
+    timers = [];
+    times = [];
+    fr.hide();
+    fr.score.textContent = '0';
+    startRound();
+  }
+
+  function finish() {
+    phase = 'done';
+    const score = scoreFor(avg());
+    const xp = 10 + Math.min(40, Math.floor(score / 10));
+    const r = store.recordArcade(ID, score, xp);
+    fr.best.textContent = String(r.best);
+    setPad('idle', 'Done');
+    const heading = r.newBest && score > 0 ? 'New best!' : 'Quick Draw';
+    fr.show(heading, `Average ${Math.round(avg())} ms over ${ROUNDS} rounds: ${score} points and ${xp} XP.`, [
+      { label: 'Play again', primary: true, onClick: start },
+      { label: 'Lobby', onClick: () => (location.hash = '#/') },
+    ]);
+  }
+
+  setPad('idle', 'Ready');
+  fr.show('Quick Draw', 'Five rounds. Wait for the green, then tap as fast as you can.', [{ label: 'Start', primary: true, onClick: start }]);
+
+  return {
+    unmount() {
+      phase = 'done';
+      timers.forEach(clearTimeout);
+    },
+  };
+}
+
+/** Tile art for the lobby: a green signal light. */
+export const art = () => h('div', { class: 'art art-reaction' }, h('div', { class: 'art-rays' }), h('div', { class: 'qd-tile' }, h('span', { class: 'qd-light' })));

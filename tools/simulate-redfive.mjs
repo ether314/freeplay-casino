@@ -1,6 +1,6 @@
 // Exact check of Red Five: enumerates all C(52,5) = 2,598,960 five-card hands from a fresh deck.
 // The red count and payout come from js/games/redfive-math.js, the same code the game runs.
-import { redCount, returnFor, PAY } from '../js/games/redfive-math.js';
+import { redCount, returnFor, PAY, BOOST_PAY } from '../js/games/redfive-math.js';
 
 let hands = 0;
 let back = 0;
@@ -17,3 +17,14 @@ for (let a = 0; a < 52; a++)
         }
 console.log(`hands: ${hands.toLocaleString('en-US')}; red counts ${JSON.stringify(counts)}`);
 console.log(`Red Five return: ${((back / 100 / hands) * 100).toFixed(4)}%  (pays ${JSON.stringify(PAY)})`);
+// Player-favoured variant: the same hands on the boosted paytable.
+let boost = 0;
+for (let a = 0; a < 52; a++)
+  for (let b = a + 1; b < 52; b++)
+    for (let c = b + 1; c < 52; c++)
+      for (let d = c + 1; d < 52; d++)
+        for (let e = d + 1; e < 52; e++) {
+          const k = redCount([a, b, c, d, e]);
+          boost += BOOST_PAY[k] ? Math.round(100 * (1 + BOOST_PAY[k])) : 0;
+        }
+console.log(`Red Five Boost return: ${((boost / 100 / hands) * 100).toFixed(4)}%  (pays ${JSON.stringify(BOOST_PAY)})`);

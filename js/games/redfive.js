@@ -16,7 +16,8 @@ const SIZE = 'width:64px;height:92px;padding:6px 7px;';
 
 const cardEl = (c) => h('div', { class: 'hl-card flip-in' + (Math.floor(c / 13) % 3 === 1 ? ' red' : ''), style: SIZE, 'aria-label': `${RANK[c % 13]} of ${['spades', 'hearts', 'diamonds', 'clubs'][Math.floor(c / 13)]}` }, h('span', { class: 'hl-r', style: 'font-size:24px', text: RANK[c % 13] }), h('span', { class: 'hl-s', style: 'font-size:20px', text: SYMS[Math.floor(c / 13)] }));
 
-export function mount(root, ctx) {
+/** Shared by Red Five (96%) and Red Five Boost (102%): same deal, different paytable and labels. */
+export function mountRedFive(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -68,7 +69,7 @@ export function mount(root, ctx) {
       if (!reducedMotion()) await sleep(DEAL_MS);
     }
     const k = redCount(hand);
-    const ret = returnFor(stake, k);
+    const ret = returnFor(stake, k, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (ret === 0) {
@@ -98,12 +99,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game redfive' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Red Five' }), h('span', { class: 'muted small', text: 'Five cards · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       rowEl,
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Four reds · ${PAY[4]}:1` }), h('span', { class: 'ck-pay', text: `Five reds · ${PAY[5]}:1` }), h('span', { class: 'ck-pay', text: 'Otherwise · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Four reds · ${pay[4]}:1` }), h('span', { class: 'ck-pay', text: `Five reds · ${pay[5]}:1` }), h('span', { class: 'ck-pay', text: 'Otherwise · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Five cards from a full deck. Four red cards pay 4 to 1 and five red cards pay 7.4 to 1, with the stake back. Anything else loses. The return is 96.04% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
@@ -111,4 +112,13 @@ export function mount(root, ctx) {
       offSpace();
     },
   };
+}
+
+export function mount(root, ctx) {
+  return mountRedFive(root, ctx, {
+    pay: PAY,
+    title: 'Red Five',
+    subtitle: 'Five cards · 96% return',
+    note: 'Five cards from a full deck. Four red cards pay 4 to 1 and five red cards pay 7.4 to 1, with the stake back. Anything else loses. The return is 96.04% on average. Play money.',
+  });
 }
