@@ -45,6 +45,7 @@ Done when each mini-game and feature works in the lobby, survives a page reload,
       at 25 XP; the reduced-effects setting reaches the mini-game frame; reset keeps balance, limits and achievements
 - [x] Phone width (390px): no sideways scroll on the lobby, Progress, Whack-a-Gem or Stack Tower (headless, not a real phone)
 - [x] Touch input (headless, phone profile with real touch events): Whack-a-Gem, Stack Tower, Gem Pairs and Quick Draw respond to taps; no sideways scroll at 390px
+- [x] Storage blocked (private-window case): lobby, a mini-game and the Progress page render and play with no page errors; progress is kept in memory for that visit only
 - [ ] Mini-game feel and the Progress page on a real phone: a person needs to check (see REVIEW.md)
 
 ## Goal changes
