@@ -23,10 +23,15 @@ banner, and reduced-motion checks in `fx.js`.
 
 - [x] Result glow and loss dim on a game's stage (`resultGlow` in `js/fx.js`, `css/motion.css`).
 - [x] Spin shimmer while a round runs (`spinning` in `js/fx.js`).
-- [ ] Hook each game's result point to `resultGlow` (in progress).
+- [x] Hook each game's result point to `resultGlow` (commit f60b5f8; roulette not yet verified in a real round).
 - [ ] Spin events for games without reels: plinko drop, horse race start, keno draws, crash climb.
 - [ ] Check reduced-motion in a headless browser (animations off, sound still on).
 - [ ] Credits note for any file added to `assets/audio/` (none so far: all sound is synthesized).
+
+## Smoke runs
+
+- f60b5f8, full run (23 routes): no page or console errors. Roulette got 0 clicks and the `sins` route is not a real
+  route (use `pride`), so neither result hook was exercised. Pushed before the run finished, on the owner's instruction.
 
 ## Changes to goal
 
