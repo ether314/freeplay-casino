@@ -31,6 +31,7 @@ import * as chuckaluck from './games/chuckaluck.js';
 import * as horses from './games/horses.js';
 import * as baccarat from './games/baccarat.js';
 import * as gemstack from './games/gemstack.js';
+import * as coinpusher from './games/coinpusher.js';
 
 const GAMES = [
   { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: slots, art: lobby.artSlots },
@@ -57,6 +58,7 @@ const GAMES = [
   { id: 'horses', name: 'Horse Race', cat: 'table', blurb: 'Six horses · one in six · 96% return', mod: horses, art: lobby.artHorses },
   { id: 'baccarat', name: 'Baccarat', cat: 'table', blurb: 'Player, Banker or Tie · 98.9% best bet', mod: baccarat, art: lobby.artBaccarat },
   { id: 'gemstack', name: 'Gem Stack', cat: 'arcade', blurb: 'Free play · no tokens · stack the gems', mod: gemstack, art: lobby.artGemStack },
+  { id: 'coinpusher', name: 'Coin Pusher', cat: 'arcade', blurb: 'Free play · no tokens · push the coins off', mod: coinpusher, art: lobby.artCoinPusher },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
 ];
 
@@ -69,6 +71,7 @@ TRACK_FOR.chuckaluck = 'lounge';
 TRACK_FOR.horses = 'gem';
 TRACK_FOR.baccarat = 'lounge';
 TRACK_FOR.gemstack = 'gem';
+TRACK_FOR.coinpusher = 'vault';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 

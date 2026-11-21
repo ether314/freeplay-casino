@@ -35,6 +35,9 @@ was done, what has not been checked, and who should check it. Tick an item only 
       11 to 13 blocks. Check whether a person can aim it by eye and whether the best height feels worth chasing.
 - [ ] Gem Stack: the "Perfect!" popup and the coin sound on a centred drop, and the collapse sound when a tower falls.
 - [ ] Gem Stack on a phone: a tap on the play area drops a block, and the page does not scroll or zoom during play.
+- [ ] Coin Pusher: the plate pushes coins off the edge at a pace that feels right, and the coins read as coins on the shelf.
+      Headless tapping pushed off 46 coins in 40 seconds; nobody has played it.
+- [ ] Coin Pusher: a coin dropped right on the plate or on a pile does not stick in the pile or pass through the plate.
 
 ## Art (open)
 

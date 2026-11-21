@@ -53,12 +53,15 @@ not a copy of any commercial game, and the exact rules of any specific game were
 
 ## Free play
 
-Not every game here is for money. **Gem Stack** (the lobby's "Free play" filter) is an arcade game with no tokens: you stack
-gem blocks on a tower with real physics, and your best height is kept in this browser. It does not stake or pay anything, so
-there is no return to measure, and its rounds do not count toward the daily limit.
+Not every game here is for money. The lobby's "Free play" filter holds arcade games with no tokens. They do not stake or pay
+anything, so there is no return to measure, and their rounds do not count toward the daily limit.
 
-Its physics come from [Matter.js](https://brm.io/matter-js/) 0.20.0 (MIT), self-hosted in `assets/vendor/matter/` with its
-licence and loaded only when the game opens.
+- **Gem Stack:** stack gem blocks on a tower with real physics. Your best height is kept in this browser.
+- **Coin Pusher:** tap the shelf to drop coins; a plate sweeps back and forth and pushes them off the front edge. The number
+  pushed off is counted for the visit.
+
+Their physics come from [Matter.js](https://brm.io/matter-js/) 0.20.0 (MIT), self-hosted in `assets/vendor/matter/` with its
+licence and loaded only when one of these games opens.
 
 ## Look and feel
 

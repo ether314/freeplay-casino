@@ -4,6 +4,7 @@
 // Physics: Matter.js 0.20.0 (MIT), self-hosted in assets/vendor/matter/ and loaded the first time this screen opens.
 import { h, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
+import { loadMatter } from '../physics.js';
 
 const W = 360;
 const H = 540;
@@ -23,22 +24,6 @@ const COLORS = [
   ['#ff8ad0', '#7a1f57'],
 ];
 const BEST_KEY = 'freeplay.gemstack.best';
-
-let loading = null;
-/** Loads the Matter.js build once; it is a UMD script, so it sets window.Matter. */
-function loadMatter() {
-  if (window.Matter) return Promise.resolve(window.Matter);
-  if (!loading) {
-    loading = new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      s.src = 'assets/vendor/matter/matter.min.js';
-      s.onload = () => (window.Matter ? resolve(window.Matter) : reject(new Error('Matter.js did not load')));
-      s.onerror = () => reject(new Error('Matter.js did not load'));
-      document.head.append(s);
-    });
-  }
-  return loading;
-}
 
 const readBest = () => {
   try {

@@ -14,6 +14,14 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Free play: no tokens are staked or paid, and rounds do not count toward the daily limit. The only stored value is your best
   height, in local storage (and kept in memory if storage is blocked).
 - A new "Free play" filter in the lobby.
+
+### Added: Coin Pusher, a free-play arcade game
+
+- Tap the shelf to drop a coin where you want it. A plate sweeps back and forth and pushes coins off the front edge into the tray.
+  The number pushed off is counted for the visit, and the shelf can be cleared. Nothing is staked or paid.
+- Physics: the same Matter.js build, now loaded through `js/physics.js`, which both physics games share.
+- Lobby tile in the "Free play" filter, with its own art.
+- Checked: a headless browser tapped the shelf for 40 seconds; the count rose as coins left the shelf, Clear emptied the shelf and kept the count, and there were no page errors. All 33 screens mount. Nobody has played it yet.
 - The collapse test judges sideways slide and tilt, not total movement, because blocks sink a few pixels under load and that is
   normal. The first version counted the sinking and ended runs early; the bot test exposed it.
 

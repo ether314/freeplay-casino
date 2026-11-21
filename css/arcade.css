@@ -1,4 +1,4 @@
-/* Gem Stack (free play): the height readout, the play area and the lobby tile. Loaded after baccarat.css. */
+/* Free-play arcade screens (Gem Stack, Coin Pusher): the height readout, the play area and the lobby tiles. Loaded after baccarat.css. */
 .gemstack { display: grid; gap: 12px; justify-items: center; }
 .gs-hud { width: min(380px, 100%); display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
 .gs-stat { display: grid; gap: 2px; }
@@ -15,3 +15,11 @@
 .art-gemstack .gs-mini span:nth-child(1) { background: linear-gradient(#22d283, #0b6a43); width: 58px; }
 .art-gemstack .gs-mini span:nth-child(2) { background: linear-gradient(#ffd24a, #8a5a00); width: 70px; }
 .art-gemstack .gs-mini span:nth-child(3) { background: linear-gradient(#ff5d6c, #8a1a2a); width: 82px; }
+
+.art-coinpusher { background: radial-gradient(circle at 50% 42%, #3a2a7a, #07041a 72%); }
+.art-coinpusher .cp-shelf { position: relative; z-index: 2; width: 150px; height: 34px; }
+.art-coinpusher .cp-shelf span { position: absolute; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #f7c948 55%, #8a5a00); box-shadow: 0 6px 10px rgba(0, 0, 0, 0.45); }
+.art-coinpusher .cp-shelf span:nth-child(1) { left: 0; }
+.art-coinpusher .cp-shelf span:nth-child(2) { left: 40px; }
+.art-coinpusher .cp-shelf span:nth-child(3) { left: 80px; }
+.art-coinpusher .cp-shelf i { position: absolute; right: 0; bottom: 0; width: 14px; height: 60px; margin-bottom: -26px; border-radius: 4px; background: linear-gradient(90deg, #ff8ad0, #ff4fa3); box-shadow: 0 6px 10px rgba(0, 0, 0, 0.4); }
