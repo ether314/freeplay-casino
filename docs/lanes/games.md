@@ -11,6 +11,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Sic Bo: the version on main (another session's, with single-number bets too). This lane's copy was dropped in the merge.
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+- Over Fourteen (two cards, values 15 or more): 96.0000% exact over all 2,652 ordered pairs. `js/games/over14.js`, `over14-math.js`, `tools/simulate-over14.mjs`.
 - Same Suit (two cards, matching suit): 96.0000% exact over all 2,652 ordered pairs. `js/games/samesuit.js`, `samesuit-math.js`, `tools/simulate-samesuit.mjs`.
 - Odd Three (three cards, odd total): 96.0983% exact over all 22,100 hands. `js/games/oddthree.js`, `oddthree-math.js`, `tools/simulate-oddthree.mjs`.
 - High Total (three dice, total 15 or more): 96.0185% exact over all 216 rolls. `js/games/hightotal.js`, `hightotal-math.js`, `tools/simulate-hightotal.mjs`.
