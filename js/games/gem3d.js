@@ -29,7 +29,7 @@ const circ = (a, b) => {
 };
 const flatImg = (name) => h('img', { src: `assets/symbols/${name}.svg`, alt: LABEL[name] || name, draggable: 'false' });
 
-const DEFAULT_CFG = {
+export const DEFAULT_CFG = {
   title: 'GEM RUSH 3D',
   tagline: 'Real 3D drum reels. Match 3 or more from the left on any of 10 lines.',
   theme: 'gem',
@@ -90,7 +90,10 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     rimL.position.set(6, -2, 8);
     scene.add(rimL);
 
-    const texList = await Promise.all(SYMBOLS.map((n) => symbolTexture(THREE, renderer, n)));
+    // a symbol with a rendered sprite (cfg.sprites) uses the sprite; the rest use their SVG
+    const texList = await Promise.all(
+      SYMBOLS.map((n) => (cfg.sprites?.[n] ? symbolTexture(THREE, renderer, cfg.sprites[n], 384, 'assets/symbols-3d', 'png') : symbolTexture(THREE, renderer, n))),
+    );
     if (!alive) return discard();
     const tex = Object.fromEntries(SYMBOLS.map((n, i) => [n, texList[i]]));
 

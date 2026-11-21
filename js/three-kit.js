@@ -47,7 +47,7 @@ export function makeEnvironment(THREE, renderer) {
 }
 
 /** Render one of our SVG symbols to a crisp texture. */
-export function symbolTexture(THREE, renderer, name, size = 384) {
+export function symbolTexture(THREE, renderer, name, size = 384, dir = 'assets/symbols', ext = 'svg') {
   return new Promise((resolve) => {
     const img = new Image();
     img.onload = () => {
@@ -60,7 +60,7 @@ export function symbolTexture(THREE, renderer, name, size = 384) {
       resolve(t);
     };
     img.onerror = () => resolve(null);
-    img.src = `assets/symbols/${name}.svg`;
+    img.src = `${dir}/${name}.${ext}`;
   });
 }
 
