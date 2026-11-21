@@ -29,3 +29,4 @@ REVIEW.md are updated.
 - Keno cells (30x30 on phone): an 80-number board in 10 columns is about 30px a cell at 390px. 44px cells would need a scrolling board, which the phone rule rules out. Recorded here as a known limit, not a fix; a person should judge whether 30px is usable.
 - [x] Phone widths 320, 360, 390 (and 768, 1024, 1280): lobby, top bar, sound panel, Your numbers and Paytable dialogs, and all 29 game screens have no sideways overflow. Paytables: no clipped cell at 320 or 390px.
 - [x] Chuck-a-luck fits at 360px (dice are smaller on phones).
+- [ ] Roulette on desktop (1280px): the 3D wheel sits on a faint rectangular canvas edge, the same kind as blackjack. The cause is the canvas clear colour in `js/wheel3d.js`, not in any lane's list. Needs an owner for that file. Keno at 1280px: no issues found.
