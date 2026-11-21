@@ -3,6 +3,27 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: Gem Breaker (free play)
+
+### Added: Gem Breaker, a breakout game
+
+- Steer the paddle with the pointer or the arrow keys (or A and D), and launch with a tap or Space. Break the gems for points
+  (the top row is worth most). Clear the wall for a new level with a faster ball. Three lives.
+- Physics: Matter.js collisions (`collisionStart`), with the ball's speed held constant so it can neither stall nor run away.
+  Bricks are removed after each physics step, never during one.
+- Free play, like the other arcade games: no tokens, no payout, and rounds do not count toward the daily limit.
+
+### How it was checked
+
+- Headless Chromium: the paddle moves with the arrow keys; a steering bot broke bricks, lost lives when the ball got past the
+  paddle, and ran with no page errors. A 150-second bot run did not clear a wall, so the level-up path was tested separately:
+  clearing the wall moved the game to Level 2 with a rebuilt wall, and a second clear reached Level 3, with no errors.
+- All screens mount.
+
+### Not verified
+
+- How the angle off the paddle feels to play, and whether the level speed-up is too steep.
+
 ## Unreleased: lobby search and polish
 
 ### Changed: the lobby

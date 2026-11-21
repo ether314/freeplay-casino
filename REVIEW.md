@@ -29,6 +29,11 @@ was done, what has not been checked, and who should check it. Tick an item only 
       Check the chips, the balance and the coin icon read as a currency mark.
 - [ ] Lobby tile artwork for the new games reads clearly.
 
+## Gem Breaker (nobody has played it)
+
+- [ ] Gem Breaker: the paddle angle feels controllable, and the ball does not get stuck bouncing flat.
+- [ ] Gem Breaker: the level-up speed-up is fun rather than sudden, and the bounce and brick-break sounds are not harsh.
+
 ## Lobby search (nobody has used it)
 
 - [ ] The search box is easy to find on a phone, and the per-filter counts read as useful rather than noisy.

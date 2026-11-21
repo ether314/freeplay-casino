@@ -23,3 +23,9 @@
 .art-coinpusher .cp-shelf span:nth-child(2) { left: 40px; }
 .art-coinpusher .cp-shelf span:nth-child(3) { left: 80px; }
 .art-coinpusher .cp-shelf i { position: absolute; right: 0; bottom: 0; width: 14px; height: 60px; margin-bottom: -26px; border-radius: 4px; background: linear-gradient(90deg, #ff8ad0, #ff4fa3); box-shadow: 0 6px 10px rgba(0, 0, 0, 0.4); }
+
+.art-breaker { background: radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art-breaker .gb-wall { position: absolute; z-index: 2; left: 50%; top: 34%; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(4, 30px); gap: 5px; }
+.art-breaker .gb-wall span { height: 13px; border-radius: 4px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); }
+.art-breaker .gb-ball { position: absolute; z-index: 3; left: 64%; top: 60%; width: 14px; height: 14px; border-radius: 50%; background: #fffbe0; box-shadow: 0 0 14px rgba(255, 226, 138, 0.9); }
+.art-breaker .gb-paddle { position: absolute; z-index: 3; left: 50%; bottom: 22%; transform: translateX(-50%); width: 84px; height: 12px; border-radius: 7px; background: linear-gradient(#fff3b0, #b8780a); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); }
