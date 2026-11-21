@@ -42,7 +42,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   That rule now applies only at phone widths. On a laptop the copy takes 60% of the card and the coin gets its own column,
   at full brightness.
 - Checked in headless Chromium at 1280 px: the scene loads with no errors, the coin is clear beside the copy, and the ruby is
-  no longer clipped at the card's edge. Not yet checked: phone widths with the 3D layer, and whether the diamond reads well.
+  no longer clipped at the card's edge.
+- At 390 px the 3D layer moves up and to the right, behind the title, so the body copy stays clear. Not yet checked: the diamond
+  reads small and pale against the rays.
 
 ### Checked: tablet widths
 

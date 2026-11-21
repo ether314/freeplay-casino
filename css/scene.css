@@ -33,7 +33,8 @@
 /* phones stack the copy across the full card, so the 3D coin sits behind it, faded */
 @container (max-width: 420px) {
   .hero-text { max-width: none; }
-  .hero-3d { opacity: 0.32; width: 80%; }
+  /* up and to the right, behind the title, so the body copy stays clear */
+  .hero-3d { opacity: 0.5; width: 72%; height: 52%; top: -4%; bottom: auto; right: -8%; }
 }
 
 /* sound control */
