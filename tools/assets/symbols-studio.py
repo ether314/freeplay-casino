@@ -17,7 +17,7 @@ STAR = [(0.5 * math.cos(math.radians(90 + 36 * i)) * (1.0 if i % 2 == 0 else 0.5
 FLAT_EYE = (1.5, -4.2, 1.3)  # a near-frontal view, for the flat symbols
 GEM_EYE = (2.2, -2.9, 3.6)  # above, at about 45 degrees, so the table and the facets show
 EYE = {"seven": FLAT_EYE, "star": FLAT_EYE, "crown": (1.8, -4.4, 1.9), "ruby": GEM_EYE, "emerald": GEM_EYE, "topaz": GEM_EYE, "amethyst": GEM_EYE, "diamond": GEM_EYE}
-SIZE = {"bars": 3.2, "crown": 2.2, "seven": 2.15, "star": 2.15, "ruby": 2.55, "emerald": 2.55, "topaz": 2.55, "amethyst": 2.55, "diamond": 2.55}  # gems are wide and shallow, so they are drawn larger to match the footprint  # sized so the visible footprint matches the gems
+SIZE = {"bars": 3.2, "crown": 2.2, "seven": 2.15, "star": 2.15, "ruby": 2.55, "emerald": 2.55, "topaz": 2.55, "amethyst": 2.55, "diamond": 2.2}  # sized so the visible footprint matches the gems; the diamond is smaller because its white table reads much bigger
 
 
 def build_seven():
