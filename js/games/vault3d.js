@@ -10,6 +10,8 @@ import * as gem from './gem3d.js';
 import * as flat from './vaultrush.js';
 
 const SYMBOLS = ['cherry', 'lemon', 'grape', 'bell', 'bar', 'seven', 'diamond', 'crown', 'coin'];
+// Blender-rendered sprites in assets/symbols-3d/, so the reels show the same gold and glass as the lobby tiles.
+const SPRITES = { cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven', diamond: 'diamond', crown: 'crown', coin: 'coin' };
 const LABEL = { cherry: 'Ruby', lemon: 'Topaz', grape: 'Amethyst', bell: 'Emerald', bar: 'Gold bars', seven: 'Lucky 7', diamond: 'Diamond', crown: 'Crown', coin: 'Bonus coin' };
 const img = (name) => h('img', { src: `assets/symbols/${name}.svg`, alt: LABEL[name] || name, draggable: 'false' });
 
@@ -115,6 +117,7 @@ const cfg = {
   tagline: `Real 3D drum reels. ${TRIGGER} or more bonus coins start Hold & Win.`,
   theme: 'vault',
   SYMBOLS,
+  sprites: SPRITES,
   STRIP_LENGTH,
   gridAt,
   evaluate,

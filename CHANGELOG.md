@@ -10,7 +10,16 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Gem Rush 3D HD: eight spins through the SPIN button, then four more, with no errors. The 7, bars, crown and star render on the
   reels. The 7 and the bars read small next to the gems, so their sprites were measured (visible footprint) and re-rendered
   larger; the gold was too pale (clipping), so the view exposure was lowered.
-- Vault Rush 3D: five spins, no errors. Its coin is the new 3D render. Its 7 and crown are still the older flat art.
+- Vault Rush 3D: spins with no errors, and the reels now show the rendered 3D symbols: the coin, 7, crown, bars and gems.
+  Each sprite's visible footprint was measured and the coin and crown were re-rendered to match the gems. The coin keeps the
+  default camera: a higher camera turned its gold pale.
+
+### Changed: Vault Rush reels use the 3D symbols
+
+- Vault Rush 3D (and Vault Rush Boost) draws its reels from `assets/symbols-3d/`, the same Blender sprites as Gem Rush 3D HD.
+  Its paytable still uses the flat SVG icons.
+- The coin sprite is re-rendered larger (visible width about 290 of 384 px, up from 198) and the crown slightly larger
+  (about 245 of 384, up from 225), so the reel symbols are closer to one size.
 
 ### Changed: gems and the lobby
 
