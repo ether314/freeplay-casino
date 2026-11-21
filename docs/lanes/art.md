@@ -38,7 +38,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 
 ## Backlog
 
-- [ ] GIMP: install it where possible, run the polish pass, and judge the sharpen against a stronger brief.
+- [ ] GIMP: the polish is a sharpen plus a saturation lift. A person should judge it against a stronger brief.
 - [x] Gem glass: the white patches are softened (overhead strip dimmed for gems, table roughness 0.06). Still worth an artist's eye.
 - [x] Coin: 130 KB down to 86 KB on this branch. Main has since replaced the coin with its own design (a raised ₿), so this is moot.
 - [ ] Lobby hero: the coin is dim and violet behind the banner text. The tint comes from `makeEnvironment` in
@@ -47,7 +47,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - [x] Girls: all eight redrawn from `tools/assets/girls.py` (see `screenshots/girls-busts.png`).
 - [ ] Currency: main now shows ₿ across the app, but the README says dollar tokens ($). Ask the owner which is intended.
 - [ ] Crown on main reads as a cake with gems rather than a crown, and is about 5 MB. Needs a design pass.
-- [ ] GIMP polish: not run, because GIMP is not installed and installing it needs permission.
+- [x] GIMP polish: GIMP 2.10.36 installed with your approval. All ten reel sprites are polished with `polish-all.sh`.
 - [ ] Crown GLB on main is about 5 MB and the star about 0.5 MB. Check the file sizes against the lobby's load time.
 - [ ] Sapphire is in `gem.py` but no game uses it.
 
@@ -60,6 +60,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - Gem glints softened and the coin file cut to 86 KB.
 - Redrew both stage backdrops from `backdrops.py`.
 - Merged main, which had its own art track; main's versions of the shared art files were kept.
+- Installed GIMP (with your approval), added a saturation lift to `polish.scm`, and polished all ten reel sprites.
 - Redrew the eight girls from `girls.py`, and regenerated the model screenshots from main's GLBs.
 - The lobby hero loads the Blender coin, with the old flat coin as a fallback.
 

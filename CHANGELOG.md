@@ -3,6 +3,14 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: GIMP polish on the reel symbols
+
+- All ten reel sprites in `assets/symbols-3d/` have had the GIMP 2.10 pass: a sharper unsharp mask so facets and edges read
+  at reel size, and a small saturation lift so gold and gems look rich. Transparent backgrounds are kept.
+- `tools/assets/gimp/polish.sh` (one sprite) and `polish-all.sh` (every sprite) run the pass.
+- Checked: the HD reels show the polished symbols (`screenshots/gem-hd-polished.png`), and `smoke.cjs` on gemhd, gem3d,
+  vaultrush, girls and blackjack shows no page errors.
+
 ## Art lane: the eight Pretty Girls redrawn
 
 - All eight heroines (mage, archer, explorer, chef, astronaut, musician, painter, queen) are redrawn from one template,
