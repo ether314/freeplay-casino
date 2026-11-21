@@ -11,6 +11,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Sic Bo: the version on main (another session's, with single-number bets too). This lane's copy was dropped in the merge.
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+- Bell Bonus (slot with a free spin): 96.0275% exact. `js/games/bellbonus.js`, `bellbonus-math.js`, `tools/simulate-bellbonus.mjs`.
 - Crown Wild Triple (slot with a wild): 95.9000% exact over all 8,000 stops. `js/games/wildtriple.js`, `wildtriple-math.js`, `tools/simulate-wildtriple.mjs`.
 - Suit Hunt (pick a suit, one card): 96.0000% exact. `js/games/suithunt.js`, `suithunt-math.js`, `tools/simulate-suithunt.mjs`.
 - Ace Hunt (one card): 96.1538% exact over all 52 cards. `js/games/acehunt.js`, `acehunt-math.js`, `tools/simulate-acehunt.mjs`.
