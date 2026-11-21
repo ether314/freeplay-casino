@@ -3,6 +3,16 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## UI lane
+
+### Changed: phone-width lobby
+
+- The hero eyebrow ("Dollar tokens · play money only") stays on one line at phone width.
+- Filter chips are smaller on phones, so they take fewer rows.
+
+How it was checked: headless Chromium at 390px and 1280px, with no page errors and no sideways overflow.
+`tools/playtest/smoke.cjs` passed on dice, keno, slots and blackjack. Not checked on a real phone.
+
 ## PR 1: new games, rebalanced slots, themed machines, 3D asset pipeline
 
 ### Added: table games (each has a math check in `tools/`)
