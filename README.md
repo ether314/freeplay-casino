@@ -49,7 +49,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
 
 Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time with
-`node tools/simulate-slots.mjs`, `node tools/simulate-holdwin.mjs`, `node tools/simulate-dice.mjs`, `node tools/simulate-crash.mjs`, `node tools/simulate-hilo.mjs`, `node tools/simulate-scratch.mjs`, `node tools/simulate-plinko.mjs`, `node tools/simulate-mines.mjs`, `node tools/simulate-keno.mjs`, `node tools/simulate-baccarat.mjs`, `node tools/simulate-craps.mjs`, `node tools/simulate-tcp.mjs`, `node tools/simulate-sicbo.mjs` and `node tools/simulate-bonus.mjs`.
+`node tools/simulate-slots.mjs`, `node tools/simulate-holdwin.mjs`, `node tools/simulate-dice.mjs`, `node tools/simulate-crash.mjs`, `node tools/simulate-hilo.mjs`, `node tools/simulate-scratch.mjs`, `node tools/simulate-plinko.mjs`, `node tools/simulate-mines.mjs`, `node tools/simulate-keno.mjs`, `node tools/simulate-baccarat.mjs`, `node tools/simulate-craps.mjs`, `node tools/simulate-tcp.mjs`, `node tools/simulate-sicbo.mjs`, `node tools/check-lottery.mjs` and `node tools/simulate-bonus.mjs`.
 
 Vault Rush uses the generic Hold & Win respin mechanic with an original name, theme and art. It is
 not a copy of any commercial game, and the exact rules of any specific game were not verified.
@@ -69,6 +69,8 @@ anything, so there is no return to measure, and their rounds do not count toward
 - **Gem Swap:** a match-three puzzle. Swap neighbouring gems to make lines of three; the gems fall and cascades score more.
   Hint shows a legal move.
 - **Penalty Shootout:** a sports mini game. Shoot at one of six zones; the keeper dives one way at random. Build a streak of goals.
+- **Lucky Numbers:** a lottery-style game. Pick six of forty-nine, then watch six balls come out. The screen shows the exact
+  odds of each number of matches (six matches is 1 in 13,983,816). Free play: no prize money.
 
 The lobby's **Jump back in** row lists the last four games you opened on this device (kept in this browser only).
 

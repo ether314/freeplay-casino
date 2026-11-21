@@ -29,6 +29,10 @@ was done, what has not been checked, and who should check it. Tick an item only 
       Check the chips, the balance and the coin icon read as a currency mark.
 - [ ] Lobby tile artwork for the new games reads clearly.
 
+## Lucky Numbers (nobody has played it)
+
+- [ ] Lucky Numbers: the draw reads clearly as six balls coming out, and the matched numbers are easy to spot on the grid.
+
 ## Penalty Shootout (nobody has played it)
 
 - [ ] Penalty Shootout: the keeper's dive and the ball's flight read clearly, and a save feels like a save.

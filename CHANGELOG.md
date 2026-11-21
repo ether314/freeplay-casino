@@ -3,6 +3,27 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: Lucky Numbers (free play, a lottery)
+
+### Added: Lucky Numbers
+
+- Pick six numbers from 1 to 49 (or use Quick pick), then press Draw. Six balls come out one at a time, your matches are
+  highlighted, and the result is named ("Lucky 3", "Lucky 4", ... "JACKPOT!" for six).
+- The screen shows the exact odds of 3, 4, 5 and 6 matches, computed from the formula. Free play: nothing is paid out.
+- Rules in `js/games/lottery-rules.js` (no DOM). The odds are C(6,k) C(43,6-k) / C(49,6): three matches 1 in 57, four 1 in 1,032,
+  five 1 in 54,201, six 1 in 13,983,816.
+
+### How it was checked
+
+- Odds: `tools/check-lottery.mjs` checks the formula against 2,000,000 simulated draws and that the eight chances sum to one. The
+  rare outcomes (five and six matches) are too rare for that simulation to resolve, so they rest on the formula and the sum.
+- Browser (headless Chromium): 12 draws through the real controls, each checked on screen against the rules (the six balls, the
+  matched balls and the message for the match count): no mismatches, no page errors.
+
+### Not verified
+
+- Whether the balls and the highlights read clearly on a phone (the screenshot was at phone width).
+
 ## Unreleased: Penalty Shootout (free play, a sports mini game)
 
 ### Added: Penalty Shootout
