@@ -358,7 +358,9 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; }
   .hero-gems { opacity: 0.35; width: 70%; }
-  .brand-tag, .icon-btn { display: none; }
+  /* keep "Your numbers" reachable on phones: only the tag is hidden here */
+  .brand-tag { display: none; }
+  .topbar .icon-btn { white-space: nowrap; }
   .pill { font-size: 17px; }
   .hud { grid-template-columns: 1fr 1fr; }
   .hud .btn-spin { grid-column: 1 / -1; height: 66px; }
@@ -379,6 +381,10 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
+/* small screens: the crown logo stays, the word "Freeplay" goes, so the top bar and "Your numbers" fit */
+@media (max-width: 640px) {
+  .brand-name { display: none; }
+}
 /* narrow hero card: let the text use the full width and fade the floating gems behind it */
 @container (max-width: 620px) {
   .hero-text { max-width: none; }
