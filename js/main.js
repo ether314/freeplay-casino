@@ -40,6 +40,7 @@ import * as sicbo from './games/sicbo.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
+import * as marbles from './games/marbles.js';
 
 const GAMES = [
   { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: slots, art: lobby.artSlots },
@@ -70,6 +71,7 @@ const GAMES = [
   { id: 'craps', name: 'Craps', cat: 'table', blurb: 'Pass line · come-out and point · 98.6% return', mod: craps, art: lobby.artCraps },
   { id: 'gemstack', name: 'Gem Stack', cat: 'arcade', blurb: 'Free play · no tokens · stack the gems', mod: gemstack, art: lobby.artGemStack },
   { id: 'gembreaker', name: 'Gem Breaker', cat: 'arcade', blurb: 'Free play · breakout · break the gems', mod: gembreaker, art: lobby.artGemBreaker },
+  { id: 'marbles', name: 'Marble Race', cat: 'arcade', blurb: 'Free play · back a marble · the ramps decide', mod: marbles, art: lobby.artMarbles },
   { id: 'lottery', name: 'Lucky Numbers', cat: 'arcade', blurb: 'Free play · six of forty-nine · the exact odds', mod: lottery, art: lobby.artLottery },
   { id: 'penalty', name: 'Penalty Shootout', cat: 'arcade', blurb: 'Free play · beat the keeper · build a streak', mod: penalty, art: lobby.artPenalty },
   { id: 'gemswap', name: 'Gem Swap', cat: 'arcade', blurb: 'Free play · match three · cascades', mod: gemswap, art: lobby.artGemSwap },
@@ -96,6 +98,7 @@ TRACK_FOR.sicbo = 'lounge';
 TRACK_FOR.gemswap = 'gem';
 TRACK_FOR.penalty = 'vault';
 TRACK_FOR.lottery = 'lounge';
+TRACK_FOR.marbles = 'vault';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 

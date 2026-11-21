@@ -29,6 +29,11 @@ was done, what has not been checked, and who should check it. Tick an item only 
       Check the chips, the balance and the coin icon read as a currency mark.
 - [ ] Lobby tile artwork for the new games reads clearly.
 
+## Marble Race (nobody has watched it)
+
+- [ ] Marble Race: the marbles read as separate and the one you backed is easy to find; the standings read at a glance.
+- [ ] Marble Race: the ramps look like a track, and the wait for a race is not too long (14 to 21 seconds in the headless runs).
+
 ## Lucky Numbers (nobody has played it)
 
 - [ ] Lucky Numbers: the draw reads clearly as six balls coming out, and the matched numbers are easy to spot on the grid.

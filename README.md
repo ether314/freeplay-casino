@@ -69,6 +69,7 @@ anything, so there is no return to measure, and their rounds do not count toward
 - **Gem Swap:** a match-three puzzle. Swap neighbouring gems to make lines of three; the gems fall and cascades score more.
   Hint shows a legal move.
 - **Penalty Shootout:** a sports mini game. Shoot at one of six zones; the keeper dives one way at random. Build a streak of goals.
+- **Marble Race:** back one of five marbles and watch them roll down a zig-zag of ramps. Free play: the physics decides.
 - **Lucky Numbers:** a lottery-style game. Pick six of forty-nine, then watch six balls come out. The screen shows the exact
   odds of each number of matches (six matches is 1 in 13,983,816). Free play: no prize money.
 

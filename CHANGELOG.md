@@ -3,6 +3,31 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Unreleased: Marble Race (free play, a race)
+
+### Added: Marble Race
+
+- Back one of five marbles, then start the race. The marbles roll down a zig-zag of four ramps under Matter.js physics; the first
+  across the finish line wins. The standings show the finishing order. Free play: no return to set, nothing is staked or paid.
+- A marble that stalls is nudged; after 45 seconds the rest are placed by how far down they are, so a race always ends.
+
+### Fixed while testing
+
+- The first version never finished a race on its own: all four test races ended on the 45-second fallback. Tracing the marbles in
+  Node showed they stopped on the first ramp. Matter's default static friction (0.5) holds a round body on a gentle slope, so the
+  marbles and the ramps now have zero static friction, and the slope is 0.3 rad rather than 0.2 (at 0.2 two marbles still crept).
+- After the fix the four races finished on their own in 14 to 21 seconds, with each result consistent with its message.
+
+### How it was checked
+
+- Browser (headless Chromium): four races through the real controls; each placed all five marbles, the message agreed with who was
+  first, and there were no page errors. The physics cannot be checked exactly, so the checks are that a race finishes and that the
+  result is reported correctly.
+
+### Not verified
+
+- Whether the races are fun to watch, and how often the backed marble wins (the physics decides, and four races are too few to say).
+
 ## Unreleased: Lucky Numbers (free play, a lottery)
 
 ### Added: Lucky Numbers
