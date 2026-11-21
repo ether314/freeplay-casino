@@ -1,0 +1,16 @@
+/* Chuck-a-luck: the three dice, the number picker and the pay table. Loaded after dragontiger.css. */
+.ck-screen { width: min(520px, 100%); margin: 0 auto; display: grid; gap: 14px; justify-items: center; padding-bottom: 8px; }
+.ck-dice { display: flex; gap: 14px; justify-content: center; }
+.ck-die { width: 110px; height: 110px; border-radius: 22px; background: linear-gradient(180deg, #fffdf6, #efe7d0); color: #1b1230; display: grid; place-items: center; font-size: 84px; line-height: 1; box-shadow: 0 12px 22px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.6); }
+.ck-picks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 18px; }
+.ck-num { min-width: 52px; min-height: 52px; border-radius: 14px; border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text); font-family: var(--display); font-size: 22px; }
+.ck-num.on { color: #3a2000; border-color: #fff0b8; background: linear-gradient(180deg, #fff3b0, #ffd24a 55%, #f0a516); box-shadow: 0 4px 0 #8a5200; }
+.ck-num:disabled { opacity: 0.5; }
+.ck-pays { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 4px 0 14px; }
+.ck-pay { padding: 4px 12px; border-radius: 99px; font-size: 13px; font-weight: 800; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums; }
+.chuck .bj-panel { margin-top: 0; }
+.art-chuck { background: radial-gradient(circle at 50% 42%, #c07a20, #4a2a06 72%); }
+.art-chuck .ck-tile { position: relative; z-index: 2; display: flex; gap: 8px; }
+.art-chuck .ck-mini { width: 52px; height: 52px; border-radius: 12px; background: linear-gradient(180deg, #fffdf6, #efe7d0); color: #1b1230; display: grid; place-items: center; font-size: 46px; line-height: 1; box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45); }
+.art-chuck .ck-mini.tilt-l { transform: rotate(-10deg); }
+.art-chuck .ck-mini.tilt-r { transform: rotate(9deg); }

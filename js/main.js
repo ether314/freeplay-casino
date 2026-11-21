@@ -25,6 +25,10 @@ import * as slotsBoost from './games/slots-boost.js';
 import * as vaultBoost from './games/vault-boost.js';
 import { mounts as sinMounts, SINS } from './games/sins.js';
 import * as girls from './games/girls.js';
+import * as gemHd from './games/gem-hd.js';
+import * as dragonTiger from './games/dragontiger.js';
+import * as chuckaluck from './games/chuckaluck.js';
+import * as horses from './games/horses.js';
 
 const GAMES = [
   { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: slots, art: lobby.artSlots },
@@ -38,6 +42,7 @@ const GAMES = [
   { id: 'vaultboost', name: 'Vault Rush Boost', cat: 'bonus', blurb: 'Player-favoured Hold & Win · about 102% return', mod: vaultBoost, art: lobby.artVault },
   ...SINS.map((sin) => ({ id: sin.id, name: `${sin.name}`, cat: 'slots', blurb: `Seven Sins · ${sin.name.toLowerCase()} machine · 99% return`, mod: sinMounts[sin.id], art: lobby.artSin(sin.id) })),
   { id: 'girls', name: 'Pretty Girls', cat: 'slots', blurb: 'Heroines and a queen · 10 lines · 99% return', mod: girls, art: lobby.artGirls },
+  { id: 'gemhd', name: 'Gem Rush 3D HD', cat: 'slots', blurb: '3D drum reels with rendered gems · 99% return', mod: gemHd, art: lobby.artGem3d },
   { id: 'boostdice', name: 'Boost Dice', cat: 'bonus', blurb: 'Player-favoured · 102% return', mod: boostDice, art: lobby.artBoostDice },
   { id: 'coinflip', name: 'Coin Flip', cat: 'bonus', blurb: 'Player-favoured · right call pays 2.04×', mod: coinflip, art: lobby.artCoinFlip },
   { id: 'hilo', name: 'High-Low', cat: 'table', blurb: 'Higher or lower · ties push · 96% return', mod: hilo, art: lobby.artHilo },
@@ -45,12 +50,19 @@ const GAMES = [
   { id: 'plinko', name: 'Plinko', cat: 'table', blurb: 'Drop a ball · nine bins · 96% return', mod: plinko, art: lobby.artPlinko },
   { id: 'mines', name: 'Mines', cat: 'table', blurb: 'Reveal safe cells · cash out any time · 96% return', mod: mines, art: lobby.artMines },
   { id: 'keno', name: 'Keno', cat: 'table', blurb: 'Pick 10 of 80 · 96% return', mod: keno, art: lobby.artKeno },
+  { id: 'dragontiger', name: 'Dragon Tiger', cat: 'table', blurb: 'Higher card wins · ties return half · 96% return', mod: dragonTiger, art: lobby.artDragonTiger },
+  { id: 'chuckaluck', name: 'Chuck-a-luck', cat: 'table', blurb: 'Three dice · pick your number · 96% return', mod: chuckaluck, art: lobby.artChuck },
+  { id: 'horses', name: 'Horse Race', cat: 'table', blurb: 'Six horses · one in six · 96% return', mod: horses, art: lobby.artHorses },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
 ];
 
 const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', dice: 'lounge', crash: 'gem', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault', hilo: 'lounge', scratch: 'vault', plinko: 'gem', mines: 'lounge', keno: 'gem', slotsboost: 'gem', vaultboost: 'vault' };
 for (const sin of SINS) TRACK_FOR[sin.id] = 'gem';
 TRACK_FOR.girls = 'gem';
+TRACK_FOR.gemhd = 'gem';
+TRACK_FOR.dragontiger = 'lounge';
+TRACK_FOR.chuckaluck = 'lounge';
+TRACK_FOR.horses = 'gem';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 

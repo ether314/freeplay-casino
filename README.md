@@ -24,9 +24,13 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Gem Rush Boost (player-favoured) | Gem Rush on a boosted paytable: every payout scaled by 1.02/0.99, so the house pays back more than it takes | 102.0000% exact (`node tools/simulate-slots-exact.mjs`) |
 | Pretty Girls | Slot machine with illustrated heroines (mage, archer, explorer, chef, astronaut, musician, painter), a queen wild and a star scatter | 99.0000% (same paytable as Gem Rush) |
 | Seven Deadly Sins (7 machines) | Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust: one slot machine each, sharing nine symbols (a halo wild, a star scatter) | 99.0000% each (same paytable as Gem Rush) |
+| Gem Rush 3D HD | Gem Rush 3D with five of its symbols rendered from Blender models (tools/assets/): ruby, topaz, amethyst, emerald and diamond. Same math as Gem Rush 3D | 99.0000% (same paytable) |
+| Horse Race | Back one of six horses; each has a one-in-six chance and a win returns 5.76 times the stake | 96.0000% exact (`node tools/simulate-horses.mjs`) |
+| Chuck-a-luck | Bet on a number from 1 to 6; three dice are rolled. One match pays 1:1, two 2:1, three 11.36:1 | 96.0000% exact (`node tools/simulate-chuck.mjs`) |
+| Dragon Tiger | One card to the Dragon and one to the Tiger; higher card wins, ties return half the stake | 96.15% (exact, `node tools/simulate-dragon.mjs`) |
 | Gem Rush (slots) | 5 reels, 10 paylines, crown wild, star scatter. Flat version, plus **Gem Rush 3D** on real 3D drum reels | 99.0000% exact (`node tools/simulate-slots-exact.mjs`, enumerates all 79 million reel stops) |
-| Vault Rush Boost (player-favoured) | Vault Rush on a boosted paytable and coin scale. Line pays exact at 69.56%; Hold & Win about 32.43% (simulated, ±0.05 points) | about 102% (flat reels only) |
-| Vault Rush (Hold & Win) | 3D drum reels, same lines, plus bonus coins: 6+ start respins, 3 respins reset by each new coin, MINI/MINOR/MAJOR coins, GRAND for a full grid | about 99% (lines exact at 67.514%, Hold & Win simulated at about 31.45%) |
+| Vault Rush Boost (player-favoured) | Vault Rush 3D on a boosted paytable and coin scale. Line pays exact at 69.56%; Hold & Win about 32.5% (simulated, ±0.1 points) | about 102% |
+| Vault Rush (Hold & Win) | 3D drum reels, same lines, plus bonus coins: 6+ start respins, 3 respins reset by each new coin, MINI/MINOR/MAJOR coins, GRAND for a full grid | about 99% (lines exact at 67.514%, Hold & Win simulated at about 31.5%, ±0.1 points) |
 | Blackjack | 3D table: 6 decks, dealer stands on all 17s, 3:2, double any two cards, no split yet | about 99% with perfect basic strategy |
 | European Roulette | 3D wheel and ball; single zero, straight 35:1, dozens/columns 2:1, even money 1:1 | 97.3% |
 | Boost Dice (player-favoured) | Dice Roll at a 102% return. The house loses money on average here | 101.99% to 102.00% (exact, `node tools/simulate-bonus.mjs`) |
@@ -65,6 +69,14 @@ not a copy of any commercial game, and the exact rules of any specific game were
 - **Type:** [Lilita One](https://fonts.google.com/specimen/Lilita+One) (SIL Open Font License 1.1), self-hosted in
   `assets/fonts/` with its license. No external fonts, scripts or CDNs.
 - **Motion** respects the system "reduce motion" setting.
+
+## Asset tools
+
+The 3D assets in `assets/3d/` and the sprites in `assets/symbols-3d/` are built from scripts in `tools/assets/`:
+
+- **Blender (open source), as a Python module:** `pip install bpy` in a virtual environment, then run `python tools/assets/gem.py ruby`, `coin.py`, `symbols3d.py`, and `sprite.py` to build and render.
+- **GIMP (open source, the free alternative to Photoshop):** `sudo apt-get install gimp`, then `tools/assets/gimp/polish.sh input.png [output.png]` polishes a sprite in batch mode.
+- **ImageMagick and Inkscape** are installed for scripted raster and SVG work.
 
 ## Music and sound effects
 
