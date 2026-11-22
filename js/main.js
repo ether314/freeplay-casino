@@ -75,6 +75,7 @@ import * as diceRunBoost from './games/dicerun-boost.js';
 import * as cardRunBoost from './games/cardrun-boost.js';
 import * as aceFirst from './games/acefirst.js';
 import * as aceFirstBoost from './games/acefirst-boost.js';
+import * as starPair from './games/starpair.js';
 import * as sixSymbols from './games/symbols.js';
 import * as sixSymbolsBoost from './games/symbols-boost.js';
 import * as twodiceBoost from './games/twodice-boost.js';
@@ -274,6 +275,7 @@ const GAMES = [
   { id: 'cardrunboost', name: 'Card Run Boost', cat: 'bonus', blurb: 'Three cards · three consecutive ranks pays 31.02× · 102% return', mod: cardRunBoost, art: lobby.artFiveCard },
   { id: 'acefirst', name: 'Ace First', cat: 'table', blurb: 'Turn cards until the first ace · ace first pays 3× · 96% return', mod: aceFirst, art: lobby.artFiveCard },
   { id: 'acefirstboost', name: 'Ace First Boost', cat: 'bonus', blurb: 'Turn cards until the first ace · player-favoured · 101.98% return', mod: aceFirstBoost, art: lobby.artFiveCard },
+  { id: 'starpair', name: 'Star Pair', cat: 'table', blurb: 'Ten tiles · pick two · two stars pays 6× · 96% return', mod: starPair, art: lobby.artPickBox },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -402,6 +404,7 @@ TRACK_FOR.dicerunboost = 'lounge';
 TRACK_FOR.cardrunboost = 'lounge';
 TRACK_FOR.acefirst = 'lounge';
 TRACK_FOR.acefirstboost = 'lounge';
+TRACK_FOR.starpair = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
