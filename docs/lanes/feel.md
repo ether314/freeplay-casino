@@ -62,6 +62,18 @@ banner, and reduced-motion checks in `fx.js`.
 - Still open for the goal: the win glow on the six routes above, and any listening check of the sounds (the audio
   is synthesized and has not been heard by a person).
 
+## Forced-random pass (test-only, outside the repo)
+
+A headless init script replaced `crypto.getRandomValues` with a zero-filled source, so every `randInt` returns 0.
+No repo file was changed.
+
+- Keno: win glow seen (first win on that route).
+- Slots: loss only. Each reel's stop is 0 but the reel strips differ, so no payline forms.
+- Crash: loss only.
+- Gem Rush HD, Vault Rush, Vault Rush Boost: timed out after 7 minutes with no result. The zero source probably loops
+  forever in those games' bonus logic. Not investigated yet.
+- Still missing a win glow: slots, crash, gemhd, vaultrush, vaultboost. Roulette's win glow is still unseen.
+
 ## Changes to goal
 
 None yet.
