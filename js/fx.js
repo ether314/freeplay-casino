@@ -166,6 +166,19 @@ export function resultGlow(el, ret, stake) {
   void el.offsetWidth; // restart the animation for a repeat result
   el.classList.add(ret > stake ? 'fx-win' : 'fx-lose');
   setTimeout(() => el.classList.remove('fx-win', 'fx-lose'), 900);
+  if (ret > stake) winSparkles(el);
+}
+
+// ---- sparkles from the centre of a stage on a real win (the existing sparkle burst, on a layer over the page) ----
+export function winSparkles(el, n = 12) {
+  if (!el || reducedMotion()) return;
+  const r = el.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const layer = h('div', { class: 'fx-sparkle-layer', 'aria-hidden': 'true' });
+  layer.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:60;';
+  document.body.append(layer);
+  burst(layer, r.left + r.width / 2, r.top + r.height / 2, n);
+  setTimeout(() => layer.remove(), 1100);
 }
 
 // ---- spin shimmer: a light sheen across the stage while a round is running ----
