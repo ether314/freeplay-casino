@@ -155,6 +155,9 @@ open for anyone to check later, but they no longer block work.
 ## Art (open)
 
 - [ ] The seven Seven Deadly Sins machines still share their seven regular symbols. Each has its own halo wild and seal scatter.
+      Art lane decision (2026-11-22, self-review): keep the shared regular symbols. `js/games/sins.js` sets the same paytable on every machine
+      by design, and the machines differ in theme colours, taglines, halo and seal. Seven new symbol sets would be 49 new sprites and would
+      change the look the games ship with now. Reopen this only if the owner asks for per-machine symbols.
 - [x] The Blender models (`assets/3d/`): checked by the art lane (self-review, not an outside artist). The gem glints are softened, the studio metals keep their gloss in the GLB (the roughness export is fixed), the coin's ₿ and rim are in the Vault Rush reels and the lobby hero, and the hero has its own warm studio light so the coin reads as gold.
 - [x] The GIMP polish (`tools/assets/gimp/polish.scm`) has run on all ten reel sprites: a sharpen and a saturation lift of +8. Checked by the art lane against the pre-polish sprites at reel size (self-review): it is subtle, adds crispness and colour, and does not clip or halo the alpha edge, so the settings stay.
 
