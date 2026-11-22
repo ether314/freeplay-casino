@@ -1,7 +1,10 @@
 # Review checklist: items that have not been verified
 
 These are things I could not check myself, so they are documented here rather than assumed to be good. Each item says what
-was done, what has not been checked, and who should check it. Tick an item only after someone has actually checked it.
+was done and what has not been checked. Tick an item only after it has actually been checked.
+
+No item in this file is a gate. Nothing waits on a person: merges, pushes and new games proceed without these checks. Open
+items stay unticked as a record of what is unverified, and they are picked up whenever someone checks them.
 
 ## Artwork (approved by the person, going forward)
 
@@ -49,7 +52,7 @@ open for anyone to check later, but they no longer block work.
       - Keno cells are 38px at 390px (80 numbers in 8 columns); they cannot reach 44px without a scrolling board.
       - Lottery numbers stay at 42px, because 44px would not fit 320px.
       - Under 44px, owned by the games lane's stylesheets: roulette spots, keno and lottery cells.
-      Still needs a person on a real phone: tap feel for all of the above.
+      Not yet checked on a real phone (an open check, not a gate): tap feel for all of the above.
 - [x] The 3D and flat symbol art on Gem Rush 3D HD looks deliberate: checked by the art lane in the game (`screenshots/gem-hd-polished.png`). The HD reels use the same gold and gem finish throughout.
 - [ ] The ₿ symbol renders on a real phone and on Windows and macOS (it showed correctly in headless Chromium on Linux, with a fallback font).
       Check the chips, the balance and the coin icon read as a currency mark.
