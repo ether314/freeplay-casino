@@ -1,6 +1,6 @@
 # Generates the stage backdrops as SVG: assets/bg-gem.svg (Gem Rush), assets/bg-vault.svg (Vault Rush) and
 # assets/bg-table.svg (the felt on the card and table games), assets/bg-pegs.svg (the Plinko board) and assets/bg-crash.svg
-# (the Crash chart) and assets/bg-pusher.svg (the Coin Pusher cabinet; the canvas games draw it through js/backdrop.js).
+# (the Crash chart) and assets/bg-pusher.svg (the Coin Pusher cabinet; the canvas games draw it through js/backdrop.js) and assets/bg-track.svg (one Horse Race lane).
 # Run with: python tools/assets/backdrops.py   (plain Python, no bpy needed). The layers, from back to front:
 # a glow behind the reels, light beams from above, soft bokeh, a faint grid of light on the floor, then the
 # foreground: faceted crystals (gem) or coin stacks and a vault wheel (vault). Seeded, so the output is stable.
@@ -303,9 +303,41 @@ def pusher_svg():
 '''
 
 
+def track_svg():
+    # One Horse Race lane, stretched to fit (preserveAspectRatio none, so the finish strip stays at the same share of the lane at
+    # any width): dark turf with mown stripes, white lane rails, a start line and a checkered finish strip. The winning horse
+    # stops at 92% of the lane and the others at 60-83%, so the finish strip sits at about 94%. Sized 1000 x 72.
+    w, h = 1000, 72
+    stripes = "".join(f'<rect x="{i * 40}" y="0" width="40" height="{h}" fill="#fff" opacity="{0.05 if i % 2 else 0.0}"/>' for i in range(25))
+    cells = []
+    for row in range(6):
+        for col in range(2):
+            if (row + col) % 2 == 0:
+                cells.append(f'<rect x="{936 + col * 12}" y="{row * 12}" width="12" height="12" fill="#10081f"/>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="none">
+<defs>
+<linearGradient id="turf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17855a"/><stop offset=".5" stop-color="#126d48"/><stop offset="1" stop-color="#0b4a31"/></linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="fadeR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".0"/><stop offset=".93" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+</defs>
+<rect width="{w}" height="{h}" fill="url(#turf)"/>
+<g>{stripes}</g>
+<rect width="{w}" height="{h}" fill="url(#sheen)"/>
+<rect x="0" y="3" width="{w}" height="3" fill="#fff" opacity=".6"/>
+<rect x="0" y="{h - 6}" width="{w}" height="3" fill="#fff" opacity=".45"/>
+<rect x="40" y="6" width="3" height="{h - 12}" fill="#fff" opacity=".4"/>
+<rect x="930" y="0" width="36" height="{h}" fill="#fff" opacity=".92"/>
+<g>{"".join(cells)}</g>
+<rect x="926" y="0" width="4" height="{h}" fill="#ffd76a" opacity=".8"/>
+<rect x="966" y="0" width="4" height="{h}" fill="#ffd76a" opacity=".8"/>
+<rect width="{w}" height="{h}" fill="url(#fadeR)"/>
+</svg>
+'''
+
+
 def main():
     os.makedirs(ASSETS, exist_ok=True)
-    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-pusher.svg", pusher_svg())):
+    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg())):
         path = os.path.join(ASSETS, name)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(svg)

@@ -34,8 +34,9 @@ there are fewer, add concrete ones before starting work.
   Pachinko reuses `assets/bg-pegs.svg`. A small hook in `js/games/pachinko.js` (games lane, announced). See `screenshots/stage-pachinko.png`.
 - [x] Coin Pusher backdrop: `assets/bg-pusher.svg` (bronze vault panels with rivets, a lamp, a light pool where the shelf sits), drawn through
   the same helper. See `screenshots/stage-pusher.png`; real play checked (balls landed, coins sat on the shelf).
-- [ ] Horse Race track: the six lanes are dark squares on a dark panel. Find the track's selector, add `assets/bg-track.svg` (turf with
-  lane lines and a finish line) from `backdrops.py`, and wire it with a scene.css rule.
+- [x] Horse Race track: `assets/bg-track.svg` (turf with mown stripes, lane rails, a start line and a checkered finish at 94%) wired to
+  `.hr-track .hr-lane` in `css/scene.css`, stretched to the lane so the finish keeps its share of the width. See
+  `screenshots/stage-horses.png`; a real race was run and the horses read on the turf.
 - [ ] Penalty pitch: a flat green rectangle and a pink keeper figure. Draw a pitch (mown stripes, goal mouth shadow, penalty spot) and a
   better keeper as SVG from a script in `tools/assets/`, and use them in `js/games/penalty.js`.
 - [ ] Coin Flip faces: the coin is a CSS gold disc with an "H". Render heads and tails faces with the studio coin
@@ -62,7 +63,7 @@ there are fewer, add concrete ones before starting work.
 - **Symbols and the coin:** `tools/assets/studio.py` (shared studio) and `symbols-studio.py` on main. They build
   the gems, seven, crown, star, bars and coin as GLB files and render the reel sprites. Main owns this; the older
   `gem.py`, `coin.py`, `sprite.py` and `preview.py` are kept for reference.
-- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg`, `assets/bg-vault.svg`, `assets/bg-table.svg`, `assets/bg-pegs.svg`, `assets/bg-crash.svg` and `assets/bg-pusher.svg`. Seeded, so the
+- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg`, `assets/bg-vault.svg`, `assets/bg-table.svg`, `assets/bg-pegs.svg`, `assets/bg-crash.svg`, `assets/bg-pusher.svg` and `assets/bg-track.svg`. Seeded, so the
   output is stable.
 - **Previews:** `node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...` renders SVG to PNG with the
   Playwright Chromium (ImageMagick here has no SVG renderer).
@@ -98,6 +99,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - Added the table felt backdrop (`assets/bg-table.svg`) for the card and table games.
 - Added backdrops for Plinko (`bg-pegs.svg`) and Crash (`bg-crash.svg`).
 - Added backdrops for Pachinko and Coin Pusher, drawn into their canvases through the new `js/backdrop.js`.
+- Added a turf track with a finish line for the Horse Race lanes (`bg-track.svg`).
 - Redrew the Lucky Wheel's face (`js/wheelart.js`, driven by the game's `SEGMENTS`) with a bulb rim, hub and labels that no longer collide.
 - Merged main, which had its own art track; main's versions of the shared art files were kept.
 - Fixed the GLB roughness export (`studio.export_glb`), re-exported seven, crown, star and bars, and regenerated their screenshots.
