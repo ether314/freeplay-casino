@@ -3,6 +3,16 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: a real card shoe on the 3D Blackjack table
+
+- The dealer's card shoe on the 3D Blackjack table was a dark box with a gold slab laid over its whole top, which read as a gold block in the
+  corner. It is now a modelled shoe: a beveled wedge that is tall at the back and low at the exit, a stack of cards lying on its slope, and gold
+  trim at the exit, the back and along the slope, turned to face the middle of the table.
+- The only code change is the shoe's block in `js/bj3d.js` (the 3D table code, not one of the lanes' listed files, so announced here). The dealing
+  animation, the table, the cards and the game rules are untouched; cards still fly from the same point.
+- Checked: the shoe at idle, mid-deal and after a deal in the live game (`screenshots/asset-blackjack-shoe.png`), no page errors, and `smoke.cjs`
+  on blackjack plus gemhd, vaultrush, gem3d and girls. Not checked: a real GPU or phone, and a person's eye on the shoe's proportions.
+
 ## Art lane: lit-sphere balls in Plinko and Pachinko
 
 - Plinko's ball was a flat gold dot and Pachinko's balls flat coloured discs. Both now read as lit spheres: a soft highlight up and to

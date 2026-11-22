@@ -85,8 +85,10 @@ there are fewer, add concrete ones before starting work.
 - [x] Ball shading: Plinko's ball is a lit gold sphere (a radial gradient defined in `js/games/plinko.js`, pointed to by a `.pl-ball` rule in
   `css/scene.css`, with the old flat gold as the CSS fallback), and each Pachinko ball gets a highlight and a shaded edge in its draw loop
   (`js/games/pachinko.js`). See `screenshots/balls-shaded.png` (3x pixel density, real drops: Pachinko left, Plinko right).
-- [ ] Blackjack card shoe: the gold box in the corner of the 3D table (`js/bj3d.js`) is a plain rotated box. Model a shoe: a bevelled
-  body, a slot and the edge of the cards showing, lit like the rest of the table.
+- [x] Blackjack card shoe (`js/bj3d.js`): the plain box under a gold slab is now a modelled shoe: a beveled wedge (tall at the back, low at the
+  exit), a stack of nine cards lying on the slope, gold trim at the exit and the back and along the slope, facing the middle of the table. The
+  trim uses its own warmer, less metallic gold because the table's fully metallic gold reflects the dark room and read as black on something
+  this small. The cards still fly from the same `SHOE` point. See `screenshots/asset-blackjack-shoe.png` (idle, mid-deal, dealt).
 - [ ] Horse Race horses: the runners are numbered circles. Draw a small horse-and-jockey figure per colour (a script in `tools/assets/`
   writing `assets/horse-<n>.svg`) and use it for `.hr-horse`, keeping the number as real text.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
