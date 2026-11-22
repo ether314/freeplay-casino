@@ -93,6 +93,7 @@ import * as whack from './minigames/whack.js';
 import * as stack from './minigames/stack.js';
 import * as memory from './minigames/memory.js';
 import * as reaction from './minigames/reaction.js';
+import * as gemCatch from './minigames/catch.js';
 import * as progress from './features/progress.js';
 import { startAchievements } from './features/achievements.js';
 
@@ -183,6 +184,7 @@ const GAMES = [
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
   { id: 'reaction', name: 'Quick Draw', cat: 'arcade', blurb: 'Arcade · tap on green · five rounds · points and XP only', mod: reaction, art: reaction.art },
+  { id: 'catch', name: 'Gem Catch', cat: 'arcade', blurb: 'Arcade · slide the basket · three lives · points and XP only', mod: gemCatch, art: gemCatch.art },
   { id: 'memory', name: 'Gem Pairs', cat: 'arcade', blurb: 'Arcade · find the pairs in few attempts · points and XP only', mod: memory, art: memory.art },
 ];
 
@@ -239,6 +241,7 @@ TRACK_FOR.whack = 'gem';
 TRACK_FOR.stack = 'vault';
 TRACK_FOR.memory = 'lounge';
 TRACK_FOR.reaction = 'gem';
+TRACK_FOR.catch = 'gem';
 TRACK_FOR.progress = 'lobby';
 TRACK_FOR.twin = 'lounge';
 TRACK_FOR.tworeel = 'gem';
