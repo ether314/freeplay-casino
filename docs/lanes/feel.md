@@ -116,7 +116,8 @@ spin-start forcing exists. The game code is unchanged.
 - Music loops, particles, win celebrations: already in place (four tracks, sparkles and the coin shower, the big-win banner).
 - Win sparkles: a burst of 12 sparkles from the stage on each real win (`winSparkles` in `js/fx.js`). Checked with a forced
   roulette win (12 sparks seen); off under reduced motion. Smoke on five routes, no errors.
-- Not started: a music loop per game beyond the four tracks.
+- Music: one new track, Paddock Gallop (`js/audio.js`), for the Horse Race. Routes that had no music mapping now play one (Chuck-a-luck and Dragon Tiger: lounge; Gem Rush HD: gem). The horse override in `js/main.js` (a one-line change) now points to paddock. Checked headlessly: each route reports its track; smoke on five routes, no errors.
+- Not started: a dedicated track per game beyond those.
 
 ## Running without people in the loop (2026-11-22)
 
@@ -124,6 +125,28 @@ spin-start forcing exists. The game code is unchanged.
 - Not removable from the lane: the listening review (REVIEW.md) needs a human's ears. The harness permission checks
   are the user's controls; the lane does not change them.
 - Open broader items, worked without sign-off: more music beyond the four tracks, and new particle effects.
+
+## Rules change for unattended running (2026-11-22)
+
+The owner asked for the repo's rules to stop lanes waiting. This lane spent most of one session idle on long smoke runs
+and on questions to the owner. Changes, all on `main`:
+
+- `docs/lanes/README.md`: a "Working unattended" section (decide and record instead of asking, merge your own work,
+  never sit waiting on a test, keep up with `main`, what still needs a person). The smoke rule now covers the routes a
+  change touches plus two others, because a full run is over a hundred routes at about a minute each.
+- `CLAUDE.md` (new): points every session at those rules.
+- `tools/playtest/smoke.cjs`: `PROGRESS=<file>` appends one line per finished route, and an unset `GAMES` is now an
+  error (it used to "test" one empty route and report no errors).
+
+What the rules cannot do: keep a session alive. That depends on the harness and on usage, not on the repo.
+
+## Backlog (next, in order)
+
+1. New games have no result glow. On 2026-11-22, 207 of 224 files in `js/games` had no `resultGlow` call; most are games
+   the games lane added after the first hook pass. One-line hooks do not scale to that. Find one place every round goes
+   through (the store's payout and finish calls are the likely one) and drive the glow from there.
+2. Check which new games have no win, loss or spin sound, the same way.
+3. A dedicated music track per game family beyond the six tracks.
 
 ## Changes to goal
 
