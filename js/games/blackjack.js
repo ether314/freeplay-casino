@@ -1,7 +1,7 @@
 // Blackjack: 6 decks, dealer stands on all 17s, blackjack pays 3:2, double on any two cards.
 // (No split, insurance or surrender yet.)
-import { h, fmt, sleep, toast } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { h, fmt, sleep, toast, CURRENCY } from '../ui.js';
+import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { sfx } from '../audio.js';
 import { createBlackjackScene } from '../bj3d.js';
 import { webglAvailable } from '../three-kit.js';
@@ -74,7 +74,7 @@ export function mount(root, ctx) {
   const betPanel = h(
     'div',
     { class: 'bj-panel' },
-    h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + v, text: '$' + v / 100, onclick: () => {
+    h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + v, text: CURRENCY + v / 100, onclick: () => {
       sfx('chip');
       setBet(bet + v);
     } }))),
@@ -147,7 +147,7 @@ export function mount(root, ctx) {
     if (phase !== 'bet' || busy) return;
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
-    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
     busy = true;
     baseBet = wager = bet;
     phase = 'deal';
@@ -206,7 +206,7 @@ export function mount(root, ctx) {
 
   async function doubleDown() {
     if (phase !== 'play' || busy || player.length !== 2) return;
-    if (!store.placeBet(wager)) return toast('Not enough dollar tokens to double.');
+    if (!store.placeBet(wager)) return toast('Not enough crypto tokens to double.');
     wager *= 2;
     busy = true;
     showControls();
@@ -235,6 +235,7 @@ export function mount(root, ctx) {
 
     if (ret > 0) store.payout(ret);
     store.finishRound();
+    resultGlow(root, ret, wager);
     sfx(kind === 'win' ? 'win' : kind === 'lose' ? 'lose' : 'click');
     if (kind === 'win') scene?.celebrate();
     const profit = ret - wager;

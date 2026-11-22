@@ -1,6 +1,6 @@
 # Freeplay
 
-A private, local, **play-money** casino floor. Amounts are shown as dollar tokens ($), which have
+A private, local, **play-money** casino floor. Amounts are shown as crypto tokens (₿), which have
 no cash value. No accounts, no store, no cash-out, no prizes.
 Plain HTML, CSS and JavaScript: no build step, nothing leaves your machine.
 
@@ -26,6 +26,10 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Seven Deadly Sins (7 machines) | Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust: one slot machine each, sharing nine symbols (a halo wild, a star scatter) | 99.0000% each (same paytable as Gem Rush) |
 | Gem Rush 3D HD | Gem Rush 3D with five of its symbols rendered from Blender models (tools/assets/): ruby, topaz, amethyst, emerald and diamond. Same math as Gem Rush 3D | 99.0000% (same paytable) |
 | Horse Race | Back one of six horses; each has a one-in-six chance and a win returns 5.76 times the stake | 96.0000% exact (`node tools/simulate-horses.mjs`) |
+| Three Card Poker | Ante, then play (a second bet equal to the ante) or fold. Dealer needs Queen high or better; the ante pays 1 to 1 if the dealer does not qualify. An ante bonus pays on your hand either way: straight flush 5 to 1, three of a kind 4 to 1, straight 1 to 1. Suggested play: Queen-6-4 or better | 97.9853% exact with the suggested play and the ante bonus (`node tools/simulate-tcp.mjs`) |
+| Sic Bo | Three dice, one bet a roll. Small (total 4 to 10) and Big (11 to 17) pay 1 to 1 and lose on any triple. A single number pays 1 to 1 for each die showing it (2 to 1 for two, 3 to 1 for three) | Small and Big 97.2222%; a single number 92.1296% (exact, `node tools/simulate-sicbo.mjs`) |
+| Craps | Pass line: a 7 or 11 on the come-out wins, 2, 3 or 12 loses; otherwise roll the point again before a 7. Pays 1 to 1 | 98.5859% exact (chance of winning 244/495, `node tools/simulate-craps.mjs`) |
+| Baccarat | Bet on the Player, the Banker or a Tie. Two cards each, closest to nine wins. Player pays 1 to 1, Banker 0.95 to 1 (5% commission), Tie 8 to 1 | Banker 98.94%, Player 98.77%, Tie 85.88% (exact on an endless deck, `node tools/simulate-baccarat.mjs`) |
 | Chuck-a-luck | Bet on a number from 1 to 6; three dice are rolled. One match pays 1:1, two 2:1, three 11.36:1 | 96.0000% exact (`node tools/simulate-chuck.mjs`) |
 | Dragon Tiger | One card to the Dragon and one to the Tiger; higher card wins, ties return half the stake | 96.15% (exact, `node tools/simulate-dragon.mjs`) |
 | Gem Rush (slots) | 5 reels, 10 paylines, crown wild, star scatter. Flat version, plus **Gem Rush 3D** on real 3D drum reels | 99.0000% exact (`node tools/simulate-slots-exact.mjs`, enumerates all 79 million reel stops) |
@@ -33,7 +37,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Vault Rush (Hold & Win) | 3D drum reels, same lines, plus bonus coins: 6+ start respins, 3 respins reset by each new coin, MINI/MINOR/MAJOR coins, GRAND for a full grid | about 99% (lines exact at 67.514%, Hold & Win simulated at about 31.5%, ±0.1 points) |
 | Blackjack | 3D table: 6 decks, dealer stands on all 17s, 3:2, double any two cards, no split yet | about 99% with perfect basic strategy |
 | European Roulette | 3D wheel and ball; single zero, straight 35:1, dozens/columns 2:1, even money 1:1 | 97.3% |
-| Boost Dice (player-favoured) | Dice Roll at a 102% return. The house loses money on average here | 101.99% to 102.00% (exact, `node tools/simulate-bonus.mjs`) |
+| Boost Dice (player-favoured) | Dice Roll at a 102% return. The house loses money on average here | 101.99% to 102.00% (exact, `node tools/simulate-bonus.mjs`, `node tools/simulate-fivecard.mjs`, `node tools/simulate-pickbox.mjs`, `node tools/simulate-triple.mjs`, `node tools/simulate-twodice.mjs` and `node tools/simulate-lucky5.mjs` and `node tools/simulate-reddog.mjs` and `node tools/simulate-overunder.mjs` and `node tools/simulate-samecolor.mjs` and `node tools/simulate-sixcount.mjs` and `node tools/simulate-coinstreak.mjs` and `node tools/simulate-diceduel.mjs` and `node tools/simulate-pickthree.mjs` and `node tools/simulate-doubles.mjs` and `node tools/simulate-acehunt.mjs` and `node tools/simulate-suithunt.mjs` and `node tools/simulate-wildtriple.mjs` and `node tools/simulate-bellbonus.mjs` and `node tools/simulate-stardouble.mjs` and `node tools/simulate-rising.mjs` and `node tools/simulate-twin.mjs` and `node tools/simulate-tworeel.mjs` and `node tools/simulate-neighbour.mjs` and `node tools/simulate-alldiff.mjs` and `node tools/simulate-redfive.mjs` and `node tools/simulate-faces.mjs` and `node tools/simulate-aces5.mjs` and `node tools/simulate-thirteen.mjs` and `node tools/simulate-hightotal.mjs` and `node tools/simulate-oddthree.mjs` and `node tools/simulate-samesuit.mjs` and `node tools/simulate-over14.mjs` and `node tools/simulate-lowdice.mjs` and `node tools/simulate-topcard.mjs`) |
 | Coin Flip (player-favoured) | Call heads or tails; a right call pays 2.04×. Calls are right half the time | 102% (exact) |
 | Lucky Wheel (player-favoured) | One spin, five segments: 0×, 1.25×, 2.2×, 4.5× and 12×, with a 102% return | 102% (exact, all 100 draws) |
 | Keno | Pick 10 of 80; 20 are drawn. Pay depends on how many of your picks come up. The top prize is about one round in nine million | 96% (exact, `node tools/simulate-keno.mjs`) |
@@ -42,13 +46,81 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Scratch Card | Scratch a 3×3 grid; three of a kind wins 1.5×, 3×, 10× or 50×. The prize is set when you buy | 96% (exact, `node tools/simulate-scratch.mjs`) |
 | High-Low | Call higher or lower than a card; equal ranks push. The payout is set from the exact odds, ties counted in | 96% for every call (exact, `node tools/simulate-hilo.mjs`) |
 | Crash | A multiplier climbs from 1.00×; cash out before it crashes. Auto cash out at 1.5×, 2×, 5× or 10×. The crash point is drawn before the climb | 96% at any cash-out target (simulated, `node tools/simulate-crash.mjs`) |
+| Five Card Deal | Five cards dealt face up, no draw. Best hand pays: pair of jacks or better 2:1 up to straight flush 500:1. A pair below jacks loses | 96.1768% exact (`node tools/simulate-fivecard.mjs`, enumerates all 2,598,960 hands) |
+| Pick a Box | Six boxes hold 0×, 0.96×, 1.92× or 2.88× of the stake (three empty). Prizes are shuffled when you deal; you open one box | 96.0000% exact (`node tools/simulate-pickbox.mjs`) |
+| Triple Seven | Three reels, one payline, 20 stops each. Three sevens 200:1, bars 25:1, bells 15:1, cherries 10:1; a cherry on the first reel pays 3:1 | 96.1125% exact (`node tools/simulate-triple.mjs`, enumerates all 8,000 stops) |
+| Pick a Box Boost (player-favoured) | Pick a Box on a boosted prize list: 3.06×, 2.04×, 1.02× or empty, three of six boxes empty | 102.0000% exact (`node tools/simulate-pickbox.mjs`) |
+| Two Dice Total | Two dice; pick a total from 2 to 12. Each total pays its odds (2 or 12 pays 34.56×, 7 pays 5.76×) | About 96%: 96.00% on most totals, 95.97% on 5 and 9 (cents rounded down; exact, `node tools/simulate-twodice.mjs`) |
+| Lucky Five | Five reels, three paylines (top, middle, bottom). Each line takes its own bet and pays from the left: three or more of one symbol. Diamonds pay 200:1 for three, 2000:1 for five | 96.1906% exact (`node tools/simulate-lucky5.mjs`, enumerates all 3,200,000 stops) |
+| Triple Seven Boost (player-favoured) | Triple Seven on a boosted paytable: cherries 17:1, bells 16:1, sevens 200:1 | 102.0500% exact (`node tools/simulate-triple.mjs`) |
+| Red Dog | Two cards face up. Same rank pays 5:1; adjacent ranks push; otherwise a third card between them pays by the gap (3.5:1 for one rank between, down to 0.08:1 for ten). Outside or on an edge loses | 96.0014% exact (`node tools/simulate-reddog.mjs`, enumerates all 132,600 three-card draws) |
+| Red Dog Boost (player-favoured) | Red Dog on a boosted spread: same rank 5.7:1, gap 1 pays 3.5:1 down to 0.09:1 for gap 11 | 102.0748% exact (`node tools/simulate-reddog.mjs`) |
+| Six Symbols Boost (player-favoured) | Six Symbols at 1.2:1 per matching die | 102.1296% exact (`node tools/simulate-symbols.mjs`) |
+| Two Dice Total Boost (player-favoured) | Two Dice Total with each payout 2% richer | 101.94% to 102.00% by total (exact, cents rounded down, `node tools/simulate-twodice.mjs`) |
+| Ladder | Climb up to five rungs; each holds 4 times in 5. Cash out after any rung to keep its multiplier (1.2× to 2.93×); a failed rung loses the stake | 95.85% to 96.26% by cash-out point (exact, cents rounded to nearest, `node tools/simulate-ladder.mjs`) |
+| Ladder Boost (player-favoured) | Ladder with richer multipliers for a 102% target | 101.76% to 102.40% by cash-out point (exact, cents rounded to nearest, `node tools/simulate-ladder.mjs`) |
+| Over or Under Seven | Two dice. Over wins on 8 to 12, Under on 2 to 6; a seven loses both. A win pays 1.3:1 (stake back too) | 95.8333% exact (`node tools/simulate-overunder.mjs`, enumerates all 36 rolls) |
+| Same Colour Pair | Two cards face up. Both red or both black pays 0.96:1 (stake back too); a mixed pair loses | 96.0784% exact (`node tools/simulate-samecolor.mjs`, enumerates all 2,652 ordered pairs) |
+| Six Count | Four dice; bet on sixes. One six pays 0.2:1, two 1.62:1, three 9:1, four 50:1; no six loses | 95.9877% exact (`node tools/simulate-sixcount.mjs`, enumerates all 1,296 rolls) |
+| Coin Streak | Five fair coin flips. Each flip that holds pays more (1.92× after one, 30.72× after five); cash out after any flip, or lose on a miss | 96.0000% at every cash-out point (exact, `node tools/simulate-coinstreak.mjs`) |
+| Dice Duel | You and the house each roll two dice. Higher total wins 0.91:1; equal totals push; lower loses | 96.0069% exact (`node tools/simulate-diceduel.mjs`, enumerates all 1,296 pairs of rolls) |
+| Pick Three of Ten | Pick three numbers from 1 to 10; three are drawn. Two of yours among them pay 4:1, all three pay 9.2:1; fewer than two loses | 96.0000% exact (`node tools/simulate-pickthree.mjs`, enumerates all 14,400 pick-and-draw pairs) |
+| Lucky Doubles | Roll two dice; a matching pair (6 of 36 rolls) pays 4.76:1 (stake back too). Anything else loses | 96.0000% exact (`node tools/simulate-doubles.mjs`, enumerates all 36 rolls) |
+| Ace Hunt | One card from a fresh deck. An ace (4 of 52) pays 11.5:1 (stake back too); any other card loses | 96.1538% exact (`node tools/simulate-acehunt.mjs`, enumerates all 52 cards) |
+| Suit Hunt | Pick a suit; one card is drawn from a fresh deck. Your suit (13 of 52) pays 2.84:1 (stake back too); any other card loses | 96.0000% exact (`node tools/simulate-suithunt.mjs`, every card for every suit) |
+| Crown Wild Triple | Three reels, one payline. The crown is wild and stands in for any symbol; three of a kind pays by symbol (sevens 270:1, bars 54:1, bells 27:1, cherries 14:1); three crowns pay 720:1 | 95.9000% exact (`node tools/simulate-wildtriple.mjs`, enumerates all 8,000 stops) |
+| Bell Bonus | Three reels, one payline. Sevens 200:1, bars 25:1, cherries 10:1, a lone first-reel cherry 3.26:1. Three bells give one free spin on the same reels | 96.0275% exact (`node tools/simulate-bellbonus.mjs`, enumerates all 8,000 stops; the free spin is added exactly) |
+| Star Double | Three reels, one payline. Stars are wild and double any win on their line. Sevens 173:1, bars 35:1, bells 17:1, cherries 9:1, three stars 345:1 | 96.1750% exact (`node tools/simulate-stardouble.mjs`, enumerates all 8,000 stops) |
+| Rising Three | Three cards dealt one at a time; each must rank higher than the one before (13.80% of draws). A rising run pays 5.95:1 (stake back too) | 95.9373% exact (`node tools/simulate-rising.mjs`, enumerates all 132,600 ordered draws) |
+| Twin Cards | Two cards face up. A matching rank pays 15.32:1 (stake back too); different ranks lose | 96.0000% exact (`node tools/simulate-twin.mjs`, enumerates all 2,652 ordered pairs) |
+| Twin Reels | Two reels, one payline. Two matching symbols win: sevens 36:1, bars 16:1, bells 5:1, cherries 1:1 | 96.0000% exact (`node tools/simulate-tworeel.mjs`, enumerates all 100 stops) |
+| Twin Reels Boost (player-favoured) | Twin Reels on a boosted paytable: sevens 38:1, bars 18:1, bells 5.5:1, cherries 1:1 | 102.0000% exact (`node tools/simulate-tworeel.mjs`, enumerates all 100 stops) |
+| Neighbour Dice | Roll two dice; faces that differ by exactly one (10 of 36 rolls) pay 2.46:1 (stake back too); otherwise lose | 96.1111% exact (`node tools/simulate-neighbour.mjs`, enumerates all 36 rolls) |
+| All Different | Roll three dice; three different faces (120 of 216 rolls) pay 0.73:1 (stake back too); any match loses | 96.1111% exact (`node tools/simulate-alldiff.mjs`, enumerates all 216 rolls) |
+| Red Five | Five cards; four red cards pay 4:1, five red cards pay 7.4:1 (stake back too); anything else loses | 96.0404% exact (`node tools/simulate-redfive.mjs`, enumerates all 2,598,960 hands) |
+| Face Cards | Three cards; two jacks, queens or kings pay 6:1, three pay 11.5:1 (stake back too); anything else loses | 96.0633% exact (`node tools/simulate-faces.mjs`, enumerates all 22,100 hands) |
+| Red Five Boost (player-favoured) | Red Five with four reds paying 4.4:1 (five reds 7.4:1) | 102.0228% exact (`node tools/simulate-redfive.mjs`) |
+| Five Card Aces | Five cards; two aces pay 18:1, three pay 100:1, four pay 1,500:1 (stake back too); anything else loses | 96.1732% exact (`node tools/simulate-aces5.mjs`, enumerates all 2,598,960 hands) |
+| Thirteen | Two cards; ace is 1, king 13. If the values add to 13 (192 of 2,652 ordered pairs) the bet pays 12.26:1 (stake back too); otherwise it loses | 96.0000% exact (`node tools/simulate-thirteen.mjs`, enumerates all 2,652 ordered pairs) |
+| High Total | Roll three dice; a total of 15 or more (20 of 216 rolls) pays 9.37:1 (stake back too); under 15 loses | 96.0185% exact (`node tools/simulate-hightotal.mjs`, enumerates all 216 rolls) |
+| Odd Three | Three cards; ace 1, king 13. An odd total (49.79% of hands) pays 0.93:1 (stake back too); an even total loses | 96.0983% exact (`node tools/simulate-oddthree.mjs`, enumerates all 22,100 hands) |
+| Same Suit | Two cards; a matching suit (12 of the 51 cards that can follow) pays 3.08:1 (stake back too); different suits lose | 96.0000% exact (`node tools/simulate-samesuit.mjs`, enumerates all 2,652 ordered pairs) |
+| Over Fourteen | Two cards; ace 1, king 13. A total of 15 or more (1,224 of 2,652 ordered pairs) pays 1.08:1 (stake back too); under 15 loses | 96.0000% exact (`node tools/simulate-over14.mjs`, enumerates all 2,652 ordered pairs) |
+| Low Dice | Roll two dice; a total of 4 or less (6 of 36 rolls) pays 4.76:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-lowdice.mjs`, enumerates all 36 rolls) |
+| Top Card | One card; ace is 1, king 13. Ten or higher (16 of 52 cards) pays 2.12:1 (stake back too); lower loses | 96.0000% exact (`node tools/simulate-topcard.mjs`, enumerates all 52 cards) |
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
 
 Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time with
-`node tools/simulate-slots.mjs`, `node tools/simulate-holdwin.mjs`, `node tools/simulate-dice.mjs`, `node tools/simulate-crash.mjs`, `node tools/simulate-hilo.mjs`, `node tools/simulate-scratch.mjs`, `node tools/simulate-plinko.mjs`, `node tools/simulate-mines.mjs`, `node tools/simulate-keno.mjs` and `node tools/simulate-bonus.mjs`.
+`node tools/simulate-slots.mjs`, `node tools/simulate-holdwin.mjs`, `node tools/simulate-dice.mjs`, `node tools/simulate-crash.mjs`, `node tools/simulate-hilo.mjs`, `node tools/simulate-scratch.mjs`, `node tools/simulate-plinko.mjs`, `node tools/simulate-mines.mjs`, `node tools/simulate-keno.mjs`, `node tools/simulate-baccarat.mjs`, `node tools/simulate-craps.mjs`, `node tools/simulate-tcp.mjs`, `node tools/simulate-sicbo.mjs`, `node tools/check-lottery.mjs` and `node tools/simulate-bonus.mjs`.
 
 Vault Rush uses the generic Hold & Win respin mechanic with an original name, theme and art. It is
 not a copy of any commercial game, and the exact rules of any specific game were not verified.
+
+## Free play
+
+Not every game here is for money. The lobby's "Free play" filter holds arcade games with no tokens. They do not stake or pay
+anything, so there is no return to measure, and their rounds do not count toward the daily limit.
+
+- **Gem Stack:** stack gem blocks on a tower with real physics. Your best height is kept in this browser.
+- **Coin Pusher:** tap the shelf to drop coins; a plate sweeps back and forth and pushes them off the front edge. The number
+  pushed off is counted for the visit.
+- **Gem Breaker:** a breakout game. Steer the paddle with the pointer or the arrow keys, break the gems, and clear the wall
+  for a faster level. Three lives.
+- **Pachinko:** tap the board to drop balls through the pins into seven bins. The bins keep a count, so the histogram shows
+  where the balls land.
+- **Gem Swap:** a match-three puzzle. Swap neighbouring gems to make lines of three; the gems fall and cascades score more.
+  Hint shows a legal move.
+- **Penalty Shootout:** a sports mini game. Shoot at one of six zones; the keeper dives one way at random. Build a streak of goals.
+- **Bingo:** a 5x5 card and 75 balls. Call the balls (or let the caller run) and complete a row, column or diagonal. Auto-dab marks
+  your numbers for you, or turn it off and tap them yourself. Free play: no prizes.
+- **Marble Race:** back one of five marbles and watch them roll down a zig-zag of ramps. Free play: the physics decides.
+- **Lucky Numbers:** a lottery-style game. Pick six of forty-nine, then watch six balls come out. The screen shows the exact
+  odds of each number of matches (six matches is 1 in 13,983,816). Free play: no prize money.
+
+The lobby's **Jump back in** row lists the last four games you opened on this device (kept in this browser only).
+
+Their physics come from [Matter.js](https://brm.io/matter-js/) 0.20.0 (MIT), self-hosted in `assets/vendor/matter/` with its
+licence and loaded only when one of these games opens.
 
 ## Look and feel
 
@@ -74,24 +146,31 @@ not a copy of any commercial game, and the exact rules of any specific game were
 
 The 3D assets in `assets/3d/` and the sprites in `assets/symbols-3d/` are built from scripts in `tools/assets/`:
 
-- **Blender (open source), as a Python module:** `pip install bpy` in a virtual environment, then run `python tools/assets/gem.py ruby`, `coin.py`, `symbols3d.py`, and `sprite.py` to build and render.
+- **Blender (open source), as a Python module:** `pip install bpy` in a virtual environment. The reel symbols (seven, crown, star, bars, and the coin) are built and rendered with `python tools/assets/symbols-studio.py` (shared studio and materials in `tools/assets/studio.py`), at high quality: it takes a few minutes per symbol. `coin.py` builds the coin model. The gems are built inside `symbols-studio.py` as round brilliant cuts (`build_brilliant`), so `gem.py` is no longer needed. `symbols3d.py` was written for an older `bpy` that provided a `bmesh` module, which this Blender does not, so it needs porting before it runs.
 - **GIMP (open source, the free alternative to Photoshop):** `sudo apt-get install gimp`, then `tools/assets/gimp/polish.sh input.png [output.png]` polishes a sprite in batch mode.
 - **ImageMagick and Inkscape** are installed for scripted raster and SVG work.
+- **The coin** (`tools/assets/coin.py`) is built with `pip install bpy`, then `python tools/assets/coin.py`. Its raised ₿ is set in
+  Inter ExtraBold (SIL Open Font License 1.1, licence in `assets/fonts/INTER-OFL.txt`): install the `fonts-inter` package or set
+  `COIN_FONT` to the font file. The reel sprite is then re-rendered with `python tools/assets/sprite.py assets/3d/coin-gold.glb assets/symbols-3d/coin.png`.
 
 ## Music and sound effects
 
 All original, synthesized live in the browser with the Web Audio API (`js/audio.js`): no samples, no existing songs.
 
-- **Off by default.** Use the Sound button in the top bar: Music, Sound effects, and a volume slider. Your choice is
-  remembered, and it quiets itself during reality-check, break and limit dialogs.
-- **Four tracks:** *Lobby Groove* (jazzy funk), *Gem Rush Anthem* (driving arcade electro), *Vault Heist* (funk,
-  brass stabs), *Velvet Table* (lounge swing for blackjack and roulette). The track changes with the screen.
+- **On by default.** Music and sound effects start with your first tap, click or key press, on every screen. The Sound
+  button in the top bar turns both off and on; press **M** from anywhere (except a text field) to do the same. The small
+  ⋯ button beside it opens Music, Sound effects and a volume slider. Your choice is remembered, and sound quiets itself
+  during reality-check, break and limit dialogs.
+- **Five tracks:** *Lobby Groove* (jazzy funk), *Gem Rush Anthem* (driving arcade electro), *Vault Heist* (funk,
+  brass stabs), *Velvet Table* (lounge swing for blackjack and roulette) and *Coin Rush* (a bright 138 bpm pulse for the
+  free-play games). The track changes with the screen.
 - **Effects:** reel spin and stop, win jingles, a big-win fanfare, coin showers, chips, cards, roulette ball ticks.
-- The equalizer bars on the Sound button follow the real output level.
+- The equalizer bars on the Sound button follow the real output level. Browsers allow no sound before a visitor's first
+  interaction with the page, so the music starts at that first press rather than at page load.
 
 ## Built-in guardrails
 
-- **Daily tokens, once a day, no instant refill.** The balance tops up to $100.00 when you collect.
+- **Daily tokens, once a day, no instant refill.** The balance tops up to ₿100.00 when you collect.
   Hit zero and you are done until tomorrow.
 - **Daily round limit** (default 300). Lowering it works immediately; raising it only takes effect tomorrow.
 - **Reality check** every 20 minutes of play, with "I am done for today" as the first option.
@@ -102,7 +181,7 @@ All original, synthesized live in the browser with the Web Audio API (`js/audio.
   win, a bonus, a dialog, a reality check or when you leave the tab. Both count toward the daily round limit.
   One switch in Your numbers turns both off at once; turning them back on only takes effect tomorrow.
   Wins that pay no more than the bet are shown quietly, with no win sound or sparkles.
-- **Left out on purpose:** sound that starts by itself, buying tokens, redeeming, fake winner tickers,
+- **Left out on purpose:** buying tokens, redeeming, fake winner tickers,
   jackpot counters, streak bonuses.
 
 These are speed bumps, not a lock: they live in this browser's storage, so clearing site data resets them.
@@ -114,6 +193,6 @@ In the US, call or text **1-800-GAMBLER** (1-800-426-2537), free, confidential, 
 
 ## Notes
 
-All art, music and code here are original, apart from the two open-licensed pieces above (Three.js, Lilita One).
+All art, music and code here are original, apart from the open-licensed libraries above (Three.js, Matter.js, Lilita One). The coin's ₿ is drawn from Inter (SIL OFL 1.1).
 Nothing is copied from any casino site or game provider.
-Amounts are stored as integer units internally (100 units = $1.00).
+Amounts are stored as integer units internally (100 units = ₿1.00).

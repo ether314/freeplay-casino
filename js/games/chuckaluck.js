@@ -1,7 +1,7 @@
 // Chuck-a-luck: bet on a number from 1 to 6, then three dice are rolled. One match pays 1:1, two matches 2:1, three matches
 // 11.36:1. The stake comes back on a win too. Odds and return are checked in tools/simulate-chuck.mjs: 96.0000% exactly.
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { h, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
+import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -12,7 +12,7 @@ const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const ROLL_MS = 900;
 
-/** Units returned on a win: the stake plus the profit. Whole cents for whole-dollar stakes. */
+/** Units returned on a win: the stake plus the profit. Whole cents for whole-token stakes. */
 export const returnFor = (stake, matches) => (matches === 0 ? 0 : Math.round(stake * (PROFIT[matches] + 1)));
 
 export function mount(root, ctx) {
@@ -30,7 +30,7 @@ export function mount(root, ctx) {
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
-  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
+  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: CURRENCY + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
   const payRow = h('div', { class: 'ck-pays' }, [['1 match', '1:1'], ['2 matches', '2:1'], ['3 matches', '11.36:1']].map(([a, b]) => h('span', { class: 'ck-pay', text: `${a} · ${b}` })));
 
   function setPick(n) {
@@ -63,7 +63,7 @@ export function mount(root, ctx) {
     if (busy) return;
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
-    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
     busy = true;
     const stake = bet;
     paint();
@@ -82,6 +82,7 @@ export function mount(root, ctx) {
     const ret = returnFor(stake, matches);
     if (ret > 0) store.payout(ret);
     store.finishRound();
+    resultGlow(root, ret, stake);
     if (matches === 0) {
       sfx('lose');
       message.className = 'dice-message lose';

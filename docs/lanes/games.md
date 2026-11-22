@@ -1,0 +1,81 @@
+# Games lane: notes and backlog
+
+Owns: `js/games/`, `tools/simulate-*.mjs`, the README game table.
+Goal (set by the user): grow the library with new games of different types (table, slot, card, dice, instant-win), plus
+player-favoured variants where they fit the existing pattern. For each new game: `js/games/<name>.js`, a simulator in
+`tools/simulate-<name>.mjs` that proves the return (exact enumeration preferred), a README row and a lobby entry.
+Done when each new game plays in the lobby and its simulator output matches the README claim.
+
+## Done
+
+- Sic Bo: the version on main (another session's, with single-number bets too). This lane's copy was dropped in the merge.
+- Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
+- Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+- Top Card (one card, value 10 or more): 96.0000% exact over all 52 cards. `js/games/topcard.js`, `topcard-math.js`, `tools/simulate-topcard.mjs`.
+- Low Dice (two dice, total 4 or less): 96.0000% exact over all 36 rolls. `js/games/lowdice.js`, `lowdice-math.js`, `tools/simulate-lowdice.mjs`.
+- Over Fourteen (two cards, values 15 or more): 96.0000% exact over all 2,652 ordered pairs. `js/games/over14.js`, `over14-math.js`, `tools/simulate-over14.mjs`.
+- Same Suit (two cards, matching suit): 96.0000% exact over all 2,652 ordered pairs. `js/games/samesuit.js`, `samesuit-math.js`, `tools/simulate-samesuit.mjs`.
+- Odd Three (three cards, odd total): 96.0983% exact over all 22,100 hands. `js/games/oddthree.js`, `oddthree-math.js`, `tools/simulate-oddthree.mjs`.
+- High Total (three dice, total 15 or more): 96.0185% exact over all 216 rolls. `js/games/hightotal.js`, `hightotal-math.js`, `tools/simulate-hightotal.mjs`.
+- Thirteen (two cards, values add to 13): 96.0000% exact over all 2,652 ordered pairs. `js/games/thirteen.js`, `thirteen-math.js`, `tools/simulate-thirteen.mjs`.
+- Five Card Aces (five cards, count the aces): 96.1732% exact over all 2,598,960 hands. `js/games/aces5.js`, `aces5-math.js`, `tools/simulate-aces5.mjs`.
+- Red Five Boost (player-favoured five cards): 102.0228% exact. `js/games/redfive-boost.js`, shares `mountRedFive` in `redfive.js`.
+- Face Cards (three cards, count the faces): 96.0633% exact over all 22,100 hands. `js/games/faces.js`, `faces-math.js`, `tools/simulate-faces.mjs`.
+- Red Five (five cards, count the reds): 96.0404% exact over all 2,598,960 hands. `js/games/redfive.js`, `redfive-math.js`, `tools/simulate-redfive.mjs`.
+- All Different (three dice): 96.1111% exact over all 216 rolls. `js/games/alldiff.js`, `alldiff-math.js`, `tools/simulate-alldiff.mjs`.
+- Neighbour Dice (dice): 96.1111% exact over all 36 rolls. `js/games/neighbour.js`, `neighbour-math.js`, `tools/simulate-neighbour.mjs`.
+- Twin Reels Boost (player-favoured two-reel slot): 102.0000% exact. `js/games/tworeel-boost.js`, shares `mountTwoReel` in `tworeel.js`.
+- Twin Reels (two-reel slot): 96.0000% exact over all 100 stops. `js/games/tworeel.js`, `tworeel-math.js`, `tools/simulate-tworeel.mjs`.
+- Twin Cards (card pair): 96.0000% exact over all 2,652 ordered pairs. `js/games/twin.js`, `twin-math.js`, `tools/simulate-twin.mjs`.
+- Rising Three (card sequence): 95.9373% exact over all 132,600 ordered draws. `js/games/rising.js`, `rising-math.js`, `tools/simulate-rising.mjs`.
+- Star Double (slot: wild star that doubles a win): 96.1750% exact. `js/games/stardouble.js`, `stardouble-math.js`, `tools/simulate-stardouble.mjs`.
+- Bell Bonus (slot with a free spin): 96.0275% exact. `js/games/bellbonus.js`, `bellbonus-math.js`, `tools/simulate-bellbonus.mjs`.
+- Crown Wild Triple (slot with a wild): 95.9000% exact over all 8,000 stops. `js/games/wildtriple.js`, `wildtriple-math.js`, `tools/simulate-wildtriple.mjs`.
+- Suit Hunt (pick a suit, one card): 96.0000% exact. `js/games/suithunt.js`, `suithunt-math.js`, `tools/simulate-suithunt.mjs`.
+- Ace Hunt (one card): 96.1538% exact over all 52 cards. `js/games/acehunt.js`, `acehunt-math.js`, `tools/simulate-acehunt.mjs`.
+- Lucky Doubles (dice): 96.0000% exact over all 36 rolls. `js/games/doubles.js`, `doubles-math.js`, `tools/simulate-doubles.mjs`.
+- Pick Three of Ten (lottery-style pick): 96.0000% exact over all 14,400 pick-and-draw pairs. `js/games/pickthree.js`, `pickthree-math.js`, `tools/simulate-pickthree.mjs`.
+- Dice Duel (dice, you vs the house): 96.0069% exact over all 1,296 pairs. `js/games/diceduel.js`, `diceduel-math.js`, `tools/simulate-diceduel.mjs`.
+- Coin Streak (flip-and-cash-out): 96.0000% at every cash-out point, exact. `js/games/coinstreak.js`, `coinstreak-math.js`, `tools/simulate-coinstreak.mjs`; shares `mountLadder`.
+- Six Count (dice): 95.9877% exact over all 1,296 rolls. `js/games/sixcount.js`, `sixcount-math.js`, `tools/simulate-sixcount.mjs`.
+- Same Colour Pair (card): 96.0784% exact over all 2,652 ordered pairs. `js/games/samecolor.js`, `samecolor-math.js`, `tools/simulate-samecolor.mjs`.
+- Lucky Five Boost (player-favoured five-reel slot): 101.9506% exact. `js/games/lucky5-boost.js`, shares `mountLucky5` in `lucky5.js`.
+- Lucky Five (five-reel slot, three paylines): 96.1906% exact over 3,200,000 stops. `js/games/lucky5.js`, `lucky5-math.js`, `tools/simulate-lucky5.mjs`.
+- Over or Under Seven Boost (player-favoured dice): 102.0833% exact. `js/games/overunder-boost.js`, shares `mountOverUnder` in `overunder.js`.
+- Over or Under Seven (dice): 95.8333% exact over all 36 rolls. `js/games/overunder.js`, `overunder-math.js`, `tools/simulate-overunder.mjs`.
+- Ladder (climb with cash-out): 95.85% to 96.26% by cash-out point, cents rounded to nearest.
+- Ladder Boost (player-favoured climb): 101.76% to 102.40%. `js/games/ladder-boost.js`, shares `mountLadder` in `ladder.js`. `js/games/ladder.js`, `ladder-math.js`, `tools/simulate-ladder.mjs`.
+- Two Dice Total Boost (player-favoured dice): 101.94% to 102.00% by total. `js/games/twodice-boost.js`, shares `mountTwoDice` in `twodice.js`.
+- Two Dice Total (dice): about 96% (96.00% or 95.97% by total after cent rounding). `js/games/twodice.js`, `twodice-math.js`, `tools/simulate-twodice.mjs`.
+- Pick a Box Boost (player-favoured): 102.0000% exact. `js/games/pickbox-boost.js`, shares `pickbox.js` and `BOOST_PRIZES` in `pickbox-math.js`.
+- Six Symbols Boost (player-favoured dice): 102.1296% exact. `js/games/symbols-boost.js`, shares `mountSymbols` in `symbols.js`.
+- Six Symbols (dice): 96.1296% exact over all 216 rolls. `js/games/symbols.js`, `symbols-math.js`, `tools/simulate-symbols.mjs`.
+- Red Dog Boost (player-favoured card): 102.0748% exact. `js/games/reddog-boost.js`, shares `mountRedDog` in `reddog.js`.
+- Red Dog (card): 96.0014% exact over all 132,600 three-card draws. `js/games/reddog.js`, `reddog-math.js`, `tools/simulate-reddog.mjs`.
+- Triple Seven Boost (player-favoured slot): 102.0500% exact. `js/games/triple-boost.js`, shares `mountTriple` in `triple.js`.
+- Triple Seven (slot): 96.1125% exact over all 8,000 stops. `js/games/triple.js`, `triple-math.js`, `tools/simulate-triple.mjs`.
+
+## Done-condition check (games lane)
+
+Checked in a headless browser at 390px, each lobby tile opens its own screen with no page errors and no sideways overflow:
+Triple Seven, Sic Bo, Five Card Deal, Pick a Box, Pick a Box Boost, Two Dice Total. Each simulator matches its README row.
+Not checked by a person: how the tiles and screens look by eye, the sounds, and a real phone.
+
+## Backlog
+
+- Player-favoured variant of Sic Bo or Five Card Deal, if it fits the 102% pattern (Boost Dice, Coin Flip, Lucky Wheel, Pick a Box Boost).
+- Baccarat or Three Card Poker, if an exact enumeration can be written for the rules used.
+
+## Constraints I work within
+
+- No new stylesheet: `css/` belongs to the ui and feel lanes, so the new games reuse existing classes
+  (`ck-*` dice, `hl-*` cards, `sc-*` grid, `dice-mode`, `bj-panel`).
+- Lobby art functions live in `js/lobby.js` (shared). Each new game adds one `art*` function and one `BADGE` entry.
+
+## Merging
+
+- The user authorised merging lane branches to `main` without asking. After each push to `claude/wonderful-planck-r6l76f`, fast-forward `main` to the same commit (no pull requests).
+
+## Goal changes
+
+- None. The slot type was missing in the first pass; Triple Seven fills it, so the goal is unchanged.

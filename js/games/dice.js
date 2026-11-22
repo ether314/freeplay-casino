@@ -3,8 +3,8 @@
 // The rule is simple: pick a win chance from 1% to 98%. Under mode wins when the roll is at or below the chance,
 // over mode wins when the roll is above 100 minus the chance. Either way the payout is 96 / chance, so the
 // return to player is 96% for every chance you can pick. Rolls use the same crypto RNG as the other games.
-import { h, s, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
+import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -72,7 +72,7 @@ export function mount(root, ctx) {
       h('button', {
         class: 'chip c' + v,
         'aria-label': 'Add ' + fmt(v),
-        text: '$' + v / 100,
+        text: CURRENCY + v / 100,
         onclick: () => {
           sfx('chip');
           setBet(bet + v);
@@ -153,7 +153,7 @@ export function mount(root, ctx) {
     if (busy) return;
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
-    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
 
     busy = true;
     const stake = bet;
@@ -169,6 +169,7 @@ export function mount(root, ctx) {
     const ret = won ? payoutFor(stake, chance, rtp) : 0;
     if (ret > 0) store.payout(ret);
     store.finishRound();
+    resultGlow(root, ret, stake);
 
     rollEl.classList.add(won ? 'win' : 'lose');
     if (!won) {

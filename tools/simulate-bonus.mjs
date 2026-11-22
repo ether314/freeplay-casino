@@ -17,7 +17,7 @@ for (const mode of ['under', 'over'])
   }
 console.log(`Boost Dice return, all chances and modes: ${pct(lo)} to ${pct(hi)}`);
 
-// Coin Flip: a right call pays 2.04 in whole-dollar stakes. Half the time it is right.
+// Coin Flip: a right call pays 2.04 in whole-token stakes. Half the time it is right.
 const payoutCF = (stake) => Math.floor((stake * 204) / 100);
 let cfBack = 0;
 for (const stake of [100, 500, 1000, 5000]) cfBack += payoutCF(stake) / 2;

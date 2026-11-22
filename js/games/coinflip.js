@@ -1,7 +1,7 @@
 // Coin Flip: call heads or tails. A right call pays 2.04× the stake, a 102% return (player-favoured).
-// Stakes are whole multiples of $1.00, so the payout stays a whole number of cents.
-import { h, s, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+// Stakes are whole multiples of ₿1.00, so the payout stays a whole number of cents.
+import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
+import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -12,7 +12,7 @@ export const PAYOUT_NUM = 204; // 2.04 in hundredths: 2 × RTP
 const CHIPS = [100, 500, 1000, 5000];
 const FLIP_MS = 900;
 
-/** Payout in units for a stake when the call is right. Exact for whole-dollar stakes. */
+/** Payout in units for a stake when the call is right. Exact for whole-token stakes. */
 export const payoutFor = (stake) => Math.floor((stake * PAYOUT_NUM) / 100);
 
 export function mount(root, ctx) {
@@ -34,7 +34,7 @@ export function mount(root, ctx) {
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
-  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
+  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: CURRENCY + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
   function setCall(c) {
     if (busy) return;
@@ -67,7 +67,7 @@ export function mount(root, ctx) {
     if (busy) return;
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
-    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
     busy = true;
     const stake = bet;
     paint();
@@ -86,6 +86,7 @@ export function mount(root, ctx) {
     const ret = won ? payoutFor(stake) : 0;
     if (ret > 0) store.payout(ret);
     store.finishRound();
+    resultGlow(root, ret, stake);
     if (!won) {
       sfx('lose');
       message.className = 'dice-message lose';

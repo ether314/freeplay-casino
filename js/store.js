@@ -138,7 +138,7 @@ export function lockReason() {
     return { kind: 'cap', until: nextMidnight(), title: 'Daily limit reached', text: `You set a limit of ${state.roundCap} rounds a day and you have reached it. See you tomorrow.` };
   }
   if (state.balance < MIN_BET && !canClaimDaily()) {
-    return { kind: 'broke', until: nextMidnight(), title: 'Out of dollar tokens', text: 'There is no instant refill, on purpose. Fresh daily tokens arrive tomorrow.' };
+    return { kind: 'broke', until: nextMidnight(), title: 'Out of crypto tokens', text: 'There is no instant refill, on purpose. Fresh daily tokens arrive tomorrow.' };
   }
   return null;
 }

@@ -1,8 +1,8 @@
 // Mines: a 5×5 grid hides a set number of mines. Reveal safe cells to raise the multiplier, then cash out, or hit a mine and lose the stake.
 // After k safe reveals with M mines among N cells, the multiplier is 0.96 ÷ P(k safe picks) = 0.96 × C(N,k) / C(N−M,k),
 // so cashing out at any point returns 96% on average.
-import { h, s, fmt, toast, reducedMotion, onSpace } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { h, s, fmt, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
+import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -56,7 +56,7 @@ export function mount(root, ctx) {
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
-  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
+  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: CURRENCY + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
   function setMines(m) {
     if (game && !game.over) return;
@@ -100,7 +100,7 @@ export function mount(root, ctx) {
     if (game && !game.over) return;
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
-    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
     game = { stake: bet, mines: placeMines(mines), picked: new Set(), over: false, mineCount: mines };
     tiles.forEach((t) => {
       t.className = 'mn-cell';
@@ -121,6 +121,7 @@ export function mount(root, ctx) {
       message.className = 'dice-message lose';
       message.textContent = `A mine! You lose ${fmt(game.stake)}.`;
       store.finishRound();
+      resultGlow(root, 0, game.stake);
       paint();
       setBet(Math.min(game.stake, Math.floor(store.getState().balance / 100) * 100));
       return;
@@ -154,6 +155,7 @@ export function mount(root, ctx) {
     const ret = Math.round(game.stake * m);
     store.payout(ret);
     store.finishRound();
+    resultGlow(root, ret, game.stake);
     reveal(true);
     const stake = game.stake;
     if (isQuietWin(ret, stake)) {

@@ -2,7 +2,7 @@
 // coins lock, 3 respins, every new coin resets the respins, fill all 15 cells for the GRAND.
 // Math lives in holdwin-math.js (simulated, see tools/simulate-holdwin.mjs).
 import { h, fmt, modal, countUp, reducedMotion, isModalOpen, toast, sleep } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { PAYTABLE, LINES } from './slots-math.js';
@@ -138,11 +138,12 @@ export function mount(root, ctx) {
     if (!ctx.ensurePlayable()) return { spun: false };
     const bet = BETS[betIdx];
     if (!store.placeBet(bet)) {
-      toast('Not enough dollar tokens for that bet. Lower it.');
+      toast('Not enough crypto tokens for that bet. Lower it.');
       return { spun: false };
     }
     busy = true;
     controls.busy(true);
+    spinning(kit.cabinet, true);
     clearWins(kit, rl);
     kit.winLines.textContent = 'Spinning…';
     countUp(winEl, 0, 200);
@@ -190,6 +191,8 @@ export function mount(root, ctx) {
 
     controls.finish({ auto });
     busy = false;
+    spinning(kit.cabinet, false);
+    resultGlow(kit.cabinet, total, bet);
     controls.busy(false);
     return { spun: true, bet, total, feature };
   }
@@ -208,7 +211,7 @@ export function mount(root, ctx) {
         h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), h('th', { text: '3' }), h('th', { text: '4' }), h('th', { text: '5' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted', text: `Line values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The Crown is wild.` }),
         h('p', { class: 'muted', text: `Hold & Win: ${TRIGGER} or more bonus coins anywhere lock in place and start the feature with ${START_RESPINS} respins. Each new coin resets the respins to ${START_RESPINS}. It ends when you run out of respins or all ${CELLS} cells are full. Coins pay between 0.5× and 10× your bet, plus ${jackpots}. Filling every cell adds the GRAND, ×${GRAND} your bet.` }),
-        h('p', { class: 'honest', text: 'Long-run return is about 99%: on average the game keeps about $1 of every $100 wagered. About a third of the return comes from Hold & Win, which lands roughly once in 120 spins, so most sessions never see it.' }),
+        h('p', { class: 'honest', text: 'Long-run return is about 99%: on average the game keeps about ₿1 of every ₿100 wagered. About a third of the return comes from Hold & Win, which lands roughly once in 120 spins, so most sessions never see it.' }),
       ),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
@@ -228,7 +231,7 @@ export function mount(root, ctx) {
       { class: 'game slots' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: ctx.title ? 'Vault Rush Boost' : 'Vault Rush' }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       kit.stage,
-      h('p', { class: 'hint', text: 'Space to spin · Turbo and Auto spins are optional and come with limits · Dollar tokens are play money' }),
+      h('p', { class: 'hint', text: 'Space to spin · Turbo and Auto spins are optional and come with limits · Crypto tokens are play money' }),
     ),
   );
 

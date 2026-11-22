@@ -104,6 +104,12 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .claim { padding: 22px; border-radius: 22px; border: 2px solid rgba(247, 201, 72, 0.5); background: linear-gradient(180deg, rgba(247, 201, 72, 0.16), rgba(247, 201, 72, 0.04)), rgba(10, 6, 34, 0.7); display: flex; flex-direction: column; gap: 8px; justify-content: center; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4), inset 0 0 30px rgba(247, 201, 72, 0.08); }
 .claim p { margin: 0 0 6px; font-size: 14px; }
+.featured { margin-top: auto; display: grid; gap: 3px; padding-top: 14px; border-top: 1px solid rgba(247, 201, 72, 0.25); color: var(--text); text-decoration: none; }
+.featured .label { color: var(--muted); }
+.featured-name { font-family: var(--display); font-size: 22px; color: var(--gold2); letter-spacing: 0.02em; }
+.featured:hover .featured-name { text-decoration: underline; }
+.featured:focus-visible { outline: 2px solid var(--gold2); outline-offset: 4px; border-radius: 8px; }
+.featured-blurb { font-size: 13px; color: var(--muted); }
 .claim-title { font-family: var(--display); font-size: 24px; letter-spacing: 0.03em; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .section-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0 0 14px; }
 .section-title { font-family: var(--display); font-weight: 400; font-size: 28px; letter-spacing: 0.04em; margin-right: auto; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -112,11 +118,15 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .filter.on { background: linear-gradient(180deg, #9a63ff, #5a2cc0); border-color: #c5a8ff; box-shadow: 0 0 18px rgba(154, 99, 255, 0.5); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
 .tile { position: relative; display: block; border-radius: 22px; padding: 3px; background: linear-gradient(145deg, #fff1b0, #c88a14 35%, #6a4000 60%, #f0c13a 85%, #fff1b0); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5); transition: transform 0.2s, box-shadow 0.2s; }
+/* keyboard focus keeps the card's own rounded corners (the global focus ring would square them off) */
+.tile:focus-visible { border-radius: 22px; outline: 3px solid #c5a8ff; outline-offset: 5px; }
 .tile:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 36px rgba(247, 201, 72, 0.35); }
 .tile-frame { position: relative; overflow: hidden; border-radius: 19px 19px 0 0; }
-.tile-info { position: relative; padding: 14px 16px 16px; border-radius: 0 0 19px 19px; background: linear-gradient(180deg, #24135e, #130a38); display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+/* tiles in a row share one height: the info panel fills whatever the frame leaves, so no gold gap shows under short blurbs */
+.tile { display: flex; flex-direction: column; }
+.tile-info { flex: 1; position: relative; padding: 14px 16px 16px; border-radius: 0 0 19px 19px; background: linear-gradient(180deg, #24135e, #130a38); display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-content: start; gap: 2px 10px; align-items: center; }
 .tile-title { font-family: var(--display); font-size: 22px; letter-spacing: 0.03em; }
-.tile-blurb { grid-column: 1; color: var(--muted); font-size: 12.5px; }
+.tile-blurb { grid-column: 1; color: var(--muted); font-size: 12.5px; line-height: 1.3; min-height: 2.6em; } /* two lines reserved, so every PLAY button lines up */
 .tile-play { grid-row: 1 / span 2; grid-column: 2; font-family: var(--display); letter-spacing: 0.06em; padding: 8px 18px; border-radius: 99px; color: #3a2000; border: 2px solid #fff0b8; background: linear-gradient(180deg, #fff3b0, #ffd24a 45%, #f0a516 55%, #c77f00); box-shadow: 0 4px 0 #8a5200, 0 6px 14px rgba(247, 201, 72, 0.3); }
 .tile:hover .tile-play { filter: brightness(1.12); }
 .badge { position: absolute; left: 10px; top: 10px; z-index: 3; font-size: 10px; letter-spacing: 0.14em; font-weight: 900; color: #3a2000; padding: 4px 11px; border-radius: 99px; background: linear-gradient(180deg, #fff3b0, #f2b01e); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); }
@@ -332,6 +342,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .modal h2 { font-family: var(--display); font-weight: 400; font-size: 28px; letter-spacing: 0.03em; margin-bottom: 12px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .modal-body p { margin: 0 0 12px; }
 .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+/* A tall dialog scrolls, and its buttons stay in reach at the foot. */
+.modal-actions { position: sticky; bottom: -26px; margin: 18px -26px -26px; padding: 16px 26px 26px; background: linear-gradient(180deg, rgba(21, 12, 58, 0), #150c3a 38%); }
 .lock-timer { font-family: var(--display); font-size: 34px; margin: 8px 0 14px; font-variant-numeric: tabular-nums; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .numbers table, .paytable table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
 .numbers th { text-align: left; font-weight: 600; color: var(--muted); padding: 5px 8px 5px 0; font-size: 14px; }
@@ -347,6 +359,17 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .paytable td { padding: 3px 8px; text-align: right; font-weight: 800; }
 .paytable td:nth-child(2) { text-align: left; }
 .paytable img { width: 48px; height: 48px; display: block; }
+.paytable img.pt-sprite { width: 68px; height: 68px; object-fit: contain; margin: -10px 0; }
+/* phones: the paytable has five columns, so the icons and type shrink to fit inside the dialog */
+@media (max-width: 480px) {
+  .modal:has(.paytable) { padding: 20px 16px; }
+  .paytable table { font-size: 13px; }
+  .paytable td, .paytable th { padding: 3px 4px; }
+  .paytable td:first-child { padding: 3px 2px 3px 0; }
+  .paytable td:nth-child(2) { padding-left: 6px; }
+  .paytable img { width: 40px; height: 40px; }
+  .paytable img.pt-sprite { width: 52px; height: 52px; margin: -6px 0; }
+}
 .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 90; padding: 10px 20px; border-radius: 99px; background: linear-gradient(180deg, #2c1868, #170c3e); border: 1px solid rgba(247, 201, 72, 0.6); font-weight: 800; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); animation: fadein 0.2s; }
 .toast.out { opacity: 0; transition: opacity 0.4s; }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
@@ -355,6 +378,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .hero { grid-template-columns: 1fr; }
   .hero-gems { opacity: 0.35; width: 70%; }
   .brand-tag, .icon-btn { display: none; }
+  .icon-btn.numbers-btn { display: block; }
   .pill { font-size: 17px; }
   .hud { grid-template-columns: 1fr 1fr; }
   .hud .btn-spin { grid-column: 1 / -1; height: 66px; }
@@ -375,16 +399,107 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
+/* the tightest phones: smaller paytable values so the boosted machines' decimal prizes stay inside the dialog */
+@media (max-width: 360px) {
+  .paytable th:first-child, .paytable td:first-child { display: none; }
+  .modal { padding: 16px 12px; }
+  .modal-actions { margin: 18px -12px -16px; padding: 16px 12px 16px; bottom: -16px; }
+  .paytable table { margin: 0 -6px; width: calc(100% + 12px); }
+  .paytable th, .paytable td { padding: 3px 2px; }
+  .paytable td { font-size: 12px; }
+}
+/* narrow phones: "Your numbers" wraps onto two lines instead of running past its button */
+@media (max-width: 400px) {
+  .topbar .icon-btn { white-space: normal; line-height: 1.15; text-align: center; }
+  .topbar { gap: 6px; }
+  .topbar .pill { font-size: 15px; }
+}
+/* small screens: the crown logo stays, the word "Freeplay" goes, so the top bar and "Your numbers" fit */
+@media (max-width: 640px) {
+  .brand-name { display: none; }
+}
 /* narrow hero card: let the text use the full width and fade the floating gems behind it */
 @container (max-width: 620px) {
-  .hero-text { max-width: none; }
   .hero-gems { opacity: 0.2; width: 80%; }
+  .hero-eyebrow { font-size: 10px; letter-spacing: 0.1em; white-space: nowrap; }
+}
+@container (max-width: 420px) {
+  .hero-text { max-width: none; }
 }
 
-/* small phones: keep the top bar inside the screen (session result lives in "Your numbers") */
+/* tablets and narrow laptops: when the top bar is too wide for one row, "Your numbers" drops to a second row */
+@media (max-width: 900px) {
+  .topbar { flex-wrap: wrap; row-gap: 6px; }
+  .icon-btn.numbers-btn { order: 9; margin-left: auto; }
+}
+/* small phones: keep the top bar inside the screen. "Your numbers" drops to a second row, so it stays reachable. */
+@media (max-width: 480px) { .rt-grid { zoom: 0.5; min-width: 0; } .rt-wrap { overflow-x: hidden; } }
+@media (max-width: 380px) { .rt-grid { zoom: 0.46; } }
+@media (min-width: 481px) and (max-width: 700px) { .rt-grid { zoom: 0.7; min-width: 0; } .rt-wrap { overflow-x: hidden; } }
 @media (max-width: 560px) {
   #net { display: none; }
+  .topbar { flex-wrap: wrap; row-gap: 6px; }
+  .icon-btn.numbers-btn { order: 9; margin-left: auto; padding: 5px 12px; font-size: 12px; }
+  .topbar .brand-name { font-size: 20px; }
+  .topbar .crown-ico { width: 24px; height: 24px; }
+  .topbar .pill { font-size: 16px; padding: 3px 12px 3px 5px; }
   .brand-name { font-size: 23px; }
   .crown-ico { width: 28px; height: 28px; }
   .topbar { gap: 8px; }
+  /* keep the hero eyebrow on one line and the filter chips to two short rows */
+  .hero-eyebrow { font-size: 10px; letter-spacing: 0.12em; padding: 3px 10px; }
+  .filters { gap: 6px; }
+  .filter { font-size: 13px; padding: 6px 13px; min-height: 44px; display: inline-flex; align-items: center; }
+  /* touch targets: at least 44px tall on phones (brand, back and Paytable links, buttons) */
+  .icon-btn, .btn, .brand { min-height: 44px; }
+  .icon-btn { min-width: 44px; }
+  .step { width: 44px; height: 44px; }
+  /* paytable on phones: smaller symbols and tighter cells so the last column stays inside the dialog */
+  .paytable img { width: 36px; height: 36px; }
+  .paytable th, .paytable td { padding: 3px 4px; }
+  .paytable td { font-size: 13px; }
+  .crash-autos .crash-auto { min-height: 44px; }
+  /* keno: 80 numbers in 8 columns of 10 rows (not 10 columns) so the cells are bigger on a phone; still no sideways scroll */
+  body .kn-board { grid-template-columns: repeat(8, 1fr); }
+  /* chuck-a-luck: three dice must fit a 360px phone (16px gutters) */
+  .ck-dice .ck-die { width: 92px; height: 92px; font-size: 70px; }
+  /* four dice (six count) set their own inline size, so this needs !important on the tightest phones */
+  .ck-dice .ck-die { width: 60px !important; height: 60px !important; font-size: 44px !important; }
+/* the tightest phones (320px): lucky five's grid and five-card deal's cards are set inline, so these use !important */
+@media (max-width: 340px) {
+  .lk-grid { grid-template-columns: repeat(5, 50px) !important; gap: 6px !important; }
+  .lk-cell { width: 50px !important; height: 50px !important; }
+  .fc-hand .hl-slot { width: 54px !important; }
+  .fc-hand .hl-card { transform: scale(0.45); }
 }
+  .ck-dice { gap: 10px; }
+  .btn-ghost { min-width: 44px; }
+  .brand, .game-head a.back, .link { display: inline-flex; align-items: center; }
+  .brand { min-width: 44px; justify-content: center; }
+  .game-head a.back, .link { min-height: 44px; }
+}
+
+/* "Jump back in": the last few games opened on this device. */
+.jump { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 18px; }
+.jump-list { display: flex; gap: 8px; flex-wrap: wrap; }
+.jump-chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 14px; border-radius: 99px; border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text); font-weight: 800; transition: transform 0.1s, background 0.2s; }
+.jump-chip:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-1px); }
+.jump-chip:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.jump-name { font-family: var(--display); font-size: 15px; letter-spacing: 0.02em; }
+.jump-cat { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Lobby: search, the per-filter counts' spacing, and a visible keyboard focus on the game tiles. */
+.search-row { display: flex; margin: -4px 0 16px; }
+.game-search { width: min(360px, 100%); padding: 10px 16px; border-radius: 99px; border: 1.5px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; font-weight: 700; }
+.game-search::placeholder { color: var(--muted); font-weight: 600; }
+.game-search:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.no-match { text-align: center; margin: 24px 0; }
+.tile:focus-visible { outline: 3px solid var(--gold2); outline-offset: 5px; }
+.filter:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+
+/* Rendered 3D symbols on the tiles: the PNGs have more empty space around them than the vector art, so they are drawn a little larger. */
+.art .sym.sym3d { width: 108px; }
+.art-slots .sym.sym3d.c { width: 124px; }
+.art-slots .sym.sym3d.l, .art-slots .sym.sym3d.r { width: 92px; }
+.art-vault .sym.sym3d.c { width: 116px; }
+.art-vault .sym.sym3d.l, .art-vault .sym.sym3d.r { width: 92px; }

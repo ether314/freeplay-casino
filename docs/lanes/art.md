@@ -1,0 +1,70 @@
+# Lane: art
+
+## Goal
+
+Make the 3D and 2D assets stunning: Blender models, GIMP-polished symbols, backdrops, with the whole pipeline kept
+in `tools/assets/`.
+
+## Done when
+
+- New or improved assets are referenced by the games.
+- Each asset has a screenshot under `screenshots/` (named `asset-<name>.png`).
+- Every model's source script is in `tools/assets/`.
+
+Status (2026-11-21): every goal item is done: the HD symbols, the lobby coin, the backdrops, the girls and the GIMP pass. The open items below are design judgements, not missing pieces.
+
+## Tools (checked 2026-11-21)
+
+- **Blender:** not on PATH. `apt-get install blender` (4.0.2 in the apt index) was denied by the auto-mode classifier,
+  so it was not installed, and nothing was retried. Instead, `bpy` 5.0.1 runs in a scratch venv (Python 3.11), which is
+  the README's documented route. Any `python` with `bpy` runs `tools/assets/build.py`.
+- **GIMP:** installed (2.10.36) with the owner's approval. `tools/assets/gimp/polish.sh` polishes one sprite;
+  `polish-all.sh` polishes every reel sprite in place.
+- **Vendored three.js addons:** GLTFLoader and its two utilities, from three@0.187.0 (npm), in
+  `assets/vendor/three/addons/`. Outside this lane's owned paths; added so the lobby hero can load the Blender coin.
+
+## Pipeline
+
+- **Symbols and the coin:** `tools/assets/studio.py` (shared studio) and `symbols-studio.py` on main. They build
+  the gems, seven, crown, star, bars and coin as GLB files and render the reel sprites. Main owns this; the older
+  `gem.py`, `coin.py`, `sprite.py` and `preview.py` are kept for reference.
+- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg` and `assets/bg-vault.svg`. Seeded, so the
+  output is stable.
+- **Previews:** `node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...` renders SVG to PNG with the
+  Playwright Chromium (ImageMagick here has no SVG renderer).
+
+An earlier `build.py` and `rig.py` were removed in favour of main's studio pipeline, so there is one art pipeline.
+
+## Backlog
+
+- [ ] GIMP: the polish is a sharpen plus a saturation lift. A person should judge it against a stronger brief.
+- [x] Gem glass: the white patches are softened (overhead strip dimmed for gems, table roughness 0.06). Still worth an artist's eye.
+- [x] Coin: 130 KB down to 86 KB on this branch. Main has since replaced the coin with its own design (a raised ₿), so this is moot.
+- [ ] Lobby hero: the coin is dim and violet behind the banner text. The tint comes from `makeEnvironment` in
+      `js/three-kit.js`, which the other 3D games share, so changing it needs a check of every 3D game.
+- [x] Backdrops: both redrawn from `backdrops.py`.
+- [x] Girls: all eight redrawn from `tools/assets/girls.py` (see `screenshots/girls-busts.png`).
+- [ ] Currency: main now shows ₿ across the app, but the README says dollar tokens ($). Ask the owner which is intended.
+- [x] Crown: rebuilt with slimmer, taller spikes and sharper tips (about 3 MB).
+- [ ] Crown GLB export: the gold's roughness comes out as 1.0 (the micro-detail bump does not survive export), so GLB viewers show it matte. The sprites are unaffected. Fix in `studio.py`'s `gold()` when convenient.
+- [x] GIMP polish: GIMP 2.10.36 installed with your approval. All ten reel sprites are polished with `polish-all.sh`.
+- [ ] Crown GLB on main is about 5 MB and the star about 0.5 MB. Check the file sizes against the lobby's load time.
+- [ ] Sapphire is in `gem.py` but no game uses it.
+
+## Done this session
+
+- Rebuilt the gems with a 16-facet brilliant cut.
+- Rebuilt the coin with a raised rim and a `$` on both faces.
+- Stood the seven, star and crown upright (they had been built flat), and centred each model on its whole bounds.
+- Added `rig.py` and `build.py`, and a screenshot for each model.
+- Gem glints softened and the coin file cut to 86 KB.
+- Redrew both stage backdrops from `backdrops.py`.
+- Merged main, which had its own art track; main's versions of the shared art files were kept.
+- Rebuilt the crown (`symbols-studio.py -- crown`), re-polished its sprite, and made its screenshot from that sprite.
+- Installed GIMP (with your approval), added a saturation lift to `polish.scm`, and polished all ten reel sprites.
+- Redrew the eight girls from `girls.py`, and regenerated the model screenshots from main's GLBs.
+- The lobby hero loads the Blender coin, with the old flat coin as a fallback.
+
+## Goal changes
+
+- 2026-11-21: initial lane goal set.

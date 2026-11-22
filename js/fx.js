@@ -156,3 +156,19 @@ export function winBanner(title, amount) {
   countUp(amt, amount, 1900);
   timer = setTimeout(close, 3800);
 }
+
+// ---- result glow: a gold glow when a round returns more than the stake, a brief dim when it returns less ----
+// Pass the amount returned (ret) and the stake. A push (ret = stake) shows nothing. Visual only: the game plays
+// its own sound. The class is removed after 900 ms, so each result replays it.
+export function resultGlow(el, ret, stake) {
+  if (!el || ret === stake) return;
+  el.classList.remove('fx-win', 'fx-lose');
+  void el.offsetWidth; // restart the animation for a repeat result
+  el.classList.add(ret > stake ? 'fx-win' : 'fx-lose');
+  setTimeout(() => el.classList.remove('fx-win', 'fx-lose'), 900);
+}
+
+// ---- spin shimmer: a light sheen across the stage while a round is running ----
+export function spinning(el, on) {
+  el?.classList.toggle('fx-spinning', !!on);
+}

@@ -1,7 +1,7 @@
 // "Gem Rush 3D": the same math as Gem Rush (slots-math.js) on real 3D drum reels.
 // Each reel is a 16-face drum; the three faces in front are the visible rows. Falls back to the flat game without WebGL.
 import { h, fmt, modal, countUp, reducedMotion, isModalOpen, toast } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, PAYTABLE, SCATTER_PAY, LINES, WILD } from './slots-math.js';
@@ -28,6 +28,11 @@ const circ = (a, b) => {
   return Math.min(d, FACES - d);
 };
 const flatImg = (name) => h('img', { src: `assets/symbols/${name}.svg`, alt: LABEL[name] || name, draggable: 'false' });
+// The paytable icon matches the reel: a rendered sprite when the game has one (cfg.sprites), otherwise the flat art.
+const paytableIcon = (name, sprites) =>
+  sprites?.[name]
+    ? h('img', { class: 'pt-sprite', src: `assets/symbols-3d/${sprites[name]}.png`, alt: LABEL[name] || name, draggable: 'false' })
+    : flatImg(name);
 
 export const DEFAULT_CFG = {
   title: 'GEM RUSH 3D',
@@ -429,11 +434,12 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     if (!ctx.ensurePlayable()) return { spun: false };
     const bet = BETS[betIdx];
     if (!store.placeBet(bet)) {
-      toast('Not enough dollar tokens for that bet. Lower it.');
+      toast('Not enough crypto tokens for that bet. Lower it.');
       return { spun: false };
     }
     busy = true;
     controls.busy(true);
+    spinning(kit.cabinet, true);
     S.clearWins3d();
     kit.winLines.textContent = 'Spinning…';
     countUp(winEl, 0, 200);
@@ -475,6 +481,8 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     }
     controls.finish({ auto });
     busy = false;
+    spinning(kit.cabinet, false);
+    resultGlow(kit.cabinet, result.total, bet);
     controls.busy(false);
     return { spun: true, bet, total, feature };
   }
@@ -482,8 +490,10 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
   function showPaytable() {
     if (cfg.paytable) return cfg.paytable();
     const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
-      h('tr', {}, h('td', {}, flatImg(n)), h('td', { text: LABEL[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + PAYTABLE[n][k] }))),
+      h('tr', {}, h('td', {}, paytableIcon(n, cfg.sprites)), h('td', { text: LABEL[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + PAYTABLE[n][k] }))),
     );
+    // The Star pays anywhere on the reels, so its row shows the scatter pays, labelled as such.
+    rows.push(h('tr', {}, h('td', {}, paytableIcon('star', cfg.sprites)), h('td', { text: 'Star (anywhere)' }), ...[3, 4, 5].map((k) => h('td', { text: '×' + SCATTER_PAY[k] }))));
     modal({
       title: 'Gem Rush 3D paytable',
       className: 'wide',
@@ -493,7 +503,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), h('th', { text: '3' }), h('th', { text: '4' }), h('th', { text: '5' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted', text: `Values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The Crown is wild and replaces every symbol except the Star.` }),
         h('p', { class: 'muted', text: `Star pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${SCATTER_PAY[3]}, 4 → ×${SCATTER_PAY[4]}, 5 → ×${SCATTER_PAY[5]}.` }),
-        h('p', { class: 'honest', text: 'Same math as Gem Rush: long-run return is 99%, so on average the machine keeps about $1 of every $100 wagered.' }),
+        h('p', { class: 'honest', text: 'Same math as Gem Rush: long-run return is 99%, so on average the machine keeps about ₿1 of every ₿100 wagered.' }),
       ),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
@@ -513,7 +523,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
       { class: 'game slots' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: 'Gem Rush 3D' }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       kit.stage,
-      h('p', { class: 'hint', text: 'Move your pointer over the machine to look around · Space to spin · Turbo and Auto spins are optional and come with limits · Dollar tokens are play money' }),
+      h('p', { class: 'hint', text: 'Move your pointer over the machine to look around · Space to spin · Turbo and Auto spins are optional and come with limits · Crypto tokens are play money' }),
     ),
   );
 
