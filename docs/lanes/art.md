@@ -47,8 +47,10 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - [x] Crown: rebuilt with slimmer, taller spikes and sharper tips (about 3 MB).
 - [x] Crown GLB export: fixed in `studio.export_glb`, which bakes the procedural roughness for the export only. The four studio GLBs are re-exported.
 - [x] GIMP polish: GIMP 2.10.36 installed with your approval. All ten reel sprites are polished with `polish-all.sh`.
-- [ ] Crown GLB on main is about 5 MB and the star about 0.5 MB. Check the file sizes against the lobby's load time.
-- [ ] Sapphire is in `gem.py` but no game uses it.
+- [x] GLB sizes against the lobby: only `js/hero3d.js` loads GLBs (coin-gold, gem-diamond and gem-ruby, about 180 KB together).
+  The crown (3.0 MB), star (526 KB), bars (246 KB) and seven (16 KB) are source exports for the reel sprites, and no game loads
+  them, so they don't affect lobby load time. Trimming the crown would only save repo size, so it is left as it is.
+- [x] Sapphire: kept in `gem.py` as an unused option for the pipeline. No game ships it.
 
 ## Done this session
 
