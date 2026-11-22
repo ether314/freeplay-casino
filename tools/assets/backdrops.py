@@ -179,9 +179,9 @@ def table_svg():
     )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice">
 <defs>
-<radialGradient id="cloth" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#169068"/><stop offset=".55" stop-color="#0b5440"/><stop offset="1" stop-color="#06382a"/></radialGradient>
-<radialGradient id="lamp" gradientUnits="userSpaceOnUse" cx="600" cy="150" r="720"><stop offset="0" stop-color="#fff1c4" stop-opacity=".15"/><stop offset=".3" stop-color="#ffeab0" stop-opacity=".08"/><stop offset=".65" stop-color="#ffe7a0" stop-opacity=".03"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient>
-<radialGradient id="hot" gradientUnits="userSpaceOnUse" cx="600" cy="140" r="300"><stop offset="0" stop-color="#ffffff" stop-opacity=".07"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".03"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<radialGradient id="cloth" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#127e5a"/><stop offset=".55" stop-color="#0a4a38"/><stop offset="1" stop-color="#06382a"/></radialGradient>
+<radialGradient id="lamp" gradientUnits="userSpaceOnUse" cx="600" cy="150" r="720"><stop offset="0" stop-color="#fff1c4" stop-opacity=".09"/><stop offset=".3" stop-color="#ffeab0" stop-opacity=".05"/><stop offset=".65" stop-color="#ffe7a0" stop-opacity=".02"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient>
+<radialGradient id="hot" gradientUnits="userSpaceOnUse" cx="600" cy="140" r="300"><stop offset="0" stop-color="#ffffff" stop-opacity=".04"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
 <radialGradient id="vig" cx=".5" cy=".45" r=".78"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
 <filter id="weave" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75 .95" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0.1  0 0 0 0 0.05  0 0 0 .34 0"/></filter>
 <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .045 0"/></filter>
@@ -524,8 +524,8 @@ def _motif_envy(rng, accent):
         for k in range(11):
             y = 760 - k * 64
             lx = x0 + (rng.uniform(20, 90) if side == 0 else -rng.uniform(20, 90))
-            out.append(f'<ellipse cx="{f(lx)}" cy="{y}" rx="34" ry="14" fill="#2f7a1e" opacity=".85" transform="rotate({f(rng.uniform(-50, 50))} {f(lx)} {y})"/><ellipse cx="{f(lx)}" cy="{y}" rx="26" ry="3" fill="{accent}" opacity=".35" transform="rotate({f(rng.uniform(-50, 50))} {f(lx)} {y})"/>')
-    out.append("".join(f'<circle cx="{f(rng.uniform(0, 1200))}" cy="{f(rng.uniform(40, 700))}" r="{f(rng.uniform(6, 16))}" fill="{accent}" opacity="{f(rng.uniform(.12, .3))}" filter="url(#blur3)"/>' for _ in range(14)))
+            out.append(f'<ellipse cx="{f(lx)}" cy="{y}" rx="34" ry="14" fill="#2f7a1e" opacity=".85" transform="rotate({f(rng.uniform(-50, 50))} {f(lx)} {y})"/><ellipse cx="{f(lx)}" cy="{y}" rx="26" ry="3" fill="{accent}" opacity=".2" transform="rotate({f(rng.uniform(-50, 50))} {f(lx)} {y})"/>')
+    out.append("".join(f'<circle cx="{f(rng.uniform(0, 1200))}" cy="{f(rng.uniform(40, 700))}" r="{f(rng.uniform(6, 16))}" fill="{accent}" opacity="{f(rng.uniform(.05, .12))}" filter="url(#blur3)"/>' for _ in range(14)))
     return "".join(out)
 
 

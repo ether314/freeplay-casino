@@ -4,7 +4,7 @@
 //   check-3d-flat.cjs     no CSS 3D flip has been flattened by a filter, an opacity and so on
 //   check-hero-orbit.cjs  nothing in the lobby hero is cut off by the card's edge
 //   check-reels.cjs       the 3D reels and the flat reels land on the symbols the game's own math says
-//   check-contrast.cjs    all visible text on the 28 backdrop screens has at least 4.5:1 (3:1 large) against the pixels behind it, at 1280 px
+//   check-contrast.cjs    all visible text on the 28 backdrop screens has at least 4.5:1 (3:1 large) against the pixels behind it, at 1280 px (and, in the full run, at 320 px)
 //
 // Usage: node tools/assets/check-all.cjs [--quick]
 //   (default)  everything, about 13 minutes: all 146 routes for the first two, three widths for the hero, 3D and flat reels, the 28 contrast routes
@@ -22,6 +22,7 @@ const steps = [
   { name: 'hero-orbit', script: 'check-hero-orbit.cjs', args: quick ? ['1280'] : [] },
   { name: 'reels', script: 'check-reels.cjs', args: quick ? ['--3d'] : [] },
   { name: 'contrast', script: 'check-contrast.cjs', args: quick ? CONTRAST_ROUTES : [] },
+  ...(quick ? [] : [{ name: 'contrast-320', script: 'check-contrast.cjs', args: ['--width=320'] }]), // the narrowest supported width
 ];
 
 let failed = 0;

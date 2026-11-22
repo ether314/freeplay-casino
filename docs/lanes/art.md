@@ -185,8 +185,10 @@ there are fewer, add concrete ones before starting work.
   The rest were already failing and are fixed here too, each with one small change: `--muted` and `--gold2` lightened inside `.felt` only (Dragon Tiger's VS and labels, Three Card Poker's labels, Dice's caption
   and scale), dark labels on the amber, green and pink Plinko bins (`plinko.js`), dark numbers on the Marble Race picks (`marbles.css`), and a darker brown on gold buttons (Hi-Lo's Deal). See
   `screenshots/felt-text-contrast.png`. Now in `check-all.cjs`. At 390 px it still finds the "TOTAL BET" label on the 3D slots at 2.6 to 3.2:1; that fails identically before this session's art, so it is queued below.
-- [ ] Phone-width contrast: at 390 px the "TOTAL BET" label on the 3D slot machines (Gem Rush 3D, the HD game and Vault Rush 3D) measures 2.6 to 3.2:1, the same as before this session's art. Find what is behind it
-  at that width (the HUD panel's edge over the backdrop), fix it, and run `check-contrast.cjs --width=390` over all routes for anything else.
+- [x] Phone-width contrast (2026-11-22): `check-contrast.cjs --width=390` and `--width=320` over all 28 routes. At 390 px the "TOTAL BET" label on the 3D slots measured 2.6 to 3.2:1, identical before this session's
+  art: the SPIN button's gold glow spills onto it, so the HUD labels (`.hud .label`, in `css/scene.css`) are a lighter lavender, which clears it. At 320 px two more of mine showed: Dragon Tiger's TIGER label (the felt's
+  centre is its brightest part and `cover` puts it behind the label on a tall narrow felt; the cloth's centre is darker, the lamp dimmer still) and the Envy tagline (bokeh and leaf sheen behind it, dimmed in `backdrops.py`).
+  Result: 0 failing at 320, 390 and 1280 px over 28 routes. The full `check-all.cjs` now includes a 320 px contrast pass. See `screenshots/felt-text-contrast.png` (Baccarat and Dragon Tiger at desktop width, Dragon Tiger at 320 px).
 - [ ] 3D game scenes off-screen: the hero now stops drawing when scrolled away; `js/games/gem3d.js`, `js/bj3d.js` and `js/wheel3d.js` check only the tab's visibility too. On a phone the scene can be
   scrolled partly out of view while the controls are used. Measure draw calls with the scene off-screen, and share one `IntersectionObserver` helper in `js/three-kit.js` (an art-lane file) if it is worth it.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite

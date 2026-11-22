@@ -13,6 +13,9 @@
 /* Gold buttons: app.css sets their text to #3a2000, which measured 4.17:1 against the darker end of the gradient on a tall button (Hi-Lo's Deal), under the 4.5:1 text needs.
    A slightly darker brown clears it on every gold button; the look barely changes. */
 html .btn-primary { color: #2b1700; }
+/* Slot HUD labels (BALANCE, WIN, TOTAL BET): at phone width the SPIN button's gold glow spills onto the TOTAL BET label, and the shared --muted lavender measured 2.6 to 3.2:1 there
+   (check-contrast.cjs --width=390), before this session's art as well. A lighter lavender clears 4.5:1. */
+.hud .label { color: #f1ecfc; }
 
 /* Plinko's board and Crash's chart: illustrated backdrops (assets/bg-pegs.svg, assets/bg-crash.svg) under a light version of each
    board's own gradient, so the pegs and the big multiplier keep their contrast. plinko.css and crash.css load after this file,
