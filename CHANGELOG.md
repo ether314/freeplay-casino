@@ -10,6 +10,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Result glow on every game:** a round that returns more than the stake gets a short gold glow on its stage; a round
   that returns less gets a brief dim. A push shows nothing. Off with reduced motion.
 - **Spin shimmer:** the slot machines (Gem Rush, the Sins, Vault Rush) get a light sheen across the cabinet while a spin runs.
+- **Win sparkles:** a real win (more than the stake) throws a burst of sparkles from the stage. Off with reduced motion.
 - **Screen transition:** the lobby and each game fade and rise in when you change screen. Off with reduced motion.
 - **Slot loss sound:** a losing spin on the slot machines (Gem Rush, the Sins, Vault Rush) now plays the lose sound. Before, only wins made a sound.
 - **Crash climb tick:** a soft tick every 0.4 s while the multiplier climbs, so the climb has sound.

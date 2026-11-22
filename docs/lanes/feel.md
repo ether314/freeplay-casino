@@ -114,7 +114,9 @@ spin-start forcing exists. The game code is unchanged.
   reduced motion; checked headlessly with normal and reduced motion. Smoke on dice, slots, blackjack, roulette and crash
   with no errors.
 - Music loops, particles, win celebrations: already in place (four tracks, sparkles and the coin shower, the big-win banner).
-- Not started: a music loop per game beyond the four tracks, and new particle effects.
+- Win sparkles: a burst of 12 sparkles from the stage on each real win (`winSparkles` in `js/fx.js`). Checked with a forced
+  roulette win (12 sparks seen); off under reduced motion. Smoke on five routes, no errors.
+- Not started: a music loop per game beyond the four tracks.
 
 ## Running without people in the loop (2026-11-22)
 
