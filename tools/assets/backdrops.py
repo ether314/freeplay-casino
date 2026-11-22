@@ -1,6 +1,6 @@
 # Generates the stage backdrops as SVG: assets/bg-gem.svg (Gem Rush), assets/bg-vault.svg (Vault Rush) and
 # assets/bg-table.svg (the felt on the card and table games), assets/bg-pegs.svg (the Plinko board) and assets/bg-crash.svg
-# (the Crash chart) and assets/bg-pusher.svg (the Coin Pusher cabinet; the canvas games draw it through js/backdrop.js) assets/bg-track.svg (one Horse Race lane), and assets/bg-stadium.svg and assets/bg-pitch.svg (the Penalty Shootout), assets/bg-marbles.svg (the Marble Race canvas), and assets/bg-sin-<name>.svg (one stage for each of the seven sin machines).
+# (the Crash chart) and assets/bg-pusher.svg (the Coin Pusher cabinet; the canvas games draw it through js/backdrop.js) assets/bg-track.svg (one Horse Race lane), and assets/bg-stadium.svg and assets/bg-pitch.svg (the Penalty Shootout), assets/bg-marbles.svg (the Marble Race canvas), assets/bg-dice.svg (the dice lobby tiles), and assets/bg-sin-<name>.svg (one stage for each of the seven sin machines).
 # Run with: python tools/assets/backdrops.py   (plain Python, no bpy needed). The layers, from back to front:
 # a glow behind the reels, light beams from above, soft bokeh, a faint grid of light on the floor, then the
 # foreground: faceted crystals (gem) or coin stacks and a vault wheel (vault). Seeded, so the output is stable.
@@ -595,9 +595,42 @@ def sin_svg(name):
 '''
 
 
+def dice_svg():
+    # The dice lobby tiles, behind two dice: a dark crimson velvet tray under one hot light, with a thin gold rim line inside the frame, a faint diamond quilting, and a pool of
+    # light where the dice land. Sized 1200 x 800 like the other stage backdrops; the tiles show it as a cover background.
+    rng = random.Random(83)
+    w, h = 1200, 800
+    quilt = []
+    for row in range(-1, 13):
+        for col in range(-1, 19):
+            x = col * 72 + (36 if row % 2 else 0)
+            y = row * 72
+            quilt.append(f'<path d="M{x} {y - 36} L{x + 36} {y} L{x} {y + 36} L{x - 36} {y} Z" fill="none" stroke="#000" stroke-width="2" opacity=".22"/>')
+            quilt.append(f'<circle cx="{x}" cy="{y}" r="2.6" fill="#ffd9a0" opacity=".16"/>')
+    sparks = "\n".join(sparkle(rng.uniform(80, w - 80), rng.uniform(60, h - 60), rng.uniform(5, 10), "#ffe9a0", f(rng.uniform(0.25, 0.6))) for _ in range(8))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="velvet" cx=".5" cy=".42" r=".78"><stop offset="0" stop-color="#8a1d3a"/><stop offset=".55" stop-color="#4a0f26"/><stop offset="1" stop-color="#1a0510"/></radialGradient>
+<radialGradient id="lamp" gradientUnits="userSpaceOnUse" cx="600" cy="330" r="560"><stop offset="0" stop-color="#ffd9b0" stop-opacity=".34"/><stop offset=".45" stop-color="#ffb8a0" stop-opacity=".12"/><stop offset="1" stop-color="#ffb8a0" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".45" r=".8"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#c8902a"/><stop offset="1" stop-color="#fff3b0"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="16"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0"/></filter>
+</defs>
+<rect width="{w}" height="{h}" fill="url(#velvet)"/>
+<g>{"".join(quilt)}</g>
+<rect width="{w}" height="{h}" fill="url(#lamp)"/>
+<g>{sparks}</g>
+<rect x="46" y="46" width="{w - 92}" height="{h - 92}" rx="40" fill="none" stroke="url(#rim)" stroke-width="5" opacity=".7"/>
+<rect x="64" y="64" width="{w - 128}" height="{h - 128}" rx="30" fill="none" stroke="#ffe9a0" stroke-width="1.5" opacity=".35"/>
+<rect width="{w}" height="{h}" fill="url(#vig)"/>
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
 def main():
     os.makedirs(ASSETS, exist_ok=True)
-    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg()), ("bg-stadium.svg", stadium_svg()), ("bg-pitch.svg", pitch_svg()), ("bg-marbles.svg", marbles_svg())) + tuple((f"bg-sin-{n}.svg", sin_svg(n)) for n in SIN_THEMES):
+    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg()), ("bg-stadium.svg", stadium_svg()), ("bg-pitch.svg", pitch_svg()), ("bg-marbles.svg", marbles_svg()), ("bg-dice.svg", dice_svg())) + tuple((f"bg-sin-{n}.svg", sin_svg(n)) for n in SIN_THEMES):
         path = os.path.join(ASSETS, name)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(svg)

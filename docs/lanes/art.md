@@ -147,8 +147,12 @@ there are fewer, add concrete ones before starting work.
   and exits 1 if model-coloured pixels touch a visible card edge. It reports 13 of 40 frames cut off on the old code (11 in my first run: sampling timing varies) and 0 on the fix.
 - [x] Card-game lobby tiles: the 28 tiles that use `.art-rl` (card games, the roulette tile) were a plain green gradient while the games they open have the lamp-lit felt. One rule in
   `css/scene.css` lays `assets/bg-table.svg` under their cards, with the old gradient as the fallback. See `screenshots/lobby-tiles-felt.png`.
-- [ ] Dice lobby tiles: the 32 tiles that use `.art-dice` are a plain violet gradient behind two dice. Add a backdrop that suits dice (a dark velvet tray with a gold rim and a pool of light),
-  generated in `backdrops.py` as `assets/bg-dice.svg`, and lay it under the tiles in `css/scene.css`. Done when it shows in a screenshot of the Table games filter.
+- [x] Dice lobby tiles: the 32 `.art-dice` tiles are now on a quilted crimson velvet tray with a gold rim line and a pool of light (`assets/bg-dice.svg` from `backdrops.py`, 50 KB raw and
+  5.7 KB gzipped, wired in `css/scene.css` with the old violet gradient as the fallback), so the cream dice pop. See `screenshots/lobby-tiles-dice.png`.
+  Cost, measured: scrolling the Table games list (9,664 px in 4 s, headless software rendering, so a worst case) gave a mean of 113 frames with no tile backdrops, 104 without the
+  felt and dice rules and 99 with everything, four interleaved runs each with overlapping ranges: about 12% fewer frames at that extreme, on a page whose 95th-percentile frame was already
+  about 100 ms before any of this. The lobby tile backdrops total about 20 KB gzipped. Not measured on a phone or a real GPU. If it ever matters, the lever is `content-visibility: auto` on
+  the tiles (a ui-lane change) or pre-rasterized images in place of the SVGs' filters.
 - [ ] 3D reel motion check: `REVIEW.md` lists "Gem Rush 3D HD and the sin machines: the reels spin, slow, stop, and land on the right symbols" as unwatched. Spin Gem Rush 3D, Gem Rush 3D HD
   and Vault Rush 3D headlessly, capture frames during the spin and at rest, and check that the symbols the reels stop on are the ones the game reports as the result. Record the
   evidence in REVIEW.md as an art-lane (headless) check, not a person's.

@@ -63,6 +63,7 @@ svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a
 .art.art-coinpusher { background: url('../assets/bg-pusher.svg') center 55% / cover no-repeat, radial-gradient(circle at 50% 42%, #3a2a7a, #07041a 72%); }
 .art.art-crash { background: url('../assets/bg-crash.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #1c6fb0, #0a2a55 72%); }
 .art.art-rl { background: url('../assets/bg-table.svg') center 35% / cover no-repeat, radial-gradient(circle at 50% 42%, #1fa070, #08301f 72%); } /* the 26 card-game tiles: the table's felt */
+.art.art-dice { background: url('../assets/bg-dice.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #7b3fe4, #2a1260 70%); } /* the 32 dice tiles: a velvet tray */
 
 /* The seven Sins machines: an illustrated stage each (assets/bg-sin-<name>.svg, from tools/assets/backdrops.py) over the machine's own
    gradient from sins.css, which stays as the fallback colour. sins.css loads after this file, so the selector starts with `html`. */
