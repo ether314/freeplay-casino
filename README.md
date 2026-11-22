@@ -118,6 +118,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Two Faces | Choose two faces of a die; if either comes up (2 in 6) it pays 1.88:1 (stake back too); any other face loses | 96.0000% exact (`node tools/simulate-twofaces.mjs`, enumerates all pick pairs and rolls) |
 | Three Faces | Choose three faces of a die; if one of them comes up (3 in 6) it pays 0.92:1 (stake back too); the other three lose | 96.0000% exact (`node tools/simulate-threefaces.mjs`, enumerates all choices and rolls) |
 | Four Faces | Choose four faces of a die; if one of them comes up (4 in 6) it pays 0.44:1 (stake back too); the other two lose | 96.0000% exact (`node tools/simulate-fourfaces.mjs`, enumerates all choices and rolls) |
+| Face Pick Boost (player-favoured) | Face Pick at 5.12:1 for your face | 102.0000% exact (`node tools/simulate-facepick.mjs`) |
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
 
 Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time with
