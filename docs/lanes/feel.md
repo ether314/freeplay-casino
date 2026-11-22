@@ -74,6 +74,29 @@ No repo file was changed.
   forever in those games' bonus logic. Not investigated yet.
 - Still missing a win glow: slots, crash, gemhd, vaultrush, vaultboost. Roulette's win glow is still unseen.
 
+## Forced-win results (test-only, no repo file changed)
+
+Every route now has a win glow seen at least once, with the forcing noted:
+
+- Roulette: `crypto.getRandomValues` set to 1, red bet placed. Result 1 (red) paid; win glow seen.
+- Slots: every random draw set to 36 (a five-lemon middle-row payline). Win glow seen.
+- Crash: random draw set to 999999999 (crash point far above any cash-out). Win glow seen.
+- Gem Rush HD, Vault Rush, Vault Rush Boost: the first five draws of each spin set to 36, later draws cycle 0 to 15 so
+  the face-picking loop ends. Win glow seen on each (one spin each).
+- Keno: win glow seen with all draws set to 0.
+
+A constant random value hangs Gem Rush HD and the Vault routes (the face-picking loop never ends). That is why the
+spin-start forcing exists. The game code is unchanged.
+
+## 3D spin and sound checks (no one has looked or listened; these are measurements and screenshots)
+
+- Gem Rush 3D HD (forced spin): screenshots at 0.9 s and 6.9 s. Mid-spin the reels are blurred and moving, with
+  "Spinning…" in the status line. After the spin the reels show a topaz payline with the glow, a win banner, and a
+  coin shower. Looked at by the agent, not by a person.
+- Sound levels (analyser RMS over 1.5 s per effect, headless): every effect renders, none clips (peak below 0.7).
+  Loudest: stop 0.68 peak; win 0.46; big 0.47; bust 0.54; coins 0.46. Quietest: click 0.02, tick 0.02, card 0.02,
+  scratch 0.04. The short effects may be too quiet; that is not known until a person listens.
+
 ## Changes to goal
 
 None yet.
