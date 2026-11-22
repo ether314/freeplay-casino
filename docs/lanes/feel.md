@@ -114,7 +114,10 @@ spin-start forcing exists. The game code is unchanged.
   reduced motion; checked headlessly with normal and reduced motion. Smoke on dice, slots, blackjack, roulette and crash
   with no errors.
 - Music loops, particles, win celebrations: already in place (four tracks, sparkles and the coin shower, the big-win banner).
-- Not started: a music loop per game beyond the four tracks, and new particle effects.
+- Win sparkles: a burst of 12 sparkles from the stage on each real win (`winSparkles` in `js/fx.js`). Checked with a forced
+  roulette win (12 sparks seen); off under reduced motion. Smoke on five routes, no errors.
+- Music: one new track, Paddock Gallop (`js/audio.js`), for the Horse Race. Routes that had no music mapping now play one (Chuck-a-luck and Dragon Tiger: lounge; Gem Rush HD: gem). The horse override in `js/main.js` (a one-line change) now points to paddock. Checked headlessly: each route reports its track; smoke on five routes, no errors.
+- Not started: a dedicated track per game beyond those.
 
 ## Running without people in the loop (2026-11-22)
 

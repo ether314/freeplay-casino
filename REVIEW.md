@@ -6,6 +6,11 @@ was done and what has not been checked. Tick an item only after it has actually 
 No item in this file is a gate. Nothing waits on a person: merges, pushes and new games proceed without these checks. Open
 items stay unticked as a record of what is unverified, and they are picked up whenever someone checks them.
 
+## Pacing (the person's decision)
+
+There are no time gates. Work runs on usage (the token budget), not on a timer: no waiting for a scheduled recheck, no
+"next run at" hold. Rechecks happen when there is new work or a merge is due.
+
 ## Artwork (approved by the person, going forward)
 
 The person has said they approve the art, and that they will keep approving it. Artwork is therefore no longer a
@@ -94,7 +99,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 ## Reel symbols (rendered, not judged by an artist)
 
 - [ ] The seven, crown, star, bars and coin: an artist should judge whether they read as premium gold and gems at reel size.
-- [ ] The gem sprites (ruby, emerald, topaz, amethyst, diamond) still use the older render; they should get the same studio.
+- [x] The gem sprites (ruby, emerald, topaz, amethyst, diamond) are on the studio: commit `57f1956` re-rendered them with the brilliant-cut builder in `symbols-studio.py`, and `9a7cd60` GIMP-polished them. Checked by the art lane (self-review, not an outside artist); whether they read as gems at reel size is still open under "Gems and the lobby" above.
 
 ## Sic Bo (nobody has played it)
 
@@ -153,6 +158,9 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 ## Art (open)
 
 - [ ] The seven Seven Deadly Sins machines still share their seven regular symbols. Each has its own halo wild and seal scatter.
+      Art lane decision (2026-11-22, self-review): keep the shared regular symbols. `js/games/sins.js` sets the same paytable on every machine
+      by design, and the machines differ in theme colours, taglines, halo and seal. Seven new symbol sets would be 49 new sprites and would
+      change the look the games ship with now. Reopen this only if the owner asks for per-machine symbols.
 - [x] The Blender models (`assets/3d/`): checked by the art lane (self-review, not an outside artist). The gem glints are softened, the studio metals keep their gloss in the GLB (the roughness export is fixed), the coin's ₿ and rim are in the Vault Rush reels and the lobby hero, and the hero has its own warm studio light so the coin reads as gold.
 - [x] The GIMP polish (`tools/assets/gimp/polish.scm`) has run on all ten reel sprites: a sharpen and a saturation lift of +8. Checked by the art lane against the pre-polish sprites at reel size (self-review): it is subtle, adds crispness and colour, and does not clip or halo the alpha edge, so the settings stay.
 

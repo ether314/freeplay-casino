@@ -339,6 +339,43 @@ const TRACKS = {
     },
   },
 
+  // a bright gallop for the horse race: D major, a gallop kick and a brass lead
+  paddock: {
+    title: 'Paddock Gallop',
+    bpm: 124,
+    swing: 0.04,
+    bars: 8,
+    chords: [
+      { root: 50, third: 3, notes: [62, 66, 69, 74] },
+      { root: 47, third: 3, notes: [59, 62, 66, 71] },
+      { root: 43, third: 4, notes: [55, 59, 62, 67] },
+      { root: 45, third: 3, notes: [57, 61, 64, 69] },
+      { root: 50, third: 3, notes: [62, 66, 69, 74] },
+      { root: 47, third: 3, notes: [59, 62, 66, 71] },
+      { root: 43, third: 4, notes: [55, 59, 62, 67] },
+      { root: 50, third: 3, notes: [62, 66, 69, 74] },
+    ],
+    drums: { kick: 'x..x..x.x..x..x.', snare: '....X.......X...', hat: 'x.x.x.x.x.x.x.x.', ohat: '..............o.', shaker: 'gggggggggggggggg' },
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 4: [c.root + 12, 1], 8: [c.root, 2], 12: [c.root + 7, 2] })[s],
+    bassInst: 'bass',
+    comp: { inst: 'pluck', pat: 'x.x.x.x.x.x.x.x.', vel: 0.5 },
+    pad: false,
+    leadInst: 'brass',
+    melody: parseMelody([
+      'D5 . F#5 . A5 . D6 . C#6 . A5 . F#5 . E5 .',
+      'G5 . B5 . D6 . B5 . A5 . F#5 . D5 - . .',
+      'A5 . C#6 . E6 . C#6 . B5 . G5 . E5 . - .',
+      'D6 . C#6 . B5 . A5 . G5 . F#5 . E5 . D5 .',
+      'A5 . B5 . C#6 . D6 . E6 . D6 . C#6 . A5 .',
+      'F#5 . A5 . D6 . F#6 . E6 . D6 . C#6 . A5 .',
+      'B5 . D6 . F#6 . D6 . B5 . G5 . A5 - . .',
+      'D5 . F#5 . A5 . D6 . A5 . F#5 . D5 - - .',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (s === 0 && loop % 2 === 1) INST.brass(t, chord.notes[0] + 12, 0.3, 0.6, inst.pump);
+    },
+  },
+
   // driving arcade electro, A minor
   gem: {
     title: 'Gem Rush Anthem',

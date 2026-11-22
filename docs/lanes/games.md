@@ -11,6 +11,13 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Sic Bo: the version on main (another session's, with single-number bets too). This lane's copy was dropped in the merge.
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+- Dice Run Boost (three dice, player-favoured 8.18:1): 102.0000% exact over all 216 rolls. `js/games/dicerun-boost.js`, shared screen in `dicerun.js`.
+- Star Pair (ten tiles, three stars, pick two): 96.0000% exact over all 5,400 layout and pick cases. `js/games/starpair.js`, `starpair-math.js`, `tools/simulate-starpair.mjs`.
+- Ace First Boost (cards turned until the first ace, player-favoured): 101.9803% exact over all 270,725 ace placements. `js/games/acefirst-boost.js`, shared screen in `acefirst.js`.
+- Ace First (cards turned until the first ace): 96.0014% exact over all 270,725 ace placements. `js/games/acefirst.js`, `acefirst-math.js`, `tools/simulate-acefirst.mjs`.
+- Card Run Boost (three cards, player-favoured 31.02:1): 102.0004% exact over all 22,100 hands. `js/games/cardrun-boost.js`, shared screen in `cardrun.js`.
+- Card Run (three cards, three consecutive ranks): 96.0116% exact over all 22,100 hands. `js/games/cardrun.js`, `cardrun-math.js`, `tools/simulate-cardrun.mjs`.
+- Dice Run (three dice, three consecutive values): 96.0000% exact over all 216 rolls. `js/games/dicerun.js`, `dicerun-math.js`, `tools/simulate-dicerun.mjs`.
 - Low Three (three dice, total 7 or less): 96.0880% exact over all 216 rolls. `js/games/lowthree.js`, `lowthree-math.js`, `tools/simulate-lowthree.mjs`.
 - Exactly Two (three coins, exactly two heads): 96.0000% exact over all eight outcomes. `js/games/exactlytwo.js`, `exactlytwo-math.js`, `tools/simulate-exactlytwo.mjs`.
 - Coin Match Three (three coins, all the same): 96.0000% exact over all eight outcomes. `js/games/coinmatch3.js`, `coinmatch3-math.js`, `tools/simulate-coinmatch3.mjs`.
@@ -119,6 +126,7 @@ Not checked by a person: how the tiles and screens look by eye, the sounds, and 
 
 - The user authorised merging lane branches to `main` without asking. After each push to `claude/wonderful-planck-r6l76f`, fast-forward `main` to the same commit (no pull requests).
 - No person gates the lane. Items marked "not checked by a person" (here, in `REVIEW.md`, and in the changelog) are open notes, not blockers. The lane runs with no human input, and no step waits on a reply.
+- No time gates. Nothing in the lane stops or pauses on a date, a week, a waiting window or a count of check-ins. Only the usage budget ends the work.
 
 ## Goal changes
 

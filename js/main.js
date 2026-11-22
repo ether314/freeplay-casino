@@ -69,6 +69,13 @@ import * as sameHalf from './games/samehalf.js';
 import * as coinMatch3 from './games/coinmatch3.js';
 import * as exactlyTwo from './games/exactlytwo.js';
 import * as lowThree from './games/lowthree.js';
+import * as diceRun from './games/dicerun.js';
+import * as cardRun from './games/cardrun.js';
+import * as diceRunBoost from './games/dicerun-boost.js';
+import * as cardRunBoost from './games/cardrun-boost.js';
+import * as aceFirst from './games/acefirst.js';
+import * as aceFirstBoost from './games/acefirst-boost.js';
+import * as starPair from './games/starpair.js';
 import * as sixSymbols from './games/symbols.js';
 import * as sixSymbolsBoost from './games/symbols-boost.js';
 import * as twodiceBoost from './games/twodice-boost.js';
@@ -262,6 +269,13 @@ const GAMES = [
   { id: 'coinmatch3', name: 'Coin Match Three', cat: 'table', blurb: 'Three coins · all the same pays 2.84× · 96% return', mod: coinMatch3, art: lobby.artCoinMatch3 },
   { id: 'exactlytwo', name: 'Exactly Two', cat: 'table', blurb: 'Three coins · exactly two heads pays 1.56× · 96% return', mod: exactlyTwo, art: lobby.artExactlyTwo },
   { id: 'lowthree', name: 'Low Three', cat: 'table', blurb: 'Three dice · a total of 7 or less pays 4.93× · 96% return', mod: lowThree, art: lobby.artLowThree },
+  { id: 'dicerun', name: 'Dice Run', cat: 'table', blurb: 'Three dice · three in a row pays 7.64× · 96% return', mod: diceRun, art: lobby.artDiceRun },
+  { id: 'cardrun', name: 'Card Run', cat: 'table', blurb: 'Three cards · three consecutive ranks pays 29.14× · 96% return', mod: cardRun, art: lobby.artFiveCard },
+  { id: 'dicerunboost', name: 'Dice Run Boost', cat: 'bonus', blurb: 'Three dice · three in a row pays 8.18× · 102% return', mod: diceRunBoost, art: lobby.artDice },
+  { id: 'cardrunboost', name: 'Card Run Boost', cat: 'bonus', blurb: 'Three cards · three consecutive ranks pays 31.02× · 102% return', mod: cardRunBoost, art: lobby.artFiveCard },
+  { id: 'acefirst', name: 'Ace First', cat: 'table', blurb: 'Turn cards until the first ace · ace first pays 3× · 96% return', mod: aceFirst, art: lobby.artFiveCard },
+  { id: 'acefirstboost', name: 'Ace First Boost', cat: 'bonus', blurb: 'Turn cards until the first ace · player-favoured · 101.98% return', mod: aceFirstBoost, art: lobby.artFiveCard },
+  { id: 'starpair', name: 'Star Pair', cat: 'table', blurb: 'Ten tiles · pick two · two stars pays 6× · 96% return', mod: starPair, art: lobby.artPickBox },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -276,7 +290,7 @@ TRACK_FOR.girls = 'gem';
 TRACK_FOR.gemhd = 'gem';
 TRACK_FOR.dragontiger = 'lounge';
 TRACK_FOR.chuckaluck = 'lounge';
-TRACK_FOR.horses = 'gem';
+TRACK_FOR.horses = 'paddock';
 TRACK_FOR.baccarat = 'lounge';
 TRACK_FOR.gemstack = 'arcade';
 TRACK_FOR.coinpusher = 'arcade';
@@ -384,6 +398,13 @@ TRACK_FOR.samehalf = 'lounge';
 TRACK_FOR.coinmatch3 = 'lounge';
 TRACK_FOR.exactlytwo = 'lounge';
 TRACK_FOR.lowthree = 'lounge';
+TRACK_FOR.dicerun = 'lounge';
+TRACK_FOR.cardrun = 'lounge';
+TRACK_FOR.dicerunboost = 'lounge';
+TRACK_FOR.cardrunboost = 'lounge';
+TRACK_FOR.acefirst = 'lounge';
+TRACK_FOR.acefirstboost = 'lounge';
+TRACK_FOR.starpair = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 

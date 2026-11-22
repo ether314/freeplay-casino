@@ -51,6 +51,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
   The crown (3.0 MB), star (526 KB), bars (246 KB) and seven (16 KB) are source exports for the reel sprites, and no game loads
   them, so they don't affect lobby load time. Trimming the crown would only save repo size, so it is left as it is.
 - [x] Sapphire: kept in `gem.py` as an unused option for the pipeline. No game ships it.
+- [x] Gem sprites on the studio: ruby, emerald, topaz, amethyst and diamond were re-rendered by `symbols-studio.py` in `57f1956`, so the REVIEW.md item was stale. The script's header now lists the gems.
 
 ## Done this session
 
@@ -74,7 +75,8 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 ## Autonomous run
 
 - Scheduled task `trig_015AKVFJ6EgMuizr9fKE1PvV` ("Freeplay art lane: hourly autonomous check"), cron `7 * * * *`, fires into
-  session `session_012jwT7oYTCVv7iYkiXCHSfQ`. It was created on 2026-11-22 to carry the art lane through a week with no
-  human input. Turn it off with `update_trigger` (enabled false) or delete it on or after 2026-11-29.
+  session `session_012jwT7oYTCVv7iYkiXCHSfQ`. It was created on 2026-11-22 to carry the art lane with no human input. It has
+  no end date: it runs until the usage budget is spent, and nothing in the lane stops it on a date. Turn it off only with
+  `update_trigger` (enabled false) if someone asks.
 - Each run follows the prompt stored on the task: fetch, merge the lane branch to main, smoke test, decide review items
   in these notes and REVIEW.md, log in CHANGELOG.md, and never ask the user.
