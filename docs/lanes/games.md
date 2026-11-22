@@ -11,6 +11,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Sic Bo: the version on main (another session's, with single-number bets too). This lane's copy was dropped in the merge.
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+- Either Big (two dice, at least one 5 or 6): 96.1111% exact over all 36 rolls. `js/games/eitherbig.js`, `eitherbig-math.js`, `tools/simulate-eitherbig.mjs`.
 - Both Big (two dice, both 5 or 6): 96.0000% exact over all 36 rolls. `js/games/bothbig.js`, `bothbig-math.js`, `tools/simulate-bothbig.mjs`.
 - Odd Die (one die, odd face): 96.0000% exact over all six faces. `js/games/odddie.js`, `odddie-math.js`, `tools/simulate-odddie.mjs`.
 - Big Die (one die, 5 or 6): 96.0000% exact over all six faces. `js/games/bigdie.js`, `bigdie-math.js`, `tools/simulate-bigdie.mjs`.
