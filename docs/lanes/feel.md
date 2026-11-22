@@ -97,6 +97,17 @@ spin-start forcing exists. The game code is unchanged.
   Loudest: stop 0.68 peak; win 0.46; big 0.47; bust 0.54; coins 0.46. Quietest: click 0.02, tick 0.02, card 0.02,
   scratch 0.04. The short effects may be too quiet; that is not known until a person listens.
 
+## Status against the narrowed goal (2026-11-22)
+
+- Win and loss sound and animation: every major game has a glow on win and loss (headless, forced where needed), and a
+  sound on each. Slot machines (Gem Rush, the Sins, Vault Rush) now play the lose sound on a losing spin (ddb7db2).
+- Spin sound and animation: reel games (slots, Gem Rush, Vault Rush) use the spin sound with the reel animation. The
+  other games use their own sound (tick, flip, card, wheel, spin) with their own motion.
+- Mute toggle: the Sound panel controls effects and music.
+- Reduced motion: glows compute to `none`; coin shower and sparkles check `reducedMotion()`.
+- Smoke: the full run on merged `main` passed (22 routes, no page errors).
+- Not part of this goal: the listening review (stays with the user, REVIEW.md).
+
 ## Changes to goal
 
 - 2026-11-22: narrowed at the user's request. The listening review of the sound is out of scope for this lane and stays
