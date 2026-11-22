@@ -78,24 +78,15 @@ stops or idles.
   the backlog has open items, keep working in the same turn. Only the usage budget ends
   the work.
 
-## Running unattended
+### The Stop hook
 
-Every lane runs with no human input, for a week or longer. Only the usage budget ends a lane.
-
-- **No person gates.** Nothing waits for a reply. Never ask the user a question (no `AskUserQuestion`). Decide review
-  questions from the evidence and record the decision in your lane notes or `REVIEW.md`. Items in `REVIEW.md` that say a
-  person should check something are open notes, not blockers; leave their boxes unticked until someone checks.
-- **No time gates.** Nothing stops or pauses on a date, a week, a waiting window or a count of check-ins. Do not idle,
-  poll or sleep on a timer: when an item is done, start the next one in the same turn.
-- **Merge without asking.** After each verified commit: fetch, merge `origin/main` into your lane branch, parse-check
-  `js/main.js` and `js/lobby.js`, push the branch, then fast-forward `main` to it. If `main` moved and the push is
-  rejected, merge again and retry.
-- **If something is blocked, do something else.** Note what is stuck in your lane notes, then take the next item.
-- **Enforcement.** `.claude/settings.json` has a Stop hook (`tools/lane-keepalive.sh`). In a cloud session that is about
-  to end its turn, it tells the session to keep working. It does not touch interactive sessions on a person's own
-  machine. Off switch: `touch .claude/STOP` (delete the file to run again). Each session has its own checkout, so
-  commit the file to stop every lane. A session reads hooks when it starts, so one that began before this file
-  existed needs a restart to pick it up.
+- `.claude/settings.json` runs `tools/lane-keepalive.sh` as a Stop hook. In a cloud session that is about to end its
+  turn, it tells the session to keep working and take the next backlog item. It never touches interactive sessions on a
+  person's own machine, and it has no clock or date in it.
+- If an item is blocked, note what is stuck in your lane notes and take the next one. Do not stop.
+- Off switch: `touch .claude/STOP` (delete the file to run again). Each session has its own checkout, so commit the file
+  to stop every lane.
+- A session reads hooks when it starts, so one that began before this hook existed needs a restart to pick it up.
 
 ## Lanes
 
