@@ -3,6 +3,14 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: card-game lobby tiles sit on the felt
+
+- The 28 lobby tiles for card games (and the roulette tile) were a plain green gradient, while the games they open have the lamp-lit felt. They now sit on the same woven felt
+  with its pool of light and faint gold arcs, under the same cards, so a tile looks like the table it opens.
+- One rule in `css/scene.css` (a ui-lane file) puts `assets/bg-table.svg` under the `.art-rl` tiles, with the old gradient as the fallback; `js/lobby.js` is untouched.
+- Checked: six of the tiles in the Table games filter (`screenshots/lobby-tiles-felt.png`) and no page errors; `smoke.cjs` on baccarat and roulette plus gemhd, vaultrush, gem3d, girls and
+  blackjack. Not checked: a person's eye, and phone width (the image is a `cover` background, so it scales with the tile).
+
 ## Art lane: the lobby diamond is no longer cut off by the card
 
 - Bug fix: on a desktop-width lobby, the 3D diamond orbiting the gold coin in the hero card swung out past the card's right edge and was sliced off by it for about a quarter of

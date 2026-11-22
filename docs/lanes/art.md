@@ -145,6 +145,13 @@ there are fewer, add concrete ones before starting work.
   world units at the coin's depth and less toward the camera, and the diamond is about 0.95 wide, hence the new amplitude. See `screenshots/hero-orbit.png` (six frames across the
   orbit). The measurement is now a guard: `node tools/assets/check-hero-orbit.cjs [width ...]` (default 1280, 800 and 390) samples 40 frames over the orbit, analyses them in the page,
   and exits 1 if model-coloured pixels touch a visible card edge. It reports 13 of 40 frames cut off on the old code (11 in my first run: sampling timing varies) and 0 on the fix.
+- [x] Card-game lobby tiles: the 28 tiles that use `.art-rl` (card games, the roulette tile) were a plain green gradient while the games they open have the lamp-lit felt. One rule in
+  `css/scene.css` lays `assets/bg-table.svg` under their cards, with the old gradient as the fallback. See `screenshots/lobby-tiles-felt.png`.
+- [ ] Dice lobby tiles: the 32 tiles that use `.art-dice` are a plain violet gradient behind two dice. Add a backdrop that suits dice (a dark velvet tray with a gold rim and a pool of light),
+  generated in `backdrops.py` as `assets/bg-dice.svg`, and lay it under the tiles in `css/scene.css`. Done when it shows in a screenshot of the Table games filter.
+- [ ] 3D reel motion check: `REVIEW.md` lists "Gem Rush 3D HD and the sin machines: the reels spin, slow, stop, and land on the right symbols" as unwatched. Spin Gem Rush 3D, Gem Rush 3D HD
+  and Vault Rush 3D headlessly, capture frames during the spin and at rest, and check that the symbols the reels stop on are the ones the game reports as the result. Record the
+  evidence in REVIEW.md as an art-lane (headless) check, not a person's.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
 - [x] Girls scatter: the ninth file, `assets/girls/star.svg`, is the Girls machine's scatter, not a bust, and was a plain gold star that did not
