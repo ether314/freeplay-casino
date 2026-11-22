@@ -1,7 +1,7 @@
 // Low Three: roll three dice. A total of 7 or less pays 4.93:1; anything else loses. Return 96.08%, exact over all 216 rolls
 // (tools/simulate-lowthree.mjs).
 import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -80,7 +80,6 @@ export function mount(root, ctx) {
       message.className = 'dice-message win';
       message.textContent = `${label}. Low! You win ${fmt(ret - stake)}.`;
       coinShower(40);
-      winBanner('LOW THREE', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
