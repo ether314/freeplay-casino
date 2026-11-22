@@ -184,12 +184,39 @@ def render(out):
 
 
 def export_glb(objects, path):
+    """Exports the objects to a GLB. The glTF exporter only carries image textures, so a procedural roughness (the noise
+    in _micro_detail) would be lost and every metal would export at roughness 1.0 (matte). For the export only, that link
+    is replaced by its mean value; the procedural links are restored afterwards, so the renders are unchanged."""
+    restore = []
+    for o in objects:
+        for slot in o.material_slots:
+            m = slot.material
+            if not m or not m.use_nodes:
+                continue
+            nt = m.node_tree
+            b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+            if b is None:
+                continue
+            for link in [l for l in nt.links if l.to_socket == b.inputs["Roughness"] and l.from_node.type != "TEX_IMAGE"]:
+                src = link.from_socket
+                mapr = link.from_node
+                if mapr.type == "MAP_RANGE":
+                    mean = 0.5 * (mapr.inputs["To Min"].default_value + mapr.inputs["To Max"].default_value)
+                else:
+                    mean = 0.2
+                restore.append((nt, src, b.inputs["Roughness"]))
+                nt.links.remove(link)
+                b.inputs["Roughness"].default_value = mean
     bpy.ops.object.select_all(action="DESELECT")
     for o in objects:
         o.select_set(True)
     bpy.context.view_layer.objects.active = objects[0]
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
-    bpy.ops.export_scene.gltf(filepath=os.path.abspath(path), export_format="GLB", use_selection=True)
+    try:
+        bpy.ops.export_scene.gltf(filepath=os.path.abspath(path), export_format="GLB", use_selection=True)
+    finally:
+        for nt, src, dst in restore:
+            nt.links.new(src, dst)
 
 
 def join(objects, name):

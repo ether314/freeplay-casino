@@ -3,6 +3,14 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: metal exports keep their gloss
+
+- The GLB exporter lost the procedural roughness on the studio-built symbols (crown, star, bars, seven), so every metal
+  exported matte. `studio.export_glb` now bakes that roughness to its mean for the export only; the renders are unchanged.
+- The four GLBs are re-exported (`symbols-studio.py -- <names> --export-only`) and their screenshots regenerated. The crown
+  now reads as gold in its model preview. The sprites are untouched.
+- Checked: `smoke.cjs` on gemhd, vaultrush, gem3d, girls and blackjack with no page errors.
+
 ## Art lane: ₿ on the coin, approved
 
 - The coin's raised mark is ₿, the same unit the app now shows everywhere. The owner approved this, so the lane notes
@@ -56,7 +64,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, fifty-seven new games
+## Unreleased: games lane, fifty-eight new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -167,6 +175,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   all 36 rolls (`tools/simulate-eitherbig.mjs`).
 - **Just One Big** (table, dice): two dice; exactly one shows 5 or 6 (16 of 36 rolls) pays 1.16:1. Return 96.0000%, exact over
   all 36 rolls (`tools/simulate-justonebig.mjs`).
+- **Mixed Coins** (table, coins): two fair coins; one heads and one tails (2 of 4 outcomes) pays 0.92:1. Return 96.0000%, exact
+  (`tools/simulate-mixedcoins.mjs`).
 - **Two Dice Total** (dice): pick a total of two dice from 2 to 12; each total pays its odds. Return 96.00% on most totals and
   95.97% on 5 and 9, because payouts are rounded down to whole cents (`tools/simulate-twodice.mjs`).
 - **Lucky Five** (slot): five reels, three paylines, each line pays its own bet from the left. Return 96.1906%, exact over all
@@ -787,6 +797,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - Phone touch targets: the filter chips, sound button, brand link, back and Paytable links, all buttons, bet steppers and the slot Turbo and Auto buttons are at least 44px.
 - Phones 320px and narrower: five-card games (Five Card Deal, Red Five, Aces Five) fit the screen. Their card rows scale down instead of running 12px past the edge.
 - Sound on phones: the sound button shows a speaker, not the level bars, which read as "..." beside the options button. Wider screens keep the level bars.
+- Coin games on phones (Triple Heads, Majority Coins, Double Heads): the coins are sized to fit the screen. They ran 168px past the edge at 390px.
 - Minigames and marble picks: their "back" links and marble buttons are 44px tall on phones.
 - Keyboard focus on a game tile is a lavender ring that keeps the tile's rounded corners (the old focus style squared them off).
 - The hero coin is narrower and sits at the right edge, so less of it shows behind the title.

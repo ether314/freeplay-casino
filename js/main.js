@@ -94,6 +94,7 @@ import * as oddDie from './games/odddie.js';
 import * as bothBig from './games/bothbig.js';
 import * as eitherBig from './games/eitherbig.js';
 import * as justOneBig from './games/justonebig.js';
+import * as mixedCoins from './games/mixedcoins.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
@@ -200,6 +201,7 @@ const GAMES = [
   { id: 'bothbig', name: 'Both Big', cat: 'table', blurb: 'Two dice · both 5 or 6 pays 7.64× · 96% return', mod: bothBig, art: lobby.artBothBig },
   { id: 'eitherbig', name: 'Either Big', cat: 'table', blurb: 'Two dice · one 5 or 6 pays 0.73× · 96% return', mod: eitherBig, art: lobby.artEitherBig },
   { id: 'justonebig', name: 'Just One Big', cat: 'table', blurb: 'Two dice · exactly one 5 or 6 pays 1.16× · 96% return', mod: justOneBig, art: lobby.artJustOneBig },
+  { id: 'mixedcoins', name: 'Mixed Coins', cat: 'table', blurb: 'Two coins · one heads and one tails pays 0.92× · 96% return', mod: mixedCoins, art: lobby.artMixedCoins },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -291,6 +293,7 @@ TRACK_FOR.odddie = 'lounge';
 TRACK_FOR.bothbig = 'lounge';
 TRACK_FOR.eitherbig = 'lounge';
 TRACK_FOR.justonebig = 'lounge';
+TRACK_FOR.mixedcoins = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 

@@ -38,3 +38,6 @@ REVIEW.md are updated.
 - Current `main` (91 game screens) checked at 390px and 320px: no sideways overflow. Five-card games fixed at 320px. Sound button on phones shows a speaker when on.
 - Still under 44px, recorded, not fixable without a layout change: keno cells (38px at 390px), roulette spots, lottery numbers (42px; 44px would not fit 320px).
 - Open items that need a person: real-phone check, artwork judgement, tap feel.
+- Latest pass: all 99 game screens have no sideways overflow at 320px. The coin games (Triple Heads, Majority Coins, Double Heads) and the five-card games fit the phone screen.
+- Remaining under 44px, recorded: keno cells (38px at 390px), roulette spots, lottery numbers (42px).
+- Open items that need a person: real-phone check, artwork judgement, tap feel.

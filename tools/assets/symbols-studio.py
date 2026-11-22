@@ -250,11 +250,12 @@ def render_symbol(name):
     elif name != "coin":
         studio.export_glb([joined], os.path.join(ASSETS, "3d", f"{name}.glb"))
     studio.normalise_and_frame([joined], size=SIZE.get(name, 2.0), eye=EYE.get(name, (3.0, -3.8, 2.6)))
-    studio.render(os.path.join(ASSETS, "symbols-3d", f"{name}.png"))
+    if "--export-only" not in sys.argv:  # re-export the GLBs without re-rendering the sprites (the renders are slow)
+        studio.render(os.path.join(ASSETS, "symbols-3d", f"{name}.png"))
 
 
 if __name__ == "__main__":
     names = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    names = names or ["seven", "crown", "star", "bars", "coin"]  # the gems: pass ruby emerald topaz amethyst diamond
+    names = [n for n in names if n != "--export-only"] or ["seven", "crown", "star", "bars", "coin"]  # the gems: pass ruby emerald topaz amethyst diamond
     for name in names:
         render_symbol(name)
