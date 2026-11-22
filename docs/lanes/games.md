@@ -12,6 +12,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
 - Dice Run Boost (three dice, player-favoured 8.18:1): 102.0000% exact over all 216 rolls. `js/games/dicerun-boost.js`, shared screen in `dicerun.js`.
+- Ace First (cards turned until the first ace): 96.0014% exact over all 270,725 ace placements. `js/games/acefirst.js`, `acefirst-math.js`, `tools/simulate-acefirst.mjs`.
 - Card Run Boost (three cards, player-favoured 31.02:1): 102.0004% exact over all 22,100 hands. `js/games/cardrun-boost.js`, shared screen in `cardrun.js`.
 - Card Run (three cards, three consecutive ranks): 96.0116% exact over all 22,100 hands. `js/games/cardrun.js`, `cardrun-math.js`, `tools/simulate-cardrun.mjs`.
 - Dice Run (three dice, three consecutive values): 96.0000% exact over all 216 rolls. `js/games/dicerun.js`, `dicerun-math.js`, `tools/simulate-dicerun.mjs`.
