@@ -58,6 +58,7 @@ import * as threeFaces from './games/threefaces.js';
 import * as fourFaces from './games/fourfaces.js';
 import * as facePickBoost from './games/facepick-boost.js';
 import * as fiveFaces from './games/fivefaces.js';
+import * as headsHigh from './games/headshigh.js';
 import * as sixSymbols from './games/symbols.js';
 import * as sixSymbolsBoost from './games/symbols-boost.js';
 import * as twodiceBoost from './games/twodice-boost.js';
@@ -240,6 +241,7 @@ const GAMES = [
   { id: 'fourfaces', name: 'Four Faces', cat: 'table', blurb: 'One die · one of four faces pays 0.44× · 96% return', mod: fourFaces, art: lobby.artFourFaces },
   { id: 'facepickboost', name: 'Face Pick Boost', cat: 'bonus', blurb: 'Player-favoured · one die · 102% return', mod: facePickBoost, art: lobby.artFacePick },
   { id: 'fivefaces', name: 'Five Faces', cat: 'table', blurb: 'One die · one of five faces pays 0.15× · 95.83% return', mod: fiveFaces, art: lobby.artFivefaces },
+  { id: 'headshigh', name: 'Heads and High', cat: 'table', blurb: 'Coin and die · heads with a 4 to 6 pays 2.84× · 96% return', mod: headsHigh, art: lobby.artHeadsHigh },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -351,6 +353,7 @@ TRACK_FOR.threefaces = 'lounge';
 TRACK_FOR.fourfaces = 'lounge';
 TRACK_FOR.facepickboost = 'lounge';
 TRACK_FOR.fivefaces = 'lounge';
+TRACK_FOR.headshigh = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
