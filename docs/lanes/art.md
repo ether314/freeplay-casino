@@ -20,8 +20,8 @@ Each run takes the first open item, ships it with its check, and ticks it here. 
 there are fewer, add concrete ones before starting work.
 
 - [x] Table backdrop: `assets/bg-table.svg` (woven felt, a lamp pool, faint gold arcs, vignette) from `backdrops.py`, wired to `.felt` in
-  `css/scene.css`. Shows on Baccarat, Craps, Dragon Tiger, Three Card Poker, Sic Bo, Dice and Hi-Lo; the 3D blackjack table clears
-  it. See `screenshots/stage-table.png` and `stage-table-craps.png`. Left out on purpose: card spots (every game places its
+  `css/scene.css`. Shows on Baccarat, Craps, Dragon Tiger, Three Card Poker, Sic Bo, Dice, Hi-Lo and the roulette board (`.rt-grid`); the 3D
+  blackjack table clears it. See `screenshots/stage-table.png` and `stage-table-craps.png`. Left out on purpose: card spots (every game places its
   cards differently).
 - [ ] Flat symbols: the ten `assets/symbols/*.svg` have no source script. Add `tools/assets/symbols.py`, redraw them to
   match the HD set (gradient body, rim light, one stroke weight), and add `screenshots/asset-symbols-flat.png`.
