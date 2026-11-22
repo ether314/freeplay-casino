@@ -11,6 +11,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Sic Bo: the version on main (another session's, with single-number bets too). This lane's copy was dropped in the merge.
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+- Small Doubles (two dice, double of 1, 2 or 3): 96.0000% exact over all 36 rolls. `js/games/smalldoubles.js`, `smalldoubles-math.js`, `tools/simulate-smalldoubles.mjs`.
 - Lone One Boost (player-favoured three dice): 102.0833% exact. `js/games/loneone-boost.js`, shares `mountLoneOne` in `loneone.js`.
 - Flush Three (three cards, one suit): 96.0235% exact over all 22,100 hands. `js/games/flushthree.js`, `flushthree-math.js`, `tools/simulate-flushthree.mjs`.
 - Quad Heads (four coins, all heads): 96.0000% exact over all sixteen outcomes. `js/games/quadheads.js`, `quadheads-math.js`, `tools/simulate-quadheads.mjs`.

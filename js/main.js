@@ -46,6 +46,7 @@ import * as lucky5 from './games/lucky5.js';
 import * as tripleBoost from './games/triple-boost.js';
 import * as reddog from './games/reddog.js';
 import * as reddogBoost from './games/reddog-boost.js';
+import * as smallDoubles from './games/smalldoubles.js';
 import * as sixSymbols from './games/symbols.js';
 import * as sixSymbolsBoost from './games/symbols-boost.js';
 import * as twodiceBoost from './games/twodice-boost.js';
@@ -216,6 +217,7 @@ const GAMES = [
   { id: 'quadheads', name: 'Quad Heads', cat: 'table', blurb: 'Four coins · all four heads pays 14.36× · 96% return', mod: quadHeads, art: lobby.artQuadHeads },
   { id: 'flushthree', name: 'Flush Three', cat: 'table', blurb: 'Three cards · all one suit pays 17.55× · 96% return', mod: flushThree, art: lobby.artFlushThree },
   { id: 'loneoneboost', name: 'Lone One Boost', cat: 'bonus', blurb: 'Player-favoured · three dice · 102% return', mod: loneOneBoost, art: lobby.artLoneOne },
+  { id: 'smalldoubles', name: 'Small Doubles', cat: 'table', blurb: 'Two dice · a double of 1, 2 or 3 pays 10.52× · 96% return', mod: smallDoubles, art: lobby.artSmallDoubles },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -315,6 +317,7 @@ TRACK_FOR.doubleace = 'lounge';
 TRACK_FOR.quadheads = 'lounge';
 TRACK_FOR.flushthree = 'lounge';
 TRACK_FOR.loneoneboost = 'lounge';
+TRACK_FOR.smalldoubles = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
