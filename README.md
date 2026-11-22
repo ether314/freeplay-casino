@@ -180,7 +180,7 @@ licence and loaded only when one of these games opens.
 - **Art:** every symbol is hand-built vector art in `assets/symbols/` (faceted gems, gold bars, lucky seven,
   crown, star, coin). The file names keep the original internal keys (`cherry` is the ruby, `lemon` the topaz,
   `grape` the amethyst, `bell` the emerald, `bar` the gold bars); the labels in the game use the gem names.
-  Illustrated stage backdrops are in `assets/bg-gem.svg`, `assets/bg-vault.svg`, `assets/bg-table.svg` (the card-table felt), `assets/bg-pegs.svg` (Plinko and Pachinko), `assets/bg-crash.svg` (Crash), `assets/bg-pusher.svg` (Coin Pusher) and `assets/bg-track.svg` (Horse Race lanes), `assets/bg-stadium.svg` and `assets/bg-pitch.svg` (Penalty Shootout), and `assets/bg-marbles.svg` (Marble Race).
+  Illustrated stage backdrops are in `assets/bg-gem.svg`, `assets/bg-vault.svg`, `assets/bg-table.svg` (the card-table felt), `assets/bg-pegs.svg` (Plinko and Pachinko), `assets/bg-crash.svg` (Crash), `assets/bg-pusher.svg` (Coin Pusher) and `assets/bg-track.svg` (Horse Race lanes), `assets/bg-stadium.svg` and `assets/bg-pitch.svg` (Penalty Shootout), `assets/bg-marbles.svg` (Marble Race) and `assets/bg-sin-<name>.svg` (one per Sins machine).
 - **3D:** [Three.js](https://threejs.org) 0.187 (MIT, self-hosted in `assets/vendor/three/` with its license),
   loaded only when a 3D scene opens.
   - **Slots** (`js/games/gem3d.js`, reused by `vault3d.js`): 16-face drum reels, a beveled gold bezel with chasing

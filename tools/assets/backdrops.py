@@ -1,6 +1,6 @@
 # Generates the stage backdrops as SVG: assets/bg-gem.svg (Gem Rush), assets/bg-vault.svg (Vault Rush) and
 # assets/bg-table.svg (the felt on the card and table games), assets/bg-pegs.svg (the Plinko board) and assets/bg-crash.svg
-# (the Crash chart) and assets/bg-pusher.svg (the Coin Pusher cabinet; the canvas games draw it through js/backdrop.js) assets/bg-track.svg (one Horse Race lane), and assets/bg-stadium.svg and assets/bg-pitch.svg (the Penalty Shootout), and assets/bg-marbles.svg (the Marble Race canvas).
+# (the Crash chart) and assets/bg-pusher.svg (the Coin Pusher cabinet; the canvas games draw it through js/backdrop.js) assets/bg-track.svg (one Horse Race lane), and assets/bg-stadium.svg and assets/bg-pitch.svg (the Penalty Shootout), assets/bg-marbles.svg (the Marble Race canvas), and assets/bg-sin-<name>.svg (one stage for each of the seven sin machines).
 # Run with: python tools/assets/backdrops.py   (plain Python, no bpy needed). The layers, from back to front:
 # a glow behind the reels, light beams from above, soft bokeh, a faint grid of light on the floor, then the
 # foreground: faceted crystals (gem) or coin stacks and a vault wheel (vault). Seeded, so the output is stable.
@@ -458,9 +458,146 @@ def marbles_svg():
 '''
 
 
+# ---- the seven sin machines: one illustrated stage each (assets/bg-sin-<name>.svg) ---------------------------------------------------
+# Every machine keeps its own colour scheme from css/sins.css and gets a motif that hugs the sides and the floor, so the reels in the
+# middle stay clear: grand columns (pride), coin stacks (greed), embers and flames (wrath), vines (envy), a moonlit hillside (sloth),
+# warm bokeh and fruit (gluttony) and falling petals (lust). Nothing occult: those were removed from these machines on purpose.
+SIN_THEMES = {
+    "pride": dict(c=("#3a2a7a", "#1c1446", "#08051c"), accent="#ffd76a"),
+    "greed": dict(c=("#1e6a44", "#0c3a24", "#04150d"), accent="#ffd76a"),
+    "wrath": dict(c=("#9a2a12", "#4a0e0a", "#140404"), accent="#ff9a3a"),
+    "envy": dict(c=("#3f7a2a", "#1f4016", "#081406"), accent="#b6ff6a"),
+    "sloth": dict(c=("#2e6464", "#163a3c", "#061416"), accent="#bfeff0"),
+    "gluttony": dict(c=("#7a3262", "#3c1632", "#120510"), accent="#ffb36a"),
+    "lust": dict(c=("#9a1c4a", "#4a0c24", "#14040a"), accent="#ff7fa8"),
+}
+
+
+def _motif_pride(rng, accent):
+    out = []
+    for x in (110, 1090):  # two tall columns with a capital and a base, catching light on their inner edge
+        out.append(f'<rect x="{x - 46}" y="120" width="92" height="640" fill="url(#col)"/><rect x="{x - 62}" y="96" width="124" height="30" rx="6" fill="{accent}" opacity=".55"/><rect x="{x - 62}" y="750" width="124" height="34" rx="6" fill="{accent}" opacity=".45"/>')
+        out.append(f'<rect x="{x - 46 + (62 if x < 600 else 0)}" y="126" width="30" height="620" fill="#fff" opacity=".10"/>')
+    for i in range(7):  # gold rays fanning from above the reels
+        a = -62 + i * 20.7
+        out.append(f'<polygon points="600,-40 {f(600 + 1100 * math.tan(math.radians(a - 3)))},900 {f(600 + 1100 * math.tan(math.radians(a + 3)))},900" fill="{accent}" opacity=".07"/>')
+    return "".join(out)
+
+
+def _motif_greed(rng, accent):
+    out = []
+    for x, n in ((120, 6), (1080, 7), (230, 3), (970, 3)):  # coin stacks, tallest at the edges
+        for k in range(n):
+            y = 770 - k * 22
+            out.append(f'<ellipse cx="{x}" cy="{y}" rx="62" ry="17" fill="#8a5a10"/><ellipse cx="{x}" cy="{y - 7}" rx="62" ry="17" fill="url(#coin)"/><ellipse cx="{x - 8}" cy="{y - 10}" rx="30" ry="6" fill="#fff" opacity=".28"/>')
+    for _ in range(16):  # coins drifting down, out of focus
+        x, y, r = rng.uniform(40, 1160), rng.uniform(40, 600), rng.uniform(9, 22)
+        out.append(f'<g opacity="{f(rng.uniform(.25, .6))}" filter="url(#blur3)"><circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" fill="url(#coin)"/></g>')
+    return "".join(out)
+
+
+def _motif_wrath(rng, accent):
+    out = []
+    # flames along the floor: a row of pointed tongues, tall at the edges and low behind the reels, drawn back to front so the
+    # brightest sit in front; blurred a little so they glow but their tips stay pointed
+    for layer, (colour, lift, alpha) in enumerate((("#b02a0a", 0, .85), ("#ff5a1a", 26, .9), ("#ffb03a", 56, .9))):
+        for i in range(15):
+            cx = 40 + i * 80 + rng.uniform(-24, 24)
+            edge = abs(cx - 600) / 600  # 0 in the middle, 1 at the sides
+            h = (120 + 330 * edge ** 1.4) * rng.uniform(.7, 1.15) - lift
+            w = rng.uniform(34, 56)
+            lean = rng.uniform(-30, 30)
+            base = 840
+            out.append(f'<path d="M{f(cx - w)} {base} Q{f(cx - w * .7)} {f(base - h * .55)} {f(cx + lean)} {f(base - h)} Q{f(cx + w * .7)} {f(base - h * .5)} {f(cx + w)} {base} Z" fill="{colour}" opacity="{alpha}" filter="url(#blur3)"/>')
+    for _ in range(46):  # embers
+        x, y = rng.uniform(0, 1200), rng.uniform(80, 780)
+        out.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(rng.uniform(1.4, 4.2))}" fill="{rng.choice([accent, "#ffd24a", "#ff5a2a"])}" opacity="{f(rng.uniform(.4, .95))}"/>')
+    return "".join(out)
+
+
+def _motif_envy(rng, accent):
+    out = []
+    for side in (0, 1):  # a vine up each side, with leaves
+        x0 = 40 if side == 0 else 1160
+        d = f'M{x0} 800 C{x0 + (80 if side == 0 else -80)} 600 {x0 - (40 if side == 0 else -40)} 420 {x0 + (60 if side == 0 else -60)} 200 S{x0} 60 {x0 + (40 if side == 0 else -40)} -20'
+        out.append(f'<path d="{d}" fill="none" stroke="#143a0e" stroke-width="12" stroke-linecap="round"/><path d="{d}" fill="none" stroke="{accent}" stroke-width="3" opacity=".5" stroke-linecap="round"/>')
+        for k in range(11):
+            y = 760 - k * 64
+            lx = x0 + (rng.uniform(20, 90) if side == 0 else -rng.uniform(20, 90))
+            out.append(f'<ellipse cx="{f(lx)}" cy="{y}" rx="34" ry="14" fill="#2f7a1e" opacity=".85" transform="rotate({f(rng.uniform(-50, 50))} {f(lx)} {y})"/><ellipse cx="{f(lx)}" cy="{y}" rx="26" ry="3" fill="{accent}" opacity=".35" transform="rotate({f(rng.uniform(-50, 50))} {f(lx)} {y})"/>')
+    out.append("".join(f'<circle cx="{f(rng.uniform(0, 1200))}" cy="{f(rng.uniform(40, 700))}" r="{f(rng.uniform(6, 16))}" fill="{accent}" opacity="{f(rng.uniform(.12, .3))}" filter="url(#blur3)"/>' for _ in range(14)))
+    return "".join(out)
+
+
+def _motif_sloth(rng, accent):
+    out = [f'<circle cx="930" cy="190" r="150" fill="url(#moonglow)"/><circle cx="930" cy="190" r="70" fill="#eaffff" opacity=".9"/><circle cx="905" cy="172" r="12" fill="#bfeff0" opacity=".6"/><circle cx="950" cy="214" r="8" fill="#bfeff0" opacity=".5"/>']
+    for _ in range(60):  # a still sky of stars
+        out.append(f'<circle cx="{f(rng.uniform(0, 1200))}" cy="{f(rng.uniform(0, 520))}" r="{f(rng.uniform(.6, 1.8))}" fill="#fff" opacity="{f(rng.uniform(.3, .9))}"/>')
+    for y, c, o in ((620, "#1f4a4c", .85), (690, "#12383a", .95), (760, "#0a2628", 1)):  # layered hills
+        pts = " ".join(f"{x},{f(y + 40 * math.sin(x / 190 + y))}" for x in range(0, 1261, 60))
+        out.append(f'<polygon points="0,900 {pts} 1260,900" fill="{c}" opacity="{o}"/>')
+    for x, y, rx in ((260, 150, 170), (700, 90, 210), (1040, 330, 150)):  # slow clouds
+        out.append(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="30" fill="#cfeeee" opacity=".16" filter="url(#blur6)"/>')
+    return "".join(out)
+
+
+def _motif_gluttony(rng, accent):
+    out = []
+    for _ in range(22):  # warm bokeh
+        out.append(f'<circle cx="{f(rng.uniform(0, 1200))}" cy="{f(rng.uniform(60, 700))}" r="{f(rng.uniform(16, 50))}" fill="{rng.choice([accent, "#ff8fc8", "#ffd76a"])}" opacity="{f(rng.uniform(.10, .26))}" filter="url(#blur6)"/>')
+    for x in range(40, 1200, 130):  # a row of round fruit along the floor, peaches and plums
+        r = rng.uniform(34, 58)
+        y = 790 - r * 0.2
+        col = rng.choice([("#ffb08a", "#e0663a"), ("#9a3a8a", "#4a1646"), ("#ffd76a", "#e0902a")])
+        out.append(f'<circle cx="{x + rng.uniform(-20, 20):.0f}" cy="{f(y)}" r="{f(r)}" fill="{col[1]}"/><circle cx="{x - r * .25 + rng.uniform(-20, 20):.0f}" cy="{f(y - r * .3)}" r="{f(r * .6)}" fill="{col[0]}" opacity=".7"/>')
+    for x in (180, 1020):  # steam curling up
+        out.append(f'<path d="M{x} 700 C{x - 60} 600 {x + 60} 520 {x - 20} 420 S{x + 40} 280 {x} 200" fill="none" stroke="#fff" stroke-width="14" opacity=".08" filter="url(#blur6)"/>')
+    return "".join(out)
+
+
+def _motif_lust(rng, accent):
+    out = []
+    for _ in range(48):  # petals falling, some out of focus
+        x, y = rng.uniform(0, 1200), rng.uniform(0, 800)
+        rx, ry = rng.uniform(8, 24), rng.uniform(5, 13)
+        blur = ' filter="url(#blur3)"' if rng.random() < .35 else ""
+        out.append(f'<ellipse cx="{f(x)}" cy="{f(y)}" rx="{f(rx)}" ry="{f(ry)}" fill="{rng.choice([accent, "#ff4f86", "#ffb3cb"])}" opacity="{f(rng.uniform(.3, .8))}" transform="rotate({f(rng.uniform(0, 180))} {f(x)} {f(y)})"{blur}/>')
+    out.append(f'<ellipse cx="600" cy="800" rx="640" ry="120" fill="{accent}" opacity=".16" filter="url(#blur6)"/>')
+    return "".join(out)
+
+
+SIN_MOTIFS = {"pride": _motif_pride, "greed": _motif_greed, "wrath": _motif_wrath, "envy": _motif_envy, "sloth": _motif_sloth, "gluttony": _motif_gluttony, "lust": _motif_lust}
+
+
+def sin_svg(name):
+    th = SIN_THEMES[name]
+    c0, c1, c2 = th["c"]
+    accent = th["accent"]
+    rng = random.Random(100 + list(SIN_THEMES).index(name))
+    motif = SIN_MOTIFS[name](rng, accent)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMax slice">
+<defs>
+<radialGradient id="base" cx=".5" cy=".3" r=".85"><stop offset="0" stop-color="{c0}"/><stop offset=".45" stop-color="{c1}"/><stop offset=".85" stop-color="{c2}"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".45" r=".8"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<linearGradient id="col" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{accent}" stop-opacity=".12"/><stop offset=".5" stop-color="{accent}" stop-opacity=".30"/><stop offset="1" stop-color="{accent}" stop-opacity=".10"/></linearGradient>
+<radialGradient id="coin" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#e0a82a"/><stop offset="1" stop-color="#8a5a10"/></radialGradient>
+<linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a1a"/><stop offset=".6" stop-color="#ff9a2a"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></linearGradient>
+<radialGradient id="moonglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#eaffff" stop-opacity=".55"/><stop offset="1" stop-color="#eaffff" stop-opacity="0"/></radialGradient>
+<filter id="blur3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="blur6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="{20 + list(SIN_THEMES).index(name)}"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/></filter>
+</defs>
+<rect width="{W}" height="{H}" fill="url(#base)"/>
+<g>{motif}</g>
+<rect width="{W}" height="{H}" fill="url(#vig)"/>
+<rect width="{W}" height="{H}" filter="url(#grain)"/>
+</svg>
+'''
+
+
 def main():
     os.makedirs(ASSETS, exist_ok=True)
-    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg()), ("bg-stadium.svg", stadium_svg()), ("bg-pitch.svg", pitch_svg()), ("bg-marbles.svg", marbles_svg())):
+    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg()), ("bg-stadium.svg", stadium_svg()), ("bg-pitch.svg", pitch_svg()), ("bg-marbles.svg", marbles_svg())) + tuple((f"bg-sin-{n}.svg", sin_svg(n)) for n in SIN_THEMES):
         path = os.path.join(ASSETS, name)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(svg)

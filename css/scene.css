@@ -18,6 +18,16 @@ svg.pl-board { background: radial-gradient(ellipse at 50% 0%, rgba(123, 63, 228,
    stays at the same share of its width. horses.css loads after this file, so the selector is a little more specific. */
 .hr-track .hr-lane { background: url('../assets/bg-track.svg') 0 0 / 100% 100% no-repeat, #0f5e3a; }
 
+/* The seven Sins machines: an illustrated stage each (assets/bg-sin-<name>.svg, from tools/assets/backdrops.py) over the machine's own
+   gradient from sins.css, which stays as the fallback colour. sins.css loads after this file, so the selector starts with `html`. */
+html .stage.sin-pride { background: url('../assets/bg-sin-pride.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #3a2a7a 0%, #1c1446 45%, #08051c 85%); }
+html .stage.sin-greed { background: url('../assets/bg-sin-greed.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #1e6a44 0%, #0c3a24 45%, #04150d 85%); }
+html .stage.sin-wrath { background: url('../assets/bg-sin-wrath.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #9a2a12 0%, #4a0e0a 45%, #140404 85%); }
+html .stage.sin-envy { background: url('../assets/bg-sin-envy.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #3f7a2a 0%, #1f4016 45%, #081406 85%); }
+html .stage.sin-sloth { background: url('../assets/bg-sin-sloth.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #2e6464 0%, #163a3c 45%, #061416 85%); }
+html .stage.sin-gluttony { background: url('../assets/bg-sin-gluttony.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #7a3262 0%, #3c1632 45%, #120510 85%); }
+html .stage.sin-lust { background: url('../assets/bg-sin-lust.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #9a1c4a 0%, #4a0c24 45%, #14040a 85%); }
+
 /* Coin Flip: the two faces are drawn coins (assets/coin-face-gold.svg and coin-face-cyan.svg, from tools/assets/coinfaces.py) with a milled edge
    and a beveled rim; the game's own "H" or "T" is still the text on top, now engraved. bonus.css loads after this file, so the selectors are a
    little more specific. The back face keeps the rotateX(180deg) that bonus.css gives it. */

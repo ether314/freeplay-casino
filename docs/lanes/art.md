@@ -55,11 +55,20 @@ there are fewer, add concrete ones before starting work.
 - [x] Table label: Hi-Low and Dice printed the Blackjack label "BLACKJACK PAYS 3 TO 2" over their own message (the shared `.felt::before`).
   The other felt games each switch it off; these two had been missed. One line each in `css/hilo.css` and `css/dice.css` (games lane), the
   same convention. See `screenshots/table-label-fix.png` (before left, after right).
-- [ ] Play-through audit, batch 1: three real bugs this session (the coin's tails face, Gem Pairs' matched cards, the Blackjack label) were
-  invisible in screenshots of idle screens and obvious once the game was played. Play roulette (a spin to its result), plinko (a ball drop),
-  keno and mines (a round), sicbo, slots (a spin), crash (a cash-out) and bingo in the headless browser, look at the screenshots, and fix or
-  log what is wrong.
-- [ ] Play-through audit, batch 2: the same for whack, stack, reaction, quick draw, gem stack, gem breaker, lottery and the sin machines.
+- [x] Play-through audit, batch 1 (2026-11-22): played in the headless browser, with screenshots read: roulette (a spin to its result: the
+  number highlights), plinko (a ball dropped into a highlighted bin), keno (quick pick, drawn numbers and hits), mines (a gem, then a mine,
+  with the other mines revealed), sicbo (a roll), slots (a spin with a payline drawn), crash (cashed out at 2.08x) and bingo (fourteen balls,
+  auto-dab). No page errors and no visual defects. Observed, not changed (not art): after a lost Mines round the readout still shows
+  "Profit +B0.91", the profit held before the mine; it may be intended, so a games or features lane owner should decide.
+- [x] Play-through audit, batch 2 (2026-11-22): played whack (gems tapped), stack (six slabs dropped), reaction (a time recorded), catch (a gem
+  basket), gemstack (four drops), gembreaker (a launch and bricks), lottery (quick pick and a draw) and the Pride sin machine (a spin with a
+  payline). No page errors and no visual defects.
+- [x] Sins stages: each of the seven machines now has its own illustrated backdrop, `assets/bg-sin-<name>.svg` from `backdrops.py`
+  (`SIN_THEMES` and one motif each): grand columns and rays (pride), coin stacks and drifting coins (greed), flames and embers (wrath), vines
+  (envy), a moonlit hillside (sloth), warm bokeh and fruit (gluttony) and falling petals (lust). Nothing occult, as before. Wired in
+  `css/scene.css` over each machine's own gradient (the fallback). See `screenshots/stage-sins.png`; checked at 1280 px and 390 px. This
+  answers the REVIEW.md "Sins machines share symbols" item from the other side: the symbols stay shared by design, and the machines now
+  differ by look, not just by colour.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
 - [ ] Coin Flip faces: the coin is a CSS gold disc with an "H". Render heads and tails faces with the studio coin
@@ -88,7 +97,7 @@ there are fewer, add concrete ones before starting work.
 - **Symbols and the coin:** `tools/assets/studio.py` (shared studio) and `symbols-studio.py` on main. They build
   the gems, seven, crown, star, bars and coin as GLB files and render the reel sprites. Main owns this; the older
   `gem.py`, `coin.py`, `sprite.py` and `preview.py` are kept for reference.
-- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg`, `assets/bg-vault.svg`, `assets/bg-table.svg`, `assets/bg-pegs.svg`, `assets/bg-crash.svg`, `assets/bg-pusher.svg`, `assets/bg-track.svg`, `assets/bg-stadium.svg`, `assets/bg-pitch.svg` and `assets/bg-marbles.svg`. Seeded, so the
+- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg`, `assets/bg-vault.svg`, `assets/bg-table.svg`, `assets/bg-pegs.svg`, `assets/bg-crash.svg`, `assets/bg-pusher.svg`, `assets/bg-track.svg`, `assets/bg-stadium.svg`, `assets/bg-pitch.svg`, `assets/bg-marbles.svg` and the seven `assets/bg-sin-<name>.svg`. Seeded, so the
   output is stable.
 - **Previews:** `node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...` renders SVG to PNG with the
   Playwright Chromium (ImageMagick here has no SVG renderer).
@@ -130,6 +139,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - Added a toy-run backdrop for Marble Race (`bg-marbles.svg`, through `paintBackdrop`).
 - Drew the Coin Flip coin faces (`coinfaces.py`) and fixed the tails face never showing.
 - Fixed Gem Pairs matched cards flipping back to their backs (a filter flattening the 3D card).
+- Gave each of the seven Sins machines its own illustrated backdrop.
 - Redrew the Lucky Wheel's face (`js/wheelart.js`, driven by the game's `SEGMENTS`) with a bulb rim, hub and labels that no longer collide.
 - Merged main, which had its own art track; main's versions of the shared art files were kept.
 - Fixed the GLB roughness export (`studio.export_glb`), re-exported seven, crown, star and bars, and regenerated their screenshots.
