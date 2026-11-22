@@ -142,9 +142,12 @@ What the rules cannot do: keep a session alive. That depends on the harness and 
 
 ## Backlog (next, in order)
 
-1. New games have no result glow. On 2026-11-22, 207 of 224 files in `js/games` had no `resultGlow` call; most are games
-   the games lane added after the first hook pass. One-line hooks do not scale to that. Find one place every round goes
-   through (the store's payout and finish calls are the likely one) and drive the glow from there.
+1. DONE (2026-11-22): the result glow for every game now comes from `js/fx.js` watching the store (`subscribe`,
+   `getSession`): when a round finishes it compares what was staked and returned and glows `#main`. Games that call
+   `resultGlow` themselves are left alone (a 300 ms guard). Checked with an `animationstart` counter on 7 routes: exactly
+   one glow per round, no doubles (dice and slots hook themselves; acefirst, baccarat, sicbo and twodice do not).
+   The first count showed 2x because the mutation observer saw two class records per glow; measure animations, not
+   class changes.
 2. Check which new games have no win, loss or spin sound, the same way.
 3. A dedicated music track per game family beyond the six tracks.
 

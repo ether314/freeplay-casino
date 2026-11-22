@@ -59,6 +59,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 ### Added
 
+- **Result glow on the newer games too:** the win glow and loss dim now come from one place that watches each finished
+  round, so the 84 games added since the first pass get them without a change to each game. Games that already had
+  the glow keep their own.
 - **Result glow on every game:** a round that returns more than the stake gets a short gold glow on its stage; a round
   that returns less gets a brief dim. A push shows nothing. Off with reduced motion.
 - **Spin shimmer:** the slot machines (Gem Rush, the Sins, Vault Rush) get a light sheen across the cabinet while a spin runs.
