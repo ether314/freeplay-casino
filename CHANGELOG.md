@@ -786,6 +786,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - Phone touch targets: the filter chips, sound button, brand link, back and Paytable links, all buttons, bet steppers and the slot Turbo and Auto buttons are at least 44px.
 - Phones 320px and narrower: five-card games (Five Card Deal, Red Five, Aces Five) fit the screen. Their card rows scale down instead of running 12px past the edge.
 - Sound on phones: the sound button shows a speaker, not the level bars, which read as "..." beside the options button. Wider screens keep the level bars.
+- Coin games on phones (Triple Heads, Majority Coins, Double Heads): the coins are sized to fit the screen. They ran 168px past the edge at 390px.
 - Minigames and marble picks: their "back" links and marble buttons are 44px tall on phones.
 - Keyboard focus on a game tile is a lavender ring that keeps the tile's rounded corners (the old focus style squared them off).
 - The hero coin is narrower and sits at the right edge, so less of it shows behind the title.
