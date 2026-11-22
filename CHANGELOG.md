@@ -3,6 +3,14 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: metal exports keep their gloss
+
+- The GLB exporter lost the procedural roughness on the studio-built symbols (crown, star, bars, seven), so every metal
+  exported matte. `studio.export_glb` now bakes that roughness to its mean for the export only; the renders are unchanged.
+- The four GLBs are re-exported (`symbols-studio.py -- <names> --export-only`) and their screenshots regenerated. The crown
+  now reads as gold in its model preview. The sprites are untouched.
+- Checked: `smoke.cjs` on gemhd, vaultrush, gem3d, girls and blackjack with no page errors.
+
 ## Art lane: ₿ on the coin, approved
 
 - The coin's raised mark is ₿, the same unit the app now shows everywhere. The owner approved this, so the lane notes
