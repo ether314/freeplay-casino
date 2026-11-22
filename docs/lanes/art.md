@@ -104,10 +104,20 @@ there are fewer, add concrete ones before starting work.
   rules in `css/scene.css` are now scoped to `.coin3d`, not `.cf-screen` (`html .coin3d:not(.is-flip)` breaks a specificity tie with `bonus.css`). On its first run the guard flagged
   23 elements in those ten games; after the fix it reports 0 flattened on all 146 routes. Checked in the live games: Triple Heads shows three cyan T coins for "T T T", and Exactly Two shows H, T, H
   (`screenshots/coins-tails-fixed.png`). Run it after any change to a 3D flip: `node tools/assets/check-3d-flat.cjs [routeId ...]`.
-- [ ] Play-through audit, batch 3: the game screens not yet played, as batches 1 and 2 were: tworeel, sixsymbols, lucky5, ladder, overunder, samecolor,
-  coinstreak, acehunt, bellbonus and stardouble. Play one round each, read the screenshots, and fix or log what is wrong.
-- [ ] Play-through audit, batch 4: the player-favoured and boosted variants (slotsboost, vaultboost, boostdice, pickboxboost, tripleboost), the remaining
-  mini-games and anything a person reports.
+- [x] Play-through audit, batch 3 (2026-11-22): one round each of tworeel, sixsymbols, lucky5, ladder, overunder, samecolor, coinstreak, acehunt, bellbonus and
+  stardouble. No page errors and no defects. A faint dash on some reels (Twin Reels, Bell Bonus, Star Double) looked like a bug but is deliberate: the reel strip
+  contains blank stops (`null`), which the odds depend on.
+- [x] Play-through audit, batch 4 (2026-11-22): one round each of slotsboost, vaultboost, boostdice, pickboxboost, tripleboost, pickbox, triple, reddog, fivecard
+  and twodice. No page errors and no defects. (Boost Dice's active mode button looked dark in one capture; that was the hover state after the script's click, and
+  at load it matches Dice exactly.) Four batches, 36 games, found no further defects.
+- [x] Asset link check: `tools/assets/check-assets.cjs` (static pass: every literal `assets/...` path in js, css and index.html exists, with template and folder
+  prefixes treated as references to the whole folder; crawl pass: every route plus the lobby, reporting any 4xx or failed request; and a report of unreferenced files).
+  On main it finds nothing wrong: 36 literal paths exist, 146 routes plus the lobby load with no failing request, and the only unreferenced files are the two font
+  licence texts, which should stay. Proven both ways: with `assets/bg-pitch.svg` removed it reports MISSING and a 404 on the penalty route (exit 1), and with it restored
+  it is clean (exit 0). Its first version had two bugs of its own (it read `tools/assets/horses.py` in a comment as a missing asset, and a bare `assets/` in a comment made
+  every file look referenced), both fixed before this entry. `--static` skips the crawl; `--routes=a,b` limits it.
+- [ ] Reproducible stage screenshots: the `stage-*.png` and `asset-*.png` files were made with ad-hoc scripts. Add `tools/assets/shots.cjs`, which regenerates the idle
+  (no-play) stage screenshots for the games with a backdrop, so the next agent can refresh them after changing one.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
 - [x] Girls scatter: the ninth file, `assets/girls/star.svg`, is the Girls machine's scatter, not a bust, and was a plain gold star that did not
@@ -127,6 +137,7 @@ Every generator in `tools/assets/` and the files it writes. Regenerating is dete
 | `symbols-studio.py` (with `studio.py`) | `bpy` | `assets/3d/{seven,crown,star,bars,coin-gold,gem-*}.glb` and the reel sprites `assets/symbols-3d/*.png` (pass names after `--`; `--export-only` skips the render) |
 | `coin.py`, `gem.py`, `symbols3d.py`, `sprite.py`, `preview.py` | `bpy` | The earlier per-model builders, kept for reference; main's studio pipeline above is the one in use |
 | `gimp/polish-all.sh` (`polish.sh`, `polish.scm`) | GIMP 2.10 | Re-polishes `assets/symbols-3d/*.png` in place (sharpen and a saturation lift) |
+| `check-assets.cjs` | Playwright | Nothing: it reports missing or failing asset references (static and crawl) and unreferenced files (exit code 1 on a failure) |
 | `check-3d-flat.cjs` | Playwright | Nothing: it reports `preserve-3d` elements that something flattened, on every route (exit code 1 if any) |
 | `render-svg.cjs` | Playwright | A PNG preview of any SVG (`node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...`) |
 
