@@ -13,6 +13,19 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   the lobby tiles, a very fast scroll of the Table games list in headless software rendering showed about 12% fewer frames than with none (a mean of 99 against 113 over four
   interleaved runs, with overlapping ranges); the lobby's 95th-percentile frame was already about 100 ms there before these changes. Not measured on a phone or a real GPU. Not checked: a person's eye.
 
+## Art lane: text on the felt is easier to read
+
+- A new contrast checker measured every piece of text on 28 game screens against the pixels actually behind it. This session's felt and horse art had made 14 of them harder to read: light labels
+  such as BANKER, DRAGON, TIGER and "You", and the lines under the dice, sat on a cloth the lamp pool had lightened, and the horse numbers spilled off the saddlecloth onto dark coats.
+- Fixed: the felt and its lamp are dimmer and the betting arcs fainter; the horses' saddlecloths are bigger with a smaller number; and inside any felt the shared muted-grey and gold text colours are lighter, which
+  also fixed text that was already hard to read there (Dragon Tiger's VS and labels, Dice's caption and scale, Three Card Poker's labels). Failing text across the 28 screens went from 25 before this session's art to
+  17 now, and none is new or worse.
+- Changes: `tools/assets/backdrops.py` (the felt) and `tools/assets/horses.py` (the saddlecloth), regenerated; `css/scene.css` (a ui-lane file) gets one rule that sets `--muted` and `--gold2` under `.felt` only and a
+  smaller horse number. New: `tools/assets/check-contrast.cjs`. No game code changed.
+- Still failing, and not caused by the backdrops: the Plinko bin labels, the Marble Race pick numbers, Pachinko's "Drop a ball" label, Hi-Lo's Deal button and Dice's "50" scale label. They are queued with the fix.
+- Checked: the audit before and after on 28 routes and 636 text elements, the felt games read in screenshots (`screenshots/felt-text-contrast.png`), a real horse race (`screenshots/stage-horses.png`), and `smoke.cjs` on
+  the felt games plus gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a person's eye, and widths other than 1280 px.
+
 ## Art lane: the lobby's 3D hero stops drawing when you scroll past it
 
 - The 3D coin and gems in the lobby hero kept rendering at full rate after you scrolled them out of view: counting WebGL draw calls, it did 288 in three seconds out of view against

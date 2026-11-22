@@ -1,6 +1,6 @@
 # Draws the six Horse Race runners as SVG: assets/horse-1.svg ... horse-6.svg, a galloping horse with a jockey in that lane's silks.
 # The silks match the lane colours in js/games/horses.js (COLOURS), in the same order, and each horse has its own coat. The saddlecloth sits at
-# the middle of the body, where the game's own lane number is drawn on top as real text. Plain Python, no bpy.
+# the middle of the body, where the game's own lane number is drawn on top as real text. It covers the barrel top to bottom, so the number never spills onto the coat (a dark coat failed the contrast check). Plain Python, no bpy.
 # Run with: python tools/assets/horses.py
 import os
 
@@ -48,7 +48,7 @@ def horse(silks, coat, hair):
 <ellipse cx="81" cy="19" rx="10" ry="5.2" transform="rotate(32 81 19)" fill="url(#body)"/>
 <path d="M75 10 L78 4 L81 11 Z" fill="{dark}"/>
 <circle cx="84" cy="17" r="1.2" fill="#1b1230"/>
-<rect x="30" y="25" width="29" height="18" rx="4.5" fill="{silks}" stroke="#fff" stroke-width="1.5"/>
+<rect x="28" y="22" width="33" height="24" rx="5.5" fill="{silks}" stroke="#fff" stroke-width="1.5"/>
 <ellipse cx="46" cy="19" rx="9" ry="6.4" transform="rotate(-18 46 19)" fill="{silks}" stroke="#fff" stroke-width="1"/>
 <path d="M52 18 Q58 18 63 23" fill="none" stroke="{silks}" stroke-width="4"/>
 <circle cx="57" cy="11.5" r="4.6" fill="#f2c9a0"/>

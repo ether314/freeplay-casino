@@ -7,6 +7,9 @@
 /* the felt on the card and table games and the roulette board: the illustrated table (assets/bg-table.svg) sits over the plain
    cloth and under its wooden rail. The 3D blackjack table (.felt.is3d) clears its background, so it is unaffected. */
 .felt, .rt-grid { background: var(--noise), url('../assets/bg-table.svg') center / cover no-repeat padding-box, radial-gradient(ellipse at 50% 30%, #1fb07a, #0c5a40 62%, #073a2a) padding-box, linear-gradient(145deg, #7a4b22, #c8924a 25%, #4a2a10 55%, #b07a38 80%, #5a3414) border-box; }
+/* Text on the felt: the shared --muted and --gold2 are tuned for the dark violet app background and measured 2 to 4.3:1 on the green cloth (check-contrast.cjs), under the 4.5:1 that text needs, so inside
+   a felt they are lighter. Only the custom properties change, and only under .felt: the same variables elsewhere are untouched, and so is every game's own stylesheet. */
+.felt { --muted: #e4ddf6; --gold2: #fff0b4; }
 
 /* Plinko's board and Crash's chart: illustrated backdrops (assets/bg-pegs.svg, assets/bg-crash.svg) under a light version of each
    board's own gradient, so the pegs and the big multiplier keep their contrast. plinko.css and crash.css load after this file,
@@ -38,7 +41,7 @@ svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a
    horse's colour as an inline background, so the figure needs !important; the silks are baked into each SVG in the same lane order as COLOURS there.
    The lane number stays real text, drawn on the saddlecloth. The figure is wider than the old circle: the winner stops at 92% of the lane, so its nose
    reaches the finish strip, which is the intent. */
-.hr-track .hr-lane .hr-horse { width: 46px; height: 34px; top: 2px; border-radius: 0; box-shadow: none; font-size: 11px; line-height: 1; padding-top: 3px; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
+.hr-track .hr-lane .hr-horse { width: 46px; height: 34px; top: 2px; border-radius: 0; box-shadow: none; font-size: 10px; line-height: 1; padding-top: 1px; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
 .hr-track .hr-lane:nth-child(1) .hr-horse { background: url('../assets/horse-1.svg') center / 100% 100% no-repeat !important; }
 .hr-track .hr-lane:nth-child(2) .hr-horse { background: url('../assets/horse-2.svg') center / 100% 100% no-repeat !important; }
 .hr-track .hr-lane:nth-child(3) .hr-horse { background: url('../assets/horse-3.svg') center / 100% 100% no-repeat !important; }

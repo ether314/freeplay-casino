@@ -18,7 +18,7 @@
 <ellipse cx="81" cy="19" rx="10" ry="5.2" transform="rotate(32 81 19)" fill="url(#body)"/>
 <path d="M75 10 L78 4 L81 11 Z" fill="#8d9093"/>
 <circle cx="84" cy="17" r="1.2" fill="#1b1230"/>
-<rect x="30" y="25" width="29" height="18" rx="4.5" fill="#22d283" stroke="#fff" stroke-width="1.5"/>
+<rect x="28" y="22" width="33" height="24" rx="5.5" fill="#22d283" stroke="#fff" stroke-width="1.5"/>
 <ellipse cx="46" cy="19" rx="9" ry="6.4" transform="rotate(-18 46 19)" fill="#22d283" stroke="#fff" stroke-width="1"/>
 <path d="M52 18 Q58 18 63 23" fill="none" stroke="#22d283" stroke-width="4"/>
 <circle cx="57" cy="11.5" r="4.6" fill="#f2c9a0"/>
