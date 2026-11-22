@@ -13,6 +13,17 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   the lobby tiles, a very fast scroll of the Table games list in headless software rendering showed about 12% fewer frames than with none (a mean of 99 against 113 over four
   interleaved runs, with overlapping ranges); the lobby's 95th-percentile frame was already about 100 ms there before these changes. Not measured on a phone or a real GPU. Not checked: a person's eye.
 
+## Art lane: the 3D tables and reels stop drawing when you scroll away from them
+
+- The 3D scenes in Gem Rush 3D (and its HD version and Vault Rush 3D), Blackjack and Roulette kept drawing at full rate after you scrolled them out of view, which on a phone means working the graphics chip for a table you cannot
+  see while you use the controls below it. Counting draw calls, a scene scrolled away drew exactly as much as one in view (Gem Rush 3D 2016 against 1920, Blackjack 512 against 512, Roulette 3180 against 3180). They now skip drawing while
+  off-screen, and start again the moment you scroll back, so the lobby hero and these games use less processor and battery. Nothing changes on screen.
+- The games' own logic and animations keep running while the scene is not drawn, on purpose: a deal, a spin or a wheel turn that you scroll away from mid-way still finishes, and the table is right when you come back. Tested in all three: a round
+  started and then scrolled away from finished (a spin settled, a hand was dealt and paid, the roulette gave a result), the same as before the change.
+- One new helper, `trackOnScreen`, in `js/three-kit.js` (art lane), used by `js/games/gem3d.js`, `js/bj3d.js`, `js/wheel3d.js` (a one-line gate on the render call and a teardown line each) and the lobby hero.
+- Checked: draw calls scrolled away went to 0 in all three (in view unchanged), the rounds-while-away test on the old code and the new, the 3D reel check and the hero orbit check, and `smoke.cjs` on the 3D games plus gemhd, vaultrush,
+  gem3d, girls and blackjack. Not measured on a real phone.
+
 ## Art lane: text on the game screens now passes a contrast check
 
 - A new contrast checker measured every piece of text on 28 game screens against the pixels actually behind it. On the code from before this session's art, 23 pieces of text were harder to read than the

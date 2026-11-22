@@ -1,6 +1,6 @@
 // The lobby hero: the Blender-modelled gold coin (raised ₿, rim beads) and two brilliant-cut gems, orbiting in real 3D.
 // The models come from assets/3d/ (see tools/assets/). If they fail to load, the caller keeps the rendered sprite gems.
-import { createStageRenderer, fitToContainer } from './three-kit.js';
+import { createStageRenderer, fitToContainer, trackOnScreen } from './three-kit.js';
 import { reducedMotion } from './ui.js';
 import { GLTFLoader } from '../assets/vendor/three/GLTFLoader.js';
 
@@ -73,14 +73,11 @@ export async function mountHero3D(container) {
   });
   const t0 = performance.now();
   let raf = 0;
-  // Skip drawing while the hero is scrolled out of view (with a little margin so it is already moving when it scrolls back in). The loop keeps running, but it costs nothing:
-  // the clock below is performance.now(), so the orbit carries on from where it would be, with no jump. Without this it drew about as much off-screen as on.
-  let onScreen = true;
-  const watcher = typeof IntersectionObserver === 'function' ? new IntersectionObserver((entries) => { onScreen = entries[entries.length - 1].isIntersecting; }, { rootMargin: '80px' }) : null;
-  watcher?.observe(container);
+  // Skip drawing while the hero is scrolled out of view (see trackOnScreen). The clock below is performance.now(), so the orbit carries on from where it would be, with no jump.
+  const onScreen = trackOnScreen(container);
   const loop = (now) => {
     raf = requestAnimationFrame(loop);
-    if (document.visibilityState !== 'visible' || !onScreen) return;
+    if (document.visibilityState !== 'visible' || !onScreen.on) return;
     const t = (now - t0) / 1000;
     const k = reducedMotion() ? 0 : 1;
     // the coin turns slowly and is tilted a little, so the ₿ face reads most of the time
@@ -102,7 +99,7 @@ export async function mountHero3D(container) {
   return {
     dispose() {
       cancelAnimationFrame(raf);
-      watcher?.disconnect();
+      onScreen.stop();
       stopFit();
       scene.traverse((o) => {
         o.geometry?.dispose?.();

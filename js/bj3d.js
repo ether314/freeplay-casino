@@ -1,6 +1,6 @@
 // A real 3D blackjack table (Three.js): padded leather rail, felt with gold lettering, cards dealt from a shoe with
 // soft shadows, a flipping hole card, and chip stacks that pay out or get swept. The game rules stay in games/blackjack.js.
-import { createStageRenderer, makeEnvironment, glowTexture, fitToContainer, easeOutCubic } from './three-kit.js';
+import { createStageRenderer, makeEnvironment, glowTexture, fitToContainer, easeOutCubic, trackOnScreen } from './three-kit.js';
 import { reducedMotion } from './ui.js';
 import { sfx } from './audio.js';
 
@@ -298,6 +298,7 @@ function chipTextures(THREE, renderer, amount) {
 
 export async function createBlackjackScene(container) {
   const { THREE, renderer } = await createStageRenderer(container);
+  const onScreen = trackOnScreen(container); // skip drawing while the table is scrolled out of view (the card animations still run, because the game awaits them)
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
@@ -700,12 +701,13 @@ export async function createBlackjackScene(container) {
       b.position.y += Math.sin(t * 0.4 + b.userData.phase) * 0.003;
       b.material.opacity = 0.14 + 0.16 * (0.5 + 0.5 * Math.sin(t * 0.7 + b.userData.phase));
     }
-    renderer.render(scene, camera);
+    if (onScreen.on) renderer.render(scene, camera);
   };
   raf = requestAnimationFrame(loop);
 
   api.dispose = () => {
     cancelAnimationFrame(raf);
+    onScreen.stop();
     stopFit();
     container.removeEventListener('pointermove', onMove);
     container.removeEventListener('pointerleave', onLeave);

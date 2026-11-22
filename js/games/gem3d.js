@@ -8,7 +8,7 @@ import { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, PAYTABLE, SCATTER_PAY, LINES, 
 import { buildStage, LINE_COLORS } from './slotkit.js';
 import { createPlayControls, pace, isQuietWin, quietLine } from './playmode.js';
 import * as flat from './slots.js';
-import { createStageRenderer, makeEnvironment, symbolTexture, glowTexture, roundedRect, fitToContainer, easeOutBack, mod, webglAvailable } from '../three-kit.js';
+import { createStageRenderer, makeEnvironment, symbolTexture, glowTexture, roundedRect, fitToContainer, easeOutBack, mod, webglAvailable, trackOnScreen } from '../three-kit.js';
 
 const BETS = [100, 200, 500, 1000, 2500, 5000];
 const LABEL = { cherry: 'Ruby', lemon: 'Topaz', grape: 'Amethyst', bell: 'Emerald', bar: 'Gold bars', seven: 'Lucky 7', diamond: 'Diamond', star: 'Star', crown: 'Crown' };
@@ -75,6 +75,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
   // ------------------------------------------------------------------------------------------
   async function init() {
     const { THREE, renderer } = await createStageRenderer(sceneEl);
+    const onScreen = trackOnScreen(sceneEl); // skip drawing while the scene is scrolled out of view (the animations below still run)
     const discard = () => {
       renderer.dispose();
       renderer.domElement.remove();
@@ -394,12 +395,13 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
           sparks.splice(i, 1);
         }
       }
-      renderer.render(scene, camera);
+      if (onScreen.on) renderer.render(scene, camera);
     };
     raf = requestAnimationFrame(loop);
 
     const dispose = () => {
       cancelAnimationFrame(raf);
+      onScreen.stop();
       stopFit();
       sceneEl.removeEventListener('pointermove', onMove);
       sceneEl.removeEventListener('pointerleave', onLeave);

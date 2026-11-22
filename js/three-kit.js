@@ -97,6 +97,19 @@ export function roundedRect(path, w, h, r) {
 }
 
 /** Keep a renderer and camera sized to a container. Returns a disconnect function. */
+/**
+ * Tracks whether `el` is on screen (with a margin, so a scene is already drawing as it scrolls back in). A render loop checks `.on` before the expensive `renderer.render`; it must still run
+ * its game logic and animations either way, because games await them (a card flight, a spinning reel) and would hang if they froze while the scene was scrolled away.
+ * Without this a scene scrolled out of view drew exactly as much as one in view (measured: 1920 against 2016 draw calls in 3 s for Gem Rush 3D, 512 against 512 for Blackjack, 3180 against 3180 for Roulette).
+ * Call `.stop()` when the scene is torn down. Where IntersectionObserver is missing it reports on screen, so the scene just draws as it always did.
+ */
+export function trackOnScreen(el, margin = '80px') {
+  let on = true;
+  const watcher = typeof IntersectionObserver === 'function' ? new IntersectionObserver((entries) => { on = entries[entries.length - 1].isIntersecting; }, { rootMargin: margin }) : null;
+  watcher?.observe(el);
+  return { get on() { return on; }, stop() { watcher?.disconnect(); } };
+}
+
 export function fitToContainer(container, renderer, onSize) {
   const apply = () => {
     const w = Math.max(1, container.clientWidth);

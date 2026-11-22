@@ -1,5 +1,5 @@
 // A real 3D roulette wheel (Three.js): wooden bowl, gold frets, raised hub, and a ball that spirals in and bounces into the pocket.
-import { createStageRenderer, makeEnvironment, fitToContainer, easeOutCubic, mod } from './three-kit.js';
+import { createStageRenderer, makeEnvironment, fitToContainer, easeOutCubic, mod, trackOnScreen } from './three-kit.js';
 import { reducedMotion } from './ui.js';
 import { sfx } from './audio.js';
 
@@ -75,6 +75,7 @@ function wheelTexture(THREE, renderer, order, reds) {
 /** order: the pocket sequence around the wheel; reds: Set of red numbers. */
 export async function createWheel3D(container, { order, reds }) {
   const { THREE, renderer } = await createStageRenderer(container);
+  const onScreen = trackOnScreen(container); // skip drawing while the wheel is scrolled out of view (the spin tween still runs, because the game awaits it)
   const scene = new THREE.Scene();
   scene.environment = makeEnvironment(THREE, renderer);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
@@ -203,7 +204,7 @@ export async function createWheel3D(container, { order, reds }) {
     } else if (!reducedMotion()) {
       wheel.rotation.y -= 0.0022;
     }
-    renderer.render(scene, camera);
+    if (onScreen.on) renderer.render(scene, camera);
   };
   raf = requestAnimationFrame(loop);
 
@@ -224,6 +225,7 @@ export async function createWheel3D(container, { order, reds }) {
     },
     dispose() {
       cancelAnimationFrame(raf);
+      onScreen.stop();
       stopFit();
       container.removeEventListener('pointermove', onMove);
       container.removeEventListener('pointerleave', onLeave);

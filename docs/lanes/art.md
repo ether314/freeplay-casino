@@ -189,8 +189,13 @@ there are fewer, add concrete ones before starting work.
   art: the SPIN button's gold glow spills onto it, so the HUD labels (`.hud .label`, in `css/scene.css`) are a lighter lavender, which clears it. At 320 px two more of mine showed: Dragon Tiger's TIGER label (the felt's
   centre is its brightest part and `cover` puts it behind the label on a tall narrow felt; the cloth's centre is darker, the lamp dimmer still) and the Envy tagline (bokeh and leaf sheen behind it, dimmed in `backdrops.py`).
   Result: 0 failing at 320, 390 and 1280 px over 28 routes. The full `check-all.cjs` now includes a 320 px contrast pass. See `screenshots/felt-text-contrast.png` (Baccarat and Dragon Tiger at desktop width, Dragon Tiger at 320 px).
-- [ ] 3D game scenes off-screen: the hero now stops drawing when scrolled away; `js/games/gem3d.js`, `js/bj3d.js` and `js/wheel3d.js` check only the tab's visibility too. On a phone the scene can be
-  scrolled partly out of view while the controls are used. Measure draw calls with the scene off-screen, and share one `IntersectionObserver` helper in `js/three-kit.js` (an art-lane file) if it is worth it.
+- [x] 3D game scenes off-screen (2026-11-22): counting WebGL draw calls over 3 s (headless, 1000x600), a scene scrolled fully out of view drew exactly as much as one in view: Gem Rush 3D 1920 in view and 2016
+  away, Blackjack 512 and 512, Roulette 3180 and 3180. `js/three-kit.js` has a new `trackOnScreen(el)` helper (an `IntersectionObserver` with an 80 px margin; reports on screen where the API is missing), and `gem3d.js`
+  (so Gem Rush 3D, the HD game and Vault Rush 3D), `bj3d.js` and `wheel3d.js` now skip only `renderer.render` while off-screen: 0 draw calls scrolled away in all three, in-view rates unchanged. The hero uses the same helper
+  instead of its own copy. The logic and animations deliberately keep running: the games await them (a card flight, a spinning reel, the wheel tween), so freezing them would hang a round if someone scrolled away mid-deal.
+  Tested exactly that: a round started and the scene scrolled away at once finished in all three (a 3D spin ended with the balance moved, Blackjack reached "Hit, stand or double?" / paid a blackjack, Roulette gave
+  "0 green. No win this time."), the same as on the code from before the change, and the scenes look right after scrolling back (`screenshots/scenes-after-scroll.png`). The 3D reel guard and the hero orbit guard still pass.
+  Not measured on a real phone (battery, heat).
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
 - [x] Girls scatter: the ninth file, `assets/girls/star.svg`, is the Girls machine's scatter, not a bust, and was a plain gold star that did not
