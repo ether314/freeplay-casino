@@ -63,6 +63,7 @@ import * as headsRed from './games/headsred.js';
 import * as tailsEven from './games/tailseven.js';
 import * as aceOrKing from './games/aceorking.js';
 import * as bothLow from './games/bothlow.js';
+import * as bothHigh from './games/bothhigh.js';
 import * as sixSymbols from './games/symbols.js';
 import * as sixSymbolsBoost from './games/symbols-boost.js';
 import * as twodiceBoost from './games/twodice-boost.js';
@@ -250,6 +251,7 @@ const GAMES = [
   { id: 'tailseven', name: 'Tails and Even', cat: 'table', blurb: 'Coin and die · tails with an even face pays 2.84× · 96% return', mod: tailsEven, art: lobby.artTailsEven },
   { id: 'aceorking', name: 'Ace or King', cat: 'table', blurb: 'One card · an ace or a king pays 5.24× · 96% return', mod: aceOrKing, art: lobby.artAceOrKing },
   { id: 'bothlow', name: 'Both Low', cat: 'table', blurb: 'Two cards · both 5 or low pays 5.7× · 96% return', mod: bothLow, art: lobby.artBothLow },
+  { id: 'bothhigh', name: 'Both High', cat: 'table', blurb: 'Two cards · both 10 or higher pays 9.6× · 95.93% return', mod: bothHigh, art: lobby.artBothHigh },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -366,6 +368,7 @@ TRACK_FOR.headsred = 'lounge';
 TRACK_FOR.tailseven = 'lounge';
 TRACK_FOR.aceorking = 'lounge';
 TRACK_FOR.bothlow = 'lounge';
+TRACK_FOR.bothhigh = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 

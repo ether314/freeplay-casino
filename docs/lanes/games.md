@@ -11,6 +11,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Sic Bo: the version on main (another session's, with single-number bets too). This lane's copy was dropped in the merge.
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+- Both High (two cards, both 10 or higher): 95.9276% exact over all 2,652 ordered pairs. `js/games/bothhigh.js`, `bothhigh-math.js`, `tools/simulate-bothhigh.mjs`.
 - Both Low (two cards, both 5 or less): 96.0030% exact over all 2,652 ordered pairs. `js/games/bothlow.js`, `bothlow-math.js`, `tools/simulate-bothlow.mjs`.
 - Ace or King (one card, ace or king): 96.0000% exact over all 52 cards. `js/games/aceorking.js`, `aceorking-math.js`, `tools/simulate-aceorking.mjs`.
 - Tails and Even (coin and die, combined): 96.0000% exact over all 12 combinations. `js/games/tailseven.js`, `tailseven-math.js`, `tools/simulate-tailseven.mjs`.
