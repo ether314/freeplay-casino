@@ -34,6 +34,7 @@ Done when each mini-game and feature works in the lobby, survives a page reload,
 - [x] Per-game play counts in the Arcade bests table; browser-checked (seeded count shows, a full Quick Draw game counts 1)
 - [x] Daily challenge: 10 table rounds in a day for 30 XP, once a day; browser-checked (9 vs 10 rounds, claim once, survives reload)
 - [x] Lobby card names the next locked achievement; browser-checked
+- [x] Gem Catch: continuous control (mouse, touch drag, arrow keys), three lives; Steady basket achievement at 150; browser-checked (keys move the basket, lives drain, catching scores, XP not tokens, best survives reload)
 - [x] Sampler achievement: play all four mini-games once; browser-checked
 - [x] Chip history filters on the Progress page (All, Bets, Wins, Daily tokens); browser-checked
 - [x] Quiet achievement pop-ups setting (achievements still recorded, XP still counts); browser-checked, persists after reload
@@ -49,6 +50,8 @@ Done when each mini-game and feature works in the lobby, survives a page reload,
 - [x] Mini-game feel and the Progress page: owner review passed, 2026-11-22 (see REVIEW.md)
 
 ## Goal changes
+
+- Owner set the goal to run continuously with no human input: keep merging verified changes to `main` without asking, and handle review questions from the evidence, recorded in REVIEW.md. The lane keeps adding small features that give players a reason to return, and records each one here.
 
 - Owner said "keep going forever" after the core goal was met. The lane keeps adding small, verified mini-games and features, and records each one here. Feel and real-phone checks stay with a person.
 

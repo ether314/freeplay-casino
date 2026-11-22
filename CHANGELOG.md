@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby coin reads as gold
+
+- The lobby hero's coin was lit by the violet lobby environment, so it looked purple. The hero now has its own warm studio
+  light (`js/hero3d.js`), so the coin reads as gold, with its ₿ and gems clear. The shared environment is unchanged.
+- Checked: the 3D hero mounts with no console errors, and `smoke.cjs` on gemhd, vaultrush, gem3d, girls and blackjack shows
+  no page errors.
+
 ## Art lane: metal exports keep their gloss
 
 - The GLB exporter lost the procedural roughness on the studio-built symbols (crown, star, bars, seven), so every metal
@@ -755,6 +762,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Stack Tower:** drop each slab on the one below. The overhang is cut away, a perfect drop keeps its full width, and a
   miss ends the tower. Press, tap or Space to drop.
 - **Gem Pairs:** a 4×4 memory game with eight pairs of the casino symbols. Fewer attempts score more (120 for a perfect run).
+- **Gem Catch:** slide the basket under falling gems with the mouse, a touch drag or the arrow keys. Crowns are worth 30. A missed gem or a bomb costs a life; three lives. Points and XP only. The Steady basket achievement unlocks at 150 points.
 - **Quick Draw:** five rounds of tap-on-green. Tapping early restarts the round. Score is 600 minus your average reaction in ms.
 - **Settings:** a "Quiet achievement pop-ups" switch. Achievements are still recorded and their XP still counts.
 - **Progress page:** the Arcade bests table shows how many times each mini-game has been played.
