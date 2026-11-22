@@ -466,7 +466,7 @@ SIN_THEMES = {
     "pride": dict(c=("#3a2a7a", "#1c1446", "#08051c"), accent="#ffd76a"),
     "greed": dict(c=("#1e6a44", "#0c3a24", "#04150d"), accent="#ffd76a"),
     "wrath": dict(c=("#9a2a12", "#4a0e0a", "#140404"), accent="#ff9a3a"),
-    "envy": dict(c=("#3f7a2a", "#1f4016", "#081406"), accent="#b6ff6a"),
+    "envy": dict(c=("#386d26", "#1d3d14", "#081406"), accent="#b6ff6a"),  # a little darker than sins.css's green at the centre: the tagline sits there and was 4.48:1 at 320 px
     "sloth": dict(c=("#2e6464", "#163a3c", "#061416"), accent="#bfeff0"),
     "gluttony": dict(c=("#7a3262", "#3c1632", "#120510"), accent="#ffb36a"),
     "lust": dict(c=("#9a1c4a", "#4a0c24", "#14040a"), accent="#ff7fa8"),

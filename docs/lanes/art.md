@@ -203,6 +203,18 @@ there are fewer, add concrete ones before starting work.
   50k is 1.2 MB and no better (2.8%). The shipped file was re-rendered and is 0.05% from the 30k test. A first comparison put the two crowns at opposite sides of a perspective camera, which made them look rotated
   differently, so the test was redone with both at the same position. The GLB exporter is not byte-deterministic (two exports of the same budget are the same size but differ in a few bytes), so re-exporting changes
   the file without changing what it draws. Nothing loads the crown GLB, so this only saves repository weight.
+- [x] Lobby contrast and overflow (2026-11-22): `check-contrast.cjs` takes `--height=` and `-` for the lobby (about 9,700 px tall, so a 12,000 px viewport sees it all). At 1280, 390 and 320 px the lobby has 568, 178 and 177
+  text elements; 3 failed, and the same 3 failed identically on the code from before this session's art, so none of my 60 tile backdrops caused a failure. Two were false positives: the Chuck-a-luck tile's tilted dice glyphs are
+  dark on cream (verified by eye), but the tool sampled the tilted glyph's axis-aligned box, which takes in the tile behind it, so **the tool now skips text inside rotated elements and counts them** (104 of the lobby's 568
+  at 1280 px are tile art text such as card ranks and dice, not measured, and read fine by eye). The third was real: white 14px text on the light end of the active filter chip's gradient measured 4.15:1, so `.filter.on` in
+  `css/scene.css` starts a little deeper (`#8655f2`). The lobby now passes at all three widths, and has no horizontal overflow at 320, 390, 768 or 1280 px. Re-running the 28 game routes after the skip: still 0 failing at
+  1280 px, and the only text skipped as rotated is one element on Coin Flip. At 320 px the Envy tagline measured 4.48:1 on one run (the twinkling sparkles move it by a hair); Envy's centre is now a touch darker, and four repeated
+  runs plus 390 and 1280 px all pass. The lobby is in `check-all.cjs` (1280 px in the quick run, 1280 and 320 px in the full one).
+- [ ] Contrast of the other 118 routes: `check-contrast.cjs` defaults to the 28 games with a backdrop. Add an `--all` flag that takes every route linked from the lobby, run it at 1280 and 320 px, and fix the systemic failures with shared
+  CSS (these are games-lane screens, so only small announced changes) or queue the rest here with the numbers.
+- [ ] Tidy this file: the standing queue is now mostly long finished entries, so a run has to read about 200 lines to find the open items. Put the open items first under a short heading, move the finished ones to a "Done" section below
+  (keeping every entry's evidence), and keep the asset index and tools sections.
+- [ ] README: the asset section names the pipeline but not the guards. Add a short paragraph on `tools/assets/check-all.cjs` and what each guard catches (`README.md` is a shared file: pull first and keep it to a few lines).
 - [x] Girls scatter: the ninth file, `assets/girls/star.svg`, is the Girls machine's scatter, not a bust, and was a plain gold star that did not
   match the rim-lit medallions. `girls.py` now draws it too: a faceted gold star with sparkles on the same medallion. The eight busts regenerate
   byte for byte the same. See `screenshots/girls-busts.png` (all nine) and `girls-reels-scatter.png` (two scatters landed on the reels).

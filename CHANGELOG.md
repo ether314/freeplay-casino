@@ -13,6 +13,17 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   the lobby tiles, a very fast scroll of the Table games list in headless software rendering showed about 12% fewer frames than with none (a mean of 99 against 113 over four
   interleaved runs, with overlapping ranges); the lobby's 95th-percentile frame was already about 100 ms there before these changes. Not measured on a phone or a real GPU. Not checked: a person's eye.
 
+## Art lane: the lobby passes the contrast check too
+
+- The contrast audit now covers the whole lobby (about 570 pieces of text at desktop width), not just the game screens. After this session put backdrops behind 60 lobby tiles it was a fair worry that titles and badges had become
+  harder to read; they had not: the same three items failed on the code from before this session's art, and no tile backdrop caused one.
+- One real miss is fixed: the active filter chip ("All games · 145") was white on a gradient whose light end gave 4.15:1, under the 4.5:1 standard; the gradient now starts a little deeper (`css/scene.css`, a ui-lane file, one rule).
+  The other two "failures" were the checker's mistake: the Chuck-a-luck tile's tilted dice are dark on cream and perfectly legible, but a tilted glyph's bounding box takes in the tile behind it. The checker now skips and counts text in
+  rotated elements instead of guessing. Envy's centre is also a touch darker, because its tagline was 4.48:1 on one run at 320 px.
+- The lobby has no horizontal overflow at 320, 390, 768 or 1280 px, and is now part of `tools/assets/check-all.cjs`.
+- Checked: the lobby at 1280, 390 and 320 px (0 failing), the 28 game routes again at 1280 and 320 px, four repeated runs of the sin machines at 320 px, and `smoke.cjs` on the lobby's games plus gemhd, vaultrush, gem3d, girls and
+  blackjack. Not checked: a person's eye on the filter chip, and the 104 tile-art texts skipped as rotated (read by eye).
+
 ## Art lane: the crown model is a quarter of its size
 
 - `assets/3d/crown.glb` was 3.0 MB, by far the heaviest asset in the repository, and nothing loads it. It is now 761 KB, with no visible change: the export keeps 30,000 of the crown's 134,144 triangles, and rendered in the same view

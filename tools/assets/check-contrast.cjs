@@ -7,11 +7,12 @@
 // An element FAILS if its 10th-percentile ratio (the worst tenth of the pixels behind it) is under 4.5, or under 3.0 for large text (at least 24 px, or 18.66 px and bold). The 10th percentile
 // is used rather than the minimum so one stray bright speck does not condemn a line, but a text that is unreadable over a tenth of its width does.
 //
+// Text inside a rotated element is skipped and counted (its axis-aligned box takes in background it is not on, which gave false failures on the tilted dice of the Chuck-a-luck tile).
 // Disabled controls are skipped: WCAG 1.4.3 exempts inactive user-interface components.
 //
 // The page is rendered in a 2200 px tall viewport so the whole screen is in view; text cut by a viewport edge is skipped rather than sampled from the wrong pixels.
 //
-// Usage: node tools/assets/check-contrast.cjs [--width=1280] [--json] [routeId ...]      (no ids: the games that have an illustrated backdrop)
+// Usage: node tools/assets/check-contrast.cjs [--width=1280] [--height=2200] [--json] [routeId ...]      (the id - is the lobby)      (no ids: the games that have an illustrated backdrop)
 // Prints a table of failures per route and exits 1 if any text fails. Needs Playwright with Chromium. Text inside a <canvas> cannot be seen by this and is not measured.
 const http = require('http');
 const fs = require('fs');
@@ -22,7 +23,8 @@ const BACKDROP_ROUTES = ['baccarat', 'craps', 'dragontiger', 'threecard', 'sicbo
 const args = process.argv.slice(2);
 const width = +((args.find((a) => a.startsWith('--width=')) || '--width=1280').slice(8));
 const asJson = args.includes('--json');
-const routes = args.filter((a) => !a.startsWith('--'));
+const height = +((args.find((a) => a.startsWith('--height=')) || '--height=2200').slice(9)); // the lobby is about 9,700 px tall: pass --height=12000 to see all of it
+const routes = args.filter((a) => !a.startsWith('--')).map((a) => (a === '-' ? '' : a)); // pass - for the lobby: an empty argument is awkward in a shell
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json' };
 const server = http.createServer((req, res) => {
@@ -37,6 +39,7 @@ const server = http.createServer((req, res) => {
 // runs in the page: the text elements worth measuring
 function collect() {
   const out = [];
+  out.rotated = 0; // text inside a rotated element: its axis-aligned box includes background the text is not on, so it cannot be measured this way
   const vw = innerWidth, vh = innerHeight;
   for (const el of document.querySelectorAll('body *')) {
     if (['SCRIPT', 'STYLE', 'CANVAS', 'SVG', 'IMG', 'INPUT', 'SELECT', 'TEXTAREA'].includes(el.tagName.toUpperCase())) continue;
@@ -67,9 +70,15 @@ function collect() {
     const fill = cs.webkitTextFillColor || '';
     const fm = fill.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
     if (alpha < 0.05 || (fm && fm[4] !== undefined && +fm[4] < 0.05) || /text/.test(cs.webkitBackgroundClip || cs.backgroundClip || '')) continue;
+    let rot = false;
+    for (let o = el; o && o !== document.body; o = o.parentElement) {
+      const t = getComputedStyle(o).transform;
+      if (t && t !== 'none') { const m = t.match(/matrix\(([^)]+)\)/); if (m) { const v = m[1].split(',').map(Number); if (Math.abs(v[1]) > 0.01 || Math.abs(v[2]) > 0.01) { rot = true; break; } } else { rot = true; break; } }
+    }
+    if (rot) { out.rotated++; continue; }
     out.push({ text: own.slice(0, 40), rgb: [+m[1], +m[2], +m[3]], alpha, size: parseFloat(cs.fontSize), bold: parseInt(cs.fontWeight, 10) >= 700, rect: [Math.max(0, L), Math.max(0, T), Math.min(vw, R), Math.min(vh, B)], cls: (typeof el.className === 'string' ? el.className : '').split(/\s+/)[0] || el.tagName.toLowerCase() });
   }
-  return out;
+  return { items: out, rotated: out.rotated };
 }
 
 // runs in the page: contrast of each element against the text-free screenshot (base64 PNG)
@@ -110,17 +119,18 @@ server.listen(0, '127.0.0.1', async () => {
   const all = {};
   let failing = 0;
   for (const id of routes.length ? routes : BACKDROP_ROUTES) {
-    const page = await browser.newPage({ viewport: { width, height: 2200 }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
     await page.goto(base + '#/' + id, { waitUntil: 'load' });
     await page.waitForTimeout(1800);
-    const items = await page.evaluate(collect);
+    const collected = await page.evaluate(collect);
+    const items = collected.items;
     await page.addStyleTag({ content: '* { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; } svg text { fill: transparent !important; stroke: none !important; }' });
     await page.waitForTimeout(250);
     const png = (await page.screenshot()).toString('base64');
     const res = await page.evaluate(measure, { png, items });
     const bad = res.filter((r) => r.p10 < r.need);
     failing += bad.length;
-    all[id] = { measured: res.length, failures: bad };
+    all[id] = { measured: res.length, rotatedSkipped: collected.rotated, failures: bad };
     await page.close();
   }
   await browser.close();
@@ -128,7 +138,7 @@ server.listen(0, '127.0.0.1', async () => {
   if (asJson) { console.log(JSON.stringify(all, null, 1)); }
   else {
     for (const [id, r] of Object.entries(all)) {
-      console.log(`${id.padEnd(12)} ${String(r.measured).padStart(3)} text elements, ${r.failures.length} under the threshold`);
+      console.log(`${(id || '(lobby)').padEnd(12)} ${String(r.measured).padStart(3)} text elements, ${r.failures.length} under the threshold${r.rotatedSkipped ? `, ${r.rotatedSkipped} in rotated elements not measured` : ''}`);
       for (const f of r.failures.sort((a, b) => a.p10 - b.p10).slice(0, 8)) console.log(`    ${String(f.p10).padStart(5)} (needs ${f.need}${f.large ? ', large' : ''}, ${f.size}px)  ${f.cls}: "${f.text}"`);
     }
     console.log(failing ? `${failing} text element(s) under the contrast threshold` : 'all measured text meets the contrast threshold');

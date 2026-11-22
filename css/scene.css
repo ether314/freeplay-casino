@@ -16,6 +16,8 @@ html .btn-primary { color: #2b1700; }
 /* Slot HUD labels (BALANCE, WIN, TOTAL BET): at phone width the SPIN button's gold glow spills onto the TOTAL BET label, and the shared --muted lavender measured 2.6 to 3.2:1 there
    (check-contrast.cjs --width=390), before this session's art as well. A lighter lavender clears 4.5:1. */
 .hud .label { color: #f1ecfc; }
+/* The active lobby filter chip: app.css fades its gradient from #9a63ff, and white 14px text measured 4.15:1 against that light end (check-contrast.cjs on the lobby), the same before this session's art. A slightly deeper start clears 4.5:1. */
+.filter.on { background: linear-gradient(180deg, #8655f2, #5a2cc0); }
 
 /* Plinko's board and Crash's chart: illustrated backdrops (assets/bg-pegs.svg, assets/bg-crash.svg) under a light version of each
    board's own gradient, so the pegs and the big multiplier keep their contrast. plinko.css and crash.css load after this file,
