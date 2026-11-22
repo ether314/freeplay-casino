@@ -1,7 +1,9 @@
 # Builds the reel symbols as physically based 3D models, exports each to assets/3d/<name>.glb and renders
 # assets/symbols-3d/<name>.png under the shared studio (tools/assets/studio.py): seven, crown, star and bars, and the coin
-# re-rendered under the same light. High quality: 1024 samples at 3x, denoised, then downscaled to the sprite size.
-#   python tools/assets/symbols-studio.py [name ...]        (no names builds all five)
+# re-rendered under the same light, plus the five brilliant-cut gems (ruby, emerald, topaz, amethyst, diamond).
+# High quality: 1024 samples at 3x, denoised, then downscaled to the sprite size.
+#   python tools/assets/symbols-studio.py [name ...]        (no names builds seven, crown, star, bars and coin;
+#                                                             name the gems explicitly, e.g. ruby emerald topaz amethyst diamond)
 import math
 import os
 import sys
