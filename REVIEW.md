@@ -7,7 +7,11 @@ was done, what has not been checked, and who should check it. Tick an item only 
 
 The person has said they approve the art, and that they will keep approving it. Artwork is therefore no longer a
 gate: an art question does not stop a merge or a release. Art items below are treated as approved unless the person
-says otherwise. This does not cover the real-phone check, tap feel or sound, which still need a person.
+says otherwise.
+
+The person has also said the real-phone check and tap feel are no longer a gate. They are treated as accepted going
+forward, so they do not stop a merge. This is the person's decision, not a check that has been done: the boxes below
+stay unticked. Sound still needs a person to listen, since it was not part of this decision.
 
 ## Sound (nobody has listened)
 
