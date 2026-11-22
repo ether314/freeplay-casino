@@ -52,6 +52,14 @@ there are fewer, add concrete ones before starting work.
   pairs could not be seen. The dimming now sits on the card's front face. Checked by matching two pairs in the live game (computed filter on
   the card is none, and the symbols stay up): `screenshots/gem-pairs-matched.png`. The DOM playing cards in Dragon Tiger, Baccarat, Three Card
   Poker and Hi-Lo were dealt and show the right faces.
+- [x] Table label: Hi-Low and Dice printed the Blackjack label "BLACKJACK PAYS 3 TO 2" over their own message (the shared `.felt::before`).
+  The other felt games each switch it off; these two had been missed. One line each in `css/hilo.css` and `css/dice.css` (games lane), the
+  same convention. See `screenshots/table-label-fix.png` (before left, after right).
+- [ ] Play-through audit, batch 1: three real bugs this session (the coin's tails face, Gem Pairs' matched cards, the Blackjack label) were
+  invisible in screenshots of idle screens and obvious once the game was played. Play roulette (a spin to its result), plinko (a ball drop),
+  keno and mines (a round), sicbo, slots (a spin), crash (a cash-out) and bingo in the headless browser, look at the screenshots, and fix or
+  log what is wrong.
+- [ ] Play-through audit, batch 2: the same for whack, stack, reaction, quick draw, gem stack, gem breaker, lottery and the sin machines.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
 - [ ] Coin Flip faces: the coin is a CSS gold disc with an "H". Render heads and tails faces with the studio coin

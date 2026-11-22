@@ -3,6 +3,15 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Hi-Low and Dice no longer say "BLACKJACK PAYS 3 TO 2"
+
+- Bug fix: High-Low and Dice Roll printed the Blackjack table label ("BLACKJACK PAYS 3 TO 2") across the bottom of their felt,
+  right on top of their own message ("Place a bet, then deal." and "Pick your odds, then roll."). The shared felt label belongs to
+  Blackjack; Baccarat, Craps, Dragon Tiger, Sic Bo and Three Card Poker each already switch it off, and these two had been missed.
+- The change is one line each in `css/hilo.css` and `css/dice.css` (games lane), following the same convention as the other five.
+- Checked: before and after screenshots of both games (`screenshots/table-label-fix.png`), and `smoke.cjs` on hilo and dice plus
+  gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a person's eye.
+
 ## Art lane: Gem Pairs matched cards stay face up
 
 - Bug fix: in Gem Pairs, when you matched a pair the two cards flipped back to showing their striped backs, so you could not see
