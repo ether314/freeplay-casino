@@ -25,6 +25,7 @@ export const ACHIEVEMENTS = [
   { id: 'match-100', name: 'Sharp eyes', text: 'Score 100 or more in Gem Pairs.', xp: 40, test: (st) => (st.arcade.best.memory ?? 0) >= 100 },
   { id: 'reaction-500', name: 'Lightning', text: 'Score 500 or more in Quick Draw (about 100 ms average).', xp: 40, test: (st) => (st.arcade.best.reaction ?? 0) >= 500 },
   { id: 'sampler', name: 'Sampler', text: 'Play all four mini-games at least once.', xp: 50, test: (st) => ['whack', 'stack', 'memory', 'reaction'].every((id) => st.arcade.best[id] != null) },
+  { id: 'catch-150', name: 'Steady basket', text: 'Score 150 or more in Gem Catch.', xp: 40, test: (st) => (st.arcade.best.catch ?? 0) >= 150 },
   { id: 'stack-25', name: 'Skyscraper', text: 'Stack 25 slabs in Stack Tower.', xp: 60, test: (st) => (st.arcade.best.stack ?? 0) >= 25 },
 ];
 
