@@ -122,8 +122,14 @@ there are fewer, add concrete ones before starting work.
   (in `assets/`, not the repo root, because the Dockerfile copies only `index.html`, `css`, `js` and `assets`), and `index.html` gains a `theme-color` meta and the touch-icon
   and manifest links. Chrome's own manifest parser reports no errors and resolves all four icons. See `screenshots/asset-icon.png` (both versions, and the icon at 16, 32 and
   64 px). To regenerate the PNGs: `python3 tools/assets/icons.py`, then `node tools/assets/render-svg.cjs 512 512 <dir> assets/favicon.svg assets/icon-maskable.svg` and resize.
-- [ ] Reproducible stage screenshots: the `stage-*.png` and `asset-*.png` files were made with ad-hoc scripts. Add `tools/assets/shots.cjs`, which regenerates the idle
-  (no-play) stage screenshots for the games with a backdrop, so the next agent can refresh them after changing one.
+- [x] Reproducible screenshots: `tools/assets/shot.cjs <out-dir> <width> <height> [--prefix=stage-] [routeId ...]` screenshots each route as it loads (every route linked from
+  the lobby when none are named) and prints any page error. Used here for a full sweep of all 146 routes at 800 px, read on seven contact sheets: no broken layouts and no
+  defects. It serves the working directory itself, so run it from the repo root.
+- [ ] Reduced-motion audit of this session's motion: the Penalty keeper tilt, the Coin Flip coin, the Horse Race horses and the canvas backdrops. Emulate
+  `prefers-reduced-motion: reduce`, play a round in each, and confirm nothing animates that should not and nothing breaks. Fix any that do.
+- [ ] Lit pegs: Plinko's pegs are flat gold dots in the SVG and Pachinko's pins flat circles on the canvas. Give each a small highlight so they read as studs (the same
+  treatment as the balls), keeping the draw cost down.
+- [ ] Scratch foil: the scratch-card foil is a flat gradient with diagonal lines (`css/scratch.css`). Add a glitter layer (a few sparkle gradients) so it reads as foil.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
 - [x] Girls scatter: the ninth file, `assets/girls/star.svg`, is the Girls machine's scatter, not a bust, and was a plain gold star that did not
@@ -145,6 +151,7 @@ Every generator in `tools/assets/` and the files it writes. Regenerating is dete
 | `coin.py`, `gem.py`, `symbols3d.py`, `sprite.py`, `preview.py` | `bpy` | The earlier per-model builders, kept for reference; main's studio pipeline above is the one in use |
 | `gimp/polish-all.sh` (`polish.sh`, `polish.scm`) | GIMP 2.10 | Re-polishes `assets/symbols-3d/*.png` in place (sharpen and a saturation lift) |
 | `check-assets.cjs` | Playwright | Nothing: it reports missing or failing asset references (static and crawl) and unreferenced files (exit code 1 on a failure) |
+| `shot.cjs` | Playwright | PNG screenshots of routes as they load: `node tools/assets/shot.cjs <out-dir> <width> <height> [--prefix=stage-] [routeId ...]` |
 | `check-3d-flat.cjs` | Playwright | Nothing: it reports `preserve-3d` elements that something flattened, on every route (exit code 1 if any) |
 | `render-svg.cjs` | Playwright | A PNG preview of any SVG (`node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...`) |
 
