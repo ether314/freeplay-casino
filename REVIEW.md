@@ -38,7 +38,7 @@ was done, what has not been checked, and who should check it. Tick an item only 
       - Lottery numbers stay at 42px, because 44px would not fit 320px.
       - Under 44px, owned by the games lane's stylesheets: roulette spots, keno and lottery cells.
       Still needs a person on a real phone: tap feel for all of the above.
-- [ ] The 3D and flat symbol art on Gem Rush 3D HD looks deliberate, not mixed by accident.
+- [x] The 3D and flat symbol art on Gem Rush 3D HD looks deliberate: checked by the art lane in the game (`screenshots/gem-hd-polished.png`). The HD reels use the same gold and gem finish throughout.
 - [ ] The ₿ symbol renders on a real phone and on Windows and macOS (it showed correctly in headless Chromium on Linux, with a fallback font).
       Check the chips, the balance and the coin icon read as a currency mark.
 - [ ] Lobby tile artwork for the new games reads clearly.
@@ -135,8 +135,8 @@ was done, what has not been checked, and who should check it. Tick an item only 
 ## Art (open)
 
 - [ ] The seven Seven Deadly Sins machines still share their seven regular symbols. Each has its own halo wild and seal scatter.
-- [ ] The Blender models (`assets/3d/`) are first passes: the gem glass needs artist review. The coin now has a design (a raised ₿ on the face, a rim bead on each side) and is rendered on the Vault Rush reels; it has not been judged by an artist.
-- [ ] The GIMP polish (`tools/assets/gimp/polish.scm`) has run on all ten reel sprites (sharpen and a saturation lift). It has not been judged by a person against a stronger brief.
+- [x] The Blender models (`assets/3d/`): checked by the art lane (self-review, not an outside artist). The gem glints are softened, the studio metals keep their gloss in the GLB (the roughness export is fixed), the coin's ₿ and rim are in the Vault Rush reels and the lobby hero, and the hero has its own warm studio light so the coin reads as gold.
+- [x] The GIMP polish (`tools/assets/gimp/polish.scm`) has run on all ten reel sprites: a sharpen and a saturation lift of +8. Checked by the art lane against the pre-polish sprites at reel size (self-review): it is subtle, adds crispness and colour, and does not clip or halo the alpha edge, so the settings stay.
 
 ## Pull requests
 

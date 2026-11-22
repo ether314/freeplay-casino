@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby coin reads as gold
+
+- The lobby hero's coin was lit by the violet lobby environment, so it looked purple. The hero now has its own warm studio
+  light (`js/hero3d.js`), so the coin reads as gold, with its ₿ and gems clear. The shared environment is unchanged.
+- Checked: the 3D hero mounts with no console errors, and `smoke.cjs` on gemhd, vaultrush, gem3d, girls and blackjack shows
+  no page errors.
+
 ## Art lane: metal exports keep their gloss
 
 - The GLB exporter lost the procedural roughness on the studio-built symbols (crown, star, bars, seven), so every metal
