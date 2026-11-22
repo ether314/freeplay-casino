@@ -74,7 +74,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, ninety-three new games
+## Unreleased: games lane, ninety-four new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -247,6 +247,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   (`tools/simulate-exactlytwo.mjs`).
 - **Dice Run Boost** (bonus, dice): Dice Run at a player-favoured 8.18:1 on a run. Return 102.0000%, exact over all 216 rolls
   (`tools/simulate-dicerun.mjs`).
+- **Ace First Boost** (bonus, cards): Ace First at player-favoured 3.25:1, 3.25:1 and 4.66:1. Return 101.9803%, exact over all
+  270,725 ace placements (`tools/simulate-acefirst.mjs`).
 - **Ace First** (table, cards): turn cards until the first ace; an ace first or after one card pays 3:1, after two cards pays
   4.33:1. Return 96.0014%, exact over all 270,725 ace placements (`tools/simulate-acefirst.mjs`).
 - **Card Run Boost** (bonus, cards): Card Run at a player-favoured 31.02:1 on a run. Return 102.0004%, exact over all 22,100
