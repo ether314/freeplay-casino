@@ -17,7 +17,7 @@ export function mount(root, ctx) {
   let busy = false;
   const offSpace = onSpace(() => flip());
 
-  const coinEls = [0, 1].map(() => h('div', { class: 'coin3d' }, h('div', { class: 'coin-face front', text: 'H' }), h('div', { class: 'coin-face back', text: 'T' })));
+  const coinEls = [0, 1].map(() => h('div', { class: 'coin3d', style: 'width:96px;height:96px' }, h('div', { class: 'coin-face front', style: 'font-size:40px', text: 'H' }), h('div', { class: 'coin-face back', style: 'font-size:40px', text: 'T' })));
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then flip two coins. Two heads wins.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const flipBtn = h('button', { class: 'btn btn-primary big', text: 'Flip', onclick: () => flip() });

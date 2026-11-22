@@ -453,6 +453,9 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   /* touch targets: at least 44px tall on phones (brand, back and Paytable links, buttons) */
   .icon-btn, .btn, .brand { min-height: 44px; }
   .icon-btn { min-width: 44px; }
+  /* minigames and the other small pickers: 44px targets on phones (their own stylesheets set 36 to 40px); lottery numbers stay at 42px, a 44px grid would not fit 320px */
+  body .mg-back { min-height: 44px; display: inline-flex; align-items: center; }
+  body .mb-pick { width: 44px; height: 44px; }
   .step { width: 44px; height: 44px; }
   /* paytable on phones: smaller symbols and tighter cells so the last column stays inside the dialog */
   .paytable img { width: 36px; height: 36px; }
@@ -469,8 +472,9 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 @media (max-width: 340px) {
   .lk-grid { grid-template-columns: repeat(5, 50px) !important; gap: 6px !important; }
   .lk-cell { width: 50px !important; height: 50px !important; }
-  .fc-hand .hl-slot { width: 54px !important; }
-  .fc-hand .hl-card { transform: scale(0.45); }
+  /* every nowrap card row (five-card games and similar): narrower slots and cards on the tightest phones */
+  .hl-row[style*="nowrap"] .hl-slot { width: 54px !important; }
+  .hl-row[style*="nowrap"] .hl-card { transform: scale(0.45); }
 }
   .ck-dice { gap: 10px; }
   .btn-ghost { min-width: 44px; }
