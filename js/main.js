@@ -84,6 +84,7 @@ import * as lowDice from './games/lowdice.js';
 import * as topCard from './games/topcard.js';
 import * as pairParity from './games/pairparity.js';
 import * as oddTotal from './games/oddtotal.js';
+import * as luckySeven from './games/luckyseven.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
@@ -179,6 +180,7 @@ const GAMES = [
   { id: 'topcard', name: 'Top Card', cat: 'table', blurb: 'One card · ten or higher pays 2.12× · 96% return', mod: topCard, art: lobby.artTopCard },
   { id: 'pairparity', name: 'Pair Parity', cat: 'table', blurb: 'Two cards · both odd or both even pays 0.95× · 96% return', mod: pairParity, art: lobby.artPairParity },
   { id: 'oddtotal', name: 'Odd Total', cat: 'table', blurb: 'Two dice · an odd total pays 0.92× · 96% return', mod: oddTotal, art: lobby.artOddTotal },
+  { id: 'luckyseven', name: 'Lucky Seven Cards', cat: 'table', blurb: 'Two cards · values total 7 pays 25.52× · 96% return', mod: luckySeven, art: lobby.artLuckySeven },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -258,6 +260,7 @@ TRACK_FOR.lowdice = 'lounge';
 TRACK_FOR.topcard = 'lounge';
 TRACK_FOR.pairparity = 'lounge';
 TRACK_FOR.oddtotal = 'lounge';
+TRACK_FOR.luckyseven = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
