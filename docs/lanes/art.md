@@ -170,9 +170,11 @@ there are fewer, add concrete ones before starting work.
   verdict, shows the tail of any that fail, and exits 1 if any do. `--quick` (about 3 minutes: the static asset check, the 3D-flip check on the 14 routes that have one, the hero at 1280 px and the
   3D reels) passes on main; the full run is about 11 minutes. With `assets/bg-pitch.svg` removed it reports `FAIL assets ... 1 missing asset path(s)` and exits 1. `check-assets.cjs` gained a
   one-line verdict so the runner has something to show. Run it after changing any art, a 3D flip, the hero or a reel game.
-- [ ] Hero rendering off-screen: `js/hero3d.js` pauses its render loop only when the tab is hidden (`document.visibilityState`), not when the hero is scrolled out of view, so a phone
-  keeps rasterizing a WebGL scene nobody can see for as long as the lobby is open. Measure frames rendered while the hero is scrolled away, then pause it with an `IntersectionObserver`
-  (resume on return) and show the number before and after.
+- [x] Hero rendering off-screen (2026-11-22): measured by counting WebGL draw calls over 3 s (headless Chromium, 1280 px): 328 with the hero in view and 288 with it scrolled out of view, so it
+  did about 88% of the visible work for a scene nobody could see. `js/hero3d.js` now watches its container with an `IntersectionObserver` (80 px margin) and skips drawing when it is out of
+  view: 0 draw calls scrolled away, 328 in view (unchanged) and 312 right after returning. The orbit clock is `performance.now()`, so it carries on with no jump. Checked: the orbit guard still
+  passes at 1280 and 390 px, three lobby-to-game round trips leave exactly one canvas in the lobby and none in a game with no errors, and the smoke test. Not measured on a real phone
+  (battery or heat); the gain is in the work not done.
 - [ ] Contrast of text over the new backdrops: the stage messages, labels and tile titles now sit on illustrated backgrounds. For each game with a backdrop, sample the background pixels
   behind each visible text element in a screenshot, compute the WCAG contrast ratio against the element's colour, and list anything under 4.5 (3 for large text). Fix the worst with a
   scrim or a darker backdrop stop, and record the table.

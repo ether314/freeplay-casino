@@ -73,9 +73,14 @@ export async function mountHero3D(container) {
   });
   const t0 = performance.now();
   let raf = 0;
+  // Skip drawing while the hero is scrolled out of view (with a little margin so it is already moving when it scrolls back in). The loop keeps running, but it costs nothing:
+  // the clock below is performance.now(), so the orbit carries on from where it would be, with no jump. Without this it drew about as much off-screen as on.
+  let onScreen = true;
+  const watcher = typeof IntersectionObserver === 'function' ? new IntersectionObserver((entries) => { onScreen = entries[entries.length - 1].isIntersecting; }, { rootMargin: '80px' }) : null;
+  watcher?.observe(container);
   const loop = (now) => {
     raf = requestAnimationFrame(loop);
-    if (document.visibilityState !== 'visible') return;
+    if (document.visibilityState !== 'visible' || !onScreen) return;
     const t = (now - t0) / 1000;
     const k = reducedMotion() ? 0 : 1;
     // the coin turns slowly and is tilted a little, so the ₿ face reads most of the time
@@ -97,6 +102,7 @@ export async function mountHero3D(container) {
   return {
     dispose() {
       cancelAnimationFrame(raf);
+      watcher?.disconnect();
       stopFit();
       scene.traverse((o) => {
         o.geometry?.dispose?.();

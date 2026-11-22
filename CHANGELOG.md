@@ -13,6 +13,15 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   the lobby tiles, a very fast scroll of the Table games list in headless software rendering showed about 12% fewer frames than with none (a mean of 99 against 113 over four
   interleaved runs, with overlapping ranges); the lobby's 95th-percentile frame was already about 100 ms there before these changes. Not measured on a phone or a real GPU. Not checked: a person's eye.
 
+## Art lane: the lobby's 3D hero stops drawing when you scroll past it
+
+- The 3D coin and gems in the lobby hero kept rendering at full rate after you scrolled them out of view: counting WebGL draw calls, it did 288 in three seconds out of view against
+  328 in view. It now stops drawing while it is off-screen and picks up again, in step, when you scroll back, so the lobby uses less processor and battery while you browse the games
+  below it. Nothing changes on screen.
+- One change in `js/hero3d.js` (art lane): an `IntersectionObserver` on the hero's container, with an 80 px margin, that the render loop consults, disconnected when the hero is disposed.
+- Checked: draw calls scrolled away went from 288 to 0 (328 in view before and after, 312 right after returning); the hero-orbit guard passes at 1280 and 390 px; three round trips from the
+  lobby to a game and back leave one hero canvas in the lobby and none in the game, with no errors; and `smoke.cjs` on gemhd, vaultrush, gem3d, girls and blackjack. Not measured on a real phone.
+
 ## Art lane: card-game lobby tiles sit on the felt
 
 - The 28 lobby tiles for card games (and the roulette tile) were a plain green gradient, while the games they open have the lamp-lit felt. They now sit on the same woven felt
