@@ -65,6 +65,7 @@ import * as aceOrKing from './games/aceorking.js';
 import * as bothLow from './games/bothlow.js';
 import * as bothHigh from './games/bothhigh.js';
 import * as sevenOrEleven from './games/sevenoreleven.js';
+import * as sameHalf from './games/samehalf.js';
 import * as sixSymbols from './games/symbols.js';
 import * as sixSymbolsBoost from './games/symbols-boost.js';
 import * as twodiceBoost from './games/twodice-boost.js';
@@ -254,6 +255,7 @@ const GAMES = [
   { id: 'bothlow', name: 'Both Low', cat: 'table', blurb: 'Two cards · both 5 or low pays 5.7× · 96% return', mod: bothLow, art: lobby.artBothLow },
   { id: 'bothhigh', name: 'Both High', cat: 'table', blurb: 'Two cards · both 10 or higher pays 9.6× · 95.93% return', mod: bothHigh, art: lobby.artBothHigh },
   { id: 'sevenoreleven', name: 'Seven or Eleven', cat: 'table', blurb: 'Two dice · a 7 or 11 pays 3.32× · 96% return', mod: sevenOrEleven, art: lobby.artSevenOrEleven },
+  { id: 'samehalf', name: 'Same Half', cat: 'table', blurb: 'Two dice · both in the same half pays 0.92× · 96% return', mod: sameHalf, art: lobby.artSameHalf },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -372,6 +374,7 @@ TRACK_FOR.aceorking = 'lounge';
 TRACK_FOR.bothlow = 'lounge';
 TRACK_FOR.bothhigh = 'lounge';
 TRACK_FOR.sevenoreleven = 'lounge';
+TRACK_FOR.samehalf = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 

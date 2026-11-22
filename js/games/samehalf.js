@@ -1,0 +1,106 @@
+// Same Half: roll two dice. Both 1 to 3, or both 4 to 6, pays 0.92:1; a split roll loses. Return 96%, exact over all 36 rolls
+// (tools/simulate-samehalf.mjs).
+import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { coinShower, winBanner } from '../fx.js';
+import { sfx } from '../audio.js';
+import { randInt } from '../rng.js';
+import { MIN_BET } from '../store.js';
+import { isQuietWin, quietLine } from './playmode.js';
+import { PAY, sameHalf, returnFor } from './samehalf-math.js';
+
+const CHIPS = [100, 500, 1000, 5000];
+const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+const ROLL_MS = 900;
+
+export function mount(root, ctx) {
+  const { store } = ctx;
+  let bet = 500;
+  let busy = false;
+  const offSpace = onSpace(() => roll());
+
+  const diceEls = [0, 1].map(() => h('div', { class: 'ck-die', text: FACES[0] }));
+  const message = h('div', { class: 'dice-message', text: 'Set your stake, then roll. Both dice must land in the same half.' });
+  const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
+  const rollBtn = h('button', { class: 'btn btn-primary big', text: 'Roll', onclick: () => roll() });
+  const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
+  const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
+  const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
+  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
+
+  function setBet(v) {
+    if (busy) return;
+    bet = Math.max(0, Math.min(v, Math.floor(store.getState().balance / 100) * 100));
+    betEl.textContent = fmt(bet);
+    paint();
+  }
+
+  function paint() {
+    rollBtn.disabled = busy || bet < MIN_BET;
+    clearBtn.disabled = busy || bet === 0;
+    halfBtn.disabled = busy || bet < MIN_BET * 2;
+    dblBtn.disabled = busy || bet === 0;
+    chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
+  }
+
+  async function roll() {
+    if (busy) return;
+    if (!ctx.ensurePlayable()) return;
+    if (bet < MIN_BET) return toast('Pick a bet first.');
+    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    busy = true;
+    const stake = bet;
+    paint();
+    message.className = 'dice-message';
+    message.textContent = 'Rolling…';
+    const faces = [randInt(6) + 1, randInt(6) + 1];
+    if (!reducedMotion()) {
+      for (let i = 0; i < 8; i++) {
+        diceEls.forEach((d) => (d.textContent = FACES[randInt(6)]));
+        sfx('tick');
+        await sleep(ROLL_MS / 8);
+      }
+    }
+    faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
+    const won = sameHalf(faces[0], faces[1]);
+    const ret = returnFor(stake, won);
+    if (ret > 0) store.payout(ret);
+    store.finishRound();
+    const label = `${faces[0]} · ${faces[1]}`;
+    if (!won) {
+      sfx('lose');
+      message.className = 'dice-message lose';
+      message.textContent = `${label}. Split across the halves. Not this time.`;
+    } else if (isQuietWin(ret, stake)) {
+      sfx('click');
+      message.className = 'dice-message';
+      message.textContent = `${label}. ${quietLine(ret, stake)}.`;
+    } else {
+      sfx('cashout');
+      message.className = 'dice-message win';
+      message.textContent = `${label}. Same half! You win ${fmt(ret - stake)}.`;
+      coinShower(30);
+      winBanner('SAME HALF', ret - stake);
+    }
+    busy = false;
+    setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
+    paint();
+  }
+
+  paint();
+  root.append(
+    h(
+      'section',
+      { class: 'game samehalf' },
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Same Half' }), h('span', { class: 'muted small', text: 'Two dice · 96% return' })),
+      h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, diceEls), message),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Both 1 to 3, or both 4 to 6 · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Split · lose' })),
+      h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
+      h('p', { class: 'hint', text: 'Two dice. Both showing 1 to 3, or both showing 4 to 6 (18 of 36 rolls), pays 0.92 to 1 on your stake, with the stake back. A split roll loses. The return is 96% on average. Play money.' }),
+    ),
+  );
+  return {
+    unmount() {
+      offSpace();
+    },
+  };
+}
