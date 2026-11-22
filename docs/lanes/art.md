@@ -47,7 +47,9 @@ there are fewer, add concrete ones before starting work.
   get it under 500 KB with no visible change in `screenshots/asset-crown.png`.
 - [ ] Warm 3D light: `makeEnvironment` in `js/three-kit.js` is violet, so gold reads purple in Gem Rush 3D and on the
   3D tables. Add a warm option (as `heroEnvironment` does for the lobby) and use it where gold is on screen.
-- [ ] Girls: `assets/girls/` has nine files and eight were redrawn. Check the ninth (`star.svg`) against the set.
+- [x] Girls scatter: the ninth file, `assets/girls/star.svg`, is the Girls machine's scatter, not a bust, and was a plain gold star that did not
+  match the rim-lit medallions. `girls.py` now draws it too: a faceted gold star with sparkles on the same medallion. The eight busts regenerate
+  byte for byte the same. See `screenshots/girls-busts.png` (all nine) and `girls-reels-scatter.png` (two scatters landed on the reels).
 - [ ] Screenshots: refresh `screenshots/asset-*.png` after each of the items above.
 
 ## Tools (checked 2026-11-21)
@@ -103,6 +105,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - Added backdrops for Pachinko and Coin Pusher, drawn into their canvases through the new `js/backdrop.js`.
 - Added a turf track with a finish line for the Horse Race lanes (`bg-track.svg`).
 - Gave Penalty Shootout a stadium, a perspective pitch and a goalkeeper that dives (`js/keeperart.js`).
+- Redrew the Girls scatter star as a medallion that matches the busts (`girls.py`).
 - Redrew the Lucky Wheel's face (`js/wheelart.js`, driven by the game's `SEGMENTS`) with a bulb rim, hub and labels that no longer collide.
 - Merged main, which had its own art track; main's versions of the shared art files were kept.
 - Fixed the GLB roughness export (`studio.export_glb`), re-exported seven, crown, star and bars, and regenerated their screenshots.

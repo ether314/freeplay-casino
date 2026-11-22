@@ -3,6 +3,15 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Pretty Girls scatter matches the set
+
+- The Pretty Girls scatter was a plain gold star next to eight rim-lit character medallions. It is now a faceted gold star with
+  sparkles on the same medallion and ring as the busts, on a violet disc so it reads as the special symbol.
+- `tools/assets/girls.py` now generates `assets/girls/star.svg` as well as the eight busts, which regenerate byte for byte the
+  same. Nothing in the game changed: `js/games/girls.js` already loads that file.
+- Checked: `screenshots/girls-busts.png` (all nine) and `girls-reels-scatter.png` (two scatters landed on a real spin, at reel
+  size), and `smoke.cjs` on girls plus gemhd, vaultrush, gem3d and blackjack. Not checked: a person's eye on the star's colours.
+
 ## Art lane: a stadium, a pitch and a diving keeper for Penalty Shootout
 
 - Penalty Shootout was a goal on a plain background, a striped green rectangle and a pink figure that only slid sideways. It
