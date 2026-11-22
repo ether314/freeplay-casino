@@ -3,6 +3,18 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Horse Race runners are horses
+
+- The six Horse Race runners were numbered coloured circles. Each lane now has a galloping horse with a jockey: six different coats
+  (chestnut, bay, grey, black, palomino and dun) and silks in the lane's own colour, in the same order as before, with the lane number
+  still real text on the saddlecloth. The winner stops at 92% of the lane, so its nose now reaches the checkered finish strip.
+- New: `tools/assets/horses.py` writes `assets/horse-1.svg` to `horse-6.svg` (about 2 KB each). The only code change is seven rules in
+  `css/scene.css` (a ui-lane file). `horses.js` sets each horse's colour as an inline background, so the figures need `!important`;
+  `js/games/horses.js`, the odds and the race are untouched.
+- Checked: a real race (`screenshots/stage-horses.png`; the six figures are in `asset-horses.png`), the board at 320 px (no overflow,
+  the winner reaches the finish with its number readable), and `smoke.cjs` on horses plus gemhd, vaultrush, gem3d, girls and blackjack.
+  Not checked: a person's eye on the figures.
+
 ## Art lane: a real card shoe on the 3D Blackjack table
 
 - The dealer's card shoe on the 3D Blackjack table was a dark box with a gold slab laid over its whole top, which read as a gold block in the

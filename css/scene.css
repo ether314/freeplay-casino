@@ -18,6 +18,17 @@ svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a
 /* Horse Race lanes: turf with a start line and a checkered finish strip (assets/bg-track.svg), stretched to the lane so the finish
    stays at the same share of its width. horses.css loads after this file, so the selector is a little more specific. */
 .hr-track .hr-lane { background: url('../assets/bg-track.svg') 0 0 / 100% 100% no-repeat, #0f5e3a; }
+/* Horse Race runners: a galloping horse and jockey (assets/horse-<n>.svg, from tools/assets/horses.py) in place of the numbered circle. horses.js sets each
+   horse's colour as an inline background, so the figure needs !important; the silks are baked into each SVG in the same lane order as COLOURS there.
+   The lane number stays real text, drawn on the saddlecloth. The figure is wider than the old circle: the winner stops at 92% of the lane, so its nose
+   reaches the finish strip, which is the intent. */
+.hr-track .hr-lane .hr-horse { width: 46px; height: 34px; top: 2px; border-radius: 0; box-shadow: none; font-size: 11px; line-height: 1; padding-top: 3px; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
+.hr-track .hr-lane:nth-child(1) .hr-horse { background: url('../assets/horse-1.svg') center / 100% 100% no-repeat !important; }
+.hr-track .hr-lane:nth-child(2) .hr-horse { background: url('../assets/horse-2.svg') center / 100% 100% no-repeat !important; }
+.hr-track .hr-lane:nth-child(3) .hr-horse { background: url('../assets/horse-3.svg') center / 100% 100% no-repeat !important; }
+.hr-track .hr-lane:nth-child(4) .hr-horse { background: url('../assets/horse-4.svg') center / 100% 100% no-repeat !important; }
+.hr-track .hr-lane:nth-child(5) .hr-horse { background: url('../assets/horse-5.svg') center / 100% 100% no-repeat !important; }
+.hr-track .hr-lane:nth-child(6) .hr-horse { background: url('../assets/horse-6.svg') center / 100% 100% no-repeat !important; }
 
 /* Lobby tiles: the same illustrated backdrops the games use, behind each tile's drawn shapes, so a tile looks like the game it opens. The
    original radial gradients stay as the fallback colour. The arcade, crash, marbles, penalty and plinko stylesheets load after this file, so the

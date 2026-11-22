@@ -89,8 +89,10 @@ there are fewer, add concrete ones before starting work.
   exit), a stack of nine cards lying on the slope, gold trim at the exit and the back and along the slope, facing the middle of the table. The
   trim uses its own warmer, less metallic gold because the table's fully metallic gold reflects the dark room and read as black on something
   this small. The cards still fly from the same `SHOE` point. See `screenshots/asset-blackjack-shoe.png` (idle, mid-deal, dealt).
-- [ ] Horse Race horses: the runners are numbered circles. Draw a small horse-and-jockey figure per colour (a script in `tools/assets/`
-  writing `assets/horse-<n>.svg`) and use it for `.hr-horse`, keeping the number as real text.
+- [x] Horse Race horses: the runners are now a galloping horse and jockey (`tools/assets/horses.py` writes `assets/horse-1.svg` to `horse-6.svg`: six coats,
+  with silks matching the lane colours in `horses.js`, in the same order). Wired in `css/scene.css` per lane with `!important`, because `horses.js` sets each
+  horse's colour as an inline background; the lane number is still real text, drawn on the saddlecloth. See `screenshots/asset-horses.png` (the six figures)
+  and `stage-horses.png` (a real race mid-way); checked at 320 px (no overflow, the winner reaches the finish with its number readable).
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
 - [x] Girls scatter: the ninth file, `assets/girls/star.svg`, is the Girls machine's scatter, not a bust, and was a plain gold star that did not
@@ -106,6 +108,7 @@ Every generator in `tools/assets/` and the files it writes. Regenerating is dete
 | `backdrops.py` | Python | `assets/bg-gem.svg`, `bg-vault.svg`, `bg-table.svg`, `bg-pegs.svg`, `bg-crash.svg`, `bg-pusher.svg`, `bg-track.svg`, `bg-stadium.svg`, `bg-pitch.svg`, `bg-marbles.svg`, and `bg-sin-<name>.svg` for the seven sins |
 | `girls.py` | Python | `assets/girls/*.svg`: the eight busts and the scatter `star.svg` |
 | `coinfaces.py` | Python | `assets/coin-face-gold.svg` and `coin-face-cyan.svg` (Coin Flip) |
+| `horses.py` | Python | `assets/horse-1.svg` to `horse-6.svg` (the Horse Race runners) |
 | `symbols-studio.py` (with `studio.py`) | `bpy` | `assets/3d/{seven,crown,star,bars,coin-gold,gem-*}.glb` and the reel sprites `assets/symbols-3d/*.png` (pass names after `--`; `--export-only` skips the render) |
 | `coin.py`, `gem.py`, `symbols3d.py`, `sprite.py`, `preview.py` | `bpy` | The earlier per-model builders, kept for reference; main's studio pipeline above is the one in use |
 | `gimp/polish-all.sh` (`polish.sh`, `polish.scm`) | GIMP 2.10 | Re-polishes `assets/symbols-3d/*.png` in place (sharpen and a saturation lift) |
