@@ -51,7 +51,7 @@ function buildBoard() {
     for (let c = 0; c <= r; c++) {
       const x = W / 2 + (c - r / 2) * PEG_GAP;
       const y = 26 + r * 28;
-      pegs.push(s('circle', { cx: x, cy: y, r: 4, fill: '#d9b25a' }));
+      pegs.push(s('circle', { cx: x, cy: y, r: 4, fill: 'url(#pl-peg-grad) #d9b25a' })); // a lit stud (art lane); the flat gold is the fallback
     }
   }
   svg.append(...pegs);
@@ -67,9 +67,14 @@ function buildBoard() {
     return g;
   });
   // a lit-sphere gradient for the ball (art lane); scene.css points .pl-ball at it, with the old flat gold as the fallback
-  svg.append(s('defs', {}, [s('radialGradient', { id: 'pl-ball-grad', cx: '35%', cy: '30%', r: '70%' }, [
+  svg.append(s('defs', {}, [
+    s('radialGradient', { id: 'pl-peg-grad', cx: '35%', cy: '30%', r: '70%' }, [
+      s('stop', { offset: '0', 'stop-color': '#fff6cc' }), s('stop', { offset: '0.5', 'stop-color': '#e8c25a' }), s('stop', { offset: '1', 'stop-color': '#9a6a1a' }),
+    ]),
+    s('radialGradient', { id: 'pl-ball-grad', cx: '35%', cy: '30%', r: '70%' }, [
     s('stop', { offset: '0', 'stop-color': '#fffbe6' }), s('stop', { offset: '0.45', 'stop-color': '#ffe28a' }), s('stop', { offset: '1', 'stop-color': '#c8902a' }),
-  ])]));
+    ]),
+  ]));
   const ball = s('circle', { class: 'pl-ball', cx: W / 2, cy: 2, r: 8, fill: '#ffe28a' });
   svg.append(ball);
   const ballX = (row, rights) => W / 2 + (rights - row / 2) * PEG_GAP;

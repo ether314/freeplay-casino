@@ -125,10 +125,11 @@ there are fewer, add concrete ones before starting work.
 - [x] Reproducible screenshots: `tools/assets/shot.cjs <out-dir> <width> <height> [--prefix=stage-] [routeId ...]` screenshots each route as it loads (every route linked from
   the lobby when none are named) and prints any page error. Used here for a full sweep of all 146 routes at 800 px, read on seven contact sheets: no broken layouts and no
   defects. It serves the working directory itself, so run it from the repo root.
-- [ ] Reduced-motion audit of this session's motion: the Penalty keeper tilt, the Coin Flip coin, the Horse Race horses and the canvas backdrops. Emulate
-  `prefers-reduced-motion: reduce`, play a round in each, and confirm nothing animates that should not and nothing breaks. Fix any that do.
-- [ ] Lit pegs: Plinko's pegs are flat gold dots in the SVG and Pachinko's pins flat circles on the canvas. Give each a small highlight so they read as studs (the same
-  treatment as the balls), keeping the draw cost down.
+- [x] Reduced-motion audit (2026-11-22): with `prefers-reduced-motion: reduce` emulated, a round each in Penalty Shootout, Coin Flip, Horse Race and Pachinko completed
+  correctly with no page errors; the keeper, coin and horses showed near-zero transition durations (1e-05s) and no running animations, and the canvas backdrop is static.
+  The site's global reduced-motion rule already covers them, so the explicit keeper rule added earlier is redundant but harmless.
+- [x] Lit pegs: Plinko's pegs use a radial gradient defined in `js/games/plinko.js` (flat gold kept as the fallback in the same `fill`), and Pachinko's pins are drawn from one
+  pre-rendered stud sprite per pixel ratio instead of a path each (so it is cheaper per frame, not dearer). See `screenshots/pegs-lit.png`. Frame rate is unchanged (below).
 - [ ] Scratch foil: the scratch-card foil is a flat gradient with diagonal lines (`css/scratch.css`). Add a glitter layer (a few sparkle gradients) so it reads as foil.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.

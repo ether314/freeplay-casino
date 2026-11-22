@@ -3,6 +3,17 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Plinko pegs and Pachinko pins are lit studs
+
+- Plinko's pegs were flat gold dots and Pachinko's pins flat circles. Each now has a highlight up-left and a darker lower edge, like the balls that
+  bounce off them, so the boards read as metal studs under the spotlight.
+- Small changes in two games-lane files: `js/games/plinko.js` gives the pegs a radial gradient (the flat gold stays in the same `fill` as the fallback), and
+  `js/games/pachinko.js` draws every pin from one pre-rendered sprite made once per pixel ratio, instead of a path per pin, so it costs a little less per frame,
+  not more. Physics, odds and animation are untouched.
+- Checked: real drops at 3x pixel density (`screenshots/pegs-lit.png`), a locked 60 fps in both games afterwards (16.7 ms median frames), no page errors, and
+  `smoke.cjs` on both plus gemhd, vaultrush, gem3d, girls and blackjack. Also recorded: a reduced-motion pass over this session's motion (the keeper, coin and horses
+  have no running animations with the setting on, and every round still completes). Not checked: a person's eye on the studs at normal size.
+
 ## Art lane: a proper app icon, and Freeplay on a phone's home screen
 
 - The browser-tab icon was a flat two-shape crown, and there was no touch icon, theme colour or web manifest. There is now a jeweled gold crown with a warm
