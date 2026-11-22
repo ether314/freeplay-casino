@@ -1,5 +1,6 @@
 # Generates the stage backdrops as SVG: assets/bg-gem.svg (Gem Rush), assets/bg-vault.svg (Vault Rush) and
-# assets/bg-table.svg (the felt on the card and table games).
+# assets/bg-table.svg (the felt on the card and table games), assets/bg-pegs.svg (the Plinko board) and assets/bg-crash.svg
+# (the Crash chart).
 # Run with: python tools/assets/backdrops.py   (plain Python, no bpy needed). The layers, from back to front:
 # a glow behind the reels, light beams from above, soft bokeh, a faint grid of light on the floor, then the
 # foreground: faceted crystals (gem) or coin stacks and a vault wheel (vault). Seeded, so the output is stable.
@@ -196,9 +197,74 @@ def table_svg():
 '''
 
 
+def pegs_svg():
+    # The Plinko board, behind the pegs: deep indigo, a spotlight cone from the top where the ball drops, soft bokeh, and a warm
+    # pool along the bottom behind the bins. Sized 1200 x 1000 to match the board's 6:5 shape. The pegs and bins are the game's.
+    rng = random.Random(31)
+    w, h = 1200, 1000
+    lights = []
+    for _ in range(18):
+        x, y, r = rng.uniform(0, w), rng.uniform(0, h * 0.9), rng.uniform(14, 40)
+        lights.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" fill="{rng.choice(["#b57cff", "#4fd0ff", "#ffd76a", "#ff6fc1"])}" opacity="{f(rng.uniform(0.10, 0.28))}"/>')
+    sparks = "\n".join(sparkle(rng.uniform(60, w - 60), rng.uniform(40, h * 0.7), rng.uniform(6, 13), "#ffe9a0", f(rng.uniform(0.35, 0.8))) for _ in range(9))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="top" cx=".5" cy="0" r=".95"><stop offset="0" stop-color="#8a4dff" stop-opacity=".45"/><stop offset=".55" stop-color="#4a24b0" stop-opacity=".2"/><stop offset="1" stop-color="#4a24b0" stop-opacity="0"/></radialGradient>
+<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e6ff" stop-opacity=".34"/><stop offset="1" stop-color="#f1e6ff" stop-opacity="0"/></linearGradient>
+<radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd76a" stop-opacity=".34"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".45" r=".8"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<filter id="soft" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="22"/></filter>
+<filter id="bokehblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/></filter>
+</defs>
+<rect width="{w}" height="{h}" fill="#120a2e"/>
+<rect width="{w}" height="{h}" fill="url(#top)"/>
+<polygon points="520,0 680,0 1010,{h} 190,{h}" fill="url(#cone)" filter="url(#soft)"/>
+<g filter="url(#bokehblur)">{"".join(lights)}</g>
+<ellipse cx="600" cy="{h}" rx="760" ry="230" fill="url(#pool)"/>
+<g>{sparks}</g>
+<rect width="{w}" height="{h}" fill="url(#vig)"/>
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
+def crash_svg():
+    # The Crash chart, behind the line and the multiplier: a night sky with a starfield, soft nebula, and the lit limb of a
+    # planet along the bottom edge. Sized 1200 x 640 to match the chart's 15:8 shape.
+    rng = random.Random(41)
+    w, h = 1200, 640
+    stars = []
+    for _ in range(170):
+        x, y = rng.uniform(0, w), rng.uniform(0, h * 0.82)
+        r = rng.choice([0.7, 0.9, 1.2, 1.2, 1.6, 2.1])
+        stars.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{r}" fill="{rng.choice(["#ffffff", "#ffffff", "#cfe6ff", "#ffe9a0"])}" opacity="{f(rng.uniform(0.3, 0.95))}"/>')
+    sparks = "\n".join(sparkle(rng.uniform(60, w - 60), rng.uniform(30, h * 0.6), rng.uniform(7, 14), "#ffffff", f(rng.uniform(0.5, 0.9))) for _ in range(6))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070320"/><stop offset=".6" stop-color="#190c47"/><stop offset="1" stop-color="#3d1b8a"/></linearGradient>
+<radialGradient id="planet" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#2a1166"/><stop offset="1" stop-color="#0c0624"/></radialGradient>
+<linearGradient id="limb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7be8ff" stop-opacity="0"/><stop offset=".5" stop-color="#9ff0ff" stop-opacity=".9"/><stop offset="1" stop-color="#7be8ff" stop-opacity="0"/></linearGradient>
+<filter id="neb" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="46"/></filter>
+<filter id="glow" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="6"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .045 0"/></filter>
+</defs>
+<rect width="{w}" height="{h}" fill="url(#sky)"/>
+<g filter="url(#neb)"><ellipse cx="260" cy="230" rx="260" ry="120" fill="#7b3fe4" opacity=".32"/><ellipse cx="900" cy="170" rx="280" ry="110" fill="#ff6fc1" opacity=".16"/><ellipse cx="640" cy="380" rx="340" ry="90" fill="#4fd0ff" opacity=".14"/></g>
+<g>{"".join(stars)}</g>
+<g>{sparks}</g>
+<circle cx="600" cy="1420" r="900" fill="url(#planet)"/>
+<circle cx="600" cy="1420" r="900" fill="none" stroke="url(#limb)" stroke-width="7" filter="url(#glow)" opacity=".85"/>
+<circle cx="600" cy="1420" r="900" fill="none" stroke="url(#limb)" stroke-width="2" opacity=".9"/>
+<ellipse cx="600" cy="560" rx="780" ry="70" fill="#9a6bff" opacity=".2" filter="url(#neb)"/>
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
 def main():
     os.makedirs(ASSETS, exist_ok=True)
-    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg())):
+    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg())):
         path = os.path.join(ASSETS, name)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(svg)

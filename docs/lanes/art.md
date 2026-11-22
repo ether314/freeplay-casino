@@ -23,8 +23,17 @@ there are fewer, add concrete ones before starting work.
   `css/scene.css`. Shows on Baccarat, Craps, Dragon Tiger, Three Card Poker, Sic Bo, Dice, Hi-Lo and the roulette board (`.rt-grid`); the 3D
   blackjack table clears it. See `screenshots/stage-table.png` and `stage-table-craps.png`. Left out on purpose: card spots (every game places its
   cards differently).
-- [ ] Flat symbols: the ten `assets/symbols/*.svg` have no source script. Add `tools/assets/symbols.py`, redraw them to
-  match the HD set (gradient body, rim light, one stroke weight), and add `screenshots/asset-symbols-flat.png`.
+- [x] Flat symbols: decided to leave them. The ten `assets/symbols/*.svg` are the hand-authored sources and already match the HD set
+  (gradient body, rim shine, sparkle; checked on a contact sheet), so a generator would not change what players see.
+- [x] Plinko backdrop: `assets/bg-pegs.svg` (a spotlight cone, bokeh, a warm pool behind the bins) wired to `svg.pl-board` in `css/scene.css`.
+  See `screenshots/stage-plinko.png`. Checked at 1280 px and 390 px.
+- [x] Crash backdrop: `assets/bg-crash.svg` (starfield, nebula, the lit limb of a planet) wired to `.crash .crash-view`. See
+  `screenshots/stage-crash.png`. Checked at 1280 px and 390 px. The multiplier and the chart line keep their contrast.
+- [ ] Pachinko backdrop: the board is a canvas that paints its own opaque gradient (`js/games/pachinko.js`, `g.createLinearGradient` near line
+  178), so CSS cannot show a backdrop. Reuse `assets/bg-pegs.svg`: load it once as an `Image` and `drawImage` it in place of the gradient
+  fill (a three-line change in a games-lane file, announced in the commit), keeping the gradient as the fallback until it loads.
+- [ ] Coin Pusher backdrop: the same canvas pattern in `js/games/coinpusher.js` (near line 180). Add `assets/bg-pusher.svg` (a warm vault
+  interior with a light above the shelf) from `backdrops.py` and draw it the same way.
 - [ ] Crown GLB weight: 3.0 MB. Add a decimate step for the export only (the sprite render keeps the full mesh) and
   get it under 500 KB with no visible change in `screenshots/asset-crown.png`.
 - [ ] Warm 3D light: `makeEnvironment` in `js/three-kit.js` is violet, so gold reads purple in Gem Rush 3D and on the
@@ -47,7 +56,7 @@ there are fewer, add concrete ones before starting work.
 - **Symbols and the coin:** `tools/assets/studio.py` (shared studio) and `symbols-studio.py` on main. They build
   the gems, seven, crown, star, bars and coin as GLB files and render the reel sprites. Main owns this; the older
   `gem.py`, `coin.py`, `sprite.py` and `preview.py` are kept for reference.
-- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg`, `assets/bg-vault.svg` and `assets/bg-table.svg`. Seeded, so the
+- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg`, `assets/bg-vault.svg`, `assets/bg-table.svg`, `assets/bg-pegs.svg` and `assets/bg-crash.svg`. Seeded, so the
   output is stable.
 - **Previews:** `node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...` renders SVG to PNG with the
   Playwright Chromium (ImageMagick here has no SVG renderer).
@@ -81,6 +90,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - Gem glints softened and the coin file cut to 86 KB.
 - Redrew both stage backdrops from `backdrops.py`.
 - Added the table felt backdrop (`assets/bg-table.svg`) for the card and table games.
+- Added backdrops for Plinko (`bg-pegs.svg`) and Crash (`bg-crash.svg`).
 - Redrew the Lucky Wheel's face (`js/wheelart.js`, driven by the game's `SEGMENTS`) with a bulb rim, hub and labels that no longer collide.
 - Merged main, which had its own art track; main's versions of the shared art files were kept.
 - Fixed the GLB roughness export (`studio.export_glb`), re-exported seven, crown, star and bars, and regenerated their screenshots.
