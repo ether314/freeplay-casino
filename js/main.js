@@ -91,6 +91,9 @@ import * as majorityCoins from './games/majoritycoins.js';
 import * as doubleHeads from './games/doubleheads.js';
 import * as bigDie from './games/bigdie.js';
 import * as oddDie from './games/odddie.js';
+import * as bothBig from './games/bothbig.js';
+import * as eitherBig from './games/eitherbig.js';
+import * as justOneBig from './games/justonebig.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
@@ -194,6 +197,9 @@ const GAMES = [
   { id: 'doubleheads', name: 'Double Heads', cat: 'table', blurb: 'Two coins · two heads pays 2.84× · 96% return', mod: doubleHeads, art: lobby.artDoubleHeads },
   { id: 'bigdie', name: 'Big Die', cat: 'table', blurb: 'One die · a 5 or 6 pays 1.88× · 96% return', mod: bigDie, art: lobby.artBigDie },
   { id: 'odddie', name: 'Odd Die', cat: 'table', blurb: 'One die · an odd face pays 0.92× · 96% return', mod: oddDie, art: lobby.artOddDie },
+  { id: 'bothbig', name: 'Both Big', cat: 'table', blurb: 'Two dice · both 5 or 6 pays 7.64× · 96% return', mod: bothBig, art: lobby.artBothBig },
+  { id: 'eitherbig', name: 'Either Big', cat: 'table', blurb: 'Two dice · one 5 or 6 pays 0.73× · 96% return', mod: eitherBig, art: lobby.artEitherBig },
+  { id: 'justonebig', name: 'Just One Big', cat: 'table', blurb: 'Two dice · exactly one 5 or 6 pays 1.16× · 96% return', mod: justOneBig, art: lobby.artJustOneBig },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -282,6 +288,9 @@ TRACK_FOR.majoritycoins = 'lounge';
 TRACK_FOR.doubleheads = 'lounge';
 TRACK_FOR.bigdie = 'lounge';
 TRACK_FOR.odddie = 'lounge';
+TRACK_FOR.bothbig = 'lounge';
+TRACK_FOR.eitherbig = 'lounge';
+TRACK_FOR.justonebig = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
