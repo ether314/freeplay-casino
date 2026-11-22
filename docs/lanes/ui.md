@@ -43,3 +43,4 @@ REVIEW.md are updated.
 - Open items that need a person: real-phone check, artwork judgement, tap feel.
 - Scheduled recheck (2026-11-22, 01:33 UTC run): merged origin/main (c56282b). All 122 game screens: no sideways overflow at 320px or 390px. Lobby, top bar, sound panel, Your numbers and Paytable dialogs clean from 320px to 1280px. No code changes needed this round.
 - Scheduled recheck (2026-11-22, 06:32 UTC run): merged origin/main (d623e61). All 130 game-screen checks (the sweep covers every game route) have no sideways overflow at 320px or 390px. Lobby, top bar, sound panel, Your numbers and Paytable dialogs clean from 320px to 1280px. Card rows and coin games clean at 320px to 390px. No code changes needed this round.
+- Artwork is approved by the person going forward (2026-11-22). Art judgement no longer gates a merge. Still open, needing a person: the real-phone check and tap feel.

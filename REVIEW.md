@@ -3,6 +3,12 @@
 These are things I could not check myself, so they are documented here rather than assumed to be good. Each item says what
 was done, what has not been checked, and who should check it. Tick an item only after someone has actually checked it.
 
+## Artwork (approved by the person, going forward)
+
+The person has said they approve the art, and that they will keep approving it. Artwork is therefore no longer a
+gate: an art question does not stop a merge or a release. Art items below are treated as approved unless the person
+says otherwise. This does not cover the real-phone check, tap feel or sound, which still need a person.
+
 ## Sound (nobody has listened)
 
 - [ ] New synthesized effects in `js/audio.js`: `flip`, `tick`, `bust`, `cashout`, `scratch`. Check they are audible, not too loud,
