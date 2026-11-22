@@ -164,6 +164,7 @@ export function mount(root, ctx) {
       kit.winLines.textContent = quiet ? quietLine(res.total, bet) : res.wins.slice(0, 3).map((w) => `${w.count}× ${LABEL[w.symbol]}`).join(' · ');
     } else {
       kit.winLines.textContent = 'No win this spin.';
+      sfx('lose');
     }
 
     const coins = coinCells(grid);

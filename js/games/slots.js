@@ -3,6 +3,7 @@
 import { h, fmt, modal, countUp, reducedMotion, isModalOpen, toast } from '../ui.js';
 import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { randInt } from '../rng.js';
+import { sfx } from '../audio.js';
 import { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, PAYTABLE, SCATTER_PAY, LINES, WILD } from './slots-math.js';
 import { createReels, buildStage, clearWins, showWins } from './slotkit.js';
 import { createPlayControls, pace, isQuietWin, quietLine } from './playmode.js';
@@ -87,6 +88,7 @@ export function mount(root, ctx) {
       }
     } else {
       kit.winLines.textContent = 'No win this spin.';
+      sfx('lose');
     }
     controls.finish({ auto });
     busy = false;
