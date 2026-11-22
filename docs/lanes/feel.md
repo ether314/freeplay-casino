@@ -99,4 +99,7 @@ spin-start forcing exists. The game code is unchanged.
 
 ## Changes to goal
 
-None yet.
+- 2026-11-22: narrowed at the user's request. The listening review of the sound is out of scope for this lane and stays
+  with the user (recorded in `REVIEW.md`). The goal now reads: each major game has a sound and an animation for its win,
+  loss and spin events, with a mute toggle and reduced-motion support. Checked by code, headless runs and measurement,
+  not by listening.
