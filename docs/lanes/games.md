@@ -118,6 +118,7 @@ Not checked by a person: how the tiles and screens look by eye, the sounds, and 
 ## Merging
 
 - The user authorised merging lane branches to `main` without asking. After each push to `claude/wonderful-planck-r6l76f`, fast-forward `main` to the same commit (no pull requests).
+- No person gates the lane. Items marked "not checked by a person" (here, in `REVIEW.md`, and in the changelog) are open notes, not blockers. The lane runs with no human input, and no step waits on a reply.
 
 ## Goal changes
 
