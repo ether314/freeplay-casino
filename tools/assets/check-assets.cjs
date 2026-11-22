@@ -64,7 +64,10 @@ const unreferenced = assetFiles.filter((f) => !literal.has(f) && ![...prefixes].
 console.log(`unreferenced (report only): ${unreferenced.length} of ${assetFiles.length} files under assets/ (excluding vendor)`);
 for (const f of unreferenced) console.log('  ' + f);
 
-if (process.argv.includes('--static')) process.exit(failures ? 1 : 0);
+if (process.argv.includes('--static')) {
+  console.log(failures ? `static check FAILED: ${failures} missing asset path(s)` : `static check passed: ${literal.size} asset paths exist`);
+  process.exit(failures ? 1 : 0);
+}
 
 // ---- 2. crawl ----
 const { chromium } = require('playwright');
@@ -101,6 +104,7 @@ server.listen(0, '127.0.0.1', async () => {
     console.log(`CRAWL     ${what}   (on ${[...where].slice(0, 4).join(', ')}${where.size > 4 ? ' and ' + (where.size - 4) + ' more' : ''})`);
   }
   console.log(`crawl: the lobby and ${routes.length} routes visited, ${bad.size} distinct failing requests`);
+  console.log(failures ? `asset check FAILED: ${failures} problem(s)` : `asset check passed: ${literal.size} paths exist and the lobby and ${routes.length} routes load with no failed request`);
   await browser.close();
   server.close();
   process.exit(failures ? 1 : 0);

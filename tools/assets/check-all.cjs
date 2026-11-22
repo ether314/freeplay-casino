@@ -1,0 +1,40 @@
+// Runs every art-lane guard in turn and prints one line for each and a verdict.
+//
+//   check-assets.cjs      every referenced asset exists and loads (static, and a crawl of every route)
+//   check-3d-flat.cjs     no CSS 3D flip has been flattened by a filter, an opacity and so on
+//   check-hero-orbit.cjs  nothing in the lobby hero is cut off by the card's edge
+//   check-reels.cjs       the 3D reels and the flat reels land on the symbols the game's own math says
+//
+// Usage: node tools/assets/check-all.cjs [--quick]
+//   (default)  everything, about 11 minutes: all 146 routes for the first two, three widths for the hero, 3D and flat reels
+//   --quick    about 3 minutes: the static asset check only, the 3D-flip check on the 14 routes that have one, the hero at 1280 px, the 3D reels only
+// Exit code 1 if any guard fails; on a failure the tail of that guard's output is printed. Run it from the repo root. Needs Playwright with Chromium.
+const { spawnSync } = require('child_process');
+const path = require('path');
+
+const quick = process.argv.includes('--quick');
+const FLIP_ROUTES = ['coinflip', 'quadheads', 'tripleheads', 'majoritycoins', 'exactlytwo', 'coinmatch3', 'mixedcoins', 'doubleheads', 'tailseven', 'headsred', 'headshigh', 'memory', 'blackjack', 'baccarat'];
+const steps = [
+  { name: 'assets', script: 'check-assets.cjs', args: quick ? ['--static'] : [] },
+  { name: '3d-flat', script: 'check-3d-flat.cjs', args: quick ? FLIP_ROUTES : [] },
+  { name: 'hero-orbit', script: 'check-hero-orbit.cjs', args: quick ? ['1280'] : [] },
+  { name: 'reels', script: 'check-reels.cjs', args: quick ? ['--3d'] : [] },
+];
+
+let failed = 0;
+const t0 = Date.now();
+for (const step of steps) {
+  const t = Date.now();
+  const r = spawnSync('node', [path.join(__dirname, step.script), ...step.args], { encoding: 'utf8', timeout: 25 * 60 * 1000, maxBuffer: 64 * 1024 * 1024 });
+  const secs = Math.round((Date.now() - t) / 1000);
+  const lines = (r.stdout || '').split('\n').map((l) => l.trim()).filter(Boolean);
+  const ok = r.status === 0;
+  if (!ok) failed++;
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${step.name.padEnd(11)} ${String(secs).padStart(4)} s  ${lines[lines.length - 1] || (r.error ? String(r.error.message) : '(no output)')}`);
+  if (!ok) {
+    for (const l of lines.slice(-12)) console.log('       ' + l);
+    if (r.stderr) for (const l of r.stderr.trim().split('\n').slice(-6)) console.log('       ' + l);
+  }
+}
+console.log(failed ? `${failed} of ${steps.length} guards FAILED (${Math.round((Date.now() - t0) / 1000)} s)` : `all ${steps.length} guards passed (${Math.round((Date.now() - t0) / 1000)} s)`);
+process.exit(failed ? 1 : 0);

@@ -166,8 +166,13 @@ there are fewer, add concrete ones before starting work.
   300 ms in and none at rest, and that there were no page errors. Result on main: 300 of 300 cells match and every balance is exact (the boosted win of 566.5 cents is paid as 567).
   Negative control: with the forced RNG ignored it reports 278 failures (exit 1). Two bugs of my own had to be fixed first (a closure variable lost when the file-map function was sent to the
   page, and a float expected win): both were in the tool, not the games. `--3d` and `--flat` select one half.
-- [ ] One command for the guards: the checks are four scripts (`check-assets.cjs`, `check-3d-flat.cjs`, `check-hero-orbit.cjs`, `check-reels.cjs`) with different arguments. Add
-  `tools/assets/check-all.cjs` that runs them in turn, prints one line each and a final verdict, and exits 1 if any fail, and mention it in this file's tools section.
+- [x] One command for the guards: `node tools/assets/check-all.cjs [--quick]` runs `check-assets.cjs`, `check-3d-flat.cjs`, `check-hero-orbit.cjs` and `check-reels.cjs` in turn, prints one line each and a
+  verdict, shows the tail of any that fail, and exits 1 if any do. `--quick` (about 3 minutes: the static asset check, the 3D-flip check on the 14 routes that have one, the hero at 1280 px and the
+  3D reels) passes on main; the full run is about 11 minutes. With `assets/bg-pitch.svg` removed it reports `FAIL assets ... 1 missing asset path(s)` and exits 1. `check-assets.cjs` gained a
+  one-line verdict so the runner has something to show. Run it after changing any art, a 3D flip, the hero or a reel game.
+- [ ] Hero rendering off-screen: `js/hero3d.js` pauses its render loop only when the tab is hidden (`document.visibilityState`), not when the hero is scrolled out of view, so a phone
+  keeps rasterizing a WebGL scene nobody can see for as long as the lobby is open. Measure frames rendered while the hero is scrolled away, then pause it with an `IntersectionObserver`
+  (resume on return) and show the number before and after.
 - [ ] Contrast of text over the new backdrops: the stage messages, labels and tile titles now sit on illustrated backgrounds. For each game with a backdrop, sample the background pixels
   behind each visible text element in a screenshot, compute the WCAG contrast ratio against the element's colour, and list anything under 4.5 (3 for large text). Fix the worst with a
   scrim or a darker backdrop stop, and record the table.
@@ -195,6 +200,7 @@ Every generator in `tools/assets/` and the files it writes. Regenerating is dete
 | `shot.cjs` | Playwright | PNG screenshots of routes as they load: `node tools/assets/shot.cjs <out-dir> <width> <height> [--prefix=stage-] [routeId ...]` |
 | `check-hero-orbit.cjs` | Playwright | Nothing: it reports lobby hero frames in which a model is cut off by the card's edge (exit code 1 if any) |
 | `check-reels.cjs` | Playwright (and ImageMagick for the images) | Nothing in the repo: it forces a spin on each 3D reel game, asserts the result text and the reel motion, and writes comparison images to a folder |
+| `check-all.cjs` | Playwright | Runs the four guards below in turn and gives one verdict (`--quick` for about 3 minutes) |
 | `check-3d-flat.cjs` | Playwright | Nothing: it reports `preserve-3d` elements that something flattened, on every route (exit code 1 if any) |
 | `render-svg.cjs` | Playwright | A PNG preview of any SVG (`node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...`) |
 
