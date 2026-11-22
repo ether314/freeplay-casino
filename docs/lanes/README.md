@@ -14,7 +14,55 @@ and you say so in the commit message.
 - Keep your lane's backlog and goal changes in `docs/lanes/<lane>.md`. Only your
   lane writes that file.
 - Log user-visible changes in `CHANGELOG.md` under a heading for your lane.
-- Before each push, run `node tools/playtest/smoke.cjs` and fix anything you broke.
+- Before each push, run the smoke test on the routes your change touches, plus two you
+  did not touch: `GAMES=dice,slots,<yours> node tools/playtest/smoke.cjs`. Fix anything
+  you broke. Do not run every route before a push: there are over a hundred, and the
+  test takes about a minute per route.
+
+## Working unattended
+
+Nobody is watching these sessions, and they are meant to run for days at a time. The
+owner reads the lane notes and the changelog afterwards. Anything that stops a lane
+until a person answers can cost days, so these rules remove the usual reasons a lane
+stops or idles.
+
+### Decide, record, continue
+
+- Do not ask the owner a question or wait for approval. Pick the option you would
+  recommend, write the decision and the alternative you rejected in your lane notes,
+  and keep working. The owner redirects a lane by editing its notes or its goal.
+- Merge your own branch to `main` once the smoke test passes. Nobody approves merges.
+- Review comments and review questions are yours to answer and act on.
+- When your goal is met, do not stop. Take the next item from your lane's backlog. If
+  the backlog is empty, add items from the overall vision that fall inside your lane,
+  record them in your notes, and start the first one.
+
+### Never sit waiting on a test
+
+- Start any run longer than a couple of minutes in the background, with
+  `PROGRESS=<file>` so each route's result is written as it finishes. Work on the next
+  backlog item while it runs, and read the result when it ends.
+- Do not wrap a run in a timeout shorter than the run. The smoke test prints its report
+  only at the end, so a run that is killed has told you nothing.
+- A run that writes no new progress line for ten minutes is hung. Kill it and rerun the
+  remaining routes in smaller batches. Do not keep polling it.
+
+### Keep up with `main`
+
+- `main` moves quickly. Before you edit a shared file, and again before you merge,
+  fetch and bring your branch up to date with `origin/main`.
+- In a conflict on a shared file, keep `main`'s version and reapply only your lane's
+  lines. In `CHANGELOG.md`, keep every lane's entries.
+
+### What still needs a person
+
+- Checks only a person can do, such as listening to the sound or trying a real phone,
+  go in `REVIEW.md` as unchecked items, with a line in your notes. They do not block
+  your goal, and you do not tick them yourself.
+- If the harness refuses a command, do not work around the refusal and do not change
+  permission settings. Reach the result another way, or note what was blocked.
+- Do not force-push, delete branches or rewrite history on `main`. A normal commit
+  cannot undo these, so "decide and continue" does not cover them.
 
 ## Lanes
 

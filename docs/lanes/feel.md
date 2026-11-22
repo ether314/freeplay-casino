@@ -126,6 +126,28 @@ spin-start forcing exists. The game code is unchanged.
   are the user's controls; the lane does not change them.
 - Open broader items, worked without sign-off: more music beyond the four tracks, and new particle effects.
 
+## Rules change for unattended running (2026-11-22)
+
+The owner asked for the repo's rules to stop lanes waiting. This lane spent most of one session idle on long smoke runs
+and on questions to the owner. Changes, all on `main`:
+
+- `docs/lanes/README.md`: a "Working unattended" section (decide and record instead of asking, merge your own work,
+  never sit waiting on a test, keep up with `main`, what still needs a person). The smoke rule now covers the routes a
+  change touches plus two others, because a full run is over a hundred routes at about a minute each.
+- `CLAUDE.md` (new): points every session at those rules.
+- `tools/playtest/smoke.cjs`: `PROGRESS=<file>` appends one line per finished route, and an unset `GAMES` is now an
+  error (it used to "test" one empty route and report no errors).
+
+What the rules cannot do: keep a session alive. That depends on the harness and on usage, not on the repo.
+
+## Backlog (next, in order)
+
+1. New games have no result glow. On 2026-11-22, 207 of 224 files in `js/games` had no `resultGlow` call; most are games
+   the games lane added after the first hook pass. One-line hooks do not scale to that. Find one place every round goes
+   through (the store's payout and finish calls are the likely one) and drive the glow from there.
+2. Check which new games have no win, loss or spin sound, the same way.
+3. A dedicated music track per game family beyond the six tracks.
+
 ## Changes to goal
 
 - 2026-11-22: narrowed at the user's request. The listening review of the sound is out of scope for this lane and stays
