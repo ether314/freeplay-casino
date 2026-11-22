@@ -172,3 +172,14 @@ export function resultGlow(el, ret, stake) {
 export function spinning(el, on) {
   el?.classList.toggle('fx-spinning', !!on);
 }
+
+// ---- screen transition: the view fades and rises in on each route change (off with reduced motion) ----
+// main.js replaces the contents of #main on hashchange; this only restarts an animation on the element itself.
+addEventListener('hashchange', () => {
+  const view = document.getElementById('main');
+  if (!view || reducedMotion()) return;
+  view.classList.remove('view-enter');
+  void view.offsetWidth; // restart the animation for each route change
+  view.classList.add('view-enter');
+  setTimeout(() => view.classList.remove('view-enter'), 450);
+});
