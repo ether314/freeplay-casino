@@ -98,6 +98,7 @@ import * as mixedCoins from './games/mixedcoins.js';
 import * as loneOne from './games/loneone.js';
 import * as anyPair from './games/anypair.js';
 import * as allSame from './games/allsame.js';
+import * as doubleAce from './games/doubleace.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
@@ -207,6 +208,7 @@ const GAMES = [
   { id: 'loneone', name: 'Lone One', cat: 'table', blurb: 'Three dice · exactly one 1 pays 1.76× · 95.83% return', mod: loneOne, art: lobby.artLoneOne },
   { id: 'anypair', name: 'Any Pair', cat: 'table', blurb: 'Three dice · two or three alike pays 1.16× · 96% return', mod: anyPair, art: lobby.artAnyPair },
   { id: 'allsame', name: 'All Same', cat: 'table', blurb: 'Three dice · three alike pays 33.56× · 96% return', mod: allSame, art: lobby.artAllSame },
+  { id: 'doubleace', name: 'Double Ace', cat: 'table', blurb: 'Two cards · both aces pays 211.16× · 96% return', mod: doubleAce, art: lobby.artDoubleAce },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -300,6 +302,7 @@ TRACK_FOR.mixedcoins = 'lounge';
 TRACK_FOR.loneone = 'lounge';
 TRACK_FOR.anypair = 'lounge';
 TRACK_FOR.allsame = 'lounge';
+TRACK_FOR.doubleace = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
