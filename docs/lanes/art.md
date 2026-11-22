@@ -69,18 +69,45 @@ there are fewer, add concrete ones before starting work.
   `css/scene.css` over each machine's own gradient (the fallback). See `screenshots/stage-sins.png`; checked at 1280 px and 390 px. This
   answers the REVIEW.md "Sins machines share symbols" item from the other side: the symbols stay shared by design, and the machines now
   differ by look, not just by colour.
+- [x] 320 px check (2026-11-22): 22 routes (the table felts, roulette, plinko, crash, pachinko, coin pusher, marbles, horses, penalty, coin flip, the
+  wheel and the seven sins) measured at 320 px wide: no horizontal overflow on any (`scrollWidth` equals 320), and the screenshots show the backdrops
+  scaling cleanly with no clipping or stretching.
+- [x] Canvas backdrop frame cost (2026-11-22), measured in headless Chromium (software rendering, so a phone's GPU will differ):
+  Pachinko, Coin Pusher and Marble Race run at a locked 60 fps (16.7 ms median, 16.7 to 16.8 ms at the 95th percentile) both before the
+  hook and after it. Timed directly with a forced flush, `paintBackdrop` costs 0.05 ms per frame at pixel ratio 1, 0.28 ms at 2 and 0.60 ms
+  at 3, which is less than the gradient fill it replaces (0.25, 0.84 and 2.14 ms). The one-off rasterization of the SVG costs 0.4 to 2.3 ms,
+  and only the first frame uses the fallback. (A first attempt without the flush read 0.002 ms, which was only the cost of queuing the
+  call, so it was discarded.)
+- [x] Asset index: see the table in the "Asset index" section below.
+- [x] Lobby tiles for the upgraded games: the Penalty, Marbles, Pachinko, Plinko, Coin Pusher and Crash tiles were plain gradients behind drawn shapes,
+  so they lagged the games behind them. Each now has the game's own backdrop under its shapes (`.art.art-<game>` rules in `css/scene.css`), with
+  the old gradient as the fallback. Horse Race is left alone: its lane strip does not suit a tile. See `screenshots/lobby-tiles.png`.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
-- [ ] Coin Flip faces: the coin is a CSS gold disc with an "H". Render heads and tails faces with the studio coin
-  (`symbols-studio.py`) and use them in place of the CSS coin.
-- [ ] Crown GLB weight: 3.0 MB. Add a decimate step for the export only (the sprite render keeps the full mesh) and
-  get it under 500 KB with no visible change in `screenshots/asset-crown.png`.
-- [ ] Warm 3D light: `makeEnvironment` in `js/three-kit.js` is violet, so gold reads purple in Gem Rush 3D and on the
-  3D tables. Add a warm option (as `heroEnvironment` does for the lobby) and use it where gold is on screen.
 - [x] Girls scatter: the ninth file, `assets/girls/star.svg`, is the Girls machine's scatter, not a bust, and was a plain gold star that did not
   match the rim-lit medallions. `girls.py` now draws it too: a faceted gold star with sparkles on the same medallion. The eight busts regenerate
   byte for byte the same. See `screenshots/girls-busts.png` (all nine) and `girls-reels-scatter.png` (two scatters landed on the reels).
-- [ ] Screenshots: refresh `screenshots/asset-*.png` after each of the items above.
+
+## Asset index
+
+Every generator in `tools/assets/` and the files it writes. Regenerating is deterministic (seeded) for the plain-Python ones.
+
+| Generator | Needs | Writes |
+|---|---|---|
+| `backdrops.py` | Python | `assets/bg-gem.svg`, `bg-vault.svg`, `bg-table.svg`, `bg-pegs.svg`, `bg-crash.svg`, `bg-pusher.svg`, `bg-track.svg`, `bg-stadium.svg`, `bg-pitch.svg`, `bg-marbles.svg`, and `bg-sin-<name>.svg` for the seven sins |
+| `girls.py` | Python | `assets/girls/*.svg`: the eight busts and the scatter `star.svg` |
+| `coinfaces.py` | Python | `assets/coin-face-gold.svg` and `coin-face-cyan.svg` (Coin Flip) |
+| `symbols-studio.py` (with `studio.py`) | `bpy` | `assets/3d/{seven,crown,star,bars,coin-gold,gem-*}.glb` and the reel sprites `assets/symbols-3d/*.png` (pass names after `--`; `--export-only` skips the render) |
+| `coin.py`, `gem.py`, `symbols3d.py`, `sprite.py`, `preview.py` | `bpy` | The earlier per-model builders, kept for reference; main's studio pipeline above is the one in use |
+| `gimp/polish-all.sh` (`polish.sh`, `polish.scm`) | GIMP 2.10 | Re-polishes `assets/symbols-3d/*.png` in place (sharpen and a saturation lift) |
+| `render-svg.cjs` | Playwright | A PNG preview of any SVG (`node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...`) |
+
+Runtime art modules (not generated, they draw at load): `js/wheelart.js` (the Lucky Wheel face, from the game's own `SEGMENTS`),
+`js/keeperart.js` (the Penalty keeper), `js/backdrop.js` (`paintBackdrop`, which draws an SVG as a canvas game's background),
+`js/hero3d.js` and `js/three-kit.js` (the lobby coin and the shared 3D helpers).
+
+Screenshots live in `screenshots/`: `asset-*.png` for the 3D models, `stage-*.png` for the backdrops in the live games, and
+`girls-*.png`, `gem-*.png`, `table-label-fix.png` for the specific changes they document.
 
 ## Tools (checked 2026-11-21)
 
@@ -140,6 +167,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - Drew the Coin Flip coin faces (`coinfaces.py`) and fixed the tails face never showing.
 - Fixed Gem Pairs matched cards flipping back to their backs (a filter flattening the 3D card).
 - Gave each of the seven Sins machines its own illustrated backdrop.
+- Put the new game backdrops behind six lobby tiles, measured the canvas backdrop cost, and wrote the asset index.
 - Redrew the Lucky Wheel's face (`js/wheelart.js`, driven by the game's `SEGMENTS`) with a bulb rim, hub and labels that no longer collide.
 - Merged main, which had its own art track; main's versions of the shared art files were kept.
 - Fixed the GLB roughness export (`studio.export_glb`), re-exported seven, crown, star and bars, and regenerated their screenshots.

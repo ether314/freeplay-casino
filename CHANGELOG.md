@@ -3,6 +3,17 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: six lobby tiles look like their games
+
+- The lobby tiles for Penalty Shootout, Marble Race, Pachinko, Plinko, Coin Pusher and Crash were drawn shapes on a plain
+  gradient, so after the games themselves got illustrated stages the tiles looked unfinished next to them. Each tile now shows its
+  game's own backdrop behind the shapes: the stadium crowd behind the penalty goal, the lit marble run, the pegboard spotlight (for
+  Plinko and Pachinko), the bronze vault wall for Coin Pusher and the starfield and planet for Crash. Horse Race is unchanged.
+- The only change is six rules in `css/scene.css` (a ui-lane file), with selectors a little more specific because the games' stylesheets
+  load later; the old gradients stay as the fallback colour, and `js/lobby.js` is untouched.
+- Checked: `screenshots/lobby-tiles.png` (the free-play filter, and the Plinko and Crash tiles in the main list). The lobby's layout
+  is unchanged, so no new overflow is expected; not measured. Not checked: a person's eye.
+
 ## Art lane: each Sins machine gets its own stage
 
 - The seven Seven Deadly Sins machines differed only by a colour gradient behind the same reels. Each now has its own
@@ -113,8 +124,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   canvas can size it. All six backdrops regenerate from `tools/assets/backdrops.py`.
 - Checked: screenshots (`screenshots/stage-pachinko.png`, `stage-pusher.png`), real play in both (six balls and coins dropped:
   the balls landed in their bins and the coins rested on the shelf, no page errors), and `smoke.cjs` on both plus gemhd,
-  vaultrush, gem3d, girls and blackjack. Both were also checked at 390 px wide. Not checked: frame rate on a slow phone (the backdrop is one image copy
-  per frame), and a person's eye on the colours.
+  vaultrush, gem3d, girls and blackjack. Both were also checked at 390 px wide. Frame rate was measured afterwards in headless Chromium: a locked 60 fps before and after, and `paintBackdrop` costs
+  0.05 to 0.60 ms per frame (pixel ratio 1 to 3), less than the gradient fill it replaces. Not checked: a slow phone's GPU, and a person's
+  eye on the colours.
 
 ## Art lane: backdrops for Plinko and Crash
 

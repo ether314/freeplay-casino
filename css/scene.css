@@ -18,6 +18,16 @@ svg.pl-board { background: radial-gradient(ellipse at 50% 0%, rgba(123, 63, 228,
    stays at the same share of its width. horses.css loads after this file, so the selector is a little more specific. */
 .hr-track .hr-lane { background: url('../assets/bg-track.svg') 0 0 / 100% 100% no-repeat, #0f5e3a; }
 
+/* Lobby tiles: the same illustrated backdrops the games use, behind each tile's drawn shapes, so a tile looks like the game it opens. The
+   original radial gradients stay as the fallback colour. The arcade, crash, marbles, penalty and plinko stylesheets load after this file, so the
+   selectors are a little more specific. */
+.art.art-penalty { background: url('../assets/bg-stadium.svg') center 30% / cover no-repeat, radial-gradient(circle at 50% 42%, #1f7a4a, #07201a 72%); }
+.art.art-marbles { background: url('../assets/bg-marbles.svg') center 30% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-pachinko { background: url('../assets/bg-pegs.svg') center 20% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-plinko { background: url('../assets/bg-pegs.svg') center 20% / cover no-repeat, radial-gradient(circle at 50% 42%, #1b8fb0, #082a4a 72%); }
+.art.art-coinpusher { background: url('../assets/bg-pusher.svg') center 55% / cover no-repeat, radial-gradient(circle at 50% 42%, #3a2a7a, #07041a 72%); }
+.art.art-crash { background: url('../assets/bg-crash.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #1c6fb0, #0a2a55 72%); }
+
 /* The seven Sins machines: an illustrated stage each (assets/bg-sin-<name>.svg, from tools/assets/backdrops.py) over the machine's own
    gradient from sins.css, which stays as the fallback colour. sins.css loads after this file, so the selector starts with `html`. */
 html .stage.sin-pride { background: url('../assets/bg-sin-pride.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #3a2a7a 0%, #1c1446 45%, #08051c 85%); }
