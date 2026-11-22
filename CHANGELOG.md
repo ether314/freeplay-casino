@@ -3,6 +3,11 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: ₿ on the coin, approved
+
+- The coin's raised mark is ₿, the same unit the app now shows everywhere. The owner approved this, so the lane notes
+  and the coin source match the README and the app.
+
 ## Art lane: a crown that reads as a crown
 
 - The crown symbol is rebuilt: slimmer spikes, a taller centre point, wider spacing, and sharper jewelled tips. It no
