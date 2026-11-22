@@ -1,6 +1,6 @@
 // The lobby hero: the Blender-modelled gold coin (raised ₿, rim beads) and two brilliant-cut gems, orbiting in real 3D.
 // The models come from assets/3d/ (see tools/assets/). If they fail to load, the caller keeps the rendered sprite gems.
-import { createStageRenderer, makeEnvironment, fitToContainer } from './three-kit.js';
+import { createStageRenderer, fitToContainer } from './three-kit.js';
 import { reducedMotion } from './ui.js';
 import { GLTFLoader } from '../assets/vendor/three/GLTFLoader.js';
 
@@ -19,6 +19,28 @@ function normalised(THREE, model, size) {
   return wrap;
 }
 
+// The hero's own studio. The shared lobby environment is violet, and gold takes its colour from what it reflects, so the
+// coin read purple. This one is warm and neutral: a bright key soft-box, warm fills and a dim warm floor, so the gold
+// reflects gold light.
+function heroEnvironment(THREE, renderer) {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x2a2620);
+  const panel = (w, h, color, k, pos) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), side: THREE.DoubleSide }));
+    m.position.set(...pos);
+    m.lookAt(0, 0, 0);
+    scene.add(m);
+  };
+  panel(12, 4, 0xfff4dc, 9, [0, 8, 5]);      // key soft-box, high and in front
+  panel(5, 8, 0xffe7b8, 4, [-9, 1, 4]);      // warm fill, left
+  panel(5, 8, 0xfff0d0, 3, [9, 1, 2]);       // warm fill, right
+  panel(14, 3, 0xffd890, 1.6, [0, -7, 5]);   // warm floor bounce
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const texture = pmrem.fromScene(scene, 0.04).texture;
+  pmrem.dispose();
+  return texture;
+}
+
 export async function mountHero3D(container) {
   // Load the models first: if one fails, nothing has been drawn yet and the sprite gems stay in place.
   const [coinModel, diamondModel, rubyModel] = await Promise.all([
@@ -28,7 +50,7 @@ export async function mountHero3D(container) {
   ]);
   const { THREE, renderer } = await createStageRenderer(container);
   const scene = new THREE.Scene();
-  scene.environment = makeEnvironment(THREE, renderer);
+  scene.environment = heroEnvironment(THREE, renderer);
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
   camera.position.set(0, 0.25, 7.8);
   scene.add(new THREE.AmbientLight(0xffffff, 0.6));

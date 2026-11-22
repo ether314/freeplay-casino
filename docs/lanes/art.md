@@ -37,11 +37,10 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 
 ## Backlog
 
-- [ ] GIMP: the polish is a sharpen plus a saturation lift. A person should judge it against a stronger brief.
+- [x] GIMP: judged by the art lane against the pre-polish sprites at reel size. The sharpen and +8 saturation stay (see REVIEW.md).
 - [x] Gem glass: the white patches are softened (overhead strip dimmed for gems, table roughness 0.06). Still worth an artist's eye.
 - [x] Coin: 130 KB down to 86 KB on this branch. Main has since replaced the coin with its own design (a raised ₿), so this is moot.
-- [ ] Lobby hero: the coin is dim and violet behind the banner text. The tint comes from `makeEnvironment` in
-      `js/three-kit.js`, which the other 3D games share, so changing it needs a check of every 3D game.
+- [x] Lobby hero: the coin was dim and violet. `js/hero3d.js` now has its own warm studio environment (heroEnvironment), so the coin reads as gold. The shared `makeEnvironment` in `js/three-kit.js` is untouched.
 - [x] Backdrops: both redrawn from `backdrops.py`.
 - [x] Girls: all eight redrawn from `tools/assets/girls.py` (see `screenshots/girls-busts.png`).
 - [x] Currency: the owner approved ₿. The coin, the reels, the README and the app copy all use ₿ now.
