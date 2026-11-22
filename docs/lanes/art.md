@@ -130,7 +130,12 @@ there are fewer, add concrete ones before starting work.
   The site's global reduced-motion rule already covers them, so the explicit keeper rule added earlier is redundant but harmless.
 - [x] Lit pegs: Plinko's pegs use a radial gradient defined in `js/games/plinko.js` (flat gold kept as the fallback in the same `fill`), and Pachinko's pins are drawn from one
   pre-rendered stud sprite per pixel ratio instead of a path each (so it is cheaper per frame, not dearer). See `screenshots/pegs-lit.png`. Frame rate is unchanged (below).
-- [ ] Scratch foil: the scratch-card foil is a flat gradient with diagonal lines (`css/scratch.css`). Add a glitter layer (a few sparkle gradients) so it reads as foil.
+- [x] Scratch foil: a glitter layer (four tile sizes of pin-prick sparkles, so the pattern does not visibly repeat) and a soft diagonal sheen, on `.sc-cell .sc-foil::before` in
+  `css/scene.css` (scratch.css uses `::after`, so `::before` was free). It lives on the foil, so it goes when the foil is scratched. See `screenshots/scratch-foil.png` (a live
+  card before and after scratching three cells); no overflow at 320 px.
+- [ ] Chip and coin art audit: the bet chips (`$1` to `$50`) and the coin icon are CSS gradients and the flat `assets/symbols/coin.svg`. Compare them with the studio coin and
+  decide whether a drawn chip (a rim, edge spots and an inlay) is worth adding for the chips shown on every game.
+- [ ] Lobby hero gems: the hero card loads `gem-diamond.glb` and `gem-ruby.glb` but the tiles show the sprites. Check the three agree on colour and size, and fix any mismatch.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
 - [x] Girls scatter: the ninth file, `assets/girls/star.svg`, is the Girls machine's scatter, not a bust, and was a plain gold star that did not

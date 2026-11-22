@@ -18,6 +18,17 @@ svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a
 /* Horse Race lanes: turf with a start line and a checkered finish strip (assets/bg-track.svg), stretched to the lane so the finish
    stays at the same share of its width. horses.css loads after this file, so the selector is a little more specific. */
 .hr-track .hr-lane { background: url('../assets/bg-track.svg') 0 0 / 100% 100% no-repeat, #0f5e3a; }
+
+/* Scratch Card foil: a glitter layer (a scatter of pin-prick sparkles in four tile sizes, so the pattern does not visibly repeat) and a soft diagonal sheen over
+   scratch.css's gold gradient and diagonal lines. ::before is free (scratch.css uses ::after). It sits on the foil itself, so it goes when the foil is scratched. */
+.sc-cell .sc-foil::before { content: ''; position: absolute; inset: 0; border-radius: 14px; pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.95) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.8) 0 1px, transparent 1.9px),
+    radial-gradient(circle at 45% 85%, rgba(255, 255, 255, 0.9) 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.8px),
+    linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.38) 46%, transparent 62%);
+  background-size: 34px 34px, 27px 27px, 41px 41px, 23px 23px, 100% 100%; }
 /* Horse Race runners: a galloping horse and jockey (assets/horse-<n>.svg, from tools/assets/horses.py) in place of the numbered circle. horses.js sets each
    horse's colour as an inline background, so the figure needs !important; the silks are baked into each SVG in the same lane order as COLOURS there.
    The lane number stays real text, drawn on the saddlecloth. The figure is wider than the old circle: the winner stops at 92% of the lane, so its nose

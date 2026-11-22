@@ -3,6 +3,14 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the scratch card foil sparkles
+
+- The scratch-card foil was a flat gold gradient with diagonal lines. It now has a scatter of pin-prick sparkles in four tile sizes, so the pattern does not visibly
+  repeat, and a soft diagonal sheen across each square, so it reads as foil. Scratching works as before and removes the glitter with the foil.
+- One rule in `css/scene.css` (a ui-lane file) on the foil's unused `::before`. `js/games/scratch.js`, the odds and the scratch behaviour are untouched.
+- Checked: a live card before and after scratching three cells (`screenshots/scratch-foil.png`), no overflow at 320 px, and `smoke.cjs` on scratch plus gemhd, vaultrush, gem3d,
+  girls and blackjack. Not checked: a person's eye on the sparkle density.
+
 ## Art lane: Plinko pegs and Pachinko pins are lit studs
 
 - Plinko's pegs were flat gold dots and Pachinko's pins flat circles. Each now has a highlight up-left and a darker lower edge, like the balls that
