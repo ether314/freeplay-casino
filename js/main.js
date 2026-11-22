@@ -62,7 +62,7 @@ TRACK_FOR.girls = 'gem';
 TRACK_FOR.gemhd = 'gem';
 TRACK_FOR.dragontiger = 'lounge';
 TRACK_FOR.chuckaluck = 'lounge';
-TRACK_FOR.horses = 'gem';
+TRACK_FOR.horses = 'paddock';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
