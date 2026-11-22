@@ -68,3 +68,11 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 ## Goal changes
 
 - 2026-11-21: initial lane goal set.
+
+## Autonomous run
+
+- Scheduled task `trig_015AKVFJ6EgMuizr9fKE1PvV` ("Freeplay art lane: hourly autonomous check"), cron `7 * * * *`, fires into
+  session `session_012jwT7oYTCVv7iYkiXCHSfQ`. It was created on 2026-11-22 to carry the art lane through a week with no
+  human input. Turn it off with `update_trigger` (enabled false) or delete it on or after 2026-11-29.
+- Each run follows the prompt stored on the task: fetch, merge the lane branch to main, smoke test, decide review items
+  in these notes and REVIEW.md, log in CHANGELOG.md, and never ask the user.
