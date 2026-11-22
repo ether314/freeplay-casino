@@ -107,6 +107,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Double Ace | Two cards; both aces (12 of 2,652 ordered pairs) pay 211.16:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-doubleace.mjs`, enumerates all 2,652 ordered pairs) |
 | Quad Heads | Four fair coins; all four heads (1 in 16) pays 14.36:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-quadheads.mjs`, enumerates all sixteen outcomes) |
 | Flush Three | Three cards; all one suit (1,144 of 22,100 hands) pays 17.55:1 (stake back too); mixed suits lose | 96.0235% exact (`node tools/simulate-flushthree.mjs`, enumerates all 22,100 hands) |
+| Lone One Boost (player-favoured) | Lone One dice at 1.94:1 for exactly one 1 | 102.0833% exact (`node tools/simulate-loneone.mjs`) |
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
 
 Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time with

@@ -12,7 +12,8 @@ const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const ROLL_MS = 900;
 
-export function mount(root, ctx) {
+/** Shared by Lone One (95.83%) and Lone One Boost (102.08%): same dice, different payout and labels. */
+export function mountLoneOne(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -63,7 +64,7 @@ export function mount(root, ctx) {
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
     const k = ones(faces);
     const won = k === 1;
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     const label = faces.join(' · ');
@@ -92,11 +93,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game loneone' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Lone One' }), h('span', { class: 'muted small', text: 'Three dice · 95.83% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, diceEls), message),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Exactly one 1 · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'None or two or more · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Exactly one 1 · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'None or two or more · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'Three dice. Exactly one showing a 1 (75 of 216 rolls) pays 1.76 to 1 on your stake, with the stake back. None, or two or more, loses. The return is 95.83% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
@@ -104,4 +105,13 @@ export function mount(root, ctx) {
       offSpace();
     },
   };
+}
+
+export function mount(root, ctx) {
+  return mountLoneOne(root, ctx, {
+    pay: PAY,
+    title: 'Lone One',
+    subtitle: 'Three dice · 95.83% return',
+    note: 'Three dice. Exactly one showing a 1 (75 of 216 rolls) pays 1.76 to 1 on your stake, with the stake back. None, or two or more, loses. The return is 95.83% on average. Play money.',
+  });
 }

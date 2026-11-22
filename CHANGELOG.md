@@ -65,7 +65,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, sixty-four new games
+## Unreleased: games lane, sixty-five new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -190,6 +190,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   outcomes (`tools/simulate-quadheads.mjs`).
 - **Flush Three** (table, card): three cards; all one suit (1,144 of 22,100 hands) pays 17.55:1. Return 96.0235%, exact over
   all 22,100 hands (`tools/simulate-flushthree.mjs`).
+- **Lone One Boost** (player-favoured, dice): Lone One at 1.94:1 for exactly one 1. Return 102.0833%, exact
+  (`tools/simulate-loneone.mjs`).
 - **Two Dice Total** (dice): pick a total of two dice from 2 to 12; each total pays its odds. Return 96.00% on most totals and
   95.97% on 5 and 9, because payouts are rounded down to whole cents (`tools/simulate-twodice.mjs`).
 - **Lucky Five** (slot): five reels, three paylines, each line pays its own bet from the left. Return 96.1906%, exact over all
