@@ -81,6 +81,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - Gem glints softened and the coin file cut to 86 KB.
 - Redrew both stage backdrops from `backdrops.py`.
 - Added the table felt backdrop (`assets/bg-table.svg`) for the card and table games.
+- Redrew the Lucky Wheel's face (`js/wheelart.js`, driven by the game's `SEGMENTS`) with a bulb rim, hub and labels that no longer collide.
 - Merged main, which had its own art track; main's versions of the shared art files were kept.
 - Fixed the GLB roughness export (`studio.export_glb`), re-exported seven, crown, star and bars, and regenerated their screenshots.
 - Rebuilt the crown (`symbols-studio.py -- crown`), re-polished its sprite, and made its screenshot from that sprite.

@@ -3,6 +3,18 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: a proper face for the Lucky Wheel
+
+- The Lucky Wheel was a flat five-slice pie whose labels collided: "4.5×" and "12×" ran into each other on the thin slices
+  next to the pointer. It now has a gold rim with glowing bulbs, a dark groove, shaded slices with gold dividers, a gold hub,
+  and outlined labels. Thin slices are labelled along the radius, and the 1% slice's label sits nearer the hub, so all five
+  read. The picture is drawn from the game's own `SEGMENTS` table, so it cannot drift from the odds.
+- The drawing is the new `js/wheelart.js`. `js/games/wheel.js` (games lane) changes by a hook: `buildWheel()` now calls it,
+  and the old inline drawing and its two helpers are removed. The odds, the spin and the landing are untouched.
+- Checked: `screenshots/asset-wheel.png` at 1280 px, the wheel at 390 px, three real spins (each landed and showed its
+  result, no page errors), and `smoke.cjs` on the wheel plus gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a
+  person's eye on the label sizes.
+
 ## Art lane: a lamp-lit felt on the card and table games
 
 - The card and table games had a flat green gradient for a table. They now sit on an illustrated felt: a woven cloth, a
