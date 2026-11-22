@@ -6,6 +6,11 @@ was done and what has not been checked. Tick an item only after it has actually 
 No item in this file is a gate. Nothing waits on a person: merges, pushes and new games proceed without these checks. Open
 items stay unticked as a record of what is unverified, and they are picked up whenever someone checks them.
 
+## Pacing (the person's decision)
+
+There are no time gates. Work runs on usage (the token budget), not on a timer: no waiting for a scheduled recheck, no
+"next run at" hold. Rechecks happen when there is new work or a merge is due.
+
 ## Artwork (approved by the person, going forward)
 
 The person has said they approve the art, and that they will keep approving it. Artwork is therefore no longer a

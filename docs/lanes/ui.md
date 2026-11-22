@@ -46,3 +46,4 @@ REVIEW.md are updated.
 - Artwork is approved by the person going forward (2026-11-22). Art judgement no longer gates a merge. Still open as checks, not gates: the real-phone check and tap feel.
 - The person has said the real-phone check and tap feel are no longer a gate (2026-11-22): accepted going forward, not checked, boxes unticked. Sound is no longer a gate either.
 - The person has removed every person gate (2026-11-22), including sound. No review item stops a merge or a release. Boxes stay unticked because no check was done; they are open for anyone to check later.
+- The person has removed time gates (2026-11-22): work runs on usage, not on a timer. No waiting for scheduled rechecks.
