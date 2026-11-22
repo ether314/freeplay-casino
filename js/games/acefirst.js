@@ -24,7 +24,18 @@ const faceEl = (card) => {
   return h('div', { class: 'af-card', style: FACE + (red ? 'color:#b3261e;' : 'color:#1a1a1a;'), text: RANKS[rankOf(card)] + SUITS[suitOf(card)] });
 };
 
+/** The base game: 3:1 and 4.33:1 profits, a 96% return. */
 export function mount(root, ctx) {
+  return mountAceFirst(root, ctx, {
+    pay: PAY,
+    title: 'Ace First',
+    subtitle: 'Turn cards · 96% return',
+    note: 'Cards are turned one at a time until the first ace. An ace first pays 3 to 1, an ace after one card pays 3 to 1, an ace after two cards pays 4.33 to 1, all on your stake, with the stake back. Three cards with no ace lose. The return is 96.00% on average. Play money.',
+  });
+}
+
+/** Shared by Ace First (96%) and Ace First Boost (about 102%): same cards and rule, different payouts and labels. */
+export function mountAceFirst(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -86,7 +97,7 @@ export function mount(root, ctx) {
     const before = cards.slice(0, turned).findIndex(isAce);
     const ace = before >= 0;
     const countBefore = ace ? before : -1;
-    const ret = returnFor(stake, countBefore);
+    const ret = returnFor(stake, countBefore, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     const label = cards.slice(0, turned).map((c) => RANKS[rankOf(c)] + SUITS[suitOf(c)]).join(' · ');
@@ -115,12 +126,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game acefirst' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Ace First' }), h('span', { class: 'muted small', text: 'Turn cards · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'af-table', style: 'display:flex;gap:12px;justify-content:center;margin:18px 0' }, slots),
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Ace first · ${PAY[0]}:1` }), h('span', { class: 'ck-pay', text: `One card, then an ace · ${PAY[1]}:1` }), h('span', { class: 'ck-pay', text: `Two cards, then an ace · ${PAY[2]}:1` })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Ace first · ${pay[0]}:1` }), h('span', { class: 'ck-pay', text: `One card, then an ace · ${pay[1]}:1` }), h('span', { class: 'ck-pay', text: `Two cards, then an ace · ${pay[2]}:1` })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Cards are turned one at a time until the first ace. An ace first pays 3 to 1, an ace after one card pays 3 to 1, an ace after two cards pays 4.33 to 1, all on your stake, with the stake back. Three cards with no ace lose. The return is 96.00% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
