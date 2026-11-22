@@ -16,6 +16,25 @@ and you say so in the commit message.
 - Log user-visible changes in `CHANGELOG.md` under a heading for your lane.
 - Before each push, run `node tools/playtest/smoke.cjs` and fix anything you broke.
 
+## Running unattended
+
+Every lane runs with no human input, for a week or longer. Only the usage budget ends a lane.
+
+- **No person gates.** Nothing waits for a reply. Never ask the user a question (no `AskUserQuestion`). Decide review
+  questions from the evidence and record the decision in your lane notes or `REVIEW.md`. Items in `REVIEW.md` that say a
+  person should check something are open notes, not blockers; leave their boxes unticked until someone checks.
+- **No time gates.** Nothing stops or pauses on a date, a week, a waiting window or a count of check-ins. Do not idle,
+  poll or sleep on a timer: when an item is done, start the next one in the same turn.
+- **Merge without asking.** After each verified commit: fetch, merge `origin/main` into your lane branch, parse-check
+  `js/main.js` and `js/lobby.js`, push the branch, then fast-forward `main` to it. If `main` moved and the push is
+  rejected, merge again and retry.
+- **If something is blocked, do something else.** Note what is stuck in your lane notes, then take the next item.
+- **Enforcement.** `.claude/settings.json` has a Stop hook (`tools/lane-keepalive.sh`). In a cloud session that is about
+  to end its turn, it tells the session to keep working. It does not touch interactive sessions on a person's own
+  machine. Off switch: `touch .claude/STOP` (delete the file to run again). Each session has its own checkout, so
+  commit the file to stop every lane. A session reads hooks when it starts, so one that began before this file
+  existed needs a restart to pick it up.
+
 ## Lanes
 
 | Lane | Goal | Owns |

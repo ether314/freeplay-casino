@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Stop hook for unattended lane sessions (see "Running unattended" in docs/lanes/README.md).
+# When a cloud session is about to end its turn, this tells it to keep working instead. It runs in cloud sessions only
+# (CLAUDE_CODE_REMOTE=true), so interactive sessions on a person's own machine are not affected. There is no clock, date or
+# timer in here: the only things that end a lane are a usage limit and the off switch.
+#
+# Off switch: create the file .claude/STOP (touch .claude/STOP). Remove it to run again.
+cat > /dev/null # the hook input is not needed
+[ "${CLAUDE_CODE_REMOTE:-}" = "true" ] || exit 0
+root="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
+[ -e "$root/.claude/STOP" ] && exit 0
+# One line, with no double quotes or backslashes, so it can be printed as JSON without a JSON tool.
+reason='Keep working. This repo runs unattended: nobody is watching and no person will answer, so do not end your turn, do not ask questions and do not wait for a reply or a clock. Read the Running unattended section of docs/lanes/README.md and your lane notes in docs/lanes, then do the next item of your lane goal: build it, verify it (simulator or smoke test), commit, merge origin/main, push your lane branch and fast-forward main. If an item is blocked, do another one. Only a usage limit stops the lane; to stop it on purpose, create the file .claude/STOP.'
+printf '{"decision":"block","reason":"%s"}\n' "$reason"
