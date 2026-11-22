@@ -160,9 +160,14 @@ there are fewer, add concrete ones before starting work.
   forced RNG, so a pass means something. The motion rule first used one pair of frames and a random starting grid made it flaky (a short-travel spin read 10.9), so it now uses the largest
   change between any two mid-spin frames. Not covered: a person watching the spin for feel, and the flat DOM-reel machines (Gem Rush, the seven sins and the girls machine all mount `slots.js`, not these drums), which
   are next in the queue. (An earlier draft of this entry said the sin machines share the 3D engine: they do not.)
-- [ ] Flat reel landing check: extend `check-reels.cjs` to the machines that mount `slots.js` (Gem Rush, the seven sins, the girls machine and the other classic slots). Their reels are DOM
-  `<img>` elements, so the check can read the landed symbols straight from the page and compare them with `gridAt`'s expected grid through each machine's file map (`SIN_FILES`,
-  `GIRL_FILES`), with no image reading at all. Done when it passes on every one and fails when the forced RNG is ignored.
+- [x] Flat reel landing check: `node tools/assets/check-reels.cjs --flat` runs the same forced spin on the ten machines that mount `slots.js`: Gem Rush, Gem Rush Boost, the girls machine and the
+  seven sins (a win and a no-win each, 20 spins). Their reels are DOM `<img>` strips, so it reads the landed `src` of all 15 cells from the page and compares them with the expected grid
+  through each machine's file map (the sins' star and crown are their own seal and halo), checks the balance moved by exactly the win minus the bet, that reels were marked spinning
+  300 ms in and none at rest, and that there were no page errors. Result on main: 300 of 300 cells match and every balance is exact (the boosted win of 566.5 cents is paid as 567).
+  Negative control: with the forced RNG ignored it reports 278 failures (exit 1). Two bugs of my own had to be fixed first (a closure variable lost when the file-map function was sent to the
+  page, and a float expected win): both were in the tool, not the games. `--3d` and `--flat` select one half.
+- [ ] One command for the guards: the checks are four scripts (`check-assets.cjs`, `check-3d-flat.cjs`, `check-hero-orbit.cjs`, `check-reels.cjs`) with different arguments. Add
+  `tools/assets/check-all.cjs` that runs them in turn, prints one line each and a final verdict, and exits 1 if any fail, and mention it in this file's tools section.
 - [ ] Contrast of text over the new backdrops: the stage messages, labels and tile titles now sit on illustrated backgrounds. For each game with a backdrop, sample the background pixels
   behind each visible text element in a screenshot, compute the WCAG contrast ratio against the element's colour, and list anything under 4.5 (3 for large text). Fix the worst with a
   scrim or a darker backdrop stop, and record the table.

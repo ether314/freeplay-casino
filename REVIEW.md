@@ -34,7 +34,8 @@ open for anyone to check later, but they no longer block work.
 - [ ] Gem Rush 3D HD and the sin machines: the reels spin, slow, stop, and land on the right symbols.
       Art lane, 2026-11-22, headless (not a person): `tools/assets/check-reels.cjs` forced six spins across Gem Rush 3D, Gem Rush 3D HD and Vault Rush 3D (a win and a no-win each). The reels moved
       mid-spin, were still at rest afterwards, and landed on exactly the symbols the game's own math gave (60 of 60 cells in Gem Rush 3D and the HD game, 15 of 15 in Vault Rush's no-win spin and every visible cell in its win spin, where the glow hides a few),
-      with the game's win text naming the right counts. Whether the spin and slow-down feel right still needs a person. The seven sin machines (and Gem Rush and the girls machine) use the flat DOM-reel engine, `slots.js`, not the 3D drums, so this did not cover them; that check is queued in `docs/lanes/art.md`.
+      with the game's win text naming the right counts. Whether the spin and slow-down feel right still needs a person. The seven sin machines, Gem Rush, Gem Rush Boost and the girls machine use the flat DOM-reel engine, `slots.js`, not the 3D drums: `check-reels.cjs --flat` forced 20 spins on those ten and read the landed
+      symbols from the page: 300 of 300 cells matched the game's math and every balance changed by exactly the win minus the bet. Spin feel still needs a person.
 - [ ] Vault Rush Hold & Win (3D): the forced round ran in a headless browser (see `CHANGELOG.md`); a person should watch it play.
 - [ ] Horse Race: the horses cross their lanes, the winner is shown, and the lanes reset.
 - [ ] Plinko: the ball drops through the pegs and lands in the bin it is supposed to.

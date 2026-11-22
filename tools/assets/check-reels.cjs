@@ -7,7 +7,10 @@
 //   3. writes the drums at rest next to a grid of the expected symbols, drawn from the same art, to <out-dir>/<route>-<n>-compare.png, for a person or agent to read: 1 and 2 cannot
 //      see a wrong symbol in the right place, so look at the comparison image.
 //
-// Usage: node tools/assets/check-reels.cjs [out-dir]        (default out-dir: a temp folder; the path is printed)
+// The flat machines (Gem Rush, Gem Rush Boost, the girls machine and the seven sins all mount slots.js) have DOM reels, so --flat reads the landed symbols straight from the page and
+// compares them with the expected grid, and checks that the balance moved by exactly the win minus the bet. No image reading is involved.
+//
+// Usage: node tools/assets/check-reels.cjs [out-dir] [--3d | --flat]        (default: both; out-dir defaults to a temp folder and its path is printed)
 // Exit code 1 if an assertion fails. Needs Playwright with Chromium and ImageMagick's `montage` for the comparison images (they are skipped if it is missing).
 const http = require('http');
 const fs = require('fs');
@@ -24,6 +27,17 @@ const GAMES = [
   { route: 'vaultrush', math: '/js/games/holdwin-math.js', sprites: { cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven', diamond: 'diamond', crown: 'crown', coin: 'coin' }, spins: [[2, 8, 12, 34, 36], [10, 26, 28, 8, 18]] },
 ];
 
+// The flat machines. `files` maps a symbol key to a file name; the img src is `${dir}/${file}.svg`, as in slots.js. SINS is filled in from js/games/sins.js in the page.
+const SIN_IDS = ['pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust'];
+const FLAT = [
+  { route: 'slots', dir: 'assets/symbols', files: () => ({}), boost: false },
+  { route: 'slotsboost', dir: 'assets/symbols', files: () => ({}), boost: true },
+  { route: 'girls', dir: 'assets/girls', files: async () => (await import('/js/games/girls.js')).GIRL_FILES, boost: false },
+  // files() is sent to the page as source text, so it cannot use variables from here: the route id is passed to it instead
+  ...SIN_IDS.map((id) => ({ route: id, dir: 'assets/sins', files: async (route) => ({ ...(await import('/js/games/sins.js')).SIN_FILES, star: route + '-seal', crown: route + '-halo' }), boost: false })),
+];
+const FLAT_SPINS = [[24, 26, 28, 20, 36], [10, 26, 28, 8, 18]]; // a win and a no-win in slots-math.js, 38 stops per reel
+
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json' };
 const server = http.createServer((req, res) => {
   const p = path.join(process.cwd(), decodeURIComponent(req.url.split('?')[0]).replace(/^\/$/, '/index.html'));
@@ -33,7 +47,11 @@ const server = http.createServer((req, res) => {
     res.end(data);
   });
 });
-const outDir = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'reels-'));
+const flags = process.argv.slice(2).filter((a) => a.startsWith('--'));
+const outArg = process.argv.slice(2).find((a) => !a.startsWith('--'));
+const run3d = !flags.includes('--flat');
+const runFlat = !flags.includes('--3d');
+const outDir = outArg || fs.mkdtempSync(path.join(os.tmpdir(), 'reels-'));
 fs.mkdirSync(outDir, { recursive: true });
 
 // mean absolute difference between two PNG screenshots, computed in the page
@@ -47,7 +65,7 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch();
   let failures = 0;
   const fail = (msg) => { failures++; console.log('  FAIL  ' + msg); };
-  for (const game of GAMES) {
+  for (const game of run3d ? GAMES : []) {
     for (let k = 0; k < game.spins.length; k++) {
       const stops = game.spins[k];
       const ctx = await browser.newContext({ viewport: { width: 1100, height: 900 }, deviceScaleFactor: 1 });
@@ -108,7 +126,57 @@ server.listen(0, '127.0.0.1', async () => {
       await ctx.close();
     }
   }
-  console.log(`comparison images (read them: left is the drums at rest, right is what the math says): ${outDir}`);
+  for (const m of runFlat ? FLAT : []) {
+    for (let k = 0; k < FLAT_SPINS.length; k++) {
+      const stops = FLAT_SPINS[k];
+      const ctx = await browser.newContext({ viewport: { width: 1100, height: 900 }, deviceScaleFactor: 1 });
+      await ctx.addInitScript(() => {
+        const orig = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (arr) => { if (window.__q && window.__q.length && arr instanceof Uint32Array && arr.length === 1) { arr[0] = window.__q.shift(); return arr; } return orig(arr); };
+      });
+      const page = await ctx.newPage();
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(String(e)));
+      await page.goto(base + '#/' + m.route, { waitUntil: 'load' });
+      await page.waitForSelector('.reels .reel', { timeout: 20000 });
+      await page.waitForTimeout(1200);
+      // the expected landed sources and the expected win, from the game's own math and file map
+      const exp = await page.evaluate(async ({ stops, dir, boost, filesSrc, route }) => {
+        const math = await import('/js/games/slots-math.js');
+        const files = await (new Function('return (' + filesSrc + ')'))()(route);
+        const grid = math.gridAt(stops);
+        const ev = boost ? math.evaluate(grid, 500, math.BOOST_PAYTABLE, math.BOOST_SCATTER_PAY) : math.evaluate(grid, 500);
+        return { srcs: grid.map((col) => col.map((n) => `${dir}/${files[n] ?? n}.svg`)), total: ev.total };
+      }, { stops, dir: m.dir, boost: m.boost, filesSrc: m.files.toString(), route: m.route });
+      const readBalance = () => page.evaluate(() => { const t = document.querySelector('.pill.coin')?.textContent || ''; const n = t.replace(/[^0-9.]/g, ''); return Math.round(parseFloat(n) * 100); });
+      const readBet = () => page.evaluate(() => { const mm = document.body.innerText.match(/TOTAL BET\s*\n?\s*\u20bf\s*([\d.,]+)/); return mm ? Math.round(parseFloat(mm[1].replace(/,/g, '')) * 100) : 500; });
+      const before = await readBalance();
+      const bet = await readBet();
+      await page.evaluate((s) => { window.__q = s.slice(); }, stops);
+      await page.getByRole('button', { name: 'SPIN', exact: true }).click();
+      await page.waitForTimeout(300);
+      const spinningMid = await page.evaluate(() => document.querySelectorAll('.reel.spinning').length);
+      await page.waitForFunction(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'SPIN'); return b && !b.disabled; }, null, { timeout: 30000 }).catch(() => {});
+      await page.waitForFunction(() => !document.querySelector('.bw'), null, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(800);
+      const landed = await page.evaluate(() => [...document.querySelectorAll('.reels .reel')].map((r) => [...r.querySelector('.strip').children].slice(1, 4).map((i) => i.getAttribute('src'))));
+      const spinningRest = await page.evaluate(() => document.querySelectorAll('.reel.spinning').length);
+      const after = await readBalance();
+      const wrong = [];
+      landed.forEach((col, r) => col.forEach((src, row) => { if (src !== exp.srcs[r][row]) wrong.push(`reel ${r + 1} row ${row + 1}: showed ${src}, expected ${exp.srcs[r][row]}`); }));
+      const delta = after - before;
+      const wantDelta = Math.round(exp.total) - bet; // the boosted paytable gives fractional cents; the game pays whole cents
+      console.log(`${m.route.padEnd(10)} spin ${k}: ${landed.flat().length - wrong.length}/15 cells match; balance ${(before / 100).toFixed(2)} -> ${(after / 100).toFixed(2)} (expected ${(wantDelta / 100).toFixed(2)} change from a ${(bet / 100).toFixed(2)} bet and a ${(exp.total / 100).toFixed(2)} win, raw ${exp.total}); reels spinning mid-spin ${spinningMid}, at rest ${spinningRest}`);
+      for (const w of wrong) fail(`${m.route} spin ${k}: ${w}`);
+      if (landed.flat().length !== 15) fail(`${m.route} spin ${k}: read ${landed.flat().length} landed cells, not 15`);
+      if (delta !== wantDelta) fail(`${m.route} spin ${k}: balance changed by ${(delta / 100).toFixed(2)}, expected ${(wantDelta / 100).toFixed(2)}`);
+      if (spinningMid === 0) fail(`${m.route} spin ${k}: no reel was spinning 300 ms in`);
+      if (spinningRest !== 0) fail(`${m.route} spin ${k}: ${spinningRest} reels still marked spinning at rest`);
+      if (errors.length) fail(`${m.route} spin ${k}: page errors: ${errors.join('; ')}`);
+      await ctx.close();
+    }
+  }
+  if (run3d) console.log(`comparison images (read them: left is the drums at rest, right is what the math says): ${outDir}`);
   console.log(failures ? `${failures} FAILED` : 'all assertions passed');
   await browser.close();
   server.close();
