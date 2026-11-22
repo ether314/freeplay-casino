@@ -22,7 +22,18 @@ const faceEl = (card) => {
 
 const backEl = () => h('div', { class: 'cr-back', style: BACK });
 
+/** The base game: 29.14:1 on a run, a 96% return. */
 export function mount(root, ctx) {
+  return mountCardRun(root, ctx, {
+    pay: PAY,
+    title: 'Card Run',
+    subtitle: 'Three cards · 96% return',
+    note: 'Three different cards, ace high, no wrap. Three consecutive ranks in any suits (704 of 22,100 hands) pays 29.14 to 1 on your stake, with the stake back. The return is 96.01% on average. Play money.',
+  });
+}
+
+/** Shared by Card Run (96%) and Card Run Boost (102%): same cards and rule, different payout and labels. */
+export function mountCardRun(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -80,7 +91,7 @@ export function mount(root, ctx) {
       sfx('flip');
     }
     const won = isRun(cards[0], cards[1], cards[2]);
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     const label = cards.map((c) => RANKS[rankOf(c)] + SUITS[suitOf(c)]).join(' · ');
@@ -108,12 +119,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game cardrun' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Card Run' }), h('span', { class: 'muted small', text: 'Three cards · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'cr-table', style: 'display:flex;gap:12px;justify-content:center;margin:18px 0' }, slots),
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Three in a row · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Anything else · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Three in a row · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Anything else · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'Three different cards, ace high, no wrap. Three consecutive ranks in any suits (704 of 22,100 hands) pays 29.14 to 1 on your stake, with the stake back. The return is 96.01% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
