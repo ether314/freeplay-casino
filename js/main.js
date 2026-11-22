@@ -88,6 +88,8 @@ import * as luckySeven from './games/luckyseven.js';
 import * as twinOrSuit from './games/twinorsuit.js';
 import * as tripleHeads from './games/tripleheads.js';
 import * as majorityCoins from './games/majoritycoins.js';
+import * as doubleHeads from './games/doubleheads.js';
+import * as bigDie from './games/bigdie.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
@@ -188,6 +190,8 @@ const GAMES = [
   { id: 'twinorsuit', name: 'Twin or Suit', cat: 'table', blurb: 'Two cards · same rank or same suit pays 2.26× · 95.88% return', mod: twinOrSuit, art: lobby.artTwinOrSuit },
   { id: 'tripleheads', name: 'Triple Heads', cat: 'table', blurb: 'Three coins · three heads pays 6.68× · 96% return', mod: tripleHeads, art: lobby.artTripleHeads },
   { id: 'majoritycoins', name: 'Majority Coins', cat: 'table', blurb: 'Three coins · two or three heads pays 0.92× · 96% return', mod: majorityCoins, art: lobby.artMajorityCoins },
+  { id: 'doubleheads', name: 'Double Heads', cat: 'table', blurb: 'Two coins · two heads pays 2.84× · 96% return', mod: doubleHeads, art: lobby.artDoubleHeads },
+  { id: 'bigdie', name: 'Big Die', cat: 'table', blurb: 'One die · a 5 or 6 pays 1.88× · 96% return', mod: bigDie, art: lobby.artBigDie },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -273,6 +277,8 @@ TRACK_FOR.luckyseven = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';
 TRACK_FOR.majoritycoins = 'lounge';
+TRACK_FOR.doubleheads = 'lounge';
+TRACK_FOR.bigdie = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
