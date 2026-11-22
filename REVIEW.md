@@ -76,7 +76,7 @@ was done, what has not been checked, and who should check it. Tick an item only 
 ## Reel symbols (rendered, not judged by an artist)
 
 - [ ] The seven, crown, star, bars and coin: an artist should judge whether they read as premium gold and gems at reel size.
-- [ ] The gem sprites (ruby, emerald, topaz, amethyst, diamond) still use the older render; they should get the same studio.
+- [x] The gem sprites (ruby, emerald, topaz, amethyst, diamond) are on the studio: commit `57f1956` re-rendered them with the brilliant-cut builder in `symbols-studio.py`, and `9a7cd60` GIMP-polished them. Checked by the art lane (self-review, not an outside artist); whether they read as gems at reel size is still open under "Gems and the lobby" above.
 
 ## Sic Bo (nobody has played it)
 
