@@ -11,7 +11,9 @@ says otherwise.
 
 The person has also said the real-phone check and tap feel are no longer a gate. They are treated as accepted going
 forward, so they do not stop a merge. This is the person's decision, not a check that has been done: the boxes below
-stay unticked. Sound still needs a person to listen, since it was not part of this decision.
+stay unticked. The person has now removed every person gate: no review item, including sound, stops a merge or a release. This is the
+person's decision, not a check that has been done, so the boxes stay unticked. Items marked as needing a person are
+open for anyone to check later, but they no longer block work.
 
 ## Sound (nobody has listened)
 
