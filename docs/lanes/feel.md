@@ -116,6 +116,13 @@ spin-start forcing exists. The game code is unchanged.
 - Music loops, particles, win celebrations: already in place (four tracks, sparkles and the coin shower, the big-win banner).
 - Not started: a music loop per game beyond the four tracks, and new particle effects.
 
+## Running without people in the loop (2026-11-22)
+
+- This lane's work does not wait on a person. Decisions are made in the lane, recorded here, and merged to `main`.
+- Not removable from the lane: the listening review (REVIEW.md) needs a human's ears. The harness permission checks
+  are the user's controls; the lane does not change them.
+- Open broader items, worked without sign-off: more music beyond the four tracks, and new particle effects.
+
 ## Changes to goal
 
 - 2026-11-22: narrowed at the user's request. The listening review of the sound is out of scope for this lane and stays

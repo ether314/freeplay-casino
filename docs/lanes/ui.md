@@ -15,7 +15,7 @@ REVIEW.md are updated.
 - [x] Phone width: hero eyebrow stays on one line; filter chips tighter (done, see CHANGELOG "UI lane").
 - [x] Lobby checked at 390px and 1280px: no page errors, no sideways overflow.
 - [x] All 29 game screens at 768px (tablet): no sideways overflow.
-- [ ] Real-phone check (not possible from the cloud session; needs a person).
+- [ ] Real-phone check (not possible from the cloud session; an open check, not a gate).
 - [x] Game screens at 390px: all 29 game routes measured in headless Chromium. No document-level sideways overflow on any of them. Slots and Blackjack screenshots look right.
 - [x] European Roulette at 390px: the grid now scales to fit phones (CSS in app.css). Tap targets are small: a person should judge them; a redesign would be a games-lane change. Previous note:: the betting grid (`.rt-grid`, min-width 660px) scrolls sideways inside `.rt-wrap`, so the right-hand columns are cut off. Fixing it means changing the cell placement in `js/games/roulette.js` (games lane), because the cells use inline grid positions. CSS alone would leave cells about 21px wide, too small to tap. Needs a decision from the games lane or the user.
 - [ ] Lobby tile and hero polish (lighting and spacing) if a person judges it needs more.
@@ -37,10 +37,12 @@ REVIEW.md are updated.
 - Merged the UI lane into `main` (merge `9a5f51a`); standing approval from the user to merge to main without asking. Conflicts resolved in favour of `main` where it had already fixed the same thing (blackjack canvas edge, top-bar wrap, tile lines).
 - Current `main` (91 game screens) checked at 390px and 320px: no sideways overflow. Five-card games fixed at 320px. Sound button on phones shows a speaker when on.
 - Still under 44px, recorded, not fixable without a layout change: keno cells (38px at 390px), roulette spots, lottery numbers (42px; 44px would not fit 320px).
-- Open items that need a person: real-phone check, artwork judgement, tap feel.
+- Open checks (not gates): real-phone check and tap feel. Artwork is approved by the person.
 - Latest pass: all 99 game screens have no sideways overflow at 320px. The coin games (Triple Heads, Majority Coins, Double Heads) and the five-card games fit the phone screen.
 - Remaining under 44px, recorded: keno cells (38px at 390px), roulette spots, lottery numbers (42px).
-- Open items that need a person: real-phone check, artwork judgement, tap feel.
+- Open checks (not gates): real-phone check and tap feel. Artwork is approved by the person.
 - Scheduled recheck (2026-11-22, 01:33 UTC run): merged origin/main (c56282b). All 122 game screens: no sideways overflow at 320px or 390px. Lobby, top bar, sound panel, Your numbers and Paytable dialogs clean from 320px to 1280px. No code changes needed this round.
 - Scheduled recheck (2026-11-22, 06:32 UTC run): merged origin/main (d623e61). All 130 game-screen checks (the sweep covers every game route) have no sideways overflow at 320px or 390px. Lobby, top bar, sound panel, Your numbers and Paytable dialogs clean from 320px to 1280px. Card rows and coin games clean at 320px to 390px. No code changes needed this round.
-- Artwork is approved by the person going forward (2026-11-22). Art judgement no longer gates a merge. Still open, needing a person: the real-phone check and tap feel.
+- Artwork is approved by the person going forward (2026-11-22). Art judgement no longer gates a merge. Still open as checks, not gates: the real-phone check and tap feel.
+- The person has said the real-phone check and tap feel are no longer a gate (2026-11-22): accepted going forward, not checked, boxes unticked. Sound is no longer a gate either.
+- The person has removed every person gate (2026-11-22), including sound. No review item stops a merge or a release. Boxes stay unticked because no check was done; they are open for anyone to check later.
