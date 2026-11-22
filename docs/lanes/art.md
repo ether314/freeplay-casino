@@ -116,6 +116,12 @@ there are fewer, add concrete ones before starting work.
   licence texts, which should stay. Proven both ways: with `assets/bg-pitch.svg` removed it reports MISSING and a 404 on the penalty route (exit 1), and with it restored
   it is clean (exit 0). Its first version had two bugs of its own (it read `tools/assets/horses.py` in a comment as a missing asset, and a bare `assets/` in a comment made
   every file look referenced), both fixed before this entry. `--static` skips the crawl; `--routes=a,b` limits it.
+- [x] App icon set: the favicon was a flat two-shape crown, and there was no touch icon, theme colour or manifest. `tools/assets/icons.py` now draws a jeweled gold crown with a
+  glow on the brand violet (`assets/favicon.svg`, rounded) and a full-bleed `assets/icon-maskable.svg` with the crown inside the safe zone. The PNGs are rendered from them
+  with `render-svg.cjs` and ImageMagick: `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` and `apple-touch-icon.png` (180). `assets/manifest.webmanifest` lists them
+  (in `assets/`, not the repo root, because the Dockerfile copies only `index.html`, `css`, `js` and `assets`), and `index.html` gains a `theme-color` meta and the touch-icon
+  and manifest links. Chrome's own manifest parser reports no errors and resolves all four icons. See `screenshots/asset-icon.png` (both versions, and the icon at 16, 32 and
+  64 px). To regenerate the PNGs: `python3 tools/assets/icons.py`, then `node tools/assets/render-svg.cjs 512 512 <dir> assets/favicon.svg assets/icon-maskable.svg` and resize.
 - [ ] Reproducible stage screenshots: the `stage-*.png` and `asset-*.png` files were made with ad-hoc scripts. Add `tools/assets/shots.cjs`, which regenerates the idle
   (no-play) stage screenshots for the games with a backdrop, so the next agent can refresh them after changing one.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
@@ -134,6 +140,7 @@ Every generator in `tools/assets/` and the files it writes. Regenerating is dete
 | `girls.py` | Python | `assets/girls/*.svg`: the eight busts and the scatter `star.svg` |
 | `coinfaces.py` | Python | `assets/coin-face-gold.svg` and `coin-face-cyan.svg` (Coin Flip) |
 | `horses.py` | Python | `assets/horse-1.svg` to `horse-6.svg` (the Horse Race runners) |
+| `icons.py` | Python | `assets/favicon.svg` and `icon-maskable.svg`; the PNGs `icon-192`, `icon-512`, `icon-maskable-512` and `apple-touch-icon` are rendered from them (see the App icon set entry) |
 | `symbols-studio.py` (with `studio.py`) | `bpy` | `assets/3d/{seven,crown,star,bars,coin-gold,gem-*}.glb` and the reel sprites `assets/symbols-3d/*.png` (pass names after `--`; `--export-only` skips the render) |
 | `coin.py`, `gem.py`, `symbols3d.py`, `sprite.py`, `preview.py` | `bpy` | The earlier per-model builders, kept for reference; main's studio pipeline above is the one in use |
 | `gimp/polish-all.sh` (`polish.sh`, `polish.scm`) | GIMP 2.10 | Re-polishes `assets/symbols-3d/*.png` in place (sharpen and a saturation lift) |

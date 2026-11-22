@@ -1,7 +1,7 @@
 // Checks that every asset the app refers to exists and loads.
 //
 // A missing image, model or font does not raise a page error, so tools/playtest/smoke.cjs cannot see it. Two passes:
-//   1. Static: every literal `assets/...` path in js/, css/ and index.html must exist on disk. A path that stops at a `${...}` template (for example
+//   1. Static: every literal `assets/...` path in js/, css/ and index.html, and every icon in assets/manifest.webmanifest, must exist on disk. A path that stops at a `${...}` template (for example
 //      `assets/symbols/${name}.svg`) or at a folder name counts as a reference to the whole folder, so those folders are not reported as unused.
 //   2. Crawl: visit every route linked from the lobby and report any response with a 4xx or 5xx status and any request that failed.
 // It also lists files under assets/ that nothing refers to. That is a report, not a verdict: a file can be referenced in a way a text search cannot see.
@@ -39,6 +39,15 @@ for (const file of sources) {
     ref = ref.replace(/[.\/]+$/, '');
     if (!literal.has(ref)) literal.set(ref, new Set());
     literal.get(ref).add(rel(file));
+  }
+}
+// the web manifest names its icons relative to its own folder (assets/), so they have no `assets/` prefix for the search above to find
+const manifestPath = path.join(root, 'assets', 'manifest.webmanifest');
+if (fs.existsSync(manifestPath)) {
+  for (const icon of JSON.parse(fs.readFileSync(manifestPath, 'utf8')).icons || []) {
+    const ref = 'assets/' + icon.src.replace(/^\.\//, '');
+    if (!literal.has(ref)) literal.set(ref, new Set());
+    literal.get(ref).add('assets/manifest.webmanifest');
   }
 }
 let failures = 0;

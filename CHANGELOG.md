@@ -3,6 +3,19 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: a proper app icon, and Freeplay on a phone's home screen
+
+- The browser-tab icon was a flat two-shape crown, and there was no touch icon, theme colour or web manifest. There is now a jeweled gold crown with a warm
+  glow on the brand violet, as the tab icon, as a full-bleed maskable version (the crown sits inside the safe zone so any mask shape keeps it whole), and as the
+  Apple touch icon and the 192 and 512 px icons in a web manifest. The browser's address bar and a phone's "add to home screen" now show it, and the bar takes the
+  app's violet as its theme colour.
+- New: `tools/assets/icons.py` (writes `assets/favicon.svg` and `assets/icon-maskable.svg`), the four PNGs, and `assets/manifest.webmanifest`, which sits in
+  `assets/` because the Dockerfile copies only `index.html`, `css`, `js` and `assets`. The only change to a shared file is three tags in the `<head>` of
+  `index.html` (a ui-lane file, announced): a theme-color meta, the touch icon and the manifest link. No service worker was added, so this does not make the app
+  work offline.
+- Checked: Chrome's own manifest parser reports no errors and resolves all four icons, the theme colour and touch icon are found, the asset checker passes, and the icon
+  is recognisable at 32 and 64 px (`screenshots/asset-icon.png`). Not checked: a real phone's home screen, iOS, and a person's eye.
+
 ## Art lane: tails coins now show tails in ten more coin games
 
 - Bug fix, a wider cousin of the Coin Flip fix: ten more coin games share the same 3D coin (Quad Heads, Triple Heads, Majority Coins, Exactly
