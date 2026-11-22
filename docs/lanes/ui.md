@@ -31,3 +31,10 @@ REVIEW.md are updated.
 - [x] Phone widths 320, 360, 390 (and 768, 1024, 1280): lobby, top bar, sound panel, Your numbers and Paytable dialogs, and all 29 game screens have no sideways overflow. Paytables: no clipped cell at 320 or 390px.
 - [x] Chuck-a-luck fits at 360px (dice are smaller on phones).
 - [x] Roulette on desktop (1280px): the 3D wheel no longer sits on a faint rectangular canvas edge (fixed; see the next note). Previous note:, the same kind as blackjack. The cause is the canvas clear colour in `js/wheel3d.js`, not in any lane's list. Needs an owner for that file. Keno at 1280px: no issues found.
+
+## Session log: merge and 320px pass
+
+- Merged the UI lane into `main` (merge `9a5f51a`); standing approval from the user to merge to main without asking. Conflicts resolved in favour of `main` where it had already fixed the same thing (blackjack canvas edge, top-bar wrap, tile lines).
+- Current `main` (91 game screens) checked at 390px and 320px: no sideways overflow. Five-card games fixed at 320px. Sound button on phones shows a speaker when on.
+- Still under 44px, recorded, not fixable without a layout change: keno cells (38px at 390px), roulette spots, lottery numbers (42px; 44px would not fit 320px).
+- Open items that need a person: real-phone check, artwork judgement, tap feel.
