@@ -153,9 +153,19 @@ there are fewer, add concrete ones before starting work.
   felt and dice rules and 99 with everything, four interleaved runs each with overlapping ranges: about 12% fewer frames at that extreme, on a page whose 95th-percentile frame was already
   about 100 ms before any of this. The lobby tile backdrops total about 20 KB gzipped. Not measured on a phone or a real GPU. If it ever matters, the lever is `content-visibility: auto` on
   the tiles (a ui-lane change) or pre-rasterized images in place of the SVGs' filters.
-- [ ] 3D reel motion check: `REVIEW.md` lists "Gem Rush 3D HD and the sin machines: the reels spin, slow, stop, and land on the right symbols" as unwatched. Spin Gem Rush 3D, Gem Rush 3D HD
-  and Vault Rush 3D headlessly, capture frames during the spin and at rest, and check that the symbols the reels stop on are the ones the game reports as the result. Record the
-  evidence in REVIEW.md as an art-lane (headless) check, not a person's.
+- [x] 3D reel motion check (2026-11-22): `tools/assets/check-reels.cjs` forces a known spin (the five stops queued as the next RNG draws), computes the expected grid and wins with the game's own
+  `gridAt` and `evaluate`, spins Gem Rush 3D, Gem Rush 3D HD and Vault Rush 3D (a win and a no-win each), and asserts that the win line names every expected count (or says "No win"),
+  and that the reels moved mid-spin and were at rest afterwards. It also writes the drums at rest beside the expected symbols for a person or agent to read: I read the pairs for all six spins: 60 of 60 cells matched across Gem Rush 3D and the HD game (two spins each), 15 of 15 in Vault Rush's no-win spin, and every cell the win lines
+  left visible in its win spin (the glow hides a few). See `screenshots/reels-landing-check.png`. The assertions pass on main and fail (11 failures, exit 1) when the game ignores the
+  forced RNG, so a pass means something. The motion rule first used one pair of frames and a random starting grid made it flaky (a short-travel spin read 10.9), so it now uses the largest
+  change between any two mid-spin frames. Not covered: a person watching the spin for feel, and the flat DOM-reel machines (Gem Rush, the seven sins and the girls machine all mount `slots.js`, not these drums), which
+  are next in the queue. (An earlier draft of this entry said the sin machines share the 3D engine: they do not.)
+- [ ] Flat reel landing check: extend `check-reels.cjs` to the machines that mount `slots.js` (Gem Rush, the seven sins, the girls machine and the other classic slots). Their reels are DOM
+  `<img>` elements, so the check can read the landed symbols straight from the page and compare them with `gridAt`'s expected grid through each machine's file map (`SIN_FILES`,
+  `GIRL_FILES`), with no image reading at all. Done when it passes on every one and fails when the forced RNG is ignored.
+- [ ] Contrast of text over the new backdrops: the stage messages, labels and tile titles now sit on illustrated backgrounds. For each game with a backdrop, sample the background pixels
+  behind each visible text element in a screenshot, compute the WCAG contrast ratio against the element's colour, and list anything under 4.5 (3 for large text). Fix the worst with a
+  scrim or a darker backdrop stop, and record the table.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
 - [x] Girls scatter: the ninth file, `assets/girls/star.svg`, is the Girls machine's scatter, not a bust, and was a plain gold star that did not
@@ -179,6 +189,7 @@ Every generator in `tools/assets/` and the files it writes. Regenerating is dete
 | `check-assets.cjs` | Playwright | Nothing: it reports missing or failing asset references (static and crawl) and unreferenced files (exit code 1 on a failure) |
 | `shot.cjs` | Playwright | PNG screenshots of routes as they load: `node tools/assets/shot.cjs <out-dir> <width> <height> [--prefix=stage-] [routeId ...]` |
 | `check-hero-orbit.cjs` | Playwright | Nothing: it reports lobby hero frames in which a model is cut off by the card's edge (exit code 1 if any) |
+| `check-reels.cjs` | Playwright (and ImageMagick for the images) | Nothing in the repo: it forces a spin on each 3D reel game, asserts the result text and the reel motion, and writes comparison images to a folder |
 | `check-3d-flat.cjs` | Playwright | Nothing: it reports `preserve-3d` elements that something flattened, on every route (exit code 1 if any) |
 | `render-svg.cjs` | Playwright | A PNG preview of any SVG (`node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...`) |
 
