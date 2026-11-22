@@ -19,13 +19,16 @@ was done, what has not been checked, and who should check it. Tick an item only 
 - [ ] Baccarat: the two hands are dealt one card at a time, in the order Player, Banker, Player, Banker, then the third cards. The
       totals update as each card lands, and the winning hand glows.
 
-## Mini-games (features lane: nobody has played them)
+## Mini-games (features lane)
+
+Merge gate: the automated checks (smoke on every game, the headless touch run, the storage-blocked run and the 390px width check). Items marked [ ] below are non-blocking follow-ups for a person, not part of the gate, and none of them is claimed as done.
 
 - [x] Whack-a-Gem: gems, crowns and bombs are easy to tell apart; the 30-second pace feels right; the hit area is big enough on a phone. Owner review passed, 2026-11-22.
 - [x] Stack Tower: the slab speed rises fairly; a perfect drop reads as perfect; the falling offcuts look right; Space and taps both drop. Owner review passed, 2026-11-22.
 - [ ] Touch (headless phone profile, real touch events): Whack-a-Gem, Stack Tower, Gem Pairs and Quick Draw respond to taps, and no sideways scroll at 390px. Checked headless only; a person still needs to try it on a phone.
 - [x] Progress page: the chip history reads clearly; the achievement toast appears once per unlock and not on reload. Owner review passed, 2026-11-22.
 - [x] Quick Draw and Gem Pairs: feel reviewed by the owner, 2026-11-22.
+- [ ] Gem Catch: the basket slides smoothly under a mouse, a touch drag and the arrow keys; the falling pace feels fair; a bomb and a missed gem both read as a lost life. Non-blocking follow-up; automated checks passed.
 
 ## Visual polish (no full pass has been done)
 
