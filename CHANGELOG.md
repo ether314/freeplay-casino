@@ -65,7 +65,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, sixty-two new games
+## Unreleased: games lane, sixty-three new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -186,6 +186,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   216 rolls (`tools/simulate-allsame.mjs`).
 - **Double Ace** (table, card): two cards; both aces (12 of 2,652 ordered pairs) pay 211.16:1. Return 96.0000%, exact
   (`tools/simulate-doubleace.mjs`).
+- **Quad Heads** (table, coins): four fair coins; all four heads (1 in 16) pays 14.36:1. Return 96.0000%, exact over all sixteen
+  outcomes (`tools/simulate-quadheads.mjs`).
 - **Two Dice Total** (dice): pick a total of two dice from 2 to 12; each total pays its odds. Return 96.00% on most totals and
   95.97% on 5 and 9, because payouts are rounded down to whole cents (`tools/simulate-twodice.mjs`).
 - **Lucky Five** (slot): five reels, three paylines, each line pays its own bet from the left. Return 96.1906%, exact over all
@@ -806,6 +808,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - Phone touch targets: the filter chips, sound button, brand link, back and Paytable links, all buttons, bet steppers and the slot Turbo and Auto buttons are at least 44px.
 - Phones 320px and narrower: five-card games (Five Card Deal, Red Five, Aces Five) fit the screen. Their card rows scale down instead of running 12px past the edge.
 - Sound on phones: the sound button shows a speaker, not the level bars, which read as "..." beside the options button. Wider screens keep the level bars.
+- Coin games on the narrowest phones (320px): the coins are 72px, so all three coins fit. The games set their own coin size inline, so the sizes use !important.
 - Coin games on phones (Triple Heads, Majority Coins, Double Heads): the coins are sized to fit the screen. They ran 168px past the edge at 390px.
 - Minigames and marble picks: their "back" links and marble buttons are 44px tall on phones.
 - Keyboard focus on a game tile is a lavender ring that keeps the tile's rounded corners (the old focus style squared them off).
