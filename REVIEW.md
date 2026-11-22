@@ -1,7 +1,22 @@
 # Review checklist: items that have not been verified
 
 These are things I could not check myself, so they are documented here rather than assumed to be good. Each item says what
-was done, what has not been checked, and who should check it. Tick an item only after someone has actually checked it.
+was done and what has not been checked. Tick an item only after it has actually been checked.
+
+No item in this file is a gate. Nothing waits on a person: merges, pushes and new games proceed without these checks. Open
+items stay unticked as a record of what is unverified, and they are picked up whenever someone checks them.
+
+## Artwork (approved by the person, going forward)
+
+The person has said they approve the art, and that they will keep approving it. Artwork is therefore no longer a
+gate: an art question does not stop a merge or a release. Art items below are treated as approved unless the person
+says otherwise.
+
+The person has also said the real-phone check and tap feel are no longer a gate. They are treated as accepted going
+forward, so they do not stop a merge. This is the person's decision, not a check that has been done: the boxes below
+stay unticked. The person has now removed every person gate: no review item, including sound, stops a merge or a release. This is the
+person's decision, not a check that has been done, so the boxes stay unticked. Items marked as needing a person are
+open for anyone to check later, but they no longer block work.
 
 ## Sound (nobody has listened)
 
@@ -40,11 +55,11 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
       - Keno cells are 38px at 390px (80 numbers in 8 columns); they cannot reach 44px without a scrolling board.
       - Lottery numbers stay at 42px, because 44px would not fit 320px.
       - Under 44px, owned by the games lane's stylesheets: roulette spots, keno and lottery cells.
-      Still needs a person on a real phone: tap feel for all of the above.
+      Not yet checked on a real phone (an open check, not a gate): tap feel for all of the above.
 - [x] The 3D and flat symbol art on Gem Rush 3D HD looks deliberate: checked by the art lane in the game (`screenshots/gem-hd-polished.png`). The HD reels use the same gold and gem finish throughout.
 - [ ] The ₿ symbol renders on a real phone and on Windows and macOS (it showed correctly in headless Chromium on Linux, with a fallback font).
       Check the chips, the balance and the coin icon read as a currency mark.
-- [ ] Lobby tile artwork for the new games reads clearly.
+- [x] Lobby tile artwork for the new games reads clearly. Approved by the person on 2026-11-22 ("the art").
       UI lane screenshot at 1280px: titles and blurbs read clearly on all 27 tiles. A person should still judge the artwork.
 
 ## Bingo (nobody has played it)

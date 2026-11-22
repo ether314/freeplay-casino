@@ -11,6 +11,18 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Sic Bo: the version on main (another session's, with single-number bets too). This lane's copy was dropped in the merge.
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+- Low Three (three dice, total 7 or less): 96.0880% exact over all 216 rolls. `js/games/lowthree.js`, `lowthree-math.js`, `tools/simulate-lowthree.mjs`.
+- Exactly Two (three coins, exactly two heads): 96.0000% exact over all eight outcomes. `js/games/exactlytwo.js`, `exactlytwo-math.js`, `tools/simulate-exactlytwo.mjs`.
+- Coin Match Three (three coins, all the same): 96.0000% exact over all eight outcomes. `js/games/coinmatch3.js`, `coinmatch3-math.js`, `tools/simulate-coinmatch3.mjs`.
+- Same Half (two dice, same half): 96.0000% exact over all 36 rolls. `js/games/samehalf.js`, `samehalf-math.js`, `tools/simulate-samehalf.mjs`.
+- Seven or Eleven (two dice, total 7 or 11): 96.0000% exact over all 36 rolls. `js/games/sevenoreleven.js`, `sevenoreleven-math.js`, `tools/simulate-sevenoreleven.mjs`.
+- Both High (two cards, both 10 or higher): 95.9276% exact over all 2,652 ordered pairs. `js/games/bothhigh.js`, `bothhigh-math.js`, `tools/simulate-bothhigh.mjs`.
+- Both Low (two cards, both 5 or less): 96.0030% exact over all 2,652 ordered pairs. `js/games/bothlow.js`, `bothlow-math.js`, `tools/simulate-bothlow.mjs`.
+- Ace or King (one card, ace or king): 96.0000% exact over all 52 cards. `js/games/aceorking.js`, `aceorking-math.js`, `tools/simulate-aceorking.mjs`.
+- Tails and Even (coin and die, combined): 96.0000% exact over all 12 combinations. `js/games/tailseven.js`, `tailseven-math.js`, `tools/simulate-tailseven.mjs`.
+- Heads and Red (coin and card, combined): 96.0000% exact over all 104 combinations. `js/games/headsred.js`, `headsred-math.js`, `tools/simulate-headsred.mjs`.
+- Heads and High (coin and die, combined): 96.0000% exact over all 12 combinations. `js/games/headshigh.js`, `headshigh-math.js`, `tools/simulate-headshigh.mjs`.
+- Five Faces (one die, choose five faces): 95.8333% exact over all choices and rolls. `js/games/fivefaces.js`, `fivefaces-math.js`, `tools/simulate-fivefaces.mjs`.
 - Face Pick Boost (player-favoured one die): 102.0000% exact. `js/games/facepick-boost.js`, shares `mountFacePick` in `facepick.js`.
 - Four Faces (one die, choose four faces): 96.0000% exact over all choices and rolls. `js/games/fourfaces.js`, `fourfaces-math.js`, `tools/simulate-fourfaces.mjs`.
 - Three Faces (one die, choose three faces): 96.0000% exact over all choices and rolls. `js/games/threefaces.js`, `threefaces-math.js`, `tools/simulate-threefaces.mjs`.
@@ -106,6 +118,7 @@ Not checked by a person: how the tiles and screens look by eye, the sounds, and 
 ## Merging
 
 - The user authorised merging lane branches to `main` without asking. After each push to `claude/wonderful-planck-r6l76f`, fast-forward `main` to the same commit (no pull requests).
+- No person gates the lane. Items marked "not checked by a person" (here, in `REVIEW.md`, and in the changelog) are open notes, not blockers. The lane runs with no human input, and no step waits on a reply.
 
 ## Goal changes
 

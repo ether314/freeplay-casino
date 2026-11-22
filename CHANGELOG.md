@@ -62,6 +62,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Result glow on every game:** a round that returns more than the stake gets a short gold glow on its stage; a round
   that returns less gets a brief dim. A push shows nothing. Off with reduced motion.
 - **Spin shimmer:** the slot machines (Gem Rush, the Sins, Vault Rush) get a light sheen across the cabinet while a spin runs.
+- **Screen transition:** the lobby and each game fade and rise in when you change screen. Off with reduced motion.
 - **Slot loss sound:** a losing spin on the slot machines (Gem Rush, the Sins, Vault Rush) now plays the lose sound. Before, only wins made a sound.
 - **Crash climb tick:** a soft tick every 0.4 s while the multiplier climbs, so the climb has sound.
 - Sound stays as before: each game already had its win and loss sounds, and the Sound button still mutes everything.
@@ -72,7 +73,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, seventy-six new games
+## Unreleased: games lane, eighty-eight new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -221,6 +222,30 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   choices and rolls (`tools/simulate-fourfaces.mjs`).
 - **Face Pick Boost** (player-favoured, dice): Face Pick at 5.12:1 for your face. Return 102.0000%, exact
   (`tools/simulate-facepick.mjs`).
+- **Five Faces** (table, dice): choose five faces; if one comes up (5 in 6) the bet pays 0.15:1. Return 95.8333%, exact over all
+  choices and rolls (`tools/simulate-fivefaces.mjs`).
+- **Heads and High** (table, coin and die): flip a coin and roll a die; heads with a 4, 5 or 6 pays 2.84:1. Return 96.0000%,
+  exact over all 12 combinations (`tools/simulate-headshigh.mjs`).
+- **Heads and Red** (table, coin and card): flip a coin and draw a card; heads with a red card pays 2.84:1. Return 96.0000%,
+  exact over all 104 combinations (`tools/simulate-headsred.mjs`).
+- **Tails and Even** (table, coin and die): flip a coin and roll a die; tails with a 2, 4 or 6 pays 2.84:1. Return 96.0000%,
+  exact over all 12 combinations (`tools/simulate-tailseven.mjs`).
+- **Ace or King** (table, card): one card; an ace or a king (8 of 52) pays 5.24:1. Return 96.0000%, exact over all 52 cards
+  (`tools/simulate-aceorking.mjs`).
+- **Both Low** (table, card): two cards; both values 5 or less (380 of 2,652 ordered pairs) pays 5.7:1. Return 96.0030%, exact
+  (`tools/simulate-bothlow.mjs`).
+- **Both High** (table, card): two cards; both 10 or higher (240 of 2,652 ordered pairs) pays 9.6:1. Return 95.9276%, exact
+  (`tools/simulate-bothhigh.mjs`).
+- **Seven or Eleven** (table, dice): roll two dice; a total of 7 or 11 (8 of 36 rolls) pays 3.32:1. Return 96.0000%, exact over
+  all 36 rolls (`tools/simulate-sevenoreleven.mjs`).
+- **Same Half** (table, dice): roll two dice; both 1 to 3 or both 4 to 6 (18 of 36 rolls) pays 0.92:1. Return 96.0000%,
+  exact over all 36 rolls (`tools/simulate-samehalf.mjs`).
+- **Coin Match Three** (table, coins): three fair coins; all the same (2 of 8 outcomes) pays 2.84:1. Return 96.0000%, exact
+  (`tools/simulate-coinmatch3.mjs`).
+- **Exactly Two** (table, coins): three fair coins; exactly two heads (3 of 8 outcomes) pays 1.56:1. Return 96.0000%, exact
+  (`tools/simulate-exactlytwo.mjs`).
+- **Low Three** (table, dice): roll three dice; a total of 7 or less (35 of 216 rolls) pays 4.93:1. Return 96.0880%, exact over
+  all 216 rolls (`tools/simulate-lowthree.mjs`).
 - **Two Dice Total** (dice): pick a total of two dice from 2 to 12; each total pays its odds. Return 96.00% on most totals and
   95.97% on 5 and 9, because payouts are rounded down to whole cents (`tools/simulate-twodice.mjs`).
 - **Lucky Five** (slot): five reels, three paylines, each line pays its own bet from the left. Return 96.1906%, exact over all

@@ -57,6 +57,18 @@ import * as twoFaces from './games/twofaces.js';
 import * as threeFaces from './games/threefaces.js';
 import * as fourFaces from './games/fourfaces.js';
 import * as facePickBoost from './games/facepick-boost.js';
+import * as fiveFaces from './games/fivefaces.js';
+import * as headsHigh from './games/headshigh.js';
+import * as headsRed from './games/headsred.js';
+import * as tailsEven from './games/tailseven.js';
+import * as aceOrKing from './games/aceorking.js';
+import * as bothLow from './games/bothlow.js';
+import * as bothHigh from './games/bothhigh.js';
+import * as sevenOrEleven from './games/sevenoreleven.js';
+import * as sameHalf from './games/samehalf.js';
+import * as coinMatch3 from './games/coinmatch3.js';
+import * as exactlyTwo from './games/exactlytwo.js';
+import * as lowThree from './games/lowthree.js';
 import * as sixSymbols from './games/symbols.js';
 import * as sixSymbolsBoost from './games/symbols-boost.js';
 import * as twodiceBoost from './games/twodice-boost.js';
@@ -238,6 +250,18 @@ const GAMES = [
   { id: 'threefaces', name: 'Three Faces', cat: 'table', blurb: 'One die · one of three faces pays 0.92× · 96% return', mod: threeFaces, art: lobby.artThreeFaces },
   { id: 'fourfaces', name: 'Four Faces', cat: 'table', blurb: 'One die · one of four faces pays 0.44× · 96% return', mod: fourFaces, art: lobby.artFourFaces },
   { id: 'facepickboost', name: 'Face Pick Boost', cat: 'bonus', blurb: 'Player-favoured · one die · 102% return', mod: facePickBoost, art: lobby.artFacePick },
+  { id: 'fivefaces', name: 'Five Faces', cat: 'table', blurb: 'One die · one of five faces pays 0.15× · 95.83% return', mod: fiveFaces, art: lobby.artFivefaces },
+  { id: 'headshigh', name: 'Heads and High', cat: 'table', blurb: 'Coin and die · heads with a 4 to 6 pays 2.84× · 96% return', mod: headsHigh, art: lobby.artHeadsHigh },
+  { id: 'headsred', name: 'Heads and Red', cat: 'table', blurb: 'Coin and card · heads with a red card pays 2.84× · 96% return', mod: headsRed, art: lobby.artHeadsRed },
+  { id: 'tailseven', name: 'Tails and Even', cat: 'table', blurb: 'Coin and die · tails with an even face pays 2.84× · 96% return', mod: tailsEven, art: lobby.artTailsEven },
+  { id: 'aceorking', name: 'Ace or King', cat: 'table', blurb: 'One card · an ace or a king pays 5.24× · 96% return', mod: aceOrKing, art: lobby.artAceOrKing },
+  { id: 'bothlow', name: 'Both Low', cat: 'table', blurb: 'Two cards · both 5 or low pays 5.7× · 96% return', mod: bothLow, art: lobby.artBothLow },
+  { id: 'bothhigh', name: 'Both High', cat: 'table', blurb: 'Two cards · both 10 or higher pays 9.6× · 95.93% return', mod: bothHigh, art: lobby.artBothHigh },
+  { id: 'sevenoreleven', name: 'Seven or Eleven', cat: 'table', blurb: 'Two dice · a 7 or 11 pays 3.32× · 96% return', mod: sevenOrEleven, art: lobby.artSevenOrEleven },
+  { id: 'samehalf', name: 'Same Half', cat: 'table', blurb: 'Two dice · both in the same half pays 0.92× · 96% return', mod: sameHalf, art: lobby.artSameHalf },
+  { id: 'coinmatch3', name: 'Coin Match Three', cat: 'table', blurb: 'Three coins · all the same pays 2.84× · 96% return', mod: coinMatch3, art: lobby.artCoinMatch3 },
+  { id: 'exactlytwo', name: 'Exactly Two', cat: 'table', blurb: 'Three coins · exactly two heads pays 1.56× · 96% return', mod: exactlyTwo, art: lobby.artExactlyTwo },
+  { id: 'lowthree', name: 'Low Three', cat: 'table', blurb: 'Three dice · a total of 7 or less pays 4.93× · 96% return', mod: lowThree, art: lobby.artLowThree },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -348,6 +372,18 @@ TRACK_FOR.twofaces = 'lounge';
 TRACK_FOR.threefaces = 'lounge';
 TRACK_FOR.fourfaces = 'lounge';
 TRACK_FOR.facepickboost = 'lounge';
+TRACK_FOR.fivefaces = 'lounge';
+TRACK_FOR.headshigh = 'lounge';
+TRACK_FOR.headsred = 'lounge';
+TRACK_FOR.tailseven = 'lounge';
+TRACK_FOR.aceorking = 'lounge';
+TRACK_FOR.bothlow = 'lounge';
+TRACK_FOR.bothhigh = 'lounge';
+TRACK_FOR.sevenoreleven = 'lounge';
+TRACK_FOR.samehalf = 'lounge';
+TRACK_FOR.coinmatch3 = 'lounge';
+TRACK_FOR.exactlytwo = 'lounge';
+TRACK_FOR.lowthree = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
