@@ -67,6 +67,7 @@ import * as bothHigh from './games/bothhigh.js';
 import * as sevenOrEleven from './games/sevenoreleven.js';
 import * as sameHalf from './games/samehalf.js';
 import * as coinMatch3 from './games/coinmatch3.js';
+import * as exactlyTwo from './games/exactlytwo.js';
 import * as sixSymbols from './games/symbols.js';
 import * as sixSymbolsBoost from './games/symbols-boost.js';
 import * as twodiceBoost from './games/twodice-boost.js';
@@ -258,6 +259,7 @@ const GAMES = [
   { id: 'sevenoreleven', name: 'Seven or Eleven', cat: 'table', blurb: 'Two dice · a 7 or 11 pays 3.32× · 96% return', mod: sevenOrEleven, art: lobby.artSevenOrEleven },
   { id: 'samehalf', name: 'Same Half', cat: 'table', blurb: 'Two dice · both in the same half pays 0.92× · 96% return', mod: sameHalf, art: lobby.artSameHalf },
   { id: 'coinmatch3', name: 'Coin Match Three', cat: 'table', blurb: 'Three coins · all the same pays 2.84× · 96% return', mod: coinMatch3, art: lobby.artCoinMatch3 },
+  { id: 'exactlytwo', name: 'Exactly Two', cat: 'table', blurb: 'Three coins · exactly two heads pays 1.56× · 96% return', mod: exactlyTwo, art: lobby.artExactlyTwo },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -378,6 +380,7 @@ TRACK_FOR.bothhigh = 'lounge';
 TRACK_FOR.sevenoreleven = 'lounge';
 TRACK_FOR.samehalf = 'lounge';
 TRACK_FOR.coinmatch3 = 'lounge';
+TRACK_FOR.exactlytwo = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
