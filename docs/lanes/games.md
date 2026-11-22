@@ -12,6 +12,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
 - Dice Run Boost (three dice, player-favoured 8.18:1): 102.0000% exact over all 216 rolls. `js/games/dicerun-boost.js`, shared screen in `dicerun.js`.
+- Star Pair Boost (ten tiles, three stars, both stars return 6.9×): 102.0000% exact over all 5,400 cases. `js/games/starpair-boost.js`, shared screen in `starpair.js`.
 - Star Pair (ten tiles, three stars, pick two): 96.0000% exact over all 5,400 layout and pick cases. `js/games/starpair.js`, `starpair-math.js`, `tools/simulate-starpair.mjs`.
 - Ace First Boost (cards turned until the first ace, player-favoured): 101.9803% exact over all 270,725 ace placements. `js/games/acefirst-boost.js`, shared screen in `acefirst.js`.
 - Ace First (cards turned until the first ace): 96.0014% exact over all 270,725 ace placements. `js/games/acefirst.js`, `acefirst-math.js`, `tools/simulate-acefirst.mjs`.
@@ -121,6 +122,17 @@ Not checked by a person: how the tiles and screens look by eye, the sounds, and 
 - No new stylesheet: `css/` belongs to the ui and feel lanes, so the new games reuse existing classes
   (`ck-*` dice, `hl-*` cards, `sc-*` grid, `dice-mode`, `bj-panel`).
 - Lobby art functions live in `js/lobby.js` (shared). Each new game adds one `art*` function and one `BADGE` entry.
+
+## Backlog
+
+Keep at least three open items here (see Working unattended in `docs/lanes/README.md`). Tick an item when its game plays
+in the lobby and its simulator matches the README.
+
+- [x] Star Pair Boost: player-favoured, both stars return 6.9×, which is exactly 102.0000%.
+- [ ] Low Three Boost: player-favoured, a total of 7 or less pays 5.29:1, about 101.92%.
+- [ ] A slot-type game that is not a one-line three-reel strip (held reels, or a two-row display), with a strip-enumeration simulator.
+- [ ] An instant-win game whose result is not a single pick (a two-step reveal), with exact enumeration.
+- [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
 
 ## Merging
 
