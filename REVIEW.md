@@ -30,17 +30,14 @@ was done, what has not been checked, and who should check it. Tick an item only 
 ## Visual polish (no full pass has been done)
 
 - [ ] Phone width (390px): every new game screen fits without sideways scrolling.
-      Measured in a headless browser: 18 game screens have no sideways overflow at 390px. Keno was screenshot and looks fine.
-      Not yet checked on a real phone or by a person.
-      UI lane, headless Chromium at 390px: the lobby has no sideways overflow, and the hero eyebrow stays on one line. The
-      The 29 game screens were measured at 390px with no page-level sideways overflow. European Roulette was the exception; the UI lane now scales its grid to fit phones (no games-lane change). Its cells are small, so a person should judge the tap targets. Earlier:
-      its betting grid scrolls sideways inside its own box, so the right-hand columns are cut off. The fix is in the games
-      lane's `js/games/roulette.js` (cell placement), not in CSS.
-      UI lane, widths 320 to 1280px (headless Chromium): no sideways overflow on the lobby, the top bar, the sound panel,
-      the Your numbers and Paytable dialogs, or any of the 29 game screens. Still unchecked by a person on a device.
-      UI lane, touch targets at 390px: the shared controls (filter chips, sound button, brand, back and Paytable links,
-      buttons, bet steppers, slot Turbo and Auto) are now at least 44px. Still under 44px in the games lane's own
-      stylesheets: keno cells, roulette spots, crash auto cash-out buttons. A person should judge these by touch.
+      UI lane, headless Chromium (the only check so far; not a real phone, not a person):
+      - Current `main`: all 91 game screens have no sideways overflow at 390px, and all 99 at 320px.
+      - The lobby, top bar, sound panel, Your numbers and Paytable dialogs are clean from 320px to 1280px.
+      - European Roulette: the betting grid scales to fit phones (its cells are small, 22 to 28px wide).
+      - Keno cells are 38px at 390px (80 numbers in 8 columns); they cannot reach 44px without a scrolling board.
+      - Lottery numbers stay at 42px, because 44px would not fit 320px.
+      - Under 44px, owned by the games lane's stylesheets: roulette spots, keno and lottery cells.
+      Still needs a person on a real phone: tap feel for all of the above.
 - [ ] The 3D and flat symbol art on Gem Rush 3D HD looks deliberate, not mixed by accident.
 - [ ] The ₿ symbol renders on a real phone and on Windows and macOS (it showed correctly in headless Chromium on Linux, with a fallback font).
       Check the chips, the balance and the coin icon read as a currency mark.
@@ -112,6 +109,7 @@ was done, what has not been checked, and who should check it. Tick an item only 
 
 - [ ] The search box is easy to find on a phone, and the per-filter counts read as useful rather than noisy.
 - [ ] The keyboard focus ring on a game tile is visible on every tile colour.
+      UI lane, headless: the focus ring is a white ring on a dark halo; checked on six tiles with purple, green, brown, red, blue and green art. A person should confirm on a real screen.
 
 ## Music (nobody has listened to Coin Rush)
 

@@ -119,7 +119,8 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
 .tile { position: relative; display: block; border-radius: 22px; padding: 3px; background: linear-gradient(145deg, #fff1b0, #c88a14 35%, #6a4000 60%, #f0c13a 85%, #fff1b0); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5); transition: transform 0.2s, box-shadow 0.2s; }
 /* keyboard focus keeps the card's own rounded corners (the global focus ring would square them off) */
-.tile:focus-visible { border-radius: 22px; outline: 3px solid #c5a8ff; outline-offset: 5px; }
+/* keyboard focus: a white ring on a dark halo, so it shows on every tile colour (gold blended into the gold tile border) */
+.tile:focus-visible { border-radius: 22px; outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 7px #120a33, 0 14px 34px rgba(0, 0, 0, 0.5); }
 .tile:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 36px rgba(247, 201, 72, 0.35); }
 .tile-frame { position: relative; overflow: hidden; border-radius: 19px 19px 0 0; }
 /* tiles in a row share one height: the info panel fills whatever the frame leaves, so no gold gap shows under short blurbs */
@@ -503,7 +504,6 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .game-search::placeholder { color: var(--muted); font-weight: 600; }
 .game-search:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 .no-match { text-align: center; margin: 24px 0; }
-.tile:focus-visible { outline: 3px solid var(--gold2); outline-offset: 5px; }
 .filter:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 
 /* Rendered 3D symbols on the tiles: the PNGs have more empty space around them than the vector art, so they are drawn a little larger. */
