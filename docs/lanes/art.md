@@ -37,8 +37,10 @@ there are fewer, add concrete ones before starting work.
 - [x] Horse Race track: `assets/bg-track.svg` (turf with mown stripes, lane rails, a start line and a checkered finish at 94%) wired to
   `.hr-track .hr-lane` in `css/scene.css`, stretched to the lane so the finish keeps its share of the width. See
   `screenshots/stage-horses.png`; a real race was run and the horses read on the turf.
-- [ ] Penalty pitch: a flat green rectangle and a pink keeper figure. Draw a pitch (mown stripes, goal mouth shadow, penalty spot) and a
-  better keeper as SVG from a script in `tools/assets/`, and use them in `js/games/penalty.js`.
+- [x] Penalty Shootout: `assets/bg-stadium.svg` (floodlights, a crowd and ad boards, seen through the net; 49 KB) and `assets/bg-pitch.svg`
+  (perspective stripes, goal line, six-yard and penalty boxes) wired in `css/scene.css`; a new keeper in `js/keeperart.js` (kit, gloves, hair)
+  that tilts into the dive through a `--dive` variable. See `screenshots/stage-penalty.png` (idle, and a dive) at 1280 px and 390 px; four
+  real kicks run, the keeper dived both ways, no page errors.
 - [ ] Coin Flip faces: the coin is a CSS gold disc with an "H". Render heads and tails faces with the studio coin
   (`symbols-studio.py`) and use them in place of the CSS coin.
 - [ ] Crown GLB weight: 3.0 MB. Add a decimate step for the export only (the sprite render keeps the full mesh) and
@@ -63,7 +65,7 @@ there are fewer, add concrete ones before starting work.
 - **Symbols and the coin:** `tools/assets/studio.py` (shared studio) and `symbols-studio.py` on main. They build
   the gems, seven, crown, star, bars and coin as GLB files and render the reel sprites. Main owns this; the older
   `gem.py`, `coin.py`, `sprite.py` and `preview.py` are kept for reference.
-- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg`, `assets/bg-vault.svg`, `assets/bg-table.svg`, `assets/bg-pegs.svg`, `assets/bg-crash.svg`, `assets/bg-pusher.svg` and `assets/bg-track.svg`. Seeded, so the
+- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg`, `assets/bg-vault.svg`, `assets/bg-table.svg`, `assets/bg-pegs.svg`, `assets/bg-crash.svg`, `assets/bg-pusher.svg`, `assets/bg-track.svg`, `assets/bg-stadium.svg` and `assets/bg-pitch.svg`. Seeded, so the
   output is stable.
 - **Previews:** `node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...` renders SVG to PNG with the
   Playwright Chromium (ImageMagick here has no SVG renderer).
@@ -100,6 +102,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - Added backdrops for Plinko (`bg-pegs.svg`) and Crash (`bg-crash.svg`).
 - Added backdrops for Pachinko and Coin Pusher, drawn into their canvases through the new `js/backdrop.js`.
 - Added a turf track with a finish line for the Horse Race lanes (`bg-track.svg`).
+- Gave Penalty Shootout a stadium, a perspective pitch and a goalkeeper that dives (`js/keeperart.js`).
 - Redrew the Lucky Wheel's face (`js/wheelart.js`, driven by the game's `SEGMENTS`) with a bulb rim, hub and labels that no longer collide.
 - Merged main, which had its own art track; main's versions of the shared art files were kept.
 - Fixed the GLB roughness export (`studio.export_glb`), re-exported seven, crown, star and bars, and regenerated their screenshots.

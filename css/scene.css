@@ -18,6 +18,15 @@ svg.pl-board { background: radial-gradient(ellipse at 50% 0%, rgba(123, 63, 228,
    stays at the same share of its width. horses.css loads after this file, so the selector is a little more specific. */
 .hr-track .hr-lane { background: url('../assets/bg-track.svg') 0 0 / 100% 100% no-repeat, #0f5e3a; }
 
+/* Penalty Shootout: a stadium behind the goal (floodlights, crowd and ad boards, seen through the net) and a perspective pitch with its
+   box lines. penalty.css loads after this file, so the selectors are a little more specific. The ball, the keeper, the zones and the
+   penalty spot are the game's own. */
+.penalty .pen-stage { background: url('../assets/bg-stadium.svg') center / cover no-repeat; border-radius: 18px; }
+.penalty .pen-pitch { background: url('../assets/bg-pitch.svg') 0 0 / 100% 100% no-repeat, #1b7d4c; }
+/* the keeper tilts into the dive: penalty.js sets --dive to -1 (left), 0 or 1 (right) along with the sideways slide */
+.penalty .pen-keeper { transform: translateX(-50%) rotate(calc(var(--dive, 0) * 52deg)); transform-origin: 50% 72%; transition: left 0.3s ease, transform 0.3s ease; }
+@media (prefers-reduced-motion: reduce) { .penalty .pen-keeper { transition: none; } }
+
 /* 3D slot */
 .scene3d { position: relative; width: 100%; aspect-ratio: 7.66 / 5.24; border-radius: 16px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #3a1f86, #0e0830 80%); }
 .scene3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

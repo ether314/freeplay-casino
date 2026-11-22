@@ -1,6 +1,6 @@
 # Generates the stage backdrops as SVG: assets/bg-gem.svg (Gem Rush), assets/bg-vault.svg (Vault Rush) and
 # assets/bg-table.svg (the felt on the card and table games), assets/bg-pegs.svg (the Plinko board) and assets/bg-crash.svg
-# (the Crash chart) and assets/bg-pusher.svg (the Coin Pusher cabinet; the canvas games draw it through js/backdrop.js) and assets/bg-track.svg (one Horse Race lane).
+# (the Crash chart) and assets/bg-pusher.svg (the Coin Pusher cabinet; the canvas games draw it through js/backdrop.js) assets/bg-track.svg (one Horse Race lane), and assets/bg-stadium.svg and assets/bg-pitch.svg (the Penalty Shootout).
 # Run with: python tools/assets/backdrops.py   (plain Python, no bpy needed). The layers, from back to front:
 # a glow behind the reels, light beams from above, soft bokeh, a faint grid of light on the floor, then the
 # foreground: faceted crystals (gem) or coin stacks and a vault wheel (vault). Seeded, so the output is stable.
@@ -335,9 +335,86 @@ def track_svg():
 '''
 
 
+def stadium_svg():
+    # The Penalty Shootout stage behind the goal, seen through the net: a night sky, floodlights with beams, a crowd of small heads in
+    # rows (a few holding up bright phones), and a strip of dark advertising boards at the foot. Sized 760 x 700 to match the stage's
+    # shape (the goal covers most of it, so the crowd and the lights show through the net and around its frame).
+    rng = random.Random(61)
+    w, h = 760, 700
+    palette = ["#3a2a6a", "#5a2a5a", "#2a3a6a", "#6a4a2a", "#2a5a5a", "#6a2a3a"]
+    heads, phones = [], []
+    for row in range(11):
+        y = 228 + row * 16
+        depth = row / 10  # 0 at the back (dark, small), 1 at the front (brighter, larger)
+        x = rng.uniform(-6, 10)
+        while x < w + 10:
+            r = 4.2 + depth * 2.4
+            heads.append(f'<circle cx="{f(x)}" cy="{f(y + rng.uniform(-3, 3))}" r="{f(r)}" fill="{rng.choice(palette)}" opacity="{f(0.30 + depth * 0.5)}"/>')
+            if rng.random() < 0.035:
+                phones.append(f'<circle cx="{f(x)}" cy="{f(y - 7)}" r="1.8" fill="{rng.choice(["#ffffff", "#fff0b0", "#bfe8ff"])}"/>')
+            x += rng.uniform(11, 16)
+    boards = "".join(f'<rect x="{i * 95}" y="404" width="93" height="22" fill="#0c1038"/><rect x="{i * 95}" y="404" width="93" height="3" fill="#ffd76a" opacity="{0.9 if i % 2 else 0.5}"/><rect x="{i * 95 + 14}" y="412" width="{30 + (i * 17) % 30}" height="6" rx="3" fill="#7be8ff" opacity=".45"/>' for i in range(9))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050216"/><stop offset=".6" stop-color="#150a3c"/><stop offset="1" stop-color="#2a1366"/></linearGradient>
+<radialGradient id="bloom" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="#fff2c8" stop-opacity=".5"/><stop offset="1" stop-color="#fff2c8" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".30"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
+<linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02010c" stop-opacity=".9"/><stop offset="1" stop-color="#02010c" stop-opacity="0"/></linearGradient>
+<filter id="soft" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="18"/></filter>
+<filter id="depth" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.3"/></filter>
+<filter id="spark" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="12"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/></filter>
+</defs>
+<rect width="{w}" height="{h}" fill="url(#sky)"/>
+<g filter="url(#soft)"><polygon points="40,50 100,50 330,420 -60,420" fill="url(#beam)"/><polygon points="660,50 720,50 820,420 430,420" fill="url(#beam)"/></g>
+<circle cx="70" cy="52" r="86" fill="url(#bloom)"/><circle cx="690" cy="52" r="86" fill="url(#bloom)"/>
+<g fill="#fff">{"".join(f'<circle cx="{cx + dx}" cy="{cy + dy}" r="4.2"/>' for cx in (70, 690) for dx in (-9, 0, 9) for cy, dy in ((52, -5), (52, 6)))}</g>
+<rect y="200" width="{w}" height="70" fill="url(#roof)"/>
+<g filter="url(#depth)">{"".join(heads)}</g>
+<g filter="url(#spark)" opacity=".8">{"".join(phones)}</g><g>{"".join(phones)}</g>
+<g>{boards}</g>
+<rect y="426" width="{w}" height="{h - 426}" fill="#07041a" opacity=".55"/>
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
+def pitch_svg():
+    # The Penalty Shootout pitch, seen from behind the penalty spot looking at the goal: mown stripes that fan out toward the viewer, the
+    # goal line, the six-yard box and the penalty box in perspective, and a pool of floodlight near the goal. Stretched to the pitch
+    # (preserveAspectRatio none), sized 1200 x 400. The penalty spot itself is the game's own element, at about 20% down.
+    w, h = 1200, 400
+    stripes = "".join(
+        f'<polygon points="{f(600 + (i - 8) * 64)},0 {f(600 + (i - 7) * 64)},0 {f(600 + (i - 7) * 160)},{h} {f(600 + (i - 8) * 160)},{h}" fill="#fff" opacity="{0.06 if i % 2 else 0.0}"/>'
+        for i in range(-2, 18)
+    )
+    lines = (
+        '<g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" opacity=".85">'
+        '<line x1="0" y1="10" x2="1200" y2="10" stroke-width="5"/>'
+        '<polyline points="460,10 436,52 764,52 740,10" stroke-width="4"/>'
+        '<polyline points="230,10 130,214 1070,214 970,10" stroke-width="4"/>'
+        '</g>'
+    )
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="none">
+<defs>
+<linearGradient id="turf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b7d4c"/><stop offset="1" stop-color="#14663d"/></linearGradient>
+<radialGradient id="light" cx=".5" cy="0" r=".7"><stop offset="0" stop-color="#fff6d8" stop-opacity=".30"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+<linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="14"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0"/></filter>
+</defs>
+<rect width="{w}" height="{h}" fill="url(#turf)"/>
+<g>{stripes}</g>
+{lines}
+<rect width="{w}" height="{h}" fill="url(#light)"/>
+<rect width="{w}" height="{h}" fill="url(#near)"/>
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
 def main():
     os.makedirs(ASSETS, exist_ok=True)
-    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg())):
+    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg()), ("bg-stadium.svg", stadium_svg()), ("bg-pitch.svg", pitch_svg())):
         path = os.path.join(ASSETS, name)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(svg)
