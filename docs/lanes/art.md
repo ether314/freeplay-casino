@@ -43,6 +43,20 @@ there are fewer, add concrete ones before starting work.
   real kicks run, the keeper dived both ways, no page errors.
 - [ ] Coin Flip faces: the coin is a CSS gold disc with an "H". Render heads and tails faces with the studio coin
   (`symbols-studio.py`) and use them in place of the CSS coin.
+- [x] Warm 3D light: decided to leave `makeEnvironment` alone. It is only the background (0x1a1033) that is violet; the lights are a warm key,
+  a warm front fill and a white floor. Gem Rush 3D and Vault Rush map flat sprites onto their drums, so the environment barely touches them, and
+  the two places with real metal (the 3D blackjack table and the roulette wheel's brass) read as gold in screenshots of the live games.
+- [x] Marble Race backdrop: `assets/bg-marbles.svg` (a toy-run cabinet: lights down both walls, a spotlight, a glowing finish band and a
+  checkered strip at the game's finish line, 87% down) drawn through `paintBackdrop` in `js/games/marbles.js`, with the old fill as the fallback.
+  See `screenshots/stage-marbles.png`; a real race was run (the backed marble, the others and the first finisher all read) and the board checked
+  at 390 px.
+- [ ] Scratch Card ticket: the card is cream cells on a flat violet panel. Add a ticket panel (`assets/bg-ticket.svg`: a guilloche pattern,
+  a gold border and a foil header strip) wired by CSS to the card.
+- [ ] Mines and Keno boards: flat violet grids. Add `assets/bg-cave.svg` (a crystal cave, for Mines) and a lit board for Keno, wired by CSS.
+- [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
+  render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
+- [ ] Coin Flip faces: the coin is a CSS gold disc with an "H". Render heads and tails faces with the studio coin
+  (`symbols-studio.py`) and use them in place of the CSS coin.
 - [ ] Crown GLB weight: 3.0 MB. Add a decimate step for the export only (the sprite render keeps the full mesh) and
   get it under 500 KB with no visible change in `screenshots/asset-crown.png`.
 - [ ] Warm 3D light: `makeEnvironment` in `js/three-kit.js` is violet, so gold reads purple in Gem Rush 3D and on the
@@ -67,7 +81,7 @@ there are fewer, add concrete ones before starting work.
 - **Symbols and the coin:** `tools/assets/studio.py` (shared studio) and `symbols-studio.py` on main. They build
   the gems, seven, crown, star, bars and coin as GLB files and render the reel sprites. Main owns this; the older
   `gem.py`, `coin.py`, `sprite.py` and `preview.py` are kept for reference.
-- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg`, `assets/bg-vault.svg`, `assets/bg-table.svg`, `assets/bg-pegs.svg`, `assets/bg-crash.svg`, `assets/bg-pusher.svg`, `assets/bg-track.svg`, `assets/bg-stadium.svg` and `assets/bg-pitch.svg`. Seeded, so the
+- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg`, `assets/bg-vault.svg`, `assets/bg-table.svg`, `assets/bg-pegs.svg`, `assets/bg-crash.svg`, `assets/bg-pusher.svg`, `assets/bg-track.svg`, `assets/bg-stadium.svg`, `assets/bg-pitch.svg` and `assets/bg-marbles.svg`. Seeded, so the
   output is stable.
 - **Previews:** `node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...` renders SVG to PNG with the
   Playwright Chromium (ImageMagick here has no SVG renderer).
@@ -106,6 +120,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - Added a turf track with a finish line for the Horse Race lanes (`bg-track.svg`).
 - Gave Penalty Shootout a stadium, a perspective pitch and a goalkeeper that dives (`js/keeperart.js`).
 - Redrew the Girls scatter star as a medallion that matches the busts (`girls.py`).
+- Added a toy-run backdrop for Marble Race (`bg-marbles.svg`, through `paintBackdrop`).
 - Redrew the Lucky Wheel's face (`js/wheelart.js`, driven by the game's `SEGMENTS`) with a bulb rim, hub and labels that no longer collide.
 - Merged main, which had its own art track; main's versions of the shared art files were kept.
 - Fixed the GLB roughness export (`studio.export_glb`), re-exported seven, crown, star and bars, and regenerated their screenshots.

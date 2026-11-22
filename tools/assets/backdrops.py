@@ -1,6 +1,6 @@
 # Generates the stage backdrops as SVG: assets/bg-gem.svg (Gem Rush), assets/bg-vault.svg (Vault Rush) and
 # assets/bg-table.svg (the felt on the card and table games), assets/bg-pegs.svg (the Plinko board) and assets/bg-crash.svg
-# (the Crash chart) and assets/bg-pusher.svg (the Coin Pusher cabinet; the canvas games draw it through js/backdrop.js) assets/bg-track.svg (one Horse Race lane), and assets/bg-stadium.svg and assets/bg-pitch.svg (the Penalty Shootout).
+# (the Crash chart) and assets/bg-pusher.svg (the Coin Pusher cabinet; the canvas games draw it through js/backdrop.js) assets/bg-track.svg (one Horse Race lane), and assets/bg-stadium.svg and assets/bg-pitch.svg (the Penalty Shootout), and assets/bg-marbles.svg (the Marble Race canvas).
 # Run with: python tools/assets/backdrops.py   (plain Python, no bpy needed). The layers, from back to front:
 # a glow behind the reels, light beams from above, soft bokeh, a faint grid of light on the floor, then the
 # foreground: faceted crystals (gem) or coin stacks and a vault wheel (vault). Seeded, so the output is stable.
@@ -412,9 +412,55 @@ def pitch_svg():
 '''
 
 
+def marbles_svg():
+    # The Marble Race track, behind the ramps and marbles: a tall lane in a toy-run cabinet, rows of lights down both side walls, a soft
+    # spotlight from the top, and a glowing finish band with a checkered strip where the game draws its finish line (87% of the height).
+    # Sized 720 x 1080 to match the 2:3 canvas.
+    rng = random.Random(71)
+    w, h = 720, 1080
+    finish = 940  # 87% of 1080
+    lights = []
+    for i, y in enumerate(range(70, finish - 20, 64)):
+        colour = ["#ff6fc1", "#ffd76a", "#4fd0ff", "#b57cff"][i % 4]
+        for x in (22, w - 22):
+            lights.append(f'<circle cx="{x}" cy="{y}" r="11" fill="{colour}" opacity=".35" filter="url(#bloom)"/><circle cx="{x}" cy="{y}" r="5" fill="{colour}"/><circle cx="{x - 1.5}" cy="{y - 1.5}" r="1.8" fill="#fff" opacity=".8"/>')
+    sparks = "\n".join(sparkle(rng.uniform(70, w - 70), rng.uniform(40, finish - 60), rng.uniform(5, 11), "#ffe9a0", f(rng.uniform(0.3, 0.7))) for _ in range(9))
+    checks = []
+    for col in range(30):
+        for row in range(2):
+            if (col + row) % 2 == 0:
+                checks.append(f'<rect x="{col * 24}" y="{finish + 6 + row * 12}" width="24" height="12" fill="#fff" opacity=".85"/>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d1b78"/><stop offset=".8" stop-color="#150b40"/><stop offset="1" stop-color="#07041a"/></linearGradient>
+<linearGradient id="lane" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#cdbdff" stop-opacity=".10"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6ff" stop-opacity=".38"/><stop offset="1" stop-color="#efe6ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd76a" stop-opacity="0"/><stop offset="1" stop-color="#ffd76a" stop-opacity=".5"/></linearGradient>
+<linearGradient id="tray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a5a"/><stop offset="1" stop-color="#0a0620"/></linearGradient>
+<radialGradient id="vig" cx=".5" cy=".4" r=".8"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<filter id="soft" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="24"/></filter>
+<filter id="bloom" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="15"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/></filter>
+</defs>
+<rect width="{w}" height="{h}" fill="url(#base)"/>
+<rect x="50" width="{w - 100}" height="{finish}" fill="url(#lane)"/>
+<rect x="44" width="3" height="{finish}" fill="#fff" opacity=".12"/><rect x="{w - 47}" width="3" height="{finish}" fill="#fff" opacity=".12"/>
+<polygon points="300,0 420,0 640,{finish} 80,{finish}" fill="url(#cone)" filter="url(#soft)"/>
+<g>{"".join(lights)}</g>
+<g>{sparks}</g>
+<rect y="{finish - 150}" width="{w}" height="150" fill="url(#glow)"/>
+<rect y="{finish}" width="{w}" height="{h - finish}" fill="url(#tray)"/>
+<g>{"".join(checks)}</g>
+<rect y="{finish}" width="{w}" height="4" fill="#ffd76a" opacity=".85"/>
+<rect width="{w}" height="{h}" fill="url(#vig)"/>
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
 def main():
     os.makedirs(ASSETS, exist_ok=True)
-    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg()), ("bg-stadium.svg", stadium_svg()), ("bg-pitch.svg", pitch_svg())):
+    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg()), ("bg-stadium.svg", stadium_svg()), ("bg-pitch.svg", pitch_svg()), ("bg-marbles.svg", marbles_svg())):
         path = os.path.join(ASSETS, name)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(svg)
