@@ -98,6 +98,16 @@ there are fewer, add concrete ones before starting work.
   needed. (The plain `python3 -m http.server` route does not gzip, so it sends the 90 KB raw.)
 - [x] Horse Race lobby tile: the tile drew four coloured bars in the first four runners' colours; they are now those four horses (`.art.art-horses .hr-tile` rules
   in `css/scene.css`, with the specificity raised because `horses.css` loads later and kept the old 16 px height). See `screenshots/lobby-tile-horses.png`.
+- [x] Regression guard for flattened 3D: `tools/assets/check-3d-flat.cjs` visits every route (146) and lists any `preserve-3d` element that also has a flattening
+  property. Its first run found that the Coin Flip fix was too narrow: ten more games share `.coin3d` and had the same filter (quadheads, tripleheads,
+  majoritycoins, exactlytwo, coinmatch3, mixedcoins, doubleheads, tailseven, headsred, headshigh), so every tails coin in them showed the heads face. The coin
+  rules in `css/scene.css` are now scoped to `.coin3d`, not `.cf-screen` (`html .coin3d:not(.is-flip)` breaks a specificity tie with `bonus.css`). On its first run the guard flagged
+  23 elements in those ten games; after the fix it reports 0 flattened on all 146 routes. Checked in the live games: Triple Heads shows three cyan T coins for "T T T", and Exactly Two shows H, T, H
+  (`screenshots/coins-tails-fixed.png`). Run it after any change to a 3D flip: `node tools/assets/check-3d-flat.cjs [routeId ...]`.
+- [ ] Play-through audit, batch 3: the game screens not yet played, as batches 1 and 2 were: tworeel, sixsymbols, lucky5, ladder, overunder, samecolor,
+  coinstreak, acehunt, bellbonus and stardouble. Play one round each, read the screenshots, and fix or log what is wrong.
+- [ ] Play-through audit, batch 4: the player-favoured and boosted variants (slotsboost, vaultboost, boostdice, pickboxboost, tripleboost), the remaining
+  mini-games and anything a person reports.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
 - [x] Girls scatter: the ninth file, `assets/girls/star.svg`, is the Girls machine's scatter, not a bust, and was a plain gold star that did not
@@ -117,6 +127,7 @@ Every generator in `tools/assets/` and the files it writes. Regenerating is dete
 | `symbols-studio.py` (with `studio.py`) | `bpy` | `assets/3d/{seven,crown,star,bars,coin-gold,gem-*}.glb` and the reel sprites `assets/symbols-3d/*.png` (pass names after `--`; `--export-only` skips the render) |
 | `coin.py`, `gem.py`, `symbols3d.py`, `sprite.py`, `preview.py` | `bpy` | The earlier per-model builders, kept for reference; main's studio pipeline above is the one in use |
 | `gimp/polish-all.sh` (`polish.sh`, `polish.scm`) | GIMP 2.10 | Re-polishes `assets/symbols-3d/*.png` in place (sharpen and a saturation lift) |
+| `check-3d-flat.cjs` | Playwright | Nothing: it reports `preserve-3d` elements that something flattened, on every route (exit code 1 if any) |
 | `render-svg.cjs` | Playwright | A PNG preview of any SVG (`node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...`) |
 
 Runtime art modules (not generated, they draw at load): `js/wheelart.js` (the Lucky Wheel face, from the game's own `SEGMENTS`),

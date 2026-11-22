@@ -3,6 +3,20 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: tails coins now show tails in ten more coin games
+
+- Bug fix, a wider cousin of the Coin Flip fix: ten more coin games share the same 3D coin (Quad Heads, Triple Heads, Majority Coins, Exactly
+  Two, Coin Match Three, Mixed Coins, Double Heads, Tail and Seven, Heads and Red, Heads and High) and had the same CSS filter that
+  flattens it, so every tails coin showed the heads face. In Triple Heads a "T T T" result displayed three heads. They now show the cyan tails coin,
+  and every coin game gets the drawn gold and cyan faces from the Coin Flip change.
+- Found by a new checker, `tools/assets/check-3d-flat.cjs`, which visits every route and lists any `preserve-3d` element that also has a property that
+  flattens it (a filter, an opacity below 1, an overflow, a clip-path, a mask and so on). Its first run flagged 23 elements in those ten games; it now
+  reports none across all 146 routes. Run it after changing any 3D flip.
+- The only code change is that the three coin rules in `css/scene.css` (a ui-lane file) are scoped to `.coin3d` instead of Coin Flip's `.cf-screen`, with
+  an `html` prefix so they beat `bonus.css`. No game code or odds changed.
+- Checked: Triple Heads (three cyan T coins for "T T T") and Exactly Two (H, T, H) in the live games (`screenshots/coins-tails-fixed.png`), the checker
+  on all 146 routes, and `smoke.cjs` on all eleven coin games plus gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a person's eye.
+
 ## Art lane: Horse Race runners are horses
 
 - The six Horse Race runners were numbered coloured circles. Each lane now has a galloping horse with a jockey: six different coats
