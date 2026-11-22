@@ -9,7 +9,10 @@
 .felt, .rt-grid { background: var(--noise), url('../assets/bg-table.svg') center / cover no-repeat padding-box, radial-gradient(ellipse at 50% 30%, #1fb07a, #0c5a40 62%, #073a2a) padding-box, linear-gradient(145deg, #7a4b22, #c8924a 25%, #4a2a10 55%, #b07a38 80%, #5a3414) border-box; }
 /* Text on the felt: the shared --muted and --gold2 are tuned for the dark violet app background and measured 2 to 4.3:1 on the green cloth (check-contrast.cjs), under the 4.5:1 that text needs, so inside
    a felt they are lighter. Only the custom properties change, and only under .felt: the same variables elsewhere are untouched, and so is every game's own stylesheet. */
-.felt { --muted: #e4ddf6; --gold2: #fff0b4; }
+.felt { --muted: #f1ecfc; --gold2: #fff0b4; }
+/* Gold buttons: app.css sets their text to #3a2000, which measured 4.17:1 against the darker end of the gradient on a tall button (Hi-Lo's Deal), under the 4.5:1 text needs.
+   A slightly darker brown clears it on every gold button; the look barely changes. */
+html .btn-primary { color: #2b1700; }
 
 /* Plinko's board and Crash's chart: illustrated backdrops (assets/bg-pegs.svg, assets/bg-crash.svg) under a light version of each
    board's own gradient, so the pegs and the big multiplier keep their contrast. plinko.css and crash.css load after this file,

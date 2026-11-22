@@ -4,21 +4,24 @@
 //   check-3d-flat.cjs     no CSS 3D flip has been flattened by a filter, an opacity and so on
 //   check-hero-orbit.cjs  nothing in the lobby hero is cut off by the card's edge
 //   check-reels.cjs       the 3D reels and the flat reels land on the symbols the game's own math says
+//   check-contrast.cjs    all visible text on the 28 backdrop screens has at least 4.5:1 (3:1 large) against the pixels behind it, at 1280 px
 //
 // Usage: node tools/assets/check-all.cjs [--quick]
-//   (default)  everything, about 11 minutes: all 146 routes for the first two, three widths for the hero, 3D and flat reels
-//   --quick    about 3 minutes: the static asset check only, the 3D-flip check on the 14 routes that have one, the hero at 1280 px, the 3D reels only
+//   (default)  everything, about 13 minutes: all 146 routes for the first two, three widths for the hero, 3D and flat reels, the 28 contrast routes
+//   --quick    about 3 minutes: the static asset check only, the 3D-flip check on the 14 routes that have one, the hero at 1280 px, the 3D reels only, eight contrast routes
 // Exit code 1 if any guard fails; on a failure the tail of that guard's output is printed. Run it from the repo root. Needs Playwright with Chromium.
 const { spawnSync } = require('child_process');
 const path = require('path');
 
 const quick = process.argv.includes('--quick');
 const FLIP_ROUTES = ['coinflip', 'quadheads', 'tripleheads', 'majoritycoins', 'exactlytwo', 'coinmatch3', 'mixedcoins', 'doubleheads', 'tailseven', 'headsred', 'headshigh', 'memory', 'blackjack', 'baccarat'];
+const CONTRAST_ROUTES = ['baccarat', 'dragontiger', 'dice', 'hilo', 'plinko', 'marbles', 'pachinko', 'horses'];
 const steps = [
   { name: 'assets', script: 'check-assets.cjs', args: quick ? ['--static'] : [] },
   { name: '3d-flat', script: 'check-3d-flat.cjs', args: quick ? FLIP_ROUTES : [] },
   { name: 'hero-orbit', script: 'check-hero-orbit.cjs', args: quick ? ['1280'] : [] },
   { name: 'reels', script: 'check-reels.cjs', args: quick ? ['--3d'] : [] },
+  { name: 'contrast', script: 'check-contrast.cjs', args: quick ? CONTRAST_ROUTES : [] },
 ];
 
 let failed = 0;

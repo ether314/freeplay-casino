@@ -13,18 +13,20 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   the lobby tiles, a very fast scroll of the Table games list in headless software rendering showed about 12% fewer frames than with none (a mean of 99 against 113 over four
   interleaved runs, with overlapping ranges); the lobby's 95th-percentile frame was already about 100 ms there before these changes. Not measured on a phone or a real GPU. Not checked: a person's eye.
 
-## Art lane: text on the felt is easier to read
+## Art lane: text on the game screens now passes a contrast check
 
-- A new contrast checker measured every piece of text on 28 game screens against the pixels actually behind it. This session's felt and horse art had made 14 of them harder to read: light labels
-  such as BANKER, DRAGON, TIGER and "You", and the lines under the dice, sat on a cloth the lamp pool had lightened, and the horse numbers spilled off the saddlecloth onto dark coats.
-- Fixed: the felt and its lamp are dimmer and the betting arcs fainter; the horses' saddlecloths are bigger with a smaller number; and inside any felt the shared muted-grey and gold text colours are lighter, which
-  also fixed text that was already hard to read there (Dragon Tiger's VS and labels, Dice's caption and scale, Three Card Poker's labels). Failing text across the 28 screens went from 25 before this session's art to
-  17 now, and none is new or worse.
-- Changes: `tools/assets/backdrops.py` (the felt) and `tools/assets/horses.py` (the saddlecloth), regenerated; `css/scene.css` (a ui-lane file) gets one rule that sets `--muted` and `--gold2` under `.felt` only and a
-  smaller horse number. New: `tools/assets/check-contrast.cjs`. No game code changed.
-- Still failing, and not caused by the backdrops: the Plinko bin labels, the Marble Race pick numbers, Pachinko's "Drop a ball" label, Hi-Lo's Deal button and Dice's "50" scale label. They are queued with the fix.
-- Checked: the audit before and after on 28 routes and 636 text elements, the felt games read in screenshots (`screenshots/felt-text-contrast.png`), a real horse race (`screenshots/stage-horses.png`), and `smoke.cjs` on
-  the felt games plus gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a person's eye, and widths other than 1280 px.
+- A new contrast checker measured every piece of text on 28 game screens against the pixels actually behind it. On the code from before this session's art, 23 pieces of text were harder to read than the
+  4.5:1 standard for text (3:1 for large text); now none are, at desktop width. (An earlier version of this entry said 25 and 17: the checker had bugs that overcounted, found and fixed since.)
+- This session's felt and horse art had made some of them worse: light labels such as BANKER, DRAGON, TIGER and "You", and the lines under the dice, sat on a cloth the lamp pool had lightened, and the horse numbers
+  spilled off the saddlecloth onto dark coats. The felt and its lamp are dimmer, the betting arcs fainter, and the saddlecloths bigger with a smaller number.
+- Text that already failed is fixed too, each with one small change: the shared muted-grey and gold text colours are lighter inside any felt (Dragon Tiger's VS and labels, Three Card Poker's labels, Dice's caption and
+  scale); the Plinko bin multipliers are dark on the amber, green and pink bins instead of white; the Marble Race pick numbers are dark instead of white on the marbles' white highlight; and gold buttons have a slightly
+  darker brown label (Hi-Lo's big Deal button).
+- Changes: `tools/assets/backdrops.py` and `tools/assets/horses.py` (regenerated), `css/scene.css` (a ui-lane file: the felt variables, the horse number, the gold button colour), `js/games/plinko.js` (the bin label fill, two
+  games-lane lines) and `css/marbles.css` (one declaration). New: `tools/assets/check-contrast.cjs`, now part of `check-all.cjs`. No game rules or odds changed.
+- Not fixed, and not caused by this session: at 390 px the "TOTAL BET" label on the 3D slot machines is 2.6 to 3.2:1, the same as before; it is queued.
+- Checked: the audit before and after on 28 routes and 696 text elements (0 failing now, at 1280 px), the felt games read in screenshots (`screenshots/felt-text-contrast.png`), a real horse race, and `smoke.cjs` on the
+  affected games plus gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a person's eye, and widths other than 1280 px beyond the one finding above.
 
 ## Art lane: the lobby's 3D hero stops drawing when you scroll past it
 

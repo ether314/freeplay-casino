@@ -7,6 +7,10 @@
 // An element FAILS if its 10th-percentile ratio (the worst tenth of the pixels behind it) is under 4.5, or under 3.0 for large text (at least 24 px, or 18.66 px and bold). The 10th percentile
 // is used rather than the minimum so one stray bright speck does not condemn a line, but a text that is unreadable over a tenth of its width does.
 //
+// Disabled controls are skipped: WCAG 1.4.3 exempts inactive user-interface components.
+//
+// The page is rendered in a 2200 px tall viewport so the whole screen is in view; text cut by a viewport edge is skipped rather than sampled from the wrong pixels.
+//
 // Usage: node tools/assets/check-contrast.cjs [--width=1280] [--json] [routeId ...]      (no ids: the games that have an illustrated backdrop)
 // Prints a table of failures per route and exits 1 if any text fails. Needs Playwright with Chromium. Text inside a <canvas> cannot be seen by this and is not measured.
 const http = require('http');
@@ -40,6 +44,7 @@ function collect() {
     if (!own || own.length < 1) continue;
     const cs = getComputedStyle(el);
     if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) < 0.2) continue;
+    if (el.closest('button:disabled, [disabled], [aria-disabled="true"]')) continue; // inactive controls are exempt from WCAG contrast (1.4.3)
     let o = el, hidden = false;
     while (o && o !== document.body) { const c = getComputedStyle(o); if (c.display === 'none' || c.visibility === 'hidden' || parseFloat(c.opacity) < 0.2) { hidden = true; break; } o = o.parentElement; }
     if (hidden) continue;
@@ -51,10 +56,13 @@ function collect() {
       range.selectNodeContents(n);
       for (const q of range.getClientRects()) { if (q.width < 1 || q.height < 1) continue; L = Math.min(L, q.left); T = Math.min(T, q.top); R = Math.max(R, q.right); B = Math.max(B, q.bottom); }
     }
-    if (!isFinite(L) || R - L < 4 || B - T < 4 || B < 0 || T > vh || R < 0 || L > vw) continue;
-    const m = cs.color.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
+    if (!isFinite(L) || R - L < 4 || B - T < 4) continue;
+    // a text box cut by the edge of the viewport would be sampled from the wrong pixels; with the tall viewport used below almost nothing is cut
+    if (T < 0 || L < 0 || B > vh + 0.5 || R > vw + 0.5) continue;
+    // SVG text is painted with `fill`, not `color`; everything else with `color`
+    const m = (el instanceof SVGElement ? cs.fill : cs.color).match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
     if (!m) continue;
-    const alpha = m[4] === undefined ? 1 : +m[4];
+    const alpha = (m[4] === undefined ? 1 : +m[4]) * (el instanceof SVGElement ? parseFloat(cs.fillOpacity) : 1);
     // text that is transparent on purpose (gradient text painted through background-clip) cannot be measured as a colour pair
     const fill = cs.webkitTextFillColor || '';
     const fm = fill.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
@@ -102,7 +110,7 @@ server.listen(0, '127.0.0.1', async () => {
   const all = {};
   let failing = 0;
   for (const id of routes.length ? routes : BACKDROP_ROUTES) {
-    const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width, height: 2200 }, deviceScaleFactor: 1 });
     await page.goto(base + '#/' + id, { waitUntil: 'load' });
     await page.waitForTimeout(1800);
     const items = await page.evaluate(collect);

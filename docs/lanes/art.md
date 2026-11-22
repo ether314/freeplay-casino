@@ -176,15 +176,17 @@ there are fewer, add concrete ones before starting work.
   passes at 1280 and 390 px, three lobby-to-game round trips leave exactly one canvas in the lobby and none in a game with no errors, and the smoke test. Not measured on a real phone
   (battery or heat); the gain is in the work not done.
 - [x] Contrast of text over the new backdrops (2026-11-22): `node tools/assets/check-contrast.cjs [--width=1280] [--json] [routeId ...]` lists every visible text element (its own text lines, not the element's
-  box), screenshots the page with text made transparent, and computes the WCAG ratio between each text colour and the pixels actually behind it; an element fails if its 10th-percentile ratio is under 4.5
-  (3 for large text). First version had two bugs of its own, both fixed before use: it sampled a chip's whole box (so its white ring read as white text on white) and it measured gradient-painted text
-  (transparent by design). Run on the code from before this session's art and on the current code over 28 routes and 636 text elements, it attributed the damage exactly: 14 elements were new or worse
-  because of my changes (the felt's lamp pool lightening the cloth behind light labels, and horse numbers spilling off the saddlecloth onto dark coats). Fixed: a dimmer felt and lamp
-  (`backdrops.py` `table_svg`), dimmer betting arcs, a larger saddlecloth (`horses.py`) with a smaller number, and `--muted` and `--gold2` lightened inside `.felt` only (`css/scene.css`), which also fixed
-  pre-existing failures there. Result: failing elements 25 before this session's art, 17 now, none new or worse. See `screenshots/felt-text-contrast.png`.
-- [ ] The 17 pre-existing contrast failures the audit found, none caused by the backdrops (games and ui lanes' files, small fixes): Plinko bin labels (white on amber, green and pink bins, 1.9 to 2.8:1: use dark
-  text on the light bins in `plinko.js`), the Marble Race pick numbers (1.1 to 1.4:1), Pachinko's "Drop a ball" label (1.4:1), Hi-Lo's Deal button (4.2:1) and Dice's "50" scale label (4.1:1). Fix each,
-  re-run `check-contrast.cjs` to 0, and then add it to `check-all.cjs` (it cannot go in while it fails on main).
+  box), screenshots the page in a tall viewport with the text made transparent, and computes the WCAG ratio between each text colour and the pixels actually behind it; an element fails if its
+  10th-percentile ratio is under 4.5 (3 for large text). Disabled controls are skipped (WCAG exempts them). Its first versions had four bugs of their own, found by checking its output against the page:
+  it sampled a chip's whole box (its white ring read as white text on white), it measured gradient-painted text (transparent by design), it read the CSS `color` of SVG text instead of its `fill`, and it
+  sampled slivers of text cut by the viewport edge. The figures below are from the corrected tool; an earlier version of this entry quoted overcounts (25 failing before, 17 after).
+  Over 28 routes and 696 text elements at 1280 px: **23 elements failed on the code from before this session's art, and 0 fail now**, none new or worse at any point. Mine to fix were the felt's lamp pool
+  lightening the cloth behind light labels (a dimmer felt, lamp and betting arcs in `backdrops.py`) and horse numbers spilling off the saddlecloth (a larger cloth and a smaller number in `horses.py`).
+  The rest were already failing and are fixed here too, each with one small change: `--muted` and `--gold2` lightened inside `.felt` only (Dragon Tiger's VS and labels, Three Card Poker's labels, Dice's caption
+  and scale), dark labels on the amber, green and pink Plinko bins (`plinko.js`), dark numbers on the Marble Race picks (`marbles.css`), and a darker brown on gold buttons (Hi-Lo's Deal). See
+  `screenshots/felt-text-contrast.png`. Now in `check-all.cjs`. At 390 px it still finds the "TOTAL BET" label on the 3D slots at 2.6 to 3.2:1; that fails identically before this session's art, so it is queued below.
+- [ ] Phone-width contrast: at 390 px the "TOTAL BET" label on the 3D slot machines (Gem Rush 3D, the HD game and Vault Rush 3D) measures 2.6 to 3.2:1, the same as before this session's art. Find what is behind it
+  at that width (the HUD panel's edge over the backdrop), fix it, and run `check-contrast.cjs --width=390` over all routes for anything else.
 - [ ] 3D game scenes off-screen: the hero now stops drawing when scrolled away; `js/games/gem3d.js`, `js/bj3d.js` and `js/wheel3d.js` check only the tab's visibility too. On a phone the scene can be
   scrolled partly out of view while the controls are used. Measure draw calls with the scene off-screen, and share one `IntersectionObserver` helper in `js/three-kit.js` (an art-lane file) if it is worth it.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
@@ -211,8 +213,8 @@ Every generator in `tools/assets/` and the files it writes. Regenerating is dete
 | `shot.cjs` | Playwright | PNG screenshots of routes as they load: `node tools/assets/shot.cjs <out-dir> <width> <height> [--prefix=stage-] [routeId ...]` |
 | `check-hero-orbit.cjs` | Playwright | Nothing: it reports lobby hero frames in which a model is cut off by the card's edge (exit code 1 if any) |
 | `check-reels.cjs` | Playwright (and ImageMagick for the images) | Nothing in the repo: it forces a spin on each 3D reel game, asserts the result text and the reel motion, and writes comparison images to a folder |
-| `check-all.cjs` | Playwright | Runs the four guards below in turn and gives one verdict (`--quick` for about 3 minutes) |
-| `check-contrast.cjs` | Playwright | Nothing: it reports text whose contrast against the real pixels behind it is under 4.5:1 (3:1 for large text), per route; not in `check-all` until the pre-existing failures are fixed |
+| `check-all.cjs` | Playwright | Runs the five guards below in turn and gives one verdict (`--quick` for about 3 minutes) |
+| `check-contrast.cjs` | Playwright | Nothing: it reports text whose contrast against the real pixels behind it is under 4.5:1 (3:1 for large text), per route (`--width=390` for a phone) |
 | `check-3d-flat.cjs` | Playwright | Nothing: it reports `preserve-3d` elements that something flattened, on every route (exit code 1 if any) |
 | `render-svg.cjs` | Playwright | A PNG preview of any SVG (`node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...`) |
 

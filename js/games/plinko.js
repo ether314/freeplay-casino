@@ -60,7 +60,7 @@ function buildBoard() {
     const hue = m >= 5 ? '#ff4fa3' : m >= 2 ? '#f0a516' : m >= 1 ? '#1fa874' : '#2a1648';
     const g = s('g', {});
     g.append(s('rect', { x: k * binW + 2, y: H - 34, width: binW - 4, height: 30, rx: 6, fill: hue, stroke: '#d9b25a', 'stroke-width': 1 }));
-    const t = s('text', { x: k * binW + binW / 2, y: H - 15, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 800, fill: '#fff', 'font-family': 'system-ui, sans-serif' });
+    const t = s('text', { x: k * binW + binW / 2, y: H - 15, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 800, fill: hue === '#2a1648' ? '#fff' : '#1b1230', 'font-family': 'system-ui, sans-serif' });
     t.textContent = m.toFixed(m % 1 ? 2 : 1) + '×';
     g.append(t);
     svg.append(g);
