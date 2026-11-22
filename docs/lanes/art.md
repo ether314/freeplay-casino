@@ -44,7 +44,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
       `js/three-kit.js`, which the other 3D games share, so changing it needs a check of every 3D game.
 - [x] Backdrops: both redrawn from `backdrops.py`.
 - [x] Girls: all eight redrawn from `tools/assets/girls.py` (see `screenshots/girls-busts.png`).
-- [ ] Currency: main now shows ₿ across the app, but the README says dollar tokens ($). Ask the owner which is intended.
+- [x] Currency: the owner approved ₿. The coin, the reels, the README and the app copy all use ₿ now.
 - [x] Crown: rebuilt with slimmer, taller spikes and sharper tips (about 3 MB).
 - [ ] Crown GLB export: the gold's roughness comes out as 1.0 (the micro-detail bump does not survive export), so GLB viewers show it matte. The sprites are unaffected. Fix in `studio.py`'s `gold()` when convenient.
 - [x] GIMP polish: GIMP 2.10.36 installed with your approval. All ten reel sprites are polished with `polish-all.sh`.
