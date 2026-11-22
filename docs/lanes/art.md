@@ -133,8 +133,11 @@ there are fewer, add concrete ones before starting work.
 - [x] Scratch foil: a glitter layer (four tile sizes of pin-prick sparkles, so the pattern does not visibly repeat) and a soft diagonal sheen, on `.sc-cell .sc-foil::before` in
   `css/scene.css` (scratch.css uses `::after`, so `::before` was free). It lives on the foil, so it goes when the foil is scratched. See `screenshots/scratch-foil.png` (a live
   card before and after scratching three cells); no overflow at 320 px.
-- [ ] Chip and coin art audit: the bet chips (`$1` to `$50`) and the coin icon are CSS gradients and the flat `assets/symbols/coin.svg`. Compare them with the studio coin and
-  decide whether a drawn chip (a rim, edge spots and an inlay) is worth adding for the chips shown on every game.
+- [x] Chip and coin art audit: the coin icon beside the balance is the studio's raised-₿ coin and needs nothing. The bet chips had a bug: `app.css` meant each chip to have white
+  edge spots (`.chip::before`) but masked them with `radial-gradient(circle, ...)`, and a bare `circle` sizes to the farthest corner, so the mask's 74% mark sat about 31 px from
+  the centre of a 30 px chip and hid the whole layer. One rule in `css/scene.css` uses `closest-side` and moves the band to the outer 12%, outside the white ring, so the spots
+  show on every chip in every game. Only bet chips use `.chip` (`st-chip` and `jump-chip` are other classes). See `screenshots/chips-edge-spots.png` (before above, after below);
+  checked at desktop and 320 px width, and the selected chip's gold outline is intact.
 - [ ] Lobby hero gems: the hero card loads `gem-diamond.glb` and `gem-ruby.glb` but the tiles show the sprites. Check the three agree on colour and size, and fix any mismatch.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.

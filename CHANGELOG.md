@@ -3,6 +3,16 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: bet chips get their edge spots
+
+- Bug fix: the bet chips shown on nearly every game were meant to have white edge spots like a real casino chip, but the CSS that draws them masked them away, so they
+  were plain coloured discs with a white ring. The mask used a bare `radial-gradient(circle, ...)`, which sizes to the farthest corner, so its 74% mark was about 31 px from the
+  centre of a 30 px chip, outside it. The spots now show on all four chips ($1, $5, $10 and $50) in every game.
+- One rule in `css/scene.css` (a ui-lane file) sizes the mask to the chip (`closest-side`) and puts the band in the outer 12%, outside the white ring. Only bet chips use the `.chip` class.
+  `app.css` and every game's code are untouched.
+- Checked: before and after close-ups (`screenshots/chips-edge-spots.png`), the chip row on Baccarat at desktop width and Roulette at 320 px with a chip selected (the gold selection
+  outline is intact, no overflow), and `smoke.cjs` on dice, baccarat and roulette plus gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a person's eye.
+
 ## Art lane: the scratch card foil sparkles
 
 - The scratch-card foil was a flat gold gradient with diagonal lines. It now has a scatter of pin-prick sparkles in four tile sizes, so the pattern does not visibly

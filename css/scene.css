@@ -19,6 +19,11 @@ svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a
    stays at the same share of its width. horses.css loads after this file, so the selector is a little more specific. */
 .hr-track .hr-lane { background: url('../assets/bg-track.svg') 0 0 / 100% 100% no-repeat, #0f5e3a; }
 
+/* Bet chips: app.css meant each chip to have white edge spots (the wedges in .chip::before), but masked them with `radial-gradient(circle, ...)`. A bare `circle`
+   sizes to the farthest corner, so its 74% mark sat at about 31 px from the centre, outside the 30 px chip, and the whole layer was masked away: the spots never
+   showed. `closest-side` sizes it to the chip, so the mask now shows the outer band, outside the white ring (the ring is at about 80 to 85% of the radius). */
+.chip::before { -webkit-mask-image: radial-gradient(circle closest-side, transparent 0 87%, #000 88% 100%); mask-image: radial-gradient(circle closest-side, transparent 0 87%, #000 88% 100%); }
+
 /* Scratch Card foil: a glitter layer (a scatter of pin-prick sparkles in four tile sizes, so the pattern does not visibly repeat) and a soft diagonal sheen over
    scratch.css's gold gradient and diagonal lines. ::before is free (scratch.css uses ::after). It sits on the foil itself, so it goes when the foil is scratched. */
 .sc-cell .sc-foil::before { content: ''; position: absolute; inset: 0; border-radius: 14px; pointer-events: none;
