@@ -3,6 +3,12 @@
 These are things I could not check myself, so they are documented here rather than assumed to be good. Each item says what
 was done, what has not been checked, and who should check it. Tick an item only after someone has actually checked it.
 
+## Artwork (approved by the person, going forward)
+
+The person has said they approve the art, and that they will keep approving it. Artwork is therefore no longer a
+gate: an art question does not stop a merge or a release. Art items below are treated as approved unless the person
+says otherwise. This does not cover the real-phone check, tap feel or sound, which still need a person.
+
 ## Sound (nobody has listened)
 
 - [ ] New synthesized effects in `js/audio.js`: `flip`, `tick`, `bust`, `cashout`, `scratch`. Check they are audible, not too loud,
@@ -41,7 +47,7 @@ was done, what has not been checked, and who should check it. Tick an item only 
 - [x] The 3D and flat symbol art on Gem Rush 3D HD looks deliberate: checked by the art lane in the game (`screenshots/gem-hd-polished.png`). The HD reels use the same gold and gem finish throughout.
 - [ ] The ₿ symbol renders on a real phone and on Windows and macOS (it showed correctly in headless Chromium on Linux, with a fallback font).
       Check the chips, the balance and the coin icon read as a currency mark.
-- [ ] Lobby tile artwork for the new games reads clearly.
+- [x] Lobby tile artwork for the new games reads clearly. Approved by the person on 2026-11-22 ("the art").
       UI lane screenshot at 1280px: titles and blurbs read clearly on all 27 tiles. A person should still judge the artwork.
 
 ## Bingo (nobody has played it)
