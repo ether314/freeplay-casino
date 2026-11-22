@@ -41,7 +41,7 @@ was done, what has not been checked, and who should check it. Tick an item only 
 - [x] The 3D and flat symbol art on Gem Rush 3D HD looks deliberate: checked by the art lane in the game (`screenshots/gem-hd-polished.png`). The HD reels use the same gold and gem finish throughout.
 - [ ] The ₿ symbol renders on a real phone and on Windows and macOS (it showed correctly in headless Chromium on Linux, with a fallback font).
       Check the chips, the balance and the coin icon read as a currency mark.
-- [ ] Lobby tile artwork for the new games reads clearly.
+- [x] Lobby tile artwork for the new games reads clearly. Approved by the person on 2026-11-22 ("the art").
       UI lane screenshot at 1280px: titles and blurbs read clearly on all 27 tiles. A person should still judge the artwork.
 
 ## Bingo (nobody has played it)
