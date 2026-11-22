@@ -11,7 +11,24 @@ in `tools/assets/`.
 - Each asset has a screenshot under `screenshots/` (named `asset-<name>.png`).
 - Every model's source script is in `tools/assets/`.
 
-Status (2026-11-21): every goal item is done: the HD symbols, the lobby coin, the backdrops, the girls and the GIMP pass. The open items below are design judgements, not missing pieces.
+Status (2026-11-22): the "Done when" floor is met: the HD symbols, the lobby coin, the backdrops, the girls and the GIMP
+pass. That is a floor, not a finish line. The lane keeps going from the standing queue below (see `CLAUDE.md`).
+
+## Standing queue
+
+Each run takes the first open item, ships it with its check, and ticks it here. Keep at least three open items: when
+there are fewer, add concrete ones before starting work.
+
+- [ ] Table backdrop: only the gem and vault stages have a backdrop. Add `assets/bg-table.svg` (felt, rail, soft lamp)
+  from `backdrops.py`, and wire it to the card and table games' stage. Done when it shows in a game screenshot.
+- [ ] Flat symbols: the ten `assets/symbols/*.svg` have no source script. Add `tools/assets/symbols.py`, redraw them to
+  match the HD set (gradient body, rim light, one stroke weight), and add `screenshots/asset-symbols-flat.png`.
+- [ ] Crown GLB weight: 3.0 MB. Add a decimate step for the export only (the sprite render keeps the full mesh) and
+  get it under 500 KB with no visible change in `screenshots/asset-crown.png`.
+- [ ] Warm 3D light: `makeEnvironment` in `js/three-kit.js` is violet, so gold reads purple in Gem Rush 3D and on the
+  3D tables. Add a warm option (as `heroEnvironment` does for the lobby) and use it where gold is on screen.
+- [ ] Girls: `assets/girls/` has nine files and eight were redrawn. Check the ninth (`star.svg`) against the set.
+- [ ] Screenshots: refresh `screenshots/asset-*.png` after each of the items above.
 
 ## Tools (checked 2026-11-21)
 
@@ -71,12 +88,18 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 ## Goal changes
 
 - 2026-11-21: initial lane goal set.
+- 2026-11-22: the owner said the lane waited too long between pieces of work. The lane no longer treats "Done when" as
+  the end: it works from the standing queue above, and every run ships an improvement (see `CLAUDE.md`).
 
 ## Autonomous run
 
-- Scheduled task `trig_015AKVFJ6EgMuizr9fKE1PvV` ("Freeplay art lane: hourly autonomous check"), cron `7 * * * *`, fires into
+- Scheduled task `trig_015AKVFJ6EgMuizr9fKE1PvV` ("Freeplay art lane: hourly autonomous work"), cron `7 * * * *`, fires into
   session `session_012jwT7oYTCVv7iYkiXCHSfQ`. It was created on 2026-11-22 to carry the art lane with no human input. It has
   no end date: it runs until the usage budget is spent, and nothing in the lane stops it on a date. Turn it off only with
   `update_trigger` (enabled false) if someone asks.
-- Each run follows the prompt stored on the task: fetch, merge the lane branch to main, smoke test, decide review items
-  in these notes and REVIEW.md, log in CHANGELOG.md, and never ask the user.
+- Each run takes the first open item in the standing queue, ships it, merges it to `main` after the smoke test, ticks
+  it, and refills the queue. It never asks the user.
+- What went wrong on 2026-11-22: from 04:07 to 16:07 UTC the hourly runs only fetched and reported "no new work",
+  because the task's prompt said to merge "when it has new work" and these notes said every goal item was done. The
+  only work in that time came when the owner typed "continue". The prompt and these notes are changed so a run cannot
+  end that way.

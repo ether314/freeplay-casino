@@ -16,6 +16,17 @@ and you say so in the commit message.
 - Log user-visible changes in `CHANGELOG.md` under a heading for your lane.
 - Before each push, run `node tools/playtest/smoke.cjs` and fix anything you broke.
 
+## Running without a person
+
+The lanes run for a week at a time with no human input. The full rules are in `CLAUDE.md` at the repo root, which
+every session loads. In short:
+
+- No person gates: never ask, never wait for a reply. Decide, record the decision in your lane file, keep working.
+- No time gates: nothing pauses on a date or a check-in. Only the usage budget ends the work.
+- Every run ships a real improvement to the lane's own files. A fetch-and-report is not a run.
+- A lane is never done: keep at least three open, concrete items in the lane's backlog.
+- Merge to `main` yourself, after the smoke test.
+
 ## Lanes
 
 | Lane | Goal | Owns |
