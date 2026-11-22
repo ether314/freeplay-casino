@@ -416,9 +416,14 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .topbar .pill { font-size: 15px; }
 }
 /* coin games (Triple Heads, Majority Coins, Double Heads) show their coins in the same row as the dice: 170px coins do not fit a phone */
+/* the coin games set each coin's size and face font inline, so these need !important */
 @media (max-width: 560px) {
-  .ck-dice .coin3d { width: 80px; height: 80px; }
-  .ck-dice .coin-face { font-size: 34px; }
+  .ck-dice .coin3d { width: 80px !important; height: 80px !important; }
+  .ck-dice .coin-face { font-size: 34px !important; }
+}
+@media (max-width: 340px) {
+  .ck-dice .coin3d { width: 72px !important; height: 72px !important; }
+  .ck-dice .coin-face { font-size: 30px !important; }
 }
 /* small screens: the crown logo stays, the word "Freeplay" goes, so the top bar and "Your numbers" fit */
 @media (max-width: 640px) {
