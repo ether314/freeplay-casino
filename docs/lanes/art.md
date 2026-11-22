@@ -82,6 +82,13 @@ there are fewer, add concrete ones before starting work.
 - [x] Lobby tiles for the upgraded games: the Penalty, Marbles, Pachinko, Plinko, Coin Pusher and Crash tiles were plain gradients behind drawn shapes,
   so they lagged the games behind them. Each now has the game's own backdrop under its shapes (`.art.art-<game>` rules in `css/scene.css`), with
   the old gradient as the fallback. Horse Race is left alone: its lane strip does not suit a tile. See `screenshots/lobby-tiles.png`.
+- [x] Ball shading: Plinko's ball is a lit gold sphere (a radial gradient defined in `js/games/plinko.js`, pointed to by a `.pl-ball` rule in
+  `css/scene.css`, with the old flat gold as the CSS fallback), and each Pachinko ball gets a highlight and a shaded edge in its draw loop
+  (`js/games/pachinko.js`). See `screenshots/balls-shaded.png` (3x pixel density, real drops: Pachinko left, Plinko right).
+- [ ] Blackjack card shoe: the gold box in the corner of the 3D table (`js/bj3d.js`) is a plain rotated box. Model a shoe: a bevelled
+  body, a slot and the edge of the cards showing, lit like the rest of the table.
+- [ ] Horse Race horses: the runners are numbered circles. Draw a small horse-and-jockey figure per colour (a script in `tools/assets/`
+  writing `assets/horse-<n>.svg`) and use it for `.hr-horse`, keeping the number as real text.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
 - [x] Girls scatter: the ninth file, `assets/girls/star.svg`, is the Girls machine's scatter, not a bust, and was a plain gold star that did not

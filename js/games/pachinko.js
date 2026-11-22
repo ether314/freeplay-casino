@@ -218,6 +218,17 @@ export function mount(root) {
       g.arc(b.body.position.x, b.body.position.y, BALL_R, 0, Math.PI * 2);
       g.fill();
       g.shadowBlur = 0;
+      // a lit-sphere look (art lane): a soft highlight up and to the left, and a shaded lower edge
+      const bx = b.body.position.x;
+      const by = b.body.position.y;
+      const sheen = g.createRadialGradient(bx - BALL_R * 0.35, by - BALL_R * 0.4, 0.4, bx, by, BALL_R);
+      sheen.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+      sheen.addColorStop(0.4, 'rgba(255, 255, 255, 0.14)');
+      sheen.addColorStop(1, 'rgba(0, 0, 0, 0.4)');
+      g.fillStyle = sheen;
+      g.beginPath();
+      g.arc(bx, by, BALL_R, 0, Math.PI * 2);
+      g.fill();
     }
 
     // drop guide

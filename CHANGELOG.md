@@ -3,6 +3,17 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: lit-sphere balls in Plinko and Pachinko
+
+- Plinko's ball was a flat gold dot and Pachinko's balls flat coloured discs. Both now read as lit spheres: a soft highlight up and to
+  the left and a shaded lower edge.
+- Cross-lane, small: `js/games/plinko.js` defines a radial gradient and `css/scene.css` points the ball at it (the flat gold stays as the
+  CSS fallback, so a missing definition cannot make the ball vanish); `js/games/pachinko.js` draws a highlight over each ball in its
+  existing loop. Physics, odds and animation are untouched.
+- Checked: real drops in both at 3x pixel density (`screenshots/balls-shaded.png`; the computed Plinko fill is the gradient with the
+  flat colour as fallback), no page errors, and `smoke.cjs` on both plus gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a
+  person's eye on the highlight at normal size.
+
 ## Art lane: six lobby tiles look like their games
 
 - The lobby tiles for Penalty Shootout, Marble Race, Pachinko, Plinko, Coin Pusher and Crash were drawn shapes on a plain
