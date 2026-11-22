@@ -11,6 +11,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Sic Bo: the version on main (another session's, with single-number bets too). This lane's copy was dropped in the merge.
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+- Three Faces (one die, choose three faces): 96.0000% exact over all choices and rolls. `js/games/threefaces.js`, `threefaces-math.js`, `tools/simulate-threefaces.mjs`.
 - Two Faces (one die, choose two faces): 96.0000% exact over all pick pairs and rolls. `js/games/twofaces.js`, `twofaces-math.js`, `tools/simulate-twofaces.mjs`.
 - Face Pick (one die, choose a face): 96.0000% exact over all 36 pick-and-roll pairs. `js/games/facepick.js`, `facepick-math.js`, `tools/simulate-facepick.mjs`.
 - Pick a Card (four cards, pick the hidden winner): 96.0000% exact. `js/games/pickcard.js`, `pickcard-math.js`, `tools/simulate-pickcard.mjs`.
