@@ -4,6 +4,10 @@
 .stage.gem { background: url('../assets/bg-gem.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #6a2fc9 0%, #321a80 40%, #120a38 80%); }
 .stage.vault { background: url('../assets/bg-vault.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #a65a0a 0%, #4a2608 45%, #160a10 85%); }
 
+/* the felt on the card and table games: the illustrated table (assets/bg-table.svg) sits over the plain cloth and under its
+   wooden rail. The 3D blackjack table (.felt.is3d) clears its background, so it is unaffected. */
+.felt { background: var(--noise), url('../assets/bg-table.svg') center / cover no-repeat padding-box, radial-gradient(ellipse at 50% 30%, #1fb07a, #0c5a40 62%, #073a2a) padding-box, linear-gradient(145deg, #7a4b22, #c8924a 25%, #4a2a10 55%, #b07a38 80%, #5a3414) border-box; }
+
 /* 3D slot */
 .scene3d { position: relative; width: 100%; aspect-ratio: 7.66 / 5.24; border-radius: 16px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #3a1f86, #0e0830 80%); }
 .scene3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

@@ -19,8 +19,10 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 Each run takes the first open item, ships it with its check, and ticks it here. Keep at least three open items: when
 there are fewer, add concrete ones before starting work.
 
-- [ ] Table backdrop: only the gem and vault stages have a backdrop. Add `assets/bg-table.svg` (felt, rail, soft lamp)
-  from `backdrops.py`, and wire it to the card and table games' stage. Done when it shows in a game screenshot.
+- [x] Table backdrop: `assets/bg-table.svg` (woven felt, a lamp pool, faint gold arcs, vignette) from `backdrops.py`, wired to `.felt` in
+  `css/scene.css`. Shows on Baccarat, Craps, Dragon Tiger, Three Card Poker, Sic Bo, Dice and Hi-Lo; the 3D blackjack table clears
+  it. See `screenshots/stage-table.png` and `stage-table-craps.png`. Left out on purpose: card spots (every game places its
+  cards differently).
 - [ ] Flat symbols: the ten `assets/symbols/*.svg` have no source script. Add `tools/assets/symbols.py`, redraw them to
   match the HD set (gradient body, rim light, one stroke weight), and add `screenshots/asset-symbols-flat.png`.
 - [ ] Crown GLB weight: 3.0 MB. Add a decimate step for the export only (the sprite render keeps the full mesh) and
@@ -45,7 +47,7 @@ there are fewer, add concrete ones before starting work.
 - **Symbols and the coin:** `tools/assets/studio.py` (shared studio) and `symbols-studio.py` on main. They build
   the gems, seven, crown, star, bars and coin as GLB files and render the reel sprites. Main owns this; the older
   `gem.py`, `coin.py`, `sprite.py` and `preview.py` are kept for reference.
-- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg` and `assets/bg-vault.svg`. Seeded, so the
+- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg`, `assets/bg-vault.svg` and `assets/bg-table.svg`. Seeded, so the
   output is stable.
 - **Previews:** `node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...` renders SVG to PNG with the
   Playwright Chromium (ImageMagick here has no SVG renderer).
@@ -78,6 +80,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - Added `rig.py` and `build.py`, and a screenshot for each model.
 - Gem glints softened and the coin file cut to 86 KB.
 - Redrew both stage backdrops from `backdrops.py`.
+- Added the table felt backdrop (`assets/bg-table.svg`) for the card and table games.
 - Merged main, which had its own art track; main's versions of the shared art files were kept.
 - Fixed the GLB roughness export (`studio.export_glb`), re-exported seven, crown, star and bars, and regenerated their screenshots.
 - Rebuilt the crown (`symbols-studio.py -- crown`), re-polished its sprite, and made its screenshot from that sprite.

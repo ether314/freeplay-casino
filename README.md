@@ -179,7 +179,7 @@ licence and loaded only when one of these games opens.
 - **Art:** every symbol is hand-built vector art in `assets/symbols/` (faceted gems, gold bars, lucky seven,
   crown, star, coin). The file names keep the original internal keys (`cherry` is the ruby, `lemon` the topaz,
   `grape` the amethyst, `bell` the emerald, `bar` the gold bars); the labels in the game use the gem names.
-  Illustrated stage backdrops are in `assets/bg-gem.svg` and `assets/bg-vault.svg`.
+  Illustrated stage backdrops are in `assets/bg-gem.svg`, `assets/bg-vault.svg` and `assets/bg-table.svg` (the card-table felt).
 - **3D:** [Three.js](https://threejs.org) 0.187 (MIT, self-hosted in `assets/vendor/three/` with its license),
   loaded only when a 3D scene opens.
   - **Slots** (`js/games/gem3d.js`, reused by `vault3d.js`): 16-face drum reels, a beveled gold bezel with chasing

@@ -1,4 +1,5 @@
-# Generates the two stage backdrops as SVG: assets/bg-gem.svg (Gem Rush) and assets/bg-vault.svg (Vault Rush).
+# Generates the stage backdrops as SVG: assets/bg-gem.svg (Gem Rush), assets/bg-vault.svg (Vault Rush) and
+# assets/bg-table.svg (the felt on the card and table games).
 # Run with: python tools/assets/backdrops.py   (plain Python, no bpy needed). The layers, from back to front:
 # a glow behind the reels, light beams from above, soft bokeh, a faint grid of light on the floor, then the
 # foreground: faceted crystals (gem) or coin stacks and a vault wheel (vault). Seeded, so the output is stable.
@@ -166,9 +167,38 @@ def vault_svg():
 '''
 
 
+def table_svg():
+    # A card-table felt, seen from above under one warm lamp: a woven green cloth (a noise weave), a pool of lamp light high in the
+    # middle, faint gold betting arcs, then a dark vignette so text and cards stay readable on top.
+    # the betting layout: faint arcs across the lower half (no card spots: every game places its cards differently)
+    arcs = (
+        '<path d="M110 700 Q600 380 1090 700" fill="none" stroke="#e8c26a" stroke-width="3" opacity=".30"/>'
+        '<path d="M150 716 Q600 430 1050 716" fill="none" stroke="#e8c26a" stroke-width="1.5" opacity=".20"/>'
+        '<path d="M250 760 Q600 560 950 760" fill="none" stroke="#e8c26a" stroke-width="1.5" opacity=".20"/>'
+    )
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="cloth" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#1fb27c"/><stop offset=".55" stop-color="#0d6044"/><stop offset="1" stop-color="#06382a"/></radialGradient>
+<radialGradient id="lamp" gradientUnits="userSpaceOnUse" cx="600" cy="150" r="720"><stop offset="0" stop-color="#fff1c4" stop-opacity=".34"/><stop offset=".3" stop-color="#ffeab0" stop-opacity=".17"/><stop offset=".65" stop-color="#ffe7a0" stop-opacity=".06"/><stop offset="1" stop-color="#ffe7a0" stop-opacity="0"/></radialGradient>
+<radialGradient id="hot" gradientUnits="userSpaceOnUse" cx="600" cy="140" r="300"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".06"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".45" r=".78"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+<filter id="weave" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75 .95" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0.1  0 0 0 0 0.05  0 0 0 .34 0"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .045 0"/></filter>
+</defs>
+<rect width="{W}" height="{H}" fill="url(#cloth)"/>
+<rect width="{W}" height="{H}" filter="url(#weave)"/>
+<g>{arcs}</g>
+<rect width="{W}" height="{H}" fill="url(#lamp)"/>
+<rect width="{W}" height="{H}" fill="url(#hot)"/>
+<rect width="{W}" height="{H}" fill="url(#vig)"/>
+<rect width="{W}" height="{H}" filter="url(#grain)"/>
+</svg>
+'''
+
+
 def main():
     os.makedirs(ASSETS, exist_ok=True)
-    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg())):
+    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg())):
         path = os.path.join(ASSETS, name)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(svg)
