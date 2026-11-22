@@ -2,6 +2,7 @@
 // Everything is canvas/DOM + CSS, no libraries. All motion respects prefers-reduced-motion.
 import { h, fmt, countUp, reducedMotion } from './ui.js';
 import { sfx } from './audio.js';
+import { subscribe, getSession } from './store.js';
 
 // ---- ambient floating gold dust behind everything ----
 let ambientOn = false;
@@ -160,7 +161,12 @@ export function winBanner(title, amount) {
 // ---- result glow: a gold glow when a round returns more than the stake, a brief dim when it returns less ----
 // Pass the amount returned (ret) and the stake. A push (ret = stake) shows nothing. Visual only: the game plays
 // its own sound. The class is removed after 900 ms, so each result replays it.
+let lastGlowAt = 0; // when a game last called resultGlow itself; the store watcher below reads it
 export function resultGlow(el, ret, stake) {
+  lastGlowAt = performance.now();
+  glow(el, ret, stake);
+}
+function glow(el, ret, stake) {
   if (!el || ret === stake) return;
   el.classList.remove('fx-win', 'fx-lose');
   void el.offsetWidth; // restart the animation for a repeat result
@@ -185,6 +191,29 @@ export function winSparkles(el, n = 12) {
 export function spinning(el, on) {
   el?.classList.toggle('fx-spinning', !!on);
 }
+
+// ---- the result glow for every game: watch the store for a finished round ----
+// Most games never call resultGlow. The store knows what a round staked and what it returned, so this compares the
+// two when a round finishes and glows the view. The check waits one tick, so that a game's own resultGlow call, or
+// a payout made just after the round is finished, lands first. A game that glowed itself is then left alone.
+let seen = getSession();
+let glowQueued = false;
+subscribe(() => {
+  if (glowQueued || getSession().rounds === seen.rounds) return;
+  glowQueued = true;
+  setTimeout(() => {
+    glowQueued = false;
+    const now = getSession();
+    const stake = now.wagered - seen.wagered;
+    const ret = now.won - seen.won;
+    seen = now;
+    if (performance.now() - lastGlowAt > 300) glow(document.getElementById('main'), ret, stake);
+  }, 0);
+});
+// a stake left unfinished on another screen must not count against the next game's first round
+addEventListener('hashchange', () => {
+  seen = getSession();
+});
 
 // ---- screen transition: the view fades and rises in on each route change (off with reduced motion) ----
 // main.js replaces the contents of #main on hashchange; this only restarts an animation on the element itself.
