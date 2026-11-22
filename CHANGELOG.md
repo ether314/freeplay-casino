@@ -819,6 +819,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - Phone touch targets: the filter chips, sound button, brand link, back and Paytable links, all buttons, bet steppers and the slot Turbo and Auto buttons are at least 44px.
 - Phones 320px and narrower: five-card games (Five Card Deal, Red Five, Aces Five) fit the screen. Their card rows scale down instead of running 12px past the edge.
 - Sound on phones: the sound button shows a speaker, not the level bars, which read as "..." beside the options button. Wider screens keep the level bars.
+- Quad Heads (four coins) fits a 320px phone: the coins are sized for four, and every coin game now fits 320px, 360px and 390px.
 - Coin games on the narrowest phones (320px): the coins are 72px, so all three coins fit. The games set their own coin size inline, so the sizes use !important.
 - Coin games on phones (Triple Heads, Majority Coins, Double Heads): the coins are sized to fit the screen. They ran 168px past the edge at 390px.
 - Minigames and marble picks: their "back" links and marble buttons are 44px tall on phones.
