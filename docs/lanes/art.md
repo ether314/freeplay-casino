@@ -196,8 +196,13 @@ there are fewer, add concrete ones before starting work.
   Tested exactly that: a round started and the scene scrolled away at once finished in all three (a 3D spin ended with the balance moved, Blackjack reached "Hit, stand or double?" / paid a blackjack, Roulette gave
   "0 green. No win this time."), the same as on the code from before the change, and the scenes look right after scrolling back (`screenshots/scenes-after-scroll.png`). The 3D reel guard and the hero orbit guard still pass.
   Not measured on a real phone (battery, heat).
-- [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
-  render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
+- [x] Crown GLB weight (2026-11-22): **3.0 MB to 761 KB (75% smaller), not the under-500-KB I aimed for, because that cost visible quality.** `studio.export_glb` has a new `max_tris` option that exports a throwaway decimated
+  copy of the mesh when it is over budget, so the sprite is still rendered from the full model (an export-only run leaves `assets/symbols-3d/crown.png` byte-identical); `symbols-studio.py` sets `GLB_MAX_TRIS = {"crown": 30000}`
+  (the crown is 134,144 triangles: about 25 subdivided parts). I tried budgets of 12,000, 30,000 and 50,000 and rendered each beside the original in one three.js scene with the same light and view
+  (`screenshots/asset-crown-glb-budget.png`: original, 50k, 30k, 12k): 12k is 349 KB but the gold band shows blotchy flat panels (5.9% mean pixel difference from the original), 30k is 761 KB and looks the same as the original (2.9%),
+  50k is 1.2 MB and no better (2.8%). The shipped file was re-rendered and is 0.05% from the 30k test. A first comparison put the two crowns at opposite sides of a perspective camera, which made them look rotated
+  differently, so the test was redone with both at the same position. The GLB exporter is not byte-deterministic (two exports of the same budget are the same size but differ in a few bytes), so re-exporting changes
+  the file without changing what it draws. Nothing loads the crown GLB, so this only saves repository weight.
 - [x] Girls scatter: the ninth file, `assets/girls/star.svg`, is the Girls machine's scatter, not a bust, and was a plain gold star that did not
   match the rim-lit medallions. `girls.py` now draws it too: a faceted gold star with sparkles on the same medallion. The eight busts regenerate
   byte for byte the same. See `screenshots/girls-busts.png` (all nine) and `girls-reels-scatter.png` (two scatters landed on the reels).

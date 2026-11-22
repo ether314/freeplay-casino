@@ -236,6 +236,10 @@ def stand_up(obj):
     bpy.ops.object.transform_apply(rotation=True)
 
 
+# a triangle budget for a model's GLB (the sprite is always rendered from the full mesh): the crown is about 25 subdivided parts and exported at 3 MB, and no game loads it
+GLB_MAX_TRIS = {"crown": 30000}
+
+
 def render_symbol(name):
     studio.reset()
     if name == "coin":
@@ -250,7 +254,7 @@ def render_symbol(name):
     if name in GEM_COLOURS:
         studio.export_glb([joined], os.path.join(ASSETS, "3d", f"gem-{name}.glb"))
     elif name != "coin":
-        studio.export_glb([joined], os.path.join(ASSETS, "3d", f"{name}.glb"))
+        studio.export_glb([joined], os.path.join(ASSETS, "3d", f"{name}.glb"), max_tris=GLB_MAX_TRIS.get(name))
     studio.normalise_and_frame([joined], size=SIZE.get(name, 2.0), eye=EYE.get(name, (3.0, -3.8, 2.6)))
     if "--export-only" not in sys.argv:  # re-export the GLBs without re-rendering the sprites (the renders are slow)
         studio.render(os.path.join(ASSETS, "symbols-3d", f"{name}.png"))

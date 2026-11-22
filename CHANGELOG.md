@@ -13,6 +13,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   the lobby tiles, a very fast scroll of the Table games list in headless software rendering showed about 12% fewer frames than with none (a mean of 99 against 113 over four
   interleaved runs, with overlapping ranges); the lobby's 95th-percentile frame was already about 100 ms there before these changes. Not measured on a phone or a real GPU. Not checked: a person's eye.
 
+## Art lane: the crown model is a quarter of its size
+
+- `assets/3d/crown.glb` was 3.0 MB, by far the heaviest asset in the repository, and nothing loads it. It is now 761 KB, with no visible change: the export keeps 30,000 of the crown's 134,144 triangles, and rendered in the same view
+  beside the original it differs by 2.9% mean pixel difference, indistinguishable by eye. A smaller 12,000-triangle version (349 KB) was tried and rejected: the gold band showed blotchy flat panels.
+- The reel sprite for the crown is untouched, because it is still rendered from the full model. Change: `studio.export_glb` takes an optional triangle budget and exports a decimated copy; `tools/assets/symbols-studio.py` sets it for the crown only.
+- Checked: three budgets rendered beside the original (`screenshots/asset-crown-glb-budget.png`), the shipped file re-rendered, the sprite byte-identical after the export, and `smoke.cjs` on gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a person's eye.
+
 ## Art lane: the 3D tables and reels stop drawing when you scroll away from them
 
 - The 3D scenes in Gem Rush 3D (and its HD version and Vault Rush 3D), Blackjack and Roulette kept drawing at full rate after you scrolled them out of view, which on a phone means working the graphics chip for a table you cannot
