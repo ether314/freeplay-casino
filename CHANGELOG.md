@@ -3,6 +3,20 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Pairs matched cards stay face up
+
+- Bug fix: in Gem Pairs, when you matched a pair the two cards flipped back to showing their striped backs, so you could not see
+  which pairs you had found (all sixteen cards looked face-down). A matched card had a `filter: brightness(0.9)`, and a filter on
+  an element with `transform-style: preserve-3d` flattens it, which shows the wrong face. The dimming now sits on the card's
+  front face, so matched pairs stay up, slightly dimmed, with their symbols visible.
+- Found by auditing every use of `preserve-3d` after the Coin Flip fix above. The only other user, the playing cards in the table
+  games, was dealt in Dragon Tiger, Baccarat, Three Card Poker and Hi-Lo and shows the right faces.
+- The change is one rule in `css/minigames.css` (a features-lane file). `js/minigames/memory.js`, the scoring and the flip
+  animation are untouched.
+- Checked: two pairs matched in the live game, before and after (the computed filter on a matched card went from `brightness(0.9)`
+  to `none`, and the screenshot shows the crown pair and the gold-bar pair staying up: `screenshots/gem-pairs-matched.png`), and
+  `smoke.cjs` on memory plus gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a full eight-pair game, and a person's eye.
+
 ## Art lane: real coin faces for Coin Flip, and the tails face now shows
 
 - Bug fix: when Coin Flip landed on tails, the coin showed the heads face upside down instead of the tails face, so a tails

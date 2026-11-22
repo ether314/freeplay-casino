@@ -47,6 +47,11 @@ there are fewer, add concrete ones before starting work.
   Found while checking: the tails face never showed. `bonus.css` puts `filter: drop-shadow` on `.coin3d:not(.is-flip)` and the game never adds
   `.is-flip`, and any filter flattens `preserve-3d`, so a tails result showed the heads face upside down (an H looks the same). The glow now
   sits on the faces, and a tails result shows the cyan T.
+- [x] Audit of `transform-style: preserve-3d`: the Coin Flip coin (fixed above) and the Gem Pairs cards (`css/minigames.css`, features lane)
+  had a `filter` on the same element, which flattens it. In Gem Pairs a matched pair flipped back to showing its striped backs, so found
+  pairs could not be seen. The dimming now sits on the card's front face. Checked by matching two pairs in the live game (computed filter on
+  the card is none, and the symbols stay up): `screenshots/gem-pairs-matched.png`. The DOM playing cards in Dragon Tiger, Baccarat, Three Card
+  Poker and Hi-Lo were dealt and show the right faces.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
 - [ ] Coin Flip faces: the coin is a CSS gold disc with an "H". Render heads and tails faces with the studio coin
@@ -116,6 +121,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - Redrew the Girls scatter star as a medallion that matches the busts (`girls.py`).
 - Added a toy-run backdrop for Marble Race (`bg-marbles.svg`, through `paintBackdrop`).
 - Drew the Coin Flip coin faces (`coinfaces.py`) and fixed the tails face never showing.
+- Fixed Gem Pairs matched cards flipping back to their backs (a filter flattening the 3D card).
 - Redrew the Lucky Wheel's face (`js/wheelart.js`, driven by the game's `SEGMENTS`) with a bulb rim, hub and labels that no longer collide.
 - Merged main, which had its own art track; main's versions of the shared art files were kept.
 - Fixed the GLB roughness export (`studio.export_glb`), re-exported seven, crown, star and bars, and regenerated their screenshots.
