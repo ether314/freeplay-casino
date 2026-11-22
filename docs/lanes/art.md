@@ -93,6 +93,11 @@ there are fewer, add concrete ones before starting work.
   with silks matching the lane colours in `horses.js`, in the same order). Wired in `css/scene.css` per lane with `!important`, because `horses.js` sets each
   horse's colour as an inline background; the lane number is still real text, drawn on the saddlecloth. See `screenshots/asset-horses.png` (the six figures)
   and `stage-horses.png` (a real race mid-way); checked at 320 px (no overflow, the winner reaches the finish with its number readable).
+- [x] Lobby weight of the new tile backdrops (2026-11-22): the lobby now fetches five more SVGs for the tiles (stadium 49 KB, crash 14 KB, marbles 11 KB,
+  pusher 11 KB, pegs 4 KB: 90 KB raw). `nginx.conf` gzips `image/svg+xml`, and they compress to 13.6 KB together (the stadium to 6 KB), so no trimming is
+  needed. (The plain `python3 -m http.server` route does not gzip, so it sends the 90 KB raw.)
+- [x] Horse Race lobby tile: the tile drew four coloured bars in the first four runners' colours; they are now those four horses (`.art.art-horses .hr-tile` rules
+  in `css/scene.css`, with the specificity raised because `horses.css` loads later and kept the old 16 px height). See `screenshots/lobby-tile-horses.png`.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
 - [x] Girls scatter: the ninth file, `assets/girls/star.svg`, is the Girls machine's scatter, not a bust, and was a plain gold star that did not

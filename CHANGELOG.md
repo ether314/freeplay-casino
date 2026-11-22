@@ -13,7 +13,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   `js/games/horses.js`, the odds and the race are untouched.
 - Checked: a real race (`screenshots/stage-horses.png`; the six figures are in `asset-horses.png`), the board at 320 px (no overflow,
   the winner reaches the finish with its number readable), and `smoke.cjs` on horses plus gemhd, vaultrush, gem3d, girls and blackjack.
-  Not checked: a person's eye on the figures.
+  The Horse Race lobby tile, which drew four coloured bars in the first four runners' colours, now shows those four horses
+  (`screenshots/lobby-tile-horses.png`). Not checked: a person's eye on the figures.
 
 ## Art lane: a real card shoe on the 3D Blackjack table
 

@@ -29,6 +29,13 @@ svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a
 .hr-track .hr-lane:nth-child(4) .hr-horse { background: url('../assets/horse-4.svg') center / 100% 100% no-repeat !important; }
 .hr-track .hr-lane:nth-child(5) .hr-horse { background: url('../assets/horse-5.svg') center / 100% 100% no-repeat !important; }
 .hr-track .hr-lane:nth-child(6) .hr-horse { background: url('../assets/horse-6.svg') center / 100% 100% no-repeat !important; }
+/* The Horse Race lobby tile draws four coloured bars (lobby.js sets each bar's colour inline); they are the first four runners' colours, so they become those horses. */
+.art.art-horses .hr-tile span { width: 40px; height: 29px; border-radius: 0; }
+.art.art-horses .hr-tile { gap: 2px; padding: 8px 10px; }
+.art.art-horses .hr-tile span:nth-child(1) { background: url('../assets/horse-1.svg') center / 100% 100% no-repeat !important; }
+.art.art-horses .hr-tile span:nth-child(2) { background: url('../assets/horse-2.svg') center / 100% 100% no-repeat !important; }
+.art.art-horses .hr-tile span:nth-child(3) { background: url('../assets/horse-3.svg') center / 100% 100% no-repeat !important; }
+.art.art-horses .hr-tile span:nth-child(4) { background: url('../assets/horse-4.svg') center / 100% 100% no-repeat !important; }
 
 /* Lobby tiles: the same illustrated backdrops the games use, behind each tile's drawn shapes, so a tile looks like the game it opens. The
    original radial gradients stay as the fallback colour. The arcade, crash, marbles, penalty and plinko stylesheets load after this file, so the
