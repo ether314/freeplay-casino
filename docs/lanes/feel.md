@@ -108,6 +108,14 @@ spin-start forcing exists. The game code is unchanged.
 - Smoke: the full run on merged `main` passed (22 routes, no page errors).
 - Not part of this goal: the listening review (stays with the user, REVIEW.md).
 
+## Broader goal (the original lane brief), progress
+
+- Screen transitions: done. The view fades and rises in on each route change (`js/fx.js`, `css/motion.css`); off under
+  reduced motion; checked headlessly with normal and reduced motion. Smoke on dice, slots, blackjack, roulette and crash
+  with no errors.
+- Music loops, particles, win celebrations: already in place (four tracks, sparkles and the coin shower, the big-win banner).
+- Not started: a music loop per game beyond the four tracks, and new particle effects.
+
 ## Changes to goal
 
 - 2026-11-22: narrowed at the user's request. The listening review of the sound is out of scope for this lane and stays

@@ -11,6 +11,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Sic Bo: the version on main (another session's, with single-number bets too). This lane's copy was dropped in the merge.
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+- Exactly Two (three coins, exactly two heads): 96.0000% exact over all eight outcomes. `js/games/exactlytwo.js`, `exactlytwo-math.js`, `tools/simulate-exactlytwo.mjs`.
 - Coin Match Three (three coins, all the same): 96.0000% exact over all eight outcomes. `js/games/coinmatch3.js`, `coinmatch3-math.js`, `tools/simulate-coinmatch3.mjs`.
 - Same Half (two dice, same half): 96.0000% exact over all 36 rolls. `js/games/samehalf.js`, `samehalf-math.js`, `tools/simulate-samehalf.mjs`.
 - Seven or Eleven (two dice, total 7 or 11): 96.0000% exact over all 36 rolls. `js/games/sevenoreleven.js`, `sevenoreleven-math.js`, `tools/simulate-sevenoreleven.mjs`.
