@@ -138,7 +138,13 @@ there are fewer, add concrete ones before starting work.
   the centre of a 30 px chip and hid the whole layer. One rule in `css/scene.css` uses `closest-side` and moves the band to the outer 12%, outside the white ring, so the spots
   show on every chip in every game. Only bet chips use `.chip` (`st-chip` and `jump-chip` are other classes). See `screenshots/chips-edge-spots.png` (before above, after below);
   checked at desktop and 320 px width, and the selected chip's gold outline is intact.
-- [ ] Lobby hero gems: the hero card loads `gem-diamond.glb` and `gem-ruby.glb` but the tiles show the sprites. Check the three agree on colour and size, and fix any mismatch.
+- [x] Lobby hero gems: the hero's 3D ruby and diamond and the Gem Rush tile's sprites agree on colour (deep red, white-lilac) and relative size. Checking found a real defect
+  instead: at desktop widths the hero canvas is portrait and the card clips it, and the diamond's orbit (`cos(t*0.8)*1.4 + 0.2`) swung it past the visible edge, so it was cut
+  off by the card's right edge in 11 of 40 frames sampled across its 7.9 s orbit (1280 px). At 800 px and 390 px the old orbit was never clipped (the canvas is wider there), so
+  it was a desktop-only problem. The orbit is now `cos(t*0.8)*0.95 - 0.05`: 0 of 40 frames touch any visible edge at 1280, 800 and 390 px. The visible limit is about +-1.47
+  world units at the coin's depth and less toward the camera, and the diamond is about 0.95 wide, hence the new amplitude. See `screenshots/hero-orbit.png` (six frames across the
+  orbit). The measurement is now a guard: `node tools/assets/check-hero-orbit.cjs [width ...]` (default 1280, 800 and 390) samples 40 frames over the orbit, analyses them in the page,
+  and exits 1 if model-coloured pixels touch a visible card edge. It reports 13 of 40 frames cut off on the old code (11 in my first run: sampling timing varies) and 0 on the fix.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
 - [x] Girls scatter: the ninth file, `assets/girls/star.svg`, is the Girls machine's scatter, not a bust, and was a plain gold star that did not
@@ -161,6 +167,7 @@ Every generator in `tools/assets/` and the files it writes. Regenerating is dete
 | `gimp/polish-all.sh` (`polish.sh`, `polish.scm`) | GIMP 2.10 | Re-polishes `assets/symbols-3d/*.png` in place (sharpen and a saturation lift) |
 | `check-assets.cjs` | Playwright | Nothing: it reports missing or failing asset references (static and crawl) and unreferenced files (exit code 1 on a failure) |
 | `shot.cjs` | Playwright | PNG screenshots of routes as they load: `node tools/assets/shot.cjs <out-dir> <width> <height> [--prefix=stage-] [routeId ...]` |
+| `check-hero-orbit.cjs` | Playwright | Nothing: it reports lobby hero frames in which a model is cut off by the card's edge (exit code 1 if any) |
 | `check-3d-flat.cjs` | Playwright | Nothing: it reports `preserve-3d` elements that something flattened, on every route (exit code 1 if any) |
 | `render-svg.cjs` | Playwright | A PNG preview of any SVG (`node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...`) |
 

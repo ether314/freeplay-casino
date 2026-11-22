@@ -3,6 +3,17 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby diamond is no longer cut off by the card
+
+- Bug fix: on a desktop-width lobby, the 3D diamond orbiting the gold coin in the hero card swung out past the card's right edge and was sliced off by it for about a quarter of
+  each 7.9-second orbit (13 of 40 sampled frames, 11 in an earlier run). Its orbit is now narrower and centred, so it stays inside the card all the way round. The coin and the
+  ruby, and the layout at narrower widths (where the old orbit was never cut off), are unchanged.
+- The change is one line in `js/hero3d.js` (art lane): the diamond's horizontal swing goes from 1.4 to 0.95 and its shift from +0.2 to -0.05, with a comment on how the limit was worked
+  out. New: `tools/assets/check-hero-orbit.cjs`, which samples the hero over a full orbit at 1280, 800 and 390 px and fails if a model touches the card's edge. It fails on the old code
+  and passes on the fix.
+- Checked: the new check at three widths (0 of 40 frames cut off at each; 13 of 40 at 1280 px on the old code), six frames across the new orbit (`screenshots/hero-orbit.png`),
+  no console errors on the lobby, and `smoke.cjs` on gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a person's eye on the orbit.
+
 ## Art lane: bet chips get their edge spots
 
 - Bug fix: the bet chips shown on nearly every game were meant to have white edge spots like a real casino chip, but the CSS that draws them masked them away, so they
