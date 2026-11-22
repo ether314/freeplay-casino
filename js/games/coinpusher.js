@@ -4,6 +4,7 @@
 import { h, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
 import { loadMatter } from '../physics.js';
+import { paintBackdrop } from '../backdrop.js';
 
 const W = 360;
 const H = 540;
@@ -177,18 +178,20 @@ export function mount(root) {
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     // cabinet back
-    const bg = g.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#1d1250');
-    bg.addColorStop(1, '#07041a');
-    g.fillStyle = bg;
-    g.fillRect(0, 0, W, H);
-    g.strokeStyle = 'rgba(255, 255, 255, 0.05)';
-    for (let y = 0; y < H; y += 28) {
-      g.beginPath();
-      g.moveTo(0, y);
-      g.lineTo(W, y);
-      g.stroke();
-    }
+    paintBackdrop(g, 'assets/bg-pusher.svg', W, H, () => {
+      const bg = g.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#1d1250');
+      bg.addColorStop(1, '#07041a');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, W, H);
+      g.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+      for (let y = 0; y < H; y += 28) {
+        g.beginPath();
+        g.moveTo(0, y);
+        g.lineTo(W, y);
+        g.stroke();
+      }
+    });
 
     // the tray, where coins fall through the edge
     const tray = g.createLinearGradient(0, SHELF_Y, 0, H);

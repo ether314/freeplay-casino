@@ -1,6 +1,6 @@
 # Generates the stage backdrops as SVG: assets/bg-gem.svg (Gem Rush), assets/bg-vault.svg (Vault Rush) and
 # assets/bg-table.svg (the felt on the card and table games), assets/bg-pegs.svg (the Plinko board) and assets/bg-crash.svg
-# (the Crash chart).
+# (the Crash chart) and assets/bg-pusher.svg (the Coin Pusher cabinet; the canvas games draw it through js/backdrop.js).
 # Run with: python tools/assets/backdrops.py   (plain Python, no bpy needed). The layers, from back to front:
 # a glow behind the reels, light beams from above, soft bokeh, a faint grid of light on the floor, then the
 # foreground: faceted crystals (gem) or coin stacks and a vault wheel (vault). Seeded, so the output is stable.
@@ -207,7 +207,7 @@ def pegs_svg():
         x, y, r = rng.uniform(0, w), rng.uniform(0, h * 0.9), rng.uniform(14, 40)
         lights.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" fill="{rng.choice(["#b57cff", "#4fd0ff", "#ffd76a", "#ff6fc1"])}" opacity="{f(rng.uniform(0.10, 0.28))}"/>')
     sparks = "\n".join(sparkle(rng.uniform(60, w - 60), rng.uniform(40, h * 0.7), rng.uniform(6, 13), "#ffe9a0", f(rng.uniform(0.35, 0.8))) for _ in range(9))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
 <defs>
 <radialGradient id="top" cx=".5" cy="0" r=".95"><stop offset="0" stop-color="#8a4dff" stop-opacity=".45"/><stop offset=".55" stop-color="#4a24b0" stop-opacity=".2"/><stop offset="1" stop-color="#4a24b0" stop-opacity="0"/></radialGradient>
 <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e6ff" stop-opacity=".34"/><stop offset="1" stop-color="#f1e6ff" stop-opacity="0"/></linearGradient>
@@ -262,9 +262,50 @@ def crash_svg():
 '''
 
 
+def pusher_svg():
+    # The Coin Pusher cabinet, behind the shelf and coins: a vault interior in brushed bronze panels with rivets, one warm lamp
+    # above the shelf, a pool of light where the coins sit, and shadow toward the tray. Sized 720 x 1080 to match the 2:3
+    # canvas (the shelf is at 70% of the height). The shelf, coins and tray are the game's.
+    rng = random.Random(53)
+    w, h = 720, 1080
+    seams, rivets = [], []
+    for i in range(7):
+        x = i * (w / 6)
+        seams.append(f'<rect x="{f(x - 2)}" y="0" width="4" height="{h}" fill="#000" opacity=".5"/><rect x="{f(x + 2)}" y="0" width="2" height="{h}" fill="#ffd89a" opacity=".10"/>')
+    for i in range(6):
+        for y in (60, 330, 600, 870):
+            cx = i * (w / 6) + w / 12
+            for dx in (-38, 38):
+                rivets.append(f'<circle cx="{f(cx + dx)}" cy="{y}" r="5" fill="#8a6430" opacity=".55"/><circle cx="{f(cx + dx - 1.5)}" cy="{y - 1.5}" r="1.8" fill="#ffe3a8" opacity=".6"/>')
+    sparks = "\n".join(sparkle(rng.uniform(40, w - 40), rng.uniform(30, 700), rng.uniform(5, 11), "#ffe9a0", f(rng.uniform(0.3, 0.75))) for _ in range(10))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2210"/><stop offset=".7" stop-color="#22120a"/><stop offset="1" stop-color="#0c0604"/></linearGradient>
+<linearGradient id="brush" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#ffd89a" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c0" stop-opacity=".5"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></linearGradient>
+<radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd76a" stop-opacity=".42"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+<radialGradient id="vig" cx=".5" cy=".4" r=".8"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+<filter id="soft" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="24"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/></filter>
+</defs>
+<rect width="{w}" height="{h}" fill="url(#wall)"/>
+<g>{"".join(f'<rect x="{f(i * (w / 6))}" y="0" width="{f(w / 6)}" height="{h}" fill="url(#brush)"/>' for i in range(6))}</g>
+<g>{"".join(seams)}</g>
+<g>{"".join(rivets)}</g>
+<polygon points="300,0 420,0 700,760 20,760" fill="url(#cone)" filter="url(#soft)"/>
+<ellipse cx="360" cy="760" rx="340" ry="90" fill="url(#pool)"/>
+<g>{sparks}</g>
+<rect y="640" width="{w}" height="{h - 640}" fill="url(#floor)"/>
+<rect width="{w}" height="{h}" fill="url(#vig)"/>
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
 def main():
     os.makedirs(ASSETS, exist_ok=True)
-    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg())):
+    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-pusher.svg", pusher_svg())):
         path = os.path.join(ASSETS, name)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(svg)

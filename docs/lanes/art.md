@@ -29,11 +29,17 @@ there are fewer, add concrete ones before starting work.
   See `screenshots/stage-plinko.png`. Checked at 1280 px and 390 px.
 - [x] Crash backdrop: `assets/bg-crash.svg` (starfield, nebula, the lit limb of a planet) wired to `.crash .crash-view`. See
   `screenshots/stage-crash.png`. Checked at 1280 px and 390 px. The multiplier and the chart line keep their contrast.
-- [ ] Pachinko backdrop: the board is a canvas that paints its own opaque gradient (`js/games/pachinko.js`, `g.createLinearGradient` near line
-  178), so CSS cannot show a backdrop. Reuse `assets/bg-pegs.svg`: load it once as an `Image` and `drawImage` it in place of the gradient
-  fill (a three-line change in a games-lane file, announced in the commit), keeping the gradient as the fallback until it loads.
-- [ ] Coin Pusher backdrop: the same canvas pattern in `js/games/coinpusher.js` (near line 180). Add `assets/bg-pusher.svg` (a warm vault
-  interior with a light above the shelf) from `backdrops.py` and draw it the same way.
+- [x] Pachinko backdrop: the board is a canvas that paints its own opaque background, so CSS cannot show one. The new `js/backdrop.js`
+  (`paintBackdrop`) rasterizes an SVG once per canvas size and copies it each frame, with the game's own gradient as the fallback until it loads.
+  Pachinko reuses `assets/bg-pegs.svg`. A small hook in `js/games/pachinko.js` (games lane, announced). See `screenshots/stage-pachinko.png`.
+- [x] Coin Pusher backdrop: `assets/bg-pusher.svg` (bronze vault panels with rivets, a lamp, a light pool where the shelf sits), drawn through
+  the same helper. See `screenshots/stage-pusher.png`; real play checked (balls landed, coins sat on the shelf).
+- [ ] Horse Race track: the six lanes are dark squares on a dark panel. Find the track's selector, add `assets/bg-track.svg` (turf with
+  lane lines and a finish line) from `backdrops.py`, and wire it with a scene.css rule.
+- [ ] Penalty pitch: a flat green rectangle and a pink keeper figure. Draw a pitch (mown stripes, goal mouth shadow, penalty spot) and a
+  better keeper as SVG from a script in `tools/assets/`, and use them in `js/games/penalty.js`.
+- [ ] Coin Flip faces: the coin is a CSS gold disc with an "H". Render heads and tails faces with the studio coin
+  (`symbols-studio.py`) and use them in place of the CSS coin.
 - [ ] Crown GLB weight: 3.0 MB. Add a decimate step for the export only (the sprite render keeps the full mesh) and
   get it under 500 KB with no visible change in `screenshots/asset-crown.png`.
 - [ ] Warm 3D light: `makeEnvironment` in `js/three-kit.js` is violet, so gold reads purple in Gem Rush 3D and on the
@@ -56,7 +62,7 @@ there are fewer, add concrete ones before starting work.
 - **Symbols and the coin:** `tools/assets/studio.py` (shared studio) and `symbols-studio.py` on main. They build
   the gems, seven, crown, star, bars and coin as GLB files and render the reel sprites. Main owns this; the older
   `gem.py`, `coin.py`, `sprite.py` and `preview.py` are kept for reference.
-- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg`, `assets/bg-vault.svg`, `assets/bg-table.svg`, `assets/bg-pegs.svg` and `assets/bg-crash.svg`. Seeded, so the
+- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg`, `assets/bg-vault.svg`, `assets/bg-table.svg`, `assets/bg-pegs.svg`, `assets/bg-crash.svg` and `assets/bg-pusher.svg`. Seeded, so the
   output is stable.
 - **Previews:** `node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...` renders SVG to PNG with the
   Playwright Chromium (ImageMagick here has no SVG renderer).
@@ -91,6 +97,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - Redrew both stage backdrops from `backdrops.py`.
 - Added the table felt backdrop (`assets/bg-table.svg`) for the card and table games.
 - Added backdrops for Plinko (`bg-pegs.svg`) and Crash (`bg-crash.svg`).
+- Added backdrops for Pachinko and Coin Pusher, drawn into their canvases through the new `js/backdrop.js`.
 - Redrew the Lucky Wheel's face (`js/wheelart.js`, driven by the game's `SEGMENTS`) with a bulb rim, hub and labels that no longer collide.
 - Merged main, which had its own art track; main's versions of the shared art files were kept.
 - Fixed the GLB roughness export (`studio.export_glb`), re-exported seven, crown, star and bars, and regenerated their screenshots.

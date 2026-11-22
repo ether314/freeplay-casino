@@ -3,6 +3,21 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: backdrops for Pachinko and Coin Pusher
+
+- Pachinko was yellow pins on a flat dark panel and Coin Pusher a dark box with a gold shelf. Pachinko now has the same stage
+  spotlight as Plinko. Coin Pusher is a lamp-lit bronze vault wall with rivets, with a pool of light where the shelf sits.
+- Both boards are canvases that paint their own opaque background, so CSS could not show a backdrop. The new `js/backdrop.js`
+  (`paintBackdrop`) rasterizes an SVG once per canvas size and pixel ratio and copies it each frame, and the game's old gradient
+  paints until the image has loaded. `js/games/pachinko.js` and `js/games/coinpusher.js` (games lane) each change by an import
+  and by wrapping their background fill in that call; their physics and drawing are otherwise untouched.
+- `assets/bg-pusher.svg` is new (11 KB); `assets/bg-pegs.svg` (shared with Plinko) gained an intrinsic width and height so a
+  canvas can size it. All six backdrops regenerate from `tools/assets/backdrops.py`.
+- Checked: screenshots (`screenshots/stage-pachinko.png`, `stage-pusher.png`), real play in both (six balls and coins dropped:
+  the balls landed in their bins and the coins rested on the shelf, no page errors), and `smoke.cjs` on both plus gemhd,
+  vaultrush, gem3d, girls and blackjack. Both were also checked at 390 px wide. Not checked: frame rate on a slow phone (the backdrop is one image copy
+  per frame), and a person's eye on the colours.
+
 ## Art lane: backdrops for Plinko and Crash
 
 - Plinko's board was yellow dots on a flat dark panel, and Crash's chart was a big number on a dark grid. Plinko now has a

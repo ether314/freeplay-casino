@@ -4,6 +4,7 @@
 import { h, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
 import { loadMatter } from '../physics.js';
+import { paintBackdrop } from '../backdrop.js';
 
 const W = 360;
 const H = 540;
@@ -175,11 +176,13 @@ export function mount(root) {
       canvas.height = Math.round(H * dpr);
     }
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const bg = g.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#2a1a6a');
-    bg.addColorStop(1, '#07041a');
-    g.fillStyle = bg;
-    g.fillRect(0, 0, W, H);
+    paintBackdrop(g, 'assets/bg-pegs.svg', W, H, () => {
+      const bg = g.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#2a1a6a');
+      bg.addColorStop(1, '#07041a');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, W, H);
+    });
 
     // pins
     g.fillStyle = '#ffe28a';
