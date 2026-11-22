@@ -11,6 +11,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Sic Bo: the version on main (another session's, with single-number bets too). This lane's copy was dropped in the merge.
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
+- Majority Coins (three coins, two or more heads): 96.0000% exact over all eight outcomes. `js/games/majoritycoins.js`, `majoritycoins-math.js`, `tools/simulate-majoritycoins.mjs`.
 - Triple Heads (three coins, three heads): 96.0000% exact over all eight outcomes. `js/games/tripleheads.js`, `tripleheads-math.js`, `tools/simulate-tripleheads.mjs`.
 - Twin or Suit (two cards, same rank or suit): 95.8824% exact over all 2,652 ordered pairs. `js/games/twinorsuit.js`, `twinorsuit-math.js`, `tools/simulate-twinorsuit.mjs`.
 - Lucky Seven Cards (two cards, values total 7): 96.0000% exact over all 2,652 ordered pairs. `js/games/luckyseven.js`, `luckyseven-math.js`, `tools/simulate-luckyseven.mjs`.
