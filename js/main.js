@@ -77,6 +77,7 @@ import * as aceFirst from './games/acefirst.js';
 import * as aceFirstBoost from './games/acefirst-boost.js';
 import * as starPair from './games/starpair.js';
 import * as starPairBoost from './games/starpair-boost.js';
+import * as lowThreeBoost from './games/lowthree-boost.js';
 import * as sixSymbols from './games/symbols.js';
 import * as sixSymbolsBoost from './games/symbols-boost.js';
 import * as twodiceBoost from './games/twodice-boost.js';
@@ -278,6 +279,7 @@ const GAMES = [
   { id: 'acefirstboost', name: 'Ace First Boost', cat: 'bonus', blurb: 'Turn cards until the first ace · player-favoured · 101.98% return', mod: aceFirstBoost, art: lobby.artFiveCard },
   { id: 'starpair', name: 'Star Pair', cat: 'table', blurb: 'Ten tiles · pick two · two stars pays 6× · 96% return', mod: starPair, art: lobby.artPickBox },
   { id: 'starpairboost', name: 'Star Pair Boost', cat: 'bonus', blurb: 'Ten tiles · pick two · two stars return 6.9× · 102% return', mod: starPairBoost, art: lobby.artPickBox },
+  { id: 'lowthreeboost', name: 'Low Three Boost', cat: 'bonus', blurb: 'Three dice · a total of 7 or less pays 5.29× · 101.92% return', mod: lowThreeBoost, art: lobby.artLowThree },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -408,6 +410,7 @@ TRACK_FOR.acefirst = 'lounge';
 TRACK_FOR.acefirstboost = 'lounge';
 TRACK_FOR.starpair = 'lounge';
 TRACK_FOR.starpairboost = 'lounge';
+TRACK_FOR.lowthreeboost = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 

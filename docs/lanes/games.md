@@ -19,6 +19,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Card Run Boost (three cards, player-favoured 31.02:1): 102.0004% exact over all 22,100 hands. `js/games/cardrun-boost.js`, shared screen in `cardrun.js`.
 - Card Run (three cards, three consecutive ranks): 96.0116% exact over all 22,100 hands. `js/games/cardrun.js`, `cardrun-math.js`, `tools/simulate-cardrun.mjs`.
 - Dice Run (three dice, three consecutive values): 96.0000% exact over all 216 rolls. `js/games/dicerun.js`, `dicerun-math.js`, `tools/simulate-dicerun.mjs`.
+- Low Three Boost (three dice, total 7 or less, 5.29:1): 101.9213% exact over all 216 rolls. `js/games/lowthree-boost.js`, shared screen in `lowthree.js`.
 - Low Three (three dice, total 7 or less): 96.0880% exact over all 216 rolls. `js/games/lowthree.js`, `lowthree-math.js`, `tools/simulate-lowthree.mjs`.
 - Exactly Two (three coins, exactly two heads): 96.0000% exact over all eight outcomes. `js/games/exactlytwo.js`, `exactlytwo-math.js`, `tools/simulate-exactlytwo.mjs`.
 - Coin Match Three (three coins, all the same): 96.0000% exact over all eight outcomes. `js/games/coinmatch3.js`, `coinmatch3-math.js`, `tools/simulate-coinmatch3.mjs`.
@@ -129,7 +130,7 @@ Keep at least three open items here (see Working unattended in `docs/lanes/READM
 in the lobby and its simulator matches the README.
 
 - [x] Star Pair Boost: player-favoured, both stars return 6.9×, which is exactly 102.0000%.
-- [ ] Low Three Boost: player-favoured, a total of 7 or less pays 5.29:1, about 101.92%.
+- [x] Low Three Boost: player-favoured, a total of 7 or less pays 5.29:1, about 101.92%.
 - [ ] A slot-type game that is not a one-line three-reel strip (held reels, or a two-row display), with a strip-enumeration simulator.
 - [ ] An instant-win game whose result is not a single pick (a two-step reveal), with exact enumeration.
 - [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.

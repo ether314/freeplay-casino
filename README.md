@@ -138,6 +138,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Card Run Boost (player-favoured) | Card Run at a 102% return: three consecutive ranks pay 31.02:1 (stake back too) | 102.0004% exact (`node tools/simulate-cardrun.mjs`, enumerates all 22,100 hands) |
 | Card Run | Deal three different cards; three consecutive ranks in any suits (704 of 22,100 hands; ace high, no wrap) pays 29.14:1 (stake back too); anything else loses | 96.0116% exact (`node tools/simulate-cardrun.mjs`, enumerates all 22,100 hands) |
 | Dice Run | Roll three dice; three consecutive values in any order (24 of 216 rolls) pays 7.64:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-dicerun.mjs`, enumerates all 216 rolls) |
+| Low Three Boost (player-favoured) | Low Three at about 102%: a total of 7 or less pays 5.29:1 (stake back too) | 101.9213% exact (`node tools/simulate-lowthree.mjs`, enumerates all 216 rolls) |
 | Low Three | Roll three dice; a total of 7 or less (35 of 216 rolls) pays 4.93:1 (stake back too); anything higher loses | 96.0880% exact (`node tools/simulate-lowthree.mjs`, enumerates all 216 rolls) |
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
 

@@ -75,7 +75,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, ninety-six new games
+## Unreleased: games lane, ninety-seven new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -262,6 +262,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   Return 96.0116%, exact over all 22,100 hands (`tools/simulate-cardrun.mjs`).
 - **Dice Run** (table, dice): roll three dice; three consecutive values in any order (24 of 216 rolls) pays 7.64:1. Return
   96.0000%, exact over all 216 rolls (`tools/simulate-dicerun.mjs`).
+- **Low Three Boost** (bonus, dice): Low Three with a player-favoured 5.29:1 on a total of 7 or less. Return 101.9213%, exact
+  over all 216 rolls (`tools/simulate-lowthree.mjs`).
 - **Low Three** (table, dice): roll three dice; a total of 7 or less (35 of 216 rolls) pays 4.93:1. Return 96.0880%, exact over
   all 216 rolls (`tools/simulate-lowthree.mjs`).
 - **Two Dice Total** (dice): pick a total of two dice from 2 to 12; each total pays its odds. Return 96.00% on most totals and
