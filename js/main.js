@@ -99,6 +99,8 @@ import * as loneOne from './games/loneone.js';
 import * as anyPair from './games/anypair.js';
 import * as allSame from './games/allsame.js';
 import * as doubleAce from './games/doubleace.js';
+import * as quadHeads from './games/quadheads.js';
+import * as flushThree from './games/flushthree.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
@@ -108,6 +110,7 @@ import * as whack from './minigames/whack.js';
 import * as stack from './minigames/stack.js';
 import * as memory from './minigames/memory.js';
 import * as reaction from './minigames/reaction.js';
+import * as gemCatch from './minigames/catch.js';
 import * as progress from './features/progress.js';
 import { startAchievements } from './features/achievements.js';
 
@@ -209,10 +212,13 @@ const GAMES = [
   { id: 'anypair', name: 'Any Pair', cat: 'table', blurb: 'Three dice · two or three alike pays 1.16× · 96% return', mod: anyPair, art: lobby.artAnyPair },
   { id: 'allsame', name: 'All Same', cat: 'table', blurb: 'Three dice · three alike pays 33.56× · 96% return', mod: allSame, art: lobby.artAllSame },
   { id: 'doubleace', name: 'Double Ace', cat: 'table', blurb: 'Two cards · both aces pays 211.16× · 96% return', mod: doubleAce, art: lobby.artDoubleAce },
+  { id: 'quadheads', name: 'Quad Heads', cat: 'table', blurb: 'Four coins · all four heads pays 14.36× · 96% return', mod: quadHeads, art: lobby.artQuadHeads },
+  { id: 'flushthree', name: 'Flush Three', cat: 'table', blurb: 'Three cards · all one suit pays 17.55× · 96% return', mod: flushThree, art: lobby.artFlushThree },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
   { id: 'reaction', name: 'Quick Draw', cat: 'arcade', blurb: 'Arcade · tap on green · five rounds · points and XP only', mod: reaction, art: reaction.art },
+  { id: 'catch', name: 'Gem Catch', cat: 'arcade', blurb: 'Arcade · slide the basket · three lives · points and XP only', mod: gemCatch, art: gemCatch.art },
   { id: 'memory', name: 'Gem Pairs', cat: 'arcade', blurb: 'Arcade · find the pairs in few attempts · points and XP only', mod: memory, art: memory.art },
 ];
 
@@ -269,6 +275,7 @@ TRACK_FOR.whack = 'gem';
 TRACK_FOR.stack = 'vault';
 TRACK_FOR.memory = 'lounge';
 TRACK_FOR.reaction = 'gem';
+TRACK_FOR.catch = 'gem';
 TRACK_FOR.progress = 'lobby';
 TRACK_FOR.twin = 'lounge';
 TRACK_FOR.tworeel = 'gem';
@@ -303,6 +310,8 @@ TRACK_FOR.loneone = 'lounge';
 TRACK_FOR.anypair = 'lounge';
 TRACK_FOR.allsame = 'lounge';
 TRACK_FOR.doubleace = 'lounge';
+TRACK_FOR.quadheads = 'lounge';
+TRACK_FOR.flushthree = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 

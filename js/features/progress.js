@@ -4,9 +4,9 @@ import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
 import { ACHIEVEMENTS, achievementCount } from './achievements.js';
 
-const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw' };
-const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction'];
-const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points' };
+const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch' };
+const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch'];
+const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points', catch: 'points' };
 const KIND = { bet: 'Bet', win: 'Won', claim: 'Daily tokens' };
 
 const levelBar = (xp) => {
