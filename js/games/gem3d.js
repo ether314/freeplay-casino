@@ -470,6 +470,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
       }
     } else {
       kit.winLines.textContent = 'No win this spin.';
+      sfx('lose');
     }
     let feature = false;
     if (cfg.bonus) {
