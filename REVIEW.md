@@ -36,6 +36,8 @@ open for anyone to check later, but they no longer block work.
 - [ ] Horse Race: the horses cross their lanes, the winner is shown, and the lanes reset.
 - [ ] Plinko: the ball drops through the pegs and lands in the bin it is supposed to.
 - [ ] Coin Flip: the coin turns and shows the face it landed on.
+      Art lane, 2026-11-22: a headless run found and fixed a bug here (a tails result showed the heads face, because a CSS filter flattened the
+      3D coin). Repeated headless flips now show the cyan T on tails. A person should still watch it turn.
 - [ ] Baccarat: the two hands are dealt one card at a time, in the order Player, Banker, Player, Banker, then the third cards. The
       totals update as each card lands, and the winning hand glows.
 

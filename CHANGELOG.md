@@ -3,6 +3,21 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: real coin faces for Coin Flip, and the tails face now shows
+
+- Bug fix: when Coin Flip landed on tails, the coin showed the heads face upside down instead of the tails face, so a tails
+  result looked like heads. The cause was a CSS `filter` (a gold glow) on the 3D coin, which flattens `preserve-3d`, so the
+  coin's back face could never be seen. The glow now sits on the two faces and the coin keeps its 3D. An "H" looks the same
+  upside down, which is why it went unnoticed. A tails result now shows the cyan "T" coin.
+- Art: the two faces are now drawn coins with a milled edge of beads, a beveled rim, a recessed field and a shine
+  (`assets/coin-face-gold.svg` for heads and `assets/coin-face-cyan.svg` for tails, 9 KB each, from the new
+  `tools/assets/coinfaces.py`). The game's "H" and "T" are still real text on top, now engraved.
+- The only code change is four rules in `css/scene.css` (a ui-lane file); `bonus.css` loads later, so the selectors are more
+  specific. `js/games/coinflip.js`, the odds and the flip animation are untouched.
+- Checked: `screenshots/stage-coinflip.png` (heads, mid-flip and tails) from real flips. The same flip test run on a clean copy of
+  the previous code showed the gold H on its first tails result; on the new CSS the first tails result showed the cyan T. Also `smoke.cjs` on coinflip plus gemhd,
+  vaultrush, gem3d, girls and blackjack. The coin was also checked at 390 px wide. Not checked: a person's eye on the coin.
+
 ## Art lane: a marble-run cabinet for Marble Race
 
 - Marble Race was gold ramps on a flat violet fill. The track is now a toy-run cabinet: rows of coloured lights down both walls,

@@ -18,6 +18,13 @@ svg.pl-board { background: radial-gradient(ellipse at 50% 0%, rgba(123, 63, 228,
    stays at the same share of its width. horses.css loads after this file, so the selector is a little more specific. */
 .hr-track .hr-lane { background: url('../assets/bg-track.svg') 0 0 / 100% 100% no-repeat, #0f5e3a; }
 
+/* Coin Flip: the two faces are drawn coins (assets/coin-face-gold.svg and coin-face-cyan.svg, from tools/assets/coinfaces.py) with a milled edge
+   and a beveled rim; the game's own "H" or "T" is still the text on top, now engraved. bonus.css loads after this file, so the selectors are a
+   little more specific. The back face keeps the rotateX(180deg) that bonus.css gives it. */
+.cf-screen .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, so the tails face never showed: bonus.css puts a drop-shadow here and the game never adds .is-flip; the glow is on the faces instead */
+.cf-screen .coin-face { border: 0; background: url('../assets/coin-face-gold.svg') center / 100% 100% no-repeat; box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(247, 201, 72, 0.35); color: #6a3f00; text-shadow: 0 1px 0 rgba(255, 245, 190, 0.85), 0 -1px 0 rgba(90, 52, 0, 0.55); }
+.cf-screen .coin-face.back { background: url('../assets/coin-face-cyan.svg') center / 100% 100% no-repeat; box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(123, 232, 255, 0.35); color: #0a3347; text-shadow: 0 1px 0 rgba(225, 248, 255, 0.85), 0 -1px 0 rgba(6, 40, 60, 0.55); }
+
 /* Penalty Shootout: a stadium behind the goal (floodlights, crowd and ad boards, seen through the net) and a perspective pitch with its
    box lines. penalty.css loads after this file, so the selectors are a little more specific. The ball, the keeper, the zones and the
    penalty spot are the game's own. */

@@ -41,18 +41,12 @@ there are fewer, add concrete ones before starting work.
   (perspective stripes, goal line, six-yard and penalty boxes) wired in `css/scene.css`; a new keeper in `js/keeperart.js` (kit, gloves, hair)
   that tilts into the dive through a `--dive` variable. See `screenshots/stage-penalty.png` (idle, and a dive) at 1280 px and 390 px; four
   real kicks run, the keeper dived both ways, no page errors.
-- [ ] Coin Flip faces: the coin is a CSS gold disc with an "H". Render heads and tails faces with the studio coin
-  (`symbols-studio.py`) and use them in place of the CSS coin.
-- [x] Warm 3D light: decided to leave `makeEnvironment` alone. It is only the background (0x1a1033) that is violet; the lights are a warm key,
-  a warm front fill and a white floor. Gem Rush 3D and Vault Rush map flat sprites onto their drums, so the environment barely touches them, and
-  the two places with real metal (the 3D blackjack table and the roulette wheel's brass) read as gold in screenshots of the live games.
-- [x] Marble Race backdrop: `assets/bg-marbles.svg` (a toy-run cabinet: lights down both walls, a spotlight, a glowing finish band and a
-  checkered strip at the game's finish line, 87% down) drawn through `paintBackdrop` in `js/games/marbles.js`, with the old fill as the fallback.
-  See `screenshots/stage-marbles.png`; a real race was run (the backed marble, the others and the first finisher all read) and the board checked
-  at 390 px.
-- [ ] Scratch Card ticket: the card is cream cells on a flat violet panel. Add a ticket panel (`assets/bg-ticket.svg`: a guilloche pattern,
-  a gold border and a foil header strip) wired by CSS to the card.
-- [ ] Mines and Keno boards: flat violet grids. Add `assets/bg-cave.svg` (a crystal cave, for Mines) and a lit board for Keno, wired by CSS.
+- [x] Coin Flip faces: drawn as SVG instead of studio renders (`tools/assets/coinfaces.py` writes `assets/coin-face-gold.svg` and
+  `coin-face-cyan.svg`: a milled edge of beads, a beveled rim, a recessed field and a shine, with the game's own "H" or "T" still real text
+  on top, engraved). Wired in `css/scene.css`. See `screenshots/stage-coinflip.png` (heads, mid-flip, tails).
+  Found while checking: the tails face never showed. `bonus.css` puts `filter: drop-shadow` on `.coin3d:not(.is-flip)` and the game never adds
+  `.is-flip`, and any filter flattens `preserve-3d`, so a tails result showed the heads face upside down (an H looks the same). The glow now
+  sits on the faces, and a tails result shows the cyan T.
 - [ ] Crown GLB weight: 3.0 MB, and no game loads it, so it only costs repository size. Add a decimate step for the export only (the sprite
   render keeps the full mesh) and get it under 500 KB with no visible change in `screenshots/asset-crown.png`. Low priority.
 - [ ] Coin Flip faces: the coin is a CSS gold disc with an "H". Render heads and tails faces with the studio coin
@@ -121,6 +115,7 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 - Gave Penalty Shootout a stadium, a perspective pitch and a goalkeeper that dives (`js/keeperart.js`).
 - Redrew the Girls scatter star as a medallion that matches the busts (`girls.py`).
 - Added a toy-run backdrop for Marble Race (`bg-marbles.svg`, through `paintBackdrop`).
+- Drew the Coin Flip coin faces (`coinfaces.py`) and fixed the tails face never showing.
 - Redrew the Lucky Wheel's face (`js/wheelart.js`, driven by the game's `SEGMENTS`) with a bulb rim, hub and labels that no longer collide.
 - Merged main, which had its own art track; main's versions of the shared art files were kept.
 - Fixed the GLB roughness export (`studio.export_glb`), re-exported seven, crown, star and bars, and regenerated their screenshots.
