@@ -272,7 +272,13 @@ Open, in order:
 40. DECIDED (2026-11-23): keep both. The hover tick fires when the pointer enters a tile; the click fires on press. In
     automation the two came 54 ms apart, because the move and press are instant. A person takes well over 100 ms between
     entering and pressing, so the two read as separate feedback (enter, then press), not a double. The tick is soft (peak
-    about 0.07, against 0.07 for the click); both stay.
+    about 0.07, against 0.07 for the click); both stay.41. DONE (2026-11-23): keno hits. A drawn ball that is one of your picks rings a chime (`js/fx.js`, watching `.kn-ball.hit`
+    being added). A played round: 20 draw ticks and 2 hit chimes, the rest silent beyond the tick.
+42. OPEN: keno and plinko share the Gem track with the slots and Crash. Give keno its own calm loop (a new track in
+    `js/audio.js`, a mapping line in `js/main.js`), checked by the same route test as the Sins track.
+43. OPEN: the scratch card reveal. Each square scratched makes the scratch sound; check that the last square and the result
+    have a distinct cue (the win fanfare or the lose sound), and that a revealed card with no win is not silent.
+
 
 ## Changes to goal
 
