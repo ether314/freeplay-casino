@@ -21,6 +21,10 @@ add more before taking the next one.
 
 Start of every session: read this file, run `git status` and `git log --oneline -5`, then take the top open item.
 
+The lane's own check is `node tools/playtest/features.cjs` (16 scenarios, 72 checks, about 35 seconds). Run it before
+every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and add a scenario for each new feature.
+`BREAK=best node tools/playtest/features.cjs` must fail: it proves the check still notices a broken store.
+
 ## Design rules this lane keeps
 
 - Mini-games and the daily bonus pay **XP and arcade points, never dollar tokens**. Tokens keep their one daily top-up
@@ -36,10 +40,6 @@ Start of every session: read this file, run `git status` and `git log --oneline 
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Commit the lane's checks.** The play-through scripts for this lane (five mini-games, Progress page, daily bonus
-      and challenge, reset, touch, storage blocked) were run from a scratch directory and are gone when the session
-      ends. Rebuild them as `tools/playtest/features.cjs`, one browser context per scenario, several at once, done in
-      under three minutes. Check: it passes on `main`, and it fails when a store key is deliberately broken.
 - [ ] **Per-game stats.** Count rounds, wagered, won and biggest win per game in the store (the current game is already
       known from `setCurrentGame`). Show a "Your games" table on the Progress page, most played first. Check: two
       Dice Roll rounds show as 2 rounds with the right totals, and the numbers survive a reload.
@@ -105,11 +105,13 @@ Nothing is blocked.
 - Lobby card: level, achievement count, daily bonus state, the next locked achievement
 - Settings: reduced effects in mini-games, quiet achievement pop-ups, reset progress
 - Mini-games: Whack-a-Gem, Stack Tower, Gem Pairs, Quick Draw, Gem Catch
-- Headless checks run during development (scripts not committed; see the first backlog item): every mini-game played to
+- `tools/playtest/features.cjs` (2026-11-23): the lane's checks, committed. 16 scenarios and 72 checks in about 35 seconds;
+  with `BREAK=best` it fails 11 checks, as it should.
+- What that check covers: every mini-game played to
   the end with best scores surviving a reload; XP and no token change; daily bonus exactly 25 XP once a day; challenge
   claim at 10 rounds only; first-round achievement toasts once; level 2 at 25 XP; reduced-effects and quiet-toast
   settings; reset keeps balance, limits and achievements; no sideways scroll at 390px; real touch events on a phone
-  profile for four of the five mini-games; lobby, a mini-game and the Progress page with storage blocked
+  profile for all five mini-games; lobby, a mini-game and the Progress page with storage blocked
 - Owner review of mini-game feel and the Progress page: passed, 2026-11-22 (see `REVIEW.md`)
 
 ## Goal changes
