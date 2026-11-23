@@ -16,6 +16,8 @@ import * as pickColor from './games/pickcolor.js';
 import * as pickColorBoost from './games/pickcolor-boost.js';
 import * as rps from './games/rps.js';
 import * as rpsBoost from './games/rps-boost.js';
+import * as plus3 from './games/plus3.js';
+import * as plus3Boost from './games/plus3-boost.js';
 import * as vaultrush from './games/vaultrush.js';
 import * as gem3d from './games/gem3d.js';
 import * as vault3d from './games/vault3d.js';
@@ -401,6 +403,8 @@ const GAMES = [
   { id: 'pickcolorboost', name: 'Pick a Color Boost', cat: 'bonus', blurb: 'Choose a color · both cards match it pays 3.16× · 102% return', mod: pickColorBoost, art: lobby.artFiveCard },
   { id: 'rps', name: 'Rock Paper Scissors', cat: 'table', blurb: 'Pick a hand · against the house · a tie returns your stake · 96% return', mod: rps, art: lobby.artFiveCard },
   { id: 'rpsboost', name: 'Rock Paper Scissors Boost', cat: 'bonus', blurb: 'Player-favored · pick a hand against the house · 102% return', mod: rpsBoost, art: lobby.artFiveCard },
+  { id: 'plus3', name: '21 Plus Three', cat: 'table', blurb: 'Your two cards and the dealer\'s up card · a straight pays 9.16× · 96% return', mod: plus3, art: lobby.artFiveCard },
+  { id: 'plus3boost', name: '21 Plus Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · a straight pays 11× · 102% return', mod: plus3Boost, art: lobby.artFiveCard },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -484,6 +488,8 @@ TRACK_FOR.pickcolor = 'lounge';
 TRACK_FOR.pickcolorboost = 'lounge';
 TRACK_FOR.rps = 'lounge';
 TRACK_FOR.rpsboost = 'lounge';
+TRACK_FOR.plus3 = 'lounge';
+TRACK_FOR.plus3boost = 'lounge';
 TRACK_FOR.rising = 'lounge';
 TRACK_FOR.whack = 'gem';
 TRACK_FOR.stack = 'vault';
