@@ -48,8 +48,6 @@ Each item is one cycle and names the check that proves it.
 - [ ] **Arcade week.** A weekly challenge: play five different mini-games this week, 40 XP. Check: seeded week counters
       with four different mini-games do not complete it, and five do; the weekly section shows "4 of 5". Needs a pool
       entry in `js/features/weekly.js` and a per-week count of distinct mini-games in the store.
-- [ ] **Locked achievements only.** The Progress page can show only the achievements not yet unlocked. Check: one unlocked
-      leaves 20 locked rows with the filter on, and all 21 with it off.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -100,6 +98,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Locked only: a box above the Progress page's achievements hides the unlocked ones (`js/features/progress.js`). Checked
+  by `features.cjs` (lockedonly). Full check: 315 checks pass after this change. The box has its own class, not
+  `pg-setting`, because the settings check takes the first `pg-setting` checkbox on the page.
 - Suggested row: the Arcade table shades the row of the "Try next" game (`arcade-suggested` in `js/features/arcade.js`,
   `css/minigames.css`). Checked by `features.cjs` (suggestedrow). Full check: 312 checks pass after this change.
 - First plays left: the Arcade page says how many mini-games are still untried, and that each first play pays 15 XP

@@ -1204,6 +1204,19 @@ const scenarios = {
     t.check('the marked row is the game the page suggests', next === 'Stack Tower', next);
   },
 
+  async lockedonly(t) {
+    // The Progress page's "Locked only" box hides the unlocked achievements in place. One unlocked: all but one row shows with it on.
+    const page = await t.page({ seed: { achievements: { 'first-round': 1700000000000 } } });
+    await open(page, t.base, '#/progress');
+    const all = await page.locator('.pg-achs li.pg-ach').count();
+    const shown = () => page.locator('.pg-achs li.pg-ach:not([hidden])').count();
+    t.check('with the box off every achievement shows', (await shown()) === all, `${await shown()} of ${all}`);
+    await page.locator('.pg-locked-box').check();
+    t.check('with the box on, one unlocked leaves the others', (await shown()) === all - 1, `${await shown()} of ${all}`);
+    await page.locator('.pg-locked-box').uncheck();
+    t.check('unticking brings every row back', (await shown()) === all, `${await shown()} of ${all}`);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
