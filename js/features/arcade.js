@@ -102,7 +102,7 @@ export function mount(root) {
       }),
       ' Only games I have not played yet'),
     h('ol', { class: 'arcade-top' }, topBests(st.arcade.best).map((t) => h('li', {}, h('strong', { text: t.name }), h('span', { class: 'muted small', text: ` · ${t.best} ${t.unit}` })))),
-    h('p', { class: 'arcade-pick' }, `Today's pick: ${ARCADE_GAMES.find((g) => g.id === dailyPickId(store.today())).name}. Play it today for +${PICK_XP} XP, once.`),
+    h('p', { class: 'arcade-pick' }, `Today's pick: ${ARCADE_GAMES.find((g) => g.id === dailyPickId(store.today())).name}. ${st.pickDay === store.today() ? 'Bonus claimed today.' : `Play it today for +${PICK_XP} XP, once.`}`),
     h('p', { class: 'arcade-totals', text: totalsText }),
     h('div', { class: 'pg-table-wrap pg-arcade' }, h('table', { class: 'pg-table' }, thead, tbody))));
   renderSort();

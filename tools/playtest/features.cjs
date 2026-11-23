@@ -619,6 +619,19 @@ const scenarios = {
     t.check('opening a chest adds what it paid to the total', paid >= 10 && st.stats.chestXp === paid, JSON.stringify({ paid, total: st.stats.chestXp }));
   },
 
+  async chestwaiting(t) {
+    // The lobby card says whether today's chest is still waiting or already opened.
+    const page = await t.page();
+    await open(page, t.base, '#/');
+    t.check('with no chest opened today the card says "Chest waiting" and the range', (await page.locator('.pg-chest-card').textContent()).trim() === 'Chest waiting: 10 to 50 XP', await page.locator('.pg-chest-card').textContent());
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const opened = await t.page({ seed: { chestDay: today } });
+    await open(opened, t.base, '#/');
+    t.check('a chest opened today shows "Chest opened today" and the range', (await opened.locator('.pg-chest-card').textContent()).trim() === 'Chest opened today (10 to 50 XP)', await opened.locator('.pg-chest-card').textContent());
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1082,6 +1095,13 @@ const scenarios = {
     t.check('the lobby card names today\'s pick and links to it', card.includes('Today\'s pick:') && card.includes('+10 XP once') && href === '#/' + pick, JSON.stringify({ card, href }));
     const first = await page.evaluate(async (id) => { const m = await import('/js/store.js'); return m.recordArcade(id, 5, 10); }, pick);
     t.check('playing the pick adds its 10 XP plus the pick bonus', first.pick === 10 && (await state(page)).xp === 20, JSON.stringify({ pick: first.pick, xp: (await state(page)).xp, ach: Object.keys((await state(page)).achievements || {}) }));
+    await open(page, t.base, '#/arcade');
+    const arcadeLine = (await page.locator('.arcade-pick').textContent()) || '';
+    t.check('the Arcade page says the bonus is claimed too', arcadeLine.includes('Bonus claimed today.'), arcadeLine);
+    await open(page, t.base, '#/progress');
+    const progLine = (await page.locator('.pg-pick-line').textContent()) || '';
+    t.check('the Progress page daily block says the bonus is claimed', progLine.includes('Today\'s pick:') && progLine.includes('Bonus claimed today.'), progLine);
+    await open(page, t.base, '#/');
     const claimed = (await page.locator('a.pg-pick').textContent()) || '';
     t.check('the lobby card says the bonus is claimed once played', claimed.includes('bonus claimed'), claimed);
     const again = await page.evaluate(async (id) => { const m = await import('/js/store.js'); return m.recordArcade(id, 5, 10); }, pick);
@@ -1145,6 +1165,8 @@ const scenarios = {
     await open(page, t.base, '#/progress');
     const st = await state(page);
     t.check('six pick days do not unlock Pick regular, and the page shows the fraction', !(st.achievements || {})['pick-7'] && ((await page.locator('.pg-achs').textContent()) || '').includes('6 of 7 days'));
+    const claimedText = (await page.locator('.pg-picks-claimed').textContent()) || '';
+    t.check('the Progress page says how many picks were claimed', claimedText === '6 picks claimed.', claimedText);
     const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
     const d = new Date();
     const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1152,6 +1174,20 @@ const scenarios = {
     await page.evaluate(async (id) => { const m = await import('/js/store.js'); m.recordArcade(id, 5, 10); }, pick);
     const after = await state(page);
     t.check('the seventh pick day unlocks it', after.stats.picks === 7 && !!(after.achievements || {})['pick-7'], JSON.stringify({ picks: after.stats.picks, ach: Object.keys(after.achievements || {}) }));
+  },
+
+  async chestrange(t) {
+    // The lobby card says what today's chest can pay, from the store's own limits, and whether it is still waiting.
+    const page = await t.page();
+    await open(page, t.base, '#/');
+    const waiting = (await page.locator('.pg-chest-card').textContent()) || '';
+    t.check('a waiting chest shows its range on the card', waiting === 'Chest waiting: 10 to 50 XP', waiting);
+    const now = new Date();
+    const localToday = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const done = await t.page({ seed: { chestDay: localToday } });
+    await open(done, t.base, '#/');
+    const opened = (await done.locator('.pg-chest-card').textContent()) || '';
+    t.check('an opened chest still shows the range', opened === 'Chest opened today (10 to 50 XP)', opened);
   },
 
   async dailybonus(t) {

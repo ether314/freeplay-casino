@@ -16,6 +16,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - The reels have a glass front: faint diagonal glare and two scratches, painted in GIMP (`tools/assets/gimp/glass.sh`, `assets/machine/reel-glass.png`) and laid over the reels under the CSS glare.
 - Change: `tools/assets/gemrush-spin.py` and the GIMP glass script (new), `assets/machine/spin-gem.png` and `reel-glass.png` (new), `css/scene.css` (the button and the glass). Cross-lane, as the owner asked. The math is unchanged.
 - Checked: `tools/playtest/gem-rush-machine.cjs` (the button and the glass are the rendered images; no page errors); `node tools/ui/audit.cjs --ids slots` is clean at 320 and 390 px; the contrast audit was clean (426 screens) for the velvet state. A person should look (see `REVIEW.md`).
+## Art lane: four mini-games get a picture
+
+- Gem Echo, High Striker, Lockpick and Gem Dig had a bare stage behind their pieces. Gem Echo now sits over the slots' gem backdrop, High Striker over a fairground booth, Lockpick over the vault (under a dark scrim), and Gem Dig over a rock face. Lockpick's "Try this code" button no longer shows through the start screen as a faint ghost behind the title; it appears when the round starts.
+- Change: rules at the end of `css/scene.css` (the features lane's games; announced in `REVIEW.md`); no game file changed.
+- Checked: contrast on all four at 1280, 390 and 320 px (all pass), the board audit (no bare surface across 217 routes), a Lockpick round at 2x, smoke on ten routes, and the layout fingerprints.
 
 ## Art lane: Gem Rush's reel window is a rendered violet velvet
 
@@ -664,6 +669,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Dice rolls music:** the two-dice, three-dice and six-symbol games and their boost versions play a new loop, Dice Rally, instead of Dice Hall.
 - **Coin and card music:** Exactly Two (three coins) plays Heads or Tails, and Face Cards, Odd Three and Rising Three (three cards) play Card Room, instead of Dice Hall.
 - **Hold & Win payout:** when the Hold & Win bonus ends, a coin rattle plays once as the payout lands.
+- **Arcade results:** a win, a loss or a bust now lights the game view, as the casino games do, in the arcade games that have no token payout.
+- **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
 - **Music balance:** Wheel Spin, Your Progress and Pattern Dice were too quiet and are raised; Minefield, Vault Heist and Hold and Win were too loud and are lowered. Every loop now sits in the same range, and the lobby is a little quieter, level with the games.
 - **Total game music:** the over-or-under, lucky seven and high-total games play a new loop, Total Roll.
 - **Coin game music:** the coin games (Coin Flip, Pick a Coin and the other heads-or-tails games) play a new bouncy loop, Heads or Tails, instead of the Dice Hall track.
@@ -1549,6 +1556,10 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Achievement XP:** the Progress page says how much XP the unlocked achievements have paid in total ("20 XP from achievements"), under the achievements heading. Checked by `features.cjs` (achxp: two 10 XP achievements show 20).
 - **Two mini-game achievements:** Dead centre (40 XP) for a perfect High Striker, 150 points; Safecracker (40 XP) for cracking Lockpick in three guesses or fewer, 80 points or more. Each shows its fraction on the Progress page until it unlocks. Checked by `features.cjs` (arcadeach: the goal unlocks each; one point short unlocks neither, and the Progress page shows "149 of 150 points").
 - **Pick regular:** an achievement for claiming the daily pick bonus on seven days (50 XP). The Progress page shows the days so far ("6 of 7 days"). Checked by `features.cjs` (pickregular: six days do not unlock it and show the fraction; the seventh day unlocks it).
+- **Pick on the Arcade page:** the pick line says "Bonus claimed today." once today's bonus is in, instead of asking you to play it. Checked by `features.cjs` (dailypick: the Arcade page's line changes after the play).
+- **Pick on the Progress page:** the daily bonus block names today's pick, and says "Bonus claimed today." once the bonus is in. Checked by `features.cjs` (dailypick: the Progress page line says the bonus is claimed after the play).
+- **Picks claimed:** the daily bonus block on the Progress page says how many daily picks you have claimed in total ("6 picks claimed."). Checked by `features.cjs` (pickregular: a seeded six shows "6 picks claimed.").
+- **Chest range on the card:** the lobby card says what today's chest can pay: "Chest waiting: 10 to 50 XP", or "Chest opened today (10 to 50 XP)" once it is opened. The range comes from the store's limits. Checked by `features.cjs` (chestrange, and the chest wording checks, updated to the new text).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.
