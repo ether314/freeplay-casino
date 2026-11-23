@@ -29,6 +29,16 @@ empty, run the audit and the screenshot review loop and add what they find.
 4. **Review lap 6 from `doublesboost`** (the same check as the standing item 2: `shots --after doublesboost --count 6`).
 
 
+## Section 4 backlog (each item names its check; take them in order)
+
+1. **Review lap 6 from `doublesboost`** (see above).
+2. **Lobby tile PLAY buttons at 1024 px.** Check: `shots --ids lobby --widths 1024 --folds 2`: in each row, the PLAY buttons
+   sit on one line, and the blurbs wrap to the same number of lines in a row. Fix with a rule in `css/app.css` if they do not.
+3. **Contrast at 768 px (tablet).** Check: `node tools/ui/audit.cjs contrast --widths 768 --report FILE` is clean, or each line
+   is fixed with a colour token in `css/app.css`.
+4. **Small text at 768 px.** Check: the text-under-12 px scan at 768 px (`W=768 node $scratchpad/textsize.cjs`) lists no line
+   under 12 px, or each one is fixed with a phone rule that also holds at 768 px.
+
 Review cursor: doublesboost
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
