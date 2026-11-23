@@ -441,11 +441,16 @@ Open, in order:
     (0.15 to 0.24); Vault Heist 0.55 (0.47 to 0.28); Hold and Win 0.5 (0.52 to 0.30). Poker Face, Red and Black, Lucky Draw, Dice
     Rally and Heads or Tails were already in band and kept their gains. Dice Hall reads 0.25 to 0.33 across runs (its first window
     runs high); it kept its gain.
-88. OPEN: make the guard repeatable. Run `--all` three times in a row. If a track's mean moves by more than 0.03 between runs, raise
-    the settle time or the window count, and record the spread here. Check: a three-run table with every track's spread under 0.03.
-89. OPEN: revisit the lobby's gain (item 6 kept it). The lobby reads about 0.34, and the game loops 0.23 to 0.30, so the first screen
-    is the loudest. Set the lobby's gain so it reads 0.28 to 0.30, the middle of the game loops, and record the decision. Check:
-    `--all` prints the lobby at 0.28 to 0.30 and no track outside 0.2 to 0.35.
+88. DONE (2026-11-23): the guard is repeatable. Three runs in a row (the last two after the lobby change): the largest spread in
+    any track's mean was 0.022 (Arcade), none over 0.03, and no track fell outside the band. The settle time and window count stay.
+89. DONE (2026-11-23): revisited item 6. The lobby read about 0.34 against game loops at 0.23 to 0.30, so the first screen was the
+    loudest. Decision: `gain: 0.85` on the lobby (rejected: leave it, since the readings were in the band's upper edge and the
+    game loops are the larger share of play). Now 0.295 (three windows: 0.31, 0.30, 0.27). Check: `--all`, no track outside 0.2 to 0.35.
+90. OPEN: a coverage check for the done-when rule. `tools/playtest/feelcover.cjs` plays each major game route for six rounds, with
+    `window.__sfxLog` on, and lists the sounds each route fires. A route with no spin or roll sound, or no result sound (win or
+    loss), is a gap. Check: the script prints one line per major game, and a route it flags is either fixed or listed under Blocked.
+91. OPEN: fix the gaps item 90 finds, with the smallest change: a one-line `sfx` or `resultGlow` call in the game's file (a minimal
+    games-lane change, named in the commit message), or a watcher in `js/fx.js`. Check: `feelcover.cjs` reports no gap for any major game.
 
 
 ## Changes to goal
