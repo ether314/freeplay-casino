@@ -3,6 +3,18 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's title plaque has a halo that flares on a big win
+
+- The title plaque has a soft warm halo. It is faint at rest, and on a big win (ten times the bet or more, the same trigger as the rumble) it flares four times over half a second. Off under reduced motion.
+- Change: `css/motion.css` (the halo and its reduced-motion guard), `tools/playtest/gem-rush-machine.cjs` (the check).
+- Checked: `tools/playtest/gem-rush-machine.cjs` reads the halo's animation on a big win; `node tools/ui/audit.cjs --ids slots` is clean.
+
+## Art lane: Gem Rush's velvet has a cloth grain, painted in GIMP
+
+- The reel window's velvet has a fine cloth grain and a small saturation lift, applied in GIMP (`tools/assets/gimp/velvet-grain.sh`) to `assets/machine/reel-velvet.png`. At 2x the pile reads as cloth; the symbols are unchanged.
+- Change: `tools/assets/gimp/velvet-grain.scm` and `.sh` (new), `assets/machine/reel-velvet.png` (updated). The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots` is clean.
+
 ## Art lane: Gem Rush's stage is a crystal cave
 
 - The stage behind the base Gem Rush cabinet is a dark crystal cave: faceted glass quartz prisms stand at the left and right edges, and the centre stays dark for the reels and the HUD. It is rendered in Blender (`tools/assets/gemrush-stage.py`, `assets/machine/stage-gem.png`). A first try with plain cones read as party hats, so it was dropped before shipping.
@@ -1567,6 +1579,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Picks claimed:** the daily bonus block on the Progress page says how many daily picks you have claimed in total ("6 picks claimed."). Checked by `features.cjs` (pickregular: a seeded six shows "6 picks claimed.").
 - **Chest range on the card:** the lobby card says what today's chest can pay: "Chest waiting: 10 to 50 XP", or "Chest opened today (10 to 50 XP)" once it is opened. The range comes from the store's limits. Checked by `features.cjs` (chestrange, and the chest wording checks, updated to the new text).
 - **First plays left:** the Arcade page says how many mini-games you have not tried yet, and that each first play pays 15 XP ("7 first plays left: 15 XP each."); once every game is tried it says so. Checked by `features.cjs` (arcadetotals: seven untried games with two played; nine for a new player).
+- **Suggested row:** on the Arcade page, the row of the "Try next" game is shaded, so the suggestion is easy to find in the table. Checked by `features.cjs` (suggestedrow: only the least-played game's row is marked, and it is the game the page suggests).
+- **Locked only:** a box above the Progress page's achievements hides the unlocked ones, so you see what is left. Checked by `features.cjs` (lockedonly: with the box on, one unlocked achievement leaves the rest; unticking brings all back).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.
