@@ -239,10 +239,10 @@ Open, in order:
 29. DONE (2026-11-23): coin showers clean up. Four showers at once showed four canvases, and all four were gone 6 s later.
 30. DECIDED (2026-11-23): no count-up tick. `winBanner` starts the big-win fanfare, which lasts about two seconds and covers the
     count. A tick every 150 ms under it was measured as one burst, so it adds nothing. The fanfare is the celebration.
-31. DONE (2026-11-23): memory card flips are silent no longer. A flip was measured at the silence floor (0.02); it now plays the
-    card sound (`js/fx.js`, the delegated click on `.gp-card`). Measured: flip peak 0.08.
-32. OPEN: memory and reaction have no sound on their start button or their round start. Check the start and the round
-    start for each, and add a short cue if there is none (`js/fx.js`, the same listener).
+31. DONE (2026-11-23): memory card flips. A flip was measured at the silence floor (0.02); it now plays the card sound (`js/fx.js`, the delegated click on `.gp-card`). Measured: flip peak 0.08.
+32. PARTLY DONE (2026-11-23): reaction's pad now chimes the moment it turns green (`js/fx.js`, class `go`): measured peak 0.44
+    at the change against a silent 0.02. Still open: memory's round start (the cards are dealt with no sound). Check it and add
+    a short deal sound if it is silent.
 
 
 ## Changes to goal
