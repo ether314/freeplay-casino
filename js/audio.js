@@ -1077,6 +1077,43 @@ const TRACKS = {
     },
   },
 
+  // Vault Heist at a faster pace, for the Hold & Win bonus (the same pattern, 140 bpm)
+  vaultbonus: {
+    title: 'Hold and Win',
+    bpm: 140,
+    swing: 0.12,
+    bars: 8,
+    chords: [
+      { root: 50, third: 3, notes: [62, 65, 69, 72] },
+      { root: 50, third: 3, notes: [62, 65, 69, 72] },
+      { root: 43, third: 3, notes: [58, 62, 65, 67] },
+      { root: 45, third: 4, notes: [61, 64, 67, 69] },
+      { root: 50, third: 3, notes: [62, 65, 69, 72] },
+      { root: 46, third: 4, notes: [58, 62, 65, 70] },
+      { root: 43, third: 3, notes: [58, 62, 65, 67] },
+      { root: 45, third: 4, notes: [61, 64, 67, 69] },
+    ],
+    drums: { kick: 'x.....x.x.x.....', snare: '....X.......X..g', hat: 'x.x.x.x.x.x.x.x.', ohat: '..............o.', rim: '..g..g..g..g..g.' },
+    conga: 'g..x..g..x..g.x.',
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 3: [c.root, 1], 6: [c.root + c.third, 1], 8: [c.root + 5, 2], 10: [c.root + 7, 1], 12: [c.root + 5, 1], 14: [c.root + c.third, 1] })[s],
+    bassInst: 'bass',
+    comp: { inst: 'brass', pat: 'X..x..x.....x...', vel: 0.8, up: 12 },
+    leadInst: 'marimba',
+    melody: parseMelody([
+      'D5 . F5 . A5 . . G5 . F5 . . D5 . . .',
+      'C5 . D5 . F5 . . . . . A5 - - . . .',
+      'G5 . Bb5 . D6 . . C6 . Bb5 . . G5 . . .',
+      'E5 . G5 . A5 . . C#6 . A5 . . G5 . . .',
+      'D5 . F5 . A5 . D6 . C6 . A5 . F5 . D5 .',
+      'D6 . . C6 . Bb5 . . A5 . . F5 . . . .',
+      'G5 . Bb5 . D6 . F6 . D6 . Bb5 . G5 . . .',
+      'A5 . . . E5 . G5 . A5 . C#6 . E6 - - .',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (loop % 2 === 1 && s % 8 === 4) INST.bell(t, chord.notes[2] + 12, 0.4, 0.45, inst.pump);
+    },
+  },
+
   // smooth lounge swing, F major (for the tables)
   lounge: {
     title: 'Velvet Table',
