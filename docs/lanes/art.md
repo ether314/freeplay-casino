@@ -24,6 +24,20 @@ there are fewer, add concrete ones before starting work.
   Checked 2026-11-23: still blocked. `js/main.js` has 175 static game imports and no dynamic `import()` (it had 134 when the item was written), so the item waits on the ui and games lanes and is not the art lane's to take.
 - [ ] Mini-game stages and the Horse Race track (from the board audit): the audit lists four routes on a bare surface after the card-spot fix: Echo, Strike and Lock Pick (`.mg-stage`, the features lane's mini-games; the arcade scenes are the pattern, a 900 x 600 SVG chosen with `:has()`), and Horse Race's `.hr-track` (a track: `bg-track.svg`, the lane backdrop already drawn for it). Announce the mini-game CSS in the commit and record it in REVIEW.md. Done when `check-boards.cjs` lists none of them.
 - [ ] Lobby tiles for the 15 newest games: the games and features lanes added the pick, rock-paper-scissors and the newest mini-game routes this session (Double Pick, Triple Pick, Pick Rank, Pick Suit, Pick Colour, Rock Paper Scissors and their Boosts, and the three mini-games above). Their tiles reuse a family picture. Make a contact sheet of the tiles at 390 px, and for any tile whose picture does not match its game (a card tile on a dice game, a blank tile), give it the right `.art.art-*` rule in `scene.css`, with the old picture as the fallback. Check lobby contrast and refresh the lobby's fingerprint.
+
+## Gem Rush machine (owner goal, 2026-11-23): open items
+
+Each item names the check that proves it. Take the first open one; the others wait in order.
+
+- [x] (done 2026-11-23, `tools/assets/gimp/glass.sh`, `assets/machine/reel-glass.png`) GIMP glass front: paint a reel-glass overlay (faint scratches and a soft diagonal glare, transparent elsewhere) as `assets/machine/reel-glass.png` with a new GIMP script next to `polish-machine.scm`, and use it as the `.reels-wrap::after` background for the base Gem Rush. Check: `tools/playtest/gem-rush-machine.cjs` reads the overlay, and `node tools/ui/audit.cjs --ids slots` is clean at 320 and 390 px.
+- [x] (done 2026-11-23, `tools/assets/gemrush-spin.py`, `assets/machine/spin-gem.png`) Blender spin button: render a faceted gem-shaped spin button face (`tools/assets/gemrush-spin.py`, `assets/machine/spin-gem.png`) and use it on `.machine-gem-rush .btn-spin`. Check: the button still reads at 320 px in the audit, and the contrast audit (`node tools/ui/audit.cjs contrast`) passes on the button's label.
+- [x] (done 2026-11-23, `tools/assets/gemrush-bezel.py`, `assets/machine/window-bezel.png`) Window bezel: a thin Blender-rendered gold ring framing the reel window, on the frame's `::after`. Check: `tools/playtest/gem-rush-machine.cjs` reads the bezel.
+- [ ] Blender stage backdrop: render a gem-cave backdrop at 1280 x 800 (`tools/assets/gemrush-stage.py`, `assets/machine/stage-gem.png`) behind the base Gem Rush cabinet (`.stage.gem`, scoped with `.machine-gem-rush`). Check: `node tools/ui/audit.cjs --ids slots` is clean at 320 and 390 px, and `node tools/ui/audit.cjs contrast` is clean on the HUD text over the backdrop.
+- [ ] GIMP velvet grain: add a fine grain and a warm vignette to `assets/machine/reel-velvet.png` in place (a `polish-machine` variant or a new script), so the velvet reads as cloth at 2x. Check: `tools/playtest/gem-rush-machine.cjs` still reads the velvet, and the contrast audit is clean on the reel symbols.
+- [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
+
+Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
+
 ## Asset index
 
 Every generator in `tools/assets/` and the files it writes. Regenerating is deterministic (seeded) for the plain-Python ones.

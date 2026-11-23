@@ -3,6 +3,20 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's window has a gold bezel, and its check no longer runs out of tokens
+
+- The reel window has a thin gold bezel, rendered in Blender (`tools/assets/gemrush-bezel.py`, `assets/machine/window-bezel.png`), framing the reels the way a real cabinet does.
+- The machine check is steadier. Its bet starts at the minimum, because its spins can drain the 100-token start. That drain was the cause of the earlier flaky run: a balance below the bet refuses every spin without a sound.
+- Change: `tools/assets/gemrush-bezel.py` and `assets/machine/window-bezel.png` (new), `css/scene.css` (the bezel), `tools/playtest/gem-rush-machine.cjs` (the bezel check and the bet). Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes three runs in a row. Not checked: how the bezel looks on a bright screen; a person should look (see `REVIEW.md`).
+
+## Art lane: Gem Rush's spin button is a gold pill, and the reels have glass
+
+- The SPIN button is a gold pill with a rounded rim, rendered in Blender (`tools/assets/gemrush-spin.py`, `assets/machine/spin-gem.png`). The label stays in CSS, dark on the bright face.
+- The reels have a glass front: faint diagonal glare and two scratches, painted in GIMP (`tools/assets/gimp/glass.sh`, `assets/machine/reel-glass.png`) and laid over the reels under the CSS glare.
+- Change: `tools/assets/gemrush-spin.py` and the GIMP glass script (new), `assets/machine/spin-gem.png` and `reel-glass.png` (new), `css/scene.css` (the button and the glass). Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` (the button and the glass are the rendered images; no page errors); `node tools/ui/audit.cjs --ids slots` is clean at 320 and 390 px; the contrast audit was clean (426 screens) for the velvet state. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's reel window is a rendered violet velvet
 
 - The reel window behind the symbols is a violet velvet, rendered in Blender (`tools/assets/gemrush-velvet.py`, `assets/machine/reel-velvet.png`): a sheen shader for the soft edge light, a fine weave bump, and a spotlight that lets the centre glow and the edges fall off. The symbols sit on it unchanged.
@@ -1533,6 +1547,9 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Today's pick on the lobby card:** the progress card names today's pick with a link to it, and says "bonus claimed" once today's bonus is in. Checked by `features.cjs` (dailypick: the card names the pick, links to it, and changes after the play) and the layout audit (clean across the lobby and 210 game screens).
 - **Arcade totals:** the Arcade page has a line above the table: how many mini-games you have played in all, and your best score in any game that scores points ("6 plays · best 300 points"; "No plays yet." before the first). Stack Tower counts slabs, so it is left out of the best. Checked by `features.cjs` (arcadetotals: the seeded totals read "6 plays · best 300 points", and a new player sees "No plays yet.").
 - **Achievement XP:** the Progress page says how much XP the unlocked achievements have paid in total ("20 XP from achievements"), under the achievements heading. Checked by `features.cjs` (achxp: two 10 XP achievements show 20).
+- **Two mini-game achievements:** Dead centre (40 XP) for a perfect High Striker, 150 points; Safecracker (40 XP) for cracking Lockpick in three guesses or fewer, 80 points or more. Each shows its fraction on the Progress page until it unlocks. Checked by `features.cjs` (arcadeach: the goal unlocks each; one point short unlocks neither, and the Progress page shows "149 of 150 points").
+- **Pick regular:** an achievement for claiming the daily pick bonus on seven days (50 XP). The Progress page shows the days so far ("6 of 7 days"). Checked by `features.cjs` (pickregular: six days do not unlock it and show the fraction; the seventh day unlocks it).
+- **Pick on the Arcade page:** the pick line says "Bonus claimed today." once today's bonus is in, instead of asking you to play it. Checked by `features.cjs` (dailypick: the Arcade page's line changes after the play).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.

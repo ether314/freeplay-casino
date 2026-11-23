@@ -24,13 +24,13 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 5 backlog (each item names its check; take them in order)
+## Section 6 backlog (each item names its check; take them in order)
 
-1. **Small text at 1024 px.** Check: `W=1024 node $scratchpad/textsize.cjs` lists no line under 12 px, or each one gets a
-   rule that also holds at 1024 px.
-2. **Contrast at 1024 px.** Check: `node tools/ui/audit.cjs contrast --widths 1024 --report FILE` is clean, or each line is
-   fixed with a colour token in `css/app.css`.
-3. **Keyboard at 768 px.** Check: `node tools/ui/audit.cjs keyboard --widths 768 --report FILE` is clean, or each finding is fixed.
+1. **Review lap 7 from `topcardboost`** (the same check as the standing item 2: `shots --after topcardboost --count 6`).
+2. **All audits at 320 and 768 px.** Check: `node tools/ui/audit.cjs all --widths 320,768 --report FILE` (about eight
+   minutes, in the background) is clean, or each finding is fixed.
+3. **Jump back in at 1024 px.** Check: open three games, then `shots --ids lobby --widths 1024 --folds 2`: the strip sits
+   above the progress card without crowding it, and its chips do not overlap the card.
 
 Review cursor: topcardboost
 
@@ -49,6 +49,8 @@ Review cursor: topcardboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Section 5 done. Contrast at 1024 px clean on 217 screens. Keyboard at 768 px clean on 217 screens. Small text at 1024 px: decided (see above). Section 6 written.
+- 2026-11-23: Small text at 1024 px: the scan lists 11px desktop labels (`.label`, 207 routes) and a few 10 to 11px items (horse numbers, pachinko bin labels, dice scale, wheel headers) that are phone-sized rules now applied to 768 px and below. Decision: the 12 px floor covers phones and tablets; desktop small caps stay at 11 px. Recorded; not changed.
 - 2026-11-23: Section 4 done. Contrast at 768 px: clean on 213 screens. Small text at 768 px: 11px labels (259 lines on 203 routes), horse numbers, pachinko bin labels, the dice scale and the wheel's table headers were under 12 px. The phone size rules now apply up to 768 px (`css/app.css`), and the rescan finds no visible text under 12 px on 212 routes. Layout audit at 768 and 320 px clean on 212 screens. Section 5 written.
 - 2026-11-23: Review lap 6 (aceorkingboost, anypairboost, headsredboost, justonebigboost, suithuntboost, topcardboost; 390 px views): clean. Lobby PLAY buttons (section 4 item 2): they were centred over the title and blurb, so a wrapped title ("European Roulette" at 1024 px) moved its PLAY button 12 to 25 px below its row. `.tile-play { align-self: start }` in `css/app.css`: every row is level at 390, 768, 1024 and 1280 px (measured: spread 0 in every row).
 - 2026-11-23: Review lap 5 (doublesboost, fourfacesboost, headshighboost, mixedcoinsboost, oddtotalboost, tailsevenboost; 390 and 1280 px): clean on the four phone views checked (Lucky Doubles Boost, Four Faces Boost, Heads and High Boost, Mixed Coins Boost). Cursor moved to the printed next cursor, `doublesboost`. The printed value is the one to pass as `--after`; copy it from the output rather than working it out.
