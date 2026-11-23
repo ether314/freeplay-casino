@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's reel window is a rendered violet velvet
+
+- The reel window behind the symbols is a violet velvet, rendered in Blender (`tools/assets/gemrush-velvet.py`, `assets/machine/reel-velvet.png`): a sheen shader for the soft edge light, a fine weave bump, and a spotlight that lets the centre glow and the edges fall off. The symbols sit on it unchanged.
+- Change: `tools/assets/gemrush-velvet.py` (new), `assets/machine/reel-velvet.png` (new), `css/scene.css` (the `.reels` background). Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` (the velvet is the reel background; no page errors). Not checked: how the velvet looks on a bright screen. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's title plaque is a rendered gold plate, and GIMP polishes the machine
 
 - The title plate is now a gold 3D ring with a ruby and an emerald gem bezel in each corner, rendered in Blender (`tools/assets/gemrush-plaque.py`). It stretches to fit the title and keeps its gems.
