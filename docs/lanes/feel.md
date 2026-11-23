@@ -161,7 +161,7 @@ Open, in order:
    flashes it red, and the result overlay plays the finish sound (cashout if scored, lose if not). No edit to any
    mini-game. Checked headlessly on whack (16 pops, 4 penalty flashes in one round) and catch (2 pops); memory, reaction
    and stack ran with no errors but my scripted clicks did not score there (memory's score only drops after extra
-   attempts). Smoke on all six mini-game routes, no errors.
+   attempts). Smoke on all five mini-game routes, no errors.
 5. Six round games never show a big-win banner: acefirst, cardrun, dicerun, lowthree, starpair, vaultkey. Decide whether the
    store watcher in `js/fx.js` should show the banner and coin shower for a big win, so no game needs its own call.
 6. The lobby track peaks at the analyser's cap (1.0) while the others peak at 0.6 to 0.9. Render it offline, check for

@@ -528,7 +528,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 ### Added
 
-- **Mini-game sounds:** the six arcade mini-games (Whack-a-Gem, Gem Catch, Gem Pairs, Quick Draw, Stack Tower) now play a coin sound and pop the score when you score, a soft lose sound and a red flash on a penalty, and a finish sound when the round ends. They had no sound at all.
+- **Mini-game sounds:** the five arcade mini-games (Whack-a-Gem, Gem Catch, Gem Pairs, Quick Draw, Stack Tower) now play a coin sound and pop the score when you score, a soft lose sound and a red flash on a penalty, and a finish sound when the round ends. They had no sound at all.
 - **Music by game type:** card games play a new slow ballad, Card Room; dice and coin games play a new bouncy tune, Dice Hall. They used to share one track with about 100 other games. Roulette, Mines, Bingo and the rest keep Velvet Table.
 - **Result glow on the newer games too:** the win glow and loss dim now come from one place that watches each finished
   round, so the 84 games added since the first pass get them without a change to each game. Games that already had
