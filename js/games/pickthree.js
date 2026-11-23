@@ -93,7 +93,7 @@ export function mount(root, ctx) {
       message.textContent = `${k} matches${k === 3 ? ' — all three!' : ''}! You win ${fmt(ret - stake)}.`;
       if (k === 3) {
         coinShower(90);
-        winBanner('ALL THREE', ret - stake);
+        if (ret >= 10 * stake) winBanner('ALL THREE', ret - stake);
       }
     }
     busy = false;

@@ -92,7 +92,7 @@ export function mountHighTotal(root, ctx, { pay, title, subtitle, note }) {
       message.textContent = `${label}. High! You win ${fmt(ret - stake)}.`;
       if (total === 18) {
         coinShower(80);
-        winBanner('EIGHTEEN', ret - stake);
+        if (ret >= 10 * stake) winBanner('EIGHTEEN', ret - stake);
       }
     }
     busy = false;

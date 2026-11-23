@@ -92,7 +92,7 @@ export function mountOddTotal(root, ctx, { pay, title, subtitle, note }) {
       message.textContent = `${label}. Odd! You win ${fmt(ret - stake)}.`;
       if (total === 11) {
         coinShower(50);
-        winBanner('ELEVEN', ret - stake);
+        if (ret >= 10 * stake) winBanner('ELEVEN', ret - stake);
       }
     }
     busy = false;

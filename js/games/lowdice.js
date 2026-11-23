@@ -91,7 +91,7 @@ export function mountLowDice(root, ctx, { pay, title, subtitle, note }) {
       message.textContent = `${label}. Low! You win ${fmt(ret - stake)}.`;
       if (faces[0] + faces[1] === 2) {
         coinShower(50);
-        winBanner('SNAKE EYES', ret - stake);
+        if (ret >= 10 * stake) winBanner('SNAKE EYES', ret - stake);
       }
     }
     busy = false;

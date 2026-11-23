@@ -134,7 +134,7 @@ export function mount(root, ctx) {
     if (matches === SPOTS) {
       sfx('big');
       coinShower(120);
-      winBanner('KENO JACKPOT', ret - stake);
+      if (ret >= 10 * stake) winBanner('KENO JACKPOT', ret - stake);
     }
     if (ret === 0) {
       sfx('lose');
@@ -150,7 +150,7 @@ export function mount(root, ctx) {
       message.textContent = `${matches} of ${SPOTS} matched! You win ${fmt(ret - stake)}.`;
       if (matches < SPOTS && ret >= stake * 10) {
         coinShower(70);
-        winBanner('KENO', ret - stake);
+        if (ret >= 10 * stake) winBanner('KENO', ret - stake);
       }
     }
     busy = false;

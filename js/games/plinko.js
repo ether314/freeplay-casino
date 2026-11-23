@@ -168,7 +168,7 @@ export function mount(root, ctx) {
       message.textContent = `${m.toFixed(m % 1 ? 2 : 1)}×! You win ${fmt(ret - stake)}.`;
       if (ret >= stake * 5) {
         coinShower(70);
-        winBanner('PLINKO', ret - stake);
+        if (ret >= 10 * stake) winBanner('PLINKO', ret - stake);
       }
     }
     busy = false;

@@ -84,7 +84,7 @@ export function mountTwoReel(root, ctx, { pay, title, subtitle, note }) {
       message.textContent = `A pair! You win ${fmt(ret - stake)}.`;
       if (ret >= stake * 20) {
         coinShower(70);
-        winBanner('TWIN REELS', ret - stake);
+        if (ret >= 10 * stake) winBanner('TWIN REELS', ret - stake);
       }
     }
     busy = false;

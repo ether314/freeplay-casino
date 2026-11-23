@@ -120,7 +120,7 @@ export function mount(root, ctx) {
       message.textContent = `${seg.label}! You win ${fmt(ret - stake)}.`;
       if (seg.mult >= 4) {
         coinShower(90);
-        winBanner(seg.mult >= 12 ? 'JACKPOT WHEEL' : 'BIG SPIN', ret - stake);
+        if (ret >= 10 * stake) winBanner(seg.mult >= 12 ? 'JACKPOT WHEEL' : 'BIG SPIN', ret - stake);
       }
     }
     busy = false;

@@ -80,7 +80,7 @@ export function mount(root, ctx) {
       message.textContent = `${label}. Neighbours! You win ${fmt(ret - stake)}.`;
       if (faces[0] + faces[1] === 11) {
         coinShower(50);
-        winBanner('FIVE SIX', ret - stake);
+        if (ret >= 10 * stake) winBanner('FIVE SIX', ret - stake);
       }
     }
     busy = false;

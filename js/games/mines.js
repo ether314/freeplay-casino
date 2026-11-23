@@ -168,7 +168,7 @@ export function mount(root, ctx) {
       message.textContent = `Cashed out at ${m.toFixed(2)}×. You win ${fmt(ret - stake)}!`;
       if (ret >= stake * 10) {
         coinShower(80);
-        winBanner('MINES', ret - stake);
+        if (ret >= 10 * stake) winBanner('MINES', ret - stake);
       }
     }
     paint();

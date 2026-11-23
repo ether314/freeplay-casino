@@ -92,7 +92,7 @@ export function mountFourDice(root, ctx, { table, title, subtitle, note }) {
       message.textContent = `${label}. ${NAMES[name]}! You win ${fmt(ret - stake)}.`;
       if (name === 'quad') {
         coinShower(120);
-        winBanner('FOUR OF A KIND', ret - stake);
+        if (ret >= 10 * stake) winBanner('FOUR OF A KIND', ret - stake);
       } else {
         coinShower(30);
       }

@@ -98,7 +98,7 @@ export function mountBothHigh(root, ctx, { pay, title, subtitle, note }) {
       message.className = 'dice-message win';
       message.textContent = `Both high! You win ${fmt(ret - stake)}.`;
       coinShower(60);
-      winBanner('BOTH HIGH', ret - stake);
+      if (ret >= 10 * stake) winBanner('BOTH HIGH', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

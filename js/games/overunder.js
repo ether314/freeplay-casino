@@ -98,7 +98,7 @@ export function mountOverUnder(root, ctx, { pay, title, subtitle, note }) {
       message.textContent = `${label}. ${side[0].toUpperCase() + side.slice(1)} wins! You win ${fmt(ret - stake)}.`;
       if (ret >= stake * 2) {
         coinShower(60);
-        winBanner('BIG ROLL', ret - stake);
+        if (ret >= 10 * stake) winBanner('BIG ROLL', ret - stake);
       }
     }
     busy = false;

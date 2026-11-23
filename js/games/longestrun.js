@@ -113,7 +113,7 @@ export function mountLongestRun(root, ctx, { table, title, subtitle, note }) {
       message.textContent = `${label}. Longest run ${run}! You win ${fmt(ret - stake)}.`;
       if (run >= 4) {
         coinShower(120);
-        winBanner('FOUR IN A ROW', ret - stake);
+        if (ret >= 10 * stake) winBanner('FOUR IN A ROW', ret - stake);
       } else {
         coinShower(30);
       }

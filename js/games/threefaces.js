@@ -106,7 +106,7 @@ export function mountThreeFaces(root, ctx, { pay, title, subtitle, note }) {
       message.className = 'dice-message win';
       message.textContent = `Face ${face}! You win ${fmt(ret - stake)}.`;
       coinShower(30);
-      winBanner('THREE FACES', ret - stake);
+      if (ret >= 10 * stake) winBanner('THREE FACES', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

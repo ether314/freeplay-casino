@@ -78,7 +78,7 @@ export function mount(root, ctx) {
       message.className = 'dice-message win';
       message.textContent = `${label}. No sixes! You win ${fmt(ret - stake)}.`;
       coinShower(40);
-      winBanner('NO SIX', ret - stake);
+      if (ret >= 10 * stake) winBanner('NO SIX', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

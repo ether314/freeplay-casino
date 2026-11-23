@@ -159,13 +159,13 @@ export function mount(root, ctx) {
       sfx('chime');
       if (ret >= stake * 5) {
         coinShower(60);
-        winBanner('TIE', ret - stake);
+        if (ret >= 10 * stake) winBanner('TIE', ret - stake);
       }
     } else {
       sfx('cashout');
       if (ret >= stake * 5) {
         coinShower(60);
-        winBanner('BACCARAT', ret - stake);
+        if (ret >= 10 * stake) winBanner('BACCARAT', ret - stake);
       }
     }
     message.className = 'dice-message ' + (kind === 'win' ? 'win' : kind === 'lose' ? 'lose' : '');

@@ -88,7 +88,7 @@ export function mount(root, ctx) {
       message.textContent = `Same colour! You win ${fmt(ret - stake)}.`;
       if (isRed(c1) === isRed(c2) && ret >= stake * 1.9) {
         coinShower(50);
-        winBanner('SAME COLOUR', ret - stake);
+        if (ret >= 10 * stake) winBanner('SAME COLOUR', ret - stake);
       }
     }
     busy = false;

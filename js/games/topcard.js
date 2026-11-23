@@ -90,7 +90,7 @@ export function mountTopCard(root, ctx, { pay, title, subtitle, note }) {
       message.textContent = `${rank}${suit}! You win ${fmt(ret - stake)}.`;
       if (valueOf(card) === 13) {
         coinShower(50);
-        if (ret - stake >= 10 * stake) winBanner('KING', ret - stake);
+        if (ret >= 10 * stake) winBanner('KING', ret - stake);
       }
     }
     busy = false;

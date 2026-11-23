@@ -88,7 +88,7 @@ export function mountCoinMatchThree(root, ctx, { pay, title, subtitle, note }) {
       message.className = 'dice-message win';
       message.textContent = `${label}. All the same! You win ${fmt(ret - stake)}.`;
       coinShower(50);
-      winBanner('MATCH THREE', ret - stake);
+      if (ret >= 10 * stake) winBanner('MATCH THREE', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

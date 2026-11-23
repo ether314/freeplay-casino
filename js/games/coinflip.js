@@ -101,7 +101,7 @@ export function mount(root, ctx) {
       message.textContent = `${result[0].toUpperCase() + result.slice(1)}! You win ${fmt(ret - stake)}.`;
       if (ret >= stake * 2) {
         coinShower(60);
-        winBanner('NICE CALL', ret - stake);
+        if (ret >= 10 * stake) winBanner('NICE CALL', ret - stake);
       }
     }
     busy = false;

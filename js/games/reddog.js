@@ -109,7 +109,7 @@ export function mountRedDog(root, ctx, { spread, same, title, subtitle, note }) 
       message.textContent = `${name}! You win ${fmt(ret - stake)}.`;
       if (res.mult >= 3) {
         coinShower(70);
-        winBanner(res.kind === 'same' ? 'RED DOG' : 'BIG SPREAD', ret - stake);
+        if (ret >= 10 * stake) winBanner(res.kind === 'same' ? 'RED DOG' : 'BIG SPREAD', ret - stake);
       }
     }
     busy = false;

@@ -89,7 +89,7 @@ export function mount(root, ctx) {
       message.textContent = `Total ${total}! You win ${fmt(ret - stake)}.`;
       if (total >= 25) {
         coinShower(60);
-        winBanner('OVER FOURTEEN', ret - stake);
+        if (ret >= 10 * stake) winBanner('OVER FOURTEEN', ret - stake);
       }
     }
     busy = false;

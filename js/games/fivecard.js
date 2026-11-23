@@ -81,7 +81,7 @@ export function mount(root, ctx) {
       message.textContent = `${name}! You win ${fmt(ret - stake)}.`;
       if (PAY[key] >= 40) {
         coinShower(90);
-        winBanner(key === 'STRAIGHT_FLUSH' ? 'STRAIGHT FLUSH' : 'BIG HAND', ret - stake);
+        if (ret >= 10 * stake) winBanner(key === 'STRAIGHT_FLUSH' ? 'STRAIGHT FLUSH' : 'BIG HAND', ret - stake);
       }
     }
     busy = false;

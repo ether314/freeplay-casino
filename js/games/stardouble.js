@@ -92,7 +92,7 @@ export function mount(root, ctx) {
       message.textContent = `Win! You win ${fmt(ret - stake)}.${doubled ? ' Doubled by a star.' : ''}`;
       if (profit >= PAY.star || doubled) {
         coinShower(profit >= PAY.star ? 120 : 70);
-        winBanner(profit >= PAY.star ? 'THREE STARS' : 'STAR DOUBLE', ret - stake);
+        if (ret >= 10 * stake) winBanner(profit >= PAY.star ? 'THREE STARS' : 'STAR DOUBLE', ret - stake);
       }
     }
     busy = false;

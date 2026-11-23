@@ -91,7 +91,7 @@ export function mountAnyPair(root, ctx, { pay, title, subtitle, note }) {
       message.textContent = `${label}. A pair! You win ${fmt(ret - stake)}.`;
       if (faces[0] === faces[1] && faces[1] === faces[2]) {
         coinShower(70);
-        winBanner('TRIPLE', ret - stake);
+        if (ret >= 10 * stake) winBanner('TRIPLE', ret - stake);
       }
     }
     busy = false;

@@ -90,7 +90,7 @@ export function mountSameHalf(root, ctx, { pay, title, subtitle, note }) {
       message.className = 'dice-message win';
       message.textContent = `${label}. Same half! You win ${fmt(ret - stake)}.`;
       coinShower(30);
-      winBanner('SAME HALF', ret - stake);
+      if (ret >= 10 * stake) winBanner('SAME HALF', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

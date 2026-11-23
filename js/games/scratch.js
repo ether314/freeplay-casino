@@ -162,7 +162,7 @@ export function mount(root, ctx) {
         message.textContent = `Three ${prize.symbol}s! You win ${fmt(ret - stake)}.`;
         if (ret >= stake * 10) {
           coinShower(70);
-          winBanner('SCRATCH WIN', ret - stake);
+          if (ret >= 10 * stake) winBanner('SCRATCH WIN', ret - stake);
         }
       }
     } else {

@@ -88,7 +88,7 @@ export function mountAceorKing(root, ctx, { pay, title, subtitle, note }) {
       message.className = 'dice-message win';
       message.textContent = `${rank}${suit}! You win ${fmt(ret - stake)}.`;
       coinShower(50);
-      if (ret - stake >= 10 * stake) winBanner('ACE OR KING', ret - stake);
+      if (ret >= 10 * stake) winBanner('ACE OR KING', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

@@ -80,7 +80,7 @@ export function mount(root, ctx) {
       message.textContent = `${label}. All different! You win ${fmt(ret - stake)}.`;
       if (faces.includes(6) && faces.includes(1) && faces.includes(3)) {
         coinShower(40);
-        winBanner('ALL DIFFERENT', ret - stake);
+        if (ret >= 10 * stake) winBanner('ALL DIFFERENT', ret - stake);
       }
     }
     busy = false;

@@ -90,7 +90,7 @@ export function mount(root, ctx) {
       message.className = 'dice-message win';
       message.textContent = `Coin ${chosen + 1} had it! You win ${fmt(ret - stake)}.`;
       coinShower(50);
-      winBanner('GOT IT', ret - stake);
+      if (ret >= 10 * stake) winBanner('GOT IT', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

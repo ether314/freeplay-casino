@@ -89,7 +89,7 @@ export function mountExactlyTwo(root, ctx, { pay, title, subtitle, note }) {
       message.className = 'dice-message win';
       message.textContent = `${label}. Exactly two heads! You win ${fmt(ret - stake)}.`;
       coinShower(40);
-      winBanner('TWO HEADS', ret - stake);
+      if (ret >= 10 * stake) winBanner('TWO HEADS', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

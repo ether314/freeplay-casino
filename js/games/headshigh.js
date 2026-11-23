@@ -94,7 +94,7 @@ export function mountHeadsandHigh(root, ctx, { pay, title, subtitle, note }) {
       message.className = 'dice-message win';
       message.textContent = `${label}. Heads and high! You win ${fmt(ret - stake)}.`;
       coinShower(40);
-      winBanner('HEADS AND HIGH', ret - stake);
+      if (ret >= 10 * stake) winBanner('HEADS AND HIGH', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

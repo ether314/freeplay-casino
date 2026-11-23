@@ -91,7 +91,7 @@ export function mountLuckyDoubles(root, ctx, { pay, title, subtitle, note }) {
       message.textContent = `${label}. A double! You win ${fmt(ret - stake)}.`;
       if (faces[0] === 6) {
         coinShower(60);
-        winBanner('DOUBLE SIX', ret - stake);
+        if (ret >= 10 * stake) winBanner('DOUBLE SIX', ret - stake);
       }
     }
     busy = false;
