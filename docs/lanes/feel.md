@@ -318,7 +318,10 @@ Open, in order:
 56. PARTLY DONE (2026-11-23): the coin games (any id with coin, heads or tails) now play their own loop, Heads or Tails (A-flat
     major, 116 bpm), through a new first rule in `trackFor` in `js/audio.js`; no game file changed. Checked: coinflip, pickcoin
     and headsred start Heads or Tails; dice keeps Dice Hall; blackjack and acefirst keep Card Room. Mean 0.24, peak 0.93.
-    Still open: the rest of the dice games share Dice Hall (about forty). Split those by type too, in the same function.
+    Also done: the total games (over or under, lucky seven, high total, and the like) now play Total Roll (G minor, 104 bpm), a
+    second rule in the same function. Checked: overunder, luckyseven and hightotal start Total Roll; dice keeps Dice Hall;
+    coinflip keeps Heads or Tails; acefirst keeps Card Room. Mean 0.29, peak 0.85. Still open: the dice rolls that are not
+    totals (about thirty) keep Dice Hall; split them further if a clear type shows up.
 
 
 ## Changes to goal

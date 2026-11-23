@@ -746,6 +746,43 @@ const TRACKS = {
     },
   },
 
+  // a tense, bright loop for the total games (over or under, lucky seven, high total): G minor, 104 bpm, a bell and vibes
+  totals: {
+    title: 'Total Roll',
+    bpm: 104,
+    swing: 0.06,
+    bars: 8,
+    chords: [
+      { root: 43, third: 3, notes: [55, 58, 62, 67] },
+      { root: 41, third: 4, notes: [53, 57, 60, 65] },
+      { root: 39, third: 4, notes: [51, 55, 58, 63] },
+      { root: 38, third: 3, notes: [50, 53, 57, 62] },
+      { root: 43, third: 3, notes: [55, 58, 62, 67] },
+      { root: 48, third: 4, notes: [60, 64, 67, 72] },
+      { root: 39, third: 4, notes: [51, 55, 58, 63] },
+      { root: 43, third: 3, notes: [55, 58, 62, 67] },
+    ],
+    drums: { kick: 'x.......x.x.....', snare: '....g.......g...', hat: 'x.x.x.x.x.x.x.x.', ohat: '..............o.' },
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 8: [c.root + 7, 2] })[s],
+    bassInst: 'upright',
+    comp: { inst: 'vibes', pat: 'X.x...x.x...x...', vel: 0.4 },
+    pad: true,
+    leadInst: 'bell',
+    melody: parseMelody([
+      'G5 . . . Bb5 . . . D6 . . . Bb5 . . .',
+      'F5 . . . A5 . . . C6 . . . A5 . . .',
+      'Eb5 . . G5 . . Bb5 . . . G5 . . Eb5 . .',
+      'D5 . . . F5 . . . A5 . . . F5 . . .',
+      'G5 . . . D6 . . . Bb5 . . . G5 . . .',
+      'C6 . . Bb5 . . A5 . . . G5 . . F5 . .',
+      'Eb5 . . . G5 . . . Bb5 . . . G5 . . .',
+      'G5 - - - - - - - - - - - - - - -',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (s === 4 && bar % 4 === 1) INST.bell(t, chord.notes[0] + 12, 0.3, 0.35, inst.pump);
+    },
+  },
+
   // a bright gallop for the horse race: D major, a gallop kick and a brass lead
   paddock: {
     title: 'Paddock Gallop',
@@ -935,6 +972,7 @@ const TRACKS = {
 // first, and "ace" must not match inside "faces" (the die-face games).
 const FAMILIES = [
   [/coin|heads|tails/, 'cointoss'], // the coin games get their own loop, before the dice rule
+  [/overunder|luckyseven|sevenoreleven|hightotal|over14|oddtotal|thirteen|lowthree|lowdice|overunderboost/, 'totals'], // the total games
   [/(?<!f)ace|card|suit|baccarat|blackjack|hilo|reddog|redfive|twin|flush|bothblack|samecolor|neighbour|dragontiger|starpair|topcard/, 'felt'],
   [/dice|die$|doubles|sicbo|craps|faces?|sixsymbols|sixcount|luckyseven|sevenoreleven|nosix|loneone|bothbig|eitherbig|justonebig|coin|heads|tails|exactlytwo|samehalf|overunder|chuckaluck|thirteen|hightotal|oddthree|over14|lowthree|oddtotal|pairparity|anypair|allsame|alldiff|rising/, 'tumble'],
 ];
