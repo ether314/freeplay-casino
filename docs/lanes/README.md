@@ -54,6 +54,30 @@ stops or idles.
 - In a conflict on a shared file, keep `main`'s version and reapply only your lane's
   lines. In `CHANGELOG.md`, keep every lane's entries.
 
+- `node tools/lane/ship.cjs --smoke <routes>` does all of this for you. From your lane branch, with everything committed,
+  it runs the smoke test, merges `origin/main` into your branch, pushes the branch, fast-forwards `main`, and repeats if
+  `main` moved while it ran (the games lane pushes every few minutes, so a plain "merge, then push main" is usually
+  rejected). It stops on a conflict and lists the files. It never force-pushes and never checks `main` out.
+
+### Shell habits that lose hours
+
+- `cd DIR && (cmd > file) &` puts only the first command in DIR. In `cd DIR && a & b > file`, `b` starts in the old
+  directory and writes its file there, which then looks like a stray file in the repo. `cd` inside each background command
+  and check the output file exists where you expect it.
+- Keep screenshots, sweep output and scratch scripts in the scratchpad, not in the repo. Run `git status --short` before
+  every commit, name the files you add, and do not `git add -A` blind.
+- Before re-running a sweep, `git diff --stat <last swept commit>..origin/main`. If nothing it covers changed, skip it.
+- Write one line per pass in your lane notes. A paragraph per pass makes the file unreadable within a day.
+
+### Layout audit (any lane)
+
+- `node tools/ui/audit.cjs` checks the lobby at six widths and every game screen at 320 and 390 px for sideways
+  scroll, undersized tap targets, clipped dialogs and page errors, and exits 1 on a finding. It takes about 100 seconds:
+  `cd /path/to/repo && (node tools/ui/audit.cjs --report FILE > /dev/null 2>&1 &)`, then read FILE when it ends in `DONE`.
+- `--ids a,b` limits it to routes; `--widths 320,360,390` checks in-between widths; `list` prints every route id;
+  `shots --after <id> --count 6 --out DIR` writes screenshots for a review loop. Accepted limits live in `KNOWN_LIMITS`
+  in the script, each with its reason.
+
 ### What still needs a person
 
 - Checks only a person can do, such as listening to the sound or trying a real phone,

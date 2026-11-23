@@ -21,3 +21,6 @@ To check a change, run the smoke test on the routes you touched:
 ```bash
 GAMES=dice,slots node tools/playtest/smoke.cjs
 ```
+
+To merge to `main`, run `node tools/lane/ship.cjs --smoke <routes>` from your lane branch. To check layout at phone
+widths, run `node tools/ui/audit.cjs`. Both are described in `docs/lanes/README.md`.

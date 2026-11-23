@@ -1,50 +1,60 @@
 # UI lane notes
 
 Owns: `index.html`, `css/app.css`, `css/scene.css`, `css/play.css`, `js/ui.js`, `js/lobby.js`.
+Rules for running unattended: "Working unattended" in `docs/lanes/README.md`. Audit: `node tools/ui/audit.cjs`. Ship: `node tools/lane/ship.cjs --smoke <routes>`.
 
-## Goal (current)
+## Goal
 
-Make the UI stunning, realistic and pleasant: lighting, materials, typography, spacing, lobby layout, and
-responsive layout at phone width (16px gutter, no horizontal scroll, per REVIEW.md).
+Make the UI stunning, realistic and pleasant: lighting, materials, typography, spacing, lobby layout, and responsive
+layout at phone width (16px gutter, no horizontal scroll, per REVIEW.md). There is no "done": when the list below is
+empty, run the audit and the screenshot review loop and add what they find.
 
-Done when: screenshots at phone and desktop widths have been checked (run skill, port 8082) and the UI items in
-REVIEW.md are updated.
+## Decisions by the owner (2026-11-22)
 
-## Backlog
+- Art is approved going forward. No person, review item, time or clock is a gate. Merging to main needs no approval.
+- Open review items stay unticked in `REVIEW.md` as a record; they never block work.
 
-- [x] Phone width: hero eyebrow stays on one line; filter chips tighter (done, see CHANGELOG "UI lane").
-- [x] Lobby checked at 390px and 1280px: no page errors, no sideways overflow.
-- [x] All 29 game screens at 768px (tablet): no sideways overflow.
-- [ ] Real-phone check (not possible from the cloud session; an open check, not a gate).
-- [x] Game screens at 390px: all 29 game routes measured in headless Chromium. No document-level sideways overflow on any of them. Slots and Blackjack screenshots look right.
-- [x] European Roulette at 390px: the grid now scales to fit phones (CSS in app.css). Tap targets are small: a person should judge them; a redesign would be a games-lane change. Previous note:: the betting grid (`.rt-grid`, min-width 660px) scrolls sideways inside `.rt-wrap`, so the right-hand columns are cut off. Fixing it means changing the cell placement in `js/games/roulette.js` (games lane), because the cells use inline grid positions. CSS alone would leave cells about 21px wide, too small to tap. Needs a decision from the games lane or the user.
-- [ ] Lobby tile and hero polish (lighting and spacing) if a person judges it needs more.
+## Standing work (take the first item that is not blocked; add new items as they turn up)
 
-## Goal changes
+1. **Audit after every merge that touches `css/`, `js/games/` or `js/lobby.js`:** `node tools/ui/audit.cjs`. Fix every
+   finding in `css/app.css` with a more specific selector (or `!important` where a game sets inline sizes). Never edit a
+   game's file for layout.
+2. **Screenshot review loop:** `node tools/ui/audit.cjs shots --after <cursor> --count 6 --out <scratchpad>`. Look at
+   each image at phone and desktop width, fix what looks wrong (clipping, cramped text, low contrast, awkward spacing),
+   then move the cursor below. A full lap over every game is one pass.
+3. **Keno on phones to 44px:** use 6 columns at 340px and wider and 5 below, so cells reach 44px; the board then scrolls
+   vertically, which is fine. Then remove `.kn-cell` from `KNOWN_LIMITS` in `tools/ui/audit.cjs`.
+4. **Roulette on phones to 44px:** replace the half-size zoomed grid with a vertical table (numbers in three columns,
+   outside bets beside them). The cells carry inline grid positions, so override them with `!important` in
+   `css/app.css`. Then remove `.rt-grid .spot` from `KNOWN_LIMITS`.
+5. **Lottery numbers to 44px** without breaking 320px (for example 7 columns on phones), then drop `.lt-num` from `KNOWN_LIMITS`.
+6. **Lobby speed with 140+ tiles:** `content-visibility: auto` with `contain-intrinsic-size` on `.tile`; measure the lobby
+   load before and after in the headless browser and keep it only if it is faster and nothing shifts.
+7. **Contrast audit:** extend `tools/ui/audit.cjs` to flag text under WCAG AA (4.5:1, 3:1 for large text) on chips,
+   buttons, tiles and dialogs; fix with colour tokens in `css/app.css`.
+8. **Keyboard audit:** every button, link and field reachable with Tab, in a sensible order, with a visible focus ring.
+9. **Reduced motion:** with `prefers-reduced-motion` on, no tile hover lift, shine sweep or particle motion in the lobby.
+10. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-- None yet.
-- [x] Phone touch targets on the shared chrome: 44px for chips, buttons, links, steppers and the slot Turbo and Auto buttons.
-- [ ] Left for the games lane (keno cells and roulette spots only) (their stylesheets, not mine): keno cells (30x30 on phone), roulette number and outside spots (the 0 is 28x84, the reds 22x27), and the crash auto cash-out buttons (now 44px through an override in app.css). The dice and coin-flip "½" and "2×" buttons are now 44px through the shared `.btn` rule.
-- [x] Blackjack 3D canvas edge: the faint rectangle came from the floor shadow plane in `js/bj3d.js`, which tinted the whole canvas. Its gradient is smaller now, so the tint stays under the table. Also fixed the earlier clipping, as below.
-- [x] Blackjack on desktop (1280px): the 3D table was clipped along its bottom edge. Fixed by changing the felt aspect ratio in `css/bj3d.css` from 16:10 to 16:12 (a one-value cross-lane edit; no change to `js/bj3d.js`). The canvas edge still shows faintly as a darker rectangle; that is the canvas clear colour in `js/bj3d.js`, left for its owner.
-- [x] Keno cells on phone (decision made): the board is 8 columns wide on phones, so cells are 38px at 390px, 35px at 360px and 30px at 320px (before: 30, 27, 23). 44px cells would need a scrolling board, which the phone rule rules out, so 44px is not reached. A person should judge whether 38px is comfortable to tap.
-- [x] Phone widths 320, 360, 390 (and 768, 1024, 1280): lobby, top bar, sound panel, Your numbers and Paytable dialogs, and all 29 game screens have no sideways overflow. Paytables: no clipped cell at 320 or 390px.
-- [x] Chuck-a-luck fits at 360px (dice are smaller on phones).
-- [x] Roulette on desktop (1280px): the 3D wheel no longer sits on a faint rectangular canvas edge (fixed; see the next note). Previous note:, the same kind as blackjack. The cause is the canvas clear colour in `js/wheel3d.js`, not in any lane's list. Needs an owner for that file. Keno at 1280px: no issues found.
+Review cursor: starpair
 
-## Session log: merge and 320px pass
+## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
-- Merged the UI lane into `main` (merge `9a5f51a`); standing approval from the user to merge to main without asking. Conflicts resolved in favour of `main` where it had already fixed the same thing (blackjack canvas edge, top-bar wrap, tile lines).
-- Current `main` (91 game screens) checked at 390px and 320px: no sideways overflow. Five-card games fixed at 320px. Sound button on phones shows a speaker when on.
-- Still under 44px, recorded, not fixable without a layout change: keno cells (38px at 390px), roulette spots, lottery numbers (42px; 44px would not fit 320px).
-- Open checks (not gates): real-phone check and tap feel. Artwork is approved by the person.
-- Latest pass: all 99 game screens have no sideways overflow at 320px. The coin games (Triple Heads, Majority Coins, Double Heads) and the five-card games fit the phone screen.
-- Remaining under 44px, recorded: keno cells (38px at 390px), roulette spots, lottery numbers (42px).
-- Open checks (not gates): real-phone check and tap feel. Artwork is approved by the person.
-- Scheduled recheck (2026-11-22, 01:33 UTC run): merged origin/main (c56282b). All 122 game screens: no sideways overflow at 320px or 390px. Lobby, top bar, sound panel, Your numbers and Paytable dialogs clean from 320px to 1280px. No code changes needed this round.
-- Scheduled recheck (2026-11-22, 06:32 UTC run): merged origin/main (d623e61). All 130 game-screen checks (the sweep covers every game route) have no sideways overflow at 320px or 390px. Lobby, top bar, sound panel, Your numbers and Paytable dialogs clean from 320px to 1280px. Card rows and coin games clean at 320px to 390px. No code changes needed this round.
-- Artwork is approved by the person going forward (2026-11-22). Art judgement no longer gates a merge. Still open as checks, not gates: the real-phone check and tap feel.
-- The person has said the real-phone check and tap feel are no longer a gate (2026-11-22): accepted going forward, not checked, boxes unticked. Sound is no longer a gate either.
-- The person has removed every person gate (2026-11-22), including sound. No review item stops a merge or a release. Boxes stay unticked because no check was done; they are open for anyone to check later.
-- The person has removed time gates (2026-11-22): work runs on usage, not on a timer. No waiting for scheduled rechecks.
-- Recheck (2026-11-22, usage-driven, no timer): merged origin/main (d77979e). All 140 game screens: no sideways overflow at 320px or 390px. No code change needed.
+- Keno cells are 38px at 390px (80 numbers in 8 columns; 44px needs item 3).
+- Roulette spots are 22 to 28px wide on phones (the table is scaled down to fit; item 4).
+- Lottery numbers are 42px on phones (item 5).
+
+## What is already done
+
+- Phone layout, 320px to 1280px: lobby, top bar, sound panel, "Your numbers" and Paytable dialogs, and all game screens (142
+  at the last audit) have no sideways overflow. Tap targets are 44px or more except the known limits above.
+- Fixes worth knowing when a similar problem turns up: games set sizes inline, so a stylesheet rule only wins with
+  `!important` (coins, dice, card rows, lucky five, star pair); a sticky dialog button row cancels the dialog padding, so
+  its negative margins must match the padding at each breakpoint; a blackjack and roulette canvas edge came from the shadow
+  plane in `js/bj3d.js` and `js/wheel3d.js` (smaller gradient); the felt in `css/bj3d.css` is 16:12 so the table is not clipped.
+
+## Log (one line per pass)
+
+- 2026-11-22: audit tool and ship tool added. First full audit: 142 screens, 15 findings (14 Paytable button rows 8px past the
+  dialog edge at 390px; Star Pair tiles 20px past the edge at 320px). Fixed in `css/app.css`; audit clean.
+- 2026-11-22: earlier sweeps of 91, 99, 122, 130, 135 and 140 screens at 320px and 390px were clean after the fixes above.
