@@ -24,19 +24,15 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 2 backlog (each item names its check; take them in order)
-
-4. **Review lap 4 from `bothbigboost`.** Check: `shots --after bothbigboost --count 6` at 390 and 1280 px, look at
-   each, fix what is wrong, and move the cursor. A lap with nothing to fix still records what was looked at.
-Review cursor: bothbigboost
-
 ## Section 3 backlog (each item names its check; take them in order)
 
-5. **Lobby at tablet widths.** Check: `shots --ids lobby --widths 768,1024 --folds 2`, look at both; fix any clipping, a
-   lone tile in a row, or a hero that is too tall. Record what was looked at, even if nothing needed a fix.
-6. **Lobby "Jump back in" strip.** Check: open three games (the strip fills), then `shots --ids lobby --widths 320,390`,
+5. **Lobby "Jump back in" strip.** Check: open three games (the strip fills), then `shots --ids lobby --widths 320,390`,
    look at the strip: it must fit at 320 px, and the tiles below must not crowd it. Fix with a phone rule in `css/app.css`.
+6. **Review lap 5 from `samehalfboost`.** Check: `shots --after samehalfboost --count 6` at 390 and 1280 px; look at each.
+   The printed "next cursor" is the last game covered, so it is the value for the review cursor above.
 
+
+Review cursor: samehalfboost
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -53,6 +49,8 @@ Review cursor: bothbigboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Tablet lobby (768 and 1024 px) reviewed: clean layout. Found on the way: the lobby's claim card had a "GET ₿500.00 MORE" button (added by commit `ed4d431`), which adds tokens at any time with no limit or cooldown. That is an instant refill, which CLAUDE.md says stays left out, so the button and its README bullet and changelog line are removed (the lobby is this lane's file). Cross-lane, for the features lane: `grantExtraCoins` and `EXTRA_COINS` in `js/store.js` now have no caller and should be deleted there; left in place because the file is not ours.
+- 2026-11-23: Review lap 4 (allsameboost, samehalfboost, sevenorelevenboost, smalldoublesboost, threefacesboost, twofacesboost at 390 and 1280 px): clean. The face pickers in the two-face and three-face games read well with the chosen faces filled gold. Section 2 is done; section 3 is items 5 to 7 above.
 - 2026-11-23: `all` clean on the full set: layout 201 screens, contrast 404 (202 screens at two widths), keyboard 202. Section 2 items 5 and 6 are done. Next section below.
 - 2026-11-23: The first full `all` run found 5 contrast lines. Triage: (a) three horse numbers (`.hr-horse`): the sampled box takes in the horse art's dark outline; the digit stands on gold, cyan or red (5.7:1 or more), so the class is in `CONTRAST_EXEMPT` with that reason. (b) "Try this code" on Lockpick: the game's intro card (`.mg-overlay`, an 82% scrim) is open at load, and the controls under it are covered, not usable. The audit now skips text under an open overlay or modal unless the text is inside that overlay; the overlay's own text is still measured. Retest: clean on both screens. Full `all` run repeated (see the commit).
 - 2026-11-23: Keyboard pass at 390 px: clean on 202 screens (section 2 item 5, done). Added `node tools/ui/audit.cjs all --report FILE`, which runs the layout, contrast and keyboard checks in turn and exits 1 on any finding (about eight minutes; in the background). Positive controls were run for each check earlier (see their log lines); `all` was tested on two screens and is running on the full set.
