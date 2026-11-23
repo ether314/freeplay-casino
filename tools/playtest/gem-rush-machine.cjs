@@ -48,6 +48,10 @@ server.listen(0, '127.0.0.1', async () => {
     check(plaque.includes('gemrush-plaque.png'), 'the title plaque is the Blender-rendered gold plate (border-image)');
     const velvet = await page.$eval('.machine-gem-rush .reels', (r) => getComputedStyle(r).backgroundImage);
     check(velvet.includes('reel-velvet.png'), 'the reel window is the Blender-rendered velvet');
+    const spin = await page.$eval('.machine-gem-rush .btn-spin', (x) => getComputedStyle(x).backgroundImage);
+    check(spin.includes('spin-gem.png'), 'the spin button is the Blender-rendered gold pill');
+    const glass = await page.$eval('.machine-gem-rush .reels-wrap', (x) => getComputedStyle(x, '::before').backgroundImage);
+    check(glass.includes('reel-glass.png'), 'the reel glass is the GIMP-painted overlay');
 
     // 2. spins land and show a result, with every picture still loaded
     const bad = [];

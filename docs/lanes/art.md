@@ -28,11 +28,11 @@ there are fewer, add concrete ones before starting work.
 
 Each item names the check that proves it. Take the first open one; the others wait in order.
 
-- [ ] GIMP glass front: paint a reel-glass overlay (faint scratches and a soft diagonal glare, transparent elsewhere) as `assets/machine/reel-glass.png` with a new GIMP script next to `polish-machine.scm`, and use it as the `.reels-wrap::after` background for the base Gem Rush. Check: `tools/playtest/gem-rush-machine.cjs` reads the overlay, and `node tools/ui/audit.cjs --ids slots` is clean at 320 and 390 px.
-- [ ] Blender spin button: render a faceted gem-shaped spin button face (`tools/assets/gemrush-spin.py`, `assets/machine/spin-gem.png`) and use it on `.machine-gem-rush .btn-spin`. Check: the button still reads at 320 px in the audit, and the contrast audit (`node tools/ui/audit.cjs contrast`) passes on the button's label.
+- [x] (done 2026-11-23, `tools/assets/gimp/glass.sh`, `assets/machine/reel-glass.png`) GIMP glass front: paint a reel-glass overlay (faint scratches and a soft diagonal glare, transparent elsewhere) as `assets/machine/reel-glass.png` with a new GIMP script next to `polish-machine.scm`, and use it as the `.reels-wrap::after` background for the base Gem Rush. Check: `tools/playtest/gem-rush-machine.cjs` reads the overlay, and `node tools/ui/audit.cjs --ids slots` is clean at 320 and 390 px.
+- [x] (done 2026-11-23, `tools/assets/gemrush-spin.py`, `assets/machine/spin-gem.png`) Blender spin button: render a faceted gem-shaped spin button face (`tools/assets/gemrush-spin.py`, `assets/machine/spin-gem.png`) and use it on `.machine-gem-rush .btn-spin`. Check: the button still reads at 320 px in the audit, and the contrast audit (`node tools/ui/audit.cjs contrast`) passes on the button's label.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
-Done so far on Gem Rush: sprites, drum shading, slab, Blender frame and plaque, GIMP polish, velvet reel window, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
+Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
 
 ## Asset index
 
