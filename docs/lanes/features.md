@@ -43,6 +43,13 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
+- [ ] **Achievement progress.** A locked count-based achievement shows its progress ("12 of 100 rounds"). Check: seeded
+      rounds show the right fraction on the Regular and Old hand cards; a met goal shows as unlocked, not as a fraction.
+- [ ] **Session recap.** The lobby card shows what this visit has added so far ("This visit: +40 XP, 6 rounds"), reset when
+      the page is reloaded fresh. Check: seeded session counters show; a reload starts the recap from zero.
+- [ ] **Gem Dig.** New mini-game: a 5×5 field of cells with three hidden gems; dig cells with 12 digs. A gem is worth 30,
+      a dig that finds nothing costs nothing. Check: a scripted dig on the known gem cells scores 90, and a dig that
+      finds nothing adds nothing.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
