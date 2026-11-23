@@ -5,6 +5,7 @@ import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
 import { ACHIEVEMENTS, achievementCount, achievementProgress } from './achievements.js';
 import { challengesFor, daysLeftInWeek, weekStart } from './weekly.js';
 import { levelTitle } from './levels.js';
+import { dailyPickId, PICK_XP } from './pick.js';
 
 const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch', echo: 'Gem Echo', strike: 'High Striker', lockpick: 'Lockpick', dig: 'Gem Dig' };
 const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
@@ -120,6 +121,12 @@ function dailyLine() {
   return store.canClaimDailyBonus() ? 'Ready: claim your daily XP bonus' : 'Claimed today. The next bonus is tomorrow.';
 }
 
+/** The mini-game with the most plays (ties: the one saved first), or null when none has been played. Pure. */
+export function mostPlayed(counts) {
+  const ids = Object.keys(counts || {}).filter((id) => counts[id] > 0);
+  return ids.sort((a, b) => counts[b] - counts[a])[0] ?? null;
+}
+
 /** How many of this week's challenges are met and not yet claimed. Pure given the saved week. */
 export function readyWeekly(week) {
   const start = week.start || weekStart();
@@ -140,7 +147,9 @@ export function progressCard() {
   const nextLine = h('p', { class: 'pg-next small' });
   const xpLine = h('p', { class: 'muted small' });
   const readyLine = h('p', { class: 'pg-ready small' });
+  const mostLine = h('p', { class: 'pg-most small' });
   const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
+  const pickLink = h('a', { class: 'pg-pick small', href: '#/' });
   const render = () => {
     const st = store.getState();
     const lb = levelBar(st.xp);
@@ -150,10 +159,16 @@ export function progressCard() {
     const ready = readyWeekly(st.week);
     readyLine.textContent = ready ? `${ready} weekly challenge${ready > 1 ? 's' : ''} ready to claim` : '';
     readyLine.hidden = !ready;
+    const top = mostPlayed(st.arcade.counts);
+    mostLine.textContent = top ? `Most played: ${GAME_NAMES[top] || top}` : '';
+    mostLine.hidden = !top;
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
     recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;
     nextLine.textContent = next ? `Next: ${next.name}. ${next.text}` : 'Every achievement is unlocked.';
+    const pickId = dailyPickId(store.today());
+    pickLink.href = '#/' + pickId;
+    pickLink.textContent = `Today's pick: ${GAME_NAMES[pickId]}, ${st.pickDay === store.today() ? 'bonus claimed' : `+${PICK_XP} XP once`}`;
     const last = st.lastGame;
     continueLink.hidden = !last;
     if (last) {
@@ -170,9 +185,11 @@ export function progressCard() {
     h('div', { class: 'pg-bar', role: 'presentation' }, bar),
     xpLine,
     readyLine,
+    mostLine,
     line,
     recap,
     nextLine,
+    pickLink,
     continueLink,
     h('a', { class: 'btn btn-ghost pg-open', href: '#/progress', text: 'Achievements, chip history and settings' }),
     h('a', { class: 'btn btn-ghost pg-open', href: '#/arcade', text: 'Arcade: every mini-game and what to try next' }),
