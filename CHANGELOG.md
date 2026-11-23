@@ -573,6 +573,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Progress music:** the progress page plays its own calm loop, Your Progress, instead of the lobby track.
 - **Gem Rush HD music:** the HD machine plays a faster version of the Gem Rush anthem.
 - **Mega win:** a round that returns thirty times the stake or more shows MEGA WIN, with a bigger coin shower.
+- **Dice rolls music:** the two-dice, three-dice and six-symbol games and their boost versions play a new loop, Dice Rally, instead of Dice Hall.
 - **Total game music:** the over-or-under, lucky seven and high-total games play a new loop, Total Roll.
 - **Coin game music:** the coin games (Coin Flip, Pick a Coin and the other heads-or-tails games) play a new bouncy loop, Heads or Tails, instead of the Dice Hall track.
 - **Baccarat and Dragon Tiger music:** both play a new waltz, Banker Waltz, instead of the Card Room track.
