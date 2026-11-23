@@ -536,6 +536,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 - **Big wins everywhere:** a round that returns ten times the stake or more now gets the coin shower and the BIG WIN banner, including games that had none. Games that already showed one still show just one.
 - **Horse Race finish:** when the race is decided, a bell rings and sparkles fall on the winning lane.
+- **Sins music:** the seven sin machines play a new slow chorale, Seven Chorale, instead of the Gem Rush track.
 - **Star scatter:** a win made only of star scatters plays a single bell, not the full win fanfare.
 - **Mini-game overlays:** the start and result panels fade and rise in.
 - **XP claims:** claiming the daily bonus or today's challenge on the progress page plays a coin and a few sparkles.
@@ -1408,6 +1409,10 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 
 - Lucky Numbers on phones: the numbers are at least 44px (7 columns on 388px and wider phones, 6 on 340 to 387px, 5 below), so they are easier to tap.
 - Roulette on phones: the table is now a vertical table with 44px bets (it was the wide table scaled to half size, with 22px spots): dozens on the left, numbers 1 2 3 in three columns, even-money bets on the right, 0 on top and the 2:1 bets at the bottom.
+- Muted text (hints, labels, footers, the "For adults" line) is a little lighter, so it reads on the purple and brown table backgrounds. The NEW, BOOSTED and FREE PLAY badges have darker text, and the roulette zero is a deeper green, so all of them meet WCAG AA.
+- With reduced motion on, a lobby tile no longer lifts on hover, and its shine no longer sweeps across.
+- New audit mode, `node tools/ui/audit.cjs keyboard`, presses Tab through every screen to check that each control can be reached and shows a focus outline.
+- New audit mode, `node tools/ui/audit.cjs contrast`, checks text against the pixels behind it on the lobby and every game at 390 and 1280 px (see `docs/lanes/README.md`).
 - Keno on phones: the numbers are now at least 44px (7 columns on wide phones, 6 on 345 to 393px, 5 on 320 to 344px), so they are easier to tap. The board is taller and the page scrolls down, never sideways.
 - The sound button's resting level meter no longer looks like "..." next to the options button: each bar rests at its own height.
 - The lobby hero coin on phones sits whole beside the eyebrow badge instead of half hidden behind it.
