@@ -453,6 +453,7 @@ const TRACKS = {
   // a calm, bright loop for keno: E-flat major, a vibes lead over soft pads, a slow shaker and a distant bell
   keno: {
     title: 'Lucky Draw',
+    gain: 0.8,
     bpm: 92,
     swing: 0.10,
     bars: 8,
@@ -527,6 +528,7 @@ const TRACKS = {
   // a tense, low loop for Mines: D minor, a sparse pulse and a low bell, so a reveal feels like a step on a floor
   minefield: {
     title: 'Minefield',
+    gain: 1.5,
     bpm: 84,
     swing: 0.0,
     bars: 8,
@@ -638,6 +640,7 @@ const TRACKS = {
   // a swing tune for roulette: B-flat major, 100 bpm, a vibes lead over a walking upright bass
   redblack: {
     title: 'Red and Black',
+    gain: 0.75,
     bpm: 100,
     swing: 0.2,
     bars: 8,
@@ -1136,7 +1139,7 @@ function startTrack(name) {
   for (const old of instances) fadeOut(old);
   const bus = ctx.createGain();
   bus.gain.setValueAtTime(0.0001, ctx.currentTime);
-  bus.gain.linearRampToValueAtTime(1, ctx.currentTime + 0.7);
+  bus.gain.linearRampToValueAtTime(def.gain ?? 1, ctx.currentTime + 0.7); // a track may set its own gain to balance its loudness
   bus.connect(musicBus);
   const pump = ctx.createGain();
   pump.connect(bus);
