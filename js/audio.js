@@ -709,6 +709,43 @@ const TRACKS = {
     },
   },
 
+  // a bouncy loop for the coin games: A-flat major, 116 bpm, a marimba lead over a plucked, quick pulse
+  cointoss: {
+    title: 'Heads or Tails',
+    bpm: 116,
+    swing: 0.1,
+    bars: 8,
+    chords: [
+      { root: 44, third: 4, notes: [56, 60, 63, 68] },
+      { root: 46, third: 3, notes: [58, 62, 65, 70] },
+      { root: 48, third: 3, notes: [60, 64, 67, 72] },
+      { root: 46, third: 4, notes: [58, 62, 65, 70] },
+      { root: 44, third: 4, notes: [56, 60, 63, 68] },
+      { root: 43, third: 3, notes: [55, 58, 62, 67] },
+      { root: 48, third: 3, notes: [60, 64, 67, 72] },
+      { root: 44, third: 4, notes: [56, 60, 63, 68] },
+    ],
+    drums: { kick: 'x.....x.x.......', snare: '....X.......X...', hat: 'x.x.x.x.x.x.x.x.', shaker: 'gggggggggggggggg' },
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 6: [c.root + 12, 1], 8: [c.root, 2], 12: [c.root + 7, 2] })[s],
+    bassInst: 'bass',
+    comp: { inst: 'pluck', pat: 'x..x..x...x.....', vel: 0.45 },
+    pad: false,
+    leadInst: 'marimba',
+    melody: parseMelody([
+      'Ab5 . . C6 . . Eb6 . . . C6 . Ab5 . . .',
+      'Bb5 . . D6 . . F6 . . . D6 . . Bb5 . .',
+      'C6 . . Eb6 . . G6 . . . Eb6 . C6 . . .',
+      'Bb5 . . . F5 . . . D6 . . . F5 . . .',
+      'Ab5 . . C6 . . Eb6 . . . Ab6 . . Eb6 . .',
+      'G6 . . F6 . . Eb6 . . . D6 . . Bb5 . .',
+      'C6 . . . Ab5 . . . Eb5 . . . C5 . . .',
+      'Ab5 - - - - - - - - - - - - - - -',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (loop % 2 === 1 && s === 10) INST.bell(t, chord.notes[1] + 12, 0.3, 0.4, inst.pump);
+    },
+  },
+
   // a bright gallop for the horse race: D major, a gallop kick and a brass lead
   paddock: {
     title: 'Paddock Gallop',
@@ -897,6 +934,7 @@ const TRACKS = {
 // ballad, dice and coin games the dice-hall tune, and anything else keeps the track it was given. Cards are tested
 // first, and "ace" must not match inside "faces" (the die-face games).
 const FAMILIES = [
+  [/coin|heads|tails/, 'cointoss'], // the coin games get their own loop, before the dice rule
   [/(?<!f)ace|card|suit|baccarat|blackjack|hilo|reddog|redfive|twin|flush|bothblack|samecolor|neighbour|dragontiger|starpair|topcard/, 'felt'],
   [/dice|die$|doubles|sicbo|craps|faces?|sixsymbols|sixcount|luckyseven|sevenoreleven|nosix|loneone|bothbig|eitherbig|justonebig|coin|heads|tails|exactlytwo|samehalf|overunder|chuckaluck|thirteen|hightotal|oddthree|over14|lowthree|oddtotal|pairparity|anypair|allsame|alldiff|rising/, 'tumble'],
 ];
