@@ -255,5 +255,7 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .game.longestrun .lr-coins { background: url('../assets/bg-dice.svg') center / cover no-repeat, #2a1260; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
 /* the blank coins' question marks are set inline (#6a648e on #2a2740, 2.6:1 over the picture): a lighter lavender that is still dim, 5:1 */
 .game.longestrun .lr-coin[style*='color:#6a648e'] { color: #9d96c9 !important; }
-/* Suit Hunt and Ace or King (and their Boosts, which share the root class): one card on a bare page, so the card slot gets the card family's green felt in a gold-framed box (art lane, 2026-11-23). */
-.game.suithunt .hl-slot, .game.aceorking .hl-slot { background: url('../assets/bg-table.svg') center / cover no-repeat, #1a4a2e; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 16px; }
+/* Suit Hunt, Ace or King, Top Card, Both Low, Both High and Ace Hunt (and their Boosts, which share the root class): their card spots sat on a bare page, so each spot gets the card family's green felt in a gold-framed box (art lane, 2026-11-23). */
+.game.suithunt .hl-slot, .game.aceorking .hl-slot, .game.topcard .hl-slot, .game.bothlow .hl-slot, .game.bothhigh .hl-slot, .game.acehunt .hl-slot { background: url('../assets/bg-table.svg') center / cover no-repeat, #1a4a2e; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 16px; }
+/* the empty card spot is a 2 px dashed outline at 13% white, which is nearly invisible on the felt: a gold dash at 55% and a faint dark fill keep the spot readable */
+.game.suithunt .hl-card.ghost, .game.aceorking .hl-card.ghost, .game.topcard .hl-card.ghost, .game.bothlow .hl-card.ghost, .game.bothhigh .hl-card.ghost, .game.acehunt .hl-card.ghost { border-color: rgba(255, 226, 138, 0.55); background: rgba(0, 0, 0, 0.14); }
