@@ -262,8 +262,9 @@ Open, in order:
     change is in the sound's character, not its level. Judging whether the bonus sound fits a small win needs a listening check.
 37. DONE (2026-11-23): sound cues under reduced motion. With `prefers-reduced-motion: reduce`, the level-up fanfare peaks at
     0.51 and the unlock chime at 0.34, so the sounds play; only the sparkles are removed.
-38. OPEN: touch. On a touch screen a tap on a lobby tile should play the click once (the hover tick is mouse-only). Check
-    with a touch emulation that the tile does not play two sounds.
+38. INCONCLUSIVE (2026-11-23): touch. A tap on a lobby tile (touch emulation) peaks at 0.035, against 0.071 for a mouse click.
+    The tap also navigates at once, so the peak does not separate one click from two sounds. The code skips the hover tick for
+    touch (`e.pointerType !== 'mouse'`), but that is not confirmed by measurement. Needs a per-sound count to close.
 
 
 ## Changes to goal
