@@ -547,7 +547,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, one hundred new games
+## Unreleased: games lane, one hundred and one new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -734,6 +734,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   Return 96.0116%, exact over all 22,100 hands (`tools/simulate-cardrun.mjs`).
 - **Dice Run** (table, dice): roll three dice; three consecutive values in any order (24 of 216 rolls) pays 7.64:1. Return
   96.0000%, exact over all 216 rolls (`tools/simulate-dicerun.mjs`).
+- **Cherry Scatter Boost** (bonus, slots): Cherry Scatter with pays of 1.6×, 3.2×, 12.8× and 68.6×. Return 101.9925%, exact over
+  all 8,000 reel stops (`tools/simulate-cherryscatter.mjs`).
 - **Cherry Scatter** (slots): a three-reel slot with a two-row window; cherries pay anywhere in the six cells (three 1.5×, four 3×,
   five 12×, six 65.5×). Return 96.0187%, exact over all 8,000 reel stops (`tools/simulate-cherryscatter.mjs`).
 - **Vault Key Boost** (bonus, instant win): Vault Key with doors returning 2.04×, 4.08× or 6.12×. Return 102.0000%, exact over
@@ -1347,6 +1349,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 
 ### Changed: phone-width lobby
 
+- The sound button's resting level meter no longer looks like "..." next to the options button: each bar rests at its own height.
+- The lobby hero coin on phones sits whole beside the eyebrow badge instead of half hidden behind it.
 - Paytable dialogs on 390px phones: the "Close" button row no longer sticks 8px out past the dialog edge, on all fourteen slot machines.
 - Star Pair on 320px phones: the ten tiles fit the screen in two rows of five (they ran 20px past the edge).
 - The hero eyebrow ("Dollar tokens · play money only") stays on one line at phone width.

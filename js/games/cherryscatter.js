@@ -15,7 +15,18 @@ const TICK_MS = 70;
 const CELL = 'width:84px;height:84px;display:grid;place-items:center;border-radius:14px;background:#fff8e6;box-shadow:inset 0 0 0 2px #d9b25a,0 8px 16px rgba(0,0,0,.35);';
 const symImg = (name) => h('img', { src: `assets/symbols/${name}.svg`, alt: name, draggable: 'false', style: 'width:72%;height:72%' });
 
+/** The base game: three cherries pay 1.5×, up to 65.5× for six, a 96.02% return. */
 export function mount(root, ctx) {
+  return mountCherryScatter(root, ctx, {
+    pay: PAY,
+    title: 'Cherry Scatter',
+    subtitle: 'Two rows · 96% return',
+    note: 'Three reels show two rows each, six cells in all. Cherries pay anywhere in the window: three return 1.5 times the stake, four 3 times, five 12 times and all six 65.5 times. Fewer than three lose. The return is 96.02% on average. Play money.',
+  });
+}
+
+/** Shared by Cherry Scatter (96%) and Cherry Scatter Boost (about 102%): same reels and rule, different pays and labels. */
+export function mountCherryScatter(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -71,7 +82,7 @@ export function mount(root, ctx) {
     await sleep(reducedMotion() ? 0 : 250);
 
     const cherries = cherriesIn(stops);
-    const ret = returnFor(stake, cherries);
+    const ret = returnFor(stake, cherries, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (ret === 0) {
@@ -103,12 +114,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game cherryscatter' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Cherry Scatter' }), h('span', { class: 'muted small', text: 'Two rows · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'cs-reels', style: 'display:flex;gap:10px;justify-content:center;margin:18px 0' }, cells.map((col) => h('div', { class: 'cs-reel', style: 'display:flex;flex-direction:column;gap:8px' }, col))),
       message,
-      h('div', { class: 'ck-pays' }, Object.entries(PAY).map(([k, m]) => h('span', { class: 'ck-pay', text: `${k} cherries · ${m}×` }))),
+      h('div', { class: 'ck-pays' }, Object.entries(pay).map(([k, m]) => h('span', { class: 'ck-pay', text: `${k} cherries · ${m}×` }))),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), spinBtn)),
-      h('p', { class: 'hint', text: 'Three reels show two rows each, six cells in all. Cherries pay anywhere in the window: three return 1.5 times the stake, four 3 times, five 12 times and all six 65.5 times. Fewer than three lose. The return is 96.02% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

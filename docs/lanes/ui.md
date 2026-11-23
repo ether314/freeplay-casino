@@ -55,6 +55,7 @@ Review cursor: starpair
 
 ## Log (one line per pass)
 
+- 2026-11-23: lobby screenshot review at 390px and 1280px: the idle sound meter no longer reads as "..." (each bar rests at its own height); the phone hero coin sits whole beside the eyebrow badge instead of behind it. Audit clean.
 - 2026-11-22: audit tool and ship tool added. First full audit: 142 screens, 15 findings (14 Paytable button rows 8px past the
   dialog edge at 390px; Star Pair tiles 20px past the edge at 320px). Fixed in `css/app.css`; audit clean.
 - 2026-11-22: earlier sweeps of 91, 99, 122, 130, 135 and 140 screens at 320px and 390px were clean after the fixes above.
