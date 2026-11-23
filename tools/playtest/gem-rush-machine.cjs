@@ -39,6 +39,11 @@ server.listen(0, '127.0.0.1', async () => {
     check(sprites.length === 20, `Gem Rush shows its reel pictures (${sprites.length} cells: 5 reels, each a filler and three rows)`);
     check(sprites.every((s) => s.src.includes('assets/symbols-3d/webp/')), 'every Gem Rush cell uses the HD sprites (assets/symbols-3d/webp)');
     check(sprites.every((s) => s.w > 0), 'every HD sprite has loaded (no broken picture)');
+    // the cabinet frame is the Blender-rendered ring (tools/assets/gemrush-frame.py), used as a 9-slice border
+    const frame = await page.$eval('.machine-gem-rush .frame', (f) => getComputedStyle(f).borderImageSource);
+    check(frame.includes('gemrush-frame.png'), 'the cabinet frame is the Blender-rendered ring (border-image)');
+    const frameOk = await page.evaluate(async () => (await fetch('assets/machine/gemrush-frame.png')).ok);
+    check(frameOk, 'the rendered frame file is served');
 
     // 2. spins land and show a result, with every picture still loaded
     const bad = [];
