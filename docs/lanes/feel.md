@@ -338,6 +338,9 @@ Open, in order:
     Dice Hall.
 62. DONE (2026-11-23): a mini-game new best also sparkles on the score (14 sparks), so it shows as well as sounds (`js/fx.js`).
     Checked on a first stack round, which ends with "New best!": 14 sparks.
+63. DONE (2026-11-23): roulette's green zero has its own chime (`js/fx.js`, watching `.rl-result` for the change into 0, once per
+    spin). Checked with a forced zero spin and a forced 1: the zero run had one chime more than the 1 run (4 against 3; the
+    rest are achievement unlocks, which also chime).
 
 
 ## Changes to goal

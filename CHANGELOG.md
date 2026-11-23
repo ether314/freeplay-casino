@@ -543,6 +543,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Big wins everywhere:** a round that returns ten times the stake or more now gets the coin shower and the BIG WIN banner, including games that had none. Games that already showed one still show just one.
 - **Horse Race finish:** when the race is decided, a bell rings and sparkles fall on the winning lane.
 - **Sins music:** the seven sin machines play a new slow chorale, Seven Chorale, instead of the Gem Rush track.
+- **Roulette zero:** the green zero plays a chime when it comes up.
 - **Progress music:** the progress page plays its own calm loop, Your Progress, instead of the lobby track.
 - **Gem Rush HD music:** the HD machine plays a faster version of the Gem Rush anthem.
 - **Mega win:** a round that returns thirty times the stake or more shows MEGA WIN, with a bigger coin shower.

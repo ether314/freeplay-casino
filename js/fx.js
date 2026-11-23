@@ -296,6 +296,19 @@ new MutationObserver(() => {
   shownLevel = n;
 }).observe(document.body, { subtree: true, childList: true, characterData: true });
 
+// ---- roulette: the green zero rings its own chime, after the spin settles ----
+// roulette.js writes the winning number into `.rl-result` when the spin lands; zero is the only green number.
+let zeroShowing = false; // the chime fires once, on the change into zero, not on every write of the same text
+new MutationObserver((records) => {
+  for (const r of records) {
+    const el = r.target.nodeType === 3 ? r.target.parentElement : r.target;
+    if (!el?.classList?.contains('rl-result')) continue;
+    const now = (el.textContent || '').trim() === '0';
+    if (now && !zeroShowing) sfx('chime', 1);
+    zeroShowing = now;
+  }
+}).observe(document.body, { subtree: true, childList: true, characterData: true });
+
 // ---- keno: a drawn ball that is one of your picks rings a chime (the others keep the draw tick) ----
 // keno.js appends each drawn number as `.kn-ball`, with class `hit` when it matches a pick.
 new MutationObserver((records) => {
