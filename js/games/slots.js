@@ -39,7 +39,7 @@ export function mount(root, ctx) {
   let busy = false;
   let grid = gridAt([0, 0, 0, 0, 0].map(() => randInt(STRIP_LENGTH)));
 
-  const rl = createReels({ img, filler: rndSym });
+  const rl = createReels({ img, filler: rndSym, onStop: gemRush ? (i) => sfx('reelstop', i) : null });
   grid.forEach((col, i) => rl.rest(i, col));
 
   const betEl = h('span', { class: 'bet-amount', text: fmt(BETS[betIdx]) });
@@ -58,6 +58,17 @@ export function mount(root, ctx) {
   controls.attach(kit.cabinet);
 
   const describe = (w) => (w.type === 'scatter' ? `${w.count} ${labels.star ?? 'Stars'}` : `${w.count}× ${labels[w.symbol]}`);
+
+  // Gem Rush's win sounds (art lane, 2026-11-23): a star scatter shimmers, the crown wild fanfares, and any other win rings its
+  // top gem and stings by how big it is (x3 and up, x10, x30).
+  const GEM_RING = { cherry: 0, lemon: 1, grape: 2, bell: 3, diamond: 4 };
+  const gemWinSound = (wins, mult) => {
+    if (wins.every((w) => w.type === 'scatter')) return sfx('shimmer');
+    if (wins.some((w) => w.type === 'line' && w.symbol === 'crown')) return sfx('royal');
+    const top = wins.filter((w) => w.type === 'line').reduce((a, w) => (SYMBOLS.indexOf(w.symbol) > SYMBOLS.indexOf(a) ? w.symbol : a), 'cherry');
+    sfx('gemring', GEM_RING[top] ?? 4);
+    sfx('tier', mult >= 30 ? 4 : mult >= 10 ? 3 : mult >= 3 ? 2 : 1);
+  };
 
   /** Plays one round. Resolves { spun, bet, total, feature } so an Auto run can decide whether to keep going. */
   async function spin({ auto = false } = {}) {
@@ -78,6 +89,7 @@ export function mount(root, ctx) {
     const p = pace();
     const next = gridAt([0, 0, 0, 0, 0].map(() => randInt(STRIP_LENGTH)));
     const base = reducedMotion() ? Math.min(120, p.reel) : p.reel;
+    if (gemRush) sfx('ratchet', base + 4 * p.stagger); // the drum ratchets until the last reel stops
     await Promise.all(next.map((col, i) => rl.spinReel(i, col, grid[i], base + i * p.stagger)));
     grid = next;
 
@@ -85,7 +97,7 @@ export function mount(root, ctx) {
     if (result.total > 0) {
       store.payout(result.total);
       const quiet = isQuietWin(result.total, bet);
-      showWins(kit, rl, result.wins, { quiet });
+      showWins(kit, rl, result.wins, { quiet, sound: gemRush ? (w) => gemWinSound(w, result.total / bet) : null });
       countUp(winEl, result.total, p.count);
       if (quiet) {
         kit.winLines.textContent = quietLine(result.total, bet);

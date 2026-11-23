@@ -6,7 +6,7 @@ import { sfx } from '../audio.js';
 export const LINE_COLORS = ['#ffe27a', '#7be8ff', '#ff8ad0', '#9dffb0', '#ffb36b', '#c4a3ff', '#ff7b7b', '#8ab4ff', '#f6ff8a', '#7bffe0'];
 
 /** Five reels, each a column strip of <img> cells. rest = idle (static) state; spinReel animates one reel. */
-export function createReels({ img, filler }) {
+export function createReels({ img, filler, onStop = null }) {
   const reels = [0, 1, 2, 3, 4].map(() => {
     const strip = h('div', { class: 'strip' });
     return { strip, el: h('div', { class: 'reel' }, strip) };
@@ -42,7 +42,8 @@ export function createReels({ img, filler }) {
       rest(i, finalCol);
       el.classList.remove('spinning');
       el.classList.add('thud');
-      sfx('stop');
+      if (onStop) onStop(i);
+      else sfx('stop');
       setTimeout(() => el.classList.remove('thud'), 360);
     });
   }
@@ -101,14 +102,15 @@ export function clearWins(kit, rl) {
  * Glowing lines through the winning cells, pulsing symbols, and sparkles.
  * quiet = the win pays no more than the bet: show which lines paid, but with no sound, sparkles or pulsing.
  */
-export function showWins(kit, rl, wins, { quiet = false } = {}) {
+export function showWins(kit, rl, wins, { quiet = false, sound = null } = {}) {
   const { box, center } = geometry(kit, rl);
   kit.paylines.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
   kit.paylines.classList.toggle('quiet', quiet);
   if (!quiet) {
     kit.cabinet.classList.add('winning');
-    // a star scatter pays its own chime; a line the crown wild pays by itself gets the bonus sound
-    sfx(wins.every((w) => w.type === 'scatter') ? 'chime' : wins.some((w) => w.type === 'line' && w.symbol === 'crown') ? 'bonus' : 'win', wins.length);
+    // a game can bring its own win sound (Gem Rush does); otherwise a star scatter pays its own chime, and a line the crown wild pays by itself gets the bonus sound
+    if (sound) sound(wins);
+    else sfx(wins.every((w) => w.type === 'scatter') ? 'chime' : wins.some((w) => w.type === 'line' && w.symbol === 'crown') ? 'bonus' : 'win', wins.length);
   }
   const seen = new Set();
   for (const w of wins) {
