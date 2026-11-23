@@ -243,10 +243,12 @@ Open, in order:
 32. DONE (2026-11-23): round starts. Reaction's pad chimes the moment it turns green (peak 0.44 against a silent 0.02). Every
     mini-game's round start plays a chip (`js/fx.js`, the overlay watcher). Memory's start was silent (peak 0) and now
     measures 0.15.
-33. PARTLY DONE (2026-11-23): level up. `js/fx.js` plays the win fanfare and 16 sparkles on `.pg-level` when its number
+33. DONE (2026-11-23): level up. `js/fx.js` plays the win fanfare and 16 sparkles on `.pg-level` when its number
     rises (the lobby's progress card). The detector was checked by changing the level text to "Level 2" (fanfare and 16
     sparks). The real path did not show it: after a round that took XP from 24 to 25, the card still read "Level 1".
-34. OPEN: find out why the lobby's progress card does not update after a round, and check the level-up on the real XP path.
+34. DONE (2026-11-23): the real XP path. The card was fine: seeding the XP after load was overwritten by the app's own save. Seeded
+    before load (an init script), one finished round took the level from 1 to 2 (XP 24 to 35 with an achievement). Sparks peaked
+    at 30: the level-up's 16 plus the achievement's 14.
 35. OPEN: the Halo wild on the Sins: a distinct sound when the halo substitutes for a symbol (games lane, a one-line hook
     in `js/games/slotkit.js` if the win carries the wild's cells).
 
