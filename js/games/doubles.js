@@ -12,7 +12,18 @@ const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const ROLL_MS = 900;
 
+/** The base game: Lucky Doubles at 96%. */
 export function mount(root, ctx) {
+  return mountLuckyDoubles(root, ctx, {
+    pay: PAY,
+    title: 'Lucky Doubles',
+    subtitle: 'Two dice · 96% return',
+    note: 'Two dice. Matching faces (a double) win 4.76 to 1 on your stake, and the stake comes back. The return is 96% on average. Play money.',
+  });
+}
+
+/** Shared by Lucky Doubles (96%) and its player-favoured variant: same coins and rule, different pay and labels. */
+export function mountLuckyDoubles(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -62,7 +73,7 @@ export function mount(root, ctx) {
     }
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
     const won = isDouble(faces[0], faces[1]);
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     const label = `${faces[0]} · ${faces[1]}`;
@@ -93,11 +104,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game doubles' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Lucky Doubles' }), h('span', { class: 'muted small', text: 'Two dice · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, diceEls), message),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Any double · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'No match · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Any double · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'No match · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'Two dice. Matching faces (a double) win 4.76 to 1 on your stake, and the stake comes back. The return is 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
