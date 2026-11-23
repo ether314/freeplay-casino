@@ -43,8 +43,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Next achievement hint.** The Progress page names the first locked achievement and what it needs. Check: seeded
-      with the first round unlocked, the hint names the next one; with all unlocked, it says so.
 - [ ] **XP to next level.** The lobby progress card and the Progress page show how much XP the next level needs. Check:
       a pure helper gives the right remainder at level boundaries (0, 24, 25, 100 XP).
 - [ ] **Days left this week.** The weekly challenges section says how many days are left in the week. Check: the helper
@@ -97,6 +95,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Next achievement hint: the Progress page names the first locked achievement, what it needs and its XP (`nextAchievement`
+  in `js/features/progress.js`), or says all are unlocked. Checked by `features.cjs` (nexthint: with the first round
+  unlocked the hint names Winner; with nothing unlocked it names First round)
 - Recent achievements: the three newest unlocks on the Progress page, newest first (`recentAchievements` in
   `js/features/progress.js`). With none, the line says so. Checked by `features.cjs` (recent: seeded times show the newest
   three in order; with none, the line says so)

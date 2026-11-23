@@ -442,6 +442,18 @@ const scenarios = {
     t.check('with none, the line says so', (await empty.locator('.pg-recent').textContent()).includes('No achievements yet'));
   },
 
+  async nexthint(t) {
+    // The hint names the first locked achievement in list order.
+    const page = await t.page({ seed: { achievements: { 'first-round': 1000 } } });
+    await open(page, t.base, '#/progress');
+    const hint = (await page.locator('.pg-next').textContent()).trim();
+    t.check('with the first round unlocked, the hint names Winner', hint.startsWith('Next: Winner.'), hint);
+    const fresh = await t.page({});
+    await open(fresh, t.base, '#/progress');
+    const first = (await fresh.locator('.pg-next').textContent()).trim();
+    t.check('with nothing unlocked, the hint names the first achievement', first.startsWith('Next: First round.'), first);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
