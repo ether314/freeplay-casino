@@ -79,7 +79,9 @@ export function burst(layer, x, y, n = 10) {
 const coinImg = new Image();
 coinImg.src = 'assets/symbols/coin.svg';
 
+let lastBigAt = 0; // when a coin shower or big-win banner last played, from a game or from the watcher below
 export function coinShower(count = 110) {
+  lastBigAt = performance.now();
   sfx('coins', count);
   if (reducedMotion()) return;
   const canvas = h('canvas', { class: 'fx-canvas' });
@@ -140,6 +142,7 @@ export function coinShower(count = 110) {
 
 // ---- big win overlay: rotating sunburst, metallic title, rolling amount, screen shake ----
 export function winBanner(title, amount) {
+  lastBigAt = performance.now();
   sfx('big');
   const amt = h('div', { class: 'bw-amount', text: fmt(0) });
   let timer = 0;
@@ -208,6 +211,11 @@ subscribe(() => {
     const ret = now.won - seen.won;
     seen = now;
     if (performance.now() - lastGlowAt > 300) glow(document.getElementById('main'), ret, stake);
+    // a big win (ten times the stake or more) gets the coin shower and banner, unless the game showed its own
+    if (stake > 0 && ret >= stake * 10 && performance.now() - lastBigAt > 300) {
+      coinShower(80);
+      winBanner('BIG WIN', ret - stake);
+    }
   }, 0);
 });
 // a stake left unfinished on another screen must not count against the next game's first round
