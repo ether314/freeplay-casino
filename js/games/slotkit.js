@@ -107,7 +107,7 @@ export function showWins(kit, rl, wins, { quiet = false } = {}) {
   kit.paylines.classList.toggle('quiet', quiet);
   if (!quiet) {
     kit.cabinet.classList.add('winning');
-    sfx('win', wins.length);
+    sfx(wins.every((w) => w.type === 'scatter') ? 'chime' : 'win', wins.length); // a star scatter pays its own chime
   }
   const seen = new Set();
   for (const w of wins) {

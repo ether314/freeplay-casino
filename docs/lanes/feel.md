@@ -219,8 +219,10 @@ Open, in order:
     Checked on the real "Claim 25 XP" button: coin peak 0.29, 8 sparks.
 22. DONE (2026-11-23): mini-game overlays fade and rise in when they appear (`css/motion.css`, the `[hidden]` attribute
     removed). Normal motion: the overlay animates; reduced motion: none. Checked on whack's start overlay.
-23. OPEN: a scatter sound. The star scatter on Gem Rush and the Sins pays the ordinary win sound. Give a scatter pay its
-    own chime. That needs the win event to say it was a scatter: a one-line change in `js/games/slotkit.js` (games lane).
+23. DONE (2026-11-23): a scatter pay plays one bell instead of the win fanfare. One line each in `js/games/slotkit.js` and
+    `js/games/gem3d.js` (games lane, noted in the commit): when every win in the round is a scatter, play `chime`. Forced
+    three stars on the slots route: before, the fanfare peaked at 0.43; after, the bell peaks at 0.12. The bell is quieter
+    by design, and whether it is too quiet needs a listening check (see REVIEW.md).
 24. OPEN: a music loop for the Sins. The seven sin machines share the Gem track; give them one loop with a different
     key and tempo from Gem Rush, in `js/audio.js` (a new track and a mapping line in `js/main.js`).
 
