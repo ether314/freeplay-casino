@@ -12,6 +12,7 @@ const checks = [
   ['blurbs agree with the README', 'check-blurbs.mjs'],
   ['sound names exist', 'check-sfx.mjs'],
   ['free-play games never touch the balance', 'check-freeplay.mjs'],
+  ['every lobby game has a music track', 'check-tracks.mjs'],
 ];
 if (!quick) checks.push(['every README figure matches its simulator', 'simulate-all.mjs']);
 
