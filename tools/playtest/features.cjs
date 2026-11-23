@@ -962,6 +962,30 @@ const scenarios = {
     t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String(found * 30));
   },
 
+  async dailypick(t) {
+    // One mini-game is today's pick: playing it adds 10 XP once that day, and the Arcade page names it. The pick is the same
+    // for the same day, computed here the same way the game computes it.
+    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const pick = pickModule.dailyPickId(today);
+    t.check('the pick is the same for the same day and is a mini-game', pickModule.dailyPickId(today) === pick && pickModule.PICK_IDS.includes(pick));
+    const other = pickModule.PICK_IDS.find((id) => id !== pick);
+    // Two games already played: neither play is a first play (no first-play bonus), and Quick study (five different
+    // mini-games) does not unlock and add XP to the numbers checked here. plays stays at 0 so Arcade regular does not either.
+    const counts = { [pick]: 1, [other]: 1 };
+    const page = await t.page({ seed: { xp: 0, arcade: { best: {}, plays: 0, counts } } });
+    await open(page, t.base, '#/arcade');
+    const line = (await page.locator('.arcade-pick').textContent()) || '';
+    t.check('the Arcade page names today\'s pick', line.includes('Today\'s pick:') && line.includes('+10 XP'), line);
+    const first = await page.evaluate(async (id) => { const m = await import('/js/store.js'); return m.recordArcade(id, 5, 10); }, pick);
+    t.check('playing the pick adds its 10 XP plus the pick bonus', first.pick === 10 && (await state(page)).xp === 20, JSON.stringify({ pick: first.pick, xp: (await state(page)).xp, ach: Object.keys((await state(page)).achievements || {}) }));
+    const again = await page.evaluate(async (id) => { const m = await import('/js/store.js'); return m.recordArcade(id, 5, 10); }, pick);
+    t.check('the pick bonus is once a day', again.pick === 0 && (await state(page)).xp === 30);
+    const notPick = await page.evaluate(async (id) => { const m = await import('/js/store.js'); return m.recordArcade(id, 5, 10); }, other);
+    t.check('another game gets no pick bonus', notPick.pick === 0 && (await state(page)).xp === 40);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
