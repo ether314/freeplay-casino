@@ -373,6 +373,8 @@ Open, in order:
     removed without `match`, one sound per pair). Checked: a mismatch gave card, card (the flips), then one card (the flip back).
 72. DONE (2026-11-23): a too-early tap in Quick Draw plays a `bust` buzz (reaction.js sets class `early` on the pad; `js/fx.js`).
     Checked with a tap before the green: `bust`, and the pad reads `qd-pad early`.
+73. DONE (2026-11-23): losing a life in Gem Catch plays a `bust` buzz (`js/fx.js`, the hearts count in `.gc-lives` falling). Checked
+    by removing a heart from the page: one `bust`. Before this, a missed gem or a bomb that cost a life made no sound.
 
 
 ## Changes to goal
