@@ -111,6 +111,10 @@ of a few minutes.
 - `--ids a,b` limits it to routes; `--widths 320,360,390` checks in-between widths; `list` prints every route id;
   `shots --after <id> --count 6 --out DIR` writes screenshots for a review loop. Accepted limits live in `KNOWN_LIMITS`
   in the script, each with its reason.
+- `node tools/ui/audit.cjs contrast --report FILE` checks text against WCAG AA (4.5:1, or 3:1 for large text) on the
+  pixels actually behind it, at 390 and 1280 px, for the lobby and every game screen. It takes about four minutes, so run it
+  in the background. A line is reported only if it fails on a second measurement. Art and decoration (anything under
+  `aria-hidden`, punctuation with no letters, gradient-filled text) are exempt. Run it after any colour change.
 
 ### What still needs a person
 

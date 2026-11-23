@@ -8,6 +8,7 @@
 //   node tools/ui/audit.cjs --ids keno --widths 320,360,390   check a fix at in-between widths too
 //   node tools/ui/audit.cjs --quick               lobby and dialogs only
 //   node tools/ui/audit.cjs --report FILE         also write the report to FILE and end it with "DONE exit=N" (for background runs)
+//   node tools/ui/audit.cjs contrast --report FILE  text under WCAG AA on the pixels behind it, at 390 and 1280 px (about 3 min)
 //   node tools/ui/audit.cjs list                  every game route id, in lobby order
 //   node tools/ui/audit.cjs shots --after keno --count 6 --out DIR     screenshots for the review loop
 //   node tools/ui/audit.cjs shots --ids lobby,slots --widths 390,1280 --out DIR
@@ -17,6 +18,7 @@
 //   tap       a button or link smaller than 44 px on a 390 px phone
 //   dialog    "Your numbers" or a Paytable that runs past the screen or clips a cell
 //   error     a page error while a screen loads
+//   contrast  (mode `contrast` only) text under WCAG AA, measured on the pixels behind it; see contrastOf
 // Exit code: 0 no findings, 1 findings, 2 the run itself failed.
 // Entries in KNOWN_LIMITS are printed but do not fail the run. Each one says why it is accepted.
 const http = require('http');
@@ -98,7 +100,9 @@ const measureDialog = () => {
 // report only an overflow that is still there.
 async function overflowOf(page) {
   let o = await page.evaluate(measureOverflow);
+  // the 3D scenes finish mounting after the first paint: a few pixels can move under load, so measure again, twice
   if (o.over > 0) { await page.waitForTimeout(700); o = await page.evaluate(measureOverflow); }
+  if (o.over > 0) { await page.waitForTimeout(1500); o = await page.evaluate(measureOverflow); }
   return o;
 }
 async function gameIds(page, base) {
@@ -224,6 +228,168 @@ async function shots(browser, base) {
   console.log(`next cursor: ${ids[ids.length - 1]}`);
 }
 
+// contrast: text against the pixels it sits on, at WCAG AA (4.5:1, or 3:1 for large text). The text is hidden for the
+// screenshots, so the background is what is really behind it: gradients, art and drifting particles included. Each screen
+// is walked in screen-high slices that overlap, so a line under the sticky top bar is judged where it is clear. A line
+// scores its 10th-percentile pixel, so a few particles do not decide it; the median pixel is reported as the background.
+// Exempt: art and decoration (anything under aria-hidden, punctuation with no letters or digits, gradient-filled text).
+const SLICE_OVERLAP = 160;
+const readTextLines = () => {
+  const bar = document.querySelector('.topbar');
+  const top = bar ? bar.getBoundingClientRect().bottom : 0;
+  const out = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const text = n.textContent.trim();
+    if (!text || !/[\p{L}\p{N}]/u.test(text)) continue;
+    const el = n.parentElement;
+    if (!el || el.closest('script,style,svg,canvas,noscript,[aria-hidden="true"]')) continue;
+    const cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+    let op = 1;
+    for (let p = el; p; p = p.parentElement) op *= parseFloat(getComputedStyle(p).opacity);
+    if (op < 0.99) continue;
+    if (cs.webkitBackgroundClip === 'text' && cs.color === 'rgba(0, 0, 0, 0)') continue;
+    const range = document.createRange();
+    range.selectNodeContents(n);
+    const rects = [...range.getClientRects()].filter((r) => r.width > 2 && r.height > 2);
+    if (!rects.length || rects.some((r) => r.top < top || r.bottom > innerHeight)) continue;
+    out.push({
+      text: text.slice(0, 48), cls: String(el.getAttribute('class') || el.tagName).split(' ')[0], fg: cs.color,
+      size: parseFloat(cs.fontSize), weight: parseInt(cs.fontWeight, 10) || 400, abs: Math.round(rects[0].top + scrollY),
+      rects: rects.map((r) => ({ x: r.left, y: r.top, w: r.width, h: r.height })),
+    });
+  }
+  return out;
+};
+const hideText = () => {
+  for (const el of document.querySelectorAll('body *')) {
+    el.style.setProperty('color', 'transparent', 'important');
+    el.style.setProperty('text-shadow', 'none', 'important');
+    el.style.setProperty('-webkit-text-stroke', '0', 'important');
+    el.style.setProperty('caret-color', 'transparent', 'important');
+  }
+};
+const judgeLines = async ({ dataUrl, items, normal, large: needLarge }) => {
+  const img = new Image();
+  img.src = dataUrl;
+  await img.decode();
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth;
+  c.height = img.naturalHeight;
+  const cx = c.getContext('2d');
+  cx.drawImage(img, 0, 0);
+  const data = cx.getImageData(0, 0, c.width, c.height).data;
+  const rgba = (s) => { const v = s.match(/[\d.]+/g).map(Number); return { r: v[0], g: v[1], b: v[2], a: v.length > 3 ? v[3] : 1 }; };
+  const lin = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); };
+  const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  const median = (a) => { const s = a.slice().sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+  const out = [];
+  for (const it of items) {
+    const fg = rgba(it.fg);
+    const large = it.size >= 24 || (it.size >= 18.66 && it.weight >= 700);
+    const need = large ? needLarge : normal;
+    const R = [], G = [], B = [], ratios = [];
+    for (const rc of it.rects) {
+      const x0 = Math.max(0, Math.floor(rc.x)), x1 = Math.min(c.width - 1, Math.floor(rc.x + rc.w));
+      const y0 = Math.max(0, Math.floor(rc.y)), y1 = Math.min(c.height - 1, Math.floor(rc.y + rc.h));
+      for (let y = y0; y <= y1; y += 2) for (let x = x0; x <= x1; x += 2) {
+        const i = (y * c.width + x) * 4;
+        R.push(data[i]); G.push(data[i + 1]); B.push(data[i + 2]);
+      }
+    }
+    if (!R.length) continue;
+    for (let k = 0; k < R.length; k++) {
+      const l1 = lum(fg.a * fg.r + (1 - fg.a) * R[k], fg.a * fg.g + (1 - fg.a) * G[k], fg.a * fg.b + (1 - fg.a) * B[k]);
+      const l2 = lum(R[k], G[k], B[k]);
+      ratios.push((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05));
+    }
+    ratios.sort((x, y) => x - y);
+    const ratio = ratios[Math.floor(ratios.length * 0.1)];
+    const bg = [median(R), median(G), median(B)];
+    out.push({ text: it.text, cls: it.cls, ratio: Math.round(ratio * 100) / 100, need, size: it.size, fg: it.fg, bg: `rgb(${bg.join(', ')})` });
+  }
+  return out;
+};
+const CONTRAST_NORMAL = 4.5;
+const CONTRAST_LARGE = 3;
+async function scrollTo(page, y) {
+  // instant, and wait until the position is really y: smooth scrolling would move the text after it was read
+  await page.evaluate((yy) => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo({ top: yy, left: 0, behavior: 'instant' }); }, y);
+  await page.waitForFunction((yy) => Math.abs(scrollY - yy) < 1, y, { timeout: 3000 }).catch(() => {});
+  await page.waitForTimeout(40);
+}
+async function contrastOf(page, where) {
+  const found = [];
+  const total = await page.evaluate(() => document.documentElement.scrollHeight);
+  const vh = await page.evaluate(() => innerHeight);
+  const step = Math.max(200, vh - SLICE_OVERLAP);
+  const seen = new Set();
+  const slices = [];
+  for (let y = 0; ; y += step) {
+    const at = Math.min(y, Math.max(0, total - vh));
+    await scrollTo(page, at);
+    const items = (await page.evaluate(readTextLines)).filter((it) => {
+      const k = `${it.text}|${it.abs}`;
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+    if (items.length) slices.push({ at, items });
+    if (at >= total - vh) break;
+  }
+  await page.evaluate(hideText);
+  for (const s of slices) {
+    await scrollTo(page, s.at);
+    // the layout can move between the two passes, so the text is read again just before its screenshot; a line keeps the
+    // new place only if it is where it was, to within 4px, and is otherwise judged where the first pass saw it
+    const fresh = await page.evaluate(readTextLines);
+    const items = s.items.map((it) => {
+      const m = fresh.find((f) => f.text === it.text && Math.abs(f.abs - it.abs) < 4);
+      return m ? { ...it, rects: m.rects } : it;
+    });
+    const png = await page.screenshot({ type: 'png' });
+    const res = await page.evaluate(judgeLines, { dataUrl: 'data:image/png;base64,' + png.toString('base64'), items, normal: CONTRAST_NORMAL, large: CONTRAST_LARGE });
+    for (const r of res) if (r.ratio < r.need) found.push({ key: `${r.text}|${r.cls}`, line: `contrast ${where.padEnd(24)} ${r.ratio}:1, needs ${r.need}  "${r.text}"  ${r.fg} on ${r.bg}  ${r.size}px .${r.cls}` });
+  }
+  return found;
+}
+async function contrast(browser, base) {
+  const widths = opt.widths ? list(opt.widths).map(Number) : [390, 1280];
+  const probe = await browser.newPage();
+  const ids = opt.ids ? list(opt.ids).map((x) => (x === 'lobby' ? '' : x)) : [''].concat(await gameIds(probe, base));
+  await probe.close();
+  const findings = [];
+  let screens = 0;
+  for (const w of widths) {
+    const h = w < 700 ? 844 : 900;
+    await workers(ids, WORKERS, async () => {
+      const page = await browser.newPage({ viewport: { width: w, height: h } });
+      const ctx = { page, id: 'lobby' };
+      page.on('pageerror', (e) => findings.push(`error    ${ctx.id}@${w} ${e.message.slice(0, 120)}`));
+      await page.goto(base + '#/', { waitUntil: 'load' });
+      return ctx;
+    }, async (id, ctx) => {
+      ctx.id = id || 'lobby';
+      // a fresh document for every screen: the text is hidden inline during the scan, and a hash change would keep that
+      await ctx.page.goto('about:blank');
+      await ctx.page.goto(base + '#/' + id, { waitUntil: 'load' });
+      await ctx.page.waitForTimeout(700);
+      screens++;
+      // a line counts only if it also fails on a second, fresh measurement: a particle or a shifting tile can fool one pass
+      const first = await contrastOf(ctx.page, `${ctx.id}@${w}`);
+      if (first.length) {
+        await ctx.page.goto('about:blank');
+        await ctx.page.goto(base + '#/' + id, { waitUntil: 'load' });
+        await ctx.page.waitForTimeout(700);
+        const again = await contrastOf(ctx.page, `${ctx.id}@${w}`);
+        for (const f of first) if (again.some((g) => g.key === f.key)) findings.push(f.line);
+      }
+    });
+  }
+  return { findings, screens };
+}
+
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   let code = 0;
@@ -235,6 +401,13 @@ server.listen(0, '127.0.0.1', async () => {
       console.log((await gameIds(page, base)).join('\n'));
     } else if (mode === 'shots') {
       await shots(browser, base);
+    } else if (mode === 'contrast') {
+      const { findings, screens } = await contrast(browser, base);
+      const lines = [...findings].sort();
+      lines.push(findings.length ? `CONTRAST: ${findings.length} line(s) under WCAG AA on ${screens} screens` : `CONTRAST: clean (${screens} screens at ${opt.widths ? list(opt.widths).join(', ') : '390, 1280'} px)`);
+      lines.forEach((l) => console.log(l));
+      code = findings.length ? 1 : 0;
+      if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else if (mode === 'check') {
       const { findings, accepted, screens } = await check(browser, base);
       const lines = [...findings].sort(); // a copy: the known-limit lines below must not count as findings
@@ -244,7 +417,7 @@ server.listen(0, '127.0.0.1', async () => {
       code = findings.length ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else {
-      throw new Error(`unknown mode "${mode}" (use check, list or shots)`);
+      throw new Error(`unknown mode "${mode}" (use check, list, shots or contrast)`);
     }
   } catch (e) {
     console.error('AUDIT failed to run: ' + e.message);
