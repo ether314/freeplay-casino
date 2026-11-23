@@ -178,9 +178,10 @@ Open, in order:
    overlay. Memory: all eight pairs matched by picture; the score holds at 120 (memory does not pop while attempts are
    cheap), and the finish sound peaks at 0.42. Reaction: a tap at the right moment took the score from 600 to 534, and the
    watcher counted that drop as a penalty (red flash and lose sound). Whack and catch were checked earlier.
-9. OPEN: reaction's score goes down on a slow tap, and the watcher reads every drop as a penalty. The fix is in the
-   watcher: a penalty flash only for games whose score is points lost (whack's bombs, catch's misses), or a neutral click
-   for any drop. Decide and change `js/fx.js`; do not edit `js/minigames`.
+9. DONE (2026-11-23), interim: a drop in a mini-game's score is now a neutral click, with no red flash and no lose sound
+   (`js/fx.js`). Reaction's slow taps and whack's bombs cannot be told apart from the score alone. Whack's bombs and
+   catch's misses lose their red flash until those games mark a penalty. Follow-up, in the features lane's files:
+   a `data-penalty` attribute on `.mg-score` set by whack and catch on a penalty, which the watcher can read.
 10. OPEN: the lobby's category filter buttons play no sound. Hover and click on them, the same way as the tiles, in `js/fx.js`.
 
 
