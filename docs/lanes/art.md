@@ -23,8 +23,6 @@ there are fewer, add concrete ones before starting work.
   If nothing has changed in `js/main.js` by the time this item comes up, re-measure and take the next open item instead of waiting.
 - [ ] A second flatness sweep: after this run's backdrops, rank all routes again at 390 px (`convert shot.png -crop 390x500+0+260 -format "%[fx:standard_deviation]" info:`, the lowest first, in `/tmp`) and take the five flattest that are not already a themed scene. Candidates from the first sweep that were not done: Three Card Poker (felt, but a plain slab), High-Low,
   the Boost dice games, Pick Three, Big Die. Pick the two or three that are weakest to look at, not just lowest by number, and give each a scene and the checks.
-- [ ] Tablet widths: every art check so far ran at 390, 320 and 1280 px. Screenshot the lobby and about twelve routes with scenes (Gem Catch, Stack Tower, Whack-a-Gem, Gem Pairs, Quick Draw, Mines, Keno, Lucky Numbers, Plinko, Crash, Horse Race, Baccarat) at 768 and 1024 px, look for a `cover` backdrop cropped badly at those aspect ratios, a tile or hero that
-  overlaps its copy (the hero's container-query rules have breakpoints at 420 and 620 px of card width), and text over a busy part of a scene; fix what shows, and add 768 to the widths `check-contrast.cjs` runs in `check-all.cjs` if it finds anything.
 - [ ] Player-favoured tiles stand out: 22 games are Boost variants (return over 100%) and a base game and its Boost twin show the same picture, told apart only by the badge. Give the Boost tiles a gold rim and a small corner ribbon so the lobby can be scanned for them: one `data-cat` attribute on the tile in `js/lobby.js` (shared, announced) and CSS in `scene.css`, nothing per game.
   Check the lobby's contrast and the fingerprint.
 
@@ -181,3 +179,4 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - The hero's fallback face (2026-11-23): with Save-Data, 2g or no WebGL the sprite gems are now vivid in their own column
 - A full guard run on main (2026-11-23): all 11 guards pass in 24 minutes
 - Tile variety (2026-11-23): reviewed, already varied by each game's own data; no change made
+- Tablet widths (2026-11-23): nothing wrong at 768 or 1024 px; two steps added to the full guard run

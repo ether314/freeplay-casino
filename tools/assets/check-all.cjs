@@ -21,6 +21,8 @@ const FLIP_ROUTES = ['coinflip', 'quadheads', 'tripleheads', 'majoritycoins', 'e
 // first-load weight limits in KB (gzipped, as nginx.conf serves): about 10% above what each measured on 2026-11-23, so a new 1 MB asset or an eager import of a big library fails here
 const WEIGHT_ROUTES = ['-', 'vaultrush', 'gemhd', 'gem3d', 'blackjack', 'dice'];
 const WEIGHT_BUDGET = '--budget=-:1600,vaultrush:1500,gemhd:1500,gem3d:960,blackjack:960,dice:520';
+// the routes whose scenes were drawn on 2026-11-23, run at a tablet width too (768): the cover crops and the hero's container breakpoints behave differently there
+const SCENE_ROUTES = ['catch', 'stack', 'whack', 'memory', 'reaction', 'mines', 'keno', 'lottery', 'gemstack', 'gembreaker', 'plinko', 'crash', 'horses', 'baccarat'];
 const CONTRAST_ROUTES = ['baccarat', 'dragontiger', 'dice', 'hilo', 'plinko', 'marbles', 'pachinko', 'horses'];
 const steps = [
   { name: 'assets', script: 'check-assets.cjs', args: quick ? ['--static'] : [] },
@@ -32,9 +34,11 @@ const steps = [
   { name: 'weight', script: 'weight.cjs', args: ['--wait=3500', WEIGHT_BUDGET, ...WEIGHT_ROUTES] },
   { name: 'contrast', script: 'check-contrast.cjs', args: quick ? CONTRAST_ROUTES : ['--all'] }, // the full run measures every route, about 7 minutes
   ...(quick ? [] : [{ name: 'contrast-320', script: 'check-contrast.cjs', args: ['--width=320'] }]), // the narrowest supported width
+  ...(quick ? [] : [{ name: 'contrast-768', script: 'check-contrast.cjs', args: ['--width=768', ...SCENE_ROUTES] }]), // a tablet
   // the lobby is about 9,700 px tall, and its tiles sit on this lane's backdrops: measure all of it (the id - is the lobby)
   { name: 'lobby-1280', script: 'check-contrast.cjs', args: ['--width=1280', '--height=12000', '-'] },
   ...(quick ? [] : [{ name: 'lobby-320', script: 'check-contrast.cjs', args: ['--width=320', '--height=12000', '-'] }]),
+  ...(quick ? [] : [{ name: 'lobby-768', script: 'check-contrast.cjs', args: ['--width=768', '--height=12000', '-'] }]),
 ];
 
 let failed = 0;
