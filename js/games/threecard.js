@@ -155,7 +155,7 @@ export function mount(root, ctx) {
     if (!played) dealerRow.box.classList.add('win');
     if (totalPayout > 0 && won) {
       sfx(bonus ? 'chime' : 'cashout');
-      if (totalPayout >= stakeSpent * 4) {
+      if (totalPayout >= stakeSpent * 10) {
         coinShower(60);
         winBanner('THREE CARD', totalPayout - stakeSpent);
       }
