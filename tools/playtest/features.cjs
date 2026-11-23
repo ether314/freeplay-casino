@@ -1194,6 +1194,16 @@ const scenarios = {
     t.check('an opened chest still shows the range', opened === 'Chest opened today (10 to 50 XP)', opened);
   },
 
+  async suggestedrow(t) {
+    // The row for the "Try next" game is marked; no other row is. Seeded whack played twice, so the least played is Stack Tower.
+    const page = await t.page({ seed: { arcade: { best: { whack: 42 }, plays: 2, counts: { whack: 2 } } } });
+    await open(page, t.base, '#/arcade');
+    const marked = await page.locator('.arcade-page tr.arcade-suggested').evaluateAll((rows) => rows.map((r) => r.dataset.id));
+    t.check('only the try-next game row is marked', JSON.stringify(marked) === JSON.stringify(['stack']), JSON.stringify(marked));
+    const next = (await page.locator('.arcade-next a').textContent()) || '';
+    t.check('the marked row is the game the page suggests', next === 'Stack Tower', next);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
