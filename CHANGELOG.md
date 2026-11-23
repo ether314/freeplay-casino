@@ -3,6 +3,11 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Mines, Keno and Lucky Numbers tiles show their scenes
+
+- The lobby tiles for Mines (a rock face with ore veins), Keno (a marquee, which also makes the tile violet like its game instead of green) and Lucky Numbers (a field of clovers) now show the scene of the game they open. Their drawn tiles, balls and numbers are unchanged. Three rules at the end of `css/scene.css`; no new files.
+- Checked: the lobby's text contrast at 1280, 390 and 320 px (all pass) and a layout-fingerprint check (only the lobby moved). Before and after: `screenshots/lobby-tiles-grids-scenes.png`. Not checked: a real phone.
+
 ## Art lane: the sharpness guard now covers canvases
 
 - Nothing changes for a player. `tools/assets/check-sharpness.cjs` also measures every canvas (the 3D scenes and the matter.js boards) against the device pixels it covers, and fails when one is drawn soft.

@@ -216,3 +216,6 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .art.art-reaction { background: url('../assets/bg-draw.svg') center 78% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-gemstack { background: url('../assets/bg-gemstack.svg') center 86% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-breaker { background: url('../assets/bg-breaker.svg') center 80% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-mines { background: url('../assets/bg-mines.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #5b3fd0, #1a0f4a 72%); }
+.art.art-keno { background: url('../assets/bg-keno.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #1f9a6a, #0a3a2c 72%); }
+.art.art-lottery { background: url('../assets/bg-lucky.svg') center 38% / cover no-repeat, radial-gradient(circle at 50% 42%, #3a2a7a, #0a0620 72%); }
