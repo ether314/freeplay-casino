@@ -101,8 +101,9 @@ Nothing is blocked.
 
 ## Shipped
 
-- Chest range on the card: "Chest waiting: 10 to 50 XP" until today's chest is opened, then "Chest opened today"
-  (`chestLine` in `js/features/progress.js`). Checked by `features.cjs` (chestwaiting, updated to the range)
+- Chest range on the card: "Chest waiting: 10 to 50 XP", or "Chest opened today (10 to 50 XP)", from the store's limits
+  (`js/features/progress.js`). Checked by `features.cjs` (chestrange; the two older chest wording checks were updated to
+  the new text). Full check: 308 checks pass after this change.
 - Picks claimed: the daily bonus block says how many daily picks are claimed in total (`picksLine` in
   `js/features/progress.js`). Checked by `features.cjs` (pickregular: a seeded six shows "6 picks claimed."). Full check:
   306 checks pass after this change.

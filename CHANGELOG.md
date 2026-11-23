@@ -1559,6 +1559,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Pick on the Arcade page:** the pick line says "Bonus claimed today." once today's bonus is in, instead of asking you to play it. Checked by `features.cjs` (dailypick: the Arcade page's line changes after the play).
 - **Pick on the Progress page:** the daily bonus block names today's pick, and says "Bonus claimed today." once the bonus is in. Checked by `features.cjs` (dailypick: the Progress page line says the bonus is claimed after the play).
 - **Picks claimed:** the daily bonus block on the Progress page says how many daily picks you have claimed in total ("6 picks claimed."). Checked by `features.cjs` (pickregular: a seeded six shows "6 picks claimed.").
+- **Chest range on the card:** the lobby card says what today's chest can pay: "Chest waiting: 10 to 50 XP", or "Chest opened today (10 to 50 XP)" once it is opened. The range comes from the store's limits. Checked by `features.cjs` (chestrange, and the chest wording checks, updated to the new text).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.
