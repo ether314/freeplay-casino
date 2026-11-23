@@ -415,7 +415,6 @@ const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vaul
 for (const sin of SINS) TRACK_FOR[sin.id] = 'sins';
 TRACK_FOR.girls = 'gem';
 TRACK_FOR.gemhd = 'gemhd';
-TRACK_FOR.dragontiger = 'lounge';
 TRACK_FOR.chuckaluck = 'lounge';
 TRACK_FOR.horses = 'paddock';
 TRACK_FOR.keno = 'keno';
