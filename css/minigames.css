@@ -837,6 +837,11 @@
   font-weight: 600;
   overflow-wrap: anywhere;
 }
+.arcade-totals {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-weight: 600;
+}
 .pg-arcade td:first-child a {
   color: #ffe28a;
   font-weight: 700;

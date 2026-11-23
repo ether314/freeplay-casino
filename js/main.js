@@ -24,6 +24,8 @@ import * as firstTail from './games/firsttail.js';
 import * as firstTailBoost from './games/firsttail-boost.js';
 import * as coinPattern from './games/coinpattern.js';
 import * as coinPatternBoost from './games/coinpattern-boost.js';
+import * as walk from './games/walk.js';
+import * as walkBoost from './games/walk-boost.js';
 import * as vaultrush from './games/vaultrush.js';
 import * as gem3d from './games/gem3d.js';
 import * as vault3d from './games/vault3d.js';
@@ -417,6 +419,8 @@ const GAMES = [
   { id: 'firsttailboost', name: 'First Tail Boost', cat: 'bonus', blurb: 'Player-favored · pick the flip of the first tail · 102% return', mod: firstTailBoost, art: lobby.artCoinFlip },
   { id: 'coinpattern', name: 'Coin Pattern', cat: 'table', blurb: 'Pick a pattern of three coins in order · 96% return', mod: coinPattern, art: lobby.artCoinFlip },
   { id: 'coinpatternboost', name: 'Coin Pattern Boost', cat: 'bonus', blurb: 'Player-favored · pick a pattern of three coins · 102% return', mod: coinPatternBoost, art: lobby.artCoinFlip },
+  { id: 'walk', name: 'Random Walk', cat: 'table', blurb: 'Three steps of plus or minus one · predict where you end · 96% return', mod: walk, art: lobby.artLadder },
+  { id: 'walkboost', name: 'Random Walk Boost', cat: 'bonus', blurb: 'Player-favored · three steps · predict where you end · 102% return', mod: walkBoost, art: lobby.artLadder },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -508,6 +512,8 @@ TRACK_FOR.firsttail = 'lounge';
 TRACK_FOR.firsttailboost = 'lounge';
 TRACK_FOR.coinpattern = 'lounge';
 TRACK_FOR.coinpatternboost = 'lounge';
+TRACK_FOR.walk = 'lounge';
+TRACK_FOR.walkboost = 'lounge';
 TRACK_FOR.rising = 'lounge';
 TRACK_FOR.whack = 'gem';
 TRACK_FOR.stack = 'vault';
