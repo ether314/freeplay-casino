@@ -336,6 +336,8 @@ Open, in order:
 61. DONE (2026-11-23): the progress page has its own calm loop, Your Progress (C major, 80 bpm, a soft piano and a marimba lead),
     mapped by one changed line in `js/main.js` (it had been the lobby track). Checked: progress starts Your Progress; dice keeps
     Dice Hall.
+62. DONE (2026-11-23): a mini-game new best also sparkles on the score (14 sparks), so it shows as well as sounds (`js/fx.js`).
+    Checked on a first stack round, which ends with "New best!": 14 sparks.
 
 
 ## Changes to goal
