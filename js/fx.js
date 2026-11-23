@@ -377,6 +377,20 @@ new MutationObserver(() => {
   else if (location.hash === '#/vaultrush' || location.hash === '#/vaultboost') setTrack('vault');
 }).observe(document.body, { subtree: true, childList: true, characterData: true });
 
+// ---- the crown wild filling in a line: a win that mixes the wild (crown, or the sins' halo) with another symbol ----
+// Wild-only wins are cued by slotkit.js. A mixed win shows the wild on its cells too: one coin cue per spin.
+let wildCueAt = 0;
+new MutationObserver((records) => {
+  if (!records.some((r) => r.target.tagName === 'IMG' && r.target.classList?.contains('win') && !(r.oldValue || '').split(/\s+/).includes('win'))) return;
+  const wins = [...document.querySelectorAll('.reel img.win')];
+  const isWild = (img) => /crown|halo/.test(img.getAttribute('src') || '');
+  const mixed = wins.some(isWild) && wins.some((img) => !isWild(img));
+  if (mixed && performance.now() - wildCueAt > 1000) {
+    wildCueAt = performance.now();
+    sfx('coins', 20);
+  }
+}).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+
 // ---- keno: a drawn ball that is one of your picks rings a chime (the others keep the draw tick) ----
 // keno.js appends each drawn number as `.kn-ball`, with class `hit` when it matches a pick.
 new MutationObserver((records) => {
