@@ -249,3 +249,4 @@ in the lobby and its simulator matches the README.
 - [x] 320px overflow for the Double Pick and Triple Pick routes (both, with their boosts): none (`tools/playtest/narrow.cjs`).
 - [ ] Third regression after the second finishes: Double Pick, Triple Pick, the Blackjack check and the banner-rule changes were added or edited after the second run started, so run the smoke test on them and the routes changed since (`GAMES=doublepick,doublepickboost,triplepick,triplepickboost,blackjack,...`), and record the result.
 - [x] Pick a Rank (new rule: one chosen rank, both of two cards must match) and its boost, both exact. Browser check: 12 rounds each, results shown, no page errors (`tools/playtest/pickrank.cjs`).
+- [x] Simulator checker after Pick a Rank: 105 simulators, 95 pass, 0 fail, 0 error, 10 with no exact figure.
