@@ -3,6 +3,11 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the sharpness guard now covers canvases
+
+- Nothing changes for a player. `tools/assets/check-sharpness.cjs` also measures every canvas (the 3D scenes and the matter.js boards) against the device pixels it covers, and fails when one is drawn soft.
+- Checked: all twelve canvases on all 147 routes render at the screen's own pixel ratio at 390 px (1.00) and 1280 px (1.00 for the WebGL scenes, 0.96 for the five 360 px boards, which their CSS stretches by four per cent); a canvas stretched past its backing store in a scratch copy is reported soft (0.64) with exit code 1.
+
 ## Art lane: lobby tiles preview the new arcade scenes
 
 - The lobby tiles for Gem Catch, Stack Tower, Whack-a-Gem, Gem Pairs, Quick Draw, Gem Stack and Gem Breaker now show the scene of the game they open (the cave, the dusk city, the fairground booth, the velvet table, the desert, the aurora peaks, the synthwave sun), instead of gold rays or a plain violet panel. The tile's own drawing (gems, slabs, holes, cards, pad, bricks) is unchanged.
