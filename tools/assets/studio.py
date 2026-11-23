@@ -183,10 +183,27 @@ def render(out):
     print("SPRITE", out)
 
 
-def export_glb(objects, path):
-    """Exports the objects to a GLB. The glTF exporter only carries image textures, so a procedural roughness (the noise
+def export_glb(objects, path, max_tris=None):
+    """Exports the objects to a GLB. With `max_tris`, a throwaway decimated copy is exported when the mesh has more triangles than that, so the file
+    stays small while the objects the sprite is rendered from keep their full detail. The glTF exporter only carries image textures, so a procedural roughness (the noise
     in _micro_detail) would be lost and every metal would export at roughness 1.0 (matte). For the export only, that link
     is replaced by its mean value; the procedural links are restored afterwards, so the renders are unchanged."""
+    copies = []
+    if max_tris:
+        tris = sum(len(p.vertices) - 2 for o in objects for p in o.data.polygons)
+        if tris > max_tris:
+            ratio = max_tris / tris
+            for o in objects:
+                c = o.copy()
+                c.data = o.data.copy()
+                c.name = o.name + " (export)"
+                bpy.context.collection.objects.link(c)
+                m = c.modifiers.new("ExportDecimate", "DECIMATE")
+                m.decimate_type = "COLLAPSE"
+                m.ratio = ratio
+                copies.append(c)
+            print(f"export_glb: {os.path.basename(path)} decimated from {tris} to about {max_tris} triangles (ratio {ratio:.3f})")
+    export_objects = copies or objects
     restore = []
     for o in objects:
         for slot in o.material_slots:
@@ -208,15 +225,19 @@ def export_glb(objects, path):
                 nt.links.remove(link)
                 b.inputs["Roughness"].default_value = mean
     bpy.ops.object.select_all(action="DESELECT")
-    for o in objects:
+    for o in export_objects:
         o.select_set(True)
-    bpy.context.view_layer.objects.active = objects[0]
+    bpy.context.view_layer.objects.active = export_objects[0]
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     try:
-        bpy.ops.export_scene.gltf(filepath=os.path.abspath(path), export_format="GLB", use_selection=True)
+        bpy.ops.export_scene.gltf(filepath=os.path.abspath(path), export_format="GLB", use_selection=True, export_apply=bool(copies))  # apply the decimate modifier on the copies
     finally:
         for nt, src, dst in restore:
             nt.links.new(src, dst)
+        for c in copies:
+            mesh = c.data
+            bpy.data.objects.remove(c, do_unlink=True)
+            bpy.data.meshes.remove(mesh)
 
 
 def join(objects, name):

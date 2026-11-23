@@ -5,6 +5,7 @@
 import { h, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
 import { loadMatter } from '../physics.js';
+import { paintBackdrop } from '../backdrop.js';
 
 const W = 360;
 const H = 540;
@@ -266,6 +267,7 @@ export function mount(root) {
     sky.addColorStop(1, '#07041a');
     g.fillStyle = sky;
     g.fillRect(-20, -20, W + 40, H + 40);
+    paintBackdrop(g, 'assets/bg-gemstack.svg', W, H, () => {}); // the gradient above stays underneath as the fallback (and fills the screen-shake margin)
     g.save();
     g.translate(0, -camY);
 

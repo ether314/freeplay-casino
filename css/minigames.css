@@ -520,7 +520,8 @@
 .gp-card.match {
   transform: rotateY(180deg);
 }
-.gp-card.match {
+.gp-card.match .gp-front {
+  /* dim the front face, not the card: a filter on the card itself flattens its preserve-3d, so a matched card showed its back */
   filter: brightness(0.9);
 }
 .gp-back,

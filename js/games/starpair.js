@@ -6,7 +6,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { TILES, STARS, starsIn, returnFor } from './starpair-math.js';
+import { TILES, STARS, RETURN, starsIn, returnFor } from './starpair-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 // Tiles are sized inline, because the tile styles in css/ belong to the other lanes.
@@ -14,7 +14,18 @@ const TILE = 'width:64px;height:64px;display:grid;place-items:center;border-radi
 const HIDDEN = TILE + 'background:linear-gradient(160deg,#4a3fa0,#2b2468);color:#f6e7a6;box-shadow:inset 0 0 0 2px #8d7bd6,0 8px 16px rgba(0,0,0,.35);cursor:pointer;';
 const REVEALED = TILE + 'background:#fff8e6;color:#8a6a10;box-shadow:inset 0 0 0 2px #d9b25a;cursor:default;';
 
+/** The base game: both stars return 6×, a 96% return. */
 export function mount(root, ctx) {
+  return mountStarPair(root, ctx, {
+    table: RETURN,
+    title: 'Star Pair',
+    subtitle: 'Two picks · 96% return',
+    note: 'Ten tiles hide three stars. Pick two. Two stars return 6 times the stake, one star returns 1.2 times, and none loses. The return is 96.00% on average. Play money.',
+  });
+}
+
+/** Shared by Star Pair (96%) and Star Pair Boost (102%): same tiles and rule, different returns and labels. */
+export function mountStarPair(root, ctx, { table, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -89,7 +100,7 @@ export function mount(root, ctx) {
     // Two picks made: settle the round.
     if (!reducedMotion()) await sleep(250);
     const count = starsIn([...stars], picks);
-    const ret = returnFor(bet, count);
+    const ret = returnFor(bet, count, table);
     stars = null;
     const stake = bet;
     if (ret > 0) store.payout(ret);
@@ -119,12 +130,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game starpair' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Star Pair' }), h('span', { class: 'muted small', text: 'Two picks · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'sp-board', style: 'display:grid;grid-template-columns:repeat(5,64px);gap:10px;justify-content:center;margin:18px 0' }, tiles),
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: 'Two stars · 6×' }), h('span', { class: 'ck-pay', text: 'One star · 1.2×' }), h('span', { class: 'ck-pay', text: 'No star · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Two stars · ${table[2]}×` }), h('span', { class: 'ck-pay', text: `One star · ${table[1]}×` }), h('span', { class: 'ck-pay', text: 'No star · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Ten tiles hide three stars. Pick two. Two stars return 6 times the stake, one star returns 1.2 times, and none loses. The return is 96.00% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

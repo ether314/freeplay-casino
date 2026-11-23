@@ -1,4 +1,4 @@
-// Low Three: roll three dice. A total of 7 or less pays 4.93:1; anything else loses. Return 96.08%, exact over all 216 rolls
+// Low Three: roll three dice. A total of 7 or less pays 4.93:1; anything else loses. Return 96.09%, exact over all 216 rolls
 // (tools/simulate-lowthree.mjs).
 import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower } from '../fx.js';
@@ -12,7 +12,18 @@ const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const ROLL_MS = 900;
 
+/** The base game: 4.93:1 on a total of 7 or less, a 96.09% return. */
 export function mount(root, ctx) {
+  return mountLowThree(root, ctx, {
+    pay: PAY,
+    title: 'Low Three',
+    subtitle: 'Three dice · 96% return',
+    note: `Three dice. A total of ${LIMIT} or less (35 of 216 rolls) pays 4.93 to 1 on your stake, with the stake back. Anything higher loses. The return is 96.09% on average. Play money.`,
+  });
+}
+
+/** Shared by Low Three (96%) and Low Three Boost (102%): same dice and rule, different payout and labels. */
+export function mountLowThree(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -63,7 +74,7 @@ export function mount(root, ctx) {
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
     const total = faces[0] + faces[1] + faces[2];
     const won = lowTotal(faces[0], faces[1], faces[2]);
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     const label = `${faces.join(' · ')} = ${total}`;
@@ -91,11 +102,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game lowthree' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Low Three' }), h('span', { class: 'muted small', text: 'Three dice · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, diceEls), message),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Total ${LIMIT} or less · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Over ' + LIMIT + ' · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Total ${LIMIT} or less · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Over ' + LIMIT + ' · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: `Three dice. A total of ${LIMIT} or less (35 of 216 rolls) pays 4.93 to 1 on your stake, with the stake back. Anything higher loses. The return is 96.08% on average. Play money.` }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

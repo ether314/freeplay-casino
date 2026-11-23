@@ -1,7 +1,7 @@
 # UI lane notes
 
 Owns: `index.html`, `css/app.css`, `css/scene.css`, `css/play.css`, `js/ui.js`, `js/lobby.js`.
-Rules for running unattended: `/CLAUDE.md`. Audit: `node tools/ui/audit.cjs`. Ship: `node tools/lane/ship.cjs --smoke <games>`.
+Rules for running unattended: "Working unattended" in `docs/lanes/README.md`. Audit: `node tools/ui/audit.cjs`. Ship: `node tools/lane/ship.cjs --smoke <routes>`.
 
 ## Goal
 

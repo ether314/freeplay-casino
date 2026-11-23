@@ -1,6 +1,6 @@
 // A real 3D blackjack table (Three.js): padded leather rail, felt with gold lettering, cards dealt from a shoe with
 // soft shadows, a flipping hole card, and chip stacks that pay out or get swept. The game rules stay in games/blackjack.js.
-import { createStageRenderer, makeEnvironment, glowTexture, fitToContainer, easeOutCubic } from './three-kit.js';
+import { createStageRenderer, makeEnvironment, glowTexture, fitToContainer, easeOutCubic, trackOnScreen } from './three-kit.js';
 import { reducedMotion } from './ui.js';
 import { sfx } from './audio.js';
 
@@ -298,6 +298,7 @@ function chipTextures(THREE, renderer, amount) {
 
 export async function createBlackjackScene(container) {
   const { THREE, renderer } = await createStageRenderer(container);
+  const onScreen = trackOnScreen(container); // skip drawing while the table is scrolled out of view (the card animations still run, because the game awaits them)
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
@@ -366,16 +367,49 @@ export async function createBlackjackScene(container) {
   body.receiveShadow = true;
   scene.add(body);
 
-  // the shoe
-  const shoe = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.7, 1.7), new THREE.MeshStandardMaterial({ color: 0x241440, roughness: 0.4, metalness: 0.4, envMapIntensity: 1.2 }));
-  shoe.position.set(SHOE[0] + 0.2, 0.35, SHOE[2]);
-  shoe.rotation.y = -0.3;
-  shoe.castShadow = true;
+  // the shoe: a beveled wedge (tall at the back, low at the exit), a stack of cards lying on its slope, and gold trim at the exit and the back.
+  // It faces the middle of the table; the cards still fly from SHOE, which sits just above the front of the stack.
+  const shoe = new THREE.Group();
+  // the table's gold is fully metallic and reflects the dark room, which makes small trim look black from the camera; the shoe's trim is a warmer, less metallic gold
+  const shoeGold = new THREE.MeshStandardMaterial({ color: 0xf5c040, metalness: 0.7, roughness: 0.32, emissive: 0x3a2400, envMapIntensity: 1.2 });
+  const shoeBodyMat = new THREE.MeshStandardMaterial({ color: 0x1b0f33, roughness: 0.28, metalness: 0.35, envMapIntensity: 1.3 });
+  const profile = new THREE.Shape();
+  profile.moveTo(-0.85, 0);
+  profile.lineTo(0.85, 0);
+  profile.lineTo(0.85, 0.78);
+  profile.lineTo(0, 0.6);
+  profile.lineTo(-0.85, 0.4);
+  profile.closePath();
+  const shoeBody = new THREE.Mesh(new THREE.ExtrudeGeometry(profile, { depth: 1.0, bevelEnabled: true, bevelSize: 0.035, bevelThickness: 0.035, bevelSegments: 2 }).translate(0, 0, -0.5), shoeBodyMat);
+  shoeBody.castShadow = true;
+  shoe.add(shoeBody);
+  const slope = Math.atan2(0.2, 0.85);
+  const stack = new THREE.Group();
+  for (let i = 0; i < 9; i++) {
+    const card = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.018, 0.78), new THREE.MeshStandardMaterial({ color: i % 2 ? 0xf3eddc : 0xe6dfcb, roughness: 0.7 }));
+    card.position.y = i * 0.019;
+    stack.add(card);
+  }
+  stack.position.set(-0.28, 0.49, 0);
+  stack.rotation.z = slope;
+  shoe.add(stack);
+  const lip = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.3, 1.02), shoeGold); // the gold exit lip
+  lip.position.set(-0.86, 0.22, 0);
+  shoe.add(lip);
+  const backPlate = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.62, 0.98), shoeGold);
+  backPlate.position.set(0.87, 0.4, 0);
+  shoe.add(backPlate);
+  const shoeRail = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.035, 0.05), shoeGold); // a gold line along each side of the slope
+  for (const z of [-0.5, 0.5]) {
+    const r = shoeRail.clone();
+    r.position.set(0, 0.51, z);
+    r.rotation.z = slope * 0.9;
+    shoe.add(r);
+  }
+  shoe.position.set(SHOE[0] + 0.2, 0.0, SHOE[2]);
+  shoe.rotation.y = 0.54;
+  shoe.scale.setScalar(1.15);
   scene.add(shoe);
-  const shoeTrim = new THREE.Mesh(new THREE.BoxGeometry(1.34, 0.06, 1.74), gold);
-  shoeTrim.position.set(SHOE[0] + 0.2, 0.72, SHOE[2]);
-  shoeTrim.rotation.y = -0.3;
-  scene.add(shoeTrim);
 
   // soft contact shadow + drifting warm bokeh
   // The floor only shows the table's shadow (ShadowMaterial draws nothing else), so there is no edge to see at the canvas border.
@@ -667,12 +701,13 @@ export async function createBlackjackScene(container) {
       b.position.y += Math.sin(t * 0.4 + b.userData.phase) * 0.003;
       b.material.opacity = 0.14 + 0.16 * (0.5 + 0.5 * Math.sin(t * 0.7 + b.userData.phase));
     }
-    renderer.render(scene, camera);
+    if (onScreen.on) renderer.render(scene, camera);
   };
   raf = requestAnimationFrame(loop);
 
   api.dispose = () => {
     cancelAnimationFrame(raf);
+    onScreen.stop();
     stopFit();
     container.removeEventListener('pointermove', onMove);
     container.removeEventListener('pointerleave', onLeave);

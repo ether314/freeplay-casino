@@ -3,6 +3,475 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby loads smaller gem pictures on most screens
+
+- The lobby's six 3D gem and coin pictures now come in two sizes. Phones and laptops with up to a 2x screen load the 288 px copy; 3x phones keep the 384 px one, so nothing gets softer. The lobby's first load is 1,358 KB instead of 1,461 KB (-103 KB, -7%) at 1x and 2x, and unchanged at 3x. The pictures look the same (lossless copies).
+- New: ten `assets/symbols-3d/webp/<name>-288.webp` files (348 KB in all, only the six the lobby shows are fetched), written by `tools/assets/tile-sprites.sh`. `sym3` in `js/lobby.js` (a shared ui-lane file) gets a `srcset` and `sizes`. `tools/assets/weight.cjs` has a `--dpr` flag; `check-sharpness.cjs` counts a `srcset` image's real pixels (it had read them wrongly).
+- Checked: lobby bytes at pixel ratios 1, 2 and 3 before and after, the sharpness check at 1x, 2x and 3x (all sharp; a deliberately small file is reported soft), the lobby's contrast and layout fingerprint, and smoke on six routes. Not checked: a real 3x phone.
+
+## Art lane: the player-favoured games glow in the lobby
+
+- The 22 Boost games (return over 100%) now have an emerald ring and glow round their gold tile frame, so they can be picked out while scrolling the lobby. They looked identical to their base games apart from the small BOOSTED badge. The "Player-favoured" filter and the tiles' behaviour are unchanged.
+- Change: one `data-cat` attribute on each lobby tile in `js/lobby.js` (a shared ui-lane file) and two rules at the end of `css/scene.css`.
+- Checked: 22 tiles carry the glow at phone and desktop width, the filter still shows exactly those 22 and a tile still opens its game, the lobby's text contrast at 1280, 390, 320 and 768 px (all pass), and smoke on seven routes. Before and after: `screenshots/lobby-boost-tiles-glow.png`. Not checked: a real phone.
+
+## Art lane: the lobby hero looks right without 3D
+
+- Visitors who have Save-Data on, are on a 2g connection or have no WebGL get the lobby hero's rendered gem pictures instead of the 3D coin. At laptop width those pictures were faded to a fifth of their strength behind the text (a rule meant for when they stand in for the 3D coin), which looked like ghosts. They now sit at full strength in the column the coin would have, smaller, clear of the text.
+  Phones, and everyone who gets the 3D hero, see no change.
+- Change: one `else` branch in `js/lobby.js` (a shared ui-lane file) that tags the hero card, and one container-query rule at the end of `css/scene.css`.
+- Checked: the lobby hero at 1280 px with Save-Data stubbed and normal, side by side. Not checked: a real device with Save-Data on, tablet widths between 421 and 620 px card width other than the laptop case.
+
+## Art lane: the lobby's 3D hero waits for the page and skips slow connections
+
+- The spinning 3D coin and gems at the top of the lobby used to start downloading (about 450 KB) as soon as the lobby appeared, competing with the game tiles' pictures. It now starts once the page has finished loading and the browser is idle, so the tiles' pictures arrive first (about 0.45 s sooner on a 1.6 Mbit/s, 150 ms connection), and it does not start at all for visitors who have turned on Save-Data or are on a 2g connection:
+  they keep the rendered gem pictures and save 450 KB. On a fast connection the hero turns 3D no later than before.
+- Change: two small helpers in `js/three-kit.js` and the hero block of `js/lobby.js` (a shared ui-lane file, about 15 lines). `tools/assets/paint.cjs` also reports when a route's pictures have decoded.
+- Checked: three.js is fetched and the hero is 3D on a normal and a 3g connection, and is not fetched on Save-Data, 2g or slow-2g (sprite gems stay, no page errors); the hero-orbit guard passes at 1280 and 390 px; the lobby's layout fingerprint is unchanged. Not checked: a real phone on a real mobile network.
+
+## Art lane: Mines, Keno and Lucky Numbers tiles show their scenes
+
+- The lobby tiles for Mines (a rock face with ore veins), Keno (a marquee, which also makes the tile violet like its game instead of green) and Lucky Numbers (a field of clovers) now show the scene of the game they open. Their drawn tiles, balls and numbers are unchanged. Three rules at the end of `css/scene.css`; no new files.
+- Checked: the lobby's text contrast at 1280, 390 and 320 px (all pass) and a layout-fingerprint check (only the lobby moved). Before and after: `screenshots/lobby-tiles-grids-scenes.png`. Not checked: a real phone.
+
+## Art lane: the sharpness guard now covers canvases
+
+- Nothing changes for a player. `tools/assets/check-sharpness.cjs` also measures every canvas (the 3D scenes and the matter.js boards) against the device pixels it covers, and fails when one is drawn soft.
+- Checked: all twelve canvases on all 147 routes render at the screen's own pixel ratio at 390 px (1.00) and 1280 px (1.00 for the WebGL scenes, 0.96 for the five 360 px boards, which their CSS stretches by four per cent); a canvas stretched past its backing store in a scratch copy is reported soft (0.64) with exit code 1.
+
+## Art lane: lobby tiles preview the new arcade scenes
+
+- The lobby tiles for Gem Catch, Stack Tower, Whack-a-Gem, Gem Pairs, Quick Draw, Gem Stack and Gem Breaker now show the scene of the game they open (the cave, the dusk city, the fairground booth, the velvet table, the desert, the aurora peaks, the synthwave sun), instead of gold rays or a plain violet panel. The tile's own drawing (gems, slabs, holes, cards, pad, bricks) is unchanged.
+- Seven rules at the end of `css/scene.css` (a ui-lane file); no new files, the pictures are the games' own. Before and after: `screenshots/lobby-tiles-arcade-scenes.png`.
+- Checked: the lobby's text contrast at 1280, 390 and 320 px (all pass) and a layout-fingerprint check across all 147 routes in which only the lobby moved. The layout-fingerprint tool's limits were also made one rule (three times a route's own drift) after one animated route sat on its limit; the baseline was retaken.
+  Not checked: a real phone, the tiles in the lobby's other filters.
+
+## Art lane: Mines, Keno and Lucky Numbers get a scene
+
+- Mines now reveals its tiles over a rock face with glowing ore veins and set gems that show in the gaps between tiles. Keno's board is framed like a marquee, with gold bulbs round the edge and a faint starburst. Lucky Numbers' panel is a field of four-leaf clovers with gold coins.
+- New: `assets/bg-mines.svg`, `assets/bg-keno.svg` and `assets/bg-lucky.svg` (2.5 to 4.8 KB each over the wire, loaded only on those routes), generated by `tools/assets/backdrops.py`. Three rules at the end of `css/scene.css` (a ui-lane file); no game file changed. The tiles and numbers keep their own colours.
+- Checked: text contrast on all three at six widths from 1280 down to 320 px (all pass; the first Keno draft failed one cell at 3.2:1 because of a sparkle behind it, and was fixed), no page errors, each game played at phone and desktop width (`screenshots/arcade-boards-grids.png`, `screenshots/arcade-boards-grids-desktop.png`),
+  and a layout-fingerprint check across all 147 routes where only these three moved. Not checked: a mine hit or the cash-out screen, Keno's draw, Lucky Numbers' draw, a real phone.
+
+## Art lane: Whack-a-Gem, Gem Pairs and Quick Draw get a scene
+
+- Whack-a-Gem now pops its gems in a fairground booth (a striped tent canopy, a string of coloured bulbs, a plank counter). Gem Pairs deals its cards on a burgundy velvet table with a gold damask pattern and a gold frame. Quick Draw waits for green under a desert dusk with mesas and cactus, with the sun kept to one side so the red and green signal circle still stands out.
+- New: `assets/bg-whack.svg`, `assets/bg-pairs.svg` and `assets/bg-draw.svg` (2 to 4 KB each over the wire, loaded only on those routes), generated by `tools/assets/backdrops.py`. They are three more rules in the block at the end of `css/scene.css` (a ui-lane file); no game file changed. Browsers without `:has()` keep the old dark panel.
+- Checked: text contrast on all three at 1280, 390 and 320 px (all pass), no page errors, each game played at phone and desktop width (`screenshots/arcade-boards-minigames.png`, `screenshots/arcade-boards-minigames-desktop.png`), and a layout-fingerprint check across all 147 routes where only Whack-a-Gem and Gem Pairs moved.
+  Not checked: a real phone, a round played to its end screen. Mines, Keno and Lucky Numbers are the plain boards still to do.
+
+## Art lane: Gem Stack and Gem Breaker get a scene
+
+- Gem Stack was a flat blue-violet panel and Gem Breaker a flat violet one (the two flattest game areas of all 146 routes). Gem Stack now stacks under a night sky with an aurora and a crescent moon, with snowy mountains behind the tower. Gem Breaker is a synthwave horizon: a striped sun, a dark ridge and a glowing grid under the paddle, with the bricks in the stars.
+- New: `assets/bg-gemstack.svg` and `assets/bg-breaker.svg` (about 2 KB each over the wire), generated by `tools/assets/backdrops.py`. One import line and one `paintBackdrop` call in each of `js/games/gemstack.js` and `js/games/gembreaker.js` (games lane files); the old gradient is still drawn first and remains if the picture fails to load.
+- Checked: text contrast on both routes at 1280, 390 and 320 px (all pass), no page errors, each game played for a few seconds at 2x (`screenshots/arcade-canvas-boards.png`), and a layout-fingerprint check across all 147 routes in which only these two moved. Not checked: a real phone, or a game played to its end screen.
+
+## Art lane: a guard against soft pictures on 2x screens
+
+- Nothing changes for a player. New: `tools/assets/check-sharpness.cjs`, which loads every route on a phone-sized 2x screen and reports any raster image drawn bigger than its pixels allow (soft), plus any that carries four times more pixels than the screen can show (heavy, listed only). It is part of `check-all.cjs`.
+- Checked: across all 147 routes at 390 px and at 1280 px, both at 2x, the only raster `<img>` elements are the lobby's six WebP sprites at 1.5 to 1.8 file pixels per screen pixel, so nothing is soft or wasteful today; the girls (SVG) are crisp in a 2x screenshot (`screenshots/girls-2x-check.png`). A shrunken sprite is reported soft (exit code 1) and sprites drawn at 30 px are reported heavy.
+  Not checked: canvas and WebGL scenes, which draw their own pixels (queued).
+
+## Art lane: where the first-load time goes, and a ready-made fix
+
+- Nothing changes for a player yet. New tools in `tools/assets/`: `paint.cjs` (first paint and content-on-screen time on a throttled connection), `css-coverage.cjs` (how much of each stylesheet a route uses) and `lazy-games.py` (a dry-run-by-default rewrite of `js/main.js` so a game's code loads when its route is first opened; not applied).
+- Measured on a slow connection (1.6 Mbit/s, 150 ms, gzip as nginx, HTTP/1.1): Dice is on screen after 8.2 s and the lobby after 8.3 s, because `js/main.js` imports all 134 game modules statically (283 requests, 396 KB of gzipped JavaScript on every route). In a scratch copy with the change applied Dice is on screen after 2.1 s and the lobby after 2.1 s (283 requests become 55),
+  all 147 routes keep their layout and 18 spread routes pass the smoke test. The 29 stylesheets cost about 0.7 s of it. Both are written up in `REVIEW.md` for the ui and games lanes, with the commands to apply and check them. The art lane did not change `js/main.js` or `index.html`.
+- Not checked: a real network, HTTP/2, a hash change while a game module is still loading, the other 129 routes under the smoke test with the change applied (the layout fingerprints match on all of them).
+
+## Art lane: Gem Catch is a crystal cave and Stack Tower a city at dusk
+
+- Gem Catch and Stack Tower were an empty dark panel with a Start button. Gem Catch now plays in a crystal cave (stalactites, soft light shafts, glowing crystals at the sides, a clear dark middle lane for the falling gems, crowns and bombs). Stack Tower now builds in front of a night skyline with a tower crane and a moon.
+- New: `assets/bg-catch.svg` and `assets/bg-stack.svg` (about 4 KB each over the wire, loaded only on those two routes), generated by `tools/assets/backdrops.py`. Two rules' worth of change in `css/scene.css` (a ui-lane file, one block at the end); no game file changed.
+  Browsers without `:has()` keep the old dark panel.
+- Checked: text contrast on both routes at 1280, 390 and 320 px (all pass), no page errors in the smoke test on both and ten other routes, each game played for a few seconds (`screenshots/arcade-boards.png`, `screenshots/arcade-boards-desktop.png`).
+  Not checked: a real phone, or a game played to its end screen. The other seven plain arcade boards are still plain.
+
+## Art lane: layout fingerprints for every route
+
+- Nothing changes for a player. New: `tools/assets/fingerprint.cjs` and its baseline `tools/assets/fingerprints.json` (147 routes, 52 KB of text). `--check` loads every route at phone width and lists the ones whose first screen or page height moved since the baseline, so a change in
+  one lane that quietly shifts another lane's screen shows up. `--update` re-takes the baseline (for named routes or all). The full `tools/assets/check-all.cjs` runs the check as a `note`: moved routes are listed, and the run does not fail on them.
+- Checked: two full checks in a row on unchanged `main` match 147 of 147 routes. On a scratch copy with known breaks it flags 12 of 12 for a layout-wide `box-sizing` change and for larger button text, 9 of 12 for 30 px of button margin, 4 of 12 for a deleted felt backdrop and 3 of 12 for a 6 px nudge.
+  Not seen, by design: text colour changes and small nudges. It says that something changed, not whether the change is wrong.
+
+## Art lane: every route's first load measured, and a weight guard
+
+- Nothing changes for a player. New: `tools/assets/weight.cjs`, which loads a route cold through a server that gzips as `nginx.conf` does and prints the bytes sent, and `--budget` limits that fail when a route grows. `tools/assets/check-all.cjs` now runs it on the lobby, Vault Rush,
+  Gem Rush 3D HD, Gem Rush 3D, Blackjack 3D and Dice (limits about 10% above what they measured, so a stray 1 MB asset or an eager import of a big library fails the run).
+- Measured, all 147 pages at 390 px: median and lightest route 455 KB; the lobby 1,428 KB; Vault Rush 1,347; Gem Rush 3D HD 1,330; Gem Rush 3D 876; Blackjack 3D and Roulette 3D 867; the other 140 are under 500 KB. Every route carries 396 to 398 KB of gzipped JavaScript (282 to 329 requests) because `js/main.js` imports all 140 game
+  modules statically. Loading a game's module on its first visit would save about 340 KB on a typical route; that is a router change in the ui and games lanes' files and is written up in `REVIEW.md` rather than made here.
+- Checked: the guard passes on the six routes, and a 1,000 KB limit on the lobby fails with exit code 1. Not checked: transfer on a real network, HTTP/2 multiplexing, or repeat visits with a warm cache (the service worker, if any, is not involved here).
+
+## Art lane: dice lobby tiles sit on a velvet tray
+
+- The 32 lobby tiles for dice games were two dice on a plain violet gradient. They now sit on a quilted crimson velvet tray with a gold rim line and a pool of light, which
+  makes the cream dice stand out and sets them apart from the green felt of the card games.
+- New: `assets/bg-dice.svg`, generated by `tools/assets/backdrops.py` (50 KB, 5.7 KB gzipped). One rule in `css/scene.css` (a ui-lane file) lays it under the `.art-dice` tiles, with the
+  old violet gradient as the fallback; `js/lobby.js` is untouched.
+- Checked: six of the tiles in the Table games filter (`screenshots/lobby-tiles-dice.png`) and no page errors. Measured, and a small cost: with the felt, dice and game backdrops under
+  the lobby tiles, a very fast scroll of the Table games list in headless software rendering showed about 12% fewer frames than with none (a mean of 99 against 113 over four
+  interleaved runs, with overlapping ranges); the lobby's 95th-percentile frame was already about 100 ms there before these changes. Not measured on a phone or a real GPU. Not checked: a person's eye.
+
+## Art lane: Gem Rush 3D HD and Vault Rush load half as much
+
+- Opening Gem Rush 3D HD or Vault Rush 3D used to transfer 2.8 to 2.9 MB, two thirds of it nine sprite pictures for the reels. They now load the lossless WebP copies from the lobby change: 1.36 MB and 1.38 MB, 52% less, with the reels and paytable looking
+  the same. Vault Rush Boost 3D shares the engine and gains the same.
+- Three lines in two games-lane files: `js/games/gem3d.js` (the reel textures and the paytable icons, through the existing extension argument of `symbolTexture`) and `js/games/vault3d.js` (the paytable icons). Odds, spins and bonus rounds are untouched.
+- Checked: the forced-spin reel check on all three 3D games (a win and a no-win spin each; a texture that failed to load would hang the game, not pass), the drums read against the expected symbols, the paytable icons decoding at 384 px in three games, and first-load bytes
+  before and after. Not checked: a real phone or network, and Safari.
+
+## Art lane: the lobby loads 41% less
+
+- A cold load of the lobby on a phone used to transfer 2.5 MB; it now transfers 1.5 MB (2,476,275 bytes down to 1,461,953 at 390 px, measured with a server that compresses text the way `nginx.conf` does). Over half of the old
+  weight was six picture files, the 3D gem and coin sprites on the lobby tiles: 150 to 260 KB each for pictures drawn about 110 pixels wide. They are now lossless WebP copies at the same 384 pixels, about a third of the bytes, and the
+  tiles look the same: captured with animations paused the two versions differ by 0.06%.
+- It took three tries to find this, and the first two measured no gain and were reverted: marking the tile images to load lazily, and holding back the 3D hero's fallback gems, because the tiles use those same sprites near the top of the page.
+  The part of this session's art that people worried about, the new backdrops, adds only 37 KB (1.5%) to the lobby.
+- Changes: `tools/assets/tile-sprites.sh` and ten new files in `assets/symbols-3d/webp/` (0.5 MB in all); `js/lobby.js` (a ui-lane file, one line) uses them for the tiles and the no-3D hero fallback. The games' 3D reels still load the PNGs,
+  because they were not changed here; that is the next item. WebP is decoded by every browser that can run this app (it needs ES modules and WebGL 2).
+- Checked: first-load bytes before and after at 390 and 1280 px, all 22 sprite images in the lobby decode at 384 px with no failed request, the tiles compared with animations frozen at 2x and 3x density, and the lobby, asset and hero guards.
+  Not checked: a real phone or network, and Safari.
+
+## Art lane: every screen passes the contrast check
+
+- The contrast check now covers all 146 screens, not just the 28 with new art, and every one passes at desktop width and at 320 px (about 3,900 pieces of text at desktop width and 3,400 at 320 px). The audit found exactly
+  one failing pattern: the faint "—" placeholder in the empty reel squares of the single-line slots (Triple Seven, Wild Triple, Bell Bonus, Star Double, Twin Reels and their boosted versions), which was pale lavender on cream at 2.1:1.
+  It is now a deeper violet at about 5:1, still clearly a placeholder.
+- The fix is one rule in `css/scene.css` (a ui-lane file) that matches the cream cells those games draw, instead of seven edits in games-lane files. The checker also now hides the floating gold-dust layer while it measures,
+  because a speck passing behind a letter at the moment of the screenshot made one chip read 3.95:1 on one run and 7:1 on every other.
+- New: `tools/assets/check-contrast.cjs --all`, now part of the full `check-all.cjs`; `docs/lanes/art-howto.md`, a short guide for the next agent with the mistakes made this session and the guard that now catches each; and a
+  paragraph in the README on the asset generators and the guards.
+- Checked: the full 146-route audit at 1280 px and at 320 px (0 failing both), the seven routes after the fix, and `smoke.cjs` on those plus gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a person's eye on the placeholder.
+
+## Art lane: the lobby passes the contrast check too
+
+- The contrast audit now covers the whole lobby (about 570 pieces of text at desktop width), not just the game screens. After this session put backdrops behind 60 lobby tiles it was a fair worry that titles and badges had become
+  harder to read; they had not: the same three items failed on the code from before this session's art, and no tile backdrop caused one.
+- One real miss is fixed: the active filter chip ("All games · 145") was white on a gradient whose light end gave 4.15:1, under the 4.5:1 standard; the gradient now starts a little deeper (`css/scene.css`, a ui-lane file, one rule).
+  The other two "failures" were the checker's mistake: the Chuck-a-luck tile's tilted dice are dark on cream and perfectly legible, but a tilted glyph's bounding box takes in the tile behind it. The checker now skips and counts text in
+  rotated elements instead of guessing. Envy's centre is also a touch darker, because its tagline was 4.48:1 on one run at 320 px.
+- The lobby has no horizontal overflow at 320, 390, 768 or 1280 px, and is now part of `tools/assets/check-all.cjs`.
+- Checked: the lobby at 1280, 390 and 320 px (0 failing), the 28 game routes again at 1280 and 320 px, four repeated runs of the sin machines at 320 px, and `smoke.cjs` on the lobby's games plus gemhd, vaultrush, gem3d, girls and
+  blackjack. Not checked: a person's eye on the filter chip, and the 104 tile-art texts skipped as rotated (read by eye).
+
+## Art lane: the crown model is a quarter of its size
+
+- `assets/3d/crown.glb` was 3.0 MB, by far the heaviest asset in the repository, and nothing loads it. It is now 761 KB, with no visible change: the export keeps 30,000 of the crown's 134,144 triangles, and rendered in the same view
+  beside the original it differs by 2.9% mean pixel difference, indistinguishable by eye. A smaller 12,000-triangle version (349 KB) was tried and rejected: the gold band showed blotchy flat panels.
+- The reel sprite for the crown is untouched, because it is still rendered from the full model. Change: `studio.export_glb` takes an optional triangle budget and exports a decimated copy; `tools/assets/symbols-studio.py` sets it for the crown only.
+- Checked: three budgets rendered beside the original (`screenshots/asset-crown-glb-budget.png`), the shipped file re-rendered, the sprite byte-identical after the export, and `smoke.cjs` on gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a person's eye.
+
+## Art lane: the 3D tables and reels stop drawing when you scroll away from them
+
+- The 3D scenes in Gem Rush 3D (and its HD version and Vault Rush 3D), Blackjack and Roulette kept drawing at full rate after you scrolled them out of view, which on a phone means working the graphics chip for a table you cannot
+  see while you use the controls below it. Counting draw calls, a scene scrolled away drew exactly as much as one in view (Gem Rush 3D 2016 against 1920, Blackjack 512 against 512, Roulette 3180 against 3180). They now skip drawing while
+  off-screen, and start again the moment you scroll back, so the lobby hero and these games use less processor and battery. Nothing changes on screen.
+- The games' own logic and animations keep running while the scene is not drawn, on purpose: a deal, a spin or a wheel turn that you scroll away from mid-way still finishes, and the table is right when you come back. Tested in all three: a round
+  started and then scrolled away from finished (a spin settled, a hand was dealt and paid, the roulette gave a result), the same as before the change.
+- One new helper, `trackOnScreen`, in `js/three-kit.js` (art lane), used by `js/games/gem3d.js`, `js/bj3d.js`, `js/wheel3d.js` (a one-line gate on the render call and a teardown line each) and the lobby hero.
+- Checked: draw calls scrolled away went to 0 in all three (in view unchanged), the rounds-while-away test on the old code and the new, the 3D reel check and the hero orbit check, and `smoke.cjs` on the 3D games plus gemhd, vaultrush,
+  gem3d, girls and blackjack. Not measured on a real phone.
+
+## Art lane: text on the game screens now passes a contrast check
+
+- A new contrast checker measured every piece of text on 28 game screens against the pixels actually behind it. On the code from before this session's art, 23 pieces of text were harder to read than the
+  4.5:1 standard for text (3:1 for large text); now none are, at 320, 390 and 1280 px. (An earlier version of this entry said 25 and 17: the checker had bugs that overcounted, found and fixed since.)
+- This session's felt and horse art had made some of them worse: light labels such as BANKER, DRAGON, TIGER and "You", and the lines under the dice, sat on a cloth the lamp pool had lightened, and the horse numbers
+  spilled off the saddlecloth onto dark coats. The felt and its lamp are dimmer, the betting arcs fainter, and the saddlecloths bigger with a smaller number.
+- Text that already failed is fixed too, each with one small change: the shared muted-grey and gold text colours are lighter inside any felt (Dragon Tiger's VS and labels, Three Card Poker's labels, Dice's caption and
+  scale); the Plinko bin multipliers are dark on the amber, green and pink bins instead of white; the Marble Race pick numbers are dark instead of white on the marbles' white highlight; and gold buttons have a slightly
+  darker brown label (Hi-Lo's big Deal button).
+- Changes: `tools/assets/backdrops.py` and `tools/assets/horses.py` (regenerated), `css/scene.css` (a ui-lane file: the felt variables, the horse number, the gold button colour, the slot HUD labels), `js/games/plinko.js` (the bin label fill, two
+  games-lane lines) and `css/marbles.css` (one declaration). New: `tools/assets/check-contrast.cjs`, now part of `check-all.cjs`. No game rules or odds changed.
+- Phone widths too: at 390 px the "TOTAL BET" label on the 3D slot machines was 2.6 to 3.2:1 (the SPIN button's glow spills onto it, and it was the same before this session), so the slot HUD labels are a lighter lavender;
+  at 320 px Dragon Tiger's TIGER label and the Envy tagline were marginal, so the felt's centre is a little darker and Envy's bokeh dimmer. All 28 screens now pass at 320, 390 and 1280 px.
+- Checked: the audit before and after on 28 routes and 696 text elements (0 failing now, at 1280, 390 and 320 px), the felt games read in screenshots (`screenshots/felt-text-contrast.png`), a real horse race, and `smoke.cjs` on the
+  affected games plus gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a person's eye.
+
+## Art lane: the lobby's 3D hero stops drawing when you scroll past it
+
+- The 3D coin and gems in the lobby hero kept rendering at full rate after you scrolled them out of view: counting WebGL draw calls, it did 288 in three seconds out of view against
+  328 in view. It now stops drawing while it is off-screen and picks up again, in step, when you scroll back, so the lobby uses less processor and battery while you browse the games
+  below it. Nothing changes on screen.
+- One change in `js/hero3d.js` (art lane): an `IntersectionObserver` on the hero's container, with an 80 px margin, that the render loop consults, disconnected when the hero is disposed.
+- Checked: draw calls scrolled away went from 288 to 0 (328 in view before and after, 312 right after returning); the hero-orbit guard passes at 1280 and 390 px; three round trips from the
+  lobby to a game and back leave one hero canvas in the lobby and none in the game, with no errors; and `smoke.cjs` on gemhd, vaultrush, gem3d, girls and blackjack. Not measured on a real phone.
+
+## Art lane: card-game lobby tiles sit on the felt
+
+- The 28 lobby tiles for card games (and the roulette tile) were a plain green gradient, while the games they open have the lamp-lit felt. They now sit on the same woven felt
+  with its pool of light and faint gold arcs, under the same cards, so a tile looks like the table it opens.
+- One rule in `css/scene.css` (a ui-lane file) puts `assets/bg-table.svg` under the `.art-rl` tiles, with the old gradient as the fallback; `js/lobby.js` is untouched.
+- Checked: six of the tiles in the Table games filter (`screenshots/lobby-tiles-felt.png`) and no page errors; `smoke.cjs` on baccarat and roulette plus gemhd, vaultrush, gem3d, girls and
+  blackjack. Not checked: a person's eye, and phone width (the image is a `cover` background, so it scales with the tile).
+
+## Art lane: the lobby diamond is no longer cut off by the card
+
+- Bug fix: on a desktop-width lobby, the 3D diamond orbiting the gold coin in the hero card swung out past the card's right edge and was sliced off by it for a quarter to a third of
+  each 7.9-second orbit (13 of 40 sampled frames, 11 in an earlier run). Its orbit is now narrower and centred, so it stays inside the card all the way round. The coin and the
+  ruby, and the layout at narrower widths (where the old orbit was never cut off), are unchanged.
+- The change is one line in `js/hero3d.js` (art lane): the diamond's horizontal swing goes from 1.4 to 0.95 and its shift from +0.2 to -0.05, with a comment on how the limit was worked
+  out. New: `tools/assets/check-hero-orbit.cjs`, which samples the hero over a full orbit at 1280, 800 and 390 px and fails if a model touches the card's edge. It fails on the old code
+  and passes on the fix.
+- Checked: the new check at three widths (0 of 40 frames cut off at each; 13 of 40 at 1280 px on the old code), six frames across the new orbit (`screenshots/hero-orbit.png`),
+  no console errors on the lobby, and `smoke.cjs` on gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a person's eye on the orbit.
+
+## Art lane: bet chips get their edge spots
+
+- Bug fix: the bet chips shown on nearly every game were meant to have white edge spots like a real casino chip, but the CSS that draws them masked them away, so they
+  were plain coloured discs with a white ring. The mask used a bare `radial-gradient(circle, ...)`, which sizes to the farthest corner, so its 74% mark was about 31 px from the
+  centre of a 30 px chip, outside it. The spots now show on all four chips ($1, $5, $10 and $50) in every game.
+- One rule in `css/scene.css` (a ui-lane file) sizes the mask to the chip (`closest-side`) and puts the band in the outer 12%, outside the white ring. Only bet chips use the `.chip` class.
+  `app.css` and every game's code are untouched.
+- Checked: before and after close-ups (`screenshots/chips-edge-spots.png`), the chip row on Baccarat at desktop width and Roulette at 320 px with a chip selected (the gold selection
+  outline is intact, no overflow), and `smoke.cjs` on dice, baccarat and roulette plus gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a person's eye.
+
+## Art lane: the scratch card foil sparkles
+
+- The scratch-card foil was a flat gold gradient with diagonal lines. It now has a scatter of pin-prick sparkles in four tile sizes, so the pattern does not visibly
+  repeat, and a soft diagonal sheen across each square, so it reads as foil. Scratching works as before and removes the glitter with the foil.
+- One rule in `css/scene.css` (a ui-lane file) on the foil's unused `::before`. `js/games/scratch.js`, the odds and the scratch behaviour are untouched.
+- Checked: a live card before and after scratching three cells (`screenshots/scratch-foil.png`), no overflow at 320 px, and `smoke.cjs` on scratch plus gemhd, vaultrush, gem3d,
+  girls and blackjack. Not checked: a person's eye on the sparkle density.
+
+## Art lane: Plinko pegs and Pachinko pins are lit studs
+
+- Plinko's pegs were flat gold dots and Pachinko's pins flat circles. Each now has a highlight up-left and a darker lower edge, like the balls that
+  bounce off them, so the boards read as metal studs under the spotlight.
+- Small changes in two games-lane files: `js/games/plinko.js` gives the pegs a radial gradient (the flat gold stays in the same `fill` as the fallback), and
+  `js/games/pachinko.js` draws every pin from one pre-rendered sprite made once per pixel ratio, instead of a path per pin, so it costs a little less per frame,
+  not more. Physics, odds and animation are untouched.
+- Checked: real drops at 3x pixel density (`screenshots/pegs-lit.png`), a locked 60 fps in both games afterwards (16.7 ms median frames), no page errors, and
+  `smoke.cjs` on both plus gemhd, vaultrush, gem3d, girls and blackjack. Also recorded: a reduced-motion pass over this session's motion (the keeper, coin and horses
+  have no running animations with the setting on, and every round still completes). Not checked: a person's eye on the studs at normal size.
+
+## Art lane: a proper app icon, and Freeplay on a phone's home screen
+
+- The browser-tab icon was a flat two-shape crown, and there was no touch icon, theme colour or web manifest. There is now a jeweled gold crown with a warm
+  glow on the brand violet, as the tab icon, as a full-bleed maskable version (the crown sits inside the safe zone so any mask shape keeps it whole), and as the
+  Apple touch icon and the 192 and 512 px icons in a web manifest. The browser's address bar and a phone's "add to home screen" now show it, and the bar takes the
+  app's violet as its theme colour.
+- New: `tools/assets/icons.py` (writes `assets/favicon.svg` and `assets/icon-maskable.svg`), the four PNGs, and `assets/manifest.webmanifest`, which sits in
+  `assets/` because the Dockerfile copies only `index.html`, `css`, `js` and `assets`. The only change to a shared file is three tags in the `<head>` of
+  `index.html` (a ui-lane file, announced): a theme-color meta, the touch icon and the manifest link. No service worker was added, so this does not make the app
+  work offline.
+- Checked: Chrome's own manifest parser reports no errors and resolves all four icons, the theme colour and touch icon are found, the asset checker passes, and the icon
+  is recognisable at 32 and 64 px (`screenshots/asset-icon.png`). Not checked: a real phone's home screen, iOS, and a person's eye.
+
+## Art lane: tails coins now show tails in ten more coin games
+
+- Bug fix, a wider cousin of the Coin Flip fix: ten more coin games share the same 3D coin (Quad Heads, Triple Heads, Majority Coins, Exactly
+  Two, Coin Match Three, Mixed Coins, Double Heads, Tail and Seven, Heads and Red, Heads and High) and had the same CSS filter that
+  flattens it, so every tails coin showed the heads face. In Triple Heads a "T T T" result displayed three heads. They now show the cyan tails coin,
+  and every coin game gets the drawn gold and cyan faces from the Coin Flip change.
+- Found by a new checker, `tools/assets/check-3d-flat.cjs`, which visits every route and lists any `preserve-3d` element that also has a property that
+  flattens it (a filter, an opacity below 1, an overflow, a clip-path, a mask and so on). Its first run flagged 23 elements in those ten games; it now
+  reports none across all 146 routes. Run it after changing any 3D flip.
+- The only code change is that the three coin rules in `css/scene.css` (a ui-lane file) are scoped to `.coin3d` instead of Coin Flip's `.cf-screen`, with
+  an `html` prefix so they beat `bonus.css`. No game code or odds changed.
+- Checked: Triple Heads (three cyan T coins for "T T T") and Exactly Two (H, T, H) in the live games (`screenshots/coins-tails-fixed.png`), the checker
+  on all 146 routes, and `smoke.cjs` on all eleven coin games plus gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a person's eye.
+
+## Art lane: Horse Race runners are horses
+
+- The six Horse Race runners were numbered coloured circles. Each lane now has a galloping horse with a jockey: six different coats
+  (chestnut, bay, grey, black, palomino and dun) and silks in the lane's own colour, in the same order as before, with the lane number
+  still real text on the saddlecloth. The winner stops at 92% of the lane, so its nose now reaches the checkered finish strip.
+- New: `tools/assets/horses.py` writes `assets/horse-1.svg` to `horse-6.svg` (about 2 KB each). The only code change is seven rules in
+  `css/scene.css` (a ui-lane file). `horses.js` sets each horse's colour as an inline background, so the figures need `!important`;
+  `js/games/horses.js`, the odds and the race are untouched.
+- Checked: a real race (`screenshots/stage-horses.png`; the six figures are in `asset-horses.png`), the board at 320 px (no overflow,
+  the winner reaches the finish with its number readable), and `smoke.cjs` on horses plus gemhd, vaultrush, gem3d, girls and blackjack.
+  The Horse Race lobby tile, which drew four coloured bars in the first four runners' colours, now shows those four horses
+  (`screenshots/lobby-tile-horses.png`). Not checked: a person's eye on the figures.
+
+## Art lane: a real card shoe on the 3D Blackjack table
+
+- The dealer's card shoe on the 3D Blackjack table was a dark box with a gold slab laid over its whole top, which read as a gold block in the
+  corner. It is now a modelled shoe: a beveled wedge that is tall at the back and low at the exit, a stack of cards lying on its slope, and gold
+  trim at the exit, the back and along the slope, turned to face the middle of the table.
+- The only code change is the shoe's block in `js/bj3d.js` (the 3D table code, not one of the lanes' listed files, so announced here). The dealing
+  animation, the table, the cards and the game rules are untouched; cards still fly from the same point.
+- Checked: the shoe at idle, mid-deal and after a deal in the live game (`screenshots/asset-blackjack-shoe.png`), no page errors, and `smoke.cjs`
+  on blackjack plus gemhd, vaultrush, gem3d and girls. Not checked: a real GPU or phone, and a person's eye on the shoe's proportions.
+
+## Art lane: lit-sphere balls in Plinko and Pachinko
+
+- Plinko's ball was a flat gold dot and Pachinko's balls flat coloured discs. Both now read as lit spheres: a soft highlight up and to
+  the left and a shaded lower edge.
+- Cross-lane, small: `js/games/plinko.js` defines a radial gradient and `css/scene.css` points the ball at it (the flat gold stays as the
+  CSS fallback, so a missing definition cannot make the ball vanish); `js/games/pachinko.js` draws a highlight over each ball in its
+  existing loop. Physics, odds and animation are untouched.
+- Checked: real drops in both at 3x pixel density (`screenshots/balls-shaded.png`; the computed Plinko fill is the gradient with the
+  flat colour as fallback), no page errors, and `smoke.cjs` on both plus gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a
+  person's eye on the highlight at normal size.
+
+## Art lane: six lobby tiles look like their games
+
+- The lobby tiles for Penalty Shootout, Marble Race, Pachinko, Plinko, Coin Pusher and Crash were drawn shapes on a plain
+  gradient, so after the games themselves got illustrated stages the tiles looked unfinished next to them. Each tile now shows its
+  game's own backdrop behind the shapes: the stadium crowd behind the penalty goal, the lit marble run, the pegboard spotlight (for
+  Plinko and Pachinko), the bronze vault wall for Coin Pusher and the starfield and planet for Crash. Horse Race is unchanged.
+- The only change is six rules in `css/scene.css` (a ui-lane file), with selectors a little more specific because the games' stylesheets
+  load later; the old gradients stay as the fallback colour, and `js/lobby.js` is untouched.
+- Checked: `screenshots/lobby-tiles.png` (the free-play filter, and the Plinko and Crash tiles in the main list). The lobby's layout
+  is unchanged, so no new overflow is expected; not measured. Not checked: a person's eye.
+
+## Art lane: each Sins machine gets its own stage
+
+- The seven Seven Deadly Sins machines differed only by a colour gradient behind the same reels. Each now has its own
+  illustrated stage: grand columns and rays for Pride, coin stacks and drifting coins for Greed, flames and embers for Wrath, vines for
+  Envy, a moonlit hillside for Sloth, warm bokeh and fruit for Gluttony, and falling petals for Lust. The motifs hug the sides and
+  the floor, so the reels stay clear. Nothing occult, as those were removed from these machines on purpose.
+- The seven files `assets/bg-sin-<name>.svg` (3 to 10 KB each) are generated by `tools/assets/backdrops.py`; the other backdrops
+  regenerate byte for byte the same. The only code change is seven rules in `css/scene.css` (a ui-lane file), laid over each machine's
+  own gradient from `sins.css`, which stays as the fallback. The symbols, paytable and odds are untouched.
+- Checked: `screenshots/stage-sins.png` (all seven machines in the live games), Wrath and Envy at 390 px, and `smoke.cjs` on
+  all seven plus gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a person's eye on the motifs.
+
+## Art lane: Hi-Low and Dice no longer say "BLACKJACK PAYS 3 TO 2"
+
+- Bug fix: High-Low and Dice Roll printed the Blackjack table label ("BLACKJACK PAYS 3 TO 2") across the bottom of their felt,
+  right on top of their own message ("Place a bet, then deal." and "Pick your odds, then roll."). The shared felt label belongs to
+  Blackjack; Baccarat, Craps, Dragon Tiger, Sic Bo and Three Card Poker each already switch it off, and these two had been missed.
+- The change is one line each in `css/hilo.css` and `css/dice.css` (games lane), following the same convention as the other five.
+- Checked: before and after screenshots of both games (`screenshots/table-label-fix.png`), and `smoke.cjs` on hilo and dice plus
+  gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a person's eye.
+
+## Art lane: Gem Pairs matched cards stay face up
+
+- Bug fix: in Gem Pairs, when you matched a pair the two cards flipped back to showing their striped backs, so you could not see
+  which pairs you had found (all sixteen cards looked face-down). A matched card had a `filter: brightness(0.9)`, and a filter on
+  an element with `transform-style: preserve-3d` flattens it, which shows the wrong face. The dimming now sits on the card's
+  front face, so matched pairs stay up, slightly dimmed, with their symbols visible.
+- Found by auditing every use of `preserve-3d` after the Coin Flip fix above. The only other user, the playing cards in the table
+  games, was dealt in Dragon Tiger, Baccarat, Three Card Poker and Hi-Lo and shows the right faces.
+- The change is one rule in `css/minigames.css` (a features-lane file). `js/minigames/memory.js`, the scoring and the flip
+  animation are untouched.
+- Checked: two pairs matched in the live game, before and after (the computed filter on a matched card went from `brightness(0.9)`
+  to `none`, and the screenshot shows the crown pair and the gold-bar pair staying up: `screenshots/gem-pairs-matched.png`), and
+  `smoke.cjs` on memory plus gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a full eight-pair game, and a person's eye.
+
+## Art lane: real coin faces for Coin Flip, and the tails face now shows
+
+- Bug fix: when Coin Flip landed on tails, the coin showed the heads face upside down instead of the tails face, so a tails
+  result looked like heads. The cause was a CSS `filter` (a gold glow) on the 3D coin, which flattens `preserve-3d`, so the
+  coin's back face could never be seen. The glow now sits on the two faces and the coin keeps its 3D. An "H" looks the same
+  upside down, which is why it went unnoticed. A tails result now shows the cyan "T" coin.
+- Art: the two faces are now drawn coins with a milled edge of beads, a beveled rim, a recessed field and a shine
+  (`assets/coin-face-gold.svg` for heads and `assets/coin-face-cyan.svg` for tails, 9 KB each, from the new
+  `tools/assets/coinfaces.py`). The game's "H" and "T" are still real text on top, now engraved.
+- The only code change is four rules in `css/scene.css` (a ui-lane file); `bonus.css` loads later, so the selectors are more
+  specific. `js/games/coinflip.js`, the odds and the flip animation are untouched.
+- Checked: `screenshots/stage-coinflip.png` (heads, mid-flip and tails) from real flips. The same flip test run on a clean copy of
+  the previous code showed the gold H on its first tails result; on the new CSS the first tails result showed the cyan T. Also `smoke.cjs` on coinflip plus gemhd,
+  vaultrush, gem3d, girls and blackjack. The coin was also checked at 390 px wide. Not checked: a person's eye on the coin.
+
+## Art lane: a marble-run cabinet for Marble Race
+
+- Marble Race was gold ramps on a flat violet fill. The track is now a toy-run cabinet: rows of coloured lights down both walls,
+  a soft spotlight, a glowing finish band and a checkered strip that sits on the game's own FINISH line, with a darker tray below
+  where finished marbles settle.
+- `assets/bg-marbles.svg` (11 KB) is generated by `tools/assets/backdrops.py` and drawn through `paintBackdrop` from
+  `js/backdrop.js`. `js/games/marbles.js` (games lane) changes by an import and by wrapping its background fill in that call, the
+  same hook Pachinko and Coin Pusher use; the physics, ramps, marbles and finish line are untouched.
+- Checked: `screenshots/stage-marbles.png` (a real race, mid-way: the backed marble keeps its ring, the others read, and the
+  first finisher sits in the tray), the board at 390 px, and `smoke.cjs` on marbles plus gemhd, vaultrush, gem3d, girls and
+  blackjack. Not checked: a person's eye on the colours.
+
+## Art lane: the Pretty Girls scatter matches the set
+
+- The Pretty Girls scatter was a plain gold star next to eight rim-lit character medallions. It is now a faceted gold star with
+  sparkles on the same medallion and ring as the busts, on a violet disc so it reads as the special symbol.
+- `tools/assets/girls.py` now generates `assets/girls/star.svg` as well as the eight busts, which regenerate byte for byte the
+  same. Nothing in the game changed: `js/games/girls.js` already loads that file.
+- Checked: `screenshots/girls-busts.png` (all nine) and `girls-reels-scatter.png` (two scatters landed on a real spin, at reel
+  size), and `smoke.cjs` on girls plus gemhd, vaultrush, gem3d and blackjack. Not checked: a person's eye on the star's colours.
+
+## Art lane: a stadium, a pitch and a diving keeper for Penalty Shootout
+
+- Penalty Shootout was a goal on a plain background, a striped green rectangle and a pink figure that only slid sideways. It
+  now has a night stadium behind the goal (floodlights, a crowd and advertising boards, seen through the net), a pitch with
+  perspective stripes and the goal line, six-yard box and penalty box, a goalkeeper in a pink kit with gloves and hair, and a
+  dive: the keeper now tilts about 52° toward the side he dives to, then stands up for the next kick.
+- New files: `assets/bg-stadium.svg` (49 KB, the crowd is many small shapes), `assets/bg-pitch.svg` (3 KB), both generated by
+  `tools/assets/backdrops.py`; and `js/keeperart.js`, the keeper figure. Cross-lane, announced: `js/games/penalty.js` (games
+  lane) swaps its inline keeper drawing for `keeperSvg()` and sets a `--dive` variable (-1, 0 or 1) with the slide it already
+  did; `css/scene.css` (ui lane) gains three rules, with selectors a little more specific because `penalty.css` loads later.
+  The odds, the kick rules, the ball and the zones are untouched.
+- Checked: `screenshots/stage-penalty.png` (idle and a dive), the stage at 390 px, four real kicks (the keeper dived both
+  ways, no page errors), and `smoke.cjs` on penalty plus gemhd, vaultrush, gem3d, girls and blackjack. The keeper's slide and tilt
+  switch off under the browser's reduced-motion setting. Not checked: a person's eye on the keeper's proportions.
+
+## Art lane: a turf track for Horse Race
+
+- The Horse Race lanes were six dark bars with faint stripes. Each lane is now turf with mown stripes, white lane rails, a start
+  line and a checkered finish strip near the end, so the race reads as a race and the winner is seen reaching the line. The
+  winning horse stops at 92% of the lane and the others at 60–83%; the finish sits at about 94%.
+- `assets/bg-track.svg` (3 KB) is generated by `tools/assets/backdrops.py` and stretched to the lane's width, so the finish keeps
+  its share of the lane at any screen size. The only code change is one rule in `css/scene.css` (a ui-lane file), with a more
+  specific selector because `horses.css` loads after it. The race, the odds and the lane highlight are untouched.
+- Checked: `screenshots/stage-horses.png` at 1280 px, a real race (mid-race all six horses read on the turf, including the green
+  number 3), and `smoke.cjs` on horses plus gemhd, vaultrush, gem3d, girls and blackjack. It was also checked at 390 px wide. Not checked: a
+  person's eye on the colours.
+
+## Art lane: backdrops for Pachinko and Coin Pusher
+
+- Pachinko was yellow pins on a flat dark panel and Coin Pusher a dark box with a gold shelf. Pachinko now has the same stage
+  spotlight as Plinko. Coin Pusher is a lamp-lit bronze vault wall with rivets, with a pool of light where the shelf sits.
+- Both boards are canvases that paint their own opaque background, so CSS could not show a backdrop. The new `js/backdrop.js`
+  (`paintBackdrop`) rasterizes an SVG once per canvas size and pixel ratio and copies it each frame, and the game's old gradient
+  paints until the image has loaded. `js/games/pachinko.js` and `js/games/coinpusher.js` (games lane) each change by an import
+  and by wrapping their background fill in that call; their physics and drawing are otherwise untouched.
+- `assets/bg-pusher.svg` is new (11 KB); `assets/bg-pegs.svg` (shared with Plinko) gained an intrinsic width and height so a
+  canvas can size it. All six backdrops regenerate from `tools/assets/backdrops.py`.
+- Checked: screenshots (`screenshots/stage-pachinko.png`, `stage-pusher.png`), real play in both (six balls and coins dropped:
+  the balls landed in their bins and the coins rested on the shelf, no page errors), and `smoke.cjs` on both plus gemhd,
+  vaultrush, gem3d, girls and blackjack. Both were also checked at 390 px wide. Frame rate was measured afterwards in headless Chromium: a locked 60 fps before and after, and `paintBackdrop` costs
+  0.05 to 0.60 ms per frame (pixel ratio 1 to 3), less than the gradient fill it replaces. Not checked: a slow phone's GPU, and a person's
+  eye on the colours.
+
+## Art lane: backdrops for Plinko and Crash
+
+- Plinko's board was yellow dots on a flat dark panel, and Crash's chart was a big number on a dark grid. Plinko now has a
+  stage spotlight falling through the pegs with soft bokeh and a warm pool behind the bins. Crash has a starfield with soft
+  nebula and the lit edge of a planet along the bottom. Each keeps a light version of its old gradient on top, so the pegs
+  and the multiplier read as clearly as before.
+- `assets/bg-pegs.svg` (4 KB) and `assets/bg-crash.svg` (14 KB) are generated by `tools/assets/backdrops.py`, and the other
+  three backdrops regenerate byte for byte the same. The only code change is two rules in `css/scene.css`, which the ui lane
+  owns, with selectors a little more specific because `plinko.css` and `crash.css` load after it.
+- Checked: screenshots at 1280 px (`screenshots/stage-plinko.png`, `stage-crash.png`) and 390 px, and `smoke.cjs` on plinko
+  and crash plus gemhd, vaultrush, gem3d, girls and blackjack. A live Crash round was also run to 2.25×: the line and
+  the multiplier stay clear over the starfield. Not checked: a person's eye on the colours.
+- Not done yet: Pachinko and Coin Pusher paint their own opaque canvas backgrounds, so they need a small code hook; they are
+  next in the art lane's queue.
+
+## Art lane: a proper face for the Lucky Wheel
+
+- The Lucky Wheel was a flat five-slice pie whose labels collided: "4.5×" and "12×" ran into each other on the thin slices
+  next to the pointer. It now has a gold rim with glowing bulbs, a dark groove, shaded slices with gold dividers, a gold hub,
+  and outlined labels. Thin slices are labelled along the radius, and the 1% slice's label sits nearer the hub, so all five
+  read. The picture is drawn from the game's own `SEGMENTS` table, so it cannot drift from the odds.
+- The drawing is the new `js/wheelart.js`. `js/games/wheel.js` (games lane) changes by a hook: `buildWheel()` now calls it,
+  and the old inline drawing and its two helpers are removed. The odds, the spin and the landing are untouched.
+- Checked: `screenshots/asset-wheel.png` at 1280 px, the wheel at 390 px, three real spins (each landed and showed its
+  result, no page errors), and `smoke.cjs` on the wheel plus gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a
+  person's eye on the label sizes.
+
+## Art lane: a lamp-lit felt on the card and table games
+
+- The card and table games had a flat green gradient for a table. They now sit on an illustrated felt: a woven cloth, a
+  soft pool of lamp light high in the middle, faint gold betting arcs along the bottom and a dark vignette at the edges so
+  text and cards stay readable. It shows on Baccarat, Craps, Dragon Tiger, Three Card Poker, Sic Bo, Dice and Hi-Lo. The 3D
+  Blackjack table is unchanged. The European Roulette betting board uses the same cloth (`screenshots/stage-table-roulette.png`).
+- `assets/bg-table.svg` is 2 KB, generated by `tools/assets/backdrops.py` (the other two backdrops regenerate byte for byte
+  the same). The only code change is one `.felt` rule in `css/scene.css`, which the ui lane owns.
+- Checked: screenshots of all eight felt games at 1280 px (`screenshots/stage-table.png`, `stage-table-craps.png`), and
+  `smoke.cjs` on those eight plus gemhd, vaultrush, gem3d and girls shows no page errors. Baccarat was also checked at 390 px wide, where the felt scales to the taller table. Not checked: a
+  person's eye on the lamp light.
+- Seen while checking, not changed (games and ui lanes' files): Hi-Lo shows the Blackjack label "BLACKJACK PAYS 3 TO 2"
+  under its message, from `.felt::before` in `css/app.css`.
+
 ## Art lane: the lobby coin reads as gold
 
 - The lobby hero's coin was lit by the violet lobby environment, so it looked purple. The hero now has its own warm studio
@@ -59,6 +528,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 ### Added
 
+- **Result glow on the newer games too:** the win glow and loss dim now come from one place that watches each finished
+  round, so the 84 games added since the first pass get them without a change to each game. Games that already had
+  the glow keep their own.
 - **Result glow on every game:** a round that returns more than the stake gets a short gold glow on its stage; a round
   that returns less gets a brief dim. A push shows nothing. Off with reduced motion.
 - **Spin shimmer:** the slot machines (Gem Rush, the Sins, Vault Rush) get a light sheen across the cabinet while a spin runs.
@@ -75,7 +547,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, ninety-five new games
+## Unreleased: games lane, ninety-nine new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -248,6 +720,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   (`tools/simulate-exactlytwo.mjs`).
 - **Dice Run Boost** (bonus, dice): Dice Run at a player-favoured 8.18:1 on a run. Return 102.0000%, exact over all 216 rolls
   (`tools/simulate-dicerun.mjs`).
+- **Star Pair Boost** (bonus, instant win): Star Pair with both stars returning 6.9×. Return 102.0000%, exact over all 5,400
+  layout and pick cases (`tools/simulate-starpair.mjs`).
 - **Star Pair** (table, instant win): ten face-down tiles hide three stars; pick two. Two stars return 6×, one star returns 1.2×,
   none loses. Return 96.0000%, exact over all 5,400 layout and pick cases (`tools/simulate-starpair.mjs`).
 - **Ace First Boost** (bonus, cards): Ace First at player-favoured 3.25:1, 3.25:1 and 4.66:1. Return 101.9803%, exact over all
@@ -260,6 +734,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   Return 96.0116%, exact over all 22,100 hands (`tools/simulate-cardrun.mjs`).
 - **Dice Run** (table, dice): roll three dice; three consecutive values in any order (24 of 216 rolls) pays 7.64:1. Return
   96.0000%, exact over all 216 rolls (`tools/simulate-dicerun.mjs`).
+- **Vault Key Boost** (bonus, instant win): Vault Key with doors returning 2.04×, 4.08× or 6.12×. Return 102.0000%, exact over
+  all 288 cases (`tools/simulate-vaultkey.mjs`).
+- **Vault Key** (table, instant win): a two-step reveal. Pick one of four cards; the key opens a vault with three doors returning
+  1.92×, 3.84× or 5.76×; a lock loses. Return 96.0000%, exact over all 288 cases (`tools/simulate-vaultkey.mjs`).
+- **Low Three Boost** (bonus, dice): Low Three with a player-favoured 5.29:1 on a total of 7 or less. Return 101.9213%, exact
+  over all 216 rolls (`tools/simulate-lowthree.mjs`).
 - **Low Three** (table, dice): roll three dice; a total of 7 or less (35 of 216 rolls) pays 4.93:1. Return 96.0880%, exact over
   all 216 rolls (`tools/simulate-lowthree.mjs`).
 - **Two Dice Total** (dice): pick a total of two dice from 2 to 12; each total pays its odds. Return 96.00% on most totals and

@@ -2,7 +2,7 @@
 // Ship the current lane branch to main without anyone's approval and without waiting.
 //
 //   node tools/lane/ship.cjs                     merge origin/main into this branch, push the branch, push it to main
-//   node tools/lane/ship.cjs --smoke dice,slots  run tools/playtest/smoke.cjs on these games first (2 or 3 per call)
+//   node tools/lane/ship.cjs --smoke dice,slots  run tools/playtest/smoke.cjs on these routes first (the ones you touched, plus two you did not)
 //   node tools/lane/ship.cjs --tries 12          how often to retry when main moves under you (default 8)
 //
 // Why it exists: the games lane pushes to main every few minutes, so "merge, then push main" is rejected as a
@@ -35,12 +35,17 @@ const dirty = git('status', '--porcelain').stdout.trim();
 if (dirty) stop(2, `uncommitted changes (commit them, or delete stray files, then run again):\n${dirty}`);
 
 if (opt.smoke) {
-  say(`smoke test: ${opt.smoke}`);
-  const r = spawnSync('node', ['tools/playtest/smoke.cjs'], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, GAMES: String(opt.smoke) }, timeout: 115000 });
+  // The smoke test takes up to about a minute per route and prints its report only at the end, so the timeout scales
+  // with the number of routes. A run of more than two routes can pass the two minute tool limit: start this script in the
+  // background with its output in a file (see docs/lanes/README.md, "Never sit waiting on a test").
+  const ids = String(opt.smoke).split(',').filter(Boolean);
+  const progress = path.join(require('os').tmpdir(), `ship-smoke-${process.pid}.jsonl`);
+  say(`smoke test: ${ids.join(', ')} (progress: ${progress})`);
+  const r = spawnSync('node', ['tools/playtest/smoke.cjs'], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, GAMES: ids.join(','), PROGRESS: progress }, timeout: 75000 * ids.length + 30000 });
   let report;
   try { report = JSON.parse(r.stdout.slice(r.stdout.indexOf('{'))); } catch { /* handled below */ }
-  const bad = !report ? ['no report (timed out? run fewer games per call)'] : Object.entries(report).filter(([, v]) => v === 'fatal' || v.errors !== 'none').map(([k, v]) => `${k}: ${JSON.stringify(v.errors || v)}`);
-  if (!report || bad.length) stop(4, `smoke test failed:\n${bad.join('\n')}`);
+  const bad = !report ? ['no report: the run timed out or crashed; try fewer routes'] : Object.entries(report).filter(([, v]) => !v || typeof v !== 'object' || v.errors !== 'none').map(([k, v]) => `${k}: ${JSON.stringify(v && v.errors !== undefined ? v.errors : v)}`);
+  if (bad.length) stop(4, `smoke test failed:\n${bad.join('\n')}`);
   say('smoke test passed');
 }
 

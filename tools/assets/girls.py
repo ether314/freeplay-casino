@@ -1,7 +1,8 @@
-# Draws the eight character busts in assets/girls/ as SVG, from one shared template: a lit backdrop disc, the
+# Draws the eight character busts in assets/girls/ (and the star scatter, star.svg) as SVG, from one shared template: a lit backdrop disc, the
 # shoulders, a neck, a face with soft shading, hair in front and behind, and a rim light down one side.
 # Each character has its own palette, hair, headgear and accessory (see SPECS). Seeded and deterministic.
 # Run with: python tools/assets/girls.py   (plain Python, no bpy)
+import math
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -152,6 +153,47 @@ def girl(name, s):
 '''
 
 
+def scatter_star():
+    # The Girls machine's scatter: a faceted gold star on the same medallion as the busts (a lit disc and a pale ring), with a soft
+    # glow behind it and a few sparkles. Each arm is split into a light and a dark half, which is what makes it read as solid.
+    cx, cy, big, small = 100, 104, 64, 27
+    pts = []
+    for i in range(10):
+        ang = math.radians(-90 + i * 36)
+        rad = big if i % 2 == 0 else small
+        pts.append((cx + rad * math.cos(ang), cy + rad * math.sin(ang)))
+    p = lambda q: f"{q[0]:.1f},{q[1]:.1f}"
+    light, dark = [], []
+    for k in range(5):
+        tip, before, after = pts[2 * k], pts[(2 * k - 1) % 10], pts[2 * k + 1]
+        light.append(f'<polygon points="{cx},{cy} {p(before)} {p(tip)}" fill="#fff6c0"/>')
+        dark.append(f'<polygon points="{cx},{cy} {p(tip)} {p(after)}" fill="#e0a21c"/>')
+    outline = " ".join(p(q) for q in pts)
+
+    def sparkle(x, y, r, opacity):
+        k = r * 0.22
+        return (f'<path d="M{x} {y - r} Q{x + k} {y - k} {x + r} {y} Q{x + k} {y + k} {x} {y + r} Q{x - k} {y + k} {x - r} {y} Q{x - k} {y - k} {x} {y - r}Z" '
+                f'fill="#fff" opacity="{opacity}"/>')
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<defs>
+<radialGradient id="bg" cx=".5" cy=".38" r=".72"><stop offset="0" stop-color="#8a6af0"/><stop offset="1" stop-color="#241660"/></radialGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>
+<radialGradient id="shine" cx=".34" cy=".3" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<clipPath id="starclip"><polygon points="{outline}"/></clipPath>
+</defs>
+<circle cx="100" cy="100" r="96" fill="url(#bg)"/>
+<circle cx="100" cy="100" r="92" fill="none" stroke="#fff" stroke-width="1.2" opacity=".25"/>
+<circle cx="100" cy="104" r="80" fill="url(#glow)"/>
+<g>{"".join(light)}{"".join(dark)}</g>
+<g clip-path="url(#starclip)"><circle cx="100" cy="104" r="70" fill="url(#shine)"/></g>
+<polygon points="{outline}" fill="none" stroke="#8a5a00" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="{outline}" fill="none" stroke="#ffe9a0" stroke-width="1" stroke-linejoin="round" opacity=".6" transform="translate(-0.8 -0.8)"/>
+{sparkle(42, 52, 9, 0.9)}{sparkle(160, 60, 7, 0.8)}{sparkle(150, 156, 8, 0.7)}{sparkle(52, 150, 5, 0.6)}
+</svg>
+'''
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for name, s in SPECS.items():
@@ -159,6 +201,10 @@ def main():
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(girl(name, s))
         print("WROTE", os.path.abspath(path), os.path.getsize(path), "bytes")
+    path = os.path.join(OUT, "star.svg")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(scatter_star())
+    print("WROTE", os.path.abspath(path), os.path.getsize(path), "bytes")
 
 
 if __name__ == "__main__":

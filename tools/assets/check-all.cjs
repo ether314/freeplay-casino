@@ -1,0 +1,60 @@
+// Runs every art-lane guard in turn and prints one line for each and a verdict.
+//
+//   check-assets.cjs      every referenced asset exists and loads (static, and a crawl of every route)
+//   check-3d-flat.cjs     no CSS 3D flip has been flattened by a filter, an opacity and so on
+//   check-hero-orbit.cjs  nothing in the lobby hero is cut off by the card's edge
+//   check-reels.cjs       the 3D reels and the flat reels land on the symbols the game's own math says
+//   check-sharpness.cjs   no raster <img> is stretched past its pixels on a 2x phone screen (every route; the quick run: the lobby)
+//   weight.cjs            the lobby, three 3D games and Dice stay within their first-load budgets (about 10% over what they measured on 2026-11-23)
+//   fingerprint.cjs      (full run only, reported but never failing) routes whose first screen at 390 px differs from tools/assets/fingerprints.json: any lane's change can move a screen, so a moved route is for you to look at, not a failure
+//   check-contrast.cjs    all visible text has at least 4.5:1 (3:1 large) against the pixels behind it: every route and the lobby at 1280 px, and the 28 backdrop routes and the lobby at 320 px (the quick run: eight routes and the lobby)
+//
+// Usage: node tools/assets/check-all.cjs [--quick]
+//   (default)  everything, about 20 minutes: all 146 routes for the first three, three widths for the hero, 3D and flat reels, contrast on all 146 routes at 1280 px
+//   --quick    about 3 minutes: the static asset check only, the 3D-flip check on the 14 routes that have one, the hero at 1280 px, the 3D reels only, eight contrast routes
+// Exit code 1 if any guard fails; on a failure the tail of that guard's output is printed. Run it from the repo root. Needs Playwright with Chromium.
+const { spawnSync } = require('child_process');
+const path = require('path');
+
+const quick = process.argv.includes('--quick');
+const FLIP_ROUTES = ['coinflip', 'quadheads', 'tripleheads', 'majoritycoins', 'exactlytwo', 'coinmatch3', 'mixedcoins', 'doubleheads', 'tailseven', 'headsred', 'headshigh', 'memory', 'blackjack', 'baccarat'];
+// first-load weight limits in KB (gzipped, as nginx.conf serves): about 10% above what each measured on 2026-11-23, so a new 1 MB asset or an eager import of a big library fails here
+const WEIGHT_ROUTES = ['-', 'vaultrush', 'gemhd', 'gem3d', 'blackjack', 'dice'];
+const WEIGHT_BUDGET = '--budget=-:1500,vaultrush:1500,gemhd:1500,gem3d:960,blackjack:960,dice:520';
+// the routes whose scenes were drawn on 2026-11-23, run at a tablet width too (768): the cover crops and the hero's container breakpoints behave differently there
+const SCENE_ROUTES = ['catch', 'stack', 'whack', 'memory', 'reaction', 'mines', 'keno', 'lottery', 'gemstack', 'gembreaker', 'plinko', 'crash', 'horses', 'baccarat'];
+const CONTRAST_ROUTES = ['baccarat', 'dragontiger', 'dice', 'hilo', 'plinko', 'marbles', 'pachinko', 'horses'];
+const steps = [
+  { name: 'assets', script: 'check-assets.cjs', args: quick ? ['--static'] : [] },
+  { name: '3d-flat', script: 'check-3d-flat.cjs', args: quick ? FLIP_ROUTES : [] },
+  { name: 'hero-orbit', script: 'check-hero-orbit.cjs', args: quick ? ['1280'] : [] },
+  { name: 'reels', script: 'check-reels.cjs', args: quick ? ['--3d'] : [] },
+  ...(quick ? [] : [{ name: 'fingerprint', script: 'fingerprint.cjs', args: ['--check'], soft: true }]), // takes about 3 minutes; moved routes are listed, and are a prompt to look, not a failure
+  { name: 'sharpness', script: 'check-sharpness.cjs', args: quick ? ['-'] : [] }, // about 2 minutes for every route
+  { name: 'weight', script: 'weight.cjs', args: ['--wait=3500', WEIGHT_BUDGET, ...WEIGHT_ROUTES] },
+  { name: 'contrast', script: 'check-contrast.cjs', args: quick ? CONTRAST_ROUTES : ['--all'] }, // the full run measures every route, about 7 minutes
+  ...(quick ? [] : [{ name: 'contrast-320', script: 'check-contrast.cjs', args: ['--width=320'] }]), // the narrowest supported width
+  ...(quick ? [] : [{ name: 'contrast-768', script: 'check-contrast.cjs', args: ['--width=768', ...SCENE_ROUTES] }]), // a tablet
+  // the lobby is about 9,700 px tall, and its tiles sit on this lane's backdrops: measure all of it (the id - is the lobby)
+  { name: 'lobby-1280', script: 'check-contrast.cjs', args: ['--width=1280', '--height=12000', '-'] },
+  ...(quick ? [] : [{ name: 'lobby-320', script: 'check-contrast.cjs', args: ['--width=320', '--height=12000', '-'] }]),
+  ...(quick ? [] : [{ name: 'lobby-768', script: 'check-contrast.cjs', args: ['--width=768', '--height=12000', '-'] }]),
+];
+
+let failed = 0;
+const t0 = Date.now();
+for (const step of steps) {
+  const t = Date.now();
+  const r = spawnSync('node', [path.join(__dirname, step.script), ...step.args], { encoding: 'utf8', timeout: 25 * 60 * 1000, maxBuffer: 64 * 1024 * 1024 });
+  const secs = Math.round((Date.now() - t) / 1000);
+  const lines = (r.stdout || '').split('\n').map((l) => l.trim()).filter(Boolean);
+  const ok = r.status === 0;
+  if (!ok && !step.soft) failed++;
+  console.log(`${ok ? 'ok  ' : step.soft ? 'note' : 'FAIL'} ${step.name.padEnd(11)} ${String(secs).padStart(4)} s  ${lines[lines.length - 1] || (r.error ? String(r.error.message) : '(no output)')}`);
+  if (!ok) {
+    for (const l of lines.slice(step.soft ? -30 : -12)) console.log('       ' + l);
+    if (r.stderr) for (const l of r.stderr.trim().split('\n').slice(-6)) console.log('       ' + l);
+  }
+}
+console.log(failed ? `${failed} of ${steps.length} guards FAILED (${Math.round((Date.now() - t0) / 1000)} s)` : `all ${steps.length} guards passed (${Math.round((Date.now() - t0) / 1000)} s)`);
+process.exit(failed ? 1 : 0);

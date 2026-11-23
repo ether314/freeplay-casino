@@ -4,6 +4,7 @@
 import { h, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
 import { loadMatter } from '../physics.js';
+import { paintBackdrop } from '../backdrop.js';
 
 const W = 360;
 const H = 540;
@@ -168,6 +169,7 @@ export function mount(root) {
     particles = particles.filter((p) => p.life > 0);
   }
 
+  let pinSprite = null;
   function draw() {
     const dpr = window.devicePixelRatio || 1;
     if (canvas.width !== Math.round(W * dpr)) {
@@ -175,19 +177,35 @@ export function mount(root) {
       canvas.height = Math.round(H * dpr);
     }
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const bg = g.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#2a1a6a');
-    bg.addColorStop(1, '#07041a');
-    g.fillStyle = bg;
-    g.fillRect(0, 0, W, H);
+    paintBackdrop(g, 'assets/bg-pegs.svg', W, H, () => {
+      const bg = g.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#2a1a6a');
+      bg.addColorStop(1, '#07041a');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, W, H);
+    });
 
     // pins
-    g.fillStyle = '#ffe28a';
+    // each pin is a small lit stud (art lane): a highlight up-left and a darker lower edge, drawn from one sprite made once per pixel ratio
+    if (!pinSprite || pinSprite.dpr !== dpr) {
+      const size = Math.ceil(PIN_R * 2 + 2);
+      const c = document.createElement('canvas');
+      c.width = c.height = Math.round(size * dpr);
+      const pg = c.getContext('2d');
+      pg.scale(dpr, dpr);
+      const grad = pg.createRadialGradient(size / 2 - PIN_R * 0.35, size / 2 - PIN_R * 0.4, 0.3, size / 2, size / 2, PIN_R);
+      grad.addColorStop(0, '#fffbe6');
+      grad.addColorStop(0.45, '#ffe28a');
+      grad.addColorStop(1, '#b9892a');
+      pg.fillStyle = grad;
+      pg.beginPath();
+      pg.arc(size / 2, size / 2, PIN_R, 0, Math.PI * 2);
+      pg.fill();
+      pinSprite = { canvas: c, size, dpr };
+    }
     for (const body of engine.world.bodies) {
       if (body.label !== 'pin') continue;
-      g.beginPath();
-      g.arc(body.position.x, body.position.y, PIN_R, 0, Math.PI * 2);
-      g.fill();
+      g.drawImage(pinSprite.canvas, body.position.x - pinSprite.size / 2, body.position.y - pinSprite.size / 2, pinSprite.size, pinSprite.size);
     }
 
     // bins
@@ -215,6 +233,17 @@ export function mount(root) {
       g.arc(b.body.position.x, b.body.position.y, BALL_R, 0, Math.PI * 2);
       g.fill();
       g.shadowBlur = 0;
+      // a lit-sphere look (art lane): a soft highlight up and to the left, and a shaded lower edge
+      const bx = b.body.position.x;
+      const by = b.body.position.y;
+      const sheen = g.createRadialGradient(bx - BALL_R * 0.35, by - BALL_R * 0.4, 0.4, bx, by, BALL_R);
+      sheen.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+      sheen.addColorStop(0.4, 'rgba(255, 255, 255, 0.14)');
+      sheen.addColorStop(1, 'rgba(0, 0, 0, 0.4)');
+      g.fillStyle = sheen;
+      g.beginPath();
+      g.arc(bx, by, BALL_R, 0, Math.PI * 2);
+      g.fill();
     }
 
     // drop guide
