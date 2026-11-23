@@ -549,6 +549,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Big wins everywhere:** a round that returns ten times the stake or more now gets the coin shower and the BIG WIN banner, including games that had none. Games that already showed one still show just one.
 - **Horse Race finish:** when the race is decided, a bell rings and sparkles fall on the winning lane.
 - **Sins music:** the seven sin machines play a new slow chorale, Seven Chorale, instead of the Gem Rush track.
+- **Gem Rush HD music:** the HD machine plays a faster version of the Gem Rush anthem.
 - **Mega win:** a round that returns thirty times the stake or more shows MEGA WIN, with a bigger coin shower.
 - **Total game music:** the over-or-under, lucky seven and high-total games play a new loop, Total Roll.
 - **Coin game music:** the coin games (Coin Flip, Pick a Coin and the other heads-or-tails games) play a new bouncy loop, Heads or Tails, instead of the Dice Hall track.
