@@ -1125,6 +1125,21 @@ const scenarios = {
     t.check('the Progress page shows the fraction for Dead centre', text.includes('149 of 150 points'), text.slice(0, 120));
   },
 
+  async pickregular(t) {
+    // The daily pick bonus counts its days in stats.picks. Seven days unlock Pick regular; six show "6 of 7 days".
+    const page = await t.page({ seed: { xp: 0, arcade: { best: {}, plays: 0, counts: {} }, stats: { picks: 6 } } });
+    await open(page, t.base, '#/progress');
+    const st = await state(page);
+    t.check('six pick days do not unlock Pick regular, and the page shows the fraction', !(st.achievements || {})['pick-7'] && ((await page.locator('.pg-achs').textContent()) || '').includes('6 of 7 days'));
+    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const pick = pickModule.dailyPickId(today);
+    await page.evaluate(async (id) => { const m = await import('/js/store.js'); m.recordArcade(id, 5, 10); }, pick);
+    const after = await state(page);
+    t.check('the seventh pick day unlocks it', after.stats.picks === 7 && !!(after.achievements || {})['pick-7'], JSON.stringify({ picks: after.stats.picks, ach: Object.keys(after.achievements || {}) }));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');

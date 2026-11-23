@@ -42,7 +42,7 @@ const fresh = () => ({
   quickAllowed: true, // master switch for Turbo and Auto spins; switching it back ON only applies tomorrow
   nextQuickAllowed: null,
   turbo: false,
-  stats: { wagered: 0, won: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0, dailyClaims: 0, chests: 0 },
+  stats: { wagered: 0, won: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0, dailyClaims: 0, chests: 0, picks: 0 },
   xp: 0,
   achievements: {}, // id -> unlock time; achievements are never removed
   history: [], // chip ledger, oldest first: { t, k: 'bet' | 'win' | 'claim', g: game id, a: amount, b: balance after }
@@ -383,7 +383,10 @@ export function recordArcade(gameId, score, xp) {
   const first = !((state.arcade.counts || {})[gameId] > 0);
   state.lastGame = gameId;
   const pickBonus = gameId === dailyPickId(today()) && rollover(state).pickDay !== today() ? PICK_XP : 0;
-  if (pickBonus) state.pickDay = today();
+  if (pickBonus) {
+    state.pickDay = today();
+    state.stats.picks = (state.stats.picks || 0) + 1; // lifetime: days the pick bonus was claimed
+  }
   const bonus = first ? FIRST_PLAY_XP : 0;
   const newBest = score > prev;
   state.arcade.best[gameId] = Math.max(prev, score);
