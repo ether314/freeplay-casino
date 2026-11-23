@@ -279,8 +279,9 @@ Open, in order:
 43. DONE (2026-11-23): the scratch card reveal. A card revealed in full plays a scratch sound for each square, then the lose
     sound for a card with no win (checked with the sound log: 9 scratches, then `lose`). A winning card ends on the win sound
     by the same code path, checked by reading `js/games/scratch.js`.
-44. OPEN: plinko's landing. The ball plays a tick at each peg, then the bin result. Make the landing scale with the bin's
-    multiplier (a higher pay for the edge bins), so a 6x landing sounds bigger than a 0.4x one. Measure with the sound log.
+44. DONE (2026-11-23): plinko's landing. A round that pays five to ten times the stake on the plinko route plays a coin sound
+    on top of the bin's cash-out (`js/fx.js`, the store watcher, scoped to `#/plinko`). Checked with the sound log: a 6x round
+    plays `coins`; a 2x round does not. The 10x-and-up case keeps the big-win shower and banner.
 
 
 
