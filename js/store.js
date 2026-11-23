@@ -197,7 +197,7 @@ export function claimDaily() {
 }
 
 /** Extra coins on request: no daily limit, no cooldown, added on top of the balance. */
-export const EXTRA_COINS = 5000;
+export const EXTRA_COINS = 50000;
 export function grantExtraCoins(amount = EXTRA_COINS) {
   state.balance += amount;
   save();
