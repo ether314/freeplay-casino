@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's spin button is a gold pill, and the reels have glass
+
+- The SPIN button is a gold pill with a rounded rim, rendered in Blender (`tools/assets/gemrush-spin.py`, `assets/machine/spin-gem.png`). The label stays in CSS, dark on the bright face.
+- The reels have a glass front: faint diagonal glare and two scratches, painted in GIMP (`tools/assets/gimp/glass.sh`, `assets/machine/reel-glass.png`) and laid over the reels under the CSS glare.
+- Change: `tools/assets/gemrush-spin.py` and the GIMP glass script (new), `assets/machine/spin-gem.png` and `reel-glass.png` (new), `css/scene.css` (the button and the glass). Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` (the button and the glass are the rendered images; no page errors); `node tools/ui/audit.cjs --ids slots` is clean at 320 and 390 px; the contrast audit was clean (426 screens) for the velvet state. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's reel window is a rendered violet velvet
 
 - The reel window behind the symbols is a violet velvet, rendered in Blender (`tools/assets/gemrush-velvet.py`, `assets/machine/reel-velvet.png`): a sheen shader for the soft edge light, a fine weave bump, and a spotlight that lets the centre glow and the edges fall off. The symbols sit on it unchanged.
