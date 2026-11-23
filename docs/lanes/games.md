@@ -228,3 +228,7 @@ in the lobby and its simulator matches the README.
 - [x] Simulator check after the latest boosts: 92 pass, 0 fail, 0 error, 10 with no exact figure.
 - [ ] Second full regression (`GAMES=all`, started after the banner change; progress file `scratchpad/regress-2.jsonl`). Read the final result and record it here: count of routes, errors, and any route that needs a custom check.
 - [x] Star Double Boost: seven 190, bar 36, bell 18, cherry 9.5, three stars 355 gives exactly 102.0000% (solved from the win counts: 13p7 + 44pb + 99pbl + 184pc + ps = 7939).
+- [x] Free-play routes (Gem Breaker, Bingo, Marble Race, Penalty Shootout, Gem Swap, Pachinko, Coin Pusher): their own buttons pressed and the play area tapped for 10 rounds each, no page errors (`tools/playtest/freeplay.cjs`).
+- [x] Lobby tabs: 93 table, 14 free play and 64 player-favoured entries in `js/main.js`; the Player-favoured tab shows 64 tiles, each with a BOOSTED badge (`tools/playtest/tabs.cjs`).
+- [x] Boost candidates: none left with a two-decimal pay within 0.3% of 102% (rescanned after Star Double).
+- [x] The six checks written this round are now in `tools/playtest/` (draw-flow, freeplay, narrow, space, tabs, roulette-pick), so a later session can rerun them.
