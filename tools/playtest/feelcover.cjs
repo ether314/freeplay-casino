@@ -9,6 +9,8 @@
 //   SAVE=<file>      writes the routes that pass now, as a baseline
 //   COMPARE=<file>   exits 1 and names any route in that baseline that passed and no longer does
 // A run of about 20 routes takes about four minutes; split longer lists into batches, or give PROGRESS and run in the background.
+// Time-based games (coinpusher, marbles, gemswap, lockpick) can differ between runs, because their sounds depend on a physics or
+// race timer inside the six rounds. Rerun a flagged one before treating it as a gap.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -19,6 +21,11 @@ const ACTIONS = ['Spin', 'Roll', 'Race', 'Flip', 'Deal', 'Drop', 'Buy card', 'Pl
   'Try this code', 'Start race', 'Call'];
 // controls the extra presses leave alone: navigation, settings, help and the way out
 const DENY = /back|home|menu|sound|turbo|auto|limit|break|reset|help|close|cancel|exit|rules|how|info|quit|buy/i;
+// routes with no win or loss by design; they pass with the reason shown (lane notes item 92)
+const BY_DESIGN = {
+  bingo: 'a card has no loss: it waits for the next call, and only a full line plays big',
+  pachinko: 'a free drop: every landing plays one coin, and no bin is a win or a loss',
+};
 const PLAIN = new Set(['click', 'chip', 'tick']); // the button and hover sounds, which do not count as a round sound
 const RESULT = new Set(['win', 'lose', 'bust', 'chime', 'coins', 'cashout', 'big', 'bonus', 'scratch', 'coin', 'wheel', 'respin']);
 const server = http.createServer((req, res) => {
@@ -98,7 +105,7 @@ async function playOne(browser, base, id) {
     for (let i = 0; i < 2; i++) {
       const n = await others.count().catch(() => 0);
       if (!n) break;
-      const b = others.nth(Math.floor(Math.random() * n));
+      const b = others.nth((round * 5 + i * 3 + id.length) % n); // a fixed choice, so two runs of a route match
       if (await b.isVisible({ timeout: 200 }).catch(() => false)) await b.click({ timeout: 800 }).then(() => { actions++; }, () => {});
     }
     await page.waitForTimeout(id === 'slots' || id === 'slotsboost' || id === 'vaultboost' || id === 'vaultrush' ? 2500 : 1500);
@@ -115,6 +122,7 @@ async function playOne(browser, base, id) {
   if (!resultSound) gaps.push('no result sound');
   if (glow.win + glow.lose + glow.pop + glow.hurt === 0) gaps.push('no animation');
   if (actions === 0) return { driven: false, sounds: names, glow, gaps: [], errors: errors.length ? errors.slice(0, 3) : 'none' };
+  if (BY_DESIGN[id]) return { driven: true, actions, sounds: names, glow, gaps: [], designed: BY_DESIGN[id], errors: errors.length ? errors.slice(0, 3) : 'none' };
   return { driven: true, actions, sounds: names, glow, gaps, errors: errors.length ? errors.slice(0, 3) : 'none' };
 }
 
