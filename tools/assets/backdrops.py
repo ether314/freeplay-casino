@@ -1090,9 +1090,62 @@ def lucky_svg():
 '''
 
 
+def swap_svg():
+    # Gem Swap: a reef seen from just under the surface. Teal water fading to deep blue, light caustics from above, bubbles rising, kelp and coral silhouettes on a sandy floor at the bottom.
+    # The middle is kept calm for the gem grid. 900 x 600 (3:2), shown with background-size: cover on the board.
+    rng = random.Random(157)
+    w, h = 900, 600
+    rays = "".join(
+        f'<polygon points="{f(x)},0 {f(x + rng.uniform(26, 60))},0 {f(x + rng.uniform(120, 220))},{h} {f(x + rng.uniform(60, 130))},{h}" fill="#bff6ff" opacity="{f(rng.uniform(0.05, 0.13))}"/>'
+        for x in [rng.uniform(-40, w) for _ in range(9)]
+    )
+    bubbles = "".join(
+        f'<circle cx="{f(rng.uniform(0, w))}" cy="{f(rng.uniform(120, h - 90))}" r="{f(rng.uniform(2, 6.5))}" fill="none" stroke="#dff9ff" stroke-width="1.3" opacity="{f(rng.uniform(0.2, 0.5))}"/>'
+        for _ in range(38)
+    )
+
+    def kelp(x, base, height, sway, fill):
+        pts_l, pts_r = [], []
+        steps = 9
+        for k in range(steps + 1):
+            t = k / steps
+            y = base - height * t
+            off = sway * math.sin(t * 3.1 + x * 0.01) * (0.4 + t)
+            wdt = 9 * (1 - t * 0.6)
+            pts_l.append(f"{f(x + off - wdt)},{f(y)}")
+            pts_r.append(f"{f(x + off + wdt)},{f(y)}")
+        return f'<polygon points="{" ".join(pts_l + pts_r[::-1])}" fill="{fill}"/>'
+
+    kelps = "".join(
+        kelp(x, h + 4, rng.uniform(150, 260), rng.uniform(14, 26), rng.choice(["#0d4a46", "#0a3d3b", "#11585a"]))
+        for x in [40, 120, 210, 690, 780, 862]
+    )
+    coral = "".join(
+        f'<ellipse cx="{f(x)}" cy="{f(h - 6)}" rx="{f(rng.uniform(34, 60))}" ry="{f(rng.uniform(18, 34))}" fill="{rng.choice(["#8a2f5e", "#b8486f", "#6f3a8f"])}" opacity=".85"/>'
+        for x in [18, 250, 470, 650, 880]
+    )
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f7d86"/><stop offset=".45" stop-color="#0a4f7a"/><stop offset="1" stop-color="#06163a"/></linearGradient>
+<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3566"/><stop offset="1" stop-color="#120e2e"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#d9fbff" stop-opacity=".35"/><stop offset="1" stop-color="#d9fbff" stop-opacity="0"/></radialGradient>
+<filter id="soft" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="61"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .04 0"/></filter>
+</defs>
+<rect width="{w}" height="{h}" fill="url(#water)"/>
+<rect width="{w}" height="{h * 0.6}" fill="url(#glow)"/>
+<g filter="url(#soft)">{rays}</g>
+<g>{"".join(bubbles)}</g>
+<rect y="{h - 120}" width="{w}" height="120" fill="url(#sand)"/>
+<g>{kelps}</g><g>{coral}</g>
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
 def main():
     os.makedirs(ASSETS, exist_ok=True)
-    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-catch.svg", catch_svg()), ("bg-stack.svg", stack_svg()), ("bg-gemstack.svg", gemstack_svg()), ("bg-breaker.svg", breaker_svg()), ("bg-whack.svg", whack_svg()), ("bg-pairs.svg", pairs_svg()), ("bg-draw.svg", draw_svg()), ("bg-mines.svg", mines_svg()), ("bg-keno.svg", keno_svg()), ("bg-lucky.svg", lucky_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg()), ("bg-stadium.svg", stadium_svg()), ("bg-pitch.svg", pitch_svg()), ("bg-marbles.svg", marbles_svg()), ("bg-dice.svg", dice_svg())) + tuple((f"bg-sin-{n}.svg", sin_svg(n)) for n in SIN_THEMES):
+    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-catch.svg", catch_svg()), ("bg-stack.svg", stack_svg()), ("bg-gemstack.svg", gemstack_svg()), ("bg-breaker.svg", breaker_svg()), ("bg-whack.svg", whack_svg()), ("bg-pairs.svg", pairs_svg()), ("bg-draw.svg", draw_svg()), ("bg-mines.svg", mines_svg()), ("bg-keno.svg", keno_svg()), ("bg-lucky.svg", lucky_svg()), ("bg-swap.svg", swap_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg()), ("bg-stadium.svg", stadium_svg()), ("bg-pitch.svg", pitch_svg()), ("bg-marbles.svg", marbles_svg()), ("bg-dice.svg", dice_svg())) + tuple((f"bg-sin-{n}.svg", sin_svg(n)) for n in SIN_THEMES):
         path = os.path.join(ASSETS, name)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(svg)
