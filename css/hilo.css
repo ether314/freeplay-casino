@@ -1,6 +1,7 @@
 /* High-Low: the two card slots, the Higher and Lower calls, and the playing card. Loaded after bonus.css. */
 
 .hilo .hl-felt { display: grid; gap: 14px; justify-items: center; padding: 22px 18px 18px; }
+.hl-felt::before { content: none; } /* the shared table label is blackjack-specific */
 .hl-row { display: flex; gap: 18px; align-items: center; justify-content: center; flex-wrap: wrap; }
 .hl-slot { width: 124px; height: 176px; display: grid; place-items: center; }
 

@@ -8,7 +8,7 @@ import { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, PAYTABLE, SCATTER_PAY, LINES, 
 import { buildStage, LINE_COLORS } from './slotkit.js';
 import { createPlayControls, pace, isQuietWin, quietLine } from './playmode.js';
 import * as flat from './slots.js';
-import { createStageRenderer, makeEnvironment, symbolTexture, glowTexture, roundedRect, fitToContainer, easeOutBack, mod, webglAvailable } from '../three-kit.js';
+import { createStageRenderer, makeEnvironment, symbolTexture, glowTexture, roundedRect, fitToContainer, easeOutBack, mod, webglAvailable, trackOnScreen } from '../three-kit.js';
 
 const BETS = [100, 200, 500, 1000, 2500, 5000];
 const LABEL = { cherry: 'Ruby', lemon: 'Topaz', grape: 'Amethyst', bell: 'Emerald', bar: 'Gold bars', seven: 'Lucky 7', diamond: 'Diamond', star: 'Star', crown: 'Crown' };
@@ -29,9 +29,10 @@ const circ = (a, b) => {
 };
 const flatImg = (name) => h('img', { src: `assets/symbols/${name}.svg`, alt: LABEL[name] || name, draggable: 'false' });
 // The paytable icon matches the reel: a rendered sprite when the game has one (cfg.sprites), otherwise the flat art.
+// The sprites are the lossless WebP copies (assets/symbols-3d/webp/, from tools/assets/tile-sprites.sh): the same 384 px image at about a third of the bytes of the PNGs, which stay the source.
 const paytableIcon = (name, sprites) =>
   sprites?.[name]
-    ? h('img', { class: 'pt-sprite', src: `assets/symbols-3d/${sprites[name]}.png`, alt: LABEL[name] || name, draggable: 'false' })
+    ? h('img', { class: 'pt-sprite', src: `assets/symbols-3d/webp/${sprites[name]}.webp`, alt: LABEL[name] || name, draggable: 'false' })
     : flatImg(name);
 
 export const DEFAULT_CFG = {
@@ -75,6 +76,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
   // ------------------------------------------------------------------------------------------
   async function init() {
     const { THREE, renderer } = await createStageRenderer(sceneEl);
+    const onScreen = trackOnScreen(sceneEl); // skip drawing while the scene is scrolled out of view (the animations below still run)
     const discard = () => {
       renderer.dispose();
       renderer.domElement.remove();
@@ -97,7 +99,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
 
     // a symbol with a rendered sprite (cfg.sprites) uses the sprite; the rest use their SVG
     const texList = await Promise.all(
-      SYMBOLS.map((n) => (cfg.sprites?.[n] ? symbolTexture(THREE, renderer, cfg.sprites[n], 384, 'assets/symbols-3d', 'png') : symbolTexture(THREE, renderer, n))),
+      SYMBOLS.map((n) => (cfg.sprites?.[n] ? symbolTexture(THREE, renderer, cfg.sprites[n], 384, 'assets/symbols-3d/webp', 'webp') : symbolTexture(THREE, renderer, n))),
     );
     if (!alive) return discard();
     const tex = Object.fromEntries(SYMBOLS.map((n, i) => [n, texList[i]]));
@@ -394,12 +396,13 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
           sparks.splice(i, 1);
         }
       }
-      renderer.render(scene, camera);
+      if (onScreen.on) renderer.render(scene, camera);
     };
     raf = requestAnimationFrame(loop);
 
     const dispose = () => {
       cancelAnimationFrame(raf);
+      onScreen.stop();
       stopFit();
       sceneEl.removeEventListener('pointermove', onMove);
       sceneEl.removeEventListener('pointerleave', onLeave);

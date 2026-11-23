@@ -1,11 +1,12 @@
 // Lucky Wheel: one spin, five segments. The segment chances and multipliers are fixed below and add up to a 102% return.
 // Player-favoured: over time the house pays back more than it takes. Stakes are whole tokens so payouts are exact cents.
-import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
+import { h, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { buildWheelArt } from '../wheelart.js';
 
 // chance in hundredths (sums to 100), multiplier on the stake (0 = lose). Sum of chance × multiplier = 102.
 export const SEGMENTS = [
@@ -28,29 +29,9 @@ export const pickSegment = (draw) => {
   return SEGMENTS.length - 1;
 };
 
-const point = (r, deg) => {
-  const a = ((deg - 90) * Math.PI) / 180;
-  return [100 + r * Math.cos(a), 100 + r * Math.sin(a)];
-};
-
+// The face is drawn by js/wheelart.js (art lane) from SEGMENTS, so it always matches the odds above.
 function buildWheel() {
-  const svg = s('svg', { class: 'wheel-svg', viewBox: '0 0 200 200', 'aria-hidden': 'true' });
-  let start = 0;
-  for (const seg of SEGMENTS) {
-    const end = start + (seg.chance / 100) * 360;
-    const [x0, y0] = point(96, start);
-    const [x1, y1] = point(96, end);
-    const large = end - start > 180 ? 1 : 0;
-    svg.append(s('path', { d: `M100 100 L${x0} ${y0} A96 96 0 ${large} 1 ${x1} ${y1} Z`, fill: seg.color, stroke: '#d9b25a', 'stroke-width': 1.2 }));
-    const mid = (start + end) / 2;
-    const [tx, ty] = point(62, mid);
-    const t = s('text', { x: tx, y: ty, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-size': seg.chance < 5 ? 9 : 12, 'font-weight': 800, fill: '#fff', transform: `rotate(${mid} ${tx} ${ty})`, 'font-family': 'system-ui, sans-serif' });
-    t.textContent = seg.label;
-    svg.append(t);
-    start = end;
-  }
-  svg.append(s('circle', { cx: 100, cy: 100, r: 14, fill: '#d9b25a' }), s('circle', { cx: 100, cy: 100, r: 6, fill: '#7a5320' }));
-  return { svg };
+  return buildWheelArt(SEGMENTS);
 }
 
 /** Centre angle (degrees clockwise from the top) of each segment. */
