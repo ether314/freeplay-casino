@@ -450,6 +450,43 @@ const TRACKS = {
     },
   },
 
+  // a calm, bright loop for keno: E-flat major, a vibes lead over soft pads, a slow shaker and a distant bell
+  keno: {
+    title: 'Lucky Draw',
+    bpm: 92,
+    swing: 0.10,
+    bars: 8,
+    chords: [
+      { root: 51, third: 4, notes: [63, 67, 70, 74] },
+      { root: 46, third: 3, notes: [62, 65, 70, 73] },
+      { root: 48, third: 3, notes: [60, 63, 67, 72] },
+      { root: 51, third: 4, notes: [63, 67, 70, 74] },
+      { root: 44, third: 4, notes: [60, 64, 68, 71] },
+      { root: 46, third: 3, notes: [62, 65, 70, 73] },
+      { root: 51, third: 4, notes: [63, 67, 70, 74] },
+      { root: 51, third: 4, notes: [63, 67, 70, 74] },
+    ],
+    drums: { kick: 'x.......x.......', snare: '....g.......g...', hat: 'x.x.x.x.x.x.x.x.', shaker: 'gggggggggggggggg' },
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 8: [c.root + 7, 2], 12: [nc.root + (nc.root > c.root ? -1 : 1), 2] })[s],
+    bassInst: 'upright',
+    comp: { inst: 'epiano', pat: 'X.....x.....x...', vel: 0.4 },
+    pad: true,
+    leadInst: 'vibes',
+    melody: parseMelody([
+      'Bb5 . . Eb5 . . G5 . F5 . . Eb5 . . . .',
+      'D5 . . F5 . . Bb5 - - . . Ab5 . G5 . .',
+      'Bb5 . . . C6 . . Bb5 . . G5 . . F5 . .',
+      'Eb5 . . G5 . . Bb5 - - - . . Ab5 . . .',
+      'C6 . . Bb5 . . Ab5 . G5 . . F5 . . Eb5 .',
+      'G5 . . Bb5 . . Eb6 - - . . D6 . . C6 .',
+      'Bb5 . . Ab5 . . G5 . . F5 . . Eb5 . . .',
+      'Eb5 - - - - - . . . . . . . . . .',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (loop % 2 === 1 && s === 6) INST.bell(t, chord.notes[1] + 12, 0.45, 0.35, inst.pump);
+    },
+  },
+
   // a bright gallop for the horse race: D major, a gallop kick and a brass lead
   paddock: {
     title: 'Paddock Gallop',

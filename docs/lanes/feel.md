@@ -274,8 +274,9 @@ Open, in order:
     entering and pressing, so the two read as separate feedback (enter, then press), not a double. The tick is soft (peak
     about 0.07, against 0.07 for the click); both stay.41. DONE (2026-11-23): keno hits. A drawn ball that is one of your picks rings a chime (`js/fx.js`, watching `.kn-ball.hit`
     being added). A played round: 20 draw ticks and 2 hit chimes, the rest silent beyond the tick.
-42. OPEN: keno and plinko share the Gem track with the slots and Crash. Give keno its own calm loop (a new track in
-    `js/audio.js`, a mapping line in `js/main.js`), checked by the same route test as the Sins track.
+42. DONE (2026-11-23): keno has its own loop, Lucky Draw (E-flat major, 92 bpm, a vibes lead), in `js/audio.js`, mapped by one
+    line in `js/main.js`. Checked: keno starts Lucky Draw, plinko keeps Gem Rush. The track's mean level is 0.38, a little
+    above the others (0.24 to 0.35); whether that is too loud needs a listening check.
 43. DONE (2026-11-23): the scratch card reveal. A card revealed in full plays a scratch sound for each square, then the lose
     sound for a card with no win (checked with the sound log: 9 scratches, then `lose`). A winning card ends on the win sound
     by the same code path, checked by reading `js/games/scratch.js`.
