@@ -605,6 +605,20 @@ const scenarios = {
     t.check('a game without a known top score shows none', (await perfect('whack')) === '', await perfect('whack'));
   },
 
+  async chestxp(t) {
+    // Lifetime XP from daily chests: a seeded total shows, and opening a chest adds exactly what it paid.
+    const seeded = await t.page({ seed: { stats: { chestXp: 240 } } });
+    await open(seeded, t.base, '#/progress');
+    t.check('a seeded total of 240 shows "Chests have paid 240 XP."', (await seeded.locator('.pg-chest-xp').textContent()).trim() === 'Chests have paid 240 XP.', await seeded.locator('.pg-chest-xp').textContent());
+    const page = await t.page();
+    await open(page, t.base, '#/progress');
+    await page.locator('.pg-chest-open').click();
+    await page.waitForTimeout(300);
+    const st = await state(page);
+    const paid = Number(((await page.locator('.toast').allTextContents()).join(' ').match(/chest held (\d+) XP/) || [])[1]);
+    t.check('opening a chest adds what it paid to the total', paid >= 10 && st.stats.chestXp === paid, JSON.stringify({ paid, total: st.stats.chestXp }));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];

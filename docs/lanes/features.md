@@ -45,8 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Chest XP total.** The chest block says how much XP the daily chests have paid in total. Check: a seeded total of
-      240 shows "Chests have paid 240 XP".
 - [ ] **Chest waiting on the lobby card.** The card says a chest is waiting while today's chest is unopened. Check: with no
       chest opened today the card shows "Chest waiting"; after opening one it shows "Chest opened today".
 - [ ] **Pick on the Progress page.** The Progress page's daily bonus block names today's pick and says "bonus claimed" the
@@ -104,6 +102,8 @@ Nothing is blocked.
 
 - Pick on the Arcade page: the pick line says "Bonus claimed today." once today's bonus is in. Checked by `features.cjs`
   (dailypick: the Arcade line changes after the play). Full check: 300 checks pass after this change.
+- Chest XP total: the chest block says "Chests have paid N XP." The store keeps a lifetime `stats.chestXp`, added to
+  when a chest is opened. Checked by `features.cjs` (chestxp: a seeded 240 shows; opening a chest adds exactly what it paid)
 - Pick regular: an achievement for claiming the daily pick bonus on seven days, 50 XP. The count is lifetime
   (`stats.picks`, kept across a progress reset like the other stats). Checked by `features.cjs` (pickregular: six days
   do not unlock it and show "6 of 7 days"; the seventh unlocks it). Full check: 299 checks pass after this change.
