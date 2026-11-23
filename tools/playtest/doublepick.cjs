@@ -17,7 +17,8 @@ server.listen(0, '127.0.0.1', async () => {
   try {
     for (const id of ['doublepick', 'doublepickboost']) {
       const errors = [];
-      const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      const page = await context.newPage();
       page.on('pageerror', (e) => errors.push(e.message));
       page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
       await page.goto(base + '#/' + id, { waitUntil: 'load' });
@@ -25,15 +26,16 @@ server.listen(0, '127.0.0.1', async () => {
       const msgs = [];
       for (let i = 0; i < 12; i++) {
         await page.locator('.dp-face').nth(i % 6).click({ timeout: 1500 }).catch(() => {});
+        await page.locator('button', { hasText: /^\s*Clear\s*$/ }).first().click({ timeout: 1500 }).catch(() => {});
         await page.locator('.chip.c100').first().click({ timeout: 1500 }).catch(() => {});
         await page.locator('button', { hasText: /^\s*Roll\s*$/ }).first().click({ timeout: 1500 }).catch(() => {});
         await page.waitForTimeout(2200);
         msgs.push(((await page.locator('.dice-message').first().textContent().catch(() => '')) || '').slice(0, 80));
       }
-      const results = msgs.filter((m) => /Not both|Both|You win/.test(m)).length;
+      const results = msgs.filter((m) => /Not both|Not all|Both|All |You win/.test(m)).length;
       const wins = msgs.filter((m) => /You win/.test(m)).length;
       out[id] = { rounds: msgs.length, results, wins, tail: msgs.slice(-2), errors };
-      await page.close();
+      await context.close();
     }
   } finally { await browser.close(); server.close(); }
   console.log(JSON.stringify(out, null, 1));
