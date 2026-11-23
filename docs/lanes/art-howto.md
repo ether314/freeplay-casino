@@ -23,9 +23,12 @@ evidence are in `docs/lanes/art.md`; the generators and what they write are in i
 5. **3D.** Never put a `filter`, an `opacity` below 1, an `overflow`, a `clip-path` or a `mask` on a `preserve-3d` element or between it and its faces:
    it flattens, and a flipped coin or card shows the wrong face. A WebGL scene should gate only `renderer.render` on `trackOnScreen` (`js/three-kit.js`),
    never its logic or animations, which the game awaits.
-6. **Run the guards and the smoke test.** `node tools/assets/check-all.cjs --quick`, then `GAMES=<your games>,gemhd,vaultrush,gem3d,girls,blackjack node
+6. **See what else moved.** `node tools/assets/fingerprint.cjs --check` lists every route whose first screen at 390 px (or its height) differs from `tools/assets/fingerprints.json`.
+   A route you did not touch on that list is the point of the tool: open it (`shot.cjs`), decide whether the change is intended, and if it is run `--update <routeId ...>` for it. Commit the
+   file with your change, so the next person's check starts from what you left. It cannot tell a wanted change from a broken one, only that something changed.
+7. **Run the guards and the smoke test.** `node tools/assets/check-all.cjs --quick`, then `GAMES=<your games>,gemhd,vaultrush,gem3d,girls,blackjack node
    tools/playtest/smoke.cjs` before every push.
-7. **Record it.** A screenshot in `screenshots/` (`convert in.png -strip -colors 192 PNG8:out.png` keeps it small), a `CHANGELOG.md` entry that says what
+8. **Record it.** A screenshot in `screenshots/` (`convert in.png -strip -colors 192 PNG8:out.png` keeps it small), a `CHANGELOG.md` entry that says what
    changed for a player, how it was checked and what was not, the lane notes, and `REVIEW.md` if it settles an item. Announce any change to another
    lane's file in the commit message.
 

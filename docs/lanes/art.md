@@ -19,14 +19,13 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 Each run takes the first open item, ships it with its check, and ticks it here. Keep at least three open items: when
 there are fewer, add concrete ones before starting work.
 
-- [ ] Layout fingerprints: with several lanes pushing to `main` unattended, a change in one lane can quietly break another's screen. Add `tools/assets/fingerprint.cjs --update | --check`: for every route at 390 px (ambient dust hidden, animations
-  paused), store a small perceptual hash of a downscaled grayscale screenshot in `tools/assets/fingerprints.json` (about 64 bytes a route, no images in the repo), and report routes whose hash moved by more than a tolerance. Tune the
-  tolerance so a rerun on an unchanged `main` reports nothing.
 - [ ] Arcade boards: Whack-a-Gem, Gem Catch, Gem Pairs, Quick Draw, Stack Tower, Gem Breaker, Gem Stack, Gem Swap and Lucky Numbers are plain dark panels (their games are canvas or DOM boards on `--panel`-style gradients). Pick the two weakest in
   a screenshot sweep, give each a themed backdrop through `backdrops.py` and `scene.css` or `paintBackdrop` (see `docs/lanes/art-howto.md`), and run the guards.
 - [ ] Fonts and the page shell: every route pays for the HTML, 47 KB of CSS in 29 files and the fonts before any game draws. Measure which CSS rules a route uses (Chromium's coverage API through Playwright, per route) and report the files that are mostly unused on most routes; do not delete rules in
   other lanes' files, but write the findings and a recommendation in `REVIEW.md`. If a font is preloaded or fetched and never used, say so.
 - [ ] Girls and backdrops at 1x: the girl portraits and the `bg-*.svg` backdrops were drawn for desktop. At 390 px on a phone with a 2x screen, check each is sharp and no bigger than needed (`weight.cjs --width=390 girls`, then a screenshot at deviceScaleFactor 2), and re-export any portrait that is both soft and heavy.
+- [ ] Routes added since the last sweep: other lanes keep adding games. List the routes linked from the lobby that did not exist on 2026-11-22 (`git log --diff-filter=A --since=2026-11-22 --name-only -- js/games js/minigames`), screenshot them at 390 and 1280 px, and give the plainest two a backdrop or tile art the way the
+  earlier sweeps did. If nothing new has appeared, take the next-plainest routes from `tools/assets/fingerprints.json`'s neighbours: the ones whose first screen is the flattest (`convert shot.png -format "%[fx:standard_deviation]" info:` under 0.06).
 
 ## Asset index
 
@@ -50,6 +49,7 @@ Every generator in `tools/assets/` and the files it writes. Regenerating is dete
 | `check-all.cjs` | Playwright | Runs the guards in turn (assets, 3D flat, hero orbit, reels, contrast, weight) and gives one verdict (`--quick` for about 3 minutes) |
 | `check-contrast.cjs` | Playwright | Nothing: it reports text whose contrast against the real pixels behind it is under 4.5:1 (3:1 for large text), per route (`--width=390` for a phone) |
 | `weight.cjs` | Playwright | Nothing: it loads each route cold through a gzip server that mirrors `nginx.conf` and prints the bytes sent, heaviest first (`--budget=-:1600,gemhd:1500` fails over a limit; `check-all.cjs` runs it on six routes) |
+| `fingerprint.cjs` | Playwright and ImageMagick | `tools/assets/fingerprints.json` with `--update` (an 8 x 16 grayscale thumbnail and the scroll height of each route at 390 px, as hex); `--check` reports the routes that look different from it (exit code 1), most changed first |
 | `check-3d-flat.cjs` | Playwright | Nothing: it reports `preserve-3d` elements that something flattened, on every route (exit code 1 if any) |
 | `render-svg.cjs` | Playwright | A PNG preview of any SVG (`node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...`) |
 
@@ -375,3 +375,11 @@ Finished items with their evidence. The open items are at the top of this file.
   The floor is the same everywhere: 396 to 398 KB of gzipped JS in 282 to 329 requests, 47 KB of CSS, 10 KB of fonts. `js/main.js` has 148 static imports (140 of them game and minigame modules) and no dynamic `import()`, so opening Dice loads the code of all 140 games: core `js/*.js` 57 KB gzipped, `js/games/` 326 KB, minigames and features 15 KB.
   That is the largest saving left (about 340 KB, 75% of a typical route) and it needs a router change in `js/main.js`, which the ui and games lanes own; I did not make it. The finding and a design (import a game's module when its route is first opened, behind the existing router) are in `REVIEW.md`. A hypothesis that lazy or conditional hero sprites would save lobby bytes was wrong
   (no gain measured) and was reverted. Guard: `check-all.cjs` now runs `weight.cjs` on the lobby, Vault Rush, Gem Rush 3D HD, Gem Rush 3D, Blackjack 3D and Dice with limits about 10% above what they measured (1600, 1500, 1500, 960, 960, 520 KB). Negative control: a 1,000 KB limit on the lobby exits 1 with `OVER BUDGET (lobby): 1428 KB`; the real limits pass.
+- [x] Layout fingerprints (2026-11-23): `node tools/assets/fingerprint.cjs --update | --check [routeId ...]` stores, for each of the 147 pages at 390 x 844 (Math.random seeded, ambient dust hidden, CSS animations finished or cancelled, the lobby every 3,000 px of its 46,000 px), an 8 x 16 grayscale thumbnail
+  of one byte a cell as 256 hex characters plus the page's scroll height, in `tools/assets/fingerprints.json` (52 KB, 16 KB gzipped, no images). `--check` loads every route again and lists the ones that moved beyond that route's tolerance, most changed first (exit code 1; `--json` also gives every route's distances).
+  Tolerances are measured, not guessed: `--update` loads each route three times and sets the limit to three times its own drift between loads, with floors of 0.6% mean picture, 8% for one block and 6 px of height. 132 routes sit on the floors; the 15 animated ones (the seven Sins machines, Gem Rush 3D and HD, Slots and Slots Boost, Vault Rush and Boost,
+  Girls, Gem Swap) got up to 3.7% and 49%. Two full checks in a row on unchanged `main`: 147 of 147 match, twice (about 2 min 40 s each; an update takes about 8 min).
+  What it sees, from changes made to a scratch copy and checked on 12 routes: `box-sizing: content-box` everywhere 12/12 (+60 to +94 px, 4 to 17%); every button's font raised to 22px 12/12; 30 px of margin on `.btn-primary` 9/12; the felt backdrop `bg-table.svg` deleted 4/12 (the lobby, Baccarat, Hilo, Dice: 1.0 to 1.6%);
+  6 px of margin on the same buttons 3/12. What it does not see: text colour (0/12 for black `.hud .label` text: that is `check-contrast.cjs`'s job), most 6 px nudges, anything below the first screen except in the lobby. A first version with 4-bit cells missed the deleted backdrop (all four under its 4% floor);
+  8-bit cells and the lower floors fixed it, and I re-ran every control afterwards. In `check-all.cjs` (full run only) it is a `note` step: moved routes are listed but do not fail the run, because any lane's change can move a screen and a stale baseline must not block someone else's merge. After you change a screen on purpose:
+  `fingerprint.cjs --update <routeId ...>` and commit `fingerprints.json` with the change. The baseline was taken at `main` 5819fe0.

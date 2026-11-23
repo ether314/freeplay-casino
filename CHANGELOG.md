@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: layout fingerprints for every route
+
+- Nothing changes for a player. New: `tools/assets/fingerprint.cjs` and its baseline `tools/assets/fingerprints.json` (147 routes, 52 KB of text). `--check` loads every route at phone width and lists the ones whose first screen or page height moved since the baseline, so a change in
+  one lane that quietly shifts another lane's screen shows up. `--update` re-takes the baseline (for named routes or all). The full `tools/assets/check-all.cjs` runs the check as a `note`: moved routes are listed, and the run does not fail on them.
+- Checked: two full checks in a row on unchanged `main` match 147 of 147 routes. On a scratch copy with known breaks it flags 12 of 12 for a layout-wide `box-sizing` change and for larger button text, 9 of 12 for 30 px of button margin, 4 of 12 for a deleted felt backdrop and 3 of 12 for a 6 px nudge.
+  Not seen, by design: text colour changes and small nudges. It says that something changed, not whether the change is wrong.
+
 ## Art lane: every route's first load measured, and a weight guard
 
 - Nothing changes for a player. New: `tools/assets/weight.cjs`, which loads a route cold through a server that gzips as `nginx.conf` does and prints the bytes sent, and `--budget` limits that fail when a route grows. `tools/assets/check-all.cjs` now runs it on the lobby, Vault Rush,

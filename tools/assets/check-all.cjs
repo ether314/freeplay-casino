@@ -5,6 +5,7 @@
 //   check-hero-orbit.cjs  nothing in the lobby hero is cut off by the card's edge
 //   check-reels.cjs       the 3D reels and the flat reels land on the symbols the game's own math says
 //   weight.cjs            the lobby, three 3D games and Dice stay within their first-load budgets (about 10% over what they measured on 2026-11-23)
+//   fingerprint.cjs      (full run only, reported but never failing) routes whose first screen at 390 px differs from tools/assets/fingerprints.json: any lane's change can move a screen, so a moved route is for you to look at, not a failure
 //   check-contrast.cjs    all visible text has at least 4.5:1 (3:1 large) against the pixels behind it: every route and the lobby at 1280 px, and the 28 backdrop routes and the lobby at 320 px (the quick run: eight routes and the lobby)
 //
 // Usage: node tools/assets/check-all.cjs [--quick]
@@ -25,6 +26,7 @@ const steps = [
   { name: '3d-flat', script: 'check-3d-flat.cjs', args: quick ? FLIP_ROUTES : [] },
   { name: 'hero-orbit', script: 'check-hero-orbit.cjs', args: quick ? ['1280'] : [] },
   { name: 'reels', script: 'check-reels.cjs', args: quick ? ['--3d'] : [] },
+  ...(quick ? [] : [{ name: 'fingerprint', script: 'fingerprint.cjs', args: ['--check'], soft: true }]), // takes about 3 minutes; moved routes are listed, and are a prompt to look, not a failure
   { name: 'weight', script: 'weight.cjs', args: ['--wait=3500', WEIGHT_BUDGET, ...WEIGHT_ROUTES] },
   { name: 'contrast', script: 'check-contrast.cjs', args: quick ? CONTRAST_ROUTES : ['--all'] }, // the full run measures every route, about 7 minutes
   ...(quick ? [] : [{ name: 'contrast-320', script: 'check-contrast.cjs', args: ['--width=320'] }]), // the narrowest supported width
@@ -41,10 +43,10 @@ for (const step of steps) {
   const secs = Math.round((Date.now() - t) / 1000);
   const lines = (r.stdout || '').split('\n').map((l) => l.trim()).filter(Boolean);
   const ok = r.status === 0;
-  if (!ok) failed++;
-  console.log(`${ok ? 'ok  ' : 'FAIL'} ${step.name.padEnd(11)} ${String(secs).padStart(4)} s  ${lines[lines.length - 1] || (r.error ? String(r.error.message) : '(no output)')}`);
+  if (!ok && !step.soft) failed++;
+  console.log(`${ok ? 'ok  ' : step.soft ? 'note' : 'FAIL'} ${step.name.padEnd(11)} ${String(secs).padStart(4)} s  ${lines[lines.length - 1] || (r.error ? String(r.error.message) : '(no output)')}`);
   if (!ok) {
-    for (const l of lines.slice(-12)) console.log('       ' + l);
+    for (const l of lines.slice(step.soft ? -30 : -12)) console.log('       ' + l);
     if (r.stderr) for (const l of r.stderr.trim().split('\n').slice(-6)) console.log('       ' + l);
   }
 }
