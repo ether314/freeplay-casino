@@ -1068,6 +1068,10 @@ const scenarios = {
     t.check('the lobby card names today\'s pick and links to it', card.includes('Today\'s pick:') && card.includes('+10 XP once') && href === '#/' + pick, JSON.stringify({ card, href }));
     const first = await page.evaluate(async (id) => { const m = await import('/js/store.js'); return m.recordArcade(id, 5, 10); }, pick);
     t.check('playing the pick adds its 10 XP plus the pick bonus', first.pick === 10 && (await state(page)).xp === 20, JSON.stringify({ pick: first.pick, xp: (await state(page)).xp, ach: Object.keys((await state(page)).achievements || {}) }));
+    await open(page, t.base, '#/arcade');
+    const arcadeLine = (await page.locator('.arcade-pick').textContent()) || '';
+    t.check('the Arcade page says the bonus is claimed too', arcadeLine.includes('Bonus claimed today.'), arcadeLine);
+    await open(page, t.base, '#/');
     const claimed = (await page.locator('a.pg-pick').textContent()) || '';
     t.check('the lobby card says the bonus is claimed once played', claimed.includes('bonus claimed'), claimed);
     const again = await page.evaluate(async (id) => { const m = await import('/js/store.js'); return m.recordArcade(id, 5, 10); }, pick);
