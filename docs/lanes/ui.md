@@ -28,13 +28,12 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 4. **Review lap 5 from `samehalfboost`.** Check: `shots --after samehalfboost --count 6` at 390 and 1280 px; look at each.
    The printed "next cursor" is the last game covered, so it is the value for the review cursor above.
-5. **Lobby tile art at 320 px.** Check: `shots --ids lobby --widths 320 --folds 3`, look at the tiles: the art, the badge,
-   the title and the PLAY button all sit inside the tile frame, and no two tiles touch. Fix with a phone rule in `css/app.css`.
-6. **Lobby Tab order.** Check: a script that presses Tab from the top of the lobby and lists the tiles in the order they
-   are reached. The order must follow the page order (the Jump back in strip, then the filters, then the tiles), and each
-   tile must show a focus outline. Fix any order that jumps around.
-7. **Game headers at 1024 px.** Check: `shots --ids dice,keno,roulette,lockpick,slots,blackjack --widths 1024 --folds 1`, look
-   at each header: the title and the subtitle sit on one line, or wrap at a word boundary, and do not crowd the back link.
+4. **Review lap 5 from `samehalfboost`.** (see the cursor below; the same check as the standing item 2.)
+5. **Minigame headers vs game headers.** Check: `shots --ids lockpick,pickrank,wheel --widths 1024 --folds 1`: the minigame
+   header (`.mg-head`, a pill back button and no subtitle line) looks different from the game header (`.game-head`). Decide
+   whether to match them with a rule in `css/app.css`, or to leave the minigame style; either way write the decision here.
+6. **Sound panel on phones.** Check: at 390 px, open the sound panel (press the sound options button): it must sit under the
+   top bar, not cover "Your numbers", and close with Escape or a tap outside. Screenshot with the panel open.
 
 
 Review cursor: samehalfboost
@@ -54,6 +53,7 @@ Review cursor: samehalfboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Section 3 items done: tile art at 320 px (clean: badges, art and PLAY inside the frames; the filter chips wrap into a ragged set of rows, which is acceptable); lobby Tab order (219 controls reached in order, no backward jumps, none missing); game headers at 1024 px (six screens, clean, except the minigame header style noted in item 5).
 - 2026-11-23: Keyboard at 320 px clean on 206 screens (section 3 item 5, done). Small text at 320 px: no visible text under 12 px on any of 205 routes (item 6, done). Items renumbered: lap 5 stays item 4; the new items 5 to 7 are the tile art at 320, the lobby Tab order and the game headers at 1024.
 - 2026-11-23: Contrast at 320 px: clean on 206 screens (section 3 item 8, done). Added items 5 and 6 (keyboard and small text at 320 px).
 - 2026-11-23: Decisions, no code change. (a) "Your numbers" on phones stays right-aligned under the options button, so its edge lines up with the button above it; no overlap at 320 or 390 px. (b) The empty band in the desktop Daily tokens card is the hero's height; "FEATURED TODAY" is anchored to the bottom so its edge lines up with the hero's bottom edge. Both are recorded here and not revisited unless the layout changes.
