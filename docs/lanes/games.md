@@ -200,10 +200,12 @@ in the lobby and its simulator matches the README.
 - [x] Space-key check: on 14 table and dice games, pressing Space starts a round (the `onSpace` hotkey), verified in a headless browser, with no errors.
 - [x] Boost pairing: every boost tile in the lobby (48) has its base game in the lobby. Two of them, Over or Under Seven Boost and Lucky Five Boost, had no README row; rows are added with the figures their simulators print (102.0833% and 101.9506%).
 - [x] Boost pairing, both ways: all 52 lobby boost tiles have a README row, and every README player-favoured row is a lobby game (Boost Dice, Coin Flip and Lucky Wheel are player-favoured under their own names).
-- [ ] Rerun `stardouble` in the final regression pass: its one error in the background run ("Unexpected token '<<'") came from loading files during a merge, and it passes when rerun on its own.
-- [ ] After the regression pass finishes: the same 320px overflow check over every route in the lobby, reported as a count.
+- [x] Rerun `stardouble` on its own: passes (the earlier error came from a merge in progress). Note: Star Double has no boost; the rerun name was a typo. its one error in the background run ("Unexpected token '<<'") came from loading files during a merge, and it passes when rerun on its own.
+- [x] The 320px overflow check over every lobby route (174 routes, run while the regression pass was still going): no sideways overflow.
 - [x] README gap: 18 lobby games had no README row under the same name. Checked one by one: Six Symbols (paid, 96.1296%) and Gem Rush 3D (same paytable as Gem Rush) got rows with their simulator figures; 14 free-play games got a row saying there is no return, with the rule checker named where one exists (Bingo, Gem Swap, Lucky Numbers, Penalty Shootout). Gem Rush and Vault Rush already had rows under longer names.
 - [x] Run `node tools/simulate-all.mjs` after the Heads and Red batch: 92 pass, 0 fail, 0 error, 10 rows with no exact figure.
+- [ ] No Six Boost: two dice... one rule per the README row (no six on either die) at 19/25 × ..., about 101.85%: queued as a candidate; the nearest two-decimal pay gives 101.8519%.
+- [ ] Either Big Boost: two dice, at least one 5 or 6, at 0.84:1 profit (21/25 pay), about 102.22%: queued as a candidate.
 - [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
 
 ## Merging
