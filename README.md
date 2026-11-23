@@ -94,6 +94,9 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Twin or Suit | Two cards; same rank or same suit (780 of 2,652 ordered pairs) pays 2.26:1 (stake back too); neither loses | 95.8824% exact (`node tools/simulate-twinorsuit.mjs`, enumerates all 2,652 ordered pairs) |
 | Triple Heads | Three fair coins; three heads (1 in 8) pays 6.68:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-tripleheads.mjs`, enumerates all eight outcomes) |
 | Majority Coins | Three fair coins; two or three heads (4 of 8 outcomes) pays 0.92:1 (stake back too); one head or none loses | 96.0000% exact (`node tools/simulate-majoritycoins.mjs`, enumerates all eight outcomes) |
+| Double Heads Boost (player-favoured) | Double Heads at a 102% return: two heads pays 3.08:1 (stake back too); anything else loses | 102.0000% exact (`node tools/simulate-doubleheads.mjs`, enumerates all four outcomes) |
+| Triple Heads Boost (player-favoured) | Triple Heads at a 102% return: three heads pays 7.16:1 (stake back too); anything else loses | 102.0000% exact (`node tools/simulate-tripleheads.mjs`, enumerates all eight outcomes) |
+| Majority Coins Boost (player-favoured) | Majority Coins at a 102% return: two or three heads pays 1.04:1 (stake back too); one head or none loses | 102.0000% exact (`node tools/simulate-majoritycoins.mjs`, enumerates all eight outcomes) |
 | Double Heads | Two fair coins; two heads (1 in 4) pays 2.84:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-doubleheads.mjs`, enumerates all four outcomes) |
 | Big Die | One die; a 5 or 6 (2 of 6 faces) pays 1.88:1 (stake back too); 1 to 4 loses | 96.0000% exact (`node tools/simulate-bigdie.mjs`, enumerates all six faces) |
 | Odd Die | One die; an odd face (1, 3 or 5) pays 0.92:1 (stake back too); an even face loses | 96.0000% exact (`node tools/simulate-odddie.mjs`, enumerates all six faces) |
@@ -105,6 +108,9 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Any Pair | Roll three dice; at least two alike (96 of 216 rolls) pays 1.16:1 (stake back too); all different loses | 96.0000% exact (`node tools/simulate-anypair.mjs`, enumerates all 216 rolls) |
 | All Same | Roll three dice; three matching faces (6 of 216 rolls) pay 33.56:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-allsame.mjs`, enumerates all 216 rolls) |
 | Double Ace | Two cards; both aces (12 of 2,652 ordered pairs) pay 211.16:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-doubleace.mjs`, enumerates all 2,652 ordered pairs) |
+| Quad Heads Boost (player-favoured) | Quad Heads at a 102% return: four heads pays 15.32:1 (stake back too) | 102.0000% exact (`node tools/simulate-quadheads.mjs`, enumerates all sixteen outcomes) |
+| Exactly Two Boost (player-favoured) | Exactly Two at a 102% return: exactly two heads pays 1.72:1 (stake back too) | 102.0000% exact (`node tools/simulate-exactlytwo.mjs`, enumerates all eight outcomes) |
+| Coin Match Three Boost (player-favoured) | Coin Match Three at a 102% return: all three the same pays 3.08:1 (stake back too) | 102.0000% exact (`node tools/simulate-coinmatch3.mjs`, enumerates all eight outcomes) |
 | Quad Heads | Four fair coins; all four heads (1 in 16) pays 14.36:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-quadheads.mjs`, enumerates all sixteen outcomes) |
 | Flush Three | Three cards; all one suit (1,144 of 22,100 hands) pays 17.55:1 (stake back too); mixed suits lose | 96.0235% exact (`node tools/simulate-flushthree.mjs`, enumerates all 22,100 hands) |
 | Lone One Boost (player-favoured) | Lone One dice at 1.94:1 for exactly one 1 | 102.0833% exact (`node tools/simulate-loneone.mjs`) |

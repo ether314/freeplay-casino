@@ -127,8 +127,11 @@ import * as oddTotal from './games/oddtotal.js';
 import * as luckySeven from './games/luckyseven.js';
 import * as twinOrSuit from './games/twinorsuit.js';
 import * as tripleHeads from './games/tripleheads.js';
+import * as tripleHeadsBoost from './games/tripleheads-boost.js';
 import * as majorityCoins from './games/majoritycoins.js';
+import * as majorityCoinsBoost from './games/majoritycoins-boost.js';
 import * as doubleHeads from './games/doubleheads.js';
+import * as doubleHeadsBoost from './games/doubleheads-boost.js';
 import * as bigDie from './games/bigdie.js';
 import * as oddDie from './games/odddie.js';
 import * as bothBig from './games/bothbig.js';
@@ -141,6 +144,9 @@ import * as loneOneBoost from './games/loneone-boost.js';
 import * as allSame from './games/allsame.js';
 import * as doubleAce from './games/doubleace.js';
 import * as quadHeads from './games/quadheads.js';
+import * as quadHeadsBoost from './games/quadheads-boost.js';
+import * as exactlyTwoBoost from './games/exactlytwo-boost.js';
+import * as coinMatchThreeBoost from './games/coinmatch3-boost.js';
 import * as flushThree from './games/flushthree.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
@@ -254,6 +260,7 @@ const GAMES = [
   { id: 'allsame', name: 'All Same', cat: 'table', blurb: 'Three dice · three alike pays 33.56× · 96% return', mod: allSame, art: lobby.artAllSame },
   { id: 'doubleace', name: 'Double Ace', cat: 'table', blurb: 'Two cards · both aces pays 211.16× · 96% return', mod: doubleAce, art: lobby.artDoubleAce },
   { id: 'quadheads', name: 'Quad Heads', cat: 'table', blurb: 'Four coins · all four heads pays 14.36× · 96% return', mod: quadHeads, art: lobby.artQuadHeads },
+  { id: 'quadheadsboost', name: 'Quad Heads Boost', cat: 'bonus', blurb: 'Four coins · all four heads pays 15.32× · 102% return', mod: quadHeadsBoost, art: lobby.artQuadHeads },
   { id: 'flushthree', name: 'Flush Three', cat: 'table', blurb: 'Three cards · all one suit pays 17.55× · 96% return', mod: flushThree, art: lobby.artFlushThree },
   { id: 'loneoneboost', name: 'Lone One Boost', cat: 'bonus', blurb: 'Player-favoured · three dice · 102% return', mod: loneOneBoost, art: lobby.artLoneOne },
   { id: 'smalldoubles', name: 'Small Doubles', cat: 'table', blurb: 'Two dice · a double of 1, 2 or 3 pays 10.52× · 96% return', mod: smallDoubles, art: lobby.artSmallDoubles },
@@ -296,6 +303,11 @@ const GAMES = [
   { id: 'fourdiceboost', name: 'Four Dice Hands Boost', cat: 'bonus', blurb: 'Four dice make a hand · four of a kind pays 76.32× · 102% return', mod: fourDiceBoost, art: lobby.artDice },
   { id: 'longestrun', name: 'Longest Run', cat: 'table', blurb: 'Four coins · the longest run of heads pays · 96% return', mod: longestRunGame, art: lobby.artCoinFlip },
   { id: 'longestrunboost', name: 'Longest Run Boost', cat: 'bonus', blurb: 'Four coins · the longest run of heads pays more · 102% return', mod: longestRunBoost, art: lobby.artCoinFlip },
+  { id: 'exactlytwoboost', name: 'Exactly Two Boost', cat: 'bonus', blurb: 'Three coins · exactly two heads pays 1.72× · 102% return', mod: exactlyTwoBoost, art: lobby.artCoinFlip },
+  { id: 'coinmatch3boost', name: 'Coin Match Three Boost', cat: 'bonus', blurb: 'Three coins · all the same pays 3.08× · 102% return', mod: coinMatchThreeBoost, art: lobby.artCoinFlip },
+  { id: 'doubleheadsboost', name: 'Double Heads Boost', cat: 'bonus', blurb: 'Two coins · 102% return · 3.08× profit', mod: doubleHeadsBoost, art: lobby.artDoubleHeads },
+  { id: 'tripleheadsboost', name: 'Triple Heads Boost', cat: 'bonus', blurb: 'Three coins · 102% return · 7.16× profit', mod: tripleHeadsBoost, art: lobby.artTripleHeads },
+  { id: 'majoritycoinsboost', name: 'Majority Coins Boost', cat: 'bonus', blurb: 'Three coins · 102% return · 1.04× profit', mod: majorityCoinsBoost, art: lobby.artMajorityCoins },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -380,8 +392,11 @@ TRACK_FOR.oddtotal = 'lounge';
 TRACK_FOR.luckyseven = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';
+TRACK_FOR.tripleheadsboost = 'lounge';
 TRACK_FOR.majoritycoins = 'lounge';
+TRACK_FOR.majoritycoinsboost = 'lounge';
 TRACK_FOR.doubleheads = 'lounge';
+TRACK_FOR.doubleheadsboost = 'lounge';
 TRACK_FOR.bigdie = 'lounge';
 TRACK_FOR.odddie = 'lounge';
 TRACK_FOR.bothbig = 'lounge';
@@ -393,6 +408,9 @@ TRACK_FOR.anypair = 'lounge';
 TRACK_FOR.allsame = 'lounge';
 TRACK_FOR.doubleace = 'lounge';
 TRACK_FOR.quadheads = 'lounge';
+TRACK_FOR.quadheadsboost = 'lounge';
+TRACK_FOR.exactlytwoboost = 'lounge';
+TRACK_FOR.coinmatch3boost = 'lounge';
 TRACK_FOR.flushthree = 'lounge';
 TRACK_FOR.loneoneboost = 'lounge';
 TRACK_FOR.smalldoubles = 'lounge';
