@@ -87,6 +87,8 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Three of a Color Boost (player-favored) | The same deal with a pay of 3.34:1 for one color: 102.1176% exact (`node tools/simulate-threecolor.mjs`, enumerates all 132,600 deals) |
 | First Tail | Pick the flip (1 to 6) on which the first tail of up to six coins lands; a pick of flip n pays 0.96 × 2^n − 1 (0.92:1 for flip one, 60.44:1 for flip six), so every pick returns 96.0000% exact (`node tools/simulate-firsttail.mjs`) |
 | First Tail Boost (player-favored) | The same coins with each pick paying 1.02 × 2^n − 1: 102.0000% exact on every pick (`node tools/simulate-firsttail.mjs`) |
+| Coin Pattern | Pick one of the eight ways three coins can fall, in order; if the flips match it exactly, the pay is 6.68:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-coinpattern.mjs`, every pattern is 1 in 8) |
+| Coin Pattern Boost (player-favored) | The same patterns with a pay of 7.16:1: 102.0000% exact (`node tools/simulate-coinpattern.mjs`) |
 | Ace Hunt | One card from a fresh deck. An ace (4 of 52) pays 11.5:1 (stake back too); any other card loses | 96.1538% exact (`node tools/simulate-acehunt.mjs`, enumerates all 52 cards) |
 | Ace Hunt Boost (player-favoured) | One card from a fresh deck; an ace pays 12.26:1 (stake back too), a 102% return | 102.0000% exact (`node tools/simulate-acehunt.mjs`, enumerates all 52 cards) |
 | Suit Hunt | Pick a suit; one card is drawn from a fresh deck. Your suit (13 of 52) pays 2.84:1 (stake back too); any other card loses | 96.0000% exact (`node tools/simulate-suithunt.mjs`, every card for every suit) |
