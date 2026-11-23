@@ -360,6 +360,9 @@ Open, in order:
     console errors. It started on the main that had the blackjack natural chime. The loudness gains, Pattern Dice and Poker
     Face landed while it ran; each has its own route check (anypair, bigdie, alldiff, threecard, fivecard, samesuit, blackjack),
     but not a full run of their own.
+68. DONE (2026-11-23): stack's drop has a sound. Each press (Space, or a tap on the board) on the stack route plays a `stop`
+    thud, and a slab that scores adds the coin from the score pop. Checked with the sound log: two drops, two stops (plus a coin
+    each, for the scores).
 
 
 ## Changes to goal

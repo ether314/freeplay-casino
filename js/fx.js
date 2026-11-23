@@ -319,6 +319,15 @@ new MutationObserver((records) => {
   }
 }).observe(document.body, { subtree: true, childList: true, characterData: true });
 
+// ---- stack: a thud when a slab is dropped (a press or Space on the stack route) ----
+// The slab's landing shows in the score (a pop); this adds the drop itself, so every press has a sound.
+addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && !e.repeat && location.hash === '#/stack') sfx('stop');
+});
+document.addEventListener('pointerdown', (e) => {
+  if (location.hash === '#/stack' && e.target?.closest?.('.mg-board')) sfx('stop');
+}, true);
+
 // ---- keno: a drawn ball that is one of your picks rings a chime (the others keep the draw tick) ----
 // keno.js appends each drawn number as `.kn-ball`, with class `hit` when it matches a pick.
 new MutationObserver((records) => {
