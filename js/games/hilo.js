@@ -136,7 +136,7 @@ export function mount(root, ctx) {
       sfx('cashout');
       if (ret >= stake * 5) {
         coinShower(60);
-        winBanner('HIGH ROLLER', ret - stake);
+        if (ret >= 10 * stake) winBanner('HIGH ROLLER', ret - stake);
       }
     }
     message.className = 'dice-message ' + (kind === 'win' && !isQuietWin(ret, stake) ? 'win' : kind === 'lose' ? 'lose' : '');

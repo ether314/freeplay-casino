@@ -89,7 +89,7 @@ export function mountOddDie(root, ctx, { pay, title, subtitle, note }) {
       message.textContent = `A ${face}! You win ${fmt(ret - stake)}.`;
       if (face === 5) {
         coinShower(40);
-        winBanner('FIVE', ret - stake);
+        if (ret >= 10 * stake) winBanner('FIVE', ret - stake);
       }
     }
     busy = false;

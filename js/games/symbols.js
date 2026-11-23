@@ -95,7 +95,7 @@ export function mountSymbols(root, ctx, { perMatch, title, subtitle, note }) {
       message.textContent = `${k} ${name}${k > 1 ? 's' : ''}! You win ${fmt(ret - stake)}.`;
       if (k === 3) {
         coinShower(70);
-        winBanner('TRIPLE', ret - stake);
+        if (ret >= 10 * stake) winBanner('TRIPLE', ret - stake);
       }
     }
     busy = false;

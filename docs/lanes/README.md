@@ -43,6 +43,18 @@ stops or idles.
 - Keep moving forward. Each turn ends only when the usage budget does, or when a section is blocked and its
   "Blocked" note is written. Stopping to summarise is not an ending.
 
+### Keep moving: merge at every section
+
+- A section is a group of backlog items: a lane's standing-work list, or a named block of work in its notes.
+  When a section's checks pass, merge it to `main` straight away (`node tools/lane/ship.cjs --smoke <routes>`),
+  record it in your lane notes, and start the next section in the same turn.
+- Do not hold finished work locally, and do not end a turn between sections. Each item is committed and shipped as
+  soon as its check passes; at the latest, a section is shipped before the next one starts.
+- When every section is done, write the next sections into your lane notes and start the first one. The notes
+  must always say what is next, so the next session can pick it up from the files.
+- Ending a turn is safe only when the work is merged and the next section is written down. The Stop hook then
+  starts the next section; you do not need to wait for anyone.
+
 ### Never sit waiting on a test
 
 On 2026-11-22 the features lane ran the whole route list one route at a time before each push, put
@@ -147,6 +159,7 @@ of a few minutes.
 - After two failed attempts at the same thing, park it under "Blocked" in your lane notes (what
   failed, the evidence, what would unblock it) and take the next item. One stuck item never stops
   the lane.
+- Every finished section is merged to `main` before the next one starts (see "Keep moving: merge at every section").
 - Nothing stops or pauses on a date, a waiting window or a count of check-ins. A
   scheduled run restarts a lane that has stopped; it is not the pace of the work. While
   the backlog has open items, keep working in the same turn. Only the usage budget ends

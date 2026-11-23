@@ -90,7 +90,7 @@ export function mountAllSame(root, ctx, { pay, title, subtitle, note }) {
       message.className = 'dice-message win';
       message.textContent = `${label}. Three alike! You win ${fmt(ret - stake)}.`;
       coinShower(90);
-      winBanner('ALL SAME', ret - stake);
+      if (ret >= 10 * stake) winBanner('ALL SAME', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

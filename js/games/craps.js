@@ -99,7 +99,7 @@ export function mount(root, ctx) {
       sfx('cashout');
       if (ret >= stake * 5) {
         coinShower(60);
-        winBanner('PASS LINE', ret - stake);
+        if (ret >= 10 * stake) winBanner('PASS LINE', ret - stake);
       }
     } else sfx('lose');
     message.className = 'dice-message ' + (won ? 'win' : 'lose');

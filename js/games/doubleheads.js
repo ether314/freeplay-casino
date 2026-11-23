@@ -87,7 +87,7 @@ export function mountDoubleHeads(root, ctx, { pay, title, subtitle, note }) {
       message.className = 'dice-message win';
       message.textContent = `${label}. Two heads! You win ${fmt(ret - stake)}.`;
       coinShower(50);
-      winBanner('DOUBLE HEADS', ret - stake);
+      if (ret >= 10 * stake) winBanner('DOUBLE HEADS', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

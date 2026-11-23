@@ -103,7 +103,7 @@ export function mountLucky5(root, ctx, { pay, title, subtitle, note }) {
       sfx('win');
       message.className = 'dice-message win';
       message.textContent = `${winLines} line${winLines > 1 ? 's' : ''} pay! You win ${fmt(profit)}.`;
-      if (spinProfit(stops, pay) >= 40) {
+      if (spinProfit(stops, pay) >= 10) {
         coinShower(90);
         winBanner('LUCKY FIVE', profit);
       }

@@ -80,7 +80,7 @@ export function mount(root, ctx) {
       message.textContent = `${k} six${k > 1 ? 'es' : ''}! You win ${fmt(ret - stake)}.`;
       if (k >= 3) {
         coinShower(80);
-        winBanner(k === 4 ? 'FOUR SIXES' : 'THREE SIXES', ret - stake);
+        if (ret >= 10 * stake) winBanner(k === 4 ? 'FOUR SIXES' : 'THREE SIXES', ret - stake);
       }
     }
     busy = false;

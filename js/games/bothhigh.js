@@ -17,7 +17,18 @@ const SIZE = 'width:96px;height:140px;padding:8px 10px;';
 const cardEl = (c) => h('div', { class: 'hl-card flip-in' + (Math.floor(c / 13) === 1 || Math.floor(c / 13) === 2 ? ' red' : ''), style: SIZE, 'aria-label': `${RANK[c % 13]} of ${['spades', 'hearts', 'diamonds', 'clubs'][Math.floor(c / 13)]}` }, h('span', { class: 'hl-r', style: 'font-size:30px', text: RANK[c % 13] }), h('span', { class: 'hl-s', style: 'font-size:26px', text: SYMS[Math.floor(c / 13)] }));
 const ghost = () => h('div', { class: 'hl-slot', style: 'width:96px;height:140px' }, h('div', { class: 'hl-card ghost', style: SIZE }));
 
+/** The base game: Both High at 96%. */
 export function mount(root, ctx) {
+  return mountBothHigh(root, ctx, {
+    pay: PAY,
+    title: 'Both High',
+    subtitle: 'Two cards · 95.93% return',
+    note: 'Two cards. Ten, jack, queen and king are 10 or higher (16 of 52 cards). Both at 10 or higher (240 of 2,652 ordered pairs) pays 9.6 to 1 on your stake, with the stake back. Otherwise it loses. The return is 95.93% on average. Play money.',
+  });
+}
+
+/** Shared by Both High (96%) and its player-favoured variant: same coins and rule, different pay and labels. */
+export function mountBothHigh(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -71,7 +82,7 @@ export function mount(root, ctx) {
     sfx('card');
     await sleep(reducedMotion() ? 0 : 320);
     const won = bothHigh(c1, c2);
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (!won) {
@@ -87,7 +98,7 @@ export function mount(root, ctx) {
       message.className = 'dice-message win';
       message.textContent = `Both high! You win ${fmt(ret - stake)}.`;
       coinShower(60);
-      winBanner('BOTH HIGH', ret - stake);
+      if (ret >= 10 * stake) winBanner('BOTH HIGH', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
@@ -99,12 +110,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game bothhigh' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Both High' }), h('span', { class: 'muted small', text: 'Two cards · 95.93% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       rowEl,
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Both 10 or higher · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Otherwise · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Both 10 or higher · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Otherwise · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Two cards. Ten, jack, queen and king are 10 or higher (16 of 52 cards). Both at 10 or higher (240 of 2,652 ordered pairs) pays 9.6 to 1 on your stake, with the stake back. Otherwise it loses. The return is 95.93% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

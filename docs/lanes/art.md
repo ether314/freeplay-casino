@@ -21,15 +21,18 @@ there are fewer, add concrete ones before starting work.
 
 - [ ] After lazy loading lands (if the ui or games lane applies `tools/assets/lazy-games.py`, see `REVIEW.md`): re-run `weight.cjs` and `paint.cjs`, lower the budgets in `check-all.cjs` to about 10% over the new figures (Dice from 520 KB to about 130 KB), re-baseline `fingerprint.cjs` for any route that moved, and note the before and after in the changelog.
   If nothing has changed in `js/main.js` by the time this item comes up, re-measure and take the next open item instead of waiting.
-- [ ] A second flatness sweep: after this run's backdrops, rank all routes again at 390 px (`convert shot.png -crop 390x500+0+260 -format "%[fx:standard_deviation]" info:`, the lowest first, in `/tmp`) and take the five flattest that are not already a themed scene. Candidates from the first sweep that were not done: Three Card Poker (felt, but a plain slab), High-Low,
-  the Boost dice games, Pick Three, Big Die. Pick the two or three that are weakest to look at, not just lowest by number, and give each a scene and the checks.
+  Checked 2026-11-23: still blocked. `js/main.js` has 175 static game imports and no dynamic `import()` (it had 134 when the item was written), so the item waits on the ui and games lanes and is not the art lane's to take.
+- [ ] A full guard run on main: `node tools/assets/check-all.cjs` end to end (about 25 minutes), on the 180-route main with the Gem Swap reef, the velvet tray and the Boost glow. The last complete run predates the tray and every scene since. Record the result in the done log; a failure becomes the next item.
+- [ ] Progress and Arcade pages: the arcade hub (new, the features lane's) has a lit gradient, while Progress is a plain dark page. Give Progress a scene behind its header in the same family (a soft lit backdrop, not a picture that competes with the cards), in `scene.css`, and check the cards' contrast at 320 and 390 px. The page is the features lane's (`js/features/progress.js`): announce the CSS in the commit and record the agreement in REVIEW.md.
+- [ ] Card placeholders on the new felt (Suit Hunt, Suit Hunt Boost, Ace or King, Ace or King Boost): the felt box added on 2026-11-23 sits behind the card slot, and the placeholder's dashed outline (`.hl-card.ghost`) does not show on it at 390 px. Find out whether the outline is drawn under the felt or is faint, make it show as a card-sized dashed outline on the felt (the game's own colours; one rule scoped to `.game.suithunt` and `.game.aceorking`), then check contrast and screenshot.
+
 ## Asset index
 
 Every generator in `tools/assets/` and the files it writes. Regenerating is deterministic (seeded) for the plain-Python ones.
 
 | Generator | Needs | Writes |
 |---|---|---|
-| `backdrops.py` | Python | `assets/bg-gem.svg`, `bg-vault.svg`, `bg-table.svg`, `bg-pegs.svg`, `bg-crash.svg`, `bg-pusher.svg`, `bg-track.svg`, `bg-stadium.svg`, `bg-pitch.svg`, `bg-marbles.svg`, `bg-catch.svg`, `bg-stack.svg`, `bg-gemstack.svg`, `bg-breaker.svg`, `bg-whack.svg`, `bg-pairs.svg`, `bg-draw.svg`, `bg-mines.svg`, `bg-keno.svg`, `bg-lucky.svg`, and `bg-sin-<name>.svg` for the seven sins |
+| `backdrops.py` | Python | `assets/bg-gem.svg`, `bg-vault.svg`, `bg-table.svg`, `bg-pegs.svg`, `bg-crash.svg`, `bg-pusher.svg`, `bg-track.svg`, `bg-stadium.svg`, `bg-pitch.svg`, `bg-marbles.svg`, `bg-catch.svg`, `bg-stack.svg`, `bg-gemstack.svg`, `bg-breaker.svg`, `bg-whack.svg`, `bg-pairs.svg`, `bg-draw.svg`, `bg-mines.svg`, `bg-keno.svg`, `bg-lucky.svg`, `bg-swap.svg`, and `bg-sin-<name>.svg` for the seven sins |
 | `girls.py` | Python | `assets/girls/*.svg`: the eight busts and the scatter `star.svg` |
 | `coinfaces.py` | Python | `assets/coin-face-gold.svg` and `coin-face-cyan.svg` (Coin Flip) |
 | `horses.py` | Python | `assets/horse-1.svg` to `horse-6.svg` (the Horse Race runners) |
@@ -181,3 +184,7 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - Two sizes of the lobby sprites (2026-11-23): a 288 px copy for 1x and 2x screens, -103 KB on the lobby
 - A scene recipe for the how-to (2026-11-23): six steps and three new rows in the mistakes table
 - Dice and coin games: the velvet tray (2026-11-23)
+- Gem Swap reef and the flatness sweep's Gem Swap pick (2026-11-23): `bg-swap.svg` on the board and the lobby tile
+- Plain boards among the newest games (2026-11-23): 20 newest routes checked in the DOM; 17 already had the tray, five plain games and two single-card games now have a picture
+- Three Card Poker and High-Low felts (2026-11-23): reviewed, no change (both are designed felts with a pattern and a gold rim; the flatness score read the empty placeholders)
+- Lobby first load after the games lane's new games (2026-11-23): 1,405 KB at 1x and 2x, inside the 1,500 KB budget. The growth is JavaScript (398 to 442 KB, from the games lane's modules that `main.js` imports statically), not tile art (the six sprites are 206 KB, unchanged); the fix is the lazy-loading item, so no budget change

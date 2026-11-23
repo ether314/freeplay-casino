@@ -52,6 +52,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Pick a Box Boost (player-favoured) | Pick a Box on a boosted prize list: 3.06×, 2.04×, 1.02× or empty, three of six boxes empty | 102.0000% exact (`node tools/simulate-pickbox.mjs`) |
 | Two Dice Total | Two dice; pick a total from 2 to 12. Each total pays its odds (2 or 12 pays 34.56×, 7 pays 5.76×) | About 96%: 96.00% on most totals, 95.97% on 5 and 9 (cents rounded down; exact, `node tools/simulate-twodice.mjs`) |
 | Lucky Five | Five reels, three paylines (top, middle, bottom). Each line takes its own bet and pays from the left: three or more of one symbol. Diamonds pay 200:1 for three, 2000:1 for five | 96.1906% exact (`node tools/simulate-lucky5.mjs`, enumerates all 3,200,000 stops) |
+| Lucky Five Boost (player-favoured) | Lucky Five on a boosted paytable: lemon pays 29, 50 and 150 (three, four, five) instead of the base pays; about 102% | 101.9506% exact (`node tools/simulate-lucky5.mjs`, enumerates all 3,200,000 reel stops) |
 | Triple Seven Boost (player-favoured) | Triple Seven on a boosted paytable: cherries 17:1, bells 16:1, sevens 200:1 | 102.0500% exact (`node tools/simulate-triple.mjs`) |
 | Red Dog | Two cards face up. Same rank pays 5:1; adjacent ranks push; otherwise a third card between them pays by the gap (3.5:1 for one rank between, down to 0.08:1 for ten). Outside or on an edge loses | 96.0014% exact (`node tools/simulate-reddog.mjs`, enumerates all 132,600 three-card draws) |
 | Red Dog Boost (player-favoured) | Red Dog on a boosted spread: same rank 5.7:1, gap 1 pays 3.5:1 down to 0.09:1 for gap 11 | 102.0748% exact (`node tools/simulate-reddog.mjs`) |
@@ -60,13 +61,16 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Ladder | Climb up to five rungs; each holds 4 times in 5. Cash out after any rung to keep its multiplier (1.2× to 2.93×); a failed rung loses the stake | 95.85% to 96.26% by cash-out point (exact, cents rounded to nearest, `node tools/simulate-ladder.mjs`) |
 | Ladder Boost (player-favoured) | Ladder with richer multipliers for a 102% target | 101.76% to 102.40% by cash-out point (exact, cents rounded to nearest, `node tools/simulate-ladder.mjs`) |
 | Over or Under Seven | Two dice. Over wins on 8 to 12, Under on 2 to 6; a seven loses both. A win pays 1.3:1 (stake back too) | 95.8333% exact (`node tools/simulate-overunder.mjs`, enumerates all 36 rolls) |
+| Over or Under Seven Boost (player-favoured) | Over or Under Seven at a 102% return: a win pays 1.45:1 (stake back too) | 102.0833% exact (`node tools/simulate-overunder.mjs`, enumerates all 36 rolls) |
 | Same Colour Pair | Two cards face up. Both red or both black pays 0.96:1 (stake back too); a mixed pair loses | 96.0784% exact (`node tools/simulate-samecolor.mjs`, enumerates all 2,652 ordered pairs) |
 | Six Count | Four dice; bet on sixes. One six pays 0.2:1, two 1.62:1, three 9:1, four 50:1; no six loses | 95.9877% exact (`node tools/simulate-sixcount.mjs`, enumerates all 1,296 rolls) |
 | Coin Streak | Five fair coin flips. Each flip that holds pays more (1.92× after one, 30.72× after five); cash out after any flip, or lose on a miss | 96.0000% at every cash-out point (exact, `node tools/simulate-coinstreak.mjs`) |
 | Dice Duel | You and the house each roll two dice. Higher total wins 0.91:1; equal totals push; lower loses | 96.0069% exact (`node tools/simulate-diceduel.mjs`, enumerates all 1,296 pairs of rolls) |
 | Pick Three of Ten | Pick three numbers from 1 to 10; three are drawn. Two of yours among them pay 4:1, all three pay 9.2:1; fewer than two loses | 96.0000% exact (`node tools/simulate-pickthree.mjs`, enumerates all 14,400 pick-and-draw pairs) |
+| Pick Three of Ten Boost (player-favoured) | Pick Three of Ten at 102%: two of yours among the drawn pay 4.25:1, all three 11.15:1 (stake back too) | 102.0000% exact (`node tools/simulate-pickthree.mjs`, enumerates all 14,400 pick-and-draw pairs) |
 | Lucky Doubles | Roll two dice; a matching pair (6 of 36 rolls) pays 4.76:1 (stake back too). Anything else loses | 96.0000% exact (`node tools/simulate-doubles.mjs`, enumerates all 36 rolls) |
 | Ace Hunt | One card from a fresh deck. An ace (4 of 52) pays 11.5:1 (stake back too); any other card loses | 96.1538% exact (`node tools/simulate-acehunt.mjs`, enumerates all 52 cards) |
+| Ace Hunt Boost (player-favoured) | One card from a fresh deck; an ace pays 12.26:1 (stake back too), a 102% return | 102.0000% exact (`node tools/simulate-acehunt.mjs`, enumerates all 52 cards) |
 | Suit Hunt | Pick a suit; one card is drawn from a fresh deck. Your suit (13 of 52) pays 2.84:1 (stake back too); any other card loses | 96.0000% exact (`node tools/simulate-suithunt.mjs`, every card for every suit) |
 | Crown Wild Triple | Three reels, one payline. The crown is wild and stands in for any symbol; three of a kind pays by symbol (sevens 270:1, bars 54:1, bells 27:1, cherries 14:1); three crowns pay 720:1 | 95.9000% exact (`node tools/simulate-wildtriple.mjs`, enumerates all 8,000 stops) |
 | Bell Bonus | Three reels, one payline. Sevens 200:1, bars 25:1, cherries 10:1, a lone first-reel cherry 3.26:1. Three bells give one free spin on the same reels | 96.0275% exact (`node tools/simulate-bellbonus.mjs`, enumerates all 8,000 stops; the free spin is added exactly) |
@@ -83,6 +87,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Five Card Aces | Five cards; two aces pay 18:1, three pay 100:1, four pay 1,500:1 (stake back too); anything else loses | 96.1732% exact (`node tools/simulate-aces5.mjs`, enumerates all 2,598,960 hands) |
 | Thirteen | Two cards; ace is 1, king 13. If the values add to 13 (192 of 2,652 ordered pairs) the bet pays 12.26:1 (stake back too); otherwise it loses | 96.0000% exact (`node tools/simulate-thirteen.mjs`, enumerates all 2,652 ordered pairs) |
 | High Total | Roll three dice; a total of 15 or more (20 of 216 rolls) pays 9.37:1 (stake back too); under 15 loses | 96.0185% exact (`node tools/simulate-hightotal.mjs`, enumerates all 216 rolls) |
+| High Total Boost (player-favoured) | Roll three dice; a total of 15 or more pays 10.02:1 (stake back too), about 102% | 102.0370% exact (`node tools/simulate-hightotal.mjs`, enumerates all 216 rolls) |
 | Odd Three | Three cards; ace 1, king 13. An odd total (49.79% of hands) pays 0.93:1 (stake back too); an even total loses | 96.0983% exact (`node tools/simulate-oddthree.mjs`, enumerates all 22,100 hands) |
 | Same Suit | Two cards; a matching suit (12 of the 51 cards that can follow) pays 3.08:1 (stake back too); different suits lose | 96.0000% exact (`node tools/simulate-samesuit.mjs`, enumerates all 2,652 ordered pairs) |
 | Over Fourteen | Two cards; ace 1, king 13. A total of 15 or more (1,224 of 2,652 ordered pairs) pays 1.08:1 (stake back too); under 15 loses | 96.0000% exact (`node tools/simulate-over14.mjs`, enumerates all 2,652 ordered pairs) |
@@ -106,6 +111,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Odd Die | One die; an odd face (1, 3 or 5) pays 0.92:1 (stake back too); an even face loses | 96.0000% exact (`node tools/simulate-odddie.mjs`, enumerates all six faces) |
 | Both Big | Roll two dice; both show 5 or 6 (4 of 36 rolls) pays 7.64:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-bothbig.mjs`, enumerates all 36 rolls) |
 | Either Big | Roll two dice; at least one shows 5 or 6 (20 of 36 rolls) pays 0.73:1 (stake back too); otherwise loses | 96.1111% exact (`node tools/simulate-eitherbig.mjs`, enumerates all 36 rolls) |
+| Either Big Boost (player-favoured) | Roll two dice; at least one shows 5 or 6 pays 0.84:1 (stake back too), about 102%: 102.2222% | 102.2222% exact (`node tools/simulate-eitherbig.mjs`, enumerates all 36 rolls) |
 | Just One Big | Roll two dice; exactly one shows 5 or 6 (16 of 36 rolls) pays 1.16:1 (stake back too); none or both loses | 96.0000% exact (`node tools/simulate-justonebig.mjs`, enumerates all 36 rolls) |
 | Mixed Coins | Two fair coins; one heads and one tails (2 of 4 outcomes) pays 0.92:1 (stake back too); matching faces lose | 96.0000% exact (`node tools/simulate-mixedcoins.mjs`, enumerates all four outcomes) |
 | Lone One | Roll three dice; exactly one shows a 1 (75 of 216 rolls) pays 1.76:1 (stake back too); none or two or more loses | 95.8333% exact (`node tools/simulate-loneone.mjs`, enumerates all 216 rolls) |
@@ -120,7 +126,9 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Lone One Boost (player-favoured) | Lone One dice at 1.94:1 for exactly one 1 | 102.0833% exact (`node tools/simulate-loneone.mjs`) |
 | Small Doubles | Roll two dice; a double of 1, 2 or 3 (3 of 36 rolls) pays 10.52:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-smalldoubles.mjs`, enumerates all 36 rolls) |
 | No Six | Roll three dice; none shows a 6 (125 of 216 rolls) pays 0.66:1 (stake back too); any 6 loses | 96.0648% exact (`node tools/simulate-nosix.mjs`, enumerates all 216 rolls) |
+| No Six Boost (player-favoured) | Roll three dice; none shows a 6 pays 0.76:1 (stake back too), about 102%: 101.8519% | 101.8519% exact (`node tools/simulate-nosix.mjs`, enumerates all 216 rolls) |
 | Dice Thirteen | Roll three dice; a total of exactly 13 (21 of 216 rolls) pays 8.9:1 (stake back too); any other total loses | 96.2500% exact (`node tools/simulate-dicethirteen.mjs`, enumerates all 216 rolls) |
+| Dice Thirteen Boost (player-favoured) | Roll three dice; a total of exactly 13 pays 9.49:1 (stake back too), about 102% | 101.9861% exact (`node tools/simulate-dicethirteen.mjs`, enumerates all 216 rolls) |
 | Both Black | Two cards; both black (650 of 2,652 ordered pairs) pays 2.92:1 (stake back too); any red card loses | 96.0784% exact (`node tools/simulate-bothblack.mjs`, enumerates all 2,652 ordered pairs) |
 | Pick a Coin | Three coins; one hides the win, placed at random when you play. Picking it pays 1.88:1 (stake back too); the other two lose | 96.0000% exact (`node tools/simulate-pickcoin.mjs`, enumerates all choices) |
 | Pick a Card | Four cards; one hides the win, placed at random when you play. Picking it pays 2.84:1 (stake back too); the other three lose | 96.0000% exact (`node tools/simulate-pickcard.mjs`, enumerates all choices) |
@@ -139,6 +147,17 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Five Faces | Choose five faces of a die; if one of them comes up (5 in 6) it pays 0.15:1 (stake back too); the face you left out loses | 95.8333% exact (`node tools/simulate-fivefaces.mjs`, enumerates all choices and rolls) |
 | Heads and High | Flip a coin and roll a die; heads with a 4, 5 or 6 (3 of 12 combinations) pays 2.84:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-headshigh.mjs`, enumerates all 12 combinations) |
 | Heads and Red | Flip a coin and draw a card; heads with a red card (1 in 4 combinations) pays 2.84:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-headsred.mjs`, enumerates all 104 combinations) |
+| Lucky Doubles Boost (player-favoured) | Lucky Doubles at a 102% return: any double pays 5.12:1 (stake back too) | 102.0000% exact (`node tools/simulate-doubles.mjs`, enumerates all 36 rolls) |
+| Low Dice Boost (player-favoured) | Low Dice at a 102% return: a total of 4 or less pays 5.12:1 (stake back too) | 102.0000% exact (`node tools/simulate-lowdice.mjs`, enumerates all 36 rolls) |
+| Suit Hunt Boost (player-favoured) | Suit Hunt at a 102% return: your suit pays 3.08:1 (stake back too) | 102.0000% exact (`node tools/simulate-suithunt.mjs`, enumerates all suit and card pairs) |
+| Ace or King Boost (player-favoured) | Ace or King at a 102% return: an ace or a king pays 5.63:1 (stake back too) | 102.0000% exact (`node tools/simulate-aceorking.mjs`, enumerates all 52 cards) |
+| Heads and Red Boost (player-favoured) | Heads and Red at a 102% return: heads with a red card pays 3.08:1 (stake back too) | 102.0000% exact (`node tools/simulate-headsred.mjs`, enumerates all 52 cards and both coin faces) |
+| Just One Big Boost (player-favoured) | Just One Big at 102.22%: exactly one 5 or 6 pays 1.3:1 (stake back too) | 102.2222% exact (`node tools/simulate-justonebig.mjs`, enumerates all 36 rolls) |
+| Any Pair Boost (player-favoured) | Any Pair at 102.22%: two or three alike pays 1.3:1 (stake back too) | 102.2222% exact (`node tools/simulate-anypair.mjs`, enumerates all 216 rolls) |
+| Top Card Boost (player-favoured) | Top Card at about 102%: a card of ten or higher pays 2.32:1 (stake back too) | 102.1538% exact (`node tools/simulate-topcard.mjs`, enumerates all 52 cards) |
+| Five Faces Boost (player-favoured) | Five Faces at about 101.67%: one of the five chosen faces pays 0.22:1 (stake back too) | 101.6667% exact (`node tools/simulate-fivefaces.mjs`, enumerates all choices and rolls) |
+| Both Low Boost (player-favoured) | Both Low at about 102%: both 5 or lower pays 6.12:1 (stake back too) | 102.0211% exact (`node tools/simulate-bothlow.mjs`, enumerates all 2,652 ordered pairs) |
+| Both High Boost (player-favoured) | Both High at about 102%: both 10 or higher pays 10.27:1 (stake back too) | 101.9910% exact (`node tools/simulate-bothhigh.mjs`, enumerates all 2,652 ordered pairs) |
 | Odd Total Boost (player-favoured) | Odd Total at a 102% return: an odd total pays 1.04:1 (stake back too) | 102.0000% exact (`node tools/simulate-oddtotal.mjs`, enumerates all 36 rolls) |
 | Mixed Coins Boost (player-favoured) | Mixed Coins at a 102% return: one head and one tail pays 1.04:1 (stake back too) | 102.0000% exact (`node tools/simulate-mixedcoins.mjs`, enumerates all four outcomes) |
 | Heads and High Boost (player-favoured) | Heads and High at a 102% return: heads with a 4, 5 or 6 pays 3.08:1 (stake back too) | 102.0000% exact (`node tools/simulate-headshigh.mjs`, enumerates all 12 combinations) |
@@ -169,6 +188,22 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Low Three Boost (player-favoured) | Low Three at about 102%: a total of 7 or less pays 5.29:1 (stake back too) | 101.9213% exact (`node tools/simulate-lowthree.mjs`, enumerates all 216 rolls) |
 | Low Three | Roll three dice; a total of 7 or less (35 of 216 rolls) pays 4.93:1 (stake back too); anything higher loses | 96.0880% exact (`node tools/simulate-lowthree.mjs`, enumerates all 216 rolls) |
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
+| Six Symbols | Pick one of six symbols; roll three dice. Each die showing your symbol pays 1.08:1 on your stake, with the stake back as well; no match loses | 96.1296% exact (`node tools/simulate-symbols.mjs`, enumerates all 216 rolls) |
+| Gem Rush 3D | The Gem Rush math on real 3D drum reels; same paytable as Gem Rush | 99.0000% (same paytable as Gem Rush, `node tools/simulate-slots-exact.mjs`) |
+| Bingo | Free play: a 5x5 card and 75 balls; no prizes | No return: free play. The rules are checked by `node tools/check-bingo.mjs` |
+| Coin Pusher | Free play: coins dropped onto a sliding plate; the count is for fun | No return: free play |
+| Gem Breaker | Free play: a breakout game; no tokens are staked | No return: free play |
+| Gem Catch | Free play: a catch game for points and XP | No return: free play |
+| Gem Pairs | Free play: a memory game for points and XP | No return: free play |
+| Gem Stack | Free play: drop gem blocks onto a tower; no tokens are staked | No return: free play |
+| Gem Swap | Free play: a match-three puzzle for points; no tokens are staked | No return: free play. The rules are checked by `node tools/check-swap.mjs` |
+| Lucky Numbers | Free play: pick six numbers from 49; the odds are shown, no prize money | No return: free play. The odds are checked by `node tools/check-lottery.mjs` |
+| Marble Race | Free play: back a marble; the physics decides the order | No return: free play |
+| Pachinko | Free play: drop balls through the pins into seven bins | No return: free play |
+| Penalty Shootout | Free play: shoot at a goal zone; the keeper dives at random | No return: free play. The kick rule is checked by `node tools/check-penalty.mjs` |
+| Quick Draw | Free play: tap when the stage turns green; points and XP only | No return: free play |
+| Stack Tower | Free play: stack the slabs; points and XP only | No return: free play |
+| Whack-a-Gem | Free play: whack the gems for points and XP only | No return: free play |
 
 Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time with
 `node tools/simulate-slots.mjs`, `node tools/simulate-holdwin.mjs`, `node tools/simulate-dice.mjs`, `node tools/simulate-crash.mjs`, `node tools/simulate-hilo.mjs`, `node tools/simulate-scratch.mjs`, `node tools/simulate-plinko.mjs`, `node tools/simulate-mines.mjs`, `node tools/simulate-keno.mjs`, `node tools/simulate-baccarat.mjs`, `node tools/simulate-craps.mjs`, `node tools/simulate-tcp.mjs`, `node tools/simulate-sicbo.mjs`, `node tools/check-lottery.mjs` and `node tools/simulate-bonus.mjs`.

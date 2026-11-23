@@ -97,7 +97,7 @@ export function mount(root, ctx) {
       message.textContent = `${faces.join(' · ')}. ${matches} match${matches > 1 ? 'es' : ''}! You win ${fmt(ret - stake)}.`;
       if (matches === 3) {
         coinShower(90);
-        winBanner('TRIPLE', ret - stake);
+        if (ret >= 10 * stake) winBanner('TRIPLE', ret - stake);
       }
     }
     busy = false;

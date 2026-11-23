@@ -262,7 +262,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
       if (!quiet) {
         winning = true;
         kit.cabinet.classList.add('winning');
-        sfx(wins.every((w) => w.type === 'scatter') ? 'chime' : 'win', wins.length); // a star scatter pays its own chime
+        sfx(wins.every((w) => w.type === 'scatter') ? 'chime' : wins.some((w) => w.type === 'line' && w.symbol === 'crown') ? 'bonus' : 'win', wins.length);
       }
       const seen = new Set();
       for (const w of wins) {

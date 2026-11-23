@@ -95,7 +95,7 @@ export function mount(root, ctx) {
       message.textContent = `${myTotal} to ${houseSum}! You win ${fmt(ret - stake)}.`;
       if (ret >= stake * 1.9) {
         coinShower(60);
-        winBanner('DUEL WON', ret - stake);
+        if (ret >= 10 * stake) winBanner('DUEL WON', ret - stake);
       }
     }
     busy = false;

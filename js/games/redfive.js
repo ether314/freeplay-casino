@@ -86,7 +86,7 @@ export function mountRedFive(root, ctx, { pay, title, subtitle, note }) {
       message.textContent = `${k} reds! You win ${fmt(ret - stake)}.`;
       if (k === 5) {
         coinShower(80);
-        winBanner('ALL RED', ret - stake);
+        if (ret >= 10 * stake) winBanner('ALL RED', ret - stake);
       }
     }
     busy = false;

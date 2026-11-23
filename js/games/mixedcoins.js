@@ -87,7 +87,7 @@ export function mountMixedCoins(root, ctx, { pay, title, subtitle, note }) {
       message.className = 'dice-message win';
       message.textContent = `${label}. Mixed! You win ${fmt(ret - stake)}.`;
       coinShower(40);
-      winBanner('MIXED', ret - stake);
+      if (ret >= 10 * stake) winBanner('MIXED', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

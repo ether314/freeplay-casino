@@ -241,3 +241,19 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 /* The dice and coin family (art lane): 43 games draw their dice or coins and the one-line message inside `.ck-screen`, an unstyled container, so the pieces sat straight on the page. Give them the lobby tile's crimson velvet tray, in a gold-rimmed panel like the Mines and Keno boards.
    `.game .ck-screen` out-ranks chuckaluck.css, which loads later. The message under the dice is light text on a dark part of the picture, and the small labels (HOUSE, YOU) take the lighter muted colour the felts use and the picture sits under a 38% dark scrim: on the plain velvet they measured 2.1 to 4.3:1. */
 .game .ck-screen { --muted: #f1ecfc; --gold2: #fff0b4; padding: 20px 16px 18px; border-radius: 22px; background: linear-gradient(rgba(16, 4, 12, 0.38), rgba(16, 4, 12, 0.38)), url('../assets/bg-dice.svg') center / cover no-repeat, linear-gradient(180deg, #3a1030, #1e0818); border: 2px solid rgba(247, 201, 72, 0.4); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45); }
+
+/* Gem Swap (art lane): a reef under the surface behind the gem board, and on its lobby tile. gemswap.css loads after this file and sets the board's own gradient, so `html .gw-board` (one more element
+   than the game's rule) takes the picture, and the old gradient is kept as the fallback behind it. The tile uses `.art.art-gemswap`, which beats the game's `.art-gemswap`. */
+html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }
+.art.art-gemswap { background: url('../assets/bg-swap.svg') center 60% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+
+/* Three newer games whose pieces sat on the bare page (art lane, 2026-11-23): each piece row is framed in a picture box, the way the other games' boards are. Vault Key (and its Boost, which
+   shares the `game vaultkey` root) gets the vault, Cherry Scatter (and its Boost) the gem backdrop of the slots, Longest Run (and its Boost) the velvet tray of the coin games. Each game's own
+   class on the root (`.game.vaultkey`) keeps the rules to these games; the boxes are framed in the lobby's gold. */
+.game.vaultkey .vk-cards, .game.vaultkey .vk-doors { background: url('../assets/bg-vault.svg') center / cover no-repeat, #1a0f3a; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
+.game.cherryscatter .cs-reels { background: url('../assets/bg-gem.svg') center / cover no-repeat, #1a0f3a; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
+.game.longestrun .lr-coins { background: url('../assets/bg-dice.svg') center / cover no-repeat, #2a1260; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
+/* the blank coins' question marks are set inline (#6a648e on #2a2740, 2.6:1 over the picture): a lighter lavender that is still dim, 5:1 */
+.game.longestrun .lr-coin[style*='color:#6a648e'] { color: #9d96c9 !important; }
+/* Suit Hunt and Ace or King (and their Boosts, which share the root class): one card on a bare page, so the card slot gets the card family's green felt in a gold-framed box (art lane, 2026-11-23). */
+.game.suithunt .hl-slot, .game.aceorking .hl-slot { background: url('../assets/bg-table.svg') center / cover no-repeat, #1a4a2e; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 16px; }

@@ -4,6 +4,8 @@
 import { valueOf } from './thirteen-math.js';
 
 export const PAY = 5.7;
+// Player-favoured variant: 6.12:1 profit, for a 102.00% return, exact.
+export const BOOST_PAY = 6.12;
 
 /** True for a value of 5 or less. */
 export const isLow = (card) => valueOf(card) <= 5;
@@ -12,4 +14,4 @@ export const isLow = (card) => valueOf(card) <= 5;
 export const bothLow = (a, b) => isLow(a) && isLow(b);
 
 /** Units returned for a stake and a result. Whole cents for whole-dollar stakes. */
-export const returnFor = (stake, won) => (won ? Math.round(stake * (1 + PAY)) : 0);
+export const returnFor = (stake, won, pay = PAY) => (won ? Math.round(stake * (1 + pay)) : 0);

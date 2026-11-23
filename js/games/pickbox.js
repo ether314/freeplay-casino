@@ -96,7 +96,7 @@ export function mountBox(root, ctx, { prizes: prizeList, title, subtitle, pays, 
       message.textContent = `${label(mult)}! You win ${fmt(ret - stake)}.`;
       if (mult >= 2.88) {
         coinShower(60);
-        winBanner('TOP BOX', ret - stake);
+        if (ret >= 10 * stake) winBanner('TOP BOX', ret - stake);
       }
     }
     busy = false;

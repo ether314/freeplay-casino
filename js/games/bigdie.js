@@ -89,7 +89,7 @@ export function mountBigDie(root, ctx, { pay, title, subtitle, note }) {
       message.textContent = `A ${face}! You win ${fmt(ret - stake)}.`;
       if (face === 6) {
         coinShower(40);
-        winBanner('SIX', ret - stake);
+        if (ret >= 10 * stake) winBanner('SIX', ret - stake);
       }
     }
     busy = false;

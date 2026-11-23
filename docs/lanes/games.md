@@ -19,6 +19,15 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Card Run Boost (three cards, player-favoured 31.02:1): 102.0004% exact over all 22,100 hands. `js/games/cardrun-boost.js`, shared screen in `cardrun.js`.
 - Card Run (three cards, three consecutive ranks): 96.0116% exact over all 22,100 hands. `js/games/cardrun.js`, `cardrun-math.js`, `tools/simulate-cardrun.mjs`.
 - Dice Run (three dice, three consecutive values): 96.0000% exact over all 216 rolls. `js/games/dicerun.js`, `dicerun-math.js`, `tools/simulate-dicerun.mjs`.
+- No Six Boost (101.8519%) and Either Big Boost (102.2222%): `js/games/{nosix,eitherbig}-boost.js`, shared screens in the base games.
+- Pick Three of Ten Boost (4.25:1 and 11.15:1, exact 102%): `js/games/pickthree-boost.js`, shared screen in `pickthree.js`.
+- Ace Hunt Boost (12.26:1, exact 102%), High Total Boost (10.02:1, 102.0370%), Dice Thirteen Boost (9.49:1, 101.9861%): `js/games/{acehunt,hightotal,dicethirteen}-boost.js`, shared screens in the base games.
+- Both Low Boost (6.12:1, 102.0211%) and Both High Boost (10.27:1, 101.9910%): the closest two-decimal pays to 102%. `js/games/{bothlow,bothhigh}-boost.js`, shared screens in the base games.
+- Five Faces Boost (one of five faces at 0.22:1 profit, 101.6667%): `js/games/fivefaces-boost.js`, shared screen in `fivefaces.js`.
+- Top Card Boost (a ten or higher at 2.32:1 profit, 102.1538%): `js/games/topcard-boost.js`, shared screen in `topcard.js`.
+- Just One Big Boost and Any Pair Boost (1.3:1 profit, 102.2222%): the closest two-decimal pay to 102%, so the boost is above 102%, not exact. `js/games/{justonebig,anypair}-boost.js`, shared screens in the base games.
+- Heads and Red Boost (1/4 at 3.08:1 profit): 102.0000% exact. `js/games/headsred-boost.js`, shared screen in `headsred.js`.
+- Lucky Doubles, Low Dice, Suit Hunt and Ace or King boosts (5.12:1, 5.12:1, 3.08:1, 5.63:1 profit): each 102.0000% exact. `js/games/{doubles,lowdice,suithunt,aceorking}-boost.js`, shared screens in the base games.
 - Odd Total Boost, Mixed Coins Boost, Heads and High Boost (1.04:1, 1.04:1, 3.08:1 profit): each 102.0000% exact. `js/games/{oddtotal,mixedcoins,headshigh}-boost.js`, shared screens in the base games.
 - Four Faces Boost and Tails and Even Boost (0.53:1 and 3.08:1 profit): each 102.0000% exact. `js/games/{fourfaces,tailseven}-boost.js`, shared screens in the base games.
 - Three Faces Boost, Seven or Eleven Boost, Same Half Boost (1.04:1, 3.59:1, 1.04:1 profit): each 102.0000% exact. `js/games/{threefaces,sevenoreleven,samehalf}-boost.js`, shared screens in the base games.
@@ -183,11 +192,25 @@ in the lobby and its simulator matches the README.
 - [x] Odd Total Boost: two dice, an odd total pays 1.04:1 profit (2.04× back), exactly 102.0000% (18/36 × 2.04).
 - [x] Mixed Coins Boost: two coins, one head pays 1.04:1 profit (2.04× back), exactly 102.0000% (2/4 × 2.04).
 - [x] Heads and High Boost: a coin and a die, heads with a 4, 5 or 6 pays 3.08:1 profit (4.08× back), exactly 102.0000% (3/12 × 4.08).
-- [ ] Lucky Doubles Boost: exactly 102.0000% at 5.12:1 profit (6/36 × 6.12).
-- [ ] Low Dice Boost: exactly 102.0000% at 5.12:1 profit (6/36 × 6.12).
-- [ ] Suit Hunt Boost: exactly 102.0000% at 3.08:1 profit (13/52 × 4.08).
-- [ ] Ace or King Boost: exactly 102.0000% at 5.63:1 profit (8/52 × 6.63).
-- [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
+- [x] Lucky Doubles Boost: exactly 102.0000% at 5.12:1 profit (6/36 × 6.12).
+- [x] Low Dice Boost: exactly 102.0000% at 5.12:1 profit (6/36 × 6.12).
+- [x] Suit Hunt Boost: exactly 102.0000% at 3.08:1 profit (13/52 × 4.08).
+- [x] Ace or King Boost: exactly 102.0000% at 5.63:1 profit (8/52 × 6.63).
+- [x] `tools/check-sfx.mjs`: every sound name the games call exists in `js/audio.js`. Passes (20 names); a misspelled name fails it (checked with a deliberate typo).
+- [x] Win banner on Lucky Doubles (DOUBLE SIX) and Low Dice (SNAKE EYES). Decision: keep. The banner fires only on a double six or snake eyes (1 roll in 36), not on every win, so it is a deliberate celebration and the Roll button is covered rarely. Ace or King and Suit Hunt were different: their banner fired on most wins, so they were gated at 10×.
+- [x] Phone width at 320px: all 34 games-lane routes added this session show no sideways overflow (headless, `narrow` check).
+- [x] Space-key check: on 14 table and dice games, pressing Space starts a round (the `onSpace` hotkey), verified in a headless browser, with no errors.
+- [x] Boost pairing: every boost tile in the lobby (48) has its base game in the lobby. Two of them, Over or Under Seven Boost and Lucky Five Boost, had no README row; rows are added with the figures their simulators print (102.0833% and 101.9506%).
+- [x] Boost pairing, both ways: all 52 lobby boost tiles have a README row, and every README player-favoured row is a lobby game (Boost Dice, Coin Flip and Lucky Wheel are player-favoured under their own names).
+- [x] Rerun `stardouble` on its own: passes (the earlier error came from a merge in progress). Note: Star Double has no boost; the rerun name was a typo. its one error in the background run ("Unexpected token '<<'") came from loading files during a merge, and it passes when rerun on its own.
+- [x] The 320px overflow check over every lobby route (174 routes, run while the regression pass was still going): no sideways overflow.
+- [x] README gap: 18 lobby games had no README row under the same name. Checked one by one: Six Symbols (paid, 96.1296%) and Gem Rush 3D (same paytable as Gem Rush) got rows with their simulator figures; 14 free-play games got a row saying there is no return, with the rule checker named where one exists (Bingo, Gem Swap, Lucky Numbers, Penalty Shootout). Gem Rush and Vault Rush already had rows under longer names.
+- [x] Run `node tools/simulate-all.mjs` after the Heads and Red batch: 92 pass, 0 fail, 0 error, 10 rows with no exact figure.
+- [x] No Six Boost: 125 of 216 rolls (no six on three dice) at 0.76:1 profit, 101.8519% (done).
+- [x] Either Big Boost: two dice, at least one 5 or 6, at 0.84:1 profit, 102.2222% (done).
+- [x] Regression pass over all lobby routes (`GAMES=all`, 152 unique routes): one error, the `stardouble` transient (passes on rerun), and 14 routes with no action button in the smoke test. Of those, Suit Hunt, Ace or King, Top Card and Ace Hunt were played with a Draw check (no errors); the rest are free play or need their own check (see the next item).
+- [x] Custom check for the two paid routes the smoke test cannot press: European Roulette and Pick a Three of Ten (8 rounds each, headless, no errors; Roulette spins with results, Pick Three pays on two matches). Play 12 rounds each with their own buttons in a headless browser and report messages and page errors.
+- [x] Regression pass (superseded: the run finished, see above): the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
 
 ## Merging
 
@@ -198,3 +221,10 @@ in the lobby and its simulator matches the README.
 ## Goal changes
 
 - None. The slot type was missing in the first pass; Triple Seven fills it, so the goal is unchanged.
+
+## Backlog (round after the banner rule)
+
+- [x] `tools/check-blurbs.mjs`: each lobby blurb's return figure agrees with its README row at the blurb's own precision (161 checked, 0 mismatches; Star Double's 96.175% rounds to its blurb's 96.18%).
+- [x] Simulator check after the latest boosts: 92 pass, 0 fail, 0 error, 10 with no exact figure.
+- [ ] Second full regression (`GAMES=all`, started after the banner change; progress file `scratchpad/regress-2.jsonl`). Read the final result and record it here: count of routes, errors, and any route that needs a custom check.
+- [ ] Star Double Boost: stars are wild and double a win. Find a player-favoured paytable that lands exactly on 102% with its simulator (`tools/simulate-stardouble.mjs`), then wire it like the other boosts.

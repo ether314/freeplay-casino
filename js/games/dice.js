@@ -186,7 +186,7 @@ export function mount(root, ctx) {
       message.textContent = `Rolled ${r}. You win ${fmt(ret - stake)}!`;
       if (ret >= stake * 10) {
         coinShower(80);
-        winBanner('BIG ROLL', ret - stake);
+        if (ret >= 10 * stake) winBanner('BIG ROLL', ret - stake);
       }
     }
 

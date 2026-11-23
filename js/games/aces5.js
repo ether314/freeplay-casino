@@ -86,7 +86,7 @@ export function mount(root, ctx) {
       message.textContent = `${k} aces! You win ${fmt(ret - stake)}.`;
       if (k >= 3) {
         coinShower(k === 4 ? 150 : 90);
-        winBanner(k === 4 ? 'FOUR ACES' : 'THREE ACES', ret - stake);
+        if (ret >= 10 * stake) winBanner(k === 4 ? 'FOUR ACES' : 'THREE ACES', ret - stake);
       }
     }
     busy = false;

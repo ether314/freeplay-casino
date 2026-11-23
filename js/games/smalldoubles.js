@@ -90,7 +90,7 @@ export function mountSmallDoubles(root, ctx, { pay, title, subtitle, note }) {
       message.className = 'dice-message win';
       message.textContent = `${label}. A small double! You win ${fmt(ret - stake)}.`;
       coinShower(40);
-      winBanner('DOUBLE', ret - stake);
+      if (ret >= 10 * stake) winBanner('DOUBLE', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

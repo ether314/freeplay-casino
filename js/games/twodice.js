@@ -98,7 +98,7 @@ export function mountTwoDice(root, ctx, { num, title, subtitle, note }) {
       message.textContent = `${faces.join(' · ')} = ${total}! You win ${fmt(ret - stake)}.`;
       if (ret >= stake * 10) {
         coinShower(70);
-        winBanner('LUCKY TOTAL', ret - stake);
+        if (ret >= 10 * stake) winBanner('LUCKY TOTAL', ret - stake);
       }
     }
     busy = false;

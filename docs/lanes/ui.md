@@ -24,7 +24,7 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-Review cursor: starpair
+Review cursor: cherryscatterboost
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -41,6 +41,8 @@ Review cursor: starpair
 
 ## Log (one line per pass)
 
+- 2026-11-23: Rules changed by the owner: a finished section of the backlog is merged to `main` at once and the next section starts in the same turn (`docs/lanes/README.md`, "Keep moving: merge at every section"; the Stop hook text says the same).
+- 2026-11-23: Contrast re-run on the merged tree (173 routes at 390 and 1280 px, 346 screens): clean. Screenshot review after `starpair`: Vault Key, Vault Key Boost, Cherry Scatter, Cherry Scatter Boost and Lowthree Boost at 390 and 1280 px. No clipping, overflow or cramped text. Polish left for item 3: the Vault Key card grid is 4 cards over 3, and the 3 are centred, so the second row does not line up with the first; on desktop the cards are small for the space around them.
 - 2026-11-23: Reduced motion checked in the headless browser with `reducedMotion: 'reduce'`. The ambient gold dust is off (`js/fx.js` checks at start), the global rule in `css/app.css` cuts CSS animations and transitions, and the lobby tile hover still lifted 6px and swept its shine across the tile. Fixed: under reduced motion a hovered tile stays where it is and its shine stays at rest; the gold frame and glow still show the hover. Verified: normal hover unchanged (lift 6px, shine sweeps), reduced hover has no transform on the tile and the shine at -378px (off the edge).
 - 2026-11-23: Keyboard audit added as `node tools/ui/audit.cjs keyboard --report FILE`: Tab through every screen, every visible control must be reached, and each focused control must show an outline. Clean on 173 screens at 1280 px. A positive control (the global focus ring removed in a scratch copy) reports 13 controls on two screens, so the check can fail. A focus test that compares the outline before and after focus was dropped: the selected roulette chip already has a gold outline, so it cannot tell the two states apart.
 - 2026-11-23: Contrast audit added as `node tools/ui/audit.cjs contrast --report FILE` (see `docs/lanes/README.md`). It samples the pixels behind each line, not the CSS colour, because the lobby and most games sit on gradients and art. The first full run flagged real text and was fixed: the roulette zero (green lightened to 4.5:1), the roulette "TOTAL BET" and other muted labels (`--muted` lightened from `#b3a8dc` to `#d0c8f0`), the "NEW"/"BOOSTED"/"FREE PLAY" badges (text darkened). Card suits in the hero art are `aria-hidden` (decoration). Result: clean on 302 screens at 390 and 1280 px.

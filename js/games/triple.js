@@ -93,7 +93,7 @@ export function mountTriple(root, ctx, { pay, title, subtitle, pays, note }) {
       message.textContent = `Win! You win ${fmt(ret - stake)}.`;
       if (profit >= pay.bell) {
         coinShower(profit >= pay.seven ? 120 : 60);
-        winBanner(profit >= pay.seven ? 'TRIPLE SEVEN' : 'TRIPLE', ret - stake);
+        if (ret >= 10 * stake) winBanner(profit >= pay.seven ? 'TRIPLE SEVEN' : 'TRIPLE', ret - stake);
       }
     }
     busy = false;

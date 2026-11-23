@@ -111,7 +111,7 @@ export function mount(root, ctx) {
       sfx('cashout');
       if (ret >= stake * 10) {
         coinShower(60);
-        winBanner('DRAGON TIGER', ret - stake);
+        if (ret >= 10 * stake) winBanner('DRAGON TIGER', ret - stake);
       }
     }
     message.className = 'dice-message ' + (kind === 'win' ? 'win' : kind === 'lose' ? 'lose' : '');

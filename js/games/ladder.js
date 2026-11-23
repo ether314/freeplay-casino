@@ -120,7 +120,7 @@ export function mountLadder(root, ctx, { target, title, subtitle, note, p = P_HO
       message.textContent = `${top ? 'Top of the ladder' : `Cashed out after ${k} rung${k > 1 ? 's' : ''}`}! You win ${fmt(ret - stake)}.`;
       if (top) {
         coinShower(90);
-        winBanner('TOP RUNG', ret - stake);
+        if (ret >= 10 * stake) winBanner('TOP RUNG', ret - stake);
       }
     }
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

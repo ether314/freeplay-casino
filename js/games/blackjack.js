@@ -1,7 +1,7 @@
 // Blackjack: 6 decks, dealer stands on all 17s, blackjack pays 3:2, double on any two cards.
 // (No split, insurance or surrender yet.)
 import { h, fmt, sleep, toast, CURRENCY } from '../ui.js';
-import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
+import { coinShower, resultGlow, spinning } from '../fx.js';
 import { sfx } from '../audio.js';
 import { createBlackjackScene } from '../bj3d.js';
 import { webglAvailable } from '../three-kit.js';
@@ -241,8 +241,7 @@ export function mount(root, ctx) {
     const profit = ret - wager;
     say(kind === 'win' ? `${text}  +${fmt(profit)}` : text, kind);
     if (pbj && kind === 'win') {
-      coinShower(70);
-      winBanner('BLACKJACK', profit);
+      coinShower(70); // a natural pays 1.5:1: the banner is for returns of ten times the stake or more only
     }
     if (scene) await scene.resolveBet(kind === 'win' ? (pbj ? 'bj' : 'win') : kind);
     phase = 'bet';

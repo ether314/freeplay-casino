@@ -91,7 +91,7 @@ export function mount(root, ctx) {
       message.textContent = `Win! You win ${fmt(ret - stake)}.`;
       if (profit >= PAY.seven) {
         coinShower(profit >= PAY.crown ? 120 : 70);
-        winBanner(profit >= PAY.crown ? 'THREE CROWNS' : 'BIG WIN', ret - stake);
+        if (ret >= 10 * stake) winBanner(profit >= PAY.crown ? 'THREE CROWNS' : 'BIG WIN', ret - stake);
       }
     }
     busy = false;

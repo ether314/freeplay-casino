@@ -91,7 +91,7 @@ export function mountBothBig(root, ctx, { pay, title, subtitle, note }) {
       message.textContent = `${label}. Both big! You win ${fmt(ret - stake)}.`;
       if (faces[0] === 6 && faces[1] === 6) {
         coinShower(70);
-        winBanner('DOUBLE SIX', ret - stake);
+        if (ret >= 10 * stake) winBanner('DOUBLE SIX', ret - stake);
       }
     }
     busy = false;

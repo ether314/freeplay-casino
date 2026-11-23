@@ -104,7 +104,7 @@ export function mount(root, ctx) {
       sfx('cashout');
       if (ret >= stake * 5) {
         coinShower(60);
-        winBanner('SIC BO', ret - stake);
+        if (ret >= 10 * stake) winBanner('SIC BO', ret - stake);
       }
     } else if (ret === stake) sfx('click');
     else sfx('lose');

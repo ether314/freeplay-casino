@@ -91,7 +91,7 @@ export function mountSevenorEleven(root, ctx, { pay, title, subtitle, note }) {
       message.className = 'dice-message win';
       message.textContent = `${label}. ${total === 11 ? 'Yo-leven' : 'Seven'}! You win ${fmt(ret - stake)}.`;
       coinShower(40);
-      winBanner('SEVEN OR ELEVEN', ret - stake);
+      if (ret >= 10 * stake) winBanner('SEVEN OR ELEVEN', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

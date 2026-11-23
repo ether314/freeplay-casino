@@ -86,7 +86,7 @@ export function mount(root, ctx) {
       message.textContent = `${k} faces! You win ${fmt(ret - stake)}.`;
       if (k === 3) {
         coinShower(70);
-        winBanner('ALL FACES', ret - stake);
+        if (ret >= 10 * stake) winBanner('ALL FACES', ret - stake);
       }
     }
     busy = false;

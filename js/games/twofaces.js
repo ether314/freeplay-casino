@@ -107,7 +107,7 @@ export function mountTwoFaces(root, ctx, { pay, title, subtitle, note }) {
       message.className = 'dice-message win';
       message.textContent = `Face ${face}! You win ${fmt(ret - stake)}.`;
       coinShower(40);
-      winBanner('TWO FACES', ret - stake);
+      if (ret >= 10 * stake) winBanner('TWO FACES', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

@@ -12,7 +12,18 @@ const CHIPS = [100, 500, 1000, 5000];
 const RANK = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
 const SYMS = ['♠', '♥', '♦', '♣'];
 
+/** The base game: Heads and Red at 96%. */
 export function mount(root, ctx) {
+  return mountHeadsandRed(root, ctx, {
+    pay: PAY,
+    title: 'Heads and Red',
+    subtitle: 'Coin and card · 96% return',
+    note: 'One coin and one card. Heads with a red card (hearts or diamonds, one in four combinations) pays 2.84 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average. Play money.',
+  });
+}
+
+/** Shared by Heads and Red (96%) and its player-favoured variant: same coins and rule, different pay and labels. */
+export function mountHeadsandRed(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -62,7 +73,7 @@ export function mount(root, ctx) {
     const suit = SYMS[Math.floor(card / 13)];
     cardSlot.replaceChildren(h('div', { class: 'hl-card flip-in' + (isRed(card) ? ' red' : ''), style: 'width:96px;height:140px' }, h('span', { class: 'hl-r', text: rank }), h('span', { class: 'hl-s', text: suit })));
     const won = headsAndRed(heads, card);
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     const label = `${heads ? 'Heads' : 'Tails'} · ${rank}${suit}`;
@@ -79,7 +90,7 @@ export function mount(root, ctx) {
       message.className = 'dice-message win';
       message.textContent = `${label}. Heads and red! You win ${fmt(ret - stake)}.`;
       coinShower(40);
-      winBanner('HEADS AND RED', ret - stake);
+      if (ret >= 10 * stake) winBanner('HEADS AND RED', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
@@ -91,11 +102,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game headsred' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Heads and Red' }), h('span', { class: 'muted small', text: 'Coin and card · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'hl-row', style: 'gap:18px;justify-content:center' }, coinEl, cardSlot), message),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Heads and a red card · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Anything else · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Heads and a red card · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Anything else · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), playBtn)),
-      h('p', { class: 'hint', text: 'One coin and one card. Heads with a red card (hearts or diamonds, one in four combinations) pays 2.84 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

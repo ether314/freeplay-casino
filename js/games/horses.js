@@ -106,7 +106,7 @@ export function mount(root, ctx) {
       message.textContent = `Horse ${winner + 1} wins! You win ${fmt(ret - stake)}.`;
       if (ret >= stake * 5) {
         coinShower(70);
-        winBanner('PHOTO FINISH', ret - stake);
+        if (ret >= 10 * stake) winBanner('PHOTO FINISH', ret - stake);
       }
     }
     busy = false;

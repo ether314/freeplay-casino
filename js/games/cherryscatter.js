@@ -99,7 +99,7 @@ export function mountCherryScatter(root, ctx, { pay, title, subtitle, note }) {
       message.textContent = `${cherries} cherries! You win ${fmt(ret - stake)}.`;
       if (cherries >= 5) {
         coinShower(cherries === 6 ? 120 : 60);
-        winBanner(cherries === 6 ? 'SIX CHERRIES' : 'CHERRY WIN', ret - stake);
+        if (ret >= 10 * stake) winBanner(cherries === 6 ? 'SIX CHERRIES' : 'CHERRY WIN', ret - stake);
       } else {
         coinShower(30);
       }

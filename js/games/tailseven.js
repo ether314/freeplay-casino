@@ -94,7 +94,7 @@ export function mountTailsandEven(root, ctx, { pay, title, subtitle, note }) {
       message.className = 'dice-message win';
       message.textContent = `${label}. Tails and even! You win ${fmt(ret - stake)}.`;
       coinShower(40);
-      winBanner('TAILS AND EVEN', ret - stake);
+      if (ret >= 10 * stake) winBanner('TAILS AND EVEN', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

@@ -199,3 +199,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 Run the app with `docker compose up -d --build` and open `http://localhost:8082` (hard-refresh with Ctrl+F5 after changes),
 or with `python3 -m http.server 8082`. Then work through the list above and update this file.
+
+## Win banner over the next button (open question for the feel lane)
+
+- [ ] A round that returns 10 times the stake or more shows the big-win banner for about four seconds, and the banner covers the next button. On games whose 10× wins are common (Ace Hunt about one round in 13, High Total and Both High about one in ten), the next round waits for it. Question: should the banner stop blocking input (for example, dismiss on the next press, or show only the amount), or stay as it is? The games lane now follows the 10× rule everywhere; this is for the feel lane to decide. Not checked by a person.

@@ -81,7 +81,7 @@ export function mountLoneOne(root, ctx, { pay, title, subtitle, note }) {
       message.className = 'dice-message win';
       message.textContent = `${label}. Exactly one 1! You win ${fmt(ret - stake)}.`;
       coinShower(40);
-      winBanner('LONE ONE', ret - stake);
+      if (ret >= 10 * stake) winBanner('LONE ONE', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));

@@ -12,7 +12,18 @@ const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const ROLL_MS = 900;
 
+/** The base game: Dice Thirteen at 96%. */
 export function mount(root, ctx) {
+  return mountDiceThirteen(root, ctx, {
+    pay: PAY,
+    title: 'Dice Thirteen',
+    subtitle: 'Three dice · 96% return',
+    note: 'Three dice. A total of exactly 13 (21 of 216 rolls) pays 8.9 to 1 on your stake, with the stake back. Any other total loses. The return is 96.25% on average. Play money.',
+  });
+}
+
+/** Shared by Dice Thirteen (96%) and its player-favoured variant: same dice and rule, different pay and labels. */
+export function mountDiceThirteen(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -63,7 +74,7 @@ export function mount(root, ctx) {
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
     const total = faces[0] + faces[1] + faces[2];
     const won = totals13(faces[0], faces[1], faces[2]);
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     const label = `${faces.join(' · ')} = ${total}`;
@@ -80,7 +91,7 @@ export function mount(root, ctx) {
       message.className = 'dice-message win';
       message.textContent = `${label}. Exactly ${TARGET}! You win ${fmt(ret - stake)}.`;
       coinShower(60);
-      winBanner('THIRTEEN', ret - stake);
+      if (ret >= 10 * stake) winBanner('THIRTEEN', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
@@ -92,11 +103,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game dicethirteen' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Dice Thirteen' }), h('span', { class: 'muted small', text: 'Three dice · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, diceEls), message),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Total exactly ${TARGET} · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Any other total · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Total exactly ${TARGET} · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Any other total · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: `Three dice. A total of exactly ${TARGET} (21 of 216 rolls) pays 8.9 to 1 on your stake, with the stake back. Any other total loses. The return is 96.25% on average. Play money.` }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

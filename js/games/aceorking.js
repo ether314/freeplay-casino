@@ -13,7 +13,18 @@ const RANK = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
 const SYMS = ['♠', '♥', '♦', '♣'];
 const FLIP_MS = 600;
 
+/** The base game: Ace or King at 96%. */
 export function mount(root, ctx) {
+  return mountAceorKing(root, ctx, {
+    pay: PAY,
+    title: 'Ace or King',
+    subtitle: 'One card · 96% return',
+    note: 'One card from a full deck. Eight of the 52 are aces or kings. Either pays 5.24 to 1 on your stake, with the stake back. Any other card loses. The return is 96% on average. Play money.',
+  });
+}
+
+/** Shared by Ace or King (96%) and its player-favoured variant: same coins and rule, different pay and labels. */
+export function mountAceorKing(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -61,7 +72,7 @@ export function mount(root, ctx) {
     slot.replaceChildren(h('div', { class: 'hl-card flip-in' + (red ? ' red' : ''), style: 'width:110px;height:160px' }, h('span', { class: 'hl-r', text: rank }), h('span', { class: 'hl-s', text: suit })));
     if (!reducedMotion()) await sleep(FLIP_MS / 2);
     const won = isAceOrKing(card);
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (!won) {
@@ -77,7 +88,7 @@ export function mount(root, ctx) {
       message.className = 'dice-message win';
       message.textContent = `${rank}${suit}! You win ${fmt(ret - stake)}.`;
       coinShower(50);
-      winBanner('ACE OR KING', ret - stake);
+      if (ret >= 10 * stake) winBanner('ACE OR KING', ret - stake);
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
@@ -89,12 +100,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game aceorking' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Ace or King' }), h('span', { class: 'muted small', text: 'One card · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'hl-row', style: 'justify-content:center' }, slot),
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `An ace or a king · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Any other card · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `An ace or a king · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Any other card · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), drawBtn)),
-      h('p', { class: 'hint', text: 'One card from a full deck. Eight of the 52 are aces or kings. Either pays 5.24 to 1 on your stake, with the stake back. Any other card loses. The return is 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

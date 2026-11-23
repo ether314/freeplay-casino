@@ -229,10 +229,136 @@ Open, in order:
     0.77. Smoke on pride and slots, no errors.
 25. DONE (2026-11-23): the lobby search box plays a soft tick when it gets focus (`js/fx.js`, focusin on `.game-search`).
     Measured: focus tick peak 0.065 against silence near 0.02.
-26. OPEN: a bonus loop for Vault Hold & Win. While the respins run, the Vault track carries on; give the feature its own
-    short loop or a lift in tempo, in `js/audio.js` with a call from `vault3d.js` or `vaultrush.js` (one line, games lane).
-27. OPEN: a full smoke run on the current `main`. The last full run covered 22 routes; routes added since are untested by
+26. OPEN, blocked on a games-lane hook: a bonus loop for Vault Hold & Win. The Hold & Win board (`.hw-board`, `.hw-title`) is
+    built at mount and never removed, so the page cannot tell when a bonus starts. A one-line class toggle on the vault stage
+    when the feature starts and ends (in `js/games/vaultrush.js` and `js/games/vault3d.js`) would let `fx.js` switch to a
+    faster copy of the Vault track. Needs the games lane's OK, or a note in its backlog.
+27. DONE (2026-11-23): a full smoke run on the current `main`: 177 routes (every lobby route plus the Sins), no page or console
+    errors. Run with `GAMES=all SMOKE_JOBS=12 PROGRESS=<file>`.
+    (The older text followed.) Full-run item below. The last full run covered 22 routes; routes added since are untested by
     the smoke test, so run them in batches with `PROGRESS` and record any errors here.
+28. DONE (2026-11-23): a new best in a mini-game plays the win fanfare, not the cash-out (`js/fx.js` reads the result
+    overlay's heading). Checked on a first stack round, which ends with "New best!" (the heading is read; the sound
+    choice follows from it).
+29. DONE (2026-11-23): coin showers clean up. Four showers at once showed four canvases, and all four were gone 6 s later.
+30. DECIDED (2026-11-23): no count-up tick. `winBanner` starts the big-win fanfare, which lasts about two seconds and covers the
+    count. A tick every 150 ms under it was measured as one burst, so it adds nothing. The fanfare is the celebration.
+31. DONE (2026-11-23): memory card flips. A flip was measured at the silence floor (0.02); it now plays the card sound (`js/fx.js`, the delegated click on `.gp-card`). Measured: flip peak 0.08.
+32. DONE (2026-11-23): round starts. Reaction's pad chimes the moment it turns green (peak 0.44 against a silent 0.02). Every
+    mini-game's round start plays a chip (`js/fx.js`, the overlay watcher). Memory's start was silent (peak 0) and now
+    measures 0.15.
+33. DONE (2026-11-23): level up. `js/fx.js` plays the win fanfare and 16 sparkles on `.pg-level` when its number
+    rises (the lobby's progress card). The detector was checked by changing the level text to "Level 2" (fanfare and 16
+    sparks). The real path did not show it: after a round that took XP from 24 to 25, the card still read "Level 1".
+34. DONE (2026-11-23): the real XP path. The card was fine: seeding the XP after load was overwritten by the app's own save. Seeded
+    before load (an init script), one finished round took the level from 1 to 2 (XP 24 to 35 with an achievement). Sparks peaked
+    at 30: the level-up's 16 plus the achievement's 14.
+35. DONE (2026-11-23), narrower than first planned: a line that the crown wild pays by itself (five crowns, `w.symbol ===
+    'crown'`) plays the bonus sound instead of the win fanfare, in `js/games/slotkit.js` and `js/games/gem3d.js` (one line each,
+    games lane, noted in the commit). A line that a wild only fills in (say, lemons with a crown on one reel) still plays
+    the win sound; the win record does not say which cells were wilds. Measured: a forced five-crown win peaked 0.50 before
+    and 0.51 after, because that win is worth over ten times the stake and the big-win fanfare plays over it. The change
+    matters on small crown-paid wins, which were not forced here. Smoke on slots and gem3d, no errors.
+36. DONE (2026-11-23): item 35 on a small crown win. Stops 19, 12, 9, 0, 0 give three crowns paying 2.5x the stake, a single
+    win. With the bonus sound it peaks at 0.57. The win sound measured 0.46 and the bonus 0.51 in the earlier audits, so the
+    change is in the sound's character, not its level. Judging whether the bonus sound fits a small win needs a listening check.
+37. DONE (2026-11-23): sound cues under reduced motion. With `prefers-reduced-motion: reduce`, the level-up fanfare peaks at
+    0.51 and the unlock chime at 0.34, so the sounds play; only the sparkles are removed.
+38. DONE (2026-11-23): touch. With the sound-event log (item 39), a tap on a lobby tile plays one `click` and no tick; a mouse
+    click plays a hover `tick` and then the `click`. Both as designed.
+39. DONE (2026-11-23): a sound-event log for tests. `window.__sfxLog = []` in a page records each `sfx` call (name and time) in
+    `js/audio.js`; off by default, so a player sees no change. Add an opt-in list in `js/audio.js` (off by default, `window.__sfxLog` when a test turns it
+    on) that records each `sfx` name and time. Tests can then count sounds per event, which closes item 38.
+40. DECIDED (2026-11-23): keep both. The hover tick fires when the pointer enters a tile; the click fires on press. In
+    automation the two came 54 ms apart, because the move and press are instant. A person takes well over 100 ms between
+    entering and pressing, so the two read as separate feedback (enter, then press), not a double. The tick is soft (peak
+    about 0.07, against 0.07 for the click); both stay.41. DONE (2026-11-23): keno hits. A drawn ball that is one of your picks rings a chime (`js/fx.js`, watching `.kn-ball.hit`
+    being added). A played round: 20 draw ticks and 2 hit chimes, the rest silent beyond the tick.
+42. DONE (2026-11-23): keno has its own loop, Lucky Draw (E-flat major, 92 bpm, a vibes lead), in `js/audio.js`, mapped by one
+    line in `js/main.js`. Checked: keno starts Lucky Draw, plinko keeps Gem Rush. The track's mean level is 0.38, a little
+    above the others (0.24 to 0.35); whether that is too loud needs a listening check.
+43. DONE (2026-11-23): the scratch card reveal. A card revealed in full plays a scratch sound for each square, then the lose
+    sound for a card with no win (checked with the sound log: 9 scratches, then `lose`). A winning card ends on the win sound
+    by the same code path, checked by reading `js/games/scratch.js`.
+44. DONE (2026-11-23): plinko's landing. A round that pays five to ten times the stake on the plinko route plays a coin sound
+    on top of the bin's cash-out (`js/fx.js`, the store watcher, scoped to `#/plinko`). Checked with the sound log: a 6x round
+    plays `coins`; a 2x round does not. The 10x-and-up case keeps the big-win shower and banner.
+
+45. DONE (2026-11-23): mines. A mine hit (forced: all draws zero, first cell clicked) plays six or more safe ticks, then one
+    `bust`. No lose sound doubles it: the store watcher only glows on a loss. The one `chime` after the bust is an achievement
+    toast (mines.js plays no chime, and the other chime callers do not apply here).
+46. DECIDED (2026-11-23): a push keeps the soft click. A push is neither a win nor a loss: the stake comes back, so a chime
+    would suggest a win. The click acknowledges the round without a result cue.
+47. DONE (2026-11-23), with a limit: a big win and an achievement toast at once read the meter at its cap (1.0). The meter is
+    a loudness measure (RMS times 3.2, capped at 1), not a sample peak, and the compressor sits before it, so the output is
+    held inside the compressor's limit. So the stack is loud, not measured as clipping. Whether it is too loud needs a
+    listening check: that is for REVIEW.md, not this lane.48. OPEN (games lane): the crown wild in a mixed line. Item 35 covers only a line the wild pays by itself. To cue a line the
+    wild only fills in, `showWins` in `js/games/slotkit.js` needs the grid cells the win covers, so it can see a crown
+    among the paying symbols. A small change to the win record in `slots-math.js` (games lane) would carry that.
+49. OPEN (features lane): the penalty marker for whack and catch. Since item 9 a drop in a mini-game's score is a neutral click,
+    so whack's bombs and catch's misses lost their red flash. Fix: whack and catch set `data-penalty="1"` on `.mg-score` for
+    the penalty, and `fx.js` flashes red only then. The two files are in `js/minigames` (features lane).
+50. DONE (2026-11-23): Crash has its own loop, Rocket Climb (B major, 118 bpm, a quick bass and a brass lead), mapped by one
+    line in `js/main.js`. Checked: crash starts Rocket Climb, slots keeps Gem Rush, keno keeps Lucky Draw. Mean level 0.24,
+    peak 0.77 (within the other tracks' range).
+51. DONE (2026-11-23): Mines has its own loop, Minefield (D minor, 84 bpm, a sparse pulse and a low bell), mapped in
+    `js/main.js` with one line. Checked: mines starts Minefield; blackjack keeps Card Room. Mean level 0.12, peak 0.41: it is
+    quiet by design, a sparse background. Whether that is too quiet needs a listening check.
+52. DONE (2026-11-23): the scratch card has its own loop, Lucky Scratch (G major, 108 bpm, marimba and a shaker), mapped by one
+    line in `js/main.js`. Checked: scratch starts Lucky Scratch; the wheel and the Vault keep Vault Heist. Mean 0.25, peak 0.61.
+53. DONE (2026-11-23): the wheel has its own loop, Wheel Spin (F major, 100 bpm, a marimba lead over a ticking pulse). The
+    engine counts 16 steps to a bar, so this is a carousel feel, not a true 3/4 waltz. Mapped by one line in `js/main.js`.
+    Checked: the wheel starts Wheel Spin; the Vault keeps Vault Heist. Mean 0.12 (sparse, quiet by design), peak 0.64.
+54. DONE (2026-11-23): roulette has its own loop, Red and Black (B-flat major, 100 bpm, a swing tune with vibes and a walking
+    bass), mapped by one line in `js/main.js`. Checked: roulette starts Red and Black; blackjack keeps Card Room; dice keeps Dice
+    Hall. Mean 0.37, peak 0.99: the loudest track so far. Whether it is too loud needs a listening check (REVIEW.md).
+55. DONE (2026-11-23): Baccarat and Dragon Tiger have their own loop, Banker Waltz (E major, 90 bpm, a soft piano and a vibes
+    lead). Mapped in `js/main.js`: one line for Dragon Tiger, and Baccarat's existing `lounge` line (set by another lane
+    later in the file) changed to `banker`. Checked: both start Banker Waltz; blackjack keeps Card Room. Mean 0.26, peak 0.74.
+56. MOSTLY DONE (2026-11-23): dice families. Coin games: Heads or Tails. Total games: Total Roll. Face-matching dice (all different,
+    any pair, big die, doubles and the like): Pattern Dice (A major, 100 bpm), with gain 0.9. Routes checked: anypair, bigdie and
+    alldiff start Pattern Dice; dice keeps Dice Hall. Pattern Dice's level readings were noisy (0.18 to 0.37 across gains 0.85
+    to 1.0, one 5-second window each), so the gain is a judgement, not a measured balance. The earlier note follows.
+    Earlier: (any id with coin, heads or tails) now play their own loop, Heads or Tails (A-flat
+    major, 116 bpm), through a new first rule in `trackFor` in `js/audio.js`; no game file changed. Checked: coinflip, pickcoin
+    and headsred start Heads or Tails; dice keeps Dice Hall; blackjack and acefirst keep Card Room. Mean 0.24, peak 0.93.
+    Also done: the total games (over or under, lucky seven, high total, and the like) now play Total Roll (G minor, 104 bpm), a
+    second rule in the same function. Checked: overunder, luckyseven and hightotal start Total Roll; dice keeps Dice Hall;
+    coinflip keeps Heads or Tails; acefirst keeps Card Room. Mean 0.29, peak 0.85. Still open: the dice rolls that are not
+    totals (about thirty) keep Dice Hall; split them further if a clear type shows up.
+57. DONE (2026-11-23): the music cross-fade. Lobby to Paddock Gallop (horses): the level stays between 0.21 and 0.24 across the
+    switch, with no silent samples, and the track changes as it should. The fade is built in: a 0.7 s ramp in `startTrack`,
+    and `fadeOut` for the old track.
+58. DECIDED (2026-11-23): no dice rattle. The roll already ticks fourteen times over its duration while the number tumbles
+    (`js/games/dice.js`), which is the lead-in. Nothing added.
+59. DONE (2026-11-23): MEGA WIN. A round that returns thirty times the stake or more shows "MEGA WIN" with 150 coins, as the slot
+    machines already did; ten to thirty times shows "BIG WIN" with 80 (`js/fx.js`, the store watcher). Checked with store
+    rounds: 30x shows MEGA WIN, 12x shows BIG WIN.
+60. DONE (2026-11-23): Gem Rush HD has its own anthem, Gem Rush HD Anthem (the Gem Rush pattern at 134 bpm), mapped in
+    `js/main.js` (one changed line). Checked: gemhd starts Gem Rush HD Anthem; gem3d and slots keep Gem Rush Anthem. Mean 0.29,
+    peak 0.83.
+61. DONE (2026-11-23): the progress page has its own calm loop, Your Progress (C major, 80 bpm, a soft piano and a marimba lead),
+    mapped by one changed line in `js/main.js` (it had been the lobby track). Checked: progress starts Your Progress; dice keeps
+    Dice Hall.
+62. DONE (2026-11-23): a mini-game new best also sparkles on the score (14 sparks), so it shows as well as sounds (`js/fx.js`).
+    Checked on a first stack round, which ends with "New best!": 14 sparks.
+63. DONE (2026-11-23): roulette's green zero has its own chime (`js/fx.js`, watching `.rl-result` for the change into 0, once per
+    spin). Checked with a forced zero spin and a forced 1: the zero run had one chime more than the 1 run (4 against 3; the
+    rest are achievement unlocks, which also chime).
+64. DONE (2026-11-23): a blackjack natural has a chime of its own (`js/fx.js`, watching `.bj-message` for "Blackjack! Pays 3 to 2.",
+    once per appearance). Checked by writing the message in and out: two appearances, two chimes. A forced natural deal was not
+    set up; the watcher reads the same text the game writes.
+65. DONE (2026-11-23): music loudness balance. A track can set `gain` (`js/audio.js`, `startTrack` uses `def.gain ?? 1`). Red and
+    Black 0.75, Lucky Draw 0.8, Minefield 1.5. Means before and after: Red and Black 0.37 to 0.23, Lucky Draw 0.38 to 0.25,
+    Minefield 0.12 to 0.17. Most tracks now sit at 0.25 to 0.27; the lobby (0.33) is left as it is, since it is the first screen.
+66. DONE (2026-11-23): the poker-style card games (three card, five card, suit and flush games, aces) play Poker Face (A-flat major,
+    96 bpm, a vibes lead) through a new rule in `trackFor` (`js/audio.js`), placed before the general card rule. Checked:
+    threecard, fivecard and samesuit start Poker Face; blackjack keeps Card Room; baccarat keeps Banker Waltz. The level reads
+    0.32 at gain 1 and 0.34 at gain 0.8: the gain made no clear difference, so it stays at 0.8 without a measured reason.
+67. DONE (2026-11-23): a second full smoke run over every lobby route (177 routes, `GAMES=all SMOKE_JOBS=12`), no page or
+    console errors. It started on the main that had the blackjack natural chime. The loudness gains, Pattern Dice and Poker
+    Face landed while it ran; each has its own route check (anypair, bigdie, alldiff, threecard, fivecard, samesuit, blackjack),
+    but not a full run of their own.
 
 
 ## Changes to goal

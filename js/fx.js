@@ -212,9 +212,13 @@ subscribe(() => {
     seen = now;
     if (performance.now() - lastGlowAt > 300) glow(document.getElementById('main'), ret, stake);
     // a big win (ten times the stake or more) gets the coin shower and banner, unless the game showed its own
+    // plinko: a landing that pays five times the stake or more gets the coin sound on top of the cash-out
+    if (stake > 0 && ret >= stake * 5 && ret < stake * 10 && location.hash === '#/plinko') sfx('coins', 20);
     if (stake > 0 && ret >= stake * 10 && performance.now() - lastBigAt > 300) {
-      coinShower(80);
-      winBanner('BIG WIN', ret - stake);
+      // thirty times the stake or more is a mega win, the same as the slot machines show
+      const mega = ret >= stake * 30;
+      coinShower(mega ? 150 : 80);
+      winBanner(mega ? 'MEGA WIN' : 'BIG WIN', ret - stake);
     }
   }, 0);
 });
@@ -247,9 +251,14 @@ new MutationObserver((records) => {
     if (r.target.hidden) {
       mgRunning = true; // the start overlay went away: a round is running
       mgLast = parseInt(sc.textContent, 10) || 0;
+      sfx('chip'); // the round starts: a chip goes down (memory's start was silent)
     } else if (mgRunning) {
       mgRunning = false; // the overlay came back: the round is over
-      sfx(mgLast > 0 ? 'cashout' : 'lose');
+      // a new best gets the win fanfare; any other scored round the cash-out; no score the lose sound
+      const heading = r.target.querySelector('h3')?.textContent || '';
+      const newBest = /new best/i.test(heading);
+      sfx(newBest ? 'win' : mgLast > 0 ? 'cashout' : 'lose');
+      if (newBest) winSparkles(sc, 14); // the score sparkles too, so a new best shows as well as sounds
     }
   }
   const n = parseInt(sc.textContent, 10);
@@ -266,6 +275,69 @@ new MutationObserver((records) => {
   }
   mgLast = n;
 }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+
+// ---- level up: a fanfare and sparkles on the level number when the player reaches a new level ----
+// The progress page shows the level in `.pg-level`; a rise in that number is a level up.
+let shownLevel = null;
+const levelEl = () => document.querySelector('.pg-level');
+new MutationObserver(() => {
+  const el = levelEl();
+  if (!el) {
+    shownLevel = null;
+    return;
+  }
+  const m = /\d+/.exec(el.textContent || ''); // the text reads "Level 2"
+  if (!m) return;
+  const n = parseInt(m[0], 10);
+  if (shownLevel !== null && n > shownLevel) {
+    sfx('win');
+    winSparkles(el, 16);
+  }
+  shownLevel = n;
+}).observe(document.body, { subtree: true, childList: true, characterData: true });
+
+// ---- blackjack: a natural (the first two cards are 21) gets a chime of its own, once per hand ----
+// blackjack.js writes "Blackjack! Pays 3 to 2." into its message line when the player holds a natural.
+let naturalShowing = false;
+new MutationObserver(() => {
+  const msg = document.querySelector('.bj-message, .dice-message');
+  const now = /^Blackjack! Pays 3 to 2\./.test((msg?.textContent || '').trim());
+  if (now && !naturalShowing) sfx('chime', 5);
+  naturalShowing = now;
+}).observe(document.body, { subtree: true, childList: true, characterData: true });
+
+// ---- roulette: the green zero rings its own chime, after the spin settles ----
+// roulette.js writes the winning number into `.rl-result` when the spin lands; zero is the only green number.
+let zeroShowing = false; // the chime fires once, on the change into zero, not on every write of the same text
+new MutationObserver((records) => {
+  for (const r of records) {
+    const el = r.target.nodeType === 3 ? r.target.parentElement : r.target;
+    if (!el?.classList?.contains('rl-result')) continue;
+    const now = (el.textContent || '').trim() === '0';
+    if (now && !zeroShowing) sfx('chime', 1);
+    zeroShowing = now;
+  }
+}).observe(document.body, { subtree: true, childList: true, characterData: true });
+
+// ---- keno: a drawn ball that is one of your picks rings a chime (the others keep the draw tick) ----
+// keno.js appends each drawn number as `.kn-ball`, with class `hit` when it matches a pick.
+new MutationObserver((records) => {
+  for (const r of records) {
+    for (const node of r.addedNodes) {
+      if (node.nodeType === 1 && node.classList?.contains('kn-ball') && node.classList.contains('hit')) sfx('chime', 2);
+    }
+  }
+}).observe(document.body, { subtree: true, childList: true });
+
+// ---- reaction: a chime when the pad turns green, so the player knows to tap ----
+// quick-draw.js sets class `go` on the pad (`.qd-pad`) at the moment to tap; the change is the cue.
+new MutationObserver((records) => {
+  for (const r of records) {
+    if (!r.target.classList?.contains('qd-pad') || !r.target.classList.contains('go')) continue;
+    if ((r.oldValue || '').split(/\s+/).includes('go')) continue;
+    sfx('chime', 6);
+  }
+}).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
 
 // ---- the horse race finish: a bell and sparkles on the winning lane when the race is decided ----
 // horses.js marks the winner with class `winner` on its lane once the race ends; the result sound plays after that.
@@ -316,6 +388,11 @@ document.addEventListener('click', (e) => {
   if (e.target.closest?.('.claim .btn-primary')) {
     sfx('coin');
     coinShower(60);
+    return;
+  }
+  // a memory card turns over: the card sound (the cards in memory were silent before)
+  if (e.target.closest?.('.gp-card')) {
+    sfx('card');
     return;
   }
   // a progress-page XP claim (the daily bonus or today's challenge) is a small reward: a coin and a few sparkles
