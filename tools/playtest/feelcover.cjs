@@ -13,7 +13,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
-const ACTIONS = ['Spin', 'Roll', 'Race', 'Flip', 'Deal', 'Drop', 'Buy card', 'Play', 'Start', 'Bet', 'Quick pick', 'Reveal all'];
+const ACTIONS = ['Spin', 'Roll', 'Race', 'Flip', 'Deal', 'Drop', 'Buy card', 'Play', 'Start', 'Bet', 'Quick pick', 'Reveal all', 'Draw'];
 // controls the extra presses leave alone: navigation, settings, help and the way out
 const DENY = /back|home|menu|sound|turbo|auto|limit|break|reset|help|close|cancel|exit|rules|how|info|quit|buy/i;
 const PLAIN = new Set(['click', 'chip', 'tick']); // the button and hover sounds, which do not count as a round sound
@@ -65,6 +65,9 @@ async function playOne(browser, base, id) {
   let actions = 0; // round buttons really pressed; a route with none was not driven, so silence there proves nothing
   for (let round = 0; round < 6; round++) {
     await page.locator('.chip.c500').first().click({ timeout: 1500 }).catch(() => {});
+    // some games bet with amount buttons (₿5, $1) instead of chips; press one, so the round can be dealt or drawn
+    const amount = page.locator('#main button:not([disabled])', { hasText: /^\s*[₿$]\d+\s*$/ }).first();
+    if (await amount.isVisible({ timeout: 200 }).catch(() => false)) await amount.click({ timeout: 800 }).catch(() => {});
     if (id === 'keno') await page.locator('button', { hasText: 'Quick pick' }).first().click({ timeout: 1500 }).catch(() => {});
     for (const label of ACTIONS) {
       const btn = page.locator('button', { hasText: new RegExp('^\\s*' + label + '\\s*$', 'i') }).filter({ hasNot: page.locator('[disabled]') }).first();

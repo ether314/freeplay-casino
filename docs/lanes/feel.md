@@ -456,15 +456,18 @@ Open, in order:
     suithuntboost: item 92). Memory has sounds but no result sound: no pair matched in six rounds (item 92). Blackjack was not driven.
     The boost variants of ladder, pick box, star pair, vault key and coin streak have no sound calls of their own: they share the base
     game's `mount` function, so they are not gaps.
-91. OPEN: animation on the eight games that make sound but show no glow, pop or shake (echo, gemstack, reaction, catch, coinpusher,
-    gembreaker, pachinko, penalty). First look at each game's own result element on a win and a loss, since a canvas or CSS change
+    Scope: the goal's major games are the table, bonus and slot routes (`cat` in `js/main.js`); the arcade set is the mini-games. The
+    driver now presses an amount button (`₿5`, `$1`) and Draw. Blackjack, Pick Three Boost and Suit Hunt Boost pass, so every major
+    route passes; the rest of the major set was not rerun with this step. Fifteen arcade routes stay flagged (items 91 and 92).
+91. OPEN (arcade, after the major games): animation on the nine arcade games that make sound but show no glow, pop or shake (echo,
+    gemstack, reaction, catch, coinpusher, gembreaker, pachinko, penalty, gemswap). First look at each game's own result element on a win and a loss, since a canvas or CSS change
     would not show in the class count. Only where nothing changes, add a result pulse: a watcher in `js/fx.js`, or a one-line
     `resultGlow` call in the game's file (a minimal games-lane change, named in the commit message). Check: `feelcover.cjs` lists
     none of the eight under "no animation".
-92. OPEN: drive the routes the check cannot finish: lockpick, lottery, stack (a drop needs Space or a tap on `.mg-board`), bingo,
-    gemswap, marbles, pickthreeboost, suithuntboost, memory (a pair must match), and blackjack (the bet chip and Deal are not
-    reached). Add one small step per family to `feelcover.cjs`, then rerun. Check: every route is driven, and any still silent
-    goes to item 91.
+92. DONE for the major games, OPEN for the arcade ones (2026-11-23): blackjack, Pick Three Boost and Suit Hunt Boost are driven and
+    pass. Still open, arcade only: lockpick, lottery, stack (a drop needs Space or a tap on `.mg-board`), bingo, marbles and memory
+    (a pair must match) make no sound of their own in six rounds, so the driver stops short of a result. Add one small step per
+    family to `feelcover.cjs`, then rerun. Check: every arcade route is driven, and any still silent goes to item 91.
 
 
 ## Changes to goal
