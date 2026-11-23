@@ -79,7 +79,9 @@ export function burst(layer, x, y, n = 10) {
 const coinImg = new Image();
 coinImg.src = 'assets/symbols/coin.svg';
 
+let lastBigAt = 0; // when a coin shower or big-win banner last played, from a game or from the watcher below
 export function coinShower(count = 110) {
+  lastBigAt = performance.now();
   sfx('coins', count);
   if (reducedMotion()) return;
   const canvas = h('canvas', { class: 'fx-canvas' });
@@ -140,6 +142,7 @@ export function coinShower(count = 110) {
 
 // ---- big win overlay: rotating sunburst, metallic title, rolling amount, screen shake ----
 export function winBanner(title, amount) {
+  lastBigAt = performance.now();
   sfx('big');
   const amt = h('div', { class: 'bw-amount', text: fmt(0) });
   let timer = 0;
@@ -208,6 +211,11 @@ subscribe(() => {
     const ret = now.won - seen.won;
     seen = now;
     if (performance.now() - lastGlowAt > 300) glow(document.getElementById('main'), ret, stake);
+    // a big win (ten times the stake or more) gets the coin shower and banner, unless the game showed its own
+    if (stake > 0 && ret >= stake * 10 && performance.now() - lastBigAt > 300) {
+      coinShower(80);
+      winBanner('BIG WIN', ret - stake);
+    }
   }, 0);
 });
 // a stake left unfinished on another screen must not count against the next game's first round
@@ -252,12 +260,69 @@ new MutationObserver((records) => {
       sfx('coin');
       mgPop(sc, 'mg-pop');
     } else if (n > 0) {
-      sfx('lose');
-      mgPop(sc, 'mg-hurt');
+      // a drop is neutral: a slow reaction and a whack bomb both lower the score, and the watcher cannot tell them apart
+      sfx('click');
     }
   }
   mgLast = n;
 }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+
+// ---- the horse race finish: a bell and sparkles on the winning lane when the race is decided ----
+// horses.js marks the winner with class `winner` on its lane once the race ends; the result sound plays after that.
+new MutationObserver((records) => {
+  for (const r of records) {
+    if (!r.target.classList?.contains('hr-lane') || !r.target.classList.contains('winner')) continue;
+    if ((r.oldValue || '').split(/\s+/).includes('winner')) continue; // already the winner before this change
+    sfx('chime', 0);
+    winSparkles(r.target, 10);
+  }
+}).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+
+// ---- achievement unlocks: a chime and a few sparkles over the toast that announces one ----
+// The achievement watcher shows the toast; this only listens for it, so nothing in features/ changes. Quiet toasts
+// (the player's setting) produce no toast, so they make no sound either.
+new MutationObserver((records) => {
+  for (const r of records) {
+    for (const node of r.addedNodes) {
+      if (node.nodeType !== 1 || !node.classList?.contains('toast')) continue;
+      if (!/^Achievement unlocked/.test(node.textContent || '')) continue;
+      sfx('chime', 4);
+      winSparkles(node, 14);
+    }
+  }
+}).observe(document.body, { childList: true });
+
+// ---- navigation sounds on the lobby and the progress page: a soft tick on hover over a tile, a click on a tile or a page
+// control. Only these elements, so the game screens keep their own sounds and nothing is doubled. Mouse hover only:
+// on touch, the tap already plays the click. ----
+const NAV_CLICK = '.tile, .filter, .pg-page button, .pg-page a, .pg-card a';
+let hoverTile = null;
+document.addEventListener('pointerover', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const tile = e.target.closest?.('.tile, .pg-ach');
+  if (!tile || tile === hoverTile) return;
+  hoverTile = tile;
+  sfx('tick');
+}, true);
+document.addEventListener('pointerout', (e) => {
+  if (e.target === hoverTile) hoverTile = null;
+}, true);
+document.addEventListener('click', (e) => {
+  // collecting the daily tokens is a small win: coins fall, the same as a big round
+  if (e.target.closest?.('.claim .btn-primary')) {
+    sfx('coin');
+    coinShower(60);
+    return;
+  }
+  // a progress-page XP claim (the daily bonus or today's challenge) is a small reward: a coin and a few sparkles
+  const xpClaim = e.target.closest?.('.pg-page .btn-primary');
+  if (xpClaim) {
+    sfx('coin');
+    winSparkles(xpClaim, 8);
+    return;
+  }
+  if (e.target.closest?.(NAV_CLICK)) sfx('click');
+}, true);
 
 // ---- screen transition: the view fades and rises in on each route change (off with reduced motion) ----
 // main.js replaces the contents of #main on hashchange; this only restarts an animation on the element itself.

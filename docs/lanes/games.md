@@ -19,6 +19,17 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Card Run Boost (three cards, player-favoured 31.02:1): 102.0004% exact over all 22,100 hands. `js/games/cardrun-boost.js`, shared screen in `cardrun.js`.
 - Card Run (three cards, three consecutive ranks): 96.0116% exact over all 22,100 hands. `js/games/cardrun.js`, `cardrun-math.js`, `tools/simulate-cardrun.mjs`.
 - Dice Run (three dice, three consecutive values): 96.0000% exact over all 216 rolls. `js/games/dicerun.js`, `dicerun-math.js`, `tools/simulate-dicerun.mjs`.
+- Odd Total Boost, Mixed Coins Boost, Heads and High Boost (1.04:1, 1.04:1, 3.08:1 profit): each 102.0000% exact. `js/games/{oddtotal,mixedcoins,headshigh}-boost.js`, shared screens in the base games.
+- Four Faces Boost and Tails and Even Boost (0.53:1 and 3.08:1 profit): each 102.0000% exact. `js/games/{fourfaces,tailseven}-boost.js`, shared screens in the base games.
+- Three Faces Boost, Seven or Eleven Boost, Same Half Boost (1.04:1, 3.59:1, 1.04:1 profit): each 102.0000% exact. `js/games/{threefaces,sevenoreleven,samehalf}-boost.js`, shared screens in the base games.
+- Two Faces Boost and All Same Boost (2.06:1 and 35.72:1 profit): each 102.0000% exact. `js/games/{twofaces,allsame}-boost.js`, shared screens in the base games.
+- Big Die Boost, Odd Die Boost, Both Big Boost, Small Doubles Boost (dice, 2.06:1 / 1.04:1 / 8.18:1 / 11.24:1 profit): each 102.0000% exact. `js/games/{bigdie,odddie,bothbig,smalldoubles}-boost.js`, shared screens in the base games.
+- Double Heads Boost, Triple Heads Boost, Majority Coins Boost (coins, 3.08:1 / 7.16:1 / 1.04:1 profit): each 102.0000% exact. `js/games/{doubleheads,tripleheads,majoritycoins}-boost.js`, shared screens in the base games.
+- Exactly Two Boost (three coins, exactly two heads 1.72:1): 102.0000% exact over all eight outcomes. `js/games/exactlytwo-boost.js`, shared screen in `exactlytwo.js`.
+- Coin Match Three Boost (three coins, all the same 3.08:1): 102.0000% exact over all eight outcomes. `js/games/coinmatch3-boost.js`, shared screen in `coinmatch3.js`.
+- Quad Heads Boost (four coins, all heads pays 15.32:1): 102.0000% exact over all sixteen outcomes. `js/games/quadheads-boost.js`, shared screen in `quadheads.js`.
+- Longest Run Boost (four coins, pays 1.3×, 3.2×, 3.42×): 102.0000% exact over all 16 flips. `js/games/longestrun-boost.js`, shared screen in `longestrun.js`.
+- Longest Run (four coins, pays by the longest run of heads): 96.0000% exact over all 16 flips. `js/games/longestrun.js`, `longestrun-math.js`, `tools/simulate-longestrun.mjs`.
 - Four Dice Hands Boost (four of a kind returns 76.32×): 102.0000% exact over all 1,296 rolls. `js/games/fourdice-boost.js`, shared screen in `fourdice.js`.
 - Four Dice Hands (four dice ranked like poker): 96.0000% exact over all 1,296 rolls. `js/games/fourdice.js`, `fourdice-math.js`, `tools/simulate-fourdice.mjs`.
 - Cherry Scatter Boost (slot, pays 1.6×, 3.2×, 12.8×, 68.6×): 101.9925% exact over all 8,000 reel stops. `js/games/cherryscatter-boost.js`, shared screen in `cherryscatter.js`.
@@ -146,9 +157,36 @@ in the lobby and its simulator matches the README.
 - [x] Four Dice Hands Boost: player-favoured, four of a kind returns 76.32×, the other hands unchanged, exactly 102.0000%.
 - [x] Lobby check: the new bonus and slots entries show under the right category tabs and in search (the lobby belongs to the ui lane, so only verify and report). Result: all 15 new names are in the lobby (tabs: All, Slots, Table games, Player-favoured, Free play) and search finds them. The eight new boost games had a generic PLAY badge instead of BOOSTED like the older boosts; fixed by adding them to the BADGE table in `js/lobby.js` (one line, announced in the commit).
 - [x] Lobby check, round two: the BOOSTED badge shows on all eight new boost tiles (one tile each) and the Player-favoured tab lists all eight.
-- [ ] `tools/simulate-all.mjs`: run every simulator and compare each printed return with the figure in the README game table, so "the simulator matches the README" is checked by a command.
-- [ ] A scatter slot with a wild symbol (the wild counts as a cherry and doubles the win), enumerated over all 8,000 reel stops.
-- [ ] A coin game with a tiered streak pay, after checking Coin Streak and Triple Heads so it is not a near-duplicate.
+- [x] `tools/simulate-all.mjs`: runs every simulator and checks each exact README figure against its output at the README's own precision. First full run: 92 pass, 0 fail, 0 error, 10 rows with no exact figure. Two early failures (Baccarat and Ladder) were the checker comparing at four decimals against two-decimal README figures; both now pass.
+- [x] Dropped: a scatter slot with a wild that counts as a cherry. With two wilds per strip, the three-cherry pay must be under 1× for the return to reach 96%, or the six-cherry pay goes past 180×; with one wild, five cherries pay nothing. Neither is a game a player would want, so the idea is recorded as a dead end.
+- [x] Dropped: Dice Climb (a push-your-luck ladder on dice). Ladder already holds a 4-in-5 rung chance with cash-out after any rung; dice odds would be the same mechanic, a near-duplicate.
+- [x] Longest Run Boost: player-favoured, runs pay 1.3×, 3.2× and 3.42×, exactly 102.0000% (the earlier 3.6× figure would have given 103.1%).
+- [x] Dropped: the dice-and-coin parity match. It is Heads and High with a die, so a near-duplicate.
+- [x] A coin game with a tiered streak pay, after checking Coin Streak and Triple Heads so it is not a near-duplicate. (Longest Run: pays by the longest run of heads, not a cash-out.)
+- [x] Quad Heads Boost: four coins, all heads pays 15.32× profit (16.32× back), exactly 102.0000%. Done with the shared-screen refactor.
+- [x] Exactly Two Boost: three coins, exactly two heads pays 1.72× profit (2.72× back), exactly 102.0000%.
+- [x] Coin Match Three Boost: three coins, all the same pays 3.08× profit (4.08× back), exactly 102.0000%.
+- [x] Double Heads Boost: two coins, both heads pays 3.08:1 profit (4.08× back), exactly 102.0000%.
+- [x] Triple Heads Boost: three coins, three heads pays 7.16:1 profit (8.16× back), exactly 102.0000%.
+- [x] Majority Coins Boost: three coins, two or three heads pays 1.04:1 profit (2.04× back), exactly 102.0000%.
+- [x] Big Die Boost: one die, a 5 or 6 pays 2.06:1 profit (3.06× back), exactly 102.0000%.
+- [x] Odd Die Boost: one die, an odd face pays 1.04:1 profit (2.04× back), exactly 102.0000%.
+- [x] Both Big Boost: two dice, both 5 or 6 pays 8.18:1 profit (9.18× back), exactly 102.0000%.
+- [x] Small Doubles Boost: two dice, a double of 1, 2 or 3 pays 11.24:1 profit (12.24× back), exactly 102.0000%.
+- [x] Two Faces Boost: a die with two chosen faces pays 2.06:1 profit (3.06× back), exactly 102.0000% (2/6 × 3.06).
+- [x] All Same Boost: three dice, all matching pays 35.72:1 profit (36.72× back), exactly 102.0000% (6/216 × 36.72).
+- [x] Three Faces Boost: a die with three chosen faces pays 1.04:1 profit (2.04× back), exactly 102.0000% (3/6 × 2.04).
+- [x] Seven or Eleven Boost: two dice, a total of 7 or 11 pays 3.59:1 profit (4.59× back), exactly 102.0000% (8/36 × 4.59).
+- [x] Same Half Boost: two dice, both 1 to 3 or both 4 to 6 pays 1.04:1 profit (2.04× back), exactly 102.0000% (18/36 × 2.04).
+- [x] Four Faces Boost: a die with four chosen faces pays 0.53:1 profit (1.53× back), exactly 102.0000% (4/6 × 1.53).
+- [x] Tails and Even Boost: a coin and a die, tails with an even face pays 3.08:1 profit (4.08× back), exactly 102.0000% (3/12 × 4.08).
+- [x] Odd Total Boost: two dice, an odd total pays 1.04:1 profit (2.04× back), exactly 102.0000% (18/36 × 2.04).
+- [x] Mixed Coins Boost: two coins, one head pays 1.04:1 profit (2.04× back), exactly 102.0000% (2/4 × 2.04).
+- [x] Heads and High Boost: a coin and a die, heads with a 4, 5 or 6 pays 3.08:1 profit (4.08× back), exactly 102.0000% (3/12 × 4.08).
+- [ ] Lucky Doubles Boost: exactly 102.0000% at 5.12:1 profit (6/36 × 6.12).
+- [ ] Low Dice Boost: exactly 102.0000% at 5.12:1 profit (6/36 × 6.12).
+- [ ] Suit Hunt Boost: exactly 102.0000% at 3.08:1 profit (13/52 × 4.08).
+- [ ] Ace or King Boost: exactly 102.0000% at 5.63:1 profit (8/52 × 6.63).
 - [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
 
 ## Merging

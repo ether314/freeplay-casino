@@ -11,7 +11,18 @@ import { PAY, allHeads, returnFor } from './tripleheads-math.js';
 const CHIPS = [100, 500, 1000, 5000];
 const FLIP_MS = 700;
 
+/** The base game: Triple Heads at 96%. */
 export function mount(root, ctx) {
+  return mountTripleHeads(root, ctx, {
+    pay: PAY,
+    title: 'Triple Heads',
+    subtitle: 'Three coins · 96% return',
+    note: 'Three fair coins. Three heads pays 6.68 to 1 on your stake, with the stake back. Any other result loses. One outcome in eight wins, so the return is 96% on average. Play money.',
+  });
+}
+
+/** Shared by Triple Heads (96%) and its player-favoured variant: same coins and rule, different pay and labels. */
+export function mountTripleHeads(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -59,7 +70,7 @@ export function mount(root, ctx) {
     });
     if (!reducedMotion()) await sleep(FLIP_MS);
     const won = allHeads(results[0], results[1], results[2]);
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     const label = results.map((r) => (r ? 'H' : 'T')).join(' ');
@@ -88,11 +99,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game tripleheads' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Triple Heads' }), h('span', { class: 'muted small', text: 'Three coins · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice', style: 'gap:18px' }, coinEls), message),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Three heads · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Anything else · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Three heads · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Anything else · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), flipBtn)),
-      h('p', { class: 'hint', text: 'Three fair coins. Three heads pays 6.68 to 1 on your stake, with the stake back. Any other result loses. One outcome in eight wins, so the return is 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

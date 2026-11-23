@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the dice and coin games sit on the lobby's velvet
+
+- The 50 games whose dice or coins sit on a plain page (the dice games, Coin Match, Heads and Red, Chuck-a-luck and their Boost variants) now have the same crimson velvet tray the lobby tile shows, in a gold-rimmed panel. Their dice, coins, buttons and results are unchanged.
+- Change: rules at the end of `css/scene.css` (a ui-lane file); no game file changed. A dark scrim sits under the picture so the small HOUSE and YOU labels stay readable.
+- Checked: contrast on every route at 320 and 390 px, the layout fingerprint check (only these 50 moved, refreshed), smoke on twelve routes, and a screenshot (`screenshots/dice-coin-tray.png`). Not checked: a full 1280 px contrast run since this change, a real phone.
+
 ## Art lane: the lobby loads smaller gem pictures on most screens
 
 - The lobby's six 3D gem and coin pictures now come in two sizes. Phones and laptops with up to a 2x screen load the 288 px copy; 3x phones keep the 384 px one, so nothing gets softer. The lobby's first load is 1,358 KB instead of 1,461 KB (-103 KB, -7%) at 1x and 2x, and unchanged at 3x. The pictures look the same (lossless copies).
@@ -528,6 +534,14 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 ### Added
 
+- **Big wins everywhere:** a round that returns ten times the stake or more now gets the coin shower and the BIG WIN banner, including games that had none. Games that already showed one still show just one.
+- **Horse Race finish:** when the race is decided, a bell rings and sparkles fall on the winning lane.
+- **Mini-game overlays:** the start and result panels fade and rise in.
+- **XP claims:** claiming the daily bonus or today's challenge on the progress page plays a coin and a few sparkles.
+- **Achievement unlocks:** an unlock plays a chime and throws a few sparkles over its message.
+- **Daily tokens:** collecting the daily tokens plays a coin sound and a short coin shower.
+- **Lobby and progress sounds:** a soft tick when the mouse moves over a game tile, and a click when you pick a tile, a category filter or a control on the progress page.
+- **Mini-game score drops:** when a mini-game's score goes down, it now plays a neutral click instead of a red flash and a lose sound. Whack-a-Gem's bombs and Gem Catch's misses lose their red flash until those games mark a penalty.
 - **Mini-game sounds:** the five arcade mini-games (Whack-a-Gem, Gem Catch, Gem Pairs, Quick Draw, Stack Tower) now play a coin sound and pop the score when you score, a soft lose sound and a red flash on a penalty, and a finish sound when the round ends. They had no sound at all.
 - **Music by game type:** card games play a new slow ballad, Card Room; dice and coin games play a new bouncy tune, Dice Hall. They used to share one track with about 100 other games. Roulette, Mines, Bingo and the rest keep Velvet Table.
 - **Result glow on the newer games too:** the win glow and loss dim now come from one place that watches each finished
@@ -549,7 +563,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, one hundred and three new games
+## Unreleased: games lane, one hundred and twenty-five new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -736,6 +750,32 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   Return 96.0116%, exact over all 22,100 hands (`tools/simulate-cardrun.mjs`).
 - **Dice Run** (table, dice): roll three dice; three consecutive values in any order (24 of 216 rolls) pays 7.64:1. Return
   96.0000%, exact over all 216 rolls (`tools/simulate-dicerun.mjs`).
+- **Odd Total Boost**, **Mixed Coins Boost** and **Heads and High Boost** (bonus, dice and coins): the same rules at 1.04:1, 1.04:1
+  and 3.08:1 profit. Each returns 102.0000%, exact (`tools/simulate-oddtotal.mjs`, `tools/simulate-mixedcoins.mjs`,
+  `tools/simulate-headshigh.mjs`).
+- **Four Faces Boost** and **Tails and Even Boost** (bonus, dice and coin): the same rules at 0.53:1 and 3.08:1 profit. Both return
+  102.0000%, exact (`tools/simulate-fourfaces.mjs`, `tools/simulate-tailseven.mjs`).
+- **Three Faces Boost**, **Seven or Eleven Boost** and **Same Half Boost** (bonus, dice): the same rules at 1.04:1, 3.59:1 and
+  1.04:1 profit. Each returns 102.0000%, exact (`tools/simulate-threefaces.mjs`, `tools/simulate-sevenoreleven.mjs`,
+  `tools/simulate-samehalf.mjs`).
+- **Two Faces Boost** and **All Same Boost** (bonus, dice): the same rules at 2.06:1 and 35.72:1 profit. Both return 102.0000%,
+  exact (`tools/simulate-twofaces.mjs`, `tools/simulate-allsame.mjs`).
+- **Big Die Boost**, **Odd Die Boost**, **Both Big Boost** and **Small Doubles Boost** (bonus, dice): the same dice rules at 2.06:1,
+  1.04:1, 8.18:1 and 11.24:1 profit. Each returns 102.0000%, exact (`tools/simulate-bigdie.mjs`, `tools/simulate-odddie.mjs`,
+  `tools/simulate-bothbig.mjs`, `tools/simulate-smalldoubles.mjs`).
+- **Double Heads Boost**, **Triple Heads Boost** and **Majority Coins Boost** (bonus, coins): the same coin rules at 3.08:1, 7.16:1 and
+  1.04:1 profit. Each returns 102.0000%, exact (`tools/simulate-doubleheads.mjs`, `tools/simulate-tripleheads.mjs`,
+  `tools/simulate-majoritycoins.mjs`).
+- **Exactly Two Boost** and **Coin Match Three Boost** (bonus, coins): the same coin rules with player-favoured pays of 1.72:1 and
+  3.08:1. Both return 102.0000%, exact (`tools/simulate-exactlytwo.mjs`, `tools/simulate-coinmatch3.mjs`).
+- **Quad Heads Boost** (bonus, coins): Quad Heads with four heads paying 15.32:1. Return 102.0000%, exact over all sixteen outcomes
+  (`tools/simulate-quadheads.mjs`).
+- **Longest Run Boost** (bonus, coins): Longest Run with pays of 1.3×, 3.2× and 3.42×. Return 102.0000%, exact over all 16 flips
+  (`tools/simulate-longestrun.mjs`).
+- **Longest Run** (table, coins): flip four coins; the longest run of heads pays 1.2× for two, 3× for three, 3.36× for four. Return
+  96.0000%, exact over all 16 flips (`tools/simulate-longestrun.mjs`).
+- **Simulator check** (`tools/simulate-all.mjs`): runs every simulator and checks each exact README figure against its output at the
+  README's own precision. First full run: 92 pass, 0 fail, 0 error, 10 rows without an exact figure.
 - **Four Dice Hands Boost** (bonus, dice): Four Dice Hands with four of a kind returning 76.32×. Return 102.0000%, exact over all
   1,296 rolls (`tools/simulate-fourdice.mjs`).
 - **Four Dice Hands** (table, dice): roll four dice; four of a kind 63.36×, two pair 4×, three of a kind 3×, a straight 2×; a pair
@@ -1310,6 +1350,15 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - Motion: the card reveal has been measured from screenshots only; nobody has watched it.
 - The road and the zone glow have not been checked on a touch device.
 ## Features lane: mini-games and player progress
+
+### Added: progress details
+
+- **Your games:** the Progress page lists the ten most played table games with rounds, net and biggest win.
+- **Level titles:** each band of levels has a title (Newcomer, Regular, Floor hand, Table veteran, Floor boss), shown on the lobby card and the Progress page. No reward attached.
+- **Weekly challenges:** three a week, the same for everyone that week, shown on the Progress page. Each pays its XP once when its goal is met. Missing a week costs nothing.
+- **Arcade page:** #/arcade lists every mini-game with its best and play count, and suggests the one you have played least. It is linked from the lobby's progress card.
+- **Export and import:** Settings can save your progress to a file and restore it. A file never changes your balance, limits or breaks, and an import never lowers anything.
+- **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)
 

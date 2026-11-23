@@ -11,7 +11,19 @@ import { PAY, allMatch, returnFor } from './coinmatch3-math.js';
 const CHIPS = [100, 500, 1000, 5000];
 const FLIP_MS = 700;
 
+/** The base game: Coin Match Three at 96%. */
+/** The base game: Coin Match Three at 96%. */
 export function mount(root, ctx) {
+  return mountCoinMatchThree(root, ctx, {
+    pay: PAY,
+    title: 'Coin Match Three',
+    subtitle: 'Three coins · 96% return',
+    note: 'Three fair coins. All three heads or all three tails (2 of 8 outcomes) pays 2.84 to 1 on your stake, with the stake back. Any mix loses. The return is 96% on average. Play money.',
+  });
+}
+
+/** Shared by Coin Match Three (96%) and its player-favoured variant: same coins and rule, different pay and labels. */
+export function mountCoinMatchThree(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -59,7 +71,7 @@ export function mount(root, ctx) {
     });
     if (!reducedMotion()) await sleep(FLIP_MS);
     const won = allMatch(results[0], results[1], results[2]);
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     const label = results.map((r) => (r ? 'H' : 'T')).join(' ');
@@ -88,11 +100,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game coinmatch3' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Coin Match Three' }), h('span', { class: 'muted small', text: 'Three coins · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice', style: 'gap:18px' }, coinEls), message),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `All three the same · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Any mix · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `All three the same · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Any mix · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), flipBtn)),
-      h('p', { class: 'hint', text: 'Three fair coins. All three heads or all three tails (2 of 8 outcomes) pays 2.84 to 1 on your stake, with the stake back. Any mix loses. The return is 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

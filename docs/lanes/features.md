@@ -40,23 +40,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Per-game stats.** Count rounds, wagered, won and biggest win per game in the store (the current game is already
-      known from `setCurrentGame`). Show a "Your games" table on the Progress page, most played first. Check: two
-      Dice Roll rounds show as 2 rounds with the right totals, and the numbers survive a reload.
-- [ ] **Chip history by day.** Daily totals (wagered, won, net) above the history list. Check: seeded entries on two days
-      give two rows with the right sums.
-- [ ] **Store hardening.** Truncated JSON, wrong types and an oversized history in `localStorage` all load to a safe
-      state. Check: each seeded bad value loads the lobby with no page error and keeps whatever was valid.
-- [ ] **Level titles.** A cosmetic title per level band on the lobby card and the Progress page. No rewards attached.
-      Check: seeded XP values show the expected titles.
-- [ ] **Weekly challenges.** Three per calendar week, picked from a fixed list by the week number, XP only, each claimed
-      once. Not a streak: missing a week costs nothing. Check: the same week always gives the same three; a claim
-      works once and survives a reload.
-- [ ] **Arcade page (`#/arcade`).** Every mini-game with its best, play count and a "least played" suggestion, linked
-      from the lobby card. Check: seeded bests and counts render; the suggestion is the least played game.
-- [ ] **Export and import progress.** A JSON file from Settings. Import validates the shape and never touches the
-      balance, limits or breaks, so it cannot get around the self-limits. Check: export, reset, import restores XP and
-      achievements; a file with a changed balance leaves the balance alone.
 - [ ] **Gem Echo.** New mini-game: repeat a growing sequence of four gems. Check: a scripted perfect run of eight
       rounds scores as expected; best survives a reload; XP, not tokens.
 - [ ] **High Striker.** New mini-game: stop a moving marker in the sweet spot, five swings. Check: scripted stops at
@@ -74,6 +57,12 @@ Each item is one cycle and names the check that proves it.
 
 ## Decisions
 
+- Weekly challenges are not a streak: a week that is missed pays nothing and nothing is lost. Claims are kept across a
+  progress reset within the same week.
+- A payout counts as one collected payout whatever its size, so the payout challenges measure how often you win.
+- Top-ups (daily tokens) are not part of a day's net. They are play money added by the daily top-up, not won at a table.
+- Per-game tallies are lifetime stats: reset progress keeps them, like the other lifetime numbers.
+- Mini-games are not tallied as table games; they have their own bests and play counts.
 - The daily bonus and daily challenge pay XP, not tokens, and there are no streaks. This follows from the README's
   "left out on purpose" list.
 - Mini-games sit under the lobby's existing "Free play" filter with the FREE PLAY badge, next to the other lanes'
@@ -94,6 +83,27 @@ Nothing is blocked.
 
 ## Shipped
 
+- Export and import of progress (Settings): a file carries XP, achievements, bests, history, tallies and this week's
+  challenges. Import only ever raises values, keeps the earlier unlock of each achievement and takes history only when
+  this browser has none. It never reads or changes the balance, the round limit, the reality interval or breaks. Checked
+  by `features.cjs` (transfer: export contents, reset, import restores, tampered balance and limits ignored, older file
+  lowers nothing, a non-progress file refused)
+- Arcade page (`#/arcade`): every mini-game with its best and play count, a suggestion of the least-played one, and a link
+  from the lobby's progress card. Checked by `features.cjs` (arcadepage: link, suggestion, bests and plays, opens the game)
+- Weekly challenges: three a week, the same for everyone in the same week, picked from a six-entry list by the week
+  number (`js/features/weekly.js`, pure). Each pays its XP once when its goal is met; a missed week costs nothing. The store
+  counts the week's rounds, payouts and wagers and records claims. Checked by `features.cjs` (weekly: deterministic
+  selection across 60 weeks, three distinct each week, claim once, survives a reload, a new week starts from zero)
+- Level titles: Newcomer (1-2), Regular (3-4), Floor hand (5-7), Table veteran (8-9), Floor boss (10+). Shown on the lobby
+  card and the Progress page; no reward. Checked by `features.cjs` (leveltitles: six XP values across the bands)
+- Store hardening: a saved state is checked field by field. Truncated JSON starts fresh; a wrong-typed field falls back
+  to its default while the valid fields are kept; the history keeps only well-formed entries and the newest 200. Checked
+  by `features.cjs` (storehardening: truncated save, damaged types with valid XP kept, 5000-entry history)
+- Per-game tallies (rounds, wagered, won, biggest win) kept in the store, and a "Your games" table on the Progress
+  page with the ten most played; checked by `tools/playtest/features.cjs` (per-game scenario, 2026-11-23)
+- Daily totals above the chip history: bets, wins, net and daily top-ups per local day, newest first. Top-ups are not in
+  net. Checked by `features.cjs` (seeded history over two days: 1500 wagered and net -1500 today; 500 wagered, 990 won,
+  net +490, 500 added yesterday)
 - Store: XP and level, achievements, chip history (last 200 moves), arcade bests and play counts, daily bonus day,
   daily challenge day, settings, reset progress
 - Achievements: 21 definitions, checked on every state change, toast on unlock (can be muted in Settings)

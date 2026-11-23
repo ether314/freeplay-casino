@@ -770,3 +770,48 @@
   border-radius: 4px 4px 16px 16px;
   background: linear-gradient(#ffe28a, #b8862a);
 }
+
+.pg-title {
+  margin: 2px 0 0;
+  font-weight: 700;
+  color: #ffe28a;
+}
+
+/* Weekly challenges */
+.pg-weekly-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.pg-weekly-row {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(20, 10, 40, 0.6);
+  border: 1px solid rgba(255, 226, 138, 0.22);
+}
+.pg-weekly-row.on {
+  border-color: #ffe28a;
+  background: rgba(255, 226, 138, 0.1);
+}
+.pg-weekly-claim {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+/* Arcade page */
+.arcade-next {
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+.pg-arcade td:first-child a {
+  color: #ffe28a;
+  font-weight: 700;
+}
+
+.pg-transfer .pg-import {
+  cursor: pointer;
+}

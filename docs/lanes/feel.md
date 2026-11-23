@@ -162,11 +162,67 @@ Open, in order:
    mini-game. Checked headlessly on whack (16 pops, 4 penalty flashes in one round) and catch (2 pops); memory, reaction
    and stack ran with no errors but my scripted clicks did not score there (memory's score only drops after extra
    attempts). Smoke on all five mini-game routes, no errors.
-5. Six round games never show a big-win banner: acefirst, cardrun, dicerun, lowthree, starpair, vaultkey. Decide whether the
-   store watcher in `js/fx.js` should show the banner and coin shower for a big win, so no game needs its own call.
-6. The lobby track peaks at the analyser's cap (1.0) while the others peak at 0.6 to 0.9. Render it offline, check for
-   clipping, and lower its gain if it clips.
-7. Sound on the two non-game pages (progress and the lobby tiles): hover and click sounds.
+5. DONE (2026-11-23): big wins. `js/fx.js`'s store watcher shows the coin shower and "BIG WIN" banner for any round that
+   returns ten times the stake or more, unless a game already showed one (`lastBigAt`, set by both `coinShower` and
+   `winBanner`). Checked with store rounds on the dice route: a 20x round shows one banner, a small round shows none, and
+   a game that calls `winBanner` itself gets exactly one. The six games named here have not been played to a big win
+   (too rare to force); the watcher does not depend on the game.
+6. DECIDED (2026-11-23): no gain change for the lobby track. `audio.js` runs the master through a compressor before the
+   analyser, so the 1.0 reading is the compressed RMS and the output is limited. Its mean (0.35) is above the other
+   tracks (0.28 to 0.35); a change would be a listening decision, so it stays as it is.
+7. DONE (2026-11-23): navigation sounds on the lobby and the progress page. `js/fx.js` plays a soft tick on mouse hover
+   over a lobby tile and a click on a tile or a progress-page control. Only those elements, so game screens keep their own
+   sounds. Measured headlessly with music off: silence 0.02, hover 0.07, click 0.07 (the analyser level, quiet by design).
+   Mouse hover only, so a tap plays one click.
+8. DONE (2026-11-23): mini-game checks by scripted play. Stack: 14 drops, score 0 to 4, four pops, the round ends with the
+   overlay. Memory: all eight pairs matched by picture; the score holds at 120 (memory does not pop while attempts are
+   cheap), and the finish sound peaks at 0.42. Reaction: a tap at the right moment took the score from 600 to 534, and the
+   watcher counted that drop as a penalty (red flash and lose sound). Whack and catch were checked earlier.
+9. DONE (2026-11-23), interim: a drop in a mini-game's score is now a neutral click, with no red flash and no lose sound
+   (`js/fx.js`). Reaction's slow taps and whack's bombs cannot be told apart from the score alone. Whack's bombs and
+   catch's misses lose their red flash until those games mark a penalty. Follow-up, in the features lane's files:
+   a `data-penalty` attribute on `.mg-score` set by whack and catch on a penalty, which the watcher can read.
+10. DONE (2026-11-23): the lobby's category filter buttons play a click (`js/fx.js`, the same delegated listener as the tiles).
+    Measured: silence 0.02, click 0.085. No hover sound on them: only tiles get the hover tick.
+
+11. DONE (2026-11-23): daily tokens. A click on the COLLECT button plays the coin sound and a 60-coin shower (`js/fx.js`).
+    Measured on a stand-in button with the same classes: sound peak 0.23, shower present. The real button did not appear
+    in headless runs: the store writes today's claim back on load, so no saved state reaches COLLECT. Real-button check
+    still open, see 13.
+12. DONE (2026-11-23): achievement unlocks. `js/fx.js` watches the page for an unlock toast (text starting "Achievement
+    unlocked") and plays a chime with 14 sparkles over it. Measured by showing that toast: chime peak 0.30, 14 sparks;
+    a plain toast stays silent (0.02). The real unlock comes from `features/achievements.js`, which shows that same text.
+13. DONE (2026-11-23): the real COLLECT button. The store saves its state in a timer, so a state written after load is
+    overwritten. Seeding the saved state before the page loads (an init script) gives a claimable day. The real click moved
+    the balance from 2000 to 10000, the coin sound peaked at 0.21 and the shower appeared.
+14. DONE (2026-11-23): reduced motion. With `prefers-reduced-motion: reduce`, whack gives no score pops, no sparkles and no
+    coin shower. A big-win banner still shows (it carries the amount), without its shake or its animation. The view
+    transition was checked under reduced motion earlier and does not run.
+
+15. DONE (2026-11-23): loudness audit (analyser level, one short window per effect, sound on, no music):
+    win 0.46, big 0.46, cashout 0.36, bust 0.35, chime 0.31, flip 0.28, coin 0.15, lose 0.14, coins 0.13, tick 0.06,
+    card 0.04, click 0.02, chip 0.02. The hierarchy is intended: wins loudest, the new coin and chime sit well below
+    them, UI clicks and ticks quietest. No level changed, since whether a click is too quiet needs a listening check.
+16. DECIDED (2026-11-23): keep the pop on each reaction tap. The score rises with each tap, which is positive feedback, and
+    the score only goes down when the average slows, which is now a neutral click (item 9).
+17. DONE (2026-11-23), checked loosely: when the race ends and a lane takes the `winner` class, `js/fx.js` plays a bell
+    and 10 sparkles on that lane (the result sound follows, as before). One race run: sound peak 0.89 during the race,
+    0.59 after it, sparkles seen. The winner class is cleared when the round resets, so the exact moment of the bell is
+    not measured separately.
+18. DONE (2026-11-23): the Sound toggle covers the new sounds. With sound off, the unlock chime measures 0.02; with it on,
+    0.39. Every new effect goes through `sfx`, which checks the setting.
+19. CLOSED (2026-11-23): Gem Rush and the Sins have no bonus round (`cfg.bonus` is set only on the Vault). The star scatter
+    pays on the ordinary win sound. The Vault's Hold & Win plays the bonus sound already (`vault3d.js`, `vaultrush.js`).
+20. DONE (2026-11-23): a soft tick on mouse hover over an achievement row (`.pg-ach`), like the lobby tiles. Measured on a
+    real row: tick peak 0.065 against a silent baseline near 0.02.
+21. DONE (2026-11-23): an XP claim on the progress page (the daily bonus or today's challenge) plays a coin and 8 sparkles.
+    Checked on the real "Claim 25 XP" button: coin peak 0.29, 8 sparks.
+22. DONE (2026-11-23): mini-game overlays fade and rise in when they appear (`css/motion.css`, the `[hidden]` attribute
+    removed). Normal motion: the overlay animates; reduced motion: none. Checked on whack's start overlay.
+23. OPEN: a scatter sound. The star scatter on Gem Rush and the Sins pays the ordinary win sound. Give a scatter pay its
+    own chime. That needs the win event to say it was a scatter: a one-line change in `js/games/slotkit.js` (games lane).
+24. OPEN: a music loop for the Sins. The seven sin machines share the Gem track; give them one loop with a different
+    key and tempo from Gem Rush, in `js/audio.js` (a new track and a mapping line in `js/main.js`).
 
 
 ## Changes to goal

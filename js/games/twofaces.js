@@ -12,7 +12,18 @@ const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const ROLL_MS = 900;
 
+/** The base game: Two Faces at 96%. */
 export function mount(root, ctx) {
+  return mountTwoFaces(root, ctx, {
+    pay: PAY,
+    title: 'Two Faces',
+    subtitle: 'One die · 96% return',
+    note: 'Choose two faces of one die, then roll. If either of your faces comes up (2 in 6) it pays 1.88 to 1 on your stake, with the stake back. Any other face loses. The return is 96% on average. Play money.',
+  });
+}
+
+/** Shared by Two Faces (96%) and its player-favoured variant: same coins and rule, different pay and labels. */
+export function mountTwoFaces(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let picks = [1, 2];
@@ -80,7 +91,7 @@ export function mount(root, ctx) {
     }
     dieEl.textContent = FACES[face - 1];
     const won = inPicks(mine, face);
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (!won) {
@@ -108,12 +119,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game twofaces' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Two Faces' }), h('span', { class: 'muted small', text: 'One die · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-picks', style: 'justify-content:center;flex-wrap:wrap;gap:8px' }, faceBtns),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, dieEl), message),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Either face comes up · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Other faces · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Either face comes up · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Other faces · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'Choose two faces of one die, then roll. If either of your faces comes up (2 in 6) it pays 1.88 to 1 on your stake, with the stake back. Any other face loses. The return is 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

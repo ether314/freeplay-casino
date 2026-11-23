@@ -3,11 +3,20 @@
 import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
 import { ACHIEVEMENTS, achievementCount } from './achievements.js';
+import { challengesFor, weekStart } from './weekly.js';
 
 const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch' };
 const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch'];
 const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points', catch: 'points' };
 const KIND = { bet: 'Bet', win: 'Won', claim: 'Daily tokens' };
+
+/** A cosmetic title for each band of levels. It attaches no reward and changes nothing else. */
+export const LEVEL_TITLES = [[1, 'Newcomer'], [3, 'Regular'], [5, 'Floor hand'], [8, 'Table veteran'], [10, 'Floor boss']];
+export const levelTitle = (level) => {
+  let title = LEVEL_TITLES[0][1];
+  for (const [from, name] of LEVEL_TITLES) if (level >= from) title = name;
+  return title;
+};
 
 const levelBar = (xp) => {
   const level = store.levelFor(xp);
@@ -16,6 +25,61 @@ const levelBar = (xp) => {
   const pct = Math.min(100, Math.round(((xp - from) / (to - from)) * 100));
   return { level, pct, now: xp - from, need: to - from };
 };
+
+/** Totals per local day from the chip ledger: bets, wins, net (wins minus bets) and daily top-ups. Newest day first.
+ *  Top-ups are not part of net: they are play money added by the daily tokens, not something won at a table. */
+export function dailyTotals(history) {
+  const byDay = new Map();
+  for (const e of history) {
+    const d = new Date(e.t);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const row = byDay.get(key) || { key, label: d.toLocaleDateString([], { month: 'short', day: 'numeric' }), wagered: 0, won: 0, topups: 0 };
+    if (e.k === 'bet') row.wagered += e.a;
+    else if (e.k === 'win') row.won += e.a;
+    else if (e.k === 'claim') row.topups += e.a;
+    byDay.set(key, row);
+  }
+  return [...byDay.values()]
+    .map((r) => ({ ...r, net: r.won - r.wagered }))
+    .sort((a, b) => (a.key < b.key ? 1 : a.key > b.key ? -1 : 0));
+}
+
+/** This week's three challenges: progress toward each, and a claim button once its goal is met. Each is claimed once. */
+function weeklySection() {
+  const start = store.getState().week.start || weekStart();
+  const fmtValue = (c, v) => (c.key === 'wagered' ? fmt(v) : String(v));
+  const rows = challengesFor(start).map((c) => {
+    const p = store.weeklyProgress(c);
+    const button = h('button', {
+      class: 'btn btn-primary pg-weekly-claim',
+      text: p.claimed ? 'Claimed' : `Claim ${c.xp} XP`,
+      disabled: !p.done || p.claimed,
+      onclick: () => {
+        const xp = store.claimWeekly(c);
+        if (xp) toast(`+${xp} XP for "${c.text}"`);
+      },
+    });
+    return h('li', { class: 'pg-weekly-row' + (p.claimed ? ' on' : ''), 'data-id': c.id },
+      h('strong', { text: c.text }),
+      h('span', { class: 'muted small', text: `${fmtValue(c, Math.min(p.value, p.goal))} of ${fmtValue(c, p.goal)} this week · ${c.xp} XP` }),
+      button);
+  });
+  return h('section', { class: 'pg-weekly', 'aria-label': "This week's challenges" },
+    h('h3', { class: 'pg-h3', text: "This week's challenges" }),
+    h('p', { class: 'muted small', text: 'Three a week, the same for everyone on the same week. Missing a week costs nothing, and each one pays its XP once.' }),
+    h('ul', { class: 'pg-weekly-list' }, rows));
+}
+
+/** One row per local day: bets, wins, net and top-ups. Empty until there is some history. */
+function dayTable(days) {
+  if (!days.length) return null;
+  const head = h('tr', {}, h('th', { text: 'Day' }), h('th', { class: 'num', text: 'Wagered' }), h('th', { class: 'num', text: 'Won' }), h('th', { class: 'num', text: 'Net' }), h('th', { class: 'num', text: 'Tokens added' }));
+  const rows = days.map((d) => {
+    const cls = 'num ' + (d.net > 0 ? 'up' : d.net < 0 ? 'down' : '');
+    return h('tr', {}, h('td', { text: d.label }), h('td', { class: 'num', text: fmt(d.wagered) }), h('td', { class: 'num', text: fmt(d.won) }), h('td', { class: cls, text: fmtSigned(d.net) }), h('td', { class: 'num', text: fmt(d.topups) }));
+  });
+  return h('div', { class: 'pg-table-wrap pg-days' }, h('table', { class: 'pg-table' }, h('thead', {}, head), h('tbody', {}, rows)));
+}
 
 function challengeLine() {
   const c = store.challenge();
@@ -37,7 +101,7 @@ export function progressCard() {
   const render = () => {
     const st = store.getState();
     const lb = levelBar(st.xp);
-    levelEl.textContent = `Level ${lb.level}`;
+    levelEl.textContent = `Level ${lb.level} · ${levelTitle(lb.level)}`;
     bar.style.width = lb.pct + '%';
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
@@ -53,6 +117,7 @@ export function progressCard() {
     line,
     nextLine,
     h('a', { class: 'btn btn-ghost pg-open', href: '#/progress', text: 'Achievements, chip history and settings' }),
+    h('a', { class: 'btn btn-ghost pg-open', href: '#/arcade', text: 'Arcade: every mini-game and what to try next' }),
   );
   return { el, dispose: off };
 }
@@ -67,6 +132,7 @@ export function mount(root, ctx) {
     const st = store.getState();
     const lb = levelBar(st.xp);
     const history = store.getHistory().filter((e) => filter === 'all' || e.k === filter).slice(0, 40);
+    const days = dailyTotals(store.getHistory());
     const filterBtns = [['all', 'All'], ['bet', 'Bets'], ['win', 'Wins'], ['claim', 'Daily tokens']].map(([id, label]) =>
       h('button', { class: 'btn btn-ghost pg-filter' + (filter === id ? ' on' : ''), 'aria-pressed': filter === id ? 'true' : 'false', text: label, onclick: () => { filter = id; render(); } }),
     );
@@ -107,6 +173,19 @@ export function mount(root, ctx) {
     });
 
     const quiet = h('input', { type: 'checkbox', checked: !!st.settings.quietToasts, onchange: (e) => store.setSetting('quietToasts', e.target.checked) });
+    // The ten most played games, with lifetime totals for each.
+    const gameRows = store.getGameStats().slice(0, 10).map((g) => {
+      const net = g.won - g.wagered;
+      return h(
+        'tr',
+        {},
+        h('td', { text: ctx.games.find((x) => x.id === g.id)?.name ?? g.id }),
+        h('td', { class: 'num', text: String(g.rounds) }),
+        h('td', { class: 'num ' + (net > 0 ? 'up' : net < 0 ? 'down' : ''), text: fmtSigned(net) }),
+        h('td', { class: 'num', text: fmt(g.biggest) }),
+      );
+    });
+
     const calm = h('input', { type: 'checkbox', checked: !!st.settings.reducedEffects, onchange: (e) => store.setSetting('reducedEffects', e.target.checked) });
 
     page.replaceChildren(
@@ -115,7 +194,7 @@ export function mount(root, ctx) {
       h(
         'div',
         { class: 'pg-top' },
-        h('div', { class: 'pg-level-box' }, h('span', { class: 'pg-eyebrow', text: 'LEVEL' }), h('strong', { class: 'pg-big', text: String(lb.level) }), h('div', { class: 'pg-bar' }, h('i', { style: `width:${lb.pct}%` })), h('p', { class: 'muted small', text: `${lb.now} of ${lb.need} XP to level ${lb.level + 1} · ${st.xp} XP total` })),
+        h('div', { class: 'pg-level-box' }, h('span', { class: 'pg-eyebrow', text: 'LEVEL' }), h('strong', { class: 'pg-big', text: String(lb.level) }), h('p', { class: 'pg-title', text: levelTitle(lb.level) }), h('div', { class: 'pg-bar' }, h('i', { style: `width:${lb.pct}%` })), h('p', { class: 'muted small', text: `${lb.now} of ${lb.need} XP to level ${lb.level + 1} · ${st.xp} XP total` })),
         h(
           'div',
           { class: 'pg-daily' },
@@ -134,12 +213,17 @@ export function mount(root, ctx) {
         ),
         h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' })),
       ),
+      weeklySection(),
       h('h3', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
       h('ul', { class: 'pg-achs' }, badges),
+      h('h3', { class: 'pg-h3', text: 'Your games' }),
+      gameRows.length
+        ? h('div', { class: 'pg-table-wrap pg-games' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'Game' }), h('th', { class: 'num', text: 'Rounds' }), h('th', { class: 'num', text: 'Net' }), h('th', { class: 'num', text: 'Biggest win' }))), h('tbody', {}, gameRows)))
+        : h('p', { class: 'muted', text: 'No rounds yet. The games you play most will be listed here.' }),
       h('h3', { class: 'pg-h3', text: `Arcade bests · ${st.arcade.plays} plays` }),
       h(
         'div',
-        { class: 'pg-table-wrap' },
+        { class: 'pg-table-wrap pg-bests' },
         h(
           'table',
           { class: 'pg-table' },
@@ -156,15 +240,47 @@ export function mount(root, ctx) {
       ),
       h('h3', { class: 'pg-h3', text: 'Chip history' }),
       h('p', { class: 'muted small', text: `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser, newest first. Shows up to 40.` }),
+      dayTable(days),
       h('div', { class: 'pg-filters' }, filterBtns),
       history.length
-        ? h('div', { class: 'pg-table-wrap' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'When' }), h('th', { text: 'Move' }), h('th', { text: 'Where' }), h('th', { text: 'Amount' }), h('th', { text: 'Balance after' }))), h('tbody', {}, rows)))
+        ? h('div', { class: 'pg-table-wrap pg-history' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'When' }), h('th', { text: 'Move' }), h('th', { text: 'Where' }), h('th', { text: 'Amount' }), h('th', { text: 'Balance after' }))), h('tbody', {}, rows)))
         : h('p', { class: 'muted', text: filter === 'all' ? 'No chips have moved yet. Your first bet will show up here.' : 'No moves of this kind yet.' }),
       h('h3', { class: 'pg-h3', text: 'Settings' }),
       h('label', { class: 'pg-setting' }, calm, h('span', { text: 'Fewer flashes and shakes in mini-games (your system reduce-motion setting is always respected)' })),
       h('label', { class: 'pg-setting' }, quiet, h('span', { text: 'Quiet achievement pop-ups (they are still recorded, and their XP still counts)' })),
+      h('div', { class: 'pg-setting pg-transfer' },
+        h('button', { class: 'btn btn-ghost', text: 'Export progress', onclick: exportProgressFile }),
+        h('label', { class: 'btn btn-ghost pg-import' }, 'Import progress', h('input', { type: 'file', accept: 'application/json,.json', 'aria-label': 'Import a progress file', hidden: true, onchange: importProgressFile })),
+        h('span', { class: 'muted small', text: 'Save your XP, achievements, bests, history and challenges to a file, or restore them from one. A file never changes your balance, limits or breaks.' })),
       h('div', { class: 'pg-setting' }, h('button', { class: 'btn btn-ghost', text: 'Reset progress…', onclick: confirmReset }), h('span', { class: 'muted small', text: 'Clears XP, level, chip history, arcade bests and today’s bonus. Keeps your balance, limits, breaks, lifetime stats and achievements.' })),
     );
+  }
+
+  function exportProgressFile() {
+    const blob = new Blob([JSON.stringify(store.exportProgress(), null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = h('a', { href: url, download: 'freeplay-progress.json' });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('Progress saved to a file');
+  }
+
+  async function importProgressFile(e) {
+    const input = e.target;
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file) return;
+    let raw;
+    try {
+      raw = JSON.parse(await file.text());
+    } catch {
+      toast('That file is not valid JSON.');
+      return;
+    }
+    const r = store.importProgress(raw);
+    toast(r.ok ? `Progress restored: ${r.xp} XP, ${r.achievements} achievements` : r.reason);
   }
 
   async function confirmReset() {

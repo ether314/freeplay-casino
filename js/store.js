@@ -25,6 +25,10 @@ export const nextMidnight = () => {
 export const levelFor = (xp) => Math.floor(Math.sqrt(Math.max(0, xp) / 25)) + 1;
 export const xpForLevel = (level) => 25 * (level - 1) ** 2;
 
+import { weekStart } from './features/weekly.js';
+
+const freshWeek = () => ({ start: weekStart(), rounds: 0, payouts: 0, wagered: 0, claimed: [] });
+
 const fresh = () => ({
   balance: DAILY_COINS,
   day: today(),
@@ -44,10 +48,13 @@ const fresh = () => ({
   arcade: { best: {}, plays: 0, counts: {} }, // best score and play count per mini-game id
   dailyBonusDay: null, // the day the XP daily bonus was last claimed
   challengeDay: null, // the day today's challenge was claimed
+  week: freshWeek(), // this calendar week's counters for the weekly challenges, and the ids already claimed
+  games: {}, // lifetime tallies per game id: { rounds, wagered, won, biggest }. Lifetime stats, so reset progress keeps them.
   settings: { reducedEffects: false, quietToasts: false }, // mini-games: fewer flashes and shakes (the system reduce-motion setting is always honoured too)
 });
 
 function rollover(s) {
+  if (!s.week || s.week.start !== weekStart()) s.week = freshWeek();
   if (s.day !== today()) {
     s.day = today();
     s.roundsToday = 0;
@@ -63,20 +70,68 @@ function rollover(s) {
   return s;
 }
 
+// A saved value is kept only if it has the right shape. Anything else falls back to its default, field by field, so one
+// damaged field does not throw away the rest of the save. Nothing here can make a number into a string or add up a list.
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const num = (v, d, lo = 0, hi = Infinity) => (typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi ? v : d);
+const flag = (v, d) => (typeof v === 'boolean' ? v : d);
+const day = (v, d) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : d);
+const KINDS = new Set(['bet', 'win', 'claim']);
+
+function sanitize(raw, base) {
+  const out = { ...base };
+  out.balance = Math.floor(num(raw.balance, base.balance, 0, 1e12));
+  out.day = day(raw.day, base.day);
+  out.claimedDay = day(raw.claimedDay, base.claimedDay);
+  out.roundsToday = Math.floor(num(raw.roundsToday, 0, 0, 1e6));
+  out.roundCap = Math.floor(num(raw.roundCap, base.roundCap, 10, 2000));
+  out.nextRoundCap = raw.nextRoundCap == null ? null : Math.floor(num(raw.nextRoundCap, null, 10, 2000));
+  out.realityMinutes = Math.floor(num(raw.realityMinutes, base.realityMinutes, 0, 1440));
+  out.breakUntil = num(raw.breakUntil, 0, 0);
+  out.quickAllowed = flag(raw.quickAllowed, base.quickAllowed);
+  out.nextQuickAllowed = raw.nextQuickAllowed === true ? true : null;
+  out.turbo = flag(raw.turbo, false);
+  out.xp = Math.floor(num(raw.xp, 0, 0, 1e12));
+  out.dailyBonusDay = raw.dailyBonusDay == null ? null : day(raw.dailyBonusDay, null);
+  out.challengeDay = raw.challengeDay == null ? null : day(raw.challengeDay, null);
+  out.stats = { ...base.stats };
+  if (isObj(raw.stats)) for (const k of Object.keys(base.stats)) out.stats[k] = num(raw.stats[k], base.stats[k], 0);
+  out.arcade = { best: {}, plays: 0, counts: {} };
+  if (isObj(raw.arcade)) {
+    out.arcade.plays = Math.floor(num(raw.arcade.plays, 0, 0));
+    if (isObj(raw.arcade.best)) for (const [id, v] of Object.entries(raw.arcade.best)) out.arcade.best[id] = num(v, 0, 0);
+    if (isObj(raw.arcade.counts)) for (const [id, v] of Object.entries(raw.arcade.counts)) out.arcade.counts[id] = Math.floor(num(v, 0, 0));
+  }
+  out.settings = { ...base.settings };
+  if (isObj(raw.settings)) for (const k of Object.keys(base.settings)) out.settings[k] = flag(raw.settings[k], base.settings[k]);
+  out.achievements = {};
+  if (isObj(raw.achievements)) for (const [id, t] of Object.entries(raw.achievements)) out.achievements[id] = num(t, 0, 0);
+  // Only well-formed ledger entries; the newest HISTORY_MAX are kept, however many were saved.
+  const ledger = Array.isArray(raw.history) ? raw.history.filter((e) => isObj(e) && num(e.t, null, 0) !== null && KINDS.has(e.k) && num(e.a, null, 0) !== null) : [];
+  out.history = ledger.slice(-HISTORY_MAX).map((e) => ({ t: e.t, k: e.k, g: typeof e.g === 'string' ? e.g : null, a: e.a, b: num(e.b, 0, 0) }));
+  const w = isObj(raw.week) ? raw.week : {};
+  out.week = { start: day(w.start, null), rounds: Math.floor(num(w.rounds, 0, 0, 1e7)), payouts: Math.floor(num(w.payouts, 0, 0, 1e7)), wagered: Math.floor(num(w.wagered, 0, 0, 1e12)), claimed: Array.isArray(w.claimed) ? w.claimed.filter((x) => typeof x === 'string').slice(0, 20) : [] };
+  out.games = {};
+  if (isObj(raw.games)) {
+    for (const [id, g] of Object.entries(raw.games)) {
+      if (isObj(g)) out.games[id] = { rounds: num(g.rounds, 0, 0), wagered: num(g.wagered, 0, 0), won: num(g.won, 0, 0), biggest: num(g.biggest, 0, 0) };
+    }
+  }
+  return out;
+}
+
 function load() {
+  const base = fresh();
+  let raw;
   try {
-    const raw = localStorage.getItem(KEY);
-    const base = fresh();
-    const s = raw ? { ...base, ...JSON.parse(raw) } : base;
-    s.stats = { ...base.stats, ...(s.stats || {}) };
-    s.arcade = { ...base.arcade, ...(s.arcade || {}), best: { ...((s.arcade && s.arcade.best) || {}) }, counts: { ...((s.arcade && s.arcade.counts) || {}) } };
-    s.settings = { ...base.settings, ...(s.settings || {}) };
-    s.achievements = s.achievements && typeof s.achievements === 'object' ? s.achievements : {};
-    s.history = Array.isArray(s.history) ? s.history : [];
-    s.xp = Number.isFinite(s.xp) ? s.xp : 0;
-    return rollover(s);
+    raw = localStorage.getItem(KEY);
+    if (!raw) return rollover(base);
+    const parsed = JSON.parse(raw);
+    // A save that is not an object (a number, a string, null) is treated as no save.
+    return rollover(isObj(parsed) ? sanitize(parsed, base) : base);
   } catch {
-    return fresh();
+    // Truncated or unreadable JSON: start fresh, as before. Storage being blocked lands here too.
+    return base;
   }
 }
 
@@ -109,6 +164,12 @@ export function subscribe(fn) {
 }
 
 /** The lobby, a game or a mini-game calls this on open, so chip history records where each bet was placed. */
+/** The tally for the game that is open, created on first use. Null in the lobby and on other pages. */
+function tally() {
+  if (!currentGame) return null;
+  return (state.games[currentGame] ||= { rounds: 0, wagered: 0, won: 0, biggest: 0 });
+}
+
 export function setCurrentGame(id) {
   currentGame = id || null;
 }
@@ -149,6 +210,10 @@ export function placeBet(amount) {
   state.balance -= amount;
   state.stats.wagered += amount;
   session.wagered += amount;
+  rollover(state);
+  state.week.wagered += amount;
+  const g = tally();
+  if (g) g.wagered += amount;
   log('bet', amount);
   save();
   emit();
@@ -160,7 +225,14 @@ export function payout(amount) {
   state.balance += amount;
   state.stats.won += amount;
   state.stats.biggestWin = Math.max(state.stats.biggestWin, amount);
+  rollover(state);
+  state.week.payouts += 1;
   session.won += amount;
+  const g = tally();
+  if (g) {
+    g.won += amount;
+    g.biggest = Math.max(g.biggest, amount);
+  }
   log('win', amount);
   save();
   emit();
@@ -172,6 +244,9 @@ export function finishRound(kind = {}) {
   state.roundsToday += 1;
   state.stats.rounds += 1;
   state.xp += 1; // one XP per round
+  state.week.rounds += 1;
+  const g = tally();
+  if (g) g.rounds += 1;
   session.rounds += 1;
   if (kind.fast) {
     state.stats.fastRounds += 1;
@@ -321,5 +396,83 @@ export function claimChallenge() {
 }
 
 export const getHistory = () => [...state.history].reverse();
+
+/** Progress this week toward one challenge, and whether it is claimable. */
+export function weeklyProgress(challenge) {
+  const w = rollover(state).week;
+  const value = w[challenge.key] || 0;
+  return { value, goal: challenge.goal, done: value >= challenge.goal, claimed: w.claimed.includes(challenge.id) };
+}
+
+/** Claims a weekly challenge once: adds its XP when its goal is met. Returns the XP added (0 if not claimable). */
+export function claimWeekly(challenge) {
+  const p = weeklyProgress(challenge);
+  if (!p.done || p.claimed) return 0;
+  state.week.claimed.push(challenge.id);
+  state.xp += challenge.xp;
+  save();
+  emit();
+  return challenge.xp;
+}
+
+// ---- export and import of progress ------------------------------------------------------------
+// A progress file carries only what the features lane owns: XP, achievements, arcade bests and plays, per-game tallies,
+// chip history, the bonus and challenge days and this week's challenge counters. It never carries the balance, the round
+// limit, the reality-check interval or breaks, and an import never reads or changes them. That keeps the self-limits intact.
+export const PROGRESS_FORMAT = 'freeplay-progress';
+
+export function exportProgress() {
+  const s = rollover(state);
+  return {
+    format: PROGRESS_FORMAT,
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    xp: s.xp,
+    achievements: s.achievements,
+    arcade: s.arcade,
+    games: s.games,
+    history: s.history,
+    dailyBonusDay: s.dailyBonusDay,
+    challengeDay: s.challengeDay,
+    week: s.week,
+  };
+}
+
+/** Merges a progress file into this browser. Nothing is ever lowered: XP, bests, counts and tallies take the larger
+ *  value, achievements keep the earlier unlock, and the history is taken only if this browser has none. */
+export function importProgress(raw) {
+  if (!isObj(raw) || raw.format !== PROGRESS_FORMAT || raw.version !== 1) {
+    return { ok: false, reason: 'That file is not a Freeplay progress export.' };
+  }
+  const clean = sanitize(raw, fresh()); // only the progress fields below are read from the file
+  rollover(state);
+  state.xp = Math.max(state.xp, clean.xp);
+  for (const [id, t] of Object.entries(clean.achievements)) {
+    state.achievements[id] = state.achievements[id] ? Math.min(state.achievements[id], t) : t;
+  }
+  for (const id of Object.keys(clean.arcade.best)) state.arcade.best[id] = Math.max(state.arcade.best[id] || 0, clean.arcade.best[id]);
+  for (const id of Object.keys(clean.arcade.counts)) state.arcade.counts[id] = Math.max(state.arcade.counts[id] || 0, clean.arcade.counts[id]);
+  state.arcade.plays = Math.max(state.arcade.plays, clean.arcade.plays);
+  for (const [id, g] of Object.entries(clean.games)) {
+    const here = (state.games[id] ||= { rounds: 0, wagered: 0, won: 0, biggest: 0 });
+    for (const k of Object.keys(g)) here[k] = Math.max(here[k] || 0, g[k]);
+  }
+  if (state.history.length === 0) state.history = clean.history;
+  state.dailyBonusDay = [state.dailyBonusDay, clean.dailyBonusDay].filter(Boolean).sort().pop() || null;
+  state.challengeDay = [state.challengeDay, clean.challengeDay].filter(Boolean).sort().pop() || null;
+  if (clean.week.start && clean.week.start === state.week.start) {
+    for (const k of ['rounds', 'payouts', 'wagered']) state.week[k] = Math.max(state.week[k], clean.week[k]);
+    state.week.claimed = [...new Set([...state.week.claimed, ...clean.week.claimed])];
+  }
+  save();
+  emit();
+  return { ok: true, xp: state.xp, achievements: Object.keys(state.achievements).length };
+}
+
+/** Per-game lifetime tallies, most played first. */
+export const getGameStats = () =>
+  Object.entries(state.games)
+    .map(([id, g]) => ({ id, rounds: g.rounds || 0, wagered: g.wagered || 0, won: g.won || 0, biggest: g.biggest || 0 }))
+    .sort((a, b) => b.rounds - a.rounds || b.wagered - a.wagered);
 
 window.addEventListener('pagehide', save);

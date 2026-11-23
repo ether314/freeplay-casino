@@ -24,10 +24,13 @@ const JOBS = Math.max(1, Number(process.env.FEATURE_JOBS) || 6);
 const BREAK = process.env.BREAK || '';
 const KEY = 'freeplay.v1';
 const MINIGAMES = ['whack', 'stack', 'memory', 'reaction', 'catch'];
+// XP per achievement id (kept in step with js/features/achievements.js; a mismatch fails the level check above).
+const ACH_XP = { 'first-round': 10, 'first-win': 10, 'big-hit': 30, 'high-roller': 50, 'rounds-100': 25, 'rounds-1000': 100, 'time-1h': 25, 'time-10h': 100, 'daily-3': 15, 'daily-30': 75, 'level-5': 40, 'level-10': 100, 'arcade-10': 30, 'whack-30': 25, 'whack-100': 60, 'stack-10': 25, 'stack-25': 60, 'match-100': 40, 'reaction-500': 40, 'catch-150': 40, sampler: 50 };
 const pad = (n) => String(n).padStart(2, '0');
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 
 // ---- helpers ------------------------------------------------------------------------------------
+const weekly = () => import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'weekly.js')).href);
 const state = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), KEY);
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const start = (page) => page.locator('.mg-overlay button', { hasText: 'Start' }).click();
@@ -36,8 +39,8 @@ const overlayText = async (page) => (await page.locator('.mg-overlay p').first()
 async function open(page, base, hash) { await page.goto(base + hash, { waitUntil: 'load' }); await page.waitForTimeout(400); }
 async function rollDice(page, base) {
   await open(page, base, '#/dice');
-  await page.locator('.chip.c500').first().click({ timeout: 1500 }).catch(() => {});
-  await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 1500 });
+  await page.locator('.chip.c500').first().click({ timeout: 5000 }).catch(() => {});
+  await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
   await page.waitForTimeout(1500);
 }
 async function toastsFor(page, ms) {
@@ -199,15 +202,20 @@ const scenarios = {
     const now = Date.now();
     const page = await t.page({ seed: {
       arcade: { best: { whack: 42 }, plays: 4, counts: { whack: 4 } },
+      games: { dice: { rounds: 3, wagered: 1500, won: 990, biggest: 990 }, slots: { rounds: 9, wagered: 900, won: 0, biggest: 0 } },
       history: [{ t: now - 3000, k: 'claim', g: null, a: 500, b: 10000 }, { t: now - 2000, k: 'win', g: 'dice', a: 990, b: 10490 }, { t: now - 1000, k: 'bet', g: 'dice', a: 500, b: 9990 }],
     } });
     await open(page, t.base, '#/progress');
     t.check('page renders', (await page.locator('.pg-page').count()) === 1);
     t.check('achievement count shown', /of \d+/.test((await page.locator('.pg-h3', { hasText: 'Achievements' }).textContent()) || ''));
-    const bests = await page.locator('.pg-table').first().locator('tbody tr').allTextContents();
+    const games = (await page.locator('.pg-games tbody tr').allTextContents()).map((r) => r.replace(/\s+/g, ' '));
+    t.check('Your games lists the most played first', games.length === 2 && /^Gem Rush\s*9/.test(games[0]), JSON.stringify(games));
+    // the currency sign is whatever the lobby uses (it has changed before), so match the numbers, not the symbol
+    t.check('Your games shows net and biggest win', /Dice Roll\s*3\s*−\S*5\.10\s*\S*9\.90/.test(games[1] || ''), games[1]);
+    const bests = await page.locator('.pg-bests tbody tr').allTextContents();
     t.check('arcade bests show the seeded best and plays', bests.some((r) => /Whack-a-Gem\s*42 points\s*4/.test(r.replace(/\s+/g, ' '))), JSON.stringify(bests));
     t.check('unplayed game says Not played', bests.some((r) => /Gem Pairs.*Not played/.test(r)));
-    const rows = () => page.locator('.pg-table').last().locator('tbody tr td:nth-child(2)').allTextContents();
+    const rows = () => page.locator('.pg-history tbody tr td:nth-child(2)').allTextContents();
     t.check('history shows all three moves', (await rows()).length === 3);
     for (const [label, want] of [['Wins', 'Won'], ['Bets', 'Bet'], ['Daily tokens', 'Daily tokens']]) {
       await page.locator('.pg-filter', { hasText: label }).click();
@@ -215,6 +223,198 @@ const scenarios = {
       const got = (await rows()).map((x) => x.trim());
       t.check(`filter ${label} keeps only its moves`, got.length === 1 && got[0] === want, JSON.stringify(got));
     }
+  },
+
+  async pergame(t) {
+    const page = await t.page();
+    await rollDice(page, t.base);
+    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
+    await page.waitForTimeout(1500);
+    const st = await state(page);
+    const sum = (kind) => st.history.filter((e) => e.k === kind && e.g === 'dice').reduce((a, e) => a + e.a, 0);
+    const g = (st.games && st.games.dice) || {};
+    t.check('two Dice Roll rounds are counted', g.rounds === 2, JSON.stringify(g));
+    t.check('wagered and won match the chip history', g.wagered === sum('bet') && g.won === sum('win') && g.wagered > 0, JSON.stringify({ g, bet: sum('bet'), win: sum('win') }));
+    t.check('the lifetime totals agree', st.stats.rounds === 2 && st.stats.wagered === g.wagered, JSON.stringify(st.stats));
+    await open(page, t.base, '#/progress');
+    const row = () => page.locator('.pg-games tbody tr').allTextContents().then((rows) => (rows.find((r) => /Dice Roll/.test(r)) || '').replace(/\s+/g, ' '));
+    t.check('Your games shows Dice Roll with 2 rounds', /Dice Roll\s*2\b/.test(await row()), await row());
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('the row survives a reload', /Dice Roll\s*2\b/.test(await row()), await row());
+    await open(page, t.base, '#/whack');
+    await start(page);
+    await page.waitForTimeout(300);
+    t.check('mini-games are not tallied as table games', !('whack' in ((await state(page)).games || {})));
+  },
+
+  async daydigest(t) {
+    // Seeded history across two local days. Today: two bets and no win. Yesterday: a bet, a win and a daily top-up.
+    const noon = (daysAgo) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - daysAgo); return d.getTime(); };
+    const page = await t.page({ seed: { history: [
+      { t: noon(1), k: 'claim', g: null, a: 500, b: 10500 },
+      { t: noon(1), k: 'bet', g: 'dice', a: 500, b: 10000 },
+      { t: noon(1) + 1000, k: 'win', g: 'dice', a: 990, b: 10990 },
+      { t: noon(0), k: 'bet', g: 'dice', a: 1000, b: 9990 },
+      { t: noon(0) + 1000, k: 'bet', g: 'dice', a: 500, b: 9490 },
+    ] } });
+    await open(page, t.base, '#/progress');
+    const cents = (cell) => { const v = cell.replace(/[^\d.\u2212+-]/g, '').replace('\u2212', '-'); return Math.round(parseFloat(v || '0') * 100); };
+    const rows = await page.locator('.pg-days tbody tr').evaluateAll((trs) => trs.map((tr) => [...tr.children].map((td) => td.textContent)));
+    t.check('one row per day', rows.length === 2, JSON.stringify(rows));
+    const [today, yesterday] = rows;
+    t.check('today: 1500 wagered, nothing won, net -1500', today && cents(today[1]) === 1500 && cents(today[2]) === 0 && cents(today[3]) === -1500, JSON.stringify(today));
+    t.check('yesterday: 500 wagered, 990 won, net +490, 500 added', yesterday && cents(yesterday[1]) === 500 && cents(yesterday[2]) === 990 && cents(yesterday[3]) === 490 && cents(yesterday[4]) === 500, JSON.stringify(yesterday));
+    t.check('newest day first', rows[0] && rows[0][0] !== rows[1][0]);
+  },
+
+  async storehardening(t) {
+    // 1. Truncated JSON: the lobby still renders, with a fresh wallet and no error.
+    let page = await t.page({ rawSeed: true, seed: '{"balance":500,"xp":' });
+    await open(page, t.base, '#/');
+    await page.waitForFunction(() => (document.querySelector('.bal-num')?.textContent || '').includes('100.00'), null, { timeout: 4000 }).catch(() => {});
+    t.check('truncated save: lobby renders with a fresh wallet', (await page.locator('.pg-card').count()) === 1 && (await page.locator('.bal-num').textContent()).includes('100.00'), await page.locator('.bal-num').textContent());
+
+    // 2. Wrong types next to a valid field: the valid field is kept, the bad ones fall back to their defaults.
+    page = await t.page({ seed: { balance: 'lots', xp: 40, roundCap: 5, stats: 'x', history: 'nope', settings: 5, achievements: [1, 2], arcade: null, games: 'no', day: 'Tuesday' } });
+    await open(page, t.base, '#/');
+    await page.waitForFunction(() => (document.querySelector('.bal-num')?.textContent || '').includes('100.00'), null, { timeout: 4000 }).catch(() => {});
+    t.check('bad balance falls back to the default wallet', (await page.locator('.bal-num').textContent()).includes('100.00'), await page.locator('.bal-num').textContent());
+    t.check('valid XP is kept (level 2 at 40 XP)', ((await page.locator('.pg-level').textContent()) || '').includes('Level 2'));
+    await open(page, t.base, '#/progress');
+    t.check('progress renders from a damaged save', (await page.locator('.pg-page').count()) === 1);
+
+    // 3. An oversized history: only the newest 200 entries are kept and shown, and the page stays responsive.
+    const now = Date.now();
+    const big = Array.from({ length: 5000 }, (_, i) => ({ t: now - (5000 - i) * 1000, k: i % 2 ? 'win' : 'bet', g: 'dice', a: 100, b: 10000 }));
+    page = await t.page({ seed: { history: big } });
+    const began = Date.now();
+    await open(page, t.base, '#/progress');
+    t.check('oversized history renders quickly', Date.now() - began < 8000, `${Date.now() - began}ms`);
+    t.check('only the newest 200 moves are kept', (await page.locator('.pg-history tbody tr').count()) === 40 && /The last 200 moves/.test((await page.locator('.pg-page').textContent()) || ''));
+  },
+
+  async leveltitles(t) {
+    // Each band's first and last levels, seeded directly by XP (25 × (L−1)² is the XP that starts level L).
+    const cases = [[0, 'Level 1 · Newcomer'], [100, 'Level 3 · Regular'], [400, 'Level 5 · Floor hand'], [1225, 'Level 8 · Table veteran'], [2025, 'Level 10 · Floor boss'], [1600, 'Level 9 · Table veteran']];
+    for (const [xp, want] of cases) {
+      const page = await t.page({ seed: { xp } });
+      await open(page, t.base, '#/');
+      const got = ((await page.locator('.pg-level').textContent()) || '').trim();
+      t.check(`${xp} XP shows "${want}" on the lobby card`, got === want, got);
+      if (xp === 2025) {
+        await open(page, t.base, '#/progress');
+        t.check('the Progress page shows the same title', (await page.locator('.pg-title').textContent()) === 'Floor boss');
+      }
+    }
+  },
+
+  async weekly(t) {
+    // 1. The selection is deterministic and always three different challenges, across many weeks.
+    let page = await t.page();
+    await open(page, t.base, '#/');
+    const sel = await page.evaluate(async () => {
+      const m = await import('/js/features/weekly.js');
+      const weeks = [];
+      for (let i = 0; i < 60; i++) {
+        const monday = m.weekStart(new Date(2026, 0, 5 + i * 7));
+        weeks.push({ monday, a: m.challengesFor(monday).map((c) => c.id), b: m.challengesFor(monday).map((c) => c.id) });
+      }
+      return {
+        wedIsMonday: m.weekStart(new Date(2026, 0, 7)) === '2026-01-05',
+        sundayIsPrevMonday: m.weekStart(new Date(2026, 0, 11)) === '2026-01-05',
+        weeks,
+      };
+    });
+    t.check('a Wednesday and a Sunday belong to the Monday before them', sel.wedIsMonday && sel.sundayIsPrevMonday);
+    t.check('the same week always gives the same three', sel.weeks.every((w) => JSON.stringify(w.a) === JSON.stringify(w.b)));
+    t.check('three different challenges every week, for 60 weeks', sel.weeks.every((w) => new Set(w.a).size === 3));
+    const seen = new Set(sel.weeks.flatMap((w) => w.a));
+    t.check('every challenge in the pool comes up within 60 weeks', seen.size === 6, `${seen.size} of 6`);
+
+    // 2. Reaching a goal lets you claim once: the XP is added once, the button stays claimed, and it survives a reload.
+    const W = await weekly();
+    page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 60, payouts: 0, wagered: 0, claimed: [] } } });
+    await open(page, t.base, '#/progress');
+    const rounds = W.challengesFor(W.weekStart()).filter((c) => c.key === 'rounds');
+    t.check('this week has a rounds challenge to test with', rounds.length >= 1, JSON.stringify(rounds));
+    const c = rounds[0];
+    const row = page.locator(`.pg-weekly-row[data-id="${c.id}"]`);
+    t.check('a met goal shows an enabled claim', !(await row.locator('button').isDisabled()), await row.textContent());
+    const before = (await state(page)).xp ?? 0; // nothing is saved until the first change, so XP may be missing
+    await row.locator('button').click();
+    await page.waitForTimeout(200);
+    const after = await state(page);
+    t.check('claim adds exactly the challenge XP', after.xp === before + c.xp, `${before} -> ${after.xp}`);
+    t.check('the claim is recorded for the week', after.week.claimed.includes(c.id));
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('stays claimed after a reload', await page.locator(`.pg-weekly-row[data-id="${c.id}"] button`).isDisabled());
+    t.check('a second claim adds nothing', (await state(page)).xp === after.xp);
+
+    // 3. A new week starts from zero: progress and claims are cleared, and the old claims do not carry over.
+    const lastWeek = W.weekStart(new Date(Date.now() - 8 * 864e5));
+    page = await t.page({ seed: { week: { start: lastWeek, rounds: 60, payouts: 9, wagered: 90000, claimed: [c.id] } } });
+    await open(page, t.base, '#/progress');
+    const rows = await page.locator('.pg-weekly-row').evaluateAll((els) => els.map((e) => e.textContent.replace(/\s+/g, ' ')));
+    const values = rows.map((r) => { const m = r.match(/([\d.,]+) of /); return m ? parseFloat(m[1].replace(/,/g, '')) : NaN; });
+    t.check('a new week shows zero progress on every challenge', rows.length === 3 && values.every((v) => v === 0), JSON.stringify(values));
+    t.check('a new week leaves nothing claimable or claimed', (await page.locator('.pg-weekly-claim:not([disabled])').count()) === 0 && (await page.locator('.pg-weekly-row.on').count()) === 0);
+  },
+
+  async arcadepage(t) {
+    // Seeded plays: Gem Pairs and Quick Draw are unplayed (0), so Gem Pairs (first in the list) is the suggestion.
+    const page = await t.page({ seed: { arcade: { best: { whack: 42, catch: 180 }, plays: 10, counts: { whack: 5, stack: 2, catch: 3 } } } });
+    await open(page, t.base, '#/');
+    t.check('the lobby card links to the Arcade page', (await page.locator('a[href="#/arcade"]').count()) >= 1);
+    await page.locator('a[href="#/arcade"]').first().click();
+    await page.waitForTimeout(300);
+    t.check('the Arcade page renders at #/arcade', (await page.locator('.arcade-page').count()) === 1 && (await page.url()).endsWith('#/arcade'));
+    t.check('suggests the least-played game', /Try next: Gem Pairs \(played 0 times\)/.test((await page.locator('.arcade-next').textContent()) || ''), await page.locator('.arcade-next').textContent());
+    const rows = await page.locator('.pg-arcade tbody tr').evaluateAll((trs) => trs.map((tr) => ({ id: tr.dataset.id, best: tr.children[1].textContent.trim(), plays: tr.children[2].textContent.trim() })));
+    const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
+    t.check('whack shows its best and plays', byId.whack && byId.whack.best === '42 points' && byId.whack.plays === '5', JSON.stringify(byId.whack));
+    t.check('an unplayed game says so, with 0 plays', byId.reaction && byId.reaction.best === 'Not played' && byId.reaction.plays === '0', JSON.stringify(byId.reaction));
+    t.check('every mini-game is listed', rows.length === 5);
+    await page.locator('.arcade-next a').click();
+    await page.waitForTimeout(400);
+    t.check('the suggestion opens the game', (await page.locator('.mg-overlay button', { hasText: 'Start' }).count()) === 1);
+  },
+
+  async transfer(t) {
+    const page = await t.page({ seed: { xp: 80, balance: 4200, roundCap: 150, realityMinutes: 30, achievements: { 'first-round': 1000 }, arcade: { best: { whack: 42 }, plays: 3, counts: { whack: 3 } }, games: { dice: { rounds: 7, wagered: 700, won: 300, biggest: 200 } } } });
+    await open(page, t.base, '#/progress');
+    // The seeded whack best unlocks Quick hands at load (+25 XP), so read the XP the page really has.
+    const xpBefore = (await state(page)).xp;
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('button', { hasText: 'Export progress' }).click()]);
+    const file = await dl.path();
+    const exported = JSON.parse(fs.readFileSync(file, 'utf8'));
+    t.check('export is a progress file with the XP the page had', exported.format === 'freeplay-progress' && exported.version === 1 && exported.xp === xpBefore && xpBefore >= 80);
+    t.check('export never carries the balance, limits or breaks', !('balance' in exported) && !('roundCap' in exported) && !('breakUntil' in exported) && !('realityMinutes' in exported));
+
+    // Reset, then import: XP, achievements and bests come back; the balance and limits are the ones on this browser.
+    await page.locator('button', { hasText: 'Reset progress' }).first().click();
+    await page.locator('.modal button', { hasText: 'Reset progress' }).click();
+    await page.waitForTimeout(300);
+    t.check('reset cleared the XP', (await state(page)).xp === 0);
+    const tampered = { ...exported, balance: 999999, roundCap: 2000, breakUntil: Date.now() + 1e9, realityMinutes: 0 };
+    fs.writeFileSync(path.join(t.scratch, 'progress-tampered.json'), JSON.stringify(tampered));
+    await page.locator('input[type=file]').setInputFiles(path.join(t.scratch, 'progress-tampered.json'));
+    await page.waitForTimeout(400);
+    const st = await state(page);
+    t.check('import restores XP, achievements and bests', st.xp === xpBefore && !!st.achievements['first-round'] && st.arcade.best.whack === 42 && st.games.dice.rounds === 7, JSON.stringify({ xp: st.xp, want: xpBefore, a: Object.keys(st.achievements), best: st.arcade.best }));
+    t.check('a file with a changed balance and limits changes none of them', st.balance === 4200 && st.roundCap === 150 && st.breakUntil === 0 && st.realityMinutes === 30, JSON.stringify({ b: st.balance, cap: st.roundCap, brk: st.breakUntil, rc: st.realityMinutes }));
+
+    // A second import never lowers anything, and a non-progress file is refused.
+    fs.writeFileSync(path.join(t.scratch, 'progress-older.json'), JSON.stringify({ ...exported, xp: 5, achievements: {} }));
+    await page.locator('input[type=file]').setInputFiles(path.join(t.scratch, 'progress-older.json'));
+    await page.waitForTimeout(300);
+    const kept = await state(page);
+    t.check('an older file never lowers XP or drops achievements', kept.xp === xpBefore && !!kept.achievements['first-round']);
+    fs.writeFileSync(path.join(t.scratch, 'not-progress.json'), JSON.stringify({ hello: 1 }));
+    await page.locator('input[type=file]').setInputFiles(path.join(t.scratch, 'not-progress.json'));
+    await page.waitForTimeout(300);
+    t.check('a file that is not a progress export is refused, with a message', (await page.locator('.toast').allTextContents()).some((x) => /not a Freeplay progress export/.test(x)));
   },
 
   async dailybonus(t) {
@@ -251,8 +451,8 @@ const scenarios = {
   async achievements(t) {
     let page = await t.page();
     await open(page, t.base, '#/dice');
-    await page.locator('.chip.c500').first().click({ timeout: 1500 }).catch(() => {});
-    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 1500 });
+    await page.locator('.chip.c500').first().click({ timeout: 5000 }).catch(() => {});
+    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
     const seen = await toastsFor(page, 4000);
     t.check('first round shows its toast', seen.some((x) => /Achievement unlocked: First round/.test(x)), JSON.stringify(seen));
     t.check('first round is recorded', !!(await state(page)).achievements['first-round']);
@@ -261,8 +461,8 @@ const scenarios = {
 
     page = await t.page({ seed: { settings: { reducedEffects: false, quietToasts: true } } });
     await open(page, t.base, '#/dice');
-    await page.locator('.chip.c500').first().click({ timeout: 1500 }).catch(() => {});
-    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 1500 });
+    await page.locator('.chip.c500').first().click({ timeout: 5000 }).catch(() => {});
+    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
     const quiet = await toastsFor(page, 4000);
     t.check('quiet setting: no achievement toast', quiet.every((x) => !/Achievement unlocked/.test(x)), JSON.stringify(quiet));
     t.check('quiet setting: still recorded', !!(await state(page)).achievements['first-round']);
@@ -275,7 +475,11 @@ const scenarios = {
     await rollDice(page, t.base);
     await open(page, t.base, '#/');
     t.check('level 2 after one more round', ((await page.locator('.pg-level').textContent()) || '').includes('Level 2'));
-    t.check('XP is 24 + 1 for the round + 10 for First round', (await state(page)).xp === 35, String((await state(page)).xp));
+    // 24 XP seeded, +1 for the round, plus the XP of every achievement the round unlocked (First round is always one; First win
+    // only if the roll won, so the exact total depends on the dice).
+    const after = await state(page);
+    const unlocked = Object.keys(after.achievements).reduce((sum, id) => sum + (ACH_XP[id] || 0), 0);
+    t.check('XP is 24 + 1 for the round + the XP of what it unlocked', after.xp === 25 + unlocked && unlocked >= 10, `xp=${after.xp} unlocked=${unlocked}`);
   },
 
   async settings(t) {
@@ -293,7 +497,7 @@ const scenarios = {
   },
 
   async reset(t) {
-    const page = await t.page({ seed: { xp: 80, roundCap: 150, balance: 4200, achievements: { 'first-round': 5 }, history: [{ t: 1, k: 'bet', g: 'dice', a: 100, b: 4200 }], arcade: { best: { whack: 30 }, plays: 2, counts: { whack: 2 } }, dailyBonusDay: today(), day: today(), claimedDay: today() } });
+    const page = await t.page({ seed: { xp: 80, roundCap: 150, balance: 4200, games: { dice: { rounds: 7, wagered: 700, won: 300, biggest: 200 } }, achievements: { 'first-round': 5 }, history: [{ t: 1, k: 'bet', g: 'dice', a: 100, b: 4200 }], arcade: { best: { whack: 30 }, plays: 2, counts: { whack: 2 } }, dailyBonusDay: today(), day: today(), claimedDay: today() } });
     await open(page, t.base, '#/progress');
     await page.locator('button', { hasText: 'Reset progress' }).first().click();
     await page.locator('.modal button', { hasText: 'Reset progress' }).click();
@@ -301,6 +505,7 @@ const scenarios = {
     const st = await state(page);
     t.check('clears XP, history, bests and the bonus day', st.xp === 0 && st.history.length === 0 && Object.keys(st.arcade.best).length === 0 && st.dailyBonusDay === null, JSON.stringify({ xp: st.xp, h: st.history.length, best: st.arcade.best }));
     t.check('keeps balance, round limit and achievements', st.balance === 4200 && st.roundCap === 150 && !!st.achievements['first-round'], JSON.stringify({ b: st.balance, cap: st.roundCap }));
+    t.check('keeps the per-game lifetime tallies', st.games.dice.rounds === 7, JSON.stringify(st.games));
   },
 
   async touch(t) {
@@ -359,15 +564,17 @@ const scenarios = {
   },
 
   async phonewidth(t) {
-    const page = await t.page({ phone: true, seed: { history: [{ t: Date.now(), k: 'bet', g: 'dice', a: 500, b: 9500 }], arcade: { best: { whack: 42 }, plays: 1, counts: { whack: 1 } } } });
+    const page = await t.page({ phone: true, seed: { history: [{ t: Date.now(), k: 'bet', g: 'dice', a: 500, b: 9500 }], arcade: { best: { whack: 42 }, plays: 1, counts: { whack: 1 } }, games: { dice: { rounds: 120, wagered: 1234500, won: 1200000, biggest: 250000 }, europeanroulette: { rounds: 40, wagered: 400000, won: 380000, biggest: 90000 } } } });
     for (const hash of ['#/progress', ...MINIGAMES.map((id) => '#/' + id)]) {
       await open(page, t.base, hash);
       const over = await overflow(page);
       t.check(`no sideways scroll at 390px on ${hash}`, over <= 0, `overflow ${over}px`);
     }
     await open(page, t.base, '#/progress');
-    const table = await page.locator('.pg-table-wrap').last().evaluate((w) => w.scrollWidth - w.clientWidth);
-    t.check('chip history table fits without its own scroll', table <= 0, `overflow ${table}px`);
+    for (const cls of ['pg-games', 'pg-bests', 'pg-history']) {
+      const over = await page.locator('.' + cls).evaluate((w) => w.scrollWidth - w.clientWidth);
+      t.check(`${cls} table fits without its own scroll`, over <= 0, `overflow ${over}px`);
+    }
   },
 };
 
@@ -386,16 +593,18 @@ server.listen(0, '127.0.0.1', async () => {
         const checks = [];
         const errors = [];
         const contexts = [];
+        const scratch = fs.mkdtempSync(path.join(require('os').tmpdir(), 'features-'));
         const t = {
           base,
+          scratch,
           check: (label, ok, detail = '') => checks.push(ok ? `PASS ${label}` : `FAIL ${label}${detail ? ' :: ' + detail : ''}`),
           page: async (o = {}) => {
             const ctx = await browser.newContext({ viewport: o.phone ? { width: 390, height: 844 } : { width: 1280, height: 900 }, hasTouch: !!o.touch, isMobile: !!o.touch });
             contexts.push(ctx);
-            if (o.seed) {
-              await ctx.addInitScript(([k, s]) => { // seed once, before the app loads; later loads keep what the app saved
-                if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem(k, JSON.stringify(s)); }
-              }, [KEY, o.seed]);
+            if (o.seed || o.rawSeed) {
+              await ctx.addInitScript(([k, s, raw]) => { // seed once, before the app loads; later loads keep what the app saved
+                if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem(k, raw ? s : JSON.stringify(s)); }
+              }, [KEY, o.seed, !!o.rawSeed]);
             }
             if (o.blockStorage) {
               await ctx.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); }, configurable: true }));
