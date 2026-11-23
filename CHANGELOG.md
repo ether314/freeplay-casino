@@ -559,6 +559,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Gem Catch lives:** losing a life (a missed gem or a bomb) plays a buzz.
 - **Quick Draw early tap:** tapping before the green plays a buzz.
 - **Memory mismatch:** a pair that does not match turns back over with a soft card sound.
+- **Star scatter sparkles:** a win made only of star scatters sparkles over the reels.
 - **Big win streamers:** a BIG WIN sprays thin ribbons from the centre, alongside the coins.
 - **Mega win confetti:** a MEGA WIN throws coloured confetti as well as coins.
 - **Whack bombs:** tapping a bomb flashes red and buzzes again, as the score drops.
