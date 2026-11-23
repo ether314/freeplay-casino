@@ -215,6 +215,50 @@ addEventListener('hashchange', () => {
   seen = getSession();
 });
 
+// ---- mini-games: sound and a pop from the score line and the result overlay ----
+// Every mini-game draws into the shared frame (js/minigames/frame.js): a `.mg-score` that holds the points and a
+// `.mg-overlay` that is hidden while a round runs. Watching those two means no mini-game needs its own hook. Points
+// going up is a hit; going down is a penalty (a bomb, a missed gem, a wrong pair); the overlay returning ends the round.
+let mgLast = null; // the last score seen on the mounted mini-game, or null when none is mounted
+let mgRunning = false;
+const mgPop = (el, cls) => {
+  el.classList.remove('mg-pop', 'mg-hurt');
+  void el.offsetWidth; // restart the animation for a repeat hit
+  el.classList.add(cls);
+  setTimeout(() => el.classList.remove(cls), 350);
+};
+new MutationObserver((records) => {
+  const sc = document.querySelector('.mg-score');
+  if (!sc) {
+    mgLast = null;
+    mgRunning = false;
+    return;
+  }
+  for (const r of records) {
+    if (r.type !== 'attributes' || !r.target.classList?.contains('mg-overlay')) continue;
+    if (r.target.hidden) {
+      mgRunning = true; // the start overlay went away: a round is running
+      mgLast = parseInt(sc.textContent, 10) || 0;
+    } else if (mgRunning) {
+      mgRunning = false; // the overlay came back: the round is over
+      sfx(mgLast > 0 ? 'cashout' : 'lose');
+    }
+  }
+  const n = parseInt(sc.textContent, 10);
+  if (Number.isNaN(n)) return;
+  if (mgLast === null) mgLast = n;
+  else if (mgRunning && n !== mgLast) {
+    if (n > mgLast) {
+      sfx('coin');
+      mgPop(sc, 'mg-pop');
+    } else if (n > 0) {
+      sfx('lose');
+      mgPop(sc, 'mg-hurt');
+    }
+  }
+  mgLast = n;
+}).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+
 // ---- screen transition: the view fades and rises in on each route change (off with reduced motion) ----
 // main.js replaces the contents of #main on hashchange; this only restarts an animation on the element itself.
 addEventListener('hashchange', () => {

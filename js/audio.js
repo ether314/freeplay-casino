@@ -339,6 +339,80 @@ const TRACKS = {
     },
   },
 
+  // a smoky card-room ballad for the card games: D minor, upright bass, electric piano lead
+  felt: {
+    title: 'Card Room',
+    bpm: 76,
+    swing: 0.24,
+    bars: 8,
+    chords: [
+      { root: 38, third: 3, notes: [57, 60, 62, 65] },
+      { root: 43, third: 4, notes: [59, 62, 65, 67] },
+      { root: 36, third: 4, notes: [59, 60, 64, 67] },
+      { root: 41, third: 4, notes: [57, 60, 64, 65] },
+      { root: 46, third: 4, notes: [58, 62, 65, 69] },
+      { root: 45, third: 4, notes: [55, 61, 64, 67] },
+      { root: 38, third: 3, notes: [57, 60, 62, 65] },
+      { root: 45, third: 4, notes: [55, 61, 64, 67] },
+    ],
+    drums: { kick: 'g.......g.......', snare: '....g.......g...', hat: 'x.x.x.x.x.x.x.x.' },
+    bass: (c, nc, s) => ({ 0: [c.root, 3], 4: [c.root + c.third, 3], 8: [c.root + 7, 3], 12: [nc.root + (nc.root > c.root ? -1 : 1), 3] })[s],
+    bassInst: 'upright',
+    comp: { inst: 'vibes', pat: 'X.....x....x....', vel: 0.45 },
+    pad: true,
+    leadInst: 'epiano',
+    melody: parseMelody([
+      'F5 . . . A5 . . D6 - - - . C6 . . .',
+      'B5 . . . G5 . . D5 - - - . F5 . . .',
+      'E5 . . G5 . . C6 - - - - . . B5 . .',
+      'A5 . . . C6 . . A5 . . F5 - - - . .',
+      'D6 . . F6 . . D6 . . Bb5 - - - . . .',
+      'C#6 . . E6 . . A5 - - . . C#6 . . . .',
+      'D6 . . . A5 . . F5 . . . A5 - - . .',
+      'E5 . . G5 . . A5 . . C#6 - - - - . .',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (loop % 2 === 1 && s === 10) INST.bell(t, chord.notes[2] + 12, 0.4, 0.35, inst.pump);
+    },
+  },
+
+  // a bouncy dice-and-coins tune: C major, marimba lead, plucked comping
+  tumble: {
+    title: 'Dice Hall',
+    bpm: 112,
+    swing: 0.14,
+    bars: 8,
+    chords: [
+      { root: 48, third: 4, notes: [64, 67, 72, 76] },
+      { root: 41, third: 4, notes: [65, 69, 72, 77] },
+      { root: 43, third: 4, notes: [62, 67, 71, 74] },
+      { root: 48, third: 4, notes: [64, 67, 72, 76] },
+      { root: 45, third: 3, notes: [64, 69, 72, 76] },
+      { root: 41, third: 4, notes: [65, 69, 72, 77] },
+      { root: 50, third: 3, notes: [62, 65, 69, 74] },
+      { root: 43, third: 4, notes: [62, 67, 71, 74] },
+    ],
+    drums: { kick: 'x.....x.x.....x.', snare: '....X.......X...', hat: 'x.x.x.x.x.x.x.x.', ohat: '..............o.', shaker: 'gggggggggggggggg' },
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 6: [c.root + 12, 1], 8: [c.root, 2], 12: [c.root + 7, 2] })[s],
+    bassInst: 'bass',
+    comp: { inst: 'pluck', pat: 'x..x..x...x.....', vel: 0.5 },
+    pad: false,
+    leadInst: 'marimba',
+    melody: parseMelody([
+      'E5 . G5 . C6 . G5 . E5 . G5 . C6 . . .',
+      'F5 . A5 . C6 . A5 . F5 . A5 . F6 . . .',
+      'D5 . G5 . B5 . G5 . D6 . B5 . G5 . . .',
+      'C6 . G5 . E5 . G5 . C6 - - - . . . .',
+      'E5 . A5 . C6 . A5 . E6 . C6 . A5 . . .',
+      'A5 . C6 . F6 . C6 . A5 . C6 . F5 . . .',
+      'D6 . F6 . A5 . D6 . F6 . A5 . D5 . . .',
+      'D6 . B5 . G5 . B5 . D6 - - - . . . .',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (loop % 2 === 1 && s % 4 === 2) INST.bell(t, chord.notes[(s >> 2) % 4] + 12, 0.35, 0.45, inst.pump);
+    },
+  },
+
   // a bright gallop for the horse race: D major, a gallop kick and a brass lead
   paddock: {
     title: 'Paddock Gallop',
@@ -519,6 +593,22 @@ const TRACKS = {
     },
   },
 };
+
+// ---------------------------------------------------------------------------------------------
+// game families: the shared lounge track is split by what the game is
+// ---------------------------------------------------------------------------------------------
+// About 100 games share the lounge track. main.js passes each game's id and its track here; card games get the card-room
+// ballad, dice and coin games the dice-hall tune, and anything else keeps the track it was given. Cards are tested
+// first, and "ace" must not match inside "faces" (the die-face games).
+const FAMILIES = [
+  [/(?<!f)ace|card|suit|baccarat|blackjack|hilo|reddog|redfive|twin|flush|bothblack|samecolor|neighbour|dragontiger|starpair|topcard/, 'felt'],
+  [/dice|die$|doubles|sicbo|craps|faces?|sixsymbols|sixcount|luckyseven|sevenoreleven|nosix|loneone|bothbig|eitherbig|justonebig|coin|heads|tails|exactlytwo|samehalf|overunder|chuckaluck|thirteen|hightotal|oddthree|over14|lowthree|oddtotal|pairparity|anypair|allsame|alldiff|rising/, 'tumble'],
+];
+export function trackFor(id, track) {
+  if (track !== 'lounge') return track;
+  for (const [re, name] of FAMILIES) if (re.test(id)) return name;
+  return track;
+}
 
 // ---------------------------------------------------------------------------------------------
 // scheduler
