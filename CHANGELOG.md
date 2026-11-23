@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: where the first-load time goes, and a ready-made fix
+
+- Nothing changes for a player yet. New tools in `tools/assets/`: `paint.cjs` (first paint and content-on-screen time on a throttled connection), `css-coverage.cjs` (how much of each stylesheet a route uses) and `lazy-games.py` (a dry-run-by-default rewrite of `js/main.js` so a game's code loads when its route is first opened; not applied).
+- Measured on a slow connection (1.6 Mbit/s, 150 ms, gzip as nginx, HTTP/1.1): Dice is on screen after 8.2 s and the lobby after 8.3 s, because `js/main.js` imports all 134 game modules statically (283 requests, 396 KB of gzipped JavaScript on every route). In a scratch copy with the change applied Dice is on screen after 2.1 s and the lobby after 2.1 s (283 requests become 55),
+  all 147 routes keep their layout and 18 spread routes pass the smoke test. The 29 stylesheets cost about 0.7 s of it. Both are written up in `REVIEW.md` for the ui and games lanes, with the commands to apply and check them. The art lane did not change `js/main.js` or `index.html`.
+- Not checked: a real network, HTTP/2, a hash change while a game module is still loading, the other 129 routes under the smoke test with the change applied (the layout fingerprints match on all of them).
+
 ## Art lane: Gem Catch is a crystal cave and Stack Tower a city at dusk
 
 - Gem Catch and Stack Tower were an empty dark panel with a Start button. Gem Catch now plays in a crystal cave (stalactites, soft light shafts, glowing crystals at the sides, a clear dark middle lane for the falling gems, crowns and bombs). Stack Tower now builds in front of a night skyline with a tower crane and a moon.
