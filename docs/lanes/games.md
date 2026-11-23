@@ -236,3 +236,5 @@ in the lobby and its simulator matches the README.
 - [x] `tools/check-lane.mjs`: one command runs the blurb, sound and free-play checks (`--quick`), plus the simulator check (all four pass).
 - [x] Phone-width screenshots of six new games saved to `docs/review/` for a person to look at (open item in REVIEW.md, unchecked).
 - [x] `tools/check-tracks.mjs`: every one of the 184 lobby games has a music track (added to `tools/check-lane.mjs`).
+- [ ] Full lane check after the second regression: run `node tools/check-lane.mjs` (all checks, including the simulator check) and record the result here.
+- [ ] Triage the second regression's zero-click routes: any paid route with no action pressed gets a custom check in `tools/playtest/` (as for Roulette and Pick Three); free-play routes are covered by `tools/playtest/freeplay.cjs`.
