@@ -547,7 +547,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, ninety-nine new games
+## Unreleased: games lane, one hundred new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -734,6 +734,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   Return 96.0116%, exact over all 22,100 hands (`tools/simulate-cardrun.mjs`).
 - **Dice Run** (table, dice): roll three dice; three consecutive values in any order (24 of 216 rolls) pays 7.64:1. Return
   96.0000%, exact over all 216 rolls (`tools/simulate-dicerun.mjs`).
+- **Cherry Scatter** (slots): a three-reel slot with a two-row window; cherries pay anywhere in the six cells (three 1.5×, four 3×,
+  five 12×, six 65.5×). Return 96.0187%, exact over all 8,000 reel stops (`tools/simulate-cherryscatter.mjs`).
 - **Vault Key Boost** (bonus, instant win): Vault Key with doors returning 2.04×, 4.08× or 6.12×. Return 102.0000%, exact over
   all 288 cases (`tools/simulate-vaultkey.mjs`).
 - **Vault Key** (table, instant win): a two-step reveal. Pick one of four cards; the key opens a vault with three doors returning
