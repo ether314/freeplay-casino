@@ -364,6 +364,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 /* phones: the paytable has five columns, so the icons and type shrink to fit inside the dialog */
 @media (max-width: 480px) {
   .modal:has(.paytable) { padding: 20px 16px; }
+  /* the sticky button row cancels the dialog padding, so it has to match the padding above */
+  .modal:has(.paytable) .modal-actions { margin: 18px -16px -20px; padding: 16px 16px 20px; bottom: -20px; }
   .paytable table { font-size: 13px; }
   .paytable td, .paytable th { padding: 3px 4px; }
   .paytable td:first-child { padding: 3px 2px 3px 0; }
@@ -425,6 +427,11 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 @media (max-width: 340px) {
   .ck-dice .coin3d { width: 56px !important; height: 56px !important; }
   .ck-dice .coin-face { font-size: 24px !important; }
+}
+/* star pair: five tiles set inline at 64px need 360px, so on narrow phones they share the row instead */
+@media (max-width: 400px) {
+  .sp-board { grid-template-columns: repeat(5, minmax(0, 64px)) !important; gap: 8px !important; }
+  .sp-board .sp-tile { width: 100% !important; height: auto !important; aspect-ratio: 1; }
 }
 /* small screens: the crown logo stays, the word "Freeplay" goes, so the top bar and "Your numbers" fit */
 @media (max-width: 640px) {

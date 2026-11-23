@@ -14,7 +14,11 @@ and you say so in the commit message.
 - Keep your lane's backlog and goal changes in `docs/lanes/<lane>.md`. Only your
   lane writes that file.
 - Log user-visible changes in `CHANGELOG.md` under a heading for your lane.
-- Before each push, run `node tools/playtest/smoke.cjs` and fix anything you broke.
+- Before each push, run `node tools/playtest/smoke.cjs` and fix anything you broke. To merge to main use
+  `node tools/lane/ship.cjs --smoke <games>`: it runs the smoke test, merges `origin/main` into your branch, pushes both,
+  and retries when main moves.
+- **Run unattended.** No person, review item or clock is a gate; a turn never ends on a status message; each lane keeps a
+  Standing work list so the backlog never runs dry. The full rules are in `/CLAUDE.md`, which every session loads.
 
 ## Lanes
 

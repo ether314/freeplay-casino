@@ -865,6 +865,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 
 ### Changed: phone-width lobby
 
+- Paytable dialogs on 390px phones: the "Close" button row no longer sticks 8px out past the dialog edge, on all fourteen slot machines.
+- Star Pair on 320px phones: the ten tiles fit the screen in two rows of five (they ran 20px past the edge).
 - The hero eyebrow ("Dollar tokens · play money only") stays on one line at phone width.
 - Filter chips are smaller on phones, so they take fewer rows.
 - The sound button shows a speaker icon while sound is off, instead of three flat bars that read as "...".
