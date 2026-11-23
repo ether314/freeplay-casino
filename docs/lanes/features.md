@@ -47,12 +47,10 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Arcade totals.** A line above the table: the arcade's total plays and the most points in any one game. Check:
       seeded plays of 6 and a best of 300 show "6 plays · best 300 points"; none shows "No plays yet".
-- [ ] **Achievement XP total.** The Progress page says how much XP the unlocked achievements have paid in total. Check:
-      seeded first-round and first-win (10 XP each) show "20 XP from achievements".
-- [ ] **Today's pick on the lobby card.** The lobby card names today's arcade pick, the same one the Arcade page shows.
-      Check: the card's line matches the name from `dailyPickId(today)` for today.
-- [ ] **Perfect scores on the Arcade page.** The table names the top score for the games where it is known (High Striker
-      150, Gem Dig 90, Gem Echo 204). Check: each of those rows shows its perfect score, and the other rows show none.
+- [ ] **Chest XP total.** The chest block says how much XP the daily chests have paid in total. Check: a seeded total of
+      240 shows "Chests have paid 240 XP".
+- [ ] **Chest waiting on the lobby card.** The card says a chest is waiting while today's chest is unopened. Check: with no
+      chest opened today the card shows "Chest waiting"; after opening one it shows "Chest opened today".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -100,6 +98,11 @@ Nothing is blocked.
 
 ## Shipped
 
+- Perfect scores on the Arcade page: High Striker 150, Gem Dig 90 and Gem Echo 204 show "Perfect score N" under their best,
+  taken from each game's own `PERFECT` (`PERFECT_SCORE` in `js/features/arcade.js`). Checked by `features.cjs`
+  (perfectrow: the three show their scores; Whack-a-Gem shows none)
+- Lobby card pick check: the card's "Today's pick" line is checked against `dailyPickId` for today (`features.cjs`,
+  pickcard)
 - Top three bests: the Arcade page lists the three highest bests above the table (`topBests` in
   `js/features/arcade.js`). Checked by `features.cjs` (topbests: Gem Pairs 300, Whack-a-Gem 42, Stack Tower 7)
 - Achievement XP total: "20 XP from achievements" under the achievements heading (`achievementXp`, from the definitions).
