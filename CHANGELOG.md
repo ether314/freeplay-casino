@@ -1351,6 +1351,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 
 ### Changed: phone-width lobby
 
+- Lucky Numbers on phones: the numbers are at least 44px (7 columns on 388px and wider phones, 6 on 340 to 387px, 5 below), so they are easier to tap.
 - Roulette on phones: the table is now a vertical table with 44px bets (it was the wide table scaled to half size, with 22px spots): dozens on the left, numbers 1 2 3 in three columns, even-money bets on the right, 0 on top and the 2:1 bets at the bottom.
 - Keno on phones: the numbers are now at least 44px (7 columns on wide phones, 6 on 345 to 393px, 5 on 320 to 344px), so they are easier to tap. The board is taller and the page scrolls down, never sideways.
 - The sound button's resting level meter no longer looks like "..." next to the options button: each bar rests at its own height.
