@@ -43,10 +43,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Days left this week.** The weekly challenges section says how many days are left in the week. Check: the helper
-      gives 7 on the first day, 1 on the last, and the label reads correctly for each.
-- [ ] **Quick study.** An achievement for playing five different mini-games. Check: five seeded mini-game plays unlock
-      it, four do not.
 - [ ] **Gem Dig.** New mini-game: a 5×5 field of cells with three hidden gems; dig cells with 12 digs. A gem is worth 30,
       a dig that finds nothing costs nothing. Check: a scripted dig on the known gem cells scores 90, and a dig that
       finds nothing adds nothing.
@@ -89,6 +85,10 @@ Nothing is blocked.
 
 ## Shipped
 
+- Quick study: an achievement for playing five different mini-games (20 XP), with a progress line (`achievements.js`).
+  Checked by `features.cjs` (quickstudy: five different mini-games unlock it, four do not)
+- Days left this week: the weekly challenges say how many days are left, counting today (`daysLeftInWeek` in
+  `js/features/weekly.js`). Checked by `features.cjs` (daysleft: Monday gives 7, Wednesday 5, Sunday 1; the line shows)
 - Session recap: the lobby card says "This visit: +N XP, M rounds" for the current page load; a reload starts it
   from zero, and a progress reset does too. Checked by `features.cjs` (sessionrecap: fresh visit +0; XP earned shows;
   a reload starts again)
