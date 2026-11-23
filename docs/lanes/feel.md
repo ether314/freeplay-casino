@@ -267,6 +267,9 @@ Open, in order:
 39. DONE (2026-11-23): a sound-event log for tests. `window.__sfxLog = []` in a page records each `sfx` call (name and time) in
     `js/audio.js`; off by default, so a player sees no change. Add an opt-in list in `js/audio.js` (off by default, `window.__sfxLog` when a test turns it
     on) that records each `sfx` name and time. Tests can then count sounds per event, which closes item 38.
+40. OPEN: a mouse click on a tile plays the hover tick and then the click, two sounds in a few milliseconds. Decide whether the
+    click should replace the tick when the pointer is already over the tile (record the decision here). Measure the two
+    peaks first with the sound-event log.
 
 
 ## Changes to goal
