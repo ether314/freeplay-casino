@@ -635,6 +635,43 @@ const TRACKS = {
     },
   },
 
+  // a swing tune for roulette: B-flat major, 100 bpm, a vibes lead over a walking upright bass
+  redblack: {
+    title: 'Red and Black',
+    bpm: 100,
+    swing: 0.2,
+    bars: 8,
+    chords: [
+      { root: 46, third: 4, notes: [58, 62, 65, 70] },
+      { root: 43, third: 3, notes: [55, 58, 62, 67] },
+      { root: 45, third: 3, notes: [57, 60, 64, 69] },
+      { root: 51, third: 4, notes: [63, 67, 70, 75] },
+      { root: 53, third: 4, notes: [65, 69, 72, 77] },
+      { root: 51, third: 3, notes: [63, 67, 70, 75] },
+      { root: 50, third: 3, notes: [62, 65, 69, 74] },
+      { root: 46, third: 4, notes: [58, 62, 65, 70] },
+    ],
+    drums: { kick: 'x.......x.......', snare: '....g.......g...', hat: 'x.x.x.x.x.x.x.x.', ohat: '..............o.', shaker: 'gggggggggggggggg' },
+    bass: (c, nc, s) => ({ 0: [c.root, 3], 4: [c.root + c.third, 3], 8: [c.root + 7, 3], 12: [nc.root + (nc.root > c.root ? -1 : 1), 3] })[s],
+    bassInst: 'upright',
+    comp: { inst: 'epiano', pat: 'X.....x.....x...', vel: 0.45 },
+    pad: true,
+    leadInst: 'vibes',
+    melody: parseMelody([
+      'Bb5 . . D6 . . F6 . . . D6 . Bb5 . . .',
+      'C6 . . Eb6 . . G6 . . . Eb6 . . C6 . .',
+      'D6 . . F6 . . A6 . . . F6 . D6 . . .',
+      'Eb6 . . . G6 . . . Bb6 . . . G6 . . .',
+      'F6 . . A6 . . C7 . . . A6 . . F6 . .',
+      'Eb6 . . G6 . . Bb6 . . . G6 . . . . .',
+      'D6 . . . Bb5 . . . G5 . . . D5 . . .',
+      'Bb5 - - - - - - - - - - - - - - -',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (loop % 2 === 1 && s === 8) INST.bell(t, chord.notes[2] + 12, 0.35, 0.35, inst.pump);
+    },
+  },
+
   // a bright gallop for the horse race: D major, a gallop kick and a brass lead
   paddock: {
     title: 'Paddock Gallop',

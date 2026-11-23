@@ -309,8 +309,9 @@ Open, in order:
 53. DONE (2026-11-23): the wheel has its own loop, Wheel Spin (F major, 100 bpm, a marimba lead over a ticking pulse). The
     engine counts 16 steps to a bar, so this is a carousel feel, not a true 3/4 waltz. Mapped by one line in `js/main.js`.
     Checked: the wheel starts Wheel Spin; the Vault keeps Vault Heist. Mean 0.12 (sparse, quiet by design), peak 0.64.
-54. OPEN: roulette shares the Velvet Table loop with the lounge games. Give roulette its own loop ("Red and Black": a
-    swing tune, 100 bpm), mapped in `js/main.js`, checked as before.
+54. DONE (2026-11-23): roulette has its own loop, Red and Black (B-flat major, 100 bpm, a swing tune with vibes and a walking
+    bass), mapped by one line in `js/main.js`. Checked: roulette starts Red and Black; blackjack keeps Card Room; dice keeps Dice
+    Hall. Mean 0.37, peak 0.99: the loudest track so far. Whether it is too loud needs a listening check (REVIEW.md).
 
 
 ## Changes to goal
