@@ -291,7 +291,13 @@ Open, in order:
 47. DONE (2026-11-23), with a limit: a big win and an achievement toast at once read the meter at its cap (1.0). The meter is
     a loudness measure (RMS times 3.2, capped at 1), not a sample peak, and the compressor sits before it, so the output is
     held inside the compressor's limit. So the stack is loud, not measured as clipping. Whether it is too loud needs a
-    listening check: that is for REVIEW.md, not this lane.
+    listening check: that is for REVIEW.md, not this lane.48. OPEN (games lane): the crown wild in a mixed line. Item 35 covers only a line the wild pays by itself. To cue a line the
+    wild only fills in, `showWins` in `js/games/slotkit.js` needs the grid cells the win covers, so it can see a crown
+    among the paying symbols. A small change to the win record in `slots-math.js` (games lane) would carry that.
+49. OPEN (features lane): the penalty marker for whack and catch. Since item 9 a drop in a mini-game's score is a neutral click,
+    so whack's bombs and catch's misses lost their red flash. Fix: whack and catch set `data-penalty="1"` on `.mg-score` for
+    the penalty, and `fx.js` flashes red only then. The two files are in `js/minigames` (features lane).
+
 
 ## Changes to goal
 
