@@ -1504,6 +1504,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Daily chest:** once a day, open a chest on the Progress page for 10 to 50 XP. It never adds tokens.
 - **Score history:** the Arcade page shows the last five scores of each mini-game, newest last.
 - **First play:** the first time you play each mini-game it pays 15 XP, once per game.
+- **Today's pick:** one mini-game is today's pick, and the Arcade page names it ("Today's pick: Gem Catch, +10 XP"). The first play of it each day adds 10 XP on top of its normal XP. The pick moves on to the next game each day, so it is the same for everyone. Checked by `features.cjs` (dailypick: the pick is a mini-game and the same for a day; it adds 10 XP once a day; another game adds none).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.
