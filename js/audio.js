@@ -561,6 +561,43 @@ const TRACKS = {
     },
   },
 
+  // a light, playful loop for the scratch card: G major, 108 bpm, a marimba lead and a shaker, with a bright bell
+  scratchfun: {
+    title: 'Lucky Scratch',
+    bpm: 108,
+    swing: 0.12,
+    bars: 8,
+    chords: [
+      { root: 43, third: 4, notes: [55, 59, 62, 67] },
+      { root: 45, third: 3, notes: [57, 60, 64, 69] },
+      { root: 47, third: 3, notes: [59, 62, 66, 71] },
+      { root: 48, third: 4, notes: [60, 64, 67, 72] },
+      { root: 50, third: 3, notes: [62, 65, 69, 74] },
+      { root: 52, third: 4, notes: [64, 67, 71, 76] },
+      { root: 50, third: 3, notes: [62, 65, 69, 74] },
+      { root: 43, third: 4, notes: [55, 59, 62, 67] },
+    ],
+    drums: { kick: 'x.....x.x.......', snare: '....X.......X...', hat: 'x.x.x.x.x.x.x.x.', shaker: 'gggggggggggggggg' },
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 8: [c.root + 7, 2], 12: [c.root + 12, 1] })[s],
+    bassInst: 'upright',
+    comp: { inst: 'vibes', pat: 'X..x..x...x.....', vel: 0.4 },
+    pad: false,
+    leadInst: 'marimba',
+    melody: parseMelody([
+      'G5 . . B5 . . D6 . . . B5 . G5 . . .',
+      'A5 . . . C6 . . E6 . . . C6 . . A5 .',
+      'B5 . . D6 . . G6 . . . D6 . . B5 . .',
+      'C6 . . . E6 . . . G6 . . . E6 . . .',
+      'D6 . . F#6 . . . A6 . . . F#6 . . D6 .',
+      'E6 . . . G6 . . . B6 . . . G6 . . .',
+      'D6 . . . B5 . . . G5 . . . D5 . . .',
+      'G5 - - - - - - - - - - - - - - -',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (loop % 2 === 1 && s === 6) INST.bell(t, chord.notes[2] + 12, 0.35, 0.4, inst.pump);
+    },
+  },
+
   // a bright gallop for the horse race: D major, a gallop kick and a brass lead
   paddock: {
     title: 'Paddock Gallop',
