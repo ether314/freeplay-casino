@@ -129,6 +129,9 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | All Same Boost (player-favoured) | All Same at a 102% return: three matching faces pay 35.72:1 (stake back too) | 102.0000% exact (`node tools/simulate-allsame.mjs`, enumerates all 216 rolls) |
 | Two Faces | Choose two faces of a die; if either comes up (2 in 6) it pays 1.88:1 (stake back too); any other face loses | 96.0000% exact (`node tools/simulate-twofaces.mjs`, enumerates all pick pairs and rolls) |
 | Three Faces | Choose three faces of a die; if one of them comes up (3 in 6) it pays 0.92:1 (stake back too); the other three lose | 96.0000% exact (`node tools/simulate-threefaces.mjs`, enumerates all choices and rolls) |
+| Three Faces Boost (player-favoured) | Three Faces at a 102% return: one of the three chosen faces pays 1.04:1 (stake back too) | 102.0000% exact (`node tools/simulate-threefaces.mjs`, enumerates all choices and rolls) |
+| Seven or Eleven Boost (player-favoured) | Seven or Eleven at a 102% return: a total of 7 or 11 pays 3.59:1 (stake back too) | 102.0000% exact (`node tools/simulate-sevenoreleven.mjs`, enumerates all 36 rolls) |
+| Same Half Boost (player-favoured) | Same Half at a 102% return: both 1 to 3 or both 4 to 6 pays 1.04:1 (stake back too) | 102.0000% exact (`node tools/simulate-samehalf.mjs`, enumerates all 36 rolls) |
 | Four Faces | Choose four faces of a die; if one of them comes up (4 in 6) it pays 0.44:1 (stake back too); the other two lose | 96.0000% exact (`node tools/simulate-fourfaces.mjs`, enumerates all choices and rolls) |
 | Face Pick Boost (player-favoured) | Face Pick at 5.12:1 for your face | 102.0000% exact (`node tools/simulate-facepick.mjs`) |
 | Five Faces | Choose five faces of a die; if one of them comes up (5 in 6) it pays 0.15:1 (stake back too); the face you left out loses | 95.8333% exact (`node tools/simulate-fivefaces.mjs`, enumerates all choices and rolls) |

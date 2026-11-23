@@ -57,6 +57,7 @@ import * as facePick from './games/facepick.js';
 import * as twoFaces from './games/twofaces.js';
 import * as twoFacesBoost from './games/twofaces-boost.js';
 import * as threeFaces from './games/threefaces.js';
+import * as threeFacesBoost from './games/threefaces-boost.js';
 import * as fourFaces from './games/fourfaces.js';
 import * as facePickBoost from './games/facepick-boost.js';
 import * as fiveFaces from './games/fivefaces.js';
@@ -67,7 +68,9 @@ import * as aceOrKing from './games/aceorking.js';
 import * as bothLow from './games/bothlow.js';
 import * as bothHigh from './games/bothhigh.js';
 import * as sevenOrEleven from './games/sevenoreleven.js';
+import * as sevenOrElevenBoost from './games/sevenoreleven-boost.js';
 import * as sameHalf from './games/samehalf.js';
+import * as sameHalfBoost from './games/samehalf-boost.js';
 import * as coinMatch3 from './games/coinmatch3.js';
 import * as exactlyTwo from './games/exactlytwo.js';
 import * as lowThree from './games/lowthree.js';
@@ -320,6 +323,9 @@ const GAMES = [
   { id: 'smalldoublesboost', name: 'Small Doubles Boost', cat: 'bonus', blurb: 'Two dice · 102% return · 11.24× profit', mod: smallDoublesBoost, art: lobby.artSmallDoubles },
   { id: 'twofacesboost', name: 'Two Faces Boost', cat: 'bonus', blurb: 'One die · 102% return · 2.06× profit', mod: twoFacesBoost, art: lobby.artTwoFaces },
   { id: 'allsameboost', name: 'All Same Boost', cat: 'bonus', blurb: 'Three dice · 102% return · 35.72× profit', mod: allSameBoost, art: lobby.artAllSame },
+  { id: 'threefacesboost', name: 'Three Faces Boost', cat: 'bonus', blurb: 'One die · 102% return · 1.04× profit', mod: threeFacesBoost, art: lobby.artThreeFaces },
+  { id: 'sevenorelevenboost', name: 'Seven or Eleven Boost', cat: 'bonus', blurb: 'Two dice · 102% return · 3.59× profit', mod: sevenOrElevenBoost, art: lobby.artSevenOrEleven },
+  { id: 'samehalfboost', name: 'Same Half Boost', cat: 'bonus', blurb: 'Two dice · 102% return · 1.04× profit', mod: sameHalfBoost, art: lobby.artSameHalf },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -440,6 +446,7 @@ TRACK_FOR.facepick = 'lounge';
 TRACK_FOR.twofaces = 'lounge';
 TRACK_FOR.twofacesboost = 'lounge';
 TRACK_FOR.threefaces = 'lounge';
+TRACK_FOR.threefacesboost = 'lounge';
 TRACK_FOR.fourfaces = 'lounge';
 TRACK_FOR.facepickboost = 'lounge';
 TRACK_FOR.fivefaces = 'lounge';
@@ -450,7 +457,9 @@ TRACK_FOR.aceorking = 'lounge';
 TRACK_FOR.bothlow = 'lounge';
 TRACK_FOR.bothhigh = 'lounge';
 TRACK_FOR.sevenoreleven = 'lounge';
+TRACK_FOR.sevenorelevenboost = 'lounge';
 TRACK_FOR.samehalf = 'lounge';
+TRACK_FOR.samehalfboost = 'lounge';
 TRACK_FOR.coinmatch3 = 'lounge';
 TRACK_FOR.exactlytwo = 'lounge';
 TRACK_FOR.lowthree = 'lounge';
