@@ -598,6 +598,43 @@ const TRACKS = {
     },
   },
 
+  // a ticking carousel loop for the wheel: F major, 100 bpm, a marimba lead over a plucked tick
+  wheelspin: {
+    title: 'Wheel Spin',
+    bpm: 100,
+    swing: 0.08,
+    bars: 8,
+    chords: [
+      { root: 41, third: 4, notes: [53, 57, 60, 65] },
+      { root: 43, third: 3, notes: [55, 58, 62, 67] },
+      { root: 45, third: 3, notes: [57, 60, 64, 69] },
+      { root: 41, third: 4, notes: [53, 57, 60, 65] },
+      { root: 46, third: 4, notes: [58, 62, 65, 70] },
+      { root: 48, third: 3, notes: [60, 64, 67, 72] },
+      { root: 50, third: 3, notes: [62, 65, 69, 74] },
+      { root: 41, third: 4, notes: [53, 57, 60, 65] },
+    ],
+    drums: { kick: 'x.....x.....x...', snare: '....X.......X...', hat: 'x.x.x.x.x.x.x.x.', shaker: 'gggggggggggggggg' },
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 8: [c.root + 7, 2] })[s],
+    bassInst: 'upright',
+    comp: { inst: 'pluck', pat: 'x.x.x.x.x.x.x.x.', vel: 0.4 },
+    pad: false,
+    leadInst: 'marimba',
+    melody: parseMelody([
+      'F5 . . . . A5 . . C6 . . . . A5 . .',
+      'G5 . . . . Bb5 . . D6 . . . . Bb5 . .',
+      'A5 . . . . C6 . . E6 . . . . C6 . .',
+      'F5 . . . A5 . . . C6 . . . F6 . . .',
+      'Bb5 . . . . D6 . . F6 . . . . D6 . .',
+      'C6 . . . . E6 . . G6 . . . . E6 . .',
+      'D6 . . . C6 . . . A5 . . . F5 . . .',
+      'F5 - - - - - - - - - - - - - - -',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (loop % 2 === 1 && s === 10) INST.bell(t, chord.notes[1] + 12, 0.3, 0.4, inst.pump);
+    },
+  },
+
   // a bright gallop for the horse race: D major, a gallop kick and a brass lead
   paddock: {
     title: 'Paddock Gallop',
