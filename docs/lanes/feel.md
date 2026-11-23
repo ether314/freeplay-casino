@@ -276,8 +276,12 @@ Open, in order:
     being added). A played round: 20 draw ticks and 2 hit chimes, the rest silent beyond the tick.
 42. OPEN: keno and plinko share the Gem track with the slots and Crash. Give keno its own calm loop (a new track in
     `js/audio.js`, a mapping line in `js/main.js`), checked by the same route test as the Sins track.
-43. OPEN: the scratch card reveal. Each square scratched makes the scratch sound; check that the last square and the result
-    have a distinct cue (the win fanfare or the lose sound), and that a revealed card with no win is not silent.
+43. DONE (2026-11-23): the scratch card reveal. A card revealed in full plays a scratch sound for each square, then the lose
+    sound for a card with no win (checked with the sound log: 9 scratches, then `lose`). A winning card ends on the win sound
+    by the same code path, checked by reading `js/games/scratch.js`.
+44. OPEN: plinko's landing. The ball plays a tick at each peg, then the bin result. Make the landing scale with the bin's
+    multiplier (a higher pay for the edge bins), so a 6x landing sounds bigger than a 0.4x one. Measure with the sound log.
+
 
 
 ## Changes to goal
