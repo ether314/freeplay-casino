@@ -107,7 +107,8 @@ export function showWins(kit, rl, wins, { quiet = false } = {}) {
   kit.paylines.classList.toggle('quiet', quiet);
   if (!quiet) {
     kit.cabinet.classList.add('winning');
-    sfx(wins.every((w) => w.type === 'scatter') ? 'chime' : 'win', wins.length); // a star scatter pays its own chime
+    // a star scatter pays its own chime; a line the crown wild pays by itself gets the bonus sound
+    sfx(wins.every((w) => w.type === 'scatter') ? 'chime' : wins.some((w) => w.type === 'line' && w.symbol === 'crown') ? 'bonus' : 'win', wins.length);
   }
   const seen = new Set();
   for (const w of wins) {

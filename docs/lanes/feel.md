@@ -251,8 +251,12 @@ Open, in order:
 34. DONE (2026-11-23): the real XP path. The card was fine: seeding the XP after load was overwritten by the app's own save. Seeded
     before load (an init script), one finished round took the level from 1 to 2 (XP 24 to 35 with an achievement). Sparks peaked
     at 30: the level-up's 16 plus the achievement's 14.
-35. OPEN: the Halo wild on the Sins: a distinct sound when the halo substitutes for a symbol (games lane, a one-line hook
-    in `js/games/slotkit.js` if the win carries the wild's cells).
+35. DONE (2026-11-23), narrower than first planned: a line that the crown wild pays by itself (five crowns, `w.symbol ===
+    'crown'`) plays the bonus sound instead of the win fanfare, in `js/games/slotkit.js` and `js/games/gem3d.js` (one line each,
+    games lane, noted in the commit). A line that a wild only fills in (say, lemons with a crown on one reel) still plays
+    the win sound; the win record does not say which cells were wilds. Measured: a forced five-crown win peaked 0.50 before
+    and 0.51 after, because that win is worth over ten times the stake and the big-win fanfare plays over it. The change
+    matters on small crown-paid wins, which were not forced here. Smoke on slots and gem3d, no errors.
 
 
 ## Changes to goal
