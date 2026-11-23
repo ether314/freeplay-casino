@@ -103,6 +103,11 @@ function dailyLine() {
   return store.canClaimDailyBonus() ? 'Ready: claim your daily XP bonus' : 'Claimed today. The next bonus is tomorrow.';
 }
 
+/** XP still needed to reach the next level. Pure given the store's level table. */
+export function xpToNext(xp) {
+  return store.xpForLevel(store.levelFor(xp) + 1) - xp;
+}
+
 /** Compact card for the lobby. Returns { el, dispose } so the lobby can stop listening when it unmounts. */
 export function progressCard() {
   const levelEl = h('strong', { class: 'pg-level' });
@@ -110,12 +115,14 @@ export function progressCard() {
   const line = h('p', { class: 'muted small' });
   const recap = h('p', { class: 'pg-recap small' });
   const nextLine = h('p', { class: 'pg-next small' });
+  const xpLine = h('p', { class: 'muted small' });
   const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
   const render = () => {
     const st = store.getState();
     const lb = levelBar(st.xp);
     levelEl.textContent = `Level ${lb.level} · ${levelTitle(lb.level)}`;
     bar.style.width = lb.pct + '%';
+    xpLine.textContent = `${xpToNext(st.xp)} XP to level ${lb.level + 1}`;
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
     recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;
@@ -134,6 +141,7 @@ export function progressCard() {
     { class: 'pg-card', 'aria-label': 'Your progress' },
     h('div', { class: 'pg-card-top' }, h('span', { class: 'pg-eyebrow', text: 'YOUR PROGRESS' }), levelEl),
     h('div', { class: 'pg-bar', role: 'presentation' }, bar),
+    xpLine,
     line,
     recap,
     nextLine,
