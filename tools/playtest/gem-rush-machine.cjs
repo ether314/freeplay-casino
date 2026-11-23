@@ -42,14 +42,36 @@ server.listen(0, '127.0.0.1', async () => {
 
     // 2. spins land and show a result, with every picture still loaded
     const bad = [];
+    let streak = null;
+    let glint = null;
     for (let n = 0; n < 6; n++) {
       await page.click('.machine-gem-rush .btn-spin');
+      if (n === 0) { // while the first spin runs: the turning reel streaks, and the first reel to land sweeps its light
+        await page.waitForSelector('.machine-gem-rush .reel.spinning', { timeout: 5000 });
+        streak = await page.$eval('.machine-gem-rush .reel.spinning', (r) => getComputedStyle(r, '::after').animationName);
+        const landed = await page.waitForSelector('.machine-gem-rush .reel.thud', { timeout: 15000 }).catch(() => null);
+        glint = landed ? await page.$eval('.machine-gem-rush .reel.thud', (r) => getComputedStyle(r, '::before').animationName) : null;
+      }
       await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
       const after = await page.$$eval('.machine-gem-rush .strip img', (imgs) => imgs.filter((i) => i.complete && i.naturalWidth === 0).length);
       bad.push(after);
       await page.waitForTimeout(250);
     }
     check(bad.every((b) => b === 0), 'after six spins no reel picture failed to load');
+
+    // 2a. motion: the streaks run on a turning reel, the light sweeps a landing one, the keyframes are loaded and a big win rumbles the cabinet
+    check(streak === 'gr-streak', `a turning reel streaks (animation: ${streak})`);
+    check(glint === 'gr-glint', `a landing reel sweeps a band of light (animation: ${glint})`);
+    const keyframes = await page.evaluate(() => {
+      const names = new Set();
+      for (const sheet of document.styleSheets) {
+        try { for (const r of sheet.cssRules) if (r instanceof CSSKeyframesRule) names.add(r.name); } catch (e) { /* a sheet from another origin: skip */ }
+      }
+      return [...names];
+    });
+    for (const want of ['gr-settle', 'gr-glint', 'gr-streak', 'gr-rumble', 'gr-starturn', 'gr-crownflare']) check(keyframes.includes(want), `the motion ${want} is loaded`);
+    const rumble = await page.$eval('.machine-gem-rush .cabinet', (c) => { c.classList.add('big-win'); const n = getComputedStyle(c).animationName; c.classList.remove('big-win'); return n; });
+    check(rumble === 'gr-rumble', `a big win rumbles the cabinet (animation: ${rumble})`);
     const line = await page.$eval('.machine-gem-rush .win-lines', (el) => el.textContent.trim());
     check(line.length > 0 && !/Spinning/.test(line), `a spin shows its result (last: "${line.slice(0, 60)}")`);
 
