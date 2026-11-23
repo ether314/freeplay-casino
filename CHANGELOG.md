@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's title plaque has a halo that flares on a big win
+
+- The title plaque has a soft warm halo. It is faint at rest, and on a big win (ten times the bet or more, the same trigger as the rumble) it flares four times over half a second. Off under reduced motion.
+- Change: `css/motion.css` (the halo and its reduced-motion guard), `tools/playtest/gem-rush-machine.cjs` (the check).
+- Checked: `tools/playtest/gem-rush-machine.cjs` reads the halo's animation on a big win; `node tools/ui/audit.cjs --ids slots` is clean.
+
 ## Art lane: Gem Rush's velvet has a cloth grain, painted in GIMP
 
 - The reel window's velvet has a fine cloth grain and a small saturation lift, applied in GIMP (`tools/assets/gimp/velvet-grain.sh`) to `assets/machine/reel-velvet.png`. At 2x the pile reads as cloth; the symbols are unchanged.
