@@ -45,8 +45,12 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Chest waiting on the lobby card.** The card says a chest is waiting while today's chest is unopened. Check: with no
-      chest opened today the card shows "Chest waiting"; after opening one it shows "Chest opened today".
+- [ ] **Suggested row.** The Arcade page marks the "Try next" game's row so it stands out. Check: the row for the least-played
+      game carries the `arcade-suggested` class, and no other row does.
+- [ ] **Locked achievements only.** The Progress page can show only the achievements not yet unlocked. Check: one unlocked
+      leaves 20 locked rows with the filter on, and all 21 with it off.
+- [ ] **Unplayed count.** The Arcade filter label says how many games are still unplayed ("7 not played yet"). Check: seeded
+      counts for two games played show "7 not played yet".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -97,6 +101,19 @@ Nothing is blocked.
 
 ## Shipped
 
+- Chest range on the card: "Chest waiting: 10 to 50 XP", or "Chest opened today (10 to 50 XP)", from the store's limits
+  (`js/features/progress.js`). Checked by `features.cjs` (chestrange; the two older chest wording checks were updated to
+  the new text). Full check: 308 checks pass after this change.
+- Picks claimed: the daily bonus block says how many daily picks are claimed in total (`picksLine` in
+  `js/features/progress.js`). Checked by `features.cjs` (pickregular: a seeded six shows "6 picks claimed."). Full check:
+  306 checks pass after this change.
+- Pick on the Progress page: the daily bonus block names today's pick and says "Bonus claimed today." once it is in
+  (`pickLine` in `js/features/progress.js`). Checked by `features.cjs` (dailypick). Full check: 303 checks pass after this change.
+- Chest status on the lobby card: "Chest waiting" until today's chest is opened, then "Chest opened today" (`chestLine`
+  in `js/features/progress.js`). Checked by `features.cjs` (chestwaiting: no chest today shows waiting; a chest opened
+  today shows opened)
+- Pick on the Arcade page: the pick line says "Bonus claimed today." once today's bonus is in. Checked by `features.cjs`
+  (dailypick: the Arcade line changes after the play). Full check: 300 checks pass after this change.
 - Chest XP total: the chest block says "Chests have paid N XP." The store keeps a lifetime `stats.chestXp`, added to
   when a chest is opened. Checked by `features.cjs` (chestxp: a seeded 240 shows; opening a chest adds exactly what it paid)
 - Pick regular: an achievement for claiming the daily pick bonus on seven days, 50 XP. The count is lifetime
