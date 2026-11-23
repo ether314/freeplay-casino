@@ -113,6 +113,7 @@ import * as sixCount from './games/sixcount.js';
 import * as coinStreak from './games/coinstreak.js';
 import * as diceDuel from './games/diceduel.js';
 import * as pickThree from './games/pickthree.js';
+import * as pickThreeBoost from './games/pickthree-boost.js';
 import * as doubles from './games/doubles.js';
 import * as doublesBoost from './games/doubles-boost.js';
 import * as aceHunt from './games/acehunt.js';
@@ -248,6 +249,7 @@ const GAMES = [
   { id: 'coinstreak', name: 'Coin Streak', cat: 'table', blurb: 'Five coin flips · cash out any time · 96% return', mod: coinStreak, art: lobby.artCoinStreak },
   { id: 'diceduel', name: 'Dice Duel', cat: 'table', blurb: 'You vs the house · two dice each · push on a tie · 96% return', mod: diceDuel, art: lobby.artDiceDuel },
   { id: 'pickthree', name: 'Pick Three of Ten', cat: 'table', blurb: 'Pick three of ten · two or three matches pay · 96% return', mod: pickThree, art: lobby.artPickThree },
+  { id: 'pickthreeboost', name: 'Pick Three of Ten Boost', cat: 'bonus', blurb: 'Pick three of ten · two match pays 4.25× · 102% return', mod: pickThreeBoost, art: lobby.artPickThree },
   { id: 'doubles', name: 'Lucky Doubles', cat: 'table', blurb: 'Two dice · matching faces win 4.76× · 96% return', mod: doubles, art: lobby.artDoubles },
   { id: 'acehunt', name: 'Ace Hunt', cat: 'table', blurb: 'One card · find an ace · 11.5× · 96% return', mod: aceHunt, art: lobby.artAceHunt },
   { id: 'suithunt', name: 'Suit Hunt', cat: 'table', blurb: 'Pick a suit · one card · 2.84× · 96% return', mod: suitHunt, art: lobby.artSuitHunt },
@@ -419,6 +421,7 @@ TRACK_FOR.sixcount = 'lounge';
 TRACK_FOR.coinstreak = 'lounge';
 TRACK_FOR.diceduel = 'lounge';
 TRACK_FOR.pickthree = 'lounge';
+TRACK_FOR.pickthreeboost = 'lounge';
 TRACK_FOR.doubles = 'lounge';
 TRACK_FOR.doublesboost = 'lounge';
 TRACK_FOR.acehunt = 'lounge';

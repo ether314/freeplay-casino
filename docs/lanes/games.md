@@ -19,6 +19,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Card Run Boost (three cards, player-favoured 31.02:1): 102.0004% exact over all 22,100 hands. `js/games/cardrun-boost.js`, shared screen in `cardrun.js`.
 - Card Run (three cards, three consecutive ranks): 96.0116% exact over all 22,100 hands. `js/games/cardrun.js`, `cardrun-math.js`, `tools/simulate-cardrun.mjs`.
 - Dice Run (three dice, three consecutive values): 96.0000% exact over all 216 rolls. `js/games/dicerun.js`, `dicerun-math.js`, `tools/simulate-dicerun.mjs`.
+- Pick Three of Ten Boost (4.25:1 and 11.15:1, exact 102%): `js/games/pickthree-boost.js`, shared screen in `pickthree.js`.
 - Ace Hunt Boost (12.26:1, exact 102%), High Total Boost (10.02:1, 102.0370%), Dice Thirteen Boost (9.49:1, 101.9861%): `js/games/{acehunt,hightotal,dicethirteen}-boost.js`, shared screens in the base games.
 - Both Low Boost (6.12:1, 102.0211%) and Both High Boost (10.27:1, 101.9910%): the closest two-decimal pays to 102%. `js/games/{bothlow,bothhigh}-boost.js`, shared screens in the base games.
 - Five Faces Boost (one of five faces at 0.22:1 profit, 101.6667%): `js/games/fivefaces-boost.js`, shared screen in `fivefaces.js`.
@@ -207,8 +208,8 @@ in the lobby and its simulator matches the README.
 - [ ] No Six Boost: 125 of 216 rolls (no six on three dice) at 0.76:1 profit (19/25 pay), about 101.85%; the closest two-decimal pay gives 101.8519%.
 - [ ] Either Big Boost: two dice, at least one 5 or 6, at 0.84:1 profit (21/25 pay), about 102.22%: queued as a candidate.
 - [x] Regression pass over all lobby routes (`GAMES=all`, 152 unique routes): one error, the `stardouble` transient (passes on rerun), and 14 routes with no action button in the smoke test. Of those, Suit Hunt, Ace or King, Top Card and Ace Hunt were played with a Draw check (no errors); the rest are free play or need their own check (see the next item).
-- [ ] Custom check for the two paid routes the smoke test cannot press: European Roulette and Pick a Three of Ten. Play 12 rounds each with their own buttons in a headless browser and report messages and page errors.
-- [ ] Regression pass (superseded: the run finished, see above): the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
+- [x] Custom check for the two paid routes the smoke test cannot press: European Roulette and Pick a Three of Ten (8 rounds each, headless, no errors; Roulette spins with results, Pick Three pays on two matches). Play 12 rounds each with their own buttons in a headless browser and report messages and page errors.
+- [x] Regression pass (superseded: the run finished, see above): the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
 
 ## Merging
 

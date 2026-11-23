@@ -12,7 +12,18 @@ const CHIPS = [100, 500, 1000, 5000];
 const NUMS = Array.from({ length: 10 }, (_, i) => i + 1);
 const DRAW_MS = 260;
 
+/** The base game: two match 4:1, three match 9.2:1, a 96% return. */
 export function mount(root, ctx) {
+  return mountPickThree(root, ctx, {
+    pay: PAY,
+    title: 'Pick Three of Ten',
+    subtitle: '96% return',
+    note: 'Pick three numbers from 1 to 10. Three numbers are drawn; two of yours among them pay 4 to 1, and all three pay 9.2 to 1. The return is 96% on average. Play money.',
+  });
+}
+
+/** Shared by Pick Three of Ten (96%) and its player-favoured variant: same numbers and draw, different pays and labels. */
+export function mountPickThree(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let picks = [];
@@ -76,7 +87,7 @@ export function mount(root, ctx) {
       sfx('tick');
     }
     const k = matches(mine, drawn);
-    const ret = returnFor(stake, k);
+    const ret = returnFor(stake, k, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (k === 0 || k === 1) {
@@ -106,12 +117,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game pickthree' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Pick Three of Ten' }), h('span', { class: 'muted small', text: '96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, drawnEls), message),
       h('div', { class: 'ck-picks', style: 'max-width:340px;margin:0 auto' }, numBtns),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Two match · ${PAY[2]}:1` }), h('span', { class: 'ck-pay', text: `Three match · ${PAY[3]}:1` })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Two match · ${pay[2]}:1` }), h('span', { class: 'ck-pay', text: `Three match · ${pay[3]}:1` })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), drawBtn)),
-      h('p', { class: 'hint', text: 'Pick three numbers from 1 to 10. Three numbers are drawn; two of yours among them pay 4 to 1, and all three pay 9.2 to 1. The return is 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
