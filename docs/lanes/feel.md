@@ -192,9 +192,21 @@ Open, in order:
 12. DONE (2026-11-23): achievement unlocks. `js/fx.js` watches the page for an unlock toast (text starting "Achievement
     unlocked") and plays a chime with 14 sparkles over it. Measured by showing that toast: chime peak 0.30, 14 sparks;
     a plain toast stays silent (0.02). The real unlock comes from `features/achievements.js`, which shows that same text.
-13. OPEN: reach the real COLLECT button. Read how `store.canClaimDaily` and the rollover decide the day and the balance,
-    and find a state the store keeps (a day in the past that rollover does not reset), then click the real button.
-14. OPEN: reduced-motion pass for the new pops, the transition and the coin shower, with `prefers-reduced-motion` set.
+13. DONE (2026-11-23): the real COLLECT button. The store saves its state in a timer, so a state written after load is
+    overwritten. Seeding the saved state before the page loads (an init script) gives a claimable day. The real click moved
+    the balance from 2000 to 10000, the coin sound peaked at 0.21 and the shower appeared.
+14. DONE (2026-11-23): reduced motion. With `prefers-reduced-motion: reduce`, whack gives no score pops, no sparkles and no
+    coin shower. A big-win banner still shows (it carries the amount), without its shake or its animation. The view
+    transition was checked under reduced motion earlier and does not run.
+
+15. DONE (2026-11-23): loudness audit (analyser level, one short window per effect, sound on, no music):
+    win 0.46, big 0.46, cashout 0.36, bust 0.35, chime 0.31, flip 0.28, coin 0.15, lose 0.14, coins 0.13, tick 0.06,
+    card 0.04, click 0.02, chip 0.02. The hierarchy is intended: wins loudest, the new coin and chime sit well below
+    them, UI clicks and ticks quietest. No level changed, since whether a click is too quiet needs a listening check.
+16. OPEN: reaction's score rises on every tap, so each good tap pops the score. Decide whether that is the right feedback
+    for a timed game, and record the decision here.
+17. OPEN: the Horse Race finish. Check the sound and motion at the finish line and when the winner is shown, the same way
+    as the reel games.
 
 
 ## Changes to goal

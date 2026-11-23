@@ -19,6 +19,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Card Run Boost (three cards, player-favoured 31.02:1): 102.0004% exact over all 22,100 hands. `js/games/cardrun-boost.js`, shared screen in `cardrun.js`.
 - Card Run (three cards, three consecutive ranks): 96.0116% exact over all 22,100 hands. `js/games/cardrun.js`, `cardrun-math.js`, `tools/simulate-cardrun.mjs`.
 - Dice Run (three dice, three consecutive values): 96.0000% exact over all 216 rolls. `js/games/dicerun.js`, `dicerun-math.js`, `tools/simulate-dicerun.mjs`.
+- Three Faces Boost, Seven or Eleven Boost, Same Half Boost (1.04:1, 3.59:1, 1.04:1 profit): each 102.0000% exact. `js/games/{threefaces,sevenoreleven,samehalf}-boost.js`, shared screens in the base games.
 - Two Faces Boost and All Same Boost (2.06:1 and 35.72:1 profit): each 102.0000% exact. `js/games/{twofaces,allsame}-boost.js`, shared screens in the base games.
 - Big Die Boost, Odd Die Boost, Both Big Boost, Small Doubles Boost (dice, 2.06:1 / 1.04:1 / 8.18:1 / 11.24:1 profit): each 102.0000% exact. `js/games/{bigdie,odddie,bothbig,smalldoubles}-boost.js`, shared screens in the base games.
 - Double Heads Boost, Triple Heads Boost, Majority Coins Boost (coins, 3.08:1 / 7.16:1 / 1.04:1 profit): each 102.0000% exact. `js/games/{doubleheads,tripleheads,majoritycoins}-boost.js`, shared screens in the base games.
@@ -172,9 +173,11 @@ in the lobby and its simulator matches the README.
 - [x] Small Doubles Boost: two dice, a double of 1, 2 or 3 pays 11.24:1 profit (12.24× back), exactly 102.0000%.
 - [x] Two Faces Boost: a die with two chosen faces pays 2.06:1 profit (3.06× back), exactly 102.0000% (2/6 × 3.06).
 - [x] All Same Boost: three dice, all matching pays 35.72:1 profit (36.72× back), exactly 102.0000% (6/216 × 36.72).
-- [ ] Three Faces Boost: a die with three chosen faces pays 1.04:1 profit (2.04× back), exactly 102.0000% (3/6 × 2.04).
-- [ ] Seven or Eleven Boost: two dice, a total of 7 or 11 pays 3.59:1 profit (4.59× back), exactly 102.0000% (8/36 × 4.59).
-- [ ] Same Half Boost: two dice, both 1 to 3 or both 4 to 6 pays 1.04:1 profit (2.04× back), exactly 102.0000% (18/36 × 2.04).
+- [x] Three Faces Boost: a die with three chosen faces pays 1.04:1 profit (2.04× back), exactly 102.0000% (3/6 × 2.04).
+- [x] Seven or Eleven Boost: two dice, a total of 7 or 11 pays 3.59:1 profit (4.59× back), exactly 102.0000% (8/36 × 4.59).
+- [x] Same Half Boost: two dice, both 1 to 3 or both 4 to 6 pays 1.04:1 profit (2.04× back), exactly 102.0000% (18/36 × 2.04).
+- [ ] Four Faces Boost: a die with four chosen faces pays 0.53:1 profit (1.53× back), exactly 102.0000% (4/6 × 1.53).
+- [ ] Tails and Even Boost: a coin and a die, tails with an even face pays 3.08:1 profit (4.08× back), exactly 102.0000% (3/12 × 4.08).
 - [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
 
 ## Merging
