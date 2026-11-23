@@ -27,6 +27,8 @@ server.listen(0, '127.0.0.1', async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
+  // audio.js catches a failing sound and only warns, so a broken sound would be silent: count those warnings as errors
+  page.on('console', (m) => { if (m.type() === 'warning' && /sfx failed/.test(m.text())) errors.push(m.text()); });
   try {
     await page.goto(base + '#/slots', { waitUntil: 'load' });
     await page.waitForSelector('.machine-gem-rush .strip img', { timeout: 15000 });
@@ -50,6 +52,35 @@ server.listen(0, '127.0.0.1', async () => {
     check(bad.every((b) => b === 0), 'after six spins no reel picture failed to load');
     const line = await page.$eval('.machine-gem-rush .win-lines', (el) => el.textContent.trim());
     check(line.length > 0 && !/Spinning/.test(line), `a spin shows its result (last: "${line.slice(0, 60)}")`);
+
+    // 2b. sound: the drum ratchets once a spin, each reel knocks as it stops, and a win rings or sings
+    await page.evaluate(() => { window.__sfxLog = []; });
+    const sfxNames = () => page.evaluate(() => window.__sfxLog.map((e) => e.name));
+    const WIN_SOUNDS = ['gemring', 'tier', 'shimmer', 'royal'];
+    let spins = 0;
+    let heard = false;
+    while (spins < 30 && !heard) {
+      await page.click('.machine-gem-rush .btn-spin');
+      await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
+      spins++;
+      heard = (await sfxNames()).some((n) => WIN_SOUNDS.includes(n));
+    }
+    const names = await sfxNames();
+    check(names.filter((n) => n === 'ratchet').length === spins, `the drum ratchets once a spin (${spins} spins)`);
+    check(names.filter((n) => n === 'reelstop').length === spins * 5, 'each reel knocks as it stops (five a spin)');
+    check(heard, `a win rings or sings within ${spins} spins (gemring, tier, shimmer or royal)`);
+
+    // 2c. music: Gem Rush picks one of its three tunes each time it opens; other games keep theirs
+    const tunes = await page.evaluate(async () => {
+      const a = await import('/js/audio.js');
+      const seen = new Set();
+      for (let i = 0; i < 60; i++) seen.add(a.trackFor('slots', 'gem'));
+      return { seen: [...seen], other: a.trackFor('gem3d', 'gem'), running: a.getState().running };
+    });
+    check(tunes.seen.length === 3 && tunes.seen.every((t) => ['gem', 'gemcrown', 'gemjackpot'].includes(t)), `Gem Rush picks among its three tunes (${tunes.seen.join(', ')})`);
+    check(tunes.other === 'gem', 'other games keep their own track');
+    // the sounds above are only built when the audio engine runs, so this says whether the new sound code really ran
+    check(tunes.running === true, 'the audio engine runs in the browser, so the new sounds were built and not skipped');
 
     // 3. the sins and Boost keep their own pictures (the dressing is for the base Gem Rush only)
     await page.goto(base + '#/pride', { waitUntil: 'load' });
