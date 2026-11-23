@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Star Double's reels sit on the slots' backdrop
+
+- Star Double and its Boost showed their three reels on the bare page. The reel row now sits in a gold-framed box with the gem backdrop of the slots, like Cherry Scatter's window. The game is unchanged.
+- Change: one rule at the end of `css/scene.css`; no game file changed.
+- Checked: contrast at 1280, 390 and 320 px (all pass), the full guard suite (13 of 13 guards pass, the fingerprint step reports the games lane's new tiles as expected and they are refreshed), and smoke on twelve routes.
+
 ## Art lane: the card spots sit on the card table's felt
 
 - The empty card spots in Suit Hunt, Ace or King, Top Card, Both Low, Both High and Ace Hunt (and their Boost versions) sat on the bare page as faint dashed outlines. They now sit on the card table's green felt in a gold frame, with a clearer gold dash for the empty spot. The games are unchanged.
@@ -812,6 +818,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Star Double Boost**: seven 190:1, bar 36:1, bell 18:1, cherry 9.5:1 and three stars 355:1 (a star-doubled line pays double, as in Star Double). Return 102.0000%, exact over all 8,000 reel stops (`tools/simulate-stardouble.mjs`).
 - **Pick a Rank** and **Pick a Rank Boost** (table, cards): choose one rank; two cards of your rank (1 pair in 221) pays 211.16:1, or 224.42:1 for the boost. Return 96.0000% and 102.0000%, exact over all 13 ranks and 2,652 ordered pairs (`tools/simulate-pickrank.mjs`).
 - **Pick a Suit** and **Pick a Suit Boost** (table, cards): choose one suit; two cards of your suit (78 of 1,326 pairs, 1 in 17) pays 15.32:1, or 16.34:1 for the boost. Return 96.0000% and 102.0000%, exact over all 4 suits and 2,652 ordered pairs (`tools/simulate-picksuit.mjs`).
+- **Pick a Color** and **Pick a Color Boost** (table, cards): choose red or black; two cards of your color (about 1 in 4) pays 2.92:1, or 3.16:1 for the boost, the closest two-decimal pay to 102%. Return 96.0784% and 101.9608%, exact over both colors and 2,652 ordered pairs (`tools/simulate-pickcolor.mjs`).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).
@@ -1499,8 +1506,10 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - Lucky Numbers on phones: the numbers are at least 44px (7 columns on 388px and wider phones, 6 on 340 to 387px, 5 below), so they are easier to tap.
 - Roulette on phones: the table is now a vertical table with 44px bets (it was the wide table scaled to half size, with 22px spots): dozens on the left, numbers 1 2 3 in three columns, even-money bets on the right, 0 on top and the 2:1 bets at the bottom.
 - Muted text (hints, labels, footers, the "For adults" line) is a little lighter, so it reads on the purple and brown table backgrounds. The NEW, BOOSTED and FREE PLAY badges have darker text, and the roulette zero is a deeper green, so all of them meet WCAG AA.
+- On the narrowest phones (320 to 360px) the hero's "Crypto tokens" line is 11px on two lines, so it no longer sits under the coin.
 - Game notes under the controls no longer end with one word alone on a line (32 games on phones).
 - Lobby tile badges (NEW, BOOSTED, FREE PLAY) are 11px on phones, and the hero's eyebrow pill is opaque, so the coin no longer shows through "ONLY" at 320px.
+- Pick a Rank: the rank buttons are 44px tiles on phones (they were small unstyled buttons), and the chosen rank is filled gold.
 - Double Pick and Triple Pick: the dice faces to choose are 52px tiles on phones (they were small unstyled buttons), and the chosen one is filled gold.
 - Small text on phones is 12px or more: horse numbers, baccarat odds, pachinko bin labels, the wheel's table headers and the dice scale.
 - Keno numbers on phones are 14px (they were 10px), and the small BET, BALANCE and TOTAL BET labels are 12px on phones (they were 11px).

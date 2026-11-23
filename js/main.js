@@ -12,6 +12,8 @@ import * as pickRank from './games/pickrank.js';
 import * as pickRankBoost from './games/pickrank-boost.js';
 import * as pickSuit from './games/picksuit.js';
 import * as pickSuitBoost from './games/picksuit-boost.js';
+import * as pickColor from './games/pickcolor.js';
+import * as pickColorBoost from './games/pickcolor-boost.js';
 import * as vaultrush from './games/vaultrush.js';
 import * as gem3d from './games/gem3d.js';
 import * as vault3d from './games/vault3d.js';
@@ -392,6 +394,8 @@ const GAMES = [
   { id: 'pickrankboost', name: 'Pick a Rank Boost', cat: 'bonus', blurb: 'Choose a rank · both cards match it pays 224.42× · 102% return', mod: pickRankBoost, art: lobby.artFiveCard },
   { id: 'picksuit', name: 'Pick a Suit', cat: 'table', blurb: 'Choose a suit · both cards match it pays 15.32× · 96% return', mod: pickSuit, art: lobby.artFiveCard },
   { id: 'picksuitboost', name: 'Pick a Suit Boost', cat: 'bonus', blurb: 'Choose a suit · both cards match it pays 16.34× · 102% return', mod: pickSuitBoost, art: lobby.artFiveCard },
+  { id: 'pickcolor', name: 'Pick a Color', cat: 'table', blurb: 'Choose a color · both cards match it pays 2.92× · 96% return', mod: pickColor, art: lobby.artFiveCard },
+  { id: 'pickcolorboost', name: 'Pick a Color Boost', cat: 'bonus', blurb: 'Choose a color · both cards match it pays 3.16× · 102% return', mod: pickColorBoost, art: lobby.artFiveCard },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -471,6 +475,8 @@ TRACK_FOR.pickrank = 'lounge';
 TRACK_FOR.pickrankboost = 'lounge';
 TRACK_FOR.picksuit = 'lounge';
 TRACK_FOR.picksuitboost = 'lounge';
+TRACK_FOR.pickcolor = 'lounge';
+TRACK_FOR.pickcolorboost = 'lounge';
 TRACK_FOR.rising = 'lounge';
 TRACK_FOR.whack = 'gem';
 TRACK_FOR.stack = 'vault';
