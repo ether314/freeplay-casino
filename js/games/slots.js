@@ -16,9 +16,10 @@ const rndSym = () => SYMBOLS[randInt(SYMBOLS.length)];
 
 // Gem Rush draws the Blender-rendered sprites (the same ones Gem Rush 3D HD uses), from tools/assets/tile-sprites.sh.
 const GEM_SPRITES = { cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven', diamond: 'diamond', star: 'star', crown: 'crown' };
-const spriteImg = (file, alt) => {
+// data-sym names the symbol, so the motion for the star and the crown can target them (css/motion.css)
+const spriteImg = (file, alt, sym) => {
   const base = `assets/symbols-3d/webp/${file}`;
-  return h('img', { src: `${base}-288.webp`, srcset: `${base}-288.webp 288w, ${base}.webp 384w`, sizes: '(max-width: 600px) 20vw, 160px', alt, draggable: 'false' });
+  return h('img', { src: `${base}-288.webp`, srcset: `${base}-288.webp 288w, ${base}.webp 384w`, sizes: '(max-width: 600px) 20vw, 160px', alt, draggable: 'false', 'data-sym': sym });
 };
 
 export function mount(root, ctx) {
@@ -31,7 +32,7 @@ export function mount(root, ctx) {
   // Only the base Gem Rush (no title passed) gets the HD sprites and the machine dressing; the sins and Boost keep theirs.
   const gemRush = title === 'GEM RUSH';
   const img = gemRush
-    ? (name) => spriteImg(GEM_SPRITES[name] ?? name, labels[name] || name)
+    ? (name) => spriteImg(GEM_SPRITES[name] ?? name, labels[name] || name, name)
     : (name) => h('img', { src: `${dir}/${files[name] ?? name}.svg`, alt: labels[name] || name, draggable: 'false' });
   const heading = ctx.heading ?? (title === 'GEM RUSH' ? 'Gem Rush' : 'Gem Rush Boost');
   const { store } = ctx;
@@ -98,6 +99,13 @@ export function mount(root, ctx) {
       store.payout(result.total);
       const quiet = isQuietWin(result.total, bet);
       showWins(kit, rl, result.wins, { quiet, sound: gemRush ? (w) => gemWinSound(w, result.total / bet) : null });
+      // a big win (ten times the bet or more) makes the whole cabinet rumble (css/motion.css, .big-win)
+      if (gemRush && result.total >= bet * 10) {
+        kit.cabinet.classList.remove('big-win');
+        void kit.cabinet.offsetWidth; // restart the rumble if one is already running
+        kit.cabinet.classList.add('big-win');
+        setTimeout(() => kit.cabinet.classList.remove('big-win'), 2200);
+      }
       countUp(winEl, result.total, p.count);
       if (quiet) {
         kit.winLines.textContent = quietLine(result.total, bet);
