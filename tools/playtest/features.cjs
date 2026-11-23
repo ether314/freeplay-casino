@@ -465,6 +465,18 @@ const scenarios = {
     }
   },
 
+  async daysleft(t) {
+    // Pure check of the week's day count: Monday is 7, Wednesday 5, Sunday 1 (local dates, Nov 2026).
+    const { pathToFileURL } = require('url');
+    const mod = await import(pathToFileURL(path.join(ROOT, 'js/features/weekly.js')).href);
+    const at = (d) => new Date(2026, 10, d, 12, 0, 0);
+    const got = [23, 25, 29].map((d) => mod.daysLeftInWeek(at(d)));
+    t.check('Monday gives 7, Wednesday 5, Sunday 1', JSON.stringify(got) === JSON.stringify([7, 5, 1]), JSON.stringify(got));
+    const page = await t.page({});
+    await open(page, t.base, '#/progress');
+    t.check('the weekly section shows the days-left line', /days? left|Last day/.test(await page.locator('.pg-days-left').textContent()));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];

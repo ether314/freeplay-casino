@@ -22,6 +22,11 @@ export function weekStart(date = new Date()) {
   return ymd(d);
 }
 
+/** Days left in the week that contains `date`, counting today: 7 on a Monday, 1 on a Sunday. */
+export function daysLeftInWeek(date = new Date()) {
+  return 7 - ((new Date(date).getDay() + 6) % 7);
+}
+
 /** Whole weeks since the epoch, for a YYYY-MM-DD Monday. Used only to pick the challenges. */
 export function weekNumber(start) {
   const [y, m, d] = start.split('-').map(Number);
