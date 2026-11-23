@@ -322,6 +322,12 @@ Open, in order:
     second rule in the same function. Checked: overunder, luckyseven and hightotal start Total Roll; dice keeps Dice Hall;
     coinflip keeps Heads or Tails; acefirst keeps Card Room. Mean 0.29, peak 0.85. Still open: the dice rolls that are not
     totals (about thirty) keep Dice Hall; split them further if a clear type shows up.
+57. DONE (2026-11-23): the music cross-fade. Lobby to Paddock Gallop (horses): the level stays between 0.21 and 0.24 across the
+    switch, with no silent samples, and the track changes as it should. The fade is built in: a 0.7 s ramp in `startTrack`,
+    and `fadeOut` for the old track.
+58. OPEN: a dice rattle. Before a dice roll the dice could rattle for a moment (short ticks that slow down), so the roll has a
+    lead-in. The dice game already ticks while it rolls; check what the roll sounds like and add the rattle in `js/fx.js`
+    only if the roll has no lead-in.
 
 
 ## Changes to goal
