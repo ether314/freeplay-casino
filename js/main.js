@@ -80,6 +80,7 @@ import * as starPairBoost from './games/starpair-boost.js';
 import * as lowThreeBoost from './games/lowthree-boost.js';
 import * as vaultKey from './games/vaultkey.js';
 import * as vaultKeyBoost from './games/vaultkey-boost.js';
+import * as cherryScatter from './games/cherryscatter.js';
 import * as sixSymbols from './games/symbols.js';
 import * as sixSymbolsBoost from './games/symbols-boost.js';
 import * as twodiceBoost from './games/twodice-boost.js';
@@ -284,6 +285,7 @@ const GAMES = [
   { id: 'lowthreeboost', name: 'Low Three Boost', cat: 'bonus', blurb: 'Three dice · a total of 7 or less pays 5.29× · 101.92% return', mod: lowThreeBoost, art: lobby.artLowThree },
   { id: 'vaultkey', name: 'Vault Key', cat: 'table', blurb: 'Find the key, then pick a vault door · up to 5.76× · 96% return', mod: vaultKey, art: lobby.artPickBox },
   { id: 'vaultkeyboost', name: 'Vault Key Boost', cat: 'bonus', blurb: 'Find the key, then pick a vault door · up to 6.12× · 102% return', mod: vaultKeyBoost, art: lobby.artPickBox },
+  { id: 'cherryscatter', name: 'Cherry Scatter', cat: 'slots', blurb: 'Two-row window · cherries pay anywhere · 96% return', mod: cherryScatter, art: lobby.artTriple },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -417,6 +419,7 @@ TRACK_FOR.starpairboost = 'lounge';
 TRACK_FOR.lowthreeboost = 'lounge';
 TRACK_FOR.vaultkey = 'lounge';
 TRACK_FOR.vaultkeyboost = 'lounge';
+TRACK_FOR.cherryscatter = 'gem';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
