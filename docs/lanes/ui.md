@@ -26,10 +26,14 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 3 backlog (each item names its check; take them in order)
 
-5. **Lobby "Jump back in" strip.** Check: open three games (the strip fills), then `shots --ids lobby --widths 320,390`,
-   look at the strip: it must fit at 320 px, and the tiles below must not crowd it. Fix with a phone rule in `css/app.css`.
-6. **Review lap 5 from `samehalfboost`.** Check: `shots --after samehalfboost --count 6` at 390 and 1280 px; look at each.
+5. **Review lap 5 from `samehalfboost`.** Check: `shots --after samehalfboost --count 6` at 390 and 1280 px; look at each.
    The printed "next cursor" is the last game covered, so it is the value for the review cursor above.
+6. **"Your numbers" on phones.** Check: the 390 px top bar, screenshot. At 390 it sits alone on a second row, right-aligned,
+   with an empty left side. Decide where it goes (a row with the balance, or the icon row) and record the decision; the
+   check is a screenshot at 320 and 390 with no overlap and no sideways scroll.
+7. **Daily tokens card on desktop.** Check: 1280 px lobby screenshot. The card has an empty band between its copy and
+   "FEATURED TODAY". Fill it with the same spacing as the progress card, or move the featured block up; check with a
+   screenshot at 1280 and 768 px.
 
 
 Review cursor: samehalfboost
@@ -49,6 +53,7 @@ Review cursor: samehalfboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Section 3 items 4 and 5 (the "Jump back in" strip at 320, 390 and 1280 px: three chips wrap onto two rows, no sideways scroll, clean; no change needed). Progress card top row wraps on phones so "Level 1 · Newcomer" stays on one line at 320 px (`.pg-card-top`, `.pg-level` in `css/app.css`).
 - 2026-11-23: Tablet lobby (768 and 1024 px) reviewed: clean layout. Found on the way: the lobby's claim card had a "GET ₿500.00 MORE" button (added by commit `ed4d431`), which adds tokens at any time with no limit or cooldown. That is an instant refill, which CLAUDE.md says stays left out, so the button and its README bullet and changelog line are removed (the lobby is this lane's file). Cross-lane, for the features lane: `grantExtraCoins` and `EXTRA_COINS` in `js/store.js` now have no caller and should be deleted there; left in place because the file is not ours.
 - 2026-11-23: Review lap 4 (allsameboost, samehalfboost, sevenorelevenboost, smalldoublesboost, threefacesboost, twofacesboost at 390 and 1280 px): clean. The face pickers in the two-face and three-face games read well with the chosen faces filled gold. Section 2 is done; section 3 is items 5 to 7 above.
 - 2026-11-23: `all` clean on the full set: layout 201 screens, contrast 404 (202 screens at two widths), keyboard 202. Section 2 items 5 and 6 are done. Next section below.
