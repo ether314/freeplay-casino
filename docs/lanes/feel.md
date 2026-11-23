@@ -35,7 +35,7 @@ Now in place:
   (`window.__sfxLog`), and loudness readings for each track.
 
 Not done or not verifiable here: a person listening to the sound (`REVIEW.md`); a crown win that a wild only fills in
-(item 48, games lane); the penalty marker for whack and catch (item 49, features lane); the rest of the dice games sharing Dice Hall (item 56).
+the penalty marker for whack and catch (item 49, features lane); the rest of the dice games sharing Dice Hall (item 56).
 
 ## Backlog
 
@@ -312,9 +312,10 @@ Open, in order:
     a loudness measure (RMS times 3.2, capped at 1), not a sample peak, and the compressor sits before it, so the output is
     held inside the compressor's limit. So the stack is loud, not measured as clipping. Whether it is too loud needs a
     listening check: that is for REVIEW.md, not this lane.
-48. OPEN (games lane): the crown wild in a mixed line. Item 35 covers only a line the wild pays by itself. To cue a line the
-    wild only fills in, `showWins` in `js/games/slotkit.js` needs the grid cells the win covers, so it can see a crown
-    among the paying symbols. A small change to the win record in `slots-math.js` (games lane) would carry that.
+48. DONE (2026-11-23): the crown wild in a mixed line, from the page, not the slot code. A win whose reel images include the
+    wild (crown, or the sins' halo) and another symbol plays one coin cue per spin (`js/fx.js`, reading `.reel img.win`). Checked
+    with a forced spin where crowns fill a topaz line: the win sound plus one `coins`. Wild-only wins keep their bonus sound.
+
 49. OPEN (features lane): the penalty marker for whack and catch. Since item 9 a drop in a mini-game's score is a neutral click,
     so whack's bombs and catch's misses lost their red flash. Fix: whack and catch set `data-penalty="1"` on `.mg-score` for
     the penalty, and `fx.js` flashes red only then. The two files are in `js/minigames` (features lane).

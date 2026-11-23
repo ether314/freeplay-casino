@@ -559,6 +559,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Gem Catch lives:** losing a life (a missed gem or a bomb) plays a buzz.
 - **Quick Draw early tap:** tapping before the green plays a buzz.
 - **Memory mismatch:** a pair that does not match turns back over with a soft card sound.
+- **Crown in a line:** a line the crown wild fills in (with other symbols) plays a coin cue.
 - **Hold & Win music:** the Vault's Hold & Win bonus plays a faster version of Vault Heist while it runs.
 - **Memory matches:** a matched pair in Gem Pairs rings a chime; before, a match was silent.
 - **Big score jumps:** a mini-game score that rises by 25 or more (a whack crown) rings a chime instead of the coin.
@@ -1478,6 +1479,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - Lucky Numbers on phones: the numbers are at least 44px (7 columns on 388px and wider phones, 6 on 340 to 387px, 5 below), so they are easier to tap.
 - Roulette on phones: the table is now a vertical table with 44px bets (it was the wide table scaled to half size, with 22px spots): dozens on the left, numbers 1 2 3 in three columns, even-money bets on the right, 0 on top and the 2:1 bets at the bottom.
 - Muted text (hints, labels, footers, the "For adults" line) is a little lighter, so it reads on the purple and brown table backgrounds. The NEW, BOOSTED and FREE PLAY badges have darker text, and the roulette zero is a deeper green, so all of them meet WCAG AA.
+- Game headers on phones: the subtitle (for example "Single zero · 35:1") is balanced over two lines, so no single word is left alone on the last line. This was true on 90 of 170 games at 390px.
 - With reduced motion on, a lobby tile no longer lifts on hover, and its shine no longer sweeps across.
 - New audit mode, `node tools/ui/audit.cjs keyboard`, presses Tab through every screen to check that each control can be reached and shows a focus outline.
 - New audit mode, `node tools/ui/audit.cjs contrast`, checks text against the pixels behind it on the lobby and every game at 390 and 1280 px (see `docs/lanes/README.md`).
