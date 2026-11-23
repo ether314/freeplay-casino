@@ -288,9 +288,7 @@ export function mount(root, ctx) {
   function exportProgressFile() {
     const blob = new Blob([JSON.stringify(store.exportProgress(), null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
-    const d = new Date();
-    const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const a = h('a', { href: url, download: `freeplay-progress-${stamp}.json` });
+    const a = h('a', { href: url, download: `freeplay-progress-${store.today()}.json` });
     document.body.append(a);
     a.click();
     a.remove();

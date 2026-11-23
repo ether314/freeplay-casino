@@ -84,8 +84,8 @@ Nothing is blocked.
 
 ## Shipped
 
-- Dated export: the progress file is named freeplay-progress-YYYY-MM-DD.json (today's date). Checked by `features.cjs`
-  (dateexport)
+- Dated export: the progress file is named with the local date it was saved (`freeplay-progress-YYYY-MM-DD.json`).
+  Checked by `features.cjs` (dated: the suggested download name is today's date)
 - Recent achievements: the Progress page's line names the three most recent unlocks, newest first, or says none yet.
   Checked by `features.cjs` (recentach)
 - Level-up toast: "Level 3 · Regular" when a level is reached, once per level; loading the page never toasts, and the
