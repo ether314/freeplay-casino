@@ -801,3 +801,13 @@
   justify-self: start;
   margin-top: 4px;
 }
+
+/* Arcade page */
+.arcade-next {
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+.pg-arcade td:first-child a {
+  color: #ffe28a;
+  font-weight: 700;
+}

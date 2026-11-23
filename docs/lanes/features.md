@@ -40,8 +40,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Arcade page (`#/arcade`).** Every mini-game with its best, play count and a "least played" suggestion, linked
-      from the lobby card. Check: seeded bests and counts render; the suggestion is the least played game.
 - [ ] **Export and import progress.** A JSON file from Settings. Import validates the shape and never touches the
       balance, limits or breaks, so it cannot get around the self-limits. Check: export, reset, import restores XP and
       achievements; a file with a changed balance leaves the balance alone.
@@ -88,6 +86,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Arcade page (`#/arcade`): every mini-game with its best and play count, a suggestion of the least-played one, and a link
+  from the lobby's progress card. Checked by `features.cjs` (arcadepage: link, suggestion, bests and plays, opens the game)
 - Weekly challenges: three a week, the same for everyone in the same week, picked from a six-entry list by the week
   number (`js/features/weekly.js`, pure). Each pays its XP once when its goal is met; a missed week costs nothing. The store
   counts the week's rounds, payouts and wagers and records claims. Checked by `features.cjs` (weekly: deterministic

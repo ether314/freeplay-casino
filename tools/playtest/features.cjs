@@ -362,6 +362,25 @@ const scenarios = {
     t.check('a new week leaves nothing claimable or claimed', (await page.locator('.pg-weekly-claim:not([disabled])').count()) === 0 && (await page.locator('.pg-weekly-row.on').count()) === 0);
   },
 
+  async arcadepage(t) {
+    // Seeded plays: Gem Pairs and Quick Draw are unplayed (0), so Gem Pairs (first in the list) is the suggestion.
+    const page = await t.page({ seed: { arcade: { best: { whack: 42, catch: 180 }, plays: 10, counts: { whack: 5, stack: 2, catch: 3 } } } });
+    await open(page, t.base, '#/');
+    t.check('the lobby card links to the Arcade page', (await page.locator('a[href="#/arcade"]').count()) >= 1);
+    await page.locator('a[href="#/arcade"]').first().click();
+    await page.waitForTimeout(300);
+    t.check('the Arcade page renders at #/arcade', (await page.locator('.arcade-page').count()) === 1 && (await page.url()).endsWith('#/arcade'));
+    t.check('suggests the least-played game', /Try next: Gem Pairs \(played 0 times\)/.test((await page.locator('.arcade-next').textContent()) || ''), await page.locator('.arcade-next').textContent());
+    const rows = await page.locator('.pg-arcade tbody tr').evaluateAll((trs) => trs.map((tr) => ({ id: tr.dataset.id, best: tr.children[1].textContent.trim(), plays: tr.children[2].textContent.trim() })));
+    const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
+    t.check('whack shows its best and plays', byId.whack && byId.whack.best === '42 points' && byId.whack.plays === '5', JSON.stringify(byId.whack));
+    t.check('an unplayed game says so, with 0 plays', byId.reaction && byId.reaction.best === 'Not played' && byId.reaction.plays === '0', JSON.stringify(byId.reaction));
+    t.check('every mini-game is listed', rows.length === 5);
+    await page.locator('.arcade-next a').click();
+    await page.waitForTimeout(400);
+    t.check('the suggestion opens the game', (await page.locator('.mg-overlay button', { hasText: 'Start' }).count()) === 1);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');

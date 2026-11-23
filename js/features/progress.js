@@ -117,6 +117,7 @@ export function progressCard() {
     line,
     nextLine,
     h('a', { class: 'btn btn-ghost pg-open', href: '#/progress', text: 'Achievements, chip history and settings' }),
+    h('a', { class: 'btn btn-ghost pg-open', href: '#/arcade', text: 'Arcade: every mini-game and what to try next' }),
   );
   return { el, dispose: off };
 }
