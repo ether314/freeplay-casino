@@ -14,8 +14,6 @@ import * as pickSuit from './games/picksuit.js';
 import * as pickSuitBoost from './games/picksuit-boost.js';
 import * as pickColor from './games/pickcolor.js';
 import * as pickColorBoost from './games/pickcolor-boost.js';
-import * as redDog from './games/reddog.js';
-import * as redDogBoost from './games/reddog-boost.js';
 import * as vaultrush from './games/vaultrush.js';
 import * as gem3d from './games/gem3d.js';
 import * as vault3d from './games/vault3d.js';
@@ -398,8 +396,6 @@ const GAMES = [
   { id: 'picksuitboost', name: 'Pick a Suit Boost', cat: 'bonus', blurb: 'Choose a suit · both cards match it pays 16.34× · 102% return', mod: pickSuitBoost, art: lobby.artFiveCard },
   { id: 'pickcolor', name: 'Pick a Color', cat: 'table', blurb: 'Choose a color · both cards match it pays 2.92× · 96% return', mod: pickColor, art: lobby.artFiveCard },
   { id: 'pickcolorboost', name: 'Pick a Color Boost', cat: 'bonus', blurb: 'Choose a color · both cards match it pays 3.16× · 102% return', mod: pickColorBoost, art: lobby.artFiveCard },
-  { id: 'reddog', name: 'Red Dog', cat: 'table', blurb: 'Two cards · a third between them wins by the spread · 96% return', mod: redDog, art: lobby.artFiveCard },
-  { id: 'reddogboost', name: 'Red Dog Boost', cat: 'bonus', blurb: 'Player-favored · two cards and a third between · 102% return', mod: redDogBoost, art: lobby.artFiveCard },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -481,8 +477,6 @@ TRACK_FOR.picksuit = 'lounge';
 TRACK_FOR.picksuitboost = 'lounge';
 TRACK_FOR.pickcolor = 'lounge';
 TRACK_FOR.pickcolorboost = 'lounge';
-TRACK_FOR.reddog = 'lounge';
-TRACK_FOR.reddogboost = 'lounge';
 TRACK_FOR.rising = 'lounge';
 TRACK_FOR.whack = 'gem';
 TRACK_FOR.stack = 'vault';
