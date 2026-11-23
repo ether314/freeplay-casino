@@ -47,10 +47,6 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Top three bests.** The Arcade page lists the three highest bests, highest first, above the table. Check: seeded
       bests of 42, 300 and 7 show the 300 game first, then the 42 game, then the 7 game.
-- [ ] **Dead centre.** An achievement for a perfect High Striker: score 150 in one game. Check: seeded `arcade.best.strike`
-      of 150 unlocks it, and 149 does not (`achievements.js`, with a fraction on the Progress page).
-- [ ] **Safecracker.** An achievement for cracking Lockpick in three guesses or fewer (80 points or more). Check: seeded
-      `arcade.best.lockpick` of 80 unlocks it, and 70 does not.
 - [ ] **Perfect scores on the Arcade page.** The table names the top score for the games where it is known (High Striker
       150, Gem Dig 90, Gem Echo 204). Check: each of those rows shows its perfect score, and the other rows show none.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -103,6 +99,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Two mini-game achievements: Dead centre (High Striker 150) and Safecracker (Lockpick 80), 40 XP each, with fractions
+  on the Progress page (`js/features/achievements.js`). Checked by `features.cjs` (arcadeach: the goal unlocks each; one
+  point short unlocks neither; "149 of 150 points" shows). Full check: 292 checks pass after this change.
 - Top three bests: the Arcade page lists the three highest bests above the table (`topBests` in
   `js/features/arcade.js`). Checked by `features.cjs` (topbests: Gem Pairs 300, Whack-a-Gem 42, Stack Tower 7)
 - Achievement XP total: "20 XP from achievements" under the achievements heading (`achievementXp`, from the definitions).
