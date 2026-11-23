@@ -77,6 +77,9 @@ Nothing is blocked.
 
 ## Whole-lobby runs
 
+- 2026-11-23 (main at 7c20327): 167 routes, no page errors, 408 seconds with 12 at once. The same 13 routes registered no
+  clicks (roulette, gembreaker, bingo, marbles, penalty, gemswap, pachinko, coinpusher, pickthree, acehunt, suithunt,
+  topcard, aceorking): the smoke script finds no action button on them, so they load without being played.
 - 2026-11-22: 142 games, no page errors, 358 seconds with 12 games at a time. Thirteen games registered no clicks, so
   the run loaded them without playing a round: roulette, gembreaker, bingo, marbles, penalty, gemswap, pachinko,
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
