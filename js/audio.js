@@ -823,6 +823,44 @@ const TRACKS = {
     },
   },
 
+  // a crisp, patterned loop for the dice games that match faces: A major, 100 bpm, a pluck and a marimba lead
+  patterns: {
+    title: 'Pattern Dice',
+    gain: 0.9,
+    bpm: 100,
+    swing: 0.07,
+    bars: 8,
+    chords: [
+      { root: 45, third: 4, notes: [57, 61, 64, 69] },
+      { root: 47, third: 3, notes: [59, 62, 66, 71] },
+      { root: 37, third: 4, notes: [61, 64, 68, 73] },
+      { root: 47, third: 3, notes: [59, 62, 66, 71] },
+      { root: 45, third: 4, notes: [57, 61, 64, 69] },
+      { root: 42, third: 3, notes: [54, 57, 61, 66] },
+      { root: 47, third: 3, notes: [59, 62, 66, 71] },
+      { root: 45, third: 4, notes: [57, 61, 64, 69] },
+    ],
+    drums: { kick: 'x...x...x...x...', snare: '....X.......X...', hat: 'x.x.x.x.x.x.x.x.', ohat: '..............o.' },
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 8: [c.root + 12, 1], 12: [c.root + 7, 2] })[s],
+    bassInst: 'bass',
+    comp: { inst: 'pluck', pat: 'x.x.x.x.x.x.x.x.', vel: 0.42 },
+    pad: false,
+    leadInst: 'marimba',
+    melody: parseMelody([
+      'A5 . . C#6 . . E6 . . . C#6 . A5 . . .',
+      'B5 . . D6 . . F#6 . . . D6 . . B5 . .',
+      'C#6 . . E6 . . A6 . . . E6 . C#6 . . .',
+      'B5 . . . D6 . . . G#6 . . . D6 . . .',
+      'A5 . . C#6 . . E6 . . . A6 . . E6 . .',
+      'F#6 . . E6 . . D6 . . . C#6 . . A5 . .',
+      'B5 . . . G#5 . . . E5 . . . B4 . . .',
+      'A5 - - - - - - - - - - - - - - -',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (loop % 2 === 1 && s === 6) INST.bell(t, chord.notes[2] + 12, 0.3, 0.4, inst.pump);
+    },
+  },
+
   // a bright gallop for the horse race: D major, a gallop kick and a brass lead
   paddock: {
     title: 'Paddock Gallop',
@@ -1048,6 +1086,7 @@ const TRACKS = {
 const FAMILIES = [
   [/coin|heads|tails/, 'cointoss'], // the coin games get their own loop, before the dice rule
   [/overunder|luckyseven|sevenoreleven|hightotal|over14|oddtotal|thirteen|lowthree|lowdice|overunderboost/, 'totals'], // the total games
+  [/bothbig|eitherbig|justonebig|bigdie|odddie|pairparity|anypair|allsame|alldiff|doubles|nosix|loneone|dicethirteen|quadheads|tripleheads|doubleheads|twofaces|threefaces|fourfaces|fivefaces|facepick/, 'patterns'], // the face-matching games
   [/(?<!f)ace|card|suit|baccarat|blackjack|hilo|reddog|redfive|twin|flush|bothblack|samecolor|neighbour|dragontiger|starpair|topcard/, 'felt'],
   [/dice|die$|doubles|sicbo|craps|faces?|sixsymbols|sixcount|luckyseven|sevenoreleven|nosix|loneone|bothbig|eitherbig|justonebig|coin|heads|tails|exactlytwo|samehalf|overunder|chuckaluck|thirteen|hightotal|oddthree|over14|lowthree|oddtotal|pairparity|anypair|allsame|alldiff|rising/, 'tumble'],
 ];

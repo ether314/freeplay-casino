@@ -315,7 +315,11 @@ Open, in order:
 55. DONE (2026-11-23): Baccarat and Dragon Tiger have their own loop, Banker Waltz (E major, 90 bpm, a soft piano and a vibes
     lead). Mapped in `js/main.js`: one line for Dragon Tiger, and Baccarat's existing `lounge` line (set by another lane
     later in the file) changed to `banker`. Checked: both start Banker Waltz; blackjack keeps Card Room. Mean 0.26, peak 0.74.
-56. PARTLY DONE (2026-11-23): the coin games (any id with coin, heads or tails) now play their own loop, Heads or Tails (A-flat
+56. MOSTLY DONE (2026-11-23): dice families. Coin games: Heads or Tails. Total games: Total Roll. Face-matching dice (all different,
+    any pair, big die, doubles and the like): Pattern Dice (A major, 100 bpm), with gain 0.9. Routes checked: anypair, bigdie and
+    alldiff start Pattern Dice; dice keeps Dice Hall. Pattern Dice's level readings were noisy (0.18 to 0.37 across gains 0.85
+    to 1.0, one 5-second window each), so the gain is a judgement, not a measured balance. The earlier note follows.
+    Earlier: (any id with coin, heads or tails) now play their own loop, Heads or Tails (A-flat
     major, 116 bpm), through a new first rule in `trackFor` in `js/audio.js`; no game file changed. Checked: coinflip, pickcoin
     and headsred start Heads or Tails; dice keeps Dice Hall; blackjack and acefirst keep Card Room. Mean 0.24, peak 0.93.
     Also done: the total games (over or under, lucky seven, high total, and the like) now play Total Roll (G minor, 104 bpm), a
