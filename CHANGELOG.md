@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush is a machine with HD sprites on curved drums
+
+- Gem Rush, the first slot in the lobby, now draws the Blender-rendered gems, crown, 7, bars and star (the same sprites Gem Rush 3D HD uses), with a 2x copy for large screens. Its cabinet has a stacked gold slab, a curved-drum shading on the glass front, a contact shadow under each symbol and grooves between the reels.
+- Scope: only the base Gem Rush. The sins and Gem Rush Boost keep their own symbols and look. The math and the paytable are unchanged (99%).
+- Change: `js/games/slots.js` (a sprite path and a machine class, for the base Gem Rush only) and `css/scene.css` (the rules at the end). Cross-lane: both files are outside the art lane, as the owner asked for this machine.
+- Checked: `tools/playtest/gem-rush-machine.cjs` (new): the sprites load, six spins land with no broken picture, and Pride keeps its own symbols; screenshots at 1280 and 390 px.
+
 ## Art lane: Star Double's reels sit on the slots' backdrop
 
 - Star Double and its Boost showed their three reels on the bare page. The reel row now sits in a gold-framed box with the gem backdrop of the slots, like Cherry Scatter's window. The game is unchanged.
