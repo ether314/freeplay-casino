@@ -333,7 +333,9 @@ Open, in order:
 60. DONE (2026-11-23): Gem Rush HD has its own anthem, Gem Rush HD Anthem (the Gem Rush pattern at 134 bpm), mapped in
     `js/main.js` (one changed line). Checked: gemhd starts Gem Rush HD Anthem; gem3d and slots keep Gem Rush Anthem. Mean 0.29,
     peak 0.83.
-61. OPEN: the progress page plays the lobby track. Give it a calmer loop of its own, mapped the same way.
+61. DONE (2026-11-23): the progress page has its own calm loop, Your Progress (C major, 80 bpm, a soft piano and a marimba lead),
+    mapped by one changed line in `js/main.js` (it had been the lobby track). Checked: progress starts Your Progress; dice keeps
+    Dice Hall.
 
 
 ## Changes to goal
