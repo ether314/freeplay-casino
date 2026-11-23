@@ -31,6 +31,11 @@ export function recentAchievements(unlocked, defs = ACHIEVEMENTS, n = 3) {
     .slice(0, n);
 }
 
+/** The first locked achievement in list order, or null when all are unlocked. Pure. */
+export function nextAchievement(unlocked, defs = ACHIEVEMENTS) {
+  return defs.find((a) => !unlocked[a.id]) || null;
+}
+
 export function dailyTotals(history) {
   const byDay = new Map();
   for (const e of history) {
@@ -244,6 +249,7 @@ export function mount(root, ctx) {
         h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' })),
       ),
       weeklySection(),
+      nextHint(st),
       h('h3', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
       h(
         'div',
@@ -291,6 +297,15 @@ export function mount(root, ctx) {
         h('label', { class: 'btn btn-ghost pg-import' }, 'Import progress', h('input', { type: 'file', accept: 'application/json,.json', 'aria-label': 'Import a progress file', hidden: true, onchange: importProgressFile })),
         h('span', { class: 'muted small', text: 'Save your XP, achievements, bests, history and challenges to a file, or restore them from one. A file never changes your balance, limits or breaks.' })),
       h('div', { class: 'pg-setting' }, h('button', { class: 'btn btn-ghost', text: 'Reset progress…', onclick: confirmReset }), h('span', { class: 'muted small', text: 'Clears XP, level, chip history, arcade bests and today’s bonus. Keeps your balance, limits, breaks, lifetime stats and achievements.' })),
+    );
+  }
+
+  function nextHint(st) {
+    const a = nextAchievement(st.achievements);
+    return h(
+      'p',
+      { class: 'pg-next muted small' },
+      a ? `Next: ${a.name}. ${a.text} +${a.xp} XP.` : 'Every achievement is unlocked.',
     );
   }
 
