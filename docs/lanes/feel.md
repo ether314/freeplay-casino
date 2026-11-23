@@ -306,6 +306,10 @@ Open, in order:
     quiet by design, a sparse background. Whether that is too quiet needs a listening check.
 52. DONE (2026-11-23): the scratch card has its own loop, Lucky Scratch (G major, 108 bpm, marimba and a shaker), mapped by one
     line in `js/main.js`. Checked: scratch starts Lucky Scratch; the wheel and the Vault keep Vault Heist. Mean 0.25, peak 0.61.
+53. OPEN: the wheel shares the Vault Heist loop with the Vault. Give the wheel its own loop ("Wheel Spin": a 3/4 waltz, a
+    ticking pulse), mapped in `js/main.js`, checked as before.
+54. OPEN: roulette shares the Velvet Table loop with the lounge games. Give roulette its own loop ("Red and Black": a
+    swing tune, 100 bpm), mapped in `js/main.js`, checked as before.
 
 
 ## Changes to goal
