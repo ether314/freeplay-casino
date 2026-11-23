@@ -267,6 +267,25 @@ new MutationObserver((records) => {
   mgLast = n;
 }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
 
+// ---- navigation sounds on the lobby and the progress page: a soft tick on hover over a tile, a click on a tile or a page
+// control. Only these elements, so the game screens keep their own sounds and nothing is doubled. Mouse hover only:
+// on touch, the tap already plays the click. ----
+const NAV_CLICK = '.tile, .pg-page button, .pg-page a, .pg-card a';
+let hoverTile = null;
+document.addEventListener('pointerover', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const tile = e.target.closest?.('.tile');
+  if (!tile || tile === hoverTile) return;
+  hoverTile = tile;
+  sfx('tick');
+}, true);
+document.addEventListener('pointerout', (e) => {
+  if (e.target === hoverTile) hoverTile = null;
+}, true);
+document.addEventListener('click', (e) => {
+  if (e.target.closest?.(NAV_CLICK)) sfx('click');
+}, true);
+
 // ---- screen transition: the view fades and rises in on each route change (off with reduced motion) ----
 // main.js replaces the contents of #main on hashchange; this only restarts an animation on the element itself.
 addEventListener('hashchange', () => {
