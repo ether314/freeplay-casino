@@ -43,8 +43,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Achievement progress.** A locked count-based achievement shows its progress ("12 of 100 rounds"). Check: seeded
-      rounds show the right fraction on the Regular and Old hand cards; a met goal shows as unlocked, not as a fraction.
 - [ ] **Session recap.** The lobby card shows what this visit has added so far ("This visit: +40 XP, 6 rounds"), reset when
       the page is reloaded fresh. Check: seeded session counters show; a reload starts the recap from zero.
 - [ ] **Gem Dig.** New mini-game: a 5×5 field of cells with three hidden gems; dig cells with 12 digs. A gem is worth 30,
@@ -84,6 +82,10 @@ Nothing is blocked.
 
 ## Shipped
 
+- Achievement progress: a locked count-based achievement shows how far it has got ("12 of 100 rounds", money goals in
+  money, time in minutes). A met goal unlocks through the normal check, so it shows as unlocked. Checked by `features.cjs`
+  (achprogress: a locked count shows its fraction; large goals grouped; money in money; time in minutes; a met goal is
+  unlocked)
 - Recent achievements: the three newest unlocks on the Progress page, newest first (`recentAchievements` in
   `js/features/progress.js`). With none, the line says so. Checked by `features.cjs` (recent: seeded times show the newest
   three in order; with none, the line says so)
