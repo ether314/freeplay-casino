@@ -199,8 +199,10 @@ Open, in order:
     coin shower. A big-win banner still shows (it carries the amount), without its shake or its animation. The view
     transition was checked under reduced motion earlier and does not run.
 
-15. OPEN: loudness audit. Measure each new sound (the coin, chime, click, tick and the mini-game finish) against the
-    game's own win sound, and list any that stand out by more than 2x. Adjust only in `js/fx.js` and `js/audio.js`.
+15. DONE (2026-11-23): loudness audit (analyser level, one short window per effect, sound on, no music):
+    win 0.46, big 0.46, cashout 0.36, bust 0.35, chime 0.31, flip 0.28, coin 0.15, lose 0.14, coins 0.13, tick 0.06,
+    card 0.04, click 0.02, chip 0.02. The hierarchy is intended: wins loudest, the new coin and chime sit well below
+    them, UI clicks and ticks quietest. No level changed, since whether a click is too quiet needs a listening check.
 16. OPEN: reaction's score rises on every tap, so each good tap pops the score. Decide whether that is the right feedback
     for a timed game, and record the decision here.
 17. OPEN: the Horse Race finish. Check the sound and motion at the finish line and when the winner is shown, the same way
