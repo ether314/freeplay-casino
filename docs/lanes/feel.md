@@ -489,9 +489,9 @@ Open, in order:
 96. OPEN: Dice Hall's first window reads high (one run: 0.45, then 0.25 and 0.28; its mean is 0.25 to 0.33 across runs). Find out
     whether the spike is at the start of the loop (a fill or a crash in bar 1) or a fade from the previous track. Check: `tools/playtest/tracks.cjs --all`
     prints the three windows for `tumble`, and the first window is within 0.05 of the others over three runs.
-97. OPEN: reduced motion for the result pulse. With `prefers-reduced-motion`, the pulse still adds `fx-win` or `fx-lose` to the game view, but
-    `css/motion.css` must turn its animation off. Check: a headless run with reduced motion emulated plays `echo`, and the computed
-    `animation-name` on `#main` during a pulse is `none`.
+97. DONE (2026-11-23): reduced motion for the result pulse. `tools/playtest/pulsemotion.cjs` plays a loss sound on `echo` in two contexts:
+    normal motion gives `fx-lose` as the computed animation; reduced motion adds the class, and the computed animation is `none`.
+    The pulse still marks the view for the class-based check; only the motion is off.
 
 
 ## Changes to goal
