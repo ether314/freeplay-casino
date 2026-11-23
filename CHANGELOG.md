@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush has five tunes
+
+- Gem Rush picks one of five tunes each time it opens: the Gem Rush Anthem, Crown Rush (a bright G-major march), Jackpot Swing (a shuffle with seventh chords and a vibes lead), Star Scatter Stomp (150 bpm, E minor, four on the floor with a pumping bass) and Velvet Crown (84 bpm, a slow D-minor lounge with a soft pad and a bell lead). Other games keep their track.
+- Change: `js/audio.js` (two tune definitions and the longer picker list; additive).
+- Checked: `tools/playtest/gem-rush-machine.cjs` starts each tune and reads back its title, with no page errors; every melody bar has 16 steps; `tools/check-tracks.mjs` passes. Not checked: how the tunes sound. A person needs to listen (see `REVIEW.md`).
+
 ## Art lane: Gem Rush has anticipation, flying coins and a shine on the plaque
 
 - Anticipation: when the top symbols (seven, diamond or bar, with the crown as wild) line up across the first three drums on the middle line, the last drum turns slowly for nine-tenths of a second, the frame's bulbs run faster, and a riser builds under it, ending in a thump. It is a cue only: the outcome is the same as before.
