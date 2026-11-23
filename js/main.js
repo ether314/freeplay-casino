@@ -384,6 +384,7 @@ TRACK_FOR.keno = 'keno';
 TRACK_FOR.crash = 'crash';
 TRACK_FOR.mines = 'minefield';
 TRACK_FOR.scratch = 'scratchfun';
+TRACK_FOR.wheel = 'wheelspin';
 TRACK_FOR.baccarat = 'lounge';
 TRACK_FOR.gemstack = 'arcade';
 TRACK_FOR.coinpusher = 'arcade';
