@@ -315,7 +315,11 @@ Open, in order:
 55. DONE (2026-11-23): Baccarat and Dragon Tiger have their own loop, Banker Waltz (E major, 90 bpm, a soft piano and a vibes
     lead). Mapped in `js/main.js`: one line for Dragon Tiger, and Baccarat's existing `lounge` line (set by another lane
     later in the file) changed to `banker`. Checked: both start Banker Waltz; blackjack keeps Card Room. Mean 0.26, peak 0.74.
-56. PARTLY DONE (2026-11-23): the coin games (any id with coin, heads or tails) now play their own loop, Heads or Tails (A-flat
+56. MOSTLY DONE (2026-11-23): dice families. Coin games: Heads or Tails. Total games: Total Roll. Face-matching dice (all different,
+    any pair, big die, doubles and the like): Pattern Dice (A major, 100 bpm), with gain 0.9. Routes checked: anypair, bigdie and
+    alldiff start Pattern Dice; dice keeps Dice Hall. Pattern Dice's level readings were noisy (0.18 to 0.37 across gains 0.85
+    to 1.0, one 5-second window each), so the gain is a judgement, not a measured balance. The earlier note follows.
+    Earlier: (any id with coin, heads or tails) now play their own loop, Heads or Tails (A-flat
     major, 116 bpm), through a new first rule in `trackFor` in `js/audio.js`; no game file changed. Checked: coinflip, pickcoin
     and headsred start Heads or Tails; dice keeps Dice Hall; blackjack and acefirst keep Card Room. Mean 0.24, peak 0.93.
     Also done: the total games (over or under, lucky seven, high total, and the like) now play Total Roll (G minor, 104 bpm), a
@@ -347,6 +351,14 @@ Open, in order:
 65. DONE (2026-11-23): music loudness balance. A track can set `gain` (`js/audio.js`, `startTrack` uses `def.gain ?? 1`). Red and
     Black 0.75, Lucky Draw 0.8, Minefield 1.5. Means before and after: Red and Black 0.37 to 0.23, Lucky Draw 0.38 to 0.25,
     Minefield 0.12 to 0.17. Most tracks now sit at 0.25 to 0.27; the lobby (0.33) is left as it is, since it is the first screen.
+66. DONE (2026-11-23): the poker-style card games (three card, five card, suit and flush games, aces) play Poker Face (A-flat major,
+    96 bpm, a vibes lead) through a new rule in `trackFor` (`js/audio.js`), placed before the general card rule. Checked:
+    threecard, fivecard and samesuit start Poker Face; blackjack keeps Card Room; baccarat keeps Banker Waltz. The level reads
+    0.32 at gain 1 and 0.34 at gain 0.8: the gain made no clear difference, so it stays at 0.8 without a measured reason.
+67. DONE (2026-11-23): a second full smoke run over every lobby route (177 routes, `GAMES=all SMOKE_JOBS=12`), no page or
+    console errors. It started on the main that had the blackjack natural chime. The loudness gains, Pattern Dice and Poker
+    Face landed while it ran; each has its own route check (anypair, bigdie, alldiff, threecard, fivecard, samesuit, blackjack),
+    but not a full run of their own.
 
 
 ## Changes to goal
