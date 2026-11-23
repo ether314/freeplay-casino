@@ -6,6 +6,8 @@
 // Usage: GAMES=slotsboost,dice node tools/playtest/feelcover.cjs     GAMES=all for every lobby route
 //   SMOKE_JOBS=6     routes played at once (default 6)
 //   PROGRESS=<file>  appends one JSON line per finished route, which survives a kill
+//   SAVE=<file>      writes the routes that pass now, as a baseline
+//   COMPARE=<file>   exits 1 and names any route in that baseline that passed and no longer does
 // A run of about 20 routes takes about four minutes; split longer lists into batches, or give PROGRESS and run in the background.
 const http = require('http');
 const fs = require('fs');
@@ -13,7 +15,8 @@ const path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
-const ACTIONS = ['Spin', 'Roll', 'Race', 'Flip', 'Deal', 'Drop', 'Buy card', 'Play', 'Start', 'Bet', 'Quick pick', 'Reveal all', 'Draw'];
+const ACTIONS = ['Spin', 'Roll', 'Race', 'Flip', 'Deal', 'Drop', 'Buy card', 'Play', 'Start', 'Bet', 'Quick pick', 'Reveal all', 'Draw',
+  'Try this code', 'Start race', 'Call'];
 // controls the extra presses leave alone: navigation, settings, help and the way out
 const DENY = /back|home|menu|sound|turbo|auto|limit|break|reset|help|close|cancel|exit|rules|how|info|quit|buy/i;
 const PLAIN = new Set(['click', 'chip', 'tick']); // the button and hover sounds, which do not count as a round sound
@@ -79,6 +82,17 @@ async function playOne(browser, base, id) {
       }
     }
     if (id === 'mines') for (let c = 0; c < 4; c++) await page.locator('.mn-cell:not([disabled])').nth(c).click({ timeout: 800 }).catch(() => {});
+    // arcade games with their own steps: stack drops on Space or a tap on its board; memory turns over two tiles a round;
+    // lottery's six picks draw by themselves after a moment
+    if (id === 'stack') {
+      await page.keyboard.press('Space').catch(() => {});
+      await page.locator('.mg-board').first().click({ timeout: 800 }).catch(() => {});
+    }
+    if (id === 'memory') for (let c = 0; c < 2; c++) await page.locator('#main button.gp-card:not([disabled])').nth(c).click({ timeout: 800 }).catch(() => {});
+    if (id === 'lottery' && round === 0) {
+      for (let n = 1; n <= 6; n++) await page.locator('#main button', { hasText: new RegExp('^' + n + '$') }).first().click({ timeout: 800 }).catch(() => {});
+      await page.waitForTimeout(2500);
+    }
     // multi-step games need a pick before the round can resolve, so press up to two other enabled controls in the game view
     const others = page.locator('#main button:not([disabled])').filter({ hasNotText: DENY });
     for (let i = 0; i < 2; i++) {
@@ -130,7 +144,14 @@ server.listen(0, '127.0.0.1', async () => {
     server.close();
     const gapRoutes = Object.entries(report).filter(([, r]) => r.driven && r.gaps.length).map(([id, r]) => `${id} (${r.gaps.join(', ')})`);
     const undriven = Object.entries(report).filter(([, r]) => r.driven === false).map(([id]) => id);
-    console.log(JSON.stringify({ routes: report, gaps: gapRoutes, undriven }, null, 1));
-    if (gapRoutes.length) process.exitCode = 1;
+    const passing = Object.entries(report).filter(([, r]) => r.driven && !r.gaps.length).map(([id]) => id);
+    if (process.env.SAVE) fs.writeFileSync(process.env.SAVE, JSON.stringify({ passing }, null, 1) + '\n');
+    let regressed = [];
+    if (process.env.COMPARE) {
+      const base = JSON.parse(fs.readFileSync(process.env.COMPARE, 'utf8')).passing;
+      regressed = base.filter((id) => report[id] && !passing.includes(id));
+    }
+    console.log(JSON.stringify({ routes: report, gaps: gapRoutes, undriven, regressed }, null, 1));
+    if (gapRoutes.length || regressed.length) process.exitCode = 1;
   }
 });

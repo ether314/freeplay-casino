@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's reel window is a rendered violet velvet
+
+- The reel window behind the symbols is a violet velvet, rendered in Blender (`tools/assets/gemrush-velvet.py`, `assets/machine/reel-velvet.png`): a sheen shader for the soft edge light, a fine weave bump, and a spotlight that lets the centre glow and the edges fall off. The symbols sit on it unchanged.
+- Change: `tools/assets/gemrush-velvet.py` (new), `assets/machine/reel-velvet.png` (new), `css/scene.css` (the `.reels` background). Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` (the velvet is the reel background; no page errors). Not checked: how the velvet looks on a bright screen. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's title plaque is a rendered gold plate, and GIMP polishes the machine
 
 - The title plate is now a gold 3D ring with a ruby and an emerald gem bezel in each corner, rendered in Blender (`tools/assets/gemrush-plaque.py`). It stretches to fit the title and keeps its gems.
@@ -31,6 +37,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - The title plaque: a shine passes over the logo every few seconds while the machine is idle.
 - Change: `js/audio.js` (a `tension` riser), `js/games/slots.js` (the anticipation and the coin flight) and `css/motion.css` (the plaque, the cues and the coins, all off under reduced motion).
 - Checked: `tools/playtest/gem-rush-machine.cjs` forces three sevens into the first spin (it queues the random stops, see `js/rng.js`), then checks the cue, the riser, the sevens on the middle line and that the cue clears. Coins in flight after a win are checked too. One run in five failed earlier with no spin starting (a blocked click or a lock); it did not come back in four runs. The check now reports the balance, any open modal and the last result if it recurs. Not checked: how the riser sounds (a person needs to listen).
+## Art lane: twenty card games get the card table's felt
+
+- Twenty card games (Five Card, Red Dog, Rising Three, Twin Cards, Same Suit and others, with their Boosts) drew their empty card spots on the bare page. Each spot now sits on the card table's green felt in a gold frame, with a gold dash on the empty card. High-Low keeps its own table. The games are unchanged.
+- Change: one rule at the end of `css/scene.css`, scoped to the card spots of games (not to High-Low's table); no game file changed.
+- Checked: contrast on all twenty at 320, 390 and 1280 px (all pass), the layout fingerprint check (all 208 routes match after refreshing the twenty and the routes other lanes changed), and smoke on ten routes.
 
 ## Art lane: Gem Rush moves: settling gems, light sweeps, streaks and a rumble
 
@@ -881,6 +892,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **21 Plus Three** and **21 Plus Three Boost** (table, cards): your two cards and the dealer's up card make a three-card poker hand. Straight flush 40:1, three of a kind 30:1, straight 9.16:1 (the boost 11:1), flush 5:1, a pair returns the stake. Return 95.9964% and 101.9910%, exact over all 132,600 deals (`tools/simulate-plus3.mjs`).
 - **Three of a Color** and **Three of a Color Boost** (table, cards): three cards dealt; all one color (red or black) pays 3.08:1, or 3.34:1 for the boost. Return 96.0000% and 102.1176%, exact over all 132,600 deals (`tools/simulate-threecolor.mjs`).
 - **First Tail** and **First Tail Boost** (table, coins): pick the flip on which the first tail of up to six coins lands. A pick of flip n pays 0.96 × 2^n − 1 (the boost 1.02 × 2^n − 1), so every pick returns 96.0000% (102.0000%), exact (`tools/simulate-firsttail.mjs`).
+- **Coin Pattern** and **Coin Pattern Boost** (table, coins): pick one of the eight ways three coins can fall in order. If the flips match your pattern exactly, the pay is 6.68:1 (the boost 7.16:1). Return 96.0000% and 102.0000%, exact over all eight patterns (`tools/simulate-coinpattern.mjs`).
+- **Random Walk** and **Random Walk Boost** (table, steps): three fair steps of +1 or -1; predict where the walk ends. An end at -1 or +1 pays 1.56:1, at -3 or +3 pays 6.68:1 (the boost 1.72:1 and 7.16:1). Every pick returns 96.0000% (102.0000%), exact over all eight walks (`tools/simulate-walk.mjs`).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).
@@ -1517,6 +1530,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **First play:** the first time you play each mini-game it pays 15 XP, once per game.
 - **Today's pick:** one mini-game is today's pick, and the Arcade page names it ("Today's pick: Gem Catch, +10 XP"). The first play of it each day adds 10 XP on top of its normal XP. The pick moves on to the next game each day, so it is the same for everyone. Checked by `features.cjs` (dailypick: the pick is a mini-game and the same for a day; it adds 10 XP once a day; another game adds none).
 - **Best on the tile:** a mini-game's lobby tile shows your best score in a small pill on its picture (bottom left). Tiles with no best show nothing, and the text under each picture keeps its height. Checked by `features.cjs` (tilebest: the best shows on the whack tile; stack and the table games show none; the text heights match; the pill sits inside the picture) and the layout audit (clean across the lobby and 210 game screens).
+- **Today's pick on the lobby card:** the progress card names today's pick with a link to it, and says "bonus claimed" once today's bonus is in. Checked by `features.cjs` (dailypick: the card names the pick, links to it, and changes after the play) and the layout audit (clean across the lobby and 210 game screens).
+- **Arcade totals:** the Arcade page has a line above the table: how many mini-games you have played in all, and your best score in any game that scores points ("6 plays · best 300 points"; "No plays yet." before the first). Stack Tower counts slabs, so it is left out of the best. Checked by `features.cjs` (arcadetotals: the seeded totals read "6 plays · best 300 points", and a new player sees "No plays yet.").
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.
