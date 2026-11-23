@@ -19,6 +19,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Card Run Boost (three cards, player-favoured 31.02:1): 102.0004% exact over all 22,100 hands. `js/games/cardrun-boost.js`, shared screen in `cardrun.js`.
 - Card Run (three cards, three consecutive ranks): 96.0116% exact over all 22,100 hands. `js/games/cardrun.js`, `cardrun-math.js`, `tools/simulate-cardrun.mjs`.
 - Dice Run (three dice, three consecutive values): 96.0000% exact over all 216 rolls. `js/games/dicerun.js`, `dicerun-math.js`, `tools/simulate-dicerun.mjs`.
+- Longest Run Boost (four coins, pays 1.3×, 3.2×, 3.42×): 102.0000% exact over all 16 flips. `js/games/longestrun-boost.js`, shared screen in `longestrun.js`.
 - Longest Run (four coins, pays by the longest run of heads): 96.0000% exact over all 16 flips. `js/games/longestrun.js`, `longestrun-math.js`, `tools/simulate-longestrun.mjs`.
 - Four Dice Hands Boost (four of a kind returns 76.32×): 102.0000% exact over all 1,296 rolls. `js/games/fourdice-boost.js`, shared screen in `fourdice.js`.
 - Four Dice Hands (four dice ranked like poker): 96.0000% exact over all 1,296 rolls. `js/games/fourdice.js`, `fourdice-math.js`, `tools/simulate-fourdice.mjs`.
@@ -149,7 +150,7 @@ in the lobby and its simulator matches the README.
 - [x] Lobby check, round two: the BOOSTED badge shows on all eight new boost tiles (one tile each) and the Player-favoured tab lists all eight.
 - [x] `tools/simulate-all.mjs`: runs every simulator and checks each exact README figure against its output at the README's own precision. First full run: 92 pass, 0 fail, 0 error, 10 rows with no exact figure. Two early failures (Baccarat and Ladder) were the checker comparing at four decimals against two-decimal README figures; both now pass.
 - [ ] A scatter slot with a wild symbol (the wild counts as a cherry and doubles the win), enumerated over all 8,000 reel stops.
-- [ ] Longest Run Boost: player-favoured, runs pay 1.3×, 3.2× and 3.6×, about 101.99%.
+- [x] Longest Run Boost: player-favoured, runs pay 1.3×, 3.2× and 3.42×, exactly 102.0000% (the earlier 3.6× figure would have given 103.1%).
 - [ ] A dice-and-coins hybrid: roll one die and flip one coin, pay on the pair (the coin's face and the die's parity), enumerated over all 12 outcomes.
 - [x] A coin game with a tiered streak pay, after checking Coin Streak and Triple Heads so it is not a near-duplicate. (Longest Run: pays by the longest run of heads, not a cash-out.)
 - [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
