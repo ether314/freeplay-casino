@@ -24,15 +24,12 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 6 backlog (each item names its check; take them in order)
+## Section 7 backlog (each item names its check; take them in order)
 
-1. **Review lap 7 from `topcardboost`** (the same check as the standing item 2: `shots --after topcardboost --count 6`).
-2. **All audits at 320 and 768 px.** Check: `node tools/ui/audit.cjs all --widths 320,768 --report FILE` (about eight
-   minutes, in the background) is clean, or each finding is fixed.
-3. **Jump back in at 1024 px.** Check: open three games, then `shots --ids lobby --widths 1024 --folds 2`: the strip sits
-   above the progress card without crowding it, and its chips do not overlap the card.
+1. **The widest desktop lobby.** Check: `shots --ids lobby --widths 1440 --folds 1`: the hero, the daily card and the
+   progress card sit in the same column widths as at 1280 px, with no stretched or empty band beyond the content width.
 
-Review cursor: topcardboost
+Review cursor: pickrank
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -49,6 +46,11 @@ Review cursor: topcardboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 8 (doublepick, doublepickboost, eitherbigboost, pickrank, triplepick, triplepickboost; 390 px): clean. Cursor moved to `pickrank`. Text floor (section 7 item 2, done): no visible text under 11 px at 390 px (216 routes) or 1280 px (216 routes) after two fixes: the top-bar "PLAY MONEY ONLY" tag was 10 px on every route (now 11 px, `.brand-tag`), and horse numbers were 10 px at desktop widths (now 12 px at every width). At 768 px the 12 px floor was already clean.
+- 2026-11-23: Full `all` at the default widths: clean (layout 216 screens, contrast 434, keyboard 217). Section 6 done. Section 7 written.
+- 2026-11-23: Progress card at 768 and 1280 px (section 6 item 1, done): clean; at 768 the two buttons wrap onto separate lines because the card is full width and they are wide, which is fine. The full progress page (`#/progress`) at 390 and 1024 px (item 2, done): clean; 390 is one column, 1024 is a two-by-two grid. Running now: the full `all` at the default widths (item 1).
+- 2026-11-23: `all` at 320 and 768 px clean (layout 216 screens, contrast 434, keyboard 434). Section 6 item 1 done. Jump back in at 1024 px: the strip fits above the progress card with room to spare; the card's "Today's pick" link ran inline into the first action button at 1024 px (no gap), so `.pg-card a.pg-pick { display: block }` puts the link on its own line at every width (`css/app.css`, top level). Computed display confirmed as block.
+- 2026-11-23: Review lap 7 (acehuntboost, bothhighboost, bothlowboost, fivefacesboost, hightotalboost, nosixboost; 390 px): clean. Cursor moved to the printed next cursor, `nosixboost`. Running: `all` at 320 and 768 px (section 6 item 1).
 - 2026-11-23: Section 5 done. Contrast at 1024 px clean on 217 screens. Keyboard at 768 px clean on 217 screens. Small text at 1024 px: decided (see above). Section 6 written.
 - 2026-11-23: Small text at 1024 px: the scan lists 11px desktop labels (`.label`, 207 routes) and a few 10 to 11px items (horse numbers, pachinko bin labels, dice scale, wheel headers) that are phone-sized rules now applied to 768 px and below. Decision: the 12 px floor covers phones and tablets; desktop small caps stay at 11 px. Recorded; not changed.
 - 2026-11-23: Section 4 done. Contrast at 768 px: clean on 213 screens. Small text at 768 px: 11px labels (259 lines on 203 routes), horse numbers, pachinko bin labels, the dice scale and the wheel's table headers were under 12 px. The phone size rules now apply up to 768 px (`css/app.css`), and the rescan finds no visible text under 12 px on 212 routes. Layout audit at 768 and 320 px clean on 212 screens. Section 5 written.

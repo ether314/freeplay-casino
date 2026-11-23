@@ -8,6 +8,23 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Triple Pick shows three dice, Pick a Suit two hearts, Pick a Colour two black cards, and Rock Paper Scissors three hands, instead of the two-dice or card-fan pictures they shared. Gem Echo's tile is a clean square of gems, no longer cut off and blurred. Pick a Rank keeps its card fan.
 - Change: four tile functions in `js/lobby.js` and eight one-line tile bindings in `js/main.js` (both shared, announced); a few rules at the end of `css/scene.css`. No game file changed.
 - Checked: lobby contrast at 1280, 390 and 320 px, a screenshot of each new tile, smoke on eight routes, and the layout fingerprints (the lobby and the games that moved on main were refreshed; each was looked at).
+## Art lane: Gem Rush's title plaque has a halo that flares on a big win
+
+- The title plaque has a soft warm halo. It is faint at rest, and on a big win (ten times the bet or more, the same trigger as the rumble) it flares four times over half a second. Off under reduced motion.
+- Change: `css/motion.css` (the halo and its reduced-motion guard), `tools/playtest/gem-rush-machine.cjs` (the check).
+- Checked: `tools/playtest/gem-rush-machine.cjs` reads the halo's animation on a big win; `node tools/ui/audit.cjs --ids slots` is clean.
+
+## Art lane: Gem Rush's velvet has a cloth grain, painted in GIMP
+
+- The reel window's velvet has a fine cloth grain and a small saturation lift, applied in GIMP (`tools/assets/gimp/velvet-grain.sh`) to `assets/machine/reel-velvet.png`. At 2x the pile reads as cloth; the symbols are unchanged.
+- Change: `tools/assets/gimp/velvet-grain.scm` and `.sh` (new), `assets/machine/reel-velvet.png` (updated). The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots` is clean.
+
+## Art lane: Gem Rush's stage is a crystal cave
+
+- The stage behind the base Gem Rush cabinet is a dark crystal cave: faceted glass quartz prisms stand at the left and right edges, and the centre stays dark for the reels and the HUD. It is rendered in Blender (`tools/assets/gemrush-stage.py`, `assets/machine/stage-gem.png`). A first try with plain cones read as party hats, so it was dropped before shipping.
+- Change: `tools/assets/gemrush-stage.py` and `assets/machine/stage-gem.png` (new), `css/scene.css` (the stage background, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (the check). Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` (the backdrop is the stage background; no page errors); `node tools/ui/audit.cjs --ids slots` is clean at 320 and 390 px; the contrast audit is clean across 434 screens. Not checked: the sampling grain on the glass (an open item); a person should look (see `REVIEW.md`).
 
 ## Art lane: Gem Rush's window has a gold bezel, and its check no longer runs out of tokens
 
@@ -675,6 +692,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Dice rolls music:** the two-dice, three-dice and six-symbol games and their boost versions play a new loop, Dice Rally, instead of Dice Hall.
 - **Coin and card music:** Exactly Two (three coins) plays Heads or Tails, and Face Cards, Odd Three and Rising Three (three cards) play Card Room, instead of Dice Hall.
 - **Hold & Win payout:** when the Hold & Win bonus ends, a coin rattle plays once as the payout lands.
+- **Arcade results:** a win, a loss or a bust now lights the game view, as the casino games do, in the arcade games that have no token payout.
+- **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
 - **Music balance:** Wheel Spin, Your Progress and Pattern Dice were too quiet and are raised; Minefield, Vault Heist and Hold and Win were too loud and are lowered. Every loop now sits in the same range, and the lobby is a little quieter, level with the games.
 - **Total game music:** the over-or-under, lucky seven and high-total games play a new loop, Total Roll.
 - **Coin game music:** the coin games (Coin Flip, Pick a Coin and the other heads-or-tails games) play a new bouncy loop, Heads or Tails, instead of the Dice Hall track.
@@ -1561,6 +1580,12 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Two mini-game achievements:** Dead centre (40 XP) for a perfect High Striker, 150 points; Safecracker (40 XP) for cracking Lockpick in three guesses or fewer, 80 points or more. Each shows its fraction on the Progress page until it unlocks. Checked by `features.cjs` (arcadeach: the goal unlocks each; one point short unlocks neither, and the Progress page shows "149 of 150 points").
 - **Pick regular:** an achievement for claiming the daily pick bonus on seven days (50 XP). The Progress page shows the days so far ("6 of 7 days"). Checked by `features.cjs` (pickregular: six days do not unlock it and show the fraction; the seventh day unlocks it).
 - **Pick on the Arcade page:** the pick line says "Bonus claimed today." once today's bonus is in, instead of asking you to play it. Checked by `features.cjs` (dailypick: the Arcade page's line changes after the play).
+- **Pick on the Progress page:** the daily bonus block names today's pick, and says "Bonus claimed today." once the bonus is in. Checked by `features.cjs` (dailypick: the Progress page line says the bonus is claimed after the play).
+- **Picks claimed:** the daily bonus block on the Progress page says how many daily picks you have claimed in total ("6 picks claimed."). Checked by `features.cjs` (pickregular: a seeded six shows "6 picks claimed.").
+- **Chest range on the card:** the lobby card says what today's chest can pay: "Chest waiting: 10 to 50 XP", or "Chest opened today (10 to 50 XP)" once it is opened. The range comes from the store's limits. Checked by `features.cjs` (chestrange, and the chest wording checks, updated to the new text).
+- **First plays left:** the Arcade page says how many mini-games you have not tried yet, and that each first play pays 15 XP ("7 first plays left: 15 XP each."); once every game is tried it says so. Checked by `features.cjs` (arcadetotals: seven untried games with two played; nine for a new player).
+- **Suggested row:** on the Arcade page, the row of the "Try next" game is shaded, so the suggestion is easy to find in the table. Checked by `features.cjs` (suggestedrow: only the least-played game's row is marked, and it is the game the page suggests).
+- **Locked only:** a box above the Progress page's achievements hides the unlocked ones, so you see what is left. Checked by `features.cjs` (lockedonly: with the box on, one unlocked achievement leaves the rest; unticking brings all back).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.

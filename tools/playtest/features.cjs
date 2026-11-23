@@ -623,13 +623,13 @@ const scenarios = {
     // The lobby card says whether today's chest is still waiting or already opened.
     const page = await t.page();
     await open(page, t.base, '#/');
-    t.check('with no chest opened today the card says "Chest waiting"', (await page.locator('.pg-chest-card').textContent()).trim() === 'Chest waiting', await page.locator('.pg-chest-card').textContent());
+    t.check('with no chest opened today the card says "Chest waiting" and the range', (await page.locator('.pg-chest-card').textContent()).trim() === 'Chest waiting: 10 to 50 XP', await page.locator('.pg-chest-card').textContent());
     const d = new Date();
     const pad = (n) => String(n).padStart(2, '0');
     const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
     const opened = await t.page({ seed: { chestDay: today } });
     await open(opened, t.base, '#/');
-    t.check('a chest opened today shows "Chest opened today"', (await opened.locator('.pg-chest-card').textContent()).trim() === 'Chest opened today', await opened.locator('.pg-chest-card').textContent());
+    t.check('a chest opened today shows "Chest opened today" and the range', (await opened.locator('.pg-chest-card').textContent()).trim() === 'Chest opened today (10 to 50 XP)', await opened.locator('.pg-chest-card').textContent());
   },
 
   async variety(t) {
@@ -1098,6 +1098,9 @@ const scenarios = {
     await open(page, t.base, '#/arcade');
     const arcadeLine = (await page.locator('.arcade-pick').textContent()) || '';
     t.check('the Arcade page says the bonus is claimed too', arcadeLine.includes('Bonus claimed today.'), arcadeLine);
+    await open(page, t.base, '#/progress');
+    const progLine = (await page.locator('.pg-pick-line').textContent()) || '';
+    t.check('the Progress page daily block says the bonus is claimed', progLine.includes('Today\'s pick:') && progLine.includes('Bonus claimed today.'), progLine);
     await open(page, t.base, '#/');
     const claimed = (await page.locator('a.pg-pick').textContent()) || '';
     t.check('the lobby card says the bonus is claimed once played', claimed.includes('bonus claimed'), claimed);
@@ -1138,6 +1141,10 @@ const scenarios = {
     await open(fresh, t.base, '#/arcade');
     const none = (await fresh.locator('.arcade-totals').textContent()) || '';
     t.check('with no plays the totals say so', none === 'No plays yet.', none);
+    const firstsSeeded = (await page.locator('.arcade-firsts').textContent()) || '';
+    t.check('the first plays left: seven untried games, 15 XP each', firstsSeeded === '7 first plays left: 15 XP each.', firstsSeeded);
+    const firstsNone = (await fresh.locator('.arcade-firsts').textContent()) || '';
+    t.check('a new player has nine first plays left', firstsNone === '9 first plays left: 15 XP each.', firstsNone);
   },
 
   async arcadeach(t) {
@@ -1162,6 +1169,8 @@ const scenarios = {
     await open(page, t.base, '#/progress');
     const st = await state(page);
     t.check('six pick days do not unlock Pick regular, and the page shows the fraction', !(st.achievements || {})['pick-7'] && ((await page.locator('.pg-achs').textContent()) || '').includes('6 of 7 days'));
+    const claimedText = (await page.locator('.pg-picks-claimed').textContent()) || '';
+    t.check('the Progress page says how many picks were claimed', claimedText === '6 picks claimed.', claimedText);
     const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
     const d = new Date();
     const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1169,6 +1178,43 @@ const scenarios = {
     await page.evaluate(async (id) => { const m = await import('/js/store.js'); m.recordArcade(id, 5, 10); }, pick);
     const after = await state(page);
     t.check('the seventh pick day unlocks it', after.stats.picks === 7 && !!(after.achievements || {})['pick-7'], JSON.stringify({ picks: after.stats.picks, ach: Object.keys(after.achievements || {}) }));
+  },
+
+  async chestrange(t) {
+    // The lobby card says what today's chest can pay, from the store's own limits, and whether it is still waiting.
+    const page = await t.page();
+    await open(page, t.base, '#/');
+    const waiting = (await page.locator('.pg-chest-card').textContent()) || '';
+    t.check('a waiting chest shows its range on the card', waiting === 'Chest waiting: 10 to 50 XP', waiting);
+    const now = new Date();
+    const localToday = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const done = await t.page({ seed: { chestDay: localToday } });
+    await open(done, t.base, '#/');
+    const opened = (await done.locator('.pg-chest-card').textContent()) || '';
+    t.check('an opened chest still shows the range', opened === 'Chest opened today (10 to 50 XP)', opened);
+  },
+
+  async suggestedrow(t) {
+    // The row for the "Try next" game is marked; no other row is. Seeded whack played twice, so the least played is Stack Tower.
+    const page = await t.page({ seed: { arcade: { best: { whack: 42 }, plays: 2, counts: { whack: 2 } } } });
+    await open(page, t.base, '#/arcade');
+    const marked = await page.locator('.arcade-page tr.arcade-suggested').evaluateAll((rows) => rows.map((r) => r.dataset.id));
+    t.check('only the try-next game row is marked', JSON.stringify(marked) === JSON.stringify(['stack']), JSON.stringify(marked));
+    const next = (await page.locator('.arcade-next a').textContent()) || '';
+    t.check('the marked row is the game the page suggests', next === 'Stack Tower', next);
+  },
+
+  async lockedonly(t) {
+    // The Progress page's "Locked only" box hides the unlocked achievements in place. One unlocked: all but one row shows with it on.
+    const page = await t.page({ seed: { achievements: { 'first-round': 1700000000000 } } });
+    await open(page, t.base, '#/progress');
+    const all = await page.locator('.pg-achs li.pg-ach').count();
+    const shown = () => page.locator('.pg-achs li.pg-ach:not([hidden])').count();
+    t.check('with the box off every achievement shows', (await shown()) === all, `${await shown()} of ${all}`);
+    await page.locator('.pg-locked-box').check();
+    t.check('with the box on, one unlocked leaves the others', (await shown()) === all - 1, `${await shown()} of ${all}`);
+    await page.locator('.pg-locked-box').uncheck();
+    t.check('unticking brings every row back', (await shown()) === all, `${await shown()} of ${all}`);
   },
 
   async dailybonus(t) {
