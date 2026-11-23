@@ -1,6 +1,7 @@
 // Runs the games lane's checks in one go and reports each result. Usage:
 //   node tools/check-lane.mjs            all checks, including the simulator check (about five minutes)
-//   node tools/check-lane.mjs --quick    the static checks only (blurbs, sound names, free-play balance)
+//   node tools/check-lane.mjs --quick    the static checks only (blurbs, sound names, free-play balance, music tracks)
+//   node tools/check-lane.mjs --browser  the headless browser checks too (needs Playwright with Chromium; several minutes)
 // Exits 1 when any check fails.
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
@@ -8,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const quick = process.argv.includes('--quick');
+const browser = process.argv.includes('--browser');
 const checks = [
   ['blurbs agree with the README', 'check-blurbs.mjs'],
   ['sound names exist', 'check-sfx.mjs'],
@@ -15,11 +17,21 @@ const checks = [
   ['every lobby game has a music track', 'check-tracks.mjs'],
 ];
 if (!quick) checks.push(['every README figure matches its simulator', 'simulate-all.mjs']);
+const playtest = (file) => join('playtest', file);
+if (browser) {
+  checks.push(['Double Pick and its boost play', playtest('doublepick.cjs')]);
+  checks.push(['Triple Pick and its boost play', playtest('triplepick.cjs')]);
+  checks.push(['Blackjack deals and settles', playtest('blackjack.cjs')]);
+  checks.push(['Roulette and Pick a Three of Ten play', playtest('roulette-pick.cjs')]);
+  checks.push(['free-play routes take presses without errors', playtest('freeplay.cjs')]);
+}
 
 let failed = 0;
 for (const [label, file] of checks) {
   try {
     const out = execFileSync(process.execPath, [join(here, file)], { encoding: 'utf8', timeout: 900000, stdio: ['ignore', 'pipe', 'pipe'] });
+    // The browser checks print JSON and exit 0 even when a page reports an error, so read the errors lists too.
+    if (/"errors":\s*\[\s*"/.test(out)) throw Object.assign(new Error('page errors'), { stdout: out, stderr: '' });
     console.log(`PASS  ${label}: ${out.trim().split('\n').pop()}`);
   } catch (err) {
     failed++;
