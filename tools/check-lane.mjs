@@ -15,6 +15,7 @@ const checks = [
   ['sound names exist', 'check-sfx.mjs'],
   ['free-play games never touch the balance', 'check-freeplay.mjs'],
   ['every lobby game has a music track', 'check-tracks.mjs'],
+  ['every lobby id is listed once', 'check-unique.mjs'],
 ];
 if (!quick) checks.push(['every README figure matches its simulator', 'simulate-all.mjs']);
 const playtest = (file) => join('playtest', file);

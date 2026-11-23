@@ -26,12 +26,12 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 3 backlog (each item names its check; take them in order)
 
-4. **Review lap 5 from `samehalfboost`.** Check: `shots --after samehalfboost --count 6` at 390 and 1280 px; look at each.
-   The printed "next cursor" is the last game covered, so it is the value for the review cursor above.
-5. **Keyboard at 320 px.** Check: `node tools/ui/audit.cjs keyboard --widths 320 --report FILE` is clean, or each finding
-   is fixed in `css/app.css` (a control Tab never reaches, or a focused control with no outline).
-6. **Small text at 320 px.** Check: the text-under-12 px scan (see `$scratchpad/textsize.cjs`, run with the width changed
-   to 320) lists no line under 12 px on any route, or each one is fixed with a phone rule.
+4. **Review lap 5 from `samehalfboost`.** (see the cursor below; the same check as the standing item 2.)
+5. **Minigame headers vs game headers.** Check: `shots --ids lockpick,pickrank,wheel --widths 1024 --folds 1`: the minigame
+   header (`.mg-head`, a pill back button and no subtitle line) looks different from the game header (`.game-head`). Decide
+   whether to match them with a rule in `css/app.css`, or to leave the minigame style; either way write the decision here.
+6. **Sound panel on phones.** Check: at 390 px, open the sound panel (press the sound options button): it must sit under the
+   top bar, not cover "Your numbers", and close with Escape or a tap outside. Screenshot with the panel open.
 
 
 Review cursor: samehalfboost
@@ -51,6 +51,8 @@ Review cursor: samehalfboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Section 3 items done: tile art at 320 px (clean: badges, art and PLAY inside the frames; the filter chips wrap into a ragged set of rows, which is acceptable); lobby Tab order (219 controls reached in order, no backward jumps, none missing); game headers at 1024 px (six screens, clean, except the minigame header style noted in item 5).
+- 2026-11-23: Keyboard at 320 px clean on 206 screens (section 3 item 5, done). Small text at 320 px: no visible text under 12 px on any of 205 routes (item 6, done). Items renumbered: lap 5 stays item 4; the new items 5 to 7 are the tile art at 320, the lobby Tab order and the game headers at 1024.
 - 2026-11-23: Contrast at 320 px: clean on 206 screens (section 3 item 8, done). Added items 5 and 6 (keyboard and small text at 320 px).
 - 2026-11-23: Decisions, no code change. (a) "Your numbers" on phones stays right-aligned under the options button, so its edge lines up with the button above it; no overlap at 320 or 390 px. (b) The empty band in the desktop Daily tokens card is the hero's height; "FEATURED TODAY" is anchored to the bottom so its edge lines up with the hero's bottom edge. Both are recorded here and not revisited unless the layout changes.
 - 2026-11-23: Section 3 items 4 and 5 (the "Jump back in" strip at 320, 390 and 1280 px: three chips wrap onto two rows, no sideways scroll, clean; no change needed). Progress card top row wraps on phones so "Level 1 · Newcomer" stays on one line at 320 px (`.pg-card-top`, `.pg-level` in `css/app.css`).
