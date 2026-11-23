@@ -13,11 +13,30 @@ and reduced-motion support.
 
 `js/audio.js`, `js/fx.js`, `css/motion.css`, `assets/audio/`. Shared-file edits (`index.html`) are kept to one line.
 
-## State
+## State (as of 2026-11-23)
 
-Already in place before this lane started: procedural audio engine and four music tracks, a Sound panel with
-music, effects and volume (muted by default), sfx for reel spin and stop, win and loss, coin showers and a big-win
-banner, and reduced-motion checks in `fx.js`.
+Before this lane started: a procedural audio engine, four music tracks, a Sound panel (music, effects, volume; muted by
+default), reel spin and stop sounds, win and loss sounds, coin showers, a big-win banner, and reduced-motion checks.
+
+Now in place:
+- **Music:** one loop per game family. Lobby, Gem Rush (plus its HD variant), Vault Heist, Velvet Table (lounge), Coin Rush
+  (arcade), Paddock Gallop (horses), Seven Chorale (sins), Lucky Draw (keno), Rocket Climb (crash), Minefield (mines),
+  Lucky Scratch (scratch), Wheel Spin (wheel), Red and Black (roulette), Banker Waltz (baccarat, dragon tiger), Heads or
+  Tails (coin games), Total Roll (total games), Pattern Dice (face-matching dice), Poker Face (poker-style cards), Card
+  Room (other cards), Dice Hall (other dice), Your Progress (progress page). Families are routed in `trackFor` and `TRACK_FOR`.
+- **Win, loss, spin:** every round game has a win and loss sound, a result glow, and a spin or deal cue. Big wins (10x and
+  30x) get the shower and banner, once. Slot scatter and crown-only wins have their own sounds.
+- **Mini-games:** a round start chip, score pops and penalty buzzes or neutral clicks, a new-best fanfare, a match chime, a
+  mismatch card sound, a stack drop thud, a reaction chime and buzz, and a catch-lives buzz.
+- **Navigation:** hover ticks and click sounds on tiles, filters, progress controls and achievement rows; a chime and
+  sparkles on achievement unlocks and level-ups; a coin on daily token and XP claims.
+- **Reduced motion:** every visual is off; the sounds still play.
+- **Checks:** smoke over every lobby route (177, clean), headless win and loss glows on every route, a sound-event log
+  (`window.__sfxLog`), and loudness readings for each track.
+
+Not done or not verifiable here: a person listening to the sound (`REVIEW.md`); a crown win that a wild only fills in
+(item 48, games lane); the penalty marker for whack and catch (item 49, features lane); the Vault bonus loop (item 26,
+games lane); the rest of the dice games sharing Dice Hall (item 56).
 
 ## Backlog
 
