@@ -140,6 +140,46 @@ export function coinShower(count = 110) {
   })(t0);
 }
 
+// ---- confetti: coloured paper that falls from the top, for a mega win (distinct from the coins) ----
+const CONFETTI_COLOURS = ['#ffe27a', '#b08cff', '#7be8ff', '#ff8ad0', '#9dffb0', '#ffffff'];
+export function confetti(count = 120) {
+  if (reducedMotion()) return;
+  const canvas = h('canvas', { class: 'fx-canvas', 'aria-hidden': 'true' });
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  document.body.append(canvas);
+  const g = canvas.getContext('2d');
+  const bits = Array.from({ length: count }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * canvas.height * 0.4,
+    vx: (Math.random() - 0.5) * 3,
+    vy: 1.5 + Math.random() * 3,
+    w: 6 + Math.random() * 6,
+    h: 3 + Math.random() * 4,
+    rot: Math.random() * 6.28,
+    vr: (Math.random() - 0.5) * 0.3,
+    colour: CONFETTI_COLOURS[Math.floor(Math.random() * CONFETTI_COLOURS.length)],
+  }));
+  const t0 = performance.now();
+  (function frame(now) {
+    g.clearRect(0, 0, canvas.width, canvas.height);
+    for (const b of bits) {
+      b.x += b.vx;
+      b.y += b.vy;
+      b.vy += 0.02;
+      b.rot += b.vr;
+      g.save();
+      g.translate(b.x, b.y);
+      g.rotate(b.rot);
+      g.fillStyle = b.colour;
+      g.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+      g.restore();
+    }
+    if (now - t0 < 3200 && bits.some((b) => b.y < canvas.height + 20)) requestAnimationFrame(frame);
+    else canvas.remove();
+  })(t0);
+}
+
 // ---- big win overlay: rotating sunburst, metallic title, rolling amount, screen shake ----
 export function winBanner(title, amount) {
   lastBigAt = performance.now();
@@ -218,6 +258,7 @@ subscribe(() => {
       // thirty times the stake or more is a mega win, the same as the slot machines show
       const mega = ret >= stake * 30;
       coinShower(mega ? 150 : 80);
+      if (mega) confetti(140);
       winBanner(mega ? 'MEGA WIN' : 'BIG WIN', ret - stake);
     }
   }, 0);
