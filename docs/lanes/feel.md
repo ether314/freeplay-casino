@@ -401,8 +401,10 @@ Open, in order:
 77. DONE (2026-11-23): confetti for a MEGA WIN. A new particle effect (`confetti` in `js/fx.js`): coloured paper falls for
     3 seconds, beside the coins. Checked: a 20x round shows two canvases (coins and confetti) while they fall, none after; with
     reduced motion there are none, and the banner still shows.
-78. OPEN: a second particle look for the big win banner (BIG WIN): a short burst of ribbon-shaped streamers from the centre,
-    a different shape from confetti, so the two wins look different. Measure as before (canvas count, reduced motion).
+78. DONE (2026-11-23): streamers for a BIG WIN, a different shape from the confetti: thin ribbons that spray from the centre and
+    fade over 2.2 s (`js/fx.js`). Checked with a 6x-stake round: two canvases while they run (coins and streamers), none after;
+    with reduced motion, none, and the banner still shows.
+79. OPEN: sound and particles for the Sins' seal scatter (the star seal on each sin machine), so a seal pay looks like its own sin.
 
 
 ## Changes to goal
