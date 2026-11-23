@@ -153,6 +153,7 @@ export function progressCard() {
   const xpLine = h('p', { class: 'muted small' });
   const readyLine = h('p', { class: 'pg-ready small' });
   const mostLine = h('p', { class: 'pg-most small' });
+  const chestLine = h('p', { class: 'pg-chest-card small' });
   const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
   const pickLink = h('a', { class: 'pg-pick small', href: '#/' });
   const render = () => {
@@ -167,6 +168,7 @@ export function progressCard() {
     const top = mostPlayed(st.arcade.counts);
     mostLine.textContent = top ? `Most played: ${GAME_NAMES[top] || top}` : '';
     mostLine.hidden = !top;
+    chestLine.textContent = store.canOpenChest() ? 'Chest waiting' : 'Chest opened today';
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
     recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;
@@ -191,6 +193,7 @@ export function progressCard() {
     xpLine,
     readyLine,
     mostLine,
+    chestLine,
     line,
     recap,
     nextLine,

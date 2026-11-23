@@ -45,8 +45,10 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Chest waiting on the lobby card.** The card says a chest is waiting while today's chest is unopened. Check: with no
-      chest opened today the card shows "Chest waiting"; after opening one it shows "Chest opened today".
+- [ ] **Picks claimed.** The Progress page says how many daily picks have been claimed in total. Check: a seeded `stats.picks`
+      of 6 shows "6 picks claimed".
+- [ ] **Chest range on the card.** The card says what today's chest can pay ("Chest: 10 to 50 XP"). Check: the line reads
+      the range from the store's constants, and it shows whether or not the chest is open.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -97,6 +99,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Chest status on the lobby card: "Chest waiting" until today's chest is opened, then "Chest opened today" (`chestLine`
+  in `js/features/progress.js`). Checked by `features.cjs` (chestwaiting: no chest today shows waiting; a chest opened
+  today shows opened)
 - Chest XP total: the chest block says "Chests have paid N XP." The store keeps a lifetime `stats.chestXp`, added to
   when a chest is opened. Checked by `features.cjs` (chestxp: a seeded 240 shows; opening a chest adds exactly what it paid)
 - Pick regular: an achievement for claiming the daily pick bonus on seven days, 50 XP. The count is lifetime
