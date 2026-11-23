@@ -53,6 +53,10 @@ export function dailyTotals(history) {
 }
 
 /** This week's three challenges: progress toward each, and a claim button once its goal is met. Each is claimed once. */
+function chestsLine(n) {
+  return n === 1 ? '1 chest opened so far.' : `${n} chests opened so far.`;
+}
+
 function daysLeftLabel(n) {
   return n === 1 ? 'Last day to finish this week’s challenges.' : `${n} days left to finish this week’s challenges.`;
 }
@@ -108,6 +112,12 @@ function dailyLine() {
   return store.canClaimDailyBonus() ? 'Ready: claim your daily XP bonus' : 'Claimed today. The next bonus is tomorrow.';
 }
 
+/** How many of this week's challenges are met and not yet claimed. Pure given the saved week. */
+export function readyWeekly(week) {
+  const start = week.start || weekStart();
+  return challengesFor(start).filter((c) => (week[c.key] || 0) >= c.goal && !(week.claimed || []).includes(c.id)).length;
+}
+
 /** XP still needed to reach the next level. Pure given the store's level table. */
 export function xpToNext(xp) {
   return store.xpForLevel(store.levelFor(xp) + 1) - xp;
@@ -121,6 +131,7 @@ export function progressCard() {
   const recap = h('p', { class: 'pg-recap small' });
   const nextLine = h('p', { class: 'pg-next small' });
   const xpLine = h('p', { class: 'muted small' });
+  const readyLine = h('p', { class: 'pg-ready small' });
   const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
   const render = () => {
     const st = store.getState();
@@ -128,6 +139,9 @@ export function progressCard() {
     levelEl.textContent = `Level ${lb.level} · ${levelTitle(lb.level)}`;
     bar.style.width = lb.pct + '%';
     xpLine.textContent = `${xpToNext(st.xp)} XP to level ${lb.level + 1}`;
+    const ready = readyWeekly(st.week);
+    readyLine.textContent = ready ? `${ready} weekly challenge${ready > 1 ? 's' : ''} ready to claim` : '';
+    readyLine.hidden = !ready;
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
     recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;
@@ -147,6 +161,7 @@ export function progressCard() {
     h('div', { class: 'pg-card-top' }, h('span', { class: 'pg-eyebrow', text: 'YOUR PROGRESS' }), levelEl),
     h('div', { class: 'pg-bar', role: 'presentation' }, bar),
     xpLine,
+    readyLine,
     line,
     recap,
     nextLine,
@@ -261,6 +276,7 @@ export function mount(root, ctx) {
             },
           }),
           h('p', { class: 'muted small', text: 'XP only, once a day. It never adds dollar tokens.' }),
+          h('p', { class: 'muted small pg-chests-opened', text: chestsLine(st.stats.chests || 0) }),
         ),
         h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' })),
       ),

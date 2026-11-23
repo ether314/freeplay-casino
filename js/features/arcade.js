@@ -39,6 +39,13 @@ export function mount(root) {
     h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }),
     h('header', { class: 'pg-head' }, h('h2', { text: 'Arcade' }), h('p', { class: 'muted', text: `Points and XP only. Nothing here uses dollar tokens. The first time you play each game pays ${store.FIRST_PLAY_XP} XP.` })),
     h('p', { class: 'arcade-next' }, 'Try next: ', h('a', { href: '#/' + pick.id, text: pick.name }), ` (played ${counts[pick.id] || 0} times)`),
+    h('label', { class: 'arcade-filter' },
+      h('input', {
+        type: 'checkbox',
+        class: 'arcade-unplayed',
+        onchange: (e) => rows.forEach((r) => (r.hidden = e.target.checked && (counts[r.dataset.id] || 0) > 0)),
+      }),
+      ' Only games I have not played yet'),
     h('p', { class: 'arcade-pick' }, `Today's pick: ${ARCADE_GAMES.find((g) => g.id === dailyPickId(store.today())).name}. Play it today for +${PICK_XP} XP, once.`),
     h('div', { class: 'pg-table-wrap pg-arcade' }, h('table', { class: 'pg-table' },
       h('thead', {}, h('tr', {}, h('th', { text: 'Game' }), h('th', { class: 'num', text: 'Best' }), h('th', { class: 'num', text: 'Plays' }), h('th', { class: 'num', text: 'Last five' }))),
