@@ -23,8 +23,6 @@ there are fewer, add concrete ones before starting work.
   If nothing has changed in `js/main.js` by the time this item comes up, re-measure and take the next open item instead of waiting.
 - [ ] A second flatness sweep: after this run's backdrops, rank all routes again at 390 px (`convert shot.png -crop 390x500+0+260 -format "%[fx:standard_deviation]" info:`, the lowest first, in `/tmp`) and take the five flattest that are not already a themed scene. Candidates from the first sweep that were not done: Three Card Poker (felt, but a plain slab), High-Low,
   the Boost dice games, Pick Three, Big Die. Pick the two or three that are weakest to look at, not just lowest by number, and give each a scene and the checks.
-- [ ] A share card: when the site's address is pasted into a chat the preview is blank. Generate `assets/share-card.png` (1200 x 630: the Freeplay crown and wordmark over the hero scene, "play money only" in the corner) from a script in `tools/assets/` (Playwright can render an SVG to PNG: see `render-svg.cjs`), and add the Open Graph and Twitter
-  `<meta>` tags to `index.html` (a ui-lane file: one line each, announced). Keep the PNG under 150 KB.
 - [ ] A full guard run on `main`: `node tools/assets/check-all.cjs` end to end (about 35 minutes now: assets, 3D flip, hero orbit, reels, fingerprint note, sharpness, weight, contrast on all 146 routes at 1280 px and at 320 px, lobby at both). This session checked each new backdrop on its own routes at three or six widths but has not run the whole suite since the
   Mines, Keno and Lucky Numbers scenes, the tile rules and the hero change. Record the result in the done log; if anything fails, fixing it is the next item.
 - [ ] The hero's fallback face: with Save-Data or 2g the lobby keeps the rendered sprite gems and never shows the 3D coin. Screenshot the lobby top with `navigator.connection` stubbed (see the test in the done log) at 390 and 1280 px, and judge it as a first impression: if the gems alone look bare next to the 3D version, draw a coin and a glint into the sprite hero (`.hero-gems`
@@ -179,3 +177,4 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - Lobby tiles for Mines, Keno and Lucky Numbers
 - The 3D hero waits for the page, and skips slow connections (2026-11-23, found by re-measuring the lo
 - Notes split (2026-11-23): finished entries moved to `art-done.md`, this file keeps the queue, the index of tools and a one-line index of what is done
+- A share card: declined, the app is private and local and has no public address
