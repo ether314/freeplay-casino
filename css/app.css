@@ -564,6 +564,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .pg-card-top { flex-wrap: wrap; row-gap: 2px; }
   .pg-level { white-space: nowrap; }
 }
+/* the progress card's "Today's pick" link is inline, so at 1024 px the first action button ran onto its line with no gap: the link takes its own line */
+.pg-card a.pg-pick { display: block; }
 /* the last small text on phones: horse numbers, baccarat odds, pachinko bin labels and the wheel's table headers are 12px
    (they were 10 and 11px); the game sets some of these in its own stylesheet, so these rules are a little more specific */
 @media (max-width: 768px) {
