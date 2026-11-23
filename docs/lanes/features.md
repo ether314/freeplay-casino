@@ -48,6 +48,10 @@ Each item is one cycle and names the check that proves it.
 - [ ] **Arcade week.** A weekly challenge: play five different mini-games this week, 40 XP. Check: seeded week counters
       with four different mini-games do not complete it, and five do; the weekly section shows "4 of 5". Needs a pool
       entry in `js/features/weekly.js` and a per-week count of distinct mini-games in the store.
+- [ ] **Suggested row.** The Arcade page marks the "Try next" game's row so it stands out. Check: the row for the least-played
+      game carries the `arcade-suggested` class, and no other row does.
+- [ ] **Locked achievements only.** The Progress page can show only the achievements not yet unlocked. Check: one unlocked
+      leaves 20 locked rows with the filter on, and all 21 with it off.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
