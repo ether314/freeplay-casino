@@ -22,15 +22,17 @@ there are fewer, add concrete ones before starting work.
 - [ ] After lazy loading lands (if the ui or games lane applies `tools/assets/lazy-games.py`, see `REVIEW.md`): re-run `weight.cjs` and `paint.cjs`, lower the budgets in `check-all.cjs` to about 10% over the new figures (Dice from 520 KB to about 130 KB), re-baseline `fingerprint.cjs` for any route that moved, and note the before and after in the changelog.
   If nothing has changed in `js/main.js` by the time this item comes up, re-measure and take the next open item instead of waiting.
   Checked 2026-11-23: still blocked. `js/main.js` has 175 static game imports and no dynamic `import()` (it had 134 when the item was written), so the item waits on the ui and games lanes and is not the art lane's to take.
-- [ ] A full guard run on main: `node tools/assets/check-all.cjs` end to end (about 25 minutes), on the 180-route main with the Gem Swap reef, the velvet tray and the Boost glow. The last complete run predates the tray and every scene since. Record the result in the done log; a failure becomes the next item.
-- [ ] Progress and Arcade pages: the arcade hub (new, the features lane's) has a lit gradient, while Progress is a plain dark page. Give Progress a scene behind its header in the same family (a soft lit backdrop, not a picture that competes with the cards), in `scene.css`, and check the cards' contrast at 320 and 390 px. The page is the features lane's (`js/features/progress.js`): announce the CSS in the commit and record the agreement in REVIEW.md.
+- [ ] Bare-board audit: the newest-routes checks found a board on the bare page in almost every batch (the dice and coin boards, the card spots, Star Double's reels), and each was found by hand. Write `tools/assets/check-boards.cjs`: for every route, find the game's main play surface (the `.ck-screen`, `.bj-panel`'s picture siblings, `.hl-slot`, `.sd-reels`, `.cs-reels`, `.lr-coins`, `.vk-cards`, `.mn-grid`, `.kn-board`, `.lt-panel`, `.gp-grid`, `.wg-grid`, the canvases) and report those whose computed background has no `url(` picture
+  and no felt, tray or scene class, plus the route ids. Run it on all routes, record the list in the done log, and make it part of `check-all.cjs` as a note (not a failure) so a new bare board is reported to the next person. Test it: the list must include the routes this session fixed, measured before the fix (run it on `git archive` of the commit before `c5b0b56`).
+- [ ] Fix the bare boards the audit finds, in families of at most five routes per run (a `scene.css` rule scoped to each game's root class, the picture from the family's existing backdrop, the same checks as the other items: contrast at 320 and 390 px, fingerprint for the changed routes only, smoke).
+
 ## Asset index
 
 Every generator in `tools/assets/` and the files it writes. Regenerating is deterministic (seeded) for the plain-Python ones.
 
 | Generator | Needs | Writes |
 |---|---|---|
-| `backdrops.py` | Python | `assets/bg-gem.svg`, `bg-vault.svg`, `bg-table.svg`, `bg-pegs.svg`, `bg-crash.svg`, `bg-pusher.svg`, `bg-track.svg`, `bg-stadium.svg`, `bg-pitch.svg`, `bg-marbles.svg`, `bg-catch.svg`, `bg-stack.svg`, `bg-gemstack.svg`, `bg-breaker.svg`, `bg-whack.svg`, `bg-pairs.svg`, `bg-draw.svg`, `bg-mines.svg`, `bg-keno.svg`, `bg-lucky.svg`, `bg-swap.svg`, and `bg-sin-<name>.svg` for the seven sins |
+| `backdrops.py` | Python | `assets/bg-gem.svg`, `bg-vault.svg`, `bg-table.svg`, `bg-pegs.svg`, `bg-crash.svg`, `bg-pusher.svg`, `bg-track.svg`, `bg-stadium.svg`, `bg-pitch.svg`, `bg-marbles.svg`, `bg-catch.svg`, `bg-stack.svg`, `bg-gemstack.svg`, `bg-breaker.svg`, `bg-whack.svg`, `bg-pairs.svg`, `bg-draw.svg`, `bg-mines.svg`, `bg-keno.svg`, `bg-lucky.svg`, `bg-swap.svg`, and `bg-sin-<name>.svg` (the slots' reel rows and the card spots also draw from `bg-gem.svg`, `bg-vault.svg`, `bg-dice.svg` and `bg-table.svg`, scoped by game class in the last blocks of `scene.css`) for the seven sins |
 | `girls.py` | Python | `assets/girls/*.svg`: the eight busts and the scatter `star.svg` |
 | `coinfaces.py` | Python | `assets/coin-face-gold.svg` and `coin-face-cyan.svg` (Coin Flip) |
 | `horses.py` | Python | `assets/horse-1.svg` to `horse-6.svg` (the Horse Race runners) |
@@ -187,3 +189,6 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - Three Card Poker and High-Low felts (2026-11-23): reviewed, no change (both are designed felts with a pattern and a gold rim; the flatness score read the empty placeholders)
 - Lobby first load after the games lane's new games (2026-11-23): 1,405 KB at 1x and 2x, inside the 1,500 KB budget. The growth is JavaScript (398 to 442 KB, from the games lane's modules that `main.js` imports statically), not tile art (the six sprites are 206 KB, unchanged); the fix is the lazy-loading item, so no budget change
 - Card placeholders on the new felt (2026-11-23): the empty card spots of the one- and two-card games (Suit Hunt, Ace or King, Top Card, Both Low, Both High, Ace Hunt, and their Boosts) now show a gold dash on the felt
+- A full guard run on main (2026-11-23): all 13 guards pass in 1,898 s on the 192-route main
+- Star Double and its Boost reel row (2026-11-23, found by the newest-routes check): the gem backdrop behind the reels, in the family of Cherry Scatter's window
+- Progress page backdrop (2026-11-23): tried a faint gold light above the page; reverted (the section's top edge showed as a box), so no change

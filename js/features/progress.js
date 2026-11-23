@@ -4,19 +4,13 @@ import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
 import { ACHIEVEMENTS, achievementCount } from './achievements.js';
 import { challengesFor, weekStart } from './weekly.js';
+import { levelTitle } from './levels.js';
 
 const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch', echo: 'Gem Echo', strike: 'High Striker', lockpick: 'Lockpick' };
 const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick'];
 const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points', catch: 'points', echo: 'points', strike: 'points', lockpick: 'points' };
 const KIND = { bet: 'Bet', win: 'Won', claim: 'Daily tokens' };
 
-/** A cosmetic title for each band of levels. It attaches no reward and changes nothing else. */
-export const LEVEL_TITLES = [[1, 'Newcomer'], [3, 'Regular'], [5, 'Floor hand'], [8, 'Table veteran'], [10, 'Floor boss']];
-export const levelTitle = (level) => {
-  let title = LEVEL_TITLES[0][1];
-  for (const [from, name] of LEVEL_TITLES) if (level >= from) title = name;
-  return title;
-};
 
 const levelBar = (xp) => {
   const level = store.levelFor(xp);
@@ -64,7 +58,10 @@ function weeklySection() {
       h('span', { class: 'muted small', text: `${fmtValue(c, Math.min(p.value, p.goal))} of ${fmtValue(c, p.goal)} this week · ${c.xp} XP` }),
       button);
   });
+  const w = store.getState().week;
+  const glance = h('p', { class: 'pg-week-line small', text: `This week so far: ${w.rounds} table rounds, ${fmt(w.wagered)} wagered, ${w.payouts} payouts.` });
   return h('section', { class: 'pg-weekly', 'aria-label': "This week's challenges" },
+    glance,
     h('h3', { class: 'pg-h3', text: "This week's challenges" }),
     h('p', { class: 'muted small', text: 'Three a week, the same for everyone on the same week. Missing a week costs nothing, and each one pays its XP once.' }),
     h('ul', { class: 'pg-weekly-list' }, rows));
@@ -98,6 +95,7 @@ export function progressCard() {
   const bar = h('i');
   const line = h('p', { class: 'muted small' });
   const nextLine = h('p', { class: 'pg-next small' });
+  const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
   const render = () => {
     const st = store.getState();
     const lb = levelBar(st.xp);
@@ -106,6 +104,12 @@ export function progressCard() {
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
     nextLine.textContent = next ? `Next: ${next.name}. ${next.text}` : 'Every achievement is unlocked.';
+    const last = st.lastGame;
+    continueLink.hidden = !last;
+    if (last) {
+      continueLink.href = '#/' + last;
+      continueLink.textContent = `Continue: ${GAME_NAMES[last] || last} · best ${st.arcade.best[last] ?? 0}`;
+    }
   };
   const off = store.subscribe(render);
   render();
@@ -116,6 +120,7 @@ export function progressCard() {
     h('div', { class: 'pg-bar', role: 'presentation' }, bar),
     line,
     nextLine,
+    continueLink,
     h('a', { class: 'btn btn-ghost pg-open', href: '#/progress', text: 'Achievements, chip history and settings' }),
     h('a', { class: 'btn btn-ghost pg-open', href: '#/arcade', text: 'Arcade: every mini-game and what to try next' }),
   );
@@ -275,7 +280,7 @@ export function mount(root, ctx) {
   function exportProgressFile() {
     const blob = new Blob([JSON.stringify(store.exportProgress(), null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
-    const a = h('a', { href: url, download: 'freeplay-progress.json' });
+    const a = h('a', { href: url, download: `freeplay-progress-${store.today()}.json` });
     document.body.append(a);
     a.click();
     a.remove();

@@ -41,7 +41,7 @@ const fresh = () => ({
   quickAllowed: true, // master switch for Turbo and Auto spins; switching it back ON only applies tomorrow
   nextQuickAllowed: null,
   turbo: false,
-  stats: { wagered: 0, won: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0, dailyClaims: 0 },
+  stats: { wagered: 0, won: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0, dailyClaims: 0, chests: 0 },
   xp: 0,
   achievements: {}, // id -> unlock time; achievements are never removed
   history: [], // chip ledger, oldest first: { t, k: 'bet' | 'win' | 'claim', g: game id, a: amount, b: balance after }
@@ -49,6 +49,7 @@ const fresh = () => ({
   dailyBonusDay: null, // the day the XP daily bonus was last claimed
   challengeDay: null, // the day today's challenge was claimed
   chestDay: null, // the day the daily chest was opened
+  lastGame: null, // the mini-game played most recently, for the lobby's Continue link
   week: freshWeek(), // this calendar week's counters for the weekly challenges, and the ids already claimed
   games: {}, // lifetime tallies per game id: { rounds, wagered, won, biggest }. Lifetime stats, so reset progress keeps them.
   settings: { reducedEffects: false, quietToasts: false }, // mini-games: fewer flashes and shakes (the system reduce-motion setting is always honoured too)
@@ -96,6 +97,7 @@ function sanitize(raw, base) {
   out.dailyBonusDay = raw.dailyBonusDay == null ? null : day(raw.dailyBonusDay, null);
   out.challengeDay = raw.challengeDay == null ? null : day(raw.challengeDay, null);
   out.chestDay = raw.chestDay == null ? null : day(raw.chestDay, null);
+  out.lastGame = typeof raw.lastGame === 'string' && raw.lastGame.length < 40 ? raw.lastGame : null;
   out.stats = { ...base.stats };
   if (isObj(raw.stats)) for (const k of Object.keys(base.stats)) out.stats[k] = num(raw.stats[k], base.stats[k], 0);
   out.arcade = { best: {}, plays: 0, counts: {}, recent: {} };
@@ -192,6 +194,15 @@ export function claimDaily() {
   save();
   emit();
   return gained;
+}
+
+/** Extra coins on request: no daily limit, no cooldown, added on top of the balance. */
+export const EXTRA_COINS = 50000;
+export function grantExtraCoins(amount = EXTRA_COINS) {
+  state.balance += amount;
+  save();
+  emit();
+  return amount;
 }
 
 export function lockReason() {
@@ -361,6 +372,7 @@ export const FIRST_PLAY_XP = 15;
 export function recordArcade(gameId, score, xp) {
   const prev = state.arcade.best[gameId] ?? 0;
   const first = !((state.arcade.counts || {})[gameId] > 0);
+  state.lastGame = gameId;
   const bonus = first ? FIRST_PLAY_XP : 0;
   const newBest = score > prev;
   state.arcade.best[gameId] = Math.max(prev, score);
@@ -385,6 +397,7 @@ export function resetProgress() {
   state.xp = 0;
   state.history = [];
   state.arcade = { best: {}, plays: 0, counts: {}, recent: {} };
+  state.lastGame = null;
   state.dailyBonusDay = null;
   state.challengeDay = null;
   state.chestDay = null;
@@ -400,6 +413,7 @@ export function openChest() {
   if (!canOpenChest()) return 0;
   const xp = CHEST_MIN_XP + Math.floor(Math.random() * (CHEST_MAX_XP - CHEST_MIN_XP + 1));
   state.chestDay = today();
+  state.stats.chests += 1;
   state.xp += xp;
   save();
   emit();

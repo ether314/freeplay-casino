@@ -2,6 +2,7 @@
 // They read lifetime stats and arcade bests, so earning one never depends on something that can be reset.
 import * as store from '../store.js';
 import { toast } from '../ui.js';
+import { levelTitle } from './levels.js';
 
 const lvl = (st) => store.levelFor(st.xp);
 // Different games played: table games with at least one round, plus mini-games with at least one play.
@@ -28,6 +29,7 @@ export const ACHIEVEMENTS = [
   { id: 'reaction-500', name: 'Lightning', text: 'Score 500 or more in Quick Draw (about 100 ms average).', xp: 40, test: (st) => (st.arcade.best.reaction ?? 0) >= 500 },
   { id: 'sampler', name: 'Sampler', text: 'Play all four mini-games at least once.', xp: 50, test: (st) => ['whack', 'stack', 'memory', 'reaction'].every((id) => st.arcade.best[id] != null) },
   { id: 'catch-150', name: 'Steady basket', text: 'Score 150 or more in Gem Catch.', xp: 40, test: (st) => (st.arcade.best.catch ?? 0) >= 150 },
+  { id: 'chests-10', name: 'Chest keeper', text: 'Open ten daily chests.', xp: 50, test: (st) => (st.stats.chests || 0) >= 10 },
   { id: 'variety-10', name: 'Well travelled', text: 'Play ten different games.', xp: 50, test: (st) => variety(st) >= 10 },
   { id: 'stack-25', name: 'Skyscraper', text: 'Stack 25 slabs in Stack Tower.', xp: 60, test: (st) => (st.arcade.best.stack ?? 0) >= 25 },
 ];
@@ -49,4 +51,13 @@ export function startAchievements() {
   sweep();
   ready = true;
   store.subscribe(sweep);
+  // A level-up toast, once per level reached. Loading the page never toasts: it starts from the level already reached.
+  let level = store.levelFor(store.getState().xp);
+  store.subscribe(() => {
+    const now = store.levelFor(store.getState().xp);
+    if (now > level) {
+      level = now;
+      if (!store.getState().settings.quietToasts) toast(`Level ${now} · ${levelTitle(now)}`);
+    }
+  });
 }

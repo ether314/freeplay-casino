@@ -75,6 +75,12 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Triple Pick Boost (player-favoured) | Triple Pick at 102%: all three showing your face pays 219.32:1 (stake back too) | 102.0000% exact (`node tools/simulate-triplepick.mjs`, enumerates all six faces and 216 rolls) |
 | Pick a Rank | Choose one rank (two to ace); two cards are drawn from a fresh deck; both your rank (6 of 1,326 pairs) pays 211.16:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-pickrank.mjs`, enumerates all 13 ranks and 2,652 ordered pairs) |
 | Pick a Rank Boost (player-favoured) | Pick a Rank at 102%: both cards your rank pays 224.42:1 (stake back too) | 102.0000% exact (`node tools/simulate-pickrank.mjs`, enumerates all 13 ranks and 2,652 ordered pairs) |
+| Pick a Suit | Choose one suit; two cards are drawn from a fresh deck; both your suit (78 of 1,326 pairs) pays 15.32:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-picksuit.mjs`, enumerates all 4 suits and 2,652 ordered pairs) |
+| Pick a Suit Boost (player-favoured) | Pick a Suit at 102%: both cards your suit pays 16.34:1 (stake back too) | 102.0000% exact (`node tools/simulate-picksuit.mjs`, enumerates all 4 suits and 2,652 ordered pairs) |
+| Pick a Color | Choose red or black; two cards are drawn from a fresh deck; both your color (650 of 2,652 ordered pairs, about 1 in 4) pays 2.92:1 (stake back too); anything else loses | 96.0784% exact (`node tools/simulate-pickcolor.mjs`, enumerates both colors and 2,652 ordered pairs) |
+| Pick a Color Boost (player-favored) | Pick a Color at the closest two-decimal pay to 102%: both cards your color pays 3.16:1 (stake back too) | 101.9608% exact (`node tools/simulate-pickcolor.mjs`, enumerates both colors and 2,652 ordered pairs) |
+| Red Dog | Two cards are dealt face up; a pair or two neighbours push; otherwise a third card wins if its rank lies strictly between them, paying by the ranks between (8.17:1 for one down to 0.2:1 for eleven); anything else loses | 96.0007% exact (`node tools/simulate-reddog.mjs`, enumerates every deal) |
+| Red Dog Boost (player-favored) | Red Dog with the one-rank-between pay at 13.82:1: 102.0001% exact (`node tools/simulate-reddog.mjs`, enumerates every deal) |
 | Ace Hunt | One card from a fresh deck. An ace (4 of 52) pays 11.5:1 (stake back too); any other card loses | 96.1538% exact (`node tools/simulate-acehunt.mjs`, enumerates all 52 cards) |
 | Ace Hunt Boost (player-favoured) | One card from a fresh deck; an ace pays 12.26:1 (stake back too), a 102% return | 102.0000% exact (`node tools/simulate-acehunt.mjs`, enumerates all 52 cards) |
 | Suit Hunt | Pick a suit; one card is drawn from a fresh deck. Your suit (13 of 52) pays 2.84:1 (stake back too); any other card loses | 96.0000% exact (`node tools/simulate-suithunt.mjs`, every card for every suit) |
@@ -301,6 +307,7 @@ All original, synthesized live in the browser with the Web Audio API (`js/audio.
 
 - **Daily tokens, once a day, no instant refill.** The balance tops up to ₿100.00 when you collect.
   Hit zero and you are done until tomorrow.
+- **Get more tokens on request.** A "GET ₿500.00 MORE" button in the lobby adds tokens at any time, with no limit and no cooldown.
 - **Daily round limit** (default 300). Lowering it works immediately; raising it only takes effect tomorrow.
 - **Reality check** every 20 minutes of play, with "I am done for today" as the first option.
 - **Take a break** (30 minutes, 2 hours, rest of today) locks every table.

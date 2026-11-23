@@ -25,7 +25,7 @@ const BREAK = process.env.BREAK || '';
 const KEY = 'freeplay.v1';
 const MINIGAMES = ['whack', 'stack', 'memory', 'reaction', 'catch'];
 // XP per achievement id (kept in step with js/features/achievements.js; a mismatch fails the level check above).
-const ACH_XP = { 'first-round': 10, 'first-win': 10, 'big-hit': 30, 'high-roller': 50, 'rounds-100': 25, 'rounds-1000': 100, 'time-1h': 25, 'time-10h': 100, 'daily-3': 15, 'daily-30': 75, 'level-5': 40, 'level-10': 100, 'arcade-10': 30, 'whack-30': 25, 'whack-100': 60, 'stack-10': 25, 'stack-25': 60, 'match-100': 40, 'reaction-500': 40, 'catch-150': 40, sampler: 50, 'variety-10': 50 };
+const ACH_XP = { 'first-round': 10, 'first-win': 10, 'big-hit': 30, 'high-roller': 50, 'rounds-100': 25, 'rounds-1000': 100, 'time-1h': 25, 'time-10h': 100, 'daily-3': 15, 'daily-30': 75, 'level-5': 40, 'level-10': 100, 'arcade-10': 30, 'whack-30': 25, 'whack-100': 60, 'stack-10': 25, 'stack-25': 60, 'match-100': 40, 'reaction-500': 40, 'catch-150': 40, sampler: 50, 'variety-10': 50, 'chests-10': 50 };
 const pad = (n) => String(n).padStart(2, '0');
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 
@@ -417,6 +417,18 @@ const scenarios = {
     t.check('a file that is not a progress export is refused, with a message', (await page.locator('.toast').allTextContents()).some((x) => /not a Freeplay progress export/.test(x)));
   },
 
+  async dated(t) {
+    // The export is named with the local date it was saved, e.g. freeplay-progress-2026-11-24.json.
+    const page = await t.page({ seed: { xp: 40 } });
+    await open(page, t.base, '#/progress');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('button', { hasText: 'Export progress' }).click()]);
+    const name = dl.suggestedFilename();
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    t.check('export is named with today\'s date', name === `freeplay-progress-${today}.json`, name);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -729,6 +741,59 @@ const scenarios = {
     t.check('a second play of the same game gets no bonus', again.first === false && again.bonus === 0 && (await state(page)).xp === 35, JSON.stringify({ again: again.first, xp: (await state(page)).xp }));
     const other = await page.evaluate(async () => { const m = await import('/js/store.js'); return m.recordArcade('catch', 5, 10); });
     t.check('another game gets its own first-play bonus', other.first === true && other.bonus === 15 && (await state(page)).xp === 60, JSON.stringify({ xp: (await state(page)).xp }));
+  },
+
+  async continuecard(t) {
+    // The lobby card links to the mini-game played last, with its best; nothing shows before any play.
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/');
+    t.check('before any play, the card has no Continue link', (await fresh.locator('.pg-continue').isHidden()) === true);
+    const page = await t.page({ seed: { lastGame: 'catch', arcade: { best: { catch: 90 }, plays: 1, counts: { catch: 1 } } } });
+    await open(page, t.base, '#/');
+    const link = page.locator('.pg-continue');
+    t.check('the card names the last game and its best', ((await link.textContent()) || '').trim() === 'Continue: Gem Catch · best 90', await link.textContent());
+    t.check('the link goes to that game', (await link.getAttribute('href')) === '#/catch');
+    await link.click();
+    await page.waitForTimeout(300);
+    t.check('following it opens the game', (await page.locator('.mg-overlay button', { hasText: 'Start' }).count()) === 1);
+  },
+
+  async weekglance(t) {
+    // The line on the Progress page shows this week's counters; a new week shows zeros.
+    const W = await weekly();
+    const page2 = await t.page({ seed: { week: { start: W.weekStart(), rounds: 12, payouts: 4, wagered: 340000, claimed: [] } } });
+    await open(page2, t.base, '#/progress');
+    const line = ((await page2.locator('.pg-week-line').textContent()) || '');
+    t.check('this week shows its rounds, wagered and payouts', /This week so far: 12 table rounds, .*3,400\.00 wagered, 4 payouts\./.test(line), line);
+    const page3 = await t.page({ seed: { week: { start: W.weekStart(new Date(Date.now() - 8 * 864e5)), rounds: 12, payouts: 4, wagered: 340000, claimed: [] } } });
+    await open(page3, t.base, '#/progress');
+    const fresh = ((await page3.locator('.pg-week-line').textContent()) || '');
+    t.check('a new week shows zeros', /0 table rounds, .*0\.00 wagered, 0 payouts\./.test(fresh), fresh);
+  },
+
+  async chestkeeper(t) {
+    // Opening ten chests unlocks Chest keeper; nine does not. The count is lifetime, so it survives a reset.
+    const ten = await t.page({ seed: { stats: { chests: 10 } } });
+    await open(ten, t.base, '#/');
+    t.check('ten chests unlock Chest keeper', !!((await state(ten))?.achievements || {})['chests-10']);
+    const nine = await t.page({ seed: { stats: { chests: 9 } } });
+    await open(nine, t.base, '#/');
+    t.check('nine chests do not', !((await state(nine))?.achievements || {})['chests-10']);
+  },
+
+  async leveltoast(t) {
+    // 24 XP, then one round crosses into level 2: one toast, and a reload does not repeat it.
+    const page = await t.page({ seed: { xp: 24 } });
+    await open(page, t.base, '#/dice');
+    await page.locator('.chip.c500').first().click({ timeout: 5000 }).catch(() => {});
+    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
+    const seen = await toastsFor(page, 4000);
+    const levelToasts = seen.filter((x) => /^Level 2 · Newcomer$/.test(x));
+    t.check('crossing into level 2 shows one level-up toast', levelToasts.length === 1, JSON.stringify(seen));
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    const again = await toastsFor(page, 1500);
+    t.check('a reload does not repeat it', again.every((x) => !/^Level \d/.test(x)), JSON.stringify(again));
   },
 
   async dailybonus(t) {
