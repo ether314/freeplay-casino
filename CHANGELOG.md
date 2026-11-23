@@ -3,6 +3,14 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush has anticipation, flying coins and a shine on the plaque
+
+- Anticipation: when the top symbols (seven, diamond or bar, with the crown as wild) line up across the first three drums on the middle line, the last drum turns slowly for nine-tenths of a second, the frame's bulbs run faster, and a riser builds under it, ending in a thump. It is a cue only: the outcome is the same as before.
+- Coins: after each win, up to eight coins lift off the winning cells and fly to the WIN counter, the first four ringing as they land.
+- The title plaque: a shine passes over the logo every few seconds while the machine is idle.
+- Change: `js/audio.js` (a `tension` riser), `js/games/slots.js` (the anticipation and the coin flight) and `css/motion.css` (the plaque, the cues and the coins, all off under reduced motion).
+- Checked: `tools/playtest/gem-rush-machine.cjs` forces three sevens into the first spin (it queues the random stops, see `js/rng.js`), then checks the cue, the riser, the sevens on the middle line and that the cue clears. Coins in flight after a win are checked too. One run in five failed earlier with no spin starting (a blocked click or a lock); it did not come back in four runs. The check now reports the balance, any open modal and the last result if it recurs. Not checked: how the riser sounds (a person needs to listen).
+
 ## Art lane: Gem Rush moves: settling gems, light sweeps, streaks and a rumble
 
 - A symbol settles as its reel stops (a swell that falls back, one row after the next), and a band of light sweeps the drum.
