@@ -580,6 +580,31 @@ const scenarios = {
     t.check('the top bests run Gem Pairs (300), Whack-a-Gem (42), Stack Tower (7)', JSON.stringify(names) === '["Gem Pairs","Whack-a-Gem","Stack Tower"]', JSON.stringify(names));
   },
 
+  async pickcard(t) {
+    // The lobby card names today's arcade pick, the same one the Arcade page uses (dailyPickId for today).
+    const page = await t.page();
+    await open(page, t.base, '#/');
+    const expect = await page.evaluate(async () => {
+      const pick = await import('/js/features/pick.js');
+      const st = await import('/js/store.js');
+      const names = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch', echo: 'Gem Echo', strike: 'High Striker', lockpick: 'Lockpick', dig: 'Gem Dig' };
+      return `Today's pick: ${names[pick.dailyPickId(st.today())]}, +${pick.PICK_XP} XP once`;
+    });
+    const got = (await page.locator('.pg-pick').textContent()).trim();
+    t.check('the lobby card names today\'s pick', got === expect, `${got} | expected ${expect}`);
+  },
+
+  async perfectrow(t) {
+    // The games with a known top score say so on their row; the others show none.
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 0, counts: {}, recent: {} } } });
+    await open(page, t.base, '#/arcade');
+    const perfect = async (id) => (await page.locator(`tr[data-id="${id}"] .arcade-perfect`).count()) ? (await page.locator(`tr[data-id="${id}"] .arcade-perfect`).textContent()).trim() : '';
+    t.check('High Striker shows its perfect score 150', (await perfect('strike')) === 'Perfect score 150', await perfect('strike'));
+    t.check('Gem Dig shows its perfect score 90', (await perfect('dig')) === 'Perfect score 90', await perfect('dig'));
+    t.check('Gem Echo shows its perfect score 204', (await perfect('echo')) === 'Perfect score 204', await perfect('echo'));
+    t.check('a game without a known top score shows none', (await perfect('whack')) === '', await perfect('whack'));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
