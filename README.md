@@ -134,6 +134,8 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Same Half Boost (player-favoured) | Same Half at a 102% return: both 1 to 3 or both 4 to 6 pays 1.04:1 (stake back too) | 102.0000% exact (`node tools/simulate-samehalf.mjs`, enumerates all 36 rolls) |
 | Four Faces | Choose four faces of a die; if one of them comes up (4 in 6) it pays 0.44:1 (stake back too); the other two lose | 96.0000% exact (`node tools/simulate-fourfaces.mjs`, enumerates all choices and rolls) |
 | Face Pick Boost (player-favoured) | Face Pick at 5.12:1 for your face | 102.0000% exact (`node tools/simulate-facepick.mjs`) |
+| Four Faces Boost (player-favoured) | Four Faces at a 102% return: one of the four chosen faces pays 0.53:1 (stake back too) | 102.0000% exact (`node tools/simulate-fourfaces.mjs`, enumerates all choices and rolls) |
+| Tails and Even Boost (player-favoured) | Tails and Even at a 102% return: tails with a 2, 4 or 6 pays 3.08:1 (stake back too) | 102.0000% exact (`node tools/simulate-tailseven.mjs`, enumerates all 12 combinations) |
 | Five Faces | Choose five faces of a die; if one of them comes up (5 in 6) it pays 0.15:1 (stake back too); the face you left out loses | 95.8333% exact (`node tools/simulate-fivefaces.mjs`, enumerates all choices and rolls) |
 | Heads and High | Flip a coin and roll a die; heads with a 4, 5 or 6 (3 of 12 combinations) pays 2.84:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-headshigh.mjs`, enumerates all 12 combinations) |
 | Heads and Red | Flip a coin and draw a card; heads with a red card (1 in 4 combinations) pays 2.84:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-headsred.mjs`, enumerates all 104 combinations) |

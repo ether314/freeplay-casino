@@ -12,7 +12,18 @@ const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const ROLL_MS = 900;
 
+/** The base game: Four Faces at 96%. */
 export function mount(root, ctx) {
+  return mountFourFaces(root, ctx, {
+    pay: PAY,
+    title: 'Four Faces',
+    subtitle: 'One die · 96% return',
+    note: 'Choose four faces of one die, then roll. If one of your four comes up (4 in 6) it pays 0.44 to 1 on your stake, with the stake back. The other two faces lose. The return is 96% on average. Play money.',
+  });
+}
+
+/** Shared by Four Faces (96%) and its player-favoured variant: same coins and rule, different pay and labels. */
+export function mountFourFaces(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let picks = [1, 2, 3, 4];
@@ -79,7 +90,7 @@ export function mount(root, ctx) {
     }
     dieEl.textContent = FACES[face - 1];
     const won = inFour(mine, face);
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (!won) {
@@ -107,12 +118,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game fourfaces' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Four Faces' }), h('span', { class: 'muted small', text: 'One die · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-picks', style: 'justify-content:center;flex-wrap:wrap;gap:8px' }, faceBtns),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, dieEl), message),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `One of your four · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'The other two · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `One of your four · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'The other two · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'Choose four faces of one die, then roll. If one of your four comes up (4 in 6) it pays 0.44 to 1 on your stake, with the stake back. The other two faces lose. The return is 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

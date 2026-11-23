@@ -59,11 +59,13 @@ import * as twoFacesBoost from './games/twofaces-boost.js';
 import * as threeFaces from './games/threefaces.js';
 import * as threeFacesBoost from './games/threefaces-boost.js';
 import * as fourFaces from './games/fourfaces.js';
+import * as fourFacesBoost from './games/fourfaces-boost.js';
 import * as facePickBoost from './games/facepick-boost.js';
 import * as fiveFaces from './games/fivefaces.js';
 import * as headsHigh from './games/headshigh.js';
 import * as headsRed from './games/headsred.js';
 import * as tailsEven from './games/tailseven.js';
+import * as tailsEvenBoost from './games/tailseven-boost.js';
 import * as aceOrKing from './games/aceorking.js';
 import * as bothLow from './games/bothlow.js';
 import * as bothHigh from './games/bothhigh.js';
@@ -327,6 +329,8 @@ const GAMES = [
   { id: 'threefacesboost', name: 'Three Faces Boost', cat: 'bonus', blurb: 'One die · 102% return · 1.04× profit', mod: threeFacesBoost, art: lobby.artThreeFaces },
   { id: 'sevenorelevenboost', name: 'Seven or Eleven Boost', cat: 'bonus', blurb: 'Two dice · 102% return · 3.59× profit', mod: sevenOrElevenBoost, art: lobby.artSevenOrEleven },
   { id: 'samehalfboost', name: 'Same Half Boost', cat: 'bonus', blurb: 'Two dice · 102% return · 1.04× profit', mod: sameHalfBoost, art: lobby.artSameHalf },
+  { id: 'fourfacesboost', name: 'Four Faces Boost', cat: 'bonus', blurb: 'One die · 102% return · 0.53× profit', mod: fourFacesBoost, art: lobby.artFourFaces },
+  { id: 'tailsevenboost', name: 'Tails and Even Boost', cat: 'bonus', blurb: 'Coin and die · 102% return · 3.08× profit', mod: tailsEvenBoost, art: lobby.artTailsEven },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -449,11 +453,13 @@ TRACK_FOR.twofacesboost = 'lounge';
 TRACK_FOR.threefaces = 'lounge';
 TRACK_FOR.threefacesboost = 'lounge';
 TRACK_FOR.fourfaces = 'lounge';
+TRACK_FOR.fourfacesboost = 'lounge';
 TRACK_FOR.facepickboost = 'lounge';
 TRACK_FOR.fivefaces = 'lounge';
 TRACK_FOR.headshigh = 'lounge';
 TRACK_FOR.headsred = 'lounge';
 TRACK_FOR.tailseven = 'lounge';
+TRACK_FOR.tailsevenboost = 'lounge';
 TRACK_FOR.aceorking = 'lounge';
 TRACK_FOR.bothlow = 'lounge';
 TRACK_FOR.bothhigh = 'lounge';
