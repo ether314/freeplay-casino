@@ -469,9 +469,9 @@ Open, in order:
     so `js/games/lottery.js` now plays `lose` there and shows a loss glow (one line each, a games-lane file, named in the commit).
     Decision, bingo: no result cue. A card has no loss; it waits for the next call, and only a full line plays `big`. Memory's result
     is a matched pair, which the driver cannot force; its match chime was measured under item 70.
-93. OPEN: a regression baseline for `feelcover.cjs`. `--save FILE` records the routes that pass now, and `--compare FILE` fails on any
-    route that passed and no longer does. Check: save on the tree, break one hook on purpose in a copy of the file under test, and
-    see `--compare` name that route; then restore it.
+93. DONE (2026-11-23): a regression baseline. `SAVE=<file>` writes the routes that pass; `COMPARE=<file>` exits 1 and names any baseline
+    route that now fails. Checked: a five-route baseline compares clean (exit 0); a fabricated baseline that lists bingo as passing
+    names bingo and exits 1. No real hook was broken, so the compare is tested only against a fabricated baseline.
 94. OPEN: a forced-win pass for the major games. The check counts any result sound, not the win one. Add `FORCE=win` to
     `feelcover.cjs`, which seeds the random source (test only, in an init script) so each round wins. Check: every major route under
     `FORCE=win` shows an `fx-win` glow and a sound that is not its loss sound (`lose`).

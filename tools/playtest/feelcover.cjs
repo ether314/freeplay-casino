@@ -6,6 +6,8 @@
 // Usage: GAMES=slotsboost,dice node tools/playtest/feelcover.cjs     GAMES=all for every lobby route
 //   SMOKE_JOBS=6     routes played at once (default 6)
 //   PROGRESS=<file>  appends one JSON line per finished route, which survives a kill
+//   SAVE=<file>      writes the routes that pass now, as a baseline
+//   COMPARE=<file>   exits 1 and names any route in that baseline that passed and no longer does
 // A run of about 20 routes takes about four minutes; split longer lists into batches, or give PROGRESS and run in the background.
 const http = require('http');
 const fs = require('fs');
@@ -142,7 +144,14 @@ server.listen(0, '127.0.0.1', async () => {
     server.close();
     const gapRoutes = Object.entries(report).filter(([, r]) => r.driven && r.gaps.length).map(([id, r]) => `${id} (${r.gaps.join(', ')})`);
     const undriven = Object.entries(report).filter(([, r]) => r.driven === false).map(([id]) => id);
-    console.log(JSON.stringify({ routes: report, gaps: gapRoutes, undriven }, null, 1));
-    if (gapRoutes.length) process.exitCode = 1;
+    const passing = Object.entries(report).filter(([, r]) => r.driven && !r.gaps.length).map(([id]) => id);
+    if (process.env.SAVE) fs.writeFileSync(process.env.SAVE, JSON.stringify({ passing }, null, 1) + '\n');
+    let regressed = [];
+    if (process.env.COMPARE) {
+      const base = JSON.parse(fs.readFileSync(process.env.COMPARE, 'utf8')).passing;
+      regressed = base.filter((id) => report[id] && !passing.includes(id));
+    }
+    console.log(JSON.stringify({ routes: report, gaps: gapRoutes, undriven, regressed }, null, 1));
+    if (gapRoutes.length || regressed.length) process.exitCode = 1;
   }
 });
