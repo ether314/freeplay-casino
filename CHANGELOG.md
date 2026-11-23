@@ -544,6 +544,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Horse Race finish:** when the race is decided, a bell rings and sparkles fall on the winning lane.
 - **Sins music:** the seven sin machines play a new slow chorale, Seven Chorale, instead of the Gem Rush track.
 - **Blackjack natural:** a blackjack (21 on the first two cards) plays a chime of its own.
+- **Dice pattern music:** the face-matching dice games (all different, any pair, big die and the like) play a new loop, Pattern Dice.
 - **Roulette zero:** the green zero plays a chime when it comes up.
 - **Progress music:** the progress page plays its own calm loop, Your Progress, instead of the lobby track.
 - **Gem Rush HD music:** the HD machine plays a faster version of the Gem Rush anthem.
