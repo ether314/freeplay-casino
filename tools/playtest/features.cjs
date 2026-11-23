@@ -1134,7 +1134,7 @@ const scenarios = {
 
   async phonewidth(t) {
     const page = await t.page({ phone: true, seed: { history: [{ t: Date.now(), k: 'bet', g: 'dice', a: 500, b: 9500 }], arcade: { best: { whack: 42 }, plays: 1, counts: { whack: 1 } }, games: { dice: { rounds: 120, wagered: 1234500, won: 1200000, biggest: 250000 }, europeanroulette: { rounds: 40, wagered: 400000, won: 380000, biggest: 90000 } } } });
-    for (const hash of ['#/progress', ...MINIGAMES.map((id) => '#/' + id)]) {
+    for (const hash of ['#/progress', '#/arcade', ...MINIGAMES.map((id) => '#/' + id)]) {
       await open(page, t.base, hash);
       const over = await overflow(page);
       t.check(`no sideways scroll at 390px on ${hash}`, over <= 0, `overflow ${over}px`);
