@@ -121,6 +121,12 @@ function dailyLine() {
   return store.canClaimDailyBonus() ? 'Ready: claim your daily XP bonus' : 'Claimed today. The next bonus is tomorrow.';
 }
 
+/** The mini-game with the most plays (ties: the one saved first), or null when none has been played. Pure. */
+export function mostPlayed(counts) {
+  const ids = Object.keys(counts || {}).filter((id) => counts[id] > 0);
+  return ids.sort((a, b) => counts[b] - counts[a])[0] ?? null;
+}
+
 /** How many of this week's challenges are met and not yet claimed. Pure given the saved week. */
 export function readyWeekly(week) {
   const start = week.start || weekStart();
@@ -141,6 +147,7 @@ export function progressCard() {
   const nextLine = h('p', { class: 'pg-next small' });
   const xpLine = h('p', { class: 'muted small' });
   const readyLine = h('p', { class: 'pg-ready small' });
+  const mostLine = h('p', { class: 'pg-most small' });
   const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
   const pickLink = h('a', { class: 'pg-pick small', href: '#/' });
   const render = () => {
@@ -152,6 +159,9 @@ export function progressCard() {
     const ready = readyWeekly(st.week);
     readyLine.textContent = ready ? `${ready} weekly challenge${ready > 1 ? 's' : ''} ready to claim` : '';
     readyLine.hidden = !ready;
+    const top = mostPlayed(st.arcade.counts);
+    mostLine.textContent = top ? `Most played: ${GAME_NAMES[top] || top}` : '';
+    mostLine.hidden = !top;
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
     recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;
@@ -175,6 +185,7 @@ export function progressCard() {
     h('div', { class: 'pg-bar', role: 'presentation' }, bar),
     xpLine,
     readyLine,
+    mostLine,
     line,
     recap,
     nextLine,
