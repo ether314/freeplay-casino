@@ -144,7 +144,10 @@ in the lobby and its simulator matches the README.
 - [x] Cherry Scatter Boost: player-favoured, three 1.6×, four 3.2×, five 12.8×, six 68.6×, 101.9925%.
 - [x] Four Dice Hands: roll four dice and pay by hand (two pair, three of a kind, straight, four of a kind), enumerated over all 1,296 rolls.
 - [x] Four Dice Hands Boost: player-favoured, four of a kind returns 76.32×, the other hands unchanged, exactly 102.0000%.
-- [ ] Lobby check: the new bonus and slots entries show under the right category tabs and in search (the lobby belongs to the ui lane, so only verify and report).
+- [x] Lobby check: the new bonus and slots entries show under the right category tabs and in search (the lobby belongs to the ui lane, so only verify and report). Result: all 15 new names are in the lobby (tabs: All, Slots, Table games, Player-favoured, Free play) and search finds them. The eight new boost games had a generic PLAY badge instead of BOOSTED like the older boosts; fixed by adding them to the BADGE table in `js/lobby.js` (one line, announced in the commit).
+- [x] Lobby check, round two: the BOOSTED badge shows on all eight new boost tiles (one tile each) and the Player-favoured tab lists all eight.
+- [ ] `tools/simulate-all.mjs`: run every simulator and compare each printed return with the figure in the README game table, so "the simulator matches the README" is checked by a command.
+- [ ] A scatter slot with a wild symbol (the wild counts as a cherry and doubles the win), enumerated over all 8,000 reel stops.
 - [ ] A coin game with a tiered streak pay, after checking Coin Streak and Triple Heads so it is not a near-duplicate.
 - [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
 
