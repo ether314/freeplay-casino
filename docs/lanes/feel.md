@@ -205,8 +205,10 @@ Open, in order:
     them, UI clicks and ticks quietest. No level changed, since whether a click is too quiet needs a listening check.
 16. OPEN: reaction's score rises on every tap, so each good tap pops the score. Decide whether that is the right feedback
     for a timed game, and record the decision here.
-17. OPEN: the Horse Race finish. Check the sound and motion at the finish line and when the winner is shown, the same way
-    as the reel games.
+17. DONE (2026-11-23), checked loosely: when the race ends and a lane takes the `winner` class, `js/fx.js` plays a bell
+    and 10 sparkles on that lane (the result sound follows, as before). One race run: sound peak 0.89 during the race,
+    0.59 after it, sparkles seen. The winner class is cleared when the round resets, so the exact moment of the bell is
+    not measured separately.
 
 
 ## Changes to goal
