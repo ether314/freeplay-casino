@@ -811,3 +811,7 @@
   color: #ffe28a;
   font-weight: 700;
 }
+
+.pg-transfer .pg-import {
+  cursor: pointer;
+}

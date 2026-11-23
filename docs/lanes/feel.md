@@ -203,10 +203,19 @@ Open, in order:
     win 0.46, big 0.46, cashout 0.36, bust 0.35, chime 0.31, flip 0.28, coin 0.15, lose 0.14, coins 0.13, tick 0.06,
     card 0.04, click 0.02, chip 0.02. The hierarchy is intended: wins loudest, the new coin and chime sit well below
     them, UI clicks and ticks quietest. No level changed, since whether a click is too quiet needs a listening check.
-16. OPEN: reaction's score rises on every tap, so each good tap pops the score. Decide whether that is the right feedback
-    for a timed game, and record the decision here.
-17. OPEN: the Horse Race finish. Check the sound and motion at the finish line and when the winner is shown, the same way
-    as the reel games.
+16. DECIDED (2026-11-23): keep the pop on each reaction tap. The score rises with each tap, which is positive feedback, and
+    the score only goes down when the average slows, which is now a neutral click (item 9).
+17. DONE (2026-11-23), checked loosely: when the race ends and a lane takes the `winner` class, `js/fx.js` plays a bell
+    and 10 sparkles on that lane (the result sound follows, as before). One race run: sound peak 0.89 during the race,
+    0.59 after it, sparkles seen. The winner class is cleared when the round resets, so the exact moment of the bell is
+    not measured separately.
+18. DONE (2026-11-23): the Sound toggle covers the new sounds. With sound off, the unlock chime measures 0.02; with it on,
+    0.39. Every new effect goes through `sfx`, which checks the setting.
+19. OPEN: the bonus trigger on the slots. Check that a scatter or bonus that starts a feature plays the bonus sound on the
+    cabinet (Gem Rush and the Sins), the way the Vault's Hold & Win does.
+20. OPEN: hover tick on the achievement rows of the progress page (`.pg-ach`), so the list responds like the lobby tiles.
+21. OPEN: a short sound when a daily-bonus XP claim is made (`claimDailyBonus` in the store), the way the token collect now
+    has one.
 
 
 ## Changes to goal

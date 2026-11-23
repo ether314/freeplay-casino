@@ -415,6 +415,60 @@ export function claimWeekly(challenge) {
   return challenge.xp;
 }
 
+// ---- export and import of progress ------------------------------------------------------------
+// A progress file carries only what the features lane owns: XP, achievements, arcade bests and plays, per-game tallies,
+// chip history, the bonus and challenge days and this week's challenge counters. It never carries the balance, the round
+// limit, the reality-check interval or breaks, and an import never reads or changes them. That keeps the self-limits intact.
+export const PROGRESS_FORMAT = 'freeplay-progress';
+
+export function exportProgress() {
+  const s = rollover(state);
+  return {
+    format: PROGRESS_FORMAT,
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    xp: s.xp,
+    achievements: s.achievements,
+    arcade: s.arcade,
+    games: s.games,
+    history: s.history,
+    dailyBonusDay: s.dailyBonusDay,
+    challengeDay: s.challengeDay,
+    week: s.week,
+  };
+}
+
+/** Merges a progress file into this browser. Nothing is ever lowered: XP, bests, counts and tallies take the larger
+ *  value, achievements keep the earlier unlock, and the history is taken only if this browser has none. */
+export function importProgress(raw) {
+  if (!isObj(raw) || raw.format !== PROGRESS_FORMAT || raw.version !== 1) {
+    return { ok: false, reason: 'That file is not a Freeplay progress export.' };
+  }
+  const clean = sanitize(raw, fresh()); // only the progress fields below are read from the file
+  rollover(state);
+  state.xp = Math.max(state.xp, clean.xp);
+  for (const [id, t] of Object.entries(clean.achievements)) {
+    state.achievements[id] = state.achievements[id] ? Math.min(state.achievements[id], t) : t;
+  }
+  for (const id of Object.keys(clean.arcade.best)) state.arcade.best[id] = Math.max(state.arcade.best[id] || 0, clean.arcade.best[id]);
+  for (const id of Object.keys(clean.arcade.counts)) state.arcade.counts[id] = Math.max(state.arcade.counts[id] || 0, clean.arcade.counts[id]);
+  state.arcade.plays = Math.max(state.arcade.plays, clean.arcade.plays);
+  for (const [id, g] of Object.entries(clean.games)) {
+    const here = (state.games[id] ||= { rounds: 0, wagered: 0, won: 0, biggest: 0 });
+    for (const k of Object.keys(g)) here[k] = Math.max(here[k] || 0, g[k]);
+  }
+  if (state.history.length === 0) state.history = clean.history;
+  state.dailyBonusDay = [state.dailyBonusDay, clean.dailyBonusDay].filter(Boolean).sort().pop() || null;
+  state.challengeDay = [state.challengeDay, clean.challengeDay].filter(Boolean).sort().pop() || null;
+  if (clean.week.start && clean.week.start === state.week.start) {
+    for (const k of ['rounds', 'payouts', 'wagered']) state.week[k] = Math.max(state.week[k], clean.week[k]);
+    state.week.claimed = [...new Set([...state.week.claimed, ...clean.week.claimed])];
+  }
+  save();
+  emit();
+  return { ok: true, xp: state.xp, achievements: Object.keys(state.achievements).length };
+}
+
 /** Per-game lifetime tallies, most played first. */
 export const getGameStats = () =>
   Object.entries(state.games)

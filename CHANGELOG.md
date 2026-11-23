@@ -535,6 +535,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 ### Added
 
 - **Big wins everywhere:** a round that returns ten times the stake or more now gets the coin shower and the BIG WIN banner, including games that had none. Games that already showed one still show just one.
+- **Horse Race finish:** when the race is decided, a bell rings and sparkles fall on the winning lane.
 - **Achievement unlocks:** an unlock plays a chime and throws a few sparkles over its message.
 - **Daily tokens:** collecting the daily tokens plays a coin sound and a short coin shower.
 - **Lobby and progress sounds:** a soft tick when the mouse moves over a game tile, and a click when you pick a tile, a category filter or a control on the progress page.
@@ -1351,6 +1352,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Level titles:** each band of levels has a title (Newcomer, Regular, Floor hand, Table veteran, Floor boss), shown on the lobby card and the Progress page. No reward attached.
 - **Weekly challenges:** three a week, the same for everyone that week, shown on the Progress page. Each pays its XP once when its goal is met. Missing a week costs nothing.
 - **Arcade page:** #/arcade lists every mini-game with its best and play count, and suggests the one you have played least. It is linked from the lobby's progress card.
+- **Export and import:** Settings can save your progress to a file and restore it. A file never changes your balance, limits or breaks, and an import never lowers anything.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)
