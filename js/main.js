@@ -47,6 +47,7 @@ import * as tripleBoost from './games/triple-boost.js';
 import * as reddog from './games/reddog.js';
 import * as reddogBoost from './games/reddog-boost.js';
 import * as smallDoubles from './games/smalldoubles.js';
+import * as smallDoublesBoost from './games/smalldoubles-boost.js';
 import * as noSix from './games/nosix.js';
 import * as diceThirteen from './games/dicethirteen.js';
 import * as bothBlack from './games/bothblack.js';
@@ -133,8 +134,11 @@ import * as majorityCoinsBoost from './games/majoritycoins-boost.js';
 import * as doubleHeads from './games/doubleheads.js';
 import * as doubleHeadsBoost from './games/doubleheads-boost.js';
 import * as bigDie from './games/bigdie.js';
+import * as bigDieBoost from './games/bigdie-boost.js';
 import * as oddDie from './games/odddie.js';
+import * as oddDieBoost from './games/odddie-boost.js';
 import * as bothBig from './games/bothbig.js';
+import * as bothBigBoost from './games/bothbig-boost.js';
 import * as eitherBig from './games/eitherbig.js';
 import * as justOneBig from './games/justonebig.js';
 import * as mixedCoins from './games/mixedcoins.js';
@@ -309,6 +313,10 @@ const GAMES = [
   { id: 'doubleheadsboost', name: 'Double Heads Boost', cat: 'bonus', blurb: 'Two coins · 102% return · 3.08× profit', mod: doubleHeadsBoost, art: lobby.artDoubleHeads },
   { id: 'tripleheadsboost', name: 'Triple Heads Boost', cat: 'bonus', blurb: 'Three coins · 102% return · 7.16× profit', mod: tripleHeadsBoost, art: lobby.artTripleHeads },
   { id: 'majoritycoinsboost', name: 'Majority Coins Boost', cat: 'bonus', blurb: 'Three coins · 102% return · 1.04× profit', mod: majorityCoinsBoost, art: lobby.artMajorityCoins },
+  { id: 'bigdieboost', name: 'Big Die Boost', cat: 'bonus', blurb: 'One die · 102% return · 2.06× profit', mod: bigDieBoost, art: lobby.artBigDie },
+  { id: 'odddieboost', name: 'Odd Die Boost', cat: 'bonus', blurb: 'One die · 102% return · 1.04× profit', mod: oddDieBoost, art: lobby.artOddDie },
+  { id: 'bothbigboost', name: 'Both Big Boost', cat: 'bonus', blurb: 'Two dice · 102% return · 8.18× profit', mod: bothBigBoost, art: lobby.artBothBig },
+  { id: 'smalldoublesboost', name: 'Small Doubles Boost', cat: 'bonus', blurb: 'Two dice · 102% return · 11.24× profit', mod: smallDoublesBoost, art: lobby.artSmallDoubles },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -399,8 +407,11 @@ TRACK_FOR.majoritycoinsboost = 'lounge';
 TRACK_FOR.doubleheads = 'lounge';
 TRACK_FOR.doubleheadsboost = 'lounge';
 TRACK_FOR.bigdie = 'lounge';
+TRACK_FOR.bigdieboost = 'lounge';
 TRACK_FOR.odddie = 'lounge';
+TRACK_FOR.odddieboost = 'lounge';
 TRACK_FOR.bothbig = 'lounge';
+TRACK_FOR.bothbigboost = 'lounge';
 TRACK_FOR.eitherbig = 'lounge';
 TRACK_FOR.justonebig = 'lounge';
 TRACK_FOR.mixedcoins = 'lounge';
@@ -415,6 +426,7 @@ TRACK_FOR.coinmatch3boost = 'lounge';
 TRACK_FOR.flushthree = 'lounge';
 TRACK_FOR.loneoneboost = 'lounge';
 TRACK_FOR.smalldoubles = 'lounge';
+TRACK_FOR.smalldoublesboost = 'lounge';
 TRACK_FOR.nosix = 'lounge';
 TRACK_FOR.dicethirteen = 'lounge';
 TRACK_FOR.bothblack = 'lounge';

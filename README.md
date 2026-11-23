@@ -98,6 +98,10 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Triple Heads Boost (player-favoured) | Triple Heads at a 102% return: three heads pays 7.16:1 (stake back too); anything else loses | 102.0000% exact (`node tools/simulate-tripleheads.mjs`, enumerates all eight outcomes) |
 | Majority Coins Boost (player-favoured) | Majority Coins at a 102% return: two or three heads pays 1.04:1 (stake back too); one head or none loses | 102.0000% exact (`node tools/simulate-majoritycoins.mjs`, enumerates all eight outcomes) |
 | Double Heads | Two fair coins; two heads (1 in 4) pays 2.84:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-doubleheads.mjs`, enumerates all four outcomes) |
+| Big Die Boost (player-favoured) | Big Die at a 102% return: a 5 or 6 pays 2.06:1 (stake back too) | 102.0000% exact (`node tools/simulate-bigdie.mjs`, enumerates all six faces) |
+| Odd Die Boost (player-favoured) | Odd Die at a 102% return: an odd face pays 1.04:1 (stake back too) | 102.0000% exact (`node tools/simulate-odddie.mjs`, enumerates all six faces) |
+| Both Big Boost (player-favoured) | Both Big at a 102% return: both 5 or 6 pays 8.18:1 (stake back too) | 102.0000% exact (`node tools/simulate-bothbig.mjs`, enumerates all 36 rolls) |
+| Small Doubles Boost (player-favoured) | Small Doubles at a 102% return: a double of 1, 2 or 3 pays 11.24:1 (stake back too) | 102.0000% exact (`node tools/simulate-smalldoubles.mjs`, enumerates all 36 rolls) |
 | Big Die | One die; a 5 or 6 (2 of 6 faces) pays 1.88:1 (stake back too); 1 to 4 loses | 96.0000% exact (`node tools/simulate-bigdie.mjs`, enumerates all six faces) |
 | Odd Die | One die; an odd face (1, 3 or 5) pays 0.92:1 (stake back too); an even face loses | 96.0000% exact (`node tools/simulate-odddie.mjs`, enumerates all six faces) |
 | Both Big | Roll two dice; both show 5 or 6 (4 of 36 rolls) pays 7.64:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-bothbig.mjs`, enumerates all 36 rolls) |
