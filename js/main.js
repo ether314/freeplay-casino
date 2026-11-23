@@ -124,6 +124,7 @@ import * as suitHuntBoost from './games/suithunt-boost.js';
 import * as wildTriple from './games/wildtriple.js';
 import * as bellBonus from './games/bellbonus.js';
 import * as starDouble from './games/stardouble.js';
+import * as starDoubleBoost from './games/stardouble-boost.js';
 import * as rising from './games/rising.js';
 import * as twin from './games/twin.js';
 import * as twoReel from './games/tworeel.js';
@@ -189,6 +190,8 @@ import * as stack from './minigames/stack.js';
 import * as memory from './minigames/memory.js';
 import * as reaction from './minigames/reaction.js';
 import * as gemCatch from './minigames/catch.js';
+import * as gemEcho from './minigames/echo.js';
+import * as strike from './minigames/strike.js';
 import * as progress from './features/progress.js';
 import * as arcadePage from './features/arcade.js';
 import { startAchievements } from './features/achievements.js';
@@ -258,6 +261,7 @@ const GAMES = [
   { id: 'wildtriple', name: 'Crown Wild Triple', cat: 'slots', blurb: 'Three reels · one line · crowns are wild · 95.90% return', mod: wildTriple, art: lobby.artWildTriple },
   { id: 'bellbonus', name: 'Bell Bonus', cat: 'slots', blurb: 'Three reels · three bells give a free spin · 96.03% return', mod: bellBonus, art: lobby.artBellBonus },
   { id: 'stardouble', name: 'Star Double', cat: 'slots', blurb: 'Three reels · stars are wild and double a win · 96.18% return', mod: starDouble, art: lobby.artStarDouble },
+  { id: 'stardoubleboost', name: 'Star Double Boost', cat: 'bonus', blurb: 'Three reels · stars are wild and double a win · 102% return', mod: starDoubleBoost, art: lobby.artStarDouble },
   { id: 'rising', name: 'Rising Three', cat: 'table', blurb: 'Three cards · each higher than the last · 95.94% return', mod: rising, art: lobby.artRising },
   { id: 'twin', name: 'Twin Cards', cat: 'table', blurb: 'Two cards · matching rank pays 15.32× · 96% return', mod: twin, art: lobby.artTwin },
   { id: 'tworeel', name: 'Twin Reels', cat: 'slots', blurb: 'Two reels · one line · matching pair wins · 96% return', mod: twoReel, art: lobby.artTwoReel },
@@ -376,6 +380,8 @@ const GAMES = [
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
   { id: 'reaction', name: 'Quick Draw', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · tap on green · five rounds · points and XP only', mod: reaction, art: reaction.art },
   { id: 'catch', name: 'Gem Catch', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · slide the basket · three lives · points and XP only', mod: gemCatch, art: gemCatch.art },
+  { id: 'echo', name: 'Gem Echo', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · repeat the gems, one more each round · points and XP only', mod: gemEcho, art: gemEcho.art },
+  { id: 'strike', name: 'High Striker', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stop the marker near the middle · five swings · points and XP only', mod: strike, art: strike.art },
   { id: 'memory', name: 'Gem Pairs', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · find the pairs in few attempts · points and XP only', mod: memory, art: memory.art },
 ];
 
@@ -438,12 +444,15 @@ TRACK_FOR.suithuntboost = 'lounge';
 TRACK_FOR.wildtriple = 'gem';
 TRACK_FOR.bellbonus = 'gem';
 TRACK_FOR.stardouble = 'gem';
+TRACK_FOR.stardoubleboost = 'gem';
 TRACK_FOR.rising = 'lounge';
 TRACK_FOR.whack = 'gem';
 TRACK_FOR.stack = 'vault';
 TRACK_FOR.memory = 'lounge';
 TRACK_FOR.reaction = 'gem';
 TRACK_FOR.catch = 'gem';
+TRACK_FOR.echo = 'gem';
+TRACK_FOR.strike = 'vault';
 TRACK_FOR.progress = 'progress';
 TRACK_FOR.twin = 'lounge';
 TRACK_FOR.tworeel = 'gem';

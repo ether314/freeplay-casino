@@ -9,6 +9,8 @@ export const ARCADE_GAMES = [
   { id: 'memory', name: 'Gem Pairs', unit: 'points', blurb: 'Find the pairs in as few attempts as you can' },
   { id: 'reaction', name: 'Quick Draw', unit: 'points', blurb: 'Tap the moment the light turns green' },
   { id: 'catch', name: 'Gem Catch', unit: 'points', blurb: 'Slide the basket under the falling gems' },
+  { id: 'echo', name: 'Gem Echo', unit: 'points', blurb: 'Repeat the gems, one more each round' },
+  { id: 'strike', name: 'High Striker', unit: 'points', blurb: 'Stop the marker near the middle, five swings' },
 ];
 
 /** The game with the fewest plays. Ties go to the earlier game in the list, so the choice is stable. */

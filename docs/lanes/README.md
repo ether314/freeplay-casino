@@ -36,6 +36,12 @@ stops or idles.
 - When your goal is met, do not stop. Take the next item from your lane's backlog. If
   the backlog is empty, add items from the overall vision that fall inside your lane,
   record them in your notes, and start the first one.
+- Work in sections. A section is a backlog item, or a group of items that belong together. When a section is done
+  (its check passes and its notes and changelog are written), merge it to `main` at once with
+  `node tools/lane/ship.cjs --smoke <routes>`, then start the next section in the same turn. Do not wait to batch
+  several sections into one merge, and do not stop between sections to report or to ask what comes next.
+- Keep moving forward. Each turn ends only when the usage budget does, or when a section is blocked and its
+  "Blocked" note is written. Stopping to summarise is not an ending.
 
 ### Keep moving: merge at every section
 

@@ -221,3 +221,20 @@ in the lobby and its simulator matches the README.
 ## Goal changes
 
 - None. The slot type was missing in the first pass; Triple Seven fills it, so the goal is unchanged.
+
+## Backlog (round after the banner rule)
+
+- [x] `tools/check-blurbs.mjs`: each lobby blurb's return figure agrees with its README row at the blurb's own precision (161 checked, 0 mismatches; Star Double's 96.175% rounds to its blurb's 96.18%).
+- [x] Simulator check after the latest boosts: 92 pass, 0 fail, 0 error, 10 with no exact figure.
+- [ ] Second full regression (`GAMES=all`, started after the banner change; progress file `scratchpad/regress-2.jsonl`). Read the final result and record it here: count of routes, errors, and any route that needs a custom check.
+- [x] Star Double Boost: seven 190, bar 36, bell 18, cherry 9.5, three stars 355 gives exactly 102.0000% (solved from the win counts: 13p7 + 44pb + 99pbl + 184pc + ps = 7939).
+- [x] Free-play routes (Gem Breaker, Bingo, Marble Race, Penalty Shootout, Gem Swap, Pachinko, Coin Pusher): their own buttons pressed and the play area tapped for 10 rounds each, no page errors (`tools/playtest/freeplay.cjs`).
+- [x] Lobby tabs: 93 table, 14 free play and 64 player-favoured entries in `js/main.js`; the Player-favoured tab shows 64 tiles, each with a BOOSTED badge (`tools/playtest/tabs.cjs`).
+- [x] Boost candidates: none left with a two-decimal pay within 0.3% of 102% (rescanned after Star Double).
+- [x] The six checks written this round are now in `tools/playtest/` (draw-flow, freeplay, narrow, space, tabs, roulette-pick), so a later session can rerun them.
+- [x] `tools/check-freeplay.mjs`: none of the 14 free-play games calls `placeBet`, `payout` or `finishRound`. A deliberate balance call in Whack-a-Gem fails it (checked, then restored).
+- [x] `tools/check-lane.mjs`: one command runs the blurb, sound and free-play checks (`--quick`), plus the simulator check (all four pass).
+- [x] Phone-width screenshots of six new games saved to `docs/review/` for a person to look at (open item in REVIEW.md, unchecked).
+- [x] `tools/check-tracks.mjs`: every one of the 184 lobby games has a music track (added to `tools/check-lane.mjs`).
+- [ ] Full lane check after the second regression: run `node tools/check-lane.mjs` (all checks, including the simulator check) and record the result here.
+- [ ] Triage the second regression's zero-click routes: any paid route with no action pressed gets a custom check in `tools/playtest/` (as for Roulette and Pick Three); free-play routes are covered by `tools/playtest/freeplay.cjs`.

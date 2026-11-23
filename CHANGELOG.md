@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the card spots sit on the card table's felt
+
+- The empty card spots in Suit Hunt, Ace or King, Top Card, Both Low, Both High and Ace Hunt (and their Boost versions) sat on the bare page as faint dashed outlines. They now sit on the card table's green felt in a gold frame, with a clearer gold dash for the empty spot. The games are unchanged.
+- Change: rules at the end of `css/scene.css`, each scoped to its game's class; no game file changed.
+- Checked: contrast at 1280, 390 and 320 px (all pass), the layout fingerprint check (all 189 routes match after refreshing the card games and the games lane's new routes), and smoke on twelve routes.
+
 ## Art lane: the newest games have pictures behind their pieces
 
 - Vault Key, Cherry Scatter, Longest Run, Suit Hunt and Ace or King (and their Boost versions) sat on the bare page. Each now has a picture behind its pieces: the vault behind Vault Key's cards and doors, the slots' gem backdrop behind Cherry Scatter's reels, the velvet tray behind Longest Run's coins, and the card table's green felt behind the single card in Suit Hunt and Ace or King. The games are unchanged; the blank coins' question marks are a little brighter so they read.
@@ -550,6 +556,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Horse Race finish:** when the race is decided, a bell rings and sparkles fall on the winning lane.
 - **Sins music:** the seven sin machines play a new slow chorale, Seven Chorale, instead of the Gem Rush track.
 - **Blackjack natural:** a blackjack (21 on the first two cards) plays a chime of its own.
+- **Gem Catch lives:** losing a life (a missed gem or a bomb) plays a buzz.
+- **Quick Draw early tap:** tapping before the green plays a buzz.
+- **Memory mismatch:** a pair that does not match turns back over with a soft card sound.
+- **Hold & Win music:** the Vault's Hold & Win bonus plays a faster version of Vault Heist while it runs.
+- **Memory matches:** a matched pair in Gem Pairs rings a chime; before, a match was silent.
+- **Big score jumps:** a mini-game score that rises by 25 or more (a whack crown) rings a chime instead of the coin.
+- **Stack drop:** each slab drop in Stack Tower plays a thud.
 - **Dice pattern music:** the face-matching dice games (all different, any pair, big die and the like) play a new loop, Pattern Dice.
 - **Roulette zero:** the green zero plays a chime when it comes up.
 - **Progress music:** the progress page plays its own calm loop, Your Progress, instead of the lobby track.
@@ -599,7 +612,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, one hundred and forty-two new games
+## Unreleased: games lane, one hundred and forty-three new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -788,6 +801,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   96.0000%, exact over all 216 rolls (`tools/simulate-dicerun.mjs`).
 - **Win banners follow the feel lane's rule.** `js/fx.js` shows the big-win banner for a round that returns ten times the stake or more. Most games also called `winBanner` on every win, so the banner covered the next button for about four seconds after most wins (No Six: 58% of rounds; Coin Flip: half). Now 85 call sites in `js/games/` check `ret >= 10 * stake` first, the same rule. The other call sites already test a big-win threshold, and four were moved to the same rule: Three Card Poker and Roulette (from 4× and 8×), Lucky Five (from a profit of 40 to 10 stake multiples), and Blackjack, whose natural pays 1.5:1 and so loses its banner (the coin shower stays). Smoke test on the changed games: no errors.
 - **Ace Hunt** shows its full-screen win banner only for wins of 20× or more: an ace (about one round in 13) pays 11.5×, so it used to cover the Draw button after most aces. Found by the headless Draw check.
+- **Star Double Boost**: seven 190:1, bar 36:1, bell 18:1, cherry 9.5:1 and three stars 355:1 (a star-doubled line pays double, as in Star Double). Return 102.0000%, exact over all 8,000 reel stops (`tools/simulate-stardouble.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).
 - **Pick Three of Ten Boost**: two of yours among the drawn pay 4.25:1, all three 11.15:1. Return 102.0000%, exact over all 14,400 pick-and-draw pairs (`tools/simulate-pickthree.mjs`).
 - **Ace Hunt Boost** (exact 102%: an ace at 12.26:1), **High Total Boost** (a total of 15 or more at 10.02:1, 102.0370%) and **Dice Thirteen Boost** (a total of exactly 13 at 9.49:1, 101.9861%). Each is the closest two-decimal pay to 102% (`tools/simulate-acehunt.mjs`, `tools/simulate-hightotal.mjs`, `tools/simulate-dicethirteen.mjs`).
@@ -1412,6 +1426,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Arcade page:** #/arcade lists every mini-game with its best and play count, and suggests the one you have played least. It is linked from the lobby's progress card.
 - **Export and import:** Settings can save your progress to a file and restore it. A file never changes your balance, limits or breaks, and an import never lowers anything.
 - **Well travelled:** a new achievement for playing ten different games (table games and mini-games both count).
+- **Gem Echo:** a new mini-game. Watch the gems light up, then tap them back in order. Each round adds one gem; a perfect game of eight rounds scores 204. Points and XP only.
+- **High Striker:** a new mini-game. Tap to stop a marker near the middle of a gauge, five swings. A perfect game scores 150. Points and XP only.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)

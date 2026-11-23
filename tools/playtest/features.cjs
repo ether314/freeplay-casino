@@ -375,7 +375,7 @@ const scenarios = {
     const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
     t.check('whack shows its best and plays', byId.whack && byId.whack.best === '42 points' && byId.whack.plays === '5', JSON.stringify(byId.whack));
     t.check('an unplayed game says so, with 0 plays', byId.reaction && byId.reaction.best === 'Not played' && byId.reaction.plays === '0', JSON.stringify(byId.reaction));
-    t.check('every mini-game is listed', rows.length === 5);
+    t.check('every mini-game is listed', rows.length === 7);
     await page.locator('.arcade-next a').click();
     await page.waitForTimeout(400);
     t.check('the suggestion opens the game', (await page.locator('.mg-overlay button', { hasText: 'Start' }).count()) === 1);
@@ -427,6 +427,118 @@ const scenarios = {
     await open(page, t.base, '#/');
     // Nothing is saved when nothing unlocks, so a missing save means no achievement.
     t.check('nine different games do not', !((await state(page))?.achievements || {})['variety-10']);
+  },
+
+  async echo(t) {
+    // Records, inside the page, every gem that lights during a sequence (pads lit while the status says "watch"). A
+    // MutationObserver sees each change, so two gems of the same colour in a row are never merged, however slow the test is.
+    async function record(page) {
+      await page.evaluate(() => {
+        window.__lit = [];
+        const status = () => (document.querySelector('.ge-status') || {}).textContent || '';
+        new MutationObserver((muts) => {
+          for (const m of muts) {
+            if (m.target.classList.contains('on') && /watch/.test(status())) window.__lit.push(+m.target.dataset.i);
+          }
+        }).observe(document.querySelector('.ge-grid'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+      });
+    }
+    // Waits for the game to ask for the taps, then returns the gems that lit for this round.
+    async function watchRound(page, from) {
+      for (const until = Date.now() + 25000; Date.now() < until;) {
+        if (/your turn/i.test((await page.locator('.ge-status').textContent()) || '')) break;
+        await page.waitForTimeout(50);
+      }
+      return page.evaluate((n) => window.__lit.slice(n), from);
+    }
+
+    // 1. A perfect game: eight rounds, each one repeating every gem so far in order. The score is the sum of round × round, 204.
+    const page = await t.page();
+    await open(page, t.base, '#/echo');
+    await record(page);
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    const sequence = [];
+    let perfect = true;
+    let from = 0; // the first gem lights as soon as Start is clicked, so round 1 counts from zero
+    for (let round = 1; round <= 8 && perfect; round++) {
+      const shown = await watchRound(page, from);
+      const prefixOk = JSON.stringify(shown.slice(0, round - 1)) === JSON.stringify(sequence);
+      t.check(`round ${round} shows ${round} gems in order`, shown.length === round && prefixOk, JSON.stringify(shown));
+      if (shown.length !== round || !prefixOk) { perfect = false; break; }
+      sequence.push(shown[round - 1]);
+      for (const v of shown) {
+        await page.locator('.ge-pad').nth(v).click({ force: true });
+        await page.waitForTimeout(60);
+      }
+      from = await page.evaluate(() => window.__lit.length); // taps are not recorded (they happen while the status says "your turn")
+    }
+    if (perfect) {
+      await finished(page, 8000);
+      const text = await overlayText(page);
+      t.check('a perfect game scores 204 and finishes', /204 points/.test(text) && /finished all 8 rounds/.test(text), text);
+      const st = await state(page);
+      t.check('best saved, XP and no token change', st.arcade.best.echo === 204 && st.xp > 0 && st.balance === 10000, JSON.stringify({ best: st.arcade.best.echo, xp: st.xp, balance: st.balance }));
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForTimeout(400);
+      t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === '204');
+    }
+
+    // 2. A wrong tap ends the game at once, and the points so far are kept.
+    const wrong = await t.page();
+    await open(wrong, t.base, '#/echo');
+    await record(wrong);
+    await wrong.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    const first = await watchRound(wrong, 0);
+    t.check('round 1 shows one gem', first.length === 1, JSON.stringify(first));
+    await wrong.locator('.ge-pad').nth((first[0] + 1) % 4).click({ force: true });
+    await finished(wrong, 4000);
+    const gameOver = await overlayText(wrong);
+    t.check('a wrong tap ends the game and says where', /round 1 of 8: 0 points/.test(gameOver), gameOver);
+    t.check('a game that ends early is still counted as a play', (await state(wrong)).arcade.counts.echo >= 1);
+  },
+
+  async strike(t) {
+    // 1. The scoring function, on known positions (imported from the module, so the test cannot drift from the game).
+    const page = await t.page();
+    await open(page, t.base, '#/strike');
+    const scores = await page.evaluate(async () => {
+      const m = await import('/js/minigames/strike.js');
+      return { at: [50, 44, 40, 30, 70, 0, 100].map((p) => [p, m.strikeScore(p)]), perfect: m.PERFECT };
+    });
+    const want = { 50: 30, 44: 21, 40: 15, 30: 0, 70: 0, 0: 0, 100: 0 };
+    t.check('the middle scores 30; 44 scores 21; 20 or more away scores nothing', scores.at.every(([p, v]) => v === want[p]), JSON.stringify(scores.at));
+    t.check('a perfect game is 150 points', scores.perfect === 150, String(scores.perfect));
+
+    // 2. A real game: five swings, each tapped at a different moment. The gauge records where each one stopped, and the
+    //    points must match the scoring function at that position, swing by swing.
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    let total = 0;
+    const stops = [];
+    let prev = null;
+    for (let k = 1; k <= 5; k++) {
+      await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 6000 });
+      await page.waitForTimeout(150 + ((k * 277) % 900));
+      await page.locator('.hs-gauge').click({ force: true });
+      const pos = Number(await page.locator('.hs-gauge').getAttribute('data-pos'));
+      const got = await page.locator('.hs-gauge').getAttribute('data-pos');
+      if (got === prev || !(pos >= 0 && pos <= 100)) {
+        t.check(`swing ${k} stopped somewhere on the gauge`, false, `pos=${got}`);
+        break;
+      }
+      prev = got;
+      stops.push(pos);
+      total += await page.evaluate((p) => import('/js/minigames/strike.js').then((m) => m.strikeScore(p)), pos);
+      await page.waitForTimeout(950);
+    }
+    t.check('five stops were recorded', stops.length === 5, JSON.stringify(stops));
+    await finished(page, 6000);
+    const text = await overlayText(page);
+    t.check('the total matches the stops', text.includes(`${total} points`), `${total} expected: ${text}`);
+    const st = await state(page);
+    t.check('best saved, XP and no token change', st.arcade.best.strike === total && st.xp > 0 && st.balance === 10000, JSON.stringify({ best: st.arcade.best.strike, total, xp: st.xp, balance: st.balance }));
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String(total));
   },
 
   async dailybonus(t) {

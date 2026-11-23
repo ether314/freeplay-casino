@@ -1,7 +1,7 @@
 // Visual effects: ambient background, sparkle bursts, coin fountain, big-win overlay.
 // Everything is canvas/DOM + CSS, no libraries. All motion respects prefers-reduced-motion.
 import { h, fmt, countUp, reducedMotion } from './ui.js';
-import { sfx } from './audio.js';
+import { sfx, setTrack } from './audio.js';
 import { subscribe, getSession } from './store.js';
 
 // ---- ambient floating gold dust behind everything ----
@@ -266,7 +266,8 @@ new MutationObserver((records) => {
   if (mgLast === null) mgLast = n;
   else if (mgRunning && n !== mgLast) {
     if (n > mgLast) {
-      sfx('coin');
+      // a big jump (whack's crown is 30 points, the gem 10) rings the chime; a small one the coin
+      sfx(n - mgLast >= 25 ? 'chime' : 'coin', 3);
       mgPop(sc, 'mg-pop');
     } else if (n > 0) {
       // a drop is neutral: a slow reaction and a whack bomb both lower the score, and the watcher cannot tell them apart
@@ -319,6 +320,63 @@ new MutationObserver((records) => {
   }
 }).observe(document.body, { subtree: true, childList: true, characterData: true });
 
+// ---- memory: a matched pair rings a chime (memory.js adds class `match` to both cards) ----
+let lastMatchAt = 0;
+let lastFlipBackAt = 0;
+new MutationObserver((records) => {
+  for (const r of records) {
+    if (!r.target.classList?.contains('gp-card') || !r.target.classList.contains('match')) continue;
+    if ((r.oldValue || '').split(/\s+/).includes('match')) continue;
+    if (performance.now() - lastMatchAt > 150) sfx('chime', 2); // both cards of a pair are marked together: one chime
+    lastMatchAt = performance.now();
+  }
+  // a mismatch turns both cards back over: one soft card sound for the pair (`up` removed, no `match`)
+  for (const r of records) {
+    if (!r.target.classList?.contains('gp-card') || r.target.classList.contains('up') || r.target.classList.contains('match')) continue;
+    if (!(r.oldValue || '').split(/\s+/).includes('up')) continue;
+    if (performance.now() - lastFlipBackAt > 150) sfx('card');
+    lastFlipBackAt = performance.now();
+  }
+}).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+
+// ---- catch: losing a life (a missed gem or a bomb) plays a buzz; the hearts drop from the lives line ----
+let heartsShown = null;
+new MutationObserver(() => {
+  const el = document.querySelector('.gc-lives');
+  if (!el) {
+    heartsShown = null;
+    return;
+  }
+  const n = (el.textContent.match(/♥/g) || []).length;
+  if (heartsShown !== null && n < heartsShown) sfx('bust');
+  heartsShown = n;
+}).observe(document.body, { subtree: true, childList: true, characterData: true });
+
+// ---- stack: a thud when a slab is dropped (a press or Space on the stack route) ----
+// The slab's landing shows in the score (a pop); this adds the drop itself, so every press has a sound.
+addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && !e.repeat && location.hash === '#/stack') sfx('stop');
+});
+document.addEventListener('pointerdown', (e) => {
+  if (location.hash === '#/stack' && e.target?.closest?.('.mg-board')) sfx('stop');
+}, true);
+
+// ---- Hold & Win: the vault's spin button reads BONUS while the bonus runs; the music changes to a faster copy ----
+// vaultrush.js and vault3d.js set the spin button's text to BONUS when the feature starts, and back when it ends.
+let inBonus = false;
+new MutationObserver(() => {
+  const btn = document.querySelector('.btn-spin');
+  if (!btn) {
+    inBonus = false;
+    return;
+  }
+  const now = (btn.textContent || '').trim() === 'BONUS';
+  if (now === inBonus) return;
+  inBonus = now;
+  if (now) setTrack('vaultbonus');
+  else if (location.hash === '#/vaultrush' || location.hash === '#/vaultboost') setTrack('vault');
+}).observe(document.body, { subtree: true, childList: true, characterData: true });
+
 // ---- keno: a drawn ball that is one of your picks rings a chime (the others keep the draw tick) ----
 // keno.js appends each drawn number as `.kn-ball`, with class `hit` when it matches a pick.
 new MutationObserver((records) => {
@@ -336,6 +394,12 @@ new MutationObserver((records) => {
     if (!r.target.classList?.contains('qd-pad') || !r.target.classList.contains('go')) continue;
     if ((r.oldValue || '').split(/\s+/).includes('go')) continue;
     sfx('chime', 6);
+  }
+  // a tap before the green: reaction.js sets class `early` on the pad
+  for (const r of records) {
+    if (!r.target.classList?.contains('qd-pad') || !r.target.classList.contains('early')) continue;
+    if ((r.oldValue || '').split(/\s+/).includes('early')) continue;
+    sfx('bust');
   }
 }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
 

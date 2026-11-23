@@ -13,11 +13,29 @@ and reduced-motion support.
 
 `js/audio.js`, `js/fx.js`, `css/motion.css`, `assets/audio/`. Shared-file edits (`index.html`) are kept to one line.
 
-## State
+## State (as of 2026-11-23)
 
-Already in place before this lane started: procedural audio engine and four music tracks, a Sound panel with
-music, effects and volume (muted by default), sfx for reel spin and stop, win and loss, coin showers and a big-win
-banner, and reduced-motion checks in `fx.js`.
+Before this lane started: a procedural audio engine, four music tracks, a Sound panel (music, effects, volume; muted by
+default), reel spin and stop sounds, win and loss sounds, coin showers, a big-win banner, and reduced-motion checks.
+
+Now in place:
+- **Music:** one loop per game family. Lobby, Gem Rush (plus its HD variant), Vault Heist, Velvet Table (lounge), Coin Rush
+  (arcade), Paddock Gallop (horses), Seven Chorale (sins), Lucky Draw (keno), Rocket Climb (crash), Minefield (mines),
+  Lucky Scratch (scratch), Wheel Spin (wheel), Red and Black (roulette), Banker Waltz (baccarat, dragon tiger), Heads or
+  Tails (coin games), Total Roll (total games), Pattern Dice (face-matching dice), Poker Face (poker-style cards), Card
+  Room (other cards), Dice Hall (other dice), Your Progress (progress page). Families are routed in `trackFor` and `TRACK_FOR`.
+- **Win, loss, spin:** every round game has a win and loss sound, a result glow, and a spin or deal cue. Big wins (10x and
+  30x) get the shower and banner, once. Slot scatter and crown-only wins have their own sounds.
+- **Mini-games:** a round start chip, score pops and penalty buzzes or neutral clicks, a new-best fanfare, a match chime, a
+  mismatch card sound, a stack drop thud, a reaction chime and buzz, and a catch-lives buzz.
+- **Navigation:** hover ticks and click sounds on tiles, filters, progress controls and achievement rows; a chime and
+  sparkles on achievement unlocks and level-ups; a coin on daily token and XP claims.
+- **Reduced motion:** every visual is off; the sounds still play.
+- **Checks:** smoke over every lobby route (177, clean), headless win and loss glows on every route, a sound-event log
+  (`window.__sfxLog`), and loudness readings for each track.
+
+Not done or not verifiable here: a person listening to the sound (`REVIEW.md`); a crown win that a wild only fills in
+(item 48, games lane); the penalty marker for whack and catch (item 49, features lane); the rest of the dice games sharing Dice Hall (item 56).
 
 ## Backlog
 
@@ -229,10 +247,11 @@ Open, in order:
     0.77. Smoke on pride and slots, no errors.
 25. DONE (2026-11-23): the lobby search box plays a soft tick when it gets focus (`js/fx.js`, focusin on `.game-search`).
     Measured: focus tick peak 0.065 against silence near 0.02.
-26. OPEN, blocked on a games-lane hook: a bonus loop for Vault Hold & Win. The Hold & Win board (`.hw-board`, `.hw-title`) is
-    built at mount and never removed, so the page cannot tell when a bonus starts. A one-line class toggle on the vault stage
-    when the feature starts and ends (in `js/games/vaultrush.js` and `js/games/vault3d.js`) would let `fx.js` switch to a
-    faster copy of the Vault track. Needs the games lane's OK, or a note in its backlog.
+26. DONE (2026-11-23): a bonus loop for Vault Hold & Win, without a games-lane hook. The spin button reads `BONUS` while the
+    bonus runs (vaultrush.js and vault3d.js set it); `js/fx.js` watches that text and switches to Hold and Win, a faster copy
+    of Vault Heist (140 bpm, `js/audio.js`), then back to Vault Heist on a vault route. Checked: Vault Heist, then Hold and
+    Win while the button reads BONUS, then Vault Heist again. No game file changed.
+
 27. DONE (2026-11-23): a full smoke run on the current `main`: 177 routes (every lobby route plus the Sins), no page or console
     errors. Run with `GAMES=all SMOKE_JOBS=12 PROGRESS=<file>`.
     (The older text followed.) Full-run item below. The last full run covered 22 routes; routes added since are untested by
@@ -292,7 +311,8 @@ Open, in order:
 47. DONE (2026-11-23), with a limit: a big win and an achievement toast at once read the meter at its cap (1.0). The meter is
     a loudness measure (RMS times 3.2, capped at 1), not a sample peak, and the compressor sits before it, so the output is
     held inside the compressor's limit. So the stack is loud, not measured as clipping. Whether it is too loud needs a
-    listening check: that is for REVIEW.md, not this lane.48. OPEN (games lane): the crown wild in a mixed line. Item 35 covers only a line the wild pays by itself. To cue a line the
+    listening check: that is for REVIEW.md, not this lane.
+48. OPEN (games lane): the crown wild in a mixed line. Item 35 covers only a line the wild pays by itself. To cue a line the
     wild only fills in, `showWins` in `js/games/slotkit.js` needs the grid cells the win covers, so it can see a crown
     among the paying symbols. A small change to the win record in `slots-math.js` (games lane) would carry that.
 49. OPEN (features lane): the penalty marker for whack and catch. Since item 9 a drop in a mini-game's score is a neutral click,
@@ -359,6 +379,21 @@ Open, in order:
     console errors. It started on the main that had the blackjack natural chime. The loudness gains, Pattern Dice and Poker
     Face landed while it ran; each has its own route check (anypair, bigdie, alldiff, threecard, fivecard, samesuit, blackjack),
     but not a full run of their own.
+68. DONE (2026-11-23): stack's drop has a sound. Each press (Space, or a tap on the board) on the stack route plays a `stop`
+    thud, and a slab that scores adds the coin from the score pop. Checked with the sound log: two drops, two stops (plus a coin
+    each, for the scores).
+69. DONE (2026-11-23): a big score jump (25 points or more, whack's crown is 30) rings the chime, a small one keeps the coin
+    (`js/fx.js`, the mini-game score watcher). Checked by setting the score: a gem step of 10 plays `coin`, a crown step of 30
+    plays `chime`.
+70. DONE (2026-11-23): memory's matched pair rings a chime (`js/fx.js`, watching the `match` class that memory.js adds to both
+    cards; one chime per pair). Checked: one pair gave `card`, `card`, then one `chime`. The score does not move on a match
+    in memory, so before this a match had no sound at all.
+71. DONE (2026-11-23): a mismatched memory pair plays one soft card sound as it turns back over (`js/fx.js`, the `up` class
+    removed without `match`, one sound per pair). Checked: a mismatch gave card, card (the flips), then one card (the flip back).
+72. DONE (2026-11-23): a too-early tap in Quick Draw plays a `bust` buzz (reaction.js sets class `early` on the pad; `js/fx.js`).
+    Checked with a tap before the green: `bust`, and the pad reads `qd-pad early`.
+73. DONE (2026-11-23): losing a life in Gem Catch plays a `bust` buzz (`js/fx.js`, the hearts count in `.gc-lives` falling). Checked
+    by removing a heart from the page: one `bust`. Before this, a missed gem or a bomb that cost a life made no sound.
 
 
 ## Changes to goal

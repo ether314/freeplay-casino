@@ -19,6 +19,9 @@ changelog.
 No questions to the owner, nothing waits on a person or on a long check, and when fewer than five open items remain,
 add more before taking the next one.
 
+Sections: when a section is done, merge it to `main` at once (`node tools/lane/ship.cjs --smoke <ids>`) and start the
+next one in the same turn. Keep moving forward; do not stop between sections.
+
 Start of every session: read this file, run `git status` and `git log --oneline -5`, then take the top open item.
 
 The lane's own check is `node tools/playtest/features.cjs` (16 scenarios, 72 checks, about 35 seconds). Run it before
@@ -40,10 +43,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Gem Echo.** New mini-game: repeat a growing sequence of four gems. Check: a scripted perfect run of eight
-      rounds scores as expected; best survives a reload; XP, not tokens.
-- [ ] **High Striker.** New mini-game: stop a moving marker in the sweet spot, five swings. Check: scripted stops at
-      known positions score as expected.
 - [ ] **Lockpick.** New mini-game: crack a three-digit code with higher or lower hints in few guesses. Check: a scripted
       binary search always solves it within the guess limit.
 - [ ] **Keyboard-only pass.** Every mini-game and the Progress page usable with the keyboard alone, with a visible focus
@@ -84,6 +83,14 @@ Nothing is blocked.
 
 ## Shipped
 
+- High Striker: a new mini-game. Tap to stop a marker that rises and falls up a gauge, five swings. The middle scores 30
+  and the score falls 1.5 a point away from it, to nothing 20 points away (`strikeScore` in `js/minigames/strike.js`). A
+  perfect game is 150. Checked by `features.cjs` (strike: the scoring function on known positions; a real five-swing game
+  whose points match the recorded stop of each swing; best survives a reload; no token change)
+- Gem Echo: a new mini-game. Watch the gems light up, then tap them back in order; each round adds one gem. A gem scores
+  its round number, so a perfect eight-round game scores 204 (`PERFECT` in `js/minigames/echo.js`). Checked by `features.cjs`
+  (echo: every round shows its gems in order, a perfect game scores 204, best survives a reload, no token change; a wrong
+  tap ends the game and counts as a play)
 - Achievements, second pass: Well travelled (play ten different games: table games with a round, plus mini-games with
   a play). Checked by `features.cjs` (variety: ten unlock it, nine do not)
 - Export and import of progress (Settings): a file carries XP, achievements, bests, history, tallies and this week's
@@ -136,4 +143,6 @@ Nothing is blocked.
   file gained "How this lane runs", "Decisions", "Blocked" and a backlog deep enough to work from alone.
 - Owner set the goal to run continuously with no human input: merge verified changes to `main` without asking.
 - Owner said "keep going forever" after the core goal was met.
+- Owner asked for the rules to say: keep moving forward, and merge to `main` whenever a section is done. Added to
+  `docs/lanes/README.md` ("Work in sections", "Keep moving forward") and to this file's "How this lane runs".
 - Initial goal set from the lane plan in `docs/lanes/README.md`.
