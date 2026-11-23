@@ -203,12 +203,28 @@ Open, in order:
     win 0.46, big 0.46, cashout 0.36, bust 0.35, chime 0.31, flip 0.28, coin 0.15, lose 0.14, coins 0.13, tick 0.06,
     card 0.04, click 0.02, chip 0.02. The hierarchy is intended: wins loudest, the new coin and chime sit well below
     them, UI clicks and ticks quietest. No level changed, since whether a click is too quiet needs a listening check.
-16. OPEN: reaction's score rises on every tap, so each good tap pops the score. Decide whether that is the right feedback
-    for a timed game, and record the decision here.
+16. DECIDED (2026-11-23): keep the pop on each reaction tap. The score rises with each tap, which is positive feedback, and
+    the score only goes down when the average slows, which is now a neutral click (item 9).
 17. DONE (2026-11-23), checked loosely: when the race ends and a lane takes the `winner` class, `js/fx.js` plays a bell
     and 10 sparkles on that lane (the result sound follows, as before). One race run: sound peak 0.89 during the race,
     0.59 after it, sparkles seen. The winner class is cleared when the round resets, so the exact moment of the bell is
     not measured separately.
+18. DONE (2026-11-23): the Sound toggle covers the new sounds. With sound off, the unlock chime measures 0.02; with it on,
+    0.39. Every new effect goes through `sfx`, which checks the setting.
+19. CLOSED (2026-11-23): Gem Rush and the Sins have no bonus round (`cfg.bonus` is set only on the Vault). The star scatter
+    pays on the ordinary win sound. The Vault's Hold & Win plays the bonus sound already (`vault3d.js`, `vaultrush.js`).
+20. DONE (2026-11-23): a soft tick on mouse hover over an achievement row (`.pg-ach`), like the lobby tiles. Measured on a
+    real row: tick peak 0.065 against a silent baseline near 0.02.
+21. DONE (2026-11-23): an XP claim on the progress page (the daily bonus or today's challenge) plays a coin and 8 sparkles.
+    Checked on the real "Claim 25 XP" button: coin peak 0.29, 8 sparks.
+22. DONE (2026-11-23): mini-game overlays fade and rise in when they appear (`css/motion.css`, the `[hidden]` attribute
+    removed). Normal motion: the overlay animates; reduced motion: none. Checked on whack's start overlay.
+23. DONE (2026-11-23): a scatter pay plays one bell instead of the win fanfare. One line each in `js/games/slotkit.js` and
+    `js/games/gem3d.js` (games lane, noted in the commit): when every win in the round is a scatter, play `chime`. Forced
+    three stars on the slots route: before, the fanfare peaked at 0.43; after, the bell peaks at 0.12. The bell is quieter
+    by design, and whether it is too quiet needs a listening check (see REVIEW.md).
+24. OPEN: a music loop for the Sins. The seven sin machines share the Gem track; give them one loop with a different
+    key and tempo from Gem Rush, in `js/audio.js` (a new track and a mapping line in `js/main.js`).
 
 
 ## Changes to goal

@@ -536,6 +536,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 - **Big wins everywhere:** a round that returns ten times the stake or more now gets the coin shower and the BIG WIN banner, including games that had none. Games that already showed one still show just one.
 - **Horse Race finish:** when the race is decided, a bell rings and sparkles fall on the winning lane.
+- **Star scatter:** a win made only of star scatters plays a single bell, not the full win fanfare.
+- **Mini-game overlays:** the start and result panels fade and rise in.
+- **XP claims:** claiming the daily bonus or today's challenge on the progress page plays a coin and a few sparkles.
 - **Achievement unlocks:** an unlock plays a chime and throws a few sparkles over its message.
 - **Daily tokens:** collecting the daily tokens plays a coin sound and a short coin shower.
 - **Lobby and progress sounds:** a soft tick when the mouse moves over a game tile, and a click when you pick a tile, a category filter or a control on the progress page.
@@ -561,7 +564,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, one hundred and twenty new games
+## Unreleased: games lane, one hundred and twenty-five new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -748,6 +751,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   Return 96.0116%, exact over all 22,100 hands (`tools/simulate-cardrun.mjs`).
 - **Dice Run** (table, dice): roll three dice; three consecutive values in any order (24 of 216 rolls) pays 7.64:1. Return
   96.0000%, exact over all 216 rolls (`tools/simulate-dicerun.mjs`).
+- **Odd Total Boost**, **Mixed Coins Boost** and **Heads and High Boost** (bonus, dice and coins): the same rules at 1.04:1, 1.04:1
+  and 3.08:1 profit. Each returns 102.0000%, exact (`tools/simulate-oddtotal.mjs`, `tools/simulate-mixedcoins.mjs`,
+  `tools/simulate-headshigh.mjs`).
+- **Four Faces Boost** and **Tails and Even Boost** (bonus, dice and coin): the same rules at 0.53:1 and 3.08:1 profit. Both return
+  102.0000%, exact (`tools/simulate-fourfaces.mjs`, `tools/simulate-tailseven.mjs`).
 - **Three Faces Boost**, **Seven or Eleven Boost** and **Same Half Boost** (bonus, dice): the same rules at 1.04:1, 3.59:1 and
   1.04:1 profit. Each returns 102.0000%, exact (`tools/simulate-threefaces.mjs`, `tools/simulate-sevenoreleven.mjs`,
   `tools/simulate-samehalf.mjs`).

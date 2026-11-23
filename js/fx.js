@@ -299,7 +299,7 @@ const NAV_CLICK = '.tile, .filter, .pg-page button, .pg-page a, .pg-card a';
 let hoverTile = null;
 document.addEventListener('pointerover', (e) => {
   if (e.pointerType !== 'mouse') return;
-  const tile = e.target.closest?.('.tile');
+  const tile = e.target.closest?.('.tile, .pg-ach');
   if (!tile || tile === hoverTile) return;
   hoverTile = tile;
   sfx('tick');
@@ -312,6 +312,13 @@ document.addEventListener('click', (e) => {
   if (e.target.closest?.('.claim .btn-primary')) {
     sfx('coin');
     coinShower(60);
+    return;
+  }
+  // a progress-page XP claim (the daily bonus or today's challenge) is a small reward: a coin and a few sparkles
+  const xpClaim = e.target.closest?.('.pg-page .btn-primary');
+  if (xpClaim) {
+    sfx('coin');
+    winSparkles(xpClaim, 8);
     return;
   }
   if (e.target.closest?.(NAV_CLICK)) sfx('click');
