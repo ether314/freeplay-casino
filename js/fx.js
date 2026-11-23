@@ -180,6 +180,52 @@ export function confetti(count = 120) {
   })(t0);
 }
 
+// ---- streamers: thin ribbons that spray out from the centre of the screen, for a big win (not a mega win) ----
+export function streamers(count = 70) {
+  if (reducedMotion()) return;
+  const canvas = h('canvas', { class: 'fx-canvas', 'aria-hidden': 'true' });
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  document.body.append(canvas);
+  const g = canvas.getContext('2d');
+  const cx = canvas.width / 2;
+  const cy = canvas.height * 0.42;
+  const bits = Array.from({ length: count }, () => {
+    const a = Math.random() * Math.PI * 2;
+    const v = 6 + Math.random() * 8;
+    return {
+      x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2,
+      len: 14 + Math.random() * 16, ang: a, life: 0,
+      colour: CONFETTI_COLOURS[Math.floor(Math.random() * CONFETTI_COLOURS.length)],
+    };
+  });
+  const t0 = performance.now();
+  (function frame(now) {
+    g.clearRect(0, 0, canvas.width, canvas.height);
+    const t = (now - t0) / 1000;
+    for (const b of bits) {
+      b.x += b.vx;
+      b.y += b.vy;
+      b.vx *= 0.97;
+      b.vy = b.vy * 0.97 + 0.12;
+      b.life += 1;
+      const alpha = Math.max(0, 1 - t / 2.2);
+      g.save();
+      g.globalAlpha = alpha;
+      g.strokeStyle = b.colour;
+      g.lineWidth = 3;
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(b.x, b.y);
+      g.lineTo(b.x - Math.cos(b.ang) * b.len, b.y - Math.sin(b.ang) * b.len);
+      g.stroke();
+      g.restore();
+    }
+    if (t < 2.4) requestAnimationFrame(frame);
+    else canvas.remove();
+  })(t0);
+}
+
 // ---- big win overlay: rotating sunburst, metallic title, rolling amount, screen shake ----
 export function winBanner(title, amount) {
   lastBigAt = performance.now();
@@ -259,6 +305,7 @@ subscribe(() => {
       const mega = ret >= stake * 30;
       coinShower(mega ? 150 : 80);
       if (mega) confetti(140);
+      else streamers(70);
       winBanner(mega ? 'MEGA WIN' : 'BIG WIN', ret - stake);
     }
   }, 0);
@@ -429,6 +476,19 @@ new MutationObserver(() => {
   if (now) setTrack('vaultbonus');
   else if (location.hash === '#/vaultrush' || location.hash === '#/vaultboost') setTrack('vault');
 }).observe(document.body, { subtree: true, childList: true, characterData: true });
+
+// ---- star scatter: a win made only of stars (or a sin's seal) sparkles over the reels ----
+let scatterCueAt = 0;
+new MutationObserver((records) => {
+  if (!records.some((r) => r.target.tagName === 'IMG' && r.target.classList?.contains('win') && !(r.oldValue || '').split(/\s+/).includes('win'))) return;
+  const wins = [...document.querySelectorAll('.reel img.win')];
+  const isScatter = (img) => /\/star\.svg|seal\.svg/.test(img.getAttribute('src') || '');
+  if (wins.length >= 3 && wins.every(isScatter) && performance.now() - scatterCueAt > 1000) {
+    scatterCueAt = performance.now();
+    const cabinet = document.querySelector('.reel')?.closest('.cabinet') || document.querySelector('.reels');
+    winSparkles(cabinet, 16);
+  }
+}).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
 
 // ---- the crown wild filling in a line: a win that mixes the wild (crown, or the sins' halo) with another symbol ----
 // Wild-only wins are cued by slotkit.js. A mixed win shows the wild on its cells too: one coin cue per spin.

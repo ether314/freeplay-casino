@@ -559,6 +559,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Gem Catch lives:** losing a life (a missed gem or a bomb) plays a buzz.
 - **Quick Draw early tap:** tapping before the green plays a buzz.
 - **Memory mismatch:** a pair that does not match turns back over with a soft card sound.
+- **Star scatter sparkles:** a win made only of star scatters sparkles over the reels.
+- **Big win streamers:** a BIG WIN sprays thin ribbons from the centre, alongside the coins.
 - **Mega win confetti:** a MEGA WIN throws coloured confetti as well as coins.
 - **Whack bombs:** tapping a bomb flashes red and buzzes again, as the score drops.
 - **Crown in a line:** a line the crown wild fills in (with other symbols) plays a coin cue.
@@ -615,7 +617,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, one hundred and forty-five new games
+## Unreleased: games lane, one hundred and forty-seven new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -805,6 +807,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Win banners follow the feel lane's rule.** `js/fx.js` shows the big-win banner for a round that returns ten times the stake or more. Most games also called `winBanner` on every win, so the banner covered the next button for about four seconds after most wins (No Six: 58% of rounds; Coin Flip: half). Now 85 call sites in `js/games/` check `ret >= 10 * stake` first, the same rule. The other call sites already test a big-win threshold, and four were moved to the same rule: Three Card Poker and Roulette (from 4× and 8×), Lucky Five (from a profit of 40 to 10 stake multiples), and Blackjack, whose natural pays 1.5:1 and so loses its banner (the coin shower stays). Smoke test on the changed games: no errors.
 - **Ace Hunt** shows its full-screen win banner only for wins of 20× or more: an ace (about one round in 13) pays 11.5×, so it used to cover the Draw button after most aces. Found by the headless Draw check.
 - **Star Double Boost**: seven 190:1, bar 36:1, bell 18:1, cherry 9.5:1 and three stars 355:1 (a star-doubled line pays double, as in Star Double). Return 102.0000%, exact over all 8,000 reel stops (`tools/simulate-stardouble.mjs`).
+- **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).
 - **Pick Three of Ten Boost**: two of yours among the drawn pay 4.25:1, all three 11.15:1. Return 102.0000%, exact over all 14,400 pick-and-draw pairs (`tools/simulate-pickthree.mjs`).
@@ -1484,6 +1487,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - Lucky Numbers on phones: the numbers are at least 44px (7 columns on 388px and wider phones, 6 on 340 to 387px, 5 below), so they are easier to tap.
 - Roulette on phones: the table is now a vertical table with 44px bets (it was the wide table scaled to half size, with 22px spots): dozens on the left, numbers 1 2 3 in three columns, even-money bets on the right, 0 on top and the 2:1 bets at the bottom.
 - Muted text (hints, labels, footers, the "For adults" line) is a little lighter, so it reads on the purple and brown table backgrounds. The NEW, BOOSTED and FREE PLAY badges have darker text, and the roulette zero is a deeper green, so all of them meet WCAG AA.
+- Keno numbers on phones are 14px (they were 10px), and the small BET, BALANCE and TOTAL BET labels are 12px on phones (they were 11px).
 - Game headers on phones: the subtitle (for example "Single zero · 35:1") is balanced over two lines, so no single word is left alone on the last line. This was true on 90 of 170 games at 390px.
 - With reduced motion on, a lobby tile no longer lifts on hover, and its shine no longer sweeps across.
 - New audit mode, `node tools/ui/audit.cjs keyboard`, presses Tab through every screen to check that each control can be reached and shows a focus outline.
