@@ -360,6 +360,17 @@ Open, in order:
     console errors. It started on the main that had the blackjack natural chime. The loudness gains, Pattern Dice and Poker
     Face landed while it ran; each has its own route check (anypair, bigdie, alldiff, threecard, fivecard, samesuit, blackjack),
     but not a full run of their own.
+68. DONE (2026-11-23): stack's drop has a sound. Each press (Space, or a tap on the board) on the stack route plays a `stop`
+    thud, and a slab that scores adds the coin from the score pop. Checked with the sound log: two drops, two stops (plus a coin
+    each, for the scores).
+69. DONE (2026-11-23): a big score jump (25 points or more, whack's crown is 30) rings the chime, a small one keeps the coin
+    (`js/fx.js`, the mini-game score watcher). Checked by setting the score: a gem step of 10 plays `coin`, a crown step of 30
+    plays `chime`.
+70. DONE (2026-11-23): memory's matched pair rings a chime (`js/fx.js`, watching the `match` class that memory.js adds to both
+    cards; one chime per pair). Checked: one pair gave `card`, `card`, then one `chime`. The score does not move on a match
+    in memory, so before this a match had no sound at all.
+71. DONE (2026-11-23): a mismatched memory pair plays one soft card sound as it turns back over (`js/fx.js`, the `up` class
+    removed without `match`, one sound per pair). Checked: a mismatch gave card, card (the flips), then one card (the flip back).
 
 
 ## Changes to goal

@@ -24,8 +24,6 @@ there are fewer, add concrete ones before starting work.
   Checked 2026-11-23: still blocked. `js/main.js` has 175 static game imports and no dynamic `import()` (it had 134 when the item was written), so the item waits on the ui and games lanes and is not the art lane's to take.
 - [ ] A full guard run on main: `node tools/assets/check-all.cjs` end to end (about 25 minutes), on the 180-route main with the Gem Swap reef, the velvet tray and the Boost glow. The last complete run predates the tray and every scene since. Record the result in the done log; a failure becomes the next item.
 - [ ] Progress and Arcade pages: the arcade hub (new, the features lane's) has a lit gradient, while Progress is a plain dark page. Give Progress a scene behind its header in the same family (a soft lit backdrop, not a picture that competes with the cards), in `scene.css`, and check the cards' contrast at 320 and 390 px. The page is the features lane's (`js/features/progress.js`): announce the CSS in the commit and record the agreement in REVIEW.md.
-- [ ] Card placeholders on the new felt (Suit Hunt, Suit Hunt Boost, Ace or King, Ace or King Boost): the felt box added on 2026-11-23 sits behind the card slot, and the placeholder's dashed outline (`.hl-card.ghost`) does not show on it at 390 px. Find out whether the outline is drawn under the felt or is faint, make it show as a card-sized dashed outline on the felt (the game's own colours; one rule scoped to `.game.suithunt` and `.game.aceorking`), then check contrast and screenshot.
-
 ## Asset index
 
 Every generator in `tools/assets/` and the files it writes. Regenerating is deterministic (seeded) for the plain-Python ones.
@@ -188,3 +186,4 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - Plain boards among the newest games (2026-11-23): 20 newest routes checked in the DOM; 17 already had the tray, five plain games and two single-card games now have a picture
 - Three Card Poker and High-Low felts (2026-11-23): reviewed, no change (both are designed felts with a pattern and a gold rim; the flatness score read the empty placeholders)
 - Lobby first load after the games lane's new games (2026-11-23): 1,405 KB at 1x and 2x, inside the 1,500 KB budget. The growth is JavaScript (398 to 442 KB, from the games lane's modules that `main.js` imports statically), not tile art (the six sprites are 206 KB, unchanged); the fix is the lazy-loading item, so no budget change
+- Card placeholders on the new felt (2026-11-23): the empty card spots of the one- and two-card games (Suit Hunt, Ace or King, Top Card, Both Low, Both High, Ace Hunt, and their Boosts) now show a gold dash on the felt
