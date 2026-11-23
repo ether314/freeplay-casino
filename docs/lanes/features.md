@@ -47,8 +47,6 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Arcade totals.** A line above the table: the arcade's total plays and the most points in any one game. Check:
       seeded plays of 6 and a best of 300 show "6 plays · best 300 points"; none shows "No plays yet".
-- [ ] **Last chest date.** The daily chest block says when the chest was last opened ("Last opened 23 Nov"). Check: a
-      seeded chest stamp shows that date; none shows nothing.
 - [ ] **Most played on the lobby card.** The card names the mini-game played most often. Check: seeded counts with whack 9
       and stack 2 show "Most played: Whack-a-Gem"; no plays show nothing.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -102,6 +100,8 @@ Nothing is blocked.
   day's bonus is in (`pickLink` in `js/features/progress.js`). Checked by `features.cjs` (dailypick: the card names the
   pick and links to it, and changes after the play) and the layout audit (clean, 210 game screens and the lobby).
   Full check: 280 checks pass after this change.
+- Last chest date: the chest block says "Last opened Nov 20." from the store's chest day, and nothing before the first
+  chest (`lastChestLine`). Checked by `features.cjs` (chestday: a seeded Nov 20 shows the line; none shows nothing)
 - Best on the tile: a mini-game's lobby tile shows its best score as a pill on the picture (`bestPill` in `js/lobby.js`,
   `.tile-frame .tile-best` in `css/minigames.css`). A pill, not a third line of text: a third line made whack's tile taller
   than its neighbours. Checked by `features.cjs` (tilebest) and `tools/ui/audit.cjs` (clean, 210 game screens and the lobby).

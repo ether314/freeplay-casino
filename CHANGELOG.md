@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's reel window is a rendered violet velvet
+
+- The reel window behind the symbols is a violet velvet, rendered in Blender (`tools/assets/gemrush-velvet.py`, `assets/machine/reel-velvet.png`): a sheen shader for the soft edge light, a fine weave bump, and a spotlight that lets the centre glow and the edges fall off. The symbols sit on it unchanged.
+- Change: `tools/assets/gemrush-velvet.py` (new), `assets/machine/reel-velvet.png` (new), `css/scene.css` (the `.reels` background). Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` (the velvet is the reel background; no page errors). Not checked: how the velvet looks on a bright screen. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's title plaque is a rendered gold plate, and GIMP polishes the machine
 
 - The title plate is now a gold 3D ring with a ruby and an emerald gem bezel in each corner, rendered in Blender (`tools/assets/gemrush-plaque.py`). It stretches to fit the title and keeps its gems.
@@ -880,6 +886,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Rock Paper Scissors** and **Rock Paper Scissors Boost** (table): you pick a hand and the house picks one at random. A win pays 0.88:1 (the boost 1.06:1), a tie returns the stake. Return 96.0000% and 102.0000%, exact over all nine pairs of hands (`tools/simulate-rps.mjs`).
 - **21 Plus Three** and **21 Plus Three Boost** (table, cards): your two cards and the dealer's up card make a three-card poker hand. Straight flush 40:1, three of a kind 30:1, straight 9.16:1 (the boost 11:1), flush 5:1, a pair returns the stake. Return 95.9964% and 101.9910%, exact over all 132,600 deals (`tools/simulate-plus3.mjs`).
 - **Three of a Color** and **Three of a Color Boost** (table, cards): three cards dealt; all one color (red or black) pays 3.08:1, or 3.34:1 for the boost. Return 96.0000% and 102.1176%, exact over all 132,600 deals (`tools/simulate-threecolor.mjs`).
+- **First Tail** and **First Tail Boost** (table, coins): pick the flip on which the first tail of up to six coins lands. A pick of flip n pays 0.96 × 2^n − 1 (the boost 1.02 × 2^n − 1), so every pick returns 96.0000% (102.0000%), exact (`tools/simulate-firsttail.mjs`).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).

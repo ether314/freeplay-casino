@@ -54,6 +54,14 @@ export function dailyTotals(history) {
 }
 
 /** This week's three challenges: progress toward each, and a claim button once its goal is met. Each is claimed once. */
+/** "Last opened Nov 20." for a YYYY-MM-DD day, or '' when no chest has been opened. Pure. */
+export function lastChestLine(day) {
+  if (!day) return '';
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const [, m, d] = day.split('-').map(Number);
+  return `Last opened ${months[m - 1]} ${d}.`;
+}
+
 function chestsLine(n) {
   return n === 1 ? '1 chest opened so far.' : `${n} chests opened so far.`;
 }
@@ -283,6 +291,7 @@ export function mount(root, ctx) {
           }),
           h('p', { class: 'muted small', text: 'XP only, once a day. It never adds dollar tokens.' }),
           h('p', { class: 'muted small pg-chests-opened', text: chestsLine(st.stats.chests || 0) }),
+          h('p', { class: 'muted small pg-chest-last', text: lastChestLine(st.chestDay) }),
         ),
         h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' })),
       ),
