@@ -23,6 +23,12 @@ const levelBar = (xp) => {
 
 /** Totals per local day from the chip ledger: bets, wins, net (wins minus bets) and daily top-ups. Newest day first.
  *  Top-ups are not part of net: they are play money added by the daily tokens, not something won at a table. */
+/** Today's arcade pick and whether its bonus is in, for the daily bonus block. */
+function pickLine(st) {
+  const day = store.today();
+  return `Today's pick: ${GAME_NAMES[dailyPickId(day)]}. ${st.pickDay === day ? 'Bonus claimed today.' : `Play it for +${PICK_XP} XP, once.`}`;
+}
+
 /** The newest unlocked achievements, newest first: [{ def, when }]. Pure: takes the saved unlock times. */
 export function recentAchievements(unlocked, defs = ACHIEVEMENTS, n = 3) {
   return defs
@@ -64,6 +70,11 @@ export function lastChestLine(day) {
 
 function chestsLine(n) {
   return n === 1 ? '1 chest opened so far.' : `${n} chests opened so far.`;
+}
+
+/** How many daily picks have been claimed in total. */
+function picksLine(n) {
+  return n === 1 ? '1 pick claimed.' : `${n} picks claimed.`;
 }
 
 function daysLeftLabel(n) {
@@ -153,6 +164,7 @@ export function progressCard() {
   const xpLine = h('p', { class: 'muted small' });
   const readyLine = h('p', { class: 'pg-ready small' });
   const mostLine = h('p', { class: 'pg-most small' });
+  const chestLine = h('p', { class: 'pg-chest-card small' });
   const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
   const pickLink = h('a', { class: 'pg-pick small', href: '#/' });
   const render = () => {
@@ -167,6 +179,7 @@ export function progressCard() {
     const top = mostPlayed(st.arcade.counts);
     mostLine.textContent = top ? `Most played: ${GAME_NAMES[top] || top}` : '';
     mostLine.hidden = !top;
+    chestLine.textContent = store.canOpenChest() ? 'Chest waiting' : 'Chest opened today';
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
     recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;
@@ -191,6 +204,7 @@ export function progressCard() {
     xpLine,
     readyLine,
     mostLine,
+    chestLine,
     line,
     recap,
     nextLine,
@@ -308,8 +322,9 @@ export function mount(root, ctx) {
           h('p', { class: 'muted small', text: 'XP only, once a day. It never adds dollar tokens.' }),
           h('p', { class: 'muted small pg-chests-opened', text: chestsLine(st.stats.chests || 0) }),
           h('p', { class: 'muted small pg-chest-last', text: lastChestLine(st.chestDay) }),
+          h('p', { class: 'muted small pg-chest-xp', text: `Chests have paid ${st.stats.chestXp || 0} XP.` }),
         ),
-        h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' })),
+        h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' }), h('p', { class: 'muted small pg-pick-line', text: pickLine(st) }), h('p', { class: 'muted small pg-picks-claimed', text: picksLine(st.stats.picks || 0) })),
       ),
       weeklySection(),
       nextHint(st),

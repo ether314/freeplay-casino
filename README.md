@@ -85,8 +85,8 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | 21 Plus Three Boost (player-favored) | The same hands with the straight paying 11:1: 101.9910% exact (`node tools/simulate-plus3.mjs`, enumerates all 132,600 deals) |
 | Three of a Color | Three cards dealt from a fresh deck; if all three are one color (red or black) it pays 3.08:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-threecolor.mjs`, enumerates all 132,600 deals) |
 | Three of a Color Boost (player-favored) | The same deal with a pay of 3.34:1 for one color: 102.1176% exact (`node tools/simulate-threecolor.mjs`, enumerates all 132,600 deals) |
-| First Tail | Pick the flip (1 to 6) on which the first tail of up to six coins lands; a pick of flip n pays 0.96 × 2^n − 1 (0.92:1 for flip one, 60.44:1 for flip six), so every pick returns 96.0000% exact (`node tools/simulate-firsttail.mjs`) |
-| First Tail Boost (player-favored) | The same coins with each pick paying 1.02 × 2^n − 1: 102.0000% exact on every pick (`node tools/simulate-firsttail.mjs`) |
+| First Tail | Pick the flip (1 to 6) on which the first tail of up to six coins lands; a pick of flip n pays 0.96 × 2^n − 1 (0.92:1 for flip one, 60.44:1 for flip six) | 96.0000% exact on every pick (`node tools/simulate-firsttail.mjs`) |
+| First Tail Boost (player-favored) | The same coins with each pick paying 1.02 × 2^n − 1 (1.04:1 for flip one, 64.28:1 for flip six) | 102.0000% exact on every pick (`node tools/simulate-firsttail.mjs`) |
 | Coin Pattern | Pick one of the eight ways three coins can fall, in order; if the flips match it exactly, the pay is 6.68:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-coinpattern.mjs`, every pattern is 1 in 8) |
 | Coin Pattern Boost (player-favored) | The same patterns with a pay of 7.16:1: 102.0000% exact (`node tools/simulate-coinpattern.mjs`) |
 | Random Walk | Three fair steps of +1 or -1; pick where the walk ends: -1 or +1 pays 1.56:1 (stake back too), -3 or +3 pays 6.68:1; any other end loses | 96.0000% exact (`node tools/simulate-walk.mjs`, enumerates all eight walks; every pick returns 96%) |
