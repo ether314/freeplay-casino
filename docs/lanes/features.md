@@ -43,8 +43,12 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **First-play bonus.** The first time each mini-game is played, +15 XP, once per game and never again. Check: a
-      first game adds 15 XP once; a second game of the same kind adds none.
+- [ ] **Continue card.** On the lobby progress card, a "Continue" link to the mini-game played last, with its best. Check:
+      after a mini-game is played, the card names it and links to it; before any play, the card shows no link.
+- [ ] **Week at a glance.** On the Progress page, one line for this week: rounds played, amount wagered and XP earned
+      this week. Check: seeded week counters show the right numbers, and a new week shows zeros.
+- [ ] **Chest keeper.** An achievement for opening ten daily chests (a count kept on the chest's day stamp, so a missed
+      day costs nothing). Check: seeded count of ten unlocks it once; nine does not.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -79,6 +83,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- First-play bonus: the first play of each mini-game adds 15 XP, once per game, ever (`FIRST_PLAY_XP` in the store, and
+  said on the Arcade page). Checked by `features.cjs` (firstplay: the first play adds 15, a second play of the same game
+  adds none, another game gets its own)
 - Score history: the last five scores of each mini-game, newest last, on the Arcade page (a "Last five" column). The
   store keeps them and clears them on reset. Checked by `features.cjs` (arcadehistory: a seeded list shows in order, a new
   score moves it along and drops the oldest, it survives a reload)

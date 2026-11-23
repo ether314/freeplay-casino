@@ -719,6 +719,18 @@ const scenarios = {
     t.check('the list survives a reload', ((await row()) || '').trim() === '20 · 30 · 40 · 50 · 99', await row());
   },
 
+  async firstplay(t) {
+    // The first play of each mini-game adds 15 XP, once per game. A second play of the same game adds only its own XP.
+    const page = await t.page({ seed: { xp: 0 } });
+    await open(page, t.base, '#/');
+    const first = await page.evaluate(async () => { const m = await import('/js/store.js'); return m.recordArcade('whack', 10, 10); });
+    t.check('a first play adds its XP plus 15', first.first === true && first.bonus === 15 && (await state(page)).xp === 25, JSON.stringify({ first: first.first, bonus: first.bonus, xp: (await state(page)).xp }));
+    const again = await page.evaluate(async () => { const m = await import('/js/store.js'); return m.recordArcade('whack', 5, 10); });
+    t.check('a second play of the same game gets no bonus', again.first === false && again.bonus === 0 && (await state(page)).xp === 35, JSON.stringify({ again: again.first, xp: (await state(page)).xp }));
+    const other = await page.evaluate(async () => { const m = await import('/js/store.js'); return m.recordArcade('catch', 5, 10); });
+    t.check('another game gets its own first-play bonus', other.first === true && other.bonus === 15 && (await state(page)).xp === 60, JSON.stringify({ xp: (await state(page)).xp }));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');

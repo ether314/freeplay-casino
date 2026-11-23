@@ -339,7 +339,10 @@ Open, in order:
 55. DONE (2026-11-23): Baccarat and Dragon Tiger have their own loop, Banker Waltz (E major, 90 bpm, a soft piano and a vibes
     lead). Mapped in `js/main.js`: one line for Dragon Tiger, and Baccarat's existing `lounge` line (set by another lane
     later in the file) changed to `banker`. Checked: both start Banker Waltz; blackjack keeps Card Room. Mean 0.26, peak 0.74.
-56. MOSTLY DONE (2026-11-23): dice families. Coin games: Heads or Tails. Total games: Total Roll. Face-matching dice (all different,
+56. DONE (2026-11-23): dice families. Two-dice rolls (twodice, twodiceboost, diceduel, dicerun, dicerunboost, sixsymbols,
+    sixsymbolsboost, sixcount) play Dice Rally (D major, 120 bpm, vibes, gain 0.6), a new rule ahead of the general dice rule. Mean
+    level 0.263 against Dice Hall's 0.249 in `tools/playtest/tracks.cjs`, which also checks each route's track (12 of 12 pass).
+    Dice Hall keeps the seven true dice games: item 81. Coin games: Heads or Tails. Total games: Total Roll. Face-matching dice (all different,
     any pair, big die, doubles and the like): Pattern Dice (A major, 100 bpm), with gain 0.9. Routes checked: anypair, bigdie and
     alldiff start Pattern Dice; dice keeps Dice Hall. Pattern Dice's level readings were noisy (0.18 to 0.37 across gains 0.85
     to 1.0, one 5-second window each), so the gain is a judgement, not a measured balance. The earlier note follows.
@@ -410,6 +413,24 @@ Open, in order:
 80. DONE (2026-11-23): a third full smoke run over every lobby route (177 routes, `GAMES=all SMOKE_JOBS=12`) on the branch at dc0ea41:
     no page or console errors. It covers the mini-game cues, the confetti and streamers, the music families and the Hold & Win
     loop, all of which landed before it started.
+81. DONE (2026-11-23): five of the twelve routes on Dice Hall were three-coin or three-card games whose names matched the dice rule.
+    Exactly Two and Exactly Two Boost now play Heads or Tails (the coin rule takes `exactlytwo`); Face Cards, Odd Three and Rising
+    Three play Card Room (anchored names in the card rule). Dice Hall keeps the seven true dice games: boostdice, chuckaluck, craps,
+    dice, fourdice, fourdiceboost, sicbo. No new track. Check: `node tools/playtest/tracks.cjs`, 20 routes, none failed; Dice Hall 0.242, Dice Rally 0.259.
+82. DONE (2026-11-23), a duplicate of item 12: the achievement chime and sparkles already live in `js/fx.js` (the toast watcher).
+    Nothing changed. Dropped from the open list.
+83. OPEN: each sin's seal has its own chime (the part of item 79 not yet done). `js/fx.js` already watches the seal images; it needs
+    the sin's name from the cabinet to pick a different sound or argument. Check: a forced-win headless run over the seven sin routes
+    logs one chime per sin, and no two sins log the same argument.
+84. DONE (2026-11-23): the Hold & Win bonus ends with a payout rattle. When the spin button's text leaves BONUS, `js/fx.js` plays
+    one `coins` (16), once. The entry keeps the game's own `bonus` fanfare, so nothing doubles there. The first version planned a
+    second `bonus`; dropped, because the start already plays one. Check: `node tools/playtest/bonusend.cjs` (entry 0, end 1, repeat 0).
+85. OPEN: a loudness guard. `tools/playtest/tracks.cjs` measures two loops; extend it to every track in `TRACKS`, and make it exit 1
+    if a track's mean is above 0.35 or below 0.2. Check: it lists one mean per track and finishes in under three minutes.
+86. OPEN: the new cues obey the mute. With sound off (the M key), the Hold & Win payout rattle, the achievement chime and a
+    family loop's start (Dice Rally, Card Room) make no sound: `getLevel()` stays at 0 through each. Check: a headless run that
+    turns sound off, triggers the three, and reads the level after each. Mute was measured earlier on the unlock chime (item 18:
+    0.02 with sound off, 0.39 on), so this extends that check to the new cues.
 
 
 ## Changes to goal

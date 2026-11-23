@@ -573,6 +573,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Progress music:** the progress page plays its own calm loop, Your Progress, instead of the lobby track.
 - **Gem Rush HD music:** the HD machine plays a faster version of the Gem Rush anthem.
 - **Mega win:** a round that returns thirty times the stake or more shows MEGA WIN, with a bigger coin shower.
+- **Dice rolls music:** the two-dice, three-dice and six-symbol games and their boost versions play a new loop, Dice Rally, instead of Dice Hall.
+- **Coin and card music:** Exactly Two (three coins) plays Heads or Tails, and Face Cards, Odd Three and Rising Three (three cards) play Card Room, instead of Dice Hall.
+- **Hold & Win payout:** when the Hold & Win bonus ends, a coin rattle plays once as the payout lands.
 - **Total game music:** the over-or-under, lucky seven and high-total games play a new loop, Total Roll.
 - **Coin game music:** the coin games (Coin Flip, Pick a Coin and the other heads-or-tails games) play a new bouncy loop, Heads or Tails, instead of the Dice Hall track.
 - **Baccarat and Dragon Tiger music:** both play a new waltz, Banker Waltz, instead of the Card Room track.
@@ -617,7 +620,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, one hundred and forty-seven new games
+## Unreleased: games lane, one hundred and forty-nine new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -807,6 +810,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Win banners follow the feel lane's rule.** `js/fx.js` shows the big-win banner for a round that returns ten times the stake or more. Most games also called `winBanner` on every win, so the banner covered the next button for about four seconds after most wins (No Six: 58% of rounds; Coin Flip: half). Now 85 call sites in `js/games/` check `ret >= 10 * stake` first, the same rule. The other call sites already test a big-win threshold, and four were moved to the same rule: Three Card Poker and Roulette (from 4× and 8×), Lucky Five (from a profit of 40 to 10 stake multiples), and Blackjack, whose natural pays 1.5:1 and so loses its banner (the coin shower stays). Smoke test on the changed games: no errors.
 - **Ace Hunt** shows its full-screen win banner only for wins of 20× or more: an ace (about one round in 13) pays 11.5×, so it used to cover the Draw button after most aces. Found by the headless Draw check.
 - **Star Double Boost**: seven 190:1, bar 36:1, bell 18:1, cherry 9.5:1 and three stars 355:1 (a star-doubled line pays double, as in Star Double). Return 102.0000%, exact over all 8,000 reel stops (`tools/simulate-stardouble.mjs`).
+- **Pick a Rank** and **Pick a Rank Boost** (table, cards): choose one rank; two cards of your rank (1 pair in 221) pays 211.16:1, or 224.42:1 for the boost. Return 96.0000% and 102.0000%, exact over all 13 ranks and 2,652 ordered pairs (`tools/simulate-pickrank.mjs`).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).
@@ -1440,6 +1444,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Sounds:** each mini-game plays the existing sound effects for a hit, a miss, a lost life, a finish and a new best. Memory keeps the one chime per pair from the feel layer.
 - **Daily chest:** once a day, open a chest on the Progress page for 10 to 50 XP. It never adds tokens.
 - **Score history:** the Arcade page shows the last five scores of each mini-game, newest last.
+- **First play:** the first time you play each mini-game it pays 15 XP, once per game.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)
