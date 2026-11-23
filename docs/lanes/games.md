@@ -19,6 +19,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Card Run Boost (three cards, player-favoured 31.02:1): 102.0004% exact over all 22,100 hands. `js/games/cardrun-boost.js`, shared screen in `cardrun.js`.
 - Card Run (three cards, three consecutive ranks): 96.0116% exact over all 22,100 hands. `js/games/cardrun.js`, `cardrun-math.js`, `tools/simulate-cardrun.mjs`.
 - Dice Run (three dice, three consecutive values): 96.0000% exact over all 216 rolls. `js/games/dicerun.js`, `dicerun-math.js`, `tools/simulate-dicerun.mjs`.
+- Cherry Scatter Boost (slot, pays 1.6×, 3.2×, 12.8×, 68.6×): 101.9925% exact over all 8,000 reel stops. `js/games/cherryscatter-boost.js`, shared screen in `cherryscatter.js`.
 - Cherry Scatter (slot, two-row window, cherries pay anywhere): 96.0187% exact over all 8,000 reel stops. `js/games/cherryscatter.js`, `cherryscatter-math.js`, `tools/simulate-cherryscatter.mjs`.
 - Vault Key Boost (two-step reveal, doors 2.04×, 4.08×, 6.12×): 102.0000% exact over all 288 cases. `js/games/vaultkey-boost.js`, shared screen in `vaultkey.js`.
 - Vault Key (two-step reveal: find the key, then pick a vault door): 96.0000% exact over all 288 cases. `js/games/vaultkey.js`, `vaultkey-math.js`, `tools/simulate-vaultkey.mjs`.
@@ -138,7 +139,7 @@ in the lobby and its simulator matches the README.
 - [x] An instant-win game whose result is not a single pick (a two-step reveal), with exact enumeration. (Vault Key)
 - [x] Vault Key Boost: player-favoured, doors return 2.04×, 4.08× and 6.12×, which is exactly 102.0000% (0.25 × 4.08).
 - [x] Dropped: a dealer-versus-player card game (Casino War style). Dragon Tiger already is a one-card dealer duel, so it would be a near-duplicate.
-- [ ] Cherry Scatter Boost: player-favoured, three 1.6×, four 3.2×, five 12.8×, six 68.6×, about 101.99%.
+- [x] Cherry Scatter Boost: player-favoured, three 1.6×, four 3.2×, five 12.8×, six 68.6×, 101.9925%.
 - [ ] Four Dice Hands: roll four dice and pay by hand (pair, two pair, three of a kind, full house, four of a kind), enumerated over all 1,296 rolls.
 - [ ] A coin game with a tiered streak pay, after checking Coin Streak and Triple Heads so it is not a near-duplicate.
 - [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
