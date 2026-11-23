@@ -14,6 +14,13 @@ const LABEL = { cherry: 'Ruby', lemon: 'Topaz', grape: 'Amethyst', bell: 'Emeral
 // Symbol art and names come from the context, so the sin machines can reuse this screen with their own pictures.
 const rndSym = () => SYMBOLS[randInt(SYMBOLS.length)];
 
+// Gem Rush draws the Blender-rendered sprites (the same ones Gem Rush 3D HD uses), from tools/assets/tile-sprites.sh.
+const GEM_SPRITES = { cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven', diamond: 'diamond', star: 'star', crown: 'crown' };
+const spriteImg = (file, alt) => {
+  const base = `assets/symbols-3d/webp/${file}`;
+  return h('img', { src: `${base}-288.webp`, srcset: `${base}-288.webp 288w, ${base}.webp 384w`, sizes: '(max-width: 600px) 20vw, 160px', alt, draggable: 'false' });
+};
+
 export function mount(root, ctx) {
   const pay = ctx.pay ?? PAYTABLE; // the boosted variant passes its own paytable
   const scatterPay = ctx.scatterPay ?? SCATTER_PAY;
@@ -21,7 +28,11 @@ export function mount(root, ctx) {
   const labels = ctx.labels ?? LABEL;
   const files = ctx.files ?? {};
   const dir = ctx.assetDir ?? 'assets/symbols';
-  const img = (name) => h('img', { src: `${dir}/${files[name] ?? name}.svg`, alt: labels[name] || name, draggable: 'false' });
+  // Only the base Gem Rush (no title passed) gets the HD sprites and the machine dressing; the sins and Boost keep theirs.
+  const gemRush = title === 'GEM RUSH';
+  const img = gemRush
+    ? (name) => spriteImg(GEM_SPRITES[name] ?? name, labels[name] || name)
+    : (name) => h('img', { src: `${dir}/${files[name] ?? name}.svg`, alt: labels[name] || name, draggable: 'false' });
   const heading = ctx.heading ?? (title === 'GEM RUSH' ? 'Gem Rush' : 'Gem Rush Boost');
   const { store } = ctx;
   let betIdx = 2;
@@ -43,6 +54,7 @@ export function mount(root, ctx) {
 
   const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx] });
   const kit = buildStage({ theme: ctx.theme ?? 'gem', title, tagline: ctx.tagline ?? 'Match 3 or more from the left on any of 10 lines.', reelsEl: rl.reelsEl, winEl, betEl, spinBtn, bump: setBet, store, tools: controls.el });
+  if (gemRush) kit.stage.classList.add('machine-gem-rush');
   controls.attach(kit.cabinet);
 
   const describe = (w) => (w.type === 'scatter' ? `${w.count} ${labels.star ?? 'Stars'}` : `${w.count}× ${labels[w.symbol]}`);
