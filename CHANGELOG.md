@@ -1491,6 +1491,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Dated export:** the progress file is named with the date it was saved.
 - **Achievement progress:** locked count-based achievements show how far they have got, for example "12 of 100 rounds".
 - **This visit:** the lobby card says how much XP this visit has added and how many table rounds.
+- **Gem Dig:** a new mini-game. Dig a 5 × 5 field for three hidden gems in twelve digs. A gem scores 30; an empty cell costs only the dig. Points and XP only.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)

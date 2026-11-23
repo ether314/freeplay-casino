@@ -47,9 +47,6 @@ Each item is one cycle and names the check that proves it.
       gives 7 on the first day, 1 on the last, and the label reads correctly for each.
 - [ ] **Quick study.** An achievement for playing five different mini-games. Check: five seeded mini-game plays unlock
       it, four do not.
-- [ ] **Gem Dig.** New mini-game: a 5×5 field of cells with three hidden gems; dig cells with 12 digs. A gem is worth 30,
-      a dig that finds nothing costs nothing. Check: a scripted dig on the known gem cells scores 90, and a dig that
-      finds nothing adds nothing.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -89,6 +86,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Gem Dig: a new mini-game. Three gems are hidden in a 5 × 5 field; dig twelve times at most. A gem scores 30 and an
+  empty cell costs only the dig. The gems left are revealed at the end (`js/minigames/dig.js`). Checked by `features.cjs`
+  (dig: every gem shown at the end; 30 per gem found; no more than twelve digs; best survives a reload; no token change)
 - Session recap: the lobby card says "This visit: +N XP, M rounds" for the current page load; a reload starts it
   from zero, and a progress reset does too. Checked by `features.cjs` (sessionrecap: fresh visit +0; XP earned shows;
   a reload starts again)
