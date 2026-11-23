@@ -19,6 +19,9 @@ changelog.
 No questions to the owner, nothing waits on a person or on a long check, and when fewer than five open items remain,
 add more before taking the next one.
 
+Sections: when a section is done, merge it to `main` at once (`node tools/lane/ship.cjs --smoke <ids>`) and start the
+next one in the same turn. Keep moving forward; do not stop between sections.
+
 Start of every session: read this file, run `git status` and `git log --oneline -5`, then take the top open item.
 
 The lane's own check is `node tools/playtest/features.cjs` (16 scenarios, 72 checks, about 35 seconds). Run it before
@@ -136,4 +139,6 @@ Nothing is blocked.
   file gained "How this lane runs", "Decisions", "Blocked" and a backlog deep enough to work from alone.
 - Owner set the goal to run continuously with no human input: merge verified changes to `main` without asking.
 - Owner said "keep going forever" after the core goal was met.
+- Owner asked for the rules to say: keep moving forward, and merge to `main` whenever a section is done. Added to
+  `docs/lanes/README.md` ("Work in sections", "Keep moving forward") and to this file's "How this lane runs".
 - Initial goal set from the lane plan in `docs/lanes/README.md`.
