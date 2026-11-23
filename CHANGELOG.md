@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's stage is graded, and the bezel is checked at phone width
+
+- The crystal stage backdrop has a GIMP grade (`tools/assets/gimp/stage-grade.sh`, applied in place to `assets/machine/stage-gem.png`): a saturation lift so the crystals keep their colour, and a gamma of 0.96 so the centre stays dark. There is no vignette in this pass.
+- The window bezel was checked for clearance: the layout audit is clean at 320 and 390 px, and at 320 px every outer symbol is whole.
+- Change: `tools/assets/gimp/stage-grade.scm` and `.sh` (new), `assets/machine/stage-gem.png` (updated), `docs/lanes/art.md`.
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs contrast` is clean across 434 screens.
+
 ## Art lane: Gem Rush's title plaque has a halo that flares on a big win
 
 - The title plaque has a soft warm halo. It is faint at rest, and on a big win (ten times the bet or more, the same trigger as the rumble) it flares four times over half a second. Off under reduced motion.
