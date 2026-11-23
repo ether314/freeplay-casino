@@ -47,10 +47,6 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Chest waiting on the lobby card.** The card says a chest is waiting while today's chest is unopened. Check: with no
       chest opened today the card shows "Chest waiting"; after opening one it shows "Chest opened today".
-- [ ] **Dead centre.** An achievement for a perfect High Striker: score 150 in one game. Check: seeded `arcade.best.strike`
-      of 150 unlocks it, and 149 does not (`achievements.js`, with a fraction on the Progress page).
-- [ ] **Safecracker.** An achievement for cracking Lockpick in three guesses or fewer (80 points or more). Check: seeded
-      `arcade.best.lockpick` of 80 unlocks it, and 70 does not.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -103,6 +99,11 @@ Nothing is blocked.
 
 - Chest XP total: the chest block says "Chests have paid N XP." The store keeps a lifetime `stats.chestXp`, added to
   when a chest is opened. Checked by `features.cjs` (chestxp: a seeded 240 shows; opening a chest adds exactly what it paid)
+- Pick regular: an achievement for claiming the daily pick bonus on seven days, 50 XP. The count is lifetime
+  (`stats.picks`, kept across a progress reset like the other stats). Checked by `features.cjs` (pickregular: six days
+  do not unlock it and show "6 of 7 days"; the seventh unlocks it). Full check: 299 checks pass after this change.
+- Duplicate work: `main` already had the arcade top-three list (`topBests`, check `topbests`) when this lane started
+  its own. This lane dropped its copy (the same policy as the achievement XP line).
 - Two mini-game achievements: Dead centre (High Striker 150) and Safecracker (Lockpick 80), 40 XP each, with fractions
   on the Progress page (`js/features/achievements.js`). Checked by `features.cjs` (arcadeach: the goal unlocks each; one
   point short unlocks neither; "149 of 150 points" shows). Full check: 292 checks pass after this change.
