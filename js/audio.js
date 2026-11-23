@@ -783,6 +783,43 @@ const TRACKS = {
     },
   },
 
+  // a calm loop for the progress page: C major, 80 bpm, a soft piano and a marimba lead, a slow pulse
+  progress: {
+    title: 'Your Progress',
+    bpm: 80,
+    swing: 0.08,
+    bars: 8,
+    chords: [
+      { root: 48, third: 4, notes: [60, 64, 67, 71] },
+      { root: 45, third: 3, notes: [57, 60, 64, 69] },
+      { root: 41, third: 4, notes: [53, 57, 60, 65] },
+      { root: 43, third: 3, notes: [55, 59, 62, 67] },
+      { root: 40, third: 3, notes: [52, 55, 59, 64] },
+      { root: 38, third: 4, notes: [50, 54, 57, 62] },
+      { root: 36, third: 4, notes: [48, 52, 55, 60] },
+      { root: 48, third: 4, notes: [60, 64, 67, 71] },
+    ],
+    drums: { kick: 'x.......x.......', hat: '..x...x...x...x.' },
+    bass: (c, nc, s) => ({ 0: [c.root, 3], 8: [c.root + 7, 3] })[s],
+    bassInst: 'upright',
+    comp: { inst: 'epiano', pat: 'X.......x.......', vel: 0.4 },
+    pad: true,
+    leadInst: 'marimba',
+    melody: parseMelody([
+      'C5 . . . . . E5 . . . G5 . . . . .',
+      'A4 . . . . . C5 . . . E5 . . . . .',
+      'F5 . . . . . A5 . . . C6 . . . . .',
+      'G5 . . . . . B5 . . . D6 . . . . .',
+      'E5 . . . . . G5 . . . C6 . . . . .',
+      'D5 . . . . . F5 . . . A5 . . . . .',
+      'C5 . . . . . G5 . . . E5 . . . . .',
+      'C5 - - - - - - - - - - - - - - -',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (loop % 2 === 1 && s === 0 && bar === 4) INST.bell(t, chord.notes[0] + 12, 0.5, 0.3, inst.pump);
+    },
+  },
+
   // a bright gallop for the horse race: D major, a gallop kick and a brass lead
   paddock: {
     title: 'Paddock Gallop',
