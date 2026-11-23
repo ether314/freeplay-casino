@@ -1,7 +1,7 @@
 // Achievements: checked on every change to the store. Each one is earned once, stays earned, and grants a little XP.
 // They read lifetime stats and arcade bests, so earning one never depends on something that can be reset.
 import * as store from '../store.js';
-import { toast } from '../ui.js';
+import { toast, fmt } from '../ui.js';
 import { levelTitle } from './levels.js';
 
 const lvl = (st) => store.levelFor(st.xp);
@@ -33,6 +33,44 @@ export const ACHIEVEMENTS = [
   { id: 'variety-10', name: 'Well travelled', text: 'Play ten different games.', xp: 50, test: (st) => variety(st) >= 10 },
   { id: 'stack-25', name: 'Skyscraper', text: 'Stack 25 slabs in Stack Tower.', xp: 60, test: (st) => (st.arcade.best.stack ?? 0) >= 25 },
 ];
+
+// How far each count-based achievement has got: the value now, its goal, and how to say it. Achievements not listed here
+// (a best score counted once, for example) show no fraction. A met goal unlocks through the normal check, so the
+// fraction is only ever shown while the achievement is still locked.
+const PROGRESS = {
+  'first-round': { goal: 1, value: (st) => st.stats.rounds, unit: 'round' },
+  'first-win': { goal: 1, value: (st) => (st.stats.won > 0 ? 1 : 0), unit: 'win' },
+  'big-hit': { goal: 5000, value: (st) => st.stats.biggestWin, money: true },
+  'high-roller': { goal: 100000, value: (st) => st.stats.wagered, money: true },
+  'rounds-100': { goal: 100, value: (st) => st.stats.rounds, unit: 'rounds' },
+  'rounds-1000': { goal: 1000, value: (st) => st.stats.rounds, unit: 'rounds' },
+  'time-1h': { goal: 60, value: (st) => Math.floor(st.stats.seconds / 60), unit: 'minutes' },
+  'time-10h': { goal: 600, value: (st) => Math.floor(st.stats.seconds / 60), unit: 'minutes' },
+  'daily-3': { goal: 3, value: (st) => st.stats.dailyClaims, unit: 'days' },
+  'daily-30': { goal: 30, value: (st) => st.stats.dailyClaims, unit: 'days' },
+  'level-5': { goal: 5, value: (st) => lvl(st), unit: 'level' },
+  'level-10': { goal: 10, value: (st) => lvl(st), unit: 'level' },
+  'arcade-10': { goal: 10, value: (st) => st.arcade.plays, unit: 'games' },
+  'whack-30': { goal: 30, value: (st) => st.arcade.best.whack ?? 0, unit: 'points' },
+  'whack-100': { goal: 100, value: (st) => st.arcade.best.whack ?? 0, unit: 'points' },
+  'stack-10': { goal: 10, value: (st) => st.arcade.best.stack ?? 0, unit: 'slabs' },
+  'stack-25': { goal: 25, value: (st) => st.arcade.best.stack ?? 0, unit: 'slabs' },
+  'match-100': { goal: 100, value: (st) => st.arcade.best.memory ?? 0, unit: 'points' },
+  'reaction-500': { goal: 500, value: (st) => st.arcade.best.reaction ?? 0, unit: 'points' },
+  'catch-150': { goal: 150, value: (st) => st.arcade.best.catch ?? 0, unit: 'points' },
+  'variety-10': { goal: 10, value: (st) => variety(st), unit: 'games' },
+  'chests-10': { goal: 10, value: (st) => st.stats.chests || 0, unit: 'chests' },
+  sampler: { goal: 4, value: (st) => ['whack', 'stack', 'memory', 'reaction'].filter((id) => st.arcade.best[id] != null).length, unit: 'games' },
+};
+
+/** "12 of 100 rounds" for a locked count-based achievement, or null when it has no fraction. */
+export function achievementProgress(id, st) {
+  const p = PROGRESS[id];
+  if (!p) return null;
+  const value = Math.min(p.value(st) || 0, p.goal);
+  const show = (n) => (p.money ? fmt(n) : n.toLocaleString('en-US'));
+  return { value, goal: p.goal, text: p.money ? `${show(value)} of ${show(p.goal)}` : `${show(value)} of ${show(p.goal)} ${p.unit}` };
+}
 
 export const achievementCount = () => ACHIEVEMENTS.filter((a) => store.hasAchievement(a.id)).length;
 
