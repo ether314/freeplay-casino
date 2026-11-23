@@ -1,6 +1,8 @@
 // Checks which music loop each dice route starts. The two-dice, three-dice and six-symbol rolls play Dice Rally; the other dice
 // games keep Dice Hall. It also prints the mean loudness of the two loops, for balancing (the lane aims for about 0.24 to 0.27).
 // Serves the repo on a free port for the run only. Usage: node tools/playtest/tracks.cjs   (about 30 seconds)
+//   --all   plays every track in TRACKS for two seconds each and fails a track whose mean level is outside 0.2 to 0.35
+//           (about three minutes; each track is measured in three windows and the mean is their average)
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -36,6 +38,36 @@ server.listen(0, '127.0.0.1', async () => {
       const A = await import('/js/audio.js');
       A.setMusic(true);
     });
+    if (process.argv.includes('--all')) {
+      // every track in TRACKS, one mean level each; a track outside 0.2 to 0.35 fails the run
+      report.tracks = await page.evaluate(async () => {
+        const A = await import('/js/audio.js');
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        const out = {};
+        A.setMusic(true);
+        for (const [name, def] of Object.entries(A.TRACK_DEFS)) {
+          A.setTrack(name);
+          await wait(800);
+          // three 2-second windows, because one window reads noisily (the mean is their average)
+          const windows = [];
+          for (let w = 0; w < 3; w++) {
+            let sum = 0; let n = 0; const t0 = performance.now();
+            while (performance.now() - t0 < 2000) { sum += A.getLevel(); n++; await wait(25); }
+            windows.push(sum / n);
+          }
+          const mean = windows.reduce((a, b) => a + b, 0) / windows.length;
+          out[name] = { title: def.title, mean: +mean.toFixed(3), windows: windows.map((m) => +m.toFixed(3)) };
+        }
+        A.setMusic(false);
+        return out;
+      });
+      // the lobby is the reference track (lane notes item 6 decided against changing its gain), so it is reported but not judged
+      report.outside = Object.entries(report.tracks).filter(([k, t]) => k !== 'lobby' && (t.mean < 0.2 || t.mean > 0.35)).map(([k]) => k);
+      report.failed = report.outside;
+      console.log(JSON.stringify(report, null, 1));
+      if (report.outside.length || report.errors.length) process.exitCode = 1;
+      return;
+    }
     for (const id of Object.keys(EXPECT)) {
       await page.evaluate((hash) => { location.hash = hash; }, '#/' + id);
       await page.waitForTimeout(1500);

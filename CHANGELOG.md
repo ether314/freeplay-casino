@@ -582,6 +582,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Dice rolls music:** the two-dice, three-dice and six-symbol games and their boost versions play a new loop, Dice Rally, instead of Dice Hall.
 - **Coin and card music:** Exactly Two (three coins) plays Heads or Tails, and Face Cards, Odd Three and Rising Three (three cards) play Card Room, instead of Dice Hall.
 - **Hold & Win payout:** when the Hold & Win bonus ends, a coin rattle plays once as the payout lands.
+- **Music balance:** Wheel Spin, Your Progress and Pattern Dice were too quiet and are raised; Minefield, Vault Heist and Hold and Win were too loud and are lowered. Every loop now sits in the same range.
 - **Total game music:** the over-or-under, lucky seven and high-total games play a new loop, Total Roll.
 - **Coin game music:** the coin games (Coin Flip, Pick a Coin and the other heads-or-tails games) play a new bouncy loop, Heads or Tails, instead of the Dice Hall track.
 - **Baccarat and Dragon Tiger music:** both play a new waltz, Banker Waltz, instead of the Card Room track.

@@ -566,7 +566,7 @@ const TRACKS = {
   // a tense, low loop for Mines: D minor, a sparse pulse and a low bell, so a reveal feels like a step on a floor
   minefield: {
     title: 'Minefield',
-    gain: 1.5,
+    gain: 0.85, // three windows read about 0.44 at 1.5; this brings the mean to about 0.25
     bpm: 84,
     swing: 0.0,
     bars: 8,
@@ -641,6 +641,7 @@ const TRACKS = {
   // a ticking carousel loop for the wheel: F major, 100 bpm, a marimba lead over a plucked tick
   wheelspin: {
     title: 'Wheel Spin',
+    gain: 2.5, // three windows read about 0.12 at full gain and 0.19 at 2 (the compressor flattens the rise)
     bpm: 100,
     swing: 0.08,
     bars: 8,
@@ -827,6 +828,7 @@ const TRACKS = {
   // a calm loop for the progress page: C major, 80 bpm, a soft piano and a marimba lead, a slow pulse
   progress: {
     title: 'Your Progress',
+    gain: 1.7, // three windows read about 0.15 at full gain
     bpm: 80,
     swing: 0.08,
     bars: 8,
@@ -864,7 +866,7 @@ const TRACKS = {
   // a crisp, patterned loop for the dice games that match faces: A major, 100 bpm, a pluck and a marimba lead
   patterns: {
     title: 'Pattern Dice',
-    gain: 0.9,
+    gain: 1.35, // three windows read about 0.17 at 0.9; this brings the mean to about 0.25
     bpm: 100,
     swing: 0.07,
     bars: 8,
@@ -1081,6 +1083,7 @@ const TRACKS = {
   // heist funk, D minor
   vault: {
     title: 'Vault Heist',
+    gain: 0.55, // three windows read about 0.47 at full gain
     bpm: 112,
     swing: 0.12,
     bars: 8,
@@ -1118,6 +1121,7 @@ const TRACKS = {
   // Vault Heist at a faster pace, for the Hold & Win bonus (the same pattern, 140 bpm)
   vaultbonus: {
     title: 'Hold and Win',
+    gain: 0.5, // three windows read about 0.52 at full gain
     bpm: 140,
     swing: 0.12,
     bars: 8,
