@@ -325,9 +325,11 @@ Open, in order:
 57. DONE (2026-11-23): the music cross-fade. Lobby to Paddock Gallop (horses): the level stays between 0.21 and 0.24 across the
     switch, with no silent samples, and the track changes as it should. The fade is built in: a 0.7 s ramp in `startTrack`,
     and `fadeOut` for the old track.
-58. OPEN: a dice rattle. Before a dice roll the dice could rattle for a moment (short ticks that slow down), so the roll has a
-    lead-in. The dice game already ticks while it rolls; check what the roll sounds like and add the rattle in `js/fx.js`
-    only if the roll has no lead-in.
+58. DECIDED (2026-11-23): no dice rattle. The roll already ticks fourteen times over its duration while the number tumbles
+    (`js/games/dice.js`), which is the lead-in. Nothing added.
+59. DONE (2026-11-23): MEGA WIN. A round that returns thirty times the stake or more shows "MEGA WIN" with 150 coins, as the slot
+    machines already did; ten to thirty times shows "BIG WIN" with 80 (`js/fx.js`, the store watcher). Checked with store
+    rounds: 30x shows MEGA WIN, 12x shows BIG WIN.
 
 
 ## Changes to goal

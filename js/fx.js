@@ -215,8 +215,10 @@ subscribe(() => {
     // plinko: a landing that pays five times the stake or more gets the coin sound on top of the cash-out
     if (stake > 0 && ret >= stake * 5 && ret < stake * 10 && location.hash === '#/plinko') sfx('coins', 20);
     if (stake > 0 && ret >= stake * 10 && performance.now() - lastBigAt > 300) {
-      coinShower(80);
-      winBanner('BIG WIN', ret - stake);
+      // thirty times the stake or more is a mega win, the same as the slot machines show
+      const mega = ret >= stake * 30;
+      coinShower(mega ? 150 : 80);
+      winBanner(mega ? 'MEGA WIN' : 'BIG WIN', ret - stake);
     }
   }, 0);
 });
