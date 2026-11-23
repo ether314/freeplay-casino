@@ -313,6 +313,8 @@ export function mount(root, ctx) {
         })
         .catch((err) => console.error('hero 3D failed', err)),
     );
+  } else {
+    host?.closest('.hero-card')?.classList.add('flat-hero'); // no 3D coming (Save-Data, 2g, no WebGL): the sprite gems are the hero, see scene.css
   }
   return {
     unmount() {

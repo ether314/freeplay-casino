@@ -23,11 +23,6 @@ there are fewer, add concrete ones before starting work.
   If nothing has changed in `js/main.js` by the time this item comes up, re-measure and take the next open item instead of waiting.
 - [ ] A second flatness sweep: after this run's backdrops, rank all routes again at 390 px (`convert shot.png -crop 390x500+0+260 -format "%[fx:standard_deviation]" info:`, the lowest first, in `/tmp`) and take the five flattest that are not already a themed scene. Candidates from the first sweep that were not done: Three Card Poker (felt, but a plain slab), High-Low,
   the Boost dice games, Pick Three, Big Die. Pick the two or three that are weakest to look at, not just lowest by number, and give each a scene and the checks.
-- [ ] A full guard run on `main`: `node tools/assets/check-all.cjs` end to end (about 35 minutes now: assets, 3D flip, hero orbit, reels, fingerprint note, sharpness, weight, contrast on all 146 routes at 1280 px and at 320 px, lobby at both). This session checked each new backdrop on its own routes at three or six widths but has not run the whole suite since the
-  Mines, Keno and Lucky Numbers scenes, the tile rules and the hero change. Record the result in the done log; if anything fails, fixing it is the next item.
-- [ ] The hero's fallback face: with Save-Data or 2g the lobby keeps the rendered sprite gems and never shows the 3D coin. Screenshot the lobby top with `navigator.connection` stubbed (see the test in the done log) at 390 and 1280 px, and judge it as a first impression: if the gems alone look bare next to the 3D version, draw a coin and a glint into the sprite hero (`.hero-gems`
-  in `scene.css`, `sym3('coin', ...)` in `js/lobby.js` is the owner of the markup: ask for nothing, make the smallest change and announce it).
-
 ## Asset index
 
 Every generator in `tools/assets/` and the files it writes. Regenerating is deterministic (seeded) for the plain-Python ones.
@@ -178,3 +173,5 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - The 3D hero waits for the page, and skips slow connections (2026-11-23, found by re-measuring the lo
 - Notes split (2026-11-23): finished entries moved to `art-done.md`, this file keeps the queue, the index of tools and a one-line index of what is done
 - A share card: declined, the app is private and local and has no public address
+- The hero's fallback face (2026-11-23): with Save-Data, 2g or no WebGL the sprite gems are now vivid in their own column
+- A full guard run on main (2026-11-23): all 11 guards pass in 24 minutes

@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby hero looks right without 3D
+
+- Visitors who have Save-Data on, are on a 2g connection or have no WebGL get the lobby hero's rendered gem pictures instead of the 3D coin. At laptop width those pictures were faded to a fifth of their strength behind the text (a rule meant for when they stand in for the 3D coin), which looked like ghosts. They now sit at full strength in the column the coin would have, smaller, clear of the text.
+  Phones, and everyone who gets the 3D hero, see no change.
+- Change: one `else` branch in `js/lobby.js` (a shared ui-lane file) that tags the hero card, and one container-query rule at the end of `css/scene.css`.
+- Checked: the lobby hero at 1280 px with Save-Data stubbed and normal, side by side. Not checked: a real device with Save-Data on, tablet widths between 421 and 620 px card width other than the laptop case.
+
 ## Art lane: the lobby's 3D hero waits for the page and skips slow connections
 
 - The spinning 3D coin and gems at the top of the lobby used to start downloading (about 450 KB) as soon as the lobby appeared, competing with the game tiles' pictures. It now starts once the page has finished loading and the browser is idle, so the tiles' pictures arrive first (about 0.45 s sooner on a 1.6 Mbit/s, 150 ms connection), and it does not start at all for visitors who have turned on Save-Data or are on a 2g connection:

@@ -219,3 +219,13 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .art.art-mines { background: url('../assets/bg-mines.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #5b3fd0, #1a0f4a 72%); }
 .art.art-keno { background: url('../assets/bg-keno.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #1f9a6a, #0a3a2c 72%); }
 .art.art-lottery { background: url('../assets/bg-lucky.svg') center 38% / cover no-repeat, radial-gradient(circle at 50% 42%, #3a2a7a, #0a0620 72%); }
+
+/* The hero without 3D (art lane): with Save-Data, a 2g connection or no WebGL the lobby keeps its sprite gems (see `.flat-hero` in js/lobby.js). At the laptop width the narrow-card rule in app.css fades them to 0.2 behind the copy,
+   which suits a stand-in for the 3D coin but leaves nothing to look at when it is all there is. Give them the column the 3D coin would have, at full brightness, and a smaller size so they stay clear of the copy (max 60% wide). */
+@container (min-width: 421px) and (max-width: 620px) {
+  .hero-card.flat-hero .hero-gems { opacity: 1; width: 40%; right: 6px; }
+  .hero-card.flat-hero .hero-gems .g1 { width: 96px; right: 100px; top: 22px; }
+  .hero-card.flat-hero .hero-gems .g2 { width: 82px; right: 6px; top: 10px; }
+  .hero-card.flat-hero .hero-gems .g3 { width: 84px; right: 10px; bottom: 12px; }
+  .hero-card.flat-hero .hero-gems .g4 { width: 72px; right: 108px; bottom: 8px; }
+}
