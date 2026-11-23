@@ -51,6 +51,8 @@ been done from `js/fx.js` instead (items 26, 48, 49), with no change to those fi
 
 - f60b5f8, full run (23 routes): no page or console errors. Roulette got 0 clicks and the `sins` route is not a real
   route (use `pride`), so neither result hook was exercised. Pushed before the run finished, on the owner's instruction.
+- 2026-11-23, after the result pulse (40d7988): the whole lobby, 196 routes, in five foreground batches of 40 at 12 jobs with
+  `SMOKE_STRICT=1`: no page or console errors. The fourth full run; the three before it are above and in the changelog.
 
 ## Glow pass (headless, about 10 rounds per route, 22 routes)
 
