@@ -221,3 +221,10 @@ in the lobby and its simulator matches the README.
 ## Goal changes
 
 - None. The slot type was missing in the first pass; Triple Seven fills it, so the goal is unchanged.
+
+## Backlog (round after the banner rule)
+
+- [x] `tools/check-blurbs.mjs`: each lobby blurb's return figure agrees with its README row at the blurb's own precision (161 checked, 0 mismatches; Star Double's 96.175% rounds to its blurb's 96.18%).
+- [x] Simulator check after the latest boosts: 92 pass, 0 fail, 0 error, 10 with no exact figure.
+- [ ] Second full regression (`GAMES=all`, started after the banner change; progress file `scratchpad/regress-2.jsonl`). Read the final result and record it here: count of routes, errors, and any route that needs a custom check.
+- [ ] Star Double Boost: stars are wild and double a win. Find a player-favoured paytable that lands exactly on 102% with its simulator (`tools/simulate-stardouble.mjs`), then wire it like the other boosts.
