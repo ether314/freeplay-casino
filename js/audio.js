@@ -1565,6 +1565,13 @@ const SFX = {
       SFX.coins(t + 0.2, 60);
     }
   },
+  // anticipation (Gem Rush, art lane 2026-11-23): a riser under the last drum while it turns slowly (ms = how long it runs), then a thump
+  tension(t, ms = 1000) {
+    const total = Math.max(0.3, ms / 1000);
+    tone(t, total, fxBus, { type: 'sawtooth', f: 196, slide: 784, gain: 0.06, a: total * 0.7, d: total, s: 0.25, r: 0.1, lp: 1800 });
+    for (let i = 0; i < Math.floor(total * 9); i++) tone(t + i / 9, 0.03, fxBus, { type: 'square', f: 1400 + i * 35, gain: 0.025 + i * 0.002, d: 0.02, s: 0.001, r: 0.01 });
+    DRUM.kick(t + total, 0.9, fxBus);
+  },
   // a cash out: a quick rising bell run
   cashout(t) {
     [72, 76, 79, 84].forEach((m, i) => INST.bell(t + i * 0.06, m, 0.35, 0.7, fxBus));
