@@ -11,7 +11,18 @@ const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const ROLL_MS = 900;
 
+/** The base game: Odd Die at 96%. */
 export function mount(root, ctx) {
+  return mountOddDie(root, ctx, {
+    pay: PAY,
+    title: 'Odd Die',
+    subtitle: 'One die · 96% return',
+    note: 'One die. An odd face (1, 3 or 5) pays 0.92 to 1 on your stake, with the stake back. An even face loses. The return is 96% on average. Play money.',
+  });
+}
+
+/** Shared by Odd Die (96%) and its player-favoured variant: same coins and rule, different pay and labels. */
+export function mountOddDie(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -61,7 +72,7 @@ export function mount(root, ctx) {
     }
     dieEl.textContent = FACES[face - 1];
     const won = isOddFace(face);
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (!won) {
@@ -91,11 +102,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game odddie' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Odd Die' }), h('span', { class: 'muted small', text: 'One die · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, dieEl), message),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Odd face · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Even face · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Odd face · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Even face · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'One die. An odd face (1, 3 or 5) pays 0.92 to 1 on your stake, with the stake back. An even face loses. The return is 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
