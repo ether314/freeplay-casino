@@ -265,6 +265,8 @@ Open, in order:
 38. INCONCLUSIVE (2026-11-23): touch. A tap on a lobby tile (touch emulation) peaks at 0.035, against 0.071 for a mouse click.
     The tap also navigates at once, so the peak does not separate one click from two sounds. The code skips the hover tick for
     touch (`e.pointerType !== 'mouse'`), but that is not confirmed by measurement. Needs a per-sound count to close.
+39. OPEN: a sound-event log for tests. Add an opt-in list in `js/audio.js` (off by default, `window.__sfxLog` when a test turns it
+    on) that records each `sfx` name and time. Tests can then count sounds per event, which closes item 38.
 
 
 ## Changes to goal
