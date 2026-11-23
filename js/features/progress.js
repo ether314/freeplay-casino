@@ -17,6 +17,35 @@ const levelBar = (xp) => {
   return { level, pct, now: xp - from, need: to - from };
 };
 
+/** Totals per local day from the chip ledger: bets, wins, net (wins minus bets) and daily top-ups. Newest day first.
+ *  Top-ups are not part of net: they are play money added by the daily tokens, not something won at a table. */
+export function dailyTotals(history) {
+  const byDay = new Map();
+  for (const e of history) {
+    const d = new Date(e.t);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const row = byDay.get(key) || { key, label: d.toLocaleDateString([], { month: 'short', day: 'numeric' }), wagered: 0, won: 0, topups: 0 };
+    if (e.k === 'bet') row.wagered += e.a;
+    else if (e.k === 'win') row.won += e.a;
+    else if (e.k === 'claim') row.topups += e.a;
+    byDay.set(key, row);
+  }
+  return [...byDay.values()]
+    .map((r) => ({ ...r, net: r.won - r.wagered }))
+    .sort((a, b) => (a.key < b.key ? 1 : a.key > b.key ? -1 : 0));
+}
+
+/** One row per local day: bets, wins, net and top-ups. Empty until there is some history. */
+function dayTable(days) {
+  if (!days.length) return null;
+  const head = h('tr', {}, h('th', { text: 'Day' }), h('th', { class: 'num', text: 'Wagered' }), h('th', { class: 'num', text: 'Won' }), h('th', { class: 'num', text: 'Net' }), h('th', { class: 'num', text: 'Tokens added' }));
+  const rows = days.map((d) => {
+    const cls = 'num ' + (d.net > 0 ? 'up' : d.net < 0 ? 'down' : '');
+    return h('tr', {}, h('td', { text: d.label }), h('td', { class: 'num', text: fmt(d.wagered) }), h('td', { class: 'num', text: fmt(d.won) }), h('td', { class: cls, text: fmtSigned(d.net) }), h('td', { class: 'num', text: fmt(d.topups) }));
+  });
+  return h('div', { class: 'pg-table-wrap pg-days' }, h('table', { class: 'pg-table' }, h('thead', {}, head), h('tbody', {}, rows)));
+}
+
 function challengeLine() {
   const c = store.challenge();
   if (c.done) return 'Done today. The next challenge is tomorrow.';
@@ -67,6 +96,7 @@ export function mount(root, ctx) {
     const st = store.getState();
     const lb = levelBar(st.xp);
     const history = store.getHistory().filter((e) => filter === 'all' || e.k === filter).slice(0, 40);
+    const days = dailyTotals(store.getHistory());
     const filterBtns = [['all', 'All'], ['bet', 'Bets'], ['win', 'Wins'], ['claim', 'Daily tokens']].map(([id, label]) =>
       h('button', { class: 'btn btn-ghost pg-filter' + (filter === id ? ' on' : ''), 'aria-pressed': filter === id ? 'true' : 'false', text: label, onclick: () => { filter = id; render(); } }),
     );
@@ -173,6 +203,7 @@ export function mount(root, ctx) {
       ),
       h('h3', { class: 'pg-h3', text: 'Chip history' }),
       h('p', { class: 'muted small', text: `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser, newest first. Shows up to 40.` }),
+      dayTable(days),
       h('div', { class: 'pg-filters' }, filterBtns),
       history.length
         ? h('div', { class: 'pg-table-wrap pg-history' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'When' }), h('th', { text: 'Move' }), h('th', { text: 'Where' }), h('th', { text: 'Amount' }), h('th', { text: 'Balance after' }))), h('tbody', {}, rows)))

@@ -1311,6 +1311,11 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - The road and the zone glow have not been checked on a touch device.
 ## Features lane: mini-games and player progress
 
+### Added: progress details
+
+- **Your games:** the Progress page lists the ten most played table games with rounds, net and biggest win.
+- **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
+
 ### Added: arcade mini-games (points and XP only, no tokens)
 
 - **Whack-a-Gem:** nine holes, 30 seconds. Gems are worth 10, crowns 30, bombs cost 15. Misses are free.

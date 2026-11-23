@@ -247,6 +247,26 @@ const scenarios = {
     t.check('mini-games are not tallied as table games', !('whack' in ((await state(page)).games || {})));
   },
 
+  async daydigest(t) {
+    // Seeded history across two local days. Today: two bets and no win. Yesterday: a bet, a win and a daily top-up.
+    const noon = (daysAgo) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - daysAgo); return d.getTime(); };
+    const page = await t.page({ seed: { history: [
+      { t: noon(1), k: 'claim', g: null, a: 500, b: 10500 },
+      { t: noon(1), k: 'bet', g: 'dice', a: 500, b: 10000 },
+      { t: noon(1) + 1000, k: 'win', g: 'dice', a: 990, b: 10990 },
+      { t: noon(0), k: 'bet', g: 'dice', a: 1000, b: 9990 },
+      { t: noon(0) + 1000, k: 'bet', g: 'dice', a: 500, b: 9490 },
+    ] } });
+    await open(page, t.base, '#/progress');
+    const cents = (cell) => { const v = cell.replace(/[^\d.\u2212+-]/g, '').replace('\u2212', '-'); return Math.round(parseFloat(v || '0') * 100); };
+    const rows = await page.locator('.pg-days tbody tr').evaluateAll((trs) => trs.map((tr) => [...tr.children].map((td) => td.textContent)));
+    t.check('one row per day', rows.length === 2, JSON.stringify(rows));
+    const [today, yesterday] = rows;
+    t.check('today: 1500 wagered, nothing won, net -1500', today && cents(today[1]) === 1500 && cents(today[2]) === 0 && cents(today[3]) === -1500, JSON.stringify(today));
+    t.check('yesterday: 500 wagered, 990 won, net +490, 500 added', yesterday && cents(yesterday[1]) === 500 && cents(yesterday[2]) === 990 && cents(yesterday[3]) === 490 && cents(yesterday[4]) === 500, JSON.stringify(yesterday));
+    t.check('newest day first', rows[0] && rows[0][0] !== rows[1][0]);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
