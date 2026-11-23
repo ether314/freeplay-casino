@@ -1,0 +1,133 @@
+// Checks the feel goal route by route: does each game make a sound when a round starts and a sound when it resolves, and does
+// its result glow (fx-win or fx-lose) appear? Plays six rounds per route, the way the smoke test does, with the sound log
+// (window.__sfxLog) and a glow log turned on. Results are random, so a route with no win in six rounds shows only its loss
+// cues; a gap is a route with no round sound, no result sound, or no glow at all.
+// Serves the repo on a free port for the run only.
+// Usage: GAMES=slotsboost,dice node tools/playtest/feelcover.cjs     GAMES=all for every lobby route
+//   SMOKE_JOBS=6     routes played at once (default 6)
+//   PROGRESS=<file>  appends one JSON line per finished route, which survives a kill
+// A run of about 20 routes takes about four minutes; split longer lists into batches, or give PROGRESS and run in the background.
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
+const ACTIONS = ['Spin', 'Roll', 'Race', 'Flip', 'Deal', 'Drop', 'Buy card', 'Play', 'Start', 'Bet', 'Quick pick', 'Reveal all'];
+// controls the extra presses leave alone: navigation, settings, help and the way out
+const DENY = /back|home|menu|sound|turbo|auto|limit|break|reset|help|close|cancel|exit|rules|how|info|quit|buy/i;
+const PLAIN = new Set(['click', 'chip', 'tick']); // the button and hover sounds, which do not count as a round sound
+const RESULT = new Set(['win', 'lose', 'bust', 'chime', 'coins', 'cashout', 'big', 'bonus', 'scratch', 'coin', 'wheel', 'respin']);
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+const GAMES = (process.env.GAMES || '').split(',').filter(Boolean);
+if (!GAMES.length) {
+  console.error('Set GAMES to a comma-separated list of route ids, for example GAMES=dice,slots, or GAMES=all');
+  process.exit(2);
+}
+const PROGRESS = process.env.PROGRESS;
+const JOBS = Math.max(1, Number(process.env.SMOKE_JOBS) || 6);
+
+async function lobbyIds(browser, base) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(base + '#/', { waitUntil: 'load' });
+  await page.waitForSelector('a.tile', { timeout: 15000 });
+  const ids = await page.$$eval('a.tile', (els) => [...new Set(els.map((e) => (e.getAttribute('href') || '').replace(/^#\//, '')).filter(Boolean))]);
+  await page.close();
+  return ids;
+}
+
+async function playOne(browser, base, id) {
+  const errors = [];
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+  // logs start before the page's own scripts, so the first round is counted too
+  await page.addInitScript(() => {
+    window.__sfxLog = [];
+    window.__glowLog = [];
+    new MutationObserver((records) => {
+      for (const r of records) {
+        const c = r.target.classList;
+        if (c && c.contains('fx-win')) window.__glowLog.push('fx-win');
+        if (c && c.contains('fx-lose')) window.__glowLog.push('fx-lose');
+        // mini-games animate with score pops and penalty shakes instead of a result glow
+        if (c && c.contains('mg-pop')) window.__glowLog.push('mg-pop');
+        if (c && c.contains('mg-hurt')) window.__glowLog.push('mg-hurt');
+      }
+    }).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  });
+  await page.goto(base + '#/' + id, { waitUntil: 'load' });
+  await page.waitForTimeout(700);
+  let actions = 0; // round buttons really pressed; a route with none was not driven, so silence there proves nothing
+  for (let round = 0; round < 6; round++) {
+    await page.locator('.chip.c500').first().click({ timeout: 1500 }).catch(() => {});
+    if (id === 'keno') await page.locator('button', { hasText: 'Quick pick' }).first().click({ timeout: 1500 }).catch(() => {});
+    for (const label of ACTIONS) {
+      const btn = page.locator('button', { hasText: new RegExp('^\\s*' + label + '\\s*$', 'i') }).filter({ hasNot: page.locator('[disabled]') }).first();
+      const enabled = await btn.isEnabled({ timeout: 300 }).catch(() => false);
+      const visible = await btn.isVisible({ timeout: 300 }).catch(() => false);
+      if (enabled && visible) {
+        if (await btn.click({ timeout: 1500 }).then(() => true, () => false)) actions++;
+        break;
+      }
+    }
+    if (id === 'mines') for (let c = 0; c < 4; c++) await page.locator('.mn-cell:not([disabled])').nth(c).click({ timeout: 800 }).catch(() => {});
+    // multi-step games need a pick before the round can resolve, so press up to two other enabled controls in the game view
+    const others = page.locator('#main button:not([disabled])').filter({ hasNotText: DENY });
+    for (let i = 0; i < 2; i++) {
+      const n = await others.count().catch(() => 0);
+      if (!n) break;
+      const b = others.nth(Math.floor(Math.random() * n));
+      if (await b.isVisible({ timeout: 200 }).catch(() => false)) await b.click({ timeout: 800 }).then(() => { actions++; }, () => {});
+    }
+    await page.waitForTimeout(id === 'slots' || id === 'slotsboost' || id === 'vaultboost' || id === 'vaultrush' ? 2500 : 1500);
+  }
+  const logs = await page.evaluate(() => ({ sounds: window.__sfxLog.map((c) => c.name), glows: window.__glowLog }));
+  await page.close();
+  const names = [...new Set(logs.sounds)];
+  const roundSound = names.some((n) => !PLAIN.has(n));
+  const resultSound = names.some((n) => RESULT.has(n));
+  const count = (k) => logs.glows.filter((g) => g === k).length;
+  const glow = { win: count('fx-win'), lose: count('fx-lose'), pop: count('mg-pop'), hurt: count('mg-hurt') };
+  const gaps = [];
+  if (!roundSound) gaps.push('no round sound');
+  if (!resultSound) gaps.push('no result sound');
+  if (glow.win + glow.lose + glow.pop + glow.hurt === 0) gaps.push('no animation');
+  if (actions === 0) return { driven: false, sounds: names, glow, gaps: [], errors: errors.length ? errors.slice(0, 3) : 'none' };
+  return { driven: true, actions, sounds: names, glow, gaps, errors: errors.length ? errors.slice(0, 3) : 'none' };
+}
+
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+  const report = {};
+  try {
+    const ids = GAMES.length === 1 && GAMES[0] === 'all' ? await lobbyIds(browser, base) : GAMES;
+    const queue = [...ids];
+    const results = {};
+    const worker = async () => {
+      while (queue.length) {
+        const id = queue.shift();
+        try {
+          results[id] = await playOne(browser, base, id);
+        } catch (e) {
+          results[id] = { driven: true, sounds: [], glow: { win: 0, lose: 0 }, gaps: ['fatal: ' + e.message], errors: ['fatal'] };
+        }
+        if (PROGRESS) fs.appendFileSync(PROGRESS, JSON.stringify({ id, ...results[id] }) + '\n');
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(JOBS, queue.length) }, worker));
+    for (const id of ids) report[id] = results[id];
+  } finally {
+    await browser.close();
+    server.close();
+    const gapRoutes = Object.entries(report).filter(([, r]) => r.driven && r.gaps.length).map(([id, r]) => `${id} (${r.gaps.join(', ')})`);
+    const undriven = Object.entries(report).filter(([, r]) => r.driven === false).map(([id]) => id);
+    console.log(JSON.stringify({ routes: report, gaps: gapRoutes, undriven }, null, 1));
+    if (gapRoutes.length) process.exitCode = 1;
+  }
+});

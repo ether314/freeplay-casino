@@ -446,11 +446,25 @@ Open, in order:
 89. DONE (2026-11-23): revisited item 6. The lobby read about 0.34 against game loops at 0.23 to 0.30, so the first screen was the
     loudest. Decision: `gain: 0.85` on the lobby (rejected: leave it, since the readings were in the band's upper edge and the
     game loops are the larger share of play). Now 0.295 (three windows: 0.31, 0.30, 0.27). Check: `--all`, no track outside 0.2 to 0.35.
-90. OPEN: a coverage check for the done-when rule. `tools/playtest/feelcover.cjs` plays each major game route for six rounds, with
-    `window.__sfxLog` on, and lists the sounds each route fires. A route with no spin or roll sound, or no result sound (win or
-    loss), is a gap. Check: the script prints one line per major game, and a route it flags is either fixed or listed under Blocked.
-91. OPEN: fix the gaps item 90 finds, with the smallest change: a one-line `sfx` or `resultGlow` call in the game's file (a minimal
-    games-lane change, named in the commit message), or a watcher in `js/fx.js`. Check: `feelcover.cjs` reports no gap for any major game.
+90. DONE (2026-11-23): a coverage check, `tools/playtest/feelcover.cjs` (six rounds per route, `window.__sfxLog` and a glow log on;
+    `GAMES=all` or a list, `SMOKE_JOBS`, `PROGRESS`). The first full run drove 164 of 196 routes: it pressed only the round button,
+    so 32 were never pressed, and 19 went quiet. The second run also presses up to two other controls in `#main` each round; that
+    drove all but blackjack, and left 17 flagged. 178 routes passed a run with a round sound, a result sound and an animation.
+    The 17: no animation at all (echo, gemstack, reaction, catch, coinpusher, gembreaker, pachinko, penalty; sounds are present, so
+    this is the glow, pop and shake classes only, and a canvas or CSS animation would not show here: item 91). No sound or animation
+    after six rounds, so the driver stopped before a result (lockpick, lottery, stack, bingo, gemswap, marbles, pickthreeboost,
+    suithuntboost: item 92). Memory has sounds but no result sound: no pair matched in six rounds (item 92). Blackjack was not driven.
+    The boost variants of ladder, pick box, star pair, vault key and coin streak have no sound calls of their own: they share the base
+    game's `mount` function, so they are not gaps.
+91. OPEN: animation on the eight games that make sound but show no glow, pop or shake (echo, gemstack, reaction, catch, coinpusher,
+    gembreaker, pachinko, penalty). First look at each game's own result element on a win and a loss, since a canvas or CSS change
+    would not show in the class count. Only where nothing changes, add a result pulse: a watcher in `js/fx.js`, or a one-line
+    `resultGlow` call in the game's file (a minimal games-lane change, named in the commit message). Check: `feelcover.cjs` lists
+    none of the eight under "no animation".
+92. OPEN: drive the routes the check cannot finish: lockpick, lottery, stack (a drop needs Space or a tap on `.mg-board`), bingo,
+    gemswap, marbles, pickthreeboost, suithuntboost, memory (a pair must match), and blackjack (the bet chip and Deal are not
+    reached). Add one small step per family to `feelcover.cjs`, then rerun. Check: every route is driven, and any still silent
+    goes to item 91.
 
 
 ## Changes to goal
