@@ -89,9 +89,11 @@ server.listen(0, '127.0.0.1', async () => {
       }
       return [...names];
     });
-    for (const want of ['gr-settle', 'gr-glint', 'gr-streak', 'gr-rumble', 'gr-starturn', 'gr-crownflare', 'gr-plaque-shine']) check(keyframes.includes(want), `the motion ${want} is loaded`);
+    for (const want of ['gr-settle', 'gr-glint', 'gr-streak', 'gr-rumble', 'gr-starturn', 'gr-crownflare', 'gr-plaque-shine', 'gr-halo']) check(keyframes.includes(want), `the motion ${want} is loaded`);
     const rumble = await page.$eval('.machine-gem-rush .cabinet', (c) => { c.classList.add('big-win'); const n = getComputedStyle(c).animationName; c.classList.remove('big-win'); return n; });
     check(rumble === 'gr-rumble', `a big win rumbles the cabinet (animation: ${rumble})`);
+    const halo = await page.$eval('.machine-gem-rush .cabinet', (c) => { c.classList.add('big-win'); const n = getComputedStyle(c.querySelector('.plaque')).animationName; c.classList.remove('big-win'); return n; });
+    check(halo === 'gr-halo', `a big win flares the plaque halo (animation: ${halo})`);
     const line = await page.$eval('.machine-gem-rush .win-lines', (el) => el.textContent.trim());
     check(line.length > 0 && !/Spinning/.test(line), `a spin shows its result (last: "${line.slice(0, 60)}")`);
 
