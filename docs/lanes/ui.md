@@ -30,8 +30,10 @@ empty, run the audit and the screenshot review loop and add what they find.
 5. **Minigame headers vs game headers.** Check: `shots --ids lockpick,pickrank,wheel --widths 1024 --folds 1`: the minigame
    header (`.mg-head`, a pill back button and no subtitle line) looks different from the game header (`.game-head`). Decide
    whether to match them with a rule in `css/app.css`, or to leave the minigame style; either way write the decision here.
-6. **Sound panel on phones.** Check: at 390 px, open the sound panel (press the sound options button): it must sit under the
-   top bar, not cover "Your numbers", and close with Escape or a tap outside. Screenshot with the panel open.
+7. **Sound panel: keyboard path.** Check: with the options button focused, Enter opens the panel; Tab moves into its
+   checkboxes and the volume slider with a visible focus outline; Escape closes it and returns focus to the options button.
+8. **Toast on phones.** Check: at 390 px, trigger a toast (for example a Quick pick on Keno or a Clear with bets placed), take
+   a screenshot during the toast: it must not cover the main action button (Roll, Spin, Deal, Flip) or the bet row.
 
 
 Review cursor: samehalfboost
@@ -51,6 +53,7 @@ Review cursor: samehalfboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Sound panel on phones (item 6): opens under the top bar at 320 and 390 px, clear of "Your numbers". Escape did not close it; added one shared-file listener in `js/main.js` (Escape closes the panel and returns focus to the options button). Retested: closes at both widths.
 - 2026-11-23: Section 3 items done: tile art at 320 px (clean: badges, art and PLAY inside the frames; the filter chips wrap into a ragged set of rows, which is acceptable); lobby Tab order (219 controls reached in order, no backward jumps, none missing); game headers at 1024 px (six screens, clean, except the minigame header style noted in item 5).
 - 2026-11-23: Keyboard at 320 px clean on 206 screens (section 3 item 5, done). Small text at 320 px: no visible text under 12 px on any of 205 routes (item 6, done). Items renumbered: lap 5 stays item 4; the new items 5 to 7 are the tile art at 320, the lobby Tab order and the game headers at 1024.
 - 2026-11-23: Contrast at 320 px: clean on 206 screens (section 3 item 8, done). Added items 5 and 6 (keyboard and small text at 320 px).

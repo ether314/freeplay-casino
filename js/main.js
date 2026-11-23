@@ -774,6 +774,10 @@ function soundControl() {
   document.addEventListener('pointerdown', (e) => {
     if (!panel.hidden && !wrap.contains(e.target)) setOpen(false);
   });
+  // Escape closes the panel and gives focus back to the options button (the keyboard way out of a popover)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !panel.hidden) { setOpen(false); more.focus(); }
+  });
   music.addEventListener('change', () => audio.setMusic(music.checked));
   fx.addEventListener('change', () => audio.setFx(fx.checked));
   vol.addEventListener('input', () => audio.setVolume(vol.value / 100));
