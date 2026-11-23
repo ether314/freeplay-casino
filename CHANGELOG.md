@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby's 3D hero waits for the page and skips slow connections
+
+- The spinning 3D coin and gems at the top of the lobby used to start downloading (about 450 KB) as soon as the lobby appeared, competing with the game tiles' pictures. It now starts once the page has finished loading and the browser is idle, so the tiles' pictures arrive first (about 0.45 s sooner on a 1.6 Mbit/s, 150 ms connection), and it does not start at all for visitors who have turned on Save-Data or are on a 2g connection:
+  they keep the rendered gem pictures and save 450 KB. On a fast connection the hero turns 3D no later than before.
+- Change: two small helpers in `js/three-kit.js` and the hero block of `js/lobby.js` (a shared ui-lane file, about 15 lines). `tools/assets/paint.cjs` also reports when a route's pictures have decoded.
+- Checked: three.js is fetched and the hero is 3D on a normal and a 3g connection, and is not fetched on Save-Data, 2g or slow-2g (sprite gems stay, no page errors); the hero-orbit guard passes at 1280 and 390 px; the lobby's layout fingerprint is unchanged. Not checked: a real phone on a real mobile network.
+
 ## Art lane: Mines, Keno and Lucky Numbers tiles show their scenes
 
 - The lobby tiles for Mines (a rock face with ore veins), Keno (a marquee, which also makes the tile violet like its game instead of green) and Lucky Numbers (a field of clovers) now show the scene of the game they open. Their drawn tiles, balls and numbers are unchanged. Three rules at the end of `css/scene.css`; no new files.

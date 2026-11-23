@@ -126,3 +126,29 @@ export function fitToContainer(container, renderer, onSize) {
 export const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 export const easeOutBack = (t, c1 = 1.15) => 1 + (c1 + 1) * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
 export const mod = (n, m) => ((n % m) + m) % m;
+
+/** False when the visitor has asked to save data or is on a 2g connection: the 3D hero (three.js and three models, about 450 KB) is a luxury there, and the lobby keeps its sprite gems. */
+export function canAffordHero3D() {
+  const c = navigator.connection;
+  return !(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')));
+}
+
+/** Calls `fn` once the page has finished loading and the browser is idle (at the latest 2.5 s after that), so decoration waits behind the content. Returns a function that cancels it. */
+export function whenIdle(fn) {
+  let cancel = () => {};
+  const idle = () => {
+    if (typeof requestIdleCallback === 'function') {
+      const id = requestIdleCallback(fn, { timeout: 2500 });
+      cancel = () => cancelIdleCallback(id);
+    } else {
+      const id = setTimeout(fn, 1200);
+      cancel = () => clearTimeout(id);
+    }
+  };
+  if (document.readyState === 'complete') idle();
+  else {
+    addEventListener('load', idle, { once: true });
+    cancel = () => removeEventListener('load', idle);
+  }
+  return () => cancel();
+}

@@ -5,6 +5,7 @@
 // HTTP/2 the gap between many small files and few is smaller, and this tool does not measure that). Prints the median and range of both times.
 //
 // "First paint" is `first-contentful-paint`. "On screen" is the first moment the app's `<main id="main">` has a child and is at least 50 px tall, polled every 20 ms from before the page's scripts run.
+// "Pictures" is the first moment after that when every `<img>` in `#main` has decoded (a route with none prints a dash): the lobby tiles' art arriving, which is what the visitor is waiting to look at.
 //
 // Usage: node tools/assets/paint.cjs [--dir=.] [--runs=5] [--profile=fast3g|slow4g] [routeId ...]      (the id - is the lobby; default: dice)
 // --dir serves another copy of the repo (`git archive <commit> | tar -x -C /tmp/x`), which is how two versions are compared. Run it from the repo root. Needs Playwright with Chromium.
@@ -46,16 +47,20 @@ server.listen(0, '127.0.0.1', async () => {
   const ms = (n) => String(Math.round(n)).padStart(5);
   console.log(`${path.relative(process.cwd(), dir) || '.'}  ${profile}, ${runs} cold load(s) per route, gzip as nginx.conf, HTTP/1.1`);
   for (const id of routes) {
-    const first = [], ready = [];
+    const first = [], ready = [], pics = [];
     let requests = 0;
     for (let i = 0; i < runs; i++) {
       const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
       const page = await ctx.newPage();
       await page.addInitScript(() => {
         window.__ready = null;
+        window.__pics = null;
         const t = setInterval(() => {
           const v = document.getElementById('main');
-          if (v && v.children.length && v.getBoundingClientRect().height > 50) { window.__ready = performance.now(); clearInterval(t); }
+          if (v && v.children.length && v.getBoundingClientRect().height > 50 && window.__ready === null) window.__ready = performance.now();
+          const imgs = v ? [...v.querySelectorAll('img')] : [];
+          if (window.__ready !== null && window.__pics === null && imgs.length && imgs.every((i) => i.complete && i.naturalWidth)) window.__pics = performance.now();
+          if (window.__ready !== null && window.__pics !== null) clearInterval(t);
         }, 20);
       });
       const cdp = await ctx.newCDPSession(page);
@@ -67,10 +72,12 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length > 0 && window.__ready !== null, null, { timeout: 180000 });
       first.push(await page.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0].startTime));
       ready.push(await page.evaluate(() => window.__ready));
+      await page.waitForFunction(() => window.__pics !== null, null, { timeout: 8000 }).catch(() => {}); // a route with no pictures never sets it
+      pics.push(await page.evaluate(() => window.__pics));
       requests = n;
       await ctx.close();
     }
-    console.log(`${(id || '(lobby)').padEnd(14)} first paint ${ms(median(first))} ms (${ms(Math.min(...first)).trim()} to ${ms(Math.max(...first)).trim()})   on screen ${ms(median(ready))} ms (${ms(Math.min(...ready)).trim()} to ${ms(Math.max(...ready)).trim()})   ${requests} requests`);
+    console.log(`${(id || '(lobby)').padEnd(14)} first paint ${ms(median(first))} ms (${ms(Math.min(...first)).trim()} to ${ms(Math.max(...first)).trim()})   on screen ${ms(median(ready))} ms (${ms(Math.min(...ready)).trim()} to ${ms(Math.max(...ready)).trim()})   ${pics.every((p) => p === null) ? 'pictures      -' : `pictures ${ms(median(pics.filter((p) => p !== null)))} ms`}   ${requests} requests`);
   }
   await browser.close();
   server.close();

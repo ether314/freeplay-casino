@@ -1,7 +1,7 @@
 // The lobby: hero banner, once-a-day tokens card, category filter and the game tiles.
 import { h, s, fmt, toast } from './ui.js';
 import { DAILY_COINS } from './store.js';
-import { webglAvailable } from './three-kit.js';
+import { webglAvailable, canAffordHero3D, whenIdle } from './three-kit.js';
 import { progressCard } from './features/progress.js';
 
 const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbols/${n}.svg`, alt: '', draggable: 'false' });
@@ -300,19 +300,24 @@ export function mount(root, ctx) {
   let hero = null;
   let alive = true;
   const host = root.querySelector('.hero-3d');
-  if (host && webglAvailable()) {
-    import('./hero3d.js')
-      .then((m) => m.mountHero3D(host))
-      .then((api) => {
-        if (!alive) return api.dispose();
-        hero = api;
-        host.closest('.hero-card')?.classList.add('has3d');
-      })
-      .catch((err) => console.error('hero 3D failed', err));
+  // The 3D hero is decoration: it starts once the page has loaded and the browser is idle, so the tiles' art gets the connection first, and not at all on Save-Data or 2g (the sprite gems stay).
+  let cancelHero = () => {};
+  if (host && webglAvailable() && canAffordHero3D()) {
+    cancelHero = whenIdle(() =>
+      import('./hero3d.js')
+        .then((m) => m.mountHero3D(host))
+        .then((api) => {
+          if (!alive) return api.dispose();
+          hero = api;
+          host.closest('.hero-card')?.classList.add('has3d');
+        })
+        .catch((err) => console.error('hero 3D failed', err)),
+    );
   }
   return {
     unmount() {
       alive = false;
+      cancelHero();
       hero?.dispose();
       progress.dispose();
     },
