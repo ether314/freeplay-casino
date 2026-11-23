@@ -619,7 +619,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, one hundred and forty-seven new games
+## Unreleased: games lane, one hundred and forty-nine new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -809,6 +809,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Win banners follow the feel lane's rule.** `js/fx.js` shows the big-win banner for a round that returns ten times the stake or more. Most games also called `winBanner` on every win, so the banner covered the next button for about four seconds after most wins (No Six: 58% of rounds; Coin Flip: half). Now 85 call sites in `js/games/` check `ret >= 10 * stake` first, the same rule. The other call sites already test a big-win threshold, and four were moved to the same rule: Three Card Poker and Roulette (from 4× and 8×), Lucky Five (from a profit of 40 to 10 stake multiples), and Blackjack, whose natural pays 1.5:1 and so loses its banner (the coin shower stays). Smoke test on the changed games: no errors.
 - **Ace Hunt** shows its full-screen win banner only for wins of 20× or more: an ace (about one round in 13) pays 11.5×, so it used to cover the Draw button after most aces. Found by the headless Draw check.
 - **Star Double Boost**: seven 190:1, bar 36:1, bell 18:1, cherry 9.5:1 and three stars 355:1 (a star-doubled line pays double, as in Star Double). Return 102.0000%, exact over all 8,000 reel stops (`tools/simulate-stardouble.mjs`).
+- **Pick a Rank** and **Pick a Rank Boost** (table, cards): choose one rank; two cards of your rank (1 pair in 221) pays 211.16:1, or 224.42:1 for the boost. Return 96.0000% and 102.0000%, exact over all 13 ranks and 2,652 ordered pairs (`tools/simulate-pickrank.mjs`).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).
