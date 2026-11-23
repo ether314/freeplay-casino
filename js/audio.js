@@ -1114,6 +1114,74 @@ const TRACKS = {
       'G5 . B5 . D6 . F6 . D6 . B5 . G5 . D5 .',
     ]),
   },
+  // Gem Rush's fast tune (art lane, 2026-11-23): four on the floor in E minor, with a pumping bass and a pluck arpeggio
+  gemstomp: {
+    title: 'Star Scatter Stomp',
+    bpm: 150,
+    swing: 0,
+    bars: 8,
+    pump: 0.5,
+    chords: [
+      { root: 40, notes: [52, 55, 59] },
+      { root: 48, notes: [55, 60, 64] },
+      { root: 43, notes: [55, 59, 62] },
+      { root: 38, notes: [50, 54, 57] },
+      { root: 40, notes: [52, 55, 59] },
+      { root: 48, notes: [55, 60, 64] },
+      { root: 45, notes: [57, 60, 64] },
+      { root: 47, notes: [59, 63, 66, 69] },
+    ],
+    drums: { kick: 'x...x...x...x...', clap: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.', ohat: '..o...o...o...o.' },
+    bass: (c, nc, s) => (s % 2 === 0 ? [c.root + (s % 8 === 6 ? 12 : 0), 1] : null),
+    bassInst: 'bass',
+    pad: false,
+    leadInst: 'lead',
+    arp: (c, s) => (s % 2 === 1 ? c.notes[(s >> 1) % c.notes.length] + 12 : null),
+    melody: parseMelody([
+      'E5 . G5 . B5 . E6 . D6 . B5 . G5 . E5 .',
+      'C6 . B5 . G5 . C6 . B5 . G5 . E5 . . .',
+      'G5 . B5 . D6 . G6 - - . D6 . B5 . G5 .',
+      'F#5 . A5 . C6 . A5 . F#5 . E5 . . . . .',
+      'E6 . D6 . B5 . G5 . E5 . G5 . B5 . . .',
+      'C6 . . . B5 . A5 . G5 . A5 . C6 - - .',
+      'D6 . B5 . G5 . D5 . E5 . G5 . B5 . E5 .',
+      'B5 . D6 . F#6 - - . E6 . D6 . B5 - - .',
+    ]),
+  },
+  // Gem Rush's lounge tune (art lane, 2026-11-23): slow D-minor sevenths with a soft pad, a bell lead and a brushed rim
+  gemvelvet: {
+    title: 'Velvet Crown',
+    bpm: 84,
+    swing: 0.12,
+    bars: 8,
+    pump: 0,
+    chords: [
+      { root: 38, notes: [50, 53, 57, 60] },
+      { root: 46, notes: [58, 62, 65, 69] },
+      { root: 43, notes: [55, 58, 62, 65] },
+      { root: 45, notes: [57, 61, 64, 67] },
+      { root: 38, notes: [50, 53, 57, 60] },
+      { root: 46, notes: [58, 62, 65, 69] },
+      { root: 41, notes: [53, 57, 60, 64] },
+      { root: 45, notes: [57, 61, 64, 67] },
+    ],
+    drums: { kick: 'x.......x.......', rim: '..r.....r.r.....', ohat: '..o...o...o...o.', shaker: 'g.g.g.g.g.g.g.g.' },
+    bass: (c, nc, s) => (s === 0 ? [c.root, 4] : s === 8 ? [c.root + 7, 3] : null),
+    bassInst: 'upright',
+    comp: { inst: 'epiano', vel: 0.36, pat: 'X.......X.......' },
+    pad: true,
+    leadInst: 'bell',
+    melody: parseMelody([
+      'D5 . . F5 . A5 . . C6 . A5 . F5 . . .',
+      'A#5 . D6 . F6 . . D6 . A#5 . . G5 . . .',
+      'G5 . . A#5 . D6 . . C6 . A#5 . G5 . . .',
+      'E6 . C#6 . A5 . . G5 . A5 - - . . . .',
+      'F6 . . D6 . C6 . A5 . . . F5 . D5 . .',
+      'D6 . A#5 . F5 . . G5 . A#5 . D6 - - . .',
+      'A5 . . F5 . C6 . E6 . C6 . A5 . . . .',
+      'C#6 . E6 . G6 . E6 . C#6 . A5 - - . . .',
+    ]),
+  },
   // bright arcade pulse, C major: for the free-play games (Gem Stack, Coin Pusher)
   arcade: {
     title: 'Coin Rush',
@@ -1278,7 +1346,7 @@ const FAMILIES = [
   [/dice|die$|doubles|sicbo|craps|faces?|sixsymbols|sixcount|luckyseven|sevenoreleven|nosix|loneone|bothbig|eitherbig|justonebig|coin|heads|tails|exactlytwo|samehalf|overunder|chuckaluck|thirteen|hightotal|oddthree|over14|lowthree|oddtotal|pairparity|anypair|allsame|alldiff|rising/, 'tumble'],
 ];
 // Gem Rush plays one of these tunes, picked at random each time the game opens (art lane, 2026-11-23)
-const GEM_RUSH_TUNES = ['gem', 'gemcrown', 'gemjackpot'];
+const GEM_RUSH_TUNES = ['gem', 'gemcrown', 'gemjackpot', 'gemstomp', 'gemvelvet'];
 export function trackFor(id, track) {
   if (id === 'slots') return GEM_RUSH_TUNES[Math.floor(Math.random() * GEM_RUSH_TUNES.length)];
   if (track !== 'lounge') return track;

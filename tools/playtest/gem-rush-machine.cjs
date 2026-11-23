@@ -121,15 +121,24 @@ server.listen(0, '127.0.0.1', async () => {
     check(middle.every((alt) => alt === 'Lucky 7'), `the three sevens land on the middle line (${middle.join(' | ')})`);
     check((await page.$('.machine-gem-rush .cabinet.anticipate')) === null, 'the anticipation cue clears when the spin ends');
 
-    // 2c. music: Gem Rush picks one of its three tunes each time it opens; other games keep theirs
+    // 2c. music: Gem Rush picks one of its five tunes each time it opens; other games keep theirs
     const tunes = await page.evaluate(async () => {
       const a = await import('/js/audio.js');
       const seen = new Set();
       for (let i = 0; i < 60; i++) seen.add(a.trackFor('slots', 'gem'));
       return { seen: [...seen], other: a.trackFor('gem3d', 'gem'), running: a.getState().running };
     });
-    check(tunes.seen.length === 3 && tunes.seen.every((t) => ['gem', 'gemcrown', 'gemjackpot'].includes(t)), `Gem Rush picks among its three tunes (${tunes.seen.join(', ')})`);
+    check(tunes.seen.length === 5 && tunes.seen.every((t) => ['gem', 'gemcrown', 'gemjackpot', 'gemstomp', 'gemvelvet'].includes(t)), `Gem Rush picks among its five tunes (${tunes.seen.join(', ')})`);
     check(tunes.other === 'gem', 'other games keep their own track');
+    // each tune really plays: start it, let the sequencer run, and read back its title (a bad step would be a page error)
+    const titles = { gem: 'Gem Rush Anthem', gemcrown: 'Crown Rush', gemjackpot: 'Jackpot Swing', gemstomp: 'Star Scatter Stomp', gemvelvet: 'Velvet Crown' };
+    const played = await page.evaluate(async (names) => {
+      const a = await import('/js/audio.js');
+      const out = {};
+      for (const name of names) { a.setTrack(name); await new Promise((r) => setTimeout(r, 400)); out[name] = a.getState().track; }
+      return out;
+    }, Object.keys(titles));
+    for (const [name, title] of Object.entries(titles)) check(played[name] === title, `the tune ${name} plays as "${title}" (got "${played[name]}")`);
     // the sounds above are only built when the audio engine runs, so this says whether the new sound code really ran
     check(tunes.running === true, 'the audio engine runs in the browser, so the new sounds were built and not skipped');
 

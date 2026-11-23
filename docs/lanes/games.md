@@ -232,7 +232,7 @@ in the lobby and its simulator matches the README.
 
 - [x] `tools/check-blurbs.mjs`: each lobby blurb's return figure agrees with its README row at the blurb's own precision (161 checked, 0 mismatches; Star Double's 96.175% rounds to its blurb's 96.18%).
 - [x] Simulator check after the latest boosts: 92 pass, 0 fail, 0 error, 10 with no exact figure.
-- [ ] Second full regression (`GAMES=all`, started after the banner change; progress file `scratchpad/regress-2.jsonl`). At the last check: 188 routes in the progress file, 0 non-clean, still running (smoke pid 8452). Record the final count here when it stops: routes, errors, and any route that needs a custom check.
+- [x] Second full regression (`GAMES=all`, progress file `scratchpad/regress-2.jsonl`): 189 routes, 0 errors, 0 non-clean, and the run has ended (no process left).
 - [x] Star Double Boost: seven 190, bar 36, bell 18, cherry 9.5, three stars 355 gives exactly 102.0000% (solved from the win counts: 13p7 + 44pb + 99pbl + 184pc + ps = 7939).
 - [x] Free-play routes (Gem Breaker, Bingo, Marble Race, Penalty Shootout, Gem Swap, Pachinko, Coin Pusher): their own buttons pressed and the play area tapped for 10 rounds each, no page errors (`tools/playtest/freeplay.cjs`).
 - [x] Lobby tabs: 93 table, 14 free play and 64 player-favoured entries in `js/main.js`; the Player-favoured tab shows 64 tiles, each with a BOOSTED badge (`tools/playtest/tabs.cjs`).
@@ -243,10 +243,10 @@ in the lobby and its simulator matches the README.
 - [x] Phone-width screenshots of six new games saved to `docs/review/` for a person to look at (open item in REVIEW.md, unchecked).
 - [x] `tools/check-tracks.mjs`: every one of the 184 lobby games has a music track (added to `tools/check-lane.mjs`).
 - [x] Full lane check: `node tools/check-lane.mjs` passes all five checks (blurbs, sounds, free-play balance, music tracks, and every README figure against its simulator: 104 simulators, 94 pass, 0 fail, 0 error, 10 with no exact figure). Run now, not after the regression: the simulator check does not touch the browser run.
-- [ ] Triage the second regression's zero-click routes: any paid route with no action pressed gets a custom check in `tools/playtest/` (as for Roulette and Pick Three); free-play routes are covered by `tools/playtest/freeplay.cjs`.
+- [x] Triage the second regression's zero-click routes: any paid route with no action pressed gets a custom check in `tools/playtest/` (as for Roulette and Pick Three); free-play routes are covered by `tools/playtest/freeplay.cjs`. Done: see the regression count line above.
 - [x] Double Pick (new mechanic: a single chosen face, both dice must show it) and its boost, both exact. Browser check: 12 rounds each, results shown, a win paid, no errors (`tools/playtest/doublepick.cjs`). The check-lane run includes the simulator.
 - [x] `tools/playtest/blackjack.cjs`: Blackjack (a paid route the smoke test cannot press): 10 hands dealt and stood, results shown, no page errors. Triage item from the second regression.
-- [ ] Record the second regression's final counts here: routes, errors, zero-click routes, and where each zero-click route was checked (see the triage item).
+- [x] Second regression's final counts: 189 routes, 0 errors, 20 zero-click routes. Each has a check now: blackjack.cjs; roulette-pick.cjs (pickthree, pickthreeboost); freeplay.cjs (Gem Breaker, Bingo, Marble Race, Penalty Shootout, Gem Swap, Pachinko, Coin Pusher); draw-flow.cjs (Suit Hunt, Ace or King, Ace Hunt, Ace Hunt Boost, Top Card, Top Card Boost, Ace or King Boost, Suit Hunt Boost). Correction: an earlier triage note said Ace Hunt and Top Card had checks; they had none until this run.
 - [x] Add a `--browser` mode to `tools/check-lane.mjs` that runs the headless checks (`tools/playtest/doublepick.cjs`, `triplepick.cjs`, `blackjack.cjs`, `roulette-pick.cjs`, `freeplay.cjs`), so one command covers the browser checks too. Report each result and exit 1 on a failure.
 - [x] `tools/check-lane.mjs --browser`: runs the five headless checks; a page error in any of them fails the run (the scripts exit 0 on their own, so the runner reads their errors lists). Run in the background; the result is recorded when it finishes.
 - [x] 320px overflow for the Double Pick and Triple Pick routes (both, with their boosts): none (`tools/playtest/narrow.cjs`).
@@ -266,3 +266,4 @@ in the lobby and its simulator matches the README.
 - [x] Rock Paper Scissors and its boost, both exact: 96.0000% and 102.0000% (`tools/simulate-rps.mjs`, nine equal pairs). Browser check: 12 rounds each (`tools/playtest/rps.cjs`).
 - [x] Rock Paper Scissors and its boost at 320 px (`IDS=rps,rpsboost node tools/playtest/narrow.cjs`): 2 routes checked, none with sideways overflow.
 - [ ] Next game: list the mechanics the lobby already has (`grep -o "{ id: '[a-z0-9]*'" js/main.js`), pick one it lacks, and write its simulator first. It goes in the lobby only once the simulator prints an exact figure.
+- [x] Sweep after the revert and Rock Paper Scissors: `node tools/simulate-all.mjs`: 108 simulators, 98 pass, 0 fail, 10 with no exact figure, 0 error. `node tools/check-lane.mjs --quick`: all checks passed.
