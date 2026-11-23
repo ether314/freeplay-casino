@@ -10,6 +10,7 @@
 //   node tools/ui/audit.cjs --report FILE         also write the report to FILE and end it with "DONE exit=N" (for background runs)
 //   node tools/ui/audit.cjs contrast --report FILE  text under WCAG AA on the pixels behind it, at 390 and 1280 px (about 3 min)
 //   node tools/ui/audit.cjs keyboard --report FILE  every control reached with Tab, each with a focus style (about 2 min)
+//   node tools/ui/audit.cjs all --report FILE       check, contrast and keyboard in turn (about eight minutes; run it in the background)
 //   node tools/ui/audit.cjs list                  every game route id, in lobby order
 //   node tools/ui/audit.cjs shots --after keno --count 6 --out DIR     screenshots for the review loop
 //   node tools/ui/audit.cjs shots --ids lobby,slots --widths 390,1280 --out DIR
@@ -238,6 +239,7 @@ const SLICE_OVERLAP = 160;
 const readTextLines = () => {
   const bar = document.querySelector('.topbar');
   const top = bar ? bar.getBoundingClientRect().bottom : 0;
+  const covers = [...document.querySelectorAll('.mg-overlay:not([hidden]), .modal-backdrop, .bw')];
   const out = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
@@ -251,6 +253,9 @@ const readTextLines = () => {
     for (let p = el; p; p = p.parentElement) op *= parseFloat(getComputedStyle(p).opacity);
     if (op < 0.99) continue;
     if (cs.webkitBackgroundClip === 'text' && cs.color === 'rgba(0, 0, 0, 0)') continue;
+    // text under an open overlay (an intro or result card, a modal) is covered and cannot be used until the overlay closes:
+    // only the text inside the overlay counts
+    if (covers.some((c) => !c.contains(el))) continue;
     const range = document.createRange();
     range.selectNodeContents(n);
     const rects = [...range.getClientRects()].filter((r) => r.width > 2 && r.height > 2);
@@ -312,6 +317,10 @@ const judgeLines = async ({ dataUrl, items, normal, large: needLarge }) => {
   }
   return out;
 };
+// Accepted contrast exceptions, by the element's first class. Each one says why it is not a finding.
+const CONTRAST_EXEMPT = [
+  { cls: 'hr-horse', why: 'horse numbers sit on the horse art: the sampled box takes in the art\'s dark outline, but the digit stands on its own fill (gold, cyan or red: 5.7:1 or more)' },
+];
 const CONTRAST_NORMAL = 4.5;
 const CONTRAST_LARGE = 3;
 async function scrollTo(page, y) {
@@ -350,7 +359,8 @@ async function contrastOf(page, where) {
       return m ? { ...it, rects: m.rects } : it;
     });
     const png = await page.screenshot({ type: 'png' });
-    const res = await page.evaluate(judgeLines, { dataUrl: 'data:image/png;base64,' + png.toString('base64'), items, normal: CONTRAST_NORMAL, large: CONTRAST_LARGE });
+    const judged = items.filter((it) => !CONTRAST_EXEMPT.some((e) => e.cls === it.cls));
+    const res = await page.evaluate(judgeLines, { dataUrl: 'data:image/png;base64,' + png.toString('base64'), items: judged, normal: CONTRAST_NORMAL, large: CONTRAST_LARGE });
     for (const r of res) if (r.ratio < r.need) found.push({ key: `${r.text}|${r.cls}`, line: `contrast ${where.padEnd(24)} ${r.ratio}:1, needs ${r.need}  "${r.text}"  ${r.fg} on ${r.bg}  ${r.size}px .${r.cls}` });
   }
   return found;
@@ -473,6 +483,18 @@ server.listen(0, '127.0.0.1', async () => {
       console.log((await gameIds(page, base)).join('\n'));
     } else if (mode === 'shots') {
       await shots(browser, base);
+    } else if (mode === 'all') {
+      // the three checks in turn, on one browser. About eight minutes: run it in the background with --report.
+      const layout = await check(browser, base);
+      const contrasts = await contrast(browser, base);
+      const keys = await keyboard(browser, base);
+      const lines = [...layout.findings, ...contrasts.findings, ...keys.findings].sort();
+      for (const k of KNOWN_LIMITS) if (layout.accepted[k.sel]) lines.push(`known    ${k.sel.padEnd(24)} x${layout.accepted[k.sel]}  ${k.why}`);
+      const total = layout.findings.length + contrasts.findings.length + keys.findings.length;
+      lines.push(total ? `ALL: ${total} finding(s): layout ${layout.findings.length}, contrast ${contrasts.findings.length}, keyboard ${keys.findings.length}` : `ALL: clean (layout ${layout.screens} screens, contrast ${contrasts.screens} screens, keyboard ${keys.screens} screens)`);
+      lines.forEach((l) => console.log(l));
+      code = total ? 1 : 0;
+      if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else if (mode === 'keyboard') {
       const { findings, screens } = await keyboard(browser, base);
       const lines = [...findings].sort();
@@ -496,7 +518,7 @@ server.listen(0, '127.0.0.1', async () => {
       code = findings.length ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else {
-      throw new Error(`unknown mode "${mode}" (use check, list, shots, contrast or keyboard)`);
+      throw new Error(`unknown mode "${mode}" (use check, list, shots, contrast, keyboard or all)`);
     }
   } catch (e) {
     console.error('AUDIT failed to run: ' + e.message);

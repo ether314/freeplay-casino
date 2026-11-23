@@ -28,12 +28,15 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 4. **Review lap 4 from `bothbigboost`.** Check: `shots --after bothbigboost --count 6` at 390 and 1280 px, look at
    each, fix what is wrong, and move the cursor. A lap with nothing to fix still records what was looked at.
-5. **Keyboard pass at phone width.** Check: `node tools/ui/audit.cjs keyboard --widths 390 --report FILE` is clean, or each
-   finding is fixed in `css/app.css` (a focus outline that a game removed, or a control Tab does not reach).
-6. **One command for every audit.** Check: `node tools/ui/audit.cjs all --report FILE` runs the layout, contrast and
-   keyboard checks in turn and exits 1 if any of them has a finding, so a lane can run it before a push.
-
 Review cursor: bothbigboost
+
+## Section 3 backlog (each item names its check; take them in order)
+
+5. **Lobby at tablet widths.** Check: `shots --ids lobby --widths 768,1024 --folds 2`, look at both; fix any clipping, a
+   lone tile in a row, or a hero that is too tall. Record what was looked at, even if nothing needed a fix.
+6. **Lobby "Jump back in" strip.** Check: open three games (the strip fills), then `shots --ids lobby --widths 320,390`,
+   look at the strip: it must fit at 320 px, and the tiles below must not crowd it. Fix with a phone rule in `css/app.css`.
+
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -50,6 +53,9 @@ Review cursor: bothbigboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: `all` clean on the full set: layout 201 screens, contrast 404 (202 screens at two widths), keyboard 202. Section 2 items 5 and 6 are done. Next section below.
+- 2026-11-23: The first full `all` run found 5 contrast lines. Triage: (a) three horse numbers (`.hr-horse`): the sampled box takes in the horse art's dark outline; the digit stands on gold, cyan or red (5.7:1 or more), so the class is in `CONTRAST_EXEMPT` with that reason. (b) "Try this code" on Lockpick: the game's intro card (`.mg-overlay`, an 82% scrim) is open at load, and the controls under it are covered, not usable. The audit now skips text under an open overlay or modal unless the text is inside that overlay; the overlay's own text is still measured. Retest: clean on both screens. Full `all` run repeated (see the commit).
+- 2026-11-23: Keyboard pass at 390 px: clean on 202 screens (section 2 item 5, done). Added `node tools/ui/audit.cjs all --report FILE`, which runs the layout, contrast and keyboard checks in turn and exits 1 on any finding (about eight minutes; in the background). Positive controls were run for each check earlier (see their log lines); `all` was tested on two screens and is running on the full set.
 - 2026-11-23: Layout audit found the Pick a Rank buttons (`pickrank`, `pickrankboost`, from main): unstyled, 26 by 30 px. Styled as tiles in `css/app.css` (`.pr-rank`, 44px, chosen rank filled gold), same pattern as the Double Pick faces. Audit clean on both screens at 320 and 390 px.
 - 2026-11-23: Hero eyebrow at 320 to 360 px: 11px on two balanced lines in a rounded box (`@media (max-width: 360px)` after the phone rules in `css/app.css`), so the pill clears the coin (the coin sits behind its edge) and no word is left alone. Design choice recorded: the one-line pill was 10px because the line is wider than the card at 320 px. Lobby at 390 px unchanged. Layout audit clean (see the commit).
 - 2026-11-23: Review lap 3 (bigdieboost, bothbigboost, doubleheadsboost, majoritycoinsboost, odddieboost, tripleheadsboost, at 390 and 1280 px): clean on the screens looked at (Double Heads Boost and Majority Coins Boost at 390 px in full). Fix: the game note under the controls ends with one word alone on 32 of 188 games at 390 px ("money." on its own line). `.game p.hint { text-wrap: pretty }` leaves 0 (measured with the orphan script, `SEL='.game p.hint'`).

@@ -132,7 +132,11 @@ of a few minutes.
 - `node tools/ui/audit.cjs contrast --report FILE` checks text against WCAG AA (4.5:1, or 3:1 for large text) on the
   pixels actually behind it, at 390 and 1280 px, for the lobby and every game screen. It takes about four minutes, so run it
   in the background. A line is reported only if it fails on a second measurement. Art and decoration (anything under
-  `aria-hidden`, punctuation with no letters, gradient-filled text) are exempt. Run it after any colour change.
+  `aria-hidden`, punctuation with no letters, gradient-filled text, and text under an open overlay or modal that is not
+  inside it, since a covered control cannot be used) are exempt, and so are the accepted exceptions in `CONTRAST_EXEMPT`,
+  each with its reason. Run it after any colour change.
+- `node tools/ui/audit.cjs all --report FILE` runs the layout, contrast and keyboard checks in turn and exits 1 on any
+  finding. It takes about eight minutes, so run it in the background, then read the report file.
 - `node tools/ui/audit.cjs keyboard --report FILE` presses Tab through every screen at 1280 px and reports any visible
   control that Tab never reaches, and any focused control with no outline (about two minutes; run it in the background).
 
