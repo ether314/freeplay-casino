@@ -1551,6 +1551,12 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 
 How it was checked: headless Chromium at 390px and 1280px, with no page errors and no sideways overflow.
 `tools/playtest/smoke.cjs` passed on dice, keno, slots and blackjack. Not checked on a real phone.
+## Get more tokens on request
+
+- **Added:** a "GET $50.00 MORE" button in the lobby's token panel. It adds ₿50.00 to the balance at any time, with no daily limit and no cooldown. The daily top-up is unchanged.
+- **Changed:** the README no longer says there is no instant refill.
+- **Checked:** `node --check` on `js/store.js` and `js/lobby.js`; `tools/playtest/smoke.cjs` passed with no errors; in headless Chromium the button raised the balance from ₿100.00 to ₿150.00 with no page errors.
+- **Not checked:** the button's look on phone width; the lobby layout around the panel.
 
 ## PR 1: new games, rebalanced slots, themed machines, 3D asset pipeline
 
