@@ -43,6 +43,14 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
+- [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
+      Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Weekly claim reminder.** The lobby card says how many weekly challenges are done and waiting to be claimed.
+      Check: seeded weekly progress for one finished challenge shows "1 ready to claim"; none shows nothing.
+- [ ] **Chests opened.** The Progress page shows the lifetime chest count next to the daily chest. Check: seeded
+      `stats.chests` of 12 shows "12 chests opened".
+- [ ] **Unplayed filter.** The Arcade page can show only the mini-games not played yet. Check: seeded counts with two
+      games played leave the other seven rows; with the filter off, all nine show.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
