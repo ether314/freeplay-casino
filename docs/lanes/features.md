@@ -45,8 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Arcade totals.** A line above the table: the arcade's total plays and the most points in any one game. Check:
-      seeded plays of 6 and a best of 300 show "6 plays · best 300 points"; none shows "No plays yet".
 - [ ] **Achievement XP total.** The Progress page says how much XP the unlocked achievements have paid in total. Check:
       seeded first-round and first-win (10 XP each) show "20 XP from achievements".
 - [ ] **Top three bests.** The Arcade page lists the three highest bests, highest first, above the table. Check: seeded
@@ -98,6 +96,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Arcade totals: a line above the Arcade table with the total plays and the best points in any game that scores points
+  (stack's slabs are left out). Checked by `features.cjs` (arcadetotals: "6 plays · best 300 points"; "No plays yet."
+  for a new player). Full check: 283 checks pass after this change.
 - Most played on the lobby card: "Most played: Whack-a-Gem", hidden with no plays (`mostPlayed` in
   `js/features/progress.js`). Checked by `features.cjs` (mostplayed: whack with 9 plays shows the name; no plays hides the line)
 - Today's pick on the lobby card: the progress card names today's pick with a link, and says "bonus claimed" once the

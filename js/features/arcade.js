@@ -34,6 +34,10 @@ export function mount(root) {
   const st = store.getState();
   const counts = st.arcade.counts || {};
   const pick = leastPlayed(counts);
+  // Totals: every play, and the best score among the games that score points (stack counts slabs, so it is left out).
+  const topPoints = Math.max(0, ...ARCADE_GAMES.filter((g) => g.unit === 'points').map((g) => st.arcade.best[g.id] ?? 0));
+  const totalPlays = st.arcade.plays || 0;
+  const totalsText = totalPlays === 0 ? 'No plays yet.' : `${totalPlays} ${totalPlays === 1 ? 'play' : 'plays'}${topPoints > 0 ? ` · best ${topPoints.toLocaleString('en-US')} points` : ''}`;
   const byId = {};
   const rows = ARCADE_GAMES.map((g) => {
     const best = st.arcade.best[g.id];
@@ -83,6 +87,7 @@ export function mount(root) {
       }),
       ' Only games I have not played yet'),
     h('p', { class: 'arcade-pick' }, `Today's pick: ${ARCADE_GAMES.find((g) => g.id === dailyPickId(store.today())).name}. Play it today for +${PICK_XP} XP, once.`),
+    h('p', { class: 'arcade-totals', text: totalsText }),
     h('div', { class: 'pg-table-wrap pg-arcade' }, h('table', { class: 'pg-table' }, thead, tbody))));
   renderSort();
   return { unmount() {} };
