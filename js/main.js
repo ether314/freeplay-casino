@@ -83,6 +83,7 @@ import * as vaultKeyBoost from './games/vaultkey-boost.js';
 import * as cherryScatter from './games/cherryscatter.js';
 import * as cherryScatterBoost from './games/cherryscatter-boost.js';
 import * as fourDice from './games/fourdice.js';
+import * as fourDiceBoost from './games/fourdice-boost.js';
 import * as sixSymbols from './games/symbols.js';
 import * as sixSymbolsBoost from './games/symbols-boost.js';
 import * as twodiceBoost from './games/twodice-boost.js';
@@ -290,6 +291,7 @@ const GAMES = [
   { id: 'cherryscatter', name: 'Cherry Scatter', cat: 'slots', blurb: 'Two-row window · cherries pay anywhere · 96% return', mod: cherryScatter, art: lobby.artTriple },
   { id: 'cherryscatterboost', name: 'Cherry Scatter Boost', cat: 'bonus', blurb: 'Player-favoured · cherries pay anywhere · 101.99% return', mod: cherryScatterBoost, art: lobby.artTriple },
   { id: 'fourdice', name: 'Four Dice Hands', cat: 'table', blurb: 'Four dice make a hand · four of a kind pays 63.36× · 96% return', mod: fourDice, art: lobby.artDice },
+  { id: 'fourdiceboost', name: 'Four Dice Hands Boost', cat: 'bonus', blurb: 'Four dice make a hand · four of a kind pays 76.32× · 102% return', mod: fourDiceBoost, art: lobby.artDice },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -426,6 +428,7 @@ TRACK_FOR.vaultkeyboost = 'lounge';
 TRACK_FOR.cherryscatter = 'gem';
 TRACK_FOR.cherryscatterboost = 'gem';
 TRACK_FOR.fourdice = 'lounge';
+TRACK_FOR.fourdiceboost = 'lounge';
 
 const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
 
