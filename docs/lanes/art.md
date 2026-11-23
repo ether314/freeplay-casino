@@ -19,13 +19,13 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 Each run takes the first open item, ships it with its check, and ticks it here. Keep at least three open items: when
 there are fewer, add concrete ones before starting work.
 
-- [ ] Arcade boards: Whack-a-Gem, Gem Catch, Gem Pairs, Quick Draw, Stack Tower, Gem Breaker, Gem Stack, Gem Swap and Lucky Numbers are plain dark panels (their games are canvas or DOM boards on `--panel`-style gradients). Pick the two weakest in
-  a screenshot sweep, give each a themed backdrop through `backdrops.py` and `scene.css` or `paintBackdrop` (see `docs/lanes/art-howto.md`), and run the guards.
 - [ ] Fonts and the page shell: every route pays for the HTML, 47 KB of CSS in 29 files and the fonts before any game draws. Measure which CSS rules a route uses (Chromium's coverage API through Playwright, per route) and report the files that are mostly unused on most routes; do not delete rules in
   other lanes' files, but write the findings and a recommendation in `REVIEW.md`. If a font is preloaded or fetched and never used, say so.
 - [ ] Girls and backdrops at 1x: the girl portraits and the `bg-*.svg` backdrops were drawn for desktop. At 390 px on a phone with a 2x screen, check each is sharp and no bigger than needed (`weight.cjs --width=390 girls`, then a screenshot at deviceScaleFactor 2), and re-export any portrait that is both soft and heavy.
 - [ ] Routes added since the last sweep: other lanes keep adding games. List the routes linked from the lobby that did not exist on 2026-11-22 (`git log --diff-filter=A --since=2026-11-22 --name-only -- js/games js/minigames`), screenshot them at 390 and 1280 px, and give the plainest two a backdrop or tile art the way the
   earlier sweeps did. If nothing new has appeared, take the next-plainest routes from `tools/assets/fingerprints.json`'s neighbours: the ones whose first screen is the flattest (`convert shot.png -format "%[fx:standard_deviation]" info:` under 0.06).
+- [ ] The other arcade boards: Gem Breaker and Gem Stack (canvas games on plain violet panels), Whack-a-Gem, Gem Pairs and Quick Draw (the mini-game stage, now the only ones on the old dark radial). Do the two canvas games with `paintBackdrop` and the three DOM ones the way Gem Catch
+  and Stack Tower were done (a 900 x 600 SVG on `.mg-stage`, picked with `:has()`), one item's worth at a time, checking contrast on the start overlay each time.
 
 ## Asset index
 
@@ -33,7 +33,7 @@ Every generator in `tools/assets/` and the files it writes. Regenerating is dete
 
 | Generator | Needs | Writes |
 |---|---|---|
-| `backdrops.py` | Python | `assets/bg-gem.svg`, `bg-vault.svg`, `bg-table.svg`, `bg-pegs.svg`, `bg-crash.svg`, `bg-pusher.svg`, `bg-track.svg`, `bg-stadium.svg`, `bg-pitch.svg`, `bg-marbles.svg`, and `bg-sin-<name>.svg` for the seven sins |
+| `backdrops.py` | Python | `assets/bg-gem.svg`, `bg-vault.svg`, `bg-table.svg`, `bg-pegs.svg`, `bg-crash.svg`, `bg-pusher.svg`, `bg-track.svg`, `bg-stadium.svg`, `bg-pitch.svg`, `bg-marbles.svg`, `bg-catch.svg`, `bg-stack.svg`, and `bg-sin-<name>.svg` for the seven sins |
 | `girls.py` | Python | `assets/girls/*.svg`: the eight busts and the scatter `star.svg` |
 | `coinfaces.py` | Python | `assets/coin-face-gold.svg` and `coin-face-cyan.svg` (Coin Flip) |
 | `horses.py` | Python | `assets/horse-1.svg` to `horse-6.svg` (the Horse Race runners) |
@@ -383,3 +383,9 @@ Finished items with their evidence. The open items are at the top of this file.
   6 px of margin on the same buttons 3/12. What it does not see: text colour (0/12 for black `.hud .label` text: that is `check-contrast.cjs`'s job), most 6 px nudges, anything below the first screen except in the lobby. A first version with 4-bit cells missed the deleted backdrop (all four under its 4% floor);
   8-bit cells and the lower floors fixed it, and I re-ran every control afterwards. In `check-all.cjs` (full run only) it is a `note` step: moved routes are listed but do not fail the run, because any lane's change can move a screen and a stale baseline must not block someone else's merge. After you change a screen on purpose:
   `fingerprint.cjs --update <routeId ...>` and commit `fingerprints.json` with the change. The baseline was taken at `main` 5819fe0.
+- [x] Arcade boards (2026-11-23): a screenshot sweep of the nine plain-panel arcade routes at 390 and 1280 px (`/tmp` contact sheet, not kept) put Gem Catch and Stack Tower last: an empty dark stage with a button on it. Gem Catch is now a crystal cave (`assets/bg-catch.svg`: stalactites across the top,
+  two soft shafts of light, crystal clusters low at the sides, the middle lane left dark so gems, crowns and bombs read) and Stack Tower a city at dusk with a tower crane and a moon (`assets/bg-stack.svg`). Both are drawn by `backdrops.py` at 900 x 600 (24 KB and 26 KB raw, 4.4 KB and 4.0 KB gzipped), so one picture covers
+  a phone's tall stage (the middle 55%) and a desktop's wide one (nearly all); the first version, 600 x 700, lost its stalactites and crystals on the desktop stage and was redrawn after I saw that. Wiring is one block at the end of `css/scene.css`: the picture sits on `.mg-stage`, chosen with `.mg:has(.gc-field)` and `.mg:has(.st-board)`
+  (a browser without `:has()` keeps the old panel), Gem Catch's opaque field gradient is cleared, and the start overlay is lightened at its edges. No game file changed. Checked: `check-contrast.cjs` on both routes at 1280, 390 and 320 px (0 of 16 to 19 text elements under the threshold, each width), the static asset check,
+  the smoke test on the two games and ten more (12 of 12, no page errors), and played a few seconds of each (`screenshots/arcade-boards.png` idle and in play at 390 px, `arcade-boards-desktop.png` at 1280 px). The fingerprint tool's first real use: a full check before refreshing the baseline flagged exactly one route, `catch`
+  (0.89% against 0.60%); `stack` did not move past its limit because the start overlay hides most of the new picture, which is the tool's stated blind spot. I refreshed both fingerprints. Not done: the other seven arcade routes (queued above).

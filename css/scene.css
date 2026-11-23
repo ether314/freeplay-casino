@@ -185,3 +185,12 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .sound.off .snd-on, .sound.off .eq { display: none; }
 .sound-more { padding: 6px 12px; font-size: 20px; line-height: 1; border-radius: 99px; }
 .sound-more[aria-expanded='true'] { border-color: rgba(247, 201, 72, 0.7); }
+
+/* Arcade boards (art lane): Gem Catch is a crystal cave and Stack Tower a city at dusk. The stage is the board's frame, so the picture sits on .mg-stage and the play
+   field is left see-through (Gem Catch's own opaque gradient is cleared). :has() picks the stage by the field inside it; a browser without it keeps the old dark panel.
+   `.mg ...` out-ranks the plain .mg-stage rule in minigames.css whatever the load order. The start overlay is lightened at the edges so the scene shows around its text. */
+.mg:has(.gc-field) .mg-stage { background: url('../assets/bg-catch.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.st-board) .mg-stage { background: url('../assets/bg-stack.svg') center 70% / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg .gc-field { background: none; }
+.mg:has(.gc-field) .mg-overlay,
+.mg:has(.st-board) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.82) 0%, rgba(14, 6, 28, 0.82) 55%, rgba(14, 6, 28, 0.5) 100%); }

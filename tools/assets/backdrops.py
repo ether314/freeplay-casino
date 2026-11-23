@@ -628,9 +628,121 @@ def dice_svg():
 '''
 
 
+def catch_svg():
+    # Gem Catch: a crystal cave seen from inside. Stalactites hang across the top, two faint shafts of light come down the middle, and crystal clusters glow in the bottom corners.
+    # The centre lane stays dark and plain because gems, crowns and bombs fall through it. Sized 900 x 600 (3:2): with background-size: cover a phone's tall stage shows the middle 55%, a desktop's wide one nearly all of it.
+    rng = random.Random(61)
+    w, h = 900, 600
+    stalactites = []
+    x = -20.0
+    while x < w + 20:
+        bw = rng.uniform(38, 84)
+        bh = rng.choice([34, 48, 62, 78, 96, 120]) * rng.uniform(0.8, 1.15)
+        if w * 0.32 < x + bw / 2 < w * 0.68:
+            bh *= 0.55  # shorter over the middle, so the falling lane reads as open
+        tip = x + bw / 2 + rng.uniform(-8, 8)
+        stalactites.append(f'<path d="M{f(x)} -4 L{f(x + bw)} -4 Q{f(x + bw * 0.62)} {f(bh * 0.55)} {f(tip)} {f(bh)} Q{f(x + bw * 0.34)} {f(bh * 0.5)} {f(x)} -4Z" fill="url(#rock)"/>')
+        stalactites.append(f'<path d="M{f(x + bw * 0.12)} 2 Q{f(x + bw * 0.34)} {f(bh * 0.5)} {f(tip - 1)} {f(bh - 4)}" fill="none" stroke="#a98bff" stroke-width="1.6" opacity=".38"/>')
+        x += bw * rng.uniform(0.62, 0.9)
+    dust = []
+    for _ in range(110):
+        dust.append(f'<circle cx="{f(rng.uniform(0, w))}" cy="{f(rng.uniform(40, h - 80))}" r="{f(rng.uniform(0.7, 1.9))}" fill="{rng.choice(["#cfd8ff", "#ffe9a0", "#b9a2ff"])}" opacity="{f(rng.uniform(0.18, 0.6))}"/>')
+    sparks = "\n".join(sparkle(rng.uniform(40, w - 40), rng.uniform(120, h - 140), rng.uniform(5, 9), "#ffffff", f(rng.uniform(0.35, 0.7))) for _ in range(9))
+    clusters = []
+    for cx, base, scale, mirror in ((w * 0.12, h + 6, 1.0, 1), (w * 0.27, h + 6, 0.7, 1), (w * 0.88, h + 6, 1.05, -1), (w * 0.73, h + 6, 0.68, -1)):
+        for dx, hh, ww, lean, light, dark in ((0, 150, 52, -10, "#73f0e3", "#1e8f9c"), (34 * mirror, 108, 40, 14 * mirror, "#ff9ad8", "#a52c86"), (-30 * mirror, 82, 34, -6, "#9fb6ff", "#4458c9"), (62 * mirror, 64, 30, 10 * mirror, "#73f0e3", "#1e8f9c")):
+            clusters.append(crystal(cx + dx * scale, base, ww * scale, hh * scale, lean * scale, light, dark, "#ffffff"))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090520"/><stop offset=".55" stop-color="#170b3f"/><stop offset="1" stop-color="#2b1470"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0620"/><stop offset="1" stop-color="#2a1a63"/></linearGradient>
+<linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d4ff" stop-opacity=".16"/><stop offset="1" stop-color="#b9d4ff" stop-opacity="0"/></linearGradient>
+<radialGradient id="pool" cx=".5" cy="1" r=".6"><stop offset="0" stop-color="#7b5cff" stop-opacity=".38"/><stop offset="1" stop-color="#7b5cff" stop-opacity="0"/></radialGradient>
+<filter id="blur" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .04 0"/></filter>
+</defs>
+<rect width="{w}" height="{h}" fill="url(#bg)"/>
+<g filter="url(#blur)"><polygon points="{w * 0.36},0 {w * 0.46},0 {w * 0.58},{h} {w * 0.26},{h}" fill="url(#shaft)"/>
+<polygon points="{w * 0.56},0 {w * 0.62},0 {w * 0.86},{h} {w * 0.64},{h}" fill="url(#shaft)" opacity=".7"/></g>
+<ellipse cx="{w / 2}" cy="{h + 40}" rx="{w * 0.62}" ry="150" fill="url(#pool)"/>
+<g>{"".join(dust)}</g>
+<g>{sparks}</g>
+<g filter="url(#glow)" opacity=".55">{"".join(clusters)}</g>
+<g>{"".join(clusters)}</g>
+<g>{"".join(stalactites)}</g>
+<rect y="{h - 10}" width="{w}" height="10" fill="#0b0620"/>
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
+def stack_svg():
+    # Stack Tower: a city at dusk with a tower crane. Sky from deep indigo to a magenta and amber horizon, a moon, two layers of skyline with a few lit windows, the crane on the left.
+    # The centre top stays clear for the sliding slab. Sized 900 x 600 (3:2), like the cave; the stage keeps the bottom in view (background-position: center 70%).
+    rng = random.Random(73)
+    w, h = 900, 600
+    stars = []
+    for _ in range(130):
+        stars.append(f'<circle cx="{f(rng.uniform(0, w))}" cy="{f(rng.uniform(0, h * 0.5))}" r="{rng.choice([0.7, 0.9, 1.2, 1.5])}" fill="{rng.choice(["#ffffff", "#ffffff", "#cfe6ff", "#ffe9a0"])}" opacity="{f(rng.uniform(0.3, 0.9))}"/>')
+
+    def skyline(seed, base, hmin, hmax, fill, windows, wmin=34, wmax=72):
+        r = random.Random(seed)
+        x, parts, lit = -10.0, [], []
+        while x < w + 10:
+            bw = r.uniform(wmin, wmax)
+            bh = r.uniform(hmin, hmax)
+            parts.append(f'<rect x="{f(x)}" y="{f(base - bh)}" width="{f(bw)}" height="{f(bh + 2)}" fill="{fill}"/>')
+            if r.random() < 0.3:
+                parts.append(f'<rect x="{f(x + bw * 0.42)}" y="{f(base - bh - 16)}" width="3" height="16" fill="{fill}"/>')  # an antenna
+            if windows:
+                for row in range(int(bh // 17)):
+                    for col in range(int(bw // 13)):
+                        if r.random() < 0.16:
+                            lit.append(f'<rect x="{f(x + 6 + col * 13)}" y="{f(base - bh + 9 + row * 17)}" width="5" height="7" fill="{windows}" opacity="{f(r.uniform(0.45, 0.9))}"/>')
+            x += bw - r.uniform(2, 8)  # overlap the next building, so the sky never shows as a bright line between two
+        return "".join(parts), "".join(lit)
+
+    back, back_lit = skyline(5, h - 50, 60, 190, "#2a1470", "#ffd98a")
+    front, front_lit = skyline(9, h, 40, 125, "#120930", "#ffd98a", 44, 90)
+    # a tower crane: mast, jib, counter-jib, cable and a hanging slab, drawn as thin lines in the front layer's colour
+    mx, top = 252, 178  # the mast's left edge and the height of its top
+    crane = (
+        '<g stroke="#0c0624" stroke-width="3" fill="none" stroke-linecap="square">'
+        f'<line x1="{mx}" y1="{h}" x2="{mx}" y2="{top}"/><line x1="{mx + 12}" y1="{h}" x2="{mx + 12}" y2="{top}"/>'
+        + "".join(f'<line x1="{mx}" y1="{y}" x2="{mx + 12}" y2="{y - 16}"/>' for y in range(h, top + 16, -32))
+        + f'<line x1="{mx - 62}" y1="{top - 4}" x2="{mx + 290}" y2="{top - 4}" stroke-width="4"/><line x1="{mx + 6}" y1="{top - 24}" x2="{mx + 6}" y2="{top}"/>'
+        f'<line x1="{mx + 6}" y1="{top - 26}" x2="{mx - 62}" y2="{top - 4}" stroke-width="1.6"/><line x1="{mx + 6}" y1="{top - 26}" x2="{mx + 286}" y2="{top - 4}" stroke-width="1.6"/>'
+        f'<line x1="{mx + 240}" y1="{top - 2}" x2="{mx + 240}" y2="{top + 70}" stroke-width="1.6"/></g>'
+        f'<rect x="{mx + 216}" y="{top + 68}" width="48" height="12" rx="2" fill="#0c0624"/>'
+        f'<rect x="{mx - 58}" y="{top - 4}" width="26" height="16" fill="#0c0624"/>'
+        f'<circle cx="{mx + 6}" cy="{top - 28}" r="4" fill="#ff5a6e"/><circle cx="{mx + 6}" cy="{top - 28}" r="11" fill="#ff5a6e" opacity=".3" filter="url(#glow)"/>'
+    )
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080421"/><stop offset=".4" stop-color="#1c0d52"/><stop offset=".72" stop-color="#6a2790"/><stop offset=".9" stop-color="#d4596f"/><stop offset="1" stop-color="#ff9a5c"/></linearGradient>
+<radialGradient id="moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset=".35" stop-color="#ffe9a0" stop-opacity=".25"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="haze" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .04 0"/></filter>
+</defs>
+<rect width="{w}" height="{h}" fill="url(#sky)"/>
+<g>{"".join(stars)}</g>
+<circle cx="{w * 0.7}" cy="135" r="92" fill="url(#moon)"/>
+<circle cx="{w * 0.7}" cy="135" r="26" fill="#fff6d8"/>
+<ellipse cx="{w / 2}" cy="{h - 70}" rx="{w * 0.7}" ry="70" fill="#ff9a5c" opacity=".3" filter="url(#haze)"/>
+<g>{back}</g><g>{back_lit}</g>
+<g>{front}</g><g>{front_lit}</g>
+{crane}
+<rect y="{h - 8}" width="{w}" height="8" fill="#0a0620"/><rect y="{h - 9}" width="{w}" height="1.5" fill="#e8c46a" opacity=".7"/>
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
 def main():
     os.makedirs(ASSETS, exist_ok=True)
-    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg()), ("bg-stadium.svg", stadium_svg()), ("bg-pitch.svg", pitch_svg()), ("bg-marbles.svg", marbles_svg()), ("bg-dice.svg", dice_svg())) + tuple((f"bg-sin-{n}.svg", sin_svg(n)) for n in SIN_THEMES):
+    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-catch.svg", catch_svg()), ("bg-stack.svg", stack_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg()), ("bg-stadium.svg", stadium_svg()), ("bg-pitch.svg", pitch_svg()), ("bg-marbles.svg", marbles_svg()), ("bg-dice.svg", dice_svg())) + tuple((f"bg-sin-{n}.svg", sin_svg(n)) for n in SIN_THEMES):
         path = os.path.join(ASSETS, name)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(svg)
