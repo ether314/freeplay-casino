@@ -170,9 +170,12 @@ Open, in order:
 6. DECIDED (2026-11-23): no gain change for the lobby track. `audio.js` runs the master through a compressor before the
    analyser, so the 1.0 reading is the compressed RMS and the output is limited. Its mean (0.35) is above the other
    tracks (0.28 to 0.35); a change would be a listening decision, so it stays as it is.
-7. Sound on the two non-game pages (progress and the lobby tiles): hover and click sounds.
-8. The mini-game frame's sounds were checked on whack and catch only; memory, reaction and stack need a scripted win to hear
-   the pop and the finish sound.
+7. DONE (2026-11-23): navigation sounds on the lobby and the progress page. `js/fx.js` plays a soft tick on mouse hover
+   over a lobby tile and a click on a tile or a progress-page control. Only those elements, so game screens keep their own
+   sounds. Measured headlessly with music off: silence 0.02, hover 0.07, click 0.07 (the analyser level, quiet by design).
+   Mouse hover only, so a tap plays one click.
+8. The mini-game frame's score pops and finish sound were checked on whack and catch. Memory, reaction and stack use the
+   same frame and run without errors, but no scripted round has produced a score change there yet.
 
 
 ## Changes to goal

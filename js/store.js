@@ -64,21 +64,66 @@ function rollover(s) {
   return s;
 }
 
+// A saved value is kept only if it has the right shape. Anything else falls back to its default, field by field, so one
+// damaged field does not throw away the rest of the save. Nothing here can make a number into a string or add up a list.
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const num = (v, d, lo = 0, hi = Infinity) => (typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi ? v : d);
+const flag = (v, d) => (typeof v === 'boolean' ? v : d);
+const day = (v, d) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : d);
+const KINDS = new Set(['bet', 'win', 'claim']);
+
+function sanitize(raw, base) {
+  const out = { ...base };
+  out.balance = Math.floor(num(raw.balance, base.balance, 0, 1e12));
+  out.day = day(raw.day, base.day);
+  out.claimedDay = day(raw.claimedDay, base.claimedDay);
+  out.roundsToday = Math.floor(num(raw.roundsToday, 0, 0, 1e6));
+  out.roundCap = Math.floor(num(raw.roundCap, base.roundCap, 10, 2000));
+  out.nextRoundCap = raw.nextRoundCap == null ? null : Math.floor(num(raw.nextRoundCap, null, 10, 2000));
+  out.realityMinutes = Math.floor(num(raw.realityMinutes, base.realityMinutes, 0, 1440));
+  out.breakUntil = num(raw.breakUntil, 0, 0);
+  out.quickAllowed = flag(raw.quickAllowed, base.quickAllowed);
+  out.nextQuickAllowed = raw.nextQuickAllowed === true ? true : null;
+  out.turbo = flag(raw.turbo, false);
+  out.xp = Math.floor(num(raw.xp, 0, 0, 1e12));
+  out.dailyBonusDay = raw.dailyBonusDay == null ? null : day(raw.dailyBonusDay, null);
+  out.challengeDay = raw.challengeDay == null ? null : day(raw.challengeDay, null);
+  out.stats = { ...base.stats };
+  if (isObj(raw.stats)) for (const k of Object.keys(base.stats)) out.stats[k] = num(raw.stats[k], base.stats[k], 0);
+  out.arcade = { best: {}, plays: 0, counts: {} };
+  if (isObj(raw.arcade)) {
+    out.arcade.plays = Math.floor(num(raw.arcade.plays, 0, 0));
+    if (isObj(raw.arcade.best)) for (const [id, v] of Object.entries(raw.arcade.best)) out.arcade.best[id] = num(v, 0, 0);
+    if (isObj(raw.arcade.counts)) for (const [id, v] of Object.entries(raw.arcade.counts)) out.arcade.counts[id] = Math.floor(num(v, 0, 0));
+  }
+  out.settings = { ...base.settings };
+  if (isObj(raw.settings)) for (const k of Object.keys(base.settings)) out.settings[k] = flag(raw.settings[k], base.settings[k]);
+  out.achievements = {};
+  if (isObj(raw.achievements)) for (const [id, t] of Object.entries(raw.achievements)) out.achievements[id] = num(t, 0, 0);
+  // Only well-formed ledger entries; the newest HISTORY_MAX are kept, however many were saved.
+  const ledger = Array.isArray(raw.history) ? raw.history.filter((e) => isObj(e) && num(e.t, null, 0) !== null && KINDS.has(e.k) && num(e.a, null, 0) !== null) : [];
+  out.history = ledger.slice(-HISTORY_MAX).map((e) => ({ t: e.t, k: e.k, g: typeof e.g === 'string' ? e.g : null, a: e.a, b: num(e.b, 0, 0) }));
+  out.games = {};
+  if (isObj(raw.games)) {
+    for (const [id, g] of Object.entries(raw.games)) {
+      if (isObj(g)) out.games[id] = { rounds: num(g.rounds, 0, 0), wagered: num(g.wagered, 0, 0), won: num(g.won, 0, 0), biggest: num(g.biggest, 0, 0) };
+    }
+  }
+  return out;
+}
+
 function load() {
+  const base = fresh();
+  let raw;
   try {
-    const raw = localStorage.getItem(KEY);
-    const base = fresh();
-    const s = raw ? { ...base, ...JSON.parse(raw) } : base;
-    s.stats = { ...base.stats, ...(s.stats || {}) };
-    s.arcade = { ...base.arcade, ...(s.arcade || {}), best: { ...((s.arcade && s.arcade.best) || {}) }, counts: { ...((s.arcade && s.arcade.counts) || {}) } };
-    s.settings = { ...base.settings, ...(s.settings || {}) };
-    s.achievements = s.achievements && typeof s.achievements === 'object' ? s.achievements : {};
-    s.history = Array.isArray(s.history) ? s.history : [];
-    s.games = s.games && typeof s.games === 'object' && !Array.isArray(s.games) ? s.games : {};
-    s.xp = Number.isFinite(s.xp) ? s.xp : 0;
-    return rollover(s);
+    raw = localStorage.getItem(KEY);
+    if (!raw) return rollover(base);
+    const parsed = JSON.parse(raw);
+    // A save that is not an object (a number, a string, null) is treated as no save.
+    return rollover(isObj(parsed) ? sanitize(parsed, base) : base);
   } catch {
-    return fresh();
+    // Truncated or unreadable JSON: start fresh, as before. Storage being blocked lands here too.
+    return base;
   }
 }
 
