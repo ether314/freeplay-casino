@@ -32,7 +32,6 @@ const MIN_TAP = 44;
 const WORKERS = 8;
 const KNOWN_LIMITS = [
   { sel: '.lt-num', why: 'lottery: 44 px numbers do not fit a 320 px screen' },
-  { sel: '.rt-grid .spot', why: 'roulette: the table is scaled down to fit phones (ui backlog: a vertical phone table)' },
 ];
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json', '.glb': 'model/gltf-binary' };

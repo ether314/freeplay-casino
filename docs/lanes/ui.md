@@ -22,24 +22,21 @@ empty, run the audit and the screenshot review loop and add what they find.
 2. **Screenshot review loop:** `node tools/ui/audit.cjs shots --after <cursor> --count 6 --out <scratchpad>`. Look at
    each image at phone and desktop width, fix what looks wrong (clipping, cramped text, low contrast, awkward spacing),
    then move the cursor below. A full lap over every game is one pass.
-3. **Roulette on phones to 44px:** replace the half-size zoomed grid with a vertical table (numbers in three columns,
-   outside bets beside them). The cells carry inline grid positions, so override them with `!important` in
-   `css/app.css`. Then remove `.rt-grid .spot` from `KNOWN_LIMITS`.
-4. **Lottery numbers to 44px** without breaking 320px (for example 7 columns on phones), then drop `.lt-num` from `KNOWN_LIMITS`.
-5. **Lobby speed with 140+ tiles:** `content-visibility: auto` with `contain-intrinsic-size` on `.tile`; measure the lobby
+3. **Lottery numbers to 44px** without breaking 320px (for example 7 columns on phones), then drop `.lt-num` from `KNOWN_LIMITS`.
+4. **Lobby speed with 140+ tiles:** `content-visibility: auto` with `contain-intrinsic-size` on `.tile`; measure the lobby
    load before and after in the headless browser and keep it only if it is faster and nothing shifts.
-6. **Contrast audit:** extend `tools/ui/audit.cjs` to flag text under WCAG AA (4.5:1, 3:1 for large text) on chips,
+5. **Contrast audit:** extend `tools/ui/audit.cjs` to flag text under WCAG AA (4.5:1, 3:1 for large text) on chips,
    buttons, tiles and dialogs; fix with colour tokens in `css/app.css`.
-7. **Keyboard audit:** every button, link and field reachable with Tab, in a sensible order, with a visible focus ring.
-8. **Reduced motion:** with `prefers-reduced-motion` on, no tile hover lift, shine sweep or particle motion in the lobby.
-9. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
+6. **Keyboard audit:** every button, link and field reachable with Tab, in a sensible order, with a visible focus ring.
+7. **Reduced motion:** with `prefers-reduced-motion` on, no tile hover lift, shine sweep or particle motion in the lobby.
+8. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
 Review cursor: starpair
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
 - Roulette spots are 22 to 28px wide on phones (the table is scaled down to fit; item 4).
-- Lottery numbers are 42px on phones (item 4).
+- Lottery numbers are 42px on phones (item 3).
 
 ## What is already done
 
@@ -52,6 +49,7 @@ Review cursor: starpair
 
 ## Log (one line per pass)
 
+- 2026-11-23: Roulette on phones (560px and narrower) is a vertical table: dozens left, numbers 1 2 3 in three columns, even-money bets right, 0 on top and the 2:1 bets at the bottom; all 49 spots are 44px or more at 320 to 560px, nothing overlaps, no sideways scroll. The numbers flow into the grid in page order with `grid-auto-flow: row dense` and nth-child picks the column, so a change to the order the game appends its spots (zero, 36 numbers, 3 column bets, 3 dozens, 6 even-money bets) needs the same change in `css/app.css`. `.rt-grid .spot` is out of `KNOWN_LIMITS`. The Tab order follows the page order (3, 2, 1, 6, 5, 4 ...), not the picture; keyboard audit item covers it. 561 to 700px keeps the scaled wide table.
 - 2026-11-23: Keno cells are 45px or more at every phone width from 320px to 561px (7 columns from 394px, 6 from 345px, 5 below; the board scrolls down, never sideways). `.kn-cell` is out of `KNOWN_LIMITS`.
 - 2026-11-23: lobby screenshot review at 390px and 1280px: the idle sound meter no longer reads as "..." (each bar rests at its own height); the phone hero coin sits whole beside the eyebrow badge instead of behind it. Audit clean.
 - 2026-11-22: audit tool and ship tool added. First full audit: 142 screens, 15 findings (14 Paytable button rows 8px past the
