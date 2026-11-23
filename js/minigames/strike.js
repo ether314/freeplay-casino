@@ -1,0 +1,116 @@
+// High Striker: five swings. A marker rises and falls up a gauge; tap to stop it. The closer it stops to the middle, the
+// more it scores: 30 points in the middle, falling by 1.5 for every point away, and nothing 20 points or more away.
+// The gauge records where each swing stopped (data-pos), so a check can compare the score with the position.
+// Points and XP only. Nothing here touches the dollar-token balance.
+import * as store from '../store.js';
+import { h } from '../ui.js';
+import { frame } from './frame.js';
+
+const ID = 'strike';
+const SWINGS = 5;
+
+/** Points for a stop at `pos` (0 is the bottom of the gauge, 100 the top). */
+export const strikeScore = (pos) => Math.max(0, Math.round(30 - Math.abs(pos - 50) * 1.5));
+/** The most a perfect game scores: five stops in the middle. */
+export const PERFECT = SWINGS * strikeScore(50);
+
+export function mount(root, ctx) {
+  const fr = frame({
+    title: 'High Striker',
+    rules: 'The marker rises and falls up the gauge. Tap to stop it. The middle scores the most, and the score falls off quickly away from it. Five swings.',
+  });
+  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
+  root.append(fr.el);
+  fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
+  fr.time.textContent = '';
+
+  const marker = h('div', { class: 'hs-marker', 'aria-hidden': 'true' });
+  const gauge = h('button', { class: 'hs-gauge', 'aria-label': 'Stop the marker', 'data-live': '0', onclick: stop }, h('span', { class: 'hs-sweet', 'aria-hidden': 'true' }), marker);
+  const status = h('p', { class: 'hs-status', 'aria-live': 'polite', text: '' });
+  fr.board.append(status, h('div', { class: 'hs-wrap' }, gauge));
+
+  let swing = 0;
+  let total = 0;
+  let live = false;
+  let t0 = 0;
+  let period = 1600;
+  let pos = 50;
+  let raf = 0;
+  let timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const clearTimers = () => {
+    timers.forEach(clearTimeout);
+    timers = [];
+  };
+
+  // The marker moves on a sine wave. Each swing is a little quicker than the one before.
+  function tick(now) {
+    if (!live) return;
+    pos = 50 + 50 * Math.sin((2 * Math.PI * (now - t0)) / period);
+    marker.style.bottom = `${pos}%`;
+    raf = requestAnimationFrame(tick);
+  }
+
+  function next() {
+    swing += 1;
+    period = Math.max(900, 1600 - (swing - 1) * 120);
+    t0 = performance.now();
+    pos = 50;
+    live = true;
+    gauge.dataset.live = '1';
+    status.textContent = `Swing ${swing} of ${SWINGS}: tap to stop the marker.`;
+    raf = requestAnimationFrame(tick);
+  }
+
+  function stop() {
+    if (!live) return;
+    live = false;
+    cancelAnimationFrame(raf);
+    const at = Math.round(pos * 10) / 10;
+    const points = strikeScore(at);
+    total += points;
+    gauge.dataset.live = '0';
+    gauge.dataset.pos = String(at);
+    marker.style.bottom = `${at}%`;
+    fr.score.textContent = String(total);
+    status.textContent = `Stopped at ${at}: ${points} points.`;
+    later(() => (swing === SWINGS ? finish() : next()), 900);
+  }
+
+  function finish() {
+    const xp = 10 + Math.min(40, Math.floor(total / 10));
+    const r = store.recordArcade(ID, total, xp);
+    fr.best.textContent = String(r.best);
+    status.textContent = 'All five swings done.';
+    fr.show(r.newBest && total > 0 ? 'New best!' : 'Five swings done', `You scored ${total} points and earned ${xp} XP.`, [
+      { label: 'Play again', primary: true, onClick: start },
+      { label: 'Lobby', onClick: () => (location.hash = '#/') },
+    ]);
+  }
+
+  function start() {
+    if (!ctx.ensurePlayable()) return;
+    clearTimers();
+    cancelAnimationFrame(raf);
+    swing = 0;
+    total = 0;
+    fr.hide();
+    fr.score.textContent = '0';
+    next();
+  }
+
+  status.textContent = 'Five swings. Tap to stop the marker in the middle for the most points.';
+  fr.show('High Striker', 'The marker rises and falls up the gauge. Tap to stop it as near the middle as you can. Five swings.', [{ label: 'Start', primary: true, onClick: start }]);
+
+  return {
+    unmount() {
+      live = false;
+      cancelAnimationFrame(raf);
+      clearTimers();
+    },
+  };
+}
+
+/** Tile art for the lobby: a gauge with the marker near the top. */
+export const art = () =>
+  h('div', { class: 'art art-strike' }, h('div', { class: 'art-rays' }), h('div', { class: 'hs-tile' }, h('span', { class: 'hs-tile-bar' }), h('span', { class: 'hs-tile-marker' })));

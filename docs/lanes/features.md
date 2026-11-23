@@ -43,10 +43,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **High Striker.** New mini-game: stop a moving marker in the sweet spot, five swings. Check: scripted stops at
-      known positions score as expected.
-- [ ] **Lockpick.** New mini-game: crack a three-digit code with higher or lower hints in few guesses. Check: a scripted
-      binary search always solves it within the guess limit.
 - [ ] **Keyboard-only pass.** Every mini-game and the Progress page usable with the keyboard alone, with a visible focus
       ring and the keys named in each rules line. Check: a headless keyboard-only play-through of each.
 - [ ] **Mini-game sounds.** Call the existing `sfx` names from `js/audio.js` on hit, miss and finish (a hook only; the
@@ -85,6 +81,14 @@ Nothing is blocked.
 
 ## Shipped
 
+- Lockpick: a new mini-game. Crack a three-digit code in ten guesses. After each guess every digit says higher, lower or
+  right, so the code can be found by halving (five guesses at most). Cracking with n guesses scores (11 - n) × 10. Checked
+  by `features.cjs` (lockpick: the halving solver cracks it within five guesses and the points match; best survives a
+  reload; no token change; running out ends the game)
+- High Striker: a new mini-game. Tap to stop a marker that rises and falls up a gauge, five swings. The middle scores 30
+  and the score falls 1.5 a point away from it, to nothing 20 points away (`strikeScore` in `js/minigames/strike.js`). A
+  perfect game is 150. Checked by `features.cjs` (strike: the scoring function on known positions; a real five-swing game
+  whose points match the recorded stop of each swing; best survives a reload; no token change)
 - Gem Echo: a new mini-game. Watch the gems light up, then tap them back in order; each round adds one gem. A gem scores
   its round number, so a perfect eight-round game scores 204 (`PERFECT` in `js/minigames/echo.js`). Checked by `features.cjs`
   (echo: every round shows its gems in order, a perfect game scores 204, best survives a reload, no token change; a wrong

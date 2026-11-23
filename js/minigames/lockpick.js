@@ -1,0 +1,97 @@
+// Lockpick: crack a three-digit code in at most ten guesses. After each guess every digit says whether the real digit is
+// higher, lower or right, so the code can always be found by halving. Solving with n guesses scores (11 - n) × 10: a first
+// guess is worth 100, a tenth 10. Running out of guesses scores nothing.
+// Points and XP only. Nothing here touches the dollar-token balance.
+import * as store from '../store.js';
+import { h } from '../ui.js';
+import { frame } from './frame.js';
+
+const ID = 'lockpick';
+const DIGITS = 3;
+const MAX_GUESSES = 10;
+
+/** Points for cracking the code with `guesses` guesses (1 to 10). */
+export const crackScore = (guesses) => (11 - guesses) * 10;
+/** The hint for one digit: is the real digit higher than the guess, lower, or right? */
+export const hintFor = (real, guess) => (real > guess ? 'higher' : real < guess ? 'lower' : 'right');
+
+export function mount(root, ctx) {
+  const fr = frame({
+    title: 'Lockpick',
+    rules: 'Crack the three-digit code in ten guesses or fewer. After each guess, every digit says whether the real one is higher, lower or right. A quick crack scores the most.',
+  });
+  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
+  root.append(fr.el);
+  fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
+  fr.time.textContent = '';
+
+  const digits = Array.from({ length: DIGITS }, (_, i) => {
+    const sel = h('select', { class: 'lp-digit', 'aria-label': `Digit ${i + 1}` }, Array.from({ length: 10 }, (_, d) => h('option', { value: String(d), text: String(d) })));
+    sel.value = '5';
+    return sel;
+  });
+  const tryBtn = h('button', { class: 'btn btn-primary lp-try', text: 'Try this code', onclick: guess });
+  const status = h('p', { class: 'lp-status', 'aria-live': 'polite', text: '' });
+  const history = h('ol', { class: 'lp-history', 'aria-label': 'Your guesses' });
+  fr.board.append(h('div', { class: 'lp-row' }, digits, tryBtn), status, history);
+
+  let code = [];
+  let guesses = 0;
+  let live = false;
+
+  function newCode() {
+    code = Array.from({ length: DIGITS }, () => Math.floor(Math.random() * 10));
+  }
+
+  function guess() {
+    if (!live) return;
+    const g = digits.map((d) => Number(d.value));
+    const hints = g.map((v, i) => hintFor(code[i], v));
+    guesses += 1;
+    const text = hints.map((hint, i) => `${['first', 'second', 'third'][i]} ${hint}`).join(', ');
+    history.append(h('li', { text: `${g.join(' ')}: ${text}` }));
+    if (hints.every((x) => x === 'right')) return end(true);
+    if (guesses >= MAX_GUESSES) return end(false);
+    status.textContent = `Guess ${guesses} of ${MAX_GUESSES}. ${MAX_GUESSES - guesses} left.`;
+  }
+
+  function end(cracked) {
+    live = false;
+    tryBtn.disabled = true;
+    const points = cracked ? crackScore(guesses) : 0;
+    const xp = 10 + Math.min(40, Math.floor(points / 10));
+    const r = store.recordArcade(ID, points, xp);
+    fr.best.textContent = String(r.best);
+    fr.score.textContent = String(points);
+    status.textContent = cracked ? `Cracked in ${guesses} ${guesses === 1 ? 'guess' : 'guesses'}.` : `Out of guesses. The code was ${code.join(' ')}.`;
+    fr.show(cracked ? 'Cracked' : 'Out of guesses', cracked ? `The code opened after ${guesses} ${guesses === 1 ? 'guess' : 'guesses'}: ${points} points and ${xp} XP.` : `The code was ${code.join(' ')}. No points this time, and ${xp} XP for playing.`, [
+      { label: 'Play again', primary: true, onClick: start },
+      { label: 'Lobby', onClick: () => (location.hash = '#/') },
+    ]);
+  }
+
+  function start() {
+    if (!ctx.ensurePlayable()) return;
+    newCode();
+    guesses = 0;
+    live = true;
+    tryBtn.disabled = false;
+    history.replaceChildren();
+    digits.forEach((d) => (d.value = '5'));
+    fr.hide();
+    fr.score.textContent = '0';
+    status.textContent = `Guess 1 of ${MAX_GUESSES}.`;
+  }
+
+  fr.show('Lockpick', 'Crack a three-digit code in ten guesses or fewer. Every digit tells you whether the real one is higher, lower or right.', [{ label: 'Start', primary: true, onClick: start }]);
+
+  return {
+    unmount() {
+      live = false;
+    },
+  };
+}
+
+/** Tile art for the lobby: a dial and three locked digits. */
+export const art = () =>
+  h('div', { class: 'art art-lockpick' }, h('div', { class: 'art-rays' }), h('div', { class: 'lp-tile' }, h('span', { text: '4' }), h('span', { text: '7' }), h('span', { text: '2' })));

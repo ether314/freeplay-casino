@@ -1,7 +1,7 @@
 // Visual effects: ambient background, sparkle bursts, coin fountain, big-win overlay.
 // Everything is canvas/DOM + CSS, no libraries. All motion respects prefers-reduced-motion.
 import { h, fmt, countUp, reducedMotion } from './ui.js';
-import { sfx } from './audio.js';
+import { sfx, setTrack } from './audio.js';
 import { subscribe, getSession } from './store.js';
 
 // ---- ambient floating gold dust behind everything ----
@@ -339,6 +339,19 @@ new MutationObserver((records) => {
   }
 }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
 
+// ---- catch: losing a life (a missed gem or a bomb) plays a buzz; the hearts drop from the lives line ----
+let heartsShown = null;
+new MutationObserver(() => {
+  const el = document.querySelector('.gc-lives');
+  if (!el) {
+    heartsShown = null;
+    return;
+  }
+  const n = (el.textContent.match(/♥/g) || []).length;
+  if (heartsShown !== null && n < heartsShown) sfx('bust');
+  heartsShown = n;
+}).observe(document.body, { subtree: true, childList: true, characterData: true });
+
 // ---- stack: a thud when a slab is dropped (a press or Space on the stack route) ----
 // The slab's landing shows in the score (a pop); this adds the drop itself, so every press has a sound.
 addEventListener('keydown', (e) => {
@@ -347,6 +360,36 @@ addEventListener('keydown', (e) => {
 document.addEventListener('pointerdown', (e) => {
   if (location.hash === '#/stack' && e.target?.closest?.('.mg-board')) sfx('stop');
 }, true);
+
+// ---- Hold & Win: the vault's spin button reads BONUS while the bonus runs; the music changes to a faster copy ----
+// vaultrush.js and vault3d.js set the spin button's text to BONUS when the feature starts, and back when it ends.
+let inBonus = false;
+new MutationObserver(() => {
+  const btn = document.querySelector('.btn-spin');
+  if (!btn) {
+    inBonus = false;
+    return;
+  }
+  const now = (btn.textContent || '').trim() === 'BONUS';
+  if (now === inBonus) return;
+  inBonus = now;
+  if (now) setTrack('vaultbonus');
+  else if (location.hash === '#/vaultrush' || location.hash === '#/vaultboost') setTrack('vault');
+}).observe(document.body, { subtree: true, childList: true, characterData: true });
+
+// ---- the crown wild filling in a line: a win that mixes the wild (crown, or the sins' halo) with another symbol ----
+// Wild-only wins are cued by slotkit.js. A mixed win shows the wild on its cells too: one coin cue per spin.
+let wildCueAt = 0;
+new MutationObserver((records) => {
+  if (!records.some((r) => r.target.tagName === 'IMG' && r.target.classList?.contains('win') && !(r.oldValue || '').split(/\s+/).includes('win'))) return;
+  const wins = [...document.querySelectorAll('.reel img.win')];
+  const isWild = (img) => /crown|halo/.test(img.getAttribute('src') || '');
+  const mixed = wins.some(isWild) && wins.some((img) => !isWild(img));
+  if (mixed && performance.now() - wildCueAt > 1000) {
+    wildCueAt = performance.now();
+    sfx('coins', 20);
+  }
+}).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
 
 // ---- keno: a drawn ball that is one of your picks rings a chime (the others keep the draw tick) ----
 // keno.js appends each drawn number as `.kn-ball`, with class `hit` when it matches a pick.
@@ -365,8 +408,8 @@ new MutationObserver((records) => {
     if (!r.target.classList?.contains('qd-pad') || !r.target.classList.contains('go')) continue;
     if ((r.oldValue || '').split(/\s+/).includes('go')) continue;
     sfx('chime', 6);
-    // (the same watcher) a tap before the green: reaction.js sets class `early` on the pad
   }
+  // a tap before the green: reaction.js sets class `early` on the pad
   for (const r of records) {
     if (!r.target.classList?.contains('qd-pad') || !r.target.classList.contains('early')) continue;
     if ((r.oldValue || '').split(/\s+/).includes('early')) continue;
