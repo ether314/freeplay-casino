@@ -232,3 +232,4 @@ in the lobby and its simulator matches the README.
 - [x] Lobby tabs: 93 table, 14 free play and 64 player-favoured entries in `js/main.js`; the Player-favoured tab shows 64 tiles, each with a BOOSTED badge (`tools/playtest/tabs.cjs`).
 - [x] Boost candidates: none left with a two-decimal pay within 0.3% of 102% (rescanned after Star Double).
 - [x] The six checks written this round are now in `tools/playtest/` (draw-flow, freeplay, narrow, space, tabs, roulette-pick), so a later session can rerun them.
+- [x] `tools/check-freeplay.mjs`: none of the 14 free-play games calls `placeBet`, `payout` or `finishRound`. A deliberate balance call in Whack-a-Gem fails it (checked, then restored).
