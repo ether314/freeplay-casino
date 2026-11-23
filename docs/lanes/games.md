@@ -19,6 +19,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Card Run Boost (three cards, player-favoured 31.02:1): 102.0004% exact over all 22,100 hands. `js/games/cardrun-boost.js`, shared screen in `cardrun.js`.
 - Card Run (three cards, three consecutive ranks): 96.0116% exact over all 22,100 hands. `js/games/cardrun.js`, `cardrun-math.js`, `tools/simulate-cardrun.mjs`.
 - Dice Run (three dice, three consecutive values): 96.0000% exact over all 216 rolls. `js/games/dicerun.js`, `dicerun-math.js`, `tools/simulate-dicerun.mjs`.
+- Five Faces Boost (one of five faces at 0.22:1 profit, 101.6667%): `js/games/fivefaces-boost.js`, shared screen in `fivefaces.js`.
 - Top Card Boost (a ten or higher at 2.32:1 profit, 102.1538%): `js/games/topcard-boost.js`, shared screen in `topcard.js`.
 - Just One Big Boost and Any Pair Boost (1.3:1 profit, 102.2222%): the closest two-decimal pay to 102%, so the boost is above 102%, not exact. `js/games/{justonebig,anypair}-boost.js`, shared screens in the base games.
 - Heads and Red Boost (1/4 at 3.08:1 profit): 102.0000% exact. `js/games/headsred-boost.js`, shared screen in `headsred.js`.

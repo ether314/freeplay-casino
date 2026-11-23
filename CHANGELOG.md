@@ -576,7 +576,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, one hundred and thirty-three new games
+## Unreleased: games lane, one hundred and thirty-four new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -763,6 +763,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   Return 96.0116%, exact over all 22,100 hands (`tools/simulate-cardrun.mjs`).
 - **Dice Run** (table, dice): roll three dice; three consecutive values in any order (24 of 216 rolls) pays 7.64:1. Return
   96.0000%, exact over all 216 rolls (`tools/simulate-dicerun.mjs`).
+- **Five Faces Boost** (bonus, dice): one of five chosen faces at 0.22:1 profit. Return 101.6667%, exact (`tools/simulate-fivefaces.mjs`); 0.22 is the closest two-decimal pay to 102%.
 - **Top Card Boost** (bonus, cards): a ten or higher at 2.32:1 profit. Return 102.1538%, exact over all 52 cards (`tools/simulate-topcard.mjs`). Top Card's full-screen win banner is now shown only for wins of 10× or more, like Suit Hunt and Ace or King; it covered the Draw button after about a third of rounds.
 - **Just One Big Boost** and **Any Pair Boost** (bonus, dice): the same rules at 1.3:1 profit. Each returns 102.2222%, exact
   (`tools/simulate-justonebig.mjs`, `tools/simulate-anypair.mjs`). 1.3 is the closest two-decimal pay to 102%.

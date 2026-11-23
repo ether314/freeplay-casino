@@ -149,6 +149,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Just One Big Boost (player-favoured) | Just One Big at 102.22%: exactly one 5 or 6 pays 1.3:1 (stake back too) | 102.2222% exact (`node tools/simulate-justonebig.mjs`, enumerates all 36 rolls) |
 | Any Pair Boost (player-favoured) | Any Pair at 102.22%: two or three alike pays 1.3:1 (stake back too) | 102.2222% exact (`node tools/simulate-anypair.mjs`, enumerates all 216 rolls) |
 | Top Card Boost (player-favoured) | Top Card at about 102%: a card of ten or higher pays 2.32:1 (stake back too) | 102.1538% exact (`node tools/simulate-topcard.mjs`, enumerates all 52 cards) |
+| Five Faces Boost (player-favoured) | Five Faces at about 101.67%: one of the five chosen faces pays 0.22:1 (stake back too) | 101.6667% exact (`node tools/simulate-fivefaces.mjs`, enumerates all choices and rolls) |
 | Odd Total Boost (player-favoured) | Odd Total at a 102% return: an odd total pays 1.04:1 (stake back too) | 102.0000% exact (`node tools/simulate-oddtotal.mjs`, enumerates all 36 rolls) |
 | Mixed Coins Boost (player-favoured) | Mixed Coins at a 102% return: one head and one tail pays 1.04:1 (stake back too) | 102.0000% exact (`node tools/simulate-mixedcoins.mjs`, enumerates all four outcomes) |
 | Heads and High Boost (player-favoured) | Heads and High at a 102% return: heads with a 4, 5 or 6 pays 3.08:1 (stake back too) | 102.0000% exact (`node tools/simulate-headshigh.mjs`, enumerates all 12 combinations) |

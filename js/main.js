@@ -62,6 +62,7 @@ import * as fourFaces from './games/fourfaces.js';
 import * as fourFacesBoost from './games/fourfaces-boost.js';
 import * as facePickBoost from './games/facepick-boost.js';
 import * as fiveFaces from './games/fivefaces.js';
+import * as fiveFacesBoost from './games/fivefaces-boost.js';
 import * as headsHigh from './games/headshigh.js';
 import * as headsHighBoost from './games/headshigh-boost.js';
 import * as headsRed from './games/headsred.js';
@@ -353,6 +354,7 @@ const GAMES = [
   { id: 'justonebigboost', name: 'Just One Big Boost', cat: 'bonus', blurb: 'Two dice · 102.22% return · 1.3× profit', mod: justOneBigBoost, art: lobby.artJustOneBig },
   { id: 'anypairboost', name: 'Any Pair Boost', cat: 'bonus', blurb: 'Three dice · 102.22% return · 1.3× profit', mod: anyPairBoost, art: lobby.artAnyPair },
   { id: 'topcardboost', name: 'Top Card Boost', cat: 'bonus', blurb: 'One card · 102.15% return · 2.32× profit', mod: topCardBoost, art: lobby.artTopCard },
+  { id: 'fivefacesboost', name: 'Five Faces Boost', cat: 'bonus', blurb: 'One die · 101.67% return · 0.22× profit', mod: fiveFacesBoost, art: lobby.artFivefaces },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -486,6 +488,7 @@ TRACK_FOR.fourfaces = 'lounge';
 TRACK_FOR.fourfacesboost = 'lounge';
 TRACK_FOR.facepickboost = 'lounge';
 TRACK_FOR.fivefaces = 'lounge';
+TRACK_FOR.fivefacesboost = 'lounge';
 TRACK_FOR.headshigh = 'lounge';
 TRACK_FOR.headshighboost = 'lounge';
 TRACK_FOR.headsred = 'lounge';
