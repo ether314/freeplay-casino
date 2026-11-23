@@ -20,6 +20,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Card Run (three cards, three consecutive ranks): 96.0116% exact over all 22,100 hands. `js/games/cardrun.js`, `cardrun-math.js`, `tools/simulate-cardrun.mjs`.
 - Dice Run (three dice, three consecutive values): 96.0000% exact over all 216 rolls. `js/games/dicerun.js`, `dicerun-math.js`, `tools/simulate-dicerun.mjs`.
 - No Six Boost (101.8519%) and Either Big Boost (102.2222%): `js/games/{nosix,eitherbig}-boost.js`, shared screens in the base games.
+- Pick a Rank (choose one rank; both drawn cards must match it, 1 pair in 221, 211.16:1): 96.0000% exact over all 13 ranks and 2,652 ordered pairs; Pick a Rank Boost (224.42:1): 102.0000%. `js/games/pickrank*.js`, `tools/simulate-pickrank.mjs`, `tools/playtest/pickrank.cjs`.
 - Triple Pick (choose one face; all three dice show it, 1 roll in 216, 206.36:1): 96.0000% exact over all 1,296 cases; Triple Pick Boost (219.32:1): 102.0000%. `js/games/triplepick*.js`, `tools/simulate-triplepick.mjs`.
 - Double Pick (choose one face; both dice show it, 1 roll in 36, 33.56:1): 96.0000% exact over all 216 cases; Double Pick Boost (35.72:1): 102.0000%. `js/games/doublepick.js`, `doublepick-math.js`, `doublepick-boost.js`, `tools/simulate-doublepick.mjs`, `tools/playtest/doublepick.cjs`.
 - Pick Three of Ten Boost (4.25:1 and 11.15:1, exact 102%): `js/games/pickthree-boost.js`, shared screen in `pickthree.js`.
@@ -245,3 +246,7 @@ in the lobby and its simulator matches the README.
 - [ ] Record the second regression's final counts here: routes, errors, zero-click routes, and where each zero-click route was checked (see the triage item).
 - [x] Add a `--browser` mode to `tools/check-lane.mjs` that runs the headless checks (`tools/playtest/doublepick.cjs`, `triplepick.cjs`, `blackjack.cjs`, `roulette-pick.cjs`, `freeplay.cjs`), so one command covers the browser checks too. Report each result and exit 1 on a failure.
 - [x] `tools/check-lane.mjs --browser`: runs the five headless checks; a page error in any of them fails the run (the scripts exit 0 on their own, so the runner reads their errors lists). Run in the background; the result is recorded when it finishes.
+- [x] 320px overflow for the Double Pick and Triple Pick routes (both, with their boosts): none (`tools/playtest/narrow.cjs`).
+- [ ] Third regression after the second finishes: Double Pick, Triple Pick, the Blackjack check and the banner-rule changes were added or edited after the second run started, so run the smoke test on them and the routes changed since (`GAMES=doublepick,doublepickboost,triplepick,triplepickboost,blackjack,...`), and record the result.
+- [x] Pick a Rank (new rule: one chosen rank, both of two cards must match) and its boost, both exact. Browser check: 12 rounds each, results shown, no page errors (`tools/playtest/pickrank.cjs`).
+- [x] Simulator checker after Pick a Rank: 105 simulators, 95 pass, 0 fail, 0 error, 10 with no exact figure.
