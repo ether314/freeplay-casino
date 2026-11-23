@@ -35,7 +35,7 @@ Now in place:
   (`window.__sfxLog`), and loudness readings for each track.
 
 Not done or not verifiable here: a person listening to the sound (`REVIEW.md`); a crown win that a wild only fills in
-(item 48, games lane); the penalty marker for whack and catch (item 49, features lane); the Vault bonus loop ; the rest of the dice games sharing Dice Hall (item 56).
+(item 48, games lane); the penalty marker for whack and catch (item 49, features lane); the rest of the dice games sharing Dice Hall (item 56).
 
 ## Backlog
 
