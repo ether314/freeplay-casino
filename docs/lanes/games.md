@@ -204,7 +204,7 @@ in the lobby and its simulator matches the README.
 - [x] The 320px overflow check over every lobby route (174 routes, run while the regression pass was still going): no sideways overflow.
 - [x] README gap: 18 lobby games had no README row under the same name. Checked one by one: Six Symbols (paid, 96.1296%) and Gem Rush 3D (same paytable as Gem Rush) got rows with their simulator figures; 14 free-play games got a row saying there is no return, with the rule checker named where one exists (Bingo, Gem Swap, Lucky Numbers, Penalty Shootout). Gem Rush and Vault Rush already had rows under longer names.
 - [x] Run `node tools/simulate-all.mjs` after the Heads and Red batch: 92 pass, 0 fail, 0 error, 10 rows with no exact figure.
-- [ ] No Six Boost: two dice... one rule per the README row (no six on either die) at 19/25 × ..., about 101.85%: queued as a candidate; the nearest two-decimal pay gives 101.8519%.
+- [ ] No Six Boost: 125 of 216 rolls (no six on three dice) at 0.76:1 profit (19/25 pay), about 101.85%; the closest two-decimal pay gives 101.8519%.
 - [ ] Either Big Boost: two dice, at least one 5 or 6, at 0.84:1 profit (21/25 pay), about 102.22%: queued as a candidate.
 - [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
 
