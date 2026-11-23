@@ -49,8 +49,10 @@ Each item is one cycle and names the check that proves it.
       seeded plays of 6 and a best of 300 show "6 plays · best 300 points"; none shows "No plays yet".
 - [ ] **Achievement XP total.** The Progress page says how much XP the unlocked achievements have paid in total. Check:
       seeded first-round and first-win (10 XP each) show "20 XP from achievements".
-- [ ] **Top three bests.** The Arcade page lists the three highest bests, highest first, above the table. Check: seeded
-      bests of 42, 300 and 7 show the 300 game first, then the 42 game, then the 7 game.
+- [ ] **Today's pick on the lobby card.** The lobby card names today's arcade pick, the same one the Arcade page shows.
+      Check: the card's line matches the name from `dailyPickId(today)` for today.
+- [ ] **Perfect scores on the Arcade page.** The table names the top score for the games where it is known (High Striker
+      150, Gem Dig 90, Gem Echo 204). Check: each of those rows shows its perfect score, and the other rows show none.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -98,6 +100,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Top three bests: the Arcade page lists the three highest bests above the table (`topBests` in
+  `js/features/arcade.js`). Checked by `features.cjs` (topbests: Gem Pairs 300, Whack-a-Gem 42, Stack Tower 7)
 - Achievement XP total: "20 XP from achievements" under the achievements heading (`achievementXp`, from the definitions).
   Checked by `features.cjs` (achxp: two 10 XP achievements show 20)
 - Arcade totals: a line above the Arcade table with the total plays and the best points in any game that scores points

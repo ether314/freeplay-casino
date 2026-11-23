@@ -572,6 +572,14 @@ const scenarios = {
     t.check('two 10 XP achievements show "20 XP from achievements"', text === '20 XP from achievements', text);
   },
 
+  async topbests(t) {
+    // The three highest bests, highest first; games not played are left out.
+    const page = await t.page({ seed: { arcade: { best: { whack: 42, memory: 300, stack: 7 }, plays: 3, counts: { whack: 1, memory: 1, stack: 1 }, recent: {} } } });
+    await open(page, t.base, '#/arcade');
+    const names = (await page.locator('.arcade-top li strong').allTextContents()).map((x) => x.trim());
+    t.check('the top bests run Gem Pairs (300), Whack-a-Gem (42), Stack Tower (7)', JSON.stringify(names) === '["Gem Pairs","Whack-a-Gem","Stack Tower"]', JSON.stringify(names));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
