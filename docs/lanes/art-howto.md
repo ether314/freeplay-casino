@@ -1,7 +1,7 @@
 # Adding art for a game (art lane how-to)
 
 Written from the 2026-11-22 session, in which every mistake below was made once and a guard now catches it. The lane's goal, open items and
-evidence are in `docs/lanes/art.md`; the generators and what they write are in its Asset index.
+the asset index are in `docs/lanes/art.md`, the finished entries with their evidence in `docs/lanes/art-done.md`; the generators and what they write are in its Asset index.
 
 ## The steps
 
