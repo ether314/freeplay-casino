@@ -545,6 +545,10 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 @media (max-width: 480px) { body .kn-board { grid-template-columns: repeat(7, 1fr); } }
 @media (max-width: 393px) { body .kn-board { grid-template-columns: repeat(6, 1fr); } }
 @media (max-width: 344px) { body .kn-board { grid-template-columns: repeat(5, 1fr); } }
+/* keno numbers on phones: the cells are 44px and more, so the numbers can be 14px (the game's own clamp gives 10px at 390) */
+@media (max-width: 480px) { body .kn-cell { font-size: 14px; } }
+/* the small caps labels (BET, BALANCE, TOTAL BET) are 11px on desktop; on phones they go to 12px, the smallest size the lobby uses for body copy */
+@media (max-width: 480px) { .label { font-size: 12px; } }
 
 /* lottery on phones: numbers at 44px or more. The panel shrinks its padding and gaps first, so 7 columns still fit a 390px
    phone (inner width = screen - 32px gutters - 24px panel padding and border; 7 columns need 332px, 6 need 284px, 5 need 236px). */
