@@ -135,6 +135,7 @@ import * as over14 from './games/over14.js';
 import * as lowDice from './games/lowdice.js';
 import * as lowDiceBoost from './games/lowdice-boost.js';
 import * as topCard from './games/topcard.js';
+import * as topCardBoost from './games/topcard-boost.js';
 import * as pairParity from './games/pairparity.js';
 import * as oddTotal from './games/oddtotal.js';
 import * as oddTotalBoost from './games/oddtotal-boost.js';
@@ -351,6 +352,7 @@ const GAMES = [
   { id: 'headsredboost', name: 'Heads and Red Boost', cat: 'bonus', blurb: 'Coin and card · 102% return · 3.08× profit', mod: headsRedBoost, art: lobby.artHeadsRed },
   { id: 'justonebigboost', name: 'Just One Big Boost', cat: 'bonus', blurb: 'Two dice · 102.22% return · 1.3× profit', mod: justOneBigBoost, art: lobby.artJustOneBig },
   { id: 'anypairboost', name: 'Any Pair Boost', cat: 'bonus', blurb: 'Three dice · 102.22% return · 1.3× profit', mod: anyPairBoost, art: lobby.artAnyPair },
+  { id: 'topcardboost', name: 'Top Card Boost', cat: 'bonus', blurb: 'One card · 102.15% return · 2.32× profit', mod: topCardBoost, art: lobby.artTopCard },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -433,6 +435,7 @@ TRACK_FOR.over14 = 'lounge';
 TRACK_FOR.lowdice = 'lounge';
 TRACK_FOR.lowdiceboost = 'lounge';
 TRACK_FOR.topcard = 'lounge';
+TRACK_FOR.topcardboost = 'lounge';
 TRACK_FOR.pairparity = 'lounge';
 TRACK_FOR.oddtotal = 'lounge';
 TRACK_FOR.oddtotalboost = 'lounge';
