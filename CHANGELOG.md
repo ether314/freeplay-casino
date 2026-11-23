@@ -575,7 +575,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, one hundred and thirty new games
+## Unreleased: games lane, one hundred and thirty-two new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -762,6 +762,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   Return 96.0116%, exact over all 22,100 hands (`tools/simulate-cardrun.mjs`).
 - **Dice Run** (table, dice): roll three dice; three consecutive values in any order (24 of 216 rolls) pays 7.64:1. Return
   96.0000%, exact over all 216 rolls (`tools/simulate-dicerun.mjs`).
+- **Just One Big Boost** and **Any Pair Boost** (bonus, dice): the same rules at 1.3:1 profit. Each returns 102.2222%, exact
+  (`tools/simulate-justonebig.mjs`, `tools/simulate-anypair.mjs`). 1.3 is the closest two-decimal pay to 102%.
 - **Heads and Red Boost** (bonus, coin and card): Heads and Red at 3.08:1 profit. Return 102.0000%, exact (`tools/simulate-headsred.mjs`).
 - **Suit Hunt** and **Ace or King** show the full-screen win banner only for wins of 10× the stake or more. It used to cover the Draw button for about four seconds after most wins (found by a headless browser run).
 - **Lucky Five Boost** and **Over or Under Seven Boost**: their README rows were missing (the tiles were already in the lobby). Rows added with the figures their simulators print: 101.9506% and 102.0833%.

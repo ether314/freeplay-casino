@@ -154,10 +154,12 @@ import * as bothBig from './games/bothbig.js';
 import * as bothBigBoost from './games/bothbig-boost.js';
 import * as eitherBig from './games/eitherbig.js';
 import * as justOneBig from './games/justonebig.js';
+import * as justOneBigBoost from './games/justonebig-boost.js';
 import * as mixedCoins from './games/mixedcoins.js';
 import * as mixedCoinsBoost from './games/mixedcoins-boost.js';
 import * as loneOne from './games/loneone.js';
 import * as anyPair from './games/anypair.js';
+import * as anyPairBoost from './games/anypair-boost.js';
 import * as loneOneBoost from './games/loneone-boost.js';
 import * as allSame from './games/allsame.js';
 import * as allSameBoost from './games/allsame-boost.js';
@@ -347,6 +349,8 @@ const GAMES = [
   { id: 'suithuntboost', name: 'Suit Hunt Boost', cat: 'bonus', blurb: 'One card · 102% return · 3.08× profit', mod: suitHuntBoost, art: lobby.artSuitHunt },
   { id: 'aceorkingboost', name: 'Ace or King Boost', cat: 'bonus', blurb: 'One card · 102% return · 5.63× profit', mod: aceOrKingBoost, art: lobby.artAceOrKing },
   { id: 'headsredboost', name: 'Heads and Red Boost', cat: 'bonus', blurb: 'Coin and card · 102% return · 3.08× profit', mod: headsRedBoost, art: lobby.artHeadsRed },
+  { id: 'justonebigboost', name: 'Just One Big Boost', cat: 'bonus', blurb: 'Two dice · 102.22% return · 1.3× profit', mod: justOneBigBoost, art: lobby.artJustOneBig },
+  { id: 'anypairboost', name: 'Any Pair Boost', cat: 'bonus', blurb: 'Three dice · 102.22% return · 1.3× profit', mod: anyPairBoost, art: lobby.artAnyPair },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -448,10 +452,12 @@ TRACK_FOR.bothbig = 'lounge';
 TRACK_FOR.bothbigboost = 'lounge';
 TRACK_FOR.eitherbig = 'lounge';
 TRACK_FOR.justonebig = 'lounge';
+TRACK_FOR.justonebigboost = 'lounge';
 TRACK_FOR.mixedcoins = 'lounge';
 TRACK_FOR.mixedcoinsboost = 'lounge';
 TRACK_FOR.loneone = 'lounge';
 TRACK_FOR.anypair = 'lounge';
+TRACK_FOR.anypairboost = 'lounge';
 TRACK_FOR.allsame = 'lounge';
 TRACK_FOR.allsameboost = 'lounge';
 TRACK_FOR.doubleace = 'lounge';
