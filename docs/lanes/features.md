@@ -43,11 +43,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Quick study.** An achievement for playing five different mini-games. Check: five seeded mini-game plays unlock
-      it, four do not.
-- [ ] **Gem Dig.** New mini-game: a 5×5 field of cells with three hidden gems; dig cells with 12 digs. A gem is worth 30,
-      a dig that finds nothing costs nothing. Check: a scripted dig on the known gem cells scores 90, and a dig that
-      finds nothing adds nothing.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -87,6 +82,11 @@ Nothing is blocked.
 
 ## Shipped
 
+- Gem Dig: a new mini-game. Three gems are hidden in a 5 × 5 field; dig twelve times at most. A gem scores 30 and an
+  empty cell costs only the dig. The gems left are revealed at the end (`js/minigames/dig.js`). Checked by `features.cjs`
+  (dig: every gem shown at the end; 30 per gem found; no more than twelve digs; best survives a reload; no token change)
+- Quick study: an achievement for playing five different mini-games (20 XP), with a progress line (`achievements.js`).
+  Checked by `features.cjs` (quickstudy: five different mini-games unlock it, four do not)
 - Days left this week: the weekly challenges say how many days are left, counting today (`daysLeftInWeek` in
   `js/features/weekly.js`). Checked by `features.cjs` (daysleft: Monday gives 7, Wednesday 5, Sunday 1; the line shows)
 - Session recap: the lobby card says "This visit: +N XP, M rounds" for the current page load; a reload starts it

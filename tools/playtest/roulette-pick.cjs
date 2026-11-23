@@ -37,13 +37,13 @@ server.listen(0, '127.0.0.1', async () => {
       out.roulette = { msgs: msgs.slice(-3), errors };
       await page.close();
     }
-    // Pick a Three of Ten
-    {
+    // Pick a Three of Ten, and its boost
+    for (const id of ['pickthree', 'pickthreeboost']) {
       const errors = [];
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
       page.on('pageerror', (e) => errors.push(e.message));
       page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-      await page.goto(base + '#/pickthree', { waitUntil: 'load' });
+      await page.goto(base + '#/' + id, { waitUntil: 'load' });
       await page.waitForTimeout(900);
       const msgs = [];
       for (let i = 0; i < 8; i++) {
@@ -56,7 +56,7 @@ server.listen(0, '127.0.0.1', async () => {
         const t = (await page.locator('.dice-message').first().textContent().catch(() => '')) || '';
         msgs.push(t.slice(0, 80));
       }
-      out.pickthree = { msgs: msgs.slice(-3), errors };
+      out[id] = { msgs: msgs.slice(-3), errors };
       await page.close();
     }
   } finally { await browser.close(); server.close(); }
