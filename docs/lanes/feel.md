@@ -404,7 +404,9 @@ Open, in order:
 78. DONE (2026-11-23): streamers for a BIG WIN, a different shape from the confetti: thin ribbons that spray from the centre and
     fade over 2.2 s (`js/fx.js`). Checked with a 6x-stake round: two canvases while they run (coins and streamers), none after;
     with reduced motion, none, and the banner still shows.
-79. OPEN: sound and particles for the Sins' seal scatter (the star seal on each sin machine), so a seal pay looks like its own sin.
+79. DONE (2026-11-23): a star-only win (three or more scatter stars, or a sin's seal) sparkles over the cabinet, 16 sparks
+    (`js/fx.js`, reading the winning reel images). Checked by marking three star cells as winning: 16 sparks. The scatter already
+    plays its chime (item 23). Not done: a separate sound per sin's seal, which would need the sin's name in the win record.
 
 
 ## Changes to goal
