@@ -544,6 +544,16 @@ const scenarios = {
     t.check('the sort survives a reload', (await page.locator('th[data-sort="best"]').getAttribute('aria-sort')) === 'ascending');
   },
 
+  async chestday(t) {
+    // The chest block says when the chest was last opened; no chest yet shows nothing.
+    const page = await t.page({ seed: { chestDay: '2026-11-20', stats: { chests: 3 } } });
+    await open(page, t.base, '#/progress');
+    t.check('a chest on Nov 20 shows "Last opened Nov 20."', (await page.locator('.pg-chest-last').textContent()).trim() === 'Last opened Nov 20.', await page.locator('.pg-chest-last').textContent());
+    const none = await t.page({});
+    await open(none, t.base, '#/progress');
+    t.check('no chest yet shows nothing', (await none.locator('.pg-chest-last').textContent()).trim() === '');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
