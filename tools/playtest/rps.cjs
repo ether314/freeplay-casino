@@ -1,5 +1,5 @@
-// Plays Red Dog and Red Dog Boost: each round sets a stake and deals. 12 rounds each, reports messages and errors.
-// Usage: node tools/playtest/reddog.cjs   (needs Playwright with Chromium)
+// Plays Rock Paper Scissors and its boost: each round picks a hand, sets a stake, plays. 12 rounds each, reports messages and errors.
+// Usage: node tools/playtest/rps.cjs   (needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -15,7 +15,7 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch({ args: ['--no-sandbox'] });
   const out = {};
   try {
-    for (const id of ['reddog', 'reddogboost']) {
+    for (const id of ['rps', 'rpsboost']) {
       const errors = [];
       const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
       const page = await context.newPage();
@@ -25,13 +25,14 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForTimeout(800);
       const msgs = [];
       for (let i = 0; i < 12; i++) {
+        await page.locator('.rps-hand').nth(i % 3).click({ timeout: 1500 }).catch(() => {});
         await page.locator('button', { hasText: /^\s*Clear\s*$/ }).first().click({ timeout: 1500 }).catch(() => {});
         await page.locator('.chip.c100').first().click({ timeout: 1500 }).catch(() => {});
-        await page.locator('button', { hasText: /^\s*Deal\s*$/ }).first().click({ timeout: 1500 }).catch(() => {});
+        await page.locator('button', { hasText: /^\s*Play\s*$/ }).first().click({ timeout: 1500 }).catch(() => {});
         await page.waitForTimeout(2200);
         msgs.push(((await page.locator('.dice-message').first().textContent().catch(() => '')) || '').slice(0, 80));
       }
-      const results = msgs.filter((m) => /Not both|Both|You win|Not this time|push|Stake back/.test(m)).length;
+      const results = msgs.filter((m) => /A tie|house wins|You win/.test(m)).length;
       const wins = msgs.filter((m) => /You win/.test(m)).length;
       out[id] = { rounds: msgs.length, results, wins, tail: msgs.slice(-2), errors };
       await context.close();

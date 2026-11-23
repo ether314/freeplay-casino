@@ -442,6 +442,29 @@ const scenarios = {
     t.check('with none, the line says so', (await empty.locator('.pg-recent').textContent()).includes('No achievements yet'));
   },
 
+  async nexthint(t) {
+    // The hint names the first locked achievement in list order.
+    const page = await t.page({ seed: { achievements: { 'first-round': 1000 } } });
+    await open(page, t.base, '#/progress');
+    const hint = (await page.locator('.pg-next').textContent()).trim();
+    t.check('with the first round unlocked, the hint names Winner', hint.startsWith('Next: Winner.'), hint);
+    const fresh = await t.page({});
+    await open(fresh, t.base, '#/progress');
+    const first = (await fresh.locator('.pg-next').textContent()).trim();
+    t.check('with nothing unlocked, the hint names the first achievement', first.startsWith('Next: First round.'), first);
+  },
+
+  async xptonext(t) {
+    // The lobby card says how much XP the next level needs, at the level boundaries.
+    const cases = [[0, '25 XP to level 2'], [24, '1 XP to level 2'], [25, '75 XP to level 3'], [100, '125 XP to level 4']];
+    for (const [xp, want] of cases) {
+      const page = await t.page({ seed: { xp } });
+      await open(page, t.base, '#/');
+      const got = (await page.locator('.pg-card').first().textContent()) || '';
+      t.check(`at ${xp} XP the card says "${want}"`, got.includes(want), got.slice(0, 120));
+    }
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -818,6 +841,26 @@ const scenarios = {
     const none = await t.page();
     await open(none, t.base, '#/progress');
     t.check('with none, the line says so', /No achievements yet/.test((await none.locator('.pg-recent').textContent()) || ''));
+  },
+
+  async achprogress(t) {
+    // A locked count-based achievement shows how far it has got; a money goal shows in money; a met goal is unlocked, not a fraction.
+    const page = await t.page({ seed: { stats: { rounds: 12, biggestWin: 1500, dailyClaims: 0 } } });
+    await open(page, t.base, '#/progress');
+    const meta = async (name) => (await page.locator('.pg-ach').filter({ has: page.locator('strong', { hasText: new RegExp('^' + name + '$') }) }).locator('.pg-ach-meta').textContent()) || '';
+    const regular = await meta('Regular');
+    t.check('a locked count shows its fraction', /12 of 100 rounds/.test(regular), regular);
+    const oldHand = await meta('Old hand');
+    t.check('large goals are grouped', /12 of 1,000 rounds/.test(oldHand), oldHand);
+    const big = await meta('Big hit');
+    t.check('a money goal shows in money', /15\.00 of .*50\.00/.test(big), big);
+    const nope = await meta('Night shift');
+    t.check('time goals show in minutes', /of 600 minutes/.test(nope), nope);
+
+    const met = await t.page({ seed: { stats: { rounds: 100 } } });
+    await open(met, t.base, '#/progress');
+    const regularMet = await met.locator('.pg-ach').filter({ has: met.locator('strong', { hasText: /^Regular$/ }) }).locator('.pg-ach-meta').textContent();
+    t.check('a met goal shows as unlocked, not a fraction', /^Unlocked /.test(regularMet || '') && !/ of /.test(regularMet || ''), regularMet);
   },
 
   async dailybonus(t) {

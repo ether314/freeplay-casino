@@ -34,6 +34,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `js/games/slots.js` (a sprite path and a machine class, for the base Gem Rush only) and `css/scene.css` (the rules at the end). Cross-lane: both files are outside the art lane, as the owner asked for this machine.
 - Checked: `tools/playtest/gem-rush-machine.cjs` (new): the sprites load, six spins land with no broken picture, and Pride keeps its own symbols; screenshots at 1280 and 390 px.
 
+## Art lane: a check for game boards on a bare page
+
+- Nothing changes for a player. New: `tools/assets/check-boards.cjs`, which loads every route and reports the game boards (dice and card spots, reel rows, grids, stages, the horse track) that have no picture behind them. It is a note in the full `check-all.cjs` run and does not fail it.
+- Checked: run on the commit before each of this session's board fixes, it flags exactly the routes each fix changed. On the current main it finds 24 bare routes out of 204 (20 card spots, the horse track and three mini-game stages), which are now queued.
+
 ## Art lane: Star Double's reels sit on the slots' backdrop
 
 - Star Double and its Boost showed their three reels on the bare page. The reel row now sits in a gold-framed box with the gem backdrop of the slots, like Cherry Scatter's window. The game is unchanged.
@@ -851,7 +856,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Pick a Rank** and **Pick a Rank Boost** (table, cards): choose one rank; two cards of your rank (1 pair in 221) pays 211.16:1, or 224.42:1 for the boost. Return 96.0000% and 102.0000%, exact over all 13 ranks and 2,652 ordered pairs (`tools/simulate-pickrank.mjs`).
 - **Pick a Suit** and **Pick a Suit Boost** (table, cards): choose one suit; two cards of your suit (78 of 1,326 pairs, 1 in 17) pays 15.32:1, or 16.34:1 for the boost. Return 96.0000% and 102.0000%, exact over all 4 suits and 2,652 ordered pairs (`tools/simulate-picksuit.mjs`).
 - **Pick a Color** and **Pick a Color Boost** (table, cards): choose red or black; two cards of your color (about 1 in 4) pays 2.92:1, or 3.16:1 for the boost, the closest two-decimal pay to 102%. Return 96.0784% and 101.9608%, exact over both colors and 2,652 ordered pairs (`tools/simulate-pickcolor.mjs`).
-- **Red Dog** and **Red Dog Boost** (table, cards): two cards are dealt face up; a pair or two neighbours push; a third card strictly between them wins by the spread (8.17:1 for one rank between down to 0.2:1 for eleven; the boost pays 13.82:1 for one). Return 96.0007% and 102.0001%, exact over every deal (`tools/simulate-reddog.mjs`).
+- **Rock Paper Scissors** and **Rock Paper Scissors Boost** (table): you pick a hand and the house picks one at random. A win pays 0.88:1 (the boost 1.06:1), a tie returns the stake. Return 96.0000% and 102.0000%, exact over all nine pairs of hands (`tools/simulate-rps.mjs`).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).
@@ -1492,6 +1497,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Level-up toast:** reaching a level shows a toast with its title, once per level.
 - **Recent achievements:** the Progress page names the three most recent unlocks.
 - **Dated export:** the progress file is named with the date it was saved.
+- **Achievement progress:** locked count-based achievements show how far they have got, for example "12 of 100 rounds".
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)
@@ -1540,6 +1546,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 
 - Lucky Numbers on phones: the numbers are at least 44px (7 columns on 388px and wider phones, 6 on 340 to 387px, 5 below), so they are easier to tap.
 - Roulette on phones: the table is now a vertical table with 44px bets (it was the wide table scaled to half size, with 22px spots): dozens on the left, numbers 1 2 3 in three columns, even-money bets on the right, 0 on top and the 2:1 bets at the bottom.
+- Removed: the lobby's "GET ₿500.00 MORE" button. It added tokens at any time with no limit and no cooldown, which is an instant refill, and instant refills are left out on purpose (CLAUDE.md). The daily top-up is unchanged.
 - Muted text (hints, labels, footers, the "For adults" line) is a little lighter, so it reads on the purple and brown table backgrounds. The NEW, BOOSTED and FREE PLAY badges have darker text, and the roulette zero is a deeper green, so all of them meet WCAG AA.
 - On the narrowest phones (320 to 360px) the hero's "Crypto tokens" line is 11px on two lines, so it no longer sits under the coin.
 - Game notes under the controls no longer end with one word alone on a line (32 games on phones).

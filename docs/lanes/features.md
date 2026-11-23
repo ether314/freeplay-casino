@@ -43,8 +43,10 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Achievement progress.** A locked count-based achievement shows its progress ("12 of 100 rounds"). Check: seeded
-      rounds show the right fraction on the Regular and Old hand cards; a met goal shows as unlocked, not as a fraction.
+- [ ] **Days left this week.** The weekly challenges section says how many days are left in the week. Check: the helper
+      gives 7 on the first day, 1 on the last, and the label reads correctly for each.
+- [ ] **Quick study.** An achievement for playing five different mini-games. Check: five seeded mini-game plays unlock
+      it, four do not.
 - [ ] **Session recap.** The lobby card shows what this visit has added so far ("This visit: +40 XP, 6 rounds"), reset when
       the page is reloaded fresh. Check: seeded session counters show; a reload starts the recap from zero.
 - [ ] **Gem Dig.** New mini-game: a 5×5 field of cells with three hidden gems; dig cells with 12 digs. A gem is worth 30,
@@ -75,6 +77,11 @@ Nothing is blocked.
 
 ## Whole-lobby runs
 
+- 2026-11-23 20:57 (local, on the features lane after `a63d835`): 203 routes, no page errors, 0 errors reported under
+  strict mode. 29 routes registered no clicks: acehunt, acehuntboost, aceorking, aceorkingboost, bingo, coinpusher,
+  doublepick, doublepickboost, gembreaker, gemswap, marbles, pachinko, penalty, pickcolor, pickcolorboost, pickrank,
+  pickrankboost, picksuit, picksuitboost, pickthree, pickthreeboost, roulette, suithunt, suithuntboost, topcard,
+  topcardboost, triplepick, triplepickboost.
 - 2026-11-23 (main at 7c20327): 167 routes, no page errors, 408 seconds with 12 at once. The same 13 routes registered no
   clicks (roulette, gembreaker, bingo, marbles, penalty, gemswap, pachinko, coinpusher, pickthree, acehunt, suithunt,
   topcard, aceorking): the smoke script finds no action button on them, so they load without being played.
@@ -84,6 +91,15 @@ Nothing is blocked.
 
 ## Shipped
 
+- XP to next level on the lobby card: "25 XP to level 2" under the level bar (`xpToNext` in `js/features/progress.js`).
+  Checked by `features.cjs` (xptonext: 0, 24, 25 and 100 XP give 25, 1, 75 and 125)
+- Next achievement hint: the Progress page names the first locked achievement, what it needs and its XP (`nextAchievement`
+  in `js/features/progress.js`), or says all are unlocked. Checked by `features.cjs` (nexthint: with the first round
+  unlocked the hint names Winner; with nothing unlocked it names First round)
+- Achievement progress: a locked count-based achievement shows how far it has got ("12 of 100 rounds", money goals in
+  money, time in minutes). A met goal unlocks through the normal check, so it shows as unlocked. Checked by `features.cjs`
+  (achprogress: a locked count shows its fraction; large goals grouped; money in money; time in minutes; a met goal is
+  unlocked)
 - Recent achievements: the three newest unlocks on the Progress page, newest first (`recentAchievements` in
   `js/features/progress.js`). With none, the line says so. Checked by `features.cjs` (recent: seeded times show the newest
   three in order; with none, the line says so)

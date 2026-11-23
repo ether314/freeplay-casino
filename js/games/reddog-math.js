@@ -1,28 +1,32 @@
-// Red Dog: two cards are dealt face up. A pair, or two cards next to each other in rank, pushes (the stake back).
-// Otherwise a third card from the other 50 wins if its rank lies strictly between the two, paying by the spread: the number
-// of ranks between them, 1 to 11. Ace is high. Return 96.0007%, exact over every deal (tools/simulate-reddog.mjs).
-// Player-favored variant: the one-rank-between pay rises to 13.82, for 102.0001%.
-import { rankOf } from './cardrun-math.js';
+// Red Dog: two cards are dealt face up. Same rank pays 11:1. Adjacent ranks push (stake back). Otherwise a third card is
+// drawn: if its rank falls strictly between the two, the spread pays by how many ranks lie between (the gap); a rank on
+// either outside card, or outside the pair, loses. Pure functions only, so tools/simulate-reddog.mjs can enumerate every
+// ordered three-card draw from a 52-card deck.
+// A card is an integer 0..51: rank = card % 13 (0 = two … 12 = ace).
 
-export const PAY = { 1: 8.17, 2: 4, 3: 3, 4: 2, 5: 1.5, 6: 1.2, 7: 1, 8: 0.8, 9: 0.6, 10: 0.4, 11: 0.2 };
-export const BOOST_PAY = { ...PAY, 1: 13.82 };
+/** Profit multiple by gap (ranks strictly between the two cards, 1 to 11). The stake comes back on a win. */
+export const SPREAD = [0, 3.5, 1.95, 1.17, 0.78, 0.59, 0.39, 0.29, 0.2, 0.16, 0.12, 0.08]; // index = gap; index 0 unused
+export const SAME_RANK = 5;
+// Player-favoured spread: about 102% (tuned in tools/simulate-reddog.mjs).
+export const BOOST_SPREAD = [0, 3.5, 2.2, 1.32, 0.88, 0.67, 0.44, 0.33, 0.23, 0.18, 0.14, 0.09];
+export const BOOST_SAME_RANK = 5.7; // with BOOST_SPREAD: 102.0748%
 
-/** Ranks strictly between the first two cards (1 to 11 on a non-push deal). */
-export const spreadOf = (a, b) => Math.abs(rankOf(a) - rankOf(b)) - 1;
-
-/** True when the first two cards push: a pair, or next to each other in rank. */
-export const pushes = (a, b) => Math.abs(rankOf(a) - rankOf(b)) <= 1;
-
-/** True when the third card lands strictly between the first two in rank. */
-export const wins = (a, b, c) => {
-  const lo = Math.min(rankOf(a), rankOf(b));
-  const hi = Math.max(rankOf(a), rankOf(b));
-  return rankOf(c) > lo && rankOf(c) < hi;
-};
-
-/** Stake back on a push; stake plus its pay on a win (table keyed by spread); 0 on a loss. */
-export function returnFor(stake, a, b, c, table = PAY) {
-  if (pushes(a, b)) return stake;
-  if (wins(a, b, c)) return Math.round(stake * (1 + table[spreadOf(a, b)]));
-  return 0;
+/** Result of a deal: { kind, mult } where mult is the profit multiple (0 = lose; 'push' returns the stake). */
+export function resolve(c1, c2, c3, spread = SPREAD, same = SAME_RANK) {
+  const r1 = c1 % 13;
+  const r2 = c2 % 13;
+  if (r1 === r2) return { kind: 'same', mult: same };
+  const lo = Math.min(r1, r2);
+  const hi = Math.max(r1, r2);
+  if (hi - lo === 1) return { kind: 'push', mult: 0 };
+  const r3 = c3 % 13;
+  if (r3 > lo && r3 < hi) return { kind: 'spread', mult: spread[hi - lo - 1] };
+  return { kind: 'lose', mult: 0 };
 }
+
+/** Units returned for a stake and a result: stake back on a push, stake + profit on a win, 0 on a loss. */
+export const returnFor = (stake, res) => {
+  if (res.kind === 'push') return stake;
+  if (res.mult === 0) return 0;
+  return Math.round(stake * (res.mult + 1));
+};
