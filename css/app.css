@@ -91,7 +91,7 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .hero-card { container-type: inline-size; position: relative; overflow: hidden; padding: 34px 32px; min-height: 230px; border-radius: 22px; border: 2px solid rgba(247, 201, 72, 0.45); background: radial-gradient(circle at 85% 40%, rgba(255, 79, 163, 0.35), transparent 55%), linear-gradient(135deg, #4a22b8, #2a1478 55%, #1a0d54); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(255, 255, 255, 0.06); }
 .hero-rays { position: absolute; width: 900px; height: 900px; right: -300px; top: -330px; background: repeating-conic-gradient(from 0deg, rgba(255, 226, 138, 0.22) 0 6deg, transparent 6deg 18deg); -webkit-mask-image: radial-gradient(circle, #000 0 18%, transparent 62%); mask-image: radial-gradient(circle, #000 0 18%, transparent 62%); animation: spin 60s linear infinite; }
 .hero-text { position: relative; z-index: 2; max-width: 56%; }
-.hero-eyebrow { display: inline-block; font-size: 11px; letter-spacing: 0.2em; font-weight: 800; color: var(--gold2); border: 1px solid rgba(247, 201, 72, 0.5); border-radius: 99px; padding: 3px 12px; margin-bottom: 12px; background: rgba(0, 0, 0, 0.25); }
+.hero-eyebrow { display: inline-block; font-size: 11px; letter-spacing: 0.2em; font-weight: 800; color: var(--gold2); border: 1px solid rgba(247, 201, 72, 0.5); border-radius: 99px; padding: 3px 12px; margin-bottom: 12px; background: rgba(20, 8, 50, 0.82); }
 .hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 5.4vw, 54px); letter-spacing: 0.02em; margin-bottom: 10px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px rgba(90, 54, 0, 0.55); filter: drop-shadow(0 4px 0 rgba(60, 30, 0, 0.7)) drop-shadow(0 0 22px rgba(247, 201, 72, 0.35)); }
 .hero p { margin: 0; color: #e0d6ff; max-width: 44ch; }
 .hero-gems { position: absolute; right: 18px; top: 10px; bottom: 10px; width: 46%; z-index: 1; pointer-events: none; }
@@ -558,6 +558,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   body .wheel-table th { font-size: 12px; }
   body .dice-scale { font-size: 12px; }
 }
+/* the lobby tile badges (NEW, BOOSTED, FREE PLAY) are 10px on desktop; 11px on phones, still inside the tile frame */
+@media (max-width: 480px) { .badge { font-size: 11px; } }
 /* the dice faces to pick in Double Pick and Triple Pick: no game stylesheet styles them, so they are tiles here. The chosen face
    has aria-pressed="true" (the game sets it), and a phone tile is 52px, over the 44px tap target. */
 .dp-face { width: 56px; height: 56px; display: grid; place-items: center; padding: 0; border-radius: 14px; border: 2px solid rgba(247, 201, 72, 0.45); background: linear-gradient(180deg, #2a1769, #150c3a); color: #fff; font-size: 34px; line-height: 1; cursor: pointer; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4); }
