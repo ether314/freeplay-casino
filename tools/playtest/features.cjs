@@ -685,6 +685,24 @@ const scenarios = {
     t.check('echo: a wrong tap plays the life-lost sound and ends the game', after.includes('bust') && echoHeading === 'Game over', JSON.stringify({ after, echoHeading }));
   },
 
+  async chest(t) {
+    // Opened once a day for 10 to 50 XP. A second open adds nothing, it survives a reload, and no tokens change.
+    const page = await t.page({ seed: { xp: 0 } });
+    await open(page, t.base, '#/progress');
+    t.check('the chest is waiting', await page.locator('.pg-chest-open').isEnabled());
+    const before = (await state(page))?.xp ?? 0;
+    await page.locator('.pg-chest-open').click();
+    await page.waitForTimeout(200);
+    const after = await state(page);
+    const gained = after.xp - before;
+    t.check('opening adds 10 to 50 XP', gained >= 10 && gained <= 50, `gained ${gained}`);
+    t.check('opening adds no tokens and stamps today', after.balance === 10000 && after.chestDay === today(), JSON.stringify({ b: after.balance, day: after.chestDay }));
+    t.check('the chest is opened for today', await page.locator('.pg-chest-open').isDisabled());
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('stays opened after a reload, and a second open is not possible', await page.locator('.pg-chest-open').isDisabled() && (await state(page)).xp === after.xp);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');

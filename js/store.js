@@ -48,6 +48,7 @@ const fresh = () => ({
   arcade: { best: {}, plays: 0, counts: {} }, // best score and play count per mini-game id
   dailyBonusDay: null, // the day the XP daily bonus was last claimed
   challengeDay: null, // the day today's challenge was claimed
+  chestDay: null, // the day the daily chest was opened
   week: freshWeek(), // this calendar week's counters for the weekly challenges, and the ids already claimed
   games: {}, // lifetime tallies per game id: { rounds, wagered, won, biggest }. Lifetime stats, so reset progress keeps them.
   settings: { reducedEffects: false, quietToasts: false }, // mini-games: fewer flashes and shakes (the system reduce-motion setting is always honoured too)
@@ -94,6 +95,7 @@ function sanitize(raw, base) {
   out.xp = Math.floor(num(raw.xp, 0, 0, 1e12));
   out.dailyBonusDay = raw.dailyBonusDay == null ? null : day(raw.dailyBonusDay, null);
   out.challengeDay = raw.challengeDay == null ? null : day(raw.challengeDay, null);
+  out.chestDay = raw.chestDay == null ? null : day(raw.chestDay, null);
   out.stats = { ...base.stats };
   if (isObj(raw.stats)) for (const k of Object.keys(base.stats)) out.stats[k] = num(raw.stats[k], base.stats[k], 0);
   out.arcade = { best: {}, plays: 0, counts: {} };
@@ -376,8 +378,23 @@ export function resetProgress() {
   state.arcade = { best: {}, plays: 0, counts: {} };
   state.dailyBonusDay = null;
   state.challengeDay = null;
+  state.chestDay = null;
   save();
   emit();
+}
+
+/** The daily chest: once a day, a random 10 to 50 XP. Never tokens. Returns the XP added (0 if already opened today). */
+export const CHEST_MIN_XP = 10;
+export const CHEST_MAX_XP = 50;
+export const canOpenChest = () => rollover(state).chestDay !== today();
+export function openChest() {
+  if (!canOpenChest()) return 0;
+  const xp = CHEST_MIN_XP + Math.floor(Math.random() * (CHEST_MAX_XP - CHEST_MIN_XP + 1));
+  state.chestDay = today();
+  state.xp += xp;
+  save();
+  emit();
+  return xp;
 }
 
 /** Today's challenge: play CHALLENGE_ROUNDS table rounds in one day for CHALLENGE_XP. Once a day. */
@@ -434,6 +451,7 @@ export function exportProgress() {
     history: s.history,
     dailyBonusDay: s.dailyBonusDay,
     challengeDay: s.challengeDay,
+    chestDay: s.chestDay,
     week: s.week,
   };
 }
@@ -460,6 +478,7 @@ export function importProgress(raw) {
   if (state.history.length === 0) state.history = clean.history;
   state.dailyBonusDay = [state.dailyBonusDay, clean.dailyBonusDay].filter(Boolean).sort().pop() || null;
   state.challengeDay = [state.challengeDay, clean.challengeDay].filter(Boolean).sort().pop() || null;
+  state.chestDay = [state.chestDay, clean.chestDay].filter(Boolean).sort().pop() || null;
   if (clean.week.start && clean.week.start === state.week.start) {
     for (const k of ['rounds', 'payouts', 'wagered']) state.week[k] = Math.max(state.week[k], clean.week[k]);
     state.week.claimed = [...new Set([...state.week.claimed, ...clean.week.claimed])];

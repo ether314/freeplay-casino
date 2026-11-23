@@ -43,8 +43,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Daily chest.** Once a day, open a chest for a random 10 to 50 XP (never tokens). Check: opened once a day (a second
-      open adds nothing), the amount stays in range, and the opened state survives a reload.
 - [ ] **Score history.** The last five scores of each mini-game on the Arcade page, newest last. Check: seeded scores
       show in order; a new game moves the list along.
 - [ ] **First-play bonus.** The first time each mini-game is played, +15 XP, once per game and never again. Check: a
@@ -83,6 +81,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Daily chest: once a day, open a chest for a random 10 to 50 XP. XP only; the stamp and the amount survive a reload.
+  Checked by `features.cjs` (chest: 10 to 50 XP, no token change, a second open not possible, still opened after a reload)
 - Mini-game sounds (a hook only; the feel lane owns the sounds): each mini-game calls the existing effects through
   `js/minigames/cue.js` for a hit, a miss, a lost life, a stop, the finish and a new best. Memory relies on the feel
   layer's per-pair chime (no double). Checked by `features.cjs` (sound: memory chimes once per pair then wins and
