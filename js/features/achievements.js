@@ -6,6 +6,7 @@ import { levelTitle } from './levels.js';
 
 const lvl = (st) => store.levelFor(st.xp);
 // Different games played: table games with at least one round, plus mini-games with at least one play.
+const minigameVariety = (st) => Object.values(st.arcade.counts || {}).filter((n) => n > 0).length;
 const variety = (st) => Object.values(st.games || {}).filter((g) => g.rounds > 0).length + Object.values(st.arcade.counts || {}).filter((n) => n > 0).length;
 
 export const ACHIEVEMENTS = [
@@ -31,6 +32,7 @@ export const ACHIEVEMENTS = [
   { id: 'catch-150', name: 'Steady basket', text: 'Score 150 or more in Gem Catch.', xp: 40, test: (st) => (st.arcade.best.catch ?? 0) >= 150 },
   { id: 'chests-10', name: 'Chest keeper', text: 'Open ten daily chests.', xp: 50, test: (st) => (st.stats.chests || 0) >= 10 },
   { id: 'variety-10', name: 'Well travelled', text: 'Play ten different games.', xp: 50, test: (st) => variety(st) >= 10 },
+  { id: 'quick-study', name: 'Quick study', text: 'Play five different mini-games.', xp: 20, test: (st) => minigameVariety(st) >= 5 },
   { id: 'stack-25', name: 'Skyscraper', text: 'Stack 25 slabs in Stack Tower.', xp: 60, test: (st) => (st.arcade.best.stack ?? 0) >= 25 },
 ];
 
@@ -59,6 +61,7 @@ const PROGRESS = {
   'reaction-500': { goal: 500, value: (st) => st.arcade.best.reaction ?? 0, unit: 'points' },
   'catch-150': { goal: 150, value: (st) => st.arcade.best.catch ?? 0, unit: 'points' },
   'variety-10': { goal: 10, value: (st) => variety(st), unit: 'games' },
+  'quick-study': { goal: 5, value: (st) => minigameVariety(st), unit: 'mini-games' },
   'chests-10': { goal: 10, value: (st) => st.stats.chests || 0, unit: 'chests' },
   sampler: { goal: 4, value: (st) => ['whack', 'stack', 'memory', 'reaction'].filter((id) => st.arcade.best[id] != null).length, unit: 'games' },
 };

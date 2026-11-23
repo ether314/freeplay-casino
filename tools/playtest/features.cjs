@@ -477,6 +477,17 @@ const scenarios = {
     t.check('the weekly section shows the days-left line', /days? left|Last day/.test(await page.locator('.pg-days-left').textContent()));
   },
 
+  async quickstudy(t) {
+    // Five different mini-games played unlock Quick study; four do not.
+    const five = { whack: 1, stack: 1, memory: 1, echo: 1, strike: 1 };
+    let page = await t.page({ seed: { arcade: { best: {}, plays: 5, counts: five } } });
+    await open(page, t.base, '#/');
+    t.check('five different mini-games unlock Quick study', !!(await state(page)).achievements['quick-study'], JSON.stringify(Object.keys((await state(page)).achievements || {})));
+    page = await t.page({ seed: { arcade: { best: {}, plays: 4, counts: { whack: 1, stack: 1, memory: 1, echo: 1 } } } });
+    await open(page, t.base, '#/');
+    t.check('four different mini-games do not', !((await state(page))?.achievements || {})['quick-study']);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
