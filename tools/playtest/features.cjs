@@ -375,7 +375,7 @@ const scenarios = {
     const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
     t.check('whack shows its best and plays', byId.whack && byId.whack.best === '42 points' && byId.whack.plays === '5', JSON.stringify(byId.whack));
     t.check('an unplayed game says so, with 0 plays', byId.reaction && byId.reaction.best === 'Not played' && byId.reaction.plays === '0', JSON.stringify(byId.reaction));
-    t.check('every mini-game is listed', rows.length === 7);
+    t.check('every mini-game is listed', rows.length === 8);
     await page.locator('.arcade-next a').click();
     await page.waitForTimeout(400);
     t.check('the suggestion opens the game', (await page.locator('.mg-overlay button', { hasText: 'Start' }).count()) === 1);
@@ -539,6 +539,59 @@ const scenarios = {
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(400);
     t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String(total));
+  },
+
+  async lockpick(t) {
+    // Solves the code by halving, using only the hints the game gives. Each digit's range narrows on every guess.
+    const page = await t.page();
+    await open(page, t.base, '#/lockpick');
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    const lo = [0, 0, 0];
+    const hi = [9, 9, 9];
+    let solved = false;
+    let n = 0;
+    for (let g = 0; g < 10 && !solved; g++) {
+      const guess = lo.map((l, i) => Math.floor((l + hi[i]) / 2));
+      for (let i = 0; i < 3; i++) await page.locator('.lp-digit').nth(i).selectOption(String(guess[i]));
+      await page.locator('.lp-try').click();
+      n += 1;
+      const last = (await page.locator('.lp-history li').last().textContent()) || '';
+      const hints = [...last.matchAll(/(first|second|third) (higher|lower|right)/g)].map((m) => m[2]);
+      t.check(`guess ${n} gives a hint for each digit`, hints.length === 3, last);
+      if (hints.length !== 3) break;
+      hints.forEach((h, i) => {
+        if (h === 'right') { lo[i] = hi[i] = guess[i]; }
+        else if (h === 'higher') lo[i] = guess[i] + 1;
+        else hi[i] = guess[i] - 1;
+      });
+      solved = hints.every((h) => h === 'right');
+    }
+    t.check('the code is cracked within ten guesses by halving', solved, `after ${n} guesses`);
+    t.check('halving needs at most five guesses for three digits', n <= 5, `${n} guesses`);
+    if (solved) {
+      await finished(page, 6000);
+      const text = await overlayText(page);
+      t.check('points are (11 - guesses) × 10', text.includes(`${(11 - n) * 10} points`), `${n} guesses: ${text}`);
+      const st = await state(page);
+      t.check('best saved, XP and no token change', st.arcade.best.lockpick === (11 - n) * 10 && st.xp > 0 && st.balance === 10000, JSON.stringify({ best: st.arcade.best.lockpick, xp: st.xp, balance: st.balance }));
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForTimeout(400);
+      t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String((11 - n) * 10));
+    }
+
+    // Ten guesses that are all the same and wrong end the game with no points (a lucky 0-0-0 code would end it earlier, which is fine).
+    const out = await t.page();
+    await open(out, t.base, '#/lockpick');
+    await out.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    let tries = 0;
+    for (; tries < 10; tries++) {
+      if (await out.locator('.mg-overlay:not([hidden]) h3').count()) break;
+      for (let i = 0; i < 3; i++) await out.locator('.lp-digit').nth(i).selectOption('0');
+      await out.locator('.lp-try').click().catch(() => {});
+    }
+    await finished(out, 6000);
+    const heading = (await out.locator('.mg-overlay h3').textContent()) || '';
+    t.check('running out of guesses ends the game with no points', heading === 'Out of guesses' || heading === 'Cracked' && tries < 10, `${heading} after ${tries}`);
   },
 
   async dailybonus(t) {

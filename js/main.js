@@ -192,6 +192,7 @@ import * as reaction from './minigames/reaction.js';
 import * as gemCatch from './minigames/catch.js';
 import * as gemEcho from './minigames/echo.js';
 import * as strike from './minigames/strike.js';
+import * as lockpick from './minigames/lockpick.js';
 import * as progress from './features/progress.js';
 import * as arcadePage from './features/arcade.js';
 import { startAchievements } from './features/achievements.js';
@@ -382,6 +383,7 @@ const GAMES = [
   { id: 'catch', name: 'Gem Catch', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · slide the basket · three lives · points and XP only', mod: gemCatch, art: gemCatch.art },
   { id: 'echo', name: 'Gem Echo', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · repeat the gems, one more each round · points and XP only', mod: gemEcho, art: gemEcho.art },
   { id: 'strike', name: 'High Striker', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stop the marker near the middle · five swings · points and XP only', mod: strike, art: strike.art },
+  { id: 'lockpick', name: 'Lockpick', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · crack the three-digit code in ten guesses · points and XP only', mod: lockpick, art: lockpick.art },
   { id: 'memory', name: 'Gem Pairs', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · find the pairs in few attempts · points and XP only', mod: memory, art: memory.art },
 ];
 
@@ -453,6 +455,7 @@ TRACK_FOR.reaction = 'gem';
 TRACK_FOR.catch = 'gem';
 TRACK_FOR.echo = 'gem';
 TRACK_FOR.strike = 'vault';
+TRACK_FOR.lockpick = 'lounge';
 TRACK_FOR.progress = 'progress';
 TRACK_FOR.twin = 'lounge';
 TRACK_FOR.tworeel = 'gem';
