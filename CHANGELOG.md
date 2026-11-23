@@ -1434,6 +1434,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **High Striker:** a new mini-game. Tap to stop a marker near the middle of a gauge, five swings. A perfect game scores 150. Points and XP only.
 - **Lockpick:** a new mini-game. Crack a three-digit code in ten guesses; each guess tells you which digits are higher, lower or right. Points fall with each guess used. Points and XP only.
 - **Keyboard:** every mini-game can be played with the keyboard alone, and the rules name the keys. The catch basket and the stack tower can be focused and show a focus outline.
+- **Sounds:** each mini-game plays the existing sound effects for a hit, a miss, a lost life, a finish and a new best. Memory keeps the one chime per pair from the feel layer.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)

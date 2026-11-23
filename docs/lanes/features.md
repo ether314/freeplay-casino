@@ -43,8 +43,12 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Mini-game sounds.** Call the existing `sfx` names from `js/audio.js` on hit, miss and finish (a hook only; the
-      feel lane owns the sounds). Check: no page errors with sound on and off; nothing plays when sound is off.
+- [ ] **Daily chest.** Once a day, open a chest for a random 10 to 50 XP (never tokens). Check: opened once a day (a second
+      open adds nothing), the amount stays in range, and the opened state survives a reload.
+- [ ] **Score history.** The last five scores of each mini-game on the Arcade page, newest last. Check: seeded scores
+      show in order; a new game moves the list along.
+- [ ] **First-play bonus.** The first time each mini-game is played, +15 XP, once per game and never again. Check: a
+      first game adds 15 XP once; a second game of the same kind adds none.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -79,6 +83,10 @@ Nothing is blocked.
 
 ## Shipped
 
+- Mini-game sounds (a hook only; the feel lane owns the sounds): each mini-game calls the existing effects through
+  `js/minigames/cue.js` for a hit, a miss, a lost life, a stop, the finish and a new best. Memory relies on the feel
+  layer's per-pair chime (no double). Checked by `features.cjs` (sound: memory chimes once per pair then wins and
+  bonuses; an early reaction tap and an echo wrong tap both play the life-lost sound and end correctly)
 - Keyboard-only pass: all eight mini-games, and the Progress filters, work with Tab and Enter alone. Each game's rules
   line names its keys. The catch basket and the stack tower are focusable (with a visible outline and a label), since they
   listen for keys on the window. Checked by `features.cjs` (keyboard: Tab reaches Start, Enter starts, Tab reaches a

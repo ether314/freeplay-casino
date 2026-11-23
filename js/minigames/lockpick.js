@@ -5,6 +5,7 @@
 import * as store from '../store.js';
 import { h } from '../ui.js';
 import { frame } from './frame.js';
+import * as cue from './cue.js';
 
 const ID = 'lockpick';
 const DIGITS = 3;
@@ -51,6 +52,7 @@ export function mount(root, ctx) {
     const text = hints.map((hint, i) => `${['first', 'second', 'third'][i]} ${hint}`).join(', ');
     history.append(h('li', { text: `${g.join(' ')}: ${text}` }));
     if (hints.every((x) => x === 'right')) return end(true);
+    cue.tap();
     if (guesses >= MAX_GUESSES) return end(false);
     status.textContent = `Guess ${guesses} of ${MAX_GUESSES}. ${MAX_GUESSES - guesses} left.`;
   }
@@ -61,6 +63,8 @@ export function mount(root, ctx) {
     const points = cracked ? crackScore(guesses) : 0;
     const xp = 10 + Math.min(40, Math.floor(points / 10));
     const r = store.recordArcade(ID, points, xp);
+    cue.finish(cracked);
+    if (r.newBest && points > 0) cue.best();
     fr.best.textContent = String(r.best);
     fr.score.textContent = String(points);
     status.textContent = cracked ? `Cracked in ${guesses} ${guesses === 1 ? 'guess' : 'guesses'}.` : `Out of guesses. The code was ${code.join(' ')}.`;

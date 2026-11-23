@@ -3,6 +3,7 @@
 import * as store from '../store.js';
 import { h } from '../ui.js';
 import { frame } from './frame.js';
+import * as cue from './cue.js';
 
 const ID = 'whack';
 const ROUND_MS = 30000;
@@ -85,6 +86,7 @@ export function mount(root, ctx) {
     const kind = x.kind;
     const pts = PTS[kind];
     score = Math.max(0, score + pts);
+    if (kind === 'bomb') cue.lose(); else cue.hit();
     popText(x.hole, (pts > 0 ? '+' : '') + pts, kind);
     clearHole(x);
     fr.score.textContent = String(score);
@@ -120,6 +122,8 @@ export function mount(root, ctx) {
     fr.time.textContent = '0.0s';
     const xp = 10 + Math.min(40, Math.floor(score / 10));
     const r = store.recordArcade(ID, score, xp);
+    cue.finish(score > 0);
+    if (r.newBest && score > 0) cue.best();
     fr.best.textContent = String(r.best);
     const heading = r.newBest && score > 0 ? 'New best!' : 'Time!';
     fr.show(heading, `You scored ${score} and earned ${xp} XP.`, [

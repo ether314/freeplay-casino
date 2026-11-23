@@ -3,6 +3,7 @@
 import * as store from '../store.js';
 import { h } from '../ui.js';
 import { frame } from './frame.js';
+import * as cue from './cue.js';
 
 const ID = 'memory';
 const SYMBOLS = ['diamond', 'cherry', 'bell', 'coin', 'crown', 'seven', 'star', 'bar'];
@@ -60,13 +61,14 @@ export function mount(root, ctx) {
         a.gone = b.gone = true;
         a.el.classList.add('match');
         b.el.classList.add('match');
-        matched += 1;
+        matched += 1; // the feel layer (js/fx.js) already chimes once per matched pair, so no cue here
         open = [];
         busy = false;
         if (matched === SYMBOLS.length) finish();
       }, 380);
     } else {
       later(() => {
+        cue.miss();
         a.up = b.up = false;
         a.el.classList.remove('up');
         b.el.classList.remove('up');
@@ -107,6 +109,8 @@ export function mount(root, ctx) {
     const score = scoreFor(attempts);
     const xp = 10 + Math.min(40, Math.floor(score / 5));
     const r = store.recordArcade(ID, score, xp);
+    cue.finish(true);
+    if (r.newBest) cue.best();
     fr.best.textContent = String(r.best);
     const heading = r.newBest && score > 0 ? 'New best!' : 'All pairs found';
     later(() => {

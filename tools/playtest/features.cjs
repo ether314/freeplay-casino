@@ -637,6 +637,54 @@ const scenarios = {
     }
   },
 
+  async sound(t) {
+    // The cues are calls to the existing sound effects. audio.js records each call when window.__sfxLog is an array, so
+    // the check reads what each game asked for. Sound is off by default, so nothing audible happens here; the calls are
+    // what this checks, and the page must raise no error either way.
+    const page = await t.page();
+    await open(page, t.base, '#/memory');
+    await page.evaluate(() => { window.__sfxLog = []; });
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await page.waitForTimeout(200);
+    await solvePairs(page, false);
+    // Achievement toasts also chime, but they come after the finish, so only the chimes before the first win are the pairs.
+    const memory = (await page.evaluate(() => window.__sfxLog)).map((e) => e.name);
+    const firstWin = memory.indexOf('win');
+    const counts = (names) => names.reduce((a, n) => ((a[n] = (a[n] || 0) + 1), a), {});
+    // One chime per pair (from the feel layer). The last pair's chime can land just after the win, so 7 or 8 is right; 16 would mean a double.
+    const chimes = memory.slice(0, Math.max(firstWin, 0)).filter((n) => n === 'chime').length;
+    t.check('memory: one chime per matched pair, not two, then the finish plays a win and a new best', firstWin > 0 && chimes >= 7 && chimes <= 8 && memory.includes('bonus'), JSON.stringify({ chimes, beforeWin: counts(memory.slice(0, Math.max(firstWin, 0))), after: counts(memory.slice(Math.max(firstWin, 0))) }));
+
+    const early = await t.page();
+    await open(early, t.base, '#/reaction');
+    await early.evaluate(() => { window.__sfxLog = []; });
+    await early.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await early.waitForTimeout(150);
+    await early.locator('.qd-pad').click({ force: true });
+    await early.waitForTimeout(120);
+    const reaction = (await early.evaluate(() => window.__sfxLog)).map((e) => e.name);
+    t.check('reaction: an early tap plays the life-lost sound', reaction.includes('bust'), JSON.stringify(reaction));
+
+    const echo = await t.page();
+    await open(echo, t.base, '#/echo');
+    await echo.evaluate(() => { window.__sfxLog = []; });
+    // Record the one gem the first round shows, then tap a different pad: a wrong tap must end the game with the life-lost sound.
+    await echo.evaluate(() => {
+      window.__lit = [];
+      const status = () => (document.querySelector('.ge-status') || {}).textContent || '';
+      new MutationObserver((ms) => { for (const m of ms) if (m.target.classList.contains('on') && /watch/.test(status())) window.__lit.push(+m.target.dataset.i); })
+        .observe(document.querySelector('.ge-grid'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+    });
+    await echo.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await echo.waitForSelector('.ge-status:has-text("your turn")', { timeout: 6000 });
+    const shown = await echo.evaluate(() => window.__lit[0]);
+    await echo.locator('.ge-pad').nth((shown + 1) % 4).click({ force: true });
+    await echo.waitForTimeout(120);
+    const after = (await echo.evaluate(() => window.__sfxLog)).map((e) => e.name);
+    const echoHeading = (await echo.locator('.mg-overlay h3').textContent()) || '';
+    t.check('echo: a wrong tap plays the life-lost sound and ends the game', after.includes('bust') && echoHeading === 'Game over', JSON.stringify({ after, echoHeading }));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
