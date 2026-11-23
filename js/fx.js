@@ -269,6 +269,16 @@ new MutationObserver((records) => {
   mgLast = n;
 }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
 
+// ---- reaction: a chime when the pad turns green, so the player knows to tap ----
+// quick-draw.js sets class `go` on the pad (`.qd-pad`) at the moment to tap; the change is the cue.
+new MutationObserver((records) => {
+  for (const r of records) {
+    if (!r.target.classList?.contains('qd-pad') || !r.target.classList.contains('go')) continue;
+    if ((r.oldValue || '').split(/\s+/).includes('go')) continue;
+    sfx('chime', 6);
+  }
+}).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+
 // ---- the horse race finish: a bell and sparkles on the winning lane when the race is decided ----
 // horses.js marks the winner with class `winner` on its lane once the race ends; the result sound plays after that.
 new MutationObserver((records) => {
