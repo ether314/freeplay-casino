@@ -248,8 +248,39 @@ export function mount(root, ctx) {
       h('h3', { class: 'pg-h3', text: 'Settings' }),
       h('label', { class: 'pg-setting' }, calm, h('span', { text: 'Fewer flashes and shakes in mini-games (your system reduce-motion setting is always respected)' })),
       h('label', { class: 'pg-setting' }, quiet, h('span', { text: 'Quiet achievement pop-ups (they are still recorded, and their XP still counts)' })),
+      h('div', { class: 'pg-setting pg-transfer' },
+        h('button', { class: 'btn btn-ghost', text: 'Export progress', onclick: exportProgressFile }),
+        h('label', { class: 'btn btn-ghost pg-import' }, 'Import progress', h('input', { type: 'file', accept: 'application/json,.json', 'aria-label': 'Import a progress file', hidden: true, onchange: importProgressFile })),
+        h('span', { class: 'muted small', text: 'Save your XP, achievements, bests, history and challenges to a file, or restore them from one. A file never changes your balance, limits or breaks.' })),
       h('div', { class: 'pg-setting' }, h('button', { class: 'btn btn-ghost', text: 'Reset progress…', onclick: confirmReset }), h('span', { class: 'muted small', text: 'Clears XP, level, chip history, arcade bests and today’s bonus. Keeps your balance, limits, breaks, lifetime stats and achievements.' })),
     );
+  }
+
+  function exportProgressFile() {
+    const blob = new Blob([JSON.stringify(store.exportProgress(), null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = h('a', { href: url, download: 'freeplay-progress.json' });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('Progress saved to a file');
+  }
+
+  async function importProgressFile(e) {
+    const input = e.target;
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file) return;
+    let raw;
+    try {
+      raw = JSON.parse(await file.text());
+    } catch {
+      toast('That file is not valid JSON.');
+      return;
+    }
+    const r = store.importProgress(raw);
+    toast(r.ok ? `Progress restored: ${r.xp} XP, ${r.achievements} achievements` : r.reason);
   }
 
   async function confirmReset() {

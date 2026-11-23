@@ -381,6 +381,42 @@ const scenarios = {
     t.check('the suggestion opens the game', (await page.locator('.mg-overlay button', { hasText: 'Start' }).count()) === 1);
   },
 
+  async transfer(t) {
+    const page = await t.page({ seed: { xp: 80, balance: 4200, roundCap: 150, realityMinutes: 30, achievements: { 'first-round': 1000 }, arcade: { best: { whack: 42 }, plays: 3, counts: { whack: 3 } }, games: { dice: { rounds: 7, wagered: 700, won: 300, biggest: 200 } } } });
+    await open(page, t.base, '#/progress');
+    // The seeded whack best unlocks Quick hands at load (+25 XP), so read the XP the page really has.
+    const xpBefore = (await state(page)).xp;
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('button', { hasText: 'Export progress' }).click()]);
+    const file = await dl.path();
+    const exported = JSON.parse(fs.readFileSync(file, 'utf8'));
+    t.check('export is a progress file with the XP the page had', exported.format === 'freeplay-progress' && exported.version === 1 && exported.xp === xpBefore && xpBefore >= 80);
+    t.check('export never carries the balance, limits or breaks', !('balance' in exported) && !('roundCap' in exported) && !('breakUntil' in exported) && !('realityMinutes' in exported));
+
+    // Reset, then import: XP, achievements and bests come back; the balance and limits are the ones on this browser.
+    await page.locator('button', { hasText: 'Reset progress' }).first().click();
+    await page.locator('.modal button', { hasText: 'Reset progress' }).click();
+    await page.waitForTimeout(300);
+    t.check('reset cleared the XP', (await state(page)).xp === 0);
+    const tampered = { ...exported, balance: 999999, roundCap: 2000, breakUntil: Date.now() + 1e9, realityMinutes: 0 };
+    fs.writeFileSync(path.join(t.scratch, 'progress-tampered.json'), JSON.stringify(tampered));
+    await page.locator('input[type=file]').setInputFiles(path.join(t.scratch, 'progress-tampered.json'));
+    await page.waitForTimeout(400);
+    const st = await state(page);
+    t.check('import restores XP, achievements and bests', st.xp === xpBefore && !!st.achievements['first-round'] && st.arcade.best.whack === 42 && st.games.dice.rounds === 7, JSON.stringify({ xp: st.xp, want: xpBefore, a: Object.keys(st.achievements), best: st.arcade.best }));
+    t.check('a file with a changed balance and limits changes none of them', st.balance === 4200 && st.roundCap === 150 && st.breakUntil === 0 && st.realityMinutes === 30, JSON.stringify({ b: st.balance, cap: st.roundCap, brk: st.breakUntil, rc: st.realityMinutes }));
+
+    // A second import never lowers anything, and a non-progress file is refused.
+    fs.writeFileSync(path.join(t.scratch, 'progress-older.json'), JSON.stringify({ ...exported, xp: 5, achievements: {} }));
+    await page.locator('input[type=file]').setInputFiles(path.join(t.scratch, 'progress-older.json'));
+    await page.waitForTimeout(300);
+    const kept = await state(page);
+    t.check('an older file never lowers XP or drops achievements', kept.xp === xpBefore && !!kept.achievements['first-round']);
+    fs.writeFileSync(path.join(t.scratch, 'not-progress.json'), JSON.stringify({ hello: 1 }));
+    await page.locator('input[type=file]').setInputFiles(path.join(t.scratch, 'not-progress.json'));
+    await page.waitForTimeout(300);
+    t.check('a file that is not a progress export is refused, with a message', (await page.locator('.toast').allTextContents()).some((x) => /not a Freeplay progress export/.test(x)));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
@@ -557,8 +593,10 @@ server.listen(0, '127.0.0.1', async () => {
         const checks = [];
         const errors = [];
         const contexts = [];
+        const scratch = fs.mkdtempSync(path.join(require('os').tmpdir(), 'features-'));
         const t = {
           base,
+          scratch,
           check: (label, ok, detail = '') => checks.push(ok ? `PASS ${label}` : `FAIL ${label}${detail ? ' :: ' + detail : ''}`),
           page: async (o = {}) => {
             const ctx = await browser.newContext({ viewport: o.phone ? { width: 390, height: 844 } : { width: 1280, height: 900 }, hasTouch: !!o.touch, isMobile: !!o.touch });

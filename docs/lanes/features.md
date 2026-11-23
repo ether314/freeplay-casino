@@ -40,9 +40,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Export and import progress.** A JSON file from Settings. Import validates the shape and never touches the
-      balance, limits or breaks, so it cannot get around the self-limits. Check: export, reset, import restores XP and
-      achievements; a file with a changed balance leaves the balance alone.
 - [ ] **Gem Echo.** New mini-game: repeat a growing sequence of four gems. Check: a scripted perfect run of eight
       rounds scores as expected; best survives a reload; XP, not tokens.
 - [ ] **High Striker.** New mini-game: stop a moving marker in the sweet spot, five swings. Check: scripted stops at
@@ -86,6 +83,11 @@ Nothing is blocked.
 
 ## Shipped
 
+- Export and import of progress (Settings): a file carries XP, achievements, bests, history, tallies and this week's
+  challenges. Import only ever raises values, keeps the earlier unlock of each achievement and takes history only when
+  this browser has none. It never reads or changes the balance, the round limit, the reality interval or breaks. Checked
+  by `features.cjs` (transfer: export contents, reset, import restores, tampered balance and limits ignored, older file
+  lowers nothing, a non-progress file refused)
 - Arcade page (`#/arcade`): every mini-game with its best and play count, a suggestion of the least-played one, and a link
   from the lobby's progress card. Checked by `features.cjs` (arcadepage: link, suggestion, bests and plays, opens the game)
 - Weekly challenges: three a week, the same for everyone in the same week, picked from a six-entry list by the week
