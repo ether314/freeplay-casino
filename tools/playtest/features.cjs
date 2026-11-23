@@ -544,6 +544,16 @@ const scenarios = {
     t.check('the sort survives a reload', (await page.locator('th[data-sort="best"]').getAttribute('aria-sort')) === 'ascending');
   },
 
+  async chestday(t) {
+    // The chest block says when the chest was last opened; no chest yet shows nothing.
+    const page = await t.page({ seed: { chestDay: '2026-11-20', stats: { chests: 3 } } });
+    await open(page, t.base, '#/progress');
+    t.check('a chest on Nov 20 shows "Last opened Nov 20."', (await page.locator('.pg-chest-last').textContent()).trim() === 'Last opened Nov 20.', await page.locator('.pg-chest-last').textContent());
+    const none = await t.page({});
+    await open(none, t.base, '#/progress');
+    t.check('no chest yet shows nothing', (await none.locator('.pg-chest-last').textContent()).trim() === '');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1007,6 +1017,27 @@ const scenarios = {
     t.check('the pick bonus is once a day', again.pick === 0 && (await state(page)).xp === 30);
     const notPick = await page.evaluate(async (id) => { const m = await import('/js/store.js'); return m.recordArcade(id, 5, 10); }, other);
     t.check('another game gets no pick bonus', notPick.pick === 0 && (await state(page)).xp === 40);
+  },
+
+  async tilebest(t) {
+    // A mini-game's lobby tile shows its best score on a second line. A mini-game with no best, and a table game, show nothing extra.
+    const page = await t.page({ seed: { arcade: { best: { whack: 42 }, plays: 1, counts: { whack: 1 } } } });
+    await open(page, t.base, '#/');
+    const line = page.locator('a.tile[href="#/whack"] .tile-best');
+    t.check('the whack tile shows its best on the tile', (await line.count()) === 1 && (await line.textContent()) === 'Best 42', (await line.count()) ? await line.textContent() : 'no line');
+    t.check('a mini-game with no best shows no line', (await page.locator('a.tile[href="#/stack"] .tile-best').count()) === 0);
+    t.check('a table game shows no line', (await page.locator('a.tile[href="#/dice"] .tile-best').count()) === 0);
+    // The best sits on the picture: the text under it is the same height as a tile with no best, and the pill is inside the picture.
+    const boxes = await page.evaluate(() => {
+      const r = (el) => el.getBoundingClientRect();
+      const w = document.querySelector('a.tile[href="#/whack"]');
+      const st = document.querySelector('a.tile[href="#/stack"]');
+      const pill = r(w.querySelector('.tile-best'));
+      const frame = r(w.querySelector('.tile-frame'));
+      return { info: [r(w.querySelector('.tile-info')).height, r(st.querySelector('.tile-info')).height], inside: pill.left >= frame.left && pill.right <= frame.right && pill.top >= frame.top && pill.bottom <= frame.bottom };
+    });
+    t.check('the text under a tile with a best is the same height as one without', Math.abs(boxes.info[0] - boxes.info[1]) < 1, JSON.stringify(boxes.info));
+    t.check('the best pill sits inside the picture', boxes.inside);
   },
 
   async dailybonus(t) {

@@ -20,6 +20,8 @@ import * as plus3 from './games/plus3.js';
 import * as plus3Boost from './games/plus3-boost.js';
 import * as threeColor from './games/threecolor.js';
 import * as threeColorBoost from './games/threecolor-boost.js';
+import * as firstTail from './games/firsttail.js';
+import * as firstTailBoost from './games/firsttail-boost.js';
 import * as vaultrush from './games/vaultrush.js';
 import * as gem3d from './games/gem3d.js';
 import * as vault3d from './games/vault3d.js';
@@ -409,6 +411,8 @@ const GAMES = [
   { id: 'plus3boost', name: '21 Plus Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · a straight pays 11× · 102% return', mod: plus3Boost, art: lobby.artFiveCard },
   { id: 'threecolor', name: 'Three of a Color', cat: 'table', blurb: 'Three cards · all one color pays 3.08× · 96% return', mod: threeColor, art: lobby.artFiveCard },
   { id: 'threecolorboost', name: 'Three of a Color Boost', cat: 'bonus', blurb: 'Player-favored · three cards · all one color pays 3.34× · 102% return', mod: threeColorBoost, art: lobby.artFiveCard },
+  { id: 'firsttail', name: 'First Tail', cat: 'table', blurb: 'Pick the flip of the first tail · up to six coins · 96% return', mod: firstTail, art: lobby.artCoinFlip },
+  { id: 'firsttailboost', name: 'First Tail Boost', cat: 'bonus', blurb: 'Player-favored · pick the flip of the first tail · 102% return', mod: firstTailBoost, art: lobby.artCoinFlip },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -496,6 +500,8 @@ TRACK_FOR.plus3 = 'lounge';
 TRACK_FOR.plus3boost = 'lounge';
 TRACK_FOR.threecolor = 'lounge';
 TRACK_FOR.threecolorboost = 'lounge';
+TRACK_FOR.firsttail = 'lounge';
+TRACK_FOR.firsttailboost = 'lounge';
 TRACK_FOR.rising = 'lounge';
 TRACK_FOR.whack = 'gem';
 TRACK_FOR.stack = 'vault';
