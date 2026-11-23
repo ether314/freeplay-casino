@@ -365,8 +365,8 @@ new MutationObserver((records) => {
     if (!r.target.classList?.contains('qd-pad') || !r.target.classList.contains('go')) continue;
     if ((r.oldValue || '').split(/\s+/).includes('go')) continue;
     sfx('chime', 6);
-    // (the same watcher) a tap before the green: reaction.js sets class `early` on the pad
   }
+  // a tap before the green: reaction.js sets class `early` on the pad
   for (const r of records) {
     if (!r.target.classList?.contains('qd-pad') || !r.target.classList.contains('early')) continue;
     if ((r.oldValue || '').split(/\s+/).includes('early')) continue;
