@@ -454,6 +454,17 @@ const scenarios = {
     t.check('with nothing unlocked, the hint names the first achievement', first.startsWith('Next: First round.'), first);
   },
 
+  async xptonext(t) {
+    // The lobby card says how much XP the next level needs, at the level boundaries.
+    const cases = [[0, '25 XP to level 2'], [24, '1 XP to level 2'], [25, '75 XP to level 3'], [100, '125 XP to level 4']];
+    for (const [xp, want] of cases) {
+      const page = await t.page({ seed: { xp } });
+      await open(page, t.base, '#/');
+      const got = (await page.locator('.pg-card').first().textContent()) || '';
+      t.check(`at ${xp} XP the card says "${want}"`, got.includes(want), got.slice(0, 120));
+    }
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
