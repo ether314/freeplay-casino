@@ -277,11 +277,11 @@ const GAMES = [
   { id: 'acefirstboost', name: 'Ace First Boost', cat: 'bonus', blurb: 'Turn cards until the first ace · player-favoured · 101.98% return', mod: aceFirstBoost, art: lobby.artFiveCard },
   { id: 'starpair', name: 'Star Pair', cat: 'table', blurb: 'Ten tiles · pick two · two stars pays 6× · 96% return', mod: starPair, art: lobby.artPickBox },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
-  { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
-  { id: 'stack', name: 'Stack Tower', cat: 'arcade', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
-  { id: 'reaction', name: 'Quick Draw', cat: 'arcade', blurb: 'Arcade · tap on green · five rounds · points and XP only', mod: reaction, art: reaction.art },
-  { id: 'catch', name: 'Gem Catch', cat: 'arcade', blurb: 'Arcade · slide the basket · three lives · points and XP only', mod: gemCatch, art: gemCatch.art },
-  { id: 'memory', name: 'Gem Pairs', cat: 'arcade', blurb: 'Arcade · find the pairs in few attempts · points and XP only', mod: memory, art: memory.art },
+  { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
+  { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
+  { id: 'reaction', name: 'Quick Draw', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · tap on green · five rounds · points and XP only', mod: reaction, art: reaction.art },
+  { id: 'catch', name: 'Gem Catch', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · slide the basket · three lives · points and XP only', mod: gemCatch, art: gemCatch.art },
+  { id: 'memory', name: 'Gem Pairs', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · find the pairs in few attempts · points and XP only', mod: memory, art: memory.art },
 ];
 
 const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', dice: 'lounge', crash: 'gem', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault', hilo: 'lounge', scratch: 'vault', plinko: 'gem', mines: 'lounge', keno: 'gem', slotsboost: 'gem', vaultboost: 'vault' };
