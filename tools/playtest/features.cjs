@@ -1,0 +1,437 @@
+// Plays the features lane for real in a headless browser: the five mini-games to the end, the Progress page, the daily
+// bonus and challenge, achievements, level, settings, reset, touch input, blocked storage and phone width.
+// Each scenario runs in its own browser context, several at once. The whole run takes about a minute and a half.
+//
+// Usage: node tools/playtest/features.cjs              run everything; exit 1 if any check fails
+//        ONLY=whack,progress node tools/playtest/features.cjs    run only these scenarios
+//        FEATURE_JOBS=6    scenarios at once (default 6)
+//        BREAK=best        self-test: serve js/store.js with "save the best score" removed. The run must then FAIL,
+//                          which proves these checks notice a broken store.
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2', '.json': 'application/json' };
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+const ONLY = (process.env.ONLY || '').split(',').filter(Boolean);
+const JOBS = Math.max(1, Number(process.env.FEATURE_JOBS) || 6);
+const BREAK = process.env.BREAK || '';
+const KEY = 'freeplay.v1';
+const MINIGAMES = ['whack', 'stack', 'memory', 'reaction', 'catch'];
+const pad = (n) => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+
+// ---- helpers ------------------------------------------------------------------------------------
+const state = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), KEY);
+const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+const start = (page) => page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+const finished = (page, timeout) => page.waitForSelector('.mg-overlay:not([hidden]) h3', { timeout });
+const overlayText = async (page) => (await page.locator('.mg-overlay p').first().textContent()) || '';
+async function open(page, base, hash) { await page.goto(base + hash, { waitUntil: 'load' }); await page.waitForTimeout(400); }
+async function rollDice(page, base) {
+  await open(page, base, '#/dice');
+  await page.locator('.chip.c500').first().click({ timeout: 1500 }).catch(() => {});
+  await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 1500 });
+  await page.waitForTimeout(1500);
+}
+async function toastsFor(page, ms) {
+  const seen = [];
+  for (let waited = 0; waited < ms; waited += 200) {
+    for (const t of await page.locator('.toast').allTextContents()) if (!seen.includes(t)) seen.push(t);
+    await page.waitForTimeout(200);
+  }
+  return seen;
+}
+async function playQuickDraw(page) {
+  for (let round = 0; round < 5; round++) {
+    await page.waitForSelector('.qd-pad.go', { timeout: 8000 });
+    await page.waitForTimeout(40);
+    await page.locator('.qd-pad').click({ force: true });
+    await page.waitForTimeout(950);
+  }
+  await finished(page, 5000);
+}
+async function solvePairs(page, tap) {
+  const srcs = await page.locator('.gp-card .gp-front img').evaluateAll((els) => els.map((e) => e.getAttribute('src')));
+  const groups = {};
+  srcs.forEach((s, i) => (groups[s] = groups[s] || []).push(i));
+  const cards = page.locator('.gp-card');
+  for (const [a, b] of Object.values(groups)) {
+    await (tap ? cards.nth(a).tap({ force: true }) : cards.nth(a).click({ force: true }));
+    await (tap ? cards.nth(b).tap({ force: true }) : cards.nth(b).click({ force: true }));
+    await page.waitForTimeout(550);
+  }
+  await finished(page, 6000);
+}
+
+// ---- scenarios: each gets t = { base, page(opts), check(name, ok, detail) } ------------------------
+const scenarios = {
+  async lobby(t) {
+    const page = await t.page();
+    await open(page, t.base, '#/');
+    t.check('progress card on the lobby', (await page.locator('.pg-card').count()) === 1);
+    t.check('card shows level 1', ((await page.locator('.pg-level').textContent()) || '').includes('Level 1'));
+    t.check('card names the next achievement', /^Next: First round\./.test((await page.locator('.pg-next').textContent()) || ''));
+    for (const id of MINIGAMES) {
+      const badge = await page.locator(`a.tile[href="#/${id}"] .badge`).first().textContent().catch(() => null);
+      t.check(`${id} tile has the FREE PLAY badge`, badge === 'FREE PLAY', String(badge));
+    }
+  },
+
+  async whack(t) {
+    const page = await t.page();
+    await open(page, t.base, '#/whack');
+    await start(page);
+    const began = Date.now();
+    while (Date.now() - began < 34000) {
+      const up = page.locator('.wg-hole.up');
+      for (let i = 0, n = await up.count(); i < n; i++) await up.nth(i).click({ timeout: 300, force: true }).catch(() => {});
+      await page.waitForTimeout(80);
+      if (await page.locator('.mg-overlay:not([hidden]) h3', { hasText: /Time!|New best!/ }).count()) break;
+    }
+    const text = await overlayText(page);
+    const score = Number((text.match(/scored (\d+)/) || [])[1] ?? -1);
+    t.check('round ends with a score', score >= 0, text);
+    const st = await state(page);
+    t.check('best score saved', st.arcade.best.whack === score && score > 0, JSON.stringify(st.arcade.best));
+    t.check('pays XP, not tokens', st.xp > 0 && st.balance === 10000, `xp=${st.xp} balance=${st.balance}`);
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String(score));
+  },
+
+  async stack(t) {
+    const page = await t.page();
+    await open(page, t.base, '#/stack');
+    await start(page);
+    let fell = false;
+    for (let i = 0; i < 150 && !fell; i++) {
+      await page.keyboard.press('Space');
+      await page.waitForTimeout(240);
+      fell = (await page.locator('.mg-overlay:not([hidden]) h3').count()) > 0;
+    }
+    const text = await overlayText(page);
+    const score = Number((text.match(/stacked (\d+)/) || [])[1] ?? -1);
+    t.check('tower ends with a score', fell && score >= 0, text);
+    const st = await state(page);
+    t.check('best score saved', st.arcade.best.stack === score, JSON.stringify(st.arcade.best));
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String(st.arcade.best.stack));
+  },
+
+  async memory(t) {
+    const page = await t.page();
+    await open(page, t.base, '#/memory');
+    await start(page);
+    await page.waitForTimeout(200);
+    t.check('sixteen cards dealt', (await page.locator('.gp-card').count()) === 16);
+    await solvePairs(page, false);
+    const text = await overlayText(page);
+    t.check('perfect run: 8 attempts, 120 points', /in 8 attempts: 120 points/.test(text), text);
+    const st = await state(page);
+    t.check('best 120 saved', st.arcade.best.memory === 120, JSON.stringify(st.arcade.best));
+    t.check('Sharp eyes unlocked', !!st.achievements['match-100']);
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === '120');
+  },
+
+  async reaction(t) {
+    const page = await t.page();
+    await open(page, t.base, '#/reaction');
+    await start(page);
+    await page.waitForTimeout(150);
+    await page.locator('.qd-pad').click({ force: true });
+    await page.waitForTimeout(100);
+    t.check('an early tap restarts the round', (await page.locator('.qd-pad.early').count()) === 1);
+    await page.waitForTimeout(1000);
+    await playQuickDraw(page);
+    const text = await overlayText(page);
+    t.check('five rounds give an average and points', /Average \d+ ms over 5 rounds: \d+ points/.test(text), text);
+    const st = await state(page);
+    t.check('best saved and counted once', typeof st.arcade.best.reaction === 'number' && st.arcade.counts.reaction === 1, JSON.stringify(st.arcade));
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String(st.arcade.best.reaction));
+  },
+
+  async catch(t) {
+    const page = await t.page();
+    await open(page, t.base, '#/catch');
+    await start(page);
+    await page.waitForTimeout(150);
+    t.check('starts with three lives', /♥ ♥ ♥/.test((await page.locator('.gc-lives').textContent()) || ''));
+    const before = await page.locator('.gc-basket').evaluate((e) => e.style.transform);
+    await page.keyboard.down('ArrowLeft');
+    await page.waitForTimeout(300);
+    await page.keyboard.up('ArrowLeft');
+    t.check('arrow keys move the basket', before !== (await page.locator('.gc-basket').evaluate((e) => e.style.transform)));
+    const box = await page.locator('.gc-field').boundingBox();
+    for (let i = 0; i < 70; i++) { // follow the lowest gem with the pointer for a few seconds
+      const target = await page.locator('.gc-item:not(.bomb)').evaluateAll((els) => {
+        const v = els.map((e) => { const m = e.style.transform.match(/translate\(([-\d.]+)px, ([-\d.]+)px\)/); return m ? { x: +m[1], y: +m[2] } : null; }).filter(Boolean);
+        v.sort((a, b) => b.y - a.y);
+        return v[0] || null;
+      });
+      if (target) await page.mouse.move(box.x + target.x + 14, box.y + box.height - 40);
+      await page.waitForTimeout(60);
+    }
+    await page.mouse.move(box.x, box.y + box.height - 40); // park the basket; the lives drain and the round ends
+    await finished(page, 60000);
+    const text = await overlayText(page);
+    const score = Number((text.match(/caught (\d+) points/) || [])[1] ?? -1);
+    t.check('catching scores points', score > 0, text);
+    const st = await state(page);
+    t.check('best saved, XP not tokens', st.arcade.best.catch === score && st.balance === 10000 && st.xp > 0, JSON.stringify(st.arcade.best));
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String(score));
+  },
+
+  async progress(t) {
+    const now = Date.now();
+    const page = await t.page({ seed: {
+      arcade: { best: { whack: 42 }, plays: 4, counts: { whack: 4 } },
+      history: [{ t: now - 3000, k: 'claim', g: null, a: 500, b: 10000 }, { t: now - 2000, k: 'win', g: 'dice', a: 990, b: 10490 }, { t: now - 1000, k: 'bet', g: 'dice', a: 500, b: 9990 }],
+    } });
+    await open(page, t.base, '#/progress');
+    t.check('page renders', (await page.locator('.pg-page').count()) === 1);
+    t.check('achievement count shown', /of \d+/.test((await page.locator('.pg-h3', { hasText: 'Achievements' }).textContent()) || ''));
+    const bests = await page.locator('.pg-table').first().locator('tbody tr').allTextContents();
+    t.check('arcade bests show the seeded best and plays', bests.some((r) => /Whack-a-Gem\s*42 points\s*4/.test(r.replace(/\s+/g, ' '))), JSON.stringify(bests));
+    t.check('unplayed game says Not played', bests.some((r) => /Gem Pairs.*Not played/.test(r)));
+    const rows = () => page.locator('.pg-table').last().locator('tbody tr td:nth-child(2)').allTextContents();
+    t.check('history shows all three moves', (await rows()).length === 3);
+    for (const [label, want] of [['Wins', 'Won'], ['Bets', 'Bet'], ['Daily tokens', 'Daily tokens']]) {
+      await page.locator('.pg-filter', { hasText: label }).click();
+      await page.waitForTimeout(100);
+      const got = (await rows()).map((x) => x.trim());
+      t.check(`filter ${label} keeps only its moves`, got.length === 1 && got[0] === want, JSON.stringify(got));
+    }
+  },
+
+  async dailybonus(t) {
+    const page = await t.page();
+    await open(page, t.base, '#/progress');
+    const before = (await state(page)) || { xp: 0, balance: 10000 };
+    await page.locator('button', { hasText: 'Claim 25 XP' }).click();
+    await page.waitForTimeout(200);
+    const after = await state(page);
+    t.check('adds exactly 25 XP', after.xp === before.xp + 25, `${before.xp} -> ${after.xp}`);
+    t.check('leaves the tokens alone', after.balance === before.balance, `${before.balance} -> ${after.balance}`);
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('stays claimed after a reload', await page.locator('button', { hasText: 'Claimed today' }).isDisabled());
+  },
+
+  async challenge(t) {
+    const seed = (rounds) => ({ day: today(), claimedDay: today(), roundsToday: rounds, xp: 0 });
+    let page = await t.page({ seed: seed(9) });
+    await open(page, t.base, '#/progress');
+    t.check('9 rounds: claim is disabled', await page.locator('button', { hasText: 'Claim 30 XP' }).isDisabled());
+    page = await t.page({ seed: seed(10) });
+    await open(page, t.base, '#/progress');
+    await page.locator('button', { hasText: 'Claim 30 XP' }).click();
+    await page.waitForTimeout(200);
+    const st = await state(page);
+    t.check('10 rounds: claim adds exactly 30 XP', st.xp === 30 && st.challengeDay === today(), `xp=${st.xp}`);
+    t.check('claim leaves the tokens alone', st.balance === 10000, String(st.balance));
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('stays claimed after a reload', await page.locator('button', { hasText: 'Claim 30 XP' }).isDisabled());
+  },
+
+  async achievements(t) {
+    let page = await t.page();
+    await open(page, t.base, '#/dice');
+    await page.locator('.chip.c500').first().click({ timeout: 1500 }).catch(() => {});
+    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 1500 });
+    const seen = await toastsFor(page, 4000);
+    t.check('first round shows its toast', seen.some((x) => /Achievement unlocked: First round/.test(x)), JSON.stringify(seen));
+    t.check('first round is recorded', !!(await state(page)).achievements['first-round']);
+    await page.reload({ waitUntil: 'load' });
+    t.check('no toast repeats after a reload', (await toastsFor(page, 1200)).every((x) => !/Achievement unlocked/.test(x)));
+
+    page = await t.page({ seed: { settings: { reducedEffects: false, quietToasts: true } } });
+    await open(page, t.base, '#/dice');
+    await page.locator('.chip.c500').first().click({ timeout: 1500 }).catch(() => {});
+    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 1500 });
+    const quiet = await toastsFor(page, 4000);
+    t.check('quiet setting: no achievement toast', quiet.every((x) => !/Achievement unlocked/.test(x)), JSON.stringify(quiet));
+    t.check('quiet setting: still recorded', !!(await state(page)).achievements['first-round']);
+  },
+
+  async level(t) {
+    const page = await t.page({ seed: { xp: 24 } });
+    await open(page, t.base, '#/');
+    t.check('level 1 at 24 XP', ((await page.locator('.pg-level').textContent()) || '').includes('Level 1'));
+    await rollDice(page, t.base);
+    await open(page, t.base, '#/');
+    t.check('level 2 after one more round', ((await page.locator('.pg-level').textContent()) || '').includes('Level 2'));
+    t.check('XP is 24 + 1 for the round + 10 for First round', (await state(page)).xp === 35, String((await state(page)).xp));
+  },
+
+  async settings(t) {
+    const page = await t.page();
+    await open(page, t.base, '#/progress');
+    await page.locator('.pg-setting input[type=checkbox]').first().check();
+    await page.waitForTimeout(150);
+    await open(page, t.base, '#/whack');
+    t.check('reduced effects on: the frame is calm', (await page.locator('.mg.calm').count()) === 1);
+    await open(page, t.base, '#/progress');
+    await page.locator('.pg-setting input[type=checkbox]').first().uncheck();
+    await page.waitForTimeout(150);
+    await open(page, t.base, '#/stack');
+    t.check('reduced effects off: the frame is not calm', (await page.locator('.mg.calm').count()) === 0);
+  },
+
+  async reset(t) {
+    const page = await t.page({ seed: { xp: 80, roundCap: 150, balance: 4200, achievements: { 'first-round': 5 }, history: [{ t: 1, k: 'bet', g: 'dice', a: 100, b: 4200 }], arcade: { best: { whack: 30 }, plays: 2, counts: { whack: 2 } }, dailyBonusDay: today(), day: today(), claimedDay: today() } });
+    await open(page, t.base, '#/progress');
+    await page.locator('button', { hasText: 'Reset progress' }).first().click();
+    await page.locator('.modal button', { hasText: 'Reset progress' }).click();
+    await page.waitForTimeout(300);
+    const st = await state(page);
+    t.check('clears XP, history, bests and the bonus day', st.xp === 0 && st.history.length === 0 && Object.keys(st.arcade.best).length === 0 && st.dailyBonusDay === null, JSON.stringify({ xp: st.xp, h: st.history.length, best: st.arcade.best }));
+    t.check('keeps balance, round limit and achievements', st.balance === 4200 && st.roundCap === 150 && !!st.achievements['first-round'], JSON.stringify({ b: st.balance, cap: st.roundCap }));
+  },
+
+  async touch(t) {
+    const page = await t.page({ phone: true, touch: true });
+    await open(page, t.base, '#/whack');
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).tap();
+    let taps = 0;
+    for (const began = Date.now(); Date.now() - began < 6000;) {
+      const up = page.locator('.wg-hole.up');
+      for (let i = 0, n = await up.count(); i < n; i++) await up.nth(i).tap({ timeout: 300, force: true }).then(() => taps++).catch(() => {});
+      await page.waitForTimeout(60);
+    }
+    t.check('whack: taps score', taps > 0 && Number(await page.locator('.mg-score').textContent()) !== 0, `taps=${taps}`);
+
+    await open(page, t.base, '#/stack');
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).tap();
+    await page.waitForTimeout(200);
+    const board = await page.locator('.st-board').boundingBox();
+    await page.touchscreen.tap(board.x + board.width / 2, board.y + board.height / 2);
+    await page.waitForTimeout(700);
+    t.check('stack: a tap drops the slab', (await page.locator('.st-block').count()) >= 2 || (await page.locator('.mg-overlay:not([hidden]) h3').count()) > 0);
+
+    await open(page, t.base, '#/memory');
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).tap();
+    await page.waitForTimeout(200);
+    await solvePairs(page, true);
+    t.check('memory: taps finish a game', /in 8 attempts/.test(await overlayText(page)));
+
+    await open(page, t.base, '#/reaction');
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).tap();
+    await page.waitForTimeout(100);
+    await page.locator('.qd-pad').tap({ force: true });
+    await page.waitForTimeout(100);
+    t.check('reaction: a tap registers', (await page.locator('.qd-pad.early').count()) === 1);
+
+    await open(page, t.base, '#/catch');
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).tap();
+    await page.waitForTimeout(150);
+    const field = await page.locator('.gc-field').boundingBox();
+    const was = await page.locator('.gc-basket').evaluate((e) => e.style.transform);
+    await page.touchscreen.tap(field.x + 20, field.y + field.height - 30);
+    await page.waitForTimeout(100);
+    t.check('catch: a touch moves the basket', was !== (await page.locator('.gc-basket').evaluate((e) => e.style.transform)));
+  },
+
+  async nostorage(t) {
+    const page = await t.page({ phone: true, blockStorage: true });
+    await open(page, t.base, '#/');
+    t.check('lobby renders with storage blocked', (await page.locator('.pg-card').count()) === 1 && (await page.locator('a.tile').count()) > 5);
+    await open(page, t.base, '#/whack');
+    await start(page);
+    await page.waitForTimeout(300);
+    t.check('a mini-game starts with storage blocked', (await page.locator('.wg-hole').count()) === 9);
+    await open(page, t.base, '#/progress');
+    t.check('Progress renders with storage blocked', (await page.locator('.pg-page').count()) === 1);
+  },
+
+  async phonewidth(t) {
+    const page = await t.page({ phone: true, seed: { history: [{ t: Date.now(), k: 'bet', g: 'dice', a: 500, b: 9500 }], arcade: { best: { whack: 42 }, plays: 1, counts: { whack: 1 } } } });
+    for (const hash of ['#/progress', ...MINIGAMES.map((id) => '#/' + id)]) {
+      await open(page, t.base, hash);
+      const over = await overflow(page);
+      t.check(`no sideways scroll at 390px on ${hash}`, over <= 0, `overflow ${over}px`);
+    }
+    await open(page, t.base, '#/progress');
+    const table = await page.locator('.pg-table-wrap').last().evaluate((w) => w.scrollWidth - w.clientWidth);
+    t.check('chip history table fits without its own scroll', table <= 0, `overflow ${table}px`);
+  },
+};
+
+// ---- runner -------------------------------------------------------------------------------------
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch();
+  const report = {};
+  let failed = 0;
+  try {
+    const names = Object.keys(scenarios).filter((n) => !ONLY.length || ONLY.includes(n));
+    const queue = [...names];
+    const worker = async () => {
+      while (queue.length) {
+        const name = queue.shift();
+        const checks = [];
+        const errors = [];
+        const contexts = [];
+        const t = {
+          base,
+          check: (label, ok, detail = '') => checks.push(ok ? `PASS ${label}` : `FAIL ${label}${detail ? ' :: ' + detail : ''}`),
+          page: async (o = {}) => {
+            const ctx = await browser.newContext({ viewport: o.phone ? { width: 390, height: 844 } : { width: 1280, height: 900 }, hasTouch: !!o.touch, isMobile: !!o.touch });
+            contexts.push(ctx);
+            if (o.seed) {
+              await ctx.addInitScript(([k, s]) => { // seed once, before the app loads; later loads keep what the app saved
+                if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem(k, JSON.stringify(s)); }
+              }, [KEY, o.seed]);
+            }
+            if (o.blockStorage) {
+              await ctx.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); }, configurable: true }));
+            }
+            if (BREAK) {
+              await ctx.route('**/js/store.js', async (route) => {
+                let body = fs.readFileSync(path.join(ROOT, 'js', 'store.js'), 'utf8');
+                if (BREAK === 'best') body = body.replace('state.arcade.best[gameId] = Math.max(prev, score);', '');
+                await route.fulfill({ contentType: 'text/javascript', body });
+              });
+            }
+            const page = await ctx.newPage();
+            page.on('pageerror', (e) => errors.push(e.message));
+            return page;
+          },
+        };
+        try {
+          await scenarios[name](t);
+        } catch (e) {
+          checks.push(`FAIL scenario stopped: ${e.message.split('\n')[0]}`);
+        }
+        if (errors.length) checks.push(`FAIL page errors: ${errors.slice(0, 3).join(' | ')}`);
+        await Promise.all(contexts.map((c) => c.close().catch(() => {})));
+        failed += checks.filter((c) => c.startsWith('FAIL')).length;
+        report[name] = checks;
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(JOBS, queue.length) }, worker));
+  } catch (e) {
+    report.fatal = e.message;
+    failed += 1;
+  } finally {
+    await browser.close();
+    server.close();
+    console.log(JSON.stringify(report, null, 1));
+    console.log(failed ? `FAILED: ${failed} check(s)` : 'ALL PASSED');
+    process.exitCode = failed ? 1 : 0;
+  }
+});
