@@ -43,8 +43,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Gem Echo.** New mini-game: repeat a growing sequence of four gems. Check: a scripted perfect run of eight
-      rounds scores as expected; best survives a reload; XP, not tokens.
 - [ ] **High Striker.** New mini-game: stop a moving marker in the sweet spot, five swings. Check: scripted stops at
       known positions score as expected.
 - [ ] **Lockpick.** New mini-game: crack a three-digit code with higher or lower hints in few guesses. Check: a scripted
@@ -87,6 +85,10 @@ Nothing is blocked.
 
 ## Shipped
 
+- Gem Echo: a new mini-game. Watch the gems light up, then tap them back in order; each round adds one gem. A gem scores
+  its round number, so a perfect eight-round game scores 204 (`PERFECT` in `js/minigames/echo.js`). Checked by `features.cjs`
+  (echo: every round shows its gems in order, a perfect game scores 204, best survives a reload, no token change; a wrong
+  tap ends the game and counts as a play)
 - Achievements, second pass: Well travelled (play ten different games: table games with a round, plus mini-games with
   a play). Checked by `features.cjs` (variety: ten unlock it, nine do not)
 - Export and import of progress (Settings): a file carries XP, achievements, bests, history, tallies and this week's
