@@ -3,7 +3,7 @@
 import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
 import { ACHIEVEMENTS, achievementCount, achievementProgress } from './achievements.js';
-import { challengesFor, weekStart } from './weekly.js';
+import { challengesFor, daysLeftInWeek, weekStart } from './weekly.js';
 import { levelTitle } from './levels.js';
 
 const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch', echo: 'Gem Echo', strike: 'High Striker', lockpick: 'Lockpick' };
@@ -53,6 +53,10 @@ export function dailyTotals(history) {
 }
 
 /** This week's three challenges: progress toward each, and a claim button once its goal is met. Each is claimed once. */
+function daysLeftLabel(n) {
+  return n === 1 ? 'Last day to finish this week’s challenges.' : `${n} days left to finish this week’s challenges.`;
+}
+
 function weeklySection() {
   const start = store.getState().week.start || weekStart();
   const fmtValue = (c, v) => (c.key === 'wagered' ? fmt(v) : String(v));
@@ -78,6 +82,7 @@ function weeklySection() {
     glance,
     h('h3', { class: 'pg-h3', text: "This week's challenges" }),
     h('p', { class: 'muted small', text: 'Three a week, the same for everyone on the same week. Missing a week costs nothing, and each one pays its XP once.' }),
+    h('p', { class: 'muted small pg-days-left', text: daysLeftLabel(daysLeftInWeek()) }),
     h('ul', { class: 'pg-weekly-list' }, rows));
 }
 
@@ -113,6 +118,7 @@ export function progressCard() {
   const levelEl = h('strong', { class: 'pg-level' });
   const bar = h('i');
   const line = h('p', { class: 'muted small' });
+  const recap = h('p', { class: 'pg-recap small' });
   const nextLine = h('p', { class: 'pg-next small' });
   const xpLine = h('p', { class: 'muted small' });
   const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
@@ -124,6 +130,7 @@ export function progressCard() {
     xpLine.textContent = `${xpToNext(st.xp)} XP to level ${lb.level + 1}`;
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
+    recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;
     nextLine.textContent = next ? `Next: ${next.name}. ${next.text}` : 'Every achievement is unlocked.';
     const last = st.lastGame;
     continueLink.hidden = !last;
@@ -141,6 +148,7 @@ export function progressCard() {
     h('div', { class: 'pg-bar', role: 'presentation' }, bar),
     xpLine,
     line,
+    recap,
     nextLine,
     continueLink,
     h('a', { class: 'btn btn-ghost pg-open', href: '#/progress', text: 'Achievements, chip history and settings' }),

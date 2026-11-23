@@ -26,10 +26,12 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 3 backlog (each item names its check; take them in order)
 
-5. **Lobby "Jump back in" strip.** Check: open three games (the strip fills), then `shots --ids lobby --widths 320,390`,
-   look at the strip: it must fit at 320 px, and the tiles below must not crowd it. Fix with a phone rule in `css/app.css`.
-6. **Review lap 5 from `samehalfboost`.** Check: `shots --after samehalfboost --count 6` at 390 and 1280 px; look at each.
+4. **Review lap 5 from `samehalfboost`.** Check: `shots --after samehalfboost --count 6` at 390 and 1280 px; look at each.
    The printed "next cursor" is the last game covered, so it is the value for the review cursor above.
+5. **Keyboard at 320 px.** Check: `node tools/ui/audit.cjs keyboard --widths 320 --report FILE` is clean, or each finding
+   is fixed in `css/app.css` (a control Tab never reaches, or a focused control with no outline).
+6. **Small text at 320 px.** Check: the text-under-12 px scan (see `$scratchpad/textsize.cjs`, run with the width changed
+   to 320) lists no line under 12 px on any route, or each one is fixed with a phone rule.
 
 
 Review cursor: samehalfboost
@@ -49,6 +51,9 @@ Review cursor: samehalfboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Contrast at 320 px: clean on 206 screens (section 3 item 8, done). Added items 5 and 6 (keyboard and small text at 320 px).
+- 2026-11-23: Decisions, no code change. (a) "Your numbers" on phones stays right-aligned under the options button, so its edge lines up with the button above it; no overlap at 320 or 390 px. (b) The empty band in the desktop Daily tokens card is the hero's height; "FEATURED TODAY" is anchored to the bottom so its edge lines up with the hero's bottom edge. Both are recorded here and not revisited unless the layout changes.
+- 2026-11-23: Section 3 items 4 and 5 (the "Jump back in" strip at 320, 390 and 1280 px: three chips wrap onto two rows, no sideways scroll, clean; no change needed). Progress card top row wraps on phones so "Level 1 · Newcomer" stays on one line at 320 px (`.pg-card-top`, `.pg-level` in `css/app.css`).
 - 2026-11-23: Tablet lobby (768 and 1024 px) reviewed: clean layout. Found on the way: the lobby's claim card had a "GET ₿500.00 MORE" button (added by commit `ed4d431`), which adds tokens at any time with no limit or cooldown. That is an instant refill, which CLAUDE.md says stays left out, so the button and its README bullet and changelog line are removed (the lobby is this lane's file). Cross-lane, for the features lane: `grantExtraCoins` and `EXTRA_COINS` in `js/store.js` now have no caller and should be deleted there; left in place because the file is not ours.
 - 2026-11-23: Review lap 4 (allsameboost, samehalfboost, sevenorelevenboost, smalldoublesboost, threefacesboost, twofacesboost at 390 and 1280 px): clean. The face pickers in the two-face and three-face games read well with the chosen faces filled gold. Section 2 is done; section 3 is items 5 to 7 above.
 - 2026-11-23: `all` clean on the full set: layout 201 screens, contrast 404 (202 screens at two widths), keyboard 202. Section 2 items 5 and 6 are done. Next section below.

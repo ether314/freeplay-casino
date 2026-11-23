@@ -16,6 +16,40 @@ const rndSym = () => SYMBOLS[randInt(SYMBOLS.length)];
 
 // Gem Rush draws the Blender-rendered sprites (the same ones Gem Rush 3D HD uses), from tools/assets/tile-sprites.sh.
 const GEM_SPRITES = { cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven', diamond: 'diamond', star: 'star', crown: 'crown' };
+// three of these on the middle line of the first three drums is the anticipation cue (see spin)
+const TOP_SYMBOLS = ['seven', 'diamond', 'bar'];
+
+// Gem Rush's wins (art lane, 2026-11-23): coins lift off the winning cells and fly to the WIN counter, a few ringing as they land
+function flyCoins(rl, wins, target) {
+  if (reducedMotion()) return;
+  const cells = [...new Map(wins.flatMap((w) => w.cells).map(([reel, row]) => [reel * 3 + row, [reel, row]])).values()].slice(0, 8);
+  const to = target.getBoundingClientRect();
+  const tx = to.left + to.width / 2 - 20;
+  const ty = to.top + to.height / 2 - 20;
+  cells.forEach(([reel, row], i) => {
+    const r = rl.reels[reel].el.getBoundingClientRect();
+    const cellH = r.height / 3;
+    const x0 = r.left + r.width / 2 - 20;
+    const y0 = r.top + cellH * row + cellH / 2 - 20;
+    const coin = h('img', { class: 'gr-coin', src: 'assets/symbols-3d/webp/coin-288.webp', alt: '', 'aria-hidden': 'true' });
+    coin.style.left = `${x0}px`;
+    coin.style.top = `${y0}px`;
+    document.body.append(coin);
+    const dx = tx - x0;
+    const dy = ty - y0;
+    const anim = coin.animate(
+      [
+        { transform: 'translate(0, 0) scale(0.5)', opacity: 0 },
+        { transform: `translate(${dx * 0.2}px, -70px) scale(1.15)`, opacity: 1, offset: 0.3 },
+        { transform: `translate(${dx}px, ${dy}px) scale(0.6)`, opacity: 1 },
+      ],
+      { duration: 820, delay: i * 70, easing: 'cubic-bezier(.35, 0, .4, 1)', fill: 'both' },
+    );
+    anim.onfinish = () => coin.remove();
+    if (i < 4) setTimeout(() => sfx('coin'), 820 + i * 70); // the first four land with a ring
+  });
+}
+
 // data-sym names the symbol, so the motion for the star and the crown can target them (css/motion.css)
 const spriteImg = (file, alt, sym) => {
   const base = `assets/symbols-3d/webp/${file}`;
@@ -90,8 +124,17 @@ export function mount(root, ctx) {
     const p = pace();
     const next = gridAt([0, 0, 0, 0, 0].map(() => randInt(STRIP_LENGTH)));
     const base = reducedMotion() ? Math.min(120, p.reel) : p.reel;
-    if (gemRush) sfx('ratchet', base + 4 * p.stagger); // the drum ratchets until the last reel stops
-    await Promise.all(next.map((col, i) => rl.spinReel(i, col, grid[i], base + i * p.stagger)));
+    // anticipation (Gem Rush): the top symbols across the first three drums on the middle line make the last drum turn slowly,
+    // with a riser under it. It is a cue only: the result is the same whether or not it plays.
+    const anticipate = gemRush && !reducedMotion() && TOP_SYMBOLS.some((sym) => next.slice(0, 3).every((col) => col[1] === sym || col[1] === 'crown'));
+    const slow = anticipate ? 900 : 0;
+    if (gemRush) sfx('ratchet', base + 4 * p.stagger + slow); // the drum ratchets until the last reel stops
+    if (anticipate) {
+      kit.cabinet.classList.add('anticipate');
+      setTimeout(() => sfx('tension', slow), base + 4 * p.stagger);
+    }
+    await Promise.all(next.map((col, i) => rl.spinReel(i, col, grid[i], base + i * p.stagger + (i === 4 ? slow : 0))));
+    kit.cabinet.classList.remove('anticipate');
     grid = next;
 
     const result = evaluate(grid, bet, pay, scatterPay);
@@ -107,6 +150,7 @@ export function mount(root, ctx) {
         setTimeout(() => kit.cabinet.classList.remove('big-win'), 2200);
       }
       countUp(winEl, result.total, p.count);
+      if (gemRush) flyCoins(rl, result.wins, winEl);
       if (quiet) {
         kit.winLines.textContent = quietLine(result.total, bet);
       } else {

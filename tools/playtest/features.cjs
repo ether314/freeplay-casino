@@ -465,6 +465,29 @@ const scenarios = {
     }
   },
 
+  async daysleft(t) {
+    // Pure check of the week's day count: Monday is 7, Wednesday 5, Sunday 1 (local dates, Nov 2026).
+    const { pathToFileURL } = require('url');
+    const mod = await import(pathToFileURL(path.join(ROOT, 'js/features/weekly.js')).href);
+    const at = (d) => new Date(2026, 10, d, 12, 0, 0);
+    const got = [23, 25, 29].map((d) => mod.daysLeftInWeek(at(d)));
+    t.check('Monday gives 7, Wednesday 5, Sunday 1', JSON.stringify(got) === JSON.stringify([7, 5, 1]), JSON.stringify(got));
+    const page = await t.page({});
+    await open(page, t.base, '#/progress');
+    t.check('the weekly section shows the days-left line', /days? left|Last day/.test(await page.locator('.pg-days-left').textContent()));
+  },
+
+  async quickstudy(t) {
+    // Five different mini-games played unlock Quick study; four do not.
+    const five = { whack: 1, stack: 1, memory: 1, echo: 1, strike: 1 };
+    let page = await t.page({ seed: { arcade: { best: {}, plays: 5, counts: five } } });
+    await open(page, t.base, '#/');
+    t.check('five different mini-games unlock Quick study', !!(await state(page)).achievements['quick-study'], JSON.stringify(Object.keys((await state(page)).achievements || {})));
+    page = await t.page({ seed: { arcade: { best: {}, plays: 4, counts: { whack: 1, stack: 1, memory: 1, echo: 1 } } } });
+    await open(page, t.base, '#/');
+    t.check('four different mini-games do not', !((await state(page))?.achievements || {})['quick-study']);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -861,6 +884,21 @@ const scenarios = {
     await open(met, t.base, '#/progress');
     const regularMet = await met.locator('.pg-ach').filter({ has: met.locator('strong', { hasText: /^Regular$/ }) }).locator('.pg-ach-meta').textContent();
     t.check('a met goal shows as unlocked, not a fraction', /^Unlocked /.test(regularMet || '') && !/ of /.test(regularMet || ''), regularMet);
+  },
+
+  async sessionrecap(t) {
+    // The lobby card says how much XP this visit has added. A reload starts the count again.
+    const page = await t.page({ seed: { xp: 100 } });
+    await open(page, t.base, '#/');
+    const recap = () => page.locator('.pg-recap').textContent();
+    t.check('a fresh visit starts at +0 XP', /This visit: \+0 XP, 0 rounds/.test((await recap()) || ''), await recap());
+    await page.evaluate(async () => { const m = await import('/js/store.js'); m.recordArcade('whack', 5, 20); });
+    await page.waitForTimeout(150);
+    // 20 XP from the play, plus the 15 first-play bonus, since this is the first play of that game.
+    t.check('XP earned during the visit shows on the card (20 plus the first-play 15)', /This visit: \+35 XP/.test((await recap()) || ''), await recap());
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('a reload starts the recap from zero again', /This visit: \+0 XP/.test((await recap()) || ''), await recap());
   },
 
   async dailybonus(t) {

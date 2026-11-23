@@ -110,4 +110,22 @@
 @media (prefers-reduced-motion: reduce) {
   .machine-gem-rush .reel.thud .strip img, .machine-gem-rush .reel.thud::before, .machine-gem-rush .reel.spinning::after,
   .machine-gem-rush .cabinet.big-win, .machine-gem-rush .strip img.win[data-sym] { animation: none !important; }
+  .machine-gem-rush .plaque::after { animation: none !important; }
+}
+
+/* the coins that fly from a win to the WIN counter (fixed to the viewport, so the reels' clipping does not cut them) */
+.gr-coin { position: fixed; width: 40px; height: 40px; z-index: 60; pointer-events: none; filter: drop-shadow(0 0 8px rgba(255, 226, 138, 0.85)); }
+/* anticipation: while the last drum turns slowly, the bulbs run faster and the frame warms */
+.machine-gem-rush .cabinet.anticipate .frame::before { animation-duration: 0.15s; }
+.machine-gem-rush .cabinet.anticipate .frame { box-shadow: 0 0 0 3px #3a2200, 0 7px 0 #8a5200, 0 13px 0 #3a2200, 0 34px 54px rgba(0, 0, 0, 0.7), 0 0 70px rgba(255, 210, 90, 0.45); }
+/* the title plaque: a shine passes over the logo every few seconds, when the machine is idle */
+.machine-gem-rush .plaque { overflow: hidden; }
+.machine-gem-rush .plaque::after {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 250, 220, 0.6) 50%, transparent 60%);
+  mix-blend-mode: screen; transform: translateX(-120%); animation: gr-plaque-shine 5s ease-in-out infinite;
+}
+@keyframes gr-plaque-shine {
+  0%, 70% { transform: translateX(-120%); }
+  90%, 100% { transform: translateX(120%); }
 }

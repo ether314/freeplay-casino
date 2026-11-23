@@ -3,6 +3,14 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush has anticipation, flying coins and a shine on the plaque
+
+- Anticipation: when the top symbols (seven, diamond or bar, with the crown as wild) line up across the first three drums on the middle line, the last drum turns slowly for nine-tenths of a second, the frame's bulbs run faster, and a riser builds under it, ending in a thump. It is a cue only: the outcome is the same as before.
+- Coins: after each win, up to eight coins lift off the winning cells and fly to the WIN counter, the first four ringing as they land.
+- The title plaque: a shine passes over the logo every few seconds while the machine is idle.
+- Change: `js/audio.js` (a `tension` riser), `js/games/slots.js` (the anticipation and the coin flight) and `css/motion.css` (the plaque, the cues and the coins, all off under reduced motion).
+- Checked: `tools/playtest/gem-rush-machine.cjs` forces three sevens into the first spin (it queues the random stops, see `js/rng.js`), then checks the cue, the riser, the sevens on the middle line and that the cue clears. Coins in flight after a win are checked too. One run in five failed earlier with no spin starting (a blocked click or a lock); it did not come back in four runs. The check now reports the balance, any open modal and the last result if it recurs. Not checked: how the riser sounds (a person needs to listen).
+
 ## Art lane: Gem Rush moves: settling gems, light sweeps, streaks and a rumble
 
 - A symbol settles as its reel stops (a swell that falls back, one row after the next), and a band of light sweeps the drum.
@@ -25,6 +33,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Scope: only the base Gem Rush. The sins and Gem Rush Boost keep their own symbols and look. The math and the paytable are unchanged (99%).
 - Change: `js/games/slots.js` (a sprite path and a machine class, for the base Gem Rush only) and `css/scene.css` (the rules at the end). Cross-lane: both files are outside the art lane, as the owner asked for this machine.
 - Checked: `tools/playtest/gem-rush-machine.cjs` (new): the sprites load, six spins land with no broken picture, and Pride keeps its own symbols; screenshots at 1280 and 390 px.
+
+## Art lane: a check for game boards on a bare page
+
+- Nothing changes for a player. New: `tools/assets/check-boards.cjs`, which loads every route and reports the game boards (dice and card spots, reel rows, grids, stages, the horse track) that have no picture behind them. It is a note in the full `check-all.cjs` run and does not fail it.
+- Checked: run on the commit before each of this session's board fixes, it flags exactly the routes each fix changed. On the current main it finds 24 bare routes out of 204 (20 card spots, the horse track and three mini-game stages), which are now queued.
 
 ## Art lane: Star Double's reels sit on the slots' backdrop
 
@@ -1485,6 +1498,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Recent achievements:** the Progress page names the three most recent unlocks.
 - **Dated export:** the progress file is named with the date it was saved.
 - **Achievement progress:** locked count-based achievements show how far they have got, for example "12 of 100 rounds".
+- **This visit:** the lobby card says how much XP this visit has added and how many table rounds.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)
