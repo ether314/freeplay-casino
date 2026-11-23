@@ -124,6 +124,7 @@ import * as suitHuntBoost from './games/suithunt-boost.js';
 import * as wildTriple from './games/wildtriple.js';
 import * as bellBonus from './games/bellbonus.js';
 import * as starDouble from './games/stardouble.js';
+import * as starDoubleBoost from './games/stardouble-boost.js';
 import * as rising from './games/rising.js';
 import * as twin from './games/twin.js';
 import * as twoReel from './games/tworeel.js';
@@ -258,6 +259,7 @@ const GAMES = [
   { id: 'wildtriple', name: 'Crown Wild Triple', cat: 'slots', blurb: 'Three reels · one line · crowns are wild · 95.90% return', mod: wildTriple, art: lobby.artWildTriple },
   { id: 'bellbonus', name: 'Bell Bonus', cat: 'slots', blurb: 'Three reels · three bells give a free spin · 96.03% return', mod: bellBonus, art: lobby.artBellBonus },
   { id: 'stardouble', name: 'Star Double', cat: 'slots', blurb: 'Three reels · stars are wild and double a win · 96.18% return', mod: starDouble, art: lobby.artStarDouble },
+  { id: 'stardoubleboost', name: 'Star Double Boost', cat: 'bonus', blurb: 'Three reels · stars are wild and double a win · 102% return', mod: starDoubleBoost, art: lobby.artStarDouble },
   { id: 'rising', name: 'Rising Three', cat: 'table', blurb: 'Three cards · each higher than the last · 95.94% return', mod: rising, art: lobby.artRising },
   { id: 'twin', name: 'Twin Cards', cat: 'table', blurb: 'Two cards · matching rank pays 15.32× · 96% return', mod: twin, art: lobby.artTwin },
   { id: 'tworeel', name: 'Twin Reels', cat: 'slots', blurb: 'Two reels · one line · matching pair wins · 96% return', mod: twoReel, art: lobby.artTwoReel },
@@ -438,6 +440,7 @@ TRACK_FOR.suithuntboost = 'lounge';
 TRACK_FOR.wildtriple = 'gem';
 TRACK_FOR.bellbonus = 'gem';
 TRACK_FOR.stardouble = 'gem';
+TRACK_FOR.stardoubleboost = 'gem';
 TRACK_FOR.rising = 'lounge';
 TRACK_FOR.whack = 'gem';
 TRACK_FOR.stack = 'vault';

@@ -227,4 +227,4 @@ in the lobby and its simulator matches the README.
 - [x] `tools/check-blurbs.mjs`: each lobby blurb's return figure agrees with its README row at the blurb's own precision (161 checked, 0 mismatches; Star Double's 96.175% rounds to its blurb's 96.18%).
 - [x] Simulator check after the latest boosts: 92 pass, 0 fail, 0 error, 10 with no exact figure.
 - [ ] Second full regression (`GAMES=all`, started after the banner change; progress file `scratchpad/regress-2.jsonl`). Read the final result and record it here: count of routes, errors, and any route that needs a custom check.
-- [ ] Star Double Boost: stars are wild and double a win. Find a player-favoured paytable that lands exactly on 102% with its simulator (`tools/simulate-stardouble.mjs`), then wire it like the other boosts.
+- [x] Star Double Boost: seven 190, bar 36, bell 18, cherry 9.5, three stars 355 gives exactly 102.0000% (solved from the win counts: 13p7 + 44pb + 99pbl + 184pc + ps = 7939).

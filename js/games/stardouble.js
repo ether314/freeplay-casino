@@ -14,7 +14,18 @@ const TICK_MS = 70;
 const REEL = 'width:96px;height:96px;display:grid;place-items:center;border-radius:16px;background:#fff8e6;box-shadow:inset 0 0 0 2px #d9b25a,0 10px 20px rgba(0,0,0,.4);';
 const symImg = (name) => (name ? h('img', { src: `assets/symbols/${name}.svg`, alt: name, draggable: 'false', style: 'width:72%;height:72%' }) : h('span', { class: 'muted', text: '—' }));
 
+/** The base game: Star Double at 96%. */
 export function mount(root, ctx) {
+  return mountStarDouble(root, ctx, {
+    pay: PAY,
+    title: 'Star Double',
+    subtitle: 'Stars wild and double · 96.18% return',
+    note: 'Three reels, one payline. Stars are wild: they stand in for any symbol. A winning line with a star pays double, and three stars pay the top prize. The return is 96.18% on average. Play money.',
+  });
+}
+
+/** Shared by Star Double (96%) and its player-favoured variant: same reels and rule, different pays and labels. */
+export function mountStarDouble(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -29,11 +40,11 @@ export function mount(root, ctx) {
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
   const payRows = [
-    `Three stars · ${PAY.star}:1`,
-    `Three sevens · ${PAY.seven}:1`,
-    `Three bars · ${PAY.bar}:1`,
-    `Three bells · ${PAY.bell}:1`,
-    `Three cherries · ${PAY.cherry}:1`,
+    `Three stars · ${pay.star}:1`,
+    `Three sevens · ${pay.seven}:1`,
+    `Three bars · ${pay.bar}:1`,
+    `Three bells · ${pay.bell}:1`,
+    `Three cherries · ${pay.cherry}:1`,
     `A win with a star pays ${DOUBLE}×`,
   ].map((text) => h('span', { class: 'ck-pay', text }));
 
@@ -73,11 +84,11 @@ export function mount(root, ctx) {
     reelCells.forEach((cell, i) => cell.replaceChildren(symImg(row[i])));
     sfx('spin');
     await sleep(reducedMotion() ? 0 : 250);
-    const ret = returnFor(stake, row);
+    const ret = returnFor(stake, row, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
-    const profit = profitFor(row);
-    const doubled = row.includes('star') && profit > 0 && profit !== PAY.star;
+    const profit = profitFor(row, pay);
+    const doubled = row.includes('star') && profit > 0 && profit !== pay.star;
     if (ret === 0) {
       sfx('lose');
       message.className = 'dice-message lose';
@@ -90,9 +101,9 @@ export function mount(root, ctx) {
       sfx('win');
       message.className = 'dice-message win';
       message.textContent = `Win! You win ${fmt(ret - stake)}.${doubled ? ' Doubled by a star.' : ''}`;
-      if (profit >= PAY.star || doubled) {
-        coinShower(profit >= PAY.star ? 120 : 70);
-        if (ret >= 10 * stake) winBanner(profit >= PAY.star ? 'THREE STARS' : 'STAR DOUBLE', ret - stake);
+      if (profit >= pay.star || doubled) {
+        coinShower(profit >= pay.star ? 120 : 70);
+        if (ret >= 10 * stake) winBanner(profit >= pay.star ? 'THREE STARS' : 'STAR DOUBLE', ret - stake);
       }
     }
     busy = false;
@@ -105,12 +116,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game stardouble' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Star Double' }), h('span', { class: 'muted small', text: 'Stars wild and double · 96.18% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'sd-reels', style: 'display:flex;gap:12px;justify-content:center;margin:18px 0' }, reelCells),
       message,
       h('div', { class: 'ck-pays' }, payRows),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), spinBtn)),
-      h('p', { class: 'hint', text: 'Three reels, one payline. Stars are wild: they stand in for any symbol. A winning line with a star pays double, and three stars pay the top prize. The return is 96.18% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
