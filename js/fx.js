@@ -307,6 +307,10 @@ document.addEventListener('pointerover', (e) => {
 document.addEventListener('pointerout', (e) => {
   if (e.target === hoverTile) hoverTile = null;
 }, true);
+// the lobby search box: a soft tick when it gets focus, so the box answers the click like the tiles do
+document.addEventListener('focusin', (e) => {
+  if (e.target?.classList?.contains('game-search')) sfx('tick');
+}, true);
 document.addEventListener('click', (e) => {
   // collecting the daily tokens is a small win: coins fall, the same as a big round
   if (e.target.closest?.('.claim .btn-primary')) {
