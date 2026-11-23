@@ -427,10 +427,16 @@ Open, in order:
     second `bonus`; dropped, because the start already plays one. Check: `node tools/playtest/bonusend.cjs` (entry 0, end 1, repeat 0).
 85. OPEN: a loudness guard. `tools/playtest/tracks.cjs` measures two loops; extend it to every track in `TRACKS`, and make it exit 1
     if a track's mean is above 0.35 or below 0.2. Check: it lists one mean per track and finishes in under three minutes.
-86. OPEN: the new cues obey the mute. With sound off (the M key), the Hold & Win payout rattle, the achievement chime and a
+86. DONE (2026-11-23): the new cues obey the mute (`node tools/playtest/mutecues.cjs`: sound on, loop 0.47, chime 0.29, coin
+    rattle 0.10; sound off, 0.02, 0, 0). With sound off (the M key), the Hold & Win payout rattle, the achievement chime and a
     family loop's start (Dice Rally, Card Room) make no sound: `getLevel()` stays at 0 through each. Check: a headless run that
     turns sound off, triggers the three, and reads the level after each. Mute was measured earlier on the unlock chime (item 18:
     0.02 with sound off, 0.39 on), so this extends that check to the new cues.
+    The first run read the loop at 0.56 with sound off. The check itself had turned music back on, so the fix was in the check;
+    `setSoundOn` (the M key) turns music and sound effects off together.
+87. OPEN: re-measure the loudness readings the notes call noisy. Pattern Dice (gain 0.9), Poker Face (0.8), Red and Black (0.75),
+    Lucky Draw (0.8) and Minefield (1.5) were set from one 5-second window each. Measure each loop in three 3-second windows,
+    and set `gain` so each mean sits in 0.22 to 0.28. Check: the item 85 script's output, one mean per track.
 
 
 ## Changes to goal
