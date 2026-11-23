@@ -2,7 +2,7 @@
 //
 // Every route is loaded at 390 px and each play surface from the list below is looked for. A surface counts as having a picture when it, or an ancestor inside the game's own root (`.game`,
 // `.mg`, `.pg-page`), has a computed background-image with a `url(` in it: a backdrop, a felt, or a designed pattern. A surface with none is reported with its route and selector.
-// A surface that holds a canvas (Gem Stack, Pachinko and the like paint their picture on it) is "not checked", and so is a bare canvas: their pixels are not in the CSS. The number of such routes is printed.
+// A surface counts as having a picture when one of the pieces inside it draws one (Horse Race's lanes each draw the turf). A surface that holds a canvas (Gem Stack, Pachinko and the like paint their picture on it) is "not checked", and so is a bare canvas: their pixels are not in the CSS. The number of such routes is printed.
 //
 // It is a note, not a verdict: a board can be deliberately plain. Its job is to show the next bare board, so a person can decide. `--strict` exits 1 if any board is bare.
 // Usage: node tools/assets/check-boards.cjs [--width=390] [--jobs=3] [--json] [--strict] [routeId ...]      (the id - is the lobby; no ids: every route linked from the lobby)
@@ -61,6 +61,8 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForTimeout(1000);
       const result = await page.evaluate(({ SURFACES, ROOT }) => {
         const hasUrl = (el) => {
+          // a picture on a piece inside the surface counts too: Horse Race's lanes each draw the track's turf
+          for (const d of el.querySelectorAll('*')) if ((getComputedStyle(d).backgroundImage || '').includes('url(')) return true;
           for (let e = el; e && e !== document.body; e = e.parentElement) {
             const bg = getComputedStyle(e).backgroundImage || '';
             if (bg.includes('url(')) return true;

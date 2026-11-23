@@ -483,6 +483,15 @@ Open, in order:
 94. OPEN: a forced-win pass for the major games. The check counts any result sound, not the win one. Add `FORCE=win` to
     `feelcover.cjs`, which seeds the random source (test only, in an init script) so each round wins. Check: every major route under
     `FORCE=win` shows an `fx-win` glow and a sound that is not its loss sound (`lose`).
+95. OPEN: drive coin pusher's three-coin push. Its pulse fires only on a push of three coins or more (`js/games/coinpusher.js`), and six
+    rounds of the check never produced one. Find the push control (or the physics trigger) and add one step to `feelcover.cjs`. Check:
+    the check's `__glowLog` shows `fx-win` for coin pusher, and it passes.
+96. OPEN: Dice Hall's first window reads high (one run: 0.45, then 0.25 and 0.28; its mean is 0.25 to 0.33 across runs). Find out
+    whether the spike is at the start of the loop (a fill or a crash in bar 1) or a fade from the previous track. Check: `tools/playtest/tracks.cjs --all`
+    prints the three windows for `tumble`, and the first window is within 0.05 of the others over three runs.
+97. DONE (2026-11-23): reduced motion for the result pulse. `tools/playtest/pulsemotion.cjs` plays a loss sound on `echo` in two contexts:
+    normal motion gives `fx-lose` as the computed animation; reduced motion adds the class, and the computed animation is `none`.
+    The pulse still marks the view for the class-based check; only the motion is off.
 
 
 ## Changes to goal
