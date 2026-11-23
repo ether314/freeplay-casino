@@ -227,6 +227,12 @@ Open, in order:
     `js/audio.js`; the seven sin machines play it through `js/main.js` (one line, the Sins mapping, changed from gem).
     Checked: pride, envy and lust start Seven Chorale and slots still starts Gem Rush; the track measures mean 0.33, peak
     0.77. Smoke on pride and slots, no errors.
+25. DONE (2026-11-23): the lobby search box plays a soft tick when it gets focus (`js/fx.js`, focusin on `.game-search`).
+    Measured: focus tick peak 0.065 against silence near 0.02.
+26. OPEN: a bonus loop for Vault Hold & Win. While the respins run, the Vault track carries on; give the feature its own
+    short loop or a lift in tempo, in `js/audio.js` with a call from `vault3d.js` or `vaultrush.js` (one line, games lane).
+27. OPEN: a full smoke run on the current `main`. The last full run covered 22 routes; routes added since are untested by
+    the smoke test, so run them in batches with `PROGRESS` and record any errors here.
 
 
 ## Changes to goal
