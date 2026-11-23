@@ -1580,6 +1580,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Chest range on the card:** the lobby card says what today's chest can pay: "Chest waiting: 10 to 50 XP", or "Chest opened today (10 to 50 XP)" once it is opened. The range comes from the store's limits. Checked by `features.cjs` (chestrange, and the chest wording checks, updated to the new text).
 - **First plays left:** the Arcade page says how many mini-games you have not tried yet, and that each first play pays 15 XP ("7 first plays left: 15 XP each."); once every game is tried it says so. Checked by `features.cjs` (arcadetotals: seven untried games with two played; nine for a new player).
 - **Suggested row:** on the Arcade page, the row of the "Try next" game is shaded, so the suggestion is easy to find in the table. Checked by `features.cjs` (suggestedrow: only the least-played game's row is marked, and it is the game the page suggests).
+- **Locked only:** a box above the Progress page's achievements hides the unlocked ones, so you see what is left. Checked by `features.cjs` (lockedonly: with the box on, one unlocked achievement leaves the rest; unticking brings all back).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.

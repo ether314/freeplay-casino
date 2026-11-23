@@ -241,6 +241,8 @@ export function mount(root, ctx) {
       },
     });
 
+    // The list is built once per render; the checkbox above hides the unlocked rows in place.
+    const achs = h('ul', { class: 'pg-achs' });
     const badges = ACHIEVEMENTS.map((a) => {
       const when = st.achievements[a.id];
       return h(
@@ -251,6 +253,7 @@ export function mount(root, ctx) {
         h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${new Date(when).toLocaleDateString()} · +${a.xp} XP` : (() => { const pr = achievementProgress(a.id, st); return pr ? `Locked · ${pr.text} · ${a.xp} XP` : `Locked · ${a.xp} XP`; })() }),
       );
     });
+    achs.append(...badges);
 
     const rows = history.map((e) => {
       const game = e.g ? (ctx.games.find((g) => g.id === e.g)?.name ?? GAME_NAMES[e.g] ?? e.g) : 'Lobby';
@@ -339,7 +342,8 @@ export function mount(root, ctx) {
           ? h('ul', { class: 'pg-recent-list' }, recentAchievements(st.achievements).map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: ` · ${new Date(when).toLocaleDateString()}` }))))
           : h('p', { class: 'muted small', text: 'No achievements yet. Play a round to get your first.' }),
       ),
-      h('ul', { class: 'pg-achs' }, badges),
+      h('label', { class: 'pg-locked-only' }, h('input', { type: 'checkbox', class: 'pg-locked-box', onchange: (e) => achs.querySelectorAll('.pg-ach').forEach((li) => (li.hidden = e.target.checked && li.classList.contains('on'))) }), h('span', { text: ' Locked only' })),
+      achs,
       h('h3', { class: 'pg-h3', text: 'Your games' }),
       gameRows.length
         ? h('div', { class: 'pg-table-wrap pg-games' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'Game' }), h('th', { class: 'num', text: 'Rounds' }), h('th', { class: 'num', text: 'Net' }), h('th', { class: 'num', text: 'Biggest win' }))), h('tbody', {}, gameRows)))
