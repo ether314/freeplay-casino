@@ -45,8 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Chest range on the card.** The card says what today's chest can pay ("Chest: 10 to 50 XP"). Check: the line reads
-      the range from the store's constants, and it shows whether or not the chest is open.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -97,6 +95,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Chest range on the card: "Chest waiting: 10 to 50 XP", or "Chest opened today (10 to 50 XP)", from the store's limits
+  (`js/features/progress.js`). Checked by `features.cjs` (chestrange; the two older chest wording checks were updated to
+  the new text). Full check: 308 checks pass after this change.
 - Picks claimed: the daily bonus block says how many daily picks are claimed in total (`picksLine` in
   `js/features/progress.js`). Checked by `features.cjs` (pickregular: a seeded six shows "6 picks claimed."). Full check:
   306 checks pass after this change.
