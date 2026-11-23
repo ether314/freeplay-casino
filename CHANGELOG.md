@@ -1457,6 +1457,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.
 - **Level-up toast:** reaching a level shows a toast with its title, once per level.
+- **Recent achievements:** the Progress page names the three most recent unlocks.
+- **Dated export:** the progress file is named with the date it was saved.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)

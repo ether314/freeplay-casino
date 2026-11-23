@@ -784,6 +784,27 @@ const scenarios = {
     t.check('a reload does not repeat it', again.every((x) => !/^Level \d/.test(x)), JSON.stringify(again));
   },
 
+  async dateexport(t) {
+    // The download is named with today's date: freeplay-progress-YYYY-MM-DD.json.
+    const page = await t.page({ seed: { xp: 12 } });
+    await open(page, t.base, '#/progress');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('button', { hasText: 'Export progress' }).click()]);
+    const d = new Date();
+    const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    t.check('the export is named with today\'s date', dl.suggestedFilename() === `freeplay-progress-${stamp}.json`, dl.suggestedFilename());
+  },
+
+  async recentach(t) {
+    // The three most recent unlocks, newest first; with none, the line says so.
+    const page = await t.page({ seed: { achievements: { 'first-round': 100, 'first-win': 300, 'big-hit': 200, 'time-1h': 50 } } });
+    await open(page, t.base, '#/progress');
+    const line = (await page.locator('.pg-recent-ach').textContent()) || '';
+    t.check('the three most recent unlocks, newest first', line === 'Most recent: Winner, Big hit, First round.', line);
+    const none = await t.page();
+    await open(none, t.base, '#/progress');
+    t.check('with none, the line says so', /No achievements yet/.test((await none.locator('.pg-recent-ach').textContent()) || ''));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');

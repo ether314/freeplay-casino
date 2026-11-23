@@ -85,6 +85,13 @@ function challengeLine() {
   return `${c.rounds} of ${c.goal} table rounds today.`;
 }
 
+/** The three most recently unlocked achievements, newest first. */
+function recentLine(st) {
+  const names = Object.entries(st.achievements || {}).sort((a, b) => b[1] - a[1]).slice(0, 3)
+    .map(([id]) => ACHIEVEMENTS.find((a) => a.id === id)?.name).filter(Boolean);
+  return names.length ? `Most recent: ${names.join(', ')}.` : 'No achievements yet. The first one comes with your first round.';
+}
+
 function dailyLine() {
   return store.canClaimDailyBonus() ? 'Ready: claim your daily XP bonus' : 'Claimed today. The next bonus is tomorrow.';
 }
@@ -236,6 +243,7 @@ export function mount(root, ctx) {
       ),
       weeklySection(),
       h('h3', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
+      h('p', { class: 'pg-recent-ach small', text: recentLine(st) }),
       h('ul', { class: 'pg-achs' }, badges),
       h('h3', { class: 'pg-h3', text: 'Your games' }),
       gameRows.length
@@ -280,7 +288,9 @@ export function mount(root, ctx) {
   function exportProgressFile() {
     const blob = new Blob([JSON.stringify(store.exportProgress(), null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
-    const a = h('a', { href: url, download: 'freeplay-progress.json' });
+    const d = new Date();
+    const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const a = h('a', { href: url, download: `freeplay-progress-${stamp}.json` });
     document.body.append(a);
     a.click();
     a.remove();
