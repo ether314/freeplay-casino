@@ -174,8 +174,15 @@ Open, in order:
    over a lobby tile and a click on a tile or a progress-page control. Only those elements, so game screens keep their own
    sounds. Measured headlessly with music off: silence 0.02, hover 0.07, click 0.07 (the analyser level, quiet by design).
    Mouse hover only, so a tap plays one click.
-8. The mini-game frame's score pops and finish sound were checked on whack and catch. Memory, reaction and stack use the
-   same frame and run without errors, but no scripted round has produced a score change there yet.
+8. DONE (2026-11-23): mini-game checks by scripted play. Stack: 14 drops, score 0 to 4, four pops, the round ends with the
+   overlay. Memory: all eight pairs matched by picture; the score holds at 120 (memory does not pop while attempts are
+   cheap), and the finish sound peaks at 0.42. Reaction: a tap at the right moment took the score from 600 to 534, and the
+   watcher counted that drop as a penalty (red flash and lose sound). Whack and catch were checked earlier.
+9. DONE (2026-11-23), interim: a drop in a mini-game's score is now a neutral click, with no red flash and no lose sound
+   (`js/fx.js`). Reaction's slow taps and whack's bombs cannot be told apart from the score alone. Whack's bombs and
+   catch's misses lose their red flash until those games mark a penalty. Follow-up, in the features lane's files:
+   a `data-penalty` attribute on `.mg-score` set by whack and catch on a penalty, which the watcher can read.
+10. OPEN: the lobby's category filter buttons play no sound. Hover and click on them, the same way as the tiles, in `js/fx.js`.
 
 
 ## Changes to goal
