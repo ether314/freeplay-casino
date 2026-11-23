@@ -137,14 +137,18 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 @container (max-width: 420px) {
   .hero-text { max-width: none; }
   /* up and to the right, behind the title, so the body copy stays clear */
-  .hero-3d { opacity: 0.5; width: 56%; height: 40%; top: -10%; bottom: auto; right: -14%; }
+  .hero-3d { opacity: 0.55; width: 40%; height: 34%; top: -6%; bottom: auto; right: -5%; }
 }
 
 /* sound control */
 .sound { position: relative; }
 .sound-btn { display: flex; align-items: center; gap: 8px; }
 .eq { display: inline-flex; align-items: flex-end; gap: 2px; width: 16px; height: 16px; }
-.eq i { width: 4px; height: calc(var(--h, 0.2) * 100%); min-height: 3px; border-radius: 2px; background: linear-gradient(180deg, var(--gold2), var(--gold3)); transition: height 0.08s linear; }
+/* each bar rests at its own height, so the idle meter reads as a small equalizer and not as three dots ("...") */
+.eq i { width: 4px; height: calc(var(--h, 0.2) * 100%); min-height: 5px; border-radius: 2px; background: linear-gradient(180deg, var(--gold2), var(--gold3)); transition: height 0.08s linear; }
+.eq i:nth-child(1) { min-height: 7px; }
+.eq i:nth-child(2) { min-height: 11px; }
+.eq i:nth-child(3) { min-height: 6px; }
 .snd-panel { position: absolute; right: 0; top: calc(100% + 12px); z-index: 30; width: 270px; padding: 16px 18px; display: grid; gap: 12px; border-radius: 18px; border: 2px solid transparent; background: linear-gradient(180deg, #2a1769, #150c3a) padding-box, linear-gradient(145deg, #fff1b0, #c88a14 40%, #6a4000 70%, #f0c13a) border-box; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6); }
 .snd-panel label { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; }
 .snd-panel input[type='checkbox'] { width: 20px; height: 20px; accent-color: #f7c948; }

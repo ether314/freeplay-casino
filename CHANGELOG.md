@@ -1347,6 +1347,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 
 ### Changed: phone-width lobby
 
+- The sound button's resting level meter no longer looks like "..." next to the options button: each bar rests at its own height.
+- The lobby hero coin on phones sits whole beside the eyebrow badge instead of half hidden behind it.
 - Paytable dialogs on 390px phones: the "Close" button row no longer sticks 8px out past the dialog edge, on all fourteen slot machines.
 - Star Pair on 320px phones: the ten tiles fit the screen in two rows of five (they ran 20px past the edge).
 - The hero eyebrow ("Dollar tokens · play money only") stays on one line at phone width.
