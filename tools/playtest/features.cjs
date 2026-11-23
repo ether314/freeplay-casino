@@ -1165,6 +1165,8 @@ const scenarios = {
     await open(page, t.base, '#/progress');
     const st = await state(page);
     t.check('six pick days do not unlock Pick regular, and the page shows the fraction', !(st.achievements || {})['pick-7'] && ((await page.locator('.pg-achs').textContent()) || '').includes('6 of 7 days'));
+    const claimedText = (await page.locator('.pg-picks-claimed').textContent()) || '';
+    t.check('the Progress page says how many picks were claimed', claimedText === '6 picks claimed.', claimedText);
     const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
     const d = new Date();
     const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

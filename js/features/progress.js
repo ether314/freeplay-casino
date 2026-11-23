@@ -72,6 +72,11 @@ function chestsLine(n) {
   return n === 1 ? '1 chest opened so far.' : `${n} chests opened so far.`;
 }
 
+/** How many daily picks have been claimed in total. */
+function picksLine(n) {
+  return n === 1 ? '1 pick claimed.' : `${n} picks claimed.`;
+}
+
 function daysLeftLabel(n) {
   return n === 1 ? 'Last day to finish this week’s challenges.' : `${n} days left to finish this week’s challenges.`;
 }
@@ -319,7 +324,7 @@ export function mount(root, ctx) {
           h('p', { class: 'muted small pg-chest-last', text: lastChestLine(st.chestDay) }),
           h('p', { class: 'muted small pg-chest-xp', text: `Chests have paid ${st.stats.chestXp || 0} XP.` }),
         ),
-        h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' }), h('p', { class: 'muted small pg-pick-line', text: pickLine(st) })),
+        h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' }), h('p', { class: 'muted small pg-pick-line', text: pickLine(st) }), h('p', { class: 'muted small pg-picks-claimed', text: picksLine(st.stats.picks || 0) })),
       ),
       weeklySection(),
       nextHint(st),
