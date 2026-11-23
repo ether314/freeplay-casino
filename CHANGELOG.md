@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: a guard against soft pictures on 2x screens
+
+- Nothing changes for a player. New: `tools/assets/check-sharpness.cjs`, which loads every route on a phone-sized 2x screen and reports any raster image drawn bigger than its pixels allow (soft), plus any that carries four times more pixels than the screen can show (heavy, listed only). It is part of `check-all.cjs`.
+- Checked: across all 147 routes at 390 px and at 1280 px, both at 2x, the only raster `<img>` elements are the lobby's six WebP sprites at 1.5 to 1.8 file pixels per screen pixel, so nothing is soft or wasteful today; the girls (SVG) are crisp in a 2x screenshot (`screenshots/girls-2x-check.png`). A shrunken sprite is reported soft (exit code 1) and sprites drawn at 30 px are reported heavy.
+  Not checked: canvas and WebGL scenes, which draw their own pixels (queued).
+
 ## Art lane: where the first-load time goes, and a ready-made fix
 
 - Nothing changes for a player yet. New tools in `tools/assets/`: `paint.cjs` (first paint and content-on-screen time on a throttled connection), `css-coverage.cjs` (how much of each stylesheet a route uses) and `lazy-games.py` (a dry-run-by-default rewrite of `js/main.js` so a game's code loads when its route is first opened; not applied).

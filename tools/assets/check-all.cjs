@@ -4,6 +4,7 @@
 //   check-3d-flat.cjs     no CSS 3D flip has been flattened by a filter, an opacity and so on
 //   check-hero-orbit.cjs  nothing in the lobby hero is cut off by the card's edge
 //   check-reels.cjs       the 3D reels and the flat reels land on the symbols the game's own math says
+//   check-sharpness.cjs   no raster <img> is stretched past its pixels on a 2x phone screen (every route; the quick run: the lobby)
 //   weight.cjs            the lobby, three 3D games and Dice stay within their first-load budgets (about 10% over what they measured on 2026-11-23)
 //   fingerprint.cjs      (full run only, reported but never failing) routes whose first screen at 390 px differs from tools/assets/fingerprints.json: any lane's change can move a screen, so a moved route is for you to look at, not a failure
 //   check-contrast.cjs    all visible text has at least 4.5:1 (3:1 large) against the pixels behind it: every route and the lobby at 1280 px, and the 28 backdrop routes and the lobby at 320 px (the quick run: eight routes and the lobby)
@@ -27,6 +28,7 @@ const steps = [
   { name: 'hero-orbit', script: 'check-hero-orbit.cjs', args: quick ? ['1280'] : [] },
   { name: 'reels', script: 'check-reels.cjs', args: quick ? ['--3d'] : [] },
   ...(quick ? [] : [{ name: 'fingerprint', script: 'fingerprint.cjs', args: ['--check'], soft: true }]), // takes about 3 minutes; moved routes are listed, and are a prompt to look, not a failure
+  { name: 'sharpness', script: 'check-sharpness.cjs', args: quick ? ['-'] : [] }, // about 2 minutes for every route
   { name: 'weight', script: 'weight.cjs', args: ['--wait=3500', WEIGHT_BUDGET, ...WEIGHT_ROUTES] },
   { name: 'contrast', script: 'check-contrast.cjs', args: quick ? CONTRAST_ROUTES : ['--all'] }, // the full run measures every route, about 7 minutes
   ...(quick ? [] : [{ name: 'contrast-320', script: 'check-contrast.cjs', args: ['--width=320'] }]), // the narrowest supported width

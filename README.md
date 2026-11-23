@@ -208,7 +208,7 @@ The 3D assets in `assets/3d/` and the sprites in `assets/symbols-3d/` are built 
 - **Plain-Python generators** (no Blender needed): `python tools/assets/backdrops.py` writes the stage and lobby backdrops, `girls.py` the character busts and the scatter star, `coinfaces.py` the Coin Flip faces, `horses.py` the Horse
   Race runners and `icons.py` the app icon. Every generator and the files it writes are listed in `docs/lanes/art.md`.
 - **Guards for the art:** `node tools/assets/check-all.cjs --quick` (about 3 minutes; the full run is about 20) checks that every referenced asset exists and loads, that no CSS 3D flip has been flattened by a filter, that the lobby
-  hero is never cut off by its card, that the 3D and flat reels land on the symbols the game's own math says, and that all text has at least 4.5:1 contrast against what is behind it. Each guard is a script in `tools/assets/` and is
+  hero is never cut off by its card, that the 3D and flat reels land on the symbols the game's own math says, that no raster image is drawn soft on a 2x screen, and that all text has at least 4.5:1 contrast against what is behind it. Each guard is a script in `tools/assets/` and is
   run with Playwright and Chromium. Two more tools report rather than fix: `node tools/assets/weight.cjs` (each route's cold gzipped first-load weight, with `--budget` limits) and
   `node tools/assets/fingerprint.cjs --check` (which routes look different at 390 px from `tools/assets/fingerprints.json`; run `--update <routeId>` after a change you meant to make).
   How to add art for a new game, and the mistakes to avoid, is in `docs/lanes/art-howto.md`.

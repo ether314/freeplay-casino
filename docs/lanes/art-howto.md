@@ -43,6 +43,7 @@ evidence are in `docs/lanes/art.md`; the generators and what they write are in i
 | A model swinging out of a clipped card | A diamond cut off for a quarter to a third of its orbit (11 to 13 of 40 frames) | `check-hero-orbit.cjs` |
 | Trusting a scene to land where the maths says | Nothing visible | `check-reels.cjs` forces the RNG and reads the result |
 | A bright backdrop behind small text | A label at 2:1 | `check-contrast.cjs` |
+| A raster sprite shown larger than its pixels | A soft, blurry symbol on a 2x phone | `check-sharpness.cjs` (an `<img>` whose file has fewer pixels than the screen shows) |
 | Believing the checker | It gave false failures for five different reasons (a chip's ring, gradient text, SVG `fill`, tilted glyphs, drifting dust) | Compare its output with the page, and test it against code it must fail on |
 | Quoting numbers from memory | An entry said 25 then 17 failures; the true figures were 23 then 0 | Re-run, then write |
 
