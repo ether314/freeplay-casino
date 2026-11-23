@@ -211,12 +211,18 @@ Open, in order:
     not measured separately.
 18. DONE (2026-11-23): the Sound toggle covers the new sounds. With sound off, the unlock chime measures 0.02; with it on,
     0.39. Every new effect goes through `sfx`, which checks the setting.
-19. OPEN: the bonus trigger on the slots. Check that a scatter or bonus that starts a feature plays the bonus sound on the
-    cabinet (Gem Rush and the Sins), the way the Vault's Hold & Win does.
+19. CLOSED (2026-11-23): Gem Rush and the Sins have no bonus round (`cfg.bonus` is set only on the Vault). The star scatter
+    pays on the ordinary win sound. The Vault's Hold & Win plays the bonus sound already (`vault3d.js`, `vaultrush.js`).
 20. DONE (2026-11-23): a soft tick on mouse hover over an achievement row (`.pg-ach`), like the lobby tiles. Measured on a
     real row: tick peak 0.065 against a silent baseline near 0.02.
 21. DONE (2026-11-23): an XP claim on the progress page (the daily bonus or today's challenge) plays a coin and 8 sparkles.
     Checked on the real "Claim 25 XP" button: coin peak 0.29, 8 sparks.
+22. DONE (2026-11-23): mini-game overlays fade and rise in when they appear (`css/motion.css`, the `[hidden]` attribute
+    removed). Normal motion: the overlay animates; reduced motion: none. Checked on whack's start overlay.
+23. OPEN: a scatter sound. The star scatter on Gem Rush and the Sins pays the ordinary win sound. Give a scatter pay its
+    own chime. That needs the win event to say it was a scatter: a one-line change in `js/games/slotkit.js` (games lane).
+24. OPEN: a music loop for the Sins. The seven sin machines share the Gem track; give them one loop with a different
+    key and tempo from Gem Rush, in `js/audio.js` (a new track and a mapping line in `js/main.js`).
 
 
 ## Changes to goal
