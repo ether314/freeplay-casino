@@ -524,6 +524,43 @@ const TRACKS = {
     },
   },
 
+  // a tense, low loop for Mines: D minor, a sparse pulse and a low bell, so a reveal feels like a step on a floor
+  minefield: {
+    title: 'Minefield',
+    bpm: 84,
+    swing: 0.0,
+    bars: 8,
+    chords: [
+      { root: 38, third: 3, notes: [50, 53, 57, 60] },
+      { root: 41, third: 3, notes: [53, 57, 60, 65] },
+      { root: 38, third: 3, notes: [50, 53, 57, 60] },
+      { root: 46, third: 4, notes: [58, 62, 65, 70] },
+      { root: 43, third: 4, notes: [55, 59, 62, 67] },
+      { root: 41, third: 3, notes: [53, 57, 60, 65] },
+      { root: 38, third: 3, notes: [50, 53, 57, 60] },
+      { root: 38, third: 3, notes: [50, 53, 57, 60] },
+    ],
+    drums: { kick: 'x...............', snare: '........g.......', hat: '................' },
+    bass: (c, nc, s) => ({ 0: [c.root, 3] })[s],
+    bassInst: 'upright',
+    comp: { inst: 'pluck', pat: '..x.......x.....', vel: 0.35 },
+    pad: true,
+    leadInst: 'bell',
+    melody: parseMelody([
+      'D4 . . . . . . . A4 . . . . . . .',
+      'F4 . . . . . . . . . . C5 . . . .',
+      'D4 . . . . . E4 . . . . . . . . .',
+      'Bb4 . . . . . . . A4 . . . . . . .',
+      'G4 . . . . . . . . . F4 . . . . .',
+      'F4 . . . . . . . E4 . . . . . . .',
+      'D4 . . . . . . . . . . . C4 . . .',
+      'A4 - - - - - - - - - - - - - - -',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (loop % 2 === 1 && s === 0 && bar === 0) INST.bell(t, chord.notes[0] + 12, 0.6, 0.3, inst.pump);
+    },
+  },
+
   // a bright gallop for the horse race: D major, a gallop kick and a brass lead
   paddock: {
     title: 'Paddock Gallop',

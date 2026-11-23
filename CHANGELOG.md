@@ -543,6 +543,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Big wins everywhere:** a round that returns ten times the stake or more now gets the coin shower and the BIG WIN banner, including games that had none. Games that already showed one still show just one.
 - **Horse Race finish:** when the race is decided, a bell rings and sparkles fall on the winning lane.
 - **Sins music:** the seven sin machines play a new slow chorale, Seven Chorale, instead of the Gem Rush track.
+- **Mines music:** Mines plays its own tense loop, Minefield, instead of the Velvet Table track.
 - **Crash music:** Crash plays its own loop, Rocket Climb, instead of the Gem Rush track.
 - **Keno music:** keno plays its own loop, Lucky Draw, instead of the Gem Rush track.
 - **Plinko:** a landing that pays five times the stake or more plays a coin sound.

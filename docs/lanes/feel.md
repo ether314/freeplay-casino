@@ -301,8 +301,9 @@ Open, in order:
 50. DONE (2026-11-23): Crash has its own loop, Rocket Climb (B major, 118 bpm, a quick bass and a brass lead), mapped by one
     line in `js/main.js`. Checked: crash starts Rocket Climb, slots keeps Gem Rush, keno keeps Lucky Draw. Mean level 0.24,
     peak 0.77 (within the other tracks' range).
-51. OPEN: Mines has the Velvet Table loop, shared with the table games. Give it a tense, low loop ("Minefield": D minor, 84
-    bpm, a sparse pulse), mapped in `js/main.js` with one line.
+51. DONE (2026-11-23): Mines has its own loop, Minefield (D minor, 84 bpm, a sparse pulse and a low bell), mapped in
+    `js/main.js` with one line. Checked: mines starts Minefield; blackjack keeps Card Room. Mean level 0.12, peak 0.41: it is
+    quiet by design, a sparse background. Whether that is too quiet needs a listening check.
 52. OPEN: the scratch card shares the Vault Heist loop with the wheel and the Vault. Give scratch its own loop, checked the
     same way as the other mappings (route id, track title, level).
 
