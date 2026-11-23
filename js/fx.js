@@ -267,6 +267,17 @@ new MutationObserver((records) => {
   mgLast = n;
 }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
 
+// ---- the horse race finish: a bell and sparkles on the winning lane when the race is decided ----
+// horses.js marks the winner with class `winner` on its lane once the race ends; the result sound plays after that.
+new MutationObserver((records) => {
+  for (const r of records) {
+    if (!r.target.classList?.contains('hr-lane') || !r.target.classList.contains('winner')) continue;
+    if ((r.oldValue || '').split(/\s+/).includes('winner')) continue; // already the winner before this change
+    sfx('chime', 0);
+    winSparkles(r.target, 10);
+  }
+}).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+
 // ---- achievement unlocks: a chime and a few sparkles over the toast that announces one ----
 // The achievement watcher shows the toast; this only listens for it, so nothing in features/ changes. Quiet toasts
 // (the player's setting) produce no toast, so they make no sound either.
