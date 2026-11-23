@@ -45,9 +45,11 @@ export function mount(root, ctx) {
   };
 
   // The marker moves on a sine wave. Each swing is a little quicker than the one before.
+  // The position is a function of the clock, so a stop records the right place even if animation frames arrive late.
+  const position = (now) => 50 + 50 * Math.sin((2 * Math.PI * (now - t0)) / period);
   function tick(now) {
     if (!live) return;
-    pos = 50 + 50 * Math.sin((2 * Math.PI * (now - t0)) / period);
+    pos = position(now);
     marker.style.bottom = `${pos}%`;
     raf = requestAnimationFrame(tick);
   }
@@ -67,6 +69,7 @@ export function mount(root, ctx) {
     if (!live) return;
     live = false;
     cancelAnimationFrame(raf);
+    pos = position(performance.now());
     const at = Math.round(pos * 10) / 10;
     const points = strikeScore(at);
     total += points;
