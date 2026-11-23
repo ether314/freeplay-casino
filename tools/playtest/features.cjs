@@ -267,6 +267,32 @@ const scenarios = {
     t.check('newest day first', rows[0] && rows[0][0] !== rows[1][0]);
   },
 
+  async storehardening(t) {
+    // 1. Truncated JSON: the lobby still renders, with a fresh wallet and no error.
+    let page = await t.page({ rawSeed: true, seed: '{"balance":500,"xp":' });
+    await open(page, t.base, '#/');
+    await page.waitForFunction(() => (document.querySelector('.bal-num')?.textContent || '').includes('100.00'), null, { timeout: 4000 }).catch(() => {});
+    t.check('truncated save: lobby renders with a fresh wallet', (await page.locator('.pg-card').count()) === 1 && (await page.locator('.bal-num').textContent()).includes('100.00'), await page.locator('.bal-num').textContent());
+
+    // 2. Wrong types next to a valid field: the valid field is kept, the bad ones fall back to their defaults.
+    page = await t.page({ seed: { balance: 'lots', xp: 40, roundCap: 5, stats: 'x', history: 'nope', settings: 5, achievements: [1, 2], arcade: null, games: 'no', day: 'Tuesday' } });
+    await open(page, t.base, '#/');
+    await page.waitForFunction(() => (document.querySelector('.bal-num')?.textContent || '').includes('100.00'), null, { timeout: 4000 }).catch(() => {});
+    t.check('bad balance falls back to the default wallet', (await page.locator('.bal-num').textContent()).includes('100.00'), await page.locator('.bal-num').textContent());
+    t.check('valid XP is kept (level 2 at 40 XP)', ((await page.locator('.pg-level').textContent()) || '').includes('Level 2'));
+    await open(page, t.base, '#/progress');
+    t.check('progress renders from a damaged save', (await page.locator('.pg-page').count()) === 1);
+
+    // 3. An oversized history: only the newest 200 entries are kept and shown, and the page stays responsive.
+    const now = Date.now();
+    const big = Array.from({ length: 5000 }, (_, i) => ({ t: now - (5000 - i) * 1000, k: i % 2 ? 'win' : 'bet', g: 'dice', a: 100, b: 10000 }));
+    page = await t.page({ seed: { history: big } });
+    const began = Date.now();
+    await open(page, t.base, '#/progress');
+    t.check('oversized history renders quickly', Date.now() - began < 8000, `${Date.now() - began}ms`);
+    t.check('only the newest 200 moves are kept', (await page.locator('.pg-history tbody tr').count()) === 40 && /The last 200 moves/.test((await page.locator('.pg-page').textContent()) || ''));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
@@ -449,10 +475,10 @@ server.listen(0, '127.0.0.1', async () => {
           page: async (o = {}) => {
             const ctx = await browser.newContext({ viewport: o.phone ? { width: 390, height: 844 } : { width: 1280, height: 900 }, hasTouch: !!o.touch, isMobile: !!o.touch });
             contexts.push(ctx);
-            if (o.seed) {
-              await ctx.addInitScript(([k, s]) => { // seed once, before the app loads; later loads keep what the app saved
-                if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem(k, JSON.stringify(s)); }
-              }, [KEY, o.seed]);
+            if (o.seed || o.rawSeed) {
+              await ctx.addInitScript(([k, s, raw]) => { // seed once, before the app loads; later loads keep what the app saved
+                if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem(k, raw ? s : JSON.stringify(s)); }
+              }, [KEY, o.seed, !!o.rawSeed]);
             }
             if (o.blockStorage) {
               await ctx.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); }, configurable: true }));

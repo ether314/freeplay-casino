@@ -40,8 +40,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Store hardening.** Truncated JSON, wrong types and an oversized history in `localStorage` all load to a safe
-      state. Check: each seeded bad value loads the lobby with no page error and keeps whatever was valid.
 - [ ] **Level titles.** A cosmetic title per level band on the lobby card and the Progress page. No rewards attached.
       Check: seeded XP values show the expected titles.
 - [ ] **Weekly challenges.** Three per calendar week, picked from a fixed list by the week number, XP only, each claimed
@@ -92,6 +90,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Store hardening: a saved state is checked field by field. Truncated JSON starts fresh; a wrong-typed field falls back
+  to its default while the valid fields are kept; the history keeps only well-formed entries and the newest 200. Checked
+  by `features.cjs` (storehardening: truncated save, damaged types with valid XP kept, 5000-entry history)
 - Per-game tallies (rounds, wagered, won, biggest win) kept in the store, and a "Your games" table on the Progress
   page with the ten most played; checked by `tools/playtest/features.cjs` (per-game scenario, 2026-11-23)
 - Daily totals above the chip history: bets, wins, net and daily top-ups per local day, newest first. Top-ups are not in
