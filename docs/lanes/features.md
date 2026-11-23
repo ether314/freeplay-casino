@@ -8,7 +8,18 @@ level, a daily bonus, chip history and settings. Everything stays play money and
 Owns: `js/store.js`, `js/features/`, `js/minigames/`, `css/minigames.css`.
 Does not touch: `js/games/` (except adding a hook), `css/app.css`, `js/audio.js`.
 
-Done when each mini-game and feature works in the lobby, survives a page reload, and passes `tools/playtest/smoke.cjs`.
+There is no finish line while this goal is open. A feature is done when it works in the lobby, survives a page
+reload, has a committed check that proves it, and is on `main`.
+
+## How this lane runs
+
+Unattended, by the rules in `docs/lanes/README.md` ("Working unattended"). In short: take the top open backlog item,
+build it, check it in the foreground, commit, run `node tools/lane/ship.cjs --smoke <ids>`, then update this file and the
+changelog.
+No questions to the owner, nothing waits on a person or on a long check, and when fewer than five open items remain,
+add more before taking the next one.
+
+Start of every session: read this file, run `git status` and `git log --oneline -5`, then take the top open item.
 
 ## Design rules this lane keeps
 
@@ -21,40 +32,93 @@ Done when each mini-game and feature works in the lobby, survives a page reload,
   the tables (break, daily limit, out of tokens), because the floor closes as a whole.
 - Arcade mini-games use `Math.random`. They pay no money, so they do not need the money RNG in `js/rng.js`.
 
-## Backlog
+## Backlog (open, top first)
 
-- [x] Store: XP and level, achievements, chip history (ledger), arcade bests, daily bonus day, settings, reset progress
-- [x] Achievements: 16 definitions, checked on every state change, toast on unlock
-- [x] Level: derived from XP (level L starts at 25 × (L−1)² XP)
-- [x] Daily bonus: one claim per day for XP, shown on the Progress page
-- [x] Chip history: last 200 bets, wins, claims, newest first, on the Progress page
-- [x] Settings: reduced effects in mini-games, reset progress
-- [x] Whack-a-Gem: 30-second mini-game, gems, a crown, bombs
-- [x] Stack Tower: a stacking game, drop on the beat, cut the overhang
-- [x] Per-game play counts in the Arcade bests table; browser-checked (seeded count shows, a full Quick Draw game counts 1)
-- [x] Daily challenge: 10 table rounds in a day for 30 XP, once a day; browser-checked (9 vs 10 rounds, claim once, survives reload)
-- [x] Lobby card names the next locked achievement; browser-checked
-- [x] Gem Catch: continuous control (mouse, touch drag, arrow keys), three lives; Steady basket achievement at 150; browser-checked (keys move the basket, lives drain, catching scores, XP not tokens, best survives reload)
-- [x] Sampler achievement: play all four mini-games once; browser-checked
-- [x] Chip history filters on the Progress page (All, Bets, Wins, Daily tokens); browser-checked
-- [x] Quiet achievement pop-ups setting (achievements still recorded, XP still counts); browser-checked, persists after reload
-- [x] Arcade bests table on the Progress page: best per mini-game and total plays (browser-checked at 390px)
-- [x] Quick Draw: reaction test, five rounds, tap on green; browser-checked (early-tap restart, scoring, reload, 390px)
-- [x] Gem Pairs: a memory match, 4×4, eight pairs; fewer attempts score more; browser-checked to a perfect run
-- [x] Browser-checked: both mini-games play to the end and keep best scores across reloads; the daily bonus adds exactly 25 XP
-      and no tokens; the first-round achievement toasts once and not again after reload; level 2 appears on the lobby card
-      at 25 XP; the reduced-effects setting reaches the mini-game frame; reset keeps balance, limits and achievements
-- [x] Phone width (390px): no sideways scroll on the lobby, Progress, Whack-a-Gem or Stack Tower (headless, not a real phone)
-- [x] Touch input (headless, phone profile with real touch events): Whack-a-Gem, Stack Tower, Gem Pairs and Quick Draw respond to taps; no sideways scroll at 390px
-- [x] Storage blocked (private-window case): lobby, a mini-game and the Progress page render and play with no page errors; progress is kept in memory for that visit only
-- [x] Mini-game feel and the Progress page: owner review passed, 2026-11-22 (see REVIEW.md)
+Each item is one cycle and names the check that proves it.
+
+- [ ] **Commit the lane's checks.** The play-through scripts for this lane (five mini-games, Progress page, daily bonus
+      and challenge, reset, touch, storage blocked) were run from a scratch directory and are gone when the session
+      ends. Rebuild them as `tools/playtest/features.cjs`, one browser context per scenario, several at once, done in
+      under three minutes. Check: it passes on `main`, and it fails when a store key is deliberately broken.
+- [ ] **Per-game stats.** Count rounds, wagered, won and biggest win per game in the store (the current game is already
+      known from `setCurrentGame`). Show a "Your games" table on the Progress page, most played first. Check: two
+      Dice Roll rounds show as 2 rounds with the right totals, and the numbers survive a reload.
+- [ ] **Chip history by day.** Daily totals (wagered, won, net) above the history list. Check: seeded entries on two days
+      give two rows with the right sums.
+- [ ] **Store hardening.** Truncated JSON, wrong types and an oversized history in `localStorage` all load to a safe
+      state. Check: each seeded bad value loads the lobby with no page error and keeps whatever was valid.
+- [ ] **Level titles.** A cosmetic title per level band on the lobby card and the Progress page. No rewards attached.
+      Check: seeded XP values show the expected titles.
+- [ ] **Weekly challenges.** Three per calendar week, picked from a fixed list by the week number, XP only, each claimed
+      once. Not a streak: missing a week costs nothing. Check: the same week always gives the same three; a claim
+      works once and survives a reload.
+- [ ] **Arcade page (`#/arcade`).** Every mini-game with its best, play count and a "least played" suggestion, linked
+      from the lobby card. Check: seeded bests and counts render; the suggestion is the least played game.
+- [ ] **Export and import progress.** A JSON file from Settings. Import validates the shape and never touches the
+      balance, limits or breaks, so it cannot get around the self-limits. Check: export, reset, import restores XP and
+      achievements; a file with a changed balance leaves the balance alone.
+- [ ] **Gem Echo.** New mini-game: repeat a growing sequence of four gems. Check: a scripted perfect run of eight
+      rounds scores as expected; best survives a reload; XP, not tokens.
+- [ ] **High Striker.** New mini-game: stop a moving marker in the sweet spot, five swings. Check: scripted stops at
+      known positions score as expected.
+- [ ] **Lockpick.** New mini-game: crack a three-digit code with higher or lower hints in few guesses. Check: a scripted
+      binary search always solves it within the guess limit.
+- [ ] **Achievements, second pass.** One for each new mini-game, and "play ten different games" (needs per-game stats).
+      Check: seeded stats unlock each one once.
+- [ ] **Keyboard-only pass.** Every mini-game and the Progress page usable with the keyboard alone, with a visible focus
+      ring and the keys named in each rules line. Check: a headless keyboard-only play-through of each.
+- [ ] **Mini-game sounds.** Call the existing `sfx` names from `js/audio.js` on hit, miss and finish (a hook only; the
+      feel lane owns the sounds). Check: no page errors with sound on and off; nothing plays when sound is off.
+- [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
+      few hours. Record the result under "Whole-lobby runs" below. This item stays open.
+
+## Decisions
+
+- The daily bonus and daily challenge pay XP, not tokens, and there are no streaks. This follows from the README's
+  "left out on purpose" list.
+- Mini-games sit under the lobby's existing "Free play" filter with the FREE PLAY badge, next to the other lanes'
+  points-only games. The lane's separate "Arcade" filter was dropped in the merge to `main`.
+- Each mini-game's lobby badge lives in its own `GAMES` entry (`badge: 'FREE PLAY'`), not in the lobby's `BADGE` map.
+- Checks that need a person (how a game feels, a real phone) are follow-ups in `REVIEW.md`. They do not gate anything.
+- Achievements stay when progress is reset; XP, level, history, arcade bests and the bonus and challenge days are cleared.
+
+## Blocked
+
+Nothing is blocked.
+
+## Whole-lobby runs
+
+- 2026-11-22: 142 games, no page errors, 358 seconds with 12 games at a time. Thirteen games registered no clicks, so
+  the run loaded them without playing a round: roulette, gembreaker, bingo, marbles, penalty, gemswap, pachinko,
+  coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
+
+## Shipped
+
+- Store: XP and level, achievements, chip history (last 200 moves), arcade bests and play counts, daily bonus day,
+  daily challenge day, settings, reset progress
+- Achievements: 21 definitions, checked on every state change, toast on unlock (can be muted in Settings)
+- Level: derived from XP (level L starts at 25 × (L−1)² XP)
+- Daily bonus: one claim per day for 25 XP
+- Daily challenge: 10 table rounds in a day for 30 XP, once a day
+- Progress page (`#/progress`): level, daily bonus and challenge, achievements, arcade bests with play counts, chip
+  history with filters, settings
+- Lobby card: level, achievement count, daily bonus state, the next locked achievement
+- Settings: reduced effects in mini-games, quiet achievement pop-ups, reset progress
+- Mini-games: Whack-a-Gem, Stack Tower, Gem Pairs, Quick Draw, Gem Catch
+- Headless checks run during development (scripts not committed; see the first backlog item): every mini-game played to
+  the end with best scores surviving a reload; XP and no token change; daily bonus exactly 25 XP once a day; challenge
+  claim at 10 rounds only; first-round achievement toasts once; level 2 at 25 XP; reduced-effects and quiet-toast
+  settings; reset keeps balance, limits and achievements; no sideways scroll at 390px; real touch events on a phone
+  profile for four of the five mini-games; lobby, a mini-game and the Progress page with storage blocked
+- Owner review of mini-game feel and the Progress page: passed, 2026-11-22 (see `REVIEW.md`)
 
 ## Goal changes
 
-- Owner set the goal to run continuously with no human input: keep merging verified changes to `main` without asking, and handle review questions from the evidence, recorded in REVIEW.md. The lane keeps adding small features that give players a reason to return, and records each one here.
-
-- Owner said "keep going forever" after the core goal was met. The lane keeps adding small, verified mini-games and features, and records each one here. Feel and real-phone checks stay with a person.
-
+- 2026-11-22: The owner asked for the repo's rules to be changed so lanes run for a week with no human input. The shared
+  rules are in `docs/lanes/README.md` ("Working unattended"), loaded by every session through `CLAUDE.md`. Another lane
+  had written that section the same day; this lane merged its own findings into it (parallel smoke runs, foreground
+  checks, checking the merged tree in `tools/lane/ship.cjs`, the lobby badge rule). This
+  file gained "How this lane runs", "Decisions", "Blocked" and a backlog deep enough to work from alone.
+- Owner set the goal to run continuously with no human input: merge verified changes to `main` without asking.
+- Owner said "keep going forever" after the core goal was met.
 - Initial goal set from the lane plan in `docs/lanes/README.md`.
-- Decision: the daily bonus is XP, not tokens, and there are no streaks (see the design rules above). This follows
-  from the README's "left out on purpose" list.

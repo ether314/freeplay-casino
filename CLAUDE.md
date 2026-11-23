@@ -1,14 +1,20 @@
 # Freeplay
 
 A play-money casino floor in plain HTML, CSS and JavaScript, with no build step. Several
-agents work on it in parallel, each in its own lane.
+agents work on it in parallel, each in its own lane. No accounts, no purchases, no cash-out,
+no prizes: `README.md` lists what is left out on purpose (streak bonuses, fake winner tickers,
+instant refills, buying tokens), and that list stays left out.
 
-Before you start, read `docs/lanes/README.md`. It lists the lanes, the files each one
-owns, and the rules for working unattended. These sessions run for days with nobody
-watching, so you decide, record the decision in your lane's notes, and keep going. You
-do not ask the owner or wait for approval.
+The lanes, the files each one owns and the rules for working unattended are in
+`docs/lanes/README.md`, imported here so every session starts with them:
 
-Then read `README.md`, `REVIEW.md` and your lane's notes in `docs/lanes/<lane>.md`.
+@docs/lanes/README.md
+
+These sessions run for days with nobody watching, so you decide, record the decision in your
+lane's notes, and keep going. You do not ask the owner or wait for approval.
+
+Then read `README.md`, `REVIEW.md` and your lane's notes in `docs/lanes/<lane>.md`. The notes are
+the lane's memory: a new session carries on from them, not from an old conversation.
 
 A scheduled run, or a "continue" from the owner, means "ship the next backlog item", not
 "report status". Every run ends with a real improvement to your lane's files, pushed and
@@ -16,11 +22,14 @@ merged. If your lane looks finished, add backlog items and start the first one. 
 waits on a date or a check-in: only the usage budget ends the work. See "Every run ships
 work" in `docs/lanes/README.md`.
 
-To check a change, run the smoke test on the routes you touched:
+To check and ship a change, commit it and run this from your lane branch, with the routes you touched plus two you
+did not:
 
 ```bash
-GAMES=dice,slots node tools/playtest/smoke.cjs
+node tools/lane/ship.cjs --smoke dice,slots
 ```
 
-To merge to `main`, run `node tools/lane/ship.cjs --smoke <routes>` from your lane branch. To check layout at phone
-widths, run `node tools/ui/audit.cjs`. Both are described in `docs/lanes/README.md`.
+It merges `origin/main`, checks that every script parses, smoke-tests those routes on the merged tree, pushes your lane
+branch and fast-forwards `main`. It takes about a minute. To run the smoke test on its own:
+`GAMES=dice,slots SMOKE_JOBS=6 node tools/playtest/smoke.cjs`. To check layout at phone widths, run
+`node tools/ui/audit.cjs`. All three are described in `docs/lanes/README.md`.
