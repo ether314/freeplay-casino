@@ -223,8 +223,10 @@ Open, in order:
     `js/games/gem3d.js` (games lane, noted in the commit): when every win in the round is a scatter, play `chime`. Forced
     three stars on the slots route: before, the fanfare peaked at 0.43; after, the bell peaks at 0.12. The bell is quieter
     by design, and whether it is too quiet needs a listening check (see REVIEW.md).
-24. OPEN: a music loop for the Sins. The seven sin machines share the Gem track; give them one loop with a different
-    key and tempo from Gem Rush, in `js/audio.js` (a new track and a mapping line in `js/main.js`).
+24. DONE (2026-11-23): a music loop for the Sins. A new track, Seven Chorale (F# minor, 98 bpm, a slow chorale), in
+    `js/audio.js`; the seven sin machines play it through `js/main.js` (one line, the Sins mapping, changed from gem).
+    Checked: pride, envy and lust start Seven Chorale and slots still starts Gem Rush; the track measures mean 0.33, peak
+    0.77. Smoke on pride and slots, no errors.
 
 
 ## Changes to goal
