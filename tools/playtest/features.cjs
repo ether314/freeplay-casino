@@ -24,6 +24,8 @@ const JOBS = Math.max(1, Number(process.env.FEATURE_JOBS) || 6);
 const BREAK = process.env.BREAK || '';
 const KEY = 'freeplay.v1';
 const MINIGAMES = ['whack', 'stack', 'memory', 'reaction', 'catch'];
+// XP per achievement id (kept in step with js/features/achievements.js; a mismatch fails the level check above).
+const ACH_XP = { 'first-round': 10, 'first-win': 10, 'big-hit': 30, 'high-roller': 50, 'rounds-100': 25, 'rounds-1000': 100, 'time-1h': 25, 'time-10h': 100, 'daily-3': 15, 'daily-30': 75, 'level-5': 40, 'level-10': 100, 'arcade-10': 30, 'whack-30': 25, 'whack-100': 60, 'stack-10': 25, 'stack-25': 60, 'match-100': 40, 'reaction-500': 40, 'catch-150': 40, sampler: 50 };
 const pad = (n) => String(n).padStart(2, '0');
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 
@@ -199,15 +201,20 @@ const scenarios = {
     const now = Date.now();
     const page = await t.page({ seed: {
       arcade: { best: { whack: 42 }, plays: 4, counts: { whack: 4 } },
+      games: { dice: { rounds: 3, wagered: 1500, won: 990, biggest: 990 }, slots: { rounds: 9, wagered: 900, won: 0, biggest: 0 } },
       history: [{ t: now - 3000, k: 'claim', g: null, a: 500, b: 10000 }, { t: now - 2000, k: 'win', g: 'dice', a: 990, b: 10490 }, { t: now - 1000, k: 'bet', g: 'dice', a: 500, b: 9990 }],
     } });
     await open(page, t.base, '#/progress');
     t.check('page renders', (await page.locator('.pg-page').count()) === 1);
     t.check('achievement count shown', /of \d+/.test((await page.locator('.pg-h3', { hasText: 'Achievements' }).textContent()) || ''));
-    const bests = await page.locator('.pg-table').first().locator('tbody tr').allTextContents();
+    const games = (await page.locator('.pg-games tbody tr').allTextContents()).map((r) => r.replace(/\s+/g, ' '));
+    t.check('Your games lists the most played first', games.length === 2 && /^Gem Rush\s*9/.test(games[0]), JSON.stringify(games));
+    // the currency sign is whatever the lobby uses (it has changed before), so match the numbers, not the symbol
+    t.check('Your games shows net and biggest win', /Dice Roll\s*3\s*−\S*5\.10\s*\S*9\.90/.test(games[1] || ''), games[1]);
+    const bests = await page.locator('.pg-bests tbody tr').allTextContents();
     t.check('arcade bests show the seeded best and plays', bests.some((r) => /Whack-a-Gem\s*42 points\s*4/.test(r.replace(/\s+/g, ' '))), JSON.stringify(bests));
     t.check('unplayed game says Not played', bests.some((r) => /Gem Pairs.*Not played/.test(r)));
-    const rows = () => page.locator('.pg-table').last().locator('tbody tr td:nth-child(2)').allTextContents();
+    const rows = () => page.locator('.pg-history tbody tr td:nth-child(2)').allTextContents();
     t.check('history shows all three moves', (await rows()).length === 3);
     for (const [label, want] of [['Wins', 'Won'], ['Bets', 'Bet'], ['Daily tokens', 'Daily tokens']]) {
       await page.locator('.pg-filter', { hasText: label }).click();
@@ -215,6 +222,29 @@ const scenarios = {
       const got = (await rows()).map((x) => x.trim());
       t.check(`filter ${label} keeps only its moves`, got.length === 1 && got[0] === want, JSON.stringify(got));
     }
+  },
+
+  async pergame(t) {
+    const page = await t.page();
+    await rollDice(page, t.base);
+    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 1500 });
+    await page.waitForTimeout(1500);
+    const st = await state(page);
+    const sum = (kind) => st.history.filter((e) => e.k === kind && e.g === 'dice').reduce((a, e) => a + e.a, 0);
+    const g = (st.games && st.games.dice) || {};
+    t.check('two Dice Roll rounds are counted', g.rounds === 2, JSON.stringify(g));
+    t.check('wagered and won match the chip history', g.wagered === sum('bet') && g.won === sum('win') && g.wagered > 0, JSON.stringify({ g, bet: sum('bet'), win: sum('win') }));
+    t.check('the lifetime totals agree', st.stats.rounds === 2 && st.stats.wagered === g.wagered, JSON.stringify(st.stats));
+    await open(page, t.base, '#/progress');
+    const row = () => page.locator('.pg-games tbody tr').allTextContents().then((rows) => (rows.find((r) => /Dice Roll/.test(r)) || '').replace(/\s+/g, ' '));
+    t.check('Your games shows Dice Roll with 2 rounds', /Dice Roll\s*2\b/.test(await row()), await row());
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('the row survives a reload', /Dice Roll\s*2\b/.test(await row()), await row());
+    await open(page, t.base, '#/whack');
+    await start(page);
+    await page.waitForTimeout(300);
+    t.check('mini-games are not tallied as table games', !('whack' in ((await state(page)).games || {})));
   },
 
   async dailybonus(t) {
@@ -275,7 +305,11 @@ const scenarios = {
     await rollDice(page, t.base);
     await open(page, t.base, '#/');
     t.check('level 2 after one more round', ((await page.locator('.pg-level').textContent()) || '').includes('Level 2'));
-    t.check('XP is 24 + 1 for the round + 10 for First round', (await state(page)).xp === 35, String((await state(page)).xp));
+    // 24 XP seeded, +1 for the round, plus the XP of every achievement the round unlocked (First round is always one; First win
+    // only if the roll won, so the exact total depends on the dice).
+    const after = await state(page);
+    const unlocked = Object.keys(after.achievements).reduce((sum, id) => sum + (ACH_XP[id] || 0), 0);
+    t.check('XP is 24 + 1 for the round + the XP of what it unlocked', after.xp === 25 + unlocked && unlocked >= 10, `xp=${after.xp} unlocked=${unlocked}`);
   },
 
   async settings(t) {
@@ -293,7 +327,7 @@ const scenarios = {
   },
 
   async reset(t) {
-    const page = await t.page({ seed: { xp: 80, roundCap: 150, balance: 4200, achievements: { 'first-round': 5 }, history: [{ t: 1, k: 'bet', g: 'dice', a: 100, b: 4200 }], arcade: { best: { whack: 30 }, plays: 2, counts: { whack: 2 } }, dailyBonusDay: today(), day: today(), claimedDay: today() } });
+    const page = await t.page({ seed: { xp: 80, roundCap: 150, balance: 4200, games: { dice: { rounds: 7, wagered: 700, won: 300, biggest: 200 } }, achievements: { 'first-round': 5 }, history: [{ t: 1, k: 'bet', g: 'dice', a: 100, b: 4200 }], arcade: { best: { whack: 30 }, plays: 2, counts: { whack: 2 } }, dailyBonusDay: today(), day: today(), claimedDay: today() } });
     await open(page, t.base, '#/progress');
     await page.locator('button', { hasText: 'Reset progress' }).first().click();
     await page.locator('.modal button', { hasText: 'Reset progress' }).click();
@@ -301,6 +335,7 @@ const scenarios = {
     const st = await state(page);
     t.check('clears XP, history, bests and the bonus day', st.xp === 0 && st.history.length === 0 && Object.keys(st.arcade.best).length === 0 && st.dailyBonusDay === null, JSON.stringify({ xp: st.xp, h: st.history.length, best: st.arcade.best }));
     t.check('keeps balance, round limit and achievements', st.balance === 4200 && st.roundCap === 150 && !!st.achievements['first-round'], JSON.stringify({ b: st.balance, cap: st.roundCap }));
+    t.check('keeps the per-game lifetime tallies', st.games.dice.rounds === 7, JSON.stringify(st.games));
   },
 
   async touch(t) {
@@ -359,15 +394,17 @@ const scenarios = {
   },
 
   async phonewidth(t) {
-    const page = await t.page({ phone: true, seed: { history: [{ t: Date.now(), k: 'bet', g: 'dice', a: 500, b: 9500 }], arcade: { best: { whack: 42 }, plays: 1, counts: { whack: 1 } } } });
+    const page = await t.page({ phone: true, seed: { history: [{ t: Date.now(), k: 'bet', g: 'dice', a: 500, b: 9500 }], arcade: { best: { whack: 42 }, plays: 1, counts: { whack: 1 } }, games: { dice: { rounds: 120, wagered: 1234500, won: 1200000, biggest: 250000 }, europeanroulette: { rounds: 40, wagered: 400000, won: 380000, biggest: 90000 } } } });
     for (const hash of ['#/progress', ...MINIGAMES.map((id) => '#/' + id)]) {
       await open(page, t.base, hash);
       const over = await overflow(page);
       t.check(`no sideways scroll at 390px on ${hash}`, over <= 0, `overflow ${over}px`);
     }
     await open(page, t.base, '#/progress');
-    const table = await page.locator('.pg-table-wrap').last().evaluate((w) => w.scrollWidth - w.clientWidth);
-    t.check('chip history table fits without its own scroll', table <= 0, `overflow ${table}px`);
+    for (const cls of ['pg-games', 'pg-bests', 'pg-history']) {
+      const over = await page.locator('.' + cls).evaluate((w) => w.scrollWidth - w.clientWidth);
+      t.check(`${cls} table fits without its own scroll`, over <= 0, `overflow ${over}px`);
+    }
   },
 };
 
