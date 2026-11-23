@@ -1130,3 +1130,6 @@
 /* Arcade table: the sortable headings look like plain column titles. */
 .arcade-sort { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline dotted; }
 .arcade-sort:focus-visible { outline: 2px solid #ffd76a; outline-offset: 2px; }
+
+/* Arcade table: the "Try next" game's row stands out a little. */
+.pg-arcade tr.arcade-suggested td { background: rgba(255, 215, 106, 0.08); }

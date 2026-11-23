@@ -45,8 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Suggested row.** The Arcade page marks the "Try next" game's row so it stands out. Check: the row for the least-played
-      game carries the `arcade-suggested` class, and no other row does.
 - [ ] **Locked achievements only.** The Progress page can show only the achievements not yet unlocked. Check: one unlocked
       leaves 20 locked rows with the filter on, and all 21 with it off.
 - [ ] **Unplayed count.** The Arcade filter label says how many games are still unplayed ("7 not played yet"). Check: seeded
@@ -101,6 +99,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Suggested row: the Arcade table's "Try next" game row is marked (`arcade-suggested`, `js/features/arcade.js`). Checked by
+  `features.cjs` (suggestedrow: exactly one row is marked, and it is the one the Try next link names)
 - Chest range on the card: "Chest waiting: 10 to 50 XP", or "Chest opened today (10 to 50 XP)", from the store's limits
   (`js/features/progress.js`). Checked by `features.cjs` (chestrange; the two older chest wording checks were updated to
   the new text). Full check: 308 checks pass after this change.
