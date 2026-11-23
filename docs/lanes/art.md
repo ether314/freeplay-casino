@@ -23,9 +23,6 @@ there are fewer, add concrete ones before starting work.
   If nothing has changed in `js/main.js` by the time this item comes up, re-measure and take the next open item instead of waiting.
 - [ ] A second flatness sweep: after this run's backdrops, rank all routes again at 390 px (`convert shot.png -crop 390x500+0+260 -format "%[fx:standard_deviation]" info:`, the lowest first, in `/tmp`) and take the five flattest that are not already a themed scene. Candidates from the first sweep that were not done: Three Card Poker (felt, but a plain slab), High-Low,
   the Boost dice games, Pick Three, Big Die. Pick the two or three that are weakest to look at, not just lowest by number, and give each a scene and the checks.
-- [ ] A scene recipe for the how-to: this session drew eight 900 x 600 scenes (and two canvas ones) the same way and learned three things the how-to does not say yet: pick the stage with `:has()`, size the SVG 3:2 so one picture covers a phone and a desktop, and keep sparkles and bright shapes out from behind small text (one gold sparkle took a Keno
-  number to 3.24:1). Add a "Scene recipe" section and a row to the mistakes table in `docs/lanes/art-howto.md`, with the commands in order.
-
 ## Asset index
 
 Every generator in `tools/assets/` and the files it writes. Regenerating is deterministic (seeded) for the plain-Python ones.
@@ -182,3 +179,5 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - Tablet widths (2026-11-23): nothing wrong at 768 or 1024 px; two steps added to the full guard run
 - Player-favoured tiles stand out (2026-11-23): an emerald ring and glow on the 22 Boost tiles
 - Two sizes of the lobby sprites (2026-11-23): a 288 px copy for 1x and 2x screens, -103 KB on the lobby
+- A scene recipe for the how-to (2026-11-23): six steps and three new rows in the mistakes table
+- Dice and coin games: the velvet tray (2026-11-23)
