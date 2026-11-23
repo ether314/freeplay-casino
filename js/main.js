@@ -72,7 +72,9 @@ import * as tailsEvenBoost from './games/tailseven-boost.js';
 import * as aceOrKing from './games/aceorking.js';
 import * as aceOrKingBoost from './games/aceorking-boost.js';
 import * as bothLow from './games/bothlow.js';
+import * as bothLowBoost from './games/bothlow-boost.js';
 import * as bothHigh from './games/bothhigh.js';
+import * as bothHighBoost from './games/bothhigh-boost.js';
 import * as sevenOrEleven from './games/sevenoreleven.js';
 import * as sevenOrElevenBoost from './games/sevenoreleven-boost.js';
 import * as sameHalf from './games/samehalf.js';
@@ -355,6 +357,8 @@ const GAMES = [
   { id: 'anypairboost', name: 'Any Pair Boost', cat: 'bonus', blurb: 'Three dice · 102.22% return · 1.3× profit', mod: anyPairBoost, art: lobby.artAnyPair },
   { id: 'topcardboost', name: 'Top Card Boost', cat: 'bonus', blurb: 'One card · 102.15% return · 2.32× profit', mod: topCardBoost, art: lobby.artTopCard },
   { id: 'fivefacesboost', name: 'Five Faces Boost', cat: 'bonus', blurb: 'One die · 101.67% return · 0.22× profit', mod: fiveFacesBoost, art: lobby.artFivefaces },
+  { id: 'bothlowboost', name: 'Both Low Boost', cat: 'bonus', blurb: 'Two cards · 102.02% return · 6.12× profit', mod: bothLowBoost, art: lobby.artBothLow },
+  { id: 'bothhighboost', name: 'Both High Boost', cat: 'bonus', blurb: 'Two cards · 101.99% return · 10.27× profit', mod: bothHighBoost, art: lobby.artBothHigh },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -498,7 +502,9 @@ TRACK_FOR.tailsevenboost = 'lounge';
 TRACK_FOR.aceorking = 'lounge';
 TRACK_FOR.aceorkingboost = 'lounge';
 TRACK_FOR.bothlow = 'lounge';
+TRACK_FOR.bothlowboost = 'lounge';
 TRACK_FOR.bothhigh = 'lounge';
+TRACK_FOR.bothhighboost = 'lounge';
 TRACK_FOR.sevenoreleven = 'lounge';
 TRACK_FOR.sevenorelevenboost = 'lounge';
 TRACK_FOR.samehalf = 'lounge';
