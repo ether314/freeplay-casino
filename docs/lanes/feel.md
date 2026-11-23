@@ -304,8 +304,8 @@ Open, in order:
 51. DONE (2026-11-23): Mines has its own loop, Minefield (D minor, 84 bpm, a sparse pulse and a low bell), mapped in
     `js/main.js` with one line. Checked: mines starts Minefield; blackjack keeps Card Room. Mean level 0.12, peak 0.41: it is
     quiet by design, a sparse background. Whether that is too quiet needs a listening check.
-52. OPEN: the scratch card shares the Vault Heist loop with the wheel and the Vault. Give scratch its own loop, checked the
-    same way as the other mappings (route id, track title, level).
+52. DONE (2026-11-23): the scratch card has its own loop, Lucky Scratch (G major, 108 bpm, marimba and a shaker), mapped by one
+    line in `js/main.js`. Checked: scratch starts Lucky Scratch; the wheel and the Vault keep Vault Heist. Mean 0.25, peak 0.61.
 
 
 ## Changes to goal
