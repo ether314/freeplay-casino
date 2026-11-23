@@ -10,7 +10,10 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const EXPECT = {
   twodice: 'Dice Rally', twodiceboost: 'Dice Rally', diceduel: 'Dice Rally', dicerun: 'Dice Rally', dicerunboost: 'Dice Rally',
   sixsymbols: 'Dice Rally', sixsymbolsboost: 'Dice Rally', sixcount: 'Dice Rally',
-  dice: 'Dice Hall', craps: 'Dice Hall', sicbo: 'Dice Hall', fourdice: 'Dice Hall',
+  dice: 'Dice Hall', craps: 'Dice Hall', sicbo: 'Dice Hall', fourdice: 'Dice Hall', fourdiceboost: 'Dice Hall',
+  boostdice: 'Dice Hall', chuckaluck: 'Dice Hall',
+  // the three-coin and three-card games carry dice-like names, so they play the coin and card loops
+  exactlytwo: 'Heads or Tails', exactlytwoboost: 'Heads or Tails', faces: 'Card Room', oddthree: 'Card Room', rising: 'Card Room',
 };
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
