@@ -192,9 +192,10 @@ in the lobby and its simulator matches the README.
 - [x] `tools/check-sfx.mjs`: every sound name the games call exists in `js/audio.js`. Passes (20 names); a misspelled name fails it (checked with a deliberate typo).
 - [x] Win banner on Lucky Doubles (DOUBLE SIX) and Low Dice (SNAKE EYES). Decision: keep. The banner fires only on a double six or snake eyes (1 roll in 36), not on every win, so it is a deliberate celebration and the Roll button is covered rarely. Ace or King and Suit Hunt were different: their banner fired on most wins, so they were gated at 10×.
 - [x] Phone width at 320px: all 34 games-lane routes added this session show no sideways overflow (headless, `narrow` check).
-- [ ] Space-key check: on the new table games, pressing Space starts a round (the `onSpace` hotkey), verified in a headless browser.
+- [x] Space-key check: on 14 table and dice games, pressing Space starts a round (the `onSpace` hotkey), verified in a headless browser, with no errors.
 - [ ] After the regression pass finishes: the same 320px overflow check over every route in the lobby, reported as a count.
-- [ ] Run `node tools/simulate-all.mjs` after the Heads and Red batch and fix any FAIL; expect 92+ pass.
+- [ ] README gap: 18 lobby games have no README row under the same name (Bingo, Coin Pusher, Gem Breaker, Gem Catch, Gem Pairs, Gem Rush, Gem Rush 3D, Gem Stack, Gem Swap, Lucky Numbers, Marble Race, Pachinko, Penalty Shootout, Quick Draw, Six Symbols, Stack Tower, Vault Rush, Whack-a-Gem). Add a row for each game with a return figure taken from its simulator. The five arcade games are free play and get a row saying so, with no return figure.
+- [x] Run `node tools/simulate-all.mjs` after the Heads and Red batch: 92 pass, 0 fail, 0 error, 10 rows with no exact figure.
 - [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
 
 ## Merging
