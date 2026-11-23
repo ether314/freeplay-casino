@@ -32,6 +32,18 @@ the asset index are in `docs/lanes/art.md`, the finished entries with their evid
    changed for a player, how it was checked and what was not, the lane notes, and `REVIEW.md` if it settles an item. Announce any change to another
    lane's file in the commit message.
 
+## Scene recipe (a backdrop for a game's board)
+
+Used eight times on 2026-11-23 (Gem Catch, Stack Tower, Whack-a-Gem, Gem Pairs, Quick Draw, Mines, Keno, Lucky Numbers) and twice for canvases (Gem Stack, Gem Breaker). In order:
+
+1. **Look at the weakest.** Rank routes by how flat their game area is: `convert shot.png -colorspace Gray -crop 390x500+0+260 +repage -format '%[fx:standard_deviation]' info:` over `shot.cjs` output at 390 px, lowest first, then look at the lowest few; a number alone picks the wrong ones.
+2. **Draw it as a function in `backdrops.py`**, with a seeded `random.Random`, and register it in `main()`. Size it **900 x 600 (3:2)** for a DOM stage: with `background-size: cover` one picture then covers a phone's tall stage (the middle 55%) and a desktop's wide one (nearly all). Put landmarks (a skyline, a counter, a sun) at the bottom or across the full
+   width, keep the middle plain for the game's own pieces, and for a canvas use the canvas's own size (360 x 540). Render it (`render-svg.cjs`) and look before wiring it in.
+3. **Wire it in** (see step 3 above). A stage shared by several games is picked with `:has()`: `.mg:has(.gc-field) .mg-stage { background: url(...) center / cover no-repeat, <the old gradient>; }`. A canvas gets `paintBackdrop(...)` after its own gradient fill, which stays underneath as the fallback.
+4. **Keep it dark where there is small text.** Translucent cells with light text sit on the picture: no sparkle, bright shape or bokeh behind them. Run `check-contrast.cjs <ids>` at 1280, 768, 390 and 320 px; the 80 Keno numbers found the one bright spot that a screenshot did not show.
+5. **Play it.** A screenshot at 390 and 1280 px with the game started (an idle screen is mostly the start overlay), and confirm the game's own signals still read (Quick Draw's red and green circle must not sit on an orange sky).
+6. **`fingerprint.cjs --check`**: exactly the routes you changed should move, then `--update` for them. **Weight**: a scene costs 2 to 5 KB gzipped, only on its route (a lobby tile that reuses it adds that to the lobby, about 30 KB for ten).
+
 ## Mistakes already made (and what caught them)
 
 | Mistake | How it showed | The guard or the fix |
@@ -44,6 +56,9 @@ the asset index are in `docs/lanes/art.md`, the finished entries with their evid
 | Trusting a scene to land where the maths says | Nothing visible | `check-reels.cjs` forces the RNG and reads the result |
 | A bright backdrop behind small text | A label at 2:1 | `check-contrast.cjs` |
 | A raster sprite or a canvas shown larger than its pixels | A soft, blurry symbol or board on a 2x phone | `check-sharpness.cjs` (an `<img>` whose file, or a `<canvas>` whose backing store, has fewer pixels than the screen shows) |
+| A bright sparkle behind small text | One Keno number at 3.24:1 on a picture that looked fine | `check-contrast.cjs` on every width; no sparkles behind translucent cells |
+| Reading `naturalWidth` of a `srcset` image | Six false SOFT results: with width descriptors it is the file's width divided by its density | Load the chosen file on its own and count its pixels |
+| A second `sizes` for the same sprite | A 2x screen fetched both files and the lobby got heavier (1,543 KB against 1,461) | Measure bytes at each pixel ratio (`weight.cjs --dpr=2`), use one `sizes` |
 | Believing the checker | It gave false failures for five different reasons (a chip's ring, gradient text, SVG `fill`, tilted glyphs, drifting dust) | Compare its output with the page, and test it against code it must fail on |
 | Quoting numbers from memory | An entry said 25 then 17 failures; the true figures were 23 then 0 | Re-run, then write |
 

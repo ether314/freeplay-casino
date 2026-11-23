@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the dice and coin games sit on the lobby's velvet
+
+- The 50 games whose dice or coins sit on a plain page (the dice games, Coin Match, Heads and Red, Chuck-a-luck and their Boost variants) now have the same crimson velvet tray the lobby tile shows, in a gold-rimmed panel. Their dice, coins, buttons and results are unchanged.
+- Change: rules at the end of `css/scene.css` (a ui-lane file); no game file changed. A dark scrim sits under the picture so the small HOUSE and YOU labels stay readable.
+- Checked: contrast on every route at 320 and 390 px, the layout fingerprint check (only these 50 moved, refreshed), smoke on twelve routes, and a screenshot (`screenshots/dice-coin-tray.png`). Not checked: a full 1280 px contrast run since this change, a real phone.
+
 ## Art lane: the lobby loads smaller gem pictures on most screens
 
 - The lobby's six 3D gem and coin pictures now come in two sizes. Phones and laptops with up to a 2x screen load the 288 px copy; 3x phones keep the 384 px one, so nothing gets softer. The lobby's first load is 1,358 KB instead of 1,461 KB (-103 KB, -7%) at 1x and 2x, and unchanged at 3x. The pictures look the same (lossless copies).
@@ -529,7 +535,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 ### Added
 
 - **Big wins everywhere:** a round that returns ten times the stake or more now gets the coin shower and the BIG WIN banner, including games that had none. Games that already showed one still show just one.
-- **Lobby and progress sounds:** a soft tick when the mouse moves over a game tile, and a click when you pick a tile or a control on the progress page.
+- **Lobby and progress sounds:** a soft tick when the mouse moves over a game tile, and a click when you pick a tile, a category filter or a control on the progress page.
 - **Mini-game score drops:** when a mini-game's score goes down, it now plays a neutral click instead of a red flash and a lose sound. Whack-a-Gem's bombs and Gem Catch's misses lose their red flash until those games mark a penalty.
 - **Mini-game sounds:** the five arcade mini-games (Whack-a-Gem, Gem Catch, Gem Pairs, Quick Draw, Stack Tower) now play a coin sound and pop the score when you score, a soft lose sound and a red flash on a penalty, and a finish sound when the round ends. They had no sound at all.
 - **Music by game type:** card games play a new slow ballad, Card Room; dice and coin games play a new bouncy tune, Dice Hall. They used to share one track with about 100 other games. Roulette, Mines, Bingo and the rest keep Velvet Table.
