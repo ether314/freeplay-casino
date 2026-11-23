@@ -544,6 +544,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Horse Race finish:** when the race is decided, a bell rings and sparkles fall on the winning lane.
 - **Sins music:** the seven sin machines play a new slow chorale, Seven Chorale, instead of the Gem Rush track.
 - **Blackjack natural:** a blackjack (21 on the first two cards) plays a chime of its own.
+- **Gem Catch lives:** losing a life (a missed gem or a bomb) plays a buzz.
 - **Quick Draw early tap:** tapping before the green plays a buzz.
 - **Memory mismatch:** a pair that does not match turns back over with a soft card sound.
 - **Memory matches:** a matched pair in Gem Pairs rings a chime; before, a match was silent.
