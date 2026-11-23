@@ -52,3 +52,13 @@
 @media (prefers-reduced-motion: reduce) {
   .mg-score.mg-pop, .mg-score.mg-hurt { animation: none !important; }
 }
+
+/* mini-games: the result and start overlay fades and rises in when it appears (it is shown by removing [hidden]) */
+.mg-overlay:not([hidden]) { animation: mg-overlay-in 0.28s ease-out; }
+@keyframes mg-overlay-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg-overlay:not([hidden]) { animation: none !important; }
+}
