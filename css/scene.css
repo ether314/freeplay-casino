@@ -277,3 +277,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .machine-gem-rush .strip img { filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.5)); }
 /* the reel gaps are grooves between drums, not gold rules */
 .machine-gem-rush .reel + .reel { border-left: 0; box-shadow: inset 2px 0 0 rgba(0, 0, 0, 0.6), inset 3px 0 0 rgba(255, 226, 138, 0.16); }
+
+/* Card spots on the bare page (art lane, the board audit of 2026-11-23): twenty card games draw their empty card spots (`.hl-slot`) on the page. Each spot gets the card family's felt (bg-table.svg, the one behind the Five Card tiles) in a gold frame, and its empty card a gold dash, as the games fixed on the same day do.
+   A spot inside a `.felt` table (High-Low's) keeps the table's own picture, which the `:not` leaves alone. Specificity is that of `.game .hl-slot:not(...)`, above the game sheets, which set no background on these spots. */
+.game .hl-slot:not(.felt .hl-slot) { background: url('../assets/bg-table.svg') center / cover no-repeat, #1a4a2e; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 16px; }
+.game .hl-slot:not(.felt .hl-slot) .hl-card.ghost { border-color: rgba(255, 226, 138, 0.55); background: rgba(0, 0, 0, 0.14); }

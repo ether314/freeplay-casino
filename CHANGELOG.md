@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the card spots sit on the card table's felt
+
+- Twenty card games (Five Card, Red Dog, Rising Three, Twin Cards, Same Suit and others, with their Boosts) drew their empty card spots on the bare page. Each spot now sits on the card table's green felt in a gold frame, with a gold dash on the empty card. High-Low keeps its own table. The games are unchanged.
+- Change: one rule at the end of `css/scene.css`, scoped to the card spots of games (not to High-Low's table); no game file changed.
+- Checked: contrast on all twenty at 320, 390 and 1280 px (all pass), the layout fingerprint check (all 208 routes match after refreshing the twenty and the routes other lanes changed), and smoke on ten routes.
+
 ## Art lane: Gem Rush moves: settling gems, light sweeps, streaks and a rumble
 
 - A symbol settles as its reel stops (a swell that falls back, one row after the next), and a band of light sweeps the drum.
