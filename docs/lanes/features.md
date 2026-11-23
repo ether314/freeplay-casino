@@ -43,8 +43,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Score history.** The last five scores of each mini-game on the Arcade page, newest last. Check: seeded scores
-      show in order; a new game moves the list along.
 - [ ] **First-play bonus.** The first time each mini-game is played, +15 XP, once per game and never again. Check: a
       first game adds 15 XP once; a second game of the same kind adds none.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -81,6 +79,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Score history: the last five scores of each mini-game, newest last, on the Arcade page (a "Last five" column). The
+  store keeps them and clears them on reset. Checked by `features.cjs` (arcadehistory: a seeded list shows in order, a new
+  score moves it along and drops the oldest, it survives a reload)
 - Daily chest: once a day, open a chest for a random 10 to 50 XP. XP only; the stamp and the amount survive a reload.
   Checked by `features.cjs` (chest: 10 to 50 XP, no token change, a second open not possible, still opened after a reload)
 - Mini-game sounds (a hook only; the feel lane owns the sounds): each mini-game calls the existing effects through

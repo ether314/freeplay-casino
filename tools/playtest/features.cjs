@@ -703,6 +703,22 @@ const scenarios = {
     t.check('stays opened after a reload, and a second open is not possible', await page.locator('.pg-chest-open').isDisabled() && (await state(page)).xp === after.xp);
   },
 
+  async arcadehistory(t) {
+    // The last five scores per mini-game, newest last. A seeded list shows as it is; a new score moves the list along.
+    const page = await t.page({ seed: { arcade: { best: { whack: 50 }, plays: 5, counts: { whack: 5 }, recent: { whack: [10, 20, 30, 40, 50] } } } });
+    await open(page, t.base, '#/arcade');
+    const row = () => page.locator('.arcade-page tbody tr[data-id="whack"] .pg-recent').textContent();
+    t.check('a seeded list shows its five scores in order', ((await row()) || '').trim() === '10 · 20 · 30 · 40 · 50', await row());
+    await page.evaluate(async () => { const m = await import('/js/store.js'); m.recordArcade('whack', 99, 0); });
+    await open(page, t.base, '#/');   // same URL with a new hash does not re-mount the page, so pass through the lobby
+    await open(page, t.base, '#/arcade');
+    t.check('a new score moves the list along, and the oldest drops off', ((await row()) || '').trim() === '20 · 30 · 40 · 50 · 99', await row());
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    await open(page, t.base, '#/arcade');
+    t.check('the list survives a reload', ((await row()) || '').trim() === '20 · 30 · 40 · 50 · 99', await row());
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
