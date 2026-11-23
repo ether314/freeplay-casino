@@ -24,6 +24,16 @@ there are fewer, add concrete ones before starting work.
   Checked 2026-11-23: still blocked. `js/main.js` has 175 static game imports and no dynamic `import()` (it had 134 when the item was written), so the item waits on the ui and games lanes and is not the art lane's to take.
 - [ ] Card-spot family on the bare page (from the board audit, 2026-11-23): 20 routes have a `.hl-slot` card spot with no picture behind it: Aces Five (`aces5`), Both Black, Double Ace, Faces, Five Card (`fivecard`), Flush Three, Lucky Seven, Odd Three, Over Fourteen, Pair Parity, Red Dog and its Boost, Red Five and its Boost, Rising Three, Same Colour, Same Suit, Thirteen, Twin Cards, Twin or Suit. One rule covers them: `.game .hl-slot:not(.felt .hl-slot)` gets the felt (`bg-table.svg`) and the gold dash on the empty card, as the six games got on 2026-11-23. High-Low keeps its own table because its `.hl-slot` sits in `.felt` (checked by the audit: it is not listed). Verify on the 20 routes (contrast at 320 and 390 px, the audit, smoke) and refresh only their fingerprints.
 - [ ] Mini-game stages and the Horse Race track (from the board audit, 2026-11-23): Echo, Strike and Lock Pick draw on a bare `.mg-stage` (the features lane's mini-games; the arcade scenes are the pattern, a 900 x 600 SVG chosen with `:has()`), and Horse Race's `.hr-track` has no picture (a track: `bg-track.svg`, the lane backdrop, is already drawn for it). Announce the mini-game CSS in the commit and record it in REVIEW.md; check the audit reports four fewer routes afterwards.
+## Gem Rush machine (owner goal, 2026-11-23): open items
+
+Each item names the check that proves it. Take the first open one; the others wait in order.
+
+- [ ] GIMP glass front: paint a reel-glass overlay (faint scratches and a soft diagonal glare, transparent elsewhere) as `assets/machine/reel-glass.png` with a new GIMP script next to `polish-machine.scm`, and use it as the `.reels-wrap::after` background for the base Gem Rush. Check: `tools/playtest/gem-rush-machine.cjs` reads the overlay, and `node tools/ui/audit.cjs --ids slots` is clean at 320 and 390 px.
+- [ ] Blender spin button: render a faceted gem-shaped spin button face (`tools/assets/gemrush-spin.py`, `assets/machine/spin-gem.png`) and use it on `.machine-gem-rush .btn-spin`. Check: the button still reads at 320 px in the audit, and the contrast audit (`node tools/ui/audit.cjs contrast`) passes on the button's label.
+- [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
+
+Done so far on Gem Rush: sprites, drum shading, slab, Blender frame and plaque, GIMP polish, velvet reel window, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
+
 ## Asset index
 
 Every generator in `tools/assets/` and the files it writes. Regenerating is deterministic (seeded) for the plain-Python ones.
