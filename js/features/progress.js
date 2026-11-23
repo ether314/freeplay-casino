@@ -6,9 +6,9 @@ import { ACHIEVEMENTS, achievementCount, achievementProgress } from './achieveme
 import { challengesFor, daysLeftInWeek, weekStart } from './weekly.js';
 import { levelTitle } from './levels.js';
 
-const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch', echo: 'Gem Echo', strike: 'High Striker', lockpick: 'Lockpick' };
-const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick'];
-const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points', catch: 'points', echo: 'points', strike: 'points', lockpick: 'points' };
+const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch', echo: 'Gem Echo', strike: 'High Striker', lockpick: 'Lockpick', dig: 'Gem Dig' };
+const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
+const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points', catch: 'points', echo: 'points', strike: 'points', lockpick: 'points', dig: 'points' };
 const KIND = { bet: 'Bet', win: 'Won', claim: 'Daily tokens' };
 
 

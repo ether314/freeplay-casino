@@ -376,7 +376,7 @@ const scenarios = {
     const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
     t.check('whack shows its best and plays', byId.whack && byId.whack.best === '42 points' && byId.whack.plays === '5', JSON.stringify(byId.whack));
     t.check('an unplayed game says so, with 0 plays', byId.reaction && byId.reaction.best === 'Not played' && byId.reaction.plays === '0', JSON.stringify(byId.reaction));
-    t.check('every mini-game is listed', rows.length === 8);
+    t.check('every mini-game is listed', rows.length === 9);
     await page.locator('.arcade-next a').click();
     await page.waitForTimeout(400);
     t.check('the suggestion opens the game', (await page.locator('.mg-overlay button', { hasText: 'Start' }).count()) === 1);
@@ -669,7 +669,7 @@ const scenarios = {
     // Every mini-game, played with the keyboard alone: Tab reaches Start, Enter starts the game, Tab reaches a control
     // inside the game, and that control shows a focus outline. Then the Progress page's filters work the same way.
     const page = await t.page();
-    const games = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick'];
+    const games = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
     const tabTo = async (test, max) => {
       for (let i = 0; i < max; i++) {
         await page.keyboard.press('Tab');
@@ -899,6 +899,34 @@ const scenarios = {
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(400);
     t.check('a reload starts the recap from zero again', /This visit: \+0 XP/.test((await recap()) || ''), await recap());
+  },
+
+  async dig(t) {
+    // Digs cells in order until the round ends. The game must show every gem by the end (three in all), score 30 for each
+    // gem it found, and never take more than twelve digs. The check does not look at where the gems are.
+    const page = await t.page();
+    await open(page, t.base, '#/dig');
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    for (let i = 0; i < 25; i++) {
+      if (await page.locator('.mg-overlay:not([hidden]) h3').count()) break;
+      if (await page.locator('.gd-cell').nth(i).isDisabled()) continue;
+      await page.locator('.gd-cell').nth(i).click({ force: true }).catch(() => {});
+      await page.waitForTimeout(40);
+    }
+    await finished(page, 6000);
+    const text = await overlayText(page);
+    const found = await page.locator('.gd-found').count();
+    const revealed = await page.locator('.gd-found, .gd-missed').count();
+    const dug = await page.locator('.gd-found, .gd-empty').count();
+    t.check('every gem is shown at the end: three in all', revealed === 3, `revealed ${revealed}`);
+    const m = text.match(/found (\d) of 3 gems: (\d+) points/);
+    t.check('30 points for each gem found', !!m && Number(m[1]) === found && Number(m[2]) === found * 30, text);
+    t.check('no more than twelve digs', dug <= 12 && dug >= found, `dug ${dug}`);
+    const st = await state(page);
+    t.check('best saved, XP and no token change', st.arcade.best.dig === found * 30 && st.xp > 0 && st.balance === 10000, JSON.stringify({ best: st.arcade.best.dig, found, xp: st.xp, balance: st.balance }));
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String(found * 30));
   },
 
   async dailybonus(t) {
