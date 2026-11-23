@@ -4,6 +4,7 @@
 import * as store from '../store.js';
 import { h } from '../ui.js';
 import { frame } from './frame.js';
+import * as cue from './cue.js';
 
 const ID = 'echo';
 const ROUNDS = 8;
@@ -69,13 +70,18 @@ export function mount(root, ctx) {
     if (phase !== 'input') return;
     pads[i].classList.add('on');
     later(() => pads[i].classList.remove('on'), TAP_MS);
-    if (i !== seq[pos]) return end(false);
+    if (i !== seq[pos]) {
+      cue.lose();
+      return end(false);
+    }
     score += round;
+    cue.tap();
     fr.score.textContent = String(score);
     pos += 1;
     if (pos === seq.length) {
       phase = 'show'; // no taps until the next sequence is shown
       if (round === ROUNDS) return end(true);
+      cue.hit();
       status.textContent = `Round ${round} cleared. The next round starts in a moment.`;
       later(startRound, 800);
     }
@@ -87,6 +93,8 @@ export function mount(root, ctx) {
     pads.forEach((p) => p.classList.remove('on'));
     const xp = 10 + Math.min(40, Math.floor(score / 10));
     const r = store.recordArcade(ID, score, xp);
+    cue.finish(won);
+    if (r.newBest && score > 0) cue.best();
     fr.best.textContent = String(r.best);
     status.textContent = won ? 'All eight rounds cleared.' : `Wrong gem in round ${round}.`;
     const heading = won ? (score === PERFECT ? 'Perfect echo' : 'All eight rounds') : r.newBest && score > 0 ? 'New best!' : 'Game over';

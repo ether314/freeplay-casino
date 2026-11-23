@@ -4,6 +4,7 @@
 import * as store from '../store.js';
 import { h } from '../ui.js';
 import { frame } from './frame.js';
+import * as cue from './cue.js';
 
 const ID = 'reaction';
 const ROUNDS = 5;
@@ -60,13 +61,15 @@ export function mount(root, ctx) {
       // Too early: restart this round.
       timers.forEach(clearTimeout);
       timers = [];
-      setPad('early', 'Too early. Wait for green…');
+      cue.lose();
+    setPad('early', 'Too early. Wait for green…');
       later(startRound, 700);
       return;
     }
     if (phase !== 'go') return;
     const ms = performance.now() - goAt;
     times.push(ms);
+    cue.hit();
     setPad('hit', `${Math.round(ms)} ms`);
     fr.score.textContent = String(scoreFor(avg()));
     phase = 'idle';
@@ -92,6 +95,8 @@ export function mount(root, ctx) {
     const score = scoreFor(avg());
     const xp = 10 + Math.min(40, Math.floor(score / 10));
     const r = store.recordArcade(ID, score, xp);
+    cue.finish(score > 0);
+    if (r.newBest && score > 0) cue.best();
     fr.best.textContent = String(r.best);
     setPad('idle', 'Done');
     const heading = r.newBest && score > 0 ? 'New best!' : 'Quick Draw';
