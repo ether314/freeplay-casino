@@ -45,6 +45,9 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Arcade week.** A weekly challenge: play five different mini-games this week, 40 XP. Check: seeded week counters
+      with four different mini-games do not complete it, and five do; the weekly section shows "4 of 5". Needs a pool
+      entry in `js/features/weekly.js` and a per-week count of distinct mini-games in the store.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -95,6 +98,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- First plays left: the Arcade page says how many mini-games are still untried, and that each first play pays 15 XP
+  (`js/features/arcade.js`). Checked by `features.cjs` (arcadetotals). Full check: 310 checks pass after this change.
 - Chest range on the card: "Chest waiting: 10 to 50 XP", or "Chest opened today (10 to 50 XP)", from the store's limits
   (`js/features/progress.js`). Checked by `features.cjs` (chestrange; the two older chest wording checks were updated to
   the new text). Full check: 308 checks pass after this change.
