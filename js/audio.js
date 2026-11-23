@@ -487,6 +487,43 @@ const TRACKS = {
     },
   },
 
+  // a climbing loop for Crash: B major, a quick bass and a bright brass lead, a rising pulse under the climb
+  crash: {
+    title: 'Rocket Climb',
+    bpm: 118,
+    swing: 0.02,
+    bars: 8,
+    chords: [
+      { root: 47, third: 4, notes: [59, 63, 66, 70] },
+      { root: 44, third: 3, notes: [56, 59, 63, 68] },
+      { root: 49, third: 3, notes: [61, 64, 68, 73] },
+      { root: 46, third: 4, notes: [58, 62, 65, 70] },
+      { root: 52, third: 4, notes: [64, 68, 71, 76] },
+      { root: 54, third: 3, notes: [66, 69, 73, 78] },
+      { root: 49, third: 3, notes: [61, 64, 68, 73] },
+      { root: 47, third: 4, notes: [59, 63, 66, 70] },
+    ],
+    drums: { kick: 'x..x..x.x..x..x.', snare: '....X.......X...', hat: 'x.x.x.x.x.x.x.x.', ohat: '..............o.', shaker: 'gggggggggggggggg' },
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 4: [c.root + 12, 1], 8: [c.root, 2], 12: [c.root + 7, 2] })[s],
+    bassInst: 'bass',
+    comp: { inst: 'pluck', pat: 'x.x.x.x.x.x.x.x.', vel: 0.45 },
+    pad: false,
+    leadInst: 'brass',
+    melody: parseMelody([
+      'B5 . D#6 . F#6 . B6 . A6 . F#6 . D#6 . B5 .',
+      'G#5 . B5 . E6 . G#6 . F#6 . E6 . D#6 . B5 .',
+      'C#6 . E6 . G#6 . C#7 . B6 . G#6 . E6 . C#6 .',
+      'D#6 . F#6 . A6 . D#7 . C#7 . A6 . F#6 . D#6 .',
+      'E6 . G#6 . B6 . E7 . D#7 . B6 . G#6 . E6 .',
+      'F#6 . A6 . C#7 . F#7 . E7 . C#7 . A6 . F#6 .',
+      'G#6 . B6 . D#7 . G#7 . F#7 . D#7 . B6 . G#6 .',
+      'B5 . D#6 . F#6 . B6 - - . . . . . . .',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (s === 0 && bar % 4 === 3) INST.bell(t, chord.notes[0] + 24, 0.3, 0.4, inst.pump);
+    },
+  },
+
   // a bright gallop for the horse race: D major, a gallop kick and a brass lead
   paddock: {
     title: 'Paddock Gallop',

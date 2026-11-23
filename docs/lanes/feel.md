@@ -298,6 +298,9 @@ Open, in order:
 49. OPEN (features lane): the penalty marker for whack and catch. Since item 9 a drop in a mini-game's score is a neutral click,
     so whack's bombs and catch's misses lost their red flash. Fix: whack and catch set `data-penalty="1"` on `.mg-score` for
     the penalty, and `fx.js` flashes red only then. The two files are in `js/minigames` (features lane).
+50. DONE (2026-11-23): Crash has its own loop, Rocket Climb (B major, 118 bpm, a quick bass and a brass lead), mapped by one
+    line in `js/main.js`. Checked: crash starts Rocket Climb, slots keeps Gem Rush, keno keeps Lucky Draw. Mean level 0.24,
+    peak 0.77 (within the other tracks' range).
 
 
 ## Changes to goal
