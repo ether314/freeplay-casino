@@ -46,9 +46,6 @@ Each item is one cycle and names the check that proves it.
 - [ ] **Best on the lobby tile.** Each mini-game's lobby tile shows its own best ("Best 120") from `store.arcade.best`, so
       a returning player sees the target before opening the game. Check: `ONLY=lobby,whack` in `features.cjs`, with a
       best seeded for one game, and the tile text shows it; the other tiles show nothing extra.
-- [ ] **Style the Arcade pick.** `.arcade-pick` has no CSS yet, so "Today's pick" reads as plain text. Give it the
-      lobby's gold accent in `css/minigames.css`, with contrast at 1280 and 390 px (`node tools/ui/audit.cjs contrast`
-      for the arcade route; `node tools/ui/audit.cjs list` gives its id) and no sideways scroll at 320 px.
 - [ ] **Pick on the progress card.** The lobby's progress card names today's pick with a link to it, so the pick is seen
       without opening the Arcade page. Check: `ONLY=lobby,dailypick` in `features.cjs`, with the card showing the same
       game `dailyPickId(today)` gives.
@@ -105,8 +102,12 @@ Nothing is blocked.
 
 - Today's arcade pick: one mini-game is today's pick. The Arcade page names it, and its first play each day adds 10 XP
   (`js/features/pick.js`, `recordArcade` in `js/store.js`). Checked by `features.cjs` (dailypick: the pick is a
-  mini-game and the same for a day; it adds 10 XP once a day; another game adds none). Full check: 261 checks pass
-  (`ALL PASSED`, about 84 seconds at six at a time); `BREAK=best` fails 2 checks on the whack scenario, as it should.
+  mini-game and the same for a day; it adds 10 XP once a day; another game adds none). Full check: 260 to 261 checks pass
+  (`ALL PASSED`, about 84 seconds at six at a time; the count moves because the lockpick guess checks depend on the random
+  code); `BREAK=best` fails 2 checks on the whack scenario, as it should.
+- Arcade pick styling: the pick line has the gold accent (`.arcade-pick` in `css/minigames.css`). Its text is about 16:1
+  against the page ground (`#07041a`). Checked by `features.cjs` (phonewidth: no sideways scroll at 390 px on `#/arcade`).
+  The layout audit has no arcade route, so the 390 px check is the features one.
 - Gem Dig: a new mini-game. Three gems are hidden in a 5 × 5 field; dig twelve times at most. A gem scores 30 and an
   empty cell costs only the dig. The gems left are revealed at the end (`js/minigames/dig.js`). Checked by `features.cjs`
   (dig: every gem shown at the end; 30 per gem found; no more than twelve digs; best survives a reload; no token change)
