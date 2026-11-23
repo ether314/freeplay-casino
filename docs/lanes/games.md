@@ -206,7 +206,9 @@ in the lobby and its simulator matches the README.
 - [x] Run `node tools/simulate-all.mjs` after the Heads and Red batch: 92 pass, 0 fail, 0 error, 10 rows with no exact figure.
 - [ ] No Six Boost: 125 of 216 rolls (no six on three dice) at 0.76:1 profit (19/25 pay), about 101.85%; the closest two-decimal pay gives 101.8519%.
 - [ ] Either Big Boost: two dice, at least one 5 or 6, at 0.84:1 profit (21/25 pay), about 102.22%: queued as a candidate.
-- [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
+- [x] Regression pass over all lobby routes (`GAMES=all`, 152 unique routes): one error, the `stardouble` transient (passes on rerun), and 14 routes with no action button in the smoke test. Of those, Suit Hunt, Ace or King, Top Card and Ace Hunt were played with a Draw check (no errors); the rest are free play or need their own check (see the next item).
+- [ ] Custom check for the two paid routes the smoke test cannot press: European Roulette and Pick a Three of Ten. Play 12 rounds each with their own buttons in a headless browser and report messages and page errors.
+- [ ] Regression pass (superseded: the run finished, see above): the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
 
 ## Merging
 
