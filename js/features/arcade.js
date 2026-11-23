@@ -12,6 +12,7 @@ export const ARCADE_GAMES = [
   { id: 'echo', name: 'Gem Echo', unit: 'points', blurb: 'Repeat the gems, one more each round' },
   { id: 'strike', name: 'High Striker', unit: 'points', blurb: 'Stop the marker near the middle, five swings' },
   { id: 'lockpick', name: 'Lockpick', unit: 'points', blurb: 'Crack the three-digit code in ten guesses' },
+  { id: 'dig', name: 'Gem Dig', unit: 'points', blurb: 'Dig three hidden gems in twelve digs' },
 ];
 
 /** The game with the fewest plays. Ties go to the earlier game in the list, so the choice is stable. */
