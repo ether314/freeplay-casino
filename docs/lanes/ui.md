@@ -30,10 +30,10 @@ empty, run the audit and the screenshot review loop and add what they find.
 5. **Minigame headers vs game headers.** Check: `shots --ids lockpick,pickrank,wheel --widths 1024 --folds 1`: the minigame
    header (`.mg-head`, a pill back button and no subtitle line) looks different from the game header (`.game-head`). Decide
    whether to match them with a rule in `css/app.css`, or to leave the minigame style; either way write the decision here.
-7. **Sound panel: keyboard path.** Check: with the options button focused, Enter opens the panel; Tab moves into its
-   checkboxes and the volume slider with a visible focus outline; Escape closes it and returns focus to the options button.
-8. **Toast on phones.** Check: at 390 px, trigger a toast (for example a Quick pick on Keno or a Clear with bets placed), take
-   a screenshot during the toast: it must not cover the main action button (Roll, Spin, Deal, Flip) or the bet row.
+6. **Mini-game intro cards.** Check: `shots --ids lockpick,pickrank --widths 390 --folds 1`: the intro card (`.mg-overlay`)
+   sits over the dimmed game, and its title and copy float over the controls beneath it. Decide whether the card gets a solid
+   panel (the features lane owns `css/minigames.css`; a ui override in `css/app.css` is allowed) or the scrim stays; record it.
+7. **Review lap 6 after the lap 5 cursor** (the same check as the standing item 2).
 
 
 Review cursor: samehalfboost
@@ -53,6 +53,7 @@ Review cursor: samehalfboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Sound panel keyboard path (item 7, done): Enter opens it, Tab goes through Music, Sound effects and the volume slider, each with a focus outline. Toast on phones (item 8): the toast was centred with `left: 50%` and no width, so at 320 px it had 160 px and wrapped into a tall oval over the Dice slider and stats. It now spans the screen inside the 16px gutters on phones (`.toast` in `css/app.css`). It still covers the stat boxes for a few seconds; no action button or bet row is covered.
 - 2026-11-23: Sound panel on phones (item 6): opens under the top bar at 320 and 390 px, clear of "Your numbers". Escape did not close it; added one shared-file listener in `js/main.js` (Escape closes the panel and returns focus to the options button). Retested: closes at both widths.
 - 2026-11-23: Section 3 items done: tile art at 320 px (clean: badges, art and PLAY inside the frames; the filter chips wrap into a ragged set of rows, which is acceptable); lobby Tab order (219 controls reached in order, no backward jumps, none missing); game headers at 1024 px (six screens, clean, except the minigame header style noted in item 5).
 - 2026-11-23: Keyboard at 320 px clean on 206 screens (section 3 item 5, done). Small text at 320 px: no visible text under 12 px on any of 205 routes (item 6, done). Items renumbered: lap 5 stays item 4; the new items 5 to 7 are the tile art at 320, the lobby Tab order and the game headers at 1024.
