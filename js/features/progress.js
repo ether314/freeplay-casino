@@ -108,6 +108,7 @@ export function progressCard() {
   const levelEl = h('strong', { class: 'pg-level' });
   const bar = h('i');
   const line = h('p', { class: 'muted small' });
+  const recap = h('p', { class: 'pg-recap small' });
   const nextLine = h('p', { class: 'pg-next small' });
   const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
   const render = () => {
@@ -117,6 +118,7 @@ export function progressCard() {
     bar.style.width = lb.pct + '%';
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
+    recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;
     nextLine.textContent = next ? `Next: ${next.name}. ${next.text}` : 'Every achievement is unlocked.';
     const last = st.lastGame;
     continueLink.hidden = !last;
@@ -133,6 +135,7 @@ export function progressCard() {
     h('div', { class: 'pg-card-top' }, h('span', { class: 'pg-eyebrow', text: 'YOUR PROGRESS' }), levelEl),
     h('div', { class: 'pg-bar', role: 'presentation' }, bar),
     line,
+    recap,
     nextLine,
     continueLink,
     h('a', { class: 'btn btn-ghost pg-open', href: '#/progress', text: 'Achievements, chip history and settings' }),

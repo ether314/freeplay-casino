@@ -49,8 +49,6 @@ Each item is one cycle and names the check that proves it.
       gives 7 on the first day, 1 on the last, and the label reads correctly for each.
 - [ ] **Quick study.** An achievement for playing five different mini-games. Check: five seeded mini-game plays unlock
       it, four do not.
-- [ ] **Session recap.** The lobby card shows what this visit has added so far ("This visit: +40 XP, 6 rounds"), reset when
-      the page is reloaded fresh. Check: seeded session counters show; a reload starts the recap from zero.
 - [ ] **Gem Dig.** New mini-game: a 5×5 field of cells with three hidden gems; dig cells with 12 digs. A gem is worth 30,
       a dig that finds nothing costs nothing. Check: a scripted dig on the known gem cells scores 90, and a dig that
       finds nothing adds nothing.
@@ -93,6 +91,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Session recap: the lobby card says "This visit: +N XP, M rounds" for the current page load; a reload starts it
+  from zero, and a progress reset does too. Checked by `features.cjs` (sessionrecap: fresh visit +0; XP earned shows;
+  a reload starts again)
 - Next achievement hint: the Progress page names the first locked achievement, what it needs and its XP (`nextAchievement`
   in `js/features/progress.js`), or says all are unlocked. Checked by `features.cjs` (nexthint: with the first round
   unlocked the hint names Winner; with nothing unlocked it names First round)
