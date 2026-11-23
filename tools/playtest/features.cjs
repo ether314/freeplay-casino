@@ -1046,6 +1046,18 @@ const scenarios = {
     t.check('the best pill sits inside the picture', boxes.inside);
   },
 
+  async arcadetotals(t) {
+    // The Arcade page's totals line: every play, and the best score among the games that score points (stack is left out).
+    const page = await t.page({ seed: { arcade: { best: { whack: 300, stack: 40 }, plays: 6, counts: { whack: 4, stack: 2 } } } });
+    await open(page, t.base, '#/arcade');
+    const line = (await page.locator('.arcade-totals').textContent()) || '';
+    t.check('the totals show the plays and the best points, not slabs', line === '6 plays · best 300 points', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/arcade');
+    const none = (await fresh.locator('.arcade-totals').textContent()) || '';
+    t.check('with no plays the totals say so', none === 'No plays yet.', none);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
