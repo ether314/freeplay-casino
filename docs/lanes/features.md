@@ -43,6 +43,14 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
+- [ ] **Next achievement hint.** The Progress page names the first locked achievement and what it needs. Check: seeded
+      with the first round unlocked, the hint names the next one; with all unlocked, it says so.
+- [ ] **XP to next level.** The lobby progress card and the Progress page show how much XP the next level needs. Check:
+      a pure helper gives the right remainder at level boundaries (0, 24, 25, 100 XP).
+- [ ] **Days left this week.** The weekly challenges section says how many days are left in the week. Check: the helper
+      gives 7 on the first day, 1 on the last, and the label reads correctly for each.
+- [ ] **Quick study.** An achievement for playing five different mini-games. Check: five seeded mini-game plays unlock
+      it, four do not.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -68,6 +76,11 @@ Nothing is blocked.
 
 ## Whole-lobby runs
 
+- 2026-11-23 20:57 (local, on the features lane after `a63d835`): 203 routes, no page errors, 0 errors reported under
+  strict mode. 29 routes registered no clicks: acehunt, acehuntboost, aceorking, aceorkingboost, bingo, coinpusher,
+  doublepick, doublepickboost, gembreaker, gemswap, marbles, pachinko, penalty, pickcolor, pickcolorboost, pickrank,
+  pickrankboost, picksuit, picksuitboost, pickthree, pickthreeboost, roulette, suithunt, suithuntboost, topcard,
+  topcardboost, triplepick, triplepickboost.
 - 2026-11-23 (main at 7c20327): 167 routes, no page errors, 408 seconds with 12 at once. The same 13 routes registered no
   clicks (roulette, gembreaker, bingo, marbles, penalty, gemswap, pachinko, coinpusher, pickthree, acehunt, suithunt,
   topcard, aceorking): the smoke script finds no action button on them, so they load without being played.
