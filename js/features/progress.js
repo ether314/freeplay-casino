@@ -64,7 +64,10 @@ function weeklySection() {
       h('span', { class: 'muted small', text: `${fmtValue(c, Math.min(p.value, p.goal))} of ${fmtValue(c, p.goal)} this week · ${c.xp} XP` }),
       button);
   });
+  const w = store.getState().week;
+  const glance = h('p', { class: 'pg-week-line small', text: `This week so far: ${w.rounds} table rounds, ${fmt(w.wagered)} wagered, ${w.payouts} payouts.` });
   return h('section', { class: 'pg-weekly', 'aria-label': "This week's challenges" },
+    glance,
     h('h3', { class: 'pg-h3', text: "This week's challenges" }),
     h('p', { class: 'muted small', text: 'Three a week, the same for everyone on the same week. Missing a week costs nothing, and each one pays its XP once.' }),
     h('ul', { class: 'pg-weekly-list' }, rows));
@@ -98,6 +101,7 @@ export function progressCard() {
   const bar = h('i');
   const line = h('p', { class: 'muted small' });
   const nextLine = h('p', { class: 'pg-next small' });
+  const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
   const render = () => {
     const st = store.getState();
     const lb = levelBar(st.xp);
@@ -106,6 +110,12 @@ export function progressCard() {
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
     nextLine.textContent = next ? `Next: ${next.name}. ${next.text}` : 'Every achievement is unlocked.';
+    const last = st.lastGame;
+    continueLink.hidden = !last;
+    if (last) {
+      continueLink.href = '#/' + last;
+      continueLink.textContent = `Continue: ${GAME_NAMES[last] || last} · best ${st.arcade.best[last] ?? 0}`;
+    }
   };
   const off = store.subscribe(render);
   render();
@@ -116,6 +126,7 @@ export function progressCard() {
     h('div', { class: 'pg-bar', role: 'presentation' }, bar),
     line,
     nextLine,
+    continueLink,
     h('a', { class: 'btn btn-ghost pg-open', href: '#/progress', text: 'Achievements, chip history and settings' }),
     h('a', { class: 'btn btn-ghost pg-open', href: '#/arcade', text: 'Arcade: every mini-game and what to try next' }),
   );
