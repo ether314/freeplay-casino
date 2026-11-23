@@ -463,7 +463,7 @@ Open, in order:
     gemstack, reaction, catch, coinpusher, gembreaker, pachinko, penalty, gemswap, lockpick, marbles). First look at each game's own result element on a win and a loss, since a canvas or CSS change
     would not show in the class count. Only where nothing changes, add a result pulse: a watcher in `js/fx.js`, or a one-line
     `resultGlow` call in the game's file (a minimal games-lane change, named in the commit message). Check: `feelcover.cjs` lists
-    none of the eight under "no animation".
+    none of the eleven under "no animation".
 92. DONE (2026-11-23): the arcade drivers. Stack (Space, and a tap on `.mg-board`), memory (two tiles a round), lottery (six picks, then
     its own draw), and the labels 'Try this code', 'Start race' and 'Call' now drive their routes. Lottery's miss played only a click,
     so `js/games/lottery.js` now plays `lose` there and shows a loss glow (one line each, a games-lane file, named in the commit).
