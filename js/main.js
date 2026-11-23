@@ -55,6 +55,7 @@ import * as pickCoin from './games/pickcoin.js';
 import * as pickCard from './games/pickcard.js';
 import * as facePick from './games/facepick.js';
 import * as twoFaces from './games/twofaces.js';
+import * as twoFacesBoost from './games/twofaces-boost.js';
 import * as threeFaces from './games/threefaces.js';
 import * as fourFaces from './games/fourfaces.js';
 import * as facePickBoost from './games/facepick-boost.js';
@@ -146,6 +147,7 @@ import * as loneOne from './games/loneone.js';
 import * as anyPair from './games/anypair.js';
 import * as loneOneBoost from './games/loneone-boost.js';
 import * as allSame from './games/allsame.js';
+import * as allSameBoost from './games/allsame-boost.js';
 import * as doubleAce from './games/doubleace.js';
 import * as quadHeads from './games/quadheads.js';
 import * as quadHeadsBoost from './games/quadheads-boost.js';
@@ -316,6 +318,8 @@ const GAMES = [
   { id: 'odddieboost', name: 'Odd Die Boost', cat: 'bonus', blurb: 'One die · 102% return · 1.04× profit', mod: oddDieBoost, art: lobby.artOddDie },
   { id: 'bothbigboost', name: 'Both Big Boost', cat: 'bonus', blurb: 'Two dice · 102% return · 8.18× profit', mod: bothBigBoost, art: lobby.artBothBig },
   { id: 'smalldoublesboost', name: 'Small Doubles Boost', cat: 'bonus', blurb: 'Two dice · 102% return · 11.24× profit', mod: smallDoublesBoost, art: lobby.artSmallDoubles },
+  { id: 'twofacesboost', name: 'Two Faces Boost', cat: 'bonus', blurb: 'One die · 102% return · 2.06× profit', mod: twoFacesBoost, art: lobby.artTwoFaces },
+  { id: 'allsameboost', name: 'All Same Boost', cat: 'bonus', blurb: 'Three dice · 102% return · 35.72× profit', mod: allSameBoost, art: lobby.artAllSame },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -417,6 +421,7 @@ TRACK_FOR.mixedcoins = 'lounge';
 TRACK_FOR.loneone = 'lounge';
 TRACK_FOR.anypair = 'lounge';
 TRACK_FOR.allsame = 'lounge';
+TRACK_FOR.allsameboost = 'lounge';
 TRACK_FOR.doubleace = 'lounge';
 TRACK_FOR.quadheads = 'lounge';
 TRACK_FOR.quadheadsboost = 'lounge';
@@ -433,6 +438,7 @@ TRACK_FOR.pickcoin = 'lounge';
 TRACK_FOR.pickcard = 'lounge';
 TRACK_FOR.facepick = 'lounge';
 TRACK_FOR.twofaces = 'lounge';
+TRACK_FOR.twofacesboost = 'lounge';
 TRACK_FOR.threefaces = 'lounge';
 TRACK_FOR.fourfaces = 'lounge';
 TRACK_FOR.facepickboost = 'lounge';
