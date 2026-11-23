@@ -9,6 +9,14 @@ const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch'];
 const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points', catch: 'points' };
 const KIND = { bet: 'Bet', win: 'Won', claim: 'Daily tokens' };
 
+/** A cosmetic title for each band of levels. It attaches no reward and changes nothing else. */
+export const LEVEL_TITLES = [[1, 'Newcomer'], [3, 'Regular'], [5, 'Floor hand'], [8, 'Table veteran'], [10, 'Floor boss']];
+export const levelTitle = (level) => {
+  let title = LEVEL_TITLES[0][1];
+  for (const [from, name] of LEVEL_TITLES) if (level >= from) title = name;
+  return title;
+};
+
 const levelBar = (xp) => {
   const level = store.levelFor(xp);
   const from = store.xpForLevel(level);
@@ -66,7 +74,7 @@ export function progressCard() {
   const render = () => {
     const st = store.getState();
     const lb = levelBar(st.xp);
-    levelEl.textContent = `Level ${lb.level}`;
+    levelEl.textContent = `Level ${lb.level} · ${levelTitle(lb.level)}`;
     bar.style.width = lb.pct + '%';
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
@@ -158,7 +166,7 @@ export function mount(root, ctx) {
       h(
         'div',
         { class: 'pg-top' },
-        h('div', { class: 'pg-level-box' }, h('span', { class: 'pg-eyebrow', text: 'LEVEL' }), h('strong', { class: 'pg-big', text: String(lb.level) }), h('div', { class: 'pg-bar' }, h('i', { style: `width:${lb.pct}%` })), h('p', { class: 'muted small', text: `${lb.now} of ${lb.need} XP to level ${lb.level + 1} · ${st.xp} XP total` })),
+        h('div', { class: 'pg-level-box' }, h('span', { class: 'pg-eyebrow', text: 'LEVEL' }), h('strong', { class: 'pg-big', text: String(lb.level) }), h('p', { class: 'pg-title', text: levelTitle(lb.level) }), h('div', { class: 'pg-bar' }, h('i', { style: `width:${lb.pct}%` })), h('p', { class: 'muted small', text: `${lb.now} of ${lb.need} XP to level ${lb.level + 1} · ${st.xp} XP total` })),
         h(
           'div',
           { class: 'pg-daily' },
