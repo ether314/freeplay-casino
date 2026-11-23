@@ -40,11 +40,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Per-game stats.** Count rounds, wagered, won and biggest win per game in the store (the current game is already
-      known from `setCurrentGame`). Show a "Your games" table on the Progress page, most played first. Check: two
-      Dice Roll rounds show as 2 rounds with the right totals, and the numbers survive a reload.
-- [ ] **Chip history by day.** Daily totals (wagered, won, net) above the history list. Check: seeded entries on two days
-      give two rows with the right sums.
 - [ ] **Store hardening.** Truncated JSON, wrong types and an oversized history in `localStorage` all load to a safe
       state. Check: each seeded bad value loads the lobby with no page error and keeps whatever was valid.
 - [ ] **Level titles.** A cosmetic title per level band on the lobby card and the Progress page. No rewards attached.
@@ -74,6 +69,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Decisions
 
+- Top-ups (daily tokens) are not part of a day's net. They are play money added by the daily top-up, not won at a table.
+- Per-game tallies are lifetime stats: reset progress keeps them, like the other lifetime numbers.
+- Mini-games are not tallied as table games; they have their own bests and play counts.
 - The daily bonus and daily challenge pay XP, not tokens, and there are no streaks. This follows from the README's
   "left out on purpose" list.
 - Mini-games sit under the lobby's existing "Free play" filter with the FREE PLAY badge, next to the other lanes'
@@ -94,6 +92,11 @@ Nothing is blocked.
 
 ## Shipped
 
+- Per-game tallies (rounds, wagered, won, biggest win) kept in the store, and a "Your games" table on the Progress
+  page with the ten most played; checked by `tools/playtest/features.cjs` (per-game scenario, 2026-11-23)
+- Daily totals above the chip history: bets, wins, net and daily top-ups per local day, newest first. Top-ups are not in
+  net. Checked by `features.cjs` (seeded history over two days: 1500 wagered and net -1500 today; 500 wagered, 990 won,
+  net +490, 500 added yesterday)
 - Store: XP and level, achievements, chip history (last 200 moves), arcade bests and play counts, daily bonus day,
   daily challenge day, settings, reset progress
 - Achievements: 21 definitions, checked on every state change, toast on unlock (can be muted in Settings)

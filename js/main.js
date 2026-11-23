@@ -8,7 +8,7 @@ import * as vaultrush from './games/vaultrush.js';
 import * as gem3d from './games/gem3d.js';
 import * as vault3d from './games/vault3d.js';
 import * as audio from './audio.js';
-import { setTrack, duck } from './audio.js';
+import { setTrack, duck, trackFor } from './audio.js';
 import * as blackjack from './games/blackjack.js';
 import * as roulette from './games/roulette.js';
 import * as dice from './games/dice.js';
@@ -663,7 +663,7 @@ function route() {
   const page = !game && id === 'progress' ? progress : null;
   current = (game ? game.mod : page || lobby).mount(view, ctx);
   store.setCurrentGame(game ? game.id : null);
-  setTrack(TRACK_FOR[game ? game.id : page ? 'progress' : 'lobby']);
+  setTrack(trackFor(game ? game.id : '', TRACK_FOR[game ? game.id : page ? 'progress' : 'lobby']));
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);

@@ -148,8 +148,32 @@ What the rules cannot do: keep a session alive. That depends on the harness and 
    one glow per round, no doubles (dice and slots hook themselves; acefirst, baccarat, sicbo and twodice do not).
    The first count showed 2x because the mutation observer saw two class records per glow; measure animations, not
    class changes.
-2. Check which new games have no win, loss or spin sound, the same way.
-3. A dedicated music track per game family beyond the six tracks.
+2. DONE (2026-11-23): every game that finishes a round has a win and a loss sound (the only grep misses are `playmode.js`,
+   a helper, and `slots.js` and `vaultrush.js`, which play theirs through shared helpers).
+3. DONE (2026-11-23): music by game family. `trackFor(id, track)` in `js/audio.js` splits the shared lounge track (101 of
+   140 games) into Card Room (card games) and Dice Hall (dice and coin games); the rest keep Velvet Table. Horse Race has
+   Paddock Gallop. One-line change in `js/main.js`. Mean levels 0.24 to 0.27 against 0.28 to 0.35 for the older tracks.
+
+Open, in order:
+
+4. DONE (2026-11-23): mini-games. `js/fx.js` watches the shared frame's `.mg-score` and `.mg-overlay`
+   (`js/minigames/frame.js`): points up plays a coin sound and pops the score, points down plays the lose sound and
+   flashes it red, and the result overlay plays the finish sound (cashout if scored, lose if not). No edit to any
+   mini-game. Checked headlessly on whack (16 pops, 4 penalty flashes in one round) and catch (2 pops); memory, reaction
+   and stack ran with no errors but my scripted clicks did not score there (memory's score only drops after extra
+   attempts). Smoke on all five mini-game routes, no errors.
+5. DONE (2026-11-23): big wins. `js/fx.js`'s store watcher shows the coin shower and "BIG WIN" banner for any round that
+   returns ten times the stake or more, unless a game already showed one (`lastBigAt`, set by both `coinShower` and
+   `winBanner`). Checked with store rounds on the dice route: a 20x round shows one banner, a small round shows none, and
+   a game that calls `winBanner` itself gets exactly one. The six games named here have not been played to a big win
+   (too rare to force); the watcher does not depend on the game.
+6. DECIDED (2026-11-23): no gain change for the lobby track. `audio.js` runs the master through a compressor before the
+   analyser, so the 1.0 reading is the compressed RMS and the output is limited. Its mean (0.35) is above the other
+   tracks (0.28 to 0.35); a change would be a listening decision, so it stays as it is.
+7. Sound on the two non-game pages (progress and the lobby tiles): hover and click sounds.
+8. The mini-game frame's sounds were checked on whack and catch only; memory, reaction and stack need a scripted win to hear
+   the pop and the finish sound.
+
 
 ## Changes to goal
 

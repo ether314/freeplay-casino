@@ -43,3 +43,12 @@
 @media (prefers-reduced-motion: reduce) {
   .view.view-enter { animation: none !important; }
 }
+
+/* mini-games: the score pops when points go up and flashes red when they go down (fx.js adds the class) */
+.mg-score.mg-pop { display: inline-block; animation: mg-pop 0.3s ease-out; }
+.mg-score.mg-hurt { display: inline-block; animation: mg-hurt 0.3s ease-out; }
+@keyframes mg-pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes mg-hurt { 0%, 100% { color: inherit; } 40% { color: #ff6b6b; transform: scale(0.9); } }
+@media (prefers-reduced-motion: reduce) {
+  .mg-score.mg-pop, .mg-score.mg-hurt { animation: none !important; }
+}

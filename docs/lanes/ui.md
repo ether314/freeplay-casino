@@ -22,13 +22,11 @@ empty, run the audit and the screenshot review loop and add what they find.
 2. **Screenshot review loop:** `node tools/ui/audit.cjs shots --after <cursor> --count 6 --out <scratchpad>`. Look at
    each image at phone and desktop width, fix what looks wrong (clipping, cramped text, low contrast, awkward spacing),
    then move the cursor below. A full lap over every game is one pass.
-3. **Lobby speed with 140+ tiles:** `content-visibility: auto` with `contain-intrinsic-size` on `.tile`; measure the lobby
-   load before and after in the headless browser and keep it only if it is faster and nothing shifts.
-4. **Contrast audit:** extend `tools/ui/audit.cjs` to flag text under WCAG AA (4.5:1, 3:1 for large text) on chips,
+3. **Contrast audit:** extend `tools/ui/audit.cjs` to flag text under WCAG AA (4.5:1, 3:1 for large text) on chips,
    buttons, tiles and dialogs; fix with colour tokens in `css/app.css`.
-5. **Keyboard audit:** every button, link and field reachable with Tab, in a sensible order, with a visible focus ring.
-6. **Reduced motion:** with `prefers-reduced-motion` on, no tile hover lift, shine sweep or particle motion in the lobby.
-7. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
+4. **Keyboard audit:** every button, link and field reachable with Tab, in a sensible order, with a visible focus ring.
+5. **Reduced motion:** with `prefers-reduced-motion` on, no tile hover lift, shine sweep or particle motion in the lobby.
+6. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
 Review cursor: starpair
 
@@ -47,6 +45,7 @@ Review cursor: starpair
 
 ## Log (one line per pass)
 
+- 2026-11-23: Lobby speed tried and not kept. `.tile { content-visibility: auto; contain-intrinsic-size: auto 300px }` with 150 tiles, median of 5 loads: layout and style time fell (390px: 41 to 16 to 23 ms layout; 1280px: 45 to 22 ms), but total task time did not (390px 1783 to 1897-2126 ms; 1280px 2133-2225 to 2003-2288 ms), and the page height moved (390px 48109 to 50207 px; 1280px 16564 to 17085 px). Fails the standing rule (faster and nothing shifts), so the rule is not in `css/app.css`. Benchmark: `$scratchpad/lobby-perf.cjs`.
 - 2026-11-23: Lottery numbers are 44px or more at every phone width from 320px to 480px (panel padding and gaps shrink first, so 7 columns still fit 388px and wider; 6 columns from 340px, 5 below). `.lt-num` is out of `KNOWN_LIMITS`, which is now empty.
 - 2026-11-23: Roulette on phones (560px and narrower) is a vertical table: dozens left, numbers 1 2 3 in three columns, even-money bets right, 0 on top and the 2:1 bets at the bottom; all 49 spots are 44px or more at 320 to 560px, nothing overlaps, no sideways scroll. The numbers flow into the grid in page order with `grid-auto-flow: row dense` and nth-child picks the column, so a change to the order the game appends its spots (zero, 36 numbers, 3 column bets, 3 dozens, 6 even-money bets) needs the same change in `css/app.css`. `.rt-grid .spot` is out of `KNOWN_LIMITS`. The Tab order follows the page order (3, 2, 1, 6, 5, 4 ...), not the picture; keyboard audit item covers it. 561 to 700px keeps the scaled wide table.
 - 2026-11-23: Keno cells are 45px or more at every phone width from 320px to 561px (7 columns from 394px, 6 from 345px, 5 below; the board scrolls down, never sideways). `.kn-cell` is out of `KNOWN_LIMITS`.
