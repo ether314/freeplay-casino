@@ -26,10 +26,17 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 2 backlog (each item names its check; take them in order)
 
-4. **Review lap 3 from `coinmatch3boost`.** Check: `shots --after coinmatch3boost --count 6` at 390 and 1280 px, look at
+4. **Review lap 4 from `bothbigboost`.** Check: `shots --after bothbigboost --count 6` at 390 and 1280 px, look at
    each, fix what is wrong, and move the cursor. A lap with nothing to fix still records what was looked at.
+5. **Hero eyebrow pill at 320 px.** Check: at 320 px the pill text is 11 px (not 10), and it does not overlap the hero
+   coin (screenshot of the lobby hero at 320 px, and the `hero-overlap` measurement in `$scratchpad`). The way there: a
+   two-line pill under 360 px, which is a visible design choice, so record it in the log when it is made.
+6. **Keyboard pass at phone width.** Check: `node tools/ui/audit.cjs keyboard --widths 390 --report FILE` is clean, or each
+   finding is fixed in `css/app.css` (a focus outline that a game removed, or a control Tab does not reach).
+7. **One command for every audit.** Check: `node tools/ui/audit.cjs all --report FILE` runs the layout, contrast and
+   keyboard checks in turn and exits 1 if any of them has a finding, so a lane can run it before a push.
 
-Review cursor: coinmatch3boost
+Review cursor: bothbigboost
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -46,6 +53,7 @@ Review cursor: coinmatch3boost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 3 (bigdieboost, bothbigboost, doubleheadsboost, majoritycoinsboost, odddieboost, tripleheadsboost, at 390 and 1280 px): clean on the screens looked at (Double Heads Boost and Majority Coins Boost at 390 px in full). Fix: the game note under the controls ends with one word alone on 32 of 188 games at 390 px ("money." on its own line). `.game p.hint { text-wrap: pretty }` leaves 0 (measured with the orphan script, `SEL='.game p.hint'`).
 - 2026-11-23: Section 2, item 4 done: lobby badges (NEW, BOOSTED, FREE PLAY) are 11px on phones (were 10px). Found on the way: the hero's "CRYPTO TOKENS · PLAY MONEY ONLY" pill (10px on phones) sat over the hero coin at 320 px, with the coin showing through the text. The pill background is now more opaque (rgba 20, 8, 50, 0.82). Known limit: the pill stays 10px on phones, because at 11px its one line is wider than the 320 px card; a two-line pill would fix it and is a separate decision.
 - 2026-11-23: Section 2, item 4 done: no visible text under 12 px at 390 px on any of 197 routes (the scan in `$scratchpad/textsize.cjs`). Phone rules in `css/app.css` for horse numbers, baccarat odds, pachinko bin labels, the wheel's table headers and the dice scale. The audit found a real miss on new games from main: Double Pick and Triple Pick faces were unstyled 30px buttons (tap targets). They are now 52px tiles on phones (`.dp-face`), with the chosen face shown filled gold. Layout audit clean on 197 screens and the lobby.
 - 2026-11-23: Section 2, item 4 (part): keno numbers on phones are 14 px (were 10 px at 390 px; the clamp in `keno.css`), and the small labels (`.label`, BET, BALANCE, TOTAL BET) are 12 px on phones (were 11 px). Keno text fits every cell at 320 to 561 px. Layout audit clean on 192 screens. Text-under-12 px scan: from 6 lines in keno and labels down to the five listed in item 4.
