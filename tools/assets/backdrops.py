@@ -740,9 +740,113 @@ def stack_svg():
 '''
 
 
+def gemstack_svg():
+    # Gem Stack: aurora over snowy mountains. Violet night sky with two soft ribbons of green and violet light across the upper half, stars, three layers of peaks at the bottom.
+    # Drawn at the canvas's own 360 x 540; js/backdrop.js paints it as a cover background, and the game's old sky gradient stays underneath as the fallback.
+    rng = random.Random(83)
+    w, h = 360, 540
+    stars = "".join(
+        f'<circle cx="{f(rng.uniform(0, w))}" cy="{f(rng.uniform(0, h * 0.66))}" r="{rng.choice([0.6, 0.8, 1.0, 1.3, 1.7])}" fill="{rng.choice(["#ffffff", "#ffffff", "#cfe6ff", "#ffe9a0"])}" opacity="{f(rng.uniform(0.25, 0.9))}"/>'
+        for _ in range(110)
+    )
+
+    def peaks(seed, base, hmin, hmax, step, fill, cap=None):
+        r = random.Random(seed)
+        pts = [(-10, base)]
+        x = -10.0
+        tops = []
+        while x < w + 20:
+            x += r.uniform(step * 0.6, step * 1.2)
+            top = base - r.uniform(hmin, hmax)
+            valley = base - r.uniform(0, hmin * 0.5)
+            pts.append((x - step * 0.3, valley))
+            pts.append((x, top))
+            tops.append((x, top))
+        pts.append((w + 20, base))
+        pts.append((w + 20, h))
+        pts.append((-10, h))
+        body = f'<polygon points="{" ".join(f(a) + "," + f(b) for a, b in pts)}" fill="{fill}"/>'
+        snow = ""
+        if cap:
+            for tx, ty in tops:
+                if ty < base - hmin * 1.1:
+                    snow += f'<polygon points="{f(tx)},{f(ty)} {f(tx - 13)},{f(ty + 20)} {f(tx - 4)},{f(ty + 16)} {f(tx + 2)},{f(ty + 24)} {f(tx + 8)},{f(ty + 15)} {f(tx + 14)},{f(ty + 21)}" fill="{cap}" opacity=".75"/>'
+        return body + snow
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#150d44"/><stop offset=".55" stop-color="#23197a"/><stop offset="1" stop-color="#0b0630"/></linearGradient>
+<linearGradient id="rib1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#37e8c4" stop-opacity="0"/><stop offset=".35" stop-color="#37e8c4" stop-opacity=".55"/><stop offset=".7" stop-color="#8a5cff" stop-opacity=".5"/><stop offset="1" stop-color="#8a5cff" stop-opacity="0"/></linearGradient>
+<linearGradient id="rib2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6fc1" stop-opacity="0"/><stop offset=".4" stop-color="#8a5cff" stop-opacity=".45"/><stop offset=".8" stop-color="#37e8c4" stop-opacity=".4"/><stop offset="1" stop-color="#37e8c4" stop-opacity="0"/></linearGradient>
+<filter id="aur" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="13"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="12"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .04 0"/></filter>
+</defs>
+<rect width="{w}" height="{h}" fill="url(#sky)"/>
+<g>{stars}</g>
+<g filter="url(#aur)">
+<path d="M-20 170 C60 90 120 210 200 150 S320 70 390 130 L390 190 C320 130 250 230 190 200 S60 150 -20 230 Z" fill="url(#rib1)"/>
+<path d="M-20 270 C70 200 140 300 220 240 S330 190 390 240 L390 280 C320 235 250 320 200 300 S80 250 -20 320 Z" fill="url(#rib2)"/>
+</g>
+<mask id="cres"><rect width="{w}" height="{h}" fill="#fff"/><circle cx="71" cy="59" r="13" fill="#000"/></mask>
+<circle cx="64" cy="64" r="15" fill="#fff6d8" opacity=".85" mask="url(#cres)"/>
+<g>{peaks(2, 470, 70, 150, 54, "#251c7e", "#dfe9ff")}</g>
+<g>{peaks(4, 500, 40, 100, 46, "#14105a")}</g>
+<g>{peaks(6, 530, 22, 60, 38, "#0a0834")}</g>
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
+def breaker_svg():
+    # Gem Breaker: a synthwave horizon. Deep violet sky with stars, a striped sun low behind the middle, a dark ridge on the horizon, and a glowing perspective grid under the paddle.
+    # 360 x 540, the canvas's own size; the bricks sit in the sky above, the ball and paddle cross the sun and grid.
+    rng = random.Random(97)
+    w, h = 360, 540
+    hz = 430  # the horizon
+    stars = "".join(
+        f'<circle cx="{f(rng.uniform(0, w))}" cy="{f(rng.uniform(0, hz * 0.8))}" r="{rng.choice([0.6, 0.8, 1.0, 1.4])}" fill="{rng.choice(["#ffffff", "#cfe6ff", "#ffd0f0"])}" opacity="{f(rng.uniform(0.25, 0.85))}"/>'
+        for _ in range(90)
+    )
+    vlines = "".join(f'<line x1="{w / 2}" y1="{hz}" x2="{f(w / 2 + i * 70)}" y2="{h}" stroke="#ff6fc1" stroke-width="1.2" opacity=".42"/>' for i in range(-9, 10))
+    hlines = "".join(
+        f'<line x1="0" y1="{f(hz + (h - hz) * (k / 6) ** 1.8)}" x2="{w}" y2="{f(hz + (h - hz) * (k / 6) ** 1.8)}" stroke="#7be8ff" stroke-width="1.2" opacity=".34"/>'
+        for k in range(1, 7)
+    )
+    # stripes cut out of the sun: thin near the top, thick near the horizon
+    cuts = "".join(f'<rect x="0" y="{f(hz - 8 - i * 17 + i * i * 0.9)}" width="{w}" height="{f(2 + i * 1.7)}" fill="#000"/>' for i in range(0, 7))
+    ridge = [(0, hz - 12)]
+    x = 0.0
+    r = random.Random(5)
+    while x < w:
+        x += r.uniform(14, 34)
+        ridge.append((x, hz - r.uniform(6, 34)))
+    ridge += [(w, hz), (0, hz)]
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120a3a"/><stop offset=".55" stop-color="#2a1170"/><stop offset=".8" stop-color="#5a1a86"/><stop offset="1" stop-color="#0b0524"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset=".55" stop-color="#ff6fa8"/><stop offset="1" stop-color="#9a35d8"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0f58"/><stop offset="1" stop-color="#06031a"/></linearGradient>
+<mask id="stripes"><rect width="{w}" height="{h}" fill="#fff"/>{cuts}</mask>
+<filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .04 0"/></filter>
+<clipPath id="above"><rect width="{w}" height="{hz}"/></clipPath>
+</defs>
+<rect width="{w}" height="{h}" fill="url(#sky)"/>
+<g>{stars}</g>
+<g clip-path="url(#above)"><circle cx="{w / 2}" cy="{hz - 10}" r="150" fill="#ff6fc1" opacity=".35" filter="url(#blur)"/>
+<g mask="url(#stripes)" opacity=".62"><circle cx="{w / 2}" cy="{hz - 10}" r="118" fill="url(#sun)"/></g></g>
+<polygon points="{" ".join(f(a) + "," + f(b) for a, b in ridge)}" fill="#0d0733"/>
+<rect y="{hz}" width="{w}" height="{h - hz}" fill="url(#floor)"/>
+<line x1="0" y1="{hz}" x2="{w}" y2="{hz}" stroke="#ff9ad8" stroke-width="2" opacity=".8"/>
+<g>{vlines}</g><g>{hlines}</g>
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
 def main():
     os.makedirs(ASSETS, exist_ok=True)
-    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-catch.svg", catch_svg()), ("bg-stack.svg", stack_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg()), ("bg-stadium.svg", stadium_svg()), ("bg-pitch.svg", pitch_svg()), ("bg-marbles.svg", marbles_svg()), ("bg-dice.svg", dice_svg())) + tuple((f"bg-sin-{n}.svg", sin_svg(n)) for n in SIN_THEMES):
+    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-catch.svg", catch_svg()), ("bg-stack.svg", stack_svg()), ("bg-gemstack.svg", gemstack_svg()), ("bg-breaker.svg", breaker_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg()), ("bg-stadium.svg", stadium_svg()), ("bg-pitch.svg", pitch_svg()), ("bg-marbles.svg", marbles_svg()), ("bg-dice.svg", dice_svg())) + tuple((f"bg-sin-{n}.svg", sin_svg(n)) for n in SIN_THEMES):
         path = os.path.join(ASSETS, name)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(svg)
