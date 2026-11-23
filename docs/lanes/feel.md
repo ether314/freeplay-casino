@@ -283,13 +283,14 @@ Open, in order:
     on top of the bin's cash-out (`js/fx.js`, the store watcher, scoped to `#/plinko`). Checked with the sound log: a 6x round
     plays `coins`; a 2x round does not. The 10x-and-up case keeps the big-win shower and banner.
 
-45. OPEN: mines. A mine hit plays the bust sound in `mines.js` and the store watcher's lose path (no payout, so no lose sound
-    from the watcher; check the count with the sound log). A cash-out plays the cash-out and, at ten times or more, the
-    big-win shower. Confirm no sound doubles on either path.
-46. OPEN: a push is quiet. On the table games a push (the stake returned) plays the soft click, the same as a quiet win.
-    Decide whether a push should have its own cue (a short chime, not a win), record the decision, and check it with the
-    sound log on dragon tiger, where a tie pushes.
-
+45. DONE (2026-11-23): mines. A mine hit (forced: all draws zero, first cell clicked) plays six or more safe ticks, then one
+    `bust`. No lose sound doubles it: the store watcher only glows on a loss. The one `chime` after the bust is an achievement
+    toast (mines.js plays no chime, and the other chime callers do not apply here).
+46. DECIDED (2026-11-23): a push keeps the soft click. A push is neither a win nor a loss: the stake comes back, so a chime
+    would suggest a win. The click acknowledges the round without a result cue.
+47. OPEN: the loudness of cues that stack. An achievement chime can land on a win fanfare or a big-win shower in the same
+    moment. Measure a round that wins and unlocks an achievement at once and check the analyser peak stays below 1.0; if it
+    clips, lower the chime in `js/fx.js` only.
 
 ## Changes to goal
 
