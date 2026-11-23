@@ -290,6 +290,16 @@ new MutationObserver(() => {
   shownLevel = n;
 }).observe(document.body, { subtree: true, childList: true, characterData: true });
 
+// ---- keno: a drawn ball that is one of your picks rings a chime (the others keep the draw tick) ----
+// keno.js appends each drawn number as `.kn-ball`, with class `hit` when it matches a pick.
+new MutationObserver((records) => {
+  for (const r of records) {
+    for (const node of r.addedNodes) {
+      if (node.nodeType === 1 && node.classList?.contains('kn-ball') && node.classList.contains('hit')) sfx('chime', 2);
+    }
+  }
+}).observe(document.body, { subtree: true, childList: true });
+
 // ---- reaction: a chime when the pad turns green, so the player knows to tap ----
 // quick-draw.js sets class `go` on the pad (`.qd-pad`) at the moment to tap; the change is the cue.
 new MutationObserver((records) => {
