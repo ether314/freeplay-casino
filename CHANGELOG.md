@@ -1498,6 +1498,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Recent achievements:** the Progress page names the three most recent unlocks.
 - **Dated export:** the progress file is named with the date it was saved.
 - **Achievement progress:** locked count-based achievements show how far they have got, for example "12 of 100 rounds".
+- **This visit:** the lobby card says how much XP this visit has added and how many table rounds.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)

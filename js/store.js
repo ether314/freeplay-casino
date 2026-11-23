@@ -146,6 +146,8 @@ let state = load();
 let currentGame = null; // which game or mini-game is open, so chip history can say where a bet was placed
 const listeners = new Set();
 const session = { wagered: 0, won: 0, rounds: 0, seconds: 0, lastRealityAt: 0, fast: 0, auto: 0 };
+// The XP at the start of this visit, so the lobby can say what this visit has added. A reload starts it again.
+let sessionStartXp = state.xp;
 let unsavedSeconds = 0;
 
 function save() {
@@ -165,6 +167,8 @@ function log(k, a) {
 
 export const getState = () => rollover(state);
 export const getSession = () => ({ ...session, net: session.won - session.wagered });
+/** XP added since this page loaded (never negative: a reset starts the count again). */
+export const sessionXp = () => Math.max(0, state.xp - sessionStartXp);
 export function subscribe(fn) {
   listeners.add(fn);
   return () => listeners.delete(fn);
@@ -394,6 +398,7 @@ export function setSetting(key, value) {
 /** Clears XP and level, chip history, arcade bests and the daily bonus day. Keeps the balance, limits, breaks,
  *  lifetime stats and achievements, so this cannot be used to get around the self-limits. */
 export function resetProgress() {
+  sessionStartXp = 0;
   state.xp = 0;
   state.history = [];
   state.arcade = { best: {}, plays: 0, counts: {}, recent: {} };
