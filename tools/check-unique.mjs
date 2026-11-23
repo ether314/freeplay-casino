@@ -1,5 +1,6 @@
 // Checks that each lobby game is listed once. Catches the duplicate-entry mistake: the same game id in GAMES twice,
-// the same module imported under two names, a TRACK_FOR key set twice, or a BADGE key set twice. Exits 1 on a duplicate.
+// the same module imported under two names, a TRACK_FOR key set twice, a BADGE key set twice, or a README game row named twice.
+// Exits 1 on a duplicate.
 // Usage: node tools/check-unique.mjs
 import fs from 'fs';
 import path from 'path';
@@ -19,6 +20,7 @@ function dupes(label, values) {
 
 const main = read('js/main.js');
 const lobby = read('js/lobby.js');
+const readme = read('README.md');
 
 const ids = [...main.matchAll(/\{ id: '([a-z0-9]+)'/g)].map((m) => m[1]);
 const modules = [...main.matchAll(/^import \* as \w+ from '(\.\/games\/[^']+)';/gm)].map((m) => m[1]);
@@ -26,7 +28,10 @@ const tracks = [...main.matchAll(/^TRACK_FOR\.([a-z0-9]+) = /gm)].map((m) => m[1
 const badgeBlock = lobby.match(/const BADGE = \{([^}]*)\}/);
 const badges = badgeBlock ? [...badgeBlock[1].matchAll(/([a-z0-9]+): '/g)].map((m) => m[1]) : [];
 
+const rowNames = readme.split('\n').filter((l) => l.startsWith('| ') && !l.startsWith('| Game ') && !l.startsWith('|---')).map((l) => l.split('|')[1].trim());
+
 const nIds = dupes('GAMES id', ids);
+const nRows = dupes('README game row', rowNames);
 const nModules = dupes('module import', modules);
 dupes('TRACK_FOR key', tracks);
 dupes('BADGE key', badges);
@@ -35,4 +40,4 @@ if (problems.length) {
   for (const p of problems) console.log('FAIL  ' + p);
   process.exit(1);
 }
-console.log(`every lobby id is listed once: ${nIds} game ids, ${nModules} modules, ${tracks.length} track keys, ${badges.length} badge keys`);
+console.log(`every lobby id and README row is listed once: ${nIds} game ids, ${nModules} modules, ${tracks.length} track keys, ${badges.length} badge keys, ${nRows} README rows`);
