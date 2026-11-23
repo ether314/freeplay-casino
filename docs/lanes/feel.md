@@ -417,17 +417,20 @@ Open, in order:
     Exactly Two and Exactly Two Boost now play Heads or Tails (the coin rule takes `exactlytwo`); Face Cards, Odd Three and Rising
     Three play Card Room (anchored names in the card rule). Dice Hall keeps the seven true dice games: boostdice, chuckaluck, craps,
     dice, fourdice, fourdiceboost, sicbo. No new track. Check: `node tools/playtest/tracks.cjs`, 20 routes, none failed; Dice Hall 0.242, Dice Rally 0.259.
-82. OPEN: an achievement unlock sound. When a new achievement appears, `js/fx.js` plays one `chime` and a short sparkle, once per
-    unlock and never on page load. First read how an unlock shows on the page (`js/features/`, the features lane's files). Check: a
-    headless run that seeds one unlocked achievement, then unlocks a second, logs exactly one `chime` in `window.__sfxLog`.
+82. DONE (2026-11-23), a duplicate of item 12: the achievement chime and sparkles already live in `js/fx.js` (the toast watcher).
+    Nothing changed. Dropped from the open list.
 83. OPEN: each sin's seal has its own chime (the part of item 79 not yet done). `js/fx.js` already watches the seal images; it needs
     the sin's name from the cabinet to pick a different sound or argument. Check: a forced-win headless run over the seven sin routes
     logs one chime per sin, and no two sins log the same argument.
-84. OPEN: the Hold & Win bonus ends with a cue. When the spin button's text leaves BONUS, `js/fx.js` plays one `bonus` sound, once
-    per bonus, and nothing on an ordinary spin. Check: a headless run that forces the bonus to end logs exactly one `bonus` in
-    `window.__sfxLog`, and a normal spin logs none.
+84. DONE (2026-11-23): the Hold & Win bonus ends with a payout rattle. When the spin button's text leaves BONUS, `js/fx.js` plays
+    one `coins` (16), once. The entry keeps the game's own `bonus` fanfare, so nothing doubles there. The first version planned a
+    second `bonus`; dropped, because the start already plays one. Check: `node tools/playtest/bonusend.cjs` (entry 0, end 1, repeat 0).
 85. OPEN: a loudness guard. `tools/playtest/tracks.cjs` measures two loops; extend it to every track in `TRACKS`, and make it exit 1
     if a track's mean is above 0.35 or below 0.2. Check: it lists one mean per track and finishes in under three minutes.
+86. OPEN: the new cues obey the mute. With sound off (the M key), the Hold & Win payout rattle, the achievement chime and a
+    family loop's start (Dice Rally, Card Room) make no sound: `getLevel()` stays at 0 through each. Check: a headless run that
+    turns sound off, triggers the three, and reads the level after each. Mute was measured earlier on the unlock chime (item 18:
+    0.02 with sound off, 0.39 on), so this extends that check to the new cues.
 
 
 ## Changes to goal

@@ -461,8 +461,10 @@ document.addEventListener('pointerdown', (e) => {
   if (location.hash === '#/stack' && e.target?.closest?.('.mg-board')) sfx('stop');
 }, true);
 
-// ---- Hold & Win: the vault's spin button reads BONUS while the bonus runs; the music changes to a faster copy ----
-// vaultrush.js and vault3d.js set the spin button's text to BONUS when the feature starts, and back when it ends.
+// ---- Hold & Win: the vault's spin button reads BONUS while the bonus runs; the music changes to a faster copy, and a payout
+// rattle sounds when the bonus is over ----
+// vaultrush.js and vault3d.js set the spin button's text to BONUS when the feature starts, and back when it ends. The start
+// already plays the game's own `bonus` fanfare, so the end plays a coin rattle instead, not a second fanfare.
 let inBonus = false;
 new MutationObserver(() => {
   const btn = document.querySelector('.btn-spin');
@@ -472,9 +474,14 @@ new MutationObserver(() => {
   }
   const now = (btn.textContent || '').trim() === 'BONUS';
   if (now === inBonus) return;
+  const ended = inBonus && !now;
   inBonus = now;
-  if (now) setTrack('vaultbonus');
-  else if (location.hash === '#/vaultrush' || location.hash === '#/vaultboost') setTrack('vault');
+  if (now) {
+    setTrack('vaultbonus');
+    return;
+  }
+  if (ended) sfx('coins', 16);
+  if (location.hash === '#/vaultrush' || location.hash === '#/vaultboost') setTrack('vault');
 }).observe(document.body, { subtree: true, childList: true, characterData: true });
 
 // ---- star scatter: a win made only of stars (or a sin's seal) sparkles over the reels ----
