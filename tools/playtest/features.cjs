@@ -1141,6 +1141,10 @@ const scenarios = {
     await open(fresh, t.base, '#/arcade');
     const none = (await fresh.locator('.arcade-totals').textContent()) || '';
     t.check('with no plays the totals say so', none === 'No plays yet.', none);
+    const firstsSeeded = (await page.locator('.arcade-firsts').textContent()) || '';
+    t.check('the first plays left: seven untried games, 15 XP each', firstsSeeded === '7 first plays left: 15 XP each.', firstsSeeded);
+    const firstsNone = (await fresh.locator('.arcade-firsts').textContent()) || '';
+    t.check('a new player has nine first plays left', firstsNone === '9 first plays left: 15 XP each.', firstsNone);
   },
 
   async arcadeach(t) {
