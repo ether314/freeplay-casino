@@ -1,54 +1,42 @@
-// Red Dog: two cards are dealt face up. A pair, or two neighbours in rank, pushes (the stake back). Otherwise a third card
-// wins if its rank lies strictly between the two, paying by the spread. Return 96.0007%, exact over every deal
-// (tools/simulate-reddog.mjs).
+// Red Dog: two cards face up. Same rank pays 5:1, adjacent ranks push, otherwise a third card can land between them
+// for a spread that pays by the gap. Rules and spread are in reddog-math.js; tools/simulate-reddog.mjs enumerates every
+// three-card draw: 96.0014%.
 import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
-import { randInt } from '../rng.js';
+import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { RANKS, SUITS, rankOf, suitOf } from './cardrun-math.js';
-import { PAY, pushes, spreadOf, returnFor } from './reddog-math.js';
+import { resolve, returnFor, SPREAD, SAME_RANK, BOOST_SPREAD, BOOST_SAME_RANK } from './reddog-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
-const DRAW_MS = 700;
-// Card faces are sized inline, because the card styles in css/ belong to the other lanes.
-const FACE = 'width:76px;height:108px;display:grid;place-items:center;border-radius:12px;background:#fffdf6;box-shadow:inset 0 0 0 2px #cdbb8a,0 10px 20px rgba(0,0,0,.4);font-family:var(--display);font-size:28px;line-height:1;';
-const BACK = 'width:76px;height:108px;display:grid;place-items:center;border-radius:12px;background:repeating-linear-gradient(45deg,#2b2a6e 0 8px,#3f3e8f 8px 16px);box-shadow:0 10px 20px rgba(0,0,0,.4);';
+const SUITS = ['♠', '♥', '♦', '♣'];
+const RANK = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+const CARD_MS = 380;
+// Cards are sized inline to fit a phone row (the card styles in css/hilo.css are for one big card).
+const SIZE = 'width:78px;height:116px;padding:6px 8px;';
 
-/** The base game: a third card between the first two pays by the spread, a 96% return. */
-export function mount(root, ctx) {
-  return mountRedDog(root, ctx, {
-    table: PAY,
-    title: 'Red Dog',
-    subtitle: 'Three cards · 96% return',
-    note: 'Two cards are dealt face up. A pair, or two cards next to each other in rank, pushes and the stake comes back. Otherwise a third card is drawn: if its rank lies strictly between the two, it pays by the number of ranks between them, from 8.17 to 1 for one down to 0.2 to 1 for eleven. Anything else loses. Ace is high. The return is 96.00% on average. Play money.',
-  });
-}
+const cardEl = (c) => h('div', { class: 'hl-card flip-in' + (Math.floor(c / 13) === 1 || Math.floor(c / 13) === 2 ? ' red' : ''), style: SIZE, 'aria-label': `${RANK[c % 13]} of ${['spades', 'hearts', 'diamonds', 'clubs'][Math.floor(c / 13)]}` }, h('span', { class: 'hl-r', style: 'font-size:28px', text: RANK[c % 13] }), h('span', { class: 'hl-s', style: 'font-size:22px', text: SUITS[Math.floor(c / 13)] }));
+const ghost = () => h('div', { class: 'hl-slot', style: 'width:78px;height:116px' }, h('div', { class: 'hl-card ghost', style: SIZE }));
 
-/** Shared by Red Dog (96%) and its player-favored variant: same deal and rule, different pays and labels. */
-export function mountRedDog(root, ctx, { table, title, subtitle, note }) {
+/** Shared by Red Dog (96%) and Red Dog Boost (102%): same table, different spread, same-rank payout and labels. */
+export function mountRedDog(root, ctx, { spread, same, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
   const offSpace = onSpace(() => deal());
 
-  const backEl = () => h('div', { class: 'pr-back', style: BACK });
-  const slots = [0, 1, 2].map(() => h('div', { class: 'pr-slot' }, backEl()));
-  const message = h('div', { class: 'dice-message', text: 'Set your stake, then deal.' });
+  let slots = [ghost(), ghost(), ghost()];
+  const rowEl = h('div', { class: 'hl-row', style: 'flex-wrap:nowrap;gap:10px' }, slots);
+  const show = () => rowEl.replaceChildren(...slots);
+  const message = h('div', { class: 'dice-message', text: 'Set your stake, then deal two cards.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
-
-  /** A face-up card: rank and suit, red for hearts and diamonds. */
-  const faceEl = (card) => {
-    const red = suitOf(card) === 1 || suitOf(card) === 2;
-    return h('div', { class: 'pr-card', style: FACE + (red ? 'color:#b3261e;' : 'color:#1a1a1a;'), text: nameOf(card) });
-  };
-  const nameOf = (card) => RANKS[rankOf(card)] + SUITS[suitOf(card)];
+  const payRows = [`Same rank · ${same}:1`, 'Adjacent ranks · push', `Gap 1 · ${spread[1]}:1`, `Gap 2 · ${spread[2]}:1`, `Gap 3 · ${spread[3]}:1`, 'Outside or on an edge · lose'].map((text) => h('span', { class: 'ck-pay', text }));
 
   function setBet(v) {
     if (busy) return;
@@ -65,21 +53,6 @@ export function mountRedDog(root, ctx, { table, title, subtitle, note }) {
     chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
   }
 
-  /** Two different cards from a fresh 52-card deck. */
-  function drawTwo() {
-    const a = randInt(52);
-    let b = randInt(52);
-    while (b === a) b = randInt(52);
-    return [a, b];
-  }
-
-  /** A third card, different from the first two. */
-  function drawThird(a, b) {
-    let c = randInt(52);
-    while (c === a || c === b) c = randInt(52);
-    return c;
-  }
-
   async function deal() {
     if (busy) return;
     if (!ctx.ensurePlayable()) return;
@@ -90,43 +63,54 @@ export function mountRedDog(root, ctx, { table, title, subtitle, note }) {
     paint();
     message.className = 'dice-message';
     message.textContent = 'Dealing…';
-    slots.forEach((s) => s.replaceChildren(backEl()));
-    const [a, b] = drawTwo();
-    for (const [i, card] of [[0, a], [1, b]]) {
-      if (!reducedMotion()) await sleep(DRAW_MS / 2);
-      slots[i].replaceChildren(faceEl(card));
-      sfx('flip');
+    slots = [ghost(), ghost(), ghost()];
+    show();
+    const deck = shuffle(Array.from({ length: 52 }, (_, i) => i));
+    const [c1, c2, c3] = deck;
+    const first = resolve(c1, c2, -1, spread, same);
+    const reveal = (i, c) => {
+      slots[i] = cardEl(c);
+      show();
+    };
+    reveal(0, c1);
+    sfx('card');
+    await sleep(CARD_MS);
+    reveal(1, c2);
+    sfx('card');
+    await sleep(CARD_MS);
+    // A third card is drawn only when the first two can spread (not a same rank, not adjacent).
+    let res = first;
+    if (first.kind !== 'same' && first.kind !== 'push') {
+      await sleep(reducedMotion() ? 0 : 300);
+      reveal(2, c3);
+      sfx('card');
+      await sleep(CARD_MS);
+      res = resolve(c1, c2, c3, spread, same);
     }
-    const pushed = pushes(a, b);
-    const c = pushed ? 0 : drawThird(a, b);
-    if (!pushed) {
-      if (!reducedMotion()) await sleep(DRAW_MS / 2);
-      slots[2].replaceChildren(faceEl(c));
-      sfx('flip');
-    }
-    const ret = returnFor(stake, a, b, c, table);
+    const ret = returnFor(stake, res);
     if (ret > 0) store.payout(ret);
     store.finishRound();
-    const label = pushed ? `${nameOf(a)} · ${nameOf(b)}` : `${nameOf(a)} · ${nameOf(b)} · ${nameOf(c)}`;
-    const between = spreadOf(a, b);
-    if (pushed) {
+    const name = { same: 'Same rank', push: 'Adjacent ranks, push', spread: 'Spread', lose: 'Outside the pair' }[res.kind];
+    if (res.kind === 'push') {
       sfx('click');
       message.className = 'dice-message';
-      message.textContent = `${label}. ${rankOf(a) === rankOf(b) ? 'A pair' : 'Neighbours'} push. Stake back.`;
+      message.textContent = 'Adjacent ranks. Your stake comes back.';
     } else if (ret === 0) {
       sfx('lose');
       message.className = 'dice-message lose';
-      message.textContent = `${label}. Outside the two. Not this time.`;
+      message.textContent = `${name}. Not this time.`;
     } else if (isQuietWin(ret, stake)) {
       sfx('click');
       message.className = 'dice-message';
-      message.textContent = `${label}. ${quietLine(ret, stake)}.`;
+      message.textContent = `${name}. ${quietLine(ret, stake)}.`;
     } else {
-      sfx('cashout');
+      sfx('win');
       message.className = 'dice-message win';
-      message.textContent = `${label}. ${between} ${between === 1 ? 'rank' : 'ranks'} between! You win ${fmt(ret - stake)}.`;
-      coinShower(80);
-      if (ret >= 10 * stake) winBanner('RED DOG', ret - stake);
+      message.textContent = `${name}! You win ${fmt(ret - stake)}.`;
+      if (res.mult >= 3) {
+        coinShower(70);
+        if (ret >= 10 * stake) winBanner(res.kind === 'same' ? 'RED DOG' : 'BIG SPREAD', ret - stake);
+      }
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
@@ -134,16 +118,20 @@ export function mountRedDog(root, ctx, { table, title, subtitle, note }) {
   }
 
   paint();
-  const paying = Object.keys(table).map(Number).sort((x, y) => x - y);
   root.append(
     h(
       'section',
       { class: 'game reddog' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
-      h('div', { class: 'rd-table', style: 'display:flex;gap:12px;justify-content:center;margin:14px 0' }, slots),
+      rowEl,
       message,
-      h('div', { class: 'ck-pays' }, paying.map((s) => h('span', { class: 'ck-pay', text: `${s} ${s === 1 ? 'rank' : 'ranks'} between · ${table[s]}×` })), h('span', { class: 'ck-pay', text: 'Pair or neighbours · push' })),
-      h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
+      h('div', { class: 'ck-pays' }, payRows),
+      h(
+        'div',
+        { class: 'bj-panel' },
+        chipRow,
+        h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn),
+      ),
       h('p', { class: 'hint', text: note }),
     ),
   );
@@ -152,4 +140,14 @@ export function mountRedDog(root, ctx, { table, title, subtitle, note }) {
       offSpace();
     },
   };
+}
+
+export function mount(root, ctx) {
+  return mountRedDog(root, ctx, {
+    spread: SPREAD,
+    same: SAME_RANK,
+    title: 'Red Dog',
+    subtitle: 'Card spread · 96% return',
+    note: 'Two cards, then a third if the first two can spread. Your third card has to land strictly between them. The wider the gap, the bigger the payout. Return is 96% on average. Play money.',
+  });
 }

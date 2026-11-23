@@ -1,37 +1,45 @@
-// Exact check of Red Dog: enumerates every ordered pair of distinct first cards (2,652). A pair or two neighbours push and
-// need no third card. Every other pair is averaged over the 50 cards that can come third. The rule and pays come from
-// js/games/reddog-math.js. Run: node tools/simulate-reddog.mjs
-import { pushes, returnFor, PAY, BOOST_PAY } from '../js/games/reddog-math.js';
+// Exact check of Red Dog: enumerates every ordered two-card deal (52 × 51) and every third card from the 50 left.
+// The rules and spread come from js/games/reddog-math.js, the same code the game runs.
+// A same-rank or adjacent pair never draws a third card, so it stands for all 50 possible third cards.
+import { resolve, returnFor, BOOST_SPREAD, BOOST_SAME_RANK } from '../js/games/reddog-math.js';
 
-const STAKE = 100;
-let pairs = 0;
-let pushed = 0;
-let base = 0;
-let boost = 0;
-for (let a = 0; a < 52; a++) {
+const TOTAL = 52 * 51 * 50; // every ordered (first, second, third) draw, all equally likely
+let back = 0; // units returned for a $1.00 stake (100 units)
+const counts = { same: 0, push: 0, spread: 0, lose: 0 };
+for (let a = 0; a < 52; a++)
   for (let b = 0; b < 52; b++) {
     if (a === b) continue;
-    pairs++;
-    if (pushes(a, b)) {
-      pushed++;
-      base += STAKE;
-      boost += STAKE;
+    const pair = resolve(a, b, -1);
+    if (pair.kind === 'same' || pair.kind === 'push') {
+      counts[pair.kind] += 50;
+      back += returnFor(100, pair) * 50;
       continue;
     }
-    let baseSum = 0;
-    let boostSum = 0;
-    let thirds = 0;
     for (let c = 0; c < 52; c++) {
       if (c === a || c === b) continue;
-      thirds++;
-      baseSum += returnFor(STAKE, a, b, c, PAY);
-      boostSum += returnFor(STAKE, a, b, c, BOOST_PAY);
+      const res = resolve(a, b, c);
+      counts[res.kind]++;
+      back += returnFor(100, res);
     }
-    base += baseSum / thirds;
-    boost += boostSum / thirds;
   }
-}
-const pct = (total) => (total / (pairs * STAKE)) * 100;
-console.log(`first two cards: ${pairs} ordered pairs, ${pushed} push (a pair or neighbours in rank)`);
-console.log(`Red Dog return: ${pct(base).toFixed(4)}%  (exact: over every deal, 52 × 51 × 50)`);
-console.log(`Red Dog Boost return: ${pct(boost).toFixed(4)}%  (exact: over every deal, 52 × 51 × 50)`);
+const sum = Object.values(counts).reduce((x, y) => x + y, 0);
+console.log(`three-card draws: ${TOTAL.toLocaleString('en-US')} (counted ${sum.toLocaleString('en-US')})`);
+console.log(`same rank ${counts.same}, adjacent push ${counts.push}, spread ${counts.spread}, lose ${counts.lose}`);
+console.log(`Red Dog return: ${((back / 100 / TOTAL) * 100).toFixed(4)}%`);
+
+// Player-favoured variant: the same draws on the boosted spread and same-rank payout.
+let boostBack = 0;
+for (let a = 0; a < 52; a++)
+  for (let b = 0; b < 52; b++) {
+    if (a === b) continue;
+    const pair = resolve(a, b, -1, BOOST_SPREAD, BOOST_SAME_RANK);
+    if (pair.kind === 'same' || pair.kind === 'push') {
+      boostBack += returnFor(100, pair) * 50;
+      continue;
+    }
+    for (let c = 0; c < 52; c++) {
+      if (c === a || c === b) continue;
+      boostBack += returnFor(100, resolve(a, b, c, BOOST_SPREAD, BOOST_SAME_RANK));
+    }
+  }
+console.log(`Red Dog Boost return: ${((boostBack / 100 / TOTAL) * 100).toFixed(4)}%`);
