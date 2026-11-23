@@ -3,7 +3,16 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
-## Art lane: Gem Rush has its own sounds and three tunes
+## Art lane: Gem Rush moves: settling gems, light sweeps, streaks and a rumble
+
+- A symbol settles as its reel stops (a swell that falls back, one row after the next), and a band of light sweeps the drum.
+- The reels streak while they turn, and the frame's bulbs race.
+- A big win (10 times the bet or more) rumbles the cabinet for about two seconds.
+- The star scatter turns over, and the crown wild flares while it wins.
+- Every animation is switched off by reduced motion.
+- Change: `css/motion.css` (the feel lane's file, additive, scoped to `.machine-gem-rush`) and `js/games/slots.js` (a `data-sym` on each sprite, and the `.big-win` class).
+- Checked: `tools/playtest/gem-rush-machine.cjs`: the streak on a turning reel, the sweep on a landing one, all six keyframes loaded, and the rumble on a big win. Not checked: how the motion feels at speed on a real phone.
+
 
 - Sounds: the drum ratchets while it turns, each reel knocks as it stops (pitched up from left to right), a win rings the top gem and stings by its size (x3, x10, x30), a star scatter sparkles, and the crown wild plays a short royal fanfare.
 - Music: Gem Rush picks one of three tunes each time it opens: the Gem Rush Anthem, Crown Rush (a bright G-major march) or Jackpot Swing (a shuffle with seventh chords and a vibes lead). Other games keep their track.
