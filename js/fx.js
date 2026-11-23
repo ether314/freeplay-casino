@@ -260,8 +260,8 @@ new MutationObserver((records) => {
       sfx('coin');
       mgPop(sc, 'mg-pop');
     } else if (n > 0) {
-      sfx('lose');
-      mgPop(sc, 'mg-hurt');
+      // a drop is neutral: a slow reaction and a whack bomb both lower the score, and the watcher cannot tell them apart
+      sfx('click');
     }
   }
   mgLast = n;
