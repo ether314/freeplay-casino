@@ -9,6 +9,7 @@
 //   node tools/ui/audit.cjs --quick               lobby and dialogs only
 //   node tools/ui/audit.cjs --report FILE         also write the report to FILE and end it with "DONE exit=N" (for background runs)
 //   node tools/ui/audit.cjs contrast --report FILE  text under WCAG AA on the pixels behind it, at 390 and 1280 px (about 3 min)
+//   node tools/ui/audit.cjs keyboard --report FILE  every control reached with Tab, each with a focus style (about 2 min)
 //   node tools/ui/audit.cjs list                  every game route id, in lobby order
 //   node tools/ui/audit.cjs shots --after keno --count 6 --out DIR     screenshots for the review loop
 //   node tools/ui/audit.cjs shots --ids lobby,slots --widths 390,1280 --out DIR
@@ -390,6 +391,77 @@ async function contrast(browser, base) {
   return { findings, screens };
 }
 
+// keyboard: every visible control reachable with Tab, and each one showing a visible outline when it has keyboard focus. The
+// Tab key is pressed from the top of each screen until every control has been visited or the screen runs out of Tab stops.
+// A focused control with no outline (the global focus ring is removed or overridden) is reported; so is one Tab never reaches.
+const markControls = () => {
+  const sel = 'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"]), [role="button"], [role="link"]';
+  const found = [];
+  for (const el of document.querySelectorAll(sel)) {
+    if (el.disabled || el.closest('[hidden],[inert],[aria-hidden="true"]')) continue;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || !el.getClientRects().length) continue;
+    const n = found.length;
+    el.setAttribute('data-kbd', String(n));
+    found.push({ n, tag: el.tagName.toLowerCase(), text: (el.getAttribute('aria-label') || el.textContent || el.getAttribute('placeholder') || el.id || '').trim().replace(/\s+/g, ' ').slice(0, 40) });
+  }
+  return found;
+};
+const focusLook = () => {
+  const el = document.activeElement;
+  const cs = getComputedStyle(el);
+  return { k: el.getAttribute('data-kbd'), ring: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0 };
+};
+async function keyboardOf(page, where) {
+  const found = [];
+  const controls = await page.evaluate(markControls);
+  if (!controls.length) return found;
+  await page.evaluate(() => document.activeElement && document.activeElement.blur());
+  const reached = new Map();
+  for (let i = 0; i < controls.length + 8; i++) {
+    await page.keyboard.press('Tab');
+    const f = await page.evaluate(focusLook);
+    if (f.k === null) continue; // focus is outside the controls (the browser chrome or the body)
+    const k = Number(f.k);
+    if (!reached.has(k)) reached.set(k, f.ring);
+    else if (f.ring) reached.set(k, true);
+    if (reached.size === controls.length && i > controls.length) break;
+  }
+  const tag = (c) => `${c.tag} "${c.text}"`;
+  const unreached = controls.filter((c) => !reached.has(c.n));
+  for (const c of unreached.slice(0, 6)) found.push(`keyboard ${where.padEnd(24)} Tab never reaches ${tag(c)}`);
+  if (unreached.length > 6) found.push(`keyboard ${where.padEnd(24)} ... and ${unreached.length - 6} more not reached`);
+  const noRing = controls.filter((c) => reached.has(c.n) && !reached.get(c.n));
+  for (const c of noRing.slice(0, 6)) found.push(`keyboard ${where.padEnd(24)} no focus style on ${tag(c)}`);
+  if (noRing.length > 6) found.push(`keyboard ${where.padEnd(24)} ... and ${noRing.length - 6} more with no focus style`);
+  return found;
+}
+async function keyboard(browser, base) {
+  const widths = opt.widths ? list(opt.widths).map(Number) : [1280];
+  const probe = await browser.newPage();
+  const ids = opt.ids ? list(opt.ids).map((x) => (x === 'lobby' ? '' : x)) : [''].concat(await gameIds(probe, base));
+  await probe.close();
+  const findings = [];
+  let screens = 0;
+  for (const w of widths) {
+    await workers(ids, WORKERS, async () => {
+      const page = await browser.newPage({ viewport: { width: w, height: 900 } });
+      const ctx = { page, id: 'lobby' };
+      page.on('pageerror', (e) => findings.push(`error    ${ctx.id}@${w} ${e.message.slice(0, 120)}`));
+      await page.goto(base + '#/', { waitUntil: 'load' });
+      return ctx;
+    }, async (id, ctx) => {
+      ctx.id = id || 'lobby';
+      await ctx.page.goto('about:blank');
+      await ctx.page.goto(base + '#/' + id, { waitUntil: 'load' });
+      await ctx.page.waitForTimeout(700);
+      screens++;
+      findings.push(...await keyboardOf(ctx.page, `${ctx.id}@${w}`));
+    });
+  }
+  return { findings, screens };
+}
+
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   let code = 0;
@@ -401,6 +473,13 @@ server.listen(0, '127.0.0.1', async () => {
       console.log((await gameIds(page, base)).join('\n'));
     } else if (mode === 'shots') {
       await shots(browser, base);
+    } else if (mode === 'keyboard') {
+      const { findings, screens } = await keyboard(browser, base);
+      const lines = [...findings].sort();
+      lines.push(findings.length ? `KEYBOARD: ${findings.length} line(s) on ${screens} screens` : `KEYBOARD: clean (${screens} screens)`);
+      lines.forEach((l) => console.log(l));
+      code = findings.length ? 1 : 0;
+      if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else if (mode === 'contrast') {
       const { findings, screens } = await contrast(browser, base);
       const lines = [...findings].sort();
@@ -417,7 +496,7 @@ server.listen(0, '127.0.0.1', async () => {
       code = findings.length ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else {
-      throw new Error(`unknown mode "${mode}" (use check, list, shots or contrast)`);
+      throw new Error(`unknown mode "${mode}" (use check, list, shots, contrast or keyboard)`);
     }
   } catch (e) {
     console.error('AUDIT failed to run: ' + e.message);

@@ -115,6 +115,8 @@ of a few minutes.
   pixels actually behind it, at 390 and 1280 px, for the lobby and every game screen. It takes about four minutes, so run it
   in the background. A line is reported only if it fails on a second measurement. Art and decoration (anything under
   `aria-hidden`, punctuation with no letters, gradient-filled text) are exempt. Run it after any colour change.
+- `node tools/ui/audit.cjs keyboard --report FILE` presses Tab through every screen at 1280 px and reports any visible
+  control that Tab never reaches, and any focused control with no outline (about two minutes; run it in the background).
 
 ### What still needs a person
 
