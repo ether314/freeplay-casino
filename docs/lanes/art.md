@@ -21,15 +21,17 @@ there are fewer, add concrete ones before starting work.
 
 - [ ] After lazy loading lands (if the ui or games lane applies `tools/assets/lazy-games.py`, see `REVIEW.md`): re-run `weight.cjs` and `paint.cjs`, lower the budgets in `check-all.cjs` to about 10% over the new figures (Dice from 520 KB to about 130 KB), re-baseline `fingerprint.cjs` for any route that moved, and note the before and after in the changelog.
   If nothing has changed in `js/main.js` by the time this item comes up, re-measure and take the next open item instead of waiting.
-- [ ] A second flatness sweep: after this run's backdrops, rank all routes again at 390 px (`convert shot.png -crop 390x500+0+260 -format "%[fx:standard_deviation]" info:`, the lowest first, in `/tmp`) and take the five flattest that are not already a themed scene. Candidates from the first sweep that were not done: Three Card Poker (felt, but a plain slab), High-Low,
-  the Boost dice games, Pick Three, Big Die. Pick the two or three that are weakest to look at, not just lowest by number, and give each a scene and the checks.
+- [ ] Plain boards among the newest games: the games lane added about 13 games this session (Quad Heads Boost, Vault Key and its Boost, Cherry Scatter and its Boost, Four Dice and its Boost, Longest Run and its Boost, Exactly Two Boost, Coin Match Three Boost, Double Heads, Triple Heads and Majority Coins boosts). Their tiles reuse family art and their boards may sit on a bare page
+  like the dice games did. Make a contact sheet of each board at 390 px, give the plain ones the matching family picture (the velvet tray for dice and coins, `.game .ck-screen`, or a scene), and run the same checks: contrast at 320 and 390 px, the fingerprint check (refresh only the routes you changed), and smoke.
+- [ ] Three Card Poker and High-Low: their felt tables show only dashed placeholders and a green felt, the flattest pictures left after the sweep. Decide with a screenshot whether the felt needs a scene (a card-room backdrop under the felt) or whether the placeholders should carry the picture, then do the one that reads better and run the checks.
+- [ ] A full guard run on main: `node tools/assets/check-all.cjs` end to end (about 25 minutes), on the 160-route main with the Gem Swap reef, the velvet tray and the Boost glow. The last complete run predates the tray and every scene since. Record the result in the done log; a failure becomes the next item.
 ## Asset index
 
 Every generator in `tools/assets/` and the files it writes. Regenerating is deterministic (seeded) for the plain-Python ones.
 
 | Generator | Needs | Writes |
 |---|---|---|
-| `backdrops.py` | Python | `assets/bg-gem.svg`, `bg-vault.svg`, `bg-table.svg`, `bg-pegs.svg`, `bg-crash.svg`, `bg-pusher.svg`, `bg-track.svg`, `bg-stadium.svg`, `bg-pitch.svg`, `bg-marbles.svg`, `bg-catch.svg`, `bg-stack.svg`, `bg-gemstack.svg`, `bg-breaker.svg`, `bg-whack.svg`, `bg-pairs.svg`, `bg-draw.svg`, `bg-mines.svg`, `bg-keno.svg`, `bg-lucky.svg`, and `bg-sin-<name>.svg` for the seven sins |
+| `backdrops.py` | Python | `assets/bg-gem.svg`, `bg-vault.svg`, `bg-table.svg`, `bg-pegs.svg`, `bg-crash.svg`, `bg-pusher.svg`, `bg-track.svg`, `bg-stadium.svg`, `bg-pitch.svg`, `bg-marbles.svg`, `bg-catch.svg`, `bg-stack.svg`, `bg-gemstack.svg`, `bg-breaker.svg`, `bg-whack.svg`, `bg-pairs.svg`, `bg-draw.svg`, `bg-mines.svg`, `bg-keno.svg`, `bg-lucky.svg`, `bg-swap.svg`, and `bg-sin-<name>.svg` for the seven sins |
 | `girls.py` | Python | `assets/girls/*.svg`: the eight busts and the scatter `star.svg` |
 | `coinfaces.py` | Python | `assets/coin-face-gold.svg` and `coin-face-cyan.svg` (Coin Flip) |
 | `horses.py` | Python | `assets/horse-1.svg` to `horse-6.svg` (the Horse Race runners) |
@@ -181,3 +183,4 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - Two sizes of the lobby sprites (2026-11-23): a 288 px copy for 1x and 2x screens, -103 KB on the lobby
 - A scene recipe for the how-to (2026-11-23): six steps and three new rows in the mistakes table
 - Dice and coin games: the velvet tray (2026-11-23)
+- Gem Swap reef and the flatness sweep's Gem Swap pick (2026-11-23): `bg-swap.svg` on the board and the lobby tile
