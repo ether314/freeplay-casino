@@ -413,6 +413,44 @@ const TRACKS = {
     },
   },
 
+  // a brisk loop for the rolls of two, three and six dice: D major, 120 bpm, vibes over a driving beat
+  rally: {
+    title: 'Dice Rally',
+    gain: 0.6, // the vibes and the driving beat read about 1.7 times Dice Hall at full gain
+    bpm: 120,
+    swing: 0.1,
+    bars: 8,
+    chords: [
+      { root: 38, third: 4, notes: [62, 66, 69, 74] }, // D
+      { root: 43, third: 4, notes: [59, 62, 67, 71] }, // G
+      { root: 45, third: 4, notes: [61, 64, 69, 73] }, // A
+      { root: 47, third: 3, notes: [59, 62, 66, 71] }, // Bm
+      { root: 43, third: 4, notes: [59, 62, 67, 71] }, // G
+      { root: 38, third: 4, notes: [62, 66, 69, 74] }, // D
+      { root: 40, third: 3, notes: [59, 64, 67, 71] }, // Em
+      { root: 45, third: 4, notes: [61, 64, 69, 73] }, // A
+    ],
+    drums: { kick: 'x...x...x..x....', snare: '....X.......X...', hat: 'x.x.x.x.x.x.x.x.', ohat: '.......o.......o', shaker: 'g.g.g.g.g.g.g.g.' },
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 4: [c.root + 12, 1], 8: [c.root, 2], 10: [c.root + 7, 1], 12: [c.root + 12, 1], 14: [c.root + 7, 1] })[s],
+    bassInst: 'bass',
+    comp: { inst: 'pluck', pat: 'x.x..x..x.x..x..', vel: 0.45 },
+    pad: false,
+    leadInst: 'vibes',
+    melody: parseMelody([
+      'D5 . F#5 . A5 . . . D6 . . . A5 . F#5 .',
+      'B5 . D6 . G6 . . . D6 . B5 . D6 . . .',
+      'C#6 . E6 . A6 . . . G6 . E6 . C#6 . . .',
+      'B5 . D6 . F#6 . . . B6 . . . F#6 . D6 .',
+      'G5 . B5 . D6 . . . G6 . . D6 . B5 . .',
+      'A5 . D6 . F#6 . . . D6 . . . A5 . F#5 .',
+      'G5 . E6 . G6 . . . B6 . A6 . G6 . E6 .',
+      'A5 . C#6 . E6 . . . A6 . . . E6 . C#6 .',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (bar === 7 && s === 12) INST.bell(t, chord.notes[1] + 12, 0.3, 0.4, inst.pump); // a ping before the turnaround
+    },
+  },
+
   // a slow, dark chorale for the seven sins: F# minor, a low upright bass, vibes over the pads
   sins: {
     title: 'Seven Chorale',
@@ -1164,6 +1202,7 @@ const FAMILIES = [
   [/bothbig|eitherbig|justonebig|bigdie|odddie|pairparity|anypair|allsame|alldiff|doubles|nosix|loneone|dicethirteen|quadheads|tripleheads|doubleheads|twofaces|threefaces|fourfaces|fivefaces|facepick/, 'patterns'], // the face-matching games
   [/threecard|fivecard|flush|samesuit|samecolor|suithunt|acehunt|aceorking|aces5|twinorsuit|doubleace|samehalf|bothblack/, 'poker'], // the poker-style card games
   [/(?<!f)ace|card|suit|baccarat|blackjack|hilo|reddog|redfive|twin|flush|bothblack|samecolor|neighbour|dragontiger|starpair|topcard/, 'felt'],
+  [/twodice|diceduel|dicerun|sixsymbols|sixcount/, 'rally'], // the two-, three- and six-dice rolls get their own loop, before the general dice rule
   [/dice|die$|doubles|sicbo|craps|faces?|sixsymbols|sixcount|luckyseven|sevenoreleven|nosix|loneone|bothbig|eitherbig|justonebig|coin|heads|tails|exactlytwo|samehalf|overunder|chuckaluck|thirteen|hightotal|oddthree|over14|lowthree|oddtotal|pairparity|anypair|allsame|alldiff|rising/, 'tumble'],
 ];
 export function trackFor(id, track) {

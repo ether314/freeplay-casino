@@ -573,6 +573,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Progress music:** the progress page plays its own calm loop, Your Progress, instead of the lobby track.
 - **Gem Rush HD music:** the HD machine plays a faster version of the Gem Rush anthem.
 - **Mega win:** a round that returns thirty times the stake or more shows MEGA WIN, with a bigger coin shower.
+- **Dice rolls music:** the two-dice, three-dice and six-symbol games and their boost versions play a new loop, Dice Rally, instead of Dice Hall.
 - **Total game music:** the over-or-under, lucky seven and high-total games play a new loop, Total Roll.
 - **Coin game music:** the coin games (Coin Flip, Pick a Coin and the other heads-or-tails games) play a new bouncy loop, Heads or Tails, instead of the Dice Hall track.
 - **Baccarat and Dragon Tiger music:** both play a new waltz, Banker Waltz, instead of the Card Room track.
@@ -1490,6 +1491,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - Lucky Numbers on phones: the numbers are at least 44px (7 columns on 388px and wider phones, 6 on 340 to 387px, 5 below), so they are easier to tap.
 - Roulette on phones: the table is now a vertical table with 44px bets (it was the wide table scaled to half size, with 22px spots): dozens on the left, numbers 1 2 3 in three columns, even-money bets on the right, 0 on top and the 2:1 bets at the bottom.
 - Muted text (hints, labels, footers, the "For adults" line) is a little lighter, so it reads on the purple and brown table backgrounds. The NEW, BOOSTED and FREE PLAY badges have darker text, and the roulette zero is a deeper green, so all of them meet WCAG AA.
+- Lobby tile badges (NEW, BOOSTED, FREE PLAY) are 11px on phones, and the hero's eyebrow pill is opaque, so the coin no longer shows through "ONLY" at 320px.
 - Double Pick and Triple Pick: the dice faces to choose are 52px tiles on phones (they were small unstyled buttons), and the chosen one is filled gold.
 - Small text on phones is 12px or more: horse numbers, baccarat odds, pachinko bin labels, the wheel's table headers and the dice scale.
 - Keno numbers on phones are 14px (they were 10px), and the small BET, BALANCE and TOTAL BET labels are 12px on phones (they were 11px).

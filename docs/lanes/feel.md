@@ -339,7 +339,10 @@ Open, in order:
 55. DONE (2026-11-23): Baccarat and Dragon Tiger have their own loop, Banker Waltz (E major, 90 bpm, a soft piano and a vibes
     lead). Mapped in `js/main.js`: one line for Dragon Tiger, and Baccarat's existing `lounge` line (set by another lane
     later in the file) changed to `banker`. Checked: both start Banker Waltz; blackjack keeps Card Room. Mean 0.26, peak 0.74.
-56. MOSTLY DONE (2026-11-23): dice families. Coin games: Heads or Tails. Total games: Total Roll. Face-matching dice (all different,
+56. MOSTLY DONE (2026-11-23): dice families. Two-dice rolls (twodice, twodiceboost, diceduel, dicerun, dicerunboost, sixsymbols,
+    sixsymbolsboost, sixcount) play Dice Rally (D major, 120 bpm, vibes, gain 0.6), a new rule ahead of the general dice rule. Mean
+    level 0.263 against Dice Hall's 0.249 in `tools/playtest/tracks.cjs`, which also checks each route's track (12 of 12 pass).
+    Twelve routes still share Dice Hall: item 81. Coin games: Heads or Tails. Total games: Total Roll. Face-matching dice (all different,
     any pair, big die, doubles and the like): Pattern Dice (A major, 100 bpm), with gain 0.9. Routes checked: anypair, bigdie and
     alldiff start Pattern Dice; dice keeps Dice Hall. Pattern Dice's level readings were noisy (0.18 to 0.37 across gains 0.85
     to 1.0, one 5-second window each), so the gain is a judgement, not a measured balance. The earlier note follows.
@@ -410,6 +413,15 @@ Open, in order:
 80. DONE (2026-11-23): a third full smoke run over every lobby route (177 routes, `GAMES=all SMOKE_JOBS=12`) on the branch at dc0ea41:
     no page or console errors. It covers the mini-game cues, the confetti and streamers, the music families and the Hold & Win
     loop, all of which landed before it started.
+81. OPEN: the twelve routes that still share Dice Hall: boostdice, chuckaluck, craps, dice, exactlytwo, exactlytwoboost, faces,
+    fourdice, fourdiceboost, oddthree, rising, sicbo. Split off a clear type with its own rule in `FAMILIES` (`js/audio.js`, ahead
+    of the general dice rule), or leave them. Check: `node tools/playtest/tracks.cjs` (each route's track, and the loudness of any new loop, 0.24 to 0.27).
+82. OPEN: an achievement unlock sound. When a new achievement appears, `js/fx.js` plays one `chime` and a short sparkle, once per
+    unlock and never on page load. First read how an unlock shows on the page (`js/features/`, the features lane's files). Check: a
+    headless run that seeds one unlocked achievement, then unlocks a second, logs exactly one `chime` in `window.__sfxLog`.
+83. OPEN: each sin's seal has its own chime (the part of item 79 not yet done). `js/fx.js` already watches the seal images; it needs
+    the sin's name from the cabinet to pick a different sound or argument. Check: a forced-win headless run over the seven sin routes
+    logs one chime per sin, and no two sins log the same argument.
 
 
 ## Changes to goal
