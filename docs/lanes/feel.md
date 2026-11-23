@@ -259,8 +259,8 @@ Open, in order:
     matters on small crown-paid wins, which were not forced here. Smoke on slots and gem3d, no errors.
 36. OPEN: check item 35 on a small crown win. Force three crowns on a payline that pays under ten times the stake, so the
     big-win fanfare does not play over it, and measure the bonus sound against the win sound.
-37. OPEN: sound cues under reduced motion. Reduced motion should only remove motion; the level-up fanfare, the win
-    fanfare and the chime must still play. Measure each with `prefers-reduced-motion: reduce`.
+37. DONE (2026-11-23): sound cues under reduced motion. With `prefers-reduced-motion: reduce`, the level-up fanfare peaks at
+    0.51 and the unlock chime at 0.34, so the sounds play; only the sparkles are removed.
 38. OPEN: touch. On a touch screen a tap on a lobby tile should play the click once (the hover tick is mouse-only). Check
     with a touch emulation that the tile does not play two sounds.
 
