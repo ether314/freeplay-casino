@@ -1085,6 +1085,9 @@ const scenarios = {
     await open(page, t.base, '#/arcade');
     const arcadeLine = (await page.locator('.arcade-pick').textContent()) || '';
     t.check('the Arcade page says the bonus is claimed too', arcadeLine.includes('Bonus claimed today.'), arcadeLine);
+    await open(page, t.base, '#/progress');
+    const progLine = (await page.locator('.pg-pick-line').textContent()) || '';
+    t.check('the Progress page daily block says the bonus is claimed', progLine.includes('Today\'s pick:') && progLine.includes('Bonus claimed today.'), progLine);
     await open(page, t.base, '#/');
     const claimed = (await page.locator('a.pg-pick').textContent()) || '';
     t.check('the lobby card says the bonus is claimed once played', claimed.includes('bonus claimed'), claimed);

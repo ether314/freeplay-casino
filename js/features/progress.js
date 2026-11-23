@@ -23,6 +23,12 @@ const levelBar = (xp) => {
 
 /** Totals per local day from the chip ledger: bets, wins, net (wins minus bets) and daily top-ups. Newest day first.
  *  Top-ups are not part of net: they are play money added by the daily tokens, not something won at a table. */
+/** Today's arcade pick and whether its bonus is in, for the daily bonus block. */
+function pickLine(st) {
+  const day = store.today();
+  return `Today's pick: ${GAME_NAMES[dailyPickId(day)]}. ${st.pickDay === day ? 'Bonus claimed today.' : `Play it for +${PICK_XP} XP, once.`}`;
+}
+
 /** The newest unlocked achievements, newest first: [{ def, when }]. Pure: takes the saved unlock times. */
 export function recentAchievements(unlocked, defs = ACHIEVEMENTS, n = 3) {
   return defs
@@ -310,7 +316,7 @@ export function mount(root, ctx) {
           h('p', { class: 'muted small pg-chest-last', text: lastChestLine(st.chestDay) }),
           h('p', { class: 'muted small pg-chest-xp', text: `Chests have paid ${st.stats.chestXp || 0} XP.` }),
         ),
-        h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' })),
+        h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' }), h('p', { class: 'muted small pg-pick-line', text: pickLine(st) })),
       ),
       weeklySection(),
       nextHint(st),

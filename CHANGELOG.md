@@ -1550,6 +1550,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Two mini-game achievements:** Dead centre (40 XP) for a perfect High Striker, 150 points; Safecracker (40 XP) for cracking Lockpick in three guesses or fewer, 80 points or more. Each shows its fraction on the Progress page until it unlocks. Checked by `features.cjs` (arcadeach: the goal unlocks each; one point short unlocks neither, and the Progress page shows "149 of 150 points").
 - **Pick regular:** an achievement for claiming the daily pick bonus on seven days (50 XP). The Progress page shows the days so far ("6 of 7 days"). Checked by `features.cjs` (pickregular: six days do not unlock it and show the fraction; the seventh day unlocks it).
 - **Pick on the Arcade page:** the pick line says "Bonus claimed today." once today's bonus is in, instead of asking you to play it. Checked by `features.cjs` (dailypick: the Arcade page's line changes after the play).
+- **Pick on the Progress page:** the daily bonus block names today's pick, and says "Bonus claimed today." once the bonus is in. Checked by `features.cjs` (dailypick: the Progress page line says the bonus is claimed after the play).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.

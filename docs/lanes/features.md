@@ -47,9 +47,6 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Chest waiting on the lobby card.** The card says a chest is waiting while today's chest is unopened. Check: with no
       chest opened today the card shows "Chest waiting"; after opening one it shows "Chest opened today".
-- [ ] **Pick on the Progress page.** The Progress page's daily bonus block names today's pick and says "bonus claimed" the
-      same way the lobby card does. Check: `ONLY=dailypick` extended: the `.pg-daily` text includes "Today's pick:" and
-      changes after the play.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -100,6 +97,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Pick on the Progress page: the daily bonus block names today's pick and says "Bonus claimed today." once it is in
+  (`pickLine` in `js/features/progress.js`). Checked by `features.cjs` (dailypick). Full check: 303 checks pass after this change.
 - Pick on the Arcade page: the pick line says "Bonus claimed today." once today's bonus is in. Checked by `features.cjs`
   (dailypick: the Arcade line changes after the play). Full check: 300 checks pass after this change.
 - Chest XP total: the chest block says "Chests have paid N XP." The store keeps a lifetime `stats.chestXp`, added to
