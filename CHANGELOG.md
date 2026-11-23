@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the player-favoured games glow in the lobby
+
+- The 22 Boost games (return over 100%) now have an emerald ring and glow round their gold tile frame, so they can be picked out while scrolling the lobby. They looked identical to their base games apart from the small BOOSTED badge. The "Player-favoured" filter and the tiles' behaviour are unchanged.
+- Change: one `data-cat` attribute on each lobby tile in `js/lobby.js` (a shared ui-lane file) and two rules at the end of `css/scene.css`.
+- Checked: 22 tiles carry the glow at phone and desktop width, the filter still shows exactly those 22 and a tile still opens its game, the lobby's text contrast at 1280, 390, 320 and 768 px (all pass), and smoke on seven routes. Before and after: `screenshots/lobby-boost-tiles-glow.png`. Not checked: a real phone.
+
 ## Art lane: the lobby hero looks right without 3D
 
 - Visitors who have Save-Data on, are on a 2g connection or have no WebGL get the lobby hero's rendered gem pictures instead of the 3D coin. At laptop width those pictures were faded to a fifth of their strength behind the text (a rule meant for when they stand in for the 3D coin), which looked like ghosts. They now sit at full strength in the column the coin would have, smaller, clear of the text.

@@ -229,3 +229,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
   .hero-card.flat-hero .hero-gems .g3 { width: 84px; right: 10px; bottom: 12px; }
   .hero-card.flat-hero .hero-gems .g4 { width: 72px; right: 108px; bottom: 8px; }
 }
+
+/* Player-favoured tiles (art lane): the 22 Boost games, `cat: 'bonus'`, whose return is over 100%, show the same picture as their base game and differ only by the BOOSTED badge. An emerald glow round the gold frame lets a scroll through the lobby pick them out. */
+.tile[data-cat='bonus'] { box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(34, 210, 131, 0.75), 0 0 34px 4px rgba(34, 210, 131, 0.5); }
+.tile[data-cat='bonus']:hover { box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(80, 240, 160, 0.9), 0 0 46px 6px rgba(34, 210, 131, 0.65); }
