@@ -538,6 +538,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Horse Race finish:** when the race is decided, a bell rings and sparkles fall on the winning lane.
 - **Sins music:** the seven sin machines play a new slow chorale, Seven Chorale, instead of the Gem Rush track.
 - **Star scatter:** a win made only of star scatters plays a single bell, not the full win fanfare.
+- **New best:** a mini-game round that sets a new best plays the win fanfare.
 - **Mini-game overlays:** the start and result panels fade and rise in.
 - **XP claims:** claiming the daily bonus or today's challenge on the progress page plays a coin and a few sparkles.
 - **Achievement unlocks:** an unlock plays a chime and throws a few sparkles over its message.
@@ -565,7 +566,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, one hundred and twenty-five new games
+## Unreleased: games lane, one hundred and thirty new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -752,6 +753,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   Return 96.0116%, exact over all 22,100 hands (`tools/simulate-cardrun.mjs`).
 - **Dice Run** (table, dice): roll three dice; three consecutive values in any order (24 of 216 rolls) pays 7.64:1. Return
   96.0000%, exact over all 216 rolls (`tools/simulate-dicerun.mjs`).
+- **Heads and Red Boost** (bonus, coin and card): Heads and Red at 3.08:1 profit. Return 102.0000%, exact (`tools/simulate-headsred.mjs`).
+- **Suit Hunt** and **Ace or King** show the full-screen win banner only for wins of 10× the stake or more. It used to cover the Draw button for about four seconds after most wins (found by a headless browser run).
+- **Lucky Doubles Boost**, **Low Dice Boost**, **Suit Hunt Boost** and **Ace or King Boost** (bonus, dice and cards): the same rules
+  at 5.12:1, 5.12:1, 3.08:1 and 5.63:1 profit. Each returns 102.0000%, exact (`tools/simulate-doubles.mjs`,
+  `tools/simulate-lowdice.mjs`, `tools/simulate-suithunt.mjs`, `tools/simulate-aceorking.mjs`).
 - **Odd Total Boost**, **Mixed Coins Boost** and **Heads and High Boost** (bonus, dice and coins): the same rules at 1.04:1, 1.04:1
   and 3.08:1 profit. Each returns 102.0000%, exact (`tools/simulate-oddtotal.mjs`, `tools/simulate-mixedcoins.mjs`,
   `tools/simulate-headshigh.mjs`).
@@ -1360,6 +1366,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Weekly challenges:** three a week, the same for everyone that week, shown on the Progress page. Each pays its XP once when its goal is met. Missing a week costs nothing.
 - **Arcade page:** #/arcade lists every mini-game with its best and play count, and suggests the one you have played least. It is linked from the lobby's progress card.
 - **Export and import:** Settings can save your progress to a file and restore it. A file never changes your balance, limits or breaks, and an import never lowers anything.
+- **Well travelled:** a new achievement for playing ten different games (table games and mini-games both count).
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)

@@ -46,8 +46,6 @@ Each item is one cycle and names the check that proves it.
       known positions score as expected.
 - [ ] **Lockpick.** New mini-game: crack a three-digit code with higher or lower hints in few guesses. Check: a scripted
       binary search always solves it within the guess limit.
-- [ ] **Achievements, second pass.** One for each new mini-game, and "play ten different games" (needs per-game stats).
-      Check: seeded stats unlock each one once.
 - [ ] **Keyboard-only pass.** Every mini-game and the Progress page usable with the keyboard alone, with a visible focus
       ring and the keys named in each rules line. Check: a headless keyboard-only play-through of each.
 - [ ] **Mini-game sounds.** Call the existing `sfx` names from `js/audio.js` on hit, miss and finish (a hook only; the
@@ -86,6 +84,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Achievements, second pass: Well travelled (play ten different games: table games with a round, plus mini-games with
+  a play). Checked by `features.cjs` (variety: ten unlock it, nine do not)
 - Export and import of progress (Settings): a file carries XP, achievements, bests, history, tallies and this week's
   challenges. Import only ever raises values, keeps the earlier unlock of each achievement and takes history only when
   this browser has none. It never reads or changes the balance, the round limit, the reality interval or breaks. Checked

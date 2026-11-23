@@ -25,7 +25,7 @@ const BREAK = process.env.BREAK || '';
 const KEY = 'freeplay.v1';
 const MINIGAMES = ['whack', 'stack', 'memory', 'reaction', 'catch'];
 // XP per achievement id (kept in step with js/features/achievements.js; a mismatch fails the level check above).
-const ACH_XP = { 'first-round': 10, 'first-win': 10, 'big-hit': 30, 'high-roller': 50, 'rounds-100': 25, 'rounds-1000': 100, 'time-1h': 25, 'time-10h': 100, 'daily-3': 15, 'daily-30': 75, 'level-5': 40, 'level-10': 100, 'arcade-10': 30, 'whack-30': 25, 'whack-100': 60, 'stack-10': 25, 'stack-25': 60, 'match-100': 40, 'reaction-500': 40, 'catch-150': 40, sampler: 50 };
+const ACH_XP = { 'first-round': 10, 'first-win': 10, 'big-hit': 30, 'high-roller': 50, 'rounds-100': 25, 'rounds-1000': 100, 'time-1h': 25, 'time-10h': 100, 'daily-3': 15, 'daily-30': 75, 'level-5': 40, 'level-10': 100, 'arcade-10': 30, 'whack-30': 25, 'whack-100': 60, 'stack-10': 25, 'stack-25': 60, 'match-100': 40, 'reaction-500': 40, 'catch-150': 40, sampler: 50, 'variety-10': 50 };
 const pad = (n) => String(n).padStart(2, '0');
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 
@@ -415,6 +415,18 @@ const scenarios = {
     await page.locator('input[type=file]').setInputFiles(path.join(t.scratch, 'not-progress.json'));
     await page.waitForTimeout(300);
     t.check('a file that is not a progress export is refused, with a message', (await page.locator('.toast').allTextContents()).some((x) => /not a Freeplay progress export/.test(x)));
+  },
+
+  async variety(t) {
+    // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
+    const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
+    let page = await t.page({ seed: { games: Object.fromEntries(tables.slice(0, 7).map((id) => [id, { rounds: 1, wagered: 100, won: 0, biggest: 0 }])), arcade: { best: {}, plays: 3, counts: { whack: 1, stack: 1, memory: 1 } } } });
+    await open(page, t.base, '#/');
+    t.check('ten different games unlock Well travelled', !!(await state(page)).achievements['variety-10'], JSON.stringify(Object.keys((await state(page)).achievements)));
+    page = await t.page({ seed: { games: Object.fromEntries(tables.slice(0, 6).map((id) => [id, { rounds: 1, wagered: 100, won: 0, biggest: 0 }])), arcade: { best: {}, plays: 3, counts: { whack: 1, stack: 1, memory: 1 } } } });
+    await open(page, t.base, '#/');
+    // Nothing is saved when nothing unlocks, so a missing save means no achievement.
+    t.check('nine different games do not', !((await state(page))?.achievements || {})['variety-10']);
   },
 
   async dailybonus(t) {

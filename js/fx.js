@@ -249,7 +249,9 @@ new MutationObserver((records) => {
       mgLast = parseInt(sc.textContent, 10) || 0;
     } else if (mgRunning) {
       mgRunning = false; // the overlay came back: the round is over
-      sfx(mgLast > 0 ? 'cashout' : 'lose');
+      // a new best gets the win fanfare; any other scored round the cash-out; no score the lose sound
+      const heading = r.target.querySelector('h3')?.textContent || '';
+      sfx(/new best/i.test(heading) ? 'win' : mgLast > 0 ? 'cashout' : 'lose');
     }
   }
   const n = parseInt(sc.textContent, 10);
@@ -306,6 +308,10 @@ document.addEventListener('pointerover', (e) => {
 }, true);
 document.addEventListener('pointerout', (e) => {
   if (e.target === hoverTile) hoverTile = null;
+}, true);
+// the lobby search box: a soft tick when it gets focus, so the box answers the click like the tiles do
+document.addEventListener('focusin', (e) => {
+  if (e.target?.classList?.contains('game-search')) sfx('tick');
 }, true);
 document.addEventListener('click', (e) => {
   // collecting the daily tokens is a small win: coins fall, the same as a big round
