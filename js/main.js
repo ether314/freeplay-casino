@@ -10,6 +10,8 @@ import * as triplePick from './games/triplepick.js';
 import * as triplePickBoost from './games/triplepick-boost.js';
 import * as pickRank from './games/pickrank.js';
 import * as pickRankBoost from './games/pickrank-boost.js';
+import * as pickSuit from './games/picksuit.js';
+import * as pickSuitBoost from './games/picksuit-boost.js';
 import * as vaultrush from './games/vaultrush.js';
 import * as gem3d from './games/gem3d.js';
 import * as vault3d from './games/vault3d.js';
@@ -388,6 +390,8 @@ const GAMES = [
   { id: 'triplepickboost', name: 'Triple Pick Boost', cat: 'bonus', blurb: 'Choose a face · all three dice show it pays 219.32× · 102% return', mod: triplePickBoost, art: lobby.artDice },
   { id: 'pickrank', name: 'Pick a Rank', cat: 'table', blurb: 'Choose a rank · both cards match it pays 211.16× · 96% return', mod: pickRank, art: lobby.artFiveCard },
   { id: 'pickrankboost', name: 'Pick a Rank Boost', cat: 'bonus', blurb: 'Choose a rank · both cards match it pays 224.42× · 102% return', mod: pickRankBoost, art: lobby.artFiveCard },
+  { id: 'picksuit', name: 'Pick a Suit', cat: 'table', blurb: 'Choose a suit · both cards match it pays 15.32× · 96% return', mod: pickSuit, art: lobby.artFiveCard },
+  { id: 'picksuitboost', name: 'Pick a Suit Boost', cat: 'bonus', blurb: 'Choose a suit · both cards match it pays 16.34× · 102% return', mod: pickSuitBoost, art: lobby.artFiveCard },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -465,6 +469,8 @@ TRACK_FOR.triplepick = 'lounge';
 TRACK_FOR.triplepickboost = 'lounge';
 TRACK_FOR.pickrank = 'lounge';
 TRACK_FOR.pickrankboost = 'lounge';
+TRACK_FOR.picksuit = 'lounge';
+TRACK_FOR.picksuitboost = 'lounge';
 TRACK_FOR.rising = 'lounge';
 TRACK_FOR.whack = 'gem';
 TRACK_FOR.stack = 'vault';
