@@ -34,8 +34,9 @@ Now in place:
 - **Checks:** smoke over every lobby route (177, clean), headless win and loss glows on every route, a sound-event log
   (`window.__sfxLog`), and loudness readings for each track.
 
-Not done or not verifiable here: a person listening to the sound (`REVIEW.md`); a crown win that a wild only fills in
-the rest of the dice games sharing Dice Hall (item 56).
+Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`);
+the rest of the dice games that share Dice Hall (item 56). The cross-lane items that needed a games or features file have
+been done from `js/fx.js` instead (items 26, 48, 49), with no change to those files.
 
 ## Backlog
 
