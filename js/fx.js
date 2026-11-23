@@ -266,7 +266,8 @@ new MutationObserver((records) => {
   if (mgLast === null) mgLast = n;
   else if (mgRunning && n !== mgLast) {
     if (n > mgLast) {
-      sfx('coin');
+      // a big jump (whack's crown is 30 points, the gem 10) rings the chime; a small one the coin
+      sfx(n - mgLast >= 25 ? 'chime' : 'coin', 3);
       mgPop(sc, 'mg-pop');
     } else if (n > 0) {
       // a drop is neutral: a slow reaction and a whack bomb both lower the score, and the watcher cannot tell them apart
@@ -318,6 +319,26 @@ new MutationObserver((records) => {
     zeroShowing = now;
   }
 }).observe(document.body, { subtree: true, childList: true, characterData: true });
+
+// ---- memory: a matched pair rings a chime (memory.js adds class `match` to both cards) ----
+let lastMatchAt = 0;
+new MutationObserver((records) => {
+  for (const r of records) {
+    if (!r.target.classList?.contains('gp-card') || !r.target.classList.contains('match')) continue;
+    if ((r.oldValue || '').split(/\s+/).includes('match')) continue;
+    if (performance.now() - lastMatchAt > 150) sfx('chime', 2); // both cards of a pair are marked together: one chime
+    lastMatchAt = performance.now();
+  }
+}).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+
+// ---- stack: a thud when a slab is dropped (a press or Space on the stack route) ----
+// The slab's landing shows in the score (a pop); this adds the drop itself, so every press has a sound.
+addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && !e.repeat && location.hash === '#/stack') sfx('stop');
+});
+document.addEventListener('pointerdown', (e) => {
+  if (location.hash === '#/stack' && e.target?.closest?.('.mg-board')) sfx('stop');
+}, true);
 
 // ---- keno: a drawn ball that is one of your picks rings a chime (the others keep the draw tick) ----
 // keno.js appends each drawn number as `.kn-ball`, with class `hit` when it matches a pick.

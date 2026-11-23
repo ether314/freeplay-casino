@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the card spots sit on the card table's felt
+
+- The empty card spots in Suit Hunt, Ace or King, Top Card, Both Low, Both High and Ace Hunt (and their Boost versions) sat on the bare page as faint dashed outlines. They now sit on the card table's green felt in a gold frame, with a clearer gold dash for the empty spot. The games are unchanged.
+- Change: rules at the end of `css/scene.css`, each scoped to its game's class; no game file changed.
+- Checked: contrast at 1280, 390 and 320 px (all pass), the layout fingerprint check (all 189 routes match after refreshing the card games and the games lane's new routes), and smoke on twelve routes.
+
 ## Art lane: the newest games have pictures behind their pieces
 
 - Vault Key, Cherry Scatter, Longest Run, Suit Hunt and Ace or King (and their Boost versions) sat on the bare page. Each now has a picture behind its pieces: the vault behind Vault Key's cards and doors, the slots' gem backdrop behind Cherry Scatter's reels, the velvet tray behind Longest Run's coins, and the card table's green felt behind the single card in Suit Hunt and Ace or King. The games are unchanged; the blank coins' question marks are a little brighter so they read.
@@ -550,6 +556,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Horse Race finish:** when the race is decided, a bell rings and sparkles fall on the winning lane.
 - **Sins music:** the seven sin machines play a new slow chorale, Seven Chorale, instead of the Gem Rush track.
 - **Blackjack natural:** a blackjack (21 on the first two cards) plays a chime of its own.
+- **Memory matches:** a matched pair in Gem Pairs rings a chime; before, a match was silent.
+- **Big score jumps:** a mini-game score that rises by 25 or more (a whack crown) rings a chime instead of the coin.
+- **Stack drop:** each slab drop in Stack Tower plays a thud.
 - **Dice pattern music:** the face-matching dice games (all different, any pair, big die and the like) play a new loop, Pattern Dice.
 - **Roulette zero:** the green zero plays a chime when it comes up.
 - **Progress music:** the progress page plays its own calm loop, Your Progress, instead of the lobby track.
