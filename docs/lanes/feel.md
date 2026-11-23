@@ -185,6 +185,16 @@ Open, in order:
 10. DONE (2026-11-23): the lobby's category filter buttons play a click (`js/fx.js`, the same delegated listener as the tiles).
     Measured: silence 0.02, click 0.085. No hover sound on them: only tiles get the hover tick.
 
+11. DONE (2026-11-23): daily tokens. A click on the COLLECT button plays the coin sound and a 60-coin shower (`js/fx.js`).
+    Measured on a stand-in button with the same classes: sound peak 0.23, shower present. The real button did not appear
+    in headless runs: the store writes today's claim back on load, so no saved state reaches COLLECT. Real-button check
+    still open, see 13.
+12. OPEN: achievement unlocks have no sound. `js/features/achievements.js` shows an unlock; play the coin sound when one
+    is shown (the store's unlock returns true only the first time).
+13. OPEN: reach the real COLLECT button. Read how `store.canClaimDaily` and the rollover decide the day and the balance,
+    and find a state the store keeps (a day in the past that rollover does not reset), then click the real button.
+14. OPEN: reduced-motion pass for the new pops, the transition and the coin shower, with `prefers-reduced-motion` set.
+
 
 ## Changes to goal
 
