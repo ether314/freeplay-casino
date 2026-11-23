@@ -45,17 +45,19 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Weekly claim reminder.** The lobby card says how many weekly challenges are done and waiting to be claimed.
-      Check: seeded weekly progress for one finished challenge shows "1 ready to claim"; none shows nothing.
-- [ ] **Chests opened.** The Progress page shows the lifetime chest count next to the daily chest. Check: seeded
-      `stats.chests` of 12 shows "12 chests opened".
-- [ ] **Unplayed filter.** The Arcade page can show only the mini-games not played yet. Check: seeded counts with two
-      games played leave the other seven rows; with the filter off, all nine show.
+- [ ] **Sort the Arcade table.** Click the Best or Plays heading to sort the rows, and click again to reverse. Check: seeded
+      bests sort highest first, then lowest first; the sorted state survives a reload.
+- [ ] **Last chest date.** The daily chest block says when the chest was last opened ("Last opened 23 Nov"). Check: a
+      seeded chest stamp shows that date; none shows nothing.
+- [ ] **Most played on the lobby card.** The card names the mini-game played most often. Check: seeded counts with whack 9
+      and stack 2 show "Most played: Whack-a-Gem"; no plays show nothing.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
 
+- Hard field stays open rather than being built now: Gem Dig on `main` came from another features session, and the
+  bigger field would change its file. Build it on top of `main`'s version once that session is done with the file.
 - Weekly challenges are not a streak: a week that is missed pays nothing and nothing is lost. Claims are kept across a
   progress reset within the same week.
 - A payout counts as one collected payout whatever its size, so the payout challenges measure how often you win.
@@ -90,6 +92,12 @@ Nothing is blocked.
 
 ## Shipped
 
+- Chests opened: the Progress page shows the lifetime chest count under the daily chest (`chestsLine`). Checked by
+  `features.cjs` (chestsopened: twelve chests show "12 chests opened so far.")
+- Weekly claim reminder: the lobby card says how many weekly challenges are met and not yet claimed (`readyWeekly`).
+  Checked by `features.cjs` (weeklyready: three met show "3 weekly challenges ready to claim"; none hides the line)
+- Unplayed filter: the Arcade page has a checkbox that hides games already played (`arcade.js`). Checked by
+  `features.cjs` (unplayed: all nine with the filter off, the other seven with it on, all nine again when turned off)
 - Gem Dig: a new mini-game. Three gems are hidden in a 5 × 5 field; dig twelve times at most. A gem scores 30 and an
   empty cell costs only the dig. The gems left are revealed at the end (`js/minigames/dig.js`). Checked by `features.cjs`
   (dig: every gem shown at the end; 30 per gem found; no more than twelve digs; best survives a reload; no token change)
