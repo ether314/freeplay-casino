@@ -35,6 +35,7 @@ export const ACHIEVEMENTS = [
   { id: 'quick-study', name: 'Quick study', text: 'Play five different mini-games.', xp: 20, test: (st) => minigameVariety(st) >= 5 },
   { id: 'stack-25', name: 'Skyscraper', text: 'Stack 25 slabs in Stack Tower.', xp: 60, test: (st) => (st.arcade.best.stack ?? 0) >= 25 },
   { id: 'strike-150', name: 'Dead centre', text: 'Score 150 in High Striker (a perfect game).', xp: 40, test: (st) => (st.arcade.best.strike ?? 0) >= 150 },
+  { id: 'pick-7', name: 'Pick regular', text: 'Claim the daily pick bonus on seven days.', xp: 50, test: (st) => (st.stats.picks || 0) >= 7 },
   { id: 'lockpick-80', name: 'Safecracker', text: 'Score 80 or more in Lockpick (three guesses or fewer).', xp: 40, test: (st) => (st.arcade.best.lockpick ?? 0) >= 80 },
 ];
 
@@ -61,6 +62,7 @@ const PROGRESS = {
   'stack-25': { goal: 25, value: (st) => st.arcade.best.stack ?? 0, unit: 'slabs' },
   'strike-150': { goal: 150, value: (st) => st.arcade.best.strike ?? 0, unit: 'points' },
   'lockpick-80': { goal: 80, value: (st) => st.arcade.best.lockpick ?? 0, unit: 'points' },
+  'pick-7': { goal: 7, value: (st) => st.stats.picks || 0, unit: 'days' },
   'match-100': { goal: 100, value: (st) => st.arcade.best.memory ?? 0, unit: 'points' },
   'reaction-500': { goal: 500, value: (st) => st.arcade.best.reaction ?? 0, unit: 'points' },
   'catch-150': { goal: 150, value: (st) => st.arcade.best.catch ?? 0, unit: 'points' },
