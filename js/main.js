@@ -127,8 +127,11 @@ import * as oddTotal from './games/oddtotal.js';
 import * as luckySeven from './games/luckyseven.js';
 import * as twinOrSuit from './games/twinorsuit.js';
 import * as tripleHeads from './games/tripleheads.js';
+import * as tripleHeadsBoost from './games/tripleheads-boost.js';
 import * as majorityCoins from './games/majoritycoins.js';
+import * as majorityCoinsBoost from './games/majoritycoins-boost.js';
 import * as doubleHeads from './games/doubleheads.js';
+import * as doubleHeadsBoost from './games/doubleheads-boost.js';
 import * as bigDie from './games/bigdie.js';
 import * as oddDie from './games/odddie.js';
 import * as bothBig from './games/bothbig.js';
@@ -302,6 +305,9 @@ const GAMES = [
   { id: 'longestrunboost', name: 'Longest Run Boost', cat: 'bonus', blurb: 'Four coins · the longest run of heads pays more · 102% return', mod: longestRunBoost, art: lobby.artCoinFlip },
   { id: 'exactlytwoboost', name: 'Exactly Two Boost', cat: 'bonus', blurb: 'Three coins · exactly two heads pays 1.72× · 102% return', mod: exactlyTwoBoost, art: lobby.artCoinFlip },
   { id: 'coinmatch3boost', name: 'Coin Match Three Boost', cat: 'bonus', blurb: 'Three coins · all the same pays 3.08× · 102% return', mod: coinMatchThreeBoost, art: lobby.artCoinFlip },
+  { id: 'doubleheadsboost', name: 'Double Heads Boost', cat: 'bonus', blurb: 'Two coins · 102% return · 3.08× profit', mod: doubleHeadsBoost, art: lobby.artDoubleHeads },
+  { id: 'tripleheadsboost', name: 'Triple Heads Boost', cat: 'bonus', blurb: 'Three coins · 102% return · 7.16× profit', mod: tripleHeadsBoost, art: lobby.artTripleHeads },
+  { id: 'majoritycoinsboost', name: 'Majority Coins Boost', cat: 'bonus', blurb: 'Three coins · 102% return · 1.04× profit', mod: majorityCoinsBoost, art: lobby.artMajorityCoins },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -386,8 +392,11 @@ TRACK_FOR.oddtotal = 'lounge';
 TRACK_FOR.luckyseven = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';
+TRACK_FOR.tripleheadsboost = 'lounge';
 TRACK_FOR.majoritycoins = 'lounge';
+TRACK_FOR.majoritycoinsboost = 'lounge';
 TRACK_FOR.doubleheads = 'lounge';
+TRACK_FOR.doubleheadsboost = 'lounge';
 TRACK_FOR.bigdie = 'lounge';
 TRACK_FOR.odddie = 'lounge';
 TRACK_FOR.bothbig = 'lounge';
