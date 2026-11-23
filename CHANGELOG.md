@@ -3,6 +3,15 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's title plaque is a rendered gold plate, and GIMP polishes the machine
+
+- The title plate is now a gold 3D ring with a ruby and an emerald gem bezel in each corner, rendered in Blender (`tools/assets/gemrush-plaque.py`). It stretches to fit the title and keeps its gems.
+- The cabinet frame has no baked bulbs any more: a dotted border on the gold draws them, so they flash with the marquee. The frame is gold to match the plate.
+- GIMP (2.10, batch) polishes both pieces in place with an unsharp mask and a warm saturation lift (`tools/assets/gimp/polish-machine.sh`).
+- The cream patch on the frame's top edge was the plate's old gold gradient, not a seam. The rounded tiling did make seams, so both pieces are stretched instead.
+- Change: `tools/assets/gemrush-plaque.py` and the GIMP script (new), `assets/machine/` (the two pieces), `tools/assets/gemrush-frame.py`, `css/scene.css` and `css/motion.css`. Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` (both pieces are the border-image and are served; no page errors). Not checked: how the gems look on a real phone or a bright screen. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's frame is a 3D gold ring rendered in Blender
 
 - The gold cabinet frame is now a ring with a rounded profile and 36 bulbs, rendered in Blender (`tools/assets/gemrush-frame.py`, `assets/machine/gemrush-frame.png`). It stretches to any width and keeps its corners and bulbs. The bulbs are part of the picture, so the old dotted border that doubled them is off for this machine; the marquee now flashes on the frame's light while the machine turns, and faster while the last drum is slow.
