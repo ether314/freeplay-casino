@@ -355,6 +355,10 @@ Open, in order:
     96 bpm, a vibes lead) through a new rule in `trackFor` (`js/audio.js`), placed before the general card rule. Checked:
     threecard, fivecard and samesuit start Poker Face; blackjack keeps Card Room; baccarat keeps Banker Waltz. The level reads
     0.32 at gain 1 and 0.34 at gain 0.8: the gain made no clear difference, so it stays at 0.8 without a measured reason.
+67. DONE (2026-11-23): a second full smoke run over every lobby route (177 routes, `GAMES=all SMOKE_JOBS=12`), no page or
+    console errors. It started on the main that had the blackjack natural chime. The loudness gains, Pattern Dice and Poker
+    Face landed while it ran; each has its own route check (anypair, bigdie, alldiff, threecard, fivecard, samesuit, blackjack),
+    but not a full run of their own.
 
 
 ## Changes to goal
