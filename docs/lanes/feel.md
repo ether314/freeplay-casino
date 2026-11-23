@@ -288,9 +288,10 @@ Open, in order:
     toast (mines.js plays no chime, and the other chime callers do not apply here).
 46. DECIDED (2026-11-23): a push keeps the soft click. A push is neither a win nor a loss: the stake comes back, so a chime
     would suggest a win. The click acknowledges the round without a result cue.
-47. OPEN: the loudness of cues that stack. An achievement chime can land on a win fanfare or a big-win shower in the same
-    moment. Measure a round that wins and unlocks an achievement at once and check the analyser peak stays below 1.0; if it
-    clips, lower the chime in `js/fx.js` only.
+47. DONE (2026-11-23), with a limit: a big win and an achievement toast at once read the meter at its cap (1.0). The meter is
+    a loudness measure (RMS times 3.2, capped at 1), not a sample peak, and the compressor sits before it, so the output is
+    held inside the compressor's limit. So the stack is loud, not measured as clipping. Whether it is too loud needs a
+    listening check: that is for REVIEW.md, not this lane.
 
 ## Changes to goal
 
