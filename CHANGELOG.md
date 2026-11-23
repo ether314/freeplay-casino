@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the newest games' lobby tiles show their own game
+
+- Triple Pick shows three dice, Pick a Suit two hearts, Pick a Colour two black cards, and Rock Paper Scissors three hands, instead of the two-dice or card-fan pictures they shared. Gem Echo's tile is a clean square of gems, no longer cut off and blurred. Pick a Rank keeps its card fan.
+- Change: four tile functions in `js/lobby.js` and eight one-line tile bindings in `js/main.js` (both shared, announced); a few rules at the end of `css/scene.css`. No game file changed.
+- Checked: lobby contrast at 1280, 390 and 320 px, a screenshot of each new tile, smoke on eight routes, and the layout fingerprints (the lobby and the games that moved on main were refreshed; each was looked at).
+
 ## Art lane: Gem Rush's window has a gold bezel, and its check no longer runs out of tokens
 
 - The reel window has a thin gold bezel, rendered in Blender (`tools/assets/gemrush-bezel.py`, `assets/machine/window-bezel.png`), framing the reels the way a real cabinet does.

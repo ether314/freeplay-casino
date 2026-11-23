@@ -308,3 +308,12 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 /* Gem Dig (the features lane's, on main from 2026-11-23): the rock face of the Mines backdrop, since the game digs for gems in a field. Same pattern as the three stages above. */
 .mg:has(.gd-grid) .mg-stage { background: url('../assets/bg-mines.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.gd-grid) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.82) 0%, rgba(14, 6, 28, 0.82) 55%, rgba(14, 6, 28, 0.5) 100%); }
+
+/* The newest games' lobby tiles (art lane, 2026-11-23; the bindings are in js/main.js): Triple Pick shows three dice (the middle one sits higher), Pick a Suit two hearts, Pick a Colour two black cards, Rock Paper Scissors the three hands
+   on gold tokens. Gem Echo's tile is a square of pads, centred: its grid was inset from the tile's edges and ran past the bottom, so its pads were cut and blurred. */
+.art-dice .die.c { transform: translateY(-14px) rotate(2deg); z-index: 3; }
+.art.art-echo .ge-tile { inset: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 132px; height: 132px; }
+.art-rl .rps-row { position: relative; z-index: 2; display: flex; gap: 12px; }
+.art-rl .rps-hand { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; line-height: 1; background: radial-gradient(circle at 35% 30%, #fff6c8, #f0b43a 70%); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.18); }
+/* Gem Echo's pads are dim (55%) in the game, which over the gold tile read as out of focus: on the tile they are full strength, with a crisp rim and a shadow. */
+.art.art-echo .ge-pad { opacity: 1; border-color: rgba(255, 255, 255, 0.55); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35); }
