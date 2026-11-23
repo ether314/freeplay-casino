@@ -31,7 +31,6 @@ const TAP_WIDTH = 390;
 const MIN_TAP = 44;
 const WORKERS = 8;
 const KNOWN_LIMITS = [
-  { sel: '.kn-cell', why: 'keno: 80 numbers cannot reach 44 px on a phone without a board that scrolls' },
   { sel: '.lt-num', why: 'lottery: 44 px numbers do not fit a 320 px screen' },
   { sel: '.rt-grid .spot', why: 'roulette: the table is scaled down to fit phones (ui backlog: a vertical phone table)' },
 ];

@@ -481,7 +481,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .paytable th, .paytable td { padding: 3px 4px; }
   .paytable td { font-size: 13px; }
   .crash-autos .crash-auto { min-height: 44px; }
-  /* keno: 80 numbers in 8 columns of 10 rows (not 10 columns) so the cells are bigger on a phone; still no sideways scroll */
+  /* keno: 80 numbers in 8 columns (not 10) on large phones; narrower phones get fewer columns, see the keno block after this one */
   body .kn-board { grid-template-columns: repeat(8, 1fr); }
   /* chuck-a-luck: three dice must fit a 360px phone (16px gutters) */
   .ck-dice .ck-die { width: 92px; height: 92px; font-size: 70px; }
@@ -501,6 +501,13 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .brand { min-width: 44px; justify-content: center; }
   .game-head a.back, .link { min-height: 44px; }
 }
+
+/* keno on phones: 80 numbers at 44px or more. The board is the screen width minus 32px of gutters and 24px of its own
+   padding and border, with 5px gaps. 7 columns reach 44px from 394px wide, 6 from 345px, 5 below that, so the board
+   grows taller and the page scrolls down (never sideways). */
+@media (max-width: 480px) { body .kn-board { grid-template-columns: repeat(7, 1fr); } }
+@media (max-width: 393px) { body .kn-board { grid-template-columns: repeat(6, 1fr); } }
+@media (max-width: 344px) { body .kn-board { grid-template-columns: repeat(5, 1fr); } }
 
 /* "Jump back in": the last few games opened on this device. */
 .jump { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 18px; }
