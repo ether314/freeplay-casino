@@ -200,3 +200,9 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .mg:has(.wg-grid) .mg-overlay,
 .mg:has(.gp-grid) .mg-overlay,
 .mg:has(.qd-pad) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.82) 0%, rgba(14, 6, 28, 0.82) 55%, rgba(14, 6, 28, 0.5) 100%); }
+
+/* The number grids (art lane): Mines is a rock face with ore veins showing between the tiles, Keno a marquee, Lucky Numbers a field of clovers. The backdrop replaces only the panel's flat gradient, which stays
+   as the fallback; the cells keep their own colours. Keno and Lucky Numbers have translucent cells with light text, so both pictures stay dark in the middle. The longer selectors beat the games' own sheets. */
+.mn-screen .mn-grid { background: url('../assets/bg-mines.svg') center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
+.kn-screen .kn-board { background: url('../assets/bg-keno.svg') center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
+.lottery .lt-panel { background: url('../assets/bg-lucky.svg') center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }

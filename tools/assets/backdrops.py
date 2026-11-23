@@ -971,9 +971,128 @@ def draw_svg():
 '''
 
 
+def mines_svg():
+    # Mines: the rock face behind the tiles. Wavy strata in dark violet-browns, thin glowing ore veins in teal and gold, a few faceted gems set in the rock. The tiles are opaque, so the picture
+    # shows in the gaps and the frame: the veins are bright enough to read through 8 px of gap. 600 x 600, shown with background-size: cover.
+    rng = random.Random(131)
+    w, h = 600, 600
+    tones = ["#1b0f3a", "#24134a", "#2d1a55", "#21123f", "#2a1b4c", "#1a0e33"]
+    strata = []
+    y = -20.0
+    i = 0
+    while y < h + 40:
+        th = rng.uniform(46, 92)
+        amp = rng.uniform(8, 20)
+        ph = rng.uniform(0, 6.28)
+        top = " ".join(f"L{x} {f(y + amp * math.sin(x / 70 + ph))}" for x in range(0, w + 60, 30))
+        bot = " ".join(f"L{x} {f(y + th + amp * math.sin(x / 70 + ph + 0.6))}" for x in range(w + 30, -31, -30))
+        strata.append(f'<path d="M-30 {f(y)} {top} {bot} Z" fill="{tones[i % len(tones)]}"/>')
+        y += th * 0.82
+        i += 1
+    veins = []
+    for k in range(9):
+        y0 = rng.uniform(20, h - 20)
+        amp = rng.uniform(14, 40)
+        ph = rng.uniform(0, 6.28)
+        col = rng.choice(["#37e8c4", "#ffd36b", "#8a5cff", "#37e8c4"])
+        d = "M-10 " + f(y0) + " " + " ".join(f"L{x} {f(y0 + amp * math.sin(x / 60 + ph))}" for x in range(0, w + 40, 20))
+        veins.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{f(rng.uniform(2, 4.5))}" stroke-linecap="round" opacity="{f(rng.uniform(0.35, 0.7))}"/>')
+    gems = "".join(
+        crystal(rng.uniform(30, w - 30), rng.uniform(60, h - 20), rng.uniform(16, 30), rng.uniform(22, 40), rng.uniform(-6, 6), c[0], c[1], "#ffffff")
+        for c in [("#73f0e3", "#1e8f9c"), ("#ff9ad8", "#a52c86"), ("#ffe28a", "#b98a1e"), ("#9fb6ff", "#4458c9"), ("#73f0e3", "#1e8f9c"), ("#ff9ad8", "#a52c86"), ("#ffe28a", "#b98a1e"), ("#9fb6ff", "#4458c9")]
+    )
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<filter id="glow" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+<radialGradient id="light" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#8a5cff" stop-opacity=".3"/><stop offset="1" stop-color="#8a5cff" stop-opacity="0"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="31"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/></filter>
+</defs>
+<rect width="{w}" height="{h}" fill="#150a2e"/>
+<g>{"".join(strata)}</g>
+<g filter="url(#glow)" opacity=".8">{"".join(veins)}</g><g>{"".join(veins)}</g>
+<g>{gems}</g>
+<rect width="{w}" height="{h}" fill="url(#light)"/>
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
+def keno_svg():
+    # Keno: a marquee. A deep navy-violet stage with a faint starburst from the middle and a frame of gold bulbs around the edge (no sparkles: one behind a cell's digits took a 2-digit number to 3.2:1). The cells are translucent, so the middle stays dark
+    # (white text on it must keep 4.5:1); the bulbs sit in the 10 px frame. 1000 x 800, shown with background-size: cover.
+    rng = random.Random(137)
+    w, h = 1000, 800
+    rays = "".join(
+        f'<polygon points="{w / 2},{h / 2} {f(w / 2 + 1400 * math.cos(a))},{f(h / 2 + 1400 * math.sin(a))} {f(w / 2 + 1400 * math.cos(a + 0.09))},{f(h / 2 + 1400 * math.sin(a + 0.09))}" fill="#b890ff" opacity=".07"/>'
+        for a in [i * math.pi / 14 for i in range(28)]
+    )
+    bulbs, glows = [], []
+    def bulb(x, y, c):
+        glows.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="16" fill="{c}" opacity=".6"/>')
+        bulbs.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="6.5" fill="{c}"/><circle cx="{f(x - 1.8)}" cy="{f(y - 2)}" r="2" fill="#fff" opacity=".85"/>')
+    n = 0
+    for x in range(18, w, 38):
+        for y in (14, h - 14):
+            bulb(x, y, "#ffd36b" if n % 2 else "#ff9ad8")
+        n += 1
+    for y in range(52, h - 30, 38):
+        for x in (14, w - 14):
+            bulb(x, y, "#ffd36b" if n % 2 else "#7be8ff")
+        n += 1
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="stage" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#241466"/><stop offset=".7" stop-color="#150b3d"/><stop offset="1" stop-color="#0a0524"/></radialGradient>
+<filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="41"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .04 0"/></filter>
+</defs>
+<rect width="{w}" height="{h}" fill="url(#stage)"/>
+<g>{rays}</g>
+<g filter="url(#blur)">{"".join(glows)}</g><g>{"".join(bulbs)}</g>
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
+def lucky_svg():
+    # Lucky Numbers: a field of four-leaf clovers. A dark emerald-violet panel with large faint clover silhouettes, a scatter of gold coins and sparkles. Everything is low contrast, because
+    # the cells and the picks above and below are small text. 600 x 900 (2:3), shown with background-size: cover.
+    rng = random.Random(149)
+    w, h = 600, 900
+
+    def clover(cx, cy, r, rot, fill, op):
+        leaves = ""
+        for k in range(4):
+            a = rot + k * 90
+            leaves += f'<g transform="rotate({a} {f(cx)} {f(cy)})"><path d="M{f(cx)} {f(cy)} C{f(cx - r * 0.95)} {f(cy - r * 0.2)} {f(cx - r * 0.7)} {f(cy - r * 1.15)} {f(cx)} {f(cy - r * 0.62)} C{f(cx + r * 0.7)} {f(cy - r * 1.15)} {f(cx + r * 0.95)} {f(cy - r * 0.2)} {f(cx)} {f(cy)} Z" fill="{fill}"/></g>'
+        stem = f'<path d="M{f(cx)} {f(cy)} q{f(r * 0.1)} {f(r * 0.7)} {f(r * 0.45)} {f(r * 1.1)}" fill="none" stroke="{fill}" stroke-width="{f(max(2, r * 0.08))}" stroke-linecap="round"/>'
+        return f'<g opacity="{op}">{leaves}{stem}</g>'
+
+    clovers = "".join(  # a jittered 4 x 6 grid, so they spread over the whole panel instead of clumping
+        clover((col + 0.5) * w / 4 + rng.uniform(-55, 55), (row + 0.5) * h / 6 + rng.uniform(-45, 45), rng.uniform(50, 105), rng.uniform(0, 90), rng.choice(["#2fe0a0", "#37c98a", "#8a5cff", "#2fe0a0"]), f(rng.uniform(0.07, 0.15)))
+        for row in range(6) for col in range(4)
+    )
+    coins = "".join(
+        f'<circle cx="{f(rng.uniform(20, w - 20))}" cy="{f(rng.uniform(20, h - 20))}" r="{f(rng.uniform(9, 16))}" fill="none" stroke="#ffd36b" stroke-width="2.2" opacity="{f(rng.uniform(0.12, 0.26))}"/>'
+        for _ in range(18)
+    )
+    sparks = "\n".join(sparkle(rng.uniform(30, w - 30), rng.uniform(30, h - 30), rng.uniform(6, 11), "#ffe9a0", f(rng.uniform(0.25, 0.55))) for _ in range(12))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2a3e"/><stop offset=".5" stop-color="#1a1650"/><stop offset="1" stop-color="#0e0a30"/></linearGradient>
+<radialGradient id="pool" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#2fe0a0" stop-opacity=".18"/><stop offset="1" stop-color="#2fe0a0" stop-opacity="0"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="51"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .045 0"/></filter>
+</defs>
+<rect width="{w}" height="{h}" fill="url(#bg)"/>
+<rect width="{w}" height="{h}" fill="url(#pool)"/>
+<g>{clovers}</g><g>{coins}</g><g>{sparks}</g>
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
 def main():
     os.makedirs(ASSETS, exist_ok=True)
-    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-catch.svg", catch_svg()), ("bg-stack.svg", stack_svg()), ("bg-gemstack.svg", gemstack_svg()), ("bg-breaker.svg", breaker_svg()), ("bg-whack.svg", whack_svg()), ("bg-pairs.svg", pairs_svg()), ("bg-draw.svg", draw_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg()), ("bg-stadium.svg", stadium_svg()), ("bg-pitch.svg", pitch_svg()), ("bg-marbles.svg", marbles_svg()), ("bg-dice.svg", dice_svg())) + tuple((f"bg-sin-{n}.svg", sin_svg(n)) for n in SIN_THEMES):
+    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-catch.svg", catch_svg()), ("bg-stack.svg", stack_svg()), ("bg-gemstack.svg", gemstack_svg()), ("bg-breaker.svg", breaker_svg()), ("bg-whack.svg", whack_svg()), ("bg-pairs.svg", pairs_svg()), ("bg-draw.svg", draw_svg()), ("bg-mines.svg", mines_svg()), ("bg-keno.svg", keno_svg()), ("bg-lucky.svg", lucky_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg()), ("bg-stadium.svg", stadium_svg()), ("bg-pitch.svg", pitch_svg()), ("bg-marbles.svg", marbles_svg()), ("bg-dice.svg", dice_svg())) + tuple((f"bg-sin-{n}.svg", sin_svg(n)) for n in SIN_THEMES):
         path = os.path.join(ASSETS, name)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(svg)
