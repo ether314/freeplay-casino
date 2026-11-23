@@ -12,7 +12,18 @@ const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const ROLL_MS = 900;
 
+/** The base game: Either Big at 96%. */
 export function mount(root, ctx) {
+  return mountEitherBig(root, ctx, {
+    pay: PAY,
+    title: 'Either Big',
+    subtitle: 'Two dice · 96% return',
+    note: 'Two dice. If at least one shows a 5 or 6 (20 of 36 rolls) it pays 0.73 to 1 on your stake, with the stake back. Otherwise it loses. The return is 96.11% on average. Play money.',
+  });
+}
+
+/** Shared by Either Big (96%) and its player-favoured variant: same coins and rule, different pay and labels. */
+export function mountEitherBig(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -62,7 +73,7 @@ export function mount(root, ctx) {
     }
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
     const won = eitherBig(faces[0], faces[1]);
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     const label = `${faces[0]} · ${faces[1]}`;
@@ -89,11 +100,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game eitherbig' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Either Big' }), h('span', { class: 'muted small', text: 'Two dice · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, diceEls), message),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `At least one 5 or 6 · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Neither · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `At least one 5 or 6 · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Neither · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'Two dice. If at least one shows a 5 or 6 (20 of 36 rolls) it pays 0.73 to 1 on your stake, with the stake back. Otherwise it loses. The return is 96.11% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

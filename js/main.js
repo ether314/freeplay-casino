@@ -49,6 +49,7 @@ import * as reddogBoost from './games/reddog-boost.js';
 import * as smallDoubles from './games/smalldoubles.js';
 import * as smallDoublesBoost from './games/smalldoubles-boost.js';
 import * as noSix from './games/nosix.js';
+import * as noSixBoost from './games/nosix-boost.js';
 import * as diceThirteen from './games/dicethirteen.js';
 import * as diceThirteenBoost from './games/dicethirteen-boost.js';
 import * as bothBlack from './games/bothblack.js';
@@ -161,6 +162,7 @@ import * as oddDieBoost from './games/odddie-boost.js';
 import * as bothBig from './games/bothbig.js';
 import * as bothBigBoost from './games/bothbig-boost.js';
 import * as eitherBig from './games/eitherbig.js';
+import * as eitherBigBoost from './games/eitherbig-boost.js';
 import * as justOneBig from './games/justonebig.js';
 import * as justOneBigBoost from './games/justonebig-boost.js';
 import * as mixedCoins from './games/mixedcoins.js';
@@ -367,6 +369,8 @@ const GAMES = [
   { id: 'bothhighboost', name: 'Both High Boost', cat: 'bonus', blurb: 'Two cards · 101.99% return · 10.27× profit', mod: bothHighBoost, art: lobby.artBothHigh },
   { id: 'acehuntboost', name: 'Ace Hunt Boost', cat: 'bonus', blurb: 'One card · 102% return · 12.26× profit', mod: aceHuntBoost, art: lobby.artAceHunt },
   { id: 'hightotalboost', name: 'High Total Boost', cat: 'bonus', blurb: 'Three dice · 102.04% return · 10.02× profit', mod: highTotalBoost, art: lobby.artHighTotal },
+  { id: 'nosixboost', name: 'No Six Boost', cat: 'bonus', blurb: 'Three dice · 101.85% return · 0.76× profit', mod: noSixBoost, art: lobby.artNoSix },
+  { id: 'eitherbigboost', name: 'Either Big Boost', cat: 'bonus', blurb: 'Two dice · 102.22% return · 0.84× profit', mod: eitherBigBoost, art: lobby.artEitherBig },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -478,6 +482,7 @@ TRACK_FOR.odddieboost = 'lounge';
 TRACK_FOR.bothbig = 'lounge';
 TRACK_FOR.bothbigboost = 'lounge';
 TRACK_FOR.eitherbig = 'lounge';
+TRACK_FOR.eitherbigboost = 'lounge';
 TRACK_FOR.justonebig = 'lounge';
 TRACK_FOR.justonebigboost = 'lounge';
 TRACK_FOR.mixedcoins = 'lounge';
@@ -497,6 +502,7 @@ TRACK_FOR.loneoneboost = 'lounge';
 TRACK_FOR.smalldoubles = 'lounge';
 TRACK_FOR.smalldoublesboost = 'lounge';
 TRACK_FOR.nosix = 'lounge';
+TRACK_FOR.nosixboost = 'lounge';
 TRACK_FOR.dicethirteen = 'lounge';
 TRACK_FOR.dicethirteenboost = 'lounge';
 TRACK_FOR.bothblack = 'lounge';

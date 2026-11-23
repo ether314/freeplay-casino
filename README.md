@@ -111,6 +111,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Odd Die | One die; an odd face (1, 3 or 5) pays 0.92:1 (stake back too); an even face loses | 96.0000% exact (`node tools/simulate-odddie.mjs`, enumerates all six faces) |
 | Both Big | Roll two dice; both show 5 or 6 (4 of 36 rolls) pays 7.64:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-bothbig.mjs`, enumerates all 36 rolls) |
 | Either Big | Roll two dice; at least one shows 5 or 6 (20 of 36 rolls) pays 0.73:1 (stake back too); otherwise loses | 96.1111% exact (`node tools/simulate-eitherbig.mjs`, enumerates all 36 rolls) |
+| Either Big Boost (player-favoured) | Roll two dice; at least one shows 5 or 6 pays 0.84:1 (stake back too), about 102%: 102.2222% | 102.2222% exact (`node tools/simulate-eitherbig.mjs`, enumerates all 36 rolls) |
 | Just One Big | Roll two dice; exactly one shows 5 or 6 (16 of 36 rolls) pays 1.16:1 (stake back too); none or both loses | 96.0000% exact (`node tools/simulate-justonebig.mjs`, enumerates all 36 rolls) |
 | Mixed Coins | Two fair coins; one heads and one tails (2 of 4 outcomes) pays 0.92:1 (stake back too); matching faces lose | 96.0000% exact (`node tools/simulate-mixedcoins.mjs`, enumerates all four outcomes) |
 | Lone One | Roll three dice; exactly one shows a 1 (75 of 216 rolls) pays 1.76:1 (stake back too); none or two or more loses | 95.8333% exact (`node tools/simulate-loneone.mjs`, enumerates all 216 rolls) |
@@ -125,6 +126,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Lone One Boost (player-favoured) | Lone One dice at 1.94:1 for exactly one 1 | 102.0833% exact (`node tools/simulate-loneone.mjs`) |
 | Small Doubles | Roll two dice; a double of 1, 2 or 3 (3 of 36 rolls) pays 10.52:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-smalldoubles.mjs`, enumerates all 36 rolls) |
 | No Six | Roll three dice; none shows a 6 (125 of 216 rolls) pays 0.66:1 (stake back too); any 6 loses | 96.0648% exact (`node tools/simulate-nosix.mjs`, enumerates all 216 rolls) |
+| No Six Boost (player-favoured) | Roll three dice; none shows a 6 pays 0.76:1 (stake back too), about 102%: 101.8519% | 101.8519% exact (`node tools/simulate-nosix.mjs`, enumerates all 216 rolls) |
 | Dice Thirteen | Roll three dice; a total of exactly 13 (21 of 216 rolls) pays 8.9:1 (stake back too); any other total loses | 96.2500% exact (`node tools/simulate-dicethirteen.mjs`, enumerates all 216 rolls) |
 | Dice Thirteen Boost (player-favoured) | Roll three dice; a total of exactly 13 pays 9.49:1 (stake back too), about 102% | 101.9861% exact (`node tools/simulate-dicethirteen.mjs`, enumerates all 216 rolls) |
 | Both Black | Two cards; both black (650 of 2,652 ordered pairs) pays 2.92:1 (stake back too); any red card loses | 96.0784% exact (`node tools/simulate-bothblack.mjs`, enumerates all 2,652 ordered pairs) |
