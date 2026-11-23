@@ -51,6 +51,8 @@ Each item is one cycle and names the check that proves it.
       of 150 unlocks it, and 149 does not (`achievements.js`, with a fraction on the Progress page).
 - [ ] **Safecracker.** An achievement for cracking Lockpick in three guesses or fewer (80 points or more). Check: seeded
       `arcade.best.lockpick` of 80 unlocks it, and 70 does not.
+- [ ] **Perfect scores on the Arcade page.** The table names the top score for the games where it is known (High Striker
+      150, Gem Dig 90, Gem Echo 204). Check: each of those rows shows its perfect score, and the other rows show none.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -101,6 +103,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Top three bests: the Arcade page lists the three highest bests above the table (`topBests` in
+  `js/features/arcade.js`). Checked by `features.cjs` (topbests: Gem Pairs 300, Whack-a-Gem 42, Stack Tower 7)
 - Achievement XP total: "20 XP from achievements" under the achievements heading (`achievementXp`, from the definitions).
   Checked by `features.cjs` (achxp: two 10 XP achievements show 20)
 - Arcade totals: a line above the Arcade table with the total plays and the best points in any game that scores points
