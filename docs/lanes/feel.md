@@ -148,8 +148,26 @@ What the rules cannot do: keep a session alive. That depends on the harness and 
    one glow per round, no doubles (dice and slots hook themselves; acefirst, baccarat, sicbo and twodice do not).
    The first count showed 2x because the mutation observer saw two class records per glow; measure animations, not
    class changes.
-2. Check which new games have no win, loss or spin sound, the same way.
-3. A dedicated music track per game family beyond the six tracks.
+2. DONE (2026-11-23): every game that finishes a round has a win and a loss sound (the only grep misses are `playmode.js`,
+   a helper, and `slots.js` and `vaultrush.js`, which play theirs through shared helpers).
+3. DONE (2026-11-23): music by game family. `trackFor(id, track)` in `js/audio.js` splits the shared lounge track (101 of
+   140 games) into Card Room (card games) and Dice Hall (dice and coin games); the rest keep Velvet Table. Horse Race has
+   Paddock Gallop. One-line change in `js/main.js`. Mean levels 0.24 to 0.27 against 0.28 to 0.35 for the older tracks.
+
+Open, in order:
+
+4. DONE (2026-11-23): mini-games. `js/fx.js` watches the shared frame's `.mg-score` and `.mg-overlay`
+   (`js/minigames/frame.js`): points up plays a coin sound and pops the score, points down plays the lose sound and
+   flashes it red, and the result overlay plays the finish sound (cashout if scored, lose if not). No edit to any
+   mini-game. Checked headlessly on whack (16 pops, 4 penalty flashes in one round) and catch (2 pops); memory, reaction
+   and stack ran with no errors but my scripted clicks did not score there (memory's score only drops after extra
+   attempts). Smoke on all six mini-game routes, no errors.
+5. Six round games never show a big-win banner: acefirst, cardrun, dicerun, lowthree, starpair, vaultkey. Decide whether the
+   store watcher in `js/fx.js` should show the banner and coin shower for a big win, so no game needs its own call.
+6. The lobby track peaks at the analyser's cap (1.0) while the others peak at 0.6 to 0.9. Render it offline, check for
+   clipping, and lower its gain if it clips.
+7. Sound on the two non-game pages (progress and the lobby tiles): hover and click sounds.
+
 
 ## Changes to goal
 
