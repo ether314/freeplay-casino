@@ -162,11 +162,17 @@ Open, in order:
    mini-game. Checked headlessly on whack (16 pops, 4 penalty flashes in one round) and catch (2 pops); memory, reaction
    and stack ran with no errors but my scripted clicks did not score there (memory's score only drops after extra
    attempts). Smoke on all five mini-game routes, no errors.
-5. Six round games never show a big-win banner: acefirst, cardrun, dicerun, lowthree, starpair, vaultkey. Decide whether the
-   store watcher in `js/fx.js` should show the banner and coin shower for a big win, so no game needs its own call.
-6. The lobby track peaks at the analyser's cap (1.0) while the others peak at 0.6 to 0.9. Render it offline, check for
-   clipping, and lower its gain if it clips.
+5. DONE (2026-11-23): big wins. `js/fx.js`'s store watcher shows the coin shower and "BIG WIN" banner for any round that
+   returns ten times the stake or more, unless a game already showed one (`lastBigAt`, set by both `coinShower` and
+   `winBanner`). Checked with store rounds on the dice route: a 20x round shows one banner, a small round shows none, and
+   a game that calls `winBanner` itself gets exactly one. The six games named here have not been played to a big win
+   (too rare to force); the watcher does not depend on the game.
+6. DECIDED (2026-11-23): no gain change for the lobby track. `audio.js` runs the master through a compressor before the
+   analyser, so the 1.0 reading is the compressed RMS and the output is limited. Its mean (0.35) is above the other
+   tracks (0.28 to 0.35); a change would be a listening decision, so it stays as it is.
 7. Sound on the two non-game pages (progress and the lobby tiles): hover and click sounds.
+8. The mini-game frame's sounds were checked on whack and catch only; memory, reaction and stack need a scripted win to hear
+   the pop and the finish sound.
 
 
 ## Changes to goal
