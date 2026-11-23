@@ -245,3 +245,4 @@ in the lobby and its simulator matches the README.
 - [ ] Record the second regression's final counts here: routes, errors, zero-click routes, and where each zero-click route was checked (see the triage item).
 - [x] Add a `--browser` mode to `tools/check-lane.mjs` that runs the headless checks (`tools/playtest/doublepick.cjs`, `triplepick.cjs`, `blackjack.cjs`, `roulette-pick.cjs`, `freeplay.cjs`), so one command covers the browser checks too. Report each result and exit 1 on a failure.
 - [x] `tools/check-lane.mjs --browser`: runs the five headless checks; a page error in any of them fails the run (the scripts exit 0 on their own, so the runner reads their errors lists). Run in the background; the result is recorded when it finishes.
+- [x] 320px overflow for the Double Pick and Triple Pick routes (both, with their boosts): none (`tools/playtest/narrow.cjs`).
