@@ -53,8 +53,6 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Arcade totals.** A line above the table: the arcade's total plays and the most points in any one game. Check:
       seeded plays of 6 and a best of 300 show "6 plays · best 300 points"; none shows "No plays yet".
-- [ ] **Last chest date.** The daily chest block says when the chest was last opened ("Last opened 23 Nov"). Check: a
-      seeded chest stamp shows that date; none shows nothing.
 - [ ] **Most played on the lobby card.** The card names the mini-game played most often. Check: seeded counts with whack 9
       and stack 2 show "Most played: Whack-a-Gem"; no plays show nothing.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -102,6 +100,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Last chest date: the chest block says "Last opened Nov 20." from the store's chest day, and nothing before the first
+  chest (`lastChestLine`). Checked by `features.cjs` (chestday: a seeded Nov 20 shows the line; none shows nothing)
 - Sortable Arcade table: click Best or Plays to sort, click again to reverse; the choice is kept in the store
   (`arcadeSort`, validated on load) and survives a reload (`sortOrder` in `js/features/arcade.js`). Checked by
   `features.cjs` (sortarcade: best highest first then lowest, unplayed as lowest, plays most first; the page sorts,
