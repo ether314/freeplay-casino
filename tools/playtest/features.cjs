@@ -73,6 +73,7 @@ async function solvePairs(page, tap) {
   await finished(page, 6000);
 }
 
+const ACH_NAME = { 'first-round': 'First round', 'first-win': 'Winner', 'big-hit': 'Big hit', 'high-roller': 'High roller', 'rounds-100': 'Regular' };
 // ---- scenarios: each gets t = { base, page(opts), check(name, ok, detail) } ------------------------
 const scenarios = {
   async lobby(t) {
@@ -415,6 +416,30 @@ const scenarios = {
     await page.locator('input[type=file]').setInputFiles(path.join(t.scratch, 'not-progress.json'));
     await page.waitForTimeout(300);
     t.check('a file that is not a progress export is refused, with a message', (await page.locator('.toast').allTextContents()).some((x) => /not a Freeplay progress export/.test(x)));
+  },
+
+  async dated(t) {
+    // The export is named with the local date it was saved, e.g. freeplay-progress-2026-11-24.json.
+    const page = await t.page({ seed: { xp: 40 } });
+    await open(page, t.base, '#/progress');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('button', { hasText: 'Export progress' }).click()]);
+    const name = dl.suggestedFilename();
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    t.check('export is named with today\'s date', name === `freeplay-progress-${today}.json`, name);
+  },
+
+  async recent(t) {
+    // Five unlocks with different times: the page lists the newest three, newest first.
+    const page = await t.page({ seed: { achievements: { 'first-round': 1000, 'first-win': 5000, 'big-hit': 3000, 'high-roller': 4000, 'rounds-100': 2000 } } });
+    await open(page, t.base, '#/progress');
+    const items = (await page.locator('.pg-recent-list li strong').allTextContents()).map((x) => x.trim());
+    const want = ['first-win', 'high-roller', 'big-hit'].map((id) => ACH_NAME[id]);
+    t.check('the three newest unlocks show, newest first', JSON.stringify(items) === JSON.stringify(want), JSON.stringify(items));
+    const empty = await t.page({});
+    await open(empty, t.base, '#/progress');
+    t.check('with none, the line says so', (await empty.locator('.pg-recent').textContent()).includes('No achievements yet'));
   },
 
   async variety(t) {
@@ -767,6 +792,32 @@ const scenarios = {
     const nine = await t.page({ seed: { stats: { chests: 9 } } });
     await open(nine, t.base, '#/');
     t.check('nine chests do not', !((await state(nine))?.achievements || {})['chests-10']);
+  },
+
+  async leveltoast(t) {
+    // 24 XP, then one round crosses into level 2: one toast, and a reload does not repeat it.
+    const page = await t.page({ seed: { xp: 24 } });
+    await open(page, t.base, '#/dice');
+    await page.locator('.chip.c500').first().click({ timeout: 5000 }).catch(() => {});
+    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
+    const seen = await toastsFor(page, 4000);
+    const levelToasts = seen.filter((x) => /^Level 2 · Newcomer$/.test(x));
+    t.check('crossing into level 2 shows one level-up toast', levelToasts.length === 1, JSON.stringify(seen));
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    const again = await toastsFor(page, 1500);
+    t.check('a reload does not repeat it', again.every((x) => !/^Level \d/.test(x)), JSON.stringify(again));
+  },
+
+  async recentach(t) {
+    // main shows the three most recent unlocks, newest first, in a list under RECENT; with none, a line says so.
+    const page = await t.page({ seed: { achievements: { 'first-round': 100, 'first-win': 300, 'big-hit': 200, 'time-1h': 50 } } });
+    await open(page, t.base, '#/progress');
+    const names = await page.locator('.pg-recent-list li strong').allTextContents();
+    t.check('the three most recent unlocks, newest first', JSON.stringify(names) === JSON.stringify(['Winner', 'Big hit', 'First round']), JSON.stringify(names));
+    const none = await t.page();
+    await open(none, t.base, '#/progress');
+    t.check('with none, the line says so', /No achievements yet/.test((await none.locator('.pg-recent').textContent()) || ''));
   },
 
   async dailybonus(t) {

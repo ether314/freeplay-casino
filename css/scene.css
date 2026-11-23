@@ -259,3 +259,21 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .game.suithunt .hl-slot, .game.aceorking .hl-slot, .game.topcard .hl-slot, .game.bothlow .hl-slot, .game.bothhigh .hl-slot, .game.acehunt .hl-slot { background: url('../assets/bg-table.svg') center / cover no-repeat, #1a4a2e; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 16px; }
 /* the empty card spot is a 2 px dashed outline at 13% white, which is nearly invisible on the felt: a gold dash at 55% and a faint dark fill keep the spot readable */
 .game.suithunt .hl-card.ghost, .game.aceorking .hl-card.ghost, .game.topcard .hl-card.ghost, .game.bothlow .hl-card.ghost, .game.bothhigh .hl-card.ghost, .game.acehunt .hl-card.ghost { border-color: rgba(255, 226, 138, 0.55); background: rgba(0, 0, 0, 0.14); }
+/* Star Double and its Boost (art lane, 2026-11-23): three reels on the bare page, so the reel row gets the slots' gem backdrop in a gold frame, as Cherry Scatter's window does. Scoped to the root class `game stardouble`. */
+.game.stardouble .sd-reels { background: url('../assets/bg-gem.svg') center / cover no-repeat, #1a0f3a; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; padding: 12px; }
+
+/* Gem Rush as a machine (art lane, 2026-11-23): the HD Blender sprites on curved drums in a gold slab. Only the base Gem Rush
+   carries `.machine-gem-rush` (slots.js), so the sins and Gem Rush Boost keep their look. */
+.machine-gem-rush .frame, .machine-gem-rush .cabinet.winning .frame { box-shadow: 0 0 0 3px #3a2200, 0 7px 0 #8a5200, 0 13px 0 #3a2200, 0 34px 54px rgba(0, 0, 0, 0.7), 0 0 60px rgba(247, 201, 72, 0.25); }
+.machine-gem-rush .cabinet.winning .frame { box-shadow: 0 0 0 3px #3a2200, 0 7px 0 #8a5200, 0 13px 0 #3a2200, 0 34px 54px rgba(0, 0, 0, 0.7), 0 0 80px rgba(255, 226, 138, 0.6); }
+/* the glass front: every reel column is a curved drum (dark at its edges, a lit band down the middle), and the top and bottom of the window fall away */
+.machine-gem-rush .reels-wrap::after {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0) 14%, rgba(255, 255, 255, 0.08) 46%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0.3) 100%) 0 0 / 20% 100% repeat-x,
+    linear-gradient(115deg, rgba(255, 255, 255, 0.14), transparent 28%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.34), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.34));
+}
+/* the sprites stand off the drum: a soft contact shadow under each one */
+.machine-gem-rush .strip img { filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.5)); }
+/* the reel gaps are grooves between drums, not gold rules */
+.machine-gem-rush .reel + .reel { border-left: 0; box-shadow: inset 2px 0 0 rgba(0, 0, 0, 0.6), inset 3px 0 0 rgba(255, 226, 138, 0.16); }

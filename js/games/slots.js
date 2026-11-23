@@ -14,6 +14,13 @@ const LABEL = { cherry: 'Ruby', lemon: 'Topaz', grape: 'Amethyst', bell: 'Emeral
 // Symbol art and names come from the context, so the sin machines can reuse this screen with their own pictures.
 const rndSym = () => SYMBOLS[randInt(SYMBOLS.length)];
 
+// Gem Rush draws the Blender-rendered sprites (the same ones Gem Rush 3D HD uses), from tools/assets/tile-sprites.sh.
+const GEM_SPRITES = { cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven', diamond: 'diamond', star: 'star', crown: 'crown' };
+const spriteImg = (file, alt) => {
+  const base = `assets/symbols-3d/webp/${file}`;
+  return h('img', { src: `${base}-288.webp`, srcset: `${base}-288.webp 288w, ${base}.webp 384w`, sizes: '(max-width: 600px) 20vw, 160px', alt, draggable: 'false' });
+};
+
 export function mount(root, ctx) {
   const pay = ctx.pay ?? PAYTABLE; // the boosted variant passes its own paytable
   const scatterPay = ctx.scatterPay ?? SCATTER_PAY;
@@ -21,14 +28,18 @@ export function mount(root, ctx) {
   const labels = ctx.labels ?? LABEL;
   const files = ctx.files ?? {};
   const dir = ctx.assetDir ?? 'assets/symbols';
-  const img = (name) => h('img', { src: `${dir}/${files[name] ?? name}.svg`, alt: labels[name] || name, draggable: 'false' });
+  // Only the base Gem Rush (no title passed) gets the HD sprites and the machine dressing; the sins and Boost keep theirs.
+  const gemRush = title === 'GEM RUSH';
+  const img = gemRush
+    ? (name) => spriteImg(GEM_SPRITES[name] ?? name, labels[name] || name)
+    : (name) => h('img', { src: `${dir}/${files[name] ?? name}.svg`, alt: labels[name] || name, draggable: 'false' });
   const heading = ctx.heading ?? (title === 'GEM RUSH' ? 'Gem Rush' : 'Gem Rush Boost');
   const { store } = ctx;
   let betIdx = 2;
   let busy = false;
   let grid = gridAt([0, 0, 0, 0, 0].map(() => randInt(STRIP_LENGTH)));
 
-  const rl = createReels({ img, filler: rndSym });
+  const rl = createReels({ img, filler: rndSym, onStop: gemRush ? (i) => sfx('reelstop', i) : null });
   grid.forEach((col, i) => rl.rest(i, col));
 
   const betEl = h('span', { class: 'bet-amount', text: fmt(BETS[betIdx]) });
@@ -43,9 +54,21 @@ export function mount(root, ctx) {
 
   const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx] });
   const kit = buildStage({ theme: ctx.theme ?? 'gem', title, tagline: ctx.tagline ?? 'Match 3 or more from the left on any of 10 lines.', reelsEl: rl.reelsEl, winEl, betEl, spinBtn, bump: setBet, store, tools: controls.el });
+  if (gemRush) kit.stage.classList.add('machine-gem-rush');
   controls.attach(kit.cabinet);
 
   const describe = (w) => (w.type === 'scatter' ? `${w.count} ${labels.star ?? 'Stars'}` : `${w.count}× ${labels[w.symbol]}`);
+
+  // Gem Rush's win sounds (art lane, 2026-11-23): a star scatter shimmers, the crown wild fanfares, and any other win rings its
+  // top gem and stings by how big it is (x3 and up, x10, x30).
+  const GEM_RING = { cherry: 0, lemon: 1, grape: 2, bell: 3, diamond: 4 };
+  const gemWinSound = (wins, mult) => {
+    if (wins.every((w) => w.type === 'scatter')) return sfx('shimmer');
+    if (wins.some((w) => w.type === 'line' && w.symbol === 'crown')) return sfx('royal');
+    const top = wins.filter((w) => w.type === 'line').reduce((a, w) => (SYMBOLS.indexOf(w.symbol) > SYMBOLS.indexOf(a) ? w.symbol : a), 'cherry');
+    sfx('gemring', GEM_RING[top] ?? 4);
+    sfx('tier', mult >= 30 ? 4 : mult >= 10 ? 3 : mult >= 3 ? 2 : 1);
+  };
 
   /** Plays one round. Resolves { spun, bet, total, feature } so an Auto run can decide whether to keep going. */
   async function spin({ auto = false } = {}) {
@@ -66,6 +89,7 @@ export function mount(root, ctx) {
     const p = pace();
     const next = gridAt([0, 0, 0, 0, 0].map(() => randInt(STRIP_LENGTH)));
     const base = reducedMotion() ? Math.min(120, p.reel) : p.reel;
+    if (gemRush) sfx('ratchet', base + 4 * p.stagger); // the drum ratchets until the last reel stops
     await Promise.all(next.map((col, i) => rl.spinReel(i, col, grid[i], base + i * p.stagger)));
     grid = next;
 
@@ -73,7 +97,7 @@ export function mount(root, ctx) {
     if (result.total > 0) {
       store.payout(result.total);
       const quiet = isQuietWin(result.total, bet);
-      showWins(kit, rl, result.wins, { quiet });
+      showWins(kit, rl, result.wins, { quiet, sound: gemRush ? (w) => gemWinSound(w, result.total / bet) : null });
       countUp(winEl, result.total, p.count);
       if (quiet) {
         kit.winLines.textContent = quietLine(result.total, bet);

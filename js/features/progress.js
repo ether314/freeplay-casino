@@ -4,19 +4,13 @@ import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
 import { ACHIEVEMENTS, achievementCount } from './achievements.js';
 import { challengesFor, weekStart } from './weekly.js';
+import { levelTitle } from './levels.js';
 
 const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch', echo: 'Gem Echo', strike: 'High Striker', lockpick: 'Lockpick' };
 const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick'];
 const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points', catch: 'points', echo: 'points', strike: 'points', lockpick: 'points' };
 const KIND = { bet: 'Bet', win: 'Won', claim: 'Daily tokens' };
 
-/** A cosmetic title for each band of levels. It attaches no reward and changes nothing else. */
-export const LEVEL_TITLES = [[1, 'Newcomer'], [3, 'Regular'], [5, 'Floor hand'], [8, 'Table veteran'], [10, 'Floor boss']];
-export const levelTitle = (level) => {
-  let title = LEVEL_TITLES[0][1];
-  for (const [from, name] of LEVEL_TITLES) if (level >= from) title = name;
-  return title;
-};
 
 const levelBar = (xp) => {
   const level = store.levelFor(xp);
@@ -28,6 +22,15 @@ const levelBar = (xp) => {
 
 /** Totals per local day from the chip ledger: bets, wins, net (wins minus bets) and daily top-ups. Newest day first.
  *  Top-ups are not part of net: they are play money added by the daily tokens, not something won at a table. */
+/** The newest unlocked achievements, newest first: [{ def, when }]. Pure: takes the saved unlock times. */
+export function recentAchievements(unlocked, defs = ACHIEVEMENTS, n = 3) {
+  return defs
+    .filter((a) => unlocked[a.id])
+    .map((a) => ({ def: a, when: unlocked[a.id] }))
+    .sort((x, y) => y.when - x.when)
+    .slice(0, n);
+}
+
 export function dailyTotals(history) {
   const byDay = new Map();
   for (const e of history) {
@@ -242,6 +245,14 @@ export function mount(root, ctx) {
       ),
       weeklySection(),
       h('h3', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
+      h(
+        'div',
+        { class: 'pg-recent' },
+        h('span', { class: 'pg-eyebrow', text: 'RECENT' }),
+        recentAchievements(st.achievements).length
+          ? h('ul', { class: 'pg-recent-list' }, recentAchievements(st.achievements).map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: ` · ${new Date(when).toLocaleDateString()}` }))))
+          : h('p', { class: 'muted small', text: 'No achievements yet. Play a round to get your first.' }),
+      ),
       h('ul', { class: 'pg-achs' }, badges),
       h('h3', { class: 'pg-h3', text: 'Your games' }),
       gameRows.length
@@ -286,7 +297,7 @@ export function mount(root, ctx) {
   function exportProgressFile() {
     const blob = new Blob([JSON.stringify(store.exportProgress(), null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
-    const a = h('a', { href: url, download: 'freeplay-progress.json' });
+    const a = h('a', { href: url, download: `freeplay-progress-${store.today()}.json` });
     document.body.append(a);
     a.click();
     a.remove();

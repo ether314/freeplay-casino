@@ -1027,3 +1027,7 @@
   outline: 3px solid #ffe28a;
   outline-offset: 4px;
 }
+
+/* Recent achievements: the three newest unlocks, above the full list. */
+.pg-recent { margin: 8px 0 14px; }
+.pg-recent-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }

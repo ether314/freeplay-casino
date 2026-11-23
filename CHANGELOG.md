@@ -3,6 +3,26 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush has its own sounds and three tunes
+
+- Sounds: the drum ratchets while it turns, each reel knocks as it stops (pitched up from left to right), a win rings the top gem and stings by its size (x3, x10, x30), a star scatter sparkles, and the crown wild plays a short royal fanfare.
+- Music: Gem Rush picks one of three tunes each time it opens: the Gem Rush Anthem, Crown Rush (a bright G-major march) or Jackpot Swing (a shuffle with seventh chords and a vibes lead). Other games keep their track.
+- Change: `js/audio.js` (new sound and track entries, and the Gem Rush branch of `trackFor`), `js/games/slotkit.js` (two optional hooks; other games do not pass them) and `js/games/slots.js`. Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` (the ratchet, the knock per reel, a win sound within 30 spins, the three tunes, and that the audio engine ran, so the sounds were built); `tools/check-sfx.mjs` and `tools/check-tracks.mjs` pass; both new tunes have 16 steps a bar. Not checked: how they sound. A person needs to listen (see `REVIEW.md`).
+
+## Art lane: Gem Rush is a machine with HD sprites on curved drums
+
+- Gem Rush, the first slot in the lobby, now draws the Blender-rendered gems, crown, 7, bars and star (the same sprites Gem Rush 3D HD uses), with a 2x copy for large screens. Its cabinet has a stacked gold slab, a curved-drum shading on the glass front, a contact shadow under each symbol and grooves between the reels.
+- Scope: only the base Gem Rush. The sins and Gem Rush Boost keep their own symbols and look. The math and the paytable are unchanged (99%).
+- Change: `js/games/slots.js` (a sprite path and a machine class, for the base Gem Rush only) and `css/scene.css` (the rules at the end). Cross-lane: both files are outside the art lane, as the owner asked for this machine.
+- Checked: `tools/playtest/gem-rush-machine.cjs` (new): the sprites load, six spins land with no broken picture, and Pride keeps its own symbols; screenshots at 1280 and 390 px.
+
+## Art lane: Star Double's reels sit on the slots' backdrop
+
+- Star Double and its Boost showed their three reels on the bare page. The reel row now sits in a gold-framed box with the gem backdrop of the slots, like Cherry Scatter's window. The game is unchanged.
+- Change: one rule at the end of `css/scene.css`; no game file changed.
+- Checked: contrast at 1280, 390 and 320 px (all pass), the full guard suite (13 of 13 guards pass, the fingerprint step reports the games lane's new tiles as expected and they are refreshed), and smoke on twelve routes.
+
 ## Art lane: the card spots sit on the card table's felt
 
 - The empty card spots in Suit Hunt, Ace or King, Top Card, Both Low, Both High and Ace Hunt (and their Boost versions) sat on the bare page as faint dashed outlines. They now sit on the card table's green felt in a gold frame, with a clearer gold dash for the empty spot. The games are unchanged.
@@ -576,6 +596,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Dice rolls music:** the two-dice, three-dice and six-symbol games and their boost versions play a new loop, Dice Rally, instead of Dice Hall.
 - **Coin and card music:** Exactly Two (three coins) plays Heads or Tails, and Face Cards, Odd Three and Rising Three (three cards) play Card Room, instead of Dice Hall.
 - **Hold & Win payout:** when the Hold & Win bonus ends, a coin rattle plays once as the payout lands.
+- **Music balance:** Wheel Spin, Your Progress and Pattern Dice were too quiet and are raised; Minefield, Vault Heist and Hold and Win were too loud and are lowered. Every loop now sits in the same range, and the lobby is a little quieter, level with the games.
 - **Total game music:** the over-or-under, lucky seven and high-total games play a new loop, Total Roll.
 - **Coin game music:** the coin games (Coin Flip, Pick a Coin and the other heads-or-tails games) play a new bouncy loop, Heads or Tails, instead of the Dice Hall track.
 - **Baccarat and Dragon Tiger music:** both play a new waltz, Banker Waltz, instead of the Card Room track.
@@ -812,6 +833,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Star Double Boost**: seven 190:1, bar 36:1, bell 18:1, cherry 9.5:1 and three stars 355:1 (a star-doubled line pays double, as in Star Double). Return 102.0000%, exact over all 8,000 reel stops (`tools/simulate-stardouble.mjs`).
 - **Pick a Rank** and **Pick a Rank Boost** (table, cards): choose one rank; two cards of your rank (1 pair in 221) pays 211.16:1, or 224.42:1 for the boost. Return 96.0000% and 102.0000%, exact over all 13 ranks and 2,652 ordered pairs (`tools/simulate-pickrank.mjs`).
 - **Pick a Suit** and **Pick a Suit Boost** (table, cards): choose one suit; two cards of your suit (78 of 1,326 pairs, 1 in 17) pays 15.32:1, or 16.34:1 for the boost. Return 96.0000% and 102.0000%, exact over all 4 suits and 2,652 ordered pairs (`tools/simulate-picksuit.mjs`).
+- **Pick a Color** and **Pick a Color Boost** (table, cards): choose red or black; two cards of your color (about 1 in 4) pays 2.92:1, or 3.16:1 for the boost, the closest two-decimal pay to 102%. Return 96.0784% and 101.9608%, exact over both colors and 2,652 ordered pairs (`tools/simulate-pickcolor.mjs`).
+- **Red Dog** and **Red Dog Boost** (table, cards): two cards are dealt face up; a pair or two neighbours push; a third card strictly between them wins by the spread (8.17:1 for one rank between down to 0.2:1 for eleven; the boost pays 13.82:1 for one). Return 96.0007% and 102.0001%, exact over every deal (`tools/simulate-reddog.mjs`).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).
@@ -1449,6 +1472,9 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.
+- **Level-up toast:** reaching a level shows a toast with its title, once per level.
+- **Recent achievements:** the Progress page names the three most recent unlocks.
+- **Dated export:** the progress file is named with the date it was saved.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)
@@ -1543,6 +1569,12 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 
 How it was checked: headless Chromium at 390px and 1280px, with no page errors and no sideways overflow.
 `tools/playtest/smoke.cjs` passed on dice, keno, slots and blackjack. Not checked on a real phone.
+## Get more tokens on request
+
+- **Added:** a "GET $50.00 MORE" button in the lobby's token panel. It adds ₿500.00 to the balance at any time, with no daily limit and no cooldown. The daily top-up is unchanged.
+- **Changed:** the README no longer says there is no instant refill.
+- **Checked:** `node --check` on `js/store.js` and `js/lobby.js`; `tools/playtest/smoke.cjs` passed with no errors; in headless Chromium the button raised the balance from ₿100.00 to ₿150.00 with no page errors.
+- **Not checked:** the button's look on phone width; the lobby layout around the panel.
 
 ## PR 1: new games, rebalanced slots, themed machines, 3D asset pipeline
 
