@@ -1,7 +1,7 @@
 // Visual effects: ambient background, sparkle bursts, coin fountain, big-win overlay.
 // Everything is canvas/DOM + CSS, no libraries. All motion respects prefers-reduced-motion.
 import { h, fmt, countUp, reducedMotion } from './ui.js';
-import { sfx, setTrack } from './audio.js';
+import { sfx, setTrack, onSfx } from './audio.js';
 import { subscribe, getSession } from './store.js';
 
 // ---- ambient floating gold dust behind everything ----
@@ -263,6 +263,17 @@ function glow(el, ret, stake) {
   setTimeout(() => el.classList.remove('fx-win', 'fx-lose'), 900);
   if (ret > stake) winSparkles(el);
 }
+
+// ---- a result sound lights the game view: the arcade games, which do not pay through the store, show a result this way ----
+// Each win, big win, coin rattle or cash-out pulses the view as a win, and each loss or bust as a loss, unless a glow is already
+// showing (a game that glows through resultGlow or the store keeps its own). It runs with the sound off too.
+const RESULT_PULSE = { win: 8, big: 8, coins: 8, cashout: 8, lose: 0, bust: 0 }; // the ret of each, against a stake of 1
+onSfx((name) => {
+  if (!(name in RESULT_PULSE)) return;
+  const main = document.getElementById('main');
+  if (!main || main.classList.contains('fx-win') || main.classList.contains('fx-lose')) return;
+  glow(main, RESULT_PULSE[name], 1);
+});
 
 // ---- sparkles from the centre of a stage on a real win (the existing sparkle burst, on a layer over the page) ----
 export function winSparkles(el, n = 12) {

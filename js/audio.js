@@ -1649,9 +1649,22 @@ const SFX = {
 /** The track definitions, for the checks in tools/ (the melodies must have 16 steps a bar). */
 export const TRACK_DEFS = TRACKS;
 
+// listeners see every sfx call, with the sound on or off, so js/fx.js can light the screen for a result too
+const sfxListeners = new Set();
+export function onSfx(fn) {
+  sfxListeners.add(fn);
+}
+
 export function sfx(name, arg) {
   // a test can set window.__sfxLog = [] to record each call; off by default, so nothing changes for a player
   if (typeof window !== 'undefined' && Array.isArray(window.__sfxLog)) window.__sfxLog.push({ name, t: performance.now() });
+  for (const fn of sfxListeners) {
+    try {
+      fn(name, arg);
+    } catch (e) {
+      console.warn('sfx listener failed', e);
+    }
+  }
   if (!state.fx || !ctx || ctx.state !== 'running') return;
   try {
     SFX[name]?.(ctx.currentTime + 0.01, arg);
