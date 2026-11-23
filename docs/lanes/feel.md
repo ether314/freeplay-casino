@@ -51,6 +51,8 @@ been done from `js/fx.js` instead (items 26, 48, 49), with no change to those fi
 
 - f60b5f8, full run (23 routes): no page or console errors. Roulette got 0 clicks and the `sins` route is not a real
   route (use `pride`), so neither result hook was exercised. Pushed before the run finished, on the owner's instruction.
+- 2026-11-23, after the result pulse (40d7988): the whole lobby, 196 routes, in five foreground batches of 40 at 12 jobs with
+  `SMOKE_STRICT=1`: no page or console errors. The fourth full run; the three before it are above and in the changelog.
 
 ## Glow pass (headless, about 10 rounds per route, 22 routes)
 
@@ -481,6 +483,15 @@ Open, in order:
 94. OPEN: a forced-win pass for the major games. The check counts any result sound, not the win one. Add `FORCE=win` to
     `feelcover.cjs`, which seeds the random source (test only, in an init script) so each round wins. Check: every major route under
     `FORCE=win` shows an `fx-win` glow and a sound that is not its loss sound (`lose`).
+95. OPEN: drive coin pusher's three-coin push. Its pulse fires only on a push of three coins or more (`js/games/coinpusher.js`), and six
+    rounds of the check never produced one. Find the push control (or the physics trigger) and add one step to `feelcover.cjs`. Check:
+    the check's `__glowLog` shows `fx-win` for coin pusher, and it passes.
+96. OPEN: Dice Hall's first window reads high (one run: 0.45, then 0.25 and 0.28; its mean is 0.25 to 0.33 across runs). Find out
+    whether the spike is at the start of the loop (a fill or a crash in bar 1) or a fade from the previous track. Check: `tools/playtest/tracks.cjs --all`
+    prints the three windows for `tumble`, and the first window is within 0.05 of the others over three runs.
+97. OPEN: reduced motion for the result pulse. With `prefers-reduced-motion`, the pulse still adds `fx-win` or `fx-lose` to the game view, but
+    `css/motion.css` must turn its animation off. Check: a headless run with reduced motion emulated plays `echo`, and the computed
+    `animation-name` on `#main` during a pulse is `none`.
 
 
 ## Changes to goal

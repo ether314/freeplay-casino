@@ -16,6 +16,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - The reels have a glass front: faint diagonal glare and two scratches, painted in GIMP (`tools/assets/gimp/glass.sh`, `assets/machine/reel-glass.png`) and laid over the reels under the CSS glare.
 - Change: `tools/assets/gemrush-spin.py` and the GIMP glass script (new), `assets/machine/spin-gem.png` and `reel-glass.png` (new), `css/scene.css` (the button and the glass). Cross-lane, as the owner asked. The math is unchanged.
 - Checked: `tools/playtest/gem-rush-machine.cjs` (the button and the glass are the rendered images; no page errors); `node tools/ui/audit.cjs --ids slots` is clean at 320 and 390 px; the contrast audit was clean (426 screens) for the velvet state. A person should look (see `REVIEW.md`).
+## Art lane: four mini-games get a picture
+
+- Gem Echo, High Striker, Lockpick and Gem Dig had a bare stage behind their pieces. Gem Echo now sits over the slots' gem backdrop, High Striker over a fairground booth, Lockpick over the vault (under a dark scrim), and Gem Dig over a rock face. Lockpick's "Try this code" button no longer shows through the start screen as a faint ghost behind the title; it appears when the round starts.
+- Change: rules at the end of `css/scene.css` (the features lane's games; announced in `REVIEW.md`); no game file changed.
+- Checked: contrast on all four at 1280, 390 and 320 px (all pass), the board audit (no bare surface across 217 routes), a Lockpick round at 2x, smoke on ten routes, and the layout fingerprints.
 
 ## Art lane: Gem Rush's reel window is a rendered violet velvet
 
@@ -664,6 +669,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Dice rolls music:** the two-dice, three-dice and six-symbol games and their boost versions play a new loop, Dice Rally, instead of Dice Hall.
 - **Coin and card music:** Exactly Two (three coins) plays Heads or Tails, and Face Cards, Odd Three and Rising Three (three cards) play Card Room, instead of Dice Hall.
 - **Hold & Win payout:** when the Hold & Win bonus ends, a coin rattle plays once as the payout lands.
+- **Arcade results:** a win, a loss or a bust now lights the game view, as the casino games do, in the arcade games that have no token payout.
+- **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
 - **Music balance:** Wheel Spin, Your Progress and Pattern Dice were too quiet and are raised; Minefield, Vault Heist and Hold and Win were too loud and are lowered. Every loop now sits in the same range, and the lobby is a little quieter, level with the games.
 - **Total game music:** the over-or-under, lucky seven and high-total games play a new loop, Total Roll.
 - **Coin game music:** the coin games (Coin Flip, Pick a Coin and the other heads-or-tails games) play a new bouncy loop, Heads or Tails, instead of the Dice Hall track.
