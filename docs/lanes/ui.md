@@ -26,8 +26,6 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 3 backlog (each item names its check; take them in order)
 
-4. **Review lap 5 from `samehalfboost`.** Check: `shots --after samehalfboost --count 6` at 390 and 1280 px; look at each.
-   The printed "next cursor" is the last game covered, so it is the value for the review cursor above.
 4. **Review lap 5 from `samehalfboost`.** (see the cursor below; the same check as the standing item 2.)
 5. **Minigame headers vs game headers.** Check: `shots --ids lockpick,pickrank,wheel --widths 1024 --folds 1`: the minigame
    header (`.mg-head`, a pill back button and no subtitle line) looks different from the game header (`.game-head`). Decide
