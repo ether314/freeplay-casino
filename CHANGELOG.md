@@ -764,6 +764,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   96.0000%, exact over all 216 rolls (`tools/simulate-dicerun.mjs`).
 - **Heads and Red Boost** (bonus, coin and card): Heads and Red at 3.08:1 profit. Return 102.0000%, exact (`tools/simulate-headsred.mjs`).
 - **Suit Hunt** and **Ace or King** show the full-screen win banner only for wins of 10× the stake or more. It used to cover the Draw button for about four seconds after most wins (found by a headless browser run).
+- **Lucky Five Boost** and **Over or Under Seven Boost**: their README rows were missing (the tiles were already in the lobby). Rows added with the figures their simulators print: 101.9506% and 102.0833%.
 - **Lucky Doubles Boost**, **Low Dice Boost**, **Suit Hunt Boost** and **Ace or King Boost** (bonus, dice and cards): the same rules
   at 5.12:1, 5.12:1, 3.08:1 and 5.63:1 profit. Each returns 102.0000%, exact (`tools/simulate-doubles.mjs`,
   `tools/simulate-lowdice.mjs`, `tools/simulate-suithunt.mjs`, `tools/simulate-aceorking.mjs`).
