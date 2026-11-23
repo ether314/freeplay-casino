@@ -37,6 +37,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - The title plaque: a shine passes over the logo every few seconds while the machine is idle.
 - Change: `js/audio.js` (a `tension` riser), `js/games/slots.js` (the anticipation and the coin flight) and `css/motion.css` (the plaque, the cues and the coins, all off under reduced motion).
 - Checked: `tools/playtest/gem-rush-machine.cjs` forces three sevens into the first spin (it queues the random stops, see `js/rng.js`), then checks the cue, the riser, the sevens on the middle line and that the cue clears. Coins in flight after a win are checked too. One run in five failed earlier with no spin starting (a blocked click or a lock); it did not come back in four runs. The check now reports the balance, any open modal and the last result if it recurs. Not checked: how the riser sounds (a person needs to listen).
+## Art lane: twenty card games get the card table's felt
+
+- Twenty card games (Five Card, Red Dog, Rising Three, Twin Cards, Same Suit and others, with their Boosts) drew their empty card spots on the bare page. Each spot now sits on the card table's green felt in a gold frame, with a gold dash on the empty card. High-Low keeps its own table. The games are unchanged.
+- Change: one rule at the end of `css/scene.css`, scoped to the card spots of games (not to High-Low's table); no game file changed.
+- Checked: contrast on all twenty at 320, 390 and 1280 px (all pass), the layout fingerprint check (all 208 routes match after refreshing the twenty and the routes other lanes changed), and smoke on ten routes.
 
 ## Art lane: Gem Rush moves: settling gems, light sweeps, streaks and a rumble
 
