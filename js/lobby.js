@@ -237,6 +237,14 @@ export function mount(root, ctx) {
   };
 
   function renderClaim() {
+    const more = h('button', {
+      class: 'btn',
+      text: `GET ${fmt(store.EXTRA_COINS)} MORE`,
+      onclick: () => {
+        const gained = store.grantExtraCoins();
+        toast(`+${fmt(gained)} in tokens`);
+      },
+    });
     if (store.canClaimDaily()) {
       claim.replaceChildren(
         h('div', { class: 'claim-title', text: 'Daily tokens' }),
@@ -250,10 +258,16 @@ export function mount(root, ctx) {
             renderClaim();
           },
         }),
+        more,
         featured(),
       );
     } else {
-      claim.replaceChildren(h('div', { class: 'claim-title', text: 'Daily tokens collected' }), h('p', { class: 'muted', text: 'The next top-up is tomorrow. There is no way to get more today, and that is the point.' }), featured());
+      claim.replaceChildren(
+        h('div', { class: 'claim-title', text: 'Daily tokens collected' }),
+        h('p', { class: 'muted', text: 'The next top-up is tomorrow. There is no way to get more today, and that is the point.' }),
+        more,
+        featured(),
+      );
     }
   }
 
