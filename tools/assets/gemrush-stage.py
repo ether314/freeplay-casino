@@ -133,7 +133,7 @@ scene.camera = cam
 
 scene.render.engine = 'CYCLES'
 scene.cycles.device = 'CPU'
-scene.cycles.samples = 64
+scene.cycles.samples = 320   # enough samples that the glass has no sampling grain (64 left a visible speckle)
 scene.cycles.use_denoising = False
 scene.cycles.max_bounces = 6
 # Standard, not AgX: AgX would wash the saturated gems toward white

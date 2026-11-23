@@ -24,14 +24,13 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 6 backlog (each item names its check; take them in order)
+## Section 7 backlog (each item names its check; take them in order)
 
-1. **Progress card at 768 and 1280 px.** Check: `shots --ids lobby --widths 768,1280 --folds 2`: the progress card's lines,
-   its level, its bar and its action buttons sit cleanly; no line runs into a button (the 1024 px bug was an inline link).
-2. **The full progress page.** Check: `shots --ids progress --widths 390,1024 --folds 2` (the `#/progress` route): the cards,
-   tables and buttons fit at both widths and the layout audit is clean for the route.
-3. **One full `all` run at the default widths.** Check: `node tools/ui/audit.cjs all --report FILE` (about eight minutes, in the
-   background) is clean, or each finding is fixed.
+1. **Review lap 8 from `nosixboost`** (the same check as the standing item 2: `shots --after nosixboost --count 6`).
+2. **Text under 11 px at any phone or tablet width.** Check: the text scan at 390, 768 and 1280 px lists no visible text under
+   11 px except the decided desktop small caps (`.label` above 768 px). Fix anything else with a rule in `css/app.css`.
+3. **The widest desktop lobby.** Check: `shots --ids lobby --widths 1440 --folds 1`: the hero, the daily card and the
+   progress card sit in the same column widths as at 1280 px, with no stretched or empty band beyond the content width.
 
 Review cursor: nosixboost
 
@@ -50,6 +49,8 @@ Review cursor: nosixboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Full `all` at the default widths: clean (layout 216 screens, contrast 434, keyboard 217). Section 6 done. Section 7 written.
+- 2026-11-23: Progress card at 768 and 1280 px (section 6 item 1, done): clean; at 768 the two buttons wrap onto separate lines because the card is full width and they are wide, which is fine. The full progress page (`#/progress`) at 390 and 1024 px (item 2, done): clean; 390 is one column, 1024 is a two-by-two grid. Running now: the full `all` at the default widths (item 1).
 - 2026-11-23: `all` at 320 and 768 px clean (layout 216 screens, contrast 434, keyboard 434). Section 6 item 1 done. Jump back in at 1024 px: the strip fits above the progress card with room to spare; the card's "Today's pick" link ran inline into the first action button at 1024 px (no gap), so `.pg-card a.pg-pick { display: block }` puts the link on its own line at every width (`css/app.css`, top level). Computed display confirmed as block.
 - 2026-11-23: Review lap 7 (acehuntboost, bothhighboost, bothlowboost, fivefacesboost, hightotalboost, nosixboost; 390 px): clean. Cursor moved to the printed next cursor, `nosixboost`. Running: `all` at 320 and 768 px (section 6 item 1).
 - 2026-11-23: Section 5 done. Contrast at 1024 px clean on 217 screens. Keyboard at 768 px clean on 217 screens. Small text at 1024 px: decided (see above). Section 6 written.
