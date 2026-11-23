@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the newest games have pictures behind their pieces
+
+- Vault Key, Cherry Scatter, Longest Run, Suit Hunt and Ace or King (and their Boost versions) sat on the bare page. Each now has a picture behind its pieces: the vault behind Vault Key's cards and doors, the slots' gem backdrop behind Cherry Scatter's reels, the velvet tray behind Longest Run's coins, and the card table's green felt behind the single card in Suit Hunt and Ace or King. The games are unchanged; the blank coins' question marks are a little brighter so they read.
+- Change: rules at the end of `css/scene.css`, each scoped to its game's own class; no game file changed.
+- Checked: contrast at 1280, 768, 390 and 320 px on all six games (all pass), the layout fingerprint check (all 180 routes match after refreshing the newest games' baselines), smoke on twelve routes, and a screenshot (`screenshots/newest-boards-scenes.png`). Not checked: a full-run contrast at 1280 px across every route, a real phone.
+
 ## Art lane: Gem Swap sits in a reef
 
 - The Gem Swap board is now a reef under the surface: teal water with light from above, rising bubbles, and kelp and coral on a sandy floor. Its lobby tile shows the same picture. The gems and the game are unchanged.
@@ -543,6 +549,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Big wins everywhere:** a round that returns ten times the stake or more now gets the coin shower and the BIG WIN banner, including games that had none. Games that already showed one still show just one.
 - **Horse Race finish:** when the race is decided, a bell rings and sparkles fall on the winning lane.
 - **Sins music:** the seven sin machines play a new slow chorale, Seven Chorale, instead of the Gem Rush track.
+- **Scratch music:** the scratch card plays its own loop, Lucky Scratch, instead of the Vault Heist track.
+- **Mines music:** Mines plays its own tense loop, Minefield, instead of the Velvet Table track.
+- **Crash music:** Crash plays its own loop, Rocket Climb, instead of the Gem Rush track.
 - **Keno music:** keno plays its own loop, Lucky Draw, instead of the Gem Rush track.
 - **Plinko:** a landing that pays five times the stake or more plays a coin sound.
 - **Keno hits:** a drawn number that is one of your picks rings a chime.

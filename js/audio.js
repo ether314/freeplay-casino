@@ -487,6 +487,117 @@ const TRACKS = {
     },
   },
 
+  // a climbing loop for Crash: B major, a quick bass and a bright brass lead, a rising pulse under the climb
+  crash: {
+    title: 'Rocket Climb',
+    bpm: 118,
+    swing: 0.02,
+    bars: 8,
+    chords: [
+      { root: 47, third: 4, notes: [59, 63, 66, 70] },
+      { root: 44, third: 3, notes: [56, 59, 63, 68] },
+      { root: 49, third: 3, notes: [61, 64, 68, 73] },
+      { root: 46, third: 4, notes: [58, 62, 65, 70] },
+      { root: 52, third: 4, notes: [64, 68, 71, 76] },
+      { root: 54, third: 3, notes: [66, 69, 73, 78] },
+      { root: 49, third: 3, notes: [61, 64, 68, 73] },
+      { root: 47, third: 4, notes: [59, 63, 66, 70] },
+    ],
+    drums: { kick: 'x..x..x.x..x..x.', snare: '....X.......X...', hat: 'x.x.x.x.x.x.x.x.', ohat: '..............o.', shaker: 'gggggggggggggggg' },
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 4: [c.root + 12, 1], 8: [c.root, 2], 12: [c.root + 7, 2] })[s],
+    bassInst: 'bass',
+    comp: { inst: 'pluck', pat: 'x.x.x.x.x.x.x.x.', vel: 0.45 },
+    pad: false,
+    leadInst: 'brass',
+    melody: parseMelody([
+      'B5 . D#6 . F#6 . B6 . A6 . F#6 . D#6 . B5 .',
+      'G#5 . B5 . E6 . G#6 . F#6 . E6 . D#6 . B5 .',
+      'C#6 . E6 . G#6 . C#7 . B6 . G#6 . E6 . C#6 .',
+      'D#6 . F#6 . A6 . D#7 . C#7 . A6 . F#6 . D#6 .',
+      'E6 . G#6 . B6 . E7 . D#7 . B6 . G#6 . E6 .',
+      'F#6 . A6 . C#7 . F#7 . E7 . C#7 . A6 . F#6 .',
+      'G#6 . B6 . D#7 . G#7 . F#7 . D#7 . B6 . G#6 .',
+      'B5 . D#6 . F#6 . B6 - - . . . . . . .',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (s === 0 && bar % 4 === 3) INST.bell(t, chord.notes[0] + 24, 0.3, 0.4, inst.pump);
+    },
+  },
+
+  // a tense, low loop for Mines: D minor, a sparse pulse and a low bell, so a reveal feels like a step on a floor
+  minefield: {
+    title: 'Minefield',
+    bpm: 84,
+    swing: 0.0,
+    bars: 8,
+    chords: [
+      { root: 38, third: 3, notes: [50, 53, 57, 60] },
+      { root: 41, third: 3, notes: [53, 57, 60, 65] },
+      { root: 38, third: 3, notes: [50, 53, 57, 60] },
+      { root: 46, third: 4, notes: [58, 62, 65, 70] },
+      { root: 43, third: 4, notes: [55, 59, 62, 67] },
+      { root: 41, third: 3, notes: [53, 57, 60, 65] },
+      { root: 38, third: 3, notes: [50, 53, 57, 60] },
+      { root: 38, third: 3, notes: [50, 53, 57, 60] },
+    ],
+    drums: { kick: 'x...............', snare: '........g.......', hat: '................' },
+    bass: (c, nc, s) => ({ 0: [c.root, 3] })[s],
+    bassInst: 'upright',
+    comp: { inst: 'pluck', pat: '..x.......x.....', vel: 0.35 },
+    pad: true,
+    leadInst: 'bell',
+    melody: parseMelody([
+      'D4 . . . . . . . A4 . . . . . . .',
+      'F4 . . . . . . . . . . C5 . . . .',
+      'D4 . . . . . E4 . . . . . . . . .',
+      'Bb4 . . . . . . . A4 . . . . . . .',
+      'G4 . . . . . . . . . F4 . . . . .',
+      'F4 . . . . . . . E4 . . . . . . .',
+      'D4 . . . . . . . . . . . C4 . . .',
+      'A4 - - - - - - - - - - - - - - -',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (loop % 2 === 1 && s === 0 && bar === 0) INST.bell(t, chord.notes[0] + 12, 0.6, 0.3, inst.pump);
+    },
+  },
+
+  // a light, playful loop for the scratch card: G major, 108 bpm, a marimba lead and a shaker, with a bright bell
+  scratchfun: {
+    title: 'Lucky Scratch',
+    bpm: 108,
+    swing: 0.12,
+    bars: 8,
+    chords: [
+      { root: 43, third: 4, notes: [55, 59, 62, 67] },
+      { root: 45, third: 3, notes: [57, 60, 64, 69] },
+      { root: 47, third: 3, notes: [59, 62, 66, 71] },
+      { root: 48, third: 4, notes: [60, 64, 67, 72] },
+      { root: 50, third: 3, notes: [62, 65, 69, 74] },
+      { root: 52, third: 4, notes: [64, 67, 71, 76] },
+      { root: 50, third: 3, notes: [62, 65, 69, 74] },
+      { root: 43, third: 4, notes: [55, 59, 62, 67] },
+    ],
+    drums: { kick: 'x.....x.x.......', snare: '....X.......X...', hat: 'x.x.x.x.x.x.x.x.', shaker: 'gggggggggggggggg' },
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 8: [c.root + 7, 2], 12: [c.root + 12, 1] })[s],
+    bassInst: 'upright',
+    comp: { inst: 'vibes', pat: 'X..x..x...x.....', vel: 0.4 },
+    pad: false,
+    leadInst: 'marimba',
+    melody: parseMelody([
+      'G5 . . B5 . . D6 . . . B5 . G5 . . .',
+      'A5 . . . C6 . . E6 . . . C6 . . A5 .',
+      'B5 . . D6 . . G6 . . . D6 . . B5 . .',
+      'C6 . . . E6 . . . G6 . . . E6 . . .',
+      'D6 . . F#6 . . . A6 . . . F#6 . . D6 .',
+      'E6 . . . G6 . . . B6 . . . G6 . . .',
+      'D6 . . . B5 . . . G5 . . . D5 . . .',
+      'G5 - - - - - - - - - - - - - - -',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (loop % 2 === 1 && s === 6) INST.bell(t, chord.notes[2] + 12, 0.35, 0.4, inst.pump);
+    },
+  },
+
   // a bright gallop for the horse race: D major, a gallop kick and a brass lead
   paddock: {
     title: 'Paddock Gallop',
