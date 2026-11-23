@@ -100,8 +100,8 @@ Nothing is blocked.
 
 ## Shipped
 
-- Suggested row: the Arcade table's "Try next" game row is marked (`arcade-suggested`, `js/features/arcade.js`). Checked by
-  `features.cjs` (suggestedrow: exactly one row is marked, and it is the one the Try next link names)
+- Suggested row: the Arcade table shades the row of the "Try next" game (`arcade-suggested` in `js/features/arcade.js`,
+  `css/minigames.css`). Checked by `features.cjs` (suggestedrow). Full check: 312 checks pass after this change.
 - First plays left: the Arcade page says how many mini-games are still untried, and that each first play pays 15 XP
   (`js/features/arcade.js`). Checked by `features.cjs` (arcadetotals). Full check: 310 checks pass after this change.
 - Chest range on the card: "Chest waiting: 10 to 50 XP", or "Chest opened today (10 to 50 XP)", from the store's limits

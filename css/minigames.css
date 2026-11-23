@@ -837,6 +837,9 @@
   font-weight: 600;
   overflow-wrap: anywhere;
 }
+.pg-arcade tr.arcade-suggested td {
+  background: rgba(255, 226, 138, 0.08);
+}
 .arcade-totals {
   margin: 0 0 10px;
   color: var(--muted);
