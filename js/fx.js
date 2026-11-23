@@ -247,6 +247,7 @@ new MutationObserver((records) => {
     if (r.target.hidden) {
       mgRunning = true; // the start overlay went away: a round is running
       mgLast = parseInt(sc.textContent, 10) || 0;
+      sfx('chip'); // the round starts: a chip goes down (memory's start was silent)
     } else if (mgRunning) {
       mgRunning = false; // the overlay came back: the round is over
       // a new best gets the win fanfare; any other scored round the cash-out; no score the lose sound

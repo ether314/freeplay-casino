@@ -240,9 +240,9 @@ Open, in order:
 30. DECIDED (2026-11-23): no count-up tick. `winBanner` starts the big-win fanfare, which lasts about two seconds and covers the
     count. A tick every 150 ms under it was measured as one burst, so it adds nothing. The fanfare is the celebration.
 31. DONE (2026-11-23): memory card flips. A flip was measured at the silence floor (0.02); it now plays the card sound (`js/fx.js`, the delegated click on `.gp-card`). Measured: flip peak 0.08.
-32. PARTLY DONE (2026-11-23): reaction's pad now chimes the moment it turns green (`js/fx.js`, class `go`): measured peak 0.44
-    at the change against a silent 0.02. Still open: memory's round start (the cards are dealt with no sound). Check it and add
-    a short deal sound if it is silent.
+32. DONE (2026-11-23): round starts. Reaction's pad chimes the moment it turns green (peak 0.44 against a silent 0.02). Every
+    mini-game's round start plays a chip (`js/fx.js`, the overlay watcher). Memory's start was silent (peak 0) and now
+    measures 0.15.
 
 
 ## Changes to goal
