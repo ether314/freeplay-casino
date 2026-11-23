@@ -844,9 +844,136 @@ def breaker_svg():
 '''
 
 
+def whack_svg():
+    # Whack-a-Gem: a fairground booth at night. A striped tent canopy with a scalloped edge across the top, a string of coloured bulbs under it, blurred festival lights behind, and a plank counter along the bottom.
+    # The middle stays dark and plain for the nine holes. 900 x 600 (3:2), shown with background-size: cover.
+    rng = random.Random(101)
+    w, h = 900, 600
+    stripes = "".join(f'<rect x="{i * 60}" y="-4" width="60" height="96" fill="{"#c8344c" if i % 2 == 0 else "#f6e7c6"}"/>' for i in range(15))
+    scallops = "".join(f'<path d="M{i * 60} 90 A30 30 0 0 0 {i * 60 + 60} 90 Z" fill="{"#c8344c" if i % 2 == 0 else "#f6e7c6"}"/>' for i in range(15))
+    trim = "".join(f'<path d="M{i * 60 + 1} 91 A29 29 0 0 0 {i * 60 + 59} 91" fill="none" stroke="#e8c46a" stroke-width="2.4" opacity=".9"/>' for i in range(15))
+    # a string of bulbs hanging in a shallow curve under the canopy
+    bulbs, glows = [], []
+    for i in range(23):
+        x = 20 + i * 38.5
+        y = 150 + 24 * math.sin(math.pi * (x / w)) * 1.0 + (6 if i % 2 else 0)
+        c = ["#ffd36b", "#ff7fbf", "#7be8ff", "#9dffb8", "#ffd36b", "#c9a0ff"][i % 6]
+        glows.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="22" fill="{c}" opacity=".5"/>')
+        bulbs.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="6" fill="{c}"/><circle cx="{f(x - 1.6)}" cy="{f(y - 1.8)}" r="2" fill="#fff" opacity=".8"/><rect x="{f(x - 2)}" y="{f(y - 11)}" width="4" height="6" fill="#2a1a40"/>')
+    wire = "M0 140 " + " ".join(f"L{f(20 + i * 38.5)} {f(142 + 24 * math.sin(math.pi * ((20 + i * 38.5) / w)))}" for i in range(24))
+    bokeh_c = "".join(
+        f'<circle cx="{f(rng.uniform(0, w))}" cy="{f(rng.uniform(190, 520))}" r="{f(rng.uniform(10, 34))}" fill="{rng.choice(["#ffd36b", "#ff7fbf", "#7be8ff", "#b890ff"])}" opacity="{f(rng.uniform(0.07, 0.2))}"/>'
+        for _ in range(26)
+    )
+    planks = "".join(f'<line x1="0" y1="{y}" x2="{w}" y2="{y}" stroke="#2a1608" stroke-width="2" opacity=".6"/>' for y in (540, 566))
+    grain = "".join(
+        f'<line x1="{f(x)}" y1="{y}" x2="{f(x + rng.uniform(40, 120))}" y2="{y + rng.uniform(-1, 1)}" stroke="#5a3418" stroke-width="1.2" opacity=".5"/>'
+        for y in (520, 552, 580) for x in [rng.uniform(0, w) for _ in range(7)]
+    )
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0c40"/><stop offset=".6" stop-color="#2b1366"/><stop offset="1" stop-color="#150a30"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a22"/><stop offset="1" stop-color="#3e2210"/></linearGradient>
+<filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="21"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .04 0"/></filter>
+</defs>
+<rect width="{w}" height="{h}" fill="url(#bg)"/>
+<g filter="url(#blur)">{bokeh_c}</g>
+<g>{stripes}{scallops}</g><rect y="0" width="{w}" height="120" fill="url(#shade)"/>{trim}
+<path d="{wire}" fill="none" stroke="#1a0f2e" stroke-width="2"/>
+<g filter="url(#blur)" opacity=".7">{"".join(glows)}</g><g>{"".join(bulbs)}</g>
+<rect y="510" width="{w}" height="{h - 510}" fill="url(#wood)"/>{planks}{grain}
+<rect y="508" width="{w}" height="4" fill="#e8c46a" opacity=".85"/><rect y="500" width="{w}" height="12" fill="#000" opacity=".25" filter="url(#blur)"/>
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
+def pairs_svg():
+    # Gem Pairs: a burgundy velvet card table in a lounge. A damask lattice of gold diamonds, a warm pool of light in the middle, a gold inset frame, a few sparkles.
+    # 900 x 600 (3:2), shown with background-size: cover. The card backs are violet and gold, so the cloth is a warm red-brown that sets them off.
+    rng = random.Random(113)
+    w, h = 900, 600
+    lattice = []
+    for row in range(-1, 10):
+        for col in range(-1, 13):
+            cx = col * 78 + (39 if row % 2 else 0)
+            cy = row * 69
+            lattice.append(f'<path d="M{cx} {cy - 27} L{cx + 18} {cy} L{cx} {cy + 27} L{cx - 18} {cy} Z" fill="none" stroke="#e8c46a" stroke-width="1.3" opacity=".16"/>')
+            lattice.append(f'<circle cx="{cx}" cy="{cy}" r="2.6" fill="#e8c46a" opacity=".2"/>')
+    sparks = "\n".join(sparkle(rng.uniform(40, w - 40), rng.uniform(40, h - 40), rng.uniform(6, 11), "#ffe9a0", f(rng.uniform(0.35, 0.75))) for _ in range(9))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="cloth" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#6a1838"/><stop offset=".6" stop-color="#3d0f27"/><stop offset="1" stop-color="#1e0716"/></radialGradient>
+<radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2b0" stop-opacity=".2"/><stop offset="1" stop-color="#ffe2b0" stop-opacity="0"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/></filter>
+</defs>
+<rect width="{w}" height="{h}" fill="url(#cloth)"/>
+<g>{"".join(lattice)}</g>
+<ellipse cx="{w / 2}" cy="{h * 0.48}" rx="{w * 0.42}" ry="{h * 0.5}" fill="url(#pool)"/>
+<rect x="14" y="14" width="{w - 28}" height="{h - 28}" rx="18" fill="none" stroke="#e8c46a" stroke-width="2.2" opacity=".55"/>
+<rect x="24" y="24" width="{w - 48}" height="{h - 48}" rx="12" fill="none" stroke="#e8c46a" stroke-width="1" opacity=".3"/>
+<g>{sparks}</g>
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
+def draw_svg():
+    # Quick Draw: a desert dusk. Violet sky with stars over a low amber horizon, mesas and a cactus in silhouette, the sun off to one side so the middle (where the red and green signal circle sits) stays violet.
+    # 900 x 600 (3:2), shown with background-size: cover.
+    rng = random.Random(127)
+    w, h = 900, 600
+    hz = 470
+    stars = "".join(
+        f'<circle cx="{f(rng.uniform(0, w))}" cy="{f(rng.uniform(0, hz * 0.7))}" r="{rng.choice([0.7, 0.9, 1.2, 1.6])}" fill="{rng.choice(["#ffffff", "#cfe6ff", "#ffe9a0"])}" opacity="{f(rng.uniform(0.3, 0.9))}"/>'
+        for _ in range(120)
+    )
+
+    def mesas(seed, base, hmin, hmax, fill):
+        r = random.Random(seed)
+        pts = [(0, base)]
+        x = 0.0
+        while x < w:
+            bw = r.uniform(70, 190)
+            bh = r.uniform(hmin, hmax)
+            slope = r.uniform(10, 26)
+            pts += [(x + slope, base - bh), (x + bw - slope, base - bh), (x + bw, base)]
+            x += bw + r.uniform(10, 90)
+        pts += [(w, base), (w, h), (0, h)]
+        return f'<polygon points="{" ".join(f(a) + "," + f(b) for a, b in pts)}" fill="{fill}"/>'
+
+    def cactus(x, base, scale, fill):
+        return (
+            f'<g fill="{fill}" transform="translate({x} {base}) scale({scale})">'
+            '<rect x="-7" y="-90" width="14" height="90" rx="7"/>'
+            '<path d="M-7 -48 H-26 a8 8 0 0 1 -8 -8 V-70 a8 8 0 0 1 16 0 V-60 H-7 Z"/>'
+            '<path d="M7 -34 H24 a8 8 0 0 0 8 -8 V-56 a8 8 0 0 0 -16 0 V-46 H7 Z"/></g>'
+        )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0830"/><stop offset=".45" stop-color="#2c1468"/><stop offset=".72" stop-color="#7a2f84"/><stop offset=".86" stop-color="#d4607a"/><stop offset="1" stop-color="#ff9a5c"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0b0" stop-opacity=".95"/><stop offset=".3" stop-color="#ffb46b" stop-opacity=".5"/><stop offset="1" stop-color="#ff8a5c" stop-opacity="0"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="15"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .04 0"/></filter>
+<clipPath id="above"><rect width="{w}" height="{hz + 6}"/></clipPath>
+</defs>
+<rect width="{w}" height="{h}" fill="url(#sky)"/>
+<g>{stars}</g>
+<g clip-path="url(#above)"><circle cx="{w * 0.8}" cy="{hz + 10}" r="190" fill="url(#sun)"/><circle cx="{w * 0.8}" cy="{hz + 10}" r="42" fill="#fff0b0" opacity=".95"/></g>
+<g>{mesas(3, hz + 4, 26, 70, "#4a1f6e")}</g>
+<g>{mesas(7, hz + 50, 24, 62, "#2a1048")}</g>
+<rect y="{hz + 40}" width="{w}" height="{h - hz - 40}" fill="#1a0a30"/>
+{cactus(110, hz + 52, 1.25, "#12071f")}{cactus(176, hz + 52, 0.8, "#12071f")}{cactus(760, hz + 58, 1.0, "#12071f")}
+<rect width="{w}" height="{h}" filter="url(#grain)"/>
+</svg>
+'''
+
+
 def main():
     os.makedirs(ASSETS, exist_ok=True)
-    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-catch.svg", catch_svg()), ("bg-stack.svg", stack_svg()), ("bg-gemstack.svg", gemstack_svg()), ("bg-breaker.svg", breaker_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg()), ("bg-stadium.svg", stadium_svg()), ("bg-pitch.svg", pitch_svg()), ("bg-marbles.svg", marbles_svg()), ("bg-dice.svg", dice_svg())) + tuple((f"bg-sin-{n}.svg", sin_svg(n)) for n in SIN_THEMES):
+    for name, svg in (("bg-gem.svg", gem_svg()), ("bg-vault.svg", vault_svg()), ("bg-table.svg", table_svg()), ("bg-pegs.svg", pegs_svg()), ("bg-crash.svg", crash_svg()), ("bg-catch.svg", catch_svg()), ("bg-stack.svg", stack_svg()), ("bg-gemstack.svg", gemstack_svg()), ("bg-breaker.svg", breaker_svg()), ("bg-whack.svg", whack_svg()), ("bg-pairs.svg", pairs_svg()), ("bg-draw.svg", draw_svg()), ("bg-pusher.svg", pusher_svg()), ("bg-track.svg", track_svg()), ("bg-stadium.svg", stadium_svg()), ("bg-pitch.svg", pitch_svg()), ("bg-marbles.svg", marbles_svg()), ("bg-dice.svg", dice_svg())) + tuple((f"bg-sin-{n}.svg", sin_svg(n)) for n in SIN_THEMES):
         path = os.path.join(ASSETS, name)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(svg)
