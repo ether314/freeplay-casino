@@ -173,6 +173,8 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .game-head a.back:hover { text-decoration: underline; }
 /* the subtitle wraps onto a narrow phone header: keep a second word on the last line ("Single zero ·" / "35:1" was the common case) */
 .game-head > .small { text-wrap: balance; }
+/* the game's note paragraph (the hint under the controls) keeps at least two words on its last line */
+.game p.hint { text-wrap: pretty; }
 .bet-stepper { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .bet-amount { font-family: var(--display); font-size: 24px; font-variant-numeric: tabular-nums; min-width: 4.4ch; text-align: center; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .step { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(247, 201, 72, 0.6); background: linear-gradient(180deg, #3a2390, #1a0f4a); font-family: var(--display); font-size: 20px; line-height: 1; color: var(--gold2); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5); }
