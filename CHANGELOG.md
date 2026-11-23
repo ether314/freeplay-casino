@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Star Double's reels sit on the slots' backdrop
+
+- Star Double and its Boost showed their three reels on the bare page. The reel row now sits in a gold-framed box with the gem backdrop of the slots, like Cherry Scatter's window. The game is unchanged.
+- Change: one rule at the end of `css/scene.css`; no game file changed.
+- Checked: contrast at 1280, 390 and 320 px (all pass), the full guard suite (13 of 13 guards pass, the fingerprint step reports the games lane's new tiles as expected and they are refreshed), and smoke on twelve routes.
+
 ## Art lane: the card spots sit on the card table's felt
 
 - The empty card spots in Suit Hunt, Ace or King, Top Card, Both Low, Both High and Ace Hunt (and their Boost versions) sat on the bare page as faint dashed outlines. They now sit on the card table's green felt in a gold frame, with a clearer gold dash for the empty spot. The games are unchanged.
@@ -1447,6 +1453,9 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Daily chest:** once a day, open a chest on the Progress page for 10 to 50 XP. It never adds tokens.
 - **Score history:** the Arcade page shows the last five scores of each mini-game, newest last.
 - **First play:** the first time you play each mini-game it pays 15 XP, once per game.
+- **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
+- **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
+- **Chest keeper:** a new achievement for opening ten daily chests.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)
@@ -1496,8 +1505,10 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - Lucky Numbers on phones: the numbers are at least 44px (7 columns on 388px and wider phones, 6 on 340 to 387px, 5 below), so they are easier to tap.
 - Roulette on phones: the table is now a vertical table with 44px bets (it was the wide table scaled to half size, with 22px spots): dozens on the left, numbers 1 2 3 in three columns, even-money bets on the right, 0 on top and the 2:1 bets at the bottom.
 - Muted text (hints, labels, footers, the "For adults" line) is a little lighter, so it reads on the purple and brown table backgrounds. The NEW, BOOSTED and FREE PLAY badges have darker text, and the roulette zero is a deeper green, so all of them meet WCAG AA.
+- On the narrowest phones (320 to 360px) the hero's "Crypto tokens" line is 11px on two lines, so it no longer sits under the coin.
 - Game notes under the controls no longer end with one word alone on a line (32 games on phones).
 - Lobby tile badges (NEW, BOOSTED, FREE PLAY) are 11px on phones, and the hero's eyebrow pill is opaque, so the coin no longer shows through "ONLY" at 320px.
+- Pick a Rank: the rank buttons are 44px tiles on phones (they were small unstyled buttons), and the chosen rank is filled gold.
 - Double Pick and Triple Pick: the dice faces to choose are 52px tiles on phones (they were small unstyled buttons), and the chosen one is filled gold.
 - Small text on phones is 12px or more: horse numbers, baccarat odds, pachinko bin labels, the wheel's table headers and the dice scale.
 - Keno numbers on phones are 14px (they were 10px), and the small BET, BALANCE and TOTAL BET labels are 12px on phones (they were 11px).

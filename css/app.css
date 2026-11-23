@@ -534,6 +534,11 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .hl-row[style*="nowrap"] .hl-slot { width: 54px !important; }
   .hl-row[style*="nowrap"] .hl-card { transform: scale(0.45); }
 }
+/* the hero eyebrow at 320 to 360 px: 11px, on two lines in a rounded box, so it clears the hero coin. It stayed 10px on one line, and the
+   one line is wider than the card at 320 px; a two-line pill is a design choice (see ui.md, Section 2, item 5). */
+@media (max-width: 360px) {
+  .hero-eyebrow { font-size: 11px; letter-spacing: 0.08em; white-space: normal; line-height: 1.35; border-radius: 14px; padding: 4px 12px; text-align: center; max-width: 100%; text-wrap: balance; }
+}
   .ck-dice { gap: 10px; }
   .btn-ghost { min-width: 44px; }
   .brand, .game-head a.back, .link { display: inline-flex; align-items: center; }
@@ -568,6 +573,11 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .dp-face:hover { border-color: var(--gold2); }
 .dp-face[aria-pressed='true'] { border-color: var(--gold2); background: linear-gradient(180deg, #fff3b0, #f2b01e); color: #3a2000; box-shadow: 0 0 0 3px rgba(247, 201, 72, 0.45), 0 6px 14px rgba(0, 0, 0, 0.4); }
 @media (max-width: 480px) { .dp-face { width: 52px; height: 52px; font-size: 30px; } }
+/* the rank buttons in Pick a Rank: unstyled by the game (26 by 30 px), so they get the same tile as the dice faces. The chosen rank
+   has aria-pressed="true". 44px is the tap target on phones; 13 ranks wrap onto two rows. */
+.pr-rank { min-width: 44px; min-height: 44px; padding: 0 6px; border-radius: 12px; border: 2px solid rgba(247, 201, 72, 0.45); background: linear-gradient(180deg, #2a1769, #150c3a); color: #fff; font-family: var(--display); font-size: 16px; line-height: 1; cursor: pointer; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); }
+.pr-rank:hover { border-color: var(--gold2); }
+.pr-rank[aria-pressed='true'] { border-color: var(--gold2); background: linear-gradient(180deg, #fff3b0, #f2b01e); color: #3a2000; box-shadow: 0 0 0 3px rgba(247, 201, 72, 0.45), 0 4px 10px rgba(0, 0, 0, 0.4); }
 
 /* lottery on phones: numbers at 44px or more. The panel shrinks its padding and gaps first, so 7 columns still fit a 390px
    phone (inner width = screen - 32px gutters - 24px panel padding and border; 7 columns need 332px, 6 need 284px, 5 need 236px). */

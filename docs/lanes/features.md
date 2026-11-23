@@ -43,12 +43,12 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Continue card.** On the lobby progress card, a "Continue" link to the mini-game played last, with its best. Check:
-      after a mini-game is played, the card names it and links to it; before any play, the card shows no link.
-- [ ] **Week at a glance.** On the Progress page, one line for this week: rounds played, amount wagered and XP earned
-      this week. Check: seeded week counters show the right numbers, and a new week shows zeros.
-- [ ] **Chest keeper.** An achievement for opening ten daily chests (a count kept on the chest's day stamp, so a missed
-      day costs nothing). Check: seeded count of ten unlocks it once; nine does not.
+- [ ] **Level-up toast.** A toast when a level is reached ("Level 3 · Regular"), from any XP gain, once per level. Check:
+      seeded XP one short of a level, then a round that crosses it, shows the toast once; a reload does not repeat it.
+- [ ] **Dated export.** The progress file is named with the date it was saved (freeplay-progress-YYYY-MM-DD.json). Check:
+      the download's suggested name matches that pattern and the date is today.
+- [ ] **Recent achievements.** The three most recently unlocked achievements on the Progress page, newest first. Check:
+      seeded unlock times show the three latest in order; with none, the line says so.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -83,6 +83,12 @@ Nothing is blocked.
 
 ## Shipped
 
+- Continue card: the lobby progress card links to the mini-game played last, with its best (`lastGame` in the store).
+  Checked by `features.cjs` (continuecard: no link before any play; the card names the game; the link opens it)
+- Week at a glance: one line on the Progress page with this week's table rounds, amount wagered and payouts. Checked by
+  `features.cjs` (weekglance: seeded counters show; a new week shows zeros)
+- Chest keeper: an achievement for opening ten daily chests (`stats.chests`, lifetime). Checked by `features.cjs`
+  (chestkeeper: ten unlock it, nine do not)
 - First-play bonus: the first play of each mini-game adds 15 XP, once per game, ever (`FIRST_PLAY_XP` in the store, and
   said on the Arcade page). Checked by `features.cjs` (firstplay: the first play adds 15, a second play of the same game
   adds none, another game gets its own)
