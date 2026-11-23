@@ -632,6 +632,13 @@ const scenarios = {
     t.check('a chest opened today shows "Chest opened today"', (await opened.locator('.pg-chest-card').textContent()).trim() === 'Chest opened today', await opened.locator('.pg-chest-card').textContent());
   },
 
+  async pickstotal(t) {
+    // The Progress page says how many daily picks have been claimed in total (lifetime, stats.picks).
+    const page = await t.page({ seed: { stats: { picks: 6 } } });
+    await open(page, t.base, '#/progress');
+    t.check('six picks show "6 picks claimed in total."', (await page.locator('.pg-picks').textContent()).trim() === '6 picks claimed in total.', await page.locator('.pg-picks').textContent());
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];

@@ -62,6 +62,11 @@ export function lastChestLine(day) {
   return `Last opened ${months[m - 1]} ${d}.`;
 }
 
+/** How many daily picks have been claimed in total. Pure. */
+export function picksLine(n) {
+  return n === 1 ? '1 pick claimed in total.' : `${n} picks claimed in total.`;
+}
+
 function chestsLine(n) {
   return n === 1 ? '1 chest opened so far.' : `${n} chests opened so far.`;
 }
@@ -313,7 +318,7 @@ export function mount(root, ctx) {
           h('p', { class: 'muted small pg-chest-last', text: lastChestLine(st.chestDay) }),
           h('p', { class: 'muted small pg-chest-xp', text: `Chests have paid ${st.stats.chestXp || 0} XP.` }),
         ),
-        h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' })),
+        h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), h('p', { class: 'muted small pg-picks', text: picksLine(st.stats.picks || 0) }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' })),
       ),
       weeklySection(),
       nextHint(st),
