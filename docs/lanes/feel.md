@@ -371,6 +371,8 @@ Open, in order:
     in memory, so before this a match had no sound at all.
 71. DONE (2026-11-23): a mismatched memory pair plays one soft card sound as it turns back over (`js/fx.js`, the `up` class
     removed without `match`, one sound per pair). Checked: a mismatch gave card, card (the flips), then one card (the flip back).
+72. DONE (2026-11-23): a too-early tap in Quick Draw plays a `bust` buzz (reaction.js sets class `early` on the pad; `js/fx.js`).
+    Checked with a tap before the green: `bust`, and the pad reads `qd-pad early`.
 
 
 ## Changes to goal
