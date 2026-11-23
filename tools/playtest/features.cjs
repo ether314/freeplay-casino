@@ -564,6 +564,14 @@ const scenarios = {
     t.check('with no plays the line is hidden', !(await none.locator('.pg-most').isVisible()));
   },
 
+  async achxp(t) {
+    // The XP the unlocked achievements pay, from their definitions: first round and first win are 10 each.
+    const page = await t.page({ seed: { achievements: { 'first-round': 1000, 'first-win': 2000 } } });
+    await open(page, t.base, '#/progress');
+    const text = (await page.locator('.pg-ach-xp').textContent()).trim();
+    t.check('two 10 XP achievements show "20 XP from achievements"', text === '20 XP from achievements', text);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];

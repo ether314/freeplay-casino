@@ -47,8 +47,6 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Arcade totals.** A line above the table: the arcade's total plays and the most points in any one game. Check:
       seeded plays of 6 and a best of 300 show "6 plays · best 300 points"; none shows "No plays yet".
-- [ ] **Achievement XP total.** The Progress page says how much XP the unlocked achievements have paid in total. Check:
-      seeded first-round and first-win (10 XP each) show "20 XP from achievements".
 - [ ] **Top three bests.** The Arcade page lists the three highest bests, highest first, above the table. Check: seeded
       bests of 42, 300 and 7 show the 300 game first, then the 42 game, then the 7 game.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -98,6 +96,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Achievement XP total: "20 XP from achievements" under the achievements heading (`achievementXp`, from the definitions).
+  Checked by `features.cjs` (achxp: two 10 XP achievements show 20)
 - Most played on the lobby card: "Most played: Whack-a-Gem", hidden with no plays (`mostPlayed` in
   `js/features/progress.js`). Checked by `features.cjs` (mostplayed: whack with 9 plays shows the name; no plays hides the line)
 - Today's pick on the lobby card: the progress card names today's pick with a link, and says "bonus claimed" once the

@@ -121,6 +121,11 @@ function dailyLine() {
   return store.canClaimDailyBonus() ? 'Ready: claim your daily XP bonus' : 'Claimed today. The next bonus is tomorrow.';
 }
 
+/** XP the unlocked achievements pay, from their definitions. Pure. */
+export function achievementXp(unlocked, defs = ACHIEVEMENTS) {
+  return defs.filter((a) => unlocked[a.id]).reduce((sum, a) => sum + a.xp, 0);
+}
+
 /** The mini-game with the most plays (ties: the one saved first), or null when none has been played. Pure. */
 export function mostPlayed(counts) {
   const ids = Object.keys(counts || {}).filter((id) => counts[id] > 0);
@@ -309,6 +314,7 @@ export function mount(root, ctx) {
       weeklySection(),
       nextHint(st),
       h('h3', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
+      h('p', { class: 'muted small pg-ach-xp', text: `${achievementXp(st.achievements)} XP from achievements` }),
       h(
         'div',
         { class: 'pg-recent' },
