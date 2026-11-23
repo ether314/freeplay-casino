@@ -233,6 +233,9 @@ Open, in order:
     short loop or a lift in tempo, in `js/audio.js` with a call from `vault3d.js` or `vaultrush.js` (one line, games lane).
 27. OPEN: a full smoke run on the current `main`. The last full run covered 22 routes; routes added since are untested by
     the smoke test, so run them in batches with `PROGRESS` and record any errors here.
+28. DONE (2026-11-23): a new best in a mini-game plays the win fanfare, not the cash-out (`js/fx.js` reads the result
+    overlay's heading). Checked on a first stack round, which ends with "New best!" (the heading is read; the sound
+    choice follows from it).
 
 
 ## Changes to goal

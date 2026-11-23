@@ -249,7 +249,9 @@ new MutationObserver((records) => {
       mgLast = parseInt(sc.textContent, 10) || 0;
     } else if (mgRunning) {
       mgRunning = false; // the overlay came back: the round is over
-      sfx(mgLast > 0 ? 'cashout' : 'lose');
+      // a new best gets the win fanfare; any other scored round the cash-out; no score the lose sound
+      const heading = r.target.querySelector('h3')?.textContent || '';
+      sfx(/new best/i.test(heading) ? 'win' : mgLast > 0 ? 'cashout' : 'lose');
     }
   }
   const n = parseInt(sc.textContent, 10);
