@@ -44,6 +44,7 @@ const fresh = () => ({
   arcade: { best: {}, plays: 0, counts: {} }, // best score and play count per mini-game id
   dailyBonusDay: null, // the day the XP daily bonus was last claimed
   challengeDay: null, // the day today's challenge was claimed
+  games: {}, // lifetime tallies per game id: { rounds, wagered, won, biggest }. Lifetime stats, so reset progress keeps them.
   settings: { reducedEffects: false, quietToasts: false }, // mini-games: fewer flashes and shakes (the system reduce-motion setting is always honoured too)
 });
 
@@ -73,6 +74,7 @@ function load() {
     s.settings = { ...base.settings, ...(s.settings || {}) };
     s.achievements = s.achievements && typeof s.achievements === 'object' ? s.achievements : {};
     s.history = Array.isArray(s.history) ? s.history : [];
+    s.games = s.games && typeof s.games === 'object' && !Array.isArray(s.games) ? s.games : {};
     s.xp = Number.isFinite(s.xp) ? s.xp : 0;
     return rollover(s);
   } catch {
@@ -109,6 +111,12 @@ export function subscribe(fn) {
 }
 
 /** The lobby, a game or a mini-game calls this on open, so chip history records where each bet was placed. */
+/** The tally for the game that is open, created on first use. Null in the lobby and on other pages. */
+function tally() {
+  if (!currentGame) return null;
+  return (state.games[currentGame] ||= { rounds: 0, wagered: 0, won: 0, biggest: 0 });
+}
+
 export function setCurrentGame(id) {
   currentGame = id || null;
 }
@@ -149,6 +157,8 @@ export function placeBet(amount) {
   state.balance -= amount;
   state.stats.wagered += amount;
   session.wagered += amount;
+  const g = tally();
+  if (g) g.wagered += amount;
   log('bet', amount);
   save();
   emit();
@@ -161,6 +171,11 @@ export function payout(amount) {
   state.stats.won += amount;
   state.stats.biggestWin = Math.max(state.stats.biggestWin, amount);
   session.won += amount;
+  const g = tally();
+  if (g) {
+    g.won += amount;
+    g.biggest = Math.max(g.biggest, amount);
+  }
   log('win', amount);
   save();
   emit();
@@ -172,6 +187,8 @@ export function finishRound(kind = {}) {
   state.roundsToday += 1;
   state.stats.rounds += 1;
   state.xp += 1; // one XP per round
+  const g = tally();
+  if (g) g.rounds += 1;
   session.rounds += 1;
   if (kind.fast) {
     state.stats.fastRounds += 1;
@@ -321,5 +338,11 @@ export function claimChallenge() {
 }
 
 export const getHistory = () => [...state.history].reverse();
+
+/** Per-game lifetime tallies, most played first. */
+export const getGameStats = () =>
+  Object.entries(state.games)
+    .map(([id, g]) => ({ id, rounds: g.rounds || 0, wagered: g.wagered || 0, won: g.won || 0, biggest: g.biggest || 0 }))
+    .sort((a, b) => b.rounds - a.rounds || b.wagered - a.wagered);
 
 window.addEventListener('pagehide', save);
