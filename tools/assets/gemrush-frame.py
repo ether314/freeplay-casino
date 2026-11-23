@@ -19,7 +19,7 @@ HALF = 1.0
 T = 0.2                  # ring thickness; also the outer corner radius, so the 9-slice corner matches the slice
 R_OUT = T
 R_IN = 0.02              # the window inside stays nearly square (the reels have their own rounded corners)
-BULBS = 36
+BULBS = 0                # no baked bulbs: css/motion.css draws them as a dotted border, so they can flash (set 36 to bake them)
 
 
 def sdf_rounded_box(px, py, bx, by, r):
@@ -53,7 +53,7 @@ def loop(bx, by, r, n):
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 
-N = 192
+N = 180
 outer = loop(HALF, HALF, R_OUT, N)
 inner = loop(HALF - T, HALF - T, R_IN, N)
 mid = loop(HALF - T / 2, HALF - T / 2, (R_OUT + R_IN) / 2, N)
@@ -89,9 +89,9 @@ bpy.ops.object.shade_smooth()
 gold = bpy.data.materials.new('GemRushGold')
 gold.use_nodes = True
 pbsdf = gold.node_tree.nodes['Principled BSDF']
-pbsdf.inputs['Base Color'].default_value = (1.0, 0.66, 0.2, 1.0)
+pbsdf.inputs['Base Color'].default_value = (1.0, 0.62, 0.16, 1.0)
 pbsdf.inputs['Metallic'].default_value = 1.0
-pbsdf.inputs['Roughness'].default_value = 0.28
+pbsdf.inputs['Roughness'].default_value = 0.2
 ring.data.materials.append(gold)
 
 # the bulbs: small warm emitters on the middle of the ring, evenly spaced around the loop
@@ -128,9 +128,9 @@ def area(name, loc, size, energy, color):
     return obj
 
 
-key = area('Key', (-1.6, 1.9, 3.0), 3.0, 700, (1.0, 0.72, 0.38))
+key = area('Key', (-1.6, 1.9, 3.0), 3.0, 420, (1.0, 0.7, 0.36))
 rim = area('Rim', (2.6, -1.4, 2.2), 2.0, 260, (0.62, 0.78, 1.0))
-fill = area('Fill', (0.0, 0.0, 5.0), 4.0, 120, (1.0, 0.95, 0.9))
+fill = area('Fill', (2.4, -2.2, 3.4), 4.0, 60, (1.0, 0.8, 0.5))
 for light in (key, rim, fill):
     # aim each light at the ring
     direction = Vector((0.0, 0.0, 0.0)) - light.location
@@ -148,6 +148,8 @@ scene.render.engine = 'CYCLES'
 scene.cycles.device = 'CPU'
 scene.cycles.samples = 96
 scene.cycles.use_denoising = False
+# Standard, not the 4.0 default AgX: AgX washes saturated colour toward white
+scene.view_settings.view_transform = 'Standard'
 scene.render.resolution_x = 480
 scene.render.resolution_y = 480
 scene.render.resolution_percentage = 100
