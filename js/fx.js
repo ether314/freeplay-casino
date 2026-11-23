@@ -266,7 +266,8 @@ new MutationObserver((records) => {
   if (mgLast === null) mgLast = n;
   else if (mgRunning && n !== mgLast) {
     if (n > mgLast) {
-      sfx('coin');
+      // a big jump (whack's crown is 30 points, the gem 10) rings the chime; a small one the coin
+      sfx(n - mgLast >= 25 ? 'chime' : 'coin', 3);
       mgPop(sc, 'mg-pop');
     } else if (n > 0) {
       // a drop is neutral: a slow reaction and a whack bomb both lower the score, and the watcher cannot tell them apart
