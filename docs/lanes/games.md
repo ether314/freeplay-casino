@@ -197,6 +197,7 @@ in the lobby and its simulator matches the README.
 - [x] Phone width at 320px: all 34 games-lane routes added this session show no sideways overflow (headless, `narrow` check).
 - [x] Space-key check: on 14 table and dice games, pressing Space starts a round (the `onSpace` hotkey), verified in a headless browser, with no errors.
 - [x] Boost pairing: every boost tile in the lobby (48) has its base game in the lobby. Two of them, Over or Under Seven Boost and Lucky Five Boost, had no README row; rows are added with the figures their simulators print (102.0833% and 101.9506%).
+- [x] Boost pairing, both ways: all 52 lobby boost tiles have a README row, and every README player-favoured row is a lobby game (Boost Dice, Coin Flip and Lucky Wheel are player-favoured under their own names).
 - [ ] Rerun `stardouble` in the final regression pass: its one error in the background run ("Unexpected token '<<'") came from loading files during a merge, and it passes when rerun on its own.
 - [ ] After the regression pass finishes: the same 320px overflow check over every route in the lobby, reported as a count.
 - [x] README gap: 18 lobby games had no README row under the same name. Checked one by one: Six Symbols (paid, 96.1296%) and Gem Rush 3D (same paytable as Gem Rush) got rows with their simulator figures; 14 free-play games got a row saying there is no return, with the rule checker named where one exists (Bingo, Gem Swap, Lucky Numbers, Penalty Shootout). Gem Rush and Vault Rush already had rows under longer names.
