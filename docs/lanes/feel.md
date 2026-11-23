@@ -240,9 +240,15 @@ Open, in order:
 30. DECIDED (2026-11-23): no count-up tick. `winBanner` starts the big-win fanfare, which lasts about two seconds and covers the
     count. A tick every 150 ms under it was measured as one burst, so it adds nothing. The fanfare is the celebration.
 31. DONE (2026-11-23): memory card flips. A flip was measured at the silence floor (0.02); it now plays the card sound (`js/fx.js`, the delegated click on `.gp-card`). Measured: flip peak 0.08.
-32. PARTLY DONE (2026-11-23): reaction's pad now chimes the moment it turns green (`js/fx.js`, class `go`): measured peak 0.44
-    at the change against a silent 0.02. Still open: memory's round start (the cards are dealt with no sound). Check it and add
-    a short deal sound if it is silent.
+32. DONE (2026-11-23): round starts. Reaction's pad chimes the moment it turns green (peak 0.44 against a silent 0.02). Every
+    mini-game's round start plays a chip (`js/fx.js`, the overlay watcher). Memory's start was silent (peak 0) and now
+    measures 0.15.
+33. PARTLY DONE (2026-11-23): level up. `js/fx.js` plays the win fanfare and 16 sparkles on `.pg-level` when its number
+    rises (the lobby's progress card). The detector was checked by changing the level text to "Level 2" (fanfare and 16
+    sparks). The real path did not show it: after a round that took XP from 24 to 25, the card still read "Level 1".
+34. OPEN: find out why the lobby's progress card does not update after a round, and check the level-up on the real XP path.
+35. OPEN: the Halo wild on the Sins: a distinct sound when the halo substitutes for a symbol (games lane, a one-line hook
+    in `js/games/slotkit.js` if the win carries the wild's cells).
 
 
 ## Changes to goal

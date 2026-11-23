@@ -544,6 +544,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Horse Race finish:** when the race is decided, a bell rings and sparkles fall on the winning lane.
 - **Sins music:** the seven sin machines play a new slow chorale, Seven Chorale, instead of the Gem Rush track.
 - **Star scatter:** a win made only of star scatters plays a single bell, not the full win fanfare.
+- **Level up:** a rise in your level on the lobby's progress card plays a fanfare and sparkles. The detector is checked; the real XP path is not yet.
+- **Mini-game round starts:** every mini-game plays a chip when a round starts, and reaction chimes the moment to tap.
 - **Memory cards:** turning a card over plays the card sound. It was silent before.
 - **New best:** a mini-game round that sets a new best plays the win fanfare.
 - **Mini-game overlays:** the start and result panels fade and rise in.
