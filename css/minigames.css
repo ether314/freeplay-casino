@@ -1020,3 +1020,10 @@
   background: #1a0c33;
   border: 2px solid #d9b25a;
 }
+
+/* Keyboard focus on the game areas that are not buttons */
+.gc-field:focus-visible,
+.st-board:focus-visible {
+  outline: 3px solid #ffe28a;
+  outline-offset: 4px;
+}
