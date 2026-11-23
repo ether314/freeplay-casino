@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush has its own sounds and three tunes
+
+- Sounds: the drum ratchets while it turns, each reel knocks as it stops (pitched up from left to right), a win rings the top gem and stings by its size (x3, x10, x30), a star scatter sparkles, and the crown wild plays a short royal fanfare.
+- Music: Gem Rush picks one of three tunes each time it opens: the Gem Rush Anthem, Crown Rush (a bright G-major march) or Jackpot Swing (a shuffle with seventh chords and a vibes lead). Other games keep their track.
+- Change: `js/audio.js` (new sound and track entries, and the Gem Rush branch of `trackFor`), `js/games/slotkit.js` (two optional hooks; other games do not pass them) and `js/games/slots.js`. Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` (the ratchet, the knock per reel, a win sound within 30 spins, the three tunes, and that the audio engine ran, so the sounds were built); `tools/check-sfx.mjs` and `tools/check-tracks.mjs` pass; both new tunes have 16 steps a bar. Not checked: how they sound. A person needs to listen (see `REVIEW.md`).
+
 ## Art lane: Gem Rush is a machine with HD sprites on curved drums
 
 - Gem Rush, the first slot in the lobby, now draws the Blender-rendered gems, crown, 7, bars and star (the same sprites Gem Rush 3D HD uses), with a 2x copy for large screens. Its cabinet has a stacked gold slab, a curved-drum shading on the glass front, a contact shadow under each symbol and grooves between the reels.
