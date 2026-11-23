@@ -16,6 +16,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - The reels have a glass front: faint diagonal glare and two scratches, painted in GIMP (`tools/assets/gimp/glass.sh`, `assets/machine/reel-glass.png`) and laid over the reels under the CSS glare.
 - Change: `tools/assets/gemrush-spin.py` and the GIMP glass script (new), `assets/machine/spin-gem.png` and `reel-glass.png` (new), `css/scene.css` (the button and the glass). Cross-lane, as the owner asked. The math is unchanged.
 - Checked: `tools/playtest/gem-rush-machine.cjs` (the button and the glass are the rendered images; no page errors); `node tools/ui/audit.cjs --ids slots` is clean at 320 and 390 px; the contrast audit was clean (426 screens) for the velvet state. A person should look (see `REVIEW.md`).
+## Art lane: four mini-games get a picture
+
+- Gem Echo, High Striker, Lockpick and Gem Dig had a bare stage behind their pieces. Gem Echo now sits over the slots' gem backdrop, High Striker over a fairground booth, Lockpick over the vault (under a dark scrim), and Gem Dig over a rock face. Lockpick's "Try this code" button no longer shows through the start screen as a faint ghost behind the title; it appears when the round starts.
+- Change: rules at the end of `css/scene.css` (the features lane's games; announced in `REVIEW.md`); no game file changed.
+- Checked: contrast on all four at 1280, 390 and 320 px (all pass), the board audit (no bare surface across 217 routes), a Lockpick round at 2x, smoke on ten routes, and the layout fingerprints.
 
 ## Art lane: Gem Rush's reel window is a rendered violet velvet
 

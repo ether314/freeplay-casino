@@ -45,6 +45,10 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Picks claimed.** The Progress page says how many daily picks have been claimed in total. Check: a seeded `stats.picks`
+      of 6 shows "6 picks claimed".
+- [ ] **Chest range on the card.** The card says what today's chest can pay ("Chest: 10 to 50 XP"). Check: the line reads
+      the range from the store's constants, and it shows whether or not the chest is open.
 - [ ] **Chest waiting on the lobby card.** The card says a chest is waiting while today's chest is unopened. Check: with no
       chest opened today the card shows "Chest waiting"; after opening one it shows "Chest opened today".
 - [ ] **Pick on the Progress page.** The Progress page's daily bonus block names today's pick and says "bonus claimed" the
@@ -100,6 +104,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Chest status on the lobby card: "Chest waiting" until today's chest is opened, then "Chest opened today" (`chestLine`
+  in `js/features/progress.js`). Checked by `features.cjs` (chestwaiting: no chest today shows waiting; a chest opened
+  today shows opened)
 - Pick on the Arcade page: the pick line says "Bonus claimed today." once today's bonus is in. Checked by `features.cjs`
   (dailypick: the Arcade line changes after the play). Full check: 300 checks pass after this change.
 - Chest XP total: the chest block says "Chests have paid N XP." The store keeps a lifetime `stats.chestXp`, added to
