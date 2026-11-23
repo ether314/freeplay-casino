@@ -280,7 +280,7 @@ export function mount(root, ctx) {
   function exportProgressFile() {
     const blob = new Blob([JSON.stringify(store.exportProgress(), null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
-    const a = h('a', { href: url, download: 'freeplay-progress.json' });
+    const a = h('a', { href: url, download: `freeplay-progress-${store.today()}.json` });
     document.body.append(a);
     a.click();
     a.remove();

@@ -417,6 +417,18 @@ const scenarios = {
     t.check('a file that is not a progress export is refused, with a message', (await page.locator('.toast').allTextContents()).some((x) => /not a Freeplay progress export/.test(x)));
   },
 
+  async dated(t) {
+    // The export is named with the local date it was saved, e.g. freeplay-progress-2026-11-24.json.
+    const page = await t.page({ seed: { xp: 40 } });
+    await open(page, t.base, '#/progress');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('button', { hasText: 'Export progress' }).click()]);
+    const name = dl.suggestedFilename();
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    t.check('export is named with today\'s date', name === `freeplay-progress-${today}.json`, name);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
