@@ -532,6 +532,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Horse Race finish:** when the race is decided, a bell rings and sparkles fall on the winning lane.
 - **Sins music:** the seven sin machines play a new slow chorale, Seven Chorale, instead of the Gem Rush track.
 - **Star scatter:** a win made only of star scatters plays a single bell, not the full win fanfare.
+- **New best:** a mini-game round that sets a new best plays the win fanfare.
 - **Mini-game overlays:** the start and result panels fade and rise in.
 - **XP claims:** claiming the daily bonus or today's challenge on the progress page plays a coin and a few sparkles.
 - **Achievement unlocks:** an unlock plays a chime and throws a few sparkles over its message.
