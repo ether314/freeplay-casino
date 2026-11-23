@@ -528,6 +528,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 ### Added
 
+- **Mini-game sounds:** the five arcade mini-games (Whack-a-Gem, Gem Catch, Gem Pairs, Quick Draw, Stack Tower) now play a coin sound and pop the score when you score, a soft lose sound and a red flash on a penalty, and a finish sound when the round ends. They had no sound at all.
+- **Music by game type:** card games play a new slow ballad, Card Room; dice and coin games play a new bouncy tune, Dice Hall. They used to share one track with about 100 other games. Roulette, Mines, Bingo and the rest keep Velvet Table.
 - **Result glow on the newer games too:** the win glow and loss dim now come from one place that watches each finished
   round, so the 84 games added since the first pass get them without a change to each game. Games that already had
   the glow keep their own.
@@ -1353,6 +1355,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 
 ### Changed: phone-width lobby
 
+- Lucky Numbers on phones: the numbers are at least 44px (7 columns on 388px and wider phones, 6 on 340 to 387px, 5 below), so they are easier to tap.
 - Roulette on phones: the table is now a vertical table with 44px bets (it was the wide table scaled to half size, with 22px spots): dozens on the left, numbers 1 2 3 in three columns, even-money bets on the right, 0 on top and the 2:1 bets at the bottom.
 - Keno on phones: the numbers are now at least 44px (7 columns on wide phones, 6 on 345 to 393px, 5 on 320 to 344px), so they are easier to tap. The board is taller and the page scrolls down, never sideways.
 - The sound button's resting level meter no longer looks like "..." next to the options button: each bar rests at its own height.

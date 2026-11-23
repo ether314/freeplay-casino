@@ -539,6 +539,16 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 @media (max-width: 393px) { body .kn-board { grid-template-columns: repeat(6, 1fr); } }
 @media (max-width: 344px) { body .kn-board { grid-template-columns: repeat(5, 1fr); } }
 
+/* lottery on phones: numbers at 44px or more. The panel shrinks its padding and gaps first, so 7 columns still fit a 390px
+   phone (inner width = screen - 32px gutters - 24px panel padding and border; 7 columns need 332px, 6 need 284px, 5 need 236px). */
+@media (max-width: 440px) {
+  body .lt-panel { padding: 10px; border-width: 2px; }
+  body .lt-grid { gap: 4px; }
+  body .lt-num { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 387px) { body .lt-grid { grid-template-columns: repeat(6, 1fr); } }
+@media (max-width: 339px) { body .lt-grid { grid-template-columns: repeat(5, 1fr); } }
+
 /* "Jump back in": the last few games opened on this device. */
 .jump { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 18px; }
 .jump-list { display: flex; gap: 8px; flex-wrap: wrap; }
