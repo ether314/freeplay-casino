@@ -369,6 +369,8 @@ Open, in order:
 70. DONE (2026-11-23): memory's matched pair rings a chime (`js/fx.js`, watching the `match` class that memory.js adds to both
     cards; one chime per pair). Checked: one pair gave `card`, `card`, then one `chime`. The score does not move on a match
     in memory, so before this a match had no sound at all.
+71. DONE (2026-11-23): a mismatched memory pair plays one soft card sound as it turns back over (`js/fx.js`, the `up` class
+    removed without `match`, one sound per pair). Checked: a mismatch gave card, card (the flips), then one card (the flip back).
 
 
 ## Changes to goal

@@ -322,12 +322,20 @@ new MutationObserver((records) => {
 
 // ---- memory: a matched pair rings a chime (memory.js adds class `match` to both cards) ----
 let lastMatchAt = 0;
+let lastFlipBackAt = 0;
 new MutationObserver((records) => {
   for (const r of records) {
     if (!r.target.classList?.contains('gp-card') || !r.target.classList.contains('match')) continue;
     if ((r.oldValue || '').split(/\s+/).includes('match')) continue;
     if (performance.now() - lastMatchAt > 150) sfx('chime', 2); // both cards of a pair are marked together: one chime
     lastMatchAt = performance.now();
+  }
+  // a mismatch turns both cards back over: one soft card sound for the pair (`up` removed, no `match`)
+  for (const r of records) {
+    if (!r.target.classList?.contains('gp-card') || r.target.classList.contains('up') || r.target.classList.contains('match')) continue;
+    if (!(r.oldValue || '').split(/\s+/).includes('up')) continue;
+    if (performance.now() - lastFlipBackAt > 150) sfx('card');
+    lastFlipBackAt = performance.now();
   }
 }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
 
