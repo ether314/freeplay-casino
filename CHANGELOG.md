@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's stage is a crystal cave
+
+- The stage behind the base Gem Rush cabinet is a dark crystal cave: faceted glass quartz prisms stand at the left and right edges, and the centre stays dark for the reels and the HUD. It is rendered in Blender (`tools/assets/gemrush-stage.py`, `assets/machine/stage-gem.png`). A first try with plain cones read as party hats, so it was dropped before shipping.
+- Change: `tools/assets/gemrush-stage.py` and `assets/machine/stage-gem.png` (new), `css/scene.css` (the stage background, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (the check). Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` (the backdrop is the stage background; no page errors); `node tools/ui/audit.cjs --ids slots` is clean at 320 and 390 px; the contrast audit is clean across 434 screens. Not checked: the sampling grain on the glass (an open item); a person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's window has a gold bezel, and its check no longer runs out of tokens
 
 - The reel window has a thin gold bezel, rendered in Blender (`tools/assets/gemrush-bezel.py`, `assets/machine/window-bezel.png`), framing the reels the way a real cabinet does.
@@ -1559,6 +1565,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Pick on the Arcade page:** the pick line says "Bonus claimed today." once today's bonus is in, instead of asking you to play it. Checked by `features.cjs` (dailypick: the Arcade page's line changes after the play).
 - **Pick on the Progress page:** the daily bonus block names today's pick, and says "Bonus claimed today." once the bonus is in. Checked by `features.cjs` (dailypick: the Progress page line says the bonus is claimed after the play).
 - **Picks claimed:** the daily bonus block on the Progress page says how many daily picks you have claimed in total ("6 picks claimed."). Checked by `features.cjs` (pickregular: a seeded six shows "6 picks claimed.").
+- **Chest range on the card:** the lobby card says what today's chest can pay: "Chest waiting: 10 to 50 XP", or "Chest opened today (10 to 50 XP)" once it is opened. The range comes from the store's limits. Checked by `features.cjs` (chestrange, and the chest wording checks, updated to the new text).
+- **First plays left:** the Arcade page says how many mini-games you have not tried yet, and that each first play pays 15 XP ("7 first plays left: 15 XP each."); once every game is tried it says so. Checked by `features.cjs` (arcadetotals: seven untried games with two played; nine for a new player).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.

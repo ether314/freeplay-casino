@@ -45,8 +45,13 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Chest range on the card.** The card says what today's chest can pay ("Chest: 10 to 50 XP"). Check: the line reads
-      the range from the store's constants, and it shows whether or not the chest is open.
+- [ ] **Arcade week.** A weekly challenge: play five different mini-games this week, 40 XP. Check: seeded week counters
+      with four different mini-games do not complete it, and five do; the weekly section shows "4 of 5". Needs a pool
+      entry in `js/features/weekly.js` and a per-week count of distinct mini-games in the store.
+- [ ] **Suggested row.** The Arcade page marks the "Try next" game's row so it stands out. Check: the row for the least-played
+      game carries the `arcade-suggested` class, and no other row does.
+- [ ] **Locked achievements only.** The Progress page can show only the achievements not yet unlocked. Check: one unlocked
+      leaves 20 locked rows with the filter on, and all 21 with it off.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -97,6 +102,11 @@ Nothing is blocked.
 
 ## Shipped
 
+- First plays left: the Arcade page says how many mini-games are still untried, and that each first play pays 15 XP
+  (`js/features/arcade.js`). Checked by `features.cjs` (arcadetotals). Full check: 310 checks pass after this change.
+- Chest range on the card: "Chest waiting: 10 to 50 XP", or "Chest opened today (10 to 50 XP)", from the store's limits
+  (`js/features/progress.js`). Checked by `features.cjs` (chestrange; the two older chest wording checks were updated to
+  the new text). Full check: 308 checks pass after this change.
 - Picks claimed: the daily bonus block says how many daily picks are claimed in total (`picksLine` in
   `js/features/progress.js`). Checked by `features.cjs` (pickregular: a seeded six shows "6 picks claimed."). Full check:
   306 checks pass after this change.
