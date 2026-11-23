@@ -366,6 +366,12 @@ new MutationObserver((records) => {
     if ((r.oldValue || '').split(/\s+/).includes('go')) continue;
     sfx('chime', 6);
   }
+  // a tap before the green: reaction.js sets class `early` on the pad
+  for (const r of records) {
+    if (!r.target.classList?.contains('qd-pad') || !r.target.classList.contains('early')) continue;
+    if ((r.oldValue || '').split(/\s+/).includes('early')) continue;
+    sfx('bust');
+  }
 }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
 
 // ---- the horse race finish: a bell and sparkles on the winning lane when the race is decided ----

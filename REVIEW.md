@@ -203,3 +203,7 @@ or with `python3 -m http.server 8082`. Then work through the list above and upda
 ## Win banner over the next button (open question for the feel lane)
 
 - [ ] A round that returns 10 times the stake or more shows the big-win banner for about four seconds, and the banner covers the next button. On games whose 10× wins are common (Ace Hunt about one round in 13, High Total and Both High about one in ten), the next round waits for it. Question: should the banner stop blocking input (for example, dismiss on the next press, or show only the amount), or stay as it is? The games lane now follows the 10× rule everywhere; this is for the feel lane to decide. Not checked by a person.
+
+## Phone-width screenshots of six new games (for a person to look at)
+
+- [ ] `docs/review/longestrun-390.png`, `fourdice-390.png`, `cardrun-390.png`, `acefirst-390.png`, `starpair-390.png`, `vaultkey-390.png`: the first screen of each new game at 390px, two-times pixel density, after a chip is set. The layout is checked by headless overflow only (no sideways scroll at 320px or 390px). Not checked by a person: whether the tiles, coins and the win message read well on a real phone.
