@@ -34,6 +34,8 @@ export const ACHIEVEMENTS = [
   { id: 'variety-10', name: 'Well travelled', text: 'Play ten different games.', xp: 50, test: (st) => variety(st) >= 10 },
   { id: 'quick-study', name: 'Quick study', text: 'Play five different mini-games.', xp: 20, test: (st) => minigameVariety(st) >= 5 },
   { id: 'stack-25', name: 'Skyscraper', text: 'Stack 25 slabs in Stack Tower.', xp: 60, test: (st) => (st.arcade.best.stack ?? 0) >= 25 },
+  { id: 'strike-150', name: 'Dead centre', text: 'Score 150 in High Striker (a perfect game).', xp: 40, test: (st) => (st.arcade.best.strike ?? 0) >= 150 },
+  { id: 'lockpick-80', name: 'Safecracker', text: 'Score 80 or more in Lockpick (three guesses or fewer).', xp: 40, test: (st) => (st.arcade.best.lockpick ?? 0) >= 80 },
 ];
 
 // How far each count-based achievement has got: the value now, its goal, and how to say it. Achievements not listed here
@@ -57,6 +59,8 @@ const PROGRESS = {
   'whack-100': { goal: 100, value: (st) => st.arcade.best.whack ?? 0, unit: 'points' },
   'stack-10': { goal: 10, value: (st) => st.arcade.best.stack ?? 0, unit: 'slabs' },
   'stack-25': { goal: 25, value: (st) => st.arcade.best.stack ?? 0, unit: 'slabs' },
+  'strike-150': { goal: 150, value: (st) => st.arcade.best.strike ?? 0, unit: 'points' },
+  'lockpick-80': { goal: 80, value: (st) => st.arcade.best.lockpick ?? 0, unit: 'points' },
   'match-100': { goal: 100, value: (st) => st.arcade.best.memory ?? 0, unit: 'points' },
   'reaction-500': { goal: 500, value: (st) => st.arcade.best.reaction ?? 0, unit: 'points' },
   'catch-150': { goal: 150, value: (st) => st.arcade.best.catch ?? 0, unit: 'points' },

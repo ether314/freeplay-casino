@@ -572,6 +572,39 @@ const scenarios = {
     t.check('two 10 XP achievements show "20 XP from achievements"', text === '20 XP from achievements', text);
   },
 
+  async topbests(t) {
+    // The three highest bests, highest first; games not played are left out.
+    const page = await t.page({ seed: { arcade: { best: { whack: 42, memory: 300, stack: 7 }, plays: 3, counts: { whack: 1, memory: 1, stack: 1 }, recent: {} } } });
+    await open(page, t.base, '#/arcade');
+    const names = (await page.locator('.arcade-top li strong').allTextContents()).map((x) => x.trim());
+    t.check('the top bests run Gem Pairs (300), Whack-a-Gem (42), Stack Tower (7)', JSON.stringify(names) === '["Gem Pairs","Whack-a-Gem","Stack Tower"]', JSON.stringify(names));
+  },
+
+  async pickcard(t) {
+    // The lobby card names today's arcade pick, the same one the Arcade page uses (dailyPickId for today).
+    const page = await t.page();
+    await open(page, t.base, '#/');
+    const expect = await page.evaluate(async () => {
+      const pick = await import('/js/features/pick.js');
+      const st = await import('/js/store.js');
+      const names = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch', echo: 'Gem Echo', strike: 'High Striker', lockpick: 'Lockpick', dig: 'Gem Dig' };
+      return `Today's pick: ${names[pick.dailyPickId(st.today())]}, +${pick.PICK_XP} XP once`;
+    });
+    const got = (await page.locator('.pg-pick').textContent()).trim();
+    t.check('the lobby card names today\'s pick', got === expect, `${got} | expected ${expect}`);
+  },
+
+  async perfectrow(t) {
+    // The games with a known top score say so on their row; the others show none.
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 0, counts: {}, recent: {} } } });
+    await open(page, t.base, '#/arcade');
+    const perfect = async (id) => (await page.locator(`tr[data-id="${id}"] .arcade-perfect`).count()) ? (await page.locator(`tr[data-id="${id}"] .arcade-perfect`).textContent()).trim() : '';
+    t.check('High Striker shows its perfect score 150', (await perfect('strike')) === 'Perfect score 150', await perfect('strike'));
+    t.check('Gem Dig shows its perfect score 90', (await perfect('dig')) === 'Perfect score 90', await perfect('dig'));
+    t.check('Gem Echo shows its perfect score 204', (await perfect('echo')) === 'Perfect score 204', await perfect('echo'));
+    t.check('a game without a known top score shows none', (await perfect('whack')) === '', await perfect('whack'));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1074,6 +1107,22 @@ const scenarios = {
     await open(fresh, t.base, '#/arcade');
     const none = (await fresh.locator('.arcade-totals').textContent()) || '';
     t.check('with no plays the totals say so', none === 'No plays yet.', none);
+  },
+
+  async arcadeach(t) {
+    // Two mini-game achievements at their goal: High Striker 150 (Dead centre), Lockpick 80 (Safecracker). One point short does not unlock.
+    const at = await t.page({ seed: { arcade: { best: { strike: 150, lockpick: 80 }, plays: 2, counts: { strike: 1, lockpick: 1 } } } });
+    await open(at, t.base, '#/');
+    const got = (await state(at)).achievements || {};
+    t.check('a perfect High Striker unlocks Dead centre', !!got['strike-150'], JSON.stringify(Object.keys(got)));
+    t.check('three guesses in Lockpick unlock Safecracker', !!got['lockpick-80'], JSON.stringify(Object.keys(got)));
+    const short = await t.page({ seed: { arcade: { best: { strike: 149, lockpick: 70 }, plays: 2, counts: { strike: 1, lockpick: 1 } } } });
+    await open(short, t.base, '#/');
+    const not = (await state(short)).achievements || {};
+    t.check('one point short unlocks neither', !not['strike-150'] && !not['lockpick-80'], JSON.stringify(Object.keys(not)));
+    await open(short, t.base, '#/progress');
+    const text = (await short.locator('.pg-achs').textContent()) || '';
+    t.check('the Progress page shows the fraction for Dead centre', text.includes('149 of 150 points'), text.slice(0, 120));
   },
 
   async dailybonus(t) {

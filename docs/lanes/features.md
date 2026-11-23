@@ -45,12 +45,14 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Arcade totals.** A line above the table: the arcade's total plays and the most points in any one game. Check:
-      seeded plays of 6 and a best of 300 show "6 plays · best 300 points"; none shows "No plays yet".
-- [ ] **Achievement XP total.** The Progress page says how much XP the unlocked achievements have paid in total. Check:
-      seeded first-round and first-win (10 XP each) show "20 XP from achievements".
-- [ ] **Top three bests.** The Arcade page lists the three highest bests, highest first, above the table. Check: seeded
-      bests of 42, 300 and 7 show the 300 game first, then the 42 game, then the 7 game.
+- [ ] **Chest XP total.** The chest block says how much XP the daily chests have paid in total. Check: a seeded total of
+      240 shows "Chests have paid 240 XP".
+- [ ] **Chest waiting on the lobby card.** The card says a chest is waiting while today's chest is unopened. Check: with no
+      chest opened today the card shows "Chest waiting"; after opening one it shows "Chest opened today".
+- [ ] **Dead centre.** An achievement for a perfect High Striker: score 150 in one game. Check: seeded `arcade.best.strike`
+      of 150 unlocks it, and 149 does not (`achievements.js`, with a fraction on the Progress page).
+- [ ] **Safecracker.** An achievement for cracking Lockpick in three guesses or fewer (80 points or more). Check: seeded
+      `arcade.best.lockpick` of 80 unlocks it, and 70 does not.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -78,6 +80,9 @@ Each item is one cycle and names the check that proves it.
   first-play bonus when the pick is new. The pick bonus is claimed once per day (`pickDay`) and reset progress clears it.
   Checks seed two games played, so neither is a first play and Quick study (five different games) stays locked.
 
+- Achievement XP total: `main` shipped the same feature (`achievementXp`, check `achxp`) while this lane built its own
+  (`achievementXpLine`). The lane kept `main`'s line and check and dropped its copy, so there is one version.
+
 ## Blocked
 
 Nothing is blocked.
@@ -98,6 +103,16 @@ Nothing is blocked.
 
 ## Shipped
 
+- Two mini-game achievements: Dead centre (High Striker 150) and Safecracker (Lockpick 80), 40 XP each, with fractions
+  on the Progress page (`js/features/achievements.js`). Checked by `features.cjs` (arcadeach: the goal unlocks each; one
+  point short unlocks neither; "149 of 150 points" shows). Full check: 292 checks pass after this change.
+- Perfect scores on the Arcade page: High Striker 150, Gem Dig 90 and Gem Echo 204 show "Perfect score N" under their best,
+  taken from each game's own `PERFECT` (`PERFECT_SCORE` in `js/features/arcade.js`). Checked by `features.cjs`
+  (perfectrow: the three show their scores; Whack-a-Gem shows none)
+- Lobby card pick check: the card's "Today's pick" line is checked against `dailyPickId` for today (`features.cjs`,
+  pickcard)
+- Top three bests: the Arcade page lists the three highest bests above the table (`topBests` in
+  `js/features/arcade.js`). Checked by `features.cjs` (topbests: Gem Pairs 300, Whack-a-Gem 42, Stack Tower 7)
 - Achievement XP total: "20 XP from achievements" under the achievements heading (`achievementXp`, from the definitions).
   Checked by `features.cjs` (achxp: two 10 XP achievements show 20)
 - Arcade totals: a line above the Arcade table with the total plays and the best points in any game that scores points
