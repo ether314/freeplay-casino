@@ -207,3 +207,8 @@ or with `python3 -m http.server 8082`. Then work through the list above and upda
 ## Phone-width screenshots of six new games (for a person to look at)
 
 - [ ] `docs/review/longestrun-390.png`, `fourdice-390.png`, `cardrun-390.png`, `acefirst-390.png`, `starpair-390.png`, `vaultkey-390.png`: the first screen of each new game at 390px, two-times pixel density, after a chip is set. The layout is checked by headless overflow only (no sideways scroll at 320px or 390px). Not checked by a person: whether the tiles, coins and the win message read well on a real phone.
+
+## Gem Rush: sound and the machine (for a person to listen and look)
+
+- [ ] Gem Rush (the first slot in the lobby) on a real speaker or headphones: the ratchet while the reels turn, a different knock as each reel stops, the gem ring and the win sting by size, the star's sparkle, the crown's fanfare. The three tunes (Gem Rush Anthem, Crown Rush, Jackpot Swing) each play on a fresh visit to Gem Rush. Nothing here was listened to by the agent that wrote it.
+- [ ] Gem Rush at 1280 and 390 px: do the HD gems, the curved drums and the gold slab read as a 3D machine and not as clutter? Screenshots from the session are in the art lane notes.

@@ -1047,6 +1047,73 @@ const TRACKS = {
     ]),
   },
 
+  // Gem Rush's other tunes (art lane, 2026-11-23): a bright G-major march and a shuffle. Gem Rush picks one at random when it opens (trackFor).
+  gemcrown: {
+    title: 'Crown Rush',
+    bpm: 132,
+    swing: 0.04,
+    bars: 8,
+    pump: 0.35,
+    chords: [
+      { root: 43, notes: [55, 59, 62] },
+      { root: 40, notes: [52, 55, 59] },
+      { root: 48, notes: [55, 60, 64] },
+      { root: 38, notes: [50, 54, 57] },
+      { root: 43, notes: [55, 59, 62] },
+      { root: 40, notes: [52, 55, 59] },
+      { root: 48, notes: [55, 60, 64] },
+      { root: 38, notes: [50, 54, 57] },
+    ],
+    drums: { kick: 'x.......x...x...', snare: '....X.......X...', hat: 'x.x.x.x.x.x.x.x.', ohat: '..o...o...o...o.', shaker: 'g.g.g.g.g.g.g.g.' },
+    bass: (c, nc, s) => (s % 4 === 0 ? [c.root, 2] : s % 4 === 2 ? [c.root + 12, 1] : null),
+    bassInst: 'upright',
+    comp: { inst: 'epiano', vel: 0.42, pat: 'X...X...X...X...' },
+    leadInst: 'marimba',
+    arp: (c, s) => (s % 4 === 2 ? c.notes[(s >> 2) % c.notes.length] + 24 : null),
+    melody: parseMelody([
+      'G5 . B5 . D6 . B5 . G5 . A5 . B5 . . .',
+      'E5 . G5 . B5 . G5 . E5 . G5 . A5 . . .',
+      'C6 . . . B5 . A5 . G5 . A5 . C6 - - .',
+      'D6 . B5 . D6 . E6 . D6 . B5 . A5 . G5 .',
+      'D5 . . . G5 . B5 . D6 . B5 . G5 . . .',
+      'E5 . G5 . B5 . E6 . D6 . B5 . G5 . E5 .',
+      'C6 . B5 . A5 . G5 . A5 . C6 - - . . .',
+      'D5 . . . D6 . B5 . A5 . G5 . D5 - - .',
+    ]),
+  },
+  // Gem Rush's shuffle (art lane, 2026-11-23): seventh chords, a vibes lead and a swung ride
+  gemjackpot: {
+    title: 'Jackpot Swing',
+    bpm: 112,
+    swing: 0.2,
+    bars: 8,
+    pump: 0,
+    chords: [
+      { root: 38, notes: [50, 53, 57, 60] },
+      { root: 43, notes: [55, 59, 62, 65] },
+      { root: 36, notes: [48, 51, 55, 58] },
+      { root: 41, notes: [53, 57, 60, 63] },
+      { root: 46, notes: [58, 62, 65, 69] },
+      { root: 45, notes: [57, 61, 64, 67] },
+      { root: 38, notes: [50, 53, 57, 60] },
+      { root: 43, notes: [55, 59, 62, 65] },
+    ],
+    drums: { kick: 'x.......x.......', snare: '....X.......X...', hat: 'x.x.x.x.x.x.x.x.', shaker: 'g.g.g.g.g.g.g.g.', rim: '....r.......r...' },
+    bass: (c, nc, s) => (s % 4 === 0 ? [c.root, 2] : s % 4 === 2 ? [c.root + 7, 1] : null),
+    bassInst: 'upright',
+    comp: { inst: 'epiano', vel: 0.4, pat: '..X...X...X..X..' },
+    leadInst: 'vibes',
+    melody: parseMelody([
+      'A5 . . C6 . D6 . C6 . A5 . F5 . . . .',
+      'B5 . D6 . F6 . D6 . B5 . . G5 . . . .',
+      'C6 . D#6 . G5 . C6 . A#5 . G5 . . . . .',
+      'A5 . C6 . E6 . A5 . C6 . D6 - - . . .',
+      'D6 . . . F6 . D6 . A#5 . . . D6 - - .',
+      'E6 . C#6 . A5 . C#6 . E6 . G6 . E6 . . .',
+      'F6 . . . D6 . C6 . A5 . . . F5 . A5 .',
+      'G5 . B5 . D6 . F6 . D6 . B5 . G5 . D5 .',
+    ]),
+  },
   // bright arcade pulse, C major: for the free-play games (Gem Stack, Coin Pusher)
   arcade: {
     title: 'Coin Rush',
@@ -1210,7 +1277,10 @@ const FAMILIES = [
   [/twodice|diceduel|dicerun|sixsymbols|sixcount/, 'rally'], // the two-, three- and six-dice rolls get their own loop, before the general dice rule
   [/dice|die$|doubles|sicbo|craps|faces?|sixsymbols|sixcount|luckyseven|sevenoreleven|nosix|loneone|bothbig|eitherbig|justonebig|coin|heads|tails|exactlytwo|samehalf|overunder|chuckaluck|thirteen|hightotal|oddthree|over14|lowthree|oddtotal|pairparity|anypair|allsame|alldiff|rising/, 'tumble'],
 ];
+// Gem Rush plays one of these tunes, picked at random each time the game opens (art lane, 2026-11-23)
+const GEM_RUSH_TUNES = ['gem', 'gemcrown', 'gemjackpot'];
 export function trackFor(id, track) {
+  if (id === 'slots') return GEM_RUSH_TUNES[Math.floor(Math.random() * GEM_RUSH_TUNES.length)];
   if (track !== 'lounge') return track;
   for (const [re, name] of FAMILIES) if (re.test(id)) return name;
   return track;
@@ -1439,6 +1509,61 @@ const SFX = {
   // dice: a few short rattles, like dice tumbling in a cup
   dice(t) {
     [0, 0.045, 0.1, 0.135, 0.19].forEach((dt, i) => noise(t + dt, 0.035, fxBus, { type: 'bandpass', freq: 1900 + i * 260, q: 1.4, gain: 0.2 - i * 0.02, a: 0.001 }));
+  },
+  // Gem Rush (art lane, 2026-11-23): the drum ratchets while it turns, its ticks slowing as it comes to rest (ms = how long it turns)
+  ratchet(t, ms = 1200) {
+    const total = ms / 1000;
+    let at = 0;
+    let rate = 26;
+    while (at < total - 0.1) {
+      tone(t + at, 0.02, fxBus, { type: 'square', f: 2100 + Math.random() * 260, gain: 0.03, d: 0.015, s: 0.001, r: 0.01 });
+      at += 1 / rate;
+      rate = Math.max(5, rate * 0.975);
+    }
+  },
+  // a drum comes to rest: a wooden knock whose pitch rises a little for each reel to the right
+  reelstop(t, idx = 0) {
+    const k = Math.min(4, idx | 0);
+    tone(t, 0.12, fxBus, { f: 220 + k * 22, slide: 110 + k * 10, gain: 0.34, d: 0.09, s: 0.001, r: 0.04 });
+    noise(t, 0.035, fxBus, { type: 'bandpass', freq: 1400 + k * 380, q: 1.6, gain: 0.16 });
+    tone(t + 0.02, 0.05, fxBus, { type: 'triangle', f: 880 + k * 110, gain: 0.07, d: 0.03, s: 0.001, r: 0.02 });
+  },
+  // a gem catching the light: a glassy ring, higher for the rarer gems (kind 0 = ruby up to 4 = diamond)
+  gemring(t, kind = 0) {
+    const f = [1319, 1568, 1760, 2093, 2637][Math.abs(kind | 0) % 5];
+    tone(t, 0.5, fxBus, { f, gain: 0.1, d: 0.42, s: 0.05, r: 0.4, rev: 0.4 });
+    tone(t, 0.3, fxBus, { f: f * 2.76, gain: 0.03, d: 0.2, s: 0.001, r: 0.3, rev: 0.3 });
+  },
+  // a star scatter: a quick sparkle run that climbs and fizzes out
+  shimmer(t) {
+    for (let i = 0; i < 7; i++) tone(t + i * 0.042, 0.12, fxBus, { type: 'triangle', f: 1046 * Math.pow(1.122, i), gain: 0.07, d: 0.09, s: 0.001, r: 0.09, rev: 0.35 });
+    noise(t + 0.27, 0.4, fxBus, { type: 'bandpass', freq: 4000, sweep: 9000, q: 2, gain: 0.08, a: 0.05, rev: 0.4 });
+  },
+  // the crown wild: a short royal fanfare, two brass notes, a longer third, and a bell on top
+  royal(t) {
+    INST.brass(t, 67, 0.22, 0.9, fxBus);
+    INST.brass(t + 0.2, 72, 0.22, 0.9, fxBus);
+    INST.brass(t + 0.4, 76, 0.5, 1, fxBus);
+    INST.bell(t + 0.4, 88, 0.8, 0.8, fxBus);
+    DRUM.clap(t + 0.4, 0.8, fxBus);
+  },
+  // a win that grows with its size: 1 a small bell pair, 2 a rising run, 3 a chord swell with bells, 4 a mega chord and a coin cascade
+  tier(t, n = 1) {
+    const k = Math.max(1, Math.min(4, n | 0));
+    if (k === 1) {
+      INST.bell(t, 79, 0.35, 0.7, fxBus);
+      INST.bell(t + 0.09, 84, 0.4, 0.7, fxBus);
+    } else if (k === 2) {
+      [72, 76, 79, 84, 88].forEach((m, i) => INST.bell(t + i * 0.07, m, 0.4, 0.8, fxBus));
+      tone(t, 0.4, fxBus, { type: 'triangle', f: mtof(55), gain: 0.1, d: 0.3, s: 0.2, r: 0.3, rev: 0.3 });
+    } else if (k === 3) {
+      [60, 64, 67, 72].forEach((m) => INST.brass(t, m, 0.9, 0.85, fxBus));
+      [72, 76, 79, 84, 88, 91].forEach((m, i) => INST.bell(t + 0.18 + i * 0.06, m, 0.45, 0.8, fxBus));
+      DRUM.kick(t, 0.5, fxBus);
+    } else {
+      SFX.big(t);
+      SFX.coins(t + 0.2, 60);
+    }
   },
   // a cash out: a quick rising bell run
   cashout(t) {

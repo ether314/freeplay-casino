@@ -192,3 +192,4 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - A full guard run on main (2026-11-23): all 13 guards pass in 1,898 s on the 192-route main
 - Star Double and its Boost reel row (2026-11-23, found by the newest-routes check): the gem backdrop behind the reels, in the family of Cherry Scatter's window
 - Progress page backdrop (2026-11-23): tried a faint gold light above the page; reverted (the section's top edge showed as a box), so no change
+- Gem Rush as a machine (2026-11-23, owner goal "make the first slot more stunning"): HD sprites on curved drums in a gold slab, base Gem Rush only (`js/games/slots.js`, `css/scene.css`). Check: `tools/playtest/gem-rush-machine.cjs`. Next: sound and motion for the same machine (see the goal note below)
