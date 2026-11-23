@@ -380,6 +380,7 @@ TRACK_FOR.gemhd = 'gem';
 TRACK_FOR.dragontiger = 'lounge';
 TRACK_FOR.chuckaluck = 'lounge';
 TRACK_FOR.horses = 'paddock';
+TRACK_FOR.keno = 'keno';
 TRACK_FOR.baccarat = 'lounge';
 TRACK_FOR.gemstack = 'arcade';
 TRACK_FOR.coinpusher = 'arcade';

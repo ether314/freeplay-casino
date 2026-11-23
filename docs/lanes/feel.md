@@ -274,14 +274,30 @@ Open, in order:
     entering and pressing, so the two read as separate feedback (enter, then press), not a double. The tick is soft (peak
     about 0.07, against 0.07 for the click); both stay.41. DONE (2026-11-23): keno hits. A drawn ball that is one of your picks rings a chime (`js/fx.js`, watching `.kn-ball.hit`
     being added). A played round: 20 draw ticks and 2 hit chimes, the rest silent beyond the tick.
-42. OPEN: keno and plinko share the Gem track with the slots and Crash. Give keno its own calm loop (a new track in
-    `js/audio.js`, a mapping line in `js/main.js`), checked by the same route test as the Sins track.
+42. DONE (2026-11-23): keno has its own loop, Lucky Draw (E-flat major, 92 bpm, a vibes lead), in `js/audio.js`, mapped by one
+    line in `js/main.js`. Checked: keno starts Lucky Draw, plinko keeps Gem Rush. The track's mean level is 0.38, a little
+    above the others (0.24 to 0.35); whether that is too loud needs a listening check.
 43. DONE (2026-11-23): the scratch card reveal. A card revealed in full plays a scratch sound for each square, then the lose
     sound for a card with no win (checked with the sound log: 9 scratches, then `lose`). A winning card ends on the win sound
     by the same code path, checked by reading `js/games/scratch.js`.
-44. OPEN: plinko's landing. The ball plays a tick at each peg, then the bin result. Make the landing scale with the bin's
-    multiplier (a higher pay for the edge bins), so a 6x landing sounds bigger than a 0.4x one. Measure with the sound log.
+44. DONE (2026-11-23): plinko's landing. A round that pays five to ten times the stake on the plinko route plays a coin sound
+    on top of the bin's cash-out (`js/fx.js`, the store watcher, scoped to `#/plinko`). Checked with the sound log: a 6x round
+    plays `coins`; a 2x round does not. The 10x-and-up case keeps the big-win shower and banner.
 
+45. DONE (2026-11-23): mines. A mine hit (forced: all draws zero, first cell clicked) plays six or more safe ticks, then one
+    `bust`. No lose sound doubles it: the store watcher only glows on a loss. The one `chime` after the bust is an achievement
+    toast (mines.js plays no chime, and the other chime callers do not apply here).
+46. DECIDED (2026-11-23): a push keeps the soft click. A push is neither a win nor a loss: the stake comes back, so a chime
+    would suggest a win. The click acknowledges the round without a result cue.
+47. DONE (2026-11-23), with a limit: a big win and an achievement toast at once read the meter at its cap (1.0). The meter is
+    a loudness measure (RMS times 3.2, capped at 1), not a sample peak, and the compressor sits before it, so the output is
+    held inside the compressor's limit. So the stack is loud, not measured as clipping. Whether it is too loud needs a
+    listening check: that is for REVIEW.md, not this lane.48. OPEN (games lane): the crown wild in a mixed line. Item 35 covers only a line the wild pays by itself. To cue a line the
+    wild only fills in, `showWins` in `js/games/slotkit.js` needs the grid cells the win covers, so it can see a crown
+    among the paying symbols. A small change to the win record in `slots-math.js` (games lane) would carry that.
+49. OPEN (features lane): the penalty marker for whack and catch. Since item 9 a drop in a mini-game's score is a neutral click,
+    so whack's bombs and catch's misses lost their red flash. Fix: whack and catch set `data-penalty="1"` on `.mg-score` for
+    the penalty, and `fx.js` flashes red only then. The two files are in `js/minigames` (features lane).
 
 
 ## Changes to goal

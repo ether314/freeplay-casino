@@ -212,6 +212,8 @@ subscribe(() => {
     seen = now;
     if (performance.now() - lastGlowAt > 300) glow(document.getElementById('main'), ret, stake);
     // a big win (ten times the stake or more) gets the coin shower and banner, unless the game showed its own
+    // plinko: a landing that pays five times the stake or more gets the coin sound on top of the cash-out
+    if (stake > 0 && ret >= stake * 5 && ret < stake * 10 && location.hash === '#/plinko') sfx('coins', 20);
     if (stake > 0 && ret >= stake * 10 && performance.now() - lastBigAt > 300) {
       coinShower(80);
       winBanner('BIG WIN', ret - stake);
