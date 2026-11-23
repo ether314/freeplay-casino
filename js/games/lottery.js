@@ -2,6 +2,7 @@
 // screen shows the exact odds of each number of matches (rules in lottery-rules.js, checked in tools/check-lottery.mjs).
 import { h, sleep, reducedMotion, onSpace } from '../ui.js';
 import { sfx } from '../audio.js';
+import { resultGlow } from '../fx.js';
 import { randInt } from '../rng.js';
 import { POOL, PICKS, drawBalls, matchCount, oddsOfMatches, tierMessage } from './lottery-rules.js';
 
@@ -115,7 +116,8 @@ export function mount(root) {
     bestEl.textContent = `Best match ${best}`;
     message.className = 'dice-message ' + (k >= 3 ? 'win' : '');
     message.textContent = tierMessage(k);
-    sfx(k >= 5 ? 'big' : k >= 3 ? 'chime' : 'click');
+    sfx(k >= 5 ? 'big' : k >= 3 ? 'chime' : 'lose');
+    resultGlow(root, k >= 3 ? 2 : 0, 1); // a free draw moves no tokens: three or more matches glow as a win, a miss as a loss
     busy = false;
     paint();
   }

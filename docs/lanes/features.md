@@ -43,15 +43,16 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Pick on the progress card.** The lobby's progress card names today's pick with a link to it, so the pick is seen
-      without opening the Arcade page. Check: `ONLY=lobby,dailypick` in `features.cjs`, with the card showing the same
-      game `dailyPickId(today)` gives.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Arcade totals.** A line above the table: the arcade's total plays and the most points in any one game. Check:
-      seeded plays of 6 and a best of 300 show "6 plays · best 300 points"; none shows "No plays yet".
-- [ ] **Most played on the lobby card.** The card names the mini-game played most often. Check: seeded counts with whack 9
-      and stack 2 show "Most played: Whack-a-Gem"; no plays show nothing.
+- [ ] **Top three bests.** The Arcade page lists the three highest bests, highest first, above the table. Check: seeded
+      bests of 42, 300 and 7 show the 300 game first, then the 42 game, then the 7 game.
+- [ ] **Dead centre.** An achievement for a perfect High Striker: score 150 in one game. Check: seeded `arcade.best.strike`
+      of 150 unlocks it, and 149 does not (`achievements.js`, with a fraction on the Progress page).
+- [ ] **Safecracker.** An achievement for cracking Lockpick in three guesses or fewer (80 points or more). Check: seeded
+      `arcade.best.lockpick` of 80 unlocks it, and 70 does not.
+- [ ] **Perfect scores on the Arcade page.** The table names the top score for the games where it is known (High Striker
+      150, Gem Dig 90, Gem Echo 204). Check: each of those rows shows its perfect score, and the other rows show none.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -79,6 +80,9 @@ Each item is one cycle and names the check that proves it.
   first-play bonus when the pick is new. The pick bonus is claimed once per day (`pickDay`) and reset progress clears it.
   Checks seed two games played, so neither is a first play and Quick study (five different games) stays locked.
 
+- Achievement XP total: `main` shipped the same feature (`achievementXp`, check `achxp`) while this lane built its own
+  (`achievementXpLine`). The lane kept `main`'s line and check and dropped its copy, so there is one version.
+
 ## Blocked
 
 Nothing is blocked.
@@ -99,6 +103,19 @@ Nothing is blocked.
 
 ## Shipped
 
+- Top three bests: the Arcade page lists the three highest bests above the table (`topBests` in
+  `js/features/arcade.js`). Checked by `features.cjs` (topbests: Gem Pairs 300, Whack-a-Gem 42, Stack Tower 7)
+- Achievement XP total: "20 XP from achievements" under the achievements heading (`achievementXp`, from the definitions).
+  Checked by `features.cjs` (achxp: two 10 XP achievements show 20)
+- Arcade totals: a line above the Arcade table with the total plays and the best points in any game that scores points
+  (stack's slabs are left out). Checked by `features.cjs` (arcadetotals: "6 plays · best 300 points"; "No plays yet."
+  for a new player). Full check: 283 checks pass after this change.
+- Most played on the lobby card: "Most played: Whack-a-Gem", hidden with no plays (`mostPlayed` in
+  `js/features/progress.js`). Checked by `features.cjs` (mostplayed: whack with 9 plays shows the name; no plays hides the line)
+- Today's pick on the lobby card: the progress card names today's pick with a link, and says "bonus claimed" once the
+  day's bonus is in (`pickLink` in `js/features/progress.js`). Checked by `features.cjs` (dailypick: the card names the
+  pick and links to it, and changes after the play) and the layout audit (clean, 210 game screens and the lobby).
+  Full check: 280 checks pass after this change.
 - Last chest date: the chest block says "Last opened Nov 20." from the store's chest day, and nothing before the first
   chest (`lastChestLine`). Checked by `features.cjs` (chestday: a seeded Nov 20 shows the line; none shows nothing)
 - Best on the tile: a mini-game's lobby tile shows its best score as a pill on the picture (`bestPill` in `js/lobby.js`,

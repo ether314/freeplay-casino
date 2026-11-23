@@ -23,6 +23,15 @@ export function leastPlayed(counts) {
   return best;
 }
 
+/** The n highest bests, highest first: [{ id, name, best, unit }]. Games not played yet are left out. Pure. */
+export function topBests(best, games = ARCADE_GAMES, n = 3) {
+  return games
+    .filter((g) => best[g.id] != null)
+    .map((g) => ({ id: g.id, name: g.name, best: best[g.id], unit: g.unit }))
+    .sort((a, b) => b.best - a.best)
+    .slice(0, n);
+}
+
 /** Row ids in the order a sort gives. `entries` are { id, best, plays }; an unplayed game has no best and counts as -1.
  *  Ties keep the list order (the sort is stable). Pure. */
 export function sortOrder(entries, key, dir) {
@@ -34,6 +43,10 @@ export function mount(root) {
   const st = store.getState();
   const counts = st.arcade.counts || {};
   const pick = leastPlayed(counts);
+  // Totals: every play, and the best score among the games that score points (stack counts slabs, so it is left out).
+  const topPoints = Math.max(0, ...ARCADE_GAMES.filter((g) => g.unit === 'points').map((g) => st.arcade.best[g.id] ?? 0));
+  const totalPlays = st.arcade.plays || 0;
+  const totalsText = totalPlays === 0 ? 'No plays yet.' : `${totalPlays} ${totalPlays === 1 ? 'play' : 'plays'}${topPoints > 0 ? ` · best ${topPoints.toLocaleString('en-US')} points` : ''}`;
   const byId = {};
   const rows = ARCADE_GAMES.map((g) => {
     const best = st.arcade.best[g.id];
@@ -82,7 +95,9 @@ export function mount(root) {
         onchange: (e) => rows.forEach((r) => (r.hidden = e.target.checked && (counts[r.dataset.id] || 0) > 0)),
       }),
       ' Only games I have not played yet'),
+    h('ol', { class: 'arcade-top' }, topBests(st.arcade.best).map((t) => h('li', {}, h('strong', { text: t.name }), h('span', { class: 'muted small', text: ` · ${t.best} ${t.unit}` })))),
     h('p', { class: 'arcade-pick' }, `Today's pick: ${ARCADE_GAMES.find((g) => g.id === dailyPickId(store.today())).name}. Play it today for +${PICK_XP} XP, once.`),
+    h('p', { class: 'arcade-totals', text: totalsText }),
     h('div', { class: 'pg-table-wrap pg-arcade' }, h('table', { class: 'pg-table' }, thead, tbody))));
   renderSort();
   return { unmount() {} };

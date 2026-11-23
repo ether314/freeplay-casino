@@ -459,15 +459,28 @@ Open, in order:
     Scope: the goal's major games are the table, bonus and slot routes (`cat` in `js/main.js`); the arcade set is the mini-games. The
     driver now presses an amount button (`₿5`, `$1`) and Draw. Blackjack, Pick Three Boost and Suit Hunt Boost pass, so every major
     route passes; the rest of the major set was not rerun with this step. Fifteen arcade routes stay flagged (items 91 and 92).
-91. OPEN (arcade, after the major games): animation on the nine arcade games that make sound but show no glow, pop or shake (echo,
-    gemstack, reaction, catch, coinpusher, gembreaker, pachinko, penalty, gemswap). First look at each game's own result element on a win and a loss, since a canvas or CSS change
+91. MOSTLY DONE (2026-11-23): the arcade result animation. `js/audio.js` has a listener hook (`onSfx`, which sees every sound with
+    sound on or off), and `js/fx.js` pulses the game view on each win, big win, coin rattle or cash-out (a win pulse), and on each
+    loss or bust (a loss pulse), unless a glow is already showing. Nine of the eleven now show an animation: echo, gemstack, reaction,
+    catch, gembreaker, penalty, gemswap, lockpick and marbles. Pachinko is by design (`BY_DESIGN` in `feelcover.cjs`). Coin pusher
+    pulses only on a push of three coins or more, which six rounds did not produce (item 92). First look at each game's own result element on a win and a loss, since a canvas or CSS change
     would not show in the class count. Only where nothing changes, add a result pulse: a watcher in `js/fx.js`, or a one-line
     `resultGlow` call in the game's file (a minimal games-lane change, named in the commit message). Check: `feelcover.cjs` lists
-    none of the eight under "no animation".
-92. DONE for the major games, OPEN for the arcade ones (2026-11-23): blackjack, Pick Three Boost and Suit Hunt Boost are driven and
-    pass. Still open, arcade only: lockpick, lottery, stack (a drop needs Space or a tap on `.mg-board`), bingo, marbles and memory
-    (a pair must match) make no sound of their own in six rounds, so the driver stops short of a result. Add one small step per
-    family to `feelcover.cjs`, then rerun. Check: every arcade route is driven, and any still silent goes to item 91.
+    The check is timing-sensitive: coinpusher, marbles, gemswap and lockpick can change between runs (a physics or race timer),
+    so rerun a flagged one before fixing it. Check: no arcade route under "no animation" except pachinko (by design) and coin
+    pusher (item 92).
+92. DONE (2026-11-23): the arcade drivers. Stack (Space, and a tap on `.mg-board`), memory (two tiles a round), lottery (six picks, then
+    its own draw), and the labels 'Try this code', 'Start race' and 'Call' now drive their routes. Lottery's miss played only a click,
+    so `js/games/lottery.js` now plays `lose` there and shows a loss glow (one line each, a games-lane file, named in the commit).
+    Decision, bingo: no result cue. A card has no loss; it waits for the next call, and only a full line plays `big`. Memory's result
+    is a matched pair, which the driver cannot force; its match chime was measured under item 70. Still open: coin pusher's pulse
+    needs a push of three coins or more, which six rounds did not produce (item 91).
+93. DONE (2026-11-23): a regression baseline. `SAVE=<file>` writes the routes that pass; `COMPARE=<file>` exits 1 and names any baseline
+    route that now fails. Checked: a five-route baseline compares clean (exit 0); a fabricated baseline that lists bingo as passing
+    names bingo and exits 1. No real hook was broken, so the compare is tested only against a fabricated baseline.
+94. OPEN: a forced-win pass for the major games. The check counts any result sound, not the win one. Add `FORCE=win` to
+    `feelcover.cjs`, which seeds the random source (test only, in an init script) so each round wins. Check: every major route under
+    `FORCE=win` shows an `fx-win` glow and a sound that is not its loss sound (`lose`).
 
 
 ## Changes to goal
