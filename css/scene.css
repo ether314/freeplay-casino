@@ -206,3 +206,13 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .mn-screen .mn-grid { background: url('../assets/bg-mines.svg') center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
 .kn-screen .kn-board { background: url('../assets/bg-keno.svg') center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
 .lottery .lt-panel { background: url('../assets/bg-lucky.svg') center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }
+
+/* Lobby tiles for the arcade games that now have scenes (art lane): each tile shows the backdrop of the game it opens, with a dark radial gradient as the fallback. The tiles are wide (about 1.7 : 1),
+   so the 3 : 2 scenes show nearly whole and the portrait canvas scenes are cropped to the band that holds their landmark (the peaks, the sun and grid). */
+.art.art-catch { background: url('../assets/bg-catch.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-stack { background: url('../assets/bg-stack.svg') center 70% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-whack { background: url('../assets/bg-whack.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-memory { background: url('../assets/bg-pairs.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #5a1230, #1e0716 72%); }
+.art.art-reaction { background: url('../assets/bg-draw.svg') center 78% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-gemstack { background: url('../assets/bg-gemstack.svg') center 86% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-breaker { background: url('../assets/bg-breaker.svg') center 80% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }

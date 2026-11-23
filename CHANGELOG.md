@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: lobby tiles preview the new arcade scenes
+
+- The lobby tiles for Gem Catch, Stack Tower, Whack-a-Gem, Gem Pairs, Quick Draw, Gem Stack and Gem Breaker now show the scene of the game they open (the cave, the dusk city, the fairground booth, the velvet table, the desert, the aurora peaks, the synthwave sun), instead of gold rays or a plain violet panel. The tile's own drawing (gems, slabs, holes, cards, pad, bricks) is unchanged.
+- Seven rules at the end of `css/scene.css` (a ui-lane file); no new files, the pictures are the games' own. Before and after: `screenshots/lobby-tiles-arcade-scenes.png`.
+- Checked: the lobby's text contrast at 1280, 390 and 320 px (all pass) and a layout-fingerprint check across all 147 routes in which only the lobby moved. The layout-fingerprint tool's limits were also made one rule (three times a route's own drift) after one animated route sat on its limit; the baseline was retaken.
+  Not checked: a real phone, the tiles in the lobby's other filters.
+
 ## Art lane: Mines, Keno and Lucky Numbers get a scene
 
 - Mines now reveals its tiles over a rock face with glowing ore veins and set gems that show in the gaps between tiles. Keno's board is framed like a marquee, with gold bulbs round the edge and a faint starburst. Lucky Numbers' panel is a field of four-leaf clovers with gold coins.

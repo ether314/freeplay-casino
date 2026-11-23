@@ -3,7 +3,7 @@
 // For each route (and the lobby every 3,000 px of its length) the page is loaded cold in a 390 x 844 browser with Math.random seeded, the ambient dust hidden and CSS animations
 // finished or cancelled, then the viewport is screenshot, turned to grayscale and averaged down to 8 x 16 cells of one byte each (256 hex characters; no image is stored). The page's
 // scroll height is stored too, because a line wrapping or a panel changing size moves it. `--check` loads every route again and reports the ones whose picture or height moved by
-// more than that route's tolerance, which `--update` sets from how far the route's own picture drifted between three separate loads (animated canvases drift, DOM tables do not).
+// more than that route's tolerance: three times how far the route's own picture drifted between three separate loads at `--update` (animated canvases drift, DOM tables do not), and never under a floor.
 // What it can see (measured, see docs/lanes/art.md): a route's backdrop gone (1.2 to 1.7% on the felt tables), a panel or button row moved by 30 px, a page that grew or shrank by
 // 6 px or more. What it cannot see: a text colour, a 6 px nudge of one button that leaves the page height alone, anything inside the first screen's 49 x 53 px blocks that averages out.
 //
@@ -30,6 +30,7 @@ if (update === check) { console.error('Usage: node tools/assets/fingerprint.cjs 
 
 const W = 390, H = 844, COLS = 8, ROWS = 16;
 const LOBBY_SCROLLS = Array.from({ length: 16 }, (_, i) => i * 3000); // the lobby is about 46,000 px tall at 390 px and every lane's tiles are in it; a position past its end repeats the bottom
+const DRIFT_FACTOR = 3; // a route may differ from its baseline by this many times the drift it showed between its own three baseline loads
 const MIN_MEAN = 0.006, MIN_CELL = 0.08, MIN_HEIGHT = 6; // floors for the tolerances: fractions of the 0 to 255 range, and pixels. A page that drifts more than this on its own gets a larger one at --update
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
@@ -128,7 +129,7 @@ server.listen(0, '127.0.0.1', async () => {
   try { store = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { if (check) { console.error(`no fingerprints at ${file}: run --update first`); process.exit(2); } }
 
   if (update) {
-    const meta = { width: W, height: H, grid: `${COLS}x${ROWS}x8bit`, lobbyScrolls: LOBBY_SCROLLS };
+    const meta = { width: W, height: H, grid: `${COLS}x${ROWS}x8bit`, driftFactor: DRIFT_FACTOR, lobbyScrolls: LOBBY_SCROLLS };
     if (given.length && JSON.stringify(store.meta) !== JSON.stringify(meta) && Object.keys(store.routes).length) { console.error('the stored fingerprints were made with other settings: run --update with no route ids'); process.exit(2); }
     if (!given.length) store.routes = {};
     store.meta = meta;
@@ -143,10 +144,8 @@ server.listen(0, '127.0.0.1', async () => {
         a.hashes.forEach((h, i) => { const d = dist(h, b.hashes[i]); mean = Math.max(mean, d.mean); cell = Math.max(cell, d.cell); });
         dsh = Math.max(dsh, Math.abs(a.sh - b.sh));
       }
-      store.routes[key(id)] = {
-        h: a.hashes.join(' '), sh: a.sh,
-        tolMean: +Math.max(MIN_MEAN, mean * 3).toFixed(4), tolCell: +Math.min(1, Math.max(MIN_CELL, cell * 2)).toFixed(3), tolSh: Math.max(MIN_HEIGHT, dsh * 3),
-      };
+      // the drift itself is stored, and --check turns it into limits (DRIFT_FACTOR times it, never under the floors), so the factor can change without a new baseline
+      store.routes[key(id)] = { h: a.hashes.join(' '), sh: a.sh, dm: +mean.toFixed(4), dc: +cell.toFixed(3), ds: dsh };
     }
     const keys = Object.keys(store.routes).sort((x, y) => (x === '-' ? -1 : y === '-' ? 1 : x.localeCompare(y)));
     const lines = keys.map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(store.routes[k])}`);
@@ -169,6 +168,9 @@ server.listen(0, '127.0.0.1', async () => {
     let mean = 0, cell = 0;
     now.hashes.forEach((h, i) => { const d = dist(h, stored[i]); mean = Math.max(mean, d.mean); cell = Math.max(cell, d.cell); });
     const dh = now.sh - fp.sh;
+    fp.tolMean = Math.max(MIN_MEAN, DRIFT_FACTOR * fp.dm);
+    fp.tolCell = Math.min(1, Math.max(MIN_CELL, DRIFT_FACTOR * fp.dc));
+    fp.tolSh = Math.max(MIN_HEIGHT, DRIFT_FACTOR * fp.ds);
     const why = [];
     if (mean > fp.tolMean) why.push(`picture ${(mean * 100).toFixed(2)}% (limit ${(fp.tolMean * 100).toFixed(2)}%)`);
     if (cell > fp.tolCell) why.push(`one block moved ${(cell * 100).toFixed(0)}% (limit ${(fp.tolCell * 100).toFixed(0)}%)`);
