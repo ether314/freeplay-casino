@@ -344,6 +344,9 @@ Open, in order:
 64. DONE (2026-11-23): a blackjack natural has a chime of its own (`js/fx.js`, watching `.bj-message` for "Blackjack! Pays 3 to 2.",
     once per appearance). Checked by writing the message in and out: two appearances, two chimes. A forced natural deal was not
     set up; the watcher reads the same text the game writes.
+65. DONE (2026-11-23): music loudness balance. A track can set `gain` (`js/audio.js`, `startTrack` uses `def.gain ?? 1`). Red and
+    Black 0.75, Lucky Draw 0.8, Minefield 1.5. Means before and after: Red and Black 0.37 to 0.23, Lucky Draw 0.38 to 0.25,
+    Minefield 0.12 to 0.17. Most tracks now sit at 0.25 to 0.27; the lobby (0.33) is left as it is, since it is the first screen.
 
 
 ## Changes to goal
