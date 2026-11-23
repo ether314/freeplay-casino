@@ -1101,3 +1101,7 @@
 .art-dig .gd-tile-gem {
   background: radial-gradient(circle at 35% 30%, #c9ffe0, #22d283 60%, #0d7a48) !important;
 }
+
+/* Arcade table: the sortable headings look like plain column titles. */
+.arcade-sort { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline dotted; }
+.arcade-sort:focus-visible { outline: 2px solid #ffd76a; outline-offset: 2px; }

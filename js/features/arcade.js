@@ -23,18 +23,54 @@ export function leastPlayed(counts) {
   return best;
 }
 
+/** Row ids in the order a sort gives. `entries` are { id, best, plays }; an unplayed game has no best and counts as -1.
+ *  Ties keep the list order (the sort is stable). Pure. */
+export function sortOrder(entries, key, dir) {
+  const value = (e) => (key === 'plays' ? e.plays : (e.best ?? -1));
+  return [...entries].sort((a, b) => (dir === 'asc' ? value(a) - value(b) : value(b) - value(a))).map((e) => e.id);
+}
+
 export function mount(root) {
   const st = store.getState();
   const counts = st.arcade.counts || {};
   const pick = leastPlayed(counts);
+  const byId = {};
   const rows = ARCADE_GAMES.map((g) => {
     const best = st.arcade.best[g.id];
-    return h('tr', { 'data-id': g.id },
+    const tr = h('tr', { 'data-id': g.id },
       h('td', {}, h('a', { href: '#/' + g.id, text: g.name }), h('div', { class: 'muted small', text: g.blurb })),
       h('td', { class: 'num', text: best == null ? 'Not played' : `${best} ${g.unit}` }),
       h('td', { class: 'num', text: String(counts[g.id] || 0) }),
       h('td', { class: 'num pg-recent', text: (st.arcade.recent?.[g.id] || []).join(' · ') || '—' }));
+    byId[g.id] = tr;
+    return tr;
   });
+  const tbody = h('tbody', {}, rows);
+  const headCell = (key, label, cls) => h('th', { class: cls, 'data-sort': key }, h('button', { class: 'arcade-sort', 'data-key': key, text: label, onclick: () => applySort(key) }));
+  const thead = h('thead', {}, h('tr', {}, h('th', { text: 'Game' }), headCell('best', 'Best', 'num'), headCell('plays', 'Plays', 'num'), h('th', { class: 'num', text: 'Last five' })));
+
+  // Sorting: the chosen column and direction are kept in the store, so they survive a reload.
+  // Clicking the same column again reverses it; a new column starts from the highest first.
+  function renderSort() {
+    const sort = store.getState().arcadeSort;
+    if (!sort) return;
+    const st2 = store.getState();
+    const entries = ARCADE_GAMES.map((g) => ({ id: g.id, best: st2.arcade.best[g.id] ?? null, plays: st2.arcade.counts?.[g.id] || 0 }));
+    tbody.replaceChildren(...sortOrder(entries, sort.key, sort.dir).map((id) => byId[id]));
+    thead.querySelectorAll('th[data-sort]').forEach((th) => {
+      const on = th.dataset.sort === sort.key;
+      th.setAttribute('aria-sort', on ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none');
+      const label = th.dataset.sort === 'best' ? 'Best' : 'Plays';
+      th.querySelector('button').textContent = on ? `${label} ${sort.dir === 'asc' ? '▲' : '▼'}` : label;
+    });
+  }
+  function applySort(key) {
+    const cur = store.getState().arcadeSort;
+    const dir = cur && cur.key === key && cur.dir === 'desc' ? 'asc' : 'desc';
+    store.setArcadeSort({ key, dir });
+    renderSort();
+  }
+
   root.append(h('section', { class: 'pg-page arcade-page' },
     h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }),
     h('header', { class: 'pg-head' }, h('h2', { text: 'Arcade' }), h('p', { class: 'muted', text: `Points and XP only. Nothing here uses dollar tokens. The first time you play each game pays ${store.FIRST_PLAY_XP} XP.` })),
@@ -47,8 +83,7 @@ export function mount(root) {
       }),
       ' Only games I have not played yet'),
     h('p', { class: 'arcade-pick' }, `Today's pick: ${ARCADE_GAMES.find((g) => g.id === dailyPickId(store.today())).name}. Play it today for +${PICK_XP} XP, once.`),
-    h('div', { class: 'pg-table-wrap pg-arcade' }, h('table', { class: 'pg-table' },
-      h('thead', {}, h('tr', {}, h('th', { text: 'Game' }), h('th', { class: 'num', text: 'Best' }), h('th', { class: 'num', text: 'Plays' }), h('th', { class: 'num', text: 'Last five' }))),
-      h('tbody', {}, rows)))));
+    h('div', { class: 'pg-table-wrap pg-arcade' }, h('table', { class: 'pg-table' }, thead, tbody))));
+  renderSort();
   return { unmount() {} };
 }
