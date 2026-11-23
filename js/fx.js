@@ -256,7 +256,9 @@ new MutationObserver((records) => {
       mgRunning = false; // the overlay came back: the round is over
       // a new best gets the win fanfare; any other scored round the cash-out; no score the lose sound
       const heading = r.target.querySelector('h3')?.textContent || '';
-      sfx(/new best/i.test(heading) ? 'win' : mgLast > 0 ? 'cashout' : 'lose');
+      const newBest = /new best/i.test(heading);
+      sfx(newBest ? 'win' : mgLast > 0 ? 'cashout' : 'lose');
+      if (newBest) winSparkles(sc, 14); // the score sparkles too, so a new best shows as well as sounds
     }
   }
   const n = parseInt(sc.textContent, 10);
