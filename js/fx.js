@@ -215,8 +215,10 @@ subscribe(() => {
     // plinko: a landing that pays five times the stake or more gets the coin sound on top of the cash-out
     if (stake > 0 && ret >= stake * 5 && ret < stake * 10 && location.hash === '#/plinko') sfx('coins', 20);
     if (stake > 0 && ret >= stake * 10 && performance.now() - lastBigAt > 300) {
-      coinShower(80);
-      winBanner('BIG WIN', ret - stake);
+      // thirty times the stake or more is a mega win, the same as the slot machines show
+      const mega = ret >= stake * 30;
+      coinShower(mega ? 150 : 80);
+      winBanner(mega ? 'MEGA WIN' : 'BIG WIN', ret - stake);
     }
   }, 0);
 });
@@ -254,7 +256,9 @@ new MutationObserver((records) => {
       mgRunning = false; // the overlay came back: the round is over
       // a new best gets the win fanfare; any other scored round the cash-out; no score the lose sound
       const heading = r.target.querySelector('h3')?.textContent || '';
-      sfx(/new best/i.test(heading) ? 'win' : mgLast > 0 ? 'cashout' : 'lose');
+      const newBest = /new best/i.test(heading);
+      sfx(newBest ? 'win' : mgLast > 0 ? 'cashout' : 'lose');
+      if (newBest) winSparkles(sc, 14); // the score sparkles too, so a new best shows as well as sounds
     }
   }
   const n = parseInt(sc.textContent, 10);
@@ -290,6 +294,29 @@ new MutationObserver(() => {
     winSparkles(el, 16);
   }
   shownLevel = n;
+}).observe(document.body, { subtree: true, childList: true, characterData: true });
+
+// ---- blackjack: a natural (the first two cards are 21) gets a chime of its own, once per hand ----
+// blackjack.js writes "Blackjack! Pays 3 to 2." into its message line when the player holds a natural.
+let naturalShowing = false;
+new MutationObserver(() => {
+  const msg = document.querySelector('.bj-message, .dice-message');
+  const now = /^Blackjack! Pays 3 to 2\./.test((msg?.textContent || '').trim());
+  if (now && !naturalShowing) sfx('chime', 5);
+  naturalShowing = now;
+}).observe(document.body, { subtree: true, childList: true, characterData: true });
+
+// ---- roulette: the green zero rings its own chime, after the spin settles ----
+// roulette.js writes the winning number into `.rl-result` when the spin lands; zero is the only green number.
+let zeroShowing = false; // the chime fires once, on the change into zero, not on every write of the same text
+new MutationObserver((records) => {
+  for (const r of records) {
+    const el = r.target.nodeType === 3 ? r.target.parentElement : r.target;
+    if (!el?.classList?.contains('rl-result')) continue;
+    const now = (el.textContent || '').trim() === '0';
+    if (now && !zeroShowing) sfx('chime', 1);
+    zeroShowing = now;
+  }
 }).observe(document.body, { subtree: true, childList: true, characterData: true });
 
 // ---- keno: a drawn ball that is one of your picks rings a chime (the others keep the draw tick) ----

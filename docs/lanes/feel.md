@@ -306,10 +306,44 @@ Open, in order:
     quiet by design, a sparse background. Whether that is too quiet needs a listening check.
 52. DONE (2026-11-23): the scratch card has its own loop, Lucky Scratch (G major, 108 bpm, marimba and a shaker), mapped by one
     line in `js/main.js`. Checked: scratch starts Lucky Scratch; the wheel and the Vault keep Vault Heist. Mean 0.25, peak 0.61.
-53. OPEN: the wheel shares the Vault Heist loop with the Vault. Give the wheel its own loop ("Wheel Spin": a 3/4 waltz, a
-    ticking pulse), mapped in `js/main.js`, checked as before.
-54. OPEN: roulette shares the Velvet Table loop with the lounge games. Give roulette its own loop ("Red and Black": a
-    swing tune, 100 bpm), mapped in `js/main.js`, checked as before.
+53. DONE (2026-11-23): the wheel has its own loop, Wheel Spin (F major, 100 bpm, a marimba lead over a ticking pulse). The
+    engine counts 16 steps to a bar, so this is a carousel feel, not a true 3/4 waltz. Mapped by one line in `js/main.js`.
+    Checked: the wheel starts Wheel Spin; the Vault keeps Vault Heist. Mean 0.12 (sparse, quiet by design), peak 0.64.
+54. DONE (2026-11-23): roulette has its own loop, Red and Black (B-flat major, 100 bpm, a swing tune with vibes and a walking
+    bass), mapped by one line in `js/main.js`. Checked: roulette starts Red and Black; blackjack keeps Card Room; dice keeps Dice
+    Hall. Mean 0.37, peak 0.99: the loudest track so far. Whether it is too loud needs a listening check (REVIEW.md).
+55. DONE (2026-11-23): Baccarat and Dragon Tiger have their own loop, Banker Waltz (E major, 90 bpm, a soft piano and a vibes
+    lead). Mapped in `js/main.js`: one line for Dragon Tiger, and Baccarat's existing `lounge` line (set by another lane
+    later in the file) changed to `banker`. Checked: both start Banker Waltz; blackjack keeps Card Room. Mean 0.26, peak 0.74.
+56. PARTLY DONE (2026-11-23): the coin games (any id with coin, heads or tails) now play their own loop, Heads or Tails (A-flat
+    major, 116 bpm), through a new first rule in `trackFor` in `js/audio.js`; no game file changed. Checked: coinflip, pickcoin
+    and headsred start Heads or Tails; dice keeps Dice Hall; blackjack and acefirst keep Card Room. Mean 0.24, peak 0.93.
+    Also done: the total games (over or under, lucky seven, high total, and the like) now play Total Roll (G minor, 104 bpm), a
+    second rule in the same function. Checked: overunder, luckyseven and hightotal start Total Roll; dice keeps Dice Hall;
+    coinflip keeps Heads or Tails; acefirst keeps Card Room. Mean 0.29, peak 0.85. Still open: the dice rolls that are not
+    totals (about thirty) keep Dice Hall; split them further if a clear type shows up.
+57. DONE (2026-11-23): the music cross-fade. Lobby to Paddock Gallop (horses): the level stays between 0.21 and 0.24 across the
+    switch, with no silent samples, and the track changes as it should. The fade is built in: a 0.7 s ramp in `startTrack`,
+    and `fadeOut` for the old track.
+58. DECIDED (2026-11-23): no dice rattle. The roll already ticks fourteen times over its duration while the number tumbles
+    (`js/games/dice.js`), which is the lead-in. Nothing added.
+59. DONE (2026-11-23): MEGA WIN. A round that returns thirty times the stake or more shows "MEGA WIN" with 150 coins, as the slot
+    machines already did; ten to thirty times shows "BIG WIN" with 80 (`js/fx.js`, the store watcher). Checked with store
+    rounds: 30x shows MEGA WIN, 12x shows BIG WIN.
+60. DONE (2026-11-23): Gem Rush HD has its own anthem, Gem Rush HD Anthem (the Gem Rush pattern at 134 bpm), mapped in
+    `js/main.js` (one changed line). Checked: gemhd starts Gem Rush HD Anthem; gem3d and slots keep Gem Rush Anthem. Mean 0.29,
+    peak 0.83.
+61. DONE (2026-11-23): the progress page has its own calm loop, Your Progress (C major, 80 bpm, a soft piano and a marimba lead),
+    mapped by one changed line in `js/main.js` (it had been the lobby track). Checked: progress starts Your Progress; dice keeps
+    Dice Hall.
+62. DONE (2026-11-23): a mini-game new best also sparkles on the score (14 sparks), so it shows as well as sounds (`js/fx.js`).
+    Checked on a first stack round, which ends with "New best!": 14 sparks.
+63. DONE (2026-11-23): roulette's green zero has its own chime (`js/fx.js`, watching `.rl-result` for the change into 0, once per
+    spin). Checked with a forced zero spin and a forced 1: the zero run had one chime more than the 1 run (4 against 3; the
+    rest are achievement unlocks, which also chime).
+64. DONE (2026-11-23): a blackjack natural has a chime of its own (`js/fx.js`, watching `.bj-message` for "Blackjack! Pays 3 to 2.",
+    once per appearance). Checked by writing the message in and out: two appearances, two chimes. A forced natural deal was not
+    set up; the watcher reads the same text the game writes.
 
 
 ## Changes to goal
