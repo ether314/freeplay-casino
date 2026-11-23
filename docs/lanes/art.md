@@ -19,9 +19,10 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 Each run takes the first open item, ships it with its check, and ticks it here. Keep at least three open items: when
 there are fewer, add concrete ones before starting work.
 
-- [ ] WebP sprites in the 3D games: `gem3d.js` loads every reel symbol as a PNG texture (`symbolTexture(..., 384, 'assets/symbols-3d', 'png')`) and the paytable icons are PNG `<img>`s (`gem3d.js`, `vault3d.js`), so opening Gem Rush 3D HD fetches about
-  2 MB of sprites that lossless WebP would make about 0.5 MB. `symbolTexture` already takes an extension. Switch the textures and icons to `assets/symbols-3d/webp/*.webp` (small announced changes in games-lane files), prove it with the reel check
-  and a before/after of a 3D game's weight, and keep the PNGs as the source.
+- [ ] Route weight sweep: the lobby and the 3D games were the two heaviest first loads this session found by hunch. Measure every route's cold gzipped first-load weight with the gzip server in `docs/lanes/art-howto.md` terms (a script, `tools/assets/weight.cjs`, kept in the
+  repo), rank them, and look at the top five for the same kind of waste: oversized images, files fetched and hidden, or the same bytes twice.
+- [ ] A minified three.js: the lobby loads 460 KB gzipped of vendored three.js and matter.js (31% of its 1.46 MB), and every 3D game 420 KB. `assets/vendor/three/` holds the unminified `three.module.js` and `three.core.js`; the npm package ships `.min.js`
+  builds. Check the sizes, swap them in (the imports in `three-kit.js`, `hero3d.js` and the loaders reference the file names), prove the 3D games and the hero still work with the guards, and record the saving.
 - [ ] Layout fingerprints: with several lanes pushing to `main` unattended, a change in one lane can quietly break another's screen. Add `tools/assets/fingerprint.cjs --update | --check`: for every route at 390 px (ambient dust hidden, animations
   paused), store a small perceptual hash of a downscaled grayscale screenshot in `tools/assets/fingerprints.json` (about 64 bytes a route, no images in the repo), and report routes whose hash moved by more than a tolerance. Tune the
   tolerance so a rerun on an unchanged `main` reports nothing.
@@ -361,4 +362,8 @@ Finished items with their evidence. The open items are at the top of this file.
   they were never wasted downloads; my hypothesis that 0.8 MB of hidden hero sprites were pure waste was wrong. A 256 px resize of the PNGs saved only 48% and softened the largest sprite at 3x density. What worked: `tools/assets/tile-sprites.sh` writes
   lossless WebP copies at the full 384 px (`assets/symbols-3d/webp/<name>.webp`, 1.33 MB to 0.32 MB for the six the lobby loads; all ten 2.17 MB to 0.52 MB), and `js/lobby.js` (ui lane, one line) points `sym3` at them. The PNGs are 16-bit and WebP is 8-bit, so
   they are not bit-identical: as 8-bit images they differ by an RMSE of about 0.1%; and the lobby tiles captured with animations frozen differ by 0.06% at both 2x and 3x density (an earlier 5% was just the floating sprites, which move between captures).
-  See `screenshots/lobby-sprites-webp.png` (PNG above, WebP below, at 3x). All 22 sprite images decode at 384 px with no failed request. The 3D games still load the PNGs: queued below.
+  See `screenshots/lobby-sprites-webp.png` (PNG above, WebP below, at 3x). All 22 sprite images decode at 384 px with no failed request. The 3D games were switched to them next: see the "WebP sprites in the 3D games" entry.
+- [x] WebP sprites in the 3D games (2026-11-23): `gem3d.js` (which Gem Rush 3D HD and Vault Rush 3D and its boost mount) now loads its reel textures from `assets/symbols-3d/webp/*.webp` through `symbolTexture`'s existing extension argument, and the paytable icons in
+  `gem3d.js` and `vault3d.js` use them too: three references in two games-lane files. Cold-load weight at 1280 px: **Gem Rush 3D HD 2,832,656 to 1,361,912 bytes (-52%), Vault Rush 3D 2,896,174 to 1,379,346 (-52%)**, the nine sprites 1.94 MB to 0.47 MB. The classic
+  Gem Rush 3D uses flat SVGs and is unchanged (0.9 MB). Proof: the forced-spin reel check passes on all three games (a texture that failed to load would hang the game, not pass), I read the drums against the expected grid for both a HD and a Vault spin
+  (all 15 cells match: `screenshots/games-webp-reels.png`), and the paytable icons decode at 384 px with no failed request in Gem Rush 3D HD, Vault Rush and Vault Rush Boost (9, 8 and 8 icons).

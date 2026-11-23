@@ -13,6 +13,14 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   the lobby tiles, a very fast scroll of the Table games list in headless software rendering showed about 12% fewer frames than with none (a mean of 99 against 113 over four
   interleaved runs, with overlapping ranges); the lobby's 95th-percentile frame was already about 100 ms there before these changes. Not measured on a phone or a real GPU. Not checked: a person's eye.
 
+## Art lane: Gem Rush 3D HD and Vault Rush load half as much
+
+- Opening Gem Rush 3D HD or Vault Rush 3D used to transfer 2.8 to 2.9 MB, two thirds of it nine sprite pictures for the reels. They now load the lossless WebP copies from the lobby change: 1.36 MB and 1.38 MB, 52% less, with the reels and paytable looking
+  the same. Vault Rush Boost 3D shares the engine and gains the same.
+- Three lines in two games-lane files: `js/games/gem3d.js` (the reel textures and the paytable icons, through the existing extension argument of `symbolTexture`) and `js/games/vault3d.js` (the paytable icons). Odds, spins and bonus rounds are untouched.
+- Checked: the forced-spin reel check on all three 3D games (a win and a no-win spin each; a texture that failed to load would hang the game, not pass), the drums read against the expected symbols, the paytable icons decoding at 384 px in three games, and first-load bytes
+  before and after. Not checked: a real phone or network, and Safari.
+
 ## Art lane: the lobby loads 41% less
 
 - A cold load of the lobby on a phone used to transfer 2.5 MB; it now transfers 1.5 MB (2,476,275 bytes down to 1,461,953 at 390 px, measured with a server that compresses text the way `nginx.conf` does). Over half of the old
