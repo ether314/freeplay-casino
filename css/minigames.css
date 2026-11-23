@@ -815,3 +815,64 @@
 .pg-transfer .pg-import {
   cursor: pointer;
 }
+
+/* ---- Gem Echo ---- */
+.ge-status {
+  min-height: 1.4em;
+  margin: 0 0 12px;
+  text-align: center;
+  font-weight: 700;
+  color: #ffe28a;
+}
+.ge-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: min(100%, 300px);
+  margin: 0 auto;
+}
+.ge-pad {
+  aspect-ratio: 1;
+  border: 3px solid rgba(255, 226, 138, 0.35);
+  border-radius: 22px;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.12s, transform 0.12s, box-shadow 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.ge-pad.on {
+  opacity: 1;
+  transform: scale(1.04);
+  box-shadow: 0 0 26px currentColor;
+}
+.ge-ruby { background: radial-gradient(circle at 35% 30%, #ffb3b3, #d61f3c 60%, #7a0d22); color: #ff5d6c; }
+.ge-emerald { background: radial-gradient(circle at 35% 30%, #b8ffd9, #14a058 60%, #0a5a32); color: #22d283; }
+.ge-topaz { background: radial-gradient(circle at 35% 30%, #fff3b0, #e8a317 60%, #7a5208); color: #ffd24a; }
+.ge-amethyst { background: radial-gradient(circle at 35% 30%, #e6c9ff, #7b3fe4 60%, #3a1575); color: #b48cff; }
+.ge-pad:focus-visible {
+  outline: 3px solid #ffe28a;
+  outline-offset: 4px;
+}
+.mg.calm .ge-pad {
+  transition: none !important;
+}
+.art-echo .ge-tile {
+  position: absolute;
+  inset: 22%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+}
+.ge-dot {
+  border-radius: 40%;
+  opacity: 0.5;
+}
+.ge-dot.lit {
+  opacity: 1;
+  box-shadow: 0 0 14px currentColor;
+}
+
+.ge-dot {
+  display: block;
+  aspect-ratio: 1;
+}
