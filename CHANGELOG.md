@@ -1444,6 +1444,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Sounds:** each mini-game plays the existing sound effects for a hit, a miss, a lost life, a finish and a new best. Memory keeps the one chime per pair from the feel layer.
 - **Daily chest:** once a day, open a chest on the Progress page for 10 to 50 XP. It never adds tokens.
 - **Score history:** the Arcade page shows the last five scores of each mini-game, newest last.
+- **First play:** the first time you play each mini-game it pays 15 XP, once per game.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)

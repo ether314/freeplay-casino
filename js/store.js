@@ -355,17 +355,22 @@ export function claimDailyBonus() {
 }
 
 /** Records a finished mini-game: best score per game, play count and XP. Mini-games never touch the balance. */
+/** XP for the first time each mini-game is played. Once per game, ever; reset progress does not give it again. */
+export const FIRST_PLAY_XP = 15;
+
 export function recordArcade(gameId, score, xp) {
   const prev = state.arcade.best[gameId] ?? 0;
+  const first = !((state.arcade.counts || {})[gameId] > 0);
+  const bonus = first ? FIRST_PLAY_XP : 0;
   const newBest = score > prev;
   state.arcade.best[gameId] = Math.max(prev, score);
   state.arcade.plays += 1;
   state.arcade.counts = { ...(state.arcade.counts || {}), [gameId]: ((state.arcade.counts || {})[gameId] || 0) + 1 };
   state.arcade.recent = { ...(state.arcade.recent || {}), [gameId]: [...((state.arcade.recent || {})[gameId] || []), score].slice(-5) };
-  state.xp += xp;
+  state.xp += xp + bonus;
   save();
   emit();
-  return { newBest, best: state.arcade.best[gameId] };
+  return { newBest, best: state.arcade.best[gameId], first, bonus };
 }
 
 export function setSetting(key, value) {
