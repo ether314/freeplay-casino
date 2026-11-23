@@ -43,18 +43,13 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Best on the lobby tile.** Each mini-game's lobby tile shows its own best ("Best 120") from `store.arcade.best`, so
-      a returning player sees the target before opening the game. Check: `ONLY=lobby,whack` in `features.cjs`, with a
-      best seeded for one game, and the tile text shows it; the other tiles show nothing extra.
 - [ ] **Pick on the progress card.** The lobby's progress card names today's pick with a link to it, so the pick is seen
       without opening the Arcade page. Check: `ONLY=lobby,dailypick` in `features.cjs`, with the card showing the same
       game `dailyPickId(today)` gives.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Sort the Arcade table.** Click the Best or Plays heading to sort the rows, and click again to reverse. Check: seeded
-      bests sort highest first, then lowest first; the sorted state survives a reload.
-- [ ] **Last chest date.** The daily chest block says when the chest was last opened ("Last opened 23 Nov"). Check: a
-      seeded chest stamp shows that date; none shows nothing.
+- [ ] **Arcade totals.** A line above the table: the arcade's total plays and the most points in any one game. Check:
+      seeded plays of 6 and a best of 300 show "6 plays · best 300 points"; none shows "No plays yet".
 - [ ] **Most played on the lobby card.** The card names the mini-game played most often. Check: seeded counts with whack 9
       and stack 2 show "Most played: Whack-a-Gem"; no plays show nothing.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -77,6 +72,8 @@ Each item is one cycle and names the check that proves it.
 - Each mini-game's lobby badge lives in its own `GAMES` entry (`badge: 'FREE PLAY'`), not in the lobby's `BADGE` map.
 - Checks that need a person (how a game feels, a real phone) are follow-ups in `REVIEW.md`. They do not gate anything.
 - Achievements stay when progress is reset; XP, level, history, arcade bests and the bonus and challenge days are cleared.
+- Best on the tile is a pill on the picture, not a line of text: text under the picture is fixed-height, and a third line
+  made some tiles taller than their row.
 - Today's pick cycles through the nine mini-games in order, one a day (`js/features/pick.js`), rather than picking the
   least played. Least played would change with every play and make the pick look random. The +10 XP is on top of the
   first-play bonus when the pick is new. The pick bonus is claimed once per day (`pickDay`) and reset progress clears it.
@@ -102,6 +99,16 @@ Nothing is blocked.
 
 ## Shipped
 
+- Last chest date: the chest block says "Last opened Nov 20." from the store's chest day, and nothing before the first
+  chest (`lastChestLine`). Checked by `features.cjs` (chestday: a seeded Nov 20 shows the line; none shows nothing)
+- Best on the tile: a mini-game's lobby tile shows its best score as a pill on the picture (`bestPill` in `js/lobby.js`,
+  `.tile-frame .tile-best` in `css/minigames.css`). A pill, not a third line of text: a third line made whack's tile taller
+  than its neighbours. Checked by `features.cjs` (tilebest) and `tools/ui/audit.cjs` (clean, 210 game screens and the lobby).
+  Full check: 273 checks pass after this change.
+- Sortable Arcade table: click Best or Plays to sort, click again to reverse; the choice is kept in the store
+  (`arcadeSort`, validated on load) and survives a reload (`sortOrder` in `js/features/arcade.js`). Checked by
+  `features.cjs` (sortarcade: best highest first then lowest, unplayed as lowest, plays most first; the page sorts,
+  reverses and keeps the sort after a reload)
 - Chests opened: the Progress page shows the lifetime chest count under the daily chest (`chestsLine`). Checked by
   `features.cjs` (chestsopened: twelve chests show "12 chests opened so far.")
 - Weekly claim reminder: the lobby card says how many weekly challenges are met and not yet claimed (`readyWeekly`).

@@ -47,6 +47,7 @@ const fresh = () => ({
   achievements: {}, // id -> unlock time; achievements are never removed
   history: [], // chip ledger, oldest first: { t, k: 'bet' | 'win' | 'claim', g: game id, a: amount, b: balance after }
   arcade: { best: {}, plays: 0, counts: {}, recent: {} }, // best score, play count and the last five scores per mini-game id
+  arcadeSort: null, // the Arcade table's sort: { key: 'best' | 'plays', dir: 'asc' | 'desc' }, or null for the list order
   dailyBonusDay: null, // the day the XP daily bonus was last claimed
   challengeDay: null, // the day today's challenge was claimed
   chestDay: null, // the day the daily chest was opened
@@ -112,6 +113,7 @@ function sanitize(raw, base) {
       if (Array.isArray(list)) out.arcade.recent[id] = list.map((v) => num(v, null, 0)).filter((v) => v !== null).slice(-5);
     }
   }
+  out.arcadeSort = isObj(raw.arcadeSort) && ['best', 'plays'].includes(raw.arcadeSort.key) && ['asc', 'desc'].includes(raw.arcadeSort.dir) ? { key: raw.arcadeSort.key, dir: raw.arcadeSort.dir } : null;
   out.settings = { ...base.settings };
   if (isObj(raw.settings)) for (const k of Object.keys(base.settings)) out.settings[k] = flag(raw.settings[k], base.settings[k]);
   out.achievements = {};
@@ -392,6 +394,13 @@ export function recordArcade(gameId, score, xp) {
   save();
   emit();
   return { newBest, best: state.arcade.best[gameId], first, bonus, pick: pickBonus };
+}
+
+/** Remembers the Arcade table's sort (see arcadeSort above). */
+export function setArcadeSort(sort) {
+  state.arcadeSort = sort && ['best', 'plays'].includes(sort.key) && ['asc', 'desc'].includes(sort.dir) ? { key: sort.key, dir: sort.dir } : null;
+  save();
+  emit();
 }
 
 export function setSetting(key, value) {

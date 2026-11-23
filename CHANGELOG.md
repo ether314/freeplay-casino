@@ -3,6 +3,15 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's title plaque is a rendered gold plate, and GIMP polishes the machine
+
+- The title plate is now a gold 3D ring with a ruby and an emerald gem bezel in each corner, rendered in Blender (`tools/assets/gemrush-plaque.py`). It stretches to fit the title and keeps its gems.
+- The cabinet frame has no baked bulbs any more: a dotted border on the gold draws them, so they flash with the marquee. The frame is gold to match the plate.
+- GIMP (2.10, batch) polishes both pieces in place with an unsharp mask and a warm saturation lift (`tools/assets/gimp/polish-machine.sh`).
+- The cream patch on the frame's top edge was the plate's old gold gradient, not a seam. The rounded tiling did make seams, so both pieces are stretched instead.
+- Change: `tools/assets/gemrush-plaque.py` and the GIMP script (new), `assets/machine/` (the two pieces), `tools/assets/gemrush-frame.py`, `css/scene.css` and `css/motion.css`. Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` (both pieces are the border-image and are served; no page errors). Not checked: how the gems look on a real phone or a bright screen. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's frame is a 3D gold ring rendered in Blender
 
 - The gold cabinet frame is now a ring with a rounded profile and 36 bulbs, rendered in Blender (`tools/assets/gemrush-frame.py`, `assets/machine/gemrush-frame.png`). It stretches to any width and keeps its corners and bulbs. The bulbs are part of the picture, so the old dotted border that doubled them is off for this machine; the marquee now flashes on the frame's light while the machine turns, and faster while the last drum is slow.
@@ -871,6 +880,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Rock Paper Scissors** and **Rock Paper Scissors Boost** (table): you pick a hand and the house picks one at random. A win pays 0.88:1 (the boost 1.06:1), a tie returns the stake. Return 96.0000% and 102.0000%, exact over all nine pairs of hands (`tools/simulate-rps.mjs`).
 - **21 Plus Three** and **21 Plus Three Boost** (table, cards): your two cards and the dealer's up card make a three-card poker hand. Straight flush 40:1, three of a kind 30:1, straight 9.16:1 (the boost 11:1), flush 5:1, a pair returns the stake. Return 95.9964% and 101.9910%, exact over all 132,600 deals (`tools/simulate-plus3.mjs`).
 - **Three of a Color** and **Three of a Color Boost** (table, cards): three cards dealt; all one color (red or black) pays 3.08:1, or 3.34:1 for the boost. Return 96.0000% and 102.1176%, exact over all 132,600 deals (`tools/simulate-threecolor.mjs`).
+- **First Tail** and **First Tail Boost** (table, coins): pick the flip on which the first tail of up to six coins lands. A pick of flip n pays 0.96 × 2^n − 1 (the boost 1.02 × 2^n − 1), so every pick returns 96.0000% (102.0000%), exact (`tools/simulate-firsttail.mjs`).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).
@@ -1506,6 +1516,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Score history:** the Arcade page shows the last five scores of each mini-game, newest last.
 - **First play:** the first time you play each mini-game it pays 15 XP, once per game.
 - **Today's pick:** one mini-game is today's pick, and the Arcade page names it ("Today's pick: Gem Catch, +10 XP"). The first play of it each day adds 10 XP on top of its normal XP. The pick moves on to the next game each day, so it is the same for everyone. Checked by `features.cjs` (dailypick: the pick is a mini-game and the same for a day; it adds 10 XP once a day; another game adds none).
+- **Best on the tile:** a mini-game's lobby tile shows your best score in a small pill on its picture (bottom left). Tiles with no best show nothing, and the text under each picture keeps its height. Checked by `features.cjs` (tilebest: the best shows on the whack tile; stack and the table games show none; the text heights match; the pill sits inside the picture) and the layout audit (clean across the lobby and 210 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.
