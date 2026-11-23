@@ -69,7 +69,7 @@ server.listen(0, '127.0.0.1', async () => {
       }
       return [...names];
     });
-    for (const want of ['gr-settle', 'gr-glint', 'gr-streak', 'gr-rumble', 'gr-starturn', 'gr-crownflare']) check(keyframes.includes(want), `the motion ${want} is loaded`);
+    for (const want of ['gr-settle', 'gr-glint', 'gr-streak', 'gr-rumble', 'gr-starturn', 'gr-crownflare', 'gr-plaque-shine']) check(keyframes.includes(want), `the motion ${want} is loaded`);
     const rumble = await page.$eval('.machine-gem-rush .cabinet', (c) => { c.classList.add('big-win'); const n = getComputedStyle(c).animationName; c.classList.remove('big-win'); return n; });
     check(rumble === 'gr-rumble', `a big win rumbles the cabinet (animation: ${rumble})`);
     const line = await page.$eval('.machine-gem-rush .win-lines', (el) => el.textContent.trim());
@@ -81,16 +81,45 @@ server.listen(0, '127.0.0.1', async () => {
     const WIN_SOUNDS = ['gemring', 'tier', 'shimmer', 'royal'];
     let spins = 0;
     let heard = false;
+    let coinsInFlight = 0;
     while (spins < 30 && !heard) {
       await page.click('.machine-gem-rush .btn-spin');
       await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
       spins++;
       heard = (await sfxNames()).some((n) => WIN_SOUNDS.includes(n));
+      if (heard) coinsInFlight = await page.$$eval('.gr-coin', (els) => els.length);
     }
     const names = await sfxNames();
-    check(names.filter((n) => n === 'ratchet').length === spins, `the drum ratchets once a spin (${spins} spins)`);
+    const diag = await page.evaluate(() => ({ bal: document.querySelector('.machine-gem-rush .hud-val')?.textContent, modal: document.querySelector('.modal, dialog[open], .lock')?.className || null, last: document.querySelector('.machine-gem-rush .win-lines')?.textContent }));
+    check(names.filter((n) => n === 'ratchet').length === spins, `the drum ratchets once a spin (${spins} spins; balance ${diag.bal}, modal ${diag.modal}, last: ${diag.last})`);
     check(names.filter((n) => n === 'reelstop').length === spins * 5, 'each reel knocks as it stops (five a spin)');
+    check(coinsInFlight > 0, `a win sends coins to the WIN counter (${coinsInFlight} in flight as it lands)`);
     check(heard, `a win rings or sings within ${spins} spins (gemring, tier, shimmer or royal)`);
+
+    // 2d. anticipation: force three sevens across the first three drums on the middle line (the random source is queued,
+    // see js/rng.js), then check the cue plays, the last drum turns slowly and the sevens land on the middle line
+    const stops = await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      const s = [0, 1, 2].map((r) => {
+        for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === 'seven') return k;
+        return -1;
+      });
+      const queue = [...s, 0, 0];
+      const orig = crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+      return s;
+    });
+    check(stops.every((k) => k >= 0), `three sevens can be lined up on the middle line (stops ${stops.join(', ')})`);
+    await page.evaluate(() => { window.__sfxLog = []; });
+    await page.click('.machine-gem-rush .btn-spin');
+    const anticipating = await page.waitForSelector('.machine-gem-rush .cabinet.anticipate', { timeout: 3000 }).then(() => true).catch(() => false);
+    check(anticipating, 'the cabinet shows the anticipation cue while the last drum turns');
+    await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
+    const tensionPlayed = (await sfxNames()).includes('tension');
+    check(tensionPlayed, 'the riser (tension) plays with it');
+    const middle = await page.$$eval('.machine-gem-rush .strip', (strips) => strips.slice(0, 3).map((st) => st.children[2]?.alt || ''));
+    check(middle.every((alt) => alt === 'Lucky 7'), `the three sevens land on the middle line (${middle.join(' | ')})`);
+    check((await page.$('.machine-gem-rush .cabinet.anticipate')) === null, 'the anticipation cue clears when the spin ends');
 
     // 2c. music: Gem Rush picks one of its three tunes each time it opens; other games keep theirs
     const tunes = await page.evaluate(async () => {
