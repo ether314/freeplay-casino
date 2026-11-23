@@ -40,8 +40,9 @@ stops or idles.
   (its check passes and its notes and changelog are written), merge it to `main` at once with
   `node tools/lane/ship.cjs --smoke <routes>`, then start the next section in the same turn. Do not wait to batch
   several sections into one merge, and do not stop between sections to report or to ask what comes next.
-- Keep moving forward. Each turn ends only when the usage budget does, or when a section is blocked and its
-  "Blocked" note is written. Stopping to summarise is not an ending.
+- Keep moving forward. Each turn ends when the work is merged and the next section is written down, when a section is
+  blocked and its "Blocked" note is written, or when the weekly usage limit reaches 98% (see "Weekly usage limit: stop
+  at 98%"). Stopping to summarise is not an ending.
 
 ### Keep moving: merge at every section
 
@@ -54,6 +55,26 @@ stops or idles.
   must always say what is next, so the next session can pick it up from the files.
 - Ending a turn is safe only when the work is merged and the next section is written down. The Stop hook then
   starts the next section; you do not need to wait for anyone.
+
+### Weekly usage limit: stop at 98%
+
+- The weekly usage limit is the one thing, besides the off switch, that stops a lane. Read the weekly usage figure at the
+  start of every session and before each new section.
+- Below 98%: work as usual.
+- At 98%, start nothing new. Finish the step in hand, or stop at a point where nothing is half-committed, then:
+  1. Write your lane notes: what shipped, what is next (the backlog as it stands) and what was in flight.
+  2. Create the file `.claude/USAGE-PAUSE`, with the time you stopped and the reset time if the usage display gives it
+     (write `reset: unknown` if it does not).
+  3. Commit the notes and the pause file and merge them to `main` with `node tools/lane/ship.cjs`. Nothing that runs has
+     changed, so no `--smoke` is needed.
+  4. End the turn. The Stop hook lets a turn end while the file exists, so the lane waits.
+- While `.claude/USAGE-PAUSE` exists, do no work: no checks, no backlog items, no polling. Wait for the reset.
+- When the weekly limit has reset (the figure is below 98%), delete `.claude/USAGE-PAUSE`, commit the deletion to `main`
+  and continue from the lane notes. A session that starts with the file present reads the weekly figure first, and
+  deletes the file only when the figure is below 98%.
+- Every lane follows this rule. It is in the shared rules that every lane reads (and `CLAUDE.md` imports them), and in
+  `tools/lane-keepalive.sh`. The pause reaches the other lanes through `main`: a lane that merges `main` while paused
+  stops too, and whichever lane resumes first removes the file for everyone.
 
 ### Never sit waiting on a test
 
@@ -166,8 +187,8 @@ of a few minutes.
 - Every finished section is merged to `main` before the next one starts (see "Keep moving: merge at every section").
 - Nothing stops or pauses on a date, a waiting window or a count of check-ins. A
   scheduled run restarts a lane that has stopped; it is not the pace of the work. While
-  the backlog has open items, keep working in the same turn. Only the usage budget ends
-  the work.
+  the backlog has open items, keep working in the same turn. The one pause is the weekly usage limit at 98%
+  (see "Weekly usage limit: stop at 98%").
 - A session can end at any time, and the next one starts from the files, not from the
   conversation. Bring your lane notes up to date at the end of every cycle: what shipped, what is
   next, what is blocked. Read them at the start of every session.
@@ -180,6 +201,8 @@ of a few minutes.
 - If an item is blocked, note what is stuck in your lane notes and take the next one. Do not stop.
 - Off switch: `touch .claude/STOP` (delete the file to run again). Each session has its own checkout, so commit the file
   to stop every lane.
+- The weekly usage limit at 98% is the other stop. The hook checks for the pause file `.claude/USAGE-PAUSE` after the off
+  switch, and lets the turn end while it exists (see "Weekly usage limit: stop at 98%").
 - A session reads hooks when it starts, so one that began before this hook existed needs a restart to pick it up.
 
 ## Lanes
