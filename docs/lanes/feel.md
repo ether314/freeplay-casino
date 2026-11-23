@@ -35,8 +35,7 @@ Now in place:
   (`window.__sfxLog`), and loudness readings for each track.
 
 Not done or not verifiable here: a person listening to the sound (`REVIEW.md`); a crown win that a wild only fills in
-(item 48, games lane); the penalty marker for whack and catch (item 49, features lane); the Vault bonus loop (item 26,
-games lane); the rest of the dice games sharing Dice Hall (item 56).
+(item 48, games lane); the penalty marker for whack and catch (item 49, features lane); the Vault bonus loop ; the rest of the dice games sharing Dice Hall (item 56).
 
 ## Backlog
 
@@ -248,10 +247,11 @@ Open, in order:
     0.77. Smoke on pride and slots, no errors.
 25. DONE (2026-11-23): the lobby search box plays a soft tick when it gets focus (`js/fx.js`, focusin on `.game-search`).
     Measured: focus tick peak 0.065 against silence near 0.02.
-26. OPEN, blocked on a games-lane hook: a bonus loop for Vault Hold & Win. The Hold & Win board (`.hw-board`, `.hw-title`) is
-    built at mount and never removed, so the page cannot tell when a bonus starts. A one-line class toggle on the vault stage
-    when the feature starts and ends (in `js/games/vaultrush.js` and `js/games/vault3d.js`) would let `fx.js` switch to a
-    faster copy of the Vault track. Needs the games lane's OK, or a note in its backlog.
+26. DONE (2026-11-23): a bonus loop for Vault Hold & Win, without a games-lane hook. The spin button reads `BONUS` while the
+    bonus runs (vaultrush.js and vault3d.js set it); `js/fx.js` watches that text and switches to Hold and Win, a faster copy
+    of Vault Heist (140 bpm, `js/audio.js`), then back to Vault Heist on a vault route. Checked: Vault Heist, then Hold and
+    Win while the button reads BONUS, then Vault Heist again. No game file changed.
+
 27. DONE (2026-11-23): a full smoke run on the current `main`: 177 routes (every lobby route plus the Sins), no page or console
     errors. Run with `GAMES=all SMOKE_JOBS=12 PROGRESS=<file>`.
     (The older text followed.) Full-run item below. The last full run covered 22 routes; routes added since are untested by
