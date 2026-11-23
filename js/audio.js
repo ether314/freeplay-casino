@@ -1197,11 +1197,11 @@ const TRACKS = {
 // ballad, dice and coin games the dice-hall tune, and anything else keeps the track it was given. Cards are tested
 // first, and "ace" must not match inside "faces" (the die-face games).
 const FAMILIES = [
-  [/coin|heads|tails/, 'cointoss'], // the coin games get their own loop, before the dice rule
+  [/coin|heads|tails|exactlytwo/, 'cointoss'], // the coin games (Exactly Two counts three coins) get their own loop, before the dice rule
   [/overunder|luckyseven|sevenoreleven|hightotal|over14|oddtotal|thirteen|lowthree|lowdice|overunderboost/, 'totals'], // the total games
   [/bothbig|eitherbig|justonebig|bigdie|odddie|pairparity|anypair|allsame|alldiff|doubles|nosix|loneone|dicethirteen|quadheads|tripleheads|doubleheads|twofaces|threefaces|fourfaces|fivefaces|facepick/, 'patterns'], // the face-matching games
   [/threecard|fivecard|flush|samesuit|samecolor|suithunt|acehunt|aceorking|aces5|twinorsuit|doubleace|samehalf|bothblack/, 'poker'], // the poker-style card games
-  [/(?<!f)ace|card|suit|baccarat|blackjack|hilo|reddog|redfive|twin|flush|bothblack|samecolor|neighbour|dragontiger|starpair|topcard/, 'felt'],
+  [/(?<!f)ace|card|suit|baccarat|blackjack|hilo|reddog|redfive|twin|flush|bothblack|samecolor|neighbour|dragontiger|starpair|topcard|^faces$|^oddthree$|^rising$/, 'felt'], // Face Cards, Odd Three and Rising Three are card games, not dice
   [/twodice|diceduel|dicerun|sixsymbols|sixcount/, 'rally'], // the two-, three- and six-dice rolls get their own loop, before the general dice rule
   [/dice|die$|doubles|sicbo|craps|faces?|sixsymbols|sixcount|luckyseven|sevenoreleven|nosix|loneone|bothbig|eitherbig|justonebig|coin|heads|tails|exactlytwo|samehalf|overunder|chuckaluck|thirteen|hightotal|oddthree|over14|lowthree|oddtotal|pairparity|anypair|allsame|alldiff|rising/, 'tumble'],
 ];
