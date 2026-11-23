@@ -881,6 +881,8 @@ const SFX = {
 export const TRACK_DEFS = TRACKS;
 
 export function sfx(name, arg) {
+  // a test can set window.__sfxLog = [] to record each call; off by default, so nothing changes for a player
+  if (typeof window !== 'undefined' && Array.isArray(window.__sfxLog)) window.__sfxLog.push({ name, t: performance.now() });
   if (!state.fx || !ctx || ctx.state !== 'running') return;
   try {
     SFX[name]?.(ctx.currentTime + 0.01, arg);

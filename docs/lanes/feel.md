@@ -262,11 +262,14 @@ Open, in order:
     change is in the sound's character, not its level. Judging whether the bonus sound fits a small win needs a listening check.
 37. DONE (2026-11-23): sound cues under reduced motion. With `prefers-reduced-motion: reduce`, the level-up fanfare peaks at
     0.51 and the unlock chime at 0.34, so the sounds play; only the sparkles are removed.
-38. INCONCLUSIVE (2026-11-23): touch. A tap on a lobby tile (touch emulation) peaks at 0.035, against 0.071 for a mouse click.
-    The tap also navigates at once, so the peak does not separate one click from two sounds. The code skips the hover tick for
-    touch (`e.pointerType !== 'mouse'`), but that is not confirmed by measurement. Needs a per-sound count to close.
-39. OPEN: a sound-event log for tests. Add an opt-in list in `js/audio.js` (off by default, `window.__sfxLog` when a test turns it
+38. DONE (2026-11-23): touch. With the sound-event log (item 39), a tap on a lobby tile plays one `click` and no tick; a mouse
+    click plays a hover `tick` and then the `click`. Both as designed.
+39. DONE (2026-11-23): a sound-event log for tests. `window.__sfxLog = []` in a page records each `sfx` call (name and time) in
+    `js/audio.js`; off by default, so a player sees no change. Add an opt-in list in `js/audio.js` (off by default, `window.__sfxLog` when a test turns it
     on) that records each `sfx` name and time. Tests can then count sounds per event, which closes item 38.
+40. OPEN: a mouse click on a tile plays the hover tick and then the click, two sounds in a few milliseconds. Decide whether the
+    click should replace the tick when the pointer is already over the tile (record the decision here). Measure the two
+    peaks first with the sound-event log.
 
 
 ## Changes to goal
