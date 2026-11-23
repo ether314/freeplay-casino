@@ -305,6 +305,7 @@ const TRACKS = {
   // jazzy funk groove, C major
   lobby: {
     title: 'Lobby Groove',
+    gain: 0.85, // three windows read about 0.34 at full gain, above the game loops (0.23 to 0.30); item 89 of the lane notes
     bpm: 106,
     swing: 0.17,
     bars: 8,
