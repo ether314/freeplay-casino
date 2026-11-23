@@ -1439,6 +1439,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Keyboard:** every mini-game can be played with the keyboard alone, and the rules name the keys. The catch basket and the stack tower can be focused and show a focus outline.
 - **Sounds:** each mini-game plays the existing sound effects for a hit, a miss, a lost life, a finish and a new best. Memory keeps the one chime per pair from the feel layer.
 - **Daily chest:** once a day, open a chest on the Progress page for 10 to 50 XP. It never adds tokens.
+- **Score history:** the Arcade page shows the last five scores of each mini-game, newest last.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)

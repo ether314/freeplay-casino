@@ -30,14 +30,15 @@ export function mount(root) {
     return h('tr', { 'data-id': g.id },
       h('td', {}, h('a', { href: '#/' + g.id, text: g.name }), h('div', { class: 'muted small', text: g.blurb })),
       h('td', { class: 'num', text: best == null ? 'Not played' : `${best} ${g.unit}` }),
-      h('td', { class: 'num', text: String(counts[g.id] || 0) }));
+      h('td', { class: 'num', text: String(counts[g.id] || 0) }),
+      h('td', { class: 'num pg-recent', text: (st.arcade.recent?.[g.id] || []).join(' · ') || '—' }));
   });
   root.append(h('section', { class: 'pg-page arcade-page' },
     h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }),
     h('header', { class: 'pg-head' }, h('h2', { text: 'Arcade' }), h('p', { class: 'muted', text: 'Points and XP only. Nothing here uses dollar tokens.' })),
     h('p', { class: 'arcade-next' }, 'Try next: ', h('a', { href: '#/' + pick.id, text: pick.name }), ` (played ${counts[pick.id] || 0} times)`),
     h('div', { class: 'pg-table-wrap pg-arcade' }, h('table', { class: 'pg-table' },
-      h('thead', {}, h('tr', {}, h('th', { text: 'Game' }), h('th', { class: 'num', text: 'Best' }), h('th', { class: 'num', text: 'Plays' }))),
+      h('thead', {}, h('tr', {}, h('th', { text: 'Game' }), h('th', { class: 'num', text: 'Best' }), h('th', { class: 'num', text: 'Plays' }), h('th', { class: 'num', text: 'Last five' }))),
       h('tbody', {}, rows)))));
   return { unmount() {} };
 }
