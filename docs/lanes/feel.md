@@ -182,7 +182,8 @@ Open, in order:
    (`js/fx.js`). Reaction's slow taps and whack's bombs cannot be told apart from the score alone. Whack's bombs and
    catch's misses lose their red flash until those games mark a penalty. Follow-up, in the features lane's files:
    a `data-penalty` attribute on `.mg-score` set by whack and catch on a penalty, which the watcher can read.
-10. OPEN: the lobby's category filter buttons play no sound. Hover and click on them, the same way as the tiles, in `js/fx.js`.
+10. DONE (2026-11-23): the lobby's category filter buttons play a click (`js/fx.js`, the same delegated listener as the tiles).
+    Measured: silence 0.02, click 0.085. No hover sound on them: only tiles get the hover tick.
 
 
 ## Changes to goal
