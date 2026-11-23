@@ -26,7 +26,6 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 3 backlog (each item names its check; take them in order)
 
-4. **Review lap 6 from `doublesboost`** (the same check as the standing item 2: `shots --after doublesboost --count 6`).
 
 
 ## Section 4 backlog (each item names its check; take them in order)
