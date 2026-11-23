@@ -339,6 +339,19 @@ new MutationObserver((records) => {
   }
 }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
 
+// ---- catch: losing a life (a missed gem or a bomb) plays a buzz; the hearts drop from the lives line ----
+let heartsShown = null;
+new MutationObserver(() => {
+  const el = document.querySelector('.gc-lives');
+  if (!el) {
+    heartsShown = null;
+    return;
+  }
+  const n = (el.textContent.match(/♥/g) || []).length;
+  if (heartsShown !== null && n < heartsShown) sfx('bust');
+  heartsShown = n;
+}).observe(document.body, { subtree: true, childList: true, characterData: true });
+
 // ---- stack: a thud when a slab is dropped (a press or Space on the stack route) ----
 // The slab's landing shows in the score (a pop); this adds the drop itself, so every press has a sound.
 addEventListener('keydown', (e) => {
