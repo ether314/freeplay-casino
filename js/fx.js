@@ -140,6 +140,46 @@ export function coinShower(count = 110) {
   })(t0);
 }
 
+// ---- confetti: coloured paper that falls from the top, for a mega win (distinct from the coins) ----
+const CONFETTI_COLOURS = ['#ffe27a', '#b08cff', '#7be8ff', '#ff8ad0', '#9dffb0', '#ffffff'];
+export function confetti(count = 120) {
+  if (reducedMotion()) return;
+  const canvas = h('canvas', { class: 'fx-canvas', 'aria-hidden': 'true' });
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  document.body.append(canvas);
+  const g = canvas.getContext('2d');
+  const bits = Array.from({ length: count }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * canvas.height * 0.4,
+    vx: (Math.random() - 0.5) * 3,
+    vy: 1.5 + Math.random() * 3,
+    w: 6 + Math.random() * 6,
+    h: 3 + Math.random() * 4,
+    rot: Math.random() * 6.28,
+    vr: (Math.random() - 0.5) * 0.3,
+    colour: CONFETTI_COLOURS[Math.floor(Math.random() * CONFETTI_COLOURS.length)],
+  }));
+  const t0 = performance.now();
+  (function frame(now) {
+    g.clearRect(0, 0, canvas.width, canvas.height);
+    for (const b of bits) {
+      b.x += b.vx;
+      b.y += b.vy;
+      b.vy += 0.02;
+      b.rot += b.vr;
+      g.save();
+      g.translate(b.x, b.y);
+      g.rotate(b.rot);
+      g.fillStyle = b.colour;
+      g.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+      g.restore();
+    }
+    if (now - t0 < 3200 && bits.some((b) => b.y < canvas.height + 20)) requestAnimationFrame(frame);
+    else canvas.remove();
+  })(t0);
+}
+
 // ---- big win overlay: rotating sunburst, metallic title, rolling amount, screen shake ----
 export function winBanner(title, amount) {
   lastBigAt = performance.now();
@@ -218,6 +258,7 @@ subscribe(() => {
       // thirty times the stake or more is a mega win, the same as the slot machines show
       const mega = ret >= stake * 30;
       coinShower(mega ? 150 : 80);
+      if (mega) confetti(140);
       winBanner(mega ? 'MEGA WIN' : 'BIG WIN', ret - stake);
     }
   }, 0);
@@ -231,6 +272,7 @@ addEventListener('hashchange', () => {
 // Every mini-game draws into the shared frame (js/minigames/frame.js): a `.mg-score` that holds the points and a
 // `.mg-overlay` that is hidden while a round runs. Watching those two means no mini-game needs its own hook. Points
 // going up is a hit; going down is a penalty (a bomb, a missed gem, a wrong pair); the overlay returning ends the round.
+let penaltyUntil = 0; // set by a tap on a bomb hole (whack): a score drop just after it is a penalty
 let mgLast = null; // the last score seen on the mounted mini-game, or null when none is mounted
 let mgRunning = false;
 const mgPop = (el, cls) => {
@@ -270,8 +312,13 @@ new MutationObserver((records) => {
       sfx(n - mgLast >= 25 ? 'chime' : 'coin', 3);
       mgPop(sc, 'mg-pop');
     } else if (n > 0) {
-      // a drop is neutral: a slow reaction and a whack bomb both lower the score, and the watcher cannot tell them apart
-      sfx('click');
+      // a drop is neutral, unless a tap just landed on a bomb (whack's bomb costs points: the flash and the buzz)
+      if (performance.now() < penaltyUntil) {
+        sfx('lose');
+        mgPop(sc, 'mg-hurt');
+      } else {
+        sfx('click');
+      }
     }
   }
   mgLast = n;
@@ -351,6 +398,12 @@ new MutationObserver(() => {
   if (heartsShown !== null && n < heartsShown) sfx('bust');
   heartsShown = n;
 }).observe(document.body, { subtree: true, childList: true, characterData: true });
+
+// whack: a tap on a hole with a bomb in it marks the next score drop as a penalty
+document.addEventListener('pointerdown', (e) => {
+  const hole = e.target?.closest?.('.wg-hole');
+  if (hole && hole.querySelector('.wg-item.bomb')) penaltyUntil = performance.now() + 400;
+}, true);
 
 // ---- stack: a thud when a slab is dropped (a press or Space on the stack route) ----
 // The slab's landing shows in the score (a pop); this adds the drop itself, so every press has a sound.

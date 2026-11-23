@@ -12,7 +12,7 @@ const ICON = { gem: 'assets/symbols/diamond.svg', crown: 'assets/symbols/crown.s
 export function mount(root, ctx) {
   const fr = frame({
     title: 'Whack-a-Gem',
-    rules: 'Tap a gem while it is up: +10. A crown is worth +30. Bombs cost 15. Misses are free. You have 30 seconds.',
+    rules: 'Tap a gem while it is up: +10. A crown is worth +30. Bombs cost 15. Misses are free. You have 30 seconds. With the keyboard, Tab to a hole and press Enter.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);

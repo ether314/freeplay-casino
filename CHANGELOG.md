@@ -559,6 +559,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Gem Catch lives:** losing a life (a missed gem or a bomb) plays a buzz.
 - **Quick Draw early tap:** tapping before the green plays a buzz.
 - **Memory mismatch:** a pair that does not match turns back over with a soft card sound.
+- **Mega win confetti:** a MEGA WIN throws coloured confetti as well as coins.
+- **Whack bombs:** tapping a bomb flashes red and buzzes again, as the score drops.
 - **Crown in a line:** a line the crown wild fills in (with other symbols) plays a coin cue.
 - **Hold & Win music:** the Vault's Hold & Win bonus plays a faster version of Vault Heist while it runs.
 - **Memory matches:** a matched pair in Gem Pairs rings a chime; before, a match was silent.
@@ -1432,6 +1434,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Gem Echo:** a new mini-game. Watch the gems light up, then tap them back in order. Each round adds one gem; a perfect game of eight rounds scores 204. Points and XP only.
 - **High Striker:** a new mini-game. Tap to stop a marker near the middle of a gauge, five swings. A perfect game scores 150. Points and XP only.
 - **Lockpick:** a new mini-game. Crack a three-digit code in ten guesses; each guess tells you which digits are higher, lower or right. Points fall with each guess used. Points and XP only.
+- **Keyboard:** every mini-game can be played with the keyboard alone, and the rules name the keys. The catch basket and the stack tower can be focused and show a focus outline.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)

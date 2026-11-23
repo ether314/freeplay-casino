@@ -594,6 +594,49 @@ const scenarios = {
     t.check('running out of guesses ends the game with no points', heading === 'Out of guesses' || heading === 'Cracked' && tries < 10, `${heading} after ${tries}`);
   },
 
+  async keyboard(t) {
+    // Every mini-game, played with the keyboard alone: Tab reaches Start, Enter starts the game, Tab reaches a control
+    // inside the game, and that control shows a focus outline. Then the Progress page's filters work the same way.
+    const page = await t.page();
+    const games = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick'];
+    const tabTo = async (test, max) => {
+      for (let i = 0; i < max; i++) {
+        await page.keyboard.press('Tab');
+        const hit = await page.evaluate(test);
+        if (hit) return hit;
+      }
+      return null;
+    };
+    for (const id of games) {
+      await open(page, t.base, '#/' + id);
+      const start = await tabTo(() => { const a = document.activeElement; return !!a && a.textContent.trim() === 'Start' && !!a.closest('.mg-overlay'); }, 80);
+      t.check(`${id}: Tab reaches Start`, !!start);
+      if (!start) continue;
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(200);
+      t.check(`${id}: Enter starts the game`, (await page.locator('.mg-overlay:not([hidden])').count()) === 0);
+      const inner = await tabTo(() => {
+        const a = document.activeElement;
+        if (!a || !a.closest('.mg-board')) return null;
+        const cs = getComputedStyle(a);
+        return { tag: a.tagName, outline: cs.outlineStyle, width: cs.outlineWidth };
+      }, 80);
+      t.check(`${id}: Tab reaches a control inside the game`, !!inner);
+      if (inner) t.check(`${id}: the focused control shows an outline`, inner.outline !== 'none' && parseFloat(inner.width) > 0, JSON.stringify(inner));
+      const rules = (await page.locator('.mg-rules').textContent()) || '';
+      t.check(`${id}: the rules name the keys`, /Enter|Space|arrow|Tab/i.test(rules), rules.slice(-120));
+    }
+
+    await open(page, t.base, '#/progress');
+    const wins = await tabTo(() => { const a = document.activeElement; return !!a && a.classList.contains('pg-filter') && a.textContent.trim() === 'Wins'; }, 120);
+    t.check('the Progress filters are reachable with Tab', !!wins);
+    if (wins) {
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(150);
+      t.check('Enter on a filter switches it', (await page.locator('.pg-filter', { hasText: 'Wins' }).getAttribute('aria-pressed')) === 'true');
+    }
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
