@@ -19,8 +19,9 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 Each run takes the first open item, ships it with its check, and ticks it here. Keep at least three open items: when
 there are fewer, add concrete ones before starting work.
 
-- [ ] Lobby first-load weight: this session added about 20 KB (gzipped) of tile backdrops and a 3 MB to 0.76 MB crown (which nothing loads), but nobody has measured the whole page. Record the bytes a cold phone-width load of the lobby
-  transfers (HTML, CSS, JS, images, the hero's GLBs and three.js) against the code from before this session's art, using nginx's gzip settings (serve with gzip: `python3 -m http.server` does not), and look for the largest single item.
+- [ ] WebP sprites in the 3D games: `gem3d.js` loads every reel symbol as a PNG texture (`symbolTexture(..., 384, 'assets/symbols-3d', 'png')`) and the paytable icons are PNG `<img>`s (`gem3d.js`, `vault3d.js`), so opening Gem Rush 3D HD fetches about
+  2 MB of sprites that lossless WebP would make about 0.5 MB. `symbolTexture` already takes an extension. Switch the textures and icons to `assets/symbols-3d/webp/*.webp` (small announced changes in games-lane files), prove it with the reel check
+  and a before/after of a 3D game's weight, and keep the PNGs as the source.
 - [ ] Layout fingerprints: with several lanes pushing to `main` unattended, a change in one lane can quietly break another's screen. Add `tools/assets/fingerprint.cjs --update | --check`: for every route at 390 px (ambient dust hidden, animations
   paused), store a small perceptual hash of a downscaled grayscale screenshot in `tools/assets/fingerprints.json` (about 64 bytes a route, no images in the repo), and report routes whose hash moved by more than a tolerance. Tune the
   tolerance so a rerun on an unchanged `main` reports nothing.
@@ -41,6 +42,7 @@ Every generator in `tools/assets/` and the files it writes. Regenerating is dete
 | `symbols-studio.py` (with `studio.py`) | `bpy` | `assets/3d/{seven,crown,star,bars,coin-gold,gem-*}.glb` and the reel sprites `assets/symbols-3d/*.png` (pass names after `--`; `--export-only` skips the render) |
 | `coin.py`, `gem.py`, `symbols3d.py`, `sprite.py`, `preview.py` | `bpy` | The earlier per-model builders, kept for reference; main's studio pipeline above is the one in use |
 | `gimp/polish-all.sh` (`polish.sh`, `polish.scm`) | GIMP 2.10 | Re-polishes `assets/symbols-3d/*.png` in place (sharpen and a saturation lift) |
+| `tile-sprites.sh` | ImageMagick with WebP | `assets/symbols-3d/webp/<name>.webp`: lossless copies of the polished sprites (the lobby uses them; re-run after re-polishing) |
 | `check-assets.cjs` | Playwright | Nothing: it reports missing or failing asset references (static and crawl) and unreferenced files (exit code 1 on a failure) |
 | `shot.cjs` | Playwright | PNG screenshots of routes as they load: `node tools/assets/shot.cjs <out-dir> <width> <height> [--prefix=stage-] [routeId ...]` |
 | `check-hero-orbit.cjs` | Playwright | Nothing: it reports lobby hero frames in which a model is cut off by the card's edge (exit code 1 if any) |
@@ -353,3 +355,10 @@ Finished items with their evidence. The open items are at the top of this file.
   recording), a table of the nine mistakes made this session with how each showed and what now catches it, and four habits (measure rather than assume, test a check against code it should fail on, compare with the code from before your change,
   say what a fix did not do). It is linked from this file's Goal section and the README's Asset tools. While writing it I re-read my own entries and corrected two overstatements: "overcounted twice" (it was five different causes) and the
   hero diamond's "a quarter of its orbit" (11 to 13 of 40 frames, so a quarter to a third).
+- [x] Lobby first-load weight (2026-11-23): measured with a gzip server that mirrors `nginx.conf` (html, css, js and svg compressed, counting the bytes sent), a cold 390 px load of the lobby: **2.44 MB in 313 requests before this session's art,
+  2.48 MB in 329 after it (+37 KB: 20 KB of backdrops, 4 KB css, 10 KB js), and 1.46 MB in 329 with the change below (-41%)**. The cost was never the backdrops: six sprite PNGs were 1.33 MB, 54% of the page, at 384 px and 150 to 260 KB each, drawn at 92 to 129
+  CSS px. Two things I tried first did not work, and I reverted them: `loading="lazy"` on the tile images and building the hero's fallback gems only when WebGL fails changed nothing, because the tiles use those same sprites near the top of the page, so
+  they were never wasted downloads; my hypothesis that 0.8 MB of hidden hero sprites were pure waste was wrong. A 256 px resize of the PNGs saved only 48% and softened the largest sprite at 3x density. What worked: `tools/assets/tile-sprites.sh` writes
+  lossless WebP copies at the full 384 px (`assets/symbols-3d/webp/<name>.webp`, 1.33 MB to 0.32 MB for the six the lobby loads; all ten 2.17 MB to 0.52 MB), and `js/lobby.js` (ui lane, one line) points `sym3` at them. The PNGs are 16-bit and WebP is 8-bit, so
+  they are not bit-identical: as 8-bit images they differ by an RMSE of about 0.1%; and the lobby tiles captured with animations frozen differ by 0.06% at both 2x and 3x density (an earlier 5% was just the floating sprites, which move between captures).
+  See `screenshots/lobby-sprites-webp.png` (PNG above, WebP below, at 3x). All 22 sprite images decode at 384 px with no failed request. The 3D games still load the PNGs: queued below.

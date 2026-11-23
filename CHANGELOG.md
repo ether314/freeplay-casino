@@ -13,6 +13,18 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   the lobby tiles, a very fast scroll of the Table games list in headless software rendering showed about 12% fewer frames than with none (a mean of 99 against 113 over four
   interleaved runs, with overlapping ranges); the lobby's 95th-percentile frame was already about 100 ms there before these changes. Not measured on a phone or a real GPU. Not checked: a person's eye.
 
+## Art lane: the lobby loads 41% less
+
+- A cold load of the lobby on a phone used to transfer 2.5 MB; it now transfers 1.5 MB (2,476,275 bytes down to 1,461,953 at 390 px, measured with a server that compresses text the way `nginx.conf` does). Over half of the old
+  weight was six picture files, the 3D gem and coin sprites on the lobby tiles: 150 to 260 KB each for pictures drawn about 110 pixels wide. They are now lossless WebP copies at the same 384 pixels, about a third of the bytes, and the
+  tiles look the same: captured with animations paused the two versions differ by 0.06%.
+- It took three tries to find this, and the first two measured no gain and were reverted: marking the tile images to load lazily, and holding back the 3D hero's fallback gems, because the tiles use those same sprites near the top of the page.
+  The part of this session's art that people worried about, the new backdrops, adds only 37 KB (1.5%) to the lobby.
+- Changes: `tools/assets/tile-sprites.sh` and ten new files in `assets/symbols-3d/webp/` (0.5 MB in all); `js/lobby.js` (a ui-lane file, one line) uses them for the tiles and the no-3D hero fallback. The games' 3D reels still load the PNGs,
+  because they were not changed here; that is the next item. WebP is decoded by every browser that can run this app (it needs ES modules and WebGL 2).
+- Checked: first-load bytes before and after at 390 and 1280 px, all 22 sprite images in the lobby decode at 384 px with no failed request, the tiles compared with animations frozen at 2x and 3x density, and the lobby, asset and hero guards.
+  Not checked: a real phone or network, and Safari.
+
 ## Art lane: every screen passes the contrast check
 
 - The contrast check now covers all 146 screens, not just the 28 with new art, and every one passes at desktop width and at 320 px (about 3,900 pieces of text at desktop width and 3,400 at 320 px). The audit found exactly
