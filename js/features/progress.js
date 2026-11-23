@@ -113,6 +113,7 @@ export function progressCard() {
   const levelEl = h('strong', { class: 'pg-level' });
   const bar = h('i');
   const line = h('p', { class: 'muted small' });
+  const recap = h('p', { class: 'pg-recap small' });
   const nextLine = h('p', { class: 'pg-next small' });
   const xpLine = h('p', { class: 'muted small' });
   const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
@@ -124,6 +125,7 @@ export function progressCard() {
     xpLine.textContent = `${xpToNext(st.xp)} XP to level ${lb.level + 1}`;
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
+    recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;
     nextLine.textContent = next ? `Next: ${next.name}. ${next.text}` : 'Every achievement is unlocked.';
     const last = st.lastGame;
     continueLink.hidden = !last;
@@ -141,6 +143,7 @@ export function progressCard() {
     h('div', { class: 'pg-bar', role: 'presentation' }, bar),
     xpLine,
     line,
+    recap,
     nextLine,
     continueLink,
     h('a', { class: 'btn btn-ghost pg-open', href: '#/progress', text: 'Achievements, chip history and settings' }),
