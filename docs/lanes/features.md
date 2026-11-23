@@ -45,8 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Achievement XP total.** The Progress page says how much XP the unlocked achievements have paid in total. Check:
-      seeded first-round and first-win (10 XP each) show "20 XP from achievements".
 - [ ] **Top three bests.** The Arcade page lists the three highest bests, highest first, above the table. Check: seeded
       bests of 42, 300 and 7 show the 300 game first, then the 42 game, then the 7 game.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -96,6 +94,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Achievement XP total: the Progress page says how much XP the unlocked achievements have paid, under the achievements
+  heading (`achievementXpLine` in `js/features/progress.js`). Checked by `features.cjs` (achievementxp: 20 for first round
+  and first win; "No XP from achievements yet." with none). Full check: 288 checks pass after this change.
 - Arcade totals: a line above the Arcade table with the total plays and the best points in any game that scores points
   (stack's slabs are left out). Checked by `features.cjs` (arcadetotals: "6 plays · best 300 points"; "No plays yet."
   for a new player). Full check: 283 checks pass after this change.

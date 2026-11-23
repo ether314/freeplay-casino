@@ -32,6 +32,12 @@ export function recentAchievements(unlocked, defs = ACHIEVEMENTS, n = 3) {
     .slice(0, n);
 }
 
+/** How much XP the unlocked achievements have paid in total, for the Progress page. Pure: takes the saved unlock times. */
+export function achievementXpLine(unlocked, defs = ACHIEVEMENTS) {
+  const total = defs.filter((a) => unlocked[a.id]).reduce((sum, a) => sum + a.xp, 0);
+  return total ? `${total.toLocaleString('en-US')} XP from achievements` : 'No XP from achievements yet.';
+}
+
 /** The first locked achievement in list order, or null when all are unlocked. Pure. */
 export function nextAchievement(unlocked, defs = ACHIEVEMENTS) {
   return defs.find((a) => !unlocked[a.id]) || null;
@@ -309,6 +315,7 @@ export function mount(root, ctx) {
       weeklySection(),
       nextHint(st),
       h('h3', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
+      h('p', { class: 'muted small pg-ach-xp', text: achievementXpLine(st.achievements) }),
       h(
         'div',
         { class: 'pg-recent' },

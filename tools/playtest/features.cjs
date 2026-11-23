@@ -1068,6 +1068,18 @@ const scenarios = {
     t.check('with no plays the totals say so', none === 'No plays yet.', none);
   },
 
+  async achievementxp(t) {
+    // The Progress page totals the XP of the unlocked achievements: first round (10) and first win (10) make 20.
+    const page = await t.page({ seed: { achievements: { 'first-round': 1700000000000, 'first-win': 1700000000000 } } });
+    await open(page, t.base, '#/progress');
+    const line = (await page.locator('.pg-ach-xp').textContent()) || '';
+    t.check('the Progress page totals the achievement XP', line === '20 XP from achievements', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    const none = (await fresh.locator('.pg-ach-xp').textContent()) || '';
+    t.check('with none unlocked the line says so', none === 'No XP from achievements yet.', none);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
