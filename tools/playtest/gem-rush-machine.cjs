@@ -46,6 +46,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(frameOk, 'the rendered frame file is served');
     const plaque = await page.$eval('.machine-gem-rush .plaque', (p) => getComputedStyle(p).borderImageSource);
     check(plaque.includes('gemrush-plaque.png'), 'the title plaque is the Blender-rendered gold plate (border-image)');
+    const velvet = await page.$eval('.machine-gem-rush .reels', (r) => getComputedStyle(r).backgroundImage);
+    check(velvet.includes('reel-velvet.png'), 'the reel window is the Blender-rendered velvet');
 
     // 2. spins land and show a result, with every picture still loaded
     const bad = [];

@@ -284,3 +284,5 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
    well fills the padding box, inside the ring, so no gradient shows through over the frame. */
 .machine-gem-rush .plaque { padding: 0 26px; background: none; border: 18px solid transparent; border-image: url('../assets/machine/gemrush-plaque.png') 57 / 18px stretch; }
 .machine-gem-rush .plaque::before { inset: 0; border-radius: 0; }
+/* the reel window: a Blender-rendered violet velvet (tools/assets/gemrush-velvet.py) behind the symbols */
+.machine-gem-rush .reels { background: url('../assets/machine/reel-velvet.png') center / cover, #170c42; }

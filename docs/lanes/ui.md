@@ -24,21 +24,15 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 3 backlog (each item names its check; take them in order)
-
-
-
 ## Section 4 backlog (each item names its check; take them in order)
 
-1. **Review lap 6 from `doublesboost`** (see above).
-2. **Lobby tile PLAY buttons at 1024 px.** Check: `shots --ids lobby --widths 1024 --folds 2`: in each row, the PLAY buttons
    sit on one line, and the blurbs wrap to the same number of lines in a row. Fix with a rule in `css/app.css` if they do not.
-3. **Contrast at 768 px (tablet).** Check: `node tools/ui/audit.cjs contrast --widths 768 --report FILE` is clean, or each line
+1. **Contrast at 768 px (tablet).** Check: `node tools/ui/audit.cjs contrast --widths 768 --report FILE` is clean, or each line
    is fixed with a colour token in `css/app.css`.
-4. **Small text at 768 px.** Check: the text-under-12 px scan at 768 px (`W=768 node $scratchpad/textsize.cjs`) lists no line
+2. **Small text at 768 px.** Check: the text-under-12 px scan at 768 px (`W=768 node $scratchpad/textsize.cjs`) lists no line
    under 12 px, or each one is fixed with a phone rule that also holds at 768 px.
 
-Review cursor: doublesboost
+Review cursor: topcardboost
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -55,6 +49,7 @@ Review cursor: doublesboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 6 (aceorkingboost, anypairboost, headsredboost, justonebigboost, suithuntboost, topcardboost; 390 px views): clean. Lobby PLAY buttons (section 4 item 2): they were centred over the title and blurb, so a wrapped title ("European Roulette" at 1024 px) moved its PLAY button 12 to 25 px below its row. `.tile-play { align-self: start }` in `css/app.css`: every row is level at 390, 768, 1024 and 1280 px (measured: spread 0 in every row).
 - 2026-11-23: Review lap 5 (doublesboost, fourfacesboost, headshighboost, mixedcoinsboost, oddtotalboost, tailsevenboost; 390 and 1280 px): clean on the four phone views checked (Lucky Doubles Boost, Four Faces Boost, Heads and High Boost, Mixed Coins Boost). Cursor moved to the printed next cursor, `doublesboost`. The printed value is the one to pass as `--after`; copy it from the output rather than working it out.
 - 2026-11-23: Minigame headers (item 5, decided): leave as they are. The minigames are the features lane's screens with their own header (a pill back button and the title on one line, no subtitle), so matching the game header would change another lane's design. Recorded here; not revisited unless the features lane asks.
 - 2026-11-23: Mini-game intro card (item 6, decided): the scrim over the game is 94% (was 82%), so the controls under the card no longer show through its copy. Decision: the card keeps its transparent frame (no solid panel); the scrim does the work. `.mg .mg-overlay` in `css/app.css`. Contrast clean on Lockpick and Pick a Rank at 390 px; layout audit clean on 208 screens and the lobby.
