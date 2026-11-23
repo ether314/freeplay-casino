@@ -174,6 +174,22 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Low Three Boost (player-favoured) | Low Three at about 102%: a total of 7 or less pays 5.29:1 (stake back too) | 101.9213% exact (`node tools/simulate-lowthree.mjs`, enumerates all 216 rolls) |
 | Low Three | Roll three dice; a total of 7 or less (35 of 216 rolls) pays 4.93:1 (stake back too); anything higher loses | 96.0880% exact (`node tools/simulate-lowthree.mjs`, enumerates all 216 rolls) |
 | Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
+| Six Symbols | Pick one of six symbols; roll three dice. Each die showing your symbol pays 1.08:1 on your stake, with the stake back as well; no match loses | 96.1296% exact (`node tools/simulate-symbols.mjs`, enumerates all 216 rolls) |
+| Gem Rush 3D | The Gem Rush math on real 3D drum reels; same paytable as Gem Rush | 99.0000% (same paytable as Gem Rush, `node tools/simulate-slots-exact.mjs`) |
+| Bingo | Free play: a 5x5 card and 75 balls; no prizes | No return: free play. The rules are checked by `node tools/check-bingo.mjs` |
+| Coin Pusher | Free play: coins dropped onto a sliding plate; the count is for fun | No return: free play |
+| Gem Breaker | Free play: a breakout game; no tokens are staked | No return: free play |
+| Gem Catch | Free play: a catch game for points and XP | No return: free play |
+| Gem Pairs | Free play: a memory game for points and XP | No return: free play |
+| Gem Stack | Free play: drop gem blocks onto a tower; no tokens are staked | No return: free play |
+| Gem Swap | Free play: a match-three puzzle for points; no tokens are staked | No return: free play. The rules are checked by `node tools/check-swap.mjs` |
+| Lucky Numbers | Free play: pick six numbers from 49; the odds are shown, no prize money | No return: free play. The odds are checked by `node tools/check-lottery.mjs` |
+| Marble Race | Free play: back a marble; the physics decides the order | No return: free play |
+| Pachinko | Free play: drop balls through the pins into seven bins | No return: free play |
+| Penalty Shootout | Free play: shoot at a goal zone; the keeper dives at random | No return: free play. The kick rule is checked by `node tools/check-penalty.mjs` |
+| Quick Draw | Free play: tap when the stage turns green; points and XP only | No return: free play |
+| Stack Tower | Free play: stack the slabs; points and XP only | No return: free play |
+| Whack-a-Gem | Free play: whack the gems for points and XP only | No return: free play |
 
 Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time with
 `node tools/simulate-slots.mjs`, `node tools/simulate-holdwin.mjs`, `node tools/simulate-dice.mjs`, `node tools/simulate-crash.mjs`, `node tools/simulate-hilo.mjs`, `node tools/simulate-scratch.mjs`, `node tools/simulate-plinko.mjs`, `node tools/simulate-mines.mjs`, `node tools/simulate-keno.mjs`, `node tools/simulate-baccarat.mjs`, `node tools/simulate-craps.mjs`, `node tools/simulate-tcp.mjs`, `node tools/simulate-sicbo.mjs`, `node tools/check-lottery.mjs` and `node tools/simulate-bonus.mjs`.

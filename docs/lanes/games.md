@@ -194,7 +194,7 @@ in the lobby and its simulator matches the README.
 - [x] Phone width at 320px: all 34 games-lane routes added this session show no sideways overflow (headless, `narrow` check).
 - [x] Space-key check: on 14 table and dice games, pressing Space starts a round (the `onSpace` hotkey), verified in a headless browser, with no errors.
 - [ ] After the regression pass finishes: the same 320px overflow check over every route in the lobby, reported as a count.
-- [ ] README gap: 18 lobby games have no README row under the same name (Bingo, Coin Pusher, Gem Breaker, Gem Catch, Gem Pairs, Gem Rush, Gem Rush 3D, Gem Stack, Gem Swap, Lucky Numbers, Marble Race, Pachinko, Penalty Shootout, Quick Draw, Six Symbols, Stack Tower, Vault Rush, Whack-a-Gem). Add a row for each game with a return figure taken from its simulator. The five arcade games are free play and get a row saying so, with no return figure.
+- [x] README gap: 18 lobby games had no README row under the same name. Checked one by one: Six Symbols (paid, 96.1296%) and Gem Rush 3D (same paytable as Gem Rush) got rows with their simulator figures; 14 free-play games got a row saying there is no return, with the rule checker named where one exists (Bingo, Gem Swap, Lucky Numbers, Penalty Shootout). Gem Rush and Vault Rush already had rows under longer names.
 - [x] Run `node tools/simulate-all.mjs` after the Heads and Red batch: 92 pass, 0 fail, 0 error, 10 rows with no exact figure.
 - [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
 
