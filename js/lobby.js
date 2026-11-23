@@ -192,11 +192,16 @@ export function mount(root, ctx) {
   });
   const noMatch = h('p', { class: 'muted no-match', text: 'No games match that search.', hidden: true });
 
+  // A mini-game's best score is a small pill on the artwork, so the text under the picture keeps its height. Table games have no best.
+  const bestPill = (g) => {
+    const best = store.getState().arcade?.best?.[g.id];
+    return best == null ? null : h('span', { class: 'tile-best', text: `Best ${best.toLocaleString('en-US')}` });
+  };
   const tile = (g) =>
     h(
       'a',
       { class: 'tile', href: '#/' + g.id, 'data-cat': g.cat },
-      h('div', { class: 'tile-frame' }, g.art(), h('span', { class: 'badge', text: g.badge || BADGE[g.id] || 'PLAY' }), h('span', { class: 'shine' })),
+      h('div', { class: 'tile-frame' }, g.art(), h('span', { class: 'badge', text: g.badge || BADGE[g.id] || 'PLAY' }), bestPill(g), h('span', { class: 'shine' })),
       h('div', { class: 'tile-info' }, h('div', { class: 'tile-title', text: g.name }), h('div', { class: 'tile-blurb', text: g.blurb }), h('span', { class: 'tile-play', text: 'PLAY' })),
     );
 

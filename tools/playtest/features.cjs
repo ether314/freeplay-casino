@@ -521,6 +521,29 @@ const scenarios = {
     t.check('turning the filter off shows all nine again', (await visible()) === 9, String(await visible()));
   },
 
+  async sortarcade(t) {
+    // 1. The sort order on known rows (the module is imported, so the check cannot drift from the page).
+    const page = await t.page({ seed: { arcade: { best: { whack: 42, stack: 7, memory: 300 }, plays: 6, counts: { whack: 1, stack: 5 }, recent: {} } } });
+    await open(page, t.base, '#/arcade');
+    const order = await page.evaluate(async () => {
+      const m = await import('/js/features/arcade.js');
+      const e = [{ id: 'a', best: 5, plays: 1 }, { id: 'b', best: null, plays: 3 }, { id: 'c', best: 9, plays: 0 }];
+      return { desc: m.sortOrder(e, 'best', 'desc'), asc: m.sortOrder(e, 'best', 'asc'), plays: m.sortOrder(e, 'plays', 'desc') };
+    });
+    t.check('best sorts highest first, then lowest first (unplayed counts as lowest)', JSON.stringify(order.desc) === '["c","a","b"]' && JSON.stringify(order.asc) === '["b","a","c"]', JSON.stringify(order));
+    t.check('plays sorts most played first', JSON.stringify(order.plays) === '["b","a","c"]', JSON.stringify(order.plays));
+
+    // 2. On the page: the first click sorts highest first, the second reverses, and the choice survives a reload.
+    const firstId = () => page.locator('.pg-arcade tbody tr').first().getAttribute('data-id');
+    await page.locator('button.arcade-sort[data-key="best"]').click();
+    t.check('the first click on Best puts the highest first', (await firstId()) === 'memory', String(await firstId()));
+    await page.locator('button.arcade-sort[data-key="best"]').click();
+    t.check('a second click reverses it', (await firstId()) === 'reaction', String(await firstId()));
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    t.check('the sort survives a reload', (await page.locator('th[data-sort="best"]').getAttribute('aria-sort')) === 'ascending');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -984,6 +1007,27 @@ const scenarios = {
     t.check('the pick bonus is once a day', again.pick === 0 && (await state(page)).xp === 30);
     const notPick = await page.evaluate(async (id) => { const m = await import('/js/store.js'); return m.recordArcade(id, 5, 10); }, other);
     t.check('another game gets no pick bonus', notPick.pick === 0 && (await state(page)).xp === 40);
+  },
+
+  async tilebest(t) {
+    // A mini-game's lobby tile shows its best score on a second line. A mini-game with no best, and a table game, show nothing extra.
+    const page = await t.page({ seed: { arcade: { best: { whack: 42 }, plays: 1, counts: { whack: 1 } } } });
+    await open(page, t.base, '#/');
+    const line = page.locator('a.tile[href="#/whack"] .tile-best');
+    t.check('the whack tile shows its best on the tile', (await line.count()) === 1 && (await line.textContent()) === 'Best 42', (await line.count()) ? await line.textContent() : 'no line');
+    t.check('a mini-game with no best shows no line', (await page.locator('a.tile[href="#/stack"] .tile-best').count()) === 0);
+    t.check('a table game shows no line', (await page.locator('a.tile[href="#/dice"] .tile-best').count()) === 0);
+    // The best sits on the picture: the text under it is the same height as a tile with no best, and the pill is inside the picture.
+    const boxes = await page.evaluate(() => {
+      const r = (el) => el.getBoundingClientRect();
+      const w = document.querySelector('a.tile[href="#/whack"]');
+      const st = document.querySelector('a.tile[href="#/stack"]');
+      const pill = r(w.querySelector('.tile-best'));
+      const frame = r(w.querySelector('.tile-frame'));
+      return { info: [r(w.querySelector('.tile-info')).height, r(st.querySelector('.tile-info')).height], inside: pill.left >= frame.left && pill.right <= frame.right && pill.top >= frame.top && pill.bottom <= frame.bottom };
+    });
+    t.check('the text under a tile with a best is the same height as one without', Math.abs(boxes.info[0] - boxes.info[1]) < 1, JSON.stringify(boxes.info));
+    t.check('the best pill sits inside the picture', boxes.inside);
   },
 
   async dailybonus(t) {
