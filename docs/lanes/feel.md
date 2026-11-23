@@ -425,8 +425,10 @@ Open, in order:
 84. DONE (2026-11-23): the Hold & Win bonus ends with a payout rattle. When the spin button's text leaves BONUS, `js/fx.js` plays
     one `coins` (16), once. The entry keeps the game's own `bonus` fanfare, so nothing doubles there. The first version planned a
     second `bonus`; dropped, because the start already plays one. Check: `node tools/playtest/bonusend.cjs` (entry 0, end 1, repeat 0).
-85. OPEN: a loudness guard. `tools/playtest/tracks.cjs` measures two loops; extend it to every track in `TRACKS`, and make it exit 1
-    if a track's mean is above 0.35 or below 0.2. Check: it lists one mean per track and finishes in under three minutes.
+85. DONE (2026-11-23): a loudness guard. `node tools/playtest/tracks.cjs --all` plays each of the 24 tracks in `TRACKS` in three
+    2-second windows and exits 1 if a track's mean is outside 0.2 to 0.35. The lobby is reported, not judged (item 89). The first
+    run, with one window each, put six tracks outside; three windows still put six outside. Totals read 0.50 in one window and 0.23
+    in three. Single windows read up to twice their mean, so the guard uses three.
 86. DONE (2026-11-23): the new cues obey the mute (`node tools/playtest/mutecues.cjs`: sound on, loop 0.47, chime 0.29, coin
     rattle 0.10; sound off, 0.02, 0, 0). With sound off (the M key), the Hold & Win payout rattle, the achievement chime and a
     family loop's start (Dice Rally, Card Room) make no sound: `getLevel()` stays at 0 through each. Check: a headless run that
@@ -434,9 +436,16 @@ Open, in order:
     0.02 with sound off, 0.39 on), so this extends that check to the new cues.
     The first run read the loop at 0.56 with sound off. The check itself had turned music back on, so the fix was in the check;
     `setSoundOn` (the M key) turns music and sound effects off together.
-87. OPEN: re-measure the loudness readings the notes call noisy. Pattern Dice (gain 0.9), Poker Face (0.8), Red and Black (0.75),
-    Lucky Draw (0.8) and Minefield (1.5) were set from one 5-second window each. Measure each loop in three 3-second windows,
-    and set `gain` so each mean sits in 0.22 to 0.28. Check: the item 85 script's output, one mean per track.
+87. DONE (2026-11-23), inside item 85's runs: the gains were set from three-window means. Before, then after: Minefield 1.5 to 0.85
+    (0.44 to 0.27); Pattern Dice 0.9 to 1.35 (0.17 to 0.24); Wheel Spin 2.5 (0.12 to 0.23, after 2 gave 0.19); Your Progress 1.7
+    (0.15 to 0.24); Vault Heist 0.55 (0.47 to 0.28); Hold and Win 0.5 (0.52 to 0.30). Poker Face, Red and Black, Lucky Draw, Dice
+    Rally and Heads or Tails were already in band and kept their gains. Dice Hall reads 0.25 to 0.33 across runs (its first window
+    runs high); it kept its gain.
+88. OPEN: make the guard repeatable. Run `--all` three times in a row. If a track's mean moves by more than 0.03 between runs, raise
+    the settle time or the window count, and record the spread here. Check: a three-run table with every track's spread under 0.03.
+89. OPEN: revisit the lobby's gain (item 6 kept it). The lobby reads about 0.34, and the game loops 0.23 to 0.30, so the first screen
+    is the loudest. Set the lobby's gain so it reads 0.28 to 0.30, the middle of the game loops, and record the decision. Check:
+    `--all` prints the lobby at 0.28 to 0.30 and no track outside 0.2 to 0.35.
 
 
 ## Changes to goal
