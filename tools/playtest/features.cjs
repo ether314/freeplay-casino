@@ -1021,8 +1021,14 @@ const scenarios = {
     await open(page, t.base, '#/arcade');
     const line = (await page.locator('.arcade-pick').textContent()) || '';
     t.check('the Arcade page names today\'s pick', line.includes('Today\'s pick:') && line.includes('+10 XP'), line);
+    await open(page, t.base, '#/');
+    const card = (await page.locator('a.pg-pick').textContent()) || '';
+    const href = await page.locator('a.pg-pick').getAttribute('href');
+    t.check('the lobby card names today\'s pick and links to it', card.includes('Today\'s pick:') && card.includes('+10 XP once') && href === '#/' + pick, JSON.stringify({ card, href }));
     const first = await page.evaluate(async (id) => { const m = await import('/js/store.js'); return m.recordArcade(id, 5, 10); }, pick);
     t.check('playing the pick adds its 10 XP plus the pick bonus', first.pick === 10 && (await state(page)).xp === 20, JSON.stringify({ pick: first.pick, xp: (await state(page)).xp, ach: Object.keys((await state(page)).achievements || {}) }));
+    const claimed = (await page.locator('a.pg-pick').textContent()) || '';
+    t.check('the lobby card says the bonus is claimed once played', claimed.includes('bonus claimed'), claimed);
     const again = await page.evaluate(async (id) => { const m = await import('/js/store.js'); return m.recordArcade(id, 5, 10); }, pick);
     t.check('the pick bonus is once a day', again.pick === 0 && (await state(page)).xp === 30);
     const notPick = await page.evaluate(async (id) => { const m = await import('/js/store.js'); return m.recordArcade(id, 5, 10); }, other);

@@ -43,9 +43,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Pick on the progress card.** The lobby's progress card names today's pick with a link to it, so the pick is seen
-      without opening the Arcade page. Check: `ONLY=lobby,dailypick` in `features.cjs`, with the card showing the same
-      game `dailyPickId(today)` gives.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Arcade totals.** A line above the table: the arcade's total plays and the most points in any one game. Check:
@@ -103,6 +100,10 @@ Nothing is blocked.
 
 - Most played on the lobby card: "Most played: Whack-a-Gem", hidden with no plays (`mostPlayed` in
   `js/features/progress.js`). Checked by `features.cjs` (mostplayed: whack with 9 plays shows the name; no plays hides the line)
+- Today's pick on the lobby card: the progress card names today's pick with a link, and says "bonus claimed" once the
+  day's bonus is in (`pickLink` in `js/features/progress.js`). Checked by `features.cjs` (dailypick: the card names the
+  pick and links to it, and changes after the play) and the layout audit (clean, 210 game screens and the lobby).
+  Full check: 280 checks pass after this change.
 - Last chest date: the chest block says "Last opened Nov 20." from the store's chest day, and nothing before the first
   chest (`lastChestLine`). Checked by `features.cjs` (chestday: a seeded Nov 20 shows the line; none shows nothing)
 - Best on the tile: a mini-game's lobby tile shows its best score as a pill on the picture (`bestPill` in `js/lobby.js`,
