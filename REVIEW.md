@@ -32,10 +32,16 @@ open for anyone to check later, but they no longer block work.
 ## Motion (nobody has watched)
 
 - [ ] Gem Rush 3D HD and the sin machines: the reels spin, slow, stop, and land on the right symbols.
+      Art lane, 2026-11-22, headless (not a person): `tools/assets/check-reels.cjs` forced six spins across Gem Rush 3D, Gem Rush 3D HD and Vault Rush 3D (a win and a no-win each). The reels moved
+      mid-spin, were still at rest afterwards, and landed on exactly the symbols the game's own math gave (60 of 60 cells in Gem Rush 3D and the HD game, 15 of 15 in Vault Rush's no-win spin and every visible cell in its win spin, where the glow hides a few),
+      with the game's win text naming the right counts. Whether the spin and slow-down feel right still needs a person. The seven sin machines, Gem Rush, Gem Rush Boost and the girls machine use the flat DOM-reel engine, `slots.js`, not the 3D drums: `check-reels.cjs --flat` forced 20 spins on those ten and read the landed
+      symbols from the page: 300 of 300 cells matched the game's math and every balance changed by exactly the win minus the bet. Spin feel still needs a person.
 - [ ] Vault Rush Hold & Win (3D): the forced round ran in a headless browser (see `CHANGELOG.md`); a person should watch it play.
 - [ ] Horse Race: the horses cross their lanes, the winner is shown, and the lanes reset.
 - [ ] Plinko: the ball drops through the pegs and lands in the bin it is supposed to.
 - [ ] Coin Flip: the coin turns and shows the face it landed on.
+      Art lane, 2026-11-22: a headless run found and fixed a bug here (a tails result showed the heads face, because a CSS filter flattened the
+      3D coin). Repeated headless flips now show the cyan T on tails. A person should still watch it turn.
 - [ ] Baccarat: the two hands are dealt one card at a time, in the order Player, Banker, Player, Banker, then the third cards. The
       totals update as each card lands, and the winning hand glows.
 
@@ -157,10 +163,31 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 ## Art (open)
 
+- [ ] Minified vendored three.js (needs the owner: parked by the art lane, 2026-11-23). `assets/vendor/three/three.core.js` and `three.module.js` are the official unminified builds (npm ships no `.min.js` for 0.187.0), 1.47 MB and 0.66 MB raw,
+      and the 3D games and the lobby hero download them gzipped at 292 KB and 130 KB. Minifying them with esbuild (no bundling, no renaming of anything the app can see) was measured in a scratch folder: raw 1.47 MB to 0.40 MB and 0.66 MB to 0.38 MB, gzipped
+      292 KB to 106 KB and 130 KB to 92 KB, 223 KB less on every 3D load (the lobby would go from 1.46 MB to about 1.24 MB, Gem Rush 3D HD from 1.36 MB to about 1.14 MB), with all 448 and 443 export names and the one import preserved.
+      The art lane did not apply it: the permission system blocked the step that overwrote the vendored files ("Undermining Oversight"), and the concern is reasonable, since a locally built minified copy of third-party code is much harder to review than the
+      official files and is a supply-chain choice. It is not needed for anything to work. If you want it, from the repo root: make a scratch folder, `npm pack three@0.187.0`, `npm install esbuild@0.25.0`, then for `three.core.js` and `three.module.js` run
+      `esbuild build/<file> --minify --format=esm --target=es2021 --legal-comments=inline --outfile=assets/vendor/three/<file>`; then run `node tools/assets/check-all.cjs --quick`, which covers the hero, the 3D reels and the assets. To say no, tick this item.
+- [ ] Load a game's code when its route is first opened (for the ui and games lanes, who own `js/main.js` and `js/games/`; found by the art lane's weight and paint sweeps, 2026-11-23; ready to apply). `js/main.js` has 148 static imports (134 are
+      `js/games/` modules) and no dynamic `import()`, so Dice downloads the code of every game: 396 to 398 KB of gzipped JavaScript in 283 requests, the same on all 147 routes, against 47 KB of CSS and 10 KB of font. Measured with
+      `node tools/assets/paint.cjs --runs=5 dice -` on a throttled connection (1.6 Mbit/s, 150 ms, gzip as nginx, HTTP/1.1): Dice is on screen after 8,207 ms and the lobby after 8,268 ms.
+      A scratch copy of `main` where each game is imported when its route is first opened: Dice on screen after 2,135 ms and the lobby after 2,052 ms (283 requests become 55 and 325 become 96), every one of the 147 routes still matches its layout fingerprint
+      (`fingerprint.cjs --check` run in the copy) and 18 spread routes pass the smoke test there (dice, slots, blackjack, plinko, gem3d, gemhd, lottery, horses, girls, roulette, vaultrush, catch, whack, memory, crash, baccarat, pachinko, coinpusher).
+      `python3 tools/assets/lazy-games.py` does the change (a dry run by default; `--apply` writes `js/main.js`): it removes each `import * as X from './games/..'` line, turns `mod: X` into `mod: lazy('./games/..')` and adds a 9-line `lazy()` helper above `GAMES`
+      that mounts the module when it arrives and does nothing if the visitor has already left. It keeps a module static if its name is used anywhere else in the file (here only `vaultrush`, which is imported and never used: a dead import, left for the games lane to
+      decide). It is idempotent, so a lane that adds games with static imports can run it again. The art lane did not apply it because `main.js` is shared and the diff is 266 lines; nothing in the art lane waits on it.
+      Not checked: a real network or HTTP/2 (fewer files help less there, fewer bytes still help), and a second `hashchange` while a module is still loading (the helper's `gone` flag covers it by reading, not by a test). After applying: `node tools/assets/paint.cjs dice -`,
+      `GAMES=dice,slots,<yours> node tools/playtest/smoke.cjs`, `node tools/assets/fingerprint.cjs --check` (every route should match), and lower the budgets in `tools/assets/check-all.cjs` (Dice 520 KB should become about 130 KB).
+- [ ] Per-game stylesheets (ui lane, which owns `index.html`; lower priority than the item above). `index.html` links 29 stylesheets, 26 of them besides `app.css`, `scene.css` and `motion.css` (mostly one per game), and every route downloads all of them: `node tools/assets/css-coverage.cjs` over all 147 routes at 390 and 1280 px finds that
+      25 of the 29 sheets are used by none of the median route's rules (0%), that a typical route needs about 20 KB gzipped of the 47.5 KB it fetches (`app.css` 12.2, `scene.css` 6.1, its own game's sheet about 1), and that the rest is about 27 KB gzipped and 25 render-blocking requests. On the same throttled connection as above (`/tmp` experiment, 7 cold loads): 29 sheets
+      8,276 ms to first paint, one concatenated file 7,548 ms (-0.73 s), only the four sheets Dice needs 7,628 ms (-0.65 s). The project has no build step, so a concatenated file is out; loading a game's sheet from its module (a `<link>` appended on first mount, which fits the item above) gets the same saving. The 22.6 KB of `app.css` that no route uses on first load is mostly
+      state that appears later (the bonus wheel `.bw-*`, `.modal`, `.toast`, `.card-inner .back`, win keyframes), not dead code: do not delete it on this evidence. `--unused=css/app.css` lists the biggest of those rules.
 - [ ] The seven Seven Deadly Sins machines still share their seven regular symbols. Each has its own halo wild and seal scatter.
       Art lane decision (2026-11-22, self-review): keep the shared regular symbols. `js/games/sins.js` sets the same paytable on every machine
       by design, and the machines differ in theme colours, taglines, halo and seal. Seven new symbol sets would be 49 new sprites and would
       change the look the games ship with now. Reopen this only if the owner asks for per-machine symbols.
+      Update: each machine now also has its own illustrated backdrop (`assets/bg-sin-<name>.svg`), so they differ by look, not only by colour.
 - [x] The Blender models (`assets/3d/`): checked by the art lane (self-review, not an outside artist). The gem glints are softened, the studio metals keep their gloss in the GLB (the roughness export is fixed), the coin's ₿ and rim are in the Vault Rush reels and the lobby hero, and the hero has its own warm studio light so the coin reads as gold.
 - [x] The GIMP polish (`tools/assets/gimp/polish.scm`) has run on all ten reel sprites: a sharpen and a saturation lift of +8. Checked by the art lane against the pre-polish sprites at reel size (self-review): it is subtle, adds crispness and colour, and does not clip or halo the alpha edge, so the settings stay.
 

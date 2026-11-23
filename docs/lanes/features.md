@@ -13,7 +13,7 @@ reload, has a committed check that proves it, and is on `main`.
 
 ## How this lane runs
 
-Unattended, by the rules in `docs/lanes/README.md` ("Running unattended"). In short: take the top open backlog item,
+Unattended, by the rules in `docs/lanes/README.md` ("Working unattended"). In short: take the top open backlog item,
 build it, check it in the foreground, commit, run `tools/lane/ship.sh <ids>`, then update this file and the changelog.
 No questions to the owner, nothing waits on a person or on a long check, and when fewer than five open items remain,
 add more before taking the next one.
@@ -114,7 +114,9 @@ Nothing is blocked.
 ## Goal changes
 
 - 2026-11-22: The owner asked for the repo's rules to be changed so lanes run for a week with no human input. The shared
-  rules are now in `docs/lanes/README.md` ("Running unattended"), loaded by every session through `CLAUDE.md`. This
+  rules are in `docs/lanes/README.md` ("Working unattended"), loaded by every session through `CLAUDE.md`. Another lane
+  had written that section the same day; this lane merged its own findings into it (parallel smoke runs, foreground
+  checks, `tools/lane/ship.sh`, the lobby badge rule). This
   file gained "How this lane runs", "Decisions", "Blocked" and a backlog deep enough to work from alone.
 - Owner set the goal to run continuously with no human input: merge verified changes to `main` without asking.
 - Owner said "keep going forever" after the core goal was met.

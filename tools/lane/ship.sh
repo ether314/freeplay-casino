@@ -14,6 +14,7 @@
 # Exit:   0 shipped
 #         1 not ready: uncommitted changes, a merge already open, on main, or the fetch failed
 #         2 merge conflict: the merge was aborted and the tree is clean; merge by hand, commit, run this again
+#           (see "Keep up with main" in docs/lanes/README.md)
 #         3 a script does not parse
 #         4 the smoke test found a page error or timed out
 #         5 main kept moving: the lane branch is pushed, main is not; run this again
@@ -34,7 +35,7 @@ merge_in() { # $1 = ref to merge. On a conflict: abort, report, exit 2.
   echo "ship: merge conflict with $1 in:"
   git diff --name-only --diff-filter=U | sed 's/^/  /'
   git merge --abort
-  echo "ship: the merge was aborted. Merge $1 by hand (keep both sides), commit, and run this again."
+  echo "ship: the merge was aborted. Merge $1 by hand (keep main's version of shared files and reapply your lines), commit, and run this again."
   exit 2
 }
 

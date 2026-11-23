@@ -1,16 +1,33 @@
 # Freeplay
 
-A private, local, play-money casino floor in plain HTML, CSS and JavaScript. No build step, no accounts, no purchases,
-no cash-out, no prizes. `README.md` describes the games and the guardrails, including what is left out on purpose
-(streak bonuses, fake winner tickers, instant refills, buying tokens). Keep all of that true.
+A play-money casino floor in plain HTML, CSS and JavaScript, with no build step. Several
+agents work on it in parallel, each in its own lane. No accounts, no purchases, no cash-out,
+no prizes: `README.md` lists what is left out on purpose (streak bonuses, fake winner tickers,
+instant refills, buying tokens), and that list stays left out.
 
-Agents work on this repo in parallel lanes, and every lane runs unattended. The short version: decide and record
-instead of asking, never wait on a person or on a long check, ship after every commit with `tools/lane/ship.sh`, keep
-your backlog full, and keep going until your usage runs out.
-
-The full rules, the lane table and the reasons behind them:
+The lanes, the files each one owns and the rules for working unattended are in
+`docs/lanes/README.md`, imported here so every session starts with them:
 
 @docs/lanes/README.md
 
-Your lane's goal, backlog, decisions and blocked items are in `docs/lanes/<lane>.md`. Read it at the start of every
-session. It is the lane's memory, and it is how a new session carries on without the old conversation.
+These sessions run for days with nobody watching, so you decide, record the decision in your
+lane's notes, and keep going. You do not ask the owner or wait for approval.
+
+Then read `README.md`, `REVIEW.md` and your lane's notes in `docs/lanes/<lane>.md`. The notes are
+the lane's memory: a new session carries on from them, not from an old conversation.
+
+A scheduled run, or a "continue" from the owner, means "ship the next backlog item", not
+"report status". Every run ends with a real improvement to your lane's files, pushed and
+merged. If your lane looks finished, add backlog items and start the first one. Nothing
+waits on a date or a check-in: only the usage budget ends the work. See "Every run ships
+work" in `docs/lanes/README.md`.
+
+To check and ship a change, commit it and run this with the ids of the routes you touched:
+
+```bash
+tools/lane/ship.sh dice,slots
+```
+
+It merges `origin/main`, checks that every script parses, smoke-tests those routes plus three
+sentinels, pushes your lane branch and fast-forwards `main`. It takes about a minute. To run the
+smoke test on its own: `GAMES=dice,slots SMOKE_JOBS=6 node tools/playtest/smoke.cjs`.

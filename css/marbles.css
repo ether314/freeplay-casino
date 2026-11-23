@@ -1,7 +1,7 @@
 /* Marble Race: the marble picker, the standings and the lobby tile. Loaded after lottery.css. */
 .marbles { display: grid; gap: 12px; justify-items: center; }
 .mb-picks { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-.mb-pick { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--mc); background: radial-gradient(circle at 35% 30%, #fff, var(--mc) 45%, #1b1230 110%); color: #fff; font-family: var(--display); font-size: 16px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); padding: 0; transition: transform 0.12s, box-shadow 0.2s; }
+.mb-pick { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--mc); background: radial-gradient(circle at 35% 30%, #fff, var(--mc) 45%, #1b1230 110%); color: #1b1230; font-family: var(--display); font-size: 16px; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); padding: 0; transition: transform 0.12s, box-shadow 0.2s; }
 .mb-pick:hover:not(:disabled) { transform: translateY(-2px); }
 .mb-pick.on { box-shadow: 0 0 0 3px #fff, 0 0 14px var(--mc); }
 .mb-pick:disabled { opacity: 0.5; }

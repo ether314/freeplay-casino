@@ -4,6 +4,108 @@
 .stage.gem { background: url('../assets/bg-gem.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #6a2fc9 0%, #321a80 40%, #120a38 80%); }
 .stage.vault { background: url('../assets/bg-vault.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #a65a0a 0%, #4a2608 45%, #160a10 85%); }
 
+/* the felt on the card and table games and the roulette board: the illustrated table (assets/bg-table.svg) sits over the plain
+   cloth and under its wooden rail. The 3D blackjack table (.felt.is3d) clears its background, so it is unaffected. */
+.felt, .rt-grid { background: var(--noise), url('../assets/bg-table.svg') center / cover no-repeat padding-box, radial-gradient(ellipse at 50% 30%, #1fb07a, #0c5a40 62%, #073a2a) padding-box, linear-gradient(145deg, #7a4b22, #c8924a 25%, #4a2a10 55%, #b07a38 80%, #5a3414) border-box; }
+/* Text on the felt: the shared --muted and --gold2 are tuned for the dark violet app background and measured 2 to 4.3:1 on the green cloth (check-contrast.cjs), under the 4.5:1 that text needs, so inside
+   a felt they are lighter. Only the custom properties change, and only under .felt: the same variables elsewhere are untouched, and so is every game's own stylesheet. */
+.felt { --muted: #f1ecfc; --gold2: #fff0b4; }
+/* Gold buttons: app.css sets their text to #3a2000, which measured 4.17:1 against the darker end of the gradient on a tall button (Hi-Lo's Deal), under the 4.5:1 text needs.
+   A slightly darker brown clears it on every gold button; the look barely changes. */
+html .btn-primary { color: #2b1700; }
+/* Slot HUD labels (BALANCE, WIN, TOTAL BET): at phone width the SPIN button's gold glow spills onto the TOTAL BET label, and the shared --muted lavender measured 2.6 to 3.2:1 there
+   (check-contrast.cjs --width=390), before this session's art as well. A lighter lavender clears 4.5:1. */
+.hud .label { color: #f1ecfc; }
+/* The active lobby filter chip: app.css fades its gradient from #9a63ff, and white 14px text measured 4.15:1 against that light end (check-contrast.cjs on the lobby), the same before this session's art. A slightly deeper start clears 4.5:1. */
+.filter.on { background: linear-gradient(180deg, #8655f2, #5a2cc0); }
+/* The empty-reel placeholder "—" on the single-line slots (Triple Seven, Wild Triple, Bell Bonus, Star Double, Twin Reels and their boosts): the games draw their cream reel cells with an inline `background:#fff8e6`
+   and put the shared pale --muted lavender in them, which is 2.1:1 on cream (check-contrast.cjs --all, the only failing pattern on any of the 146 routes). A deeper violet reads as a placeholder at 5:1. Matching the
+   inline style keeps this to one rule instead of an edit in seven games-lane files. */
+[style*="background:#fff8e6"] .muted { color: #6f5f99; }
+
+/* Plinko's board and Crash's chart: illustrated backdrops (assets/bg-pegs.svg, assets/bg-crash.svg) under a light version of each
+   board's own gradient, so the pegs and the big multiplier keep their contrast. plinko.css and crash.css load after this file,
+   so these selectors are a little more specific. */
+svg.pl-board { background: radial-gradient(ellipse at 50% 0%, rgba(123, 63, 228, 0.18), rgba(0, 0, 0, 0.28) 75%), url('../assets/bg-pegs.svg') center / cover no-repeat, #120a2e; }
+svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a flat fill on .pl-ball; the gradient is defined in plinko.js, and the flat gold is the fallback */
+.crash .crash-view { background: radial-gradient(ellipse at 50% 100%, rgba(123, 63, 228, 0.22), rgba(0, 0, 0, 0.35) 78%), url('../assets/bg-crash.svg') center / cover no-repeat, #0a0624; }
+
+/* Horse Race lanes: turf with a start line and a checkered finish strip (assets/bg-track.svg), stretched to the lane so the finish
+   stays at the same share of its width. horses.css loads after this file, so the selector is a little more specific. */
+.hr-track .hr-lane { background: url('../assets/bg-track.svg') 0 0 / 100% 100% no-repeat, #0f5e3a; }
+
+/* Bet chips: app.css meant each chip to have white edge spots (the wedges in .chip::before), but masked them with `radial-gradient(circle, ...)`. A bare `circle`
+   sizes to the farthest corner, so its 74% mark sat at about 31 px from the centre, outside the 30 px chip, and the whole layer was masked away: the spots never
+   showed. `closest-side` sizes it to the chip, so the mask now shows the outer band, outside the white ring (the ring is at about 80 to 85% of the radius). */
+.chip::before { -webkit-mask-image: radial-gradient(circle closest-side, transparent 0 87%, #000 88% 100%); mask-image: radial-gradient(circle closest-side, transparent 0 87%, #000 88% 100%); }
+
+/* Scratch Card foil: a glitter layer (a scatter of pin-prick sparkles in four tile sizes, so the pattern does not visibly repeat) and a soft diagonal sheen over
+   scratch.css's gold gradient and diagonal lines. ::before is free (scratch.css uses ::after). It sits on the foil itself, so it goes when the foil is scratched. */
+.sc-cell .sc-foil::before { content: ''; position: absolute; inset: 0; border-radius: 14px; pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.95) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.8) 0 1px, transparent 1.9px),
+    radial-gradient(circle at 45% 85%, rgba(255, 255, 255, 0.9) 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.8px),
+    linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.38) 46%, transparent 62%);
+  background-size: 34px 34px, 27px 27px, 41px 41px, 23px 23px, 100% 100%; }
+/* Horse Race runners: a galloping horse and jockey (assets/horse-<n>.svg, from tools/assets/horses.py) in place of the numbered circle. horses.js sets each
+   horse's colour as an inline background, so the figure needs !important; the silks are baked into each SVG in the same lane order as COLOURS there.
+   The lane number stays real text, drawn on the saddlecloth. The figure is wider than the old circle: the winner stops at 92% of the lane, so its nose
+   reaches the finish strip, which is the intent. */
+.hr-track .hr-lane .hr-horse { width: 46px; height: 34px; top: 2px; border-radius: 0; box-shadow: none; font-size: 10px; line-height: 1; padding-top: 1px; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
+.hr-track .hr-lane:nth-child(1) .hr-horse { background: url('../assets/horse-1.svg') center / 100% 100% no-repeat !important; }
+.hr-track .hr-lane:nth-child(2) .hr-horse { background: url('../assets/horse-2.svg') center / 100% 100% no-repeat !important; }
+.hr-track .hr-lane:nth-child(3) .hr-horse { background: url('../assets/horse-3.svg') center / 100% 100% no-repeat !important; }
+.hr-track .hr-lane:nth-child(4) .hr-horse { background: url('../assets/horse-4.svg') center / 100% 100% no-repeat !important; }
+.hr-track .hr-lane:nth-child(5) .hr-horse { background: url('../assets/horse-5.svg') center / 100% 100% no-repeat !important; }
+.hr-track .hr-lane:nth-child(6) .hr-horse { background: url('../assets/horse-6.svg') center / 100% 100% no-repeat !important; }
+/* The Horse Race lobby tile draws four coloured bars (lobby.js sets each bar's colour inline); they are the first four runners' colours, so they become those horses. */
+.art.art-horses .hr-tile span { width: 40px; height: 29px; border-radius: 0; }
+.art.art-horses .hr-tile { gap: 2px; padding: 8px 10px; }
+.art.art-horses .hr-tile span:nth-child(1) { background: url('../assets/horse-1.svg') center / 100% 100% no-repeat !important; }
+.art.art-horses .hr-tile span:nth-child(2) { background: url('../assets/horse-2.svg') center / 100% 100% no-repeat !important; }
+.art.art-horses .hr-tile span:nth-child(3) { background: url('../assets/horse-3.svg') center / 100% 100% no-repeat !important; }
+.art.art-horses .hr-tile span:nth-child(4) { background: url('../assets/horse-4.svg') center / 100% 100% no-repeat !important; }
+
+/* Lobby tiles: the same illustrated backdrops the games use, behind each tile's drawn shapes, so a tile looks like the game it opens. The
+   original radial gradients stay as the fallback colour. The arcade, crash, marbles, penalty and plinko stylesheets load after this file, so the
+   selectors are a little more specific. */
+.art.art-penalty { background: url('../assets/bg-stadium.svg') center 30% / cover no-repeat, radial-gradient(circle at 50% 42%, #1f7a4a, #07201a 72%); }
+.art.art-marbles { background: url('../assets/bg-marbles.svg') center 30% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-pachinko { background: url('../assets/bg-pegs.svg') center 20% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-plinko { background: url('../assets/bg-pegs.svg') center 20% / cover no-repeat, radial-gradient(circle at 50% 42%, #1b8fb0, #082a4a 72%); }
+.art.art-coinpusher { background: url('../assets/bg-pusher.svg') center 55% / cover no-repeat, radial-gradient(circle at 50% 42%, #3a2a7a, #07041a 72%); }
+.art.art-crash { background: url('../assets/bg-crash.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #1c6fb0, #0a2a55 72%); }
+.art.art-rl { background: url('../assets/bg-table.svg') center 35% / cover no-repeat, radial-gradient(circle at 50% 42%, #1fa070, #08301f 72%); } /* the 26 card-game tiles: the table's felt */
+.art.art-dice { background: url('../assets/bg-dice.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #7b3fe4, #2a1260 70%); } /* the 32 dice tiles: a velvet tray */
+
+/* The seven Sins machines: an illustrated stage each (assets/bg-sin-<name>.svg, from tools/assets/backdrops.py) over the machine's own
+   gradient from sins.css, which stays as the fallback colour. sins.css loads after this file, so the selector starts with `html`. */
+html .stage.sin-pride { background: url('../assets/bg-sin-pride.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #3a2a7a 0%, #1c1446 45%, #08051c 85%); }
+html .stage.sin-greed { background: url('../assets/bg-sin-greed.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #1e6a44 0%, #0c3a24 45%, #04150d 85%); }
+html .stage.sin-wrath { background: url('../assets/bg-sin-wrath.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #9a2a12 0%, #4a0e0a 45%, #140404 85%); }
+html .stage.sin-envy { background: url('../assets/bg-sin-envy.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #3f7a2a 0%, #1f4016 45%, #081406 85%); }
+html .stage.sin-sloth { background: url('../assets/bg-sin-sloth.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #2e6464 0%, #163a3c 45%, #061416 85%); }
+html .stage.sin-gluttony { background: url('../assets/bg-sin-gluttony.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #7a3262 0%, #3c1632 45%, #120510 85%); }
+html .stage.sin-lust { background: url('../assets/bg-sin-lust.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #9a1c4a 0%, #4a0c24 45%, #14040a 85%); }
+
+/* Every coin game (Coin Flip and the multi-coin games share .coin3d): the two faces are drawn coins (assets/coin-face-gold.svg and coin-face-cyan.svg, from tools/assets/coinfaces.py) with a milled edge
+   and a beveled rim; the game's own "H" or "T" is still the text on top, now engraved. bonus.css loads after this file, so the selectors are a
+   little more specific. The back face keeps the rotateX(180deg) that bonus.css gives it. */
+html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, so the tails face never showed: bonus.css puts a drop-shadow here and the game never adds .is-flip; the glow is on the faces instead */
+.coin3d .coin-face { border: 0; background: url('../assets/coin-face-gold.svg') center / 100% 100% no-repeat; box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(247, 201, 72, 0.35); color: #6a3f00; text-shadow: 0 1px 0 rgba(255, 245, 190, 0.85), 0 -1px 0 rgba(90, 52, 0, 0.55); }
+.coin3d .coin-face.back { background: url('../assets/coin-face-cyan.svg') center / 100% 100% no-repeat; box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(123, 232, 255, 0.35); color: #0a3347; text-shadow: 0 1px 0 rgba(225, 248, 255, 0.85), 0 -1px 0 rgba(6, 40, 60, 0.55); }
+
+/* Penalty Shootout: a stadium behind the goal (floodlights, crowd and ad boards, seen through the net) and a perspective pitch with its
+   box lines. penalty.css loads after this file, so the selectors are a little more specific. The ball, the keeper, the zones and the
+   penalty spot are the game's own. */
+.penalty .pen-stage { background: url('../assets/bg-stadium.svg') center / cover no-repeat; border-radius: 18px; }
+.penalty .pen-pitch { background: url('../assets/bg-pitch.svg') 0 0 / 100% 100% no-repeat, #1b7d4c; }
+/* the keeper tilts into the dive: penalty.js sets --dive to -1 (left), 0 or 1 (right) along with the sideways slide */
+.penalty .pen-keeper { transform: translateX(-50%) rotate(calc(var(--dive, 0) * 52deg)); transform-origin: 50% 72%; transition: left 0.3s ease, transform 0.3s ease; }
+@media (prefers-reduced-motion: reduce) { .penalty .pen-keeper { transition: none; } }
+
 /* 3D slot */
 .scene3d { position: relative; width: 100%; aspect-ratio: 7.66 / 5.24; border-radius: 16px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #3a1f86, #0e0830 80%); }
 .scene3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -83,3 +185,51 @@
 .sound.off .snd-on, .sound.off .eq { display: none; }
 .sound-more { padding: 6px 12px; font-size: 20px; line-height: 1; border-radius: 99px; }
 .sound-more[aria-expanded='true'] { border-color: rgba(247, 201, 72, 0.7); }
+
+/* Arcade boards (art lane): Gem Catch is a crystal cave, Stack Tower a city at dusk, Whack-a-Gem a fairground booth, Gem Pairs a velvet card table and Quick Draw a desert dusk. The stage is the board's frame, so the picture sits on .mg-stage and the play
+   field is left see-through (Gem Catch's own opaque gradient is cleared). :has() picks the stage by the field inside it; a browser without it keeps the old dark panel.
+   `.mg ...` out-ranks the plain .mg-stage rule in minigames.css whatever the load order. The start overlay is lightened at the edges so the scene shows around its text. */
+.mg:has(.gc-field) .mg-stage { background: url('../assets/bg-catch.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.st-board) .mg-stage { background: url('../assets/bg-stack.svg') center 70% / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.wg-grid) .mg-stage { background: url('../assets/bg-whack.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.gp-grid) .mg-stage { background: url('../assets/bg-pairs.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.qd-pad) .mg-stage { background: url('../assets/bg-draw.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg .gc-field { background: none; }
+.mg:has(.gc-field) .mg-overlay,
+.mg:has(.st-board) .mg-overlay,
+.mg:has(.wg-grid) .mg-overlay,
+.mg:has(.gp-grid) .mg-overlay,
+.mg:has(.qd-pad) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.82) 0%, rgba(14, 6, 28, 0.82) 55%, rgba(14, 6, 28, 0.5) 100%); }
+
+/* The number grids (art lane): Mines is a rock face with ore veins showing between the tiles, Keno a marquee, Lucky Numbers a field of clovers. The backdrop replaces only the panel's flat gradient, which stays
+   as the fallback; the cells keep their own colours. Keno and Lucky Numbers have translucent cells with light text, so both pictures stay dark in the middle. The longer selectors beat the games' own sheets. */
+.mn-screen .mn-grid { background: url('../assets/bg-mines.svg') center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
+.kn-screen .kn-board { background: url('../assets/bg-keno.svg') center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
+.lottery .lt-panel { background: url('../assets/bg-lucky.svg') center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }
+
+/* Lobby tiles for the arcade games that now have scenes (art lane): each tile shows the backdrop of the game it opens, with a dark radial gradient as the fallback. The tiles are wide (about 1.7 : 1),
+   so the 3 : 2 scenes show nearly whole and the portrait canvas scenes are cropped to the band that holds their landmark (the peaks, the sun and grid). */
+.art.art-catch { background: url('../assets/bg-catch.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-stack { background: url('../assets/bg-stack.svg') center 70% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-whack { background: url('../assets/bg-whack.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-memory { background: url('../assets/bg-pairs.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #5a1230, #1e0716 72%); }
+.art.art-reaction { background: url('../assets/bg-draw.svg') center 78% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-gemstack { background: url('../assets/bg-gemstack.svg') center 86% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-breaker { background: url('../assets/bg-breaker.svg') center 80% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-mines { background: url('../assets/bg-mines.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #5b3fd0, #1a0f4a 72%); }
+.art.art-keno { background: url('../assets/bg-keno.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #1f9a6a, #0a3a2c 72%); }
+.art.art-lottery { background: url('../assets/bg-lucky.svg') center 38% / cover no-repeat, radial-gradient(circle at 50% 42%, #3a2a7a, #0a0620 72%); }
+
+/* The hero without 3D (art lane): with Save-Data, a 2g connection or no WebGL the lobby keeps its sprite gems (see `.flat-hero` in js/lobby.js). At the laptop width the narrow-card rule in app.css fades them to 0.2 behind the copy,
+   which suits a stand-in for the 3D coin but leaves nothing to look at when it is all there is. Give them the column the 3D coin would have, at full brightness, and a smaller size so they stay clear of the copy (max 60% wide). */
+@container (min-width: 421px) and (max-width: 620px) {
+  .hero-card.flat-hero .hero-gems { opacity: 1; width: 40%; right: 6px; }
+  .hero-card.flat-hero .hero-gems .g1 { width: 96px; right: 100px; top: 22px; }
+  .hero-card.flat-hero .hero-gems .g2 { width: 82px; right: 6px; top: 10px; }
+  .hero-card.flat-hero .hero-gems .g3 { width: 84px; right: 10px; bottom: 12px; }
+  .hero-card.flat-hero .hero-gems .g4 { width: 72px; right: 108px; bottom: 8px; }
+}
+
+/* Player-favoured tiles (art lane): the 22 Boost games, `cat: 'bonus'`, whose return is over 100%, show the same picture as their base game and differ only by the BOOSTED badge. An emerald glow round the gold frame lets a scroll through the lobby pick them out. */
+.tile[data-cat='bonus'] { box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(34, 210, 131, 0.75), 0 0 34px 4px rgba(34, 210, 131, 0.5); }
+.tile[data-cat='bonus']:hover { box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(80, 240, 160, 0.9), 0 0 46px 6px rgba(34, 210, 131, 0.65); }

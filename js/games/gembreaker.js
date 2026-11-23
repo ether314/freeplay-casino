@@ -4,6 +4,7 @@
 import { h, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
 import { loadMatter } from '../physics.js';
+import { paintBackdrop } from '../backdrop.js';
 
 const W = 360;
 const H = 540;
@@ -269,6 +270,7 @@ export function mount(root) {
     bg.addColorStop(1, '#07041a');
     g.fillStyle = bg;
     g.fillRect(0, 0, W, H);
+    paintBackdrop(g, 'assets/bg-breaker.svg', W, H, () => {}); // the gradient above stays underneath as the fallback
 
     // bricks
     for (const b of bricks) {

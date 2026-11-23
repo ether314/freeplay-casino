@@ -5,6 +5,7 @@ import { h, s, sleep, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { COLUMNS, kick } from './penalty-rules.js';
+import { keeperSvg } from '../keeperart.js';
 
 const BEST_KEY = 'freeplay.penalty.best';
 const KICK_MS = 480; // the ball's flight
@@ -34,15 +35,9 @@ const ball = () =>
     ...[[20, 9], [30, 16], [26, 28], [14, 28], [10, 16]].map(([x, y]) => s('circle', { cx: x, cy: y, r: 3.2, fill: '#222' })),
   ]));
 
+// The keeper's figure is drawn by js/keeperart.js (art lane); css/scene.css tilts it into the dive by the --dive variable set below.
 function keeperEl() {
-  return h('div', { class: 'pen-keeper', 'aria-hidden': 'true' }, s('svg', { viewBox: '0 0 60 90' }, [
-    s('circle', { cx: 30, cy: 14, r: 10, fill: '#ffd7b0' }),
-    s('path', { d: 'M18 26 Q30 22 42 26 L46 62 L14 62 Z', fill: '#ff4fa3' }),
-    s('rect', { x: 18, y: 60, width: 9, height: 26, rx: 4, fill: '#2a1648' }),
-    s('rect', { x: 33, y: 60, width: 9, height: 26, rx: 4, fill: '#2a1648' }),
-    s('circle', { cx: 9, cy: 40, r: 6, fill: '#ffe28a' }),
-    s('circle', { cx: 51, cy: 40, r: 6, fill: '#ffe28a' }),
-  ]));
+  return h('div', { class: 'pen-keeper', 'aria-hidden': 'true' }, keeperSvg());
 }
 
 export function mount(root) {
@@ -73,6 +68,7 @@ export function mount(root) {
 
   function setKeeper(column) {
     keeper.style.left = `${COL_X[column]}%`;
+    keeper.style.setProperty('--dive', column === 'left' ? '-1' : column === 'right' ? '1' : '0');
   }
 
   function placeBall(x, y, { flight = true } = {}) {

@@ -7,111 +7,129 @@ and you say so in the commit message.
 ## Shared rules
 
 - Project: plain HTML, CSS and JavaScript, no build step, play money only.
-- Read README.md first. REVIEW.md is a list of things nobody has checked by hand; skim your lane's part.
+- Read README.md and REVIEW.md first.
 - Shared files: `index.html`, `js/lobby.js`, `js/main.js`, `README.md`,
-  `CHANGELOG.md`, `REVIEW.md`. Keep changes to them small and ship them straight away,
-  so the other lanes merge them early.
+  `CHANGELOG.md`, `REVIEW.md`. Fetch and merge `origin/main` right before you edit them,
+  keep changes small, and ship straight after, so the other lanes pick them up early.
 - Keep your lane's backlog, decisions and blocked items in `docs/lanes/<lane>.md`. Only your
   lane writes that file.
 - Log user-visible changes in `CHANGELOG.md` under a heading for your lane.
-- Ship with `tools/lane/ship.sh`. It runs the checks a push needs (see "Running unattended").
+- Before each push, run the smoke test on the routes your change touches, plus a few you
+  did not touch. `tools/lane/ship.sh <your ids>` does this and the push in one command (see
+  "Ship with one command"). By hand: `GAMES=dice,slots,<yours> SMOKE_JOBS=6 node tools/playtest/smoke.cjs`.
+  Fix anything you broke. Do not run every route before a push.
 
-## Running unattended
+## Working unattended
 
-The owner's standing instruction (2026-11-22): every lane runs with no human input, for as long as
-its usage allows. Nothing in this repo waits on a person.
+Nobody is watching these sessions, and they are meant to run for days at a time. The
+owner reads the lane notes and the changelog afterwards. Anything that stops a lane
+until a person answers can cost days, so these rules remove the usual reasons a lane
+stops or idles.
 
-These rules exist because a lane stalled for most of a day. It ran the whole smoke list before each
-push (about an hour, one game at a time), it treated "a person should play this" as a gate, it asked the
-owner what to do next, it lost every merge race against `main`, and it ran out of backlog. Each rule
-below removes one of those waits. Where an older lane prompt says "ask questions when you need to" or
-"run the smoke test before each push", this section is the newer instruction.
+### Decide, record, continue
 
-### 1. Decide and record. Do not ask.
+- Do not ask the owner a question or wait for approval. Pick the option you would
+  recommend, write the decision and the alternative you rejected in your lane notes,
+  and keep working. The owner redirects a lane by editing its notes or its goal.
+- Merge your own branch to `main` once the smoke test passes. Nobody approves merges.
+- Review comments and review questions are yours to answer and act on.
+- When your goal is met, do not stop. Take the next item from your lane's backlog. If
+  the backlog is empty, add items from the overall vision that fall inside your lane,
+  record them in your notes, and start the first one.
 
-No questions to the owner and no approval steps. When a choice is open, take the option that best fits
-your lane's goal and `README.md`, and write it in one line under "Decisions" in your lane notes. The owner
-reads the notes and can reverse a decision later. A reversible decision made now is worth more than a
-perfect one made after a day of waiting.
+### Never sit waiting on a test
 
-### 2. Nothing waits on a person.
+On 2026-11-22 the features lane ran the whole route list one route at a time before each push, put
+those hour-long runs in the background and polled them. The background jobs were killed three times
+when a turn ended, and the lane shipped nothing for hours. The rules below come from that.
 
-`REVIEW.md` is a queue of things a person may look at one day. Add to it. Never wait on it. Say exactly
-what an automated check proved ("headless run: no page errors, best score survives a reload") and never
-tick an item that nobody checked.
+- Play several routes at once. `SMOKE_JOBS=6` gives the same report as one at a time (measured on six
+  routes: 51 seconds against 3 minutes 28). The routes you touched take about a minute.
+- The whole lobby is `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`: about six
+  minutes for 142 routes. Run it as its own backlog item, at most once every few hours, and record the
+  result in your lane notes. It does not gate a push.
+- Run any check that fits in ten minutes in the foreground, with an explicit time limit longer than the
+  run (the Bash tool takes a `timeout` of up to ten minutes). Do not background a check and then wait on
+  it: background jobs can die when a turn ends, and a session that is polling has stopped working.
+- Only a run that cannot fit in ten minutes goes in the background, with `PROGRESS=<file>` so each
+  route's result is written as it finishes. Work on the next backlog item while it runs, and read the
+  result when it ends.
+- Do not wrap a run in a timeout shorter than the run. The smoke test prints its report
+  only at the end, so a run that is killed has told you nothing.
+- A run that writes no new progress line for ten minutes is hung. Kill it and rerun the
+  remaining routes in smaller batches. Do not keep polling it.
+- Commit a feature's own check (a headless script that plays the feature and proves it) under
+  `tools/playtest/`, and keep it to a couple of minutes. A check that lives in a scratch directory is
+  lost with the session, and the next session cannot rerun it.
 
-### 3. Work in short cycles.
+### Keep up with `main`
 
-One cycle: take the top backlog item, build it, check it, commit, ship, update your notes and the
-changelog. Aim for a cycle well under an hour. One feature per cycle. Small pushes merge cleanly and
-large ones lose the race with `main`.
+- `main` moves quickly. Before you edit a shared file, and again before you merge,
+  fetch and bring your branch up to date with `origin/main`.
+- In a conflict on a shared file, keep `main`'s version and reapply only your lane's
+  lines. In `CHANGELOG.md`, keep every lane's entries.
+- Ship after every commit. Small pushes merge cleanly; a branch that holds a day of work loses the
+  race with `main` every time. Never hold commits locally while you wait for something.
+- A new game's lobby badge goes in the game's own entry in `GAMES` (`badge: 'NEW'` in `js/main.js`),
+  not in the `BADGE` map in `js/lobby.js`. That one long line conflicted on nearly every merge. In any
+  shared list, add one entry per line at the end of your lane's own block.
 
-### 4. Checks have a time limit.
+### Ship with one command
 
-- **Before a push**, the check is the one `tools/lane/ship.sh` runs: every script must parse, and the
-  games you changed plus three sentinels (`slots`, `blackjack`, `dice`) must smoke-test clean. It takes
-  about a minute.
-- **A feature's own check** (a headless script that plays the feature and proves it) should also finish in
-  a couple of minutes. Commit it under `tools/playtest/` so the next session can run it again. A check that
-  lives in a scratch directory is lost with the session.
-- **The whole lobby** is `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`. It takes
-  about six minutes for 142 games. Run it as its own backlog item, at most once every few hours, and record the result in your
-  lane notes. It never gates a push.
-- **Run checks in the foreground with an explicit time limit** (the Bash tool takes a `timeout` of up to
-  ten minutes). Do not start a check in the background and then wait for it or poll it: background jobs can
-  die when a turn ends, and a session that is polling has stopped working. If a check cannot finish in ten
-  minutes, split it.
+`tools/lane/ship.sh <ids of the routes you changed>` merges `origin/main` into your branch, checks that
+every script parses, smoke-tests those routes plus three sentinels (`slots`, `blackjack`, `dice`), pushes
+your lane branch and fast-forwards `main` to the same commit. One try takes about a minute. If `main`
+moves while it runs, it merges again and retries. It never force-pushes and never leaves a merge open.
 
-### 5. Ship after every commit.
-
-Run `tools/lane/ship.sh [ids of the games you changed]`. It merges `origin/main`, runs the checks, pushes
-your lane branch and fast-forwards `main` to the same commit. If `main` moves while it runs, it merges
-again and retries.
-
-- Merging to `main` needs no approval. No pull requests unless the owner asks for one.
-- Never hold commits locally while you wait for something. Commit, ship, move on.
-- Never force-push, never rebase a pushed branch, never leave a merge open.
-- Exit 2 means a merge conflict; the script has already aborted the merge. Merge `origin/main` by hand,
-  keep both sides, commit, and ship again.
-- Exit 4 means the check found a page error. Fix the cause or revert your commit. `main` stays green: never
-  skip, weaken or delete a failing check to get a push through.
-- Exit 5 means `main` kept moving. Your lane branch is pushed. Carry on with the next item; the next ship
+- Exit 0: your branch and `main` are at the same commit.
+- Exit 1: not ready. Commit your work first, or finish the merge that is open.
+- Exit 2: merge conflict. The script has already aborted the merge and the tree is clean. Merge
+  `origin/main` by hand as described above, commit, and ship again.
+- Exit 3 or 4: a script does not parse, or the smoke test found a page error. Fix the cause or revert
+  your commit. `main` stays green: never skip, weaken or delete a failing check to get a push through.
+- Exit 5: `main` kept moving. Your lane branch is pushed. Carry on with the next item; the next ship
   takes both to `main`.
 
-### 6. Park what is stuck.
+### What still needs a person
 
-After two failed attempts at the same thing, write it under "Blocked" in your lane notes (what failed, the
-evidence, what would unblock it) and take the next item. One stuck item must never stop the lane.
+- Checks only a person can do, such as listening to the sound or trying a real phone,
+  go in `REVIEW.md` as unchecked items, with a line in your notes. They do not block
+  your goal, and you do not tick them yourself.
+- If the harness refuses a command, do not work around the refusal and do not change
+  permission settings. Reach the result another way, or note what was blocked.
+- Do not force-push, delete branches or rewrite history on `main`. A normal commit
+  cannot undo these, so "decide and continue" does not cover them.
 
-### 7. Keep the backlog full.
+### Every run ships work
 
-When fewer than five open items remain, add new ones from your lane's goal before you take the next task.
-Each item is one cycle of work and names the check that will prove it. An empty backlog is how a lane ends
-up polishing notes and waiting.
+- A scheduled run, or a "continue" from the owner, ends with a real improvement to your
+  lane's own files, pushed and merged: something a player or the next agent can see,
+  with its check passing. Fetching and reporting "no new work" is not a run, and neither
+  is a notes-only commit. On 2026-11-22 the art lane's hourly runs did exactly that more
+  than ten times in a row, because its notes said the lane was done.
+- Keep at least three open, concrete items in your lane's backlog, so a run always has
+  somewhere to start. Each item is one cycle of work and names the check that will prove it.
+  If the first item is blocked, note why and take the next one.
+- After two failed attempts at the same thing, park it under "Blocked" in your lane notes (what
+  failed, the evidence, what would unblock it) and take the next item. One stuck item never stops
+  the lane.
+- Nothing stops or pauses on a date, a waiting window or a count of check-ins. A
+  scheduled run restarts a lane that has stopped; it is not the pace of the work. While
+  the backlog has open items, keep working in the same turn. Only the usage budget ends
+  the work.
+- A session can end at any time, and the next one starts from the files, not from the
+  conversation. Bring your lane notes up to date at the end of every cycle: what shipped, what is
+  next, what is blocked. Read them at the start of every session.
 
-### 8. Stay out of each other's way.
+### The Stop hook
 
-- A new game's lobby badge goes in the game's own entry in `GAMES` (`badge: 'NEW'` in `js/main.js`), not in
-  the `BADGE` map in `js/lobby.js`. That one long line was the most frequent merge conflict in the repo.
-- In shared lists, one entry per line, added at the end of your lane's own block.
-- In `CHANGELOG.md` and `REVIEW.md`, write only under your lane's heading.
-
-### 9. Write for the next session.
-
-A session can end at any time, and the next one starts from the files, not from the conversation. Keep
-your lane notes current at the end of every cycle: what shipped, what is next, what is blocked. Read them
-at the start of every session.
-
-### 10. Stop only for usage.
-
-There is no finish line while the lane's goal is open, and no time gate. When your usage is nearly spent,
-finish the current cycle, ship it, and leave the notes current.
-
-### What does not change
-
-- Play money only. The "left out on purpose" list in `README.md` stays left out.
-- Lane ownership: other lanes' files get minimal hooks only, named in the commit message.
-- Honest reporting: the changelog and lane notes say what was checked, how, and what was not.
+- `.claude/settings.json` runs `tools/lane-keepalive.sh` as a Stop hook. In a cloud session that is about to end its
+  turn, it tells the session to keep working and take the next backlog item. It never touches interactive sessions on a
+  person's own machine, and it has no clock or date in it.
+- If an item is blocked, note what is stuck in your lane notes and take the next one. Do not stop.
+- Off switch: `touch .claude/STOP` (delete the file to run again). Each session has its own checkout, so commit the file
+  to stop every lane.
+- A session reads hooks when it starts, so one that began before this hook existed needs a restart to pick it up.
 
 ## Lanes
 
@@ -121,10 +139,10 @@ finish the current cycle, ship it, and leave the notes current.
 | features | Mini-games and platform features (achievements, level, daily bonus, chip history, settings) | `js/store.js`, `js/features/`, `js/minigames/`, `css/minigames.css` |
 | feel | Sound, music, animation, particles, win celebrations; mute and reduced-motion support | `js/audio.js`, `js/fx.js`, `css/motion.css`, `assets/audio/` |
 | ui | Stunning, realistic, pleasant UI; phone-width layout per REVIEW.md | `index.html`, `css/app.css`, `css/scene.css`, `css/play.css`, `js/ui.js`, `js/lobby.js` |
-| art | Blender models, GIMP-polished 2D art, backdrops, the girl illustrations | `tools/assets/`, `assets/3d/`, `assets/symbols/`, `assets/symbols-3d/`, `assets/girls/`, `assets/bg-*.svg`, `js/three-kit.js`, `js/hero3d.js` |
+| art | Blender models, GIMP-polished 2D art, backdrops, the girl illustrations | `tools/assets/`, `assets/3d/`, `assets/symbols/`, `assets/symbols-3d/`, `assets/girls/`, `assets/bg-*.svg`, `js/three-kit.js`, `js/hero3d.js`, `js/wheelart.js`, `js/backdrop.js`, `js/keeperart.js` |
 
-Shared tooling (`tools/playtest/`, `tools/lane/`) belongs to no lane. Any lane may improve it; keep the
-existing options working and say what changed in the commit message.
+Shared tooling (`tools/playtest/`, `tools/lane/`, `tools/lane-keepalive.sh`) belongs to no lane. Any lane
+may improve it; keep the existing options working and say what changed in the commit message.
 
 ## Tools available in the art lane
 

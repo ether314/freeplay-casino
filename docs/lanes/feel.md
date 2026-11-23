@@ -126,6 +126,31 @@ spin-start forcing exists. The game code is unchanged.
   are the user's controls; the lane does not change them.
 - Open broader items, worked without sign-off: more music beyond the four tracks, and new particle effects.
 
+## Rules change for unattended running (2026-11-22)
+
+The owner asked for the repo's rules to stop lanes waiting. This lane spent most of one session idle on long smoke runs
+and on questions to the owner. Changes, all on `main`:
+
+- `docs/lanes/README.md`: a "Working unattended" section (decide and record instead of asking, merge your own work,
+  never sit waiting on a test, keep up with `main`, what still needs a person). The smoke rule now covers the routes a
+  change touches plus two others, because a full run is over a hundred routes at about a minute each.
+- `CLAUDE.md` (new): points every session at those rules.
+- `tools/playtest/smoke.cjs`: `PROGRESS=<file>` appends one line per finished route, and an unset `GAMES` is now an
+  error (it used to "test" one empty route and report no errors).
+
+What the rules cannot do: keep a session alive. That depends on the harness and on usage, not on the repo.
+
+## Backlog (next, in order)
+
+1. DONE (2026-11-22): the result glow for every game now comes from `js/fx.js` watching the store (`subscribe`,
+   `getSession`): when a round finishes it compares what was staked and returned and glows `#main`. Games that call
+   `resultGlow` themselves are left alone (a 300 ms guard). Checked with an `animationstart` counter on 7 routes: exactly
+   one glow per round, no doubles (dice and slots hook themselves; acefirst, baccarat, sicbo and twodice do not).
+   The first count showed 2x because the mutation observer saw two class records per glow; measure animations, not
+   class changes.
+2. Check which new games have no win, loss or spin sound, the same way.
+3. A dedicated music track per game family beyond the six tracks.
+
 ## Changes to goal
 
 - 2026-11-22: narrowed at the user's request. The listening review of the sound is out of scope for this lane and stays

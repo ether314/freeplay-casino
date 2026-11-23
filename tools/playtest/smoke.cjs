@@ -1,8 +1,11 @@
 // Plays a few rounds on each game in a headless browser and reports page errors. Serves the repo on a free port for the run only.
 // Usage: GAMES=dice,keno,slots node tools/playtest/smoke.cjs     (needs Playwright with Chromium: npm i -g playwright)
-//   GAMES=all        every game in the lobby (the ids are read from the lobby's tiles, so the list is never stale)
-//   SMOKE_JOBS=6     how many games to play at once (default 1). Each game runs in its own browser context.
-//   SMOKE_STRICT=1   exit with code 1 if any game reports an error (default: always exit 0; read the report)
+//   GAMES=all         every route in the lobby (the ids are read from the lobby's tiles, so the list is never stale)
+//   SMOKE_JOBS=6      how many routes to play at once (default 1). Each route runs in its own browser context.
+//   SMOKE_STRICT=1    exit with code 1 if any route reports an error (default: exit 0 and read the report)
+//   PROGRESS=<file>   also append one JSON line per finished route, which survives a kill and shows how far a run is
+// The report prints only when the whole run ends, so a run that is killed prints nothing. One route takes about a minute;
+// with SMOKE_JOBS=12 the whole lobby (142 routes) takes about six minutes.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -15,12 +18,18 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
   fs.createReadStream(p).pipe(res);
 });
-const GAMES = (process.env.GAMES || '').split(',');
+const GAMES = (process.env.GAMES || '').split(',').filter(Boolean);
+if (!GAMES.length) {
+  // without this, an unset GAMES "tested" one empty route and reported no errors
+  console.error('Set GAMES to a comma-separated list of route ids, for example GAMES=dice,keno,slots, or GAMES=all for every route');
+  process.exit(2);
+}
+const PROGRESS = process.env.PROGRESS;
 const JOBS = Math.max(1, Number(process.env.SMOKE_JOBS) || 1);
 const STRICT = process.env.SMOKE_STRICT === '1';
 const ACTIONS = ['Spin', 'Roll', 'Race', 'Flip', 'Deal', 'Drop', 'Buy card', 'Play', 'Start', 'Bet', 'Quick pick', 'Reveal all'];
 
-// Every game the lobby shows, in lobby order.
+// Every route the lobby shows, in lobby order.
 async function lobbyIds(browser, base) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await page.goto(base + '#/', { waitUntil: 'load' });
@@ -70,10 +79,11 @@ server.listen(0, '127.0.0.1', async () => {
         } catch (e) {
           results[id] = { clicks: 0, errors: ['fatal: ' + e.message] };
         }
+        if (PROGRESS) fs.appendFileSync(PROGRESS, JSON.stringify({ id, ...results[id] }) + '\n');
       }
     };
     await Promise.all(Array.from({ length: Math.min(JOBS, queue.length) }, worker));
-    for (const id of ids) report[id] = results[id]; // report in the order asked for, whatever order the games finished in
+    for (const id of ids) report[id] = results[id]; // report in the order asked for, whatever order the routes finished in
   } catch (e) {
     report.fatal = e.message;
   } finally {
