@@ -330,6 +330,10 @@ Open, in order:
 59. DONE (2026-11-23): MEGA WIN. A round that returns thirty times the stake or more shows "MEGA WIN" with 150 coins, as the slot
     machines already did; ten to thirty times shows "BIG WIN" with 80 (`js/fx.js`, the store watcher). Checked with store
     rounds: 30x shows MEGA WIN, 12x shows BIG WIN.
+60. DONE (2026-11-23): Gem Rush HD has its own anthem, Gem Rush HD Anthem (the Gem Rush pattern at 134 bpm), mapped in
+    `js/main.js` (one changed line). Checked: gemhd starts Gem Rush HD Anthem; gem3d and slots keep Gem Rush Anthem. Mean 0.29,
+    peak 0.83.
+61. OPEN: the progress page plays the lobby track. Give it a calmer loop of its own, mapped the same way.
 
 
 ## Changes to goal

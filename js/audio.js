@@ -855,6 +855,41 @@ const TRACKS = {
     ]),
   },
 
+  // the Gem Rush anthem, faster, for the HD machine (same key and pattern, 134 bpm)
+  gemhd: {
+    title: 'Gem Rush HD Anthem',
+    bpm: 134,
+    swing: 0.03,
+    bars: 8,
+    pump: 0.42,
+    chords: [
+      { root: 45, notes: [57, 60, 64] },
+      { root: 41, notes: [53, 57, 60] },
+      { root: 48, notes: [60, 64, 67] },
+      { root: 43, notes: [55, 59, 62] },
+      { root: 45, notes: [57, 60, 64] },
+      { root: 41, notes: [53, 57, 60] },
+      { root: 43, notes: [55, 59, 62] },
+      { root: 40, notes: [52, 56, 59, 62] },
+    ],
+    drums: { kick: 'x...x...x...x...', clap: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.', ohat: '..o...o...o...o.', shaker: 'g.g.g.g.g.g.g.g.' },
+    bass: (c, nc, s) => (s % 2 === 0 ? [c.root + (s % 8 === 6 ? 12 : 0), 1] : null),
+    bassInst: 'bass',
+    pad: true,
+    leadInst: 'lead',
+    arp: (c, s) => (s % 2 === 0 ? c.notes[(s >> 1) % c.notes.length] + (s % 8 >= 4 ? 24 : 12) : null),
+    melody: parseMelody([
+      'A5 . . . C6 . E6 . D6 . C6 . A5 . . .',
+      'F5 . . . A5 . C6 . A5 . F5 . . . . .',
+      'G5 . . . C6 . E6 . G6 . E6 . C6 . . .',
+      'D6 . . . B5 . G5 . B5 . D6 - - . . .',
+      'A5 . C6 . E6 . A6 . G6 . E6 . C6 . A5 .',
+      'F6 . E6 . C6 . A5 . C6 . F6 - - . . .',
+      'G6 . D6 . B5 . G5 . D5 . G5 - - . . .',
+      'E6 . . . D6 . B5 . G#5 . . . B5 . E6 .',
+    ]),
+  },
+
   // bright arcade pulse, C major: for the free-play games (Gem Stack, Coin Pusher)
   arcade: {
     title: 'Coin Rush',
