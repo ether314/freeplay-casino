@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's window has a gold bezel, and its check no longer runs out of tokens
+
+- The reel window has a thin gold bezel, rendered in Blender (`tools/assets/gemrush-bezel.py`, `assets/machine/window-bezel.png`), framing the reels the way a real cabinet does.
+- The machine check is steadier. Its bet starts at the minimum, because its spins can drain the 100-token start. That drain was the cause of the earlier flaky run: a balance below the bet refuses every spin without a sound.
+- Change: `tools/assets/gemrush-bezel.py` and `assets/machine/window-bezel.png` (new), `css/scene.css` (the bezel), `tools/playtest/gem-rush-machine.cjs` (the bezel check and the bet). Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes three runs in a row. Not checked: how the bezel looks on a bright screen; a person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's spin button is a gold pill, and the reels have glass
 
 - The SPIN button is a gold pill with a rounded rim, rendered in Blender (`tools/assets/gemrush-spin.py`, `assets/machine/spin-gem.png`). The label stays in CSS, dark on the bright face.

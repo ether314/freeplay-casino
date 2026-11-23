@@ -33,6 +33,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.goto(base + '#/slots', { waitUntil: 'load' });
     await page.waitForSelector('.machine-gem-rush .strip img', { timeout: 15000 });
     await page.waitForTimeout(800);
+    // the bet starts at 5 tokens, and the checks spin about 40 times: drop it to the minimum (1 token), so a run of losses cannot
+    // empty the balance. An empty balance refuses every spin without a sound, which was the cause of an earlier flaky failure.
+    for (let k = 0; k < 2; k++) await page.click('.machine-gem-rush button.step[aria-label="Lower bet"]');
 
     // 1. the reel pictures are the HD sprites and they have loaded
     const sprites = await page.$$eval('.machine-gem-rush .strip img', (imgs) => imgs.map((i) => ({ src: i.currentSrc || i.src, w: i.naturalWidth })));
@@ -52,6 +55,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(spin.includes('spin-gem.png'), 'the spin button is the Blender-rendered gold pill');
     const glass = await page.$eval('.machine-gem-rush .reels-wrap', (x) => getComputedStyle(x, '::before').backgroundImage);
     check(glass.includes('reel-glass.png'), 'the reel glass is the GIMP-painted overlay');
+    const bezel = await page.$eval('.machine-gem-rush .frame', (x) => getComputedStyle(x, '::after').borderImageSource);
+    check(bezel.includes('window-bezel.png'), 'the window bezel is the Blender-rendered gold ring');
 
     // 2. spins land and show a result, with every picture still loaded
     const bad = [];
