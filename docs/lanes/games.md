@@ -20,6 +20,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Card Run (three cards, three consecutive ranks): 96.0116% exact over all 22,100 hands. `js/games/cardrun.js`, `cardrun-math.js`, `tools/simulate-cardrun.mjs`.
 - Dice Run (three dice, three consecutive values): 96.0000% exact over all 216 rolls. `js/games/dicerun.js`, `dicerun-math.js`, `tools/simulate-dicerun.mjs`.
 - No Six Boost (101.8519%) and Either Big Boost (102.2222%): `js/games/{nosix,eitherbig}-boost.js`, shared screens in the base games.
+- Double Pick (choose one face; both dice show it, 1 roll in 36, 33.56:1): 96.0000% exact over all 216 cases; Double Pick Boost (35.72:1): 102.0000%. `js/games/doublepick.js`, `doublepick-math.js`, `doublepick-boost.js`, `tools/simulate-doublepick.mjs`, `tools/playtest/doublepick.cjs`.
 - Pick Three of Ten Boost (4.25:1 and 11.15:1, exact 102%): `js/games/pickthree-boost.js`, shared screen in `pickthree.js`.
 - Ace Hunt Boost (12.26:1, exact 102%), High Total Boost (10.02:1, 102.0370%), Dice Thirteen Boost (9.49:1, 101.9861%): `js/games/{acehunt,hightotal,dicethirteen}-boost.js`, shared screens in the base games.
 - Both Low Boost (6.12:1, 102.0211%) and Both High Boost (10.27:1, 101.9910%): the closest two-decimal pays to 102%. `js/games/{bothlow,bothhigh}-boost.js`, shared screens in the base games.
@@ -238,3 +239,4 @@ in the lobby and its simulator matches the README.
 - [x] `tools/check-tracks.mjs`: every one of the 184 lobby games has a music track (added to `tools/check-lane.mjs`).
 - [ ] Full lane check after the second regression: run `node tools/check-lane.mjs` (all checks, including the simulator check) and record the result here.
 - [ ] Triage the second regression's zero-click routes: any paid route with no action pressed gets a custom check in `tools/playtest/` (as for Roulette and Pick Three); free-play routes are covered by `tools/playtest/freeplay.cjs`.
+- [x] Double Pick (new mechanic: a single chosen face, both dice must show it) and its boost, both exact. Browser check: 12 rounds each, results shown, a win paid, no errors (`tools/playtest/doublepick.cjs`). The check-lane run includes the simulator.
