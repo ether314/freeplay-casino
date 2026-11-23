@@ -452,9 +452,39 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .icon-btn.numbers-btn { order: 9; margin-left: auto; }
 }
 /* small phones: keep the top bar inside the screen. "Your numbers" drops to a second row, so it stays reachable. */
-@media (max-width: 480px) { .rt-grid { zoom: 0.5; min-width: 0; } .rt-wrap { overflow-x: hidden; } }
-@media (max-width: 380px) { .rt-grid { zoom: 0.46; } }
-@media (min-width: 481px) and (max-width: 700px) { .rt-grid { zoom: 0.7; min-width: 0; } .rt-wrap { overflow-x: hidden; } }
+/* roulette on tablets and small laptops: the wide table is scaled down; phones get their own vertical table below */
+@media (min-width: 561px) and (max-width: 700px) { .rt-grid { zoom: 0.7; min-width: 0; } .rt-wrap { overflow-x: hidden; } }
+/* roulette on phones (560px and narrower): a vertical table with 44px cells, nothing scaled. Left to right: the three dozens, the
+   numbers 1 2 3 / 4 5 6 / ... in three columns, and the six even-money bets. "0" sits on top and the three "2:1" column bets at
+   the bottom. The game places every spot inline with grid-column and grid-row, so these rules need !important. The numbers are
+   not placed by number: they flow into the free cells in page order (dense packing), and nth-child picks their column
+   (children 2 to 37 arrive as 3, 2, 1, 6, 5, 4 ...; the zero is child 1; then 2:1 x3, dozens x3, the six even-money bets). */
+@media (max-width: 560px) {
+  .rt-wrap { overflow-x: hidden; padding: 6px 0 12px; }
+  .rt-grid { zoom: 1; min-width: 0; max-width: 440px; margin: 0 auto; padding: 8px; border-width: 5px; gap: 4px; grid-auto-flow: row dense; grid-template-columns: minmax(48px, 0.9fr) repeat(3, minmax(44px, 1fr)) minmax(48px, 0.9fr); grid-template-rows: 48px repeat(12, 46px) 46px; }
+  .rt-grid .spot { min-width: 0; min-height: 44px; font-size: 18px; }
+  .rt-grid .spot.outside { font-size: 14px; letter-spacing: 0; }
+  .rt-grid .spot:nth-child(1) { grid-column: 2 / span 3 !important; grid-row: 1 !important; }
+  .rt-grid .spot:nth-child(-n + 37):nth-child(n + 2) { grid-row: auto !important; }
+  .rt-grid .spot:nth-child(3n + 2):nth-child(-n + 37) { grid-column: 4 !important; }
+  .rt-grid .spot:nth-child(3n + 3):nth-child(-n + 37) { grid-column: 3 !important; }
+  .rt-grid .spot:nth-child(3n + 4):nth-child(-n + 37) { grid-column: 2 !important; }
+  .rt-grid .spot:nth-child(38) { grid-column: 4 !important; grid-row: 14 !important; }
+  .rt-grid .spot:nth-child(39) { grid-column: 3 !important; grid-row: 14 !important; }
+  .rt-grid .spot:nth-child(40) { grid-column: 2 !important; grid-row: 14 !important; }
+  .rt-grid .spot:nth-child(41) { grid-column: 1 !important; grid-row: 2 / span 4 !important; }
+  .rt-grid .spot:nth-child(42) { grid-column: 1 !important; grid-row: 6 / span 4 !important; }
+  .rt-grid .spot:nth-child(43) { grid-column: 1 !important; grid-row: 10 / span 4 !important; }
+  .rt-grid .spot:nth-child(44) { grid-column: 5 !important; grid-row: 2 / span 2 !important; }
+  .rt-grid .spot:nth-child(45) { grid-column: 5 !important; grid-row: 4 / span 2 !important; }
+  .rt-grid .spot:nth-child(46) { grid-column: 5 !important; grid-row: 6 / span 2 !important; }
+  .rt-grid .spot:nth-child(47) { grid-column: 5 !important; grid-row: 8 / span 2 !important; }
+  .rt-grid .spot:nth-child(48) { grid-column: 5 !important; grid-row: 10 / span 2 !important; }
+  .rt-grid .spot:nth-child(49) { grid-column: 5 !important; grid-row: 12 / span 2 !important; }
+  /* the dozens run up the side, so their text reads from the bottom to the top */
+  .rt-grid .spot:nth-child(n + 41):nth-child(-n + 43) { writing-mode: vertical-rl; transform: rotate(180deg); }
+  .rt-grid .spot:nth-child(n + 41):nth-child(-n + 43):hover { transform: rotate(180deg); }
+}
 @media (max-width: 560px) {
   #net { display: none; }
   .topbar { flex-wrap: wrap; row-gap: 6px; }
@@ -481,7 +511,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .paytable th, .paytable td { padding: 3px 4px; }
   .paytable td { font-size: 13px; }
   .crash-autos .crash-auto { min-height: 44px; }
-  /* keno: 80 numbers in 8 columns of 10 rows (not 10 columns) so the cells are bigger on a phone; still no sideways scroll */
+  /* keno: 80 numbers in 8 columns (not 10) on large phones; narrower phones get fewer columns, see the keno block after this one */
   body .kn-board { grid-template-columns: repeat(8, 1fr); }
   /* chuck-a-luck: three dice must fit a 360px phone (16px gutters) */
   .ck-dice .ck-die { width: 92px; height: 92px; font-size: 70px; }
@@ -501,6 +531,13 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .brand { min-width: 44px; justify-content: center; }
   .game-head a.back, .link { min-height: 44px; }
 }
+
+/* keno on phones: 80 numbers at 44px or more. The board is the screen width minus 32px of gutters and 24px of its own
+   padding and border, with 5px gaps. 7 columns reach 44px from 394px wide, 6 from 345px, 5 below that, so the board
+   grows taller and the page scrolls down (never sideways). */
+@media (max-width: 480px) { body .kn-board { grid-template-columns: repeat(7, 1fr); } }
+@media (max-width: 393px) { body .kn-board { grid-template-columns: repeat(6, 1fr); } }
+@media (max-width: 344px) { body .kn-board { grid-template-columns: repeat(5, 1fr); } }
 
 /* "Jump back in": the last few games opened on this device. */
 .jump { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 18px; }

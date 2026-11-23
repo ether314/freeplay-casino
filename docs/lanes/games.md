@@ -19,6 +19,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Card Run Boost (three cards, player-favoured 31.02:1): 102.0004% exact over all 22,100 hands. `js/games/cardrun-boost.js`, shared screen in `cardrun.js`.
 - Card Run (three cards, three consecutive ranks): 96.0116% exact over all 22,100 hands. `js/games/cardrun.js`, `cardrun-math.js`, `tools/simulate-cardrun.mjs`.
 - Dice Run (three dice, three consecutive values): 96.0000% exact over all 216 rolls. `js/games/dicerun.js`, `dicerun-math.js`, `tools/simulate-dicerun.mjs`.
+- Four Dice Hands (four dice ranked like poker): 96.0000% exact over all 1,296 rolls. `js/games/fourdice.js`, `fourdice-math.js`, `tools/simulate-fourdice.mjs`.
 - Cherry Scatter Boost (slot, pays 1.6×, 3.2×, 12.8×, 68.6×): 101.9925% exact over all 8,000 reel stops. `js/games/cherryscatter-boost.js`, shared screen in `cherryscatter.js`.
 - Cherry Scatter (slot, two-row window, cherries pay anywhere): 96.0187% exact over all 8,000 reel stops. `js/games/cherryscatter.js`, `cherryscatter-math.js`, `tools/simulate-cherryscatter.mjs`.
 - Vault Key Boost (two-step reveal, doors 2.04×, 4.08×, 6.12×): 102.0000% exact over all 288 cases. `js/games/vaultkey-boost.js`, shared screen in `vaultkey.js`.
@@ -140,7 +141,9 @@ in the lobby and its simulator matches the README.
 - [x] Vault Key Boost: player-favoured, doors return 2.04×, 4.08× and 6.12×, which is exactly 102.0000% (0.25 × 4.08).
 - [x] Dropped: a dealer-versus-player card game (Casino War style). Dragon Tiger already is a one-card dealer duel, so it would be a near-duplicate.
 - [x] Cherry Scatter Boost: player-favoured, three 1.6×, four 3.2×, five 12.8×, six 68.6×, 101.9925%.
-- [ ] Four Dice Hands: roll four dice and pay by hand (pair, two pair, three of a kind, full house, four of a kind), enumerated over all 1,296 rolls.
+- [x] Four Dice Hands: roll four dice and pay by hand (two pair, three of a kind, straight, four of a kind), enumerated over all 1,296 rolls.
+- [ ] Four Dice Hands Boost: player-favoured, four of a kind returns 76.32×, the other hands unchanged, exactly 102.0000%.
+- [ ] Lobby check: the new bonus and slots entries show under the right category tabs and in search (the lobby belongs to the ui lane, so only verify and report).
 - [ ] A coin game with a tiered streak pay, after checking Coin Streak and Triple Heads so it is not a near-duplicate.
 - [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
 
