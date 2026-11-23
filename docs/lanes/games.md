@@ -19,6 +19,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Card Run Boost (three cards, player-favoured 31.02:1): 102.0004% exact over all 22,100 hands. `js/games/cardrun-boost.js`, shared screen in `cardrun.js`.
 - Card Run (three cards, three consecutive ranks): 96.0116% exact over all 22,100 hands. `js/games/cardrun.js`, `cardrun-math.js`, `tools/simulate-cardrun.mjs`.
 - Dice Run (three dice, three consecutive values): 96.0000% exact over all 216 rolls. `js/games/dicerun.js`, `dicerun-math.js`, `tools/simulate-dicerun.mjs`.
+- Vault Key Boost (two-step reveal, doors 2.04×, 4.08×, 6.12×): 102.0000% exact over all 288 cases. `js/games/vaultkey-boost.js`, shared screen in `vaultkey.js`.
 - Vault Key (two-step reveal: find the key, then pick a vault door): 96.0000% exact over all 288 cases. `js/games/vaultkey.js`, `vaultkey-math.js`, `tools/simulate-vaultkey.mjs`.
 - Low Three Boost (three dice, total 7 or less, 5.29:1): 101.9213% exact over all 216 rolls. `js/games/lowthree-boost.js`, shared screen in `lowthree.js`.
 - Low Three (three dice, total 7 or less): 96.0880% exact over all 216 rolls. `js/games/lowthree.js`, `lowthree-math.js`, `tools/simulate-lowthree.mjs`.
@@ -134,7 +135,7 @@ in the lobby and its simulator matches the README.
 - [x] Low Three Boost: player-favoured, a total of 7 or less pays 5.29:1, about 101.92%.
 - [ ] A slot-type game that is not a one-line three-reel strip (held reels, or a two-row display), with a strip-enumeration simulator.
 - [x] An instant-win game whose result is not a single pick (a two-step reveal), with exact enumeration. (Vault Key)
-- [ ] Vault Key Boost: player-favoured, doors return 2.04×, 4.08× and 6.12×, which is exactly 102.0000% (0.25 × 4.08).
+- [x] Vault Key Boost: player-favoured, doors return 2.04×, 4.08× and 6.12×, which is exactly 102.0000% (0.25 × 4.08).
 - [ ] A dealer-versus-player card game (Casino War style) whose tie rule gives a clean return near 96%, enumerated over all card pairs.
 - [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
 

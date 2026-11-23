@@ -26,7 +26,18 @@ function permute(items) {
   return out;
 }
 
+/** The base game: doors return 1.92×, 3.84× and 5.76×, a 96% return. */
 export function mount(root, ctx) {
+  return mountVaultKey(root, ctx, {
+    prizes: PRIZES,
+    title: 'Vault Key',
+    subtitle: 'Two steps · 96% return',
+    note: 'Step one: pick one of four cards. One hides the key; the other three are locks and lose. Step two: the key opens a vault with three doors that return 1.92, 3.84 or 5.76 times the stake, in a random order. The return is 96.00% on average. Play money.',
+  });
+}
+
+/** Shared by Vault Key (96%) and Vault Key Boost (102%): same cards and doors, different prizes and labels. */
+export function mountVaultKey(root, ctx, { prizes, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -72,7 +83,7 @@ export function mount(root, ctx) {
     if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
     stake = bet;
     keyAt = randInt(CARDS);
-    layout = permute(PRIZES);
+    layout = permute(prizes);
     pick = -1;
     phase = 'cards';
     cards.forEach((c) => { c.textContent = '?'; c.setAttribute('style', CARD_HIDDEN); });
@@ -148,13 +159,13 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game vaultkey' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Vault Key' }), h('span', { class: 'muted small', text: 'Two steps · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'vk-cards', style: 'display:flex;gap:10px;justify-content:center;margin:16px 0 8px' }, cards),
       h('div', { class: 'vk-doors', style: 'display:flex;gap:10px;justify-content:center;margin:8px 0 16px' }, doors),
       message,
-      h('div', { class: 'ck-pays' }, PRIZES.map((p) => h('span', { class: 'ck-pay', text: `Door · ${p}×` })), h('span', { class: 'ck-pay', text: 'Lock · lose' })),
+      h('div', { class: 'ck-pays' }, prizes.map((p) => h('span', { class: 'ck-pay', text: `Door · ${p}×` })), h('span', { class: 'ck-pay', text: 'Lock · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Step one: pick one of four cards. One hides the key; the other three are locks and lose. Step two: the key opens a vault with three doors that return 1.92, 3.84 or 5.76 times the stake, in a random order. The return is 96.00% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
