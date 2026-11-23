@@ -242,3 +242,5 @@ in the lobby and its simulator matches the README.
 - [ ] Triage the second regression's zero-click routes: any paid route with no action pressed gets a custom check in `tools/playtest/` (as for Roulette and Pick Three); free-play routes are covered by `tools/playtest/freeplay.cjs`.
 - [x] Double Pick (new mechanic: a single chosen face, both dice must show it) and its boost, both exact. Browser check: 12 rounds each, results shown, a win paid, no errors (`tools/playtest/doublepick.cjs`). The check-lane run includes the simulator.
 - [x] `tools/playtest/blackjack.cjs`: Blackjack (a paid route the smoke test cannot press): 10 hands dealt and stood, results shown, no page errors. Triage item from the second regression.
+- [ ] Record the second regression's final counts here: routes, errors, zero-click routes, and where each zero-click route was checked (see the triage item).
+- [ ] Add a `--browser` mode to `tools/check-lane.mjs` that runs the headless checks (`tools/playtest/doublepick.cjs`, `triplepick.cjs`, `blackjack.cjs`, `roulette-pick.cjs`, `freeplay.cjs`), so one command covers the browser checks too. Report each result and exit 1 on a failure.
