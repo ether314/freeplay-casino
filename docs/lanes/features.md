@@ -43,8 +43,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Recent achievements.** The three most recently unlocked achievements on the Progress page, newest first. Check:
-      seeded unlock times show the three latest in order; with none, the line says so.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -79,6 +77,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Recent achievements: the three newest unlocks on the Progress page, newest first (`recentAchievements` in
+  `js/features/progress.js`). With none, the line says so. Checked by `features.cjs` (recent: seeded times show the newest
+  three in order; with none, the line says so)
 - Dated export: the progress file is named with the local date it was saved (`freeplay-progress-YYYY-MM-DD.json`).
   Checked by `features.cjs` (dated: the suggested download name is today's date)
 - Level-up toast: "Level 3 · Regular" when a level is reached, once per level; loading the page never toasts, and the
