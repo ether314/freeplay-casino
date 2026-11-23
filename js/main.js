@@ -141,6 +141,7 @@ import * as loneOneBoost from './games/loneone-boost.js';
 import * as allSame from './games/allsame.js';
 import * as doubleAce from './games/doubleace.js';
 import * as quadHeads from './games/quadheads.js';
+import * as quadHeadsBoost from './games/quadheads-boost.js';
 import * as flushThree from './games/flushthree.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
@@ -254,6 +255,7 @@ const GAMES = [
   { id: 'allsame', name: 'All Same', cat: 'table', blurb: 'Three dice · three alike pays 33.56× · 96% return', mod: allSame, art: lobby.artAllSame },
   { id: 'doubleace', name: 'Double Ace', cat: 'table', blurb: 'Two cards · both aces pays 211.16× · 96% return', mod: doubleAce, art: lobby.artDoubleAce },
   { id: 'quadheads', name: 'Quad Heads', cat: 'table', blurb: 'Four coins · all four heads pays 14.36× · 96% return', mod: quadHeads, art: lobby.artQuadHeads },
+  { id: 'quadheadsboost', name: 'Quad Heads Boost', cat: 'bonus', blurb: 'Four coins · all four heads pays 15.32× · 102% return', mod: quadHeadsBoost, art: lobby.artQuadHeads },
   { id: 'flushthree', name: 'Flush Three', cat: 'table', blurb: 'Three cards · all one suit pays 17.55× · 96% return', mod: flushThree, art: lobby.artFlushThree },
   { id: 'loneoneboost', name: 'Lone One Boost', cat: 'bonus', blurb: 'Player-favoured · three dice · 102% return', mod: loneOneBoost, art: lobby.artLoneOne },
   { id: 'smalldoubles', name: 'Small Doubles', cat: 'table', blurb: 'Two dice · a double of 1, 2 or 3 pays 10.52× · 96% return', mod: smallDoubles, art: lobby.artSmallDoubles },
@@ -393,6 +395,7 @@ TRACK_FOR.anypair = 'lounge';
 TRACK_FOR.allsame = 'lounge';
 TRACK_FOR.doubleace = 'lounge';
 TRACK_FOR.quadheads = 'lounge';
+TRACK_FOR.quadheadsboost = 'lounge';
 TRACK_FOR.flushthree = 'lounge';
 TRACK_FOR.loneoneboost = 'lounge';
 TRACK_FOR.smalldoubles = 'lounge';

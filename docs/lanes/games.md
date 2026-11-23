@@ -19,6 +19,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Card Run Boost (three cards, player-favoured 31.02:1): 102.0004% exact over all 22,100 hands. `js/games/cardrun-boost.js`, shared screen in `cardrun.js`.
 - Card Run (three cards, three consecutive ranks): 96.0116% exact over all 22,100 hands. `js/games/cardrun.js`, `cardrun-math.js`, `tools/simulate-cardrun.mjs`.
 - Dice Run (three dice, three consecutive values): 96.0000% exact over all 216 rolls. `js/games/dicerun.js`, `dicerun-math.js`, `tools/simulate-dicerun.mjs`.
+- Quad Heads Boost (four coins, all heads pays 15.32:1): 102.0000% exact over all sixteen outcomes. `js/games/quadheads-boost.js`, shared screen in `quadheads.js`.
 - Longest Run Boost (four coins, pays 1.3×, 3.2×, 3.42×): 102.0000% exact over all 16 flips. `js/games/longestrun-boost.js`, shared screen in `longestrun.js`.
 - Longest Run (four coins, pays by the longest run of heads): 96.0000% exact over all 16 flips. `js/games/longestrun.js`, `longestrun-math.js`, `tools/simulate-longestrun.mjs`.
 - Four Dice Hands Boost (four of a kind returns 76.32×): 102.0000% exact over all 1,296 rolls. `js/games/fourdice-boost.js`, shared screen in `fourdice.js`.
@@ -154,7 +155,7 @@ in the lobby and its simulator matches the README.
 - [x] Longest Run Boost: player-favoured, runs pay 1.3×, 3.2× and 3.42×, exactly 102.0000% (the earlier 3.6× figure would have given 103.1%).
 - [x] Dropped: the dice-and-coin parity match. It is Heads and High with a die, so a near-duplicate.
 - [x] A coin game with a tiered streak pay, after checking Coin Streak and Triple Heads so it is not a near-duplicate. (Longest Run: pays by the longest run of heads, not a cash-out.)
-- [ ] Quad Heads Boost: four coins, all heads pays 15.32× profit (16.32× back), which is exactly 102.0000%. The coin games have no boost yet; they need the shared-screen refactor first.
+- [x] Quad Heads Boost: four coins, all heads pays 15.32× profit (16.32× back), exactly 102.0000%. Done with the shared-screen refactor.
 - [ ] Exactly Two Boost: three coins, exactly two heads pays 1.72× profit (2.72× back), exactly 102.0000%.
 - [ ] Coin Match Three Boost: three coins, all the same pays 3.08× profit (4.08× back), exactly 102.0000%.
 - [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.

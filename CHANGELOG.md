@@ -551,7 +551,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, one hundred and five new games
+## Unreleased: games lane, one hundred and six new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -738,6 +738,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   Return 96.0116%, exact over all 22,100 hands (`tools/simulate-cardrun.mjs`).
 - **Dice Run** (table, dice): roll three dice; three consecutive values in any order (24 of 216 rolls) pays 7.64:1. Return
   96.0000%, exact over all 216 rolls (`tools/simulate-dicerun.mjs`).
+- **Quad Heads Boost** (bonus, coins): Quad Heads with four heads paying 15.32:1. Return 102.0000%, exact over all sixteen outcomes
+  (`tools/simulate-quadheads.mjs`).
 - **Longest Run Boost** (bonus, coins): Longest Run with pays of 1.3×, 3.2× and 3.42×. Return 102.0000%, exact over all 16 flips
   (`tools/simulate-longestrun.mjs`).
 - **Longest Run** (table, coins): flip four coins; the longest run of heads pays 1.2× for two, 3× for three, 3.36× for four. Return
