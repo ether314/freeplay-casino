@@ -4,6 +4,8 @@ import { h, s, fmt, fmtNum, fmtSigned, fmtDuration, modal, toast, countUp } from
 import * as lobby from './lobby.js';
 import { startAmbient } from './fx.js';
 import * as slots from './games/slots.js';
+import * as doublePick from './games/doublepick.js';
+import * as doublePickBoost from './games/doublepick-boost.js';
 import * as vaultrush from './games/vaultrush.js';
 import * as gem3d from './games/gem3d.js';
 import * as vault3d from './games/vault3d.js';
@@ -376,6 +378,8 @@ const GAMES = [
   { id: 'hightotalboost', name: 'High Total Boost', cat: 'bonus', blurb: 'Three dice · 102.04% return · 10.02× profit', mod: highTotalBoost, art: lobby.artHighTotal },
   { id: 'nosixboost', name: 'No Six Boost', cat: 'bonus', blurb: 'Three dice · 101.85% return · 0.76× profit', mod: noSixBoost, art: lobby.artNoSix },
   { id: 'eitherbigboost', name: 'Either Big Boost', cat: 'bonus', blurb: 'Two dice · 102.22% return · 0.84× profit', mod: eitherBigBoost, art: lobby.artEitherBig },
+  { id: 'doublepick', name: 'Double Pick', cat: 'table', blurb: 'Choose a face · both dice show it pays 33.56× · 96% return', mod: doublePick, art: lobby.artDice },
+  { id: 'doublepickboost', name: 'Double Pick Boost', cat: 'bonus', blurb: 'Choose a face · both dice show it pays 35.72× · 102% return', mod: doublePickBoost, art: lobby.artDice },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -447,6 +451,8 @@ TRACK_FOR.wildtriple = 'gem';
 TRACK_FOR.bellbonus = 'gem';
 TRACK_FOR.stardouble = 'gem';
 TRACK_FOR.stardoubleboost = 'gem';
+TRACK_FOR.doublepick = 'lounge';
+TRACK_FOR.doublepickboost = 'lounge';
 TRACK_FOR.rising = 'lounge';
 TRACK_FOR.whack = 'gem';
 TRACK_FOR.stack = 'vault';

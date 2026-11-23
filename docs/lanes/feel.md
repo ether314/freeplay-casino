@@ -34,8 +34,9 @@ Now in place:
 - **Checks:** smoke over every lobby route (177, clean), headless win and loss glows on every route, a sound-event log
   (`window.__sfxLog`), and loudness readings for each track.
 
-Not done or not verifiable here: a person listening to the sound (`REVIEW.md`); a crown win that a wild only fills in
-the penalty marker for whack and catch (item 49, features lane); the rest of the dice games sharing Dice Hall (item 56).
+Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`);
+the rest of the dice games that share Dice Hall (item 56). The cross-lane items that needed a games or features file have
+been done from `js/fx.js` instead (items 26, 48, 49), with no change to those files.
 
 ## Backlog
 
@@ -316,9 +317,11 @@ Open, in order:
     wild (crown, or the sins' halo) and another symbol plays one coin cue per spin (`js/fx.js`, reading `.reel img.win`). Checked
     with a forced spin where crowns fill a topaz line: the win sound plus one `coins`. Wild-only wins keep their bonus sound.
 
-49. OPEN (features lane): the penalty marker for whack and catch. Since item 9 a drop in a mini-game's score is a neutral click,
-    so whack's bombs and catch's misses lost their red flash. Fix: whack and catch set `data-penalty="1"` on `.mg-score` for
-    the penalty, and `fx.js` flashes red only then. The two files are in `js/minigames` (features lane).
+49. DONE (2026-11-23): whack's bombs read as penalties again, from the page, not the whack file. A tap on a hole with a bomb in it
+    sets a 400 ms penalty window (`js/fx.js`); a score drop inside it plays the lose sound and the red flash. Other drops stay a
+    neutral click. Checked with a round of taps: three bomb taps gave three red flashes and three lose sounds. Catch's misses are
+    covered by the lives buzz (item 73).
+
 50. DONE (2026-11-23): Crash has its own loop, Rocket Climb (B major, 118 bpm, a quick bass and a brass lead), mapped by one
     line in `js/main.js`. Checked: crash starts Rocket Climb, slots keeps Gem Rush, keno keeps Lucky Draw. Mean level 0.24,
     peak 0.77 (within the other tracks' range).
