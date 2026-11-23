@@ -320,6 +320,11 @@ document.addEventListener('click', (e) => {
     coinShower(60);
     return;
   }
+  // a memory card turns over: the card sound (the cards in memory were silent before)
+  if (e.target.closest?.('.gp-card')) {
+    sfx('card');
+    return;
+  }
   // a progress-page XP claim (the daily bonus or today's challenge) is a small reward: a coin and a few sparkles
   const xpClaim = e.target.closest?.('.pg-page .btn-primary');
   if (xpClaim) {
