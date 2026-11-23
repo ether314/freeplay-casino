@@ -810,14 +810,14 @@ const scenarios = {
   },
 
   async recentach(t) {
-    // The three most recent unlocks, newest first; with none, the line says so.
+    // main shows the three most recent unlocks, newest first, in a list under RECENT; with none, a line says so.
     const page = await t.page({ seed: { achievements: { 'first-round': 100, 'first-win': 300, 'big-hit': 200, 'time-1h': 50 } } });
     await open(page, t.base, '#/progress');
-    const line = (await page.locator('.pg-recent-ach').textContent()) || '';
-    t.check('the three most recent unlocks, newest first', line === 'Most recent: Winner, Big hit, First round.', line);
+    const names = await page.locator('.pg-recent-list li strong').allTextContents();
+    t.check('the three most recent unlocks, newest first', JSON.stringify(names) === JSON.stringify(['Winner', 'Big hit', 'First round']), JSON.stringify(names));
     const none = await t.page();
     await open(none, t.base, '#/progress');
-    t.check('with none, the line says so', /No achievements yet/.test((await none.locator('.pg-recent-ach').textContent()) || ''));
+    t.check('with none, the line says so', /No achievements yet/.test((await none.locator('.pg-recent').textContent()) || ''));
   },
 
   async dailybonus(t) {

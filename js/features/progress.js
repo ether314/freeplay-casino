@@ -94,13 +94,6 @@ function challengeLine() {
   return `${c.rounds} of ${c.goal} table rounds today.`;
 }
 
-/** The three most recently unlocked achievements, newest first. */
-function recentLine(st) {
-  const names = Object.entries(st.achievements || {}).sort((a, b) => b[1] - a[1]).slice(0, 3)
-    .map(([id]) => ACHIEVEMENTS.find((a) => a.id === id)?.name).filter(Boolean);
-  return names.length ? `Most recent: ${names.join(', ')}.` : 'No achievements yet. The first one comes with your first round.';
-}
-
 function dailyLine() {
   return store.canClaimDailyBonus() ? 'Ready: claim your daily XP bonus' : 'Claimed today. The next bonus is tomorrow.';
 }
