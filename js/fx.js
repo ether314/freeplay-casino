@@ -320,6 +320,17 @@ new MutationObserver((records) => {
   }
 }).observe(document.body, { subtree: true, childList: true, characterData: true });
 
+// ---- memory: a matched pair rings a chime (memory.js adds class `match` to both cards) ----
+let lastMatchAt = 0;
+new MutationObserver((records) => {
+  for (const r of records) {
+    if (!r.target.classList?.contains('gp-card') || !r.target.classList.contains('match')) continue;
+    if ((r.oldValue || '').split(/\s+/).includes('match')) continue;
+    if (performance.now() - lastMatchAt > 150) sfx('chime', 2); // both cards of a pair are marked together: one chime
+    lastMatchAt = performance.now();
+  }
+}).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+
 // ---- stack: a thud when a slab is dropped (a press or Space on the stack route) ----
 // The slab's landing shows in the score (a pop); this adds the drop itself, so every press has a sound.
 addEventListener('keydown', (e) => {
