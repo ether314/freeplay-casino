@@ -270,7 +270,7 @@ new MutationObserver((records) => {
 // ---- navigation sounds on the lobby and the progress page: a soft tick on hover over a tile, a click on a tile or a page
 // control. Only these elements, so the game screens keep their own sounds and nothing is doubled. Mouse hover only:
 // on touch, the tap already plays the click. ----
-const NAV_CLICK = '.tile, .pg-page button, .pg-page a, .pg-card a';
+const NAV_CLICK = '.tile, .filter, .pg-page button, .pg-page a, .pg-card a';
 let hoverTile = null;
 document.addEventListener('pointerover', (e) => {
   if (e.pointerType !== 'mouse') return;
