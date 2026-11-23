@@ -341,6 +341,9 @@ Open, in order:
 63. DONE (2026-11-23): roulette's green zero has its own chime (`js/fx.js`, watching `.rl-result` for the change into 0, once per
     spin). Checked with a forced zero spin and a forced 1: the zero run had one chime more than the 1 run (4 against 3; the
     rest are achievement unlocks, which also chime).
+64. DONE (2026-11-23): a blackjack natural has a chime of its own (`js/fx.js`, watching `.bj-message` for "Blackjack! Pays 3 to 2.",
+    once per appearance). Checked by writing the message in and out: two appearances, two chimes. A forced natural deal was not
+    set up; the watcher reads the same text the game writes.
 
 
 ## Changes to goal

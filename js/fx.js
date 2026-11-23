@@ -296,6 +296,16 @@ new MutationObserver(() => {
   shownLevel = n;
 }).observe(document.body, { subtree: true, childList: true, characterData: true });
 
+// ---- blackjack: a natural (the first two cards are 21) gets a chime of its own, once per hand ----
+// blackjack.js writes "Blackjack! Pays 3 to 2." into its message line when the player holds a natural.
+let naturalShowing = false;
+new MutationObserver(() => {
+  const msg = document.querySelector('.bj-message, .dice-message');
+  const now = /^Blackjack! Pays 3 to 2\./.test((msg?.textContent || '').trim());
+  if (now && !naturalShowing) sfx('chime', 5);
+  naturalShowing = now;
+}).observe(document.body, { subtree: true, childList: true, characterData: true });
+
 // ---- roulette: the green zero rings its own chime, after the spin settles ----
 // roulette.js writes the winning number into `.rl-result` when the spin lands; zero is the only green number.
 let zeroShowing = false; // the chime fires once, on the change into zero, not on every write of the same text
