@@ -149,10 +149,14 @@ in the lobby and its simulator matches the README.
 - [x] Lobby check: the new bonus and slots entries show under the right category tabs and in search (the lobby belongs to the ui lane, so only verify and report). Result: all 15 new names are in the lobby (tabs: All, Slots, Table games, Player-favoured, Free play) and search finds them. The eight new boost games had a generic PLAY badge instead of BOOSTED like the older boosts; fixed by adding them to the BADGE table in `js/lobby.js` (one line, announced in the commit).
 - [x] Lobby check, round two: the BOOSTED badge shows on all eight new boost tiles (one tile each) and the Player-favoured tab lists all eight.
 - [x] `tools/simulate-all.mjs`: runs every simulator and checks each exact README figure against its output at the README's own precision. First full run: 92 pass, 0 fail, 0 error, 10 rows with no exact figure. Two early failures (Baccarat and Ladder) were the checker comparing at four decimals against two-decimal README figures; both now pass.
-- [ ] A scatter slot with a wild symbol (the wild counts as a cherry and doubles the win), enumerated over all 8,000 reel stops.
+- [x] Dropped: a scatter slot with a wild that counts as a cherry. With two wilds per strip, the three-cherry pay must be under 1× for the return to reach 96%, or the six-cherry pay goes past 180×; with one wild, five cherries pay nothing. Neither is a game a player would want, so the idea is recorded as a dead end.
+- [x] Dropped: Dice Climb (a push-your-luck ladder on dice). Ladder already holds a 4-in-5 rung chance with cash-out after any rung; dice odds would be the same mechanic, a near-duplicate.
 - [x] Longest Run Boost: player-favoured, runs pay 1.3×, 3.2× and 3.42×, exactly 102.0000% (the earlier 3.6× figure would have given 103.1%).
-- [ ] A dice-and-coins hybrid: roll one die and flip one coin, pay on the pair (the coin's face and the die's parity), enumerated over all 12 outcomes.
+- [x] Dropped: the dice-and-coin parity match. It is Heads and High with a die, so a near-duplicate.
 - [x] A coin game with a tiered streak pay, after checking Coin Streak and Triple Heads so it is not a near-duplicate. (Longest Run: pays by the longest run of heads, not a cash-out.)
+- [ ] Quad Heads Boost: four coins, all heads pays 15.32× profit (16.32× back), which is exactly 102.0000%. The coin games have no boost yet; they need the shared-screen refactor first.
+- [ ] Exactly Two Boost: three coins, exactly two heads pays 1.72× profit (2.72× back), exactly 102.0000%.
+- [ ] Coin Match Three Boost: three coins, all the same pays 3.08× profit (4.08× back), exactly 102.0000%.
 - [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
 
 ## Merging
