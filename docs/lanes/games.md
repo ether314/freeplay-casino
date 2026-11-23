@@ -190,7 +190,10 @@ in the lobby and its simulator matches the README.
 - [x] Suit Hunt Boost: exactly 102.0000% at 3.08:1 profit (13/52 × 4.08).
 - [x] Ace or King Boost: exactly 102.0000% at 5.63:1 profit (8/52 × 6.63).
 - [x] `tools/check-sfx.mjs`: every sound name the games call exists in `js/audio.js`. Passes (20 names); a misspelled name fails it (checked with a deliberate typo).
-- [ ] Win banner on Lucky Doubles (DOUBLE SIX) and Low Dice (SNAKE EYES): both show the full-screen banner on some wins, which covers the Roll button for about four seconds. Decide with a headless run whether to gate them at 10× like Ace or King and Suit Hunt.
+- [x] Win banner on Lucky Doubles (DOUBLE SIX) and Low Dice (SNAKE EYES). Decision: keep. The banner fires only on a double six or snake eyes (1 roll in 36), not on every win, so it is a deliberate celebration and the Roll button is covered rarely. Ace or King and Suit Hunt were different: their banner fired on most wins, so they were gated at 10×.
+- [x] Phone width at 320px: all 34 games-lane routes added this session show no sideways overflow (headless, `narrow` check).
+- [ ] Space-key check: on the new table games, pressing Space starts a round (the `onSpace` hotkey), verified in a headless browser.
+- [ ] After the regression pass finishes: the same 320px overflow check over every route in the lobby, reported as a count.
 - [ ] Run `node tools/simulate-all.mjs` after the Heads and Red batch and fix any FAIL; expect 92+ pass.
 - [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
 
