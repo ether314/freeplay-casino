@@ -47,6 +47,10 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Top three bests.** The Arcade page lists the three highest bests, highest first, above the table. Check: seeded
       bests of 42, 300 and 7 show the 300 game first, then the 42 game, then the 7 game.
+- [ ] **Dead centre.** An achievement for a perfect High Striker: score 150 in one game. Check: seeded `arcade.best.strike`
+      of 150 unlocks it, and 149 does not (`achievements.js`, with a fraction on the Progress page).
+- [ ] **Safecracker.** An achievement for cracking Lockpick in three guesses or fewer (80 points or more). Check: seeded
+      `arcade.best.lockpick` of 80 unlocks it, and 70 does not.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -74,6 +78,9 @@ Each item is one cycle and names the check that proves it.
   first-play bonus when the pick is new. The pick bonus is claimed once per day (`pickDay`) and reset progress clears it.
   Checks seed two games played, so neither is a first play and Quick study (five different games) stays locked.
 
+- Achievement XP total: `main` shipped the same feature (`achievementXp`, check `achxp`) while this lane built its own
+  (`achievementXpLine`). The lane kept `main`'s line and check and dropped its copy, so there is one version.
+
 ## Blocked
 
 Nothing is blocked.
@@ -94,9 +101,8 @@ Nothing is blocked.
 
 ## Shipped
 
-- Achievement XP total: the Progress page says how much XP the unlocked achievements have paid, under the achievements
-  heading (`achievementXpLine` in `js/features/progress.js`). Checked by `features.cjs` (achievementxp: 20 for first round
-  and first win; "No XP from achievements yet." with none). Full check: 288 checks pass after this change.
+- Achievement XP total: "20 XP from achievements" under the achievements heading (`achievementXp`, from the definitions).
+  Checked by `features.cjs` (achxp: two 10 XP achievements show 20)
 - Arcade totals: a line above the Arcade table with the total plays and the best points in any game that scores points
   (stack's slabs are left out). Checked by `features.cjs` (arcadetotals: "6 plays · best 300 points"; "No plays yet."
   for a new player). Full check: 283 checks pass after this change.
