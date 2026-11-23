@@ -22,8 +22,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 2. **Screenshot review loop:** `node tools/ui/audit.cjs shots --after <cursor> --count 6 --out <scratchpad>`. Look at
    each image at phone and desktop width, fix what looks wrong (clipping, cramped text, low contrast, awkward spacing),
    then move the cursor below. A full lap over every game is one pass.
-3. **Reduced motion:** with `prefers-reduced-motion` on, no tile hover lift, shine sweep or particle motion in the lobby.
-4. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
+3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
 Review cursor: starpair
 
@@ -42,6 +41,7 @@ Review cursor: starpair
 
 ## Log (one line per pass)
 
+- 2026-11-23: Reduced motion checked in the headless browser with `reducedMotion: 'reduce'`. The ambient gold dust is off (`js/fx.js` checks at start), the global rule in `css/app.css` cuts CSS animations and transitions, and the lobby tile hover still lifted 6px and swept its shine across the tile. Fixed: under reduced motion a hovered tile stays where it is and its shine stays at rest; the gold frame and glow still show the hover. Verified: normal hover unchanged (lift 6px, shine sweeps), reduced hover has no transform on the tile and the shine at -378px (off the edge).
 - 2026-11-23: Keyboard audit added as `node tools/ui/audit.cjs keyboard --report FILE`: Tab through every screen, every visible control must be reached, and each focused control must show an outline. Clean on 173 screens at 1280 px. A positive control (the global focus ring removed in a scratch copy) reports 13 controls on two screens, so the check can fail. A focus test that compares the outline before and after focus was dropped: the selected roulette chip already has a gold outline, so it cannot tell the two states apart.
 - 2026-11-23: Contrast audit added as `node tools/ui/audit.cjs contrast --report FILE` (see `docs/lanes/README.md`). It samples the pixels behind each line, not the CSS colour, because the lobby and most games sit on gradients and art. The first full run flagged real text and was fixed: the roulette zero (green lightened to 4.5:1), the roulette "TOTAL BET" and other muted labels (`--muted` lightened from `#b3a8dc` to `#d0c8f0`), the "NEW"/"BOOSTED"/"FREE PLAY" badges (text darkened). Card suits in the hero art are `aria-hidden` (decoration). Result: clean on 302 screens at 390 and 1280 px.
 - 2026-11-23: Lobby speed tried and not kept. `.tile { content-visibility: auto; contain-intrinsic-size: auto 300px }` with 150 tiles, median of 5 loads: layout and style time fell (390px: 41 to 16 to 23 ms layout; 1280px: 45 to 22 ms), but total task time did not (390px 1783 to 1897-2126 ms; 1280px 2133-2225 to 2003-2288 ms), and the page height moved (390px 48109 to 50207 px; 1280px 16564 to 17085 px). Fails the standing rule (faster and nothing shifts), so the rule is not in `css/app.css`. Benchmark: `$scratchpad/lobby-perf.cjs`.

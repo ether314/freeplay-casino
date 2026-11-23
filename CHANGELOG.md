@@ -1408,6 +1408,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - Lucky Numbers on phones: the numbers are at least 44px (7 columns on 388px and wider phones, 6 on 340 to 387px, 5 below), so they are easier to tap.
 - Roulette on phones: the table is now a vertical table with 44px bets (it was the wide table scaled to half size, with 22px spots): dozens on the left, numbers 1 2 3 in three columns, even-money bets on the right, 0 on top and the 2:1 bets at the bottom.
 - Muted text (hints, labels, footers, the "For adults" line) is a little lighter, so it reads on the purple and brown table backgrounds. The NEW, BOOSTED and FREE PLAY badges have darker text, and the roulette zero is a deeper green, so all of them meet WCAG AA.
+- With reduced motion on, a lobby tile no longer lifts on hover, and its shine no longer sweeps across.
 - New audit mode, `node tools/ui/audit.cjs keyboard`, presses Tab through every screen to check that each control can be reached and shows a focus outline.
 - New audit mode, `node tools/ui/audit.cjs contrast`, checks text against the pixels behind it on the lobby and every game at 390 and 1280 px (see `docs/lanes/README.md`).
 - Keno on phones: the numbers are now at least 44px (7 columns on wide phones, 6 on 345 to 393px, 5 on 320 to 344px), so they are easier to tap. The board is taller and the page scrolls down, never sideways.
