@@ -559,6 +559,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Gem Catch lives:** losing a life (a missed gem or a bomb) plays a buzz.
 - **Quick Draw early tap:** tapping before the green plays a buzz.
 - **Memory mismatch:** a pair that does not match turns back over with a soft card sound.
+- **Whack bombs:** tapping a bomb flashes red and buzzes again, as the score drops.
 - **Crown in a line:** a line the crown wild fills in (with other symbols) plays a coin cue.
 - **Hold & Win music:** the Vault's Hold & Win bonus plays a faster version of Vault Heist while it runs.
 - **Memory matches:** a matched pair in Gem Pairs rings a chime; before, a match was silent.

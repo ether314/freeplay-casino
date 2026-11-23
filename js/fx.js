@@ -231,6 +231,7 @@ addEventListener('hashchange', () => {
 // Every mini-game draws into the shared frame (js/minigames/frame.js): a `.mg-score` that holds the points and a
 // `.mg-overlay` that is hidden while a round runs. Watching those two means no mini-game needs its own hook. Points
 // going up is a hit; going down is a penalty (a bomb, a missed gem, a wrong pair); the overlay returning ends the round.
+let penaltyUntil = 0; // set by a tap on a bomb hole (whack): a score drop just after it is a penalty
 let mgLast = null; // the last score seen on the mounted mini-game, or null when none is mounted
 let mgRunning = false;
 const mgPop = (el, cls) => {
@@ -270,8 +271,13 @@ new MutationObserver((records) => {
       sfx(n - mgLast >= 25 ? 'chime' : 'coin', 3);
       mgPop(sc, 'mg-pop');
     } else if (n > 0) {
-      // a drop is neutral: a slow reaction and a whack bomb both lower the score, and the watcher cannot tell them apart
-      sfx('click');
+      // a drop is neutral, unless a tap just landed on a bomb (whack's bomb costs points: the flash and the buzz)
+      if (performance.now() < penaltyUntil) {
+        sfx('lose');
+        mgPop(sc, 'mg-hurt');
+      } else {
+        sfx('click');
+      }
     }
   }
   mgLast = n;
@@ -351,6 +357,12 @@ new MutationObserver(() => {
   if (heartsShown !== null && n < heartsShown) sfx('bust');
   heartsShown = n;
 }).observe(document.body, { subtree: true, childList: true, characterData: true });
+
+// whack: a tap on a hole with a bomb in it marks the next score drop as a penalty
+document.addEventListener('pointerdown', (e) => {
+  const hole = e.target?.closest?.('.wg-hole');
+  if (hole && hole.querySelector('.wg-item.bomb')) penaltyUntil = performance.now() + 400;
+}, true);
 
 // ---- stack: a thud when a slab is dropped (a press or Space on the stack route) ----
 // The slab's landing shows in the score (a pop); this adds the drop itself, so every press has a sound.
