@@ -213,7 +213,8 @@ Open, in order:
     0.39. Every new effect goes through `sfx`, which checks the setting.
 19. OPEN: the bonus trigger on the slots. Check that a scatter or bonus that starts a feature plays the bonus sound on the
     cabinet (Gem Rush and the Sins), the way the Vault's Hold & Win does.
-20. OPEN: hover tick on the achievement rows of the progress page (`.pg-ach`), so the list responds like the lobby tiles.
+20. DONE (2026-11-23): a soft tick on mouse hover over an achievement row (`.pg-ach`), like the lobby tiles. Measured on a
+    real row: tick peak 0.065 against a silent baseline near 0.02.
 21. DONE (2026-11-23): an XP claim on the progress page (the daily bonus or today's challenge) plays a coin and 8 sparkles.
     Checked on the real "Claim 25 XP" button: coin peak 0.29, 8 sparks.
 

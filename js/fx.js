@@ -299,7 +299,7 @@ const NAV_CLICK = '.tile, .filter, .pg-page button, .pg-page a, .pg-card a';
 let hoverTile = null;
 document.addEventListener('pointerover', (e) => {
   if (e.pointerType !== 'mouse') return;
-  const tile = e.target.closest?.('.tile');
+  const tile = e.target.closest?.('.tile, .pg-ach');
   if (!tile || tile === hoverTile) return;
   hoverTile = tile;
   sfx('tick');
