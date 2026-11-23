@@ -2,13 +2,13 @@
 // chip history and settings. Everything here is local and play money: XP and points never become tokens.
 import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
-import { ACHIEVEMENTS, achievementCount } from './achievements.js';
-import { challengesFor, weekStart } from './weekly.js';
+import { ACHIEVEMENTS, achievementCount, achievementProgress } from './achievements.js';
+import { challengesFor, daysLeftInWeek, weekStart } from './weekly.js';
 import { levelTitle } from './levels.js';
 
-const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch', echo: 'Gem Echo', strike: 'High Striker', lockpick: 'Lockpick' };
-const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick'];
-const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points', catch: 'points', echo: 'points', strike: 'points', lockpick: 'points' };
+const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch', echo: 'Gem Echo', strike: 'High Striker', lockpick: 'Lockpick', dig: 'Gem Dig' };
+const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
+const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points', catch: 'points', echo: 'points', strike: 'points', lockpick: 'points', dig: 'points' };
 const KIND = { bet: 'Bet', win: 'Won', claim: 'Daily tokens' };
 
 
@@ -31,6 +31,11 @@ export function recentAchievements(unlocked, defs = ACHIEVEMENTS, n = 3) {
     .slice(0, n);
 }
 
+/** The first locked achievement in list order, or null when all are unlocked. Pure. */
+export function nextAchievement(unlocked, defs = ACHIEVEMENTS) {
+  return defs.find((a) => !unlocked[a.id]) || null;
+}
+
 export function dailyTotals(history) {
   const byDay = new Map();
   for (const e of history) {
@@ -48,6 +53,10 @@ export function dailyTotals(history) {
 }
 
 /** This week's three challenges: progress toward each, and a claim button once its goal is met. Each is claimed once. */
+function daysLeftLabel(n) {
+  return n === 1 ? 'Last day to finish this week’s challenges.' : `${n} days left to finish this week’s challenges.`;
+}
+
 function weeklySection() {
   const start = store.getState().week.start || weekStart();
   const fmtValue = (c, v) => (c.key === 'wagered' ? fmt(v) : String(v));
@@ -73,6 +82,7 @@ function weeklySection() {
     glance,
     h('h3', { class: 'pg-h3', text: "This week's challenges" }),
     h('p', { class: 'muted small', text: 'Three a week, the same for everyone on the same week. Missing a week costs nothing, and each one pays its XP once.' }),
+    h('p', { class: 'muted small pg-days-left', text: daysLeftLabel(daysLeftInWeek()) }),
     h('ul', { class: 'pg-weekly-list' }, rows));
 }
 
@@ -98,20 +108,29 @@ function dailyLine() {
   return store.canClaimDailyBonus() ? 'Ready: claim your daily XP bonus' : 'Claimed today. The next bonus is tomorrow.';
 }
 
+/** XP still needed to reach the next level. Pure given the store's level table. */
+export function xpToNext(xp) {
+  return store.xpForLevel(store.levelFor(xp) + 1) - xp;
+}
+
 /** Compact card for the lobby. Returns { el, dispose } so the lobby can stop listening when it unmounts. */
 export function progressCard() {
   const levelEl = h('strong', { class: 'pg-level' });
   const bar = h('i');
   const line = h('p', { class: 'muted small' });
+  const recap = h('p', { class: 'pg-recap small' });
   const nextLine = h('p', { class: 'pg-next small' });
+  const xpLine = h('p', { class: 'muted small' });
   const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
   const render = () => {
     const st = store.getState();
     const lb = levelBar(st.xp);
     levelEl.textContent = `Level ${lb.level} · ${levelTitle(lb.level)}`;
     bar.style.width = lb.pct + '%';
+    xpLine.textContent = `${xpToNext(st.xp)} XP to level ${lb.level + 1}`;
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
+    recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;
     nextLine.textContent = next ? `Next: ${next.name}. ${next.text}` : 'Every achievement is unlocked.';
     const last = st.lastGame;
     continueLink.hidden = !last;
@@ -127,7 +146,9 @@ export function progressCard() {
     { class: 'pg-card', 'aria-label': 'Your progress' },
     h('div', { class: 'pg-card-top' }, h('span', { class: 'pg-eyebrow', text: 'YOUR PROGRESS' }), levelEl),
     h('div', { class: 'pg-bar', role: 'presentation' }, bar),
+    xpLine,
     line,
+    recap,
     nextLine,
     continueLink,
     h('a', { class: 'btn btn-ghost pg-open', href: '#/progress', text: 'Achievements, chip history and settings' }),
@@ -167,7 +188,7 @@ export function mount(root, ctx) {
         { class: 'pg-ach' + (when ? ' on' : '') },
         h('strong', { text: a.name }),
         h('span', { class: 'muted small', text: a.text }),
-        h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${new Date(when).toLocaleDateString()} · +${a.xp} XP` : `Locked · ${a.xp} XP` }),
+        h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${new Date(when).toLocaleDateString()} · +${a.xp} XP` : (() => { const pr = achievementProgress(a.id, st); return pr ? `Locked · ${pr.text} · ${a.xp} XP` : `Locked · ${a.xp} XP`; })() }),
       );
     });
 
@@ -244,6 +265,7 @@ export function mount(root, ctx) {
         h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' })),
       ),
       weeklySection(),
+      nextHint(st),
       h('h3', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
       h(
         'div',
@@ -291,6 +313,15 @@ export function mount(root, ctx) {
         h('label', { class: 'btn btn-ghost pg-import' }, 'Import progress', h('input', { type: 'file', accept: 'application/json,.json', 'aria-label': 'Import a progress file', hidden: true, onchange: importProgressFile })),
         h('span', { class: 'muted small', text: 'Save your XP, achievements, bests, history and challenges to a file, or restore them from one. A file never changes your balance, limits or breaks.' })),
       h('div', { class: 'pg-setting' }, h('button', { class: 'btn btn-ghost', text: 'Reset progress…', onclick: confirmReset }), h('span', { class: 'muted small', text: 'Clears XP, level, chip history, arcade bests and today’s bonus. Keeps your balance, limits, breaks, lifetime stats and achievements.' })),
+    );
+  }
+
+  function nextHint(st) {
+    const a = nextAchievement(st.achievements);
+    return h(
+      'p',
+      { class: 'pg-next muted small' },
+      a ? `Next: ${a.name}. ${a.text} +${a.xp} XP.` : 'Every achievement is unlocked.',
     );
   }
 

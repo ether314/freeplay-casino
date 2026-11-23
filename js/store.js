@@ -26,6 +26,7 @@ export const levelFor = (xp) => Math.floor(Math.sqrt(Math.max(0, xp) / 25)) + 1;
 export const xpForLevel = (level) => 25 * (level - 1) ** 2;
 
 import { weekStart } from './features/weekly.js';
+import { dailyPickId, PICK_XP } from './features/pick.js';
 
 const freshWeek = () => ({ start: weekStart(), rounds: 0, payouts: 0, wagered: 0, claimed: [] });
 
@@ -50,6 +51,7 @@ const fresh = () => ({
   challengeDay: null, // the day today's challenge was claimed
   chestDay: null, // the day the daily chest was opened
   lastGame: null, // the mini-game played most recently, for the lobby's Continue link
+  pickDay: null, // the day today's arcade pick bonus was claimed
   week: freshWeek(), // this calendar week's counters for the weekly challenges, and the ids already claimed
   games: {}, // lifetime tallies per game id: { rounds, wagered, won, biggest }. Lifetime stats, so reset progress keeps them.
   settings: { reducedEffects: false, quietToasts: false }, // mini-games: fewer flashes and shakes (the system reduce-motion setting is always honoured too)
@@ -98,6 +100,7 @@ function sanitize(raw, base) {
   out.challengeDay = raw.challengeDay == null ? null : day(raw.challengeDay, null);
   out.chestDay = raw.chestDay == null ? null : day(raw.chestDay, null);
   out.lastGame = typeof raw.lastGame === 'string' && raw.lastGame.length < 40 ? raw.lastGame : null;
+  out.pickDay = raw.pickDay == null ? null : day(raw.pickDay, null);
   out.stats = { ...base.stats };
   if (isObj(raw.stats)) for (const k of Object.keys(base.stats)) out.stats[k] = num(raw.stats[k], base.stats[k], 0);
   out.arcade = { best: {}, plays: 0, counts: {}, recent: {} };
@@ -146,6 +149,8 @@ let state = load();
 let currentGame = null; // which game or mini-game is open, so chip history can say where a bet was placed
 const listeners = new Set();
 const session = { wagered: 0, won: 0, rounds: 0, seconds: 0, lastRealityAt: 0, fast: 0, auto: 0 };
+// The XP at the start of this visit, so the lobby can say what this visit has added. A reload starts it again.
+let sessionStartXp = state.xp;
 let unsavedSeconds = 0;
 
 function save() {
@@ -165,6 +170,8 @@ function log(k, a) {
 
 export const getState = () => rollover(state);
 export const getSession = () => ({ ...session, net: session.won - session.wagered });
+/** XP added since this page loaded (never negative: a reset starts the count again). */
+export const sessionXp = () => Math.max(0, state.xp - sessionStartXp);
 export function subscribe(fn) {
   listeners.add(fn);
   return () => listeners.delete(fn);
@@ -373,16 +380,18 @@ export function recordArcade(gameId, score, xp) {
   const prev = state.arcade.best[gameId] ?? 0;
   const first = !((state.arcade.counts || {})[gameId] > 0);
   state.lastGame = gameId;
+  const pickBonus = gameId === dailyPickId(today()) && rollover(state).pickDay !== today() ? PICK_XP : 0;
+  if (pickBonus) state.pickDay = today();
   const bonus = first ? FIRST_PLAY_XP : 0;
   const newBest = score > prev;
   state.arcade.best[gameId] = Math.max(prev, score);
   state.arcade.plays += 1;
   state.arcade.counts = { ...(state.arcade.counts || {}), [gameId]: ((state.arcade.counts || {})[gameId] || 0) + 1 };
   state.arcade.recent = { ...(state.arcade.recent || {}), [gameId]: [...((state.arcade.recent || {})[gameId] || []), score].slice(-5) };
-  state.xp += xp + bonus;
+  state.xp += xp + bonus + pickBonus;
   save();
   emit();
-  return { newBest, best: state.arcade.best[gameId], first, bonus };
+  return { newBest, best: state.arcade.best[gameId], first, bonus, pick: pickBonus };
 }
 
 export function setSetting(key, value) {
@@ -394,10 +403,12 @@ export function setSetting(key, value) {
 /** Clears XP and level, chip history, arcade bests and the daily bonus day. Keeps the balance, limits, breaks,
  *  lifetime stats and achievements, so this cannot be used to get around the self-limits. */
 export function resetProgress() {
+  sessionStartXp = 0;
   state.xp = 0;
   state.history = [];
   state.arcade = { best: {}, plays: 0, counts: {}, recent: {} };
   state.lastGame = null;
+  state.pickDay = null;
   state.dailyBonusDay = null;
   state.challengeDay = null;
   state.chestDay = null;

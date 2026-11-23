@@ -43,13 +43,23 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Achievement progress.** A locked count-based achievement shows its progress ("12 of 100 rounds"). Check: seeded
-      rounds show the right fraction on the Regular and Old hand cards; a met goal shows as unlocked, not as a fraction.
-- [ ] **Session recap.** The lobby card shows what this visit has added so far ("This visit: +40 XP, 6 rounds"), reset when
-      the page is reloaded fresh. Check: seeded session counters show; a reload starts the recap from zero.
-- [ ] **Gem Dig.** New mini-game: a 5×5 field of cells with three hidden gems; dig cells with 12 digs. A gem is worth 30,
-      a dig that finds nothing costs nothing. Check: a scripted dig on the known gem cells scores 90, and a dig that
-      finds nothing adds nothing.
+- [ ] **Best on the lobby tile.** Each mini-game's lobby tile shows its own best ("Best 120") from `store.arcade.best`, so
+      a returning player sees the target before opening the game. Check: `ONLY=lobby,whack` in `features.cjs`, with a
+      best seeded for one game, and the tile text shows it; the other tiles show nothing extra.
+- [ ] **Style the Arcade pick.** `.arcade-pick` has no CSS yet, so "Today's pick" reads as plain text. Give it the
+      lobby's gold accent in `css/minigames.css`, with contrast at 1280 and 390 px (`node tools/ui/audit.cjs contrast`
+      for the arcade route; `node tools/ui/audit.cjs list` gives its id) and no sideways scroll at 320 px.
+- [ ] **Pick on the progress card.** The lobby's progress card names today's pick with a link to it, so the pick is seen
+      without opening the Arcade page. Check: `ONLY=lobby,dailypick` in `features.cjs`, with the card showing the same
+      game `dailyPickId(today)` gives.
+- [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
+      Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Weekly claim reminder.** The lobby card says how many weekly challenges are done and waiting to be claimed.
+      Check: seeded weekly progress for one finished challenge shows "1 ready to claim"; none shows nothing.
+- [ ] **Chests opened.** The Progress page shows the lifetime chest count next to the daily chest. Check: seeded
+      `stats.chests` of 12 shows "12 chests opened".
+- [ ] **Unplayed filter.** The Arcade page can show only the mini-games not played yet. Check: seeded counts with two
+      games played leave the other seven rows; with the filter off, all nine show.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -68,6 +78,10 @@ Each item is one cycle and names the check that proves it.
 - Each mini-game's lobby badge lives in its own `GAMES` entry (`badge: 'FREE PLAY'`), not in the lobby's `BADGE` map.
 - Checks that need a person (how a game feels, a real phone) are follow-ups in `REVIEW.md`. They do not gate anything.
 - Achievements stay when progress is reset; XP, level, history, arcade bests and the bonus and challenge days are cleared.
+- Today's pick cycles through the nine mini-games in order, one a day (`js/features/pick.js`), rather than picking the
+  least played. Least played would change with every play and make the pick look random. The +10 XP is on top of the
+  first-play bonus when the pick is new. The pick bonus is claimed once per day (`pickDay`) and reset progress clears it.
+  Checks seed two games played, so neither is a first play and Quick study (five different games) stays locked.
 
 ## Blocked
 
@@ -75,6 +89,11 @@ Nothing is blocked.
 
 ## Whole-lobby runs
 
+- 2026-11-23 20:57 (local, on the features lane after `a63d835`): 203 routes, no page errors, 0 errors reported under
+  strict mode. 29 routes registered no clicks: acehunt, acehuntboost, aceorking, aceorkingboost, bingo, coinpusher,
+  doublepick, doublepickboost, gembreaker, gemswap, marbles, pachinko, penalty, pickcolor, pickcolorboost, pickrank,
+  pickrankboost, picksuit, picksuitboost, pickthree, pickthreeboost, roulette, suithunt, suithuntboost, topcard,
+  topcardboost, triplepick, triplepickboost.
 - 2026-11-23 (main at 7c20327): 167 routes, no page errors, 408 seconds with 12 at once. The same 13 routes registered no
   clicks (roulette, gembreaker, bingo, marbles, penalty, gemswap, pachinko, coinpusher, pickthree, acehunt, suithunt,
   topcard, aceorking): the smoke script finds no action button on them, so they load without being played.
@@ -84,6 +103,29 @@ Nothing is blocked.
 
 ## Shipped
 
+- Today's arcade pick: one mini-game is today's pick. The Arcade page names it, and its first play each day adds 10 XP
+  (`js/features/pick.js`, `recordArcade` in `js/store.js`). Checked by `features.cjs` (dailypick: the pick is a
+  mini-game and the same for a day; it adds 10 XP once a day; another game adds none). Full check: 261 checks pass
+  (`ALL PASSED`, about 84 seconds at six at a time); `BREAK=best` fails 2 checks on the whack scenario, as it should.
+- Gem Dig: a new mini-game. Three gems are hidden in a 5 × 5 field; dig twelve times at most. A gem scores 30 and an
+  empty cell costs only the dig. The gems left are revealed at the end (`js/minigames/dig.js`). Checked by `features.cjs`
+  (dig: every gem shown at the end; 30 per gem found; no more than twelve digs; best survives a reload; no token change)
+- Quick study: an achievement for playing five different mini-games (20 XP), with a progress line (`achievements.js`).
+  Checked by `features.cjs` (quickstudy: five different mini-games unlock it, four do not)
+- Days left this week: the weekly challenges say how many days are left, counting today (`daysLeftInWeek` in
+  `js/features/weekly.js`). Checked by `features.cjs` (daysleft: Monday gives 7, Wednesday 5, Sunday 1; the line shows)
+- Session recap: the lobby card says "This visit: +N XP, M rounds" for the current page load; a reload starts it
+  from zero, and a progress reset does too. Checked by `features.cjs` (sessionrecap: fresh visit +0; XP earned shows;
+  a reload starts again)
+- XP to next level on the lobby card: "25 XP to level 2" under the level bar (`xpToNext` in `js/features/progress.js`).
+  Checked by `features.cjs` (xptonext: 0, 24, 25 and 100 XP give 25, 1, 75 and 125)
+- Next achievement hint: the Progress page names the first locked achievement, what it needs and its XP (`nextAchievement`
+  in `js/features/progress.js`), or says all are unlocked. Checked by `features.cjs` (nexthint: with the first round
+  unlocked the hint names Winner; with nothing unlocked it names First round)
+- Achievement progress: a locked count-based achievement shows how far it has got ("12 of 100 rounds", money goals in
+  money, time in minutes). A met goal unlocks through the normal check, so it shows as unlocked. Checked by `features.cjs`
+  (achprogress: a locked count shows its fraction; large goals grouped; money in money; time in minutes; a met goal is
+  unlocked)
 - Recent achievements: the three newest unlocks on the Progress page, newest first (`recentAchievements` in
   `js/features/progress.js`). With none, the line says so. Checked by `features.cjs` (recent: seeded times show the newest
   three in order; with none, the line says so)

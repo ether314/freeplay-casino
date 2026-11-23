@@ -2,6 +2,7 @@
 // It suggests the least-played one, so there is always a next game to try. Points and XP only; nothing here touches tokens.
 import * as store from '../store.js';
 import { h } from '../ui.js';
+import { dailyPickId, PICK_XP } from './pick.js';
 
 export const ARCADE_GAMES = [
   { id: 'whack', name: 'Whack-a-Gem', unit: 'points', blurb: '30 seconds, nine holes' },
@@ -12,6 +13,7 @@ export const ARCADE_GAMES = [
   { id: 'echo', name: 'Gem Echo', unit: 'points', blurb: 'Repeat the gems, one more each round' },
   { id: 'strike', name: 'High Striker', unit: 'points', blurb: 'Stop the marker near the middle, five swings' },
   { id: 'lockpick', name: 'Lockpick', unit: 'points', blurb: 'Crack the three-digit code in ten guesses' },
+  { id: 'dig', name: 'Gem Dig', unit: 'points', blurb: 'Dig three hidden gems in twelve digs' },
 ];
 
 /** The game with the fewest plays. Ties go to the earlier game in the list, so the choice is stable. */
@@ -37,6 +39,7 @@ export function mount(root) {
     h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }),
     h('header', { class: 'pg-head' }, h('h2', { text: 'Arcade' }), h('p', { class: 'muted', text: `Points and XP only. Nothing here uses dollar tokens. The first time you play each game pays ${store.FIRST_PLAY_XP} XP.` })),
     h('p', { class: 'arcade-next' }, 'Try next: ', h('a', { href: '#/' + pick.id, text: pick.name }), ` (played ${counts[pick.id] || 0} times)`),
+    h('p', { class: 'arcade-pick' }, `Today's pick: ${ARCADE_GAMES.find((g) => g.id === dailyPickId(store.today())).name}. Play it today for +${PICK_XP} XP, once.`),
     h('div', { class: 'pg-table-wrap pg-arcade' }, h('table', { class: 'pg-table' },
       h('thead', {}, h('tr', {}, h('th', { text: 'Game' }), h('th', { class: 'num', text: 'Best' }), h('th', { class: 'num', text: 'Plays' }), h('th', { class: 'num', text: 'Last five' }))),
       h('tbody', {}, rows)))));

@@ -1,0 +1,112 @@
+// Gem Dig: three gems are hidden in a 5 × 5 field. Dig a cell: a gem scores 30 points, and an empty cell costs nothing but
+// one of your twelve digs. The round ends when the digs run out or the three gems are found; the gems left are then shown.
+// Points and XP only. Nothing here touches the dollar-token balance.
+import * as store from '../store.js';
+import { h } from '../ui.js';
+import { frame } from './frame.js';
+import * as cue from './cue.js';
+
+const ID = 'dig';
+const SIZE = 5;
+const CELLS = SIZE * SIZE;
+const GEMS = 3;
+const DIGS = 12;
+const GEM_POINTS = 30;
+
+/** Points for finding `found` gems. */
+export const digScore = (found) => found * GEM_POINTS;
+/** The most a game can score: all three gems. */
+export const PERFECT = digScore(GEMS);
+
+/** Three different cells, chosen at random. */
+export function placeGems(rand = Math.random) {
+  const gems = new Set();
+  while (gems.size < GEMS) gems.add(Math.floor(rand() * CELLS));
+  return gems;
+}
+
+export function mount(root, ctx) {
+  const fr = frame({
+    title: 'Gem Dig',
+    rules: 'Three gems are hidden in a 5 × 5 field. Dig a cell: a gem scores 30 points, and an empty cell costs nothing but one of your twelve digs. With the keyboard, Tab to a cell and press Enter.',
+  });
+  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
+  root.append(fr.el);
+  fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
+  fr.time.textContent = '';
+
+  const status = h('p', { class: 'gd-status', 'aria-live': 'polite', text: '' });
+  const cells = Array.from({ length: CELLS }, (_, i) =>
+    h('button', { class: 'gd-cell', 'aria-label': `Cell ${Math.floor(i / SIZE) + 1}, ${(i % SIZE) + 1}`, onclick: () => dig(i) }));
+  fr.board.append(status, h('div', { class: 'gd-grid' }, cells));
+
+  let gems = new Set();
+  let digs = 0;
+  let found = 0;
+  let live = false;
+
+  function dig(i) {
+    if (!live || cells[i].disabled) return;
+    cells[i].disabled = true;
+    digs += 1;
+    if (gems.has(i)) {
+      found += 1;
+      cells[i].classList.add('gd-found');
+      cue.hit();
+    } else {
+      cells[i].classList.add('gd-empty');
+      cue.miss();
+    }
+    fr.score.textContent = String(digScore(found));
+    status.textContent = `${DIGS - digs} ${DIGS - digs === 1 ? 'dig' : 'digs'} left. ${GEMS - found} ${GEMS - found === 1 ? 'gem' : 'gems'} to find.`;
+    if (found === GEMS || digs === DIGS) end();
+  }
+
+  function end() {
+    live = false;
+    cells.forEach((c) => (c.disabled = true));
+    gems.forEach((i) => {
+      if (!cells[i].classList.contains('gd-found')) cells[i].classList.add('gd-missed');
+    });
+    const points = digScore(found);
+    const xp = 10 + Math.min(40, Math.floor(points / 10));
+    const r = store.recordArcade(ID, points, xp);
+    fr.best.textContent = String(r.best);
+    fr.score.textContent = String(points);
+    status.textContent = found === GEMS ? 'All three gems found.' : `${found} of ${GEMS} found. The rest are shown.`;
+    cue.finish(points > 0);
+    if (r.newBest && points > 0) cue.best();
+    fr.show(found === GEMS ? 'All three gems' : 'Dig over', `You found ${found} of ${GEMS} gems: ${points} points and ${xp} XP.`, [
+      { label: 'Play again', primary: true, onClick: start },
+      { label: 'Lobby', onClick: () => (location.hash = '#/') },
+    ]);
+  }
+
+  function start() {
+    if (!ctx.ensurePlayable()) return;
+    gems = placeGems();
+    digs = 0;
+    found = 0;
+    live = true;
+    cells.forEach((c) => {
+      c.disabled = false;
+      c.className = 'gd-cell';
+    });
+    fr.hide();
+    fr.score.textContent = '0';
+    status.textContent = `${DIGS} digs. ${GEMS} gems to find.`;
+  }
+
+  status.textContent = `${DIGS} digs. ${GEMS} gems hidden in the field.`;
+  fr.show('Gem Dig', 'Dig the field for three hidden gems. You have twelve digs. Empty cells cost nothing but a dig.', [{ label: 'Start', primary: true, onClick: start }]);
+
+  return {
+    unmount() {
+      live = false;
+    },
+  };
+}
+
+/** Tile art for the lobby: a field of cells with one gem uncovered. */
+export const art = () =>
+  h('div', { class: 'art art-dig' }, h('div', { class: 'art-rays' }), h('div', { class: 'gd-tile' }, Array.from({ length: 9 }, (_, i) => h('span', { class: i === 4 ? 'gd-tile-gem' : '' }))));

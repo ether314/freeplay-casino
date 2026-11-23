@@ -1,0 +1,38 @@
+// Checks that each lobby game is listed once. Catches the duplicate-entry mistake: the same game id in GAMES twice,
+// the same module imported under two names, a TRACK_FOR key set twice, or a BADGE key set twice. Exits 1 on a duplicate.
+// Usage: node tools/check-unique.mjs
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const problems = [];
+
+/** Reports every value that appears more than once in a list. */
+function dupes(label, values) {
+  const seen = new Map();
+  for (const v of values) seen.set(v, (seen.get(v) || 0) + 1);
+  for (const [v, n] of seen) if (n > 1) problems.push(`${label}: '${v}' appears ${n} times`);
+  return seen.size;
+}
+
+const main = read('js/main.js');
+const lobby = read('js/lobby.js');
+
+const ids = [...main.matchAll(/\{ id: '([a-z0-9]+)'/g)].map((m) => m[1]);
+const modules = [...main.matchAll(/^import \* as \w+ from '(\.\/games\/[^']+)';/gm)].map((m) => m[1]);
+const tracks = [...main.matchAll(/^TRACK_FOR\.([a-z0-9]+) = /gm)].map((m) => m[1]);
+const badgeBlock = lobby.match(/const BADGE = \{([^}]*)\}/);
+const badges = badgeBlock ? [...badgeBlock[1].matchAll(/([a-z0-9]+): '/g)].map((m) => m[1]) : [];
+
+const nIds = dupes('GAMES id', ids);
+const nModules = dupes('module import', modules);
+dupes('TRACK_FOR key', tracks);
+dupes('BADGE key', badges);
+
+if (problems.length) {
+  for (const p of problems) console.log('FAIL  ' + p);
+  process.exit(1);
+}
+console.log(`every lobby id is listed once: ${nIds} game ids, ${nModules} modules, ${tracks.length} track keys, ${badges.length} badge keys`);

@@ -1031,3 +1031,63 @@
 /* Recent achievements: the three newest unlocks, above the full list. */
 .pg-recent { margin: 8px 0 14px; }
 .pg-recent-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
+
+/* ---- Gem Dig ---- */
+.gd-status {
+  min-height: 1.4em;
+  margin: 0 0 12px;
+  text-align: center;
+  font-weight: 700;
+  color: #ffe28a;
+}
+.gd-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  width: min(100%, 320px);
+  margin: 0 auto;
+}
+.gd-cell {
+  aspect-ratio: 1;
+  border: 2px solid rgba(255, 226, 138, 0.25);
+  border-radius: 10px;
+  cursor: pointer;
+  background: radial-gradient(circle at 50% 40%, #6b4a2a, #3a2412 75%);
+  -webkit-tap-highlight-color: transparent;
+}
+.gd-cell:not(:disabled):hover {
+  border-color: #ffe28a;
+}
+.gd-cell:disabled {
+  cursor: default;
+}
+.gd-cell:focus-visible {
+  outline: 3px solid #ffe28a;
+  outline-offset: 2px;
+}
+.gd-empty {
+  background: radial-gradient(circle at 50% 40%, #4a3320, #241608 75%) !important;
+  opacity: 0.7;
+}
+.gd-found {
+  background: radial-gradient(circle at 35% 30%, #c9ffe0, #22d283 60%, #0d7a48) !important;
+  box-shadow: 0 0 14px #22d283;
+}
+.gd-missed {
+  background: radial-gradient(circle at 35% 30%, #ffe9a8, #b8862a 60%, #5a3d10) !important;
+  opacity: 0.45;
+}
+.art-dig .gd-tile {
+  position: absolute;
+  inset: 22%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6%;
+}
+.art-dig .gd-tile span {
+  border-radius: 6px;
+  background: #3a2412;
+}
+.art-dig .gd-tile-gem {
+  background: radial-gradient(circle at 35% 30%, #c9ffe0, #22d283 60%, #0d7a48) !important;
+}

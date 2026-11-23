@@ -79,8 +79,10 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Pick a Suit Boost (player-favoured) | Pick a Suit at 102%: both cards your suit pays 16.34:1 (stake back too) | 102.0000% exact (`node tools/simulate-picksuit.mjs`, enumerates all 4 suits and 2,652 ordered pairs) |
 | Pick a Color | Choose red or black; two cards are drawn from a fresh deck; both your color (650 of 2,652 ordered pairs, about 1 in 4) pays 2.92:1 (stake back too); anything else loses | 96.0784% exact (`node tools/simulate-pickcolor.mjs`, enumerates both colors and 2,652 ordered pairs) |
 | Pick a Color Boost (player-favored) | Pick a Color at the closest two-decimal pay to 102%: both cards your color pays 3.16:1 (stake back too) | 101.9608% exact (`node tools/simulate-pickcolor.mjs`, enumerates both colors and 2,652 ordered pairs) |
-| Red Dog | Two cards are dealt face up; a pair or two neighbours push; otherwise a third card wins if its rank lies strictly between them, paying by the ranks between (8.17:1 for one down to 0.2:1 for eleven); anything else loses | 96.0007% exact (`node tools/simulate-reddog.mjs`, enumerates every deal) |
-| Red Dog Boost (player-favored) | Red Dog with the one-rank-between pay at 13.82:1: 102.0001% exact (`node tools/simulate-reddog.mjs`, enumerates every deal) |
+| Rock Paper Scissors | Pick rock, paper or scissors against a random house hand; a win pays 0.88:1 (stake back too), a tie returns the stake, a loss loses it | 96.0000% exact (`node tools/simulate-rps.mjs`, enumerates all nine pairs) |
+| Rock Paper Scissors Boost (player-favored) | The same hands with a win paying 1.06:1: 102.0000% exact (`node tools/simulate-rps.mjs`, enumerates all nine pairs) |
+| 21 Plus Three | Your two cards and the dealer's up card make a three-card poker hand: straight flush 40:1, three of a kind 30:1, straight 9.16:1, flush 5:1; a pair returns the stake (push); anything else loses | 95.9964% exact (`node tools/simulate-plus3.mjs`, enumerates all 132,600 deals) |
+| 21 Plus Three Boost (player-favored) | The same hands with the straight paying 11:1: 101.9910% exact (`node tools/simulate-plus3.mjs`, enumerates all 132,600 deals) |
 | Ace Hunt | One card from a fresh deck. An ace (4 of 52) pays 11.5:1 (stake back too); any other card loses | 96.1538% exact (`node tools/simulate-acehunt.mjs`, enumerates all 52 cards) |
 | Ace Hunt Boost (player-favoured) | One card from a fresh deck; an ace pays 12.26:1 (stake back too), a 102% return | 102.0000% exact (`node tools/simulate-acehunt.mjs`, enumerates all 52 cards) |
 | Suit Hunt | Pick a suit; one card is drawn from a fresh deck. Your suit (13 of 52) pays 2.84:1 (stake back too); any other card loses | 96.0000% exact (`node tools/simulate-suithunt.mjs`, every card for every suit) |
@@ -307,7 +309,6 @@ All original, synthesized live in the browser with the Web Audio API (`js/audio.
 
 - **Daily tokens, once a day, no instant refill.** The balance tops up to ₿100.00 when you collect.
   Hit zero and you are done until tomorrow.
-- **Get more tokens on request.** A "GET ₿500.00 MORE" button in the lobby adds tokens at any time, with no limit and no cooldown.
 - **Daily round limit** (default 300). Lowering it works immediately; raising it only takes effect tomorrow.
 - **Reality check** every 20 minutes of play, with "I am done for today" as the first option.
 - **Take a break** (30 minutes, 2 hours, rest of today) locks every table.

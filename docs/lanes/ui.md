@@ -24,16 +24,19 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 2 backlog (each item names its check; take them in order)
+## Section 3 backlog (each item names its check; take them in order)
 
-4. **Review lap 4 from `bothbigboost`.** Check: `shots --after bothbigboost --count 6` at 390 and 1280 px, look at
-   each, fix what is wrong, and move the cursor. A lap with nothing to fix still records what was looked at.
-5. **Keyboard pass at phone width.** Check: `node tools/ui/audit.cjs keyboard --widths 390 --report FILE` is clean, or each
-   finding is fixed in `css/app.css` (a focus outline that a game removed, or a control Tab does not reach).
-6. **One command for every audit.** Check: `node tools/ui/audit.cjs all --report FILE` runs the layout, contrast and
-   keyboard checks in turn and exits 1 if any of them has a finding, so a lane can run it before a push.
+4. **Review lap 5 from `samehalfboost`.** (see the cursor below; the same check as the standing item 2.)
+5. **Minigame headers vs game headers.** Check: `shots --ids lockpick,pickrank,wheel --widths 1024 --folds 1`: the minigame
+   header (`.mg-head`, a pill back button and no subtitle line) looks different from the game header (`.game-head`). Decide
+   whether to match them with a rule in `css/app.css`, or to leave the minigame style; either way write the decision here.
+7. **Sound panel: keyboard path.** Check: with the options button focused, Enter opens the panel; Tab moves into its
+   checkboxes and the volume slider with a visible focus outline; Escape closes it and returns focus to the options button.
+8. **Toast on phones.** Check: at 390 px, trigger a toast (for example a Quick pick on Keno or a Clear with bets placed), take
+   a screenshot during the toast: it must not cover the main action button (Roll, Spin, Deal, Flip) or the bet row.
 
-Review cursor: bothbigboost
+
+Review cursor: samehalfboost
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -50,6 +53,17 @@ Review cursor: bothbigboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Sound panel on phones (item 6): opens under the top bar at 320 and 390 px, clear of "Your numbers". Escape did not close it; added one shared-file listener in `js/main.js` (Escape closes the panel and returns focus to the options button). Retested: closes at both widths.
+- 2026-11-23: Section 3 items done: tile art at 320 px (clean: badges, art and PLAY inside the frames; the filter chips wrap into a ragged set of rows, which is acceptable); lobby Tab order (219 controls reached in order, no backward jumps, none missing); game headers at 1024 px (six screens, clean, except the minigame header style noted in item 5).
+- 2026-11-23: Keyboard at 320 px clean on 206 screens (section 3 item 5, done). Small text at 320 px: no visible text under 12 px on any of 205 routes (item 6, done). Items renumbered: lap 5 stays item 4; the new items 5 to 7 are the tile art at 320, the lobby Tab order and the game headers at 1024.
+- 2026-11-23: Contrast at 320 px: clean on 206 screens (section 3 item 8, done). Added items 5 and 6 (keyboard and small text at 320 px).
+- 2026-11-23: Decisions, no code change. (a) "Your numbers" on phones stays right-aligned under the options button, so its edge lines up with the button above it; no overlap at 320 or 390 px. (b) The empty band in the desktop Daily tokens card is the hero's height; "FEATURED TODAY" is anchored to the bottom so its edge lines up with the hero's bottom edge. Both are recorded here and not revisited unless the layout changes.
+- 2026-11-23: Section 3 items 4 and 5 (the "Jump back in" strip at 320, 390 and 1280 px: three chips wrap onto two rows, no sideways scroll, clean; no change needed). Progress card top row wraps on phones so "Level 1 · Newcomer" stays on one line at 320 px (`.pg-card-top`, `.pg-level` in `css/app.css`).
+- 2026-11-23: Tablet lobby (768 and 1024 px) reviewed: clean layout. Found on the way: the lobby's claim card had a "GET ₿500.00 MORE" button (added by commit `ed4d431`), which adds tokens at any time with no limit or cooldown. That is an instant refill, which CLAUDE.md says stays left out, so the button and its README bullet and changelog line are removed (the lobby is this lane's file). Cross-lane, for the features lane: `grantExtraCoins` and `EXTRA_COINS` in `js/store.js` now have no caller and should be deleted there; left in place because the file is not ours.
+- 2026-11-23: Review lap 4 (allsameboost, samehalfboost, sevenorelevenboost, smalldoublesboost, threefacesboost, twofacesboost at 390 and 1280 px): clean. The face pickers in the two-face and three-face games read well with the chosen faces filled gold. Section 2 is done; section 3 is items 5 to 7 above.
+- 2026-11-23: `all` clean on the full set: layout 201 screens, contrast 404 (202 screens at two widths), keyboard 202. Section 2 items 5 and 6 are done. Next section below.
+- 2026-11-23: The first full `all` run found 5 contrast lines. Triage: (a) three horse numbers (`.hr-horse`): the sampled box takes in the horse art's dark outline; the digit stands on gold, cyan or red (5.7:1 or more), so the class is in `CONTRAST_EXEMPT` with that reason. (b) "Try this code" on Lockpick: the game's intro card (`.mg-overlay`, an 82% scrim) is open at load, and the controls under it are covered, not usable. The audit now skips text under an open overlay or modal unless the text is inside that overlay; the overlay's own text is still measured. Retest: clean on both screens. Full `all` run repeated (see the commit).
+- 2026-11-23: Keyboard pass at 390 px: clean on 202 screens (section 2 item 5, done). Added `node tools/ui/audit.cjs all --report FILE`, which runs the layout, contrast and keyboard checks in turn and exits 1 on any finding (about eight minutes; in the background). Positive controls were run for each check earlier (see their log lines); `all` was tested on two screens and is running on the full set.
 - 2026-11-23: Layout audit found the Pick a Rank buttons (`pickrank`, `pickrankboost`, from main): unstyled, 26 by 30 px. Styled as tiles in `css/app.css` (`.pr-rank`, 44px, chosen rank filled gold), same pattern as the Double Pick faces. Audit clean on both screens at 320 and 390 px.
 - 2026-11-23: Hero eyebrow at 320 to 360 px: 11px on two balanced lines in a rounded box (`@media (max-width: 360px)` after the phone rules in `css/app.css`), so the pill clears the coin (the coin sits behind its edge) and no word is left alone. Design choice recorded: the one-line pill was 10px because the line is wider than the card at 320 px. Lobby at 390 px unchanged. Layout audit clean (see the commit).
 - 2026-11-23: Review lap 3 (bigdieboost, bothbigboost, doubleheadsboost, majoritycoinsboost, odddieboost, tripleheadsboost, at 390 and 1280 px): clean on the screens looked at (Double Heads Boost and Majority Coins Boost at 390 px in full). Fix: the game note under the controls ends with one word alone on 32 of 188 games at 390 px ("money." on its own line). `.game p.hint { text-wrap: pretty }` leaves 0 (measured with the orphan script, `SEL='.game p.hint'`).

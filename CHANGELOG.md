@@ -3,7 +3,36 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
-## Art lane: Gem Rush has its own sounds and three tunes
+## Art lane: Gem Rush's frame is a 3D gold ring rendered in Blender
+
+- The gold cabinet frame is now a ring with a rounded profile and 36 bulbs, rendered in Blender (`tools/assets/gemrush-frame.py`, `assets/machine/gemrush-frame.png`). It stretches to any width and keeps its corners and bulbs. The bulbs are part of the picture, so the old dotted border that doubled them is off for this machine; the marquee now flashes on the frame's light while the machine turns, and faster while the last drum is slow.
+- Change: `tools/assets/gemrush-frame.py` (new), `assets/machine/gemrush-frame.png` (new), `css/scene.css` and `css/motion.css` (the machine's frame rules). Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` (the frame uses the rendered image and the file is served). Not checked: the look on a real phone and on a bright screen. A person should look (see `REVIEW.md`).
+
+## Art lane: Gem Rush has five tunes
+
+- Gem Rush picks one of five tunes each time it opens: the Gem Rush Anthem, Crown Rush (a bright G-major march), Jackpot Swing (a shuffle with seventh chords and a vibes lead), Star Scatter Stomp (150 bpm, E minor, four on the floor with a pumping bass) and Velvet Crown (84 bpm, a slow D-minor lounge with a soft pad and a bell lead). Other games keep their track.
+- Change: `js/audio.js` (two tune definitions and the longer picker list; additive).
+- Checked: `tools/playtest/gem-rush-machine.cjs` starts each tune and reads back its title, with no page errors; every melody bar has 16 steps; `tools/check-tracks.mjs` passes. Not checked: how the tunes sound. A person needs to listen (see `REVIEW.md`).
+
+## Art lane: Gem Rush has anticipation, flying coins and a shine on the plaque
+
+- Anticipation: when the top symbols (seven, diamond or bar, with the crown as wild) line up across the first three drums on the middle line, the last drum turns slowly for nine-tenths of a second, the frame's bulbs run faster, and a riser builds under it, ending in a thump. It is a cue only: the outcome is the same as before.
+- Coins: after each win, up to eight coins lift off the winning cells and fly to the WIN counter, the first four ringing as they land.
+- The title plaque: a shine passes over the logo every few seconds while the machine is idle.
+- Change: `js/audio.js` (a `tension` riser), `js/games/slots.js` (the anticipation and the coin flight) and `css/motion.css` (the plaque, the cues and the coins, all off under reduced motion).
+- Checked: `tools/playtest/gem-rush-machine.cjs` forces three sevens into the first spin (it queues the random stops, see `js/rng.js`), then checks the cue, the riser, the sevens on the middle line and that the cue clears. Coins in flight after a win are checked too. One run in five failed earlier with no spin starting (a blocked click or a lock); it did not come back in four runs. The check now reports the balance, any open modal and the last result if it recurs. Not checked: how the riser sounds (a person needs to listen).
+
+## Art lane: Gem Rush moves: settling gems, light sweeps, streaks and a rumble
+
+- A symbol settles as its reel stops (a swell that falls back, one row after the next), and a band of light sweeps the drum.
+- The reels streak while they turn, and the frame's bulbs race.
+- A big win (10 times the bet or more) rumbles the cabinet for about two seconds.
+- The star scatter turns over, and the crown wild flares while it wins.
+- Every animation is switched off by reduced motion.
+- Change: `css/motion.css` (the feel lane's file, additive, scoped to `.machine-gem-rush`) and `js/games/slots.js` (a `data-sym` on each sprite, and the `.big-win` class).
+- Checked: `tools/playtest/gem-rush-machine.cjs`: the streak on a turning reel, the sweep on a landing one, all six keyframes loaded, and the rumble on a big win. Not checked: how the motion feels at speed on a real phone.
+
 
 - Sounds: the drum ratchets while it turns, each reel knocks as it stops (pitched up from left to right), a win rings the top gem and stings by its size (x3, x10, x30), a star scatter sparkles, and the crown wild plays a short royal fanfare.
 - Music: Gem Rush picks one of three tunes each time it opens: the Gem Rush Anthem, Crown Rush (a bright G-major march) or Jackpot Swing (a shuffle with seventh chords and a vibes lead). Other games keep their track.
@@ -16,6 +45,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Scope: only the base Gem Rush. The sins and Gem Rush Boost keep their own symbols and look. The math and the paytable are unchanged (99%).
 - Change: `js/games/slots.js` (a sprite path and a machine class, for the base Gem Rush only) and `css/scene.css` (the rules at the end). Cross-lane: both files are outside the art lane, as the owner asked for this machine.
 - Checked: `tools/playtest/gem-rush-machine.cjs` (new): the sprites load, six spins land with no broken picture, and Pride keeps its own symbols; screenshots at 1280 and 390 px.
+
+## Art lane: a check for game boards on a bare page
+
+- Nothing changes for a player. New: `tools/assets/check-boards.cjs`, which loads every route and reports the game boards (dice and card spots, reel rows, grids, stages, the horse track) that have no picture behind them. It is a note in the full `check-all.cjs` run and does not fail it.
+- Checked: run on the commit before each of this session's board fixes, it flags exactly the routes each fix changed. On the current main it finds 24 bare routes out of 204 (20 card spots, the horse track and three mini-game stages), which are now queued.
 
 ## Art lane: Star Double's reels sit on the slots' backdrop
 
@@ -834,7 +868,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Pick a Rank** and **Pick a Rank Boost** (table, cards): choose one rank; two cards of your rank (1 pair in 221) pays 211.16:1, or 224.42:1 for the boost. Return 96.0000% and 102.0000%, exact over all 13 ranks and 2,652 ordered pairs (`tools/simulate-pickrank.mjs`).
 - **Pick a Suit** and **Pick a Suit Boost** (table, cards): choose one suit; two cards of your suit (78 of 1,326 pairs, 1 in 17) pays 15.32:1, or 16.34:1 for the boost. Return 96.0000% and 102.0000%, exact over all 4 suits and 2,652 ordered pairs (`tools/simulate-picksuit.mjs`).
 - **Pick a Color** and **Pick a Color Boost** (table, cards): choose red or black; two cards of your color (about 1 in 4) pays 2.92:1, or 3.16:1 for the boost, the closest two-decimal pay to 102%. Return 96.0784% and 101.9608%, exact over both colors and 2,652 ordered pairs (`tools/simulate-pickcolor.mjs`).
-- **Red Dog** and **Red Dog Boost** (table, cards): two cards are dealt face up; a pair or two neighbours push; a third card strictly between them wins by the spread (8.17:1 for one rank between down to 0.2:1 for eleven; the boost pays 13.82:1 for one). Return 96.0007% and 102.0001%, exact over every deal (`tools/simulate-reddog.mjs`).
+- **Rock Paper Scissors** and **Rock Paper Scissors Boost** (table): you pick a hand and the house picks one at random. A win pays 0.88:1 (the boost 1.06:1), a tie returns the stake. Return 96.0000% and 102.0000%, exact over all nine pairs of hands (`tools/simulate-rps.mjs`).
+- **21 Plus Three** and **21 Plus Three Boost** (table, cards): your two cards and the dealer's up card make a three-card poker hand. Straight flush 40:1, three of a kind 30:1, straight 9.16:1 (the boost 11:1), flush 5:1, a pair returns the stake. Return 95.9964% and 101.9910%, exact over all 132,600 deals (`tools/simulate-plus3.mjs`).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).
@@ -1469,12 +1504,16 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Daily chest:** once a day, open a chest on the Progress page for 10 to 50 XP. It never adds tokens.
 - **Score history:** the Arcade page shows the last five scores of each mini-game, newest last.
 - **First play:** the first time you play each mini-game it pays 15 XP, once per game.
+- **Today's pick:** one mini-game is today's pick, and the Arcade page names it ("Today's pick: Gem Catch, +10 XP"). The first play of it each day adds 10 XP on top of its normal XP. The pick moves on to the next game each day, so it is the same for everyone. Checked by `features.cjs` (dailypick: the pick is a mini-game and the same for a day; it adds 10 XP once a day; another game adds none).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.
 - **Level-up toast:** reaching a level shows a toast with its title, once per level.
 - **Recent achievements:** the Progress page names the three most recent unlocks.
 - **Dated export:** the progress file is named with the date it was saved.
+- **Achievement progress:** locked count-based achievements show how far they have got, for example "12 of 100 rounds".
+- **This visit:** the lobby card says how much XP this visit has added and how many table rounds.
+- **Gem Dig:** a new mini-game. Dig a 5 × 5 field for three hidden gems in twelve digs. A gem scores 30; an empty cell costs only the dig. Points and XP only.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)
@@ -1523,6 +1562,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 
 - Lucky Numbers on phones: the numbers are at least 44px (7 columns on 388px and wider phones, 6 on 340 to 387px, 5 below), so they are easier to tap.
 - Roulette on phones: the table is now a vertical table with 44px bets (it was the wide table scaled to half size, with 22px spots): dozens on the left, numbers 1 2 3 in three columns, even-money bets on the right, 0 on top and the 2:1 bets at the bottom.
+- Removed: the lobby's "GET ₿500.00 MORE" button. It added tokens at any time with no limit and no cooldown, which is an instant refill, and instant refills are left out on purpose (CLAUDE.md). The daily top-up is unchanged.
 - Muted text (hints, labels, footers, the "For adults" line) is a little lighter, so it reads on the purple and brown table backgrounds. The NEW, BOOSTED and FREE PLAY badges have darker text, and the roulette zero is a deeper green, so all of them meet WCAG AA.
 - On the narrowest phones (320 to 360px) the hero's "Crypto tokens" line is 11px on two lines, so it no longer sits under the coin.
 - Game notes under the controls no longer end with one word alone on a line (32 games on phones).
