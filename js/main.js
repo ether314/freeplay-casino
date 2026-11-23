@@ -142,6 +142,8 @@ import * as allSame from './games/allsame.js';
 import * as doubleAce from './games/doubleace.js';
 import * as quadHeads from './games/quadheads.js';
 import * as quadHeadsBoost from './games/quadheads-boost.js';
+import * as exactlyTwoBoost from './games/exactlytwo-boost.js';
+import * as coinMatchThreeBoost from './games/coinmatch3-boost.js';
 import * as flushThree from './games/flushthree.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
@@ -298,6 +300,8 @@ const GAMES = [
   { id: 'fourdiceboost', name: 'Four Dice Hands Boost', cat: 'bonus', blurb: 'Four dice make a hand · four of a kind pays 76.32× · 102% return', mod: fourDiceBoost, art: lobby.artDice },
   { id: 'longestrun', name: 'Longest Run', cat: 'table', blurb: 'Four coins · the longest run of heads pays · 96% return', mod: longestRunGame, art: lobby.artCoinFlip },
   { id: 'longestrunboost', name: 'Longest Run Boost', cat: 'bonus', blurb: 'Four coins · the longest run of heads pays more · 102% return', mod: longestRunBoost, art: lobby.artCoinFlip },
+  { id: 'exactlytwoboost', name: 'Exactly Two Boost', cat: 'bonus', blurb: 'Three coins · exactly two heads pays 1.72× · 102% return', mod: exactlyTwoBoost, art: lobby.artCoinFlip },
+  { id: 'coinmatch3boost', name: 'Coin Match Three Boost', cat: 'bonus', blurb: 'Three coins · all the same pays 3.08× · 102% return', mod: coinMatchThreeBoost, art: lobby.artCoinFlip },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -396,6 +400,8 @@ TRACK_FOR.allsame = 'lounge';
 TRACK_FOR.doubleace = 'lounge';
 TRACK_FOR.quadheads = 'lounge';
 TRACK_FOR.quadheadsboost = 'lounge';
+TRACK_FOR.exactlytwoboost = 'lounge';
+TRACK_FOR.coinmatch3boost = 'lounge';
 TRACK_FOR.flushthree = 'lounge';
 TRACK_FOR.loneoneboost = 'lounge';
 TRACK_FOR.smalldoubles = 'lounge';
