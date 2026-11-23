@@ -572,6 +572,11 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 }
 /* the lobby tile badges (NEW, BOOSTED, FREE PLAY) are 10px on desktop; 11px on phones, still inside the tile frame */
 @media (max-width: 480px) { .badge { font-size: 11px; } }
+/* the toast on phones: it is centred with left: 50% and no width, so on a 320 px screen it had 160 px and wrapped into a tall oval over the
+   game's controls. On phones it spans the screen within the 16px gutters, and its corners are a rounded box, not a pill. */
+@media (max-width: 480px) {
+  .toast { left: 16px; right: 16px; bottom: 16px; transform: none; text-align: center; border-radius: 16px; white-space: normal; }
+}
 /* the dice faces to pick in Double Pick and Triple Pick: no game stylesheet styles them, so they are tiles here. The chosen face
    has aria-pressed="true" (the game sets it), and a phone tile is 52px, over the 44px tap target. */
 .dp-face { width: 56px; height: 56px; display: grid; place-items: center; padding: 0; border-radius: 14px; border: 2px solid rgba(247, 201, 72, 0.45); background: linear-gradient(180deg, #2a1769, #150c3a); color: #fff; font-size: 34px; line-height: 1; cursor: pointer; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4); }
