@@ -13,6 +13,17 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   the lobby tiles, a very fast scroll of the Table games list in headless software rendering showed about 12% fewer frames than with none (a mean of 99 against 113 over four
   interleaved runs, with overlapping ranges); the lobby's 95th-percentile frame was already about 100 ms there before these changes. Not measured on a phone or a real GPU. Not checked: a person's eye.
 
+## Art lane: every screen passes the contrast check
+
+- The contrast check now covers all 146 screens, not just the 28 with new art, and every one passes at desktop width and at 320 px (about 3,900 pieces of text at desktop width and 3,400 at 320 px). The audit found exactly
+  one failing pattern: the faint "—" placeholder in the empty reel squares of the single-line slots (Triple Seven, Wild Triple, Bell Bonus, Star Double, Twin Reels and their boosted versions), which was pale lavender on cream at 2.1:1.
+  It is now a deeper violet at about 5:1, still clearly a placeholder.
+- The fix is one rule in `css/scene.css` (a ui-lane file) that matches the cream cells those games draw, instead of seven edits in games-lane files. The checker also now hides the floating gold-dust layer while it measures,
+  because a speck passing behind a letter at the moment of the screenshot made one chip read 3.95:1 on one run and 7:1 on every other.
+- New: `tools/assets/check-contrast.cjs --all`, now part of the full `check-all.cjs`; `docs/lanes/art-howto.md`, a short guide for the next agent with the mistakes made this session and the guard that now catches each; and a
+  paragraph in the README on the asset generators and the guards.
+- Checked: the full 146-route audit at 1280 px and at 320 px (0 failing both), the seven routes after the fix, and `smoke.cjs` on those plus gemhd, vaultrush, gem3d, girls and blackjack. Not checked: a person's eye on the placeholder.
+
 ## Art lane: the lobby passes the contrast check too
 
 - The contrast audit now covers the whole lobby (about 570 pieces of text at desktop width), not just the game screens. After this session put backdrops behind 60 lobby tiles it was a fair worry that titles and badges had become
@@ -77,7 +88,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 ## Art lane: the lobby diamond is no longer cut off by the card
 
-- Bug fix: on a desktop-width lobby, the 3D diamond orbiting the gold coin in the hero card swung out past the card's right edge and was sliced off by it for about a quarter of
+- Bug fix: on a desktop-width lobby, the 3D diamond orbiting the gold coin in the hero card swung out past the card's right edge and was sliced off by it for a quarter to a third of
   each 7.9-second orbit (13 of 40 sampled frames, 11 in an earlier run). Its orbit is now narrower and centred, so it stays inside the card all the way round. The coin and the
   ruby, and the layout at narrower widths (where the old orbit was never cut off), are unchanged.
 - The change is one line in `js/hero3d.js` (art lane): the diamond's horizontal swing goes from 1.4 to 0.95 and its shift from +0.2 to -0.05, with a comment on how the limit was worked

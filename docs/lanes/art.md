@@ -3,7 +3,7 @@
 ## Goal
 
 Make the 3D and 2D assets stunning: Blender models, GIMP-polished symbols, backdrops, with the whole pipeline kept
-in `tools/assets/`.
+in `tools/assets/`. How to add art for a game, with the mistakes already made: `docs/lanes/art-howto.md`.
 
 ## Done when
 
@@ -14,10 +14,138 @@ in `tools/assets/`.
 Status (2026-11-22): the "Done when" floor is met: the HD symbols, the lobby coin, the backdrops, the girls and the GIMP
 pass. That is a floor, not a finish line. The lane keeps going from the standing queue below (see `CLAUDE.md`).
 
-## Standing queue
+## Open queue
 
 Each run takes the first open item, ships it with its check, and ticks it here. Keep at least three open items: when
 there are fewer, add concrete ones before starting work.
+
+- [ ] Lobby first-load weight: this session added about 20 KB (gzipped) of tile backdrops and a 3 MB to 0.76 MB crown (which nothing loads), but nobody has measured the whole page. Record the bytes a cold phone-width load of the lobby
+  transfers (HTML, CSS, JS, images, the hero's GLBs and three.js) against the code from before this session's art, using nginx's gzip settings (serve with gzip: `python3 -m http.server` does not), and look for the largest single item.
+- [ ] Layout fingerprints: with several lanes pushing to `main` unattended, a change in one lane can quietly break another's screen. Add `tools/assets/fingerprint.cjs --update | --check`: for every route at 390 px (ambient dust hidden, animations
+  paused), store a small perceptual hash of a downscaled grayscale screenshot in `tools/assets/fingerprints.json` (about 64 bytes a route, no images in the repo), and report routes whose hash moved by more than a tolerance. Tune the
+  tolerance so a rerun on an unchanged `main` reports nothing.
+- [ ] Arcade boards: Whack-a-Gem, Gem Catch, Gem Pairs, Quick Draw, Stack Tower, Gem Breaker, Gem Stack, Gem Swap and Lucky Numbers are plain dark panels (their games are canvas or DOM boards on `--panel`-style gradients). Pick the two weakest in
+  a screenshot sweep, give each a themed backdrop through `backdrops.py` and `scene.css` or `paintBackdrop` (see `docs/lanes/art-howto.md`), and run the guards.
+
+## Asset index
+
+Every generator in `tools/assets/` and the files it writes. Regenerating is deterministic (seeded) for the plain-Python ones.
+
+| Generator | Needs | Writes |
+|---|---|---|
+| `backdrops.py` | Python | `assets/bg-gem.svg`, `bg-vault.svg`, `bg-table.svg`, `bg-pegs.svg`, `bg-crash.svg`, `bg-pusher.svg`, `bg-track.svg`, `bg-stadium.svg`, `bg-pitch.svg`, `bg-marbles.svg`, and `bg-sin-<name>.svg` for the seven sins |
+| `girls.py` | Python | `assets/girls/*.svg`: the eight busts and the scatter `star.svg` |
+| `coinfaces.py` | Python | `assets/coin-face-gold.svg` and `coin-face-cyan.svg` (Coin Flip) |
+| `horses.py` | Python | `assets/horse-1.svg` to `horse-6.svg` (the Horse Race runners) |
+| `icons.py` | Python | `assets/favicon.svg` and `icon-maskable.svg`; the PNGs `icon-192`, `icon-512`, `icon-maskable-512` and `apple-touch-icon` are rendered from them (see the App icon set entry) |
+| `symbols-studio.py` (with `studio.py`) | `bpy` | `assets/3d/{seven,crown,star,bars,coin-gold,gem-*}.glb` and the reel sprites `assets/symbols-3d/*.png` (pass names after `--`; `--export-only` skips the render) |
+| `coin.py`, `gem.py`, `symbols3d.py`, `sprite.py`, `preview.py` | `bpy` | The earlier per-model builders, kept for reference; main's studio pipeline above is the one in use |
+| `gimp/polish-all.sh` (`polish.sh`, `polish.scm`) | GIMP 2.10 | Re-polishes `assets/symbols-3d/*.png` in place (sharpen and a saturation lift) |
+| `check-assets.cjs` | Playwright | Nothing: it reports missing or failing asset references (static and crawl) and unreferenced files (exit code 1 on a failure) |
+| `shot.cjs` | Playwright | PNG screenshots of routes as they load: `node tools/assets/shot.cjs <out-dir> <width> <height> [--prefix=stage-] [routeId ...]` |
+| `check-hero-orbit.cjs` | Playwright | Nothing: it reports lobby hero frames in which a model is cut off by the card's edge (exit code 1 if any) |
+| `check-reels.cjs` | Playwright (and ImageMagick for the images) | Nothing in the repo: it forces a spin on each 3D reel game, asserts the result text and the reel motion, and writes comparison images to a folder |
+| `check-all.cjs` | Playwright | Runs the five guards below in turn and gives one verdict (`--quick` for about 3 minutes) |
+| `check-contrast.cjs` | Playwright | Nothing: it reports text whose contrast against the real pixels behind it is under 4.5:1 (3:1 for large text), per route (`--width=390` for a phone) |
+| `check-3d-flat.cjs` | Playwright | Nothing: it reports `preserve-3d` elements that something flattened, on every route (exit code 1 if any) |
+| `render-svg.cjs` | Playwright | A PNG preview of any SVG (`node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...`) |
+
+Runtime art modules (not generated, they draw at load): `js/wheelart.js` (the Lucky Wheel face, from the game's own `SEGMENTS`),
+`js/keeperart.js` (the Penalty keeper), `js/backdrop.js` (`paintBackdrop`, which draws an SVG as a canvas game's background),
+`js/hero3d.js` and `js/three-kit.js` (the lobby coin and the shared 3D helpers).
+
+Screenshots live in `screenshots/`: `asset-*.png` for the 3D models, `stage-*.png` for the backdrops in the live games, and
+`girls-*.png`, `gem-*.png`, `table-label-fix.png` for the specific changes they document.
+
+## Tools (checked 2026-11-21)
+
+- **Blender:** not on PATH. `apt-get install blender` (4.0.2 in the apt index) was denied by the auto-mode classifier,
+  so it was not installed, and nothing was retried. Instead, `bpy` 5.0.1 runs in a scratch venv (Python 3.11), which is
+  the README's documented route. Any `python` with `bpy` runs `tools/assets/build.py`.
+- **GIMP:** installed (2.10.36) with the owner's approval. `tools/assets/gimp/polish.sh` polishes one sprite;
+  `polish-all.sh` polishes every reel sprite in place.
+- **Vendored three.js addons:** GLTFLoader and its two utilities, from three@0.187.0 (npm), in
+  `assets/vendor/three/addons/`. Outside this lane's owned paths; added so the lobby hero can load the Blender coin.
+
+## Pipeline
+
+- **Symbols and the coin:** `tools/assets/studio.py` (shared studio) and `symbols-studio.py` on main. They build
+  the gems, seven, crown, star, bars and coin as GLB files and render the reel sprites. Main owns this; the older
+  `gem.py`, `coin.py`, `sprite.py` and `preview.py` are kept for reference.
+- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg`, `assets/bg-vault.svg`, `assets/bg-table.svg`, `assets/bg-pegs.svg`, `assets/bg-crash.svg`, `assets/bg-pusher.svg`, `assets/bg-track.svg`, `assets/bg-stadium.svg`, `assets/bg-pitch.svg`, `assets/bg-marbles.svg` and the seven `assets/bg-sin-<name>.svg`. Seeded, so the
+  output is stable.
+- **Previews:** `node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...` renders SVG to PNG with the
+  Playwright Chromium (ImageMagick here has no SVG renderer).
+
+An earlier `build.py` and `rig.py` were removed in favour of main's studio pipeline, so there is one art pipeline.
+
+## Backlog
+
+- [x] GIMP: judged by the art lane against the pre-polish sprites at reel size. The sharpen and +8 saturation stay (see REVIEW.md).
+- [x] Gem glass: the white patches are softened (overhead strip dimmed for gems, table roughness 0.06). Still worth an artist's eye.
+- [x] Coin: 130 KB down to 86 KB on this branch. Main has since replaced the coin with its own design (a raised ₿), so this is moot.
+- [x] Lobby hero: the coin was dim and violet. `js/hero3d.js` now has its own warm studio environment (heroEnvironment), so the coin reads as gold. The shared `makeEnvironment` in `js/three-kit.js` is untouched.
+- [x] Backdrops: both redrawn from `backdrops.py`.
+- [x] Girls: all eight redrawn from `tools/assets/girls.py` (see `screenshots/girls-busts.png`).
+- [x] Currency: the owner approved ₿. The coin, the reels, the README and the app copy all use ₿ now.
+- [x] Crown: rebuilt with slimmer, taller spikes and sharper tips (about 3 MB).
+- [x] Crown GLB export: fixed in `studio.export_glb`, which bakes the procedural roughness for the export only. The four studio GLBs are re-exported.
+- [x] GIMP polish: GIMP 2.10.36 installed with your approval. All ten reel sprites are polished with `polish-all.sh`.
+- [x] GLB sizes against the lobby: only `js/hero3d.js` loads GLBs (coin-gold, gem-diamond and gem-ruby, about 180 KB together).
+  The crown (3.0 MB), star (526 KB), bars (246 KB) and seven (16 KB) are source exports for the reel sprites, and no game loads
+  them, so they don't affect lobby load time. Trimming the crown would only save repo size, so it is left as it is.
+- [x] Sapphire: kept in `gem.py` as an unused option for the pipeline. No game ships it.
+- [x] Gem sprites on the studio: ruby, emerald, topaz, amethyst and diamond were re-rendered by `symbols-studio.py` in `57f1956`, so the REVIEW.md item was stale. The script's header now lists the gems.
+
+## Done this session
+
+- Rebuilt the gems with a 16-facet brilliant cut.
+- Rebuilt the coin with a raised rim and a `$` on both faces.
+- Stood the seven, star and crown upright (they had been built flat), and centred each model on its whole bounds.
+- Added `rig.py` and `build.py`, and a screenshot for each model.
+- Gem glints softened and the coin file cut to 86 KB.
+- Redrew both stage backdrops from `backdrops.py`.
+- Added the table felt backdrop (`assets/bg-table.svg`) for the card and table games.
+- Added backdrops for Plinko (`bg-pegs.svg`) and Crash (`bg-crash.svg`).
+- Added backdrops for Pachinko and Coin Pusher, drawn into their canvases through the new `js/backdrop.js`.
+- Added a turf track with a finish line for the Horse Race lanes (`bg-track.svg`).
+- Gave Penalty Shootout a stadium, a perspective pitch and a goalkeeper that dives (`js/keeperart.js`).
+- Redrew the Girls scatter star as a medallion that matches the busts (`girls.py`).
+- Added a toy-run backdrop for Marble Race (`bg-marbles.svg`, through `paintBackdrop`).
+- Drew the Coin Flip coin faces (`coinfaces.py`) and fixed the tails face never showing.
+- Fixed Gem Pairs matched cards flipping back to their backs (a filter flattening the 3D card).
+- Gave each of the seven Sins machines its own illustrated backdrop.
+- Put the new game backdrops behind six lobby tiles, measured the canvas backdrop cost, and wrote the asset index.
+- Redrew the Lucky Wheel's face (`js/wheelart.js`, driven by the game's `SEGMENTS`) with a bulb rim, hub and labels that no longer collide.
+- Merged main, which had its own art track; main's versions of the shared art files were kept.
+- Fixed the GLB roughness export (`studio.export_glb`), re-exported seven, crown, star and bars, and regenerated their screenshots.
+- Rebuilt the crown (`symbols-studio.py -- crown`), re-polished its sprite, and made its screenshot from that sprite.
+- Installed GIMP (with your approval), added a saturation lift to `polish.scm`, and polished all ten reel sprites.
+- Redrew the eight girls from `girls.py`, and regenerated the model screenshots from main's GLBs.
+- The lobby hero loads the Blender coin, with the old flat coin as a fallback.
+
+## Goal changes
+
+- 2026-11-21: initial lane goal set.
+- 2026-11-22: the owner said the lane waited too long between pieces of work. The lane no longer treats "Done when" as
+  the end: it works from the standing queue above, and every run ships an improvement (see `CLAUDE.md`).
+
+## Autonomous run
+
+- Scheduled task `trig_015AKVFJ6EgMuizr9fKE1PvV` ("Freeplay art lane: hourly autonomous work"), cron `7 * * * *`, fires into
+  session `session_012jwT7oYTCVv7iYkiXCHSfQ`. It was created on 2026-11-22 to carry the art lane with no human input. It has
+  no end date: it runs until the usage budget is spent, and nothing in the lane stops it on a date. Turn it off only with
+  `update_trigger` (enabled false) if someone asks.
+- Each run takes the first open item in the standing queue, ships it, merges it to `main` after the smoke test, ticks
+  it, and refills the queue. It never asks the user.
+- What went wrong on 2026-11-22: from 04:07 to 16:07 UTC the hourly runs only fetched and reported "no new work",
+  because the task's prompt said to merge "when it has new work" and these notes said every goal item was done. The
+  only work in that time came when the owner typed "continue". The prompt and these notes are changed so a run cannot
+  end that way.
+
+## Done log (the standing queue, oldest first)
+
+Finished items with their evidence. The open items are at the top of this file.
 
 - [x] Table backdrop: `assets/bg-table.svg` (woven felt, a lamp pool, faint gold arcs, vignette) from `backdrops.py`, wired to `.felt` in
   `css/scene.css`. Shows on Baccarat, Craps, Dragon Tiger, Three Card Poker, Sic Bo, Dice, Hi-Lo and the roulette board (`.rt-grid`); the 3D
@@ -210,127 +338,18 @@ there are fewer, add concrete ones before starting work.
   `css/scene.css` starts a little deeper (`#8655f2`). The lobby now passes at all three widths, and has no horizontal overflow at 320, 390, 768 or 1280 px. Re-running the 28 game routes after the skip: still 0 failing at
   1280 px, and the only text skipped as rotated is one element on Coin Flip. At 320 px the Envy tagline measured 4.48:1 on one run (the twinkling sparkles move it by a hair); Envy's centre is now a touch darker, and four repeated
   runs plus 390 and 1280 px all pass. The lobby is in `check-all.cjs` (1280 px in the quick run, 1280 and 320 px in the full one).
-- [ ] Contrast of the other 118 routes: `check-contrast.cjs` defaults to the 28 games with a backdrop. Add an `--all` flag that takes every route linked from the lobby, run it at 1280 and 320 px, and fix the systemic failures with shared
-  CSS (these are games-lane screens, so only small announced changes) or queue the rest here with the numbers.
-- [ ] Tidy this file: the standing queue is now mostly long finished entries, so a run has to read about 200 lines to find the open items. Put the open items first under a short heading, move the finished ones to a "Done" section below
-  (keeping every entry's evidence), and keep the asset index and tools sections.
-- [ ] README: the asset section names the pipeline but not the guards. Add a short paragraph on `tools/assets/check-all.cjs` and what each guard catches (`README.md` is a shared file: pull first and keep it to a few lines).
+- [x] Tidy this file (2026-11-23): the standing queue was 205 lines of finished entries with the open items buried in them. `## Open queue` is now at the top, the finished entries moved unchanged to `## Done log` at the end (a script checked
+  that every one of the 52 items' text survived: 48 finished and 4 open), and the asset index, tools and pipeline sections are untouched.
+- [x] README: `README.md`'s Asset tools section now lists the plain-Python generators and the guards (`check-all.cjs --quick` and what each guard catches), five lines, after a pull.
 - [x] Girls scatter: the ninth file, `assets/girls/star.svg`, is the Girls machine's scatter, not a bust, and was a plain gold star that did not
   match the rim-lit medallions. `girls.py` now draws it too: a faceted gold star with sparkles on the same medallion. The eight busts regenerate
   byte for byte the same. See `screenshots/girls-busts.png` (all nine) and `girls-reels-scatter.png` (two scatters landed on the reels).
-
-## Asset index
-
-Every generator in `tools/assets/` and the files it writes. Regenerating is deterministic (seeded) for the plain-Python ones.
-
-| Generator | Needs | Writes |
-|---|---|---|
-| `backdrops.py` | Python | `assets/bg-gem.svg`, `bg-vault.svg`, `bg-table.svg`, `bg-pegs.svg`, `bg-crash.svg`, `bg-pusher.svg`, `bg-track.svg`, `bg-stadium.svg`, `bg-pitch.svg`, `bg-marbles.svg`, and `bg-sin-<name>.svg` for the seven sins |
-| `girls.py` | Python | `assets/girls/*.svg`: the eight busts and the scatter `star.svg` |
-| `coinfaces.py` | Python | `assets/coin-face-gold.svg` and `coin-face-cyan.svg` (Coin Flip) |
-| `horses.py` | Python | `assets/horse-1.svg` to `horse-6.svg` (the Horse Race runners) |
-| `icons.py` | Python | `assets/favicon.svg` and `icon-maskable.svg`; the PNGs `icon-192`, `icon-512`, `icon-maskable-512` and `apple-touch-icon` are rendered from them (see the App icon set entry) |
-| `symbols-studio.py` (with `studio.py`) | `bpy` | `assets/3d/{seven,crown,star,bars,coin-gold,gem-*}.glb` and the reel sprites `assets/symbols-3d/*.png` (pass names after `--`; `--export-only` skips the render) |
-| `coin.py`, `gem.py`, `symbols3d.py`, `sprite.py`, `preview.py` | `bpy` | The earlier per-model builders, kept for reference; main's studio pipeline above is the one in use |
-| `gimp/polish-all.sh` (`polish.sh`, `polish.scm`) | GIMP 2.10 | Re-polishes `assets/symbols-3d/*.png` in place (sharpen and a saturation lift) |
-| `check-assets.cjs` | Playwright | Nothing: it reports missing or failing asset references (static and crawl) and unreferenced files (exit code 1 on a failure) |
-| `shot.cjs` | Playwright | PNG screenshots of routes as they load: `node tools/assets/shot.cjs <out-dir> <width> <height> [--prefix=stage-] [routeId ...]` |
-| `check-hero-orbit.cjs` | Playwright | Nothing: it reports lobby hero frames in which a model is cut off by the card's edge (exit code 1 if any) |
-| `check-reels.cjs` | Playwright (and ImageMagick for the images) | Nothing in the repo: it forces a spin on each 3D reel game, asserts the result text and the reel motion, and writes comparison images to a folder |
-| `check-all.cjs` | Playwright | Runs the five guards below in turn and gives one verdict (`--quick` for about 3 minutes) |
-| `check-contrast.cjs` | Playwright | Nothing: it reports text whose contrast against the real pixels behind it is under 4.5:1 (3:1 for large text), per route (`--width=390` for a phone) |
-| `check-3d-flat.cjs` | Playwright | Nothing: it reports `preserve-3d` elements that something flattened, on every route (exit code 1 if any) |
-| `render-svg.cjs` | Playwright | A PNG preview of any SVG (`node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...`) |
-
-Runtime art modules (not generated, they draw at load): `js/wheelart.js` (the Lucky Wheel face, from the game's own `SEGMENTS`),
-`js/keeperart.js` (the Penalty keeper), `js/backdrop.js` (`paintBackdrop`, which draws an SVG as a canvas game's background),
-`js/hero3d.js` and `js/three-kit.js` (the lobby coin and the shared 3D helpers).
-
-Screenshots live in `screenshots/`: `asset-*.png` for the 3D models, `stage-*.png` for the backdrops in the live games, and
-`girls-*.png`, `gem-*.png`, `table-label-fix.png` for the specific changes they document.
-
-## Tools (checked 2026-11-21)
-
-- **Blender:** not on PATH. `apt-get install blender` (4.0.2 in the apt index) was denied by the auto-mode classifier,
-  so it was not installed, and nothing was retried. Instead, `bpy` 5.0.1 runs in a scratch venv (Python 3.11), which is
-  the README's documented route. Any `python` with `bpy` runs `tools/assets/build.py`.
-- **GIMP:** installed (2.10.36) with the owner's approval. `tools/assets/gimp/polish.sh` polishes one sprite;
-  `polish-all.sh` polishes every reel sprite in place.
-- **Vendored three.js addons:** GLTFLoader and its two utilities, from three@0.187.0 (npm), in
-  `assets/vendor/three/addons/`. Outside this lane's owned paths; added so the lobby hero can load the Blender coin.
-
-## Pipeline
-
-- **Symbols and the coin:** `tools/assets/studio.py` (shared studio) and `symbols-studio.py` on main. They build
-  the gems, seven, crown, star, bars and coin as GLB files and render the reel sprites. Main owns this; the older
-  `gem.py`, `coin.py`, `sprite.py` and `preview.py` are kept for reference.
-- **Backdrops:** `python tools/assets/backdrops.py` writes `assets/bg-gem.svg`, `assets/bg-vault.svg`, `assets/bg-table.svg`, `assets/bg-pegs.svg`, `assets/bg-crash.svg`, `assets/bg-pusher.svg`, `assets/bg-track.svg`, `assets/bg-stadium.svg`, `assets/bg-pitch.svg`, `assets/bg-marbles.svg` and the seven `assets/bg-sin-<name>.svg`. Seeded, so the
-  output is stable.
-- **Previews:** `node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...` renders SVG to PNG with the
-  Playwright Chromium (ImageMagick here has no SVG renderer).
-
-An earlier `build.py` and `rig.py` were removed in favour of main's studio pipeline, so there is one art pipeline.
-
-## Backlog
-
-- [x] GIMP: judged by the art lane against the pre-polish sprites at reel size. The sharpen and +8 saturation stay (see REVIEW.md).
-- [x] Gem glass: the white patches are softened (overhead strip dimmed for gems, table roughness 0.06). Still worth an artist's eye.
-- [x] Coin: 130 KB down to 86 KB on this branch. Main has since replaced the coin with its own design (a raised ₿), so this is moot.
-- [x] Lobby hero: the coin was dim and violet. `js/hero3d.js` now has its own warm studio environment (heroEnvironment), so the coin reads as gold. The shared `makeEnvironment` in `js/three-kit.js` is untouched.
-- [x] Backdrops: both redrawn from `backdrops.py`.
-- [x] Girls: all eight redrawn from `tools/assets/girls.py` (see `screenshots/girls-busts.png`).
-- [x] Currency: the owner approved ₿. The coin, the reels, the README and the app copy all use ₿ now.
-- [x] Crown: rebuilt with slimmer, taller spikes and sharper tips (about 3 MB).
-- [x] Crown GLB export: fixed in `studio.export_glb`, which bakes the procedural roughness for the export only. The four studio GLBs are re-exported.
-- [x] GIMP polish: GIMP 2.10.36 installed with your approval. All ten reel sprites are polished with `polish-all.sh`.
-- [x] GLB sizes against the lobby: only `js/hero3d.js` loads GLBs (coin-gold, gem-diamond and gem-ruby, about 180 KB together).
-  The crown (3.0 MB), star (526 KB), bars (246 KB) and seven (16 KB) are source exports for the reel sprites, and no game loads
-  them, so they don't affect lobby load time. Trimming the crown would only save repo size, so it is left as it is.
-- [x] Sapphire: kept in `gem.py` as an unused option for the pipeline. No game ships it.
-- [x] Gem sprites on the studio: ruby, emerald, topaz, amethyst and diamond were re-rendered by `symbols-studio.py` in `57f1956`, so the REVIEW.md item was stale. The script's header now lists the gems.
-
-## Done this session
-
-- Rebuilt the gems with a 16-facet brilliant cut.
-- Rebuilt the coin with a raised rim and a `$` on both faces.
-- Stood the seven, star and crown upright (they had been built flat), and centred each model on its whole bounds.
-- Added `rig.py` and `build.py`, and a screenshot for each model.
-- Gem glints softened and the coin file cut to 86 KB.
-- Redrew both stage backdrops from `backdrops.py`.
-- Added the table felt backdrop (`assets/bg-table.svg`) for the card and table games.
-- Added backdrops for Plinko (`bg-pegs.svg`) and Crash (`bg-crash.svg`).
-- Added backdrops for Pachinko and Coin Pusher, drawn into their canvases through the new `js/backdrop.js`.
-- Added a turf track with a finish line for the Horse Race lanes (`bg-track.svg`).
-- Gave Penalty Shootout a stadium, a perspective pitch and a goalkeeper that dives (`js/keeperart.js`).
-- Redrew the Girls scatter star as a medallion that matches the busts (`girls.py`).
-- Added a toy-run backdrop for Marble Race (`bg-marbles.svg`, through `paintBackdrop`).
-- Drew the Coin Flip coin faces (`coinfaces.py`) and fixed the tails face never showing.
-- Fixed Gem Pairs matched cards flipping back to their backs (a filter flattening the 3D card).
-- Gave each of the seven Sins machines its own illustrated backdrop.
-- Put the new game backdrops behind six lobby tiles, measured the canvas backdrop cost, and wrote the asset index.
-- Redrew the Lucky Wheel's face (`js/wheelart.js`, driven by the game's `SEGMENTS`) with a bulb rim, hub and labels that no longer collide.
-- Merged main, which had its own art track; main's versions of the shared art files were kept.
-- Fixed the GLB roughness export (`studio.export_glb`), re-exported seven, crown, star and bars, and regenerated their screenshots.
-- Rebuilt the crown (`symbols-studio.py -- crown`), re-polished its sprite, and made its screenshot from that sprite.
-- Installed GIMP (with your approval), added a saturation lift to `polish.scm`, and polished all ten reel sprites.
-- Redrew the eight girls from `girls.py`, and regenerated the model screenshots from main's GLBs.
-- The lobby hero loads the Blender coin, with the old flat coin as a fallback.
-
-## Goal changes
-
-- 2026-11-21: initial lane goal set.
-- 2026-11-22: the owner said the lane waited too long between pieces of work. The lane no longer treats "Done when" as
-  the end: it works from the standing queue above, and every run ships an improvement (see `CLAUDE.md`).
-
-## Autonomous run
-
-- Scheduled task `trig_015AKVFJ6EgMuizr9fKE1PvV` ("Freeplay art lane: hourly autonomous work"), cron `7 * * * *`, fires into
-  session `session_012jwT7oYTCVv7iYkiXCHSfQ`. It was created on 2026-11-22 to carry the art lane with no human input. It has
-  no end date: it runs until the usage budget is spent, and nothing in the lane stops it on a date. Turn it off only with
-  `update_trigger` (enabled false) if someone asks.
-- Each run takes the first open item in the standing queue, ships it, merges it to `main` after the smoke test, ticks
-  it, and refills the queue. It never asks the user.
-- What went wrong on 2026-11-22: from 04:07 to 16:07 UTC the hourly runs only fetched and reported "no new work",
-  because the task's prompt said to merge "when it has new work" and these notes said every goal item was done. The
-  only work in that time came when the owner typed "continue". The prompt and these notes are changed so a run cannot
-  end that way.
+- [x] Contrast of every route (2026-11-23): `check-contrast.cjs --all` takes every route linked from the lobby (146). First run at 1280 px: 3,949 text elements, 19 failing, all one pattern: the pale-lavender "—" placeholder in the cream reel
+  cells of the single-line slots (Triple Seven, Wild Triple, Bell Bonus, Star Double, Twin Reels and their boosts) at 2.1:1. Their games draw those cells with an inline `background:#fff8e6`, so one attribute-selector rule in `css/scene.css`
+  (`[style*="background:#fff8e6"] .muted`, a deeper violet at about 5:1) fixes all seven without editing seven games-lane files. At 320 px one more appeared once (Star Pair Boost's pay chip at 3.95:1) and then passed in isolation, before
+  and after this session's art: the ambient floating-dust canvas puts a bright speck behind a letter at random, so **the checker now hides it while measuring** (three repeated runs of that route pass). Final: **0 failing on all 146
+  routes, at 1280 px (3,949 elements, 29 in rotated art skipped) and at 320 px (3,445 elements)**. The full `check-all.cjs` measures every route at 1280 px (now about 20 minutes); the quick run measures eight routes and the lobby.
+- [x] How to add art for a new game (2026-11-23): `docs/lanes/art-howto.md` is a two-page guide for the next agent: the steps (look, draw with a generator, wire a DOM game, a canvas game and a lobby tile, keep text readable, 3D rules, guards,
+  recording), a table of the nine mistakes made this session with how each showed and what now catches it, and four habits (measure rather than assume, test a check against code it should fail on, compare with the code from before your change,
+  say what a fix did not do). It is linked from this file's Goal section and the README's Asset tools. While writing it I re-read my own entries and corrected two overstatements: "overcounted twice" (it was five different causes) and the
+  hero diamond's "a quarter of its orbit" (11 to 13 of 40 frames, so a quarter to a third).

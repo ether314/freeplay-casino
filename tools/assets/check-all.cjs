@@ -4,10 +4,10 @@
 //   check-3d-flat.cjs     no CSS 3D flip has been flattened by a filter, an opacity and so on
 //   check-hero-orbit.cjs  nothing in the lobby hero is cut off by the card's edge
 //   check-reels.cjs       the 3D reels and the flat reels land on the symbols the game's own math says
-//   check-contrast.cjs    all visible text on the 28 backdrop screens, and on the whole lobby, has at least 4.5:1 (3:1 large) against the pixels behind it, at 1280 px (and, in the full run, at 320 px)
+//   check-contrast.cjs    all visible text has at least 4.5:1 (3:1 large) against the pixels behind it: every route and the lobby at 1280 px, and the 28 backdrop routes and the lobby at 320 px (the quick run: eight routes and the lobby)
 //
 // Usage: node tools/assets/check-all.cjs [--quick]
-//   (default)  everything, about 13 minutes: all 146 routes for the first two, three widths for the hero, 3D and flat reels, the 28 contrast routes
+//   (default)  everything, about 20 minutes: all 146 routes for the first three, three widths for the hero, 3D and flat reels, contrast on all 146 routes at 1280 px
 //   --quick    about 3 minutes: the static asset check only, the 3D-flip check on the 14 routes that have one, the hero at 1280 px, the 3D reels only, eight contrast routes
 // Exit code 1 if any guard fails; on a failure the tail of that guard's output is printed. Run it from the repo root. Needs Playwright with Chromium.
 const { spawnSync } = require('child_process');
@@ -21,7 +21,7 @@ const steps = [
   { name: '3d-flat', script: 'check-3d-flat.cjs', args: quick ? FLIP_ROUTES : [] },
   { name: 'hero-orbit', script: 'check-hero-orbit.cjs', args: quick ? ['1280'] : [] },
   { name: 'reels', script: 'check-reels.cjs', args: quick ? ['--3d'] : [] },
-  { name: 'contrast', script: 'check-contrast.cjs', args: quick ? CONTRAST_ROUTES : [] },
+  { name: 'contrast', script: 'check-contrast.cjs', args: quick ? CONTRAST_ROUTES : ['--all'] }, // the full run measures every route, about 7 minutes
   ...(quick ? [] : [{ name: 'contrast-320', script: 'check-contrast.cjs', args: ['--width=320'] }]), // the narrowest supported width
   // the lobby is about 9,700 px tall, and its tiles sit on this lane's backdrops: measure all of it (the id - is the lobby)
   { name: 'lobby-1280', script: 'check-contrast.cjs', args: ['--width=1280', '--height=12000', '-'] },

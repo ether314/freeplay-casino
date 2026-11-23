@@ -18,6 +18,10 @@ html .btn-primary { color: #2b1700; }
 .hud .label { color: #f1ecfc; }
 /* The active lobby filter chip: app.css fades its gradient from #9a63ff, and white 14px text measured 4.15:1 against that light end (check-contrast.cjs on the lobby), the same before this session's art. A slightly deeper start clears 4.5:1. */
 .filter.on { background: linear-gradient(180deg, #8655f2, #5a2cc0); }
+/* The empty-reel placeholder "—" on the single-line slots (Triple Seven, Wild Triple, Bell Bonus, Star Double, Twin Reels and their boosts): the games draw their cream reel cells with an inline `background:#fff8e6`
+   and put the shared pale --muted lavender in them, which is 2.1:1 on cream (check-contrast.cjs --all, the only failing pattern on any of the 146 routes). A deeper violet reads as a placeholder at 5:1. Matching the
+   inline style keeps this to one rule instead of an edit in seven games-lane files. */
+[style*="background:#fff8e6"] .muted { color: #6f5f99; }
 
 /* Plinko's board and Crash's chart: illustrated backdrops (assets/bg-pegs.svg, assets/bg-crash.svg) under a light version of each
    board's own gradient, so the pegs and the big multiplier keep their contrast. plinko.css and crash.css load after this file,

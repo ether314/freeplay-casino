@@ -85,7 +85,7 @@ export async function mountHero3D(container) {
     coin.rotation.x = 0.28 + Math.sin(t * 0.7) * 0.08 * k;
     coin.position.y = Math.sin(t * 1.3) * 0.1 * k;
     // the hero card (overflow hidden) shows about +-1.47 units on the right at the coin's depth, less as a model comes toward the camera, and the diamond is
-    // about 0.95 wide, so its centre has to stay inside +-0.95 or it is cut off by the card's edge (it was, for a quarter of its orbit, with a swing of 1.4 and a shift of 0.2)
+    // about 0.95 wide, so its centre has to stay inside +-0.95 or it is cut off by the card's edge (it was, for a quarter to a third of its orbit, with a swing of 1.4 and a shift of 0.2)
     diamond.position.set(Math.cos(t * 0.8) * 0.95 - 0.05, Math.sin(t * 1.1) * 0.6 + 0.5, Math.sin(t * 0.8) * 0.9);
     // tilted toward the camera so the table and facets show, rather than the thin edge
     diamond.rotation.set(-0.45, t * 0.9 * k, 0.1);

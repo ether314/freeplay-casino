@@ -7,12 +7,13 @@
 // An element FAILS if its 10th-percentile ratio (the worst tenth of the pixels behind it) is under 4.5, or under 3.0 for large text (at least 24 px, or 18.66 px and bold). The 10th percentile
 // is used rather than the minimum so one stray bright speck does not condemn a line, but a text that is unreadable over a tenth of its width does.
 //
+// The ambient floating-dust canvas is hidden while measuring, because a speck passing under a letter at that instant is not a stable property of the page.
 // Text inside a rotated element is skipped and counted (its axis-aligned box takes in background it is not on, which gave false failures on the tilted dice of the Chuck-a-luck tile).
 // Disabled controls are skipped: WCAG 1.4.3 exempts inactive user-interface components.
 //
 // The page is rendered in a 2200 px tall viewport so the whole screen is in view; text cut by a viewport edge is skipped rather than sampled from the wrong pixels.
 //
-// Usage: node tools/assets/check-contrast.cjs [--width=1280] [--height=2200] [--json] [routeId ...]      (the id - is the lobby)      (no ids: the games that have an illustrated backdrop)
+// Usage: node tools/assets/check-contrast.cjs [--width=1280] [--height=2200] [--json] [--all] [routeId ...]      (the id - is the lobby; --all is every route linked from the lobby)      (no ids: the games that have an illustrated backdrop)
 // Prints a table of failures per route and exits 1 if any text fails. Needs Playwright with Chromium. Text inside a <canvas> cannot be seen by this and is not measured.
 const http = require('http');
 const fs = require('fs');
@@ -24,6 +25,7 @@ const args = process.argv.slice(2);
 const width = +((args.find((a) => a.startsWith('--width=')) || '--width=1280').slice(8));
 const asJson = args.includes('--json');
 const height = +((args.find((a) => a.startsWith('--height=')) || '--height=2200').slice(9)); // the lobby is about 9,700 px tall: pass --height=12000 to see all of it
+const allRoutes = args.includes('--all'); // every route linked from the lobby, not just the games with a backdrop
 const routes = args.filter((a) => !a.startsWith('--')).map((a) => (a === '-' ? '' : a)); // pass - for the lobby: an empty argument is awkward in a shell
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json' };
@@ -118,13 +120,22 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch();
   const all = {};
   let failing = 0;
-  for (const id of routes.length ? routes : BACKDROP_ROUTES) {
+  let list = routes.length ? routes : BACKDROP_ROUTES;
+  if (allRoutes && !routes.length) {
+    const lp = await browser.newPage();
+    await lp.goto(base, { waitUntil: 'load' });
+    await lp.waitForTimeout(1500);
+    list = await lp.evaluate(() => [...new Set([...document.querySelectorAll('a[href^="#/"]')].map((a) => a.getAttribute('href').slice(2)).filter(Boolean))]);
+    await lp.close();
+  }
+  for (const id of list) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
     await page.goto(base + '#/' + id, { waitUntil: 'load' });
     await page.waitForTimeout(1800);
     const collected = await page.evaluate(collect);
     const items = collected.items;
-    await page.addStyleTag({ content: '* { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; } svg text { fill: transparent !important; stroke: none !important; }' });
+    // the ambient layer is a canvas of floating gold dust at random positions: a speck behind a letter at the instant of the screenshot is not a property of the page (it moved a Star Pair Boost chip from 7:1 to 3.95:1 on one run), so it is hidden while measuring
+    await page.addStyleTag({ content: '.ambient { display: none !important; } * { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; } svg text { fill: transparent !important; stroke: none !important; }' });
     await page.waitForTimeout(250);
     const png = (await page.screenshot()).toString('base64');
     const res = await page.evaluate(measure, { png, items });
