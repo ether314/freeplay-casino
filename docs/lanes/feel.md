@@ -398,6 +398,11 @@ Open, in order:
     Checked with a tap before the green: `bust`, and the pad reads `qd-pad early`.
 73. DONE (2026-11-23): losing a life in Gem Catch plays a `bust` buzz (`js/fx.js`, the hearts count in `.gc-lives` falling). Checked
     by removing a heart from the page: one `bust`. Before this, a missed gem or a bomb that cost a life made no sound.
+77. DONE (2026-11-23): confetti for a MEGA WIN. A new particle effect (`confetti` in `js/fx.js`): coloured paper falls for
+    3 seconds, beside the coins. Checked: a 20x round shows two canvases (coins and confetti) while they fall, none after; with
+    reduced motion there are none, and the banner still shows.
+78. OPEN: a second particle look for the big win banner (BIG WIN): a short burst of ribbon-shaped streamers from the centre,
+    a different shape from confetti, so the two wins look different. Measure as before (canvas count, reduced motion).
 
 
 ## Changes to goal
