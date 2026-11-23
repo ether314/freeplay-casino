@@ -1109,6 +1109,22 @@ const scenarios = {
     t.check('with no plays the totals say so', none === 'No plays yet.', none);
   },
 
+  async arcadeach(t) {
+    // Two mini-game achievements at their goal: High Striker 150 (Dead centre), Lockpick 80 (Safecracker). One point short does not unlock.
+    const at = await t.page({ seed: { arcade: { best: { strike: 150, lockpick: 80 }, plays: 2, counts: { strike: 1, lockpick: 1 } } } });
+    await open(at, t.base, '#/');
+    const got = (await state(at)).achievements || {};
+    t.check('a perfect High Striker unlocks Dead centre', !!got['strike-150'], JSON.stringify(Object.keys(got)));
+    t.check('three guesses in Lockpick unlock Safecracker', !!got['lockpick-80'], JSON.stringify(Object.keys(got)));
+    const short = await t.page({ seed: { arcade: { best: { strike: 149, lockpick: 70 }, plays: 2, counts: { strike: 1, lockpick: 1 } } } });
+    await open(short, t.base, '#/');
+    const not = (await state(short)).achievements || {};
+    t.check('one point short unlocks neither', !not['strike-150'] && !not['lockpick-80'], JSON.stringify(Object.keys(not)));
+    await open(short, t.base, '#/progress');
+    const text = (await short.locator('.pg-achs').textContent()) || '';
+    t.check('the Progress page shows the fraction for Dead centre', text.includes('149 of 150 points'), text.slice(0, 120));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
