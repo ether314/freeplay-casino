@@ -22,12 +22,14 @@ merged. If your lane looks finished, add backlog items and start the first one. 
 waits on a date or a check-in: only the usage budget ends the work. See "Every run ships
 work" in `docs/lanes/README.md`.
 
-To check and ship a change, commit it and run this with the ids of the routes you touched:
+To check and ship a change, commit it and run this from your lane branch, with the routes you touched plus two you
+did not:
 
 ```bash
-tools/lane/ship.sh dice,slots
+node tools/lane/ship.cjs --smoke dice,slots
 ```
 
-It merges `origin/main`, checks that every script parses, smoke-tests those routes plus three
-sentinels, pushes your lane branch and fast-forwards `main`. It takes about a minute. To run the
-smoke test on its own: `GAMES=dice,slots SMOKE_JOBS=6 node tools/playtest/smoke.cjs`.
+It merges `origin/main`, checks that every script parses, smoke-tests those routes on the merged tree, pushes your lane
+branch and fast-forwards `main`. It takes about a minute. To run the smoke test on its own:
+`GAMES=dice,slots SMOKE_JOBS=6 node tools/playtest/smoke.cjs`. To check layout at phone widths, run
+`node tools/ui/audit.cjs`. All three are described in `docs/lanes/README.md`.

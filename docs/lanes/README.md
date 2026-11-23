@@ -15,8 +15,8 @@ and you say so in the commit message.
   lane writes that file.
 - Log user-visible changes in `CHANGELOG.md` under a heading for your lane.
 - Before each push, run the smoke test on the routes your change touches, plus a few you
-  did not touch. `tools/lane/ship.sh <your ids>` does this and the push in one command (see
-  "Ship with one command"). By hand: `GAMES=dice,slots,<yours> SMOKE_JOBS=6 node tools/playtest/smoke.cjs`.
+  did not touch. `node tools/lane/ship.cjs --smoke dice,slots,<yours>` does this and the push in one
+  command (see "Ship with one command"). By hand: `GAMES=dice,slots,<yours> SMOKE_JOBS=6 node tools/playtest/smoke.cjs`.
   Fix anything you broke. Do not run every route before a push.
 
 ## Working unattended
@@ -76,19 +76,41 @@ when a turn ended, and the lane shipped nothing for hours. The rules below come 
 
 ### Ship with one command
 
-`tools/lane/ship.sh <ids of the routes you changed>` merges `origin/main` into your branch, checks that
-every script parses, smoke-tests those routes plus three sentinels (`slots`, `blackjack`, `dice`), pushes
-your lane branch and fast-forwards `main` to the same commit. One try takes about a minute. If `main`
-moves while it runs, it merges again and retries. It never force-pushes and never leaves a merge open.
+`node tools/lane/ship.cjs --smoke <routes>` does all of this for you. Give it the routes you touched plus two you did
+not. From your lane branch, with everything committed, it merges `origin/main` into your branch, checks that every
+script parses, smoke-tests those routes on the merged tree (six at once, about a minute), pushes the branch and
+fast-forwards `main`. If `main` moved while the checks ran, it merges the new commits and pushes straight away without
+checking again, because the games lane pushes every few minutes and a slow "merge, then push main" is usually rejected.
+It never force-pushes, never checks `main` out and never leaves a merge open. Run it in the foreground with a time limit
+of a few minutes.
 
-- Exit 0: your branch and `main` are at the same commit.
-- Exit 1: not ready. Commit your work first, or finish the merge that is open.
-- Exit 2: merge conflict. The script has already aborted the merge and the tree is clean. Merge
-  `origin/main` by hand as described above, commit, and ship again.
-- Exit 3 or 4: a script does not parse, or the smoke test found a page error. Fix the cause or revert
-  your commit. `main` stays green: never skip, weaken or delete a failing check to get a push through.
-- Exit 5: `main` kept moving. Your lane branch is pushed. Carry on with the next item; the next ship
-  takes both to `main`.
+- Exit 0: shipped. Your branch and `main` are at the same commit.
+- Exit 2: not ready. Commit your work first, and run it from your lane branch.
+- Exit 3: merge conflict. The script has already aborted the merge and the tree is clean. Merge `origin/main` by hand
+  as described under "Keep up with `main`", commit, and ship again.
+- Exit 4: a script does not parse, or the smoke test found a page error. Fix the cause or revert your commit. `main`
+  stays green: never skip, weaken or delete a failing check to get a push through.
+- Exit 5: `main` kept moving. Your lane branch is pushed. Carry on with the next item; the next ship takes both to `main`.
+
+### Shell habits that lose hours
+
+- `cd DIR && (cmd > file) &` puts only the first command in DIR. In `cd DIR && a & b > file`, `b` starts in the old
+  directory and writes its file there, which then looks like a stray file in the repo. `cd` inside each background command
+  and check the output file exists where you expect it.
+- Keep screenshots, sweep output and scratch scripts in the scratchpad, not in the repo. Run `git status --short` before
+  every commit, name the files you add, and do not `git add -A` blind.
+- Before re-running a sweep, `git diff --stat <last swept commit>..origin/main`. If nothing it covers changed, skip it.
+- Write one line per pass in your lane notes. A paragraph per pass makes the file unreadable within a day.
+
+### Layout audit (any lane)
+
+- `node tools/ui/audit.cjs` checks the lobby at six widths and every game screen at 320 and 390 px for sideways
+  scroll, undersized tap targets, clipped dialogs and page errors, and exits 1 on a finding. It takes about 100 seconds,
+  so run it in the foreground with a time limit of three minutes or more. `--report FILE` also writes the findings to a
+  file, which ends in `DONE` when the run is complete.
+- `--ids a,b` limits it to routes; `--widths 320,360,390` checks in-between widths; `list` prints every route id;
+  `shots --after <id> --count 6 --out DIR` writes screenshots for a review loop. Accepted limits live in `KNOWN_LIMITS`
+  in the script, each with its reason.
 
 ### What still needs a person
 
