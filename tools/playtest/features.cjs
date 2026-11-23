@@ -623,7 +623,7 @@ const scenarios = {
     // The lobby card says whether today's chest is still waiting or already opened.
     const page = await t.page();
     await open(page, t.base, '#/');
-    t.check('with no chest opened today the card says "Chest waiting"', (await page.locator('.pg-chest-card').textContent()).trim() === 'Chest waiting', await page.locator('.pg-chest-card').textContent());
+    t.check('with no chest opened today the card says "Chest waiting: 10 to 50 XP"', (await page.locator('.pg-chest-card').textContent()).trim() === 'Chest waiting: 10 to 50 XP', await page.locator('.pg-chest-card').textContent());
     const d = new Date();
     const pad = (n) => String(n).padStart(2, '0');
     const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
