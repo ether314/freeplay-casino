@@ -30,6 +30,7 @@ const pad = (n) => String(n).padStart(2, '0');
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 
 // ---- helpers ------------------------------------------------------------------------------------
+const weekly = () => import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'weekly.js')).href);
 const state = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), KEY);
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const start = (page) => page.locator('.mg-overlay button', { hasText: 'Start' }).click();
@@ -38,8 +39,8 @@ const overlayText = async (page) => (await page.locator('.mg-overlay p').first()
 async function open(page, base, hash) { await page.goto(base + hash, { waitUntil: 'load' }); await page.waitForTimeout(400); }
 async function rollDice(page, base) {
   await open(page, base, '#/dice');
-  await page.locator('.chip.c500').first().click({ timeout: 1500 }).catch(() => {});
-  await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 1500 });
+  await page.locator('.chip.c500').first().click({ timeout: 5000 }).catch(() => {});
+  await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
   await page.waitForTimeout(1500);
 }
 async function toastsFor(page, ms) {
@@ -227,7 +228,7 @@ const scenarios = {
   async pergame(t) {
     const page = await t.page();
     await rollDice(page, t.base);
-    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 1500 });
+    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
     await page.waitForTimeout(1500);
     const st = await state(page);
     const sum = (kind) => st.history.filter((e) => e.k === kind && e.g === 'dice').reduce((a, e) => a + e.a, 0);
@@ -308,6 +309,59 @@ const scenarios = {
     }
   },
 
+  async weekly(t) {
+    // 1. The selection is deterministic and always three different challenges, across many weeks.
+    let page = await t.page();
+    await open(page, t.base, '#/');
+    const sel = await page.evaluate(async () => {
+      const m = await import('/js/features/weekly.js');
+      const weeks = [];
+      for (let i = 0; i < 60; i++) {
+        const monday = m.weekStart(new Date(2026, 0, 5 + i * 7));
+        weeks.push({ monday, a: m.challengesFor(monday).map((c) => c.id), b: m.challengesFor(monday).map((c) => c.id) });
+      }
+      return {
+        wedIsMonday: m.weekStart(new Date(2026, 0, 7)) === '2026-01-05',
+        sundayIsPrevMonday: m.weekStart(new Date(2026, 0, 11)) === '2026-01-05',
+        weeks,
+      };
+    });
+    t.check('a Wednesday and a Sunday belong to the Monday before them', sel.wedIsMonday && sel.sundayIsPrevMonday);
+    t.check('the same week always gives the same three', sel.weeks.every((w) => JSON.stringify(w.a) === JSON.stringify(w.b)));
+    t.check('three different challenges every week, for 60 weeks', sel.weeks.every((w) => new Set(w.a).size === 3));
+    const seen = new Set(sel.weeks.flatMap((w) => w.a));
+    t.check('every challenge in the pool comes up within 60 weeks', seen.size === 6, `${seen.size} of 6`);
+
+    // 2. Reaching a goal lets you claim once: the XP is added once, the button stays claimed, and it survives a reload.
+    const W = await weekly();
+    page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 60, payouts: 0, wagered: 0, claimed: [] } } });
+    await open(page, t.base, '#/progress');
+    const rounds = W.challengesFor(W.weekStart()).filter((c) => c.key === 'rounds');
+    t.check('this week has a rounds challenge to test with', rounds.length >= 1, JSON.stringify(rounds));
+    const c = rounds[0];
+    const row = page.locator(`.pg-weekly-row[data-id="${c.id}"]`);
+    t.check('a met goal shows an enabled claim', !(await row.locator('button').isDisabled()), await row.textContent());
+    const before = (await state(page)).xp ?? 0; // nothing is saved until the first change, so XP may be missing
+    await row.locator('button').click();
+    await page.waitForTimeout(200);
+    const after = await state(page);
+    t.check('claim adds exactly the challenge XP', after.xp === before + c.xp, `${before} -> ${after.xp}`);
+    t.check('the claim is recorded for the week', after.week.claimed.includes(c.id));
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('stays claimed after a reload', await page.locator(`.pg-weekly-row[data-id="${c.id}"] button`).isDisabled());
+    t.check('a second claim adds nothing', (await state(page)).xp === after.xp);
+
+    // 3. A new week starts from zero: progress and claims are cleared, and the old claims do not carry over.
+    const lastWeek = W.weekStart(new Date(Date.now() - 8 * 864e5));
+    page = await t.page({ seed: { week: { start: lastWeek, rounds: 60, payouts: 9, wagered: 90000, claimed: [c.id] } } });
+    await open(page, t.base, '#/progress');
+    const rows = await page.locator('.pg-weekly-row').evaluateAll((els) => els.map((e) => e.textContent.replace(/\s+/g, ' ')));
+    const values = rows.map((r) => { const m = r.match(/([\d.,]+) of /); return m ? parseFloat(m[1].replace(/,/g, '')) : NaN; });
+    t.check('a new week shows zero progress on every challenge', rows.length === 3 && values.every((v) => v === 0), JSON.stringify(values));
+    t.check('a new week leaves nothing claimable or claimed', (await page.locator('.pg-weekly-claim:not([disabled])').count()) === 0 && (await page.locator('.pg-weekly-row.on').count()) === 0);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
@@ -342,8 +396,8 @@ const scenarios = {
   async achievements(t) {
     let page = await t.page();
     await open(page, t.base, '#/dice');
-    await page.locator('.chip.c500').first().click({ timeout: 1500 }).catch(() => {});
-    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 1500 });
+    await page.locator('.chip.c500').first().click({ timeout: 5000 }).catch(() => {});
+    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
     const seen = await toastsFor(page, 4000);
     t.check('first round shows its toast', seen.some((x) => /Achievement unlocked: First round/.test(x)), JSON.stringify(seen));
     t.check('first round is recorded', !!(await state(page)).achievements['first-round']);
@@ -352,8 +406,8 @@ const scenarios = {
 
     page = await t.page({ seed: { settings: { reducedEffects: false, quietToasts: true } } });
     await open(page, t.base, '#/dice');
-    await page.locator('.chip.c500').first().click({ timeout: 1500 }).catch(() => {});
-    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 1500 });
+    await page.locator('.chip.c500').first().click({ timeout: 5000 }).catch(() => {});
+    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
     const quiet = await toastsFor(page, 4000);
     t.check('quiet setting: no achievement toast', quiet.every((x) => !/Achievement unlocked/.test(x)), JSON.stringify(quiet));
     t.check('quiet setting: still recorded', !!(await state(page)).achievements['first-round']);

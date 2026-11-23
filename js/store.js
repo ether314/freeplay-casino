@@ -25,6 +25,10 @@ export const nextMidnight = () => {
 export const levelFor = (xp) => Math.floor(Math.sqrt(Math.max(0, xp) / 25)) + 1;
 export const xpForLevel = (level) => 25 * (level - 1) ** 2;
 
+import { weekStart } from './features/weekly.js';
+
+const freshWeek = () => ({ start: weekStart(), rounds: 0, payouts: 0, wagered: 0, claimed: [] });
+
 const fresh = () => ({
   balance: DAILY_COINS,
   day: today(),
@@ -44,11 +48,13 @@ const fresh = () => ({
   arcade: { best: {}, plays: 0, counts: {} }, // best score and play count per mini-game id
   dailyBonusDay: null, // the day the XP daily bonus was last claimed
   challengeDay: null, // the day today's challenge was claimed
+  week: freshWeek(), // this calendar week's counters for the weekly challenges, and the ids already claimed
   games: {}, // lifetime tallies per game id: { rounds, wagered, won, biggest }. Lifetime stats, so reset progress keeps them.
   settings: { reducedEffects: false, quietToasts: false }, // mini-games: fewer flashes and shakes (the system reduce-motion setting is always honoured too)
 });
 
 function rollover(s) {
+  if (!s.week || s.week.start !== weekStart()) s.week = freshWeek();
   if (s.day !== today()) {
     s.day = today();
     s.roundsToday = 0;
@@ -103,6 +109,8 @@ function sanitize(raw, base) {
   // Only well-formed ledger entries; the newest HISTORY_MAX are kept, however many were saved.
   const ledger = Array.isArray(raw.history) ? raw.history.filter((e) => isObj(e) && num(e.t, null, 0) !== null && KINDS.has(e.k) && num(e.a, null, 0) !== null) : [];
   out.history = ledger.slice(-HISTORY_MAX).map((e) => ({ t: e.t, k: e.k, g: typeof e.g === 'string' ? e.g : null, a: e.a, b: num(e.b, 0, 0) }));
+  const w = isObj(raw.week) ? raw.week : {};
+  out.week = { start: day(w.start, null), rounds: Math.floor(num(w.rounds, 0, 0, 1e7)), payouts: Math.floor(num(w.payouts, 0, 0, 1e7)), wagered: Math.floor(num(w.wagered, 0, 0, 1e12)), claimed: Array.isArray(w.claimed) ? w.claimed.filter((x) => typeof x === 'string').slice(0, 20) : [] };
   out.games = {};
   if (isObj(raw.games)) {
     for (const [id, g] of Object.entries(raw.games)) {
@@ -202,6 +210,8 @@ export function placeBet(amount) {
   state.balance -= amount;
   state.stats.wagered += amount;
   session.wagered += amount;
+  rollover(state);
+  state.week.wagered += amount;
   const g = tally();
   if (g) g.wagered += amount;
   log('bet', amount);
@@ -215,6 +225,8 @@ export function payout(amount) {
   state.balance += amount;
   state.stats.won += amount;
   state.stats.biggestWin = Math.max(state.stats.biggestWin, amount);
+  rollover(state);
+  state.week.payouts += 1;
   session.won += amount;
   const g = tally();
   if (g) {
@@ -232,6 +244,7 @@ export function finishRound(kind = {}) {
   state.roundsToday += 1;
   state.stats.rounds += 1;
   state.xp += 1; // one XP per round
+  state.week.rounds += 1;
   const g = tally();
   if (g) g.rounds += 1;
   session.rounds += 1;
@@ -383,6 +396,24 @@ export function claimChallenge() {
 }
 
 export const getHistory = () => [...state.history].reverse();
+
+/** Progress this week toward one challenge, and whether it is claimable. */
+export function weeklyProgress(challenge) {
+  const w = rollover(state).week;
+  const value = w[challenge.key] || 0;
+  return { value, goal: challenge.goal, done: value >= challenge.goal, claimed: w.claimed.includes(challenge.id) };
+}
+
+/** Claims a weekly challenge once: adds its XP when its goal is met. Returns the XP added (0 if not claimable). */
+export function claimWeekly(challenge) {
+  const p = weeklyProgress(challenge);
+  if (!p.done || p.claimed) return 0;
+  state.week.claimed.push(challenge.id);
+  state.xp += challenge.xp;
+  save();
+  emit();
+  return challenge.xp;
+}
 
 /** Per-game lifetime tallies, most played first. */
 export const getGameStats = () =>

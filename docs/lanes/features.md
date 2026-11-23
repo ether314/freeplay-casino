@@ -40,9 +40,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Weekly challenges.** Three per calendar week, picked from a fixed list by the week number, XP only, each claimed
-      once. Not a streak: missing a week costs nothing. Check: the same week always gives the same three; a claim
-      works once and survives a reload.
 - [ ] **Arcade page (`#/arcade`).** Every mini-game with its best, play count and a "least played" suggestion, linked
       from the lobby card. Check: seeded bests and counts render; the suggestion is the least played game.
 - [ ] **Export and import progress.** A JSON file from Settings. Import validates the shape and never touches the
@@ -65,6 +62,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Decisions
 
+- Weekly challenges are not a streak: a week that is missed pays nothing and nothing is lost. Claims are kept across a
+  progress reset within the same week.
+- A payout counts as one collected payout whatever its size, so the payout challenges measure how often you win.
 - Top-ups (daily tokens) are not part of a day's net. They are play money added by the daily top-up, not won at a table.
 - Per-game tallies are lifetime stats: reset progress keeps them, like the other lifetime numbers.
 - Mini-games are not tallied as table games; they have their own bests and play counts.
@@ -88,6 +88,10 @@ Nothing is blocked.
 
 ## Shipped
 
+- Weekly challenges: three a week, the same for everyone in the same week, picked from a six-entry list by the week
+  number (`js/features/weekly.js`, pure). Each pays its XP once when its goal is met; a missed week costs nothing. The store
+  counts the week's rounds, payouts and wagers and records claims. Checked by `features.cjs` (weekly: deterministic
+  selection across 60 weeks, three distinct each week, claim once, survives a reload, a new week starts from zero)
 - Level titles: Newcomer (1-2), Regular (3-4), Floor hand (5-7), Table veteran (8-9), Floor boss (10+). Shown on the lobby
   card and the Progress page; no reward. Checked by `features.cjs` (leveltitles: six XP values across the bands)
 - Store hardening: a saved state is checked field by field. Truncated JSON starts fresh; a wrong-typed field falls back
