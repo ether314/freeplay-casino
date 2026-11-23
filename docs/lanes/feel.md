@@ -315,8 +315,10 @@ Open, in order:
 55. DONE (2026-11-23): Baccarat and Dragon Tiger have their own loop, Banker Waltz (E major, 90 bpm, a soft piano and a vibes
     lead). Mapped in `js/main.js`: one line for Dragon Tiger, and Baccarat's existing `lounge` line (set by another lane
     later in the file) changed to `banker`. Checked: both start Banker Waltz; blackjack keeps Card Room. Mean 0.26, peak 0.74.
-56. OPEN: the dice hall (Dice Hall) covers about fifty games, many of them dice and coin games with very different feels.
-    Split it into two or three loops by game type, with `trackFor` in `js/audio.js` and no edit to any game file.
+56. PARTLY DONE (2026-11-23): the coin games (any id with coin, heads or tails) now play their own loop, Heads or Tails (A-flat
+    major, 116 bpm), through a new first rule in `trackFor` in `js/audio.js`; no game file changed. Checked: coinflip, pickcoin
+    and headsred start Heads or Tails; dice keeps Dice Hall; blackjack and acefirst keep Card Room. Mean 0.24, peak 0.93.
+    Still open: the rest of the dice games share Dice Hall (about forty). Split those by type too, in the same function.
 
 
 ## Changes to goal
