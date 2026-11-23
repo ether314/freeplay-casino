@@ -168,6 +168,7 @@ import * as memory from './minigames/memory.js';
 import * as reaction from './minigames/reaction.js';
 import * as gemCatch from './minigames/catch.js';
 import * as progress from './features/progress.js';
+import * as arcadePage from './features/arcade.js';
 import { startAchievements } from './features/achievements.js';
 
 const GAMES = [
@@ -708,10 +709,10 @@ function route() {
   const id = location.hash.replace(/^#\//, '');
   const game = GAMES.find((g) => g.id === id);
   if (game) lobby.rememberGame(game.id);
-  const page = !game && id === 'progress' ? progress : null;
+  const page = !game && id === 'progress' ? progress : !game && id === 'arcade' ? arcadePage : null;
   current = (game ? game.mod : page || lobby).mount(view, ctx);
   store.setCurrentGame(game ? game.id : null);
-  setTrack(trackFor(game ? game.id : '', TRACK_FOR[game ? game.id : page ? 'progress' : 'lobby']));
+  setTrack(trackFor(game ? game.id : '', TRACK_FOR[game ? game.id : page ? (page === arcadePage ? 'lobby' : 'progress') : 'lobby']));
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
