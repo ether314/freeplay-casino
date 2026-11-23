@@ -619,6 +619,19 @@ const scenarios = {
     t.check('opening a chest adds what it paid to the total', paid >= 10 && st.stats.chestXp === paid, JSON.stringify({ paid, total: st.stats.chestXp }));
   },
 
+  async chestwaiting(t) {
+    // The lobby card says whether today's chest is still waiting or already opened.
+    const page = await t.page();
+    await open(page, t.base, '#/');
+    t.check('with no chest opened today the card says "Chest waiting"', (await page.locator('.pg-chest-card').textContent()).trim() === 'Chest waiting', await page.locator('.pg-chest-card').textContent());
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const opened = await t.page({ seed: { chestDay: today } });
+    await open(opened, t.base, '#/');
+    t.check('a chest opened today shows "Chest opened today"', (await opened.locator('.pg-chest-card').textContent()).trim() === 'Chest opened today', await opened.locator('.pg-chest-card').textContent());
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
