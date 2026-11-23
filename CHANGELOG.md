@@ -1424,6 +1424,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Export and import:** Settings can save your progress to a file and restore it. A file never changes your balance, limits or breaks, and an import never lowers anything.
 - **Well travelled:** a new achievement for playing ten different games (table games and mini-games both count).
 - **Gem Echo:** a new mini-game. Watch the gems light up, then tap them back in order. Each round adds one gem; a perfect game of eight rounds scores 204. Points and XP only.
+- **High Striker:** a new mini-game. Tap to stop a marker near the middle of a gauge, five swings. A perfect game scores 150. Points and XP only.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)
