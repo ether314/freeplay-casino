@@ -4,7 +4,7 @@
 // image/svg+xml`, minimum length 256) and leaves everything else (png, webp, glb, fonts) as it is. What is counted is the bytes the server sends, so it is what a visitor's connection carries, not the
 // uncompressed size on disk. `python3 -m http.server` does not compress, so its numbers are much larger and are not what is measured here.
 //
-// Usage: node tools/assets/weight.cjs [--width=390] [--wait=4000] [--json] [--budget=-:1600,gemhd:1500,*:620] [routeId ...]      (the id - is the lobby; no ids: the lobby and every route linked from it)
+// Usage: node tools/assets/weight.cjs [--width=390] [--dpr=1] [--wait=4000] [--json] [--budget=-:1600,gemhd:1500,*:620] [routeId ...]      (the id - is the lobby; no ids: the lobby and every route linked from it)
 // --budget is a list of route:KB limits, with * as the limit for any route not named; a route over its limit is reported and the exit code is 1.
 // Prints routes heaviest first with the largest kinds of file in each. Run it from the repo root. Needs Playwright with Chromium. About 10 minutes for all 146 routes.
 const http = require('http');
@@ -15,6 +15,7 @@ const { chromium } = require('playwright');
 
 const args = process.argv.slice(2);
 const width = +((args.find((a) => a.startsWith('--width=')) || '--width=390').slice(8));
+const dpr = +((args.find((a) => a.startsWith('--dpr=')) || '--dpr=1').slice(6)); // device pixel ratio: a srcset image is chosen by it
 const wait = +((args.find((a) => a.startsWith('--wait=')) || '--wait=4000').slice(7));
 const asJson = args.includes('--json');
 const given = args.filter((a) => !a.startsWith('--')).map((a) => (a === '-' ? '' : a));
@@ -63,7 +64,7 @@ server.listen(0, '127.0.0.1', async () => {
   const rows = [];
   for (const id of routes) {
     sent = new Map();
-    const ctx = await browser.newContext({ viewport: { width, height: 800 } });
+    const ctx = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: dpr });
     const page = await ctx.newPage();
     await page.goto(base + (id ? '#/' + id : ''), { waitUntil: 'load' });
     await page.waitForTimeout(wait);
@@ -80,7 +81,7 @@ server.listen(0, '127.0.0.1', async () => {
   const over = budget.size ? rows.filter((r) => { const lim = budget.get(r.route) ?? budget.get('*'); r.limitKB = lim; return lim !== undefined && r.bytes > lim * 1024; }) : [];
   if (asJson) { console.log(JSON.stringify(rows, null, 1)); process.exitCode = over.length ? 1 : 0; return; }
   const kb = (n) => (n / 1024).toFixed(0).padStart(5);
-  console.log(`cold first load at ${width} px, gzip as nginx.conf, heaviest first (${rows.length} routes)`);
+  console.log(`cold first load at ${width} px, pixel ratio ${dpr}, gzip as nginx.conf, heaviest first (${rows.length} routes)`);
   for (const r of rows.slice(0, 20)) {
     const top = Object.entries(r.groups).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} ${(v / 1024).toFixed(0)}`).join(', ');
     console.log(`${r.route.padEnd(16)} ${kb(r.bytes)} KB  ${String(r.requests).padStart(3)} requests   ${top}`);

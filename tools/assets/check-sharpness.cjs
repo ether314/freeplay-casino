@@ -56,10 +56,24 @@ server.listen(0, '127.0.0.1', async () => {
       await page.goto(base + (id ? '#/' + id : ''), { waitUntil: 'load' });
       await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
       await page.waitForTimeout(1200);
-      const imgs = await page.evaluate((ratioDpr) => [...document.images].filter((i) => i.complete && i.naturalWidth).map((i) => {
-        const r = i.getBoundingClientRect();
-        return { src: new URL(i.currentSrc).pathname, nw: i.naturalWidth, nh: i.naturalHeight, w: r.width, h: r.height, cs: getComputedStyle(i), fit: getComputedStyle(i).objectFit, vis: r.width > 0 && r.height > 0 && getComputedStyle(i).visibility !== 'hidden' && getComputedStyle(i).display !== 'none', dpr: ratioDpr };
-      }).map((o) => ({ src: o.src, nw: o.nw, nh: o.nh, w: o.w, h: o.h, fit: o.fit, vis: o.vis })), dpr);
+      // `naturalWidth` of an image chosen from a `srcset` with width descriptors is the file's width divided by its density, not its pixels: load the chosen file on its own to count the pixels it really has
+      const imgs = await page.evaluate(async () => {
+        const out = [];
+        const real = new Map();
+        for (const i of [...document.images].filter((x) => x.complete && x.naturalWidth)) {
+          const r = i.getBoundingClientRect();
+          const cs = getComputedStyle(i);
+          if (!real.has(i.currentSrc)) {
+            const t = new Image();
+            t.src = i.currentSrc;
+            await t.decode().catch(() => {});
+            real.set(i.currentSrc, [t.naturalWidth || i.naturalWidth, t.naturalHeight || i.naturalHeight]);
+          }
+          const [nw, nh] = real.get(i.currentSrc);
+          out.push({ src: new URL(i.currentSrc).pathname, nw, nh, w: r.width, h: r.height, fit: cs.objectFit, vis: r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' });
+        }
+        return out;
+      });
       // canvases (the games that draw themselves, and the WebGL scenes): the backing store against the device pixels the box covers
       const canvases = await page.evaluate(() => [...document.querySelectorAll('canvas')].map((c) => {
         const r = c.getBoundingClientRect();

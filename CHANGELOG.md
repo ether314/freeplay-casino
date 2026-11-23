@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby loads smaller gem pictures on most screens
+
+- The lobby's six 3D gem and coin pictures now come in two sizes. Phones and laptops with up to a 2x screen load the 288 px copy; 3x phones keep the 384 px one, so nothing gets softer. The lobby's first load is 1,358 KB instead of 1,461 KB (-103 KB, -7%) at 1x and 2x, and unchanged at 3x. The pictures look the same (lossless copies).
+- New: ten `assets/symbols-3d/webp/<name>-288.webp` files (348 KB in all, only the six the lobby shows are fetched), written by `tools/assets/tile-sprites.sh`. `sym3` in `js/lobby.js` (a shared ui-lane file) gets a `srcset` and `sizes`. `tools/assets/weight.cjs` has a `--dpr` flag; `check-sharpness.cjs` counts a `srcset` image's real pixels (it had read them wrongly).
+- Checked: lobby bytes at pixel ratios 1, 2 and 3 before and after, the sharpness check at 1x, 2x and 3x (all sharp; a deliberately small file is reported soft), the lobby's contrast and layout fingerprint, and smoke on six routes. Not checked: a real 3x phone.
+
 ## Art lane: the player-favoured games glow in the lobby
 
 - The 22 Boost games (return over 100%) now have an emerald ring and glow round their gold tile frame, so they can be picked out while scrolling the lobby. They looked identical to their base games apart from the small BOOSTED badge. The "Player-favoured" filter and the tiles' behaviour are unchanged.

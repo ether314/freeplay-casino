@@ -23,6 +23,9 @@ there are fewer, add concrete ones before starting work.
   If nothing has changed in `js/main.js` by the time this item comes up, re-measure and take the next open item instead of waiting.
 - [ ] A second flatness sweep: after this run's backdrops, rank all routes again at 390 px (`convert shot.png -crop 390x500+0+260 -format "%[fx:standard_deviation]" info:`, the lowest first, in `/tmp`) and take the five flattest that are not already a themed scene. Candidates from the first sweep that were not done: Three Card Poker (felt, but a plain slab), High-Low,
   the Boost dice games, Pick Three, Big Die. Pick the two or three that are weakest to look at, not just lowest by number, and give each a scene and the checks.
+- [ ] A scene recipe for the how-to: this session drew eight 900 x 600 scenes (and two canvas ones) the same way and learned three things the how-to does not say yet: pick the stage with `:has()`, size the SVG 3:2 so one picture covers a phone and a desktop, and keep sparkles and bright shapes out from behind small text (one gold sparkle took a Keno
+  number to 3.24:1). Add a "Scene recipe" section and a row to the mistakes table in `docs/lanes/art-howto.md`, with the commands in order.
+
 ## Asset index
 
 Every generator in `tools/assets/` and the files it writes. Regenerating is deterministic (seeded) for the plain-Python ones.
@@ -37,7 +40,7 @@ Every generator in `tools/assets/` and the files it writes. Regenerating is dete
 | `symbols-studio.py` (with `studio.py`) | `bpy` | `assets/3d/{seven,crown,star,bars,coin-gold,gem-*}.glb` and the reel sprites `assets/symbols-3d/*.png` (pass names after `--`; `--export-only` skips the render) |
 | `coin.py`, `gem.py`, `symbols3d.py`, `sprite.py`, `preview.py` | `bpy` | The earlier per-model builders, kept for reference; main's studio pipeline above is the one in use |
 | `gimp/polish-all.sh` (`polish.sh`, `polish.scm`) | GIMP 2.10 | Re-polishes `assets/symbols-3d/*.png` in place (sharpen and a saturation lift) |
-| `tile-sprites.sh` | ImageMagick with WebP | `assets/symbols-3d/webp/<name>.webp`: lossless copies of the polished sprites (the lobby uses them; re-run after re-polishing) |
+| `tile-sprites.sh` | ImageMagick with WebP | `assets/symbols-3d/webp/<name>.webp` and `<name>-288.webp`: lossless copies of the polished sprites at 384 and 288 px (the lobby picks one by `srcset`; re-run after re-polishing) |
 | `check-assets.cjs` | Playwright | Nothing: it reports missing or failing asset references (static and crawl) and unreferenced files (exit code 1 on a failure) |
 | `shot.cjs` | Playwright | PNG screenshots of routes as they load: `node tools/assets/shot.cjs <out-dir> <width> <height> [--prefix=stage-] [routeId ...]` |
 | `check-hero-orbit.cjs` | Playwright | Nothing: it reports lobby hero frames in which a model is cut off by the card's edge (exit code 1 if any) |
@@ -178,3 +181,4 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - Tile variety (2026-11-23): reviewed, already varied by each game's own data; no change made
 - Tablet widths (2026-11-23): nothing wrong at 768 or 1024 px; two steps added to the full guard run
 - Player-favoured tiles stand out (2026-11-23): an emerald ring and glow on the 22 Boost tiles
+- Two sizes of the lobby sprites (2026-11-23): a 288 px copy for 1x and 2x screens, -103 KB on the lobby
