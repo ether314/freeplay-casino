@@ -257,6 +257,12 @@ Open, in order:
     the win sound; the win record does not say which cells were wilds. Measured: a forced five-crown win peaked 0.50 before
     and 0.51 after, because that win is worth over ten times the stake and the big-win fanfare plays over it. The change
     matters on small crown-paid wins, which were not forced here. Smoke on slots and gem3d, no errors.
+36. OPEN: check item 35 on a small crown win. Force three crowns on a payline that pays under ten times the stake, so the
+    big-win fanfare does not play over it, and measure the bonus sound against the win sound.
+37. OPEN: sound cues under reduced motion. Reduced motion should only remove motion; the level-up fanfare, the win
+    fanfare and the chime must still play. Measure each with `prefers-reduced-motion: reduce`.
+38. OPEN: touch. On a touch screen a tap on a lobby tile should play the click once (the hover tick is mouse-only). Check
+    with a touch emulation that the tile does not play two sounds.
 
 
 ## Changes to goal
