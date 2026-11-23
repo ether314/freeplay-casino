@@ -547,7 +547,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, one hundred and two new games
+## Unreleased: games lane, one hundred and three new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -734,6 +734,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   Return 96.0116%, exact over all 22,100 hands (`tools/simulate-cardrun.mjs`).
 - **Dice Run** (table, dice): roll three dice; three consecutive values in any order (24 of 216 rolls) pays 7.64:1. Return
   96.0000%, exact over all 216 rolls (`tools/simulate-dicerun.mjs`).
+- **Four Dice Hands Boost** (bonus, dice): Four Dice Hands with four of a kind returning 76.32×. Return 102.0000%, exact over all
+  1,296 rolls (`tools/simulate-fourdice.mjs`).
 - **Four Dice Hands** (table, dice): roll four dice; four of a kind 63.36×, two pair 4×, three of a kind 3×, a straight 2×; a pair
   or nothing loses. Return 96.0000%, exact over all 1,296 rolls (`tools/simulate-fourdice.mjs`).
 - **Cherry Scatter Boost** (bonus, slots): Cherry Scatter with pays of 1.6×, 3.2×, 12.8× and 68.6×. Return 101.9925%, exact over
