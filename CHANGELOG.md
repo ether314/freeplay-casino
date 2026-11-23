@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the card spots sit on the card table's felt
+
+- The empty card spots in Suit Hunt, Ace or King, Top Card, Both Low, Both High and Ace Hunt (and their Boost versions) sat on the bare page as faint dashed outlines. They now sit on the card table's green felt in a gold frame, with a clearer gold dash for the empty spot. The games are unchanged.
+- Change: rules at the end of `css/scene.css`, each scoped to its game's class; no game file changed.
+- Checked: contrast at 1280, 390 and 320 px (all pass), the layout fingerprint check (all 189 routes match after refreshing the card games and the games lane's new routes), and smoke on twelve routes.
+
 ## Art lane: the newest games have pictures behind their pieces
 
 - Vault Key, Cherry Scatter, Longest Run, Suit Hunt and Ace or King (and their Boost versions) sat on the bare page. Each now has a picture behind its pieces: the vault behind Vault Key's cards and doors, the slots' gem backdrop behind Cherry Scatter's reels, the velvet tray behind Longest Run's coins, and the card table's green felt behind the single card in Suit Hunt and Ace or King. The games are unchanged; the blank coins' question marks are a little brighter so they read.
