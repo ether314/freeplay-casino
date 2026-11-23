@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's frame is a 3D gold ring rendered in Blender
+
+- The gold cabinet frame is now a ring with a rounded profile and 36 bulbs, rendered in Blender (`tools/assets/gemrush-frame.py`, `assets/machine/gemrush-frame.png`). It stretches to any width and keeps its corners and bulbs. The bulbs are part of the picture, so the old dotted border that doubled them is off for this machine; the marquee now flashes on the frame's light while the machine turns, and faster while the last drum is slow.
+- Change: `tools/assets/gemrush-frame.py` (new), `assets/machine/gemrush-frame.png` (new), `css/scene.css` and `css/motion.css` (the machine's frame rules). Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` (the frame uses the rendered image and the file is served). Not checked: the look on a real phone and on a bright screen. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush has five tunes
 
 - Gem Rush picks one of five tunes each time it opens: the Gem Rush Anthem, Crown Rush (a bright G-major march), Jackpot Swing (a shuffle with seventh chords and a vibes lead), Star Scatter Stomp (150 bpm, E minor, four on the floor with a pumping bass) and Velvet Crown (84 bpm, a slow D-minor lounge with a soft pad and a bell lead). Other games keep their track.
