@@ -1588,6 +1588,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **First plays left:** the Arcade page says how many mini-games you have not tried yet, and that each first play pays 15 XP ("7 first plays left: 15 XP each."); once every game is tried it says so. Checked by `features.cjs` (arcadetotals: seven untried games with two played; nine for a new player).
 - **Suggested row:** on the Arcade page, the row of the "Try next" game is shaded, so the suggestion is easy to find in the table. Checked by `features.cjs` (suggestedrow: only the least-played game's row is marked, and it is the game the page suggests).
 - **Locked only:** a box above the Progress page's achievements hides the unlocked ones, so you see what is left. Checked by `features.cjs` (lockedonly: with the box on, one unlocked achievement leaves the rest; unticking brings all back).
+- **Two perfect-score achievements:** Perfect memory (40 XP) for a perfect Gem Echo, 204 points; Gem finder (40 XP) for a perfect Gem Dig, 90 points (all three gems). Each shows its fraction on the Progress page until it unlocks. Checked by `features.cjs` (perfectach: the perfect scores unlock each; one point short does not, and the Progress page shows "200 of 204 points" and "60 of 90 points").
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.
