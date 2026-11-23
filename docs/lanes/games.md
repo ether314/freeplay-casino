@@ -172,6 +172,9 @@ in the lobby and its simulator matches the README.
 - [x] Small Doubles Boost: two dice, a double of 1, 2 or 3 pays 11.24:1 profit (12.24× back), exactly 102.0000%.
 - [x] Two Faces Boost: a die with two chosen faces pays 2.06:1 profit (3.06× back), exactly 102.0000% (2/6 × 3.06).
 - [x] All Same Boost: three dice, all matching pays 35.72:1 profit (36.72× back), exactly 102.0000% (6/216 × 36.72).
+- [ ] Three Faces Boost: a die with three chosen faces pays 1.04:1 profit (2.04× back), exactly 102.0000% (3/6 × 2.04).
+- [ ] Seven or Eleven Boost: two dice, a total of 7 or 11 pays 3.59:1 profit (4.59× back), exactly 102.0000% (8/36 × 4.59).
+- [ ] Same Half Boost: two dice, both 1 to 3 or both 4 to 6 pays 1.04:1 profit (2.04× back), exactly 102.0000% (18/36 × 2.04).
 - [ ] Regression pass: the smoke test over every games-lane route in batches of ten, in the background with `PROGRESS=<file>`.
 
 ## Merging
