@@ -270,6 +270,26 @@ new MutationObserver((records) => {
   mgLast = n;
 }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
 
+// ---- level up: a fanfare and sparkles on the level number when the player reaches a new level ----
+// The progress page shows the level in `.pg-level`; a rise in that number is a level up.
+let shownLevel = null;
+const levelEl = () => document.querySelector('.pg-level');
+new MutationObserver(() => {
+  const el = levelEl();
+  if (!el) {
+    shownLevel = null;
+    return;
+  }
+  const m = /\d+/.exec(el.textContent || ''); // the text reads "Level 2"
+  if (!m) return;
+  const n = parseInt(m[0], 10);
+  if (shownLevel !== null && n > shownLevel) {
+    sfx('win');
+    winSparkles(el, 16);
+  }
+  shownLevel = n;
+}).observe(document.body, { subtree: true, childList: true, characterData: true });
+
 // ---- reaction: a chime when the pad turns green, so the player knows to tap ----
 // quick-draw.js sets class `go` on the pad (`.qd-pad`) at the moment to tap; the change is the cue.
 new MutationObserver((records) => {
