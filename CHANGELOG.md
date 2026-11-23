@@ -530,6 +530,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 - **Big wins everywhere:** a round that returns ten times the stake or more now gets the coin shower and the BIG WIN banner, including games that had none. Games that already showed one still show just one.
 - **Horse Race finish:** when the race is decided, a bell rings and sparkles fall on the winning lane.
+- **XP claims:** claiming the daily bonus or today's challenge on the progress page plays a coin and a few sparkles.
 - **Achievement unlocks:** an unlock plays a chime and throws a few sparkles over its message.
 - **Daily tokens:** collecting the daily tokens plays a coin sound and a short coin shower.
 - **Lobby and progress sounds:** a soft tick when the mouse moves over a game tile, and a click when you pick a tile, a category filter or a control on the progress page.

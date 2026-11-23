@@ -214,8 +214,8 @@ Open, in order:
 19. OPEN: the bonus trigger on the slots. Check that a scatter or bonus that starts a feature plays the bonus sound on the
     cabinet (Gem Rush and the Sins), the way the Vault's Hold & Win does.
 20. OPEN: hover tick on the achievement rows of the progress page (`.pg-ach`), so the list responds like the lobby tiles.
-21. OPEN: a short sound when a daily-bonus XP claim is made (`claimDailyBonus` in the store), the way the token collect now
-    has one.
+21. DONE (2026-11-23): an XP claim on the progress page (the daily bonus or today's challenge) plays a coin and 8 sparkles.
+    Checked on the real "Claim 25 XP" button: coin peak 0.29, 8 sparks.
 
 
 ## Changes to goal

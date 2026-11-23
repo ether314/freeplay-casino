@@ -314,6 +314,13 @@ document.addEventListener('click', (e) => {
     coinShower(60);
     return;
   }
+  // a progress-page XP claim (the daily bonus or today's challenge) is a small reward: a coin and a few sparkles
+  const xpClaim = e.target.closest?.('.pg-page .btn-primary');
+  if (xpClaim) {
+    sfx('coin');
+    winSparkles(xpClaim, 8);
+    return;
+  }
   if (e.target.closest?.(NAV_CLICK)) sfx('click');
 }, true);
 
