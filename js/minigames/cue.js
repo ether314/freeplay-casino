@@ -1,0 +1,11 @@
+// Sound cues for the mini-games. The feel lane owns the sounds (js/audio.js); this module only chooses which existing
+// effect to play for a hit, a miss, a loss of life, a finish and a new best. Nothing plays unless the player has
+// turned sound on, because sfx() in audio.js checks that itself.
+import { sfx } from '../audio.js';
+
+export const hit = () => sfx('chime'); // a good hit: a gem caught, a pair found, a correct step
+export const tap = () => sfx('click'); // a neutral press: a stop, a step in a sequence
+export const miss = () => sfx('tick'); // a small miss: a missed gem, a stray tap
+export const lose = () => sfx('bust'); // a life lost: a bomb, a wrong gem, an early tap
+export const finish = (ok) => sfx(ok ? 'win' : 'lose'); // the round is over
+export const best = () => sfx('bonus'); // a new personal best

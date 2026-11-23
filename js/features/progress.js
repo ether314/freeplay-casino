@@ -211,6 +211,22 @@ export function mount(root, ctx) {
           }),
           h('p', { class: 'muted small', text: `Play ${store.CHALLENGE_ROUNDS} table rounds in one day (mini-games do not count). Once a day, for XP.` }),
         ),
+        h(
+          'div',
+          { class: 'pg-daily pg-chest' },
+          h('span', { class: 'pg-eyebrow', text: 'DAILY CHEST' }),
+          h('p', { text: store.canOpenChest() ? 'A chest is waiting: open it for a random 10 to 50 XP.' : 'Opened today. The next chest is tomorrow.' }),
+          h('button', {
+            class: 'btn btn-primary pg-chest-open',
+            text: store.canOpenChest() ? 'Open the chest' : 'Opened today',
+            disabled: !store.canOpenChest(),
+            onclick: () => {
+              const xp = store.openChest();
+              if (xp) toast(`The chest held ${xp} XP`);
+            },
+          }),
+          h('p', { class: 'muted small', text: 'XP only, once a day. It never adds dollar tokens.' }),
+        ),
         h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' })),
       ),
       weeklySection(),

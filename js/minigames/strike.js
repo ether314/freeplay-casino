@@ -5,6 +5,7 @@
 import * as store from '../store.js';
 import { h } from '../ui.js';
 import { frame } from './frame.js';
+import * as cue from './cue.js';
 
 const ID = 'strike';
 const SWINGS = 5;
@@ -69,6 +70,7 @@ export function mount(root, ctx) {
     const at = Math.round(pos * 10) / 10;
     const points = strikeScore(at);
     total += points;
+    cue.tap();
     gauge.dataset.live = '0';
     gauge.dataset.pos = String(at);
     marker.style.bottom = `${at}%`;
@@ -80,6 +82,8 @@ export function mount(root, ctx) {
   function finish() {
     const xp = 10 + Math.min(40, Math.floor(total / 10));
     const r = store.recordArcade(ID, total, xp);
+    cue.finish(total > 0);
+    if (r.newBest && total > 0) cue.best();
     fr.best.textContent = String(r.best);
     status.textContent = 'All five swings done.';
     fr.show(r.newBest && total > 0 ? 'New best!' : 'Five swings done', `You scored ${total} points and earned ${xp} XP.`, [

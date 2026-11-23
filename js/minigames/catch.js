@@ -4,6 +4,7 @@
 import * as store from '../store.js';
 import { h } from '../ui.js';
 import { frame } from './frame.js';
+import * as cue from './cue.js';
 
 const ID = 'catch';
 const W = 300;
@@ -92,9 +93,11 @@ export function mount(root, ctx) {
       if (caught) {
         if (it.kind === 'bomb') {
           lives -= 1;
+          cue.lose();
           it.el.classList.add('hit');
         } else {
           score += PTS[it.kind];
+          cue.hit();
         }
         removeItem(it);
         hud();
@@ -102,6 +105,7 @@ export function mount(root, ctx) {
       } else if (it.y > H) {
         if (it.kind !== 'bomb') {
           lives -= 1;
+          cue.miss();
           hud();
           removeItem(it);
           if (lives <= 0) return finish();
@@ -147,6 +151,8 @@ export function mount(root, ctx) {
     const s = scoreFor(score);
     const xp = 10 + Math.min(40, Math.floor(s / 10));
     const r = store.recordArcade(ID, s, xp);
+    cue.finish(s > 0);
+    if (r.newBest && s > 0) cue.best();
     fr.best.textContent = String(r.best);
     lives = 0;
     drawLives();

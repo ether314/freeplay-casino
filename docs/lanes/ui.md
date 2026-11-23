@@ -26,14 +26,10 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 2 backlog (each item names its check; take them in order)
 
-4. **Small text left on phones.** Check: `node $scratchpad/textsize.cjs`-style scan (visible text under 12 px at 390 px,
-   every game route) lists no line under 12 px. Now: `.hr-horse` 10 px (horse numbers), `.bac-zone-odds` 11 px, `.pc-label`
-   11 px, `.TH` 11 px ("Segment" in a table header), one `.SPAN` 11 px. Fix each with a phone rule in `css/app.css`
-   (games set some sizes inline, so `!important` where needed), then run the layout audit.
-5. **Lobby badges on phones.** Check: a lobby scan at 390 px lists no text under 11 px. Now: `.badge` is 10 px ("NEW",
+4. **Lobby badges on phones.** Check: a lobby scan at 390 px lists no text under 11 px. Now: `.badge` is 10 px ("NEW",
    "BOOSTED", "FREE PLAY"). Raise it to 11 px on phones and make sure the badge still sits inside its tile frame
    (screenshot at 320 px and 390 px, then the layout audit).
-6. **Review lap 3 from `coinmatch3boost`.** Check: `shots --after coinmatch3boost --count 6` at 390 and 1280 px, look at
+5. **Review lap 3 from `coinmatch3boost`.** Check: `shots --after coinmatch3boost --count 6` at 390 and 1280 px, look at
    each, fix what is wrong, and move the cursor. A lap with nothing to fix still records what was looked at.
 
 Review cursor: coinmatch3boost
@@ -53,6 +49,7 @@ Review cursor: coinmatch3boost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Section 2, item 4 done: no visible text under 12 px at 390 px on any of 197 routes (the scan in `$scratchpad/textsize.cjs`). Phone rules in `css/app.css` for horse numbers, baccarat odds, pachinko bin labels, the wheel's table headers and the dice scale. The audit found a real miss on new games from main: Double Pick and Triple Pick faces were unstyled 30px buttons (tap targets). They are now 52px tiles on phones (`.dp-face`), with the chosen face shown filled gold. Layout audit clean on 197 screens and the lobby.
 - 2026-11-23: Section 2, item 4 (part): keno numbers on phones are 14 px (were 10 px at 390 px; the clamp in `keno.css`), and the small labels (`.label`, BET, BALANCE, TOTAL BET) are 12 px on phones (were 11 px). Keno text fits every cell at 320 to 561 px. Layout audit clean on 192 screens. Text-under-12 px scan: from 6 lines in keno and labels down to the five listed in item 4.
 - 2026-11-23: Review after `cherryscatterboost` (Four Dice Boost, Longest Run, Longest Run Boost, Exactly Two Boost, Coin Match Three Boost): clean at 390 and 1280 px. Fix: the game subtitle in the header wrapped with one word alone on its last line on 90 of 170 screens at 390 px ("Single / zero · 35:1", "102% / return"). `.game-head > .small { text-wrap: balance }` leaves 2 (both two-word subtitles that cannot split better). Measured with `$scratchpad/orphan.cjs`; layout audit clean.
 - 2026-11-23: Rules changed by the owner: a finished section of the backlog is merged to `main` at once and the next section starts in the same turn (`docs/lanes/README.md`, "Keep moving: merge at every section"; the Stop hook text says the same).

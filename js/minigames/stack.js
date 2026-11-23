@@ -3,6 +3,7 @@
 import * as store from '../store.js';
 import { h } from '../ui.js';
 import { frame } from './frame.js';
+import * as cue from './cue.js';
 
 const ID = 'stack';
 const STAGE_W = 300;
@@ -112,6 +113,8 @@ export function mount(root, ctx) {
     if (perfect) mover.el.classList.add('st-perfect');
     place(mover.el, left, width, blocks.length);
     blocks.push({ el: mover.el, left, width });
+    if (perfect) cue.hit();
+    else cue.tap();
     score = blocks.length - 1;
     fr.score.textContent = String(score);
     camera();
@@ -123,6 +126,8 @@ export function mount(root, ctx) {
     cancelAnimationFrame(raf);
     const xp = 10 + Math.min(40, score * 2);
     const r = store.recordArcade(ID, score, xp);
+    cue.finish(score > 0);
+    if (r.newBest && score > 0) cue.best();
     fr.best.textContent = String(r.best);
     const heading = r.newBest && score > 0 ? 'New best!' : 'The tower fell';
     timers.push(

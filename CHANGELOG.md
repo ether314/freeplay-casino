@@ -1437,6 +1437,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **High Striker:** a new mini-game. Tap to stop a marker near the middle of a gauge, five swings. A perfect game scores 150. Points and XP only.
 - **Lockpick:** a new mini-game. Crack a three-digit code in ten guesses; each guess tells you which digits are higher, lower or right. Points fall with each guess used. Points and XP only.
 - **Keyboard:** every mini-game can be played with the keyboard alone, and the rules name the keys. The catch basket and the stack tower can be focused and show a focus outline.
+- **Sounds:** each mini-game plays the existing sound effects for a hit, a miss, a lost life, a finish and a new best. Memory keeps the one chime per pair from the feel layer.
+- **Daily chest:** once a day, open a chest on the Progress page for 10 to 50 XP. It never adds tokens.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)
@@ -1486,6 +1488,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - Lucky Numbers on phones: the numbers are at least 44px (7 columns on 388px and wider phones, 6 on 340 to 387px, 5 below), so they are easier to tap.
 - Roulette on phones: the table is now a vertical table with 44px bets (it was the wide table scaled to half size, with 22px spots): dozens on the left, numbers 1 2 3 in three columns, even-money bets on the right, 0 on top and the 2:1 bets at the bottom.
 - Muted text (hints, labels, footers, the "For adults" line) is a little lighter, so it reads on the purple and brown table backgrounds. The NEW, BOOSTED and FREE PLAY badges have darker text, and the roulette zero is a deeper green, so all of them meet WCAG AA.
+- Double Pick and Triple Pick: the dice faces to choose are 52px tiles on phones (they were small unstyled buttons), and the chosen one is filled gold.
+- Small text on phones is 12px or more: horse numbers, baccarat odds, pachinko bin labels, the wheel's table headers and the dice scale.
 - Keno numbers on phones are 14px (they were 10px), and the small BET, BALANCE and TOTAL BET labels are 12px on phones (they were 11px).
 - Game headers on phones: the subtitle (for example "Single zero · 35:1") is balanced over two lines, so no single word is left alone on the last line. This was true on 90 of 170 games at 390px.
 - With reduced motion on, a lobby tile no longer lifts on hover, and its shine no longer sweeps across.

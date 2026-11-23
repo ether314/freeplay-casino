@@ -407,6 +407,9 @@ Open, in order:
 79. DONE (2026-11-23): a star-only win (three or more scatter stars, or a sin's seal) sparkles over the cabinet, 16 sparks
     (`js/fx.js`, reading the winning reel images). Checked by marking three star cells as winning: 16 sparks. The scatter already
     plays its chime (item 23). Not done: a separate sound per sin's seal, which would need the sin's name in the win record.
+80. DONE (2026-11-23): a third full smoke run over every lobby route (177 routes, `GAMES=all SMOKE_JOBS=12`) on the branch at dc0ea41:
+    no page or console errors. It covers the mini-game cues, the confetti and streamers, the music families and the Hold & Win
+    loop, all of which landed before it started.
 
 
 ## Changes to goal
