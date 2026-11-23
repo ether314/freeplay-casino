@@ -21,8 +21,6 @@ there are fewer, add concrete ones before starting work.
 
 - [ ] After lazy loading lands (if the ui or games lane applies `tools/assets/lazy-games.py`, see `REVIEW.md`): re-run `weight.cjs` and `paint.cjs`, lower the budgets in `check-all.cjs` to about 10% over the new figures (Dice from 520 KB to about 130 KB), re-baseline `fingerprint.cjs` for any route that moved, and note the before and after in the changelog.
   If nothing has changed in `js/main.js` by the time this item comes up, re-measure and take the next open item instead of waiting.
-- [ ] Plain boards among the newest games: the games lane added about 13 games this session (Quad Heads Boost, Vault Key and its Boost, Cherry Scatter and its Boost, Four Dice and its Boost, Longest Run and its Boost, Exactly Two Boost, Coin Match Three Boost, Double Heads, Triple Heads and Majority Coins boosts). Their tiles reuse family art and their boards may sit on a bare page
-  like the dice games did. Make a contact sheet of each board at 390 px, give the plain ones the matching family picture (the velvet tray for dice and coins, `.game .ck-screen`, or a scene), and run the same checks: contrast at 320 and 390 px, the fingerprint check (refresh only the routes you changed), and smoke.
 - [ ] Three Card Poker and High-Low: their felt tables show only dashed placeholders and a green felt, the flattest pictures left after the sweep. Decide with a screenshot whether the felt needs a scene (a card-room backdrop under the felt) or whether the placeholders should carry the picture, then do the one that reads better and run the checks.
 - [ ] A full guard run on main: `node tools/assets/check-all.cjs` end to end (about 25 minutes), on the 160-route main with the Gem Swap reef, the velvet tray and the Boost glow. The last complete run predates the tray and every scene since. Record the result in the done log; a failure becomes the next item.
 ## Asset index
@@ -184,3 +182,4 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - A scene recipe for the how-to (2026-11-23): six steps and three new rows in the mistakes table
 - Dice and coin games: the velvet tray (2026-11-23)
 - Gem Swap reef and the flatness sweep's Gem Swap pick (2026-11-23): `bg-swap.svg` on the board and the lobby tile
+- Plain boards among the newest games (2026-11-23): 20 newest routes checked in the DOM; 17 already had the tray, five plain games and two single-card games now have a picture
