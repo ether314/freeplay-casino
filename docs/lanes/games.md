@@ -292,4 +292,4 @@ in the lobby and its simulator matches the README.
 - [x] Tile check for First Tail, Coin Pattern and Random Walk at 390 px: found the duplicate and mismatched art described in the art-lane request above. Nothing edited here (art belongs to the art lane).
 - [ ] Blocked on the art lane: the tiles for First Tail, Coin Pattern and Random Walk need their own pictures. Until the art lane answers, this lane takes the next backlog item (below).
 - [x] Layout audit across every route (`node tools/ui/audit.cjs`, report in the scratchpad): AUDIT clean, 216 game screens and the lobby at 320 and 390 px.
-- [ ] Contrast and keyboard audits (`node tools/ui/audit.cjs contrast` and `keyboard`, run in the background; reports in the scratchpad as `audit-contrast.txt` and `audit-keyboard.txt`). Read both when they end and record the findings here. Any contrast finding on a game screen in this lane's files gets fixed in this lane.
+- [x] Contrast and keyboard audits (run in the background): contrast clean (434 screens at 390 and 1280 px, WCAG AA); keyboard clean (217 screens, every visible control reachable with Tab and outlined when focused).
