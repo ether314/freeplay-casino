@@ -26,18 +26,19 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 3 backlog (each item names its check; take them in order)
 
-4. **Review lap 5 from `samehalfboost`.** Check: `shots --after samehalfboost --count 6` at 390 and 1280 px; look at each.
-   The printed "next cursor" is the last game covered, so it is the value for the review cursor above.
-5. **Lobby tile art at 320 px.** Check: `shots --ids lobby --widths 320 --folds 3`, look at the tiles: the art, the badge,
-   the title and the PLAY button all sit inside the tile frame, and no two tiles touch. Fix with a phone rule in `css/app.css`.
-6. **Lobby Tab order.** Check: a script that presses Tab from the top of the lobby and lists the tiles in the order they
-   are reached. The order must follow the page order (the Jump back in strip, then the filters, then the tiles), and each
-   tile must show a focus outline. Fix any order that jumps around.
-7. **Game headers at 1024 px.** Check: `shots --ids dice,keno,roulette,lockpick,slots,blackjack --widths 1024 --folds 1`, look
-   at each header: the title and the subtitle sit on one line, or wrap at a word boundary, and do not crowd the back link.
 
 
-Review cursor: samehalfboost
+## Section 4 backlog (each item names its check; take them in order)
+
+1. **Review lap 6 from `doublesboost`** (see above).
+2. **Lobby tile PLAY buttons at 1024 px.** Check: `shots --ids lobby --widths 1024 --folds 2`: in each row, the PLAY buttons
+   sit on one line, and the blurbs wrap to the same number of lines in a row. Fix with a rule in `css/app.css` if they do not.
+3. **Contrast at 768 px (tablet).** Check: `node tools/ui/audit.cjs contrast --widths 768 --report FILE` is clean, or each line
+   is fixed with a colour token in `css/app.css`.
+4. **Small text at 768 px.** Check: the text-under-12 px scan at 768 px (`W=768 node $scratchpad/textsize.cjs`) lists no line
+   under 12 px, or each one is fixed with a phone rule that also holds at 768 px.
+
+Review cursor: doublesboost
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -54,6 +55,12 @@ Review cursor: samehalfboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 5 (doublesboost, fourfacesboost, headshighboost, mixedcoinsboost, oddtotalboost, tailsevenboost; 390 and 1280 px): clean on the four phone views checked (Lucky Doubles Boost, Four Faces Boost, Heads and High Boost, Mixed Coins Boost). Cursor moved to the printed next cursor, `doublesboost`. The printed value is the one to pass as `--after`; copy it from the output rather than working it out.
+- 2026-11-23: Minigame headers (item 5, decided): leave as they are. The minigames are the features lane's screens with their own header (a pill back button and the title on one line, no subtitle), so matching the game header would change another lane's design. Recorded here; not revisited unless the features lane asks.
+- 2026-11-23: Mini-game intro card (item 6, decided): the scrim over the game is 94% (was 82%), so the controls under the card no longer show through its copy. Decision: the card keeps its transparent frame (no solid panel); the scrim does the work. `.mg .mg-overlay` in `css/app.css`. Contrast clean on Lockpick and Pick a Rank at 390 px; layout audit clean on 208 screens and the lobby.
+- 2026-11-23: Sound panel keyboard path (item 7, done): Enter opens it, Tab goes through Music, Sound effects and the volume slider, each with a focus outline. Toast on phones (item 8): the toast was centred with `left: 50%` and no width, so at 320 px it had 160 px and wrapped into a tall oval over the Dice slider and stats. It now spans the screen inside the 16px gutters on phones (`.toast` in `css/app.css`). It still covers the stat boxes for a few seconds; no action button or bet row is covered.
+- 2026-11-23: Sound panel on phones (item 6): opens under the top bar at 320 and 390 px, clear of "Your numbers". Escape did not close it; added one shared-file listener in `js/main.js` (Escape closes the panel and returns focus to the options button). Retested: closes at both widths.
+- 2026-11-23: Section 3 items done: tile art at 320 px (clean: badges, art and PLAY inside the frames; the filter chips wrap into a ragged set of rows, which is acceptable); lobby Tab order (219 controls reached in order, no backward jumps, none missing); game headers at 1024 px (six screens, clean, except the minigame header style noted in item 5).
 - 2026-11-23: Keyboard at 320 px clean on 206 screens (section 3 item 5, done). Small text at 320 px: no visible text under 12 px on any of 205 routes (item 6, done). Items renumbered: lap 5 stays item 4; the new items 5 to 7 are the tile art at 320, the lobby Tab order and the game headers at 1024.
 - 2026-11-23: Contrast at 320 px: clean on 206 screens (section 3 item 8, done). Added items 5 and 6 (keyboard and small text at 320 px).
 - 2026-11-23: Decisions, no code change. (a) "Your numbers" on phones stays right-aligned under the options button, so its edge lines up with the button above it; no overlap at 320 or 390 px. (b) The empty band in the desktop Daily tokens card is the hero's height; "FEATURED TODAY" is anchored to the bottom so its edge lines up with the hero's bottom edge. Both are recorded here and not revisited unless the layout changes.

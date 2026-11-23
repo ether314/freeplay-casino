@@ -43,11 +43,27 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
+- [ ] **Best on the lobby tile.** Each mini-game's lobby tile shows its own best ("Best 120") from `store.arcade.best`, so
+      a returning player sees the target before opening the game. Check: `ONLY=lobby,whack` in `features.cjs`, with a
+      best seeded for one game, and the tile text shows it; the other tiles show nothing extra.
+- [ ] **Pick on the progress card.** The lobby's progress card names today's pick with a link to it, so the pick is seen
+      without opening the Arcade page. Check: `ONLY=lobby,dailypick` in `features.cjs`, with the card showing the same
+      game `dailyPickId(today)` gives.
+- [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
+      Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Sort the Arcade table.** Click the Best or Plays heading to sort the rows, and click again to reverse. Check: seeded
+      bests sort highest first, then lowest first; the sorted state survives a reload.
+- [ ] **Last chest date.** The daily chest block says when the chest was last opened ("Last opened 23 Nov"). Check: a
+      seeded chest stamp shows that date; none shows nothing.
+- [ ] **Most played on the lobby card.** The card names the mini-game played most often. Check: seeded counts with whack 9
+      and stack 2 show "Most played: Whack-a-Gem"; no plays show nothing.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
 
+- Hard field stays open rather than being built now: Gem Dig on `main` came from another features session, and the
+  bigger field would change its file. Build it on top of `main`'s version once that session is done with the file.
 - Weekly challenges are not a streak: a week that is missed pays nothing and nothing is lost. Claims are kept across a
   progress reset within the same week.
 - A payout counts as one collected payout whatever its size, so the payout challenges measure how often you win.
@@ -61,6 +77,10 @@ Each item is one cycle and names the check that proves it.
 - Each mini-game's lobby badge lives in its own `GAMES` entry (`badge: 'FREE PLAY'`), not in the lobby's `BADGE` map.
 - Checks that need a person (how a game feels, a real phone) are follow-ups in `REVIEW.md`. They do not gate anything.
 - Achievements stay when progress is reset; XP, level, history, arcade bests and the bonus and challenge days are cleared.
+- Today's pick cycles through the nine mini-games in order, one a day (`js/features/pick.js`), rather than picking the
+  least played. Least played would change with every play and make the pick look random. The +10 XP is on top of the
+  first-play bonus when the pick is new. The pick bonus is claimed once per day (`pickDay`) and reset progress clears it.
+  Checks seed two games played, so neither is a first play and Quick study (five different games) stays locked.
 
 ## Blocked
 
@@ -82,6 +102,20 @@ Nothing is blocked.
 
 ## Shipped
 
+- Chests opened: the Progress page shows the lifetime chest count under the daily chest (`chestsLine`). Checked by
+  `features.cjs` (chestsopened: twelve chests show "12 chests opened so far.")
+- Weekly claim reminder: the lobby card says how many weekly challenges are met and not yet claimed (`readyWeekly`).
+  Checked by `features.cjs` (weeklyready: three met show "3 weekly challenges ready to claim"; none hides the line)
+- Unplayed filter: the Arcade page has a checkbox that hides games already played (`arcade.js`). Checked by
+  `features.cjs` (unplayed: all nine with the filter off, the other seven with it on, all nine again when turned off)
+- Today's arcade pick: one mini-game is today's pick. The Arcade page names it, and its first play each day adds 10 XP
+  (`js/features/pick.js`, `recordArcade` in `js/store.js`). Checked by `features.cjs` (dailypick: the pick is a
+  mini-game and the same for a day; it adds 10 XP once a day; another game adds none). Full check: 260 to 261 checks pass
+  (`ALL PASSED`, about 84 seconds at six at a time; the count moves because the lockpick guess checks depend on the random
+  code); `BREAK=best` fails 2 checks on the whack scenario, as it should.
+- Arcade pick styling: the pick line has the gold accent (`.arcade-pick` in `css/minigames.css`). Its text is about 16:1
+  against the page ground (`#07041a`). Checked by `features.cjs` (phonewidth: no sideways scroll at 390 px on `#/arcade`).
+  The layout audit has no arcade route, so the 390 px check is the features one.
 - Gem Dig: a new mini-game. Three gems are hidden in a 5 × 5 field; dig twelve times at most. A gem scores 30 and an
   empty cell costs only the dig. The gems left are revealed at the end (`js/minigames/dig.js`). Checked by `features.cjs`
   (dig: every gem shown at the end; 30 per gem found; no more than twelve digs; best survives a reload; no token change)
