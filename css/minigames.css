@@ -807,6 +807,16 @@
   margin: 0 0 14px;
   font-weight: 600;
 }
+.arcade-pick {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--gold);
+  border-radius: 6px;
+  background: rgba(247, 201, 72, 0.08);
+  color: #ffe28a;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
 .pg-arcade td:first-child a {
   color: #ffe28a;
   font-weight: 700;

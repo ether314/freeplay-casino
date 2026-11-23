@@ -1,5 +1,6 @@
 // Plays the games whose action button is Draw (Suit Hunt, Ace or King, Top Card, Ace Hunt, ...): 12 rounds each.
-// Usage: IDS=suithunt,aceorking node tools/playtest/draw-flow.cjs   (needs Playwright with Chromium)
+// The default IDS covers every Draw route, including Ace Hunt and Top Card and their boosts. Usage: node tools/playtest/draw-flow.cjs,
+// or IDS=suithunt,aceorking node tools/playtest/draw-flow.cjs   (needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const ROOT = '/home/user/freeplay-casino';
@@ -15,7 +16,7 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch({ args: ['--no-sandbox'] });
   const out = {};
   try {
-    for (const id of (process.env.IDS || 'suithunt,aceorking').split(',')) {
+    for (const id of (process.env.IDS || 'suithunt,aceorking,acehunt,acehuntboost,topcard,topcardboost,aceorkingboost,suithuntboost').split(',')) {
       const errors = [];
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
       page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
