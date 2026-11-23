@@ -277,3 +277,6 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .machine-gem-rush .strip img { filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.5)); }
 /* the reel gaps are grooves between drums, not gold rules */
 .machine-gem-rush .reel + .reel { border-left: 0; box-shadow: inset 2px 0 0 rgba(0, 0, 0, 0.6), inset 3px 0 0 rgba(255, 226, 138, 0.16); }
+/* the gold frame is a 3D ring rendered in Blender (tools/assets/gemrush-frame.py): a 9-slice image, so it stretches to any width
+   and keeps its rounded corners and its bulbs. The slice (46 px) is the ring's thickness in the render. */
+.machine-gem-rush .frame { padding: 0; background: none; border: 24px solid transparent; border-image: url('../assets/machine/gemrush-frame.png') 46 / 24px round; }

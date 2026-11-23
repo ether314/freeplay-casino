@@ -36,6 +36,7 @@ Every generator in `tools/assets/` and the files it writes. Regenerating is dete
 | `horses.py` | Python | `assets/horse-1.svg` to `horse-6.svg` (the Horse Race runners) |
 | `icons.py` | Python | `assets/favicon.svg` and `icon-maskable.svg`; the PNGs `icon-192`, `icon-512`, `icon-maskable-512` and `apple-touch-icon` are rendered from them (see the App icon set entry) |
 | `symbols-studio.py` (with `studio.py`) | `bpy` | `assets/3d/{seven,crown,star,bars,coin-gold,gem-*}.glb` and the reel sprites `assets/symbols-3d/*.png` (pass names after `--`; `--export-only` skips the render) |
+| `gemrush-frame.py` | Blender 4.0 (`blender -b --python tools/assets/gemrush-frame.py -- assets/machine/gemrush-frame.png`) | `assets/machine/gemrush-frame.png`: the Gem Rush cabinet frame, a gold 3D ring with bulbs used as a 9-slice `border-image` (`css/scene.css`); deterministic, about six seconds |
 | `coin.py`, `gem.py`, `symbols3d.py`, `sprite.py`, `preview.py` | `bpy` | The earlier per-model builders, kept for reference; main's studio pipeline above is the one in use |
 | `gimp/polish-all.sh` (`polish.sh`, `polish.scm`) | GIMP 2.10 | Re-polishes `assets/symbols-3d/*.png` in place (sharpen and a saturation lift) |
 | `tile-sprites.sh` | ImageMagick with WebP | `assets/symbols-3d/webp/<name>.webp` and `<name>-288.webp`: lossless copies of the polished sprites at 384 and 288 px (the lobby picks one by `srcset`; re-run after re-polishing) |
@@ -194,3 +195,4 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - Gem Rush as a machine (2026-11-23, owner goal "make the first slot more stunning"): HD sprites on curved drums in a gold slab, base Gem Rush only (`js/games/slots.js`, `css/scene.css`). Check: `tools/playtest/gem-rush-machine.cjs`. Next: sound and motion for the same machine (see the goal note below)
 
 - Bare-board audit (2026-11-23): `check-boards.cjs` written and tested against the commits before each of today's fixes (it flagged exactly those routes); 24 bare routes found on the current 204-route main, in the queue
+- Gem Rush: five tunes, sounds and motion (2026-11-23): `js/audio.js`, `css/motion.css`, `js/games/slots.js` (cross-lane, owner goal). Blender 4.0.2 installed from apt (2026-11-23) and used for the frame: `tools/assets/gemrush-frame.py` renders `assets/machine/gemrush-frame.png` (9-slice border). Check: `tools/playtest/gem-rush-machine.cjs`. Next: a second Blender piece for the plaque, and a person's listen (REVIEW.md)
