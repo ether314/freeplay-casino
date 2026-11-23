@@ -3,6 +3,11 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: a check for game boards on a bare page
+
+- Nothing changes for a player. New: `tools/assets/check-boards.cjs`, which loads every route and reports the game boards (dice and card spots, reel rows, grids, stages, the horse track) that have no picture behind them. It is a note in the full `check-all.cjs` run and does not fail it.
+- Checked: run on the commit before each of this session's board fixes, it flags exactly the routes each fix changed. On the current main it finds 24 bare routes out of 204 (20 card spots, the horse track and three mini-game stages), which are now queued.
+
 ## Art lane: Star Double's reels sit on the slots' backdrop
 
 - Star Double and its Boost showed their three reels on the bare page. The reel row now sits in a gold-framed box with the gem backdrop of the slots, like Cherry Scatter's window. The game is unchanged.
