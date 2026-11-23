@@ -233,7 +233,9 @@ Open, in order:
     built at mount and never removed, so the page cannot tell when a bonus starts. A one-line class toggle on the vault stage
     when the feature starts and ends (in `js/games/vaultrush.js` and `js/games/vault3d.js`) would let `fx.js` switch to a
     faster copy of the Vault track. Needs the games lane's OK, or a note in its backlog.
-27. OPEN: a full smoke run on the current `main`. The last full run covered 22 routes; routes added since are untested by
+27. DONE (2026-11-23): a full smoke run on the current `main`: 177 routes (every lobby route plus the Sins), no page or console
+    errors. Run with `GAMES=all SMOKE_JOBS=12 PROGRESS=<file>`.
+    (The older text followed.) Full-run item below. The last full run covered 22 routes; routes added since are untested by
     the smoke test, so run them in batches with `PROGRESS` and record any errors here.
 28. DONE (2026-11-23): a new best in a mini-game plays the win fanfare, not the cash-out (`js/fx.js` reads the result
     overlay's heading). Checked on a first stack round, which ends with "New best!" (the heading is read; the sound
@@ -267,9 +269,19 @@ Open, in order:
 39. DONE (2026-11-23): a sound-event log for tests. `window.__sfxLog = []` in a page records each `sfx` call (name and time) in
     `js/audio.js`; off by default, so a player sees no change. Add an opt-in list in `js/audio.js` (off by default, `window.__sfxLog` when a test turns it
     on) that records each `sfx` name and time. Tests can then count sounds per event, which closes item 38.
-40. OPEN: a mouse click on a tile plays the hover tick and then the click, two sounds in a few milliseconds. Decide whether the
-    click should replace the tick when the pointer is already over the tile (record the decision here). Measure the two
-    peaks first with the sound-event log.
+40. DECIDED (2026-11-23): keep both. The hover tick fires when the pointer enters a tile; the click fires on press. In
+    automation the two came 54 ms apart, because the move and press are instant. A person takes well over 100 ms between
+    entering and pressing, so the two read as separate feedback (enter, then press), not a double. The tick is soft (peak
+    about 0.07, against 0.07 for the click); both stay.41. DONE (2026-11-23): keno hits. A drawn ball that is one of your picks rings a chime (`js/fx.js`, watching `.kn-ball.hit`
+    being added). A played round: 20 draw ticks and 2 hit chimes, the rest silent beyond the tick.
+42. OPEN: keno and plinko share the Gem track with the slots and Crash. Give keno its own calm loop (a new track in
+    `js/audio.js`, a mapping line in `js/main.js`), checked by the same route test as the Sins track.
+43. DONE (2026-11-23): the scratch card reveal. A card revealed in full plays a scratch sound for each square, then the lose
+    sound for a card with no win (checked with the sound log: 9 scratches, then `lose`). A winning card ends on the win sound
+    by the same code path, checked by reading `js/games/scratch.js`.
+44. OPEN: plinko's landing. The ball plays a tick at each peg, then the bin result. Make the landing scale with the bin's
+    multiplier (a higher pay for the edge bins), so a 6x landing sounds bigger than a 0.4x one. Measure with the sound log.
+
 
 
 ## Changes to goal
