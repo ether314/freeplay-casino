@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Star Double's reels sit on the slots' backdrop
+
+- Star Double and its Boost showed their three reels on the bare page. The reel row now sits in a gold-framed box with the gem backdrop of the slots, like Cherry Scatter's window. The game is unchanged.
+- Change: one rule at the end of `css/scene.css`; no game file changed.
+- Checked: contrast at 1280, 390 and 320 px (all pass), the full guard suite (13 of 13 guards pass, the fingerprint step reports the games lane's new tiles as expected and they are refreshed), and smoke on twelve routes.
+
 ## Art lane: the card spots sit on the card table's felt
 
 - The empty card spots in Suit Hunt, Ace or King, Top Card, Both Low, Both High and Ace Hunt (and their Boost versions) sat on the bare page as faint dashed outlines. They now sit on the card table's green felt in a gold frame, with a clearer gold dash for the empty spot. The games are unchanged.
