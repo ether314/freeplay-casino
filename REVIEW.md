@@ -160,6 +160,18 @@ open for anyone to check later, but they no longer block work.
 
 ## Art (open)
 
+- [ ] Minified vendored three.js (needs the owner: parked by the art lane, 2026-11-23). `assets/vendor/three/three.core.js` and `three.module.js` are the official unminified builds (npm ships no `.min.js` for 0.187.0), 1.47 MB and 0.66 MB raw,
+      and the 3D games and the lobby hero download them gzipped at 292 KB and 130 KB. Minifying them with esbuild (no bundling, no renaming of anything the app can see) was measured in a scratch folder: raw 1.47 MB to 0.40 MB and 0.66 MB to 0.38 MB, gzipped
+      292 KB to 106 KB and 130 KB to 92 KB, 223 KB less on every 3D load (the lobby would go from 1.46 MB to about 1.24 MB, Gem Rush 3D HD from 1.36 MB to about 1.14 MB), with all 448 and 443 export names and the one import preserved.
+      The art lane did not apply it: the permission system blocked the step that overwrote the vendored files ("Undermining Oversight"), and the concern is reasonable, since a locally built minified copy of third-party code is much harder to review than the
+      official files and is a supply-chain choice. It is not needed for anything to work. If you want it, from the repo root: make a scratch folder, `npm pack three@0.187.0`, `npm install esbuild@0.25.0`, then for `three.core.js` and `three.module.js` run
+      `esbuild build/<file> --minify --format=esm --target=es2021 --legal-comments=inline --outfile=assets/vendor/three/<file>`; then run `node tools/assets/check-all.cjs --quick`, which covers the hero, the 3D reels and the assets. To say no, tick this item.
+- [ ] Load a game's code when its route is first opened (ui and games lanes: found by the art lane's weight sweep, 2026-11-23; not made by art because `js/main.js` is shared). `tools/assets/weight.cjs` over all 147 pages at 390 px: the median route costs 455 KB gzipped and 396 to 398 KB of that is
+      JavaScript, the same on every route, because `js/main.js` has 148 static imports (140 are game or minigame modules) and no dynamic `import()`. Dice downloads the code of all 140 games: core `js/*.js` 57 KB gzipped, `js/games/` 326 KB, minigames and features 15 KB.
+      The change looks small: the `GAMES` table holds `mod: dice` (a module namespace) and the only place a game's module is used is `current = (game ? game.mod : page || lobby).mount(view, ctx)` in `route()` (`js/main.js`, line 646 when this was written). Replacing `mod` with
+      `load: () => import('./games/dice.js')`, making `route()` await it before `mount`, and dropping the 140 static imports would take a typical route from about 455 KB to about 120 KB (core 57 + css 47 + fonts 10 + the one game). Not checked: whether anything else in `main.js`
+      or the lobby calls a game module directly (grep each namespace name for uses outside the table), whether any game does work at import time that the wallet or achievements read, and the double-tap case (a second `hashchange` while a module is loading must not mount the first game
+      after the second). After the change run `node tools/assets/weight.cjs --budget=*:300 dice slots roulette` (the 3D games will exceed 300 KB for other reasons) and the smoke test over every route. Nothing in the art lane waits on this.
 - [ ] The seven Seven Deadly Sins machines still share their seven regular symbols. Each has its own halo wild and seal scatter.
       Art lane decision (2026-11-22, self-review): keep the shared regular symbols. `js/games/sins.js` sets the same paytable on every machine
       by design, and the machines differ in theme colours, taglines, halo and seal. Seven new symbol sets would be 49 new sprites and would

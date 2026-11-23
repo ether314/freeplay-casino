@@ -4,6 +4,7 @@
 //   check-3d-flat.cjs     no CSS 3D flip has been flattened by a filter, an opacity and so on
 //   check-hero-orbit.cjs  nothing in the lobby hero is cut off by the card's edge
 //   check-reels.cjs       the 3D reels and the flat reels land on the symbols the game's own math says
+//   weight.cjs            the lobby, three 3D games and Dice stay within their first-load budgets (about 10% over what they measured on 2026-11-23)
 //   check-contrast.cjs    all visible text has at least 4.5:1 (3:1 large) against the pixels behind it: every route and the lobby at 1280 px, and the 28 backdrop routes and the lobby at 320 px (the quick run: eight routes and the lobby)
 //
 // Usage: node tools/assets/check-all.cjs [--quick]
@@ -15,12 +16,16 @@ const path = require('path');
 
 const quick = process.argv.includes('--quick');
 const FLIP_ROUTES = ['coinflip', 'quadheads', 'tripleheads', 'majoritycoins', 'exactlytwo', 'coinmatch3', 'mixedcoins', 'doubleheads', 'tailseven', 'headsred', 'headshigh', 'memory', 'blackjack', 'baccarat'];
+// first-load weight limits in KB (gzipped, as nginx.conf serves): about 10% above what each measured on 2026-11-23, so a new 1 MB asset or an eager import of a big library fails here
+const WEIGHT_ROUTES = ['-', 'vaultrush', 'gemhd', 'gem3d', 'blackjack', 'dice'];
+const WEIGHT_BUDGET = '--budget=-:1600,vaultrush:1500,gemhd:1500,gem3d:960,blackjack:960,dice:520';
 const CONTRAST_ROUTES = ['baccarat', 'dragontiger', 'dice', 'hilo', 'plinko', 'marbles', 'pachinko', 'horses'];
 const steps = [
   { name: 'assets', script: 'check-assets.cjs', args: quick ? ['--static'] : [] },
   { name: '3d-flat', script: 'check-3d-flat.cjs', args: quick ? FLIP_ROUTES : [] },
   { name: 'hero-orbit', script: 'check-hero-orbit.cjs', args: quick ? ['1280'] : [] },
   { name: 'reels', script: 'check-reels.cjs', args: quick ? ['--3d'] : [] },
+  { name: 'weight', script: 'weight.cjs', args: ['--wait=3500', WEIGHT_BUDGET, ...WEIGHT_ROUTES] },
   { name: 'contrast', script: 'check-contrast.cjs', args: quick ? CONTRAST_ROUTES : ['--all'] }, // the full run measures every route, about 7 minutes
   ...(quick ? [] : [{ name: 'contrast-320', script: 'check-contrast.cjs', args: ['--width=320'] }]), // the narrowest supported width
   // the lobby is about 9,700 px tall, and its tiles sit on this lane's backdrops: measure all of it (the id - is the lobby)

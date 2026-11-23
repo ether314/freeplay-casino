@@ -3,6 +3,14 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: every route's first load measured, and a weight guard
+
+- Nothing changes for a player. New: `tools/assets/weight.cjs`, which loads a route cold through a server that gzips as `nginx.conf` does and prints the bytes sent, and `--budget` limits that fail when a route grows. `tools/assets/check-all.cjs` now runs it on the lobby, Vault Rush,
+  Gem Rush 3D HD, Gem Rush 3D, Blackjack 3D and Dice (limits about 10% above what they measured, so a stray 1 MB asset or an eager import of a big library fails the run).
+- Measured, all 147 pages at 390 px: median and lightest route 455 KB; the lobby 1,428 KB; Vault Rush 1,347; Gem Rush 3D HD 1,330; Gem Rush 3D 876; Blackjack 3D and Roulette 3D 867; the other 140 are under 500 KB. Every route carries 396 to 398 KB of gzipped JavaScript (282 to 329 requests) because `js/main.js` imports all 140 game
+  modules statically. Loading a game's module on its first visit would save about 340 KB on a typical route; that is a router change in the ui and games lanes' files and is written up in `REVIEW.md` rather than made here.
+- Checked: the guard passes on the six routes, and a 1,000 KB limit on the lobby fails with exit code 1. Not checked: transfer on a real network, HTTP/2 multiplexing, or repeat visits with a warm cache (the service worker, if any, is not involved here).
+
 ## Art lane: dice lobby tiles sit on a velvet tray
 
 - The 32 lobby tiles for dice games were two dice on a plain violet gradient. They now sit on a quilted crimson velvet tray with a gold rim line and a pool of light, which

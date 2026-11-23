@@ -19,15 +19,14 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 Each run takes the first open item, ships it with its check, and ticks it here. Keep at least three open items: when
 there are fewer, add concrete ones before starting work.
 
-- [ ] Route weight sweep: the lobby and the 3D games were the two heaviest first loads this session found by hunch. Measure every route's cold gzipped first-load weight with the gzip server in `docs/lanes/art-howto.md` terms (a script, `tools/assets/weight.cjs`, kept in the
-  repo), rank them, and look at the top five for the same kind of waste: oversized images, files fetched and hidden, or the same bytes twice.
-- [ ] A minified three.js: the lobby loads 460 KB gzipped of vendored three.js and matter.js (31% of its 1.46 MB), and every 3D game 420 KB. `assets/vendor/three/` holds the unminified `three.module.js` and `three.core.js`; the npm package ships `.min.js`
-  builds. Check the sizes, swap them in (the imports in `three-kit.js`, `hero3d.js` and the loaders reference the file names), prove the 3D games and the hero still work with the guards, and record the saving.
 - [ ] Layout fingerprints: with several lanes pushing to `main` unattended, a change in one lane can quietly break another's screen. Add `tools/assets/fingerprint.cjs --update | --check`: for every route at 390 px (ambient dust hidden, animations
   paused), store a small perceptual hash of a downscaled grayscale screenshot in `tools/assets/fingerprints.json` (about 64 bytes a route, no images in the repo), and report routes whose hash moved by more than a tolerance. Tune the
   tolerance so a rerun on an unchanged `main` reports nothing.
 - [ ] Arcade boards: Whack-a-Gem, Gem Catch, Gem Pairs, Quick Draw, Stack Tower, Gem Breaker, Gem Stack, Gem Swap and Lucky Numbers are plain dark panels (their games are canvas or DOM boards on `--panel`-style gradients). Pick the two weakest in
   a screenshot sweep, give each a themed backdrop through `backdrops.py` and `scene.css` or `paintBackdrop` (see `docs/lanes/art-howto.md`), and run the guards.
+- [ ] Fonts and the page shell: every route pays for the HTML, 47 KB of CSS in 29 files and the fonts before any game draws. Measure which CSS rules a route uses (Chromium's coverage API through Playwright, per route) and report the files that are mostly unused on most routes; do not delete rules in
+  other lanes' files, but write the findings and a recommendation in `REVIEW.md`. If a font is preloaded or fetched and never used, say so.
+- [ ] Girls and backdrops at 1x: the girl portraits and the `bg-*.svg` backdrops were drawn for desktop. At 390 px on a phone with a 2x screen, check each is sharp and no bigger than needed (`weight.cjs --width=390 girls`, then a screenshot at deviceScaleFactor 2), and re-export any portrait that is both soft and heavy.
 
 ## Asset index
 
@@ -48,8 +47,9 @@ Every generator in `tools/assets/` and the files it writes. Regenerating is dete
 | `shot.cjs` | Playwright | PNG screenshots of routes as they load: `node tools/assets/shot.cjs <out-dir> <width> <height> [--prefix=stage-] [routeId ...]` |
 | `check-hero-orbit.cjs` | Playwright | Nothing: it reports lobby hero frames in which a model is cut off by the card's edge (exit code 1 if any) |
 | `check-reels.cjs` | Playwright (and ImageMagick for the images) | Nothing in the repo: it forces a spin on each 3D reel game, asserts the result text and the reel motion, and writes comparison images to a folder |
-| `check-all.cjs` | Playwright | Runs the five guards below in turn and gives one verdict (`--quick` for about 3 minutes) |
+| `check-all.cjs` | Playwright | Runs the guards in turn (assets, 3D flat, hero orbit, reels, contrast, weight) and gives one verdict (`--quick` for about 3 minutes) |
 | `check-contrast.cjs` | Playwright | Nothing: it reports text whose contrast against the real pixels behind it is under 4.5:1 (3:1 for large text), per route (`--width=390` for a phone) |
+| `weight.cjs` | Playwright | Nothing: it loads each route cold through a gzip server that mirrors `nginx.conf` and prints the bytes sent, heaviest first (`--budget=-:1600,gemhd:1500` fails over a limit; `check-all.cjs` runs it on six routes) |
 | `check-3d-flat.cjs` | Playwright | Nothing: it reports `preserve-3d` elements that something flattened, on every route (exit code 1 if any) |
 | `render-svg.cjs` | Playwright | A PNG preview of any SVG (`node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...`) |
 
@@ -367,3 +367,11 @@ Finished items with their evidence. The open items are at the top of this file.
   `gem3d.js` and `vault3d.js` use them too: three references in two games-lane files. Cold-load weight at 1280 px: **Gem Rush 3D HD 2,832,656 to 1,361,912 bytes (-52%), Vault Rush 3D 2,896,174 to 1,379,346 (-52%)**, the nine sprites 1.94 MB to 0.47 MB. The classic
   Gem Rush 3D uses flat SVGs and is unchanged (0.9 MB). Proof: the forced-spin reel check passes on all three games (a texture that failed to load would hang the game, not pass), I read the drums against the expected grid for both a HD and a Vault spin
   (all 15 cells match: `screenshots/games-webp-reels.png`), and the paytable icons decode at 384 px with no failed request in Gem Rush 3D HD, Vault Rush and Vault Rush Boost (9, 8 and 8 icons).
+- [x] A minified three.js: measured, not applied, parked for the owner (2026-11-23). In a scratch folder esbuild shrinks the two files from 292 KB and 130 KB gzipped to 106 KB and 92 KB (223 KB less on every 3D load, all 448 and 443 exports and the import intact). The step that would overwrite
+  the vendored files was blocked by the permission system ("Undermining Oversight"): a locally built minified copy of third-party code is harder to review than the official files. I did not look for another way to make the change. The finding, the saving and the exact
+  commands are in `REVIEW.md` under Art (open), unticked, for the owner to approve or decline; nothing in the lane waits on it.
+- [x] Route weight sweep (2026-11-23): `node tools/assets/weight.cjs [--width=390] [--json] [--budget=...] [routeId ...]` loads each route in a fresh browser context through a server that gzips html, css, js and svg as `nginx.conf` does and counts the bytes it sends. All 147 pages (the lobby and 146 routes) at 390 px, 4 s each:
+  the median and the lightest route are 455 KB, 135 routes are under 470 KB, and only seven are over 600 KB: the lobby 1,428 KB, Vault Rush and Vault Rush Boost 1,347, Gem Rush 3D HD 1,330, Gem Rush 3D 876, Blackjack 3D and Roulette 3D 867. Those seven are the ones this session's earlier items already cut or knew about (reel sprites, tile sprites, three.js 412 KB).
+  The floor is the same everywhere: 396 to 398 KB of gzipped JS in 282 to 329 requests, 47 KB of CSS, 10 KB of fonts. `js/main.js` has 148 static imports (140 of them game and minigame modules) and no dynamic `import()`, so opening Dice loads the code of all 140 games: core `js/*.js` 57 KB gzipped, `js/games/` 326 KB, minigames and features 15 KB.
+  That is the largest saving left (about 340 KB, 75% of a typical route) and it needs a router change in `js/main.js`, which the ui and games lanes own; I did not make it. The finding and a design (import a game's module when its route is first opened, behind the existing router) are in `REVIEW.md`. A hypothesis that lazy or conditional hero sprites would save lobby bytes was wrong
+  (no gain measured) and was reverted. Guard: `check-all.cjs` now runs `weight.cjs` on the lobby, Vault Rush, Gem Rush 3D HD, Gem Rush 3D, Blackjack 3D and Dice with limits about 10% above what they measured (1600, 1500, 1500, 960, 960, 520 KB). Negative control: a 1,000 KB limit on the lobby exits 1 with `OVER BUDGET (lobby): 1428 KB`; the real limits pass.
