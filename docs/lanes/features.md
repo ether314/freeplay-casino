@@ -98,6 +98,10 @@ Nothing is blocked.
 - Next achievement hint: the Progress page names the first locked achievement, what it needs and its XP (`nextAchievement`
   in `js/features/progress.js`), or says all are unlocked. Checked by `features.cjs` (nexthint: with the first round
   unlocked the hint names Winner; with nothing unlocked it names First round)
+- Achievement progress: a locked count-based achievement shows how far it has got ("12 of 100 rounds", money goals in
+  money, time in minutes). A met goal unlocks through the normal check, so it shows as unlocked. Checked by `features.cjs`
+  (achprogress: a locked count shows its fraction; large goals grouped; money in money; time in minutes; a met goal is
+  unlocked)
 - Recent achievements: the three newest unlocks on the Progress page, newest first (`recentAchievements` in
   `js/features/progress.js`). With none, the line says so. Checked by `features.cjs` (recent: seeded times show the newest
   three in order; with none, the line says so)

@@ -2,7 +2,7 @@
 // chip history and settings. Everything here is local and play money: XP and points never become tokens.
 import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
-import { ACHIEVEMENTS, achievementCount } from './achievements.js';
+import { ACHIEVEMENTS, achievementCount, achievementProgress } from './achievements.js';
 import { challengesFor, weekStart } from './weekly.js';
 import { levelTitle } from './levels.js';
 
@@ -172,7 +172,7 @@ export function mount(root, ctx) {
         { class: 'pg-ach' + (when ? ' on' : '') },
         h('strong', { text: a.name }),
         h('span', { class: 'muted small', text: a.text }),
-        h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${new Date(when).toLocaleDateString()} · +${a.xp} XP` : `Locked · ${a.xp} XP` }),
+        h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${new Date(when).toLocaleDateString()} · +${a.xp} XP` : (() => { const pr = achievementProgress(a.id, st); return pr ? `Locked · ${pr.text} · ${a.xp} XP` : `Locked · ${a.xp} XP`; })() }),
       );
     });
 

@@ -832,6 +832,26 @@ const scenarios = {
     t.check('with none, the line says so', /No achievements yet/.test((await none.locator('.pg-recent').textContent()) || ''));
   },
 
+  async achprogress(t) {
+    // A locked count-based achievement shows how far it has got; a money goal shows in money; a met goal is unlocked, not a fraction.
+    const page = await t.page({ seed: { stats: { rounds: 12, biggestWin: 1500, dailyClaims: 0 } } });
+    await open(page, t.base, '#/progress');
+    const meta = async (name) => (await page.locator('.pg-ach').filter({ has: page.locator('strong', { hasText: new RegExp('^' + name + '$') }) }).locator('.pg-ach-meta').textContent()) || '';
+    const regular = await meta('Regular');
+    t.check('a locked count shows its fraction', /12 of 100 rounds/.test(regular), regular);
+    const oldHand = await meta('Old hand');
+    t.check('large goals are grouped', /12 of 1,000 rounds/.test(oldHand), oldHand);
+    const big = await meta('Big hit');
+    t.check('a money goal shows in money', /15\.00 of .*50\.00/.test(big), big);
+    const nope = await meta('Night shift');
+    t.check('time goals show in minutes', /of 600 minutes/.test(nope), nope);
+
+    const met = await t.page({ seed: { stats: { rounds: 100 } } });
+    await open(met, t.base, '#/progress');
+    const regularMet = await met.locator('.pg-ach').filter({ has: met.locator('strong', { hasText: /^Regular$/ }) }).locator('.pg-ach-meta').textContent();
+    t.check('a met goal shows as unlocked, not a fraction', /^Unlocked /.test(regularMet || '') && !/ of /.test(regularMet || ''), regularMet);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
