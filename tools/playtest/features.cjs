@@ -417,6 +417,18 @@ const scenarios = {
     t.check('a file that is not a progress export is refused, with a message', (await page.locator('.toast').allTextContents()).some((x) => /not a Freeplay progress export/.test(x)));
   },
 
+  async dated(t) {
+    // The export is named with the local date it was saved, e.g. freeplay-progress-2026-11-24.json.
+    const page = await t.page({ seed: { xp: 40 } });
+    await open(page, t.base, '#/progress');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('button', { hasText: 'Export progress' }).click()]);
+    const name = dl.suggestedFilename();
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    t.check('export is named with today\'s date', name === `freeplay-progress-${today}.json`, name);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -767,6 +779,21 @@ const scenarios = {
     const nine = await t.page({ seed: { stats: { chests: 9 } } });
     await open(nine, t.base, '#/');
     t.check('nine chests do not', !((await state(nine))?.achievements || {})['chests-10']);
+  },
+
+  async leveltoast(t) {
+    // 24 XP, then one round crosses into level 2: one toast, and a reload does not repeat it.
+    const page = await t.page({ seed: { xp: 24 } });
+    await open(page, t.base, '#/dice');
+    await page.locator('.chip.c500').first().click({ timeout: 5000 }).catch(() => {});
+    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
+    const seen = await toastsFor(page, 4000);
+    const levelToasts = seen.filter((x) => /^Level 2 · Newcomer$/.test(x));
+    t.check('crossing into level 2 shows one level-up toast', levelToasts.length === 1, JSON.stringify(seen));
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    const again = await toastsFor(page, 1500);
+    t.check('a reload does not repeat it', again.every((x) => !/^Level \d/.test(x)), JSON.stringify(again));
   },
 
   async dailybonus(t) {
