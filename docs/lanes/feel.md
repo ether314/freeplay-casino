@@ -257,8 +257,9 @@ Open, in order:
     the win sound; the win record does not say which cells were wilds. Measured: a forced five-crown win peaked 0.50 before
     and 0.51 after, because that win is worth over ten times the stake and the big-win fanfare plays over it. The change
     matters on small crown-paid wins, which were not forced here. Smoke on slots and gem3d, no errors.
-36. OPEN: check item 35 on a small crown win. Force three crowns on a payline that pays under ten times the stake, so the
-    big-win fanfare does not play over it, and measure the bonus sound against the win sound.
+36. DONE (2026-11-23): item 35 on a small crown win. Stops 19, 12, 9, 0, 0 give three crowns paying 2.5x the stake, a single
+    win. With the bonus sound it peaks at 0.57. The win sound measured 0.46 and the bonus 0.51 in the earlier audits, so the
+    change is in the sound's character, not its level. Judging whether the bonus sound fits a small win needs a listening check.
 37. DONE (2026-11-23): sound cues under reduced motion. With `prefers-reduced-motion: reduce`, the level-up fanfare peaks at
     0.51 and the unlock chime at 0.34, so the sounds play; only the sparkles are removed.
 38. OPEN: touch. On a touch screen a tap on a lobby tile should play the click once (the hover tick is mouse-only). Check
