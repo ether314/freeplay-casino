@@ -237,8 +237,8 @@ Open, in order:
     overlay's heading). Checked on a first stack round, which ends with "New best!" (the heading is read; the sound
     choice follows from it).
 29. DONE (2026-11-23): coin showers clean up. Four showers at once showed four canvases, and all four were gone 6 s later.
-30. OPEN: the big-win amount counts up with no sound. Add a soft tick every 150 ms while the banner's amount rises, unless
-    reduced motion is set (`js/fx.js`, in `winBanner`, using the existing count-up).
+30. DECIDED (2026-11-23): no count-up tick. `winBanner` starts the big-win fanfare, which lasts about two seconds and covers the
+    count. A tick every 150 ms under it was measured as one burst, so it adds nothing. The fanfare is the celebration.
 
 
 ## Changes to goal
