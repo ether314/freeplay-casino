@@ -97,8 +97,9 @@ Nothing is blocked.
 
 ## Shipped
 
-- Picks claimed: the daily bonus block says "6 picks claimed in total." from the lifetime `stats.picks` (`picksLine` in
-  `js/features/progress.js`). Checked by `features.cjs` (pickstotal: a seeded 6 shows the line)
+- Picks claimed: the daily bonus block says how many daily picks are claimed in total (`picksLine` in
+  `js/features/progress.js`). Checked by `features.cjs` (pickregular: a seeded six shows "6 picks claimed."). Full check:
+  306 checks pass after this change.
 - Pick on the Progress page: the daily bonus block names today's pick and says "Bonus claimed today." once it is in
   (`pickLine` in `js/features/progress.js`). Checked by `features.cjs` (dailypick). Full check: 303 checks pass after this change.
 - Chest status on the lobby card: "Chest waiting" until today's chest is opened, then "Chest opened today" (`chestLine`
