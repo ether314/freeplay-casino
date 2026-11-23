@@ -290,6 +290,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .machine-gem-rush .btn-spin { background: url('../assets/machine/spin-gem.png') center / 100% 100% no-repeat; border: 0; }
 /* the reel glass: a GIMP-painted overlay of faint glare and scratches (tools/assets/gimp/glass.sh) over the reels, under the glare above */
 .machine-gem-rush .reels-wrap::before { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: url('../assets/machine/reel-glass.png') center / 100% 100% no-repeat; }
+/* the window bezel: a thin Blender-rendered gold ring framing the reel window (tools/assets/gemrush-bezel.py), on the frame's ::after, which the frame's padding box (the window) bounds */
+.machine-gem-rush .frame::after { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; border: 9px solid transparent; border-image: url('../assets/machine/window-bezel.png') 35 / 9px stretch; }
 
 /* Card spots on the bare page (art lane, the board audit of 2026-11-23): twenty card games draw their empty card spots (`.hl-slot`) on the page. Each spot gets the card family's felt (bg-table.svg, the one behind the Five Card tiles) in a gold frame, and its empty card a gold dash, as the games fixed on the same day do.
    A spot inside a `.felt` table (High-Low's) keeps the table's own picture, which the `:not` leaves alone. Specificity is that of `.game .hl-slot:not(...)`, above the game sheets, which set no background on these spots. */

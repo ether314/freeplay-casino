@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's window has a gold bezel, and its check no longer runs out of tokens
+
+- The reel window has a thin gold bezel, rendered in Blender (`tools/assets/gemrush-bezel.py`, `assets/machine/window-bezel.png`), framing the reels the way a real cabinet does.
+- The machine check is steadier. Its bet starts at the minimum, because its spins can drain the 100-token start. That drain was the cause of the earlier flaky run: a balance below the bet refuses every spin without a sound.
+- Change: `tools/assets/gemrush-bezel.py` and `assets/machine/window-bezel.png` (new), `css/scene.css` (the bezel), `tools/playtest/gem-rush-machine.cjs` (the bezel check and the bet). Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes three runs in a row. Not checked: how the bezel looks on a bright screen; a person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's spin button is a gold pill, and the reels have glass
 
 - The SPIN button is a gold pill with a rounded rim, rendered in Blender (`tools/assets/gemrush-spin.py`, `assets/machine/spin-gem.png`). The label stays in CSS, dark on the bright face.
@@ -1542,6 +1549,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Achievement XP:** the Progress page says how much XP the unlocked achievements have paid in total ("20 XP from achievements"), under the achievements heading. Checked by `features.cjs` (achxp: two 10 XP achievements show 20).
 - **Two mini-game achievements:** Dead centre (40 XP) for a perfect High Striker, 150 points; Safecracker (40 XP) for cracking Lockpick in three guesses or fewer, 80 points or more. Each shows its fraction on the Progress page until it unlocks. Checked by `features.cjs` (arcadeach: the goal unlocks each; one point short unlocks neither, and the Progress page shows "149 of 150 points").
 - **Pick regular:** an achievement for claiming the daily pick bonus on seven days (50 XP). The Progress page shows the days so far ("6 of 7 days"). Checked by `features.cjs` (pickregular: six days do not unlock it and show the fraction; the seventh day unlocks it).
+- **Pick on the Arcade page:** the pick line says "Bonus claimed today." once today's bonus is in, instead of asking you to play it. Checked by `features.cjs` (dailypick: the Arcade page's line changes after the play).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.

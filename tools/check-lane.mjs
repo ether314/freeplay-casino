@@ -25,6 +25,14 @@ if (browser) {
   checks.push(['Blackjack deals and settles', playtest('blackjack.cjs')]);
   checks.push(['Roulette and Pick a Three of Ten play', playtest('roulette-pick.cjs')]);
   checks.push(['free-play routes take presses without errors', playtest('freeplay.cjs')]);
+  checks.push(['First Tail and its boost play', playtest('firsttail.cjs')]);
+  checks.push(['Coin Pattern and its boost play', playtest('coinpattern.cjs')]);
+  checks.push(['Random Walk and its boost play', playtest('walk.cjs')]);
+  checks.push(['Three of a Color and its boost play', playtest('threecolor.cjs')]);
+  checks.push(['21 Plus Three and its boost play', playtest('plus3.cjs')]);
+  checks.push(['Rock Paper Scissors and its boost play', playtest('rps.cjs')]);
+  checks.push(['Pick a Suit and its boost play', playtest('picksuit.cjs')]);
+  checks.push(['Pick a Color and its boost play', playtest('pickcolor.cjs')]);
 }
 
 let failed = 0;
