@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: four mini-games get a picture
+
+- Gem Echo, High Striker, Lockpick and Gem Dig had a bare stage behind their pieces. Gem Echo now sits over the slots' gem backdrop, High Striker over a fairground booth, Lockpick over the vault (under a dark scrim), and Gem Dig over a rock face. Lockpick's "Try this code" button no longer shows through the start screen as a faint ghost behind the title; it appears when the round starts.
+- Change: rules at the end of `css/scene.css` (the features lane's games; announced in `REVIEW.md`); no game file changed.
+- Checked: contrast on all four at 1280, 390 and 320 px (all pass), the board audit (no bare surface across 217 routes), a Lockpick round at 2x, smoke on ten routes, and the layout fingerprints.
+
 ## Art lane: Gem Rush's reel window is a rendered violet velvet
 
 - The reel window behind the symbols is a violet velvet, rendered in Blender (`tools/assets/gemrush-velvet.py`, `assets/machine/reel-velvet.png`): a sheen shader for the soft edge light, a fine weave bump, and a spotlight that lets the centre glow and the edges fall off. The symbols sit on it unchanged.

@@ -163,6 +163,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 ## Art (open)
 
+- [ ] The art lane gave four mini-game stages a picture from its own backdrops (2026-11-23, the features lane's games; the pictures are cross-lane CSS in `css/scene.css`, the last blocks): Gem Echo (`bg-gem.svg`), High Striker (`bg-whack.svg`, the fairground booth), Lockpick (`bg-vault.svg` under a scrim, and its "Try this code" button hidden while the start overlay is up, since it showed through the overlay as a ghost at 1.1:1), and Gem Dig (`bg-mines.svg`, the rock face). Each was checked at 1280, 390 and 320 px and in play (Lockpick at 2x). The features lane should look at them in a real round and say if it wants a different picture or the old panel back; nothing waits on it.
 - [ ] Minified vendored three.js (needs the owner: parked by the art lane, 2026-11-23). `assets/vendor/three/three.core.js` and `three.module.js` are the official unminified builds (npm ships no `.min.js` for 0.187.0), 1.47 MB and 0.66 MB raw,
       and the 3D games and the lobby hero download them gzipped at 292 KB and 130 KB. Minifying them with esbuild (no bundling, no renaming of anything the app can see) was measured in a scratch folder: raw 1.47 MB to 0.40 MB and 0.66 MB to 0.38 MB, gzipped
       292 KB to 106 KB and 130 KB to 92 KB, 223 KB less on every 3D load (the lobby would go from 1.46 MB to about 1.24 MB, Gem Rush 3D HD from 1.36 MB to about 1.14 MB), with all 448 and 443 export names and the one import preserved.

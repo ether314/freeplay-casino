@@ -291,3 +291,14 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
    A spot inside a `.felt` table (High-Low's) keeps the table's own picture, which the `:not` leaves alone. Specificity is that of `.game .hl-slot:not(...)`, above the game sheets, which set no background on these spots. */
 .game .hl-slot:not(.felt .hl-slot) { background: url('../assets/bg-table.svg') center / cover no-repeat, #1a4a2e; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 16px; }
 .game .hl-slot:not(.felt .hl-slot) .hl-card.ghost { border-color: rgba(255, 226, 138, 0.55); background: rgba(0, 0, 0, 0.14); }
+
+/* Three mini-games on the bare stage (art lane, the board audit of 2026-11-23; the features lane's games, the pictures are the lane's existing backdrops): Gem Echo gets the slots' gem backdrop, High Striker the fairground booth
+   (it is a fairground game), Lockpick the vault under a 50% dark scrim. Lockpick's own 'Try this code' button sits under the start overlay and showed through it as a ghost behind the title (1.1:1 by the contrast guard, and clutter), so it is hidden while the overlay is up. Each is chosen by the game's own board class with `:has()`, as the arcade stages are, and the old stage gradient stays under it. */
+.mg:has(.ge-grid) .mg-stage { background: url('../assets/bg-gem.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.hs-wrap) .mg-stage { background: url('../assets/bg-whack.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.lp-digit) .mg-stage { background: linear-gradient(rgba(14, 6, 28, 0.5), rgba(14, 6, 28, 0.5)), url('../assets/bg-vault.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.ge-grid) .mg-overlay, .mg:has(.hs-wrap) .mg-overlay, .mg:has(.lp-digit) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.82) 0%, rgba(14, 6, 28, 0.82) 55%, rgba(14, 6, 28, 0.5) 100%); }
+.mg-stage:has(.mg-overlay:not([hidden])) .lp-try { visibility: hidden; }
+/* Gem Dig (the features lane's, on main from 2026-11-23): the rock face of the Mines backdrop, since the game digs for gems in a field. Same pattern as the three stages above. */
+.mg:has(.gd-grid) .mg-stage { background: url('../assets/bg-mines.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.gd-grid) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.82) 0%, rgba(14, 6, 28, 0.82) 55%, rgba(14, 6, 28, 0.5) 100%); }
