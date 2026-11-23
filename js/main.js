@@ -50,6 +50,7 @@ import * as smallDoubles from './games/smalldoubles.js';
 import * as smallDoublesBoost from './games/smalldoubles-boost.js';
 import * as noSix from './games/nosix.js';
 import * as diceThirteen from './games/dicethirteen.js';
+import * as diceThirteenBoost from './games/dicethirteen-boost.js';
 import * as bothBlack from './games/bothblack.js';
 import * as pickCoin from './games/pickcoin.js';
 import * as pickCard from './games/pickcard.js';
@@ -115,6 +116,7 @@ import * as pickThree from './games/pickthree.js';
 import * as doubles from './games/doubles.js';
 import * as doublesBoost from './games/doubles-boost.js';
 import * as aceHunt from './games/acehunt.js';
+import * as aceHuntBoost from './games/acehunt-boost.js';
 import * as suitHunt from './games/suithunt.js';
 import * as suitHuntBoost from './games/suithunt-boost.js';
 import * as wildTriple from './games/wildtriple.js';
@@ -132,6 +134,7 @@ import * as redFiveBoost from './games/redfive-boost.js';
 import * as aces5 from './games/aces5.js';
 import * as thirteen from './games/thirteen.js';
 import * as highTotal from './games/hightotal.js';
+import * as highTotalBoost from './games/hightotal-boost.js';
 import * as oddThree from './games/oddthree.js';
 import * as sameSuit from './games/samesuit.js';
 import * as over14 from './games/over14.js';
@@ -293,6 +296,7 @@ const GAMES = [
   { id: 'smalldoubles', name: 'Small Doubles', cat: 'table', blurb: 'Two dice · a double of 1, 2 or 3 pays 10.52× · 96% return', mod: smallDoubles, art: lobby.artSmallDoubles },
   { id: 'nosix', name: 'No Six', cat: 'table', blurb: 'Three dice · no 6 showing pays 0.66× · 96% return', mod: noSix, art: lobby.artNoSix },
   { id: 'dicethirteen', name: 'Dice Thirteen', cat: 'table', blurb: 'Three dice · a total of exactly 13 pays 8.9× · 96% return', mod: diceThirteen, art: lobby.artDiceThirteen },
+  { id: 'dicethirteenboost', name: 'Dice Thirteen Boost', cat: 'bonus', blurb: 'Three dice · a total of exactly 13 pays 9.49× · 101.99% return', mod: diceThirteenBoost, art: lobby.artDiceThirteen },
   { id: 'bothblack', name: 'Both Black', cat: 'table', blurb: 'Two cards · both black pays 2.92× · 96% return', mod: bothBlack, art: lobby.artBothBlack },
   { id: 'pickcoin', name: 'Pick a Coin', cat: 'table', blurb: 'Three coins · pick the one that hides the win · 96% return', mod: pickCoin, art: lobby.artPickCoin },
   { id: 'pickcard', name: 'Pick a Card', cat: 'table', blurb: 'Four cards · pick the one that hides the win · 96% return', mod: pickCard, art: lobby.artPickCard },
@@ -359,6 +363,8 @@ const GAMES = [
   { id: 'fivefacesboost', name: 'Five Faces Boost', cat: 'bonus', blurb: 'One die · 101.67% return · 0.22× profit', mod: fiveFacesBoost, art: lobby.artFivefaces },
   { id: 'bothlowboost', name: 'Both Low Boost', cat: 'bonus', blurb: 'Two cards · 102.02% return · 6.12× profit', mod: bothLowBoost, art: lobby.artBothLow },
   { id: 'bothhighboost', name: 'Both High Boost', cat: 'bonus', blurb: 'Two cards · 101.99% return · 10.27× profit', mod: bothHighBoost, art: lobby.artBothHigh },
+  { id: 'acehuntboost', name: 'Ace Hunt Boost', cat: 'bonus', blurb: 'One card · 102% return · 12.26× profit', mod: aceHuntBoost, art: lobby.artAceHunt },
+  { id: 'hightotalboost', name: 'High Total Boost', cat: 'bonus', blurb: 'Three dice · 102.04% return · 10.02× profit', mod: highTotalBoost, art: lobby.artHighTotal },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
@@ -412,6 +418,7 @@ TRACK_FOR.pickthree = 'lounge';
 TRACK_FOR.doubles = 'lounge';
 TRACK_FOR.doublesboost = 'lounge';
 TRACK_FOR.acehunt = 'lounge';
+TRACK_FOR.acehuntboost = 'lounge';
 TRACK_FOR.suithunt = 'lounge';
 TRACK_FOR.suithuntboost = 'lounge';
 TRACK_FOR.wildtriple = 'gem';
@@ -435,6 +442,7 @@ TRACK_FOR.redfiveboost = 'lounge';
 TRACK_FOR.aces5 = 'lounge';
 TRACK_FOR.thirteen = 'lounge';
 TRACK_FOR.hightotal = 'lounge';
+TRACK_FOR.hightotalboost = 'lounge';
 TRACK_FOR.oddthree = 'lounge';
 TRACK_FOR.samesuit = 'lounge';
 TRACK_FOR.over14 = 'lounge';
@@ -480,6 +488,7 @@ TRACK_FOR.smalldoubles = 'lounge';
 TRACK_FOR.smalldoublesboost = 'lounge';
 TRACK_FOR.nosix = 'lounge';
 TRACK_FOR.dicethirteen = 'lounge';
+TRACK_FOR.dicethirteenboost = 'lounge';
 TRACK_FOR.bothblack = 'lounge';
 TRACK_FOR.pickcoin = 'lounge';
 TRACK_FOR.pickcard = 'lounge';

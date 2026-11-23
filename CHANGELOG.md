@@ -577,7 +577,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Roulette round (headless): a losing spin shows the dim; with reduced motion the animation is off and the sound still plays.
 - Not checked: how the glow looks on a real phone, and whether the sheen is distracting on the 3D reels.
 
-## Unreleased: games lane, one hundred and thirty-six new games
+## Unreleased: games lane, one hundred and thirty-nine new games
 
 - **Five Card Deal** (card): five cards dealt face up, paid by the best hand: pair of jacks or better 2:1, two pair 3:1,
   three of a kind 8:1, straight 12:1, flush 18:1, full house 40:1, four of a kind 150:1, straight flush 500:1.
@@ -764,6 +764,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
   Return 96.0116%, exact over all 22,100 hands (`tools/simulate-cardrun.mjs`).
 - **Dice Run** (table, dice): roll three dice; three consecutive values in any order (24 of 216 rolls) pays 7.64:1. Return
   96.0000%, exact over all 216 rolls (`tools/simulate-dicerun.mjs`).
+- **Ace Hunt** shows its full-screen win banner only for wins of 20× or more: an ace (about one round in 13) pays 11.5×, so it used to cover the Draw button after most aces. Found by the headless Draw check.
+- **Ace Hunt Boost** (exact 102%: an ace at 12.26:1), **High Total Boost** (a total of 15 or more at 10.02:1, 102.0370%) and **Dice Thirteen Boost** (a total of exactly 13 at 9.49:1, 101.9861%). Each is the closest two-decimal pay to 102% (`tools/simulate-acehunt.mjs`, `tools/simulate-hightotal.mjs`, `tools/simulate-dicethirteen.mjs`).
 - **Both Low Boost** and **Both High Boost** (bonus, cards): both 5 or lower at 6.12:1 profit (102.0211%), and both 10 or higher at
   10.27:1 profit (101.9910%). Both are the closest two-decimal pays to 102% (`tools/simulate-bothlow.mjs`, `tools/simulate-bothhigh.mjs`).
 - **Five Faces Boost** (bonus, dice): one of five chosen faces at 0.22:1 profit. Return 101.6667%, exact (`tools/simulate-fivefaces.mjs`); 0.22 is the closest two-decimal pay to 102%.
