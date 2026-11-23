@@ -28,10 +28,13 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 4. **Review lap 5 from `samehalfboost`.** Check: `shots --after samehalfboost --count 6` at 390 and 1280 px; look at each.
    The printed "next cursor" is the last game covered, so it is the value for the review cursor above.
-5. **Keyboard at 320 px.** Check: `node tools/ui/audit.cjs keyboard --widths 320 --report FILE` is clean, or each finding
-   is fixed in `css/app.css` (a control Tab never reaches, or a focused control with no outline).
-6. **Small text at 320 px.** Check: the text-under-12 px scan (see `$scratchpad/textsize.cjs`, run with the width changed
-   to 320) lists no line under 12 px on any route, or each one is fixed with a phone rule.
+5. **Lobby tile art at 320 px.** Check: `shots --ids lobby --widths 320 --folds 3`, look at the tiles: the art, the badge,
+   the title and the PLAY button all sit inside the tile frame, and no two tiles touch. Fix with a phone rule in `css/app.css`.
+6. **Lobby Tab order.** Check: a script that presses Tab from the top of the lobby and lists the tiles in the order they
+   are reached. The order must follow the page order (the Jump back in strip, then the filters, then the tiles), and each
+   tile must show a focus outline. Fix any order that jumps around.
+7. **Game headers at 1024 px.** Check: `shots --ids dice,keno,roulette,lockpick,slots,blackjack --widths 1024 --folds 1`, look
+   at each header: the title and the subtitle sit on one line, or wrap at a word boundary, and do not crowd the back link.
 
 
 Review cursor: samehalfboost
@@ -51,6 +54,7 @@ Review cursor: samehalfboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Keyboard at 320 px clean on 206 screens (section 3 item 5, done). Small text at 320 px: no visible text under 12 px on any of 205 routes (item 6, done). Items renumbered: lap 5 stays item 4; the new items 5 to 7 are the tile art at 320, the lobby Tab order and the game headers at 1024.
 - 2026-11-23: Contrast at 320 px: clean on 206 screens (section 3 item 8, done). Added items 5 and 6 (keyboard and small text at 320 px).
 - 2026-11-23: Decisions, no code change. (a) "Your numbers" on phones stays right-aligned under the options button, so its edge lines up with the button above it; no overlap at 320 or 390 px. (b) The empty band in the desktop Daily tokens card is the hero's height; "FEATURED TODAY" is anchored to the bottom so its edge lines up with the hero's bottom edge. Both are recorded here and not revisited unless the layout changes.
 - 2026-11-23: Section 3 items 4 and 5 (the "Jump back in" strip at 320, 390 and 1280 px: three chips wrap onto two rows, no sideways scroll, clean; no change needed). Progress card top row wraps on phones so "Level 1 · Newcomer" stays on one line at 320 px (`.pg-card-top`, `.pg-level` in `css/app.css`).
