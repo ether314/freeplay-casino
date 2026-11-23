@@ -529,6 +529,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 ### Added
 
 - **Big wins everywhere:** a round that returns ten times the stake or more now gets the coin shower and the BIG WIN banner, including games that had none. Games that already showed one still show just one.
+- **Achievement unlocks:** an unlock plays a chime and throws a few sparkles over its message.
 - **Daily tokens:** collecting the daily tokens plays a coin sound and a short coin shower.
 - **Lobby and progress sounds:** a soft tick when the mouse moves over a game tile, and a click when you pick a tile, a category filter or a control on the progress page.
 - **Mini-game score drops:** when a mini-game's score goes down, it now plays a neutral click instead of a red flash and a lose sound. Whack-a-Gem's bombs and Gem Catch's misses lose their red flash until those games mark a penalty.
