@@ -293,6 +293,21 @@ const scenarios = {
     t.check('only the newest 200 moves are kept', (await page.locator('.pg-history tbody tr').count()) === 40 && /The last 200 moves/.test((await page.locator('.pg-page').textContent()) || ''));
   },
 
+  async leveltitles(t) {
+    // Each band's first and last levels, seeded directly by XP (25 × (L−1)² is the XP that starts level L).
+    const cases = [[0, 'Level 1 · Newcomer'], [100, 'Level 3 · Regular'], [400, 'Level 5 · Floor hand'], [1225, 'Level 8 · Table veteran'], [2025, 'Level 10 · Floor boss'], [1600, 'Level 9 · Table veteran']];
+    for (const [xp, want] of cases) {
+      const page = await t.page({ seed: { xp } });
+      await open(page, t.base, '#/');
+      const got = ((await page.locator('.pg-level').textContent()) || '').trim();
+      t.check(`${xp} XP shows "${want}" on the lobby card`, got === want, got);
+      if (xp === 2025) {
+        await open(page, t.base, '#/progress');
+        t.check('the Progress page shows the same title', (await page.locator('.pg-title').textContent()) === 'Floor boss');
+      }
+    }
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');

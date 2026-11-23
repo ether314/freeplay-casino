@@ -40,8 +40,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Level titles.** A cosmetic title per level band on the lobby card and the Progress page. No rewards attached.
-      Check: seeded XP values show the expected titles.
 - [ ] **Weekly challenges.** Three per calendar week, picked from a fixed list by the week number, XP only, each claimed
       once. Not a streak: missing a week costs nothing. Check: the same week always gives the same three; a claim
       works once and survives a reload.
@@ -90,6 +88,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Level titles: Newcomer (1-2), Regular (3-4), Floor hand (5-7), Table veteran (8-9), Floor boss (10+). Shown on the lobby
+  card and the Progress page; no reward. Checked by `features.cjs` (leveltitles: six XP values across the bands)
 - Store hardening: a saved state is checked field by field. Truncated JSON starts fresh; a wrong-typed field falls back
   to its default while the valid fields are kept; the history keeps only well-formed entries and the newest 200. Checked
   by `features.cjs` (storehardening: truncated save, damaged types with valid XP kept, 5000-entry history)

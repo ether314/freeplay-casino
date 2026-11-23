@@ -1324,6 +1324,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 ### Added: progress details
 
 - **Your games:** the Progress page lists the ten most played table games with rounds, net and biggest win.
+- **Level titles:** each band of levels has a title (Newcomer, Regular, Floor hand, Table veteran, Floor boss), shown on the lobby card and the Progress page. No reward attached.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)

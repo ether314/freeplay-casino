@@ -770,3 +770,9 @@
   border-radius: 4px 4px 16px 16px;
   background: linear-gradient(#ffe28a, #b8862a);
 }
+
+.pg-title {
+  margin: 2px 0 0;
+  font-weight: 700;
+  color: #ffe28a;
+}
