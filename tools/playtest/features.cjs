@@ -875,6 +875,21 @@ const scenarios = {
     t.check('a met goal shows as unlocked, not a fraction', /^Unlocked /.test(regularMet || '') && !/ of /.test(regularMet || ''), regularMet);
   },
 
+  async sessionrecap(t) {
+    // The lobby card says how much XP this visit has added. A reload starts the count again.
+    const page = await t.page({ seed: { xp: 100 } });
+    await open(page, t.base, '#/');
+    const recap = () => page.locator('.pg-recap').textContent();
+    t.check('a fresh visit starts at +0 XP', /This visit: \+0 XP, 0 rounds/.test((await recap()) || ''), await recap());
+    await page.evaluate(async () => { const m = await import('/js/store.js'); m.recordArcade('whack', 5, 20); });
+    await page.waitForTimeout(150);
+    // 20 XP from the play, plus the 15 first-play bonus, since this is the first play of that game.
+    t.check('XP earned during the visit shows on the card (20 plus the first-play 15)', /This visit: \+35 XP/.test((await recap()) || ''), await recap());
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('a reload starts the recap from zero again', /This visit: \+0 XP/.test((await recap()) || ''), await recap());
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');

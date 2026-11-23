@@ -26,6 +26,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `js/games/slots.js` (a sprite path and a machine class, for the base Gem Rush only) and `css/scene.css` (the rules at the end). Cross-lane: both files are outside the art lane, as the owner asked for this machine.
 - Checked: `tools/playtest/gem-rush-machine.cjs` (new): the sprites load, six spins land with no broken picture, and Pride keeps its own symbols; screenshots at 1280 and 390 px.
 
+## Art lane: a check for game boards on a bare page
+
+- Nothing changes for a player. New: `tools/assets/check-boards.cjs`, which loads every route and reports the game boards (dice and card spots, reel rows, grids, stages, the horse track) that have no picture behind them. It is a note in the full `check-all.cjs` run and does not fail it.
+- Checked: run on the commit before each of this session's board fixes, it flags exactly the routes each fix changed. On the current main it finds 24 bare routes out of 204 (20 card spots, the horse track and three mini-game stages), which are now queued.
+
 ## Art lane: Star Double's reels sit on the slots' backdrop
 
 - Star Double and its Boost showed their three reels on the bare page. The reel row now sits in a gold-framed box with the gem backdrop of the slots, like Cherry Scatter's window. The game is unchanged.
@@ -1485,6 +1490,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Recent achievements:** the Progress page names the three most recent unlocks.
 - **Dated export:** the progress file is named with the date it was saved.
 - **Achievement progress:** locked count-based achievements show how far they have got, for example "12 of 100 rounds".
+- **This visit:** the lobby card says how much XP this visit has added and how many table rounds.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)
