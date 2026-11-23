@@ -413,6 +413,43 @@ const TRACKS = {
     },
   },
 
+  // a slow, dark chorale for the seven sins: F# minor, a low upright bass, vibes over the pads
+  sins: {
+    title: 'Seven Chorale',
+    bpm: 98,
+    swing: 0.06,
+    bars: 8,
+    chords: [
+      { root: 42, third: 3, notes: [54, 57, 61, 64] },
+      { root: 38, third: 4, notes: [54, 58, 61, 66] },
+      { root: 40, third: 3, notes: [55, 59, 62, 64] },
+      { root: 37, third: 4, notes: [56, 59, 62, 68] },
+      { root: 42, third: 3, notes: [54, 57, 61, 64] },
+      { root: 45, third: 4, notes: [57, 61, 64, 69] },
+      { root: 38, third: 4, notes: [54, 58, 61, 66] },
+      { root: 42, third: 3, notes: [54, 57, 61, 64] },
+    ],
+    drums: { kick: 'x.......x.......', snare: '....X.......X...', hat: '................' },
+    bass: (c, nc, s) => ({ 0: [c.root, 3], 8: [c.root + 7, 2], 12: [nc.root + (nc.root > c.root ? -1 : 1), 2] })[s],
+    bassInst: 'upright',
+    comp: { inst: 'epiano', pat: 'X...............', vel: 0.4 },
+    pad: true,
+    leadInst: 'vibes',
+    melody: parseMelody([
+      'C#6 . . . B5 . . . A5 - - - . . . .',
+      'F#5 . . A5 . . C#6 - - - . . E5 . . .',
+      'G5 . . . B5 . . . D6 - - - . . . .',
+      'C#6 . . E6 . . . D6 . . B5 . . . . .',
+      'A5 . . . G5 . . . F#5 - - - . . . .',
+      'E5 . . . G5 . . A5 . . C#6 - - - . .',
+      'D6 . . . C#6 . . . B5 - - - . . . .',
+      'F#5 - - - - - . . . . . . . . . .',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (loop % 2 === 1 && s === 8) INST.bell(t, chord.notes[2] + 12, 0.5, 0.35, inst.pump);
+    },
+  },
+
   // a bright gallop for the horse race: D major, a gallop kick and a brass lead
   paddock: {
     title: 'Paddock Gallop',
