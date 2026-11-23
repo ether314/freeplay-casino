@@ -672,6 +672,43 @@ const TRACKS = {
     },
   },
 
+  // a graceful table tune for Baccarat and Dragon Tiger: E major, 90 bpm, a soft piano and a vibes lead
+  banker: {
+    title: 'Banker Waltz',
+    bpm: 90,
+    swing: 0.16,
+    bars: 8,
+    chords: [
+      { root: 40, third: 4, notes: [52, 56, 59, 64] },
+      { root: 45, third: 4, notes: [57, 61, 64, 69] },
+      { root: 44, third: 3, notes: [56, 59, 63, 68] },
+      { root: 42, third: 3, notes: [54, 57, 61, 66] },
+      { root: 40, third: 4, notes: [52, 56, 59, 64] },
+      { root: 51, third: 3, notes: [63, 66, 70, 75] },
+      { root: 45, third: 4, notes: [57, 61, 64, 69] },
+      { root: 40, third: 4, notes: [52, 56, 59, 64] },
+    ],
+    drums: { kick: 'g.......g.......', snare: '....g.......g...', hat: 'x.x.x.x.x.x.x.x.' },
+    bass: (c, nc, s) => ({ 0: [c.root, 3], 8: [c.root + 7, 2] })[s],
+    bassInst: 'upright',
+    comp: { inst: 'epiano', pat: 'X.....x.....x...', vel: 0.45 },
+    pad: true,
+    leadInst: 'vibes',
+    melody: parseMelody([
+      'E5 . . . G#5 . . . B5 . . . G#5 . . .',
+      'A5 . . . C#6 . . . E6 . . . C#6 . . .',
+      'G#5 . . . B5 . . . D#6 . . . B5 . . .',
+      'F#5 . . . A5 . . . C#6 . . . . A5 . .',
+      'E5 . . . G#5 . . . B5 . . . E6 . . .',
+      'D#6 . . . C#6 . . . B5 . . . G#5 . . .',
+      'A5 . . . F#5 . . . D5 . . . B4 . . .',
+      'E5 - - - - - - - - - - - - - - -',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (loop % 2 === 1 && s === 4) INST.bell(t, chord.notes[2] + 12, 0.4, 0.3, inst.pump);
+    },
+  },
+
   // a bright gallop for the horse race: D major, a gallop kick and a brass lead
   paddock: {
     title: 'Paddock Gallop',

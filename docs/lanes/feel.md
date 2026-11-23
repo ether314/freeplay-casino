@@ -312,6 +312,11 @@ Open, in order:
 54. DONE (2026-11-23): roulette has its own loop, Red and Black (B-flat major, 100 bpm, a swing tune with vibes and a walking
     bass), mapped by one line in `js/main.js`. Checked: roulette starts Red and Black; blackjack keeps Card Room; dice keeps Dice
     Hall. Mean 0.37, peak 0.99: the loudest track so far. Whether it is too loud needs a listening check (REVIEW.md).
+55. DONE (2026-11-23): Baccarat and Dragon Tiger have their own loop, Banker Waltz (E major, 90 bpm, a soft piano and a vibes
+    lead). Mapped in `js/main.js`: one line for Dragon Tiger, and Baccarat's existing `lounge` line (set by another lane
+    later in the file) changed to `banker`. Checked: both start Banker Waltz; blackjack keeps Card Room. Mean 0.26, peak 0.74.
+56. OPEN: the dice hall (Dice Hall) covers about fifty games, many of them dice and coin games with very different feels.
+    Split it into two or three loops by game type, with `trackFor` in `js/audio.js` and no edit to any game file.
 
 
 ## Changes to goal
