@@ -305,7 +305,6 @@ All original, synthesized live in the browser with the Web Audio API (`js/audio.
 
 - **Daily tokens, once a day, no instant refill.** The balance tops up to ₿100.00 when you collect.
   Hit zero and you are done until tomorrow.
-- **Get more tokens on request.** A "GET ₿500.00 MORE" button in the lobby adds tokens at any time, with no limit and no cooldown.
 - **Daily round limit** (default 300). Lowering it works immediately; raising it only takes effect tomorrow.
 - **Reality check** every 20 minutes of play, with "I am done for today" as the first option.
 - **Take a break** (30 minutes, 2 hours, rest of today) locks every table.

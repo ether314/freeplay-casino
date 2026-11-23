@@ -1532,6 +1532,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 
 - Lucky Numbers on phones: the numbers are at least 44px (7 columns on 388px and wider phones, 6 on 340 to 387px, 5 below), so they are easier to tap.
 - Roulette on phones: the table is now a vertical table with 44px bets (it was the wide table scaled to half size, with 22px spots): dozens on the left, numbers 1 2 3 in three columns, even-money bets on the right, 0 on top and the 2:1 bets at the bottom.
+- Removed: the lobby's "GET ₿500.00 MORE" button. It added tokens at any time with no limit and no cooldown, which is an instant refill, and instant refills are left out on purpose (CLAUDE.md). The daily top-up is unchanged.
 - Muted text (hints, labels, footers, the "For adults" line) is a little lighter, so it reads on the purple and brown table backgrounds. The NEW, BOOSTED and FREE PLAY badges have darker text, and the roulette zero is a deeper green, so all of them meet WCAG AA.
 - On the narrowest phones (320 to 360px) the hero's "Crypto tokens" line is 11px on two lines, so it no longer sits under the coin.
 - Game notes under the controls no longer end with one word alone on a line (32 games on phones).
