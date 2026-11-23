@@ -366,6 +366,9 @@ Open, in order:
 69. DONE (2026-11-23): a big score jump (25 points or more, whack's crown is 30) rings the chime, a small one keeps the coin
     (`js/fx.js`, the mini-game score watcher). Checked by setting the score: a gem step of 10 plays `coin`, a crown step of 30
     plays `chime`.
+70. DONE (2026-11-23): memory's matched pair rings a chime (`js/fx.js`, watching the `match` class that memory.js adds to both
+    cards; one chime per pair). Checked: one pair gave `card`, `card`, then one `chime`. The score does not move on a match
+    in memory, so before this a match had no sound at all.
 
 
 ## Changes to goal
