@@ -22,6 +22,15 @@ const levelBar = (xp) => {
 
 /** Totals per local day from the chip ledger: bets, wins, net (wins minus bets) and daily top-ups. Newest day first.
  *  Top-ups are not part of net: they are play money added by the daily tokens, not something won at a table. */
+/** The newest unlocked achievements, newest first: [{ def, when }]. Pure: takes the saved unlock times. */
+export function recentAchievements(unlocked, defs = ACHIEVEMENTS, n = 3) {
+  return defs
+    .filter((a) => unlocked[a.id])
+    .map((a) => ({ def: a, when: unlocked[a.id] }))
+    .sort((x, y) => y.when - x.when)
+    .slice(0, n);
+}
+
 export function dailyTotals(history) {
   const byDay = new Map();
   for (const e of history) {
@@ -243,7 +252,14 @@ export function mount(root, ctx) {
       ),
       weeklySection(),
       h('h3', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
-      h('p', { class: 'pg-recent-ach small', text: recentLine(st) }),
+      h(
+        'div',
+        { class: 'pg-recent' },
+        h('span', { class: 'pg-eyebrow', text: 'RECENT' }),
+        recentAchievements(st.achievements).length
+          ? h('ul', { class: 'pg-recent-list' }, recentAchievements(st.achievements).map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: ` · ${new Date(when).toLocaleDateString()}` }))))
+          : h('p', { class: 'muted small', text: 'No achievements yet. Play a round to get your first.' }),
+      ),
       h('ul', { class: 'pg-achs' }, badges),
       h('h3', { class: 'pg-h3', text: 'Your games' }),
       gameRows.length

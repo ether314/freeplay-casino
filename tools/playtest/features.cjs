@@ -73,6 +73,7 @@ async function solvePairs(page, tap) {
   await finished(page, 6000);
 }
 
+const ACH_NAME = { 'first-round': 'First round', 'first-win': 'Winner', 'big-hit': 'Big hit', 'high-roller': 'High roller', 'rounds-100': 'Regular' };
 // ---- scenarios: each gets t = { base, page(opts), check(name, ok, detail) } ------------------------
 const scenarios = {
   async lobby(t) {
@@ -427,6 +428,18 @@ const scenarios = {
     const pad = (n) => String(n).padStart(2, '0');
     const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
     t.check('export is named with today\'s date', name === `freeplay-progress-${today}.json`, name);
+  },
+
+  async recent(t) {
+    // Five unlocks with different times: the page lists the newest three, newest first.
+    const page = await t.page({ seed: { achievements: { 'first-round': 1000, 'first-win': 5000, 'big-hit': 3000, 'high-roller': 4000, 'rounds-100': 2000 } } });
+    await open(page, t.base, '#/progress');
+    const items = (await page.locator('.pg-recent-list li strong').allTextContents()).map((x) => x.trim());
+    const want = ['first-win', 'high-roller', 'big-hit'].map((id) => ACH_NAME[id]);
+    t.check('the three newest unlocks show, newest first', JSON.stringify(items) === JSON.stringify(want), JSON.stringify(items));
+    const empty = await t.page({});
+    await open(empty, t.base, '#/progress');
+    t.check('with none, the line says so', (await empty.locator('.pg-recent').textContent()).includes('No achievements yet'));
   },
 
   async variety(t) {
