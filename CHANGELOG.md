@@ -1449,6 +1449,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.
+- **Level-up toast:** reaching a level shows a toast with its title, once per level.
 - **Daily totals:** above the chip history, each day's wagered, won, net and daily top-ups, newest first.
 
 ### Added: arcade mini-games (points and XP only, no tokens)

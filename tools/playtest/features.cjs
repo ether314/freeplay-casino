@@ -769,6 +769,21 @@ const scenarios = {
     t.check('nine chests do not', !((await state(nine))?.achievements || {})['chests-10']);
   },
 
+  async leveltoast(t) {
+    // 24 XP, then one round crosses into level 2: one toast, and a reload does not repeat it.
+    const page = await t.page({ seed: { xp: 24 } });
+    await open(page, t.base, '#/dice');
+    await page.locator('.chip.c500').first().click({ timeout: 5000 }).catch(() => {});
+    await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
+    const seen = await toastsFor(page, 4000);
+    const levelToasts = seen.filter((x) => /^Level 2 · Newcomer$/.test(x));
+    t.check('crossing into level 2 shows one level-up toast', levelToasts.length === 1, JSON.stringify(seen));
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    const again = await toastsFor(page, 1500);
+    t.check('a reload does not repeat it', again.every((x) => !/^Level \d/.test(x)), JSON.stringify(again));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
