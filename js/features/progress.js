@@ -3,6 +3,7 @@
 import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
 import { ACHIEVEMENTS, achievementCount } from './achievements.js';
+import { challengesFor, weekStart } from './weekly.js';
 
 const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch' };
 const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch'];
@@ -41,6 +42,32 @@ export function dailyTotals(history) {
   return [...byDay.values()]
     .map((r) => ({ ...r, net: r.won - r.wagered }))
     .sort((a, b) => (a.key < b.key ? 1 : a.key > b.key ? -1 : 0));
+}
+
+/** This week's three challenges: progress toward each, and a claim button once its goal is met. Each is claimed once. */
+function weeklySection() {
+  const start = store.getState().week.start || weekStart();
+  const fmtValue = (c, v) => (c.key === 'wagered' ? fmt(v) : String(v));
+  const rows = challengesFor(start).map((c) => {
+    const p = store.weeklyProgress(c);
+    const button = h('button', {
+      class: 'btn btn-primary pg-weekly-claim',
+      text: p.claimed ? 'Claimed' : `Claim ${c.xp} XP`,
+      disabled: !p.done || p.claimed,
+      onclick: () => {
+        const xp = store.claimWeekly(c);
+        if (xp) toast(`+${xp} XP for "${c.text}"`);
+      },
+    });
+    return h('li', { class: 'pg-weekly-row' + (p.claimed ? ' on' : ''), 'data-id': c.id },
+      h('strong', { text: c.text }),
+      h('span', { class: 'muted small', text: `${fmtValue(c, Math.min(p.value, p.goal))} of ${fmtValue(c, p.goal)} this week · ${c.xp} XP` }),
+      button);
+  });
+  return h('section', { class: 'pg-weekly', 'aria-label': "This week's challenges" },
+    h('h3', { class: 'pg-h3', text: "This week's challenges" }),
+    h('p', { class: 'muted small', text: 'Three a week, the same for everyone on the same week. Missing a week costs nothing, and each one pays its XP once.' }),
+    h('ul', { class: 'pg-weekly-list' }, rows));
 }
 
 /** One row per local day: bets, wins, net and top-ups. Empty until there is some history. */
@@ -185,6 +212,7 @@ export function mount(root, ctx) {
         ),
         h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' })),
       ),
+      weeklySection(),
       h('h3', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
       h('ul', { class: 'pg-achs' }, badges),
       h('h3', { class: 'pg-h3', text: 'Your games' }),
