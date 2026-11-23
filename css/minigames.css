@@ -956,3 +956,74 @@
   border-radius: 6px;
   background: linear-gradient(90deg, #ffe28a, #ff9ad0);
 }
+
+/* ---- Lockpick ---- */
+.lp-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.lp-digit {
+  font: inherit;
+  font-size: 1.6rem;
+  font-weight: 800;
+  width: 4.2em;
+  padding: 6px 4px;
+  border-radius: 12px;
+  border: 2px solid #d9b25a;
+  background: #1a0c33;
+  color: #ffe28a;
+  text-align: center;
+}
+.lp-try {
+  min-height: 44px;
+}
+.lp-status {
+  min-height: 1.4em;
+  margin: 12px 0 8px;
+  text-align: center;
+  font-weight: 700;
+  color: #ffe28a;
+}
+.lp-history {
+  margin: 0 auto;
+  padding: 0 0 0 1.6em;
+  max-width: 340px;
+  max-height: 180px;
+  overflow-y: auto;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+}
+.lp-history li {
+  margin: 4px 0;
+}
+.art-lockpick .lp-tile {
+  position: absolute;
+  inset: 24% 14%;
+  display: flex;
+  gap: 6%;
+  align-items: center;
+  justify-content: center;
+}
+.lp-tile span {
+  flex: 1;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: #ffe28a;
+  background: #1a0c33;
+  border: 2px solid #d9b25a;
+}
+
+/* Keyboard focus on the game areas that are not buttons */
+.gc-field:focus-visible,
+.st-board:focus-visible {
+  outline: 3px solid #ffe28a;
+  outline-offset: 4px;
+}

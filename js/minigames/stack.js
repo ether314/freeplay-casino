@@ -21,6 +21,9 @@ export function mount(root, ctx) {
 
   const tower = h('div', { class: 'st-tower' });
   fr.board.classList.add('st-board');
+  fr.board.setAttribute('tabindex', '0');
+  fr.board.setAttribute('role', 'application');
+  fr.board.setAttribute('aria-label', 'Tower: press Space or tap to drop a slab');
   fr.board.append(tower);
   fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
   fr.time.textContent = '';

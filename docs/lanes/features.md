@@ -43,10 +43,6 @@ every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and ad
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Lockpick.** New mini-game: crack a three-digit code with higher or lower hints in few guesses. Check: a scripted
-      binary search always solves it within the guess limit.
-- [ ] **Keyboard-only pass.** Every mini-game and the Progress page usable with the keyboard alone, with a visible focus
-      ring and the keys named in each rules line. Check: a headless keyboard-only play-through of each.
 - [ ] **Mini-game sounds.** Call the existing `sfx` names from `js/audio.js` on hit, miss and finish (a hook only; the
       feel lane owns the sounds). Check: no page errors with sound on and off; nothing plays when sound is off.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -83,6 +79,14 @@ Nothing is blocked.
 
 ## Shipped
 
+- Keyboard-only pass: all eight mini-games, and the Progress filters, work with Tab and Enter alone. Each game's rules
+  line names its keys. The catch basket and the stack tower are focusable (with a visible outline and a label), since they
+  listen for keys on the window. Checked by `features.cjs` (keyboard: Tab reaches Start, Enter starts, Tab reaches a
+  control in the game with an outline, the rules name the keys; the filters switch with Enter)
+- Lockpick: a new mini-game. Crack a three-digit code in ten guesses. After each guess every digit says higher, lower or
+  right, so the code can be found by halving (five guesses at most). Cracking with n guesses scores (11 - n) × 10. Checked
+  by `features.cjs` (lockpick: the halving solver cracks it within five guesses and the points match; best survives a
+  reload; no token change; running out ends the game)
 - High Striker: a new mini-game. Tap to stop a marker that rises and falls up a gauge, five swings. The middle scores 30
   and the score falls 1.5 a point away from it, to nothing 20 points away (`strikeScore` in `js/minigames/strike.js`). A
   perfect game is 150. Checked by `features.cjs` (strike: the scoring function on known positions; a real five-swing game

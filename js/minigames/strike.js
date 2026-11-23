@@ -17,7 +17,7 @@ export const PERFECT = SWINGS * strikeScore(50);
 export function mount(root, ctx) {
   const fr = frame({
     title: 'High Striker',
-    rules: 'The marker rises and falls up the gauge. Tap to stop it. The middle scores the most, and the score falls off quickly away from it. Five swings.',
+    rules: 'The marker rises and falls up the gauge. Tap to stop it. The middle scores the most, and the score falls off quickly away from it. Five swings. With the keyboard, Tab to the gauge and press Enter or Space.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);

@@ -26,7 +26,7 @@ export function mount(root, ctx) {
   fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
   fr.time.textContent = '';
 
-  const field = h('div', { class: 'gc-field' });
+  const field = h('div', { class: 'gc-field', tabindex: '0', role: 'application', 'aria-label': 'Basket: slide with the mouse, a touch drag or the left and right arrow keys' });
   const basket = h('div', { class: 'gc-basket', 'aria-hidden': 'true' });
   const livesEl = h('span', { class: 'gc-lives', text: '' });
   const livesBox = h('div', { class: 'gc-lives-box' }, livesEl);
