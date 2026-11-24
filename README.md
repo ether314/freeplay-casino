@@ -118,6 +118,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | High Total | Roll three dice; a total of 15 or more (20 of 216 rolls) pays 9.37:1 (stake back too); under 15 loses | 96.0185% exact (`node tools/simulate-hightotal.mjs`, enumerates all 216 rolls) |
 | High Total Boost (player-favoured) | Roll three dice; a total of 15 or more pays 10.02:1 (stake back too), about 102% | 102.0370% exact (`node tools/simulate-hightotal.mjs`, enumerates all 216 rolls) |
 | Odd Three | Three cards; ace 1, king 13. An odd total (49.79% of hands) pays 0.93:1 (stake back too); an even total loses | 96.0983% exact (`node tools/simulate-oddthree.mjs`, enumerates all 22,100 hands) |
+| Odd Three Boost (player-favored) | Odd Three at the closest two-decimal pay to 102%: an odd total pays 1.05:1 (stake back too) | 102.0733% (`node tools/simulate-oddthree.mjs`, enumerates all 22,100 hands) |
 | Same Suit | Two cards; a matching suit (12 of the 51 cards that can follow) pays 3.08:1 (stake back too); different suits lose | 96.0000% exact (`node tools/simulate-samesuit.mjs`, enumerates all 2,652 ordered pairs) |
 | Same Suit Boost (player-favored) | Same Suit at 102%: a matching suit pays 3.34:1 (stake back too), the closest two-decimal pay to 102% | 102.1176% (`node tools/simulate-samesuit.mjs`, enumerates all 2,652 ordered pairs) |
 | Over Fourteen | Two cards; ace 1, king 13. A total of 15 or more (1,224 of 2,652 ordered pairs) pays 1.08:1 (stake back too); under 15 loses | 96.0000% exact (`node tools/simulate-over14.mjs`, enumerates all 2,652 ordered pairs) |
@@ -158,6 +159,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Coin Match Three Boost (player-favoured) | Coin Match Three at a 102% return: all three the same pays 3.08:1 (stake back too) | 102.0000% exact (`node tools/simulate-coinmatch3.mjs`, enumerates all eight outcomes) |
 | Quad Heads | Four fair coins; all four heads (1 in 16) pays 14.36:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-quadheads.mjs`, enumerates all sixteen outcomes) |
 | Flush Three | Three cards; all one suit (1,144 of 22,100 hands) pays 17.55:1 (stake back too); mixed suits lose | 96.0235% exact (`node tools/simulate-flushthree.mjs`, enumerates all 22,100 hands) |
+| Flush Three Boost (player-favored) | Flush Three at the closest two-decimal pay to 102%: all one suit pays 18.70:1 (stake back too) | 101.9765% (`node tools/simulate-flushthree.mjs`, enumerates all 22,100 hands) |
 | Lone One Boost (player-favoured) | Lone One dice at 1.94:1 for exactly one 1 | 102.0833% exact (`node tools/simulate-loneone.mjs`) |
 | Small Doubles | Roll two dice; a double of 1, 2 or 3 (3 of 36 rolls) pays 10.52:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-smalldoubles.mjs`, enumerates all 36 rolls) |
 | No Six | Roll three dice; none shows a 6 (125 of 216 rolls) pays 0.66:1 (stake back too); any 6 loses | 96.0648% exact (`node tools/simulate-nosix.mjs`, enumerates all 216 rolls) |
