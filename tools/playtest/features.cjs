@@ -1540,8 +1540,9 @@ const scenarios = {
     const revealed = await page.locator('.gd-found, .gd-missed').count();
     const dug = await page.locator('.gd-found, .gd-empty').count();
     t.check('every gem is shown at the end: three in all', revealed === 3, `revealed ${revealed}`);
-    const m = text.match(/found (\d) of 3 gems: (\d+) points/);
-    t.check('30 points for each gem found', !!m && Number(m[1]) === found && Number(m[2]) === found * 30, text);
+    const m = text.match(/found (\d) of 3 gems in (\d+) digs?: (\d+) points/);
+    t.check('30 points for each gem found', !!m && Number(m[1]) === found && Number(m[3]) === found * 30, text);
+    t.check('the result names the digs the round took', !!m && Number(m[2]) === dug, `named ${m && m[2]}, dug ${dug}`);
     t.check('no more than twelve digs', dug <= 12 && dug >= found, `dug ${dug}`);
     const st = await state(page);
     t.check('best saved, XP and no token change', st.arcade.best.dig === found * 30 && st.xp > 0 && st.balance === 10000, JSON.stringify({ best: st.arcade.best.dig, found, xp: st.xp, balance: st.balance }));
