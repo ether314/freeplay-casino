@@ -299,6 +299,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .machine-gem-rush .frame::after { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; border: 9px solid transparent; border-image: url('../assets/machine/window-bezel.webp') 35 / 9px stretch; }
 /* the WIN counter glow: a soft gold halo behind the win amount (tools/assets/gemrush-glow.py), centred and fading out at its edges */
 .machine-gem-rush .hud-cell.win { background: url('../assets/machine/glow-ring.webp') center / 100% 100% no-repeat; }
+/* on a big win the WIN cell shows a heap of coins at its bottom right (tools/assets/gemrush-pile.py), over the glow */
+.machine-gem-rush .cabinet.big-win .hud-cell.win { background: url('../assets/machine/coin-pile.webp') right bottom / 24% auto no-repeat, url('../assets/machine/glow-ring.webp') center / 100% 100% no-repeat; }
 /* the stage: a Blender-rendered crystal backdrop (tools/assets/gemrush-stage.py) in place of the gradient, with the centre left dark for the cabinet */
 .stage.machine-gem-rush { background: url('../assets/machine/stage-gem.webp') center / cover no-repeat, #120a38; }
 /* phone widths: the tall crystal backdrop (tools/assets/gemrush-stage.py, portrait) so the crystals still frame the cabinet */
@@ -368,6 +370,8 @@ html .hl-calls { margin-top: 12px; }
 /* Keno's hit numbers: white digits on the green gradient measured 2.7:1 at the middle of the cell (needs 4.5:1), so they take a dark green ink, the same as the green balls below the board (which measure 10:1). Found by tools/playtest/draws-check.cjs. */
 .kn-screen .kn-cell.drawn.hit { color: #06240f; text-shadow: none; }
 
+/* the arcade play fields (Gem Breaker and the other canvas games) are 380px wide and sat on the left of the page: centred now */
+.gs-screen, .gs-hud { margin-left: auto; margin-right: auto; }
 /* Mines: the mine that went off has a red-yellow burst and a pink mark, which measured 2.4:1 (needs 4.5:1). The burst keeps full opacity (the app dims disabled buttons to half, and the rest of a finished round stays dimmed) and its mark takes dark ink. Found by tools/playtest/draws-check.cjs. */
 .mn-screen .mn-cell.boom { opacity: 1; }
 .mn-screen .mn-cell.boom .mn-bomb { color: #2a0410; }
