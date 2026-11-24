@@ -330,3 +330,6 @@ button.mb-pick { color: #0b0614; }
 .art-rl .rps-hand { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; line-height: 1; background: radial-gradient(circle at 35% 30%, #fff6c8, #f0b43a 70%); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.18); }
 /* Gem Echo's pads are dim (55%) in the game, which over the gold tile read as out of focus: on the tile they are full strength, with a crisp rim and a shadow. */
 .art.art-echo .ge-pad { opacity: 1; border-color: rgba(255, 255, 255, 0.55); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35); }
+
+/* The base Gem Rush tile is the machine's own look (art lane, 2026-11-24, against the Gem Rush machine): a deeper violet cabinet with the machine's gold frame as an inset ring. CSS only, so the tile adds no bytes to the lobby (the machine's pictures are 0.2 to 1.4 MB, too heavy for a tile). Gem Rush 3D has the same classes with `art-3d`, so it keeps its own tile. */
+.art.art-slots:not(.art-3d) { background: radial-gradient(circle at 50% 42%, #7a3fd0, #3a1880 60%, #170a40 100%); box-shadow: inset 0 0 0 4px #e8c46a, inset 0 0 0 10px rgba(30, 12, 66, 0.7); }

@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush tile wears the machine's gold ring
+
+- The Gem Rush lobby tile is the machine's deeper violet with its gold frame as an inset ring, so it matches the cabinet a player opens. The gems are unchanged. Gem Rush 3D keeps its own tile.
+- Change: one rule at the end of `css/scene.css`; the tile adds no bytes to the lobby (the machine's pictures are too heavy for a tile, so the look is CSS).
+- Checked: the tile beside the machine at 390 px, lobby contrast at 390 px, the lobby's layout fingerprint, and smoke on the Gem Rush routes.
+
 ## Art lane: the art checks are back to green on the current main
 
 - Nothing changes for a player. The full guard run failed three checks on the current main: the reel check expected the old flat symbol pictures for base Gem Rush (the Gem Rush machine draws its sprites now); the 3D reel check could not see a spin on a slow page (the spin ends between two pictures); and the weight limits did not allow for the other lanes' JavaScript. Each is fixed in the checks. Contrast also found the question-mark tiles of Walk, First Tail and Coin Pattern at 2.6:1; they are lighter now.
