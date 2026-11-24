@@ -19,13 +19,13 @@ export const PERFECT = Array.from({ length: ROUNDS }, (_, i) => (i + 1) * (i + 1
 export function mount(root, ctx) {
   const fr = frame({
     title: 'Gem Echo',
-    timeLabel: 'Progress',
+    timeLabel: 'Round',
     rules: 'Watch the gems light up, then tap them back in the same order. Each round adds one gem. Every gem you get right scores its round number. A wrong tap ends the game; eight rounds finish it. With the keyboard, Tab to a gem and press Enter.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, PERFECT);
-  fr.time.textContent = `Round 1 of ${ROUNDS}`;
+  fr.time.textContent = `1 of ${ROUNDS}`;
   fr.score.textContent = `0 of ${PERFECT}`;
 
   const status = h('p', { class: 'ge-status', 'aria-live': 'polite', text: '' });
@@ -50,7 +50,7 @@ export function mount(root, ctx) {
     pos = 0;
     phase = 'show';
     status.textContent = `Round ${round} of ${ROUNDS}: watch`;
-    fr.time.textContent = `Round ${round} of ${ROUNDS}`;
+    fr.time.textContent = `${round} of ${ROUNDS}`;
     fr.score.textContent = `${score} of ${PERFECT}`;
     showFrom(0);
   }
