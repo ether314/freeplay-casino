@@ -36,24 +36,13 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 16 backlog (each item names its check; take them in order)
+## Section 17 backlog (each item names its check; take them in order)
 
-1. **Keyboard at 1440 px.** Check: `node tools/ui/audit.cjs keyboard --widths 1440 --report FILE` is clean, or each finding is fixed.
-1. **Review lap 14 from `vaultrush`** DONE 2026-11-24: six screens at 390 px (blackjack, crash, roulette, Gem Rush Boost, Vault Rush
-   Boost 3D, dice). Found and fixed: the slot title plaques wrapped to two lines and sat left-aligned in their gold frames
-   (Cinzel is wider than the old face). `.plaque` is now `text-align: center` (`css/app.css`); both plaques checked at 390 px.
-2. **The hero coin on phones (the luxury backlog, item 2).** DONE 2026-11-24: with the 3D hero loaded (4 s), the coin is clear of
-   every word at 320, 360, 390 and 1280 px and sits inside the card, checked on screenshots. Measured: the canvas box overhangs the
-   card by up to 16 px and the card's `overflow: hidden` clips that empty part; the coin itself does not reach the edge. No change.
-3. **All audits at the default widths.** DONE 2026-11-24: `audit all` is clean (layout 228 screens, contrast 458, keyboard 229;
-   report ends `DONE exit=0`). The one earlier layout finding (Both Big at 390 px) did not come back: treated as a timing flake.
-
-Review cursor: vaultboost
-1. **Review lap 16 from `gluttony`** (the same check as the standing item 2: `shots --after gluttony --count 6`).
-2. **Slot taglines on phones.** Check: at 390 px the tagline under the reels ("Match 3 or more on any of 10 lines.") does not
-   leave "lines." alone on its last line on the sin slots (`shots --ids envy,sloth --widths 390`). Fix with `text-wrap:
-   balance` on that element in `css/app.css`, found by its class in the slot's markup.
-3. **Contrast at 1440 px.** Check: `node tools/ui/audit.cjs contrast --widths 1440 --report FILE` is clean, or each line is fixed.
+1. **Review lap 18 from `chuckaluck`** (the same check as the standing item 2: `shots --after chuckaluck --count 6`).
+2. **Keno's Clear button on phones.** Check: at 390 px (`shots --ids keno --widths 390`) the Clear button sits on the same row
+   as "0 of 10 picked" and "Quick pick", not alone below them. Fix with a phone rule in `css/app.css` for the keno controls row.
+3. **Your numbers at 320 px.** Check: the "This session" row (the figure and its "rounds" and time) fits its cell at 320 px
+   without a stray wrap, and the dialog stays inside the screen.
 
 Review cursor: chuckaluck
 
@@ -151,6 +140,7 @@ Review cursor: chuckaluck
 
 ## Log (one line per pass)
 
+- 2026-11-23: Keyboard at 1440 px clean (237 screens; section 16 item 1, done). Section 16 done; section 17 written.
 - 2026-11-23: Review lap 17 (chuckaluck, dragontiger, keno, mines, plinko, scratch; 390 px): clean. Cursor moved to `chuckaluck`. Lockpick's lock digits (section 16 item 2, done): the digit boxes showed above the intro card at 390 and 1024 px; `.mg-stage:has(> .mg-overlay:not([hidden])) .lp-digit { visibility: hidden }` hides them while the card is open. Quick audit and contrast clean on Lockpick at 320 and 390 px.
 - 2026-11-24: Section 16 done. The lede measured at 49 and 21 characters per line (no change). The COLLECT button is a full-width brass plate, 46 px, one line at 320 and 390 px (seeded claim). The tile ENTER buttons were 42 px at 320 px and are now 44 px on phones (`css/app.css`); the tap audit only measures at 390 px, which is why it missed them. Layout audit clean on 234 game screens and the lobby. Section 17 written (the tap audit at 320 px first).
 - 2026-11-23: Review lap 16 (boostdice, coinflip, gemhd, girls, hilo, lust; 390 px): clean. Cursor moved to `hilo`. Slot taglines (section 15 item 2, done): the tagline under the reels (`.win-lines`, built in `js/games/slotkit.js`) left a single word on its last line on 9 of 14 slot screens; `.win-lines { text-wrap: balance }` in `css/app.css` leaves none. Quick audit of the slot routes at 320 and 390 px clean. Contrast at 1440 px (section 15 item 3, done): clean on 234 screens. Section 15 done; section 16 written.
