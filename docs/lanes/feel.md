@@ -38,6 +38,23 @@ Not done or not verifiable here: a person listening to the sound and judging the
 the rest of the dice games that share Dice Hall (item 56). The cross-lane items that needed a games or features file have
 been done from `js/fx.js` instead (items 26, 48, 49), with no change to those files.
 
+## Checks index (run from the repo root)
+
+Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
+
+| Script | Command | What it proves | Time |
+|---|---|---|---|
+| `tracks.cjs` | `node tools/playtest/tracks.cjs` | each dice and card route starts its own loop, and the two loudness lines | about 30 s |
+| `tracks.cjs --all` | `node tools/playtest/tracks.cjs --all` | every loop's mean over one full loop, fresh page, seeded; exits 1 outside 0.2 to 0.35 (the lobby is reported only) | about 8 min, foreground |
+| `mutecues.cjs` | `node tools/playtest/mutecues.cjs` | the loop, the chime and the coin rattle are heard with sound on, silent with it off, and logged | about 25 s |
+| `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat | about 10 s |
+| `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
+| `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
+| `sfxnames.cjs` | `node tools/playtest/sfxnames.cjs` | every sound name called exists in the SFX table; none unused (no browser) | under 1 s |
+| `gesture.cjs` | `node tools/playtest/gesture.cjs` | no music before the first click, the lobby loop after it, without the autoplay exemption | about 10 s |
+| `routeloop.cjs` | `GAMES=all node tools/playtest/routeloop.cjs` (batches) | no game route plays the lobby loop by mistake | about 2 min a batch |
+
+
 ## Backlog
 
 - [x] Result glow and loss dim on a game's stage (`resultGlow` in `js/fx.js`, `css/motion.css`).
@@ -524,9 +541,10 @@ Open, in order:
     watcher of `js/fx.js`). Checked three runs: the chime and 12 win pulses each time, no gaps.
 105. OPEN: make gemswap and marbles repeatable. Find their tap targets (the gem cells and the marble lanes), press them in a fixed
     order, and let each round finish before the next. Check: two runs of `feelcover.cjs` on gemswap and marbles agree.
-106. OPEN: an index of the checks. The notes name each check's command in its item, but a new session has to search for them. Write
-    one table in the State section of this file: each script under `tools/playtest/` for the feel lane, its command, and what it
-    proves. Check: `ls tools/playtest/` matches the table, and every row's command runs.
+106. DONE (2026-11-23): an index of the checks, in the State section (above "Backlog"): one row per script in `tools/playtest/` with
+    its command, what it proves, and its time. The quick commands were run to confirm they still work; the long ones ran in batches
+    in this section (items 99 and 103).
+
 
 
 ## Changes to goal
