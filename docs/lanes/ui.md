@@ -36,15 +36,17 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 13 backlog (each item names its check; take them in order)
+## Section 14 backlog (each item names its check; take them in order)
 
-1. **Review lap 14 from `vaultrush`** (the same check as the standing item 2: `shots --after vaultrush --count 6`).
-2. **The hero coin on phones (the luxury backlog, item 2).** Check: the lobby at 390 and 320 px: the coin sits beside or behind
-   the copy without covering a word of the eyebrow or the heading, and its edge stays inside the card.
-3. **All audits at the default widths.** Check: `node tools/ui/audit.cjs all --report FILE` (about eight minutes, in the
-   background) is clean, or each finding is fixed.
+1. **Review lap 15 from `vaultboost`** (the same check as the standing item 2: `shots --after vaultboost --count 6`).
+2. **Roulette's 4px overflow during the full run.** Check: find the element that makes the document 4px wider while the 3D
+   wheel mounts (measure `document.documentElement.scrollWidth` every 50 ms after load at 390 px, and list the widest element
+   at the moment it changes). Fix the cause in `css/app.css` if it is ours; if it is the game's canvas, record the cause here.
+   Then `node tools/ui/audit.cjs all --report FILE` on the default widths runs clean twice in a row.
+3. **Mini-game intro card at 1024 px.** Check: `shots --ids lockpick,strike --widths 1024 --folds 1`: the intro card and its
+   scrim are centred in the stage, the copy is legible, and the board behind shows no text through the card.
 
-Review cursor: vaultrush
+Review cursor: vaultboost
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -97,6 +99,8 @@ Review cursor: vaultrush
 
 ## Log (one line per pass)
 
+- 2026-11-23: `all` at the default widths: layout 1 finding, roulette at 390 px, 4px overflow. The same check run alone on roulette twice: clean both times. Recorded as the known mount flake (the 3D wheel mounts after the first paint, under load); item 2 of section 14 looks for its cause. Contrast and keyboard clean. Section 13 done; section 14 written.
+- 2026-11-23: Review lap 14 (blackjack, crash, dice, roulette, slotsboost, vaultboost; 390 px): clean in the new look; the phone top bar's full-width "Your numbers" strip sits well. Cursor moved to `vaultboost`. The hero coin on phones (section 13 item 2, done): at 320 and 390 px it sits small in the top-right corner, above and clear of the eyebrow and the heading, inside the card.
 - 2026-11-23: Section 12 done. Game-screen fallbacks (casino-look item 2, checked at 1280 px): Dice Roll shows the brass and ink frame on the felt; Gem Rush's purple around the reels is the game's own illustration (the art lane's), not a violet fallback. No change. Section 13 written.
 - 2026-11-23: Review lap 13 (dig, gem3d, lockpick, memory, slots, vaultrush; 390 px): clean, except the intro-card leak below. Cursor moved to `vaultrush`. The leak was in the casino look's scrim, not the intro card: `css/scene.css` gives the intro overlays of the grid games a radial scrim that falls to 50% at the edges, so the board text showed through the card's top edge (Gem Dig, High Striker). The scrim edges are now 96 to 97% (`css/scene.css`, the three gradient stops), and while an intro card is open the board's own status line is hidden (`.mg-stage:has(> .mg-overlay:not([hidden])) > .mg-board > p`, `css/app.css`). Checked: Gem Dig and High Striker show no text through the card; the layout and contrast audits are clean on the five minigame routes at 320 and 390 px.
 - 2026-11-24: Section 9 done. The phone top bar's "Your numbers" is a full-width brass strip at 560 px and narrower (the same tap height, label unchanged): layout audit clean on 224 game screens and the lobby. The coin dim on phones is a decision (kept, it sits under the lede otherwise). Section 10 written.
