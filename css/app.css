@@ -635,6 +635,11 @@ body .ck-screen, body .cf-screen, body .mn-screen, body .dt-felt, body .dice-fel
 /* the blackjack 3D table is 4:3 and 900 px wide at most, so on a 900 px tall screen the Deal button sat 49 px below the fold: the table's width
    is also limited by the height left for the header and the bet panel (about 300 px) */
 body .felt.is3d { width: min(900px, 100%, calc((100vh - 300px) * 4 / 3)); margin-left: auto; margin-right: auto; }
+/* the ladder's rung list sat flush on the message below it (gap 0): a 10px gap, as under the game pictures */
+body .lad-rung { margin-bottom: 10px; }
+/* the Mines grid is square and 380 px wide at most: on a screen shorter than about 900 px it is also limited by the height left for the
+   controls below it (its Start button was 68 px below a 768 px screen) */
+body .mn-grid { width: min(380px, 92vw, calc(100vh - 470px)); }
 /* the Sic Bo bet labels ("Small 4–10") broke after the dash, leaving "10" alone: each label stays on one line in its cell */
 .sb-bet { white-space: nowrap; }
 /* keno's top row on phones: the count has a line of its own, and Clear and Quick pick share the line below (Clear used to wrap alone) */
