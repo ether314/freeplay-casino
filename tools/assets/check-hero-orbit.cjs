@@ -6,7 +6,7 @@
 //
 // The frames show only the canvas: the card's text and dotted border are hidden while they are sampled, so the touches counted are model pixels.
 //
-// Usage: node tools/assets/check-hero-orbit.cjs [width ...]      (default: 1280 800 390 320)
+// Usage: node tools/assets/check-hero-orbit.cjs [width ...] [--dpr=3]      (default: 1280 800 390 320 at a density of 1; --dpr sets the device pixel ratio)
 // Exit code 1 if any frame touches an edge. Needs Playwright with Chromium (npm i -g playwright). Software WebGL makes this take about 15 s per width.
 const http = require('http');
 const fs = require('fs');
@@ -24,7 +24,9 @@ const server = http.createServer((req, res) => {
 });
 
 // runs in the page: how many of the PNG frames (base64) have model-coloured pixels in a 3 px band along a visible edge
-function countTouches({ frames, bounds }) {
+// bounds are in the screenshots' own pixels (the CSS box times the device pixel ratio); t is the edge band's thickness and minCount the model pixels a band
+// needs, both scaled with the density, so a 3x screenshot is read as the same CSS px as a 1x one
+function countTouches({ frames, bounds, t, minCount }) {
   const [L, T, R, B] = bounds.map((n) => Math.floor(n));
   const modelLike = (r, g, b) => Math.min(r, g, b) > 175 || (r > 200 && g > 140 && b < 110) || (r > 150 && g < 60 && b < 70);
   const touched = { left: 0, right: 0, top: 0, bottom: 0 };
@@ -40,9 +42,9 @@ function countTouches({ frames, bounds }) {
         const d = g.getImageData(x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0)).data;
         let n = 0;
         for (let i = 0; i < d.length; i += 4) if (modelLike(d[i], d[i + 1], d[i + 2])) n++;
-        return n >= 3;
+        return n >= minCount;
       };
-      resolve({ left: band(L, T, L + 3, B2), right: band(R2 - 3, T, R2, B2), top: band(L, T, R2, T + 3), bottom: band(L, B2 - 3, R2, B2) });
+      resolve({ left: band(L, T, L + t, B2), right: band(R2 - t, T, R2, B2), top: band(L, T, R2, T + t), bottom: band(L, B2 - t, R2, B2) });
     };
     img.src = 'data:image/png;base64,' + b64;
   }))).then((rows) => { for (const r of rows) for (const k of Object.keys(touched)) if (r[k]) touched[k]++; return touched; });
@@ -52,9 +54,12 @@ server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
   const widths = process.argv.slice(2).map(Number).filter(Boolean);
+  // --dpr=3 reads the hero at a 3x phone's density (the canvas is then drawn at 3x: art lane, 2026-11-24); the default is 1, as before
+  const dprArg = process.argv.find((a) => a.startsWith('--dpr='));
+  const dpr = dprArg ? Number(dprArg.slice('--dpr='.length)) : 1;
   let bad = 0;
   for (const width of widths.length ? widths : [1280, 800, 390, 320]) {
-    const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: dpr });
     await page.goto(base, { waitUntil: 'load' });
     await page.waitForTimeout(3500);
     // only the 3D canvas is visible in the frames: the card's text and its dotted border are drawn over the canvas, and they are not models (the border's
@@ -70,7 +75,8 @@ server.listen(0, '127.0.0.1', async () => {
       frames.push((await page.screenshot({ clip: { x: geo.x, y: geo.y, width: geo.w, height: geo.h } })).toString('base64'));
       await page.waitForTimeout(200);
     }
-    const touched = await page.evaluate(countTouches, { frames, bounds: geo.bounds });
+    // the bounds are CSS px; the screenshots are dpr times that, so the bands and their counts scale too (a 3x run without this read the card's middle as its edge)
+    const touched = await page.evaluate(countTouches, { frames, bounds: geo.bounds.map((n) => n * dpr), t: 3 * dpr, minCount: 3 * dpr * dpr });
     const total = touched.left + touched.right + touched.top + touched.bottom;
     bad += total;
     console.log(`${String(width).padStart(5)} px: ${total ? 'CUT OFF' : 'ok     '} frames touching a visible edge (of 40): left ${touched.left}, right ${touched.right}, top ${touched.top}, bottom ${touched.bottom}`);
