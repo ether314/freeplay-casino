@@ -800,14 +800,19 @@ server.listen(0, '127.0.0.1', async () => {
     } else if (mode === 'shots') {
       await shots(browser, base);
     } else if (mode === 'all') {
-      // the three checks in turn, on one browser. About eight minutes: run it in the background with --report.
+      // the three checks in turn, on one browser, then the arcade stat boxes (tools/ui/arcade-hud.cjs, its own browser).
+      // About eight minutes: run it in the background with --report.
       const layout = await check(browser, base);
       const contrasts = await contrast(browser, base);
       const keys = await keyboard(browser, base);
-      const lines = [...layout.findings, ...contrasts.findings, ...keys.findings].sort();
+      // the arcade HUD check prints each problem on its own line, indented by two spaces, after its "problems:" line
+      const hud = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'arcade-hud.cjs')], { encoding: 'utf8' });
+      const hudFindings = hud.status === 0 ? [] : (hud.stdout || '').split('\n').filter((l) => /^ {2}\S/.test(l)).map((l) => `hud      ${l.trim()}`);
+      if (hud.status !== 0 && !hudFindings.length) hudFindings.push(`hud      arcade-hud.cjs exited ${hud.status}: ${(hud.stderr || hud.stdout || '').trim().slice(0, 200)}`);
+      const lines = [...layout.findings, ...contrasts.findings, ...keys.findings, ...hudFindings].sort();
       for (const k of KNOWN_LIMITS) if (layout.accepted[k.sel]) lines.push(`known    ${k.sel.padEnd(24)} x${layout.accepted[k.sel]}  ${k.why}`);
-      const total = layout.findings.length + contrasts.findings.length + keys.findings.length;
-      lines.push(total ? `ALL: ${total} finding(s): layout ${layout.findings.length}, contrast ${contrasts.findings.length}, keyboard ${keys.findings.length}` : `ALL: clean (layout ${layout.screens} screens, contrast ${contrasts.screens} screens, keyboard ${keys.screens} screens)`);
+      const total = layout.findings.length + contrasts.findings.length + keys.findings.length + hudFindings.length;
+      lines.push(total ? `ALL: ${total} finding(s): layout ${layout.findings.length}, contrast ${contrasts.findings.length}, keyboard ${keys.findings.length}, arcade HUD ${hudFindings.length}` : `ALL: clean (layout ${layout.screens} screens, contrast ${contrasts.screens} screens, keyboard ${keys.screens} screens, arcade HUD 9 routes)`);
       lines.forEach((l) => console.log(l));
       code = total ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
