@@ -36,17 +36,16 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 39 backlog, 2026-11-23 (each item names its check)
+## Section 40 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 41 from `cardrun`** (the same check as the standing item 2: `shots --after cardrun --count 6`).
-2. **The lobby search box on a phone (REVIEW.md, "Lobby search").** DONE 2026-11-23: 46 px tall, one scroll below the hero, the progress card
-   and the filters, directly above the game list (top at 1417 px on a 390 by 844 phone). Position kept (the lobby order was decided in section 25);
-   'easy to find' stays with a person; measurement added under the REVIEW.md item.
-3. **"Jump back in" chips on a phone (REVIEW.md, "Craps and the lobby").** DONE 2026-11-23: four recent chips were 3 rows with 'Keno' alone at 320 and 390 px;
-   now a two-column grid on phones (`.jump-list`, `css/app.css`), two rows of two; one or three chips put the odd one across the full row.
-   Newest first is read from the code; the 'expected' judgement stays with a person.
+1. **Review lap 42 from `starpairboost`** (the same check as the standing item 2: `shots --after starpairboost --count 6`).
+2. **Gem Stack on a phone: a tap does not scroll or zoom the page (REVIEW.md, "Gem Stack on a phone").** Check: at 390 px, tap the play
+   area several times in a headless phone profile: `window.scrollY` and `visualViewport.scale` do not change, and the play area has
+   `touch-action` that stops the browser's pan and zoom. The 'drops a block' part is the game's own check (already measured).
+3. **Full audit at 1280 px (regression after the Jump back in and blackjack changes).** Check: `node tools/ui/audit.cjs all --widths 1280 --report FILE`
+   is clean.
 
-Review cursor: cardrun
+Review cursor: starpairboost
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -446,6 +445,7 @@ Review cursor: cardrun
 
 ## Log (one line per pass)
 
+- 2026-11-23: Section 39 done: item 1 (review lap 41: acefirst, acefirstboost, cardrunboost, dicerunboost, starpair, starpairboost; 390 px) clean; items 2 and 3 done (lobby search and Jump back in, measured and fixed). Cursor moved to `starpairboost`. Section 40 written.
 - 2026-11-23: Section 39 items 2 and 3 done. Lobby search (REVIEW.md): 46 px tall, one scroll below the hero, the progress card and the filters (top at 1417 px at 390 by 844); position kept; evidence added, item left open. Jump back in (REVIEW.md): a lone 'Keno' chip on the last row at 320 and 390 px with four recent games; now a two-column grid on phones (`.jump-list` in `css/app.css`), two rows of two; one or three chips leave the odd one across the full row. Measured at 320, 390, 600 and 1024 px; quick lobby audit clean at 320, 390, 768 and 1024 px. Lap 41 still to take (the cursor stays at `cardrun`).
 - 2026-11-23: Review lap 40 (cardrun, coinmatch3, dicerun, exactlytwo, lowthree, samehalf; 390 px): clean. Cursor moved to `cardrun`. Section 38 done: blackjack at 320, 390, 480 and 481 px (the 16:14 table to 480 px, Deal fold ok, contrast clean); the full audit at 1024 px clean (256 layout, 258 contrast, 257 keyboard). Section 39 written.
 - 2026-11-23: Section 37 done. Blackjack on a phone (REVIEW.md, "could be larger"): the felt is 4:3 at 366 by 275 px at 390 px, and Deal ends at 641 px of 844 px, so there was room to grow it. `@media (max-width: 480px) { body .felt.is3d { aspect-ratio: 16 / 14 } }` (`css/app.css`): the felt is 366 by 320 px at 390 px, and Deal at 687 px. The first try (up to 560 px) put the felt at 461 px tall at 560 px and 396 px at 561 px, too sharp a step, so the rule stops at 480 px. Full audit at 390 px clean (256 layout, 258 contrast, 257 keyboard). REVIEW.md: evidence added under the blackjack item, left unticked; changelog line added. Section 38 written.
