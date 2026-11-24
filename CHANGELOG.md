@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby's symbols and dice stay whole between 481 and 849 px
+
+- On a lobby tile at about 849 px wide, the Gem Rush tile's outer gems and the Six Count tile's outer dice were cut at the picture's edges. The symbols and dice now scale to the picture when it is narrow, and the picture is whole.
+- Change: `css/scene.css` (the end of the file: the picture is a size container, and under 270 px its symbols and dice are sized to it). Tiles at 320 px and wider than 270 px of picture are unchanged.
+- Checked: the tile sweep is clean at 320, 390, 600, 768, 849, 1024 and 1280 px; the layout audit is clean (256 game screens and the lobby).
+
 ## Art lane: the Horse Race numbers sit on white discs
 
 - Each runner's number sits on a small white disc, so it reads on every width. At 768 px the dark parts of some horses made the numbers hard to read.

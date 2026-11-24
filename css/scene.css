@@ -424,3 +424,13 @@ html .hl-calls { margin-top: 12px; }
 
 /* Sic Bo's lobby tile (three dice, art-dice for their styles) keeps the machine's red velvet, which the dice tray's purple would otherwise cover (art lane, 2026-11-24). */
 .art.art-sicbo { background: radial-gradient(circle at 50% 42%, #7a2a2a, #2a0a0a 72%); }
+
+/* A lobby tile's art is narrow in a multi-column grid (about 254 px at 849 px wide), and the symbols' widths are fixed in px (92 to 124), so the Gem Rush
+   and Triple tiles' symbols were cut at the art's edges (drawn pixels, 2026-11-24). Below 270 px of art, each symbol takes at most a third of it; wider art
+   keeps the sizes (at 282 px, the phone's art, the drawn symbols are whole already). */
+.art { container-type: inline-size; }
+@container (max-width: 270px) {
+  .art .sym { max-width: 32cqw; }
+  .art.art-dice.art-four .die-row { gap: 2cqw; }
+  .art.art-dice.art-four .die-row .die { width: 22cqw; height: 22cqw; }
+}
