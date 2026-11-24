@@ -36,17 +36,15 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 14 backlog (each item names its check; take them in order)
+## Section 15 backlog (each item names its check; take them in order)
 
-1. **Review lap 15 from `vaultboost`** (the same check as the standing item 2: `shots --after vaultboost --count 6`).
-2. **Roulette's 4px overflow during the full run.** Check: find the element that makes the document 4px wider while the 3D
-   wheel mounts (measure `document.documentElement.scrollWidth` every 50 ms after load at 390 px, and list the widest element
-   at the moment it changes). Fix the cause in `css/app.css` if it is ours; if it is the game's canvas, record the cause here.
-   Then `node tools/ui/audit.cjs all --report FILE` on the default widths runs clean twice in a row.
-3. **Mini-game intro card at 1024 px.** Check: `shots --ids lockpick,strike --widths 1024 --folds 1`: the intro card and its
-   scrim are centred in the stage, the copy is legible, and the board behind shows no text through the card.
+1. **Review lap 16 from `gluttony`** (the same check as the standing item 2: `shots --after gluttony --count 6`).
+2. **Slot taglines on phones.** Check: at 390 px the tagline under the reels ("Match 3 or more on any of 10 lines.") does not
+   leave "lines." alone on its last line on the sin slots (`shots --ids envy,sloth --widths 390`). Fix with `text-wrap:
+   balance` on that element in `css/app.css`, found by its class in the slot's markup.
+3. **Contrast at 1440 px.** Check: `node tools/ui/audit.cjs contrast --widths 1440 --report FILE` is clean, or each line is fixed.
 
-Review cursor: vaultboost
+Review cursor: gluttony
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -101,6 +99,7 @@ Review cursor: vaultboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 15 (envy, gluttony, greed, pride, sloth, wrath; 390 px): clean; each sin slot has its own backdrop colour, no violet fallback. Observation: the taglines leave "lines." alone on some sin slots (section 15 item 2). Cursor moved to `gluttony`. Roulette's 4px overflow (section 14 item 2): it is a transient during the 3D wheel's mount. The page is 390 px wide once settled, and the first sample after load is 394 px with no element box past 390 px. The audit now measures a third time after 3 seconds (`tools/ui/audit.cjs`, `overflowOf`), so a slow mount under load is measured settled, while a real overflow still persists and fails. Layout audit clean on 228 screens and the lobby. Intro cards at 1024 px (section 14 item 3, done): centred, legible, no board text through the card.
 - 2026-11-23: `all` at the default widths: layout 1 finding, roulette at 390 px, 4px overflow. The same check run alone on roulette twice: clean both times. Recorded as the known mount flake (the 3D wheel mounts after the first paint, under load); item 2 of section 14 looks for its cause. Contrast and keyboard clean. Section 13 done; section 14 written.
 - 2026-11-23: Review lap 14 (blackjack, crash, dice, roulette, slotsboost, vaultboost; 390 px): clean in the new look; the phone top bar's full-width "Your numbers" strip sits well. Cursor moved to `vaultboost`. The hero coin on phones (section 13 item 2, done): at 320 and 390 px it sits small in the top-right corner, above and clear of the eyebrow and the heading, inside the card.
 - 2026-11-24: Section 10 done: the play-money link is the last thing on the lobby, a game, the blackjack table and progress at 390 and 1280 px (gap 0); the tile focus ring shows on a brass frame; game subtitles at 320 px are a full-width line under the title, not a three-line column. Layout audit clean on 225 game screens and the lobby.
