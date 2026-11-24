@@ -41,7 +41,7 @@ stops or idles.
   `node tools/lane/ship.cjs --smoke <routes>`, then start the next section in the same turn. Do not wait to batch
   several sections into one merge, and do not stop between sections to report or to ask what comes next.
 - Keep moving forward. Each turn ends when the work is merged and the next section is written down, when a section is
-  blocked and its "Blocked" note is written, or when the weekly usage limit reaches 98% (see "Weekly usage limit: stop
+  blocked and its "Blocked" note is written, or when a usage limit (weekly or five-hour) reaches 98% (see "Usage limits: stop
   at 98%"). Stopping to summarise is not an ending.
 
 ### Keep moving: merge at every section
@@ -56,25 +56,30 @@ stops or idles.
 - Ending a turn is safe only when the work is merged and the next section is written down. The Stop hook then
   starts the next section; you do not need to wait for anyone.
 
-### Weekly usage limit: stop at 98%
+### Usage limits: stop at 98%
 
-- The weekly usage limit is the one thing, besides the off switch, that stops a lane. Read the weekly usage figure at the
-  start of every session and before each new section.
-- Below 98%: work as usual.
-- The figure comes from the session's usage display. If a session cannot see the figure, it does not guess one and does
-  not stop on a guess: it works as usual, writes "weekly figure: not visible" at the top of its lane notes' log, and
-  stops at 98% only once the figure is visible.
-- At 98%, start nothing new. Finish the step in hand, or stop at a point where nothing is half-committed, then:
+- Two usage limits stop a lane, besides the off switch: the weekly limit and the five-hour limit (the session's usage window). Read both
+  usage figures at the start of every session and before each new section, and again before each push.
+- Below 98% on both: work as usual.
+- The figures come from the session's usage display. If a session cannot see a figure, it does not guess one and does not stop on a
+  guess: it works as usual, writes "weekly figure: not visible" (or "five-hour figure: not visible") at the top of its lane notes' log,
+  and stops at 98% only once that figure is visible.
+- At 98% on either limit, start nothing new. Finish the step in hand, or stop at a point where nothing is half-committed, then:
   1. Write your lane notes: what shipped, what is next (the backlog as it stands) and what was in flight.
-  2. Create the file `.claude/USAGE-PAUSE`, with the time you stopped and the reset time if the usage display gives it
-     (write `reset: unknown` if it does not).
-  3. Commit the notes and the pause file and merge them to `main` with `node tools/lane/ship.cjs`. Nothing that runs has
-     changed, so no `--smoke` is needed.
-  4. End the turn. The Stop hook lets a turn end while the file exists, so the lane waits.
+  2. Create the file `.claude/USAGE-PAUSE`. Its first line names each limit at 98%: `limit: five-hour`, `limit: weekly`, or
+     `limit: five-hour weekly`. Then the time you stopped, then the reset time the usage display gives for that limit (`reset: <time>`,
+     or `reset: unknown` if it gives none).
+  3. Commit the notes and the pause file and merge them to `main` with `node tools/lane/ship.cjs`. Nothing that runs has changed,
+     so no `--smoke` is needed.
+  4. Schedule the restart: a session that has stopped asks for its own wake-up (`send_later`) at the reset time (the `reset:` line; if
+     the display gives no reset time, five hours after the time stopped), with the message: "Usage window reset: read both figures;
+     delete .claude/USAGE-PAUSE only if every limit it names is below 98%; then continue from the lane notes." If no wake-up can be
+     scheduled, the lane's next scheduled run restarts it.
+  5. End the turn. The Stop hook lets a turn end while the file exists, so the lane waits.
 - While `.claude/USAGE-PAUSE` exists, do no work: no checks, no backlog items, no polling. Wait for the reset.
-- When the weekly limit has reset (the figure is below 98%), delete `.claude/USAGE-PAUSE`, commit the deletion to `main`
-  and continue from the lane notes. A session that starts with the file present reads the weekly figure first, and
-  deletes the file only when the figure is below 98%.
+- When the reset has come and every limit the file names is below 98%, delete `.claude/USAGE-PAUSE`, commit the deletion to `main`
+  and continue from the lane notes. A session that starts with the file present reads both figures first, and deletes the file only
+  when every limit it names is below 98%. A five-hour pause that ends with the weekly figure still at 98% stays in place.
 - Every lane follows this rule. It is in the shared rules that every lane reads (and `CLAUDE.md` imports them), and in
   `tools/lane-keepalive.sh`. The pause reaches the other lanes through `main`: a lane that merges `main` while paused
   stops too, and whichever lane resumes first removes the file for everyone.
@@ -85,14 +90,20 @@ On 2026-11-22 the features lane ran the whole route list one route at a time bef
 those hour-long runs in the background and polled them. The background jobs were killed three times
 when a turn ended, and the lane shipped nothing for hours. The rules below come from that.
 
+- While a background check runs, do not poll it. Arm one wait for its exit: a background Bash command with an
+  `until ! kill -0 <pid>; do sleep 30; done` loop (or a Monitor) sends a single notice when the check ends, and the lane
+  ends its turn. Write the pid to `.git/lane-waiting` (`git rev-parse --absolute-git-dir`, then `/lane-waiting`), which is
+  never committed, so the Stop hook lets the turn end while that pid is alive. A status check every few seconds costs a
+  turn of tokens and shows nothing new. When the notice comes, read the output file once, act on it, and delete
+  `.git/lane-waiting`.
 - Play several routes at once. `SMOKE_JOBS=6` gives the same report as one at a time (measured on six
   routes: 51 seconds against 3 minutes 28). The routes you touched take about a minute.
 - The whole lobby is `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`: about six
   minutes for 142 routes. Run it as its own backlog item, at most once every few hours, and record the
   result in your lane notes. It does not gate a push.
 - Run any check that fits in ten minutes in the foreground, with an explicit time limit longer than the
-  run (the Bash tool takes a `timeout` of up to ten minutes). Do not background a check and then wait on
-  it: background jobs can die when a turn ends, and a session that is polling has stopped working.
+  run (the Bash tool takes a `timeout` of up to ten minutes). A background check is waited on with one wait
+  for its exit (see the bullet on background checks above), never polled: a session that polls has stopped working.
 - Only a run that cannot fit in ten minutes goes in the background, with `PROGRESS=<file>` so each
   route's result is written as it finishes. Work on the next backlog item while it runs, and read the
   result when it ends.
@@ -205,8 +216,8 @@ of a few minutes.
 - Every finished section is merged to `main` before the next one starts (see "Keep moving: merge at every section").
 - Nothing stops or pauses on a date, a waiting window or a count of check-ins. A
   scheduled run restarts a lane that has stopped; it is not the pace of the work. While
-  the backlog has open items, keep working in the same turn. The one pause is the weekly usage limit at 98%
-  (see "Weekly usage limit: stop at 98%").
+  the backlog has open items, keep working in the same turn. The one pause is a usage limit (weekly or five-hour) at 98%
+  (see "Usage limits: stop at 98%").
 - A session can end at any time, and the next one starts from the files, not from the
   conversation. Bring your lane notes up to date at the end of every cycle: what shipped, what is
   next, what is blocked. Read them at the start of every session.
@@ -219,8 +230,11 @@ of a few minutes.
 - If an item is blocked, note what is stuck in your lane notes and take the next one. Do not stop.
 - Off switch: `touch .claude/STOP` (delete the file to run again). Each session has its own checkout, so commit the file
   to stop every lane.
-- The weekly usage limit at 98% is the other stop. The hook checks for the pause file `.claude/USAGE-PAUSE` after the off
-  switch, and lets the turn end while it exists (see "Weekly usage limit: stop at 98%").
+- A usage limit at 98% (weekly or five-hour) is the other stop. The hook checks for the pause file `.claude/USAGE-PAUSE` after the off
+  switch, and lets the turn end while it exists (see "Usage limits: stop at 98%").
+- While `.git/lane-waiting` names a live pid, the hook lets the turn end: the lane is waiting for one background check,
+  and its completion notice wakes it. Once that pid has exited, the hook keeps the lane working, so it reads the result
+  and deletes the file.
 - A session reads hooks when it starts, so one that began before this hook existed needs a restart to pick it up.
 
 ## Lanes

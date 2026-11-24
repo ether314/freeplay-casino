@@ -3,6 +3,19 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the blackjack table has no hard edge at its top
+
+- A faint line ran across the top of the blackjack table at phone widths. The warm glow sprites behind the table sat too high and were cut off by the top of the 3D view.
+- Change: `js/bj3d.js`, the glow sprites sit lower, around the dealer and the rim of the table.
+- Checked: the 390 px table at 2x has no edge (`check-sharpness --dpr=3` and `check-3d-flat` pass on the blackjack route), and the 1280 px view is clean.
+
+## Art lane: the Dice Climb tiles show one die
+
+- The Dice Climb and Dice Climb Boost tiles drew two dice, but the game rolls one six-sided die. Both tiles draw one die now.
+- Change: `js/lobby.js` (`artOneDie`, one tile function), `js/main.js` (the two bindings), and `tools/playtest/dice-counts.cjs` (a per-game die count, so a two-die tile for these games fails the check).
+- Checked: `dice-counts.cjs` exits 0 (68 counted, 3 listed in KNOWN; both Dice Climb tiles at one die). The Dice Climb tile at 390 px reads as one die.
+- Read and kept: Dice Roll (a number from 1 to 100) and Repeat Roll (one die rolled until a face repeats) keep their two-dice tiles. Two dice read as a 1-to-100 roll, and two matching faces show the repeat.
+
 ## Art lane: the 3D game tables are sharp on 3x phones
 
 - On a 3x phone the 3D tables (Gem Rush 3D and HD, Vault Rush and its Boost, Roulette and its Boost, Blackjack) were drawn at 2x and scaled up, so they looked soft. They are drawn at 3x now, all seven tables: the stage limit is 1,200,000 device pixels, up from 300,000 (Roulette, its Boost and Blackjack are the 358 px ones). Blackjack's felt was visibly soft by eye at 3x, so it is included. A stage made before its container was laid out kept the 2x fallback for good: the ratio now follows the stage's size at each resize.
@@ -1269,6 +1282,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Marble Race loss:** when your marble finishes second or lower, the race plays a loss sound and the view glows as a loss.
 - **Gem Stack landing sound:** a block that lands plays a coin (the chime still rings every five levels), not the stop thud.
 - **Gem Stack landing:** each block that lands on the tower glows as a win.
+- **Achievement chime:** it plays again for unlocks (it had stopped), and achievements that unlock in the same round chime once.
+- **Seven Sins seals:** each sin's seal rings its own chime, so the seven machines sound different on a seal win.
+- **Chip burst:** a win of three to ten times the stake throws a small burst of gold coins from the stage; off with reduced motion.
 - **Big win banner:** the amount sits above the coin shower, so the coins no longer cross it.
 - **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.
 - **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
@@ -1554,6 +1570,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Blackjack** (table, cards): each hand is now dealt from a fresh six-deck shoe, instead of one shoe that is reshuffled when it runs low. The old shoe made the return depend on the cards left, so no exact figure existed. The return under the suggested chart (basic strategy without splits) is 99.0993%, exact (`tools/simulate-blackjack.mjs`, which also has a Monte Carlo cross-check). The README said "about 99%". The rules and the chart are in js/games/blackjack-rules.js.
 - **Blackjack Boost** (table, cards): naturals pay 2.2 to 1 instead of 3 to 2, for 101.9892% under the same chart (the closest two-decimal pay to 102%). The table is shared (`mountBlackjack`).
 - **Vault Rush** and **Vault Rush Boost** (slots): the Hold & Win figures are exact now, not a simulation. The base returns 99.0499% (lines 67.5139%, Hold & Win 31.5361%) and the boost 102.0880% (lines 69.5617%, Hold & Win 32.5263%). The respin chain is solved exactly from the coins on the grid, and the line pays from the reel strips (`tools/simulate-holdwin.mjs`, which also runs a four-million-spin cross-check). The old figure of ±0.1 points was too tight: that run size has a standard error of about 0.5 points. The boost scale now lives in holdwin-math.js (`BOOST_SCALE`).
+- **Dice Climb** and **Dice Climb Boost** (table, dice): pick 1 to 5 safe rolls; a 1 or 2 busts the climb, and 3 to 6 are safe. The chance of k safe rolls is (2/3) to the power k, so the base pays exactly 96% on every pick (1.44 to 1 up to 7.29 to 1 with the stake back). The boost pays the closest two-decimal multiple to 102% for each pick: 101.9259% to 102.2222%. Exact over every sequence of rolls (`tools/simulate-diceclimb.mjs`). The art is the Dice Roll picture for now.
+- **Sum to Ten** and **Sum to Ten Boost** (table, dice): roll a die until the rolls add up to 10 or more, and predict how many rolls it takes (2, 3, 4, or 5 or more). The chances are 1/6, 11/24, 5/18 and 7/72. Each pick pays the closest two-decimal multiple to 96% (the boost, 102%), so the return differs a little by pick: 95.7917% to 96.1111% on the base and 101.9444% to 102.2083% on the boost. Exact (`tools/simulate-sumtoten.mjs`, which checks a dynamic programme against enumeration and a Monte Carlo run). The art is the Dice Roll picture for now.
+- **Dice Race** and **Dice Race Boost** (table, dice): you and the house take turns rolling a die, and the first total to reach 10 wins (you roll first, so there are no ties). Pick the winner. You win 66.0891% of races. The base pays 1.45 to 1 for you (95.8292%) and 2.83 to 1 for the house (95.9678%); the boost pays the closest two-decimal multiples to 102%, 101.7772% and 102.0718%. Exact: the chance is computed by recursion and cross-checked by forward propagation and a Monte Carlo run (`tools/simulate-dicerace.mjs`). The art is the Dice Roll picture for now.
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
@@ -2234,6 +2253,12 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Chests this week on the card:** the lobby card's chest line adds this week's count ("Chest waiting: 10 to 50 XP · 3 this week"), and nothing when there are none. Checked by `features.cjs` (chestcardweek) and the layout audit (clean across the lobby and 249 game screens).
 - **Next level in the level-up toast:** the toast says how much XP the next level needs ("Level 2 · Newcomer. 75 XP to level 3."). Checked by `features.cjs` (leveltoast: the toast names the XP to level 3; a reload does not repeat it) and the layout audit (clean across the lobby and 256 game screens).
 - **Average per chest:** the Progress page's chest line gives the average once there are chests ("Chests have paid 96 XP, 32 a chest."). Checked by `features.cjs` (chestxp: three chests that paid 96 show 32 a chest; a seeded total with no chests shows as before).
+- **Days on the floor:** the Progress page counts the days you have opened the floor ("5 days on the floor."), one for each new local day. Checked by `features.cjs` (daysonfloor: the same day adds nothing; a new day adds one).
+- **Days on the lobby card:** the card's progress block names the days on the floor ("12 days on the floor."). Checked by `features.cjs` (floorcard) and the layout audit (clean across the lobby and 259 game screens).
+- **Week on the floor and Month on the floor:** achievements for opening the floor on seven days (25 XP) and thirty days (75 XP), with fractions on the Progress page ("6 of 7 days"). Checked by `features.cjs` (daysach: seven and thirty unlock; six shows its fraction and does not).
+- **Quick Draw's start screen:** the hidden "Ready" label no longer sits behind the instructions; the pad is empty until a round starts. The no-timer games hide their empty Time stat, so Score and Best share the row. Checked by `features.cjs` (reactionlabel, hudtime) and `tools/playtest/text-overlap.cjs` (clean at 320 and 390 px for all nine mini-games), and the layout audit (clean across the lobby and 259 game screens).
+- **Digs and guesses left in the HUD:** Gem Dig's Time stat reads "11 digs left" and Lockpick's "9 guesses left", the same counts the status line gives. Checked by `features.cjs` (hudcounts) and the layout audit (clean across the lobby and 261 game screens).
+- **Gem Pairs attempts in the header:** the attempt count moves into the header's Time stat ("3 attempts"), so the board has no extra line. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt" in the Time stat, and there is no separate line).
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).

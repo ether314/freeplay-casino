@@ -1,5 +1,7 @@
 # Lane: features
 
+Usage figures: five-hour figure: not visible; weekly figure: not visible (checked 2026-11-24, this session has no usage display).
+
 ## Goal
 
 Give players reasons to come back. Small skill or arcade mini-games, plus platform features: achievements, a player
@@ -28,6 +30,24 @@ The lane's own check is `node tools/playtest/features.cjs` (16 scenarios, 72 che
 every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and add a scenario for each new feature.
 `BREAK=best node tools/playtest/features.cjs` must fail: it proves the check still notices a broken store.
 
+## Usage limits (five-hour and weekly)
+
+The shared rule is in `docs/lanes/README.md` ("Usage limits: stop at 98%"). This lane follows it as written, with these
+specifics:
+
+- Read the five-hour figure and the weekly figure before each new backlog item and again before each push. If a figure is
+  not visible, write "five-hour figure: not visible" (or "weekly figure: not visible") at the top of this file and keep
+  working; do not stop on a guess.
+- At 98% of either figure, finish the step in hand, then: write this file (what shipped, the backlog as it stands, what
+  was in flight); create `.claude/USAGE-PAUSE` whose first line is `limit: five-hour` or `limit: weekly`, then the time
+  stopped, then `reset: <time>` if the display gives one, otherwise `reset: unknown`; commit and ship with
+  `node tools/lane/ship.cjs`.
+- Schedule the restart with a scheduled message to this session at the reset time, or five hours after the stop when no
+  reset time is shown. The message reads: "Read the Usage limits section of docs/lanes/features.md; check the figure the
+  pause file names; if it is below 98%, delete `.claude/USAGE-PAUSE`, ship that, and continue from the Backlog."
+- While the pause file exists, do no work. When the restart message arrives and the named figure is still at 98% or not
+  visible, leave the file in place and schedule the next check in 30 minutes.
+
 ## Design rules this lane keeps
 
 - Mini-games and the daily bonus pay **XP and arcade points, never dollar tokens**. Tokens keep their one daily top-up
@@ -45,12 +65,27 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Arcade table sort by this week's plays.** A "This week" heading sorts the rows by this week's plays. Check: seeded week plays
-      of 4 for stack and 1 for whack put Stack Tower first after one click, and Whack-a-Gem first after the second.
+- [ ] **Last five cell links to the chart of scores.** The Last five cell's scores link to the game's own screen. Check: each
+      score in the whack row is a link to `#/whack`.
+- [ ] **Counts in the HUD's Time stat.** Dig shows "12 digs left" and Lockpick "10 guesses left" in the empty Time stat, the
+      same counts the status line gives. Check: after one dig, the Time stat reads "11 digs left"; a new Lockpick round reads
+      "10 guesses left". Both stats are visible, so the HUD keeps three columns.
+- [ ] **Perfect drops in Stack Tower's Time stat.** The stat shows how many drops were perfect ("3 perfect"). Check: a seeded
+      tower with one perfect drop shows "1 perfect" after a drop that lands exactly; a new game shows "0 perfect".
+      BLOCKED: two attempts, neither lands a perfect drop reliably in a headless run (blind Space presses over four games;
+      a 240 ms cadence). What would unblock it: a seeded or stepped mover in `js/minigames/stack.js`, or reading the moving
+      slab's position and pressing at the exact moment in the check. Not built; no unproven check is shipped.
+- [ ] **Rounds in the HUD's Time stat.** Gem Echo and Quick Draw name the round in the Time stat ("Round 2 of 8", "Round 2 of
+      5"), as the status line and the pad already do. Check: after one cleared round, Gem Echo's Time stat reads "Round 2 of 8"
+      and a Quick Draw round reads "Round 2 of 5".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
+
+- The lane stops at 98% of the five-hour limit as well as the weekly one, and restarts when that five-hour window resets
+  (requested by the owner, 2026-11-24). The restart is a scheduled message to the session, so a stop does not depend on a
+  person. A figure this session cannot see is never guessed at, so the lane keeps working until the figure is visible.
 - Last five, empty and clear recent scores: `main` shipped both while this lane had "No scores yet" in progress. The
   cell text is the same on both sides, and there is one `lastfiveempty` scenario (main's), so the duplicate check is gone.
 - Checks that read XP totals must not depend on today's date. The daily pick changes every day and pays 10 XP, so a check
@@ -113,6 +148,30 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Gem Pairs attempts in the header: "N attempts" in the Time stat, from the board's old extra line (`js/minigames/memory.js`).
+  Checked by `features.cjs` (gpattempts, hudtime). Full check: 451 checks pass after this change.
+- Digs and guesses left in the HUD: Gem Dig's Time stat reads "11 digs left", Lockpick's "9 guesses left"
+  (`js/minigames/dig.js`, `js/minigames/lockpick.js`). Checked by `features.cjs` (hudcounts) and the layout audit (clean,
+  261 game screens and the lobby). Full check: 447 checks pass after this change.
+- Games played today on the Arcade page: "2 games played today." from each game's last play day (`gamesTodayLine` in
+  `js/features/arcade.js`). Checked by `features.cjs` (gamestoday)
+- Quick Draw's start screen: no label behind the instructions (`js/minigames/reaction.js`); games with no timer hide
+  their empty Time stat (`css/minigames.css`). Checked by `features.cjs` (reactionlabel, hudtime), the 320 and 390 px
+  text-overlap sweep of the nine mini-games (clean), and the layout audit (clean, 259 game screens). Full check: 442 checks
+  pass after this change.
+- Last five cell links: a played game's Last five scores are a link to the game's screen; an unplayed game's cell stays
+  plain text (`js/features/arcade.js`). Checked by `features.cjs` (recentlink)
+- Week on the floor and Month on the floor: achievements for seven and thirty days on the floor, in the Floor group
+  (`js/features/achievements.js`). Checked by `features.cjs` (daysach; the group line now says Floor 0 of 13). Full check:
+  438 checks pass after this change.
+- Chest range on the Arcade page: "Daily chests pay 10 to 50 XP." in the Arcade header, read from the store's limits
+  (`js/features/arcade.js`). Checked by `features.cjs` (arcadechest)
+- Days on the lobby card: "12 days on the floor." in the progress block (`floorLine` in `js/features/progress.js`).
+  Checked by `features.cjs` (floorcard) and the layout audit (clean, 259 game screens and the lobby). Full check: 434 checks pass.
+- Arcade table sort by this week's plays: a This week column, sorted by the week's plays (most first, then fewest)
+  (`js/features/arcade.js`, `js/store.js`). Checked by `features.cjs` (weeksort)
+- Days on the floor: the Progress page counts each new local day the floor is opened (`stats.days`, rollover in
+  `js/store.js`; line in `js/features/progress.js`). Checked by `features.cjs` (daysonfloor). Full check: 433 checks pass.
 - Average per chest: "Chests have paid 96 XP, 32 a chest." on the Progress page (`chestXpText` in
   `js/features/progress.js`). Checked by `features.cjs` (chestxp). Full check: 431 checks pass after this change.
 - Next level in the level-up toast: "Level 2 · Newcomer. 75 XP to level 3." (`js/features/achievements.js`). Checked by

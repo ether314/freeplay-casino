@@ -109,7 +109,8 @@ export function mount(root, ctx) {
     ]);
   }
 
-  setPad('idle', 'Ready');
+  // No label until a round starts: the start screen's text sits over the pad, so a label there would show through it.
+  setPad('idle', '');
   fr.show('Quick Draw', 'Five rounds. Wait for the green, then tap as fast as you can.', [{ label: 'Start', primary: true, onClick: start }]);
 
   return {

@@ -77,6 +77,12 @@ import * as repeatRollBoost from './games/repeatroll-boost.js';
 import * as topDie from './games/topdie.js';
 import * as topDieBoost from './games/topdie-boost.js';
 import * as blackjackBoost from './games/blackjack-boost.js';
+import * as diceClimb from './games/diceclimb.js';
+import * as diceClimbBoost from './games/diceclimb-boost.js';
+import * as sumToTen from './games/sumtoten.js';
+import * as sumToTenBoost from './games/sumtoten-boost.js';
+import * as diceRace from './games/dicerace.js';
+import * as diceRaceBoost from './games/dicerace-boost.js';
 import * as fivecard from './games/fivecard.js';
 import * as fivecardBoost from './games/fivecard-boost.js';
 import * as pickbox from './games/pickbox.js';
@@ -267,6 +273,12 @@ const GAMES = [
   { id: 'vaultrush', name: 'Vault Rush', cat: 'slots', blurb: 'Hold & Win respins · 4 jackpots', mod: vault3d, art: lobby.artVault },
   { id: 'blackjack', name: 'Blackjack', cat: 'table', blurb: '6 decks · pays 3:2 · double down', mod: blackjack, art: lobby.artBlackjack },
   { id: 'blackjackboost', name: 'Blackjack Boost', cat: 'bonus', blurb: 'Player-favored · 6 decks · naturals pay 2.2:1 · 102% return', mod: blackjackBoost, art: lobby.artBlackjack },
+  { id: 'diceclimb', name: 'Dice Climb', cat: 'table', blurb: 'Pick safe rolls · a 1 or 2 busts · 96% return', mod: diceClimb, art: lobby.artOneDie },
+  { id: 'diceclimbboost', name: 'Dice Climb Boost', cat: 'bonus', blurb: 'Player-favored · pick safe rolls · 102% return', mod: diceClimbBoost, art: lobby.artOneDie },
+  { id: 'sumtoten', name: 'Sum to Ten', cat: 'table', blurb: 'Roll until 10 · predict the rolls · 96% return', mod: sumToTen, art: lobby.artDice },
+  { id: 'sumtotenboost', name: 'Sum to Ten Boost', cat: 'bonus', blurb: 'Player-favored · roll until 10 · 102% return', mod: sumToTenBoost, art: lobby.artDice },
+  { id: 'dicerace', name: 'Dice Race', cat: 'table', blurb: 'You vs the house · first to 10 · 96% return', mod: diceRace, art: lobby.artDice },
+  { id: 'diceraceboost', name: 'Dice Race Boost', cat: 'bonus', blurb: 'Player-favored · you vs the house · first to 10 · 102% return', mod: diceRaceBoost, art: lobby.artDice },
   { id: 'roulette', name: 'European Roulette', cat: 'table', blurb: 'Single zero · all the classic bets', mod: roulette, art: lobby.artRoulette },
   { id: 'rouletteboost', name: 'European Roulette Boost', cat: 'bonus', blurb: 'Player-favored · single zero · 102% return', mod: rouletteBoost, art: lobby.artRoulette },
   { id: 'dice', name: 'Dice Roll', cat: 'table', blurb: 'Pick your odds · 1 to 100 · 96% return', mod: dice, art: lobby.artDice },
@@ -548,6 +560,12 @@ TRACK_FOR.repeatrollboost = 'lounge';
 TRACK_FOR.topdie = 'lounge';
 TRACK_FOR.topdieboost = 'lounge';
 TRACK_FOR.blackjackboost = 'lounge';
+TRACK_FOR.diceclimb = 'lounge';
+TRACK_FOR.diceclimbboost = 'lounge';
+TRACK_FOR.sumtoten = 'lounge';
+TRACK_FOR.sumtotenboost = 'lounge';
+TRACK_FOR.dicerace = 'lounge';
+TRACK_FOR.diceraceboost = 'lounge';
 TRACK_FOR.gemswap = 'gem';
 TRACK_FOR.penalty = 'vault';
 TRACK_FOR.lottery = 'lounge';
