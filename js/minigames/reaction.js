@@ -15,6 +15,7 @@ export const scoreFor = (avgMs) => Math.max(0, Math.round(CEIL - avgMs));
 export function mount(root, ctx) {
   const fr = frame({
     title: 'Quick Draw',
+    timeLabel: 'Progress',
     rules: 'Wait for the green. Tap as soon as it shows. Tapping early restarts that round. Five rounds; a quick average scores higher. With the keyboard, Tab to the pad and press Enter.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);

@@ -28,6 +28,7 @@ export function placeGems(rand = Math.random) {
 export function mount(root, ctx) {
   const fr = frame({
     title: 'Gem Dig',
+    timeLabel: 'Digs',
     rules: 'Three gems are hidden in a 5 × 5 field. Dig a cell: a gem scores 30 points, and an empty cell costs nothing but one of your twelve digs. With the keyboard, Tab to a cell and press Enter.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
@@ -59,7 +60,7 @@ export function mount(root, ctx) {
       cells[i].classList.add('gd-empty');
       cue.miss();
     }
-    fr.score.textContent = String(digScore(found));
+    fr.score.textContent = `${digScore(found)} of ${PERFECT}`;
     status.textContent = `${DIGS - digs} ${DIGS - digs === 1 ? 'dig' : 'digs'} left. ${GEMS - found} ${GEMS - found === 1 ? 'gem' : 'gems'} to find.`;
     fr.time.textContent = digsLeft();
     if (found === GEMS || digs === DIGS) end();
@@ -75,7 +76,7 @@ export function mount(root, ctx) {
     const xp = 10 + Math.min(40, Math.floor(points / 10));
     const r = store.recordArcade(ID, points, xp);
     fr.best.textContent = bestLabel(r.best, PERFECT);
-    fr.score.textContent = String(points);
+    fr.score.textContent = `${points} of ${PERFECT}`;
     status.textContent = found === GEMS ? 'All three gems found.' : `${found} of ${GEMS} found. The rest are shown.`;
     cue.finish(points > 0);
     if (r.newBest && points > 0) cue.best();
@@ -96,7 +97,7 @@ export function mount(root, ctx) {
       c.className = 'gd-cell';
     });
     fr.hide();
-    fr.score.textContent = '0';
+    fr.score.textContent = `0 of ${PERFECT}`;
     status.textContent = `${DIGS} digs. ${GEMS} gems to find.`;
     fr.time.textContent = digsLeft();
   }
