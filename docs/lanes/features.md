@@ -74,16 +74,13 @@ Each item is one cycle and names the check that proves it.
       seeded week plays summing to 4 show that heading; a fresh week shows "This week (0)".
 - [ ] **Dash for no plays this week.** A row's This week cell reads "—" when the game has no plays this week, not "0". Check:
       an unplayed game's This week cell reads "—"; a game with three plays reads "3".
-- [ ] **Gem Pairs' Score names its top.** The Score stat reads "120 of 120" at the start and "116 of 120" after nine attempts,
-      as the other games name their targets. Check: a new game reads "120 of 120"; a seeded 9-attempt game reads "116 of 120".
-- [ ] **Lockpick's Score names its top.** The Score stat reads "0 of 100" at the start, the most one guess can score. Check: a
-      new game reads "0 of 100"; the result still shows the points.
-- [ ] **Quick Draw's Score names its ceiling.** The Score stat reads "N of 600" (600 is the most a zero-millisecond average
-      would score). Check: a new game reads "0 of 600" and a finished game reads its score "of 600".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
+
+- Quick Draw's Score has no target to name. It reads 600 when a round starts (the average is zero before the first tap),
+  so "of 600" would describe a value that is not a target. Left as it is.
 
 - Shipped with two failing checks (7e15c0a2, reached main): the Gem Catch lives change broke a lives-sampling check and the
   hidden-stat check. The fix (c7890cb2) relaxed the sampler to any step down from three, and moved the hidden-stat check to
@@ -158,6 +155,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Top score in the Score stat: Gem Pairs "120 of 120" and Lockpick "0 of 100" (`js/minigames/memory.js`,
+  `js/minigames/lockpick.js`); the header values scale on phones (`css/minigames.css`). Checked by `features.cjs` and the
+  layout audit (clean, all 271 screens). Full check: 465 checks pass.
 - The target during play: the Score stat reads "N of P" in Gem Echo, Gem Dig and High Striker (`js/minigames/echo.js`,
   `dig.js`, `strike.js`). Checked by `features.cjs` (echo, dig, strike) and the layout audit (clean, 267 game screens and
   the lobby). Full check: 460 checks pass after this change.
