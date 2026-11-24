@@ -423,6 +423,12 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .paytable img { width: 40px; height: 40px; }
   .paytable img.pt-sprite { width: 52px; height: 52px; margin: -6px 0; }
 }
+/* between 481 and 899 px the five chips wrap as four and one ("Free play" alone, 760 to 850 px); the same two-column grid as the phones
+   keeps every row full. From 900 px all five fit on one row. */
+@media (min-width: 481px) and (max-width: 899px) {
+  .filters { display: grid; grid-template-columns: 1fr 1fr; }
+  .filters > .filter:first-child { grid-column: 1 / -1; }
+}
 .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 90; pointer-events: none; padding: 10px 20px; border-radius: 99px; background: linear-gradient(180deg, #34161d, #140a0d); border: 1px solid rgba(227, 180, 94, 0.6); font-weight: 800; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); animation: fadein 0.2s; }
 .toast.out { opacity: 0; transition: opacity 0.4s; }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
@@ -635,6 +641,9 @@ body .ck-screen, body .cf-screen, body .mn-screen, body .dt-felt, body .dice-fel
 /* the blackjack 3D table is 4:3 and 900 px wide at most, so on a 900 px tall screen the Deal button sat 49 px below the fold: the table's width
    is also limited by the height left for the header and the bet panel (about 300 px) */
 body .felt.is3d { width: min(900px, 100%, calc((100vh - 300px) * 4 / 3)); margin-left: auto; margin-right: auto; }
+/* blackjack's 3D table on phones: a little taller than 4:3 (16:14), so the table is not small beside the bet controls; Deal stays above the
+   fold with about 200 px to spare on a 844 px phone (REVIEW.md, blackjack on a phone) */
+@media (max-width: 480px) { body .felt.is3d { aspect-ratio: 16 / 14; } }
 /* the ladder's rung list sat flush on the message below it (gap 0): a 10px gap, as under the game pictures */
 body .lad-rung { margin-bottom: 10px; }
 /* the lobby tiles at 900 to 1180 px are about 300 px wide: the PLAY button and the side padding leave the title 159 px, so seven titles

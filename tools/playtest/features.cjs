@@ -408,7 +408,7 @@ const scenarios = {
     const rows = await page.locator('.pg-arcade tbody tr').evaluateAll((trs) => trs.map((tr) => ({ id: tr.dataset.id, best: tr.children[1].textContent.trim(), plays: tr.children[2].textContent.trim() })));
     const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
     t.check('whack shows its best and plays', byId.whack && byId.whack.best === '42 points' && byId.whack.plays === '5', JSON.stringify(byId.whack));
-    t.check('an unplayed game says so, with 0 plays', byId.reaction && byId.reaction.best === 'Not played' && byId.reaction.plays === '0', JSON.stringify(byId.reaction));
+    t.check('an unplayed game says so, with 0 plays', byId.reaction && byId.reaction.best === 'Not played' && byId.reaction.plays.startsWith('0'), JSON.stringify(byId.reaction));
     t.check('every mini-game is listed', rows.length === 9);
     await page.locator('.arcade-next a').click();
     await page.waitForTimeout(400);
@@ -671,7 +671,7 @@ const scenarios = {
     await open(page, t.base, '#/arcade');
     const cell = (id) => page.locator(`tr[data-id="${id}"] td.pg-recent`).textContent();
     t.check('an unplayed game says "No scores yet"', ((await cell('catch')) || '').trim() === 'No scores yet', await cell('catch'));
-    t.check('a played game lists its scores', ((await cell('whack')) || '').trim() === '9', await cell('whack'));
+    t.check('a played game lists its scores', ((await cell('whack')) || '').trim() === '9 (avg 9)', await cell('whack'));
   },
 
   async clearrecent(t) {
@@ -910,7 +910,26 @@ const scenarios = {
     const page = await t.page({ seed: { arcade: { best: { whack: 9 }, plays: 2, counts: { whack: 2 }, recent: { whack: [9, 4] }, xp: 0 } } });
     await open(page, t.base, '#/arcade');
     const cell = ((await page.locator('tr[data-id="whack"] td.pg-recent').textContent()) || '').trim();
-    t.check('the newest score comes first', cell === '4 · 9', cell);
+    t.check('the newest score comes first, then the rounded average', cell === '4 · 9 (avg 7)', cell);
+  },
+
+  async firstplayrow(t) {
+    // An unplayed game's row says what its first play pays; a played game's row does not.
+    const page = await t.page({ seed: { arcade: { best: { whack: 9 }, plays: 1, counts: { whack: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    const first = (id) => page.locator(`tr[data-id="${id}"] .arcade-first`);
+    t.check('an unplayed game says its first play pays 15 XP', ((await first('catch').textContent()) || '').trim() === 'First play: +15 XP', await first('catch').textContent().catch(() => 'missing'));
+    t.check('a played game says nothing about a first play', (await first('whack').count()) === 0);
+  },
+
+  async allplaysline(t) {
+    // The Progress page's arcade table ends with a total of plays across every mini-game.
+    const page = await t.page({ seed: { arcade: { best: { whack: 42 }, plays: 9, counts: { whack: 4, stack: 3, memory: 2 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/progress');
+    t.check('nine plays across the games show "All games: 9 plays."', ((await page.locator('.pg-bests-total').textContent()) || '').trim() === 'All games: 9 plays.', await page.locator('.pg-bests-total').textContent());
+    const none = await t.page({});
+    await open(none, t.base, '#/progress');
+    t.check('no plays shows "All games: 0 plays."', ((await none.locator('.pg-bests-total').textContent()) || '').trim() === 'All games: 0 plays.');
   },
 
   async variety(t) {
@@ -1075,7 +1094,7 @@ const scenarios = {
       t.check('best saved, XP and no token change', st.arcade.best.lockpick === (11 - n) * 10 && st.xp > 0 && st.balance === 10000, JSON.stringify({ best: st.arcade.best.lockpick, xp: st.xp, balance: st.balance }));
       await page.reload({ waitUntil: 'load' });
       await page.waitForTimeout(400);
-      t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String((11 - n) * 10));
+      t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === `${(11 - n) * 10} (${n} ${n === 1 ? 'guess' : 'guesses'})`);
     }
 
     // Ten guesses that are all the same and wrong end the game with no points (a lucky 0-0-0 code would end it earlier, which is fine).
@@ -1207,15 +1226,15 @@ const scenarios = {
     const page = await t.page({ seed: { arcade: { best: { whack: 50 }, plays: 5, counts: { whack: 5 }, recent: { whack: [10, 20, 30, 40, 50] } } } });
     await open(page, t.base, '#/arcade');
     const row = () => page.locator('.arcade-page tbody tr[data-id="whack"] .pg-recent').textContent();
-    t.check('a seeded list shows its five scores, newest first', ((await row()) || '').trim() === '50 · 40 · 30 · 20 · 10', await row());
+    t.check('a seeded list shows its five scores, newest first', ((await row()) || '').trim() === '50 · 40 · 30 · 20 · 10 (avg 30)', await row());
     await page.evaluate(async () => { const m = await import('/js/store.js'); m.recordArcade('whack', 99, 0); });
     await open(page, t.base, '#/');   // same URL with a new hash does not re-mount the page, so pass through the lobby
     await open(page, t.base, '#/arcade');
-    t.check('a new score moves the list along, and the oldest drops off', ((await row()) || '').trim() === '99 · 50 · 40 · 30 · 20', await row());
+    t.check('a new score moves the list along, and the oldest drops off', ((await row()) || '').trim() === '99 · 50 · 40 · 30 · 20 (avg 48)', await row());
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(300);
     await open(page, t.base, '#/arcade');
-    t.check('the list survives a reload', ((await row()) || '').trim() === '99 · 50 · 40 · 30 · 20', await row());
+    t.check('the list survives a reload', ((await row()) || '').trim() === '99 · 50 · 40 · 30 · 20 (avg 48)', await row());
   },
 
   async firstplay(t) {
@@ -1865,6 +1884,13 @@ const scenarios = {
     const page = await t.page({ seed: { arcade: { best: { reaction: 515 }, plays: 1, counts: { reaction: 1 } } } });
     await open(page, t.base, '#/reaction');
     t.check('a best of 515 reads "515 (about 85 ms)" before any play', ((await page.locator('.mg-best').textContent()) || '').trim() === '515 (about 85 ms)', await page.locator('.mg-best').textContent());
+  },
+
+  async lockpicklabel(t) {
+    // Lockpick's header names its best with the guesses behind it: 80 is three guesses.
+    const page = await t.page({ seed: { arcade: { best: { lockpick: 80 }, plays: 1, counts: { lockpick: 1 } } } });
+    await open(page, t.base, '#/lockpick');
+    t.check('a best of 80 reads "80 (3 guesses)" before any play', ((await page.locator('.mg-best').textContent()) || '').trim() === '80 (3 guesses)', await page.locator('.mg-best').textContent());
   },
 
   async dailybonus(t) {

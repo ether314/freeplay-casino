@@ -43,6 +43,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `artMines` in `js/lobby.js` (the shared lobby file; one function, minimal) and a scoped rule in `css/scene.css`. The lobby and Mines fingerprint baselines were refreshed. The lobby's extra height comes from main's two new boost tiles (Mines Boost and Keno Boost), not from this change.
 - Checked: the Mines and Mines Boost tiles at 390 px against the game's board, the Mines route at 390 px, the contrast audit (clean at 390 and 1280 px), and the layout audit on the lobby and both Mines routes. Not checked: a tablet width.
 
+## Art lane: the Blackjack tile's cards have depth
+
+- The two cards on the Blackjack tile have a stacked edge and a light sheen, so they read as cards rather than flat boards. The rank and the suit stay as text, crisp at any size.
+- Change: `css/scene.css` (the `.art-bj .mini-card` edge and sheen, at the end of the file).
+- Checked: `node tools/ui/audit.cjs --ids blackjack --widths 320,390` is clean; the contrast audit is clean across 508 screens.
+
 ## Art lane: the Roulette tiles show a 3D wheel
 
 - The European Roulette and Roulette Boost tiles show a 3D wheel, rendered in Blender (`tools/assets/roulette-wheel.py`, `assets/machine/roulette-wheel.webp`): 37 pockets in the real order, a gold rim and a gold hub. It keeps the flat wheel's size and its hover spin.
@@ -130,6 +136,14 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - A winning Lucky Seven shows a warm gold halo behind it, the same mechanism as the crown's halo and the star's burst. Built with ImageMagick from the existing seven sprite (`tools/assets/gemrush-seven.sh`, `assets/symbols-3d/webp/seven-halo*.webp`). Only the winning sevens switch; a resting seven is unchanged.
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
+
+## UI lane: the Suit Hunt card no longer touches its suit buttons
+
+- Blackjack on phones up to 480px: the 3D table is a little taller (16:14, was 4:3), so it reads larger beside the bet controls. Deal stays above the fold on an 844px phone.
+- The card's row came straight after the four suit buttons, so the card's edge met them. It has 14px of room now, at phone and desktop
+  widths.
+- **Change:** `css/scene.css` (one rule scoped to Suit Hunt).
+- **Checked:** measured at 390 and 1280px (the gap was 0px, now 14px); the layout audit is clean on Suit Hunt at 320, 390 and 1280px.
 
 ## UI lane: Two Dice's totals sit in even rows on phones
 
@@ -1184,6 +1198,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Baccarat Boost** (table, cards): the closest two-decimal pay to 102% on each bet: Player 1.07 to 1 (101.8949%), Banker 1.02 to 1 with no commission (102.1450%) and Tie 9.69 to 1 (102.0099%). Exact over the endless-deck hands (`tools/simulate-baccarat.mjs`, which now prints both). The base is unchanged. The screen is shared (`mountBaccarat`), and the bet odds labels now come from the return table. The pays are `BOOST_RETURN` in js/games/baccarat-rules.js.
 - **Sic Bo Boost** (table, dice): Small and Big pay 1.10 to 1 (102.0833%), and a single number pays 1.20 to 1 for each die that shows it (102.1296%). The base is unchanged at 97.2222% and 92.1296%. Exact over the 216 outcomes (`tools/simulate-sicbo.mjs`, which now prints both). The screen is shared (`mountSicBo`), and the pays are `BASE_PAYS` and `BOOST_PAYS` in js/games/sicbo-rules.js.
 - **Three Card Poker Boost** (table, cards): a win pays 1.10 to 1 on the play bet and the ante, and the ante pays 1.10 to 1 when the dealer does not qualify. The return is 102.0958% with the suggested play and the ante bonus, the closest two-decimal pay to 102% (the base is 97.9853%). Exact over all 407 million deals (`tools/simulate-tcp.mjs`, which now prints both and checks the pay). The screen is shared (`mountThreeCard`), and the pay is `BOOST_PAY` in js/games/tcp-rules.js.
+- **Repeat Roll** and **Repeat Roll Boost** (table, dice): roll a die until a face comes up a second time, and pick how many rolls it takes (2 to 7). The chances are 1/6, 5/18, 5/18, 5/27, 25/324 and 5/324. Each pick pays the closest two-decimal multiple to 96% (the boost, 102%), so the return differs a little by pick: 95.9259% to 96.1111% on the base and 101.9444% to 102.0370% on the boost. Exact over all 6^7 sequences of rolls (`tools/simulate-repeatroll.mjs`). Both share one screen (`mountRepeatRoll`), and the pays are in js/games/repeatroll-math.js. The art is the Dice Roll picture for now; the art lane owns the new pictures.
+- **Top Die** and **Top Die Boost** (table, dice): roll three dice and predict the highest face (1 to 6). The chances are 1/216 up to 91/216. Each pick pays the closest two-decimal multiple to 96% (the boost, 102%), so the return differs a little by pick: 95.9259% to 96.0556% on the base and 101.9213% to 102.0370% on the boost. Exact over all 216 rolls (`tools/simulate-topdie.mjs`). Both share one screen (`mountTopDie`), and the pays are in js/games/topdie-math.js. The art is the Dice Roll picture for now.
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
@@ -1866,6 +1882,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).
 - **Quick Draw's best with its average:** the header's best reads "515 (about 85 ms)", as the Arcade table does. Checked by `features.cjs` (reactionlabel and the reaction best-survives check) and the layout audit (clean across the lobby and 252 game screens).
+- **Lockpick's best with its guesses:** the header's best reads "80 (3 guesses)", as the Arcade table does. Checked by `features.cjs` (lockpicklabel and the lockpick best-survives check) and the layout audit (clean across the lobby and 252 game screens).
+- **Average of the last five:** the Arcade table's Last five cell ends with the rounded average ("50 · 40 · 30 · 20 · 10 (avg 30)"). Checked by `features.cjs` (arcadehistory, lastfiveempty, lastfivenewest and clearrecent: their exact-text checks expect the average).
 - **Today's pick on the lobby tile:** the tile of today's pick carries a "Today's pick" pill on its picture, top right, so the daily bonus shows in the lobby. Only that tile has it. Checked by `features.cjs` (picktile: only today's pick tile has the pill, and it sits inside the picture) and the layout audit (clean across the lobby and 236 game screens).
 - **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.

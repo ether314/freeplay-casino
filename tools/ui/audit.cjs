@@ -12,6 +12,8 @@
 //   node tools/ui/audit.cjs keyboard --report FILE  every control reached with Tab, each with a focus style (about 2 min)
 //   node tools/ui/audit.cjs all --report FILE       check, contrast and keyboard in turn (about eight minutes; run it in the background)
 //   node tools/ui/audit.cjs list                  every game route id, in lobby order
+//   node tools/ui/audit.cjs source --report FILE  money wording in the strings of js/ ("dollar" anywhere; "play money" only in the disclosure); no browser
+//   node tools/ui/audit.cjs centre --report FILE  each game's stage at 1280 px within 24 px of the centre of the controls under it (about a minute)
 //   node tools/ui/audit.cjs shots --after keno --count 6 --out DIR     screenshots for the review loop
 //   node tools/ui/audit.cjs shots --ids lobby,slots --widths 390,1280 --out DIR
 //
@@ -55,6 +57,41 @@ for (let i = 0; i < argv.length; i++) {
   opt[key] = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true;
 }
 const list = (v) => String(v).split(',').map((x) => x.trim()).filter(Boolean);
+
+// ---- `source`: no browser. The strings in js/ must not say "dollar" (the currency is ₿), and "play money" only where the play-money
+// disclosure says it: the footer link, its page and its route. The page checks see rendered text only, so a message that shows rarely
+// (for example the one for a bet the balance cannot cover) needs this check too. Comments are skipped.
+const SOURCE_ALLOWED = new Set(["'Play money'", "'The crypto tokens in this salon are play money. They have no cash value.'", "'#/play-money'", "'play-money'"]);
+const sourceFindings = () => {
+  const files = [];
+  const walk = (dir) => {
+    for (const name of fs.readdirSync(dir)) {
+      const p = path.join(dir, name);
+      if (fs.statSync(p).isDirectory()) walk(p);
+      else if (name.endsWith('.js')) files.push(p);
+    }
+  };
+  walk(path.join(ROOT, 'js'));
+  const hits = [];
+  for (const file of files.sort()) {
+    fs.readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+      const t = line.trim();
+      if (t.startsWith('//') || t.startsWith('/*') || t.startsWith('*')) return;
+      for (const s of line.match(/'[^'\n]*'|"[^"\n]*"|`[^`\n]*`/g) || []) {
+        if (/dollar/i.test(s) || (/play[ -]?money/i.test(s) && !SOURCE_ALLOWED.has(s))) hits.push(`source   ${path.relative(ROOT, file)}:${i + 1}  ${s}`);
+      }
+    });
+  }
+  return { hits, files: files.length };
+};
+if (mode === 'source') {
+  const { hits, files } = sourceFindings();
+  const lines = hits.length ? [...hits, `SOURCE: ${hits.length} string(s) with money wording`] : [`SOURCE: clean (${files} files in js/)`];
+  lines.forEach((l) => console.log(l));
+  const code = hits.length ? 1 : 0;
+  if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
+  process.exit(code);
+}
 
 // ---- measurements that run inside the page ----
 const measureOverflow = () => {
@@ -509,6 +546,51 @@ async function keyboard(browser, base) {
   return { findings, screens };
 }
 
+// ---- `centre`: each game's stage at 1280 px against the centre of the controls under it (.bj-panel). A stage left in the left column
+// reads as a fault: Pick a Box and the dice pays panels did until Section 42. CENTRE_EXEMPT names a route whose stage is meant to sit
+// to one side, with the reason; it is empty today.
+const CENTRE_EXEMPT = {};
+const CENTRE_SELECTORS = ['.dice-panel', '.pb-grid', '.sc-grid', '.ck-screen', '.gs-screen', '.gs-hud'];
+const centreOf = (selectors) => {
+  const ref = document.querySelector('.game .bj-panel');
+  if (!ref) return { ref: false, off: [] };
+  const rb = ref.getBoundingClientRect();
+  const rc = (rb.left + rb.right) / 2;
+  const off = [];
+  for (const s of selectors) {
+    const el = document.querySelector('.game ' + s);
+    if (!el) continue;
+    const b = el.getBoundingClientRect();
+    if (b.width === 0) continue;
+    const cx = (b.left + b.right) / 2;
+    if (Math.abs(cx - rc) > 24) off.push(`${s} centre ${Math.round(cx)}, controls ${Math.round(rc)}`);
+  }
+  return { ref: true, off };
+};
+async function centre(browser, base) {
+  const findings = [];
+  let screens = 0;
+  let noRef = 0;
+  const probe = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  let ids = await gameIds(probe, base);
+  await probe.close();
+  if (opt.ids) ids = list(opt.ids);
+  await workers(ids, WORKERS, async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    return { page };
+  }, async (id, ctx) => {
+    const { page } = ctx;
+    await page.goto(base + '#/' + id, { waitUntil: 'load' });
+    await page.waitForTimeout(500);
+    const r = await page.evaluate(centreOf, CENTRE_SELECTORS);
+    screens++;
+    if (!r.ref) { noRef++; return; }
+    if (CENTRE_EXEMPT[id] || !r.off.length) return;
+    findings.push(`centre   ${id.padEnd(24)} ${r.off.join('; ')}`);
+  });
+  return { findings, screens, noRef };
+}
+
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   let code = 0;
@@ -539,6 +621,13 @@ server.listen(0, '127.0.0.1', async () => {
       lines.forEach((l) => console.log(l));
       code = findings.length ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
+    } else if (mode === 'centre') {
+      const { findings, screens, noRef } = await centre(browser, base);
+      const lines = [...findings].sort();
+      lines.push(findings.length ? `CENTRE: ${findings.length} stage(s) off-centre on ${screens} screens` : `CENTRE: clean (${screens} screens at 1280 px, ${noRef} without a controls block to measure against)`);
+      lines.forEach((l) => console.log(l));
+      code = findings.length ? 1 : 0;
+      if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else if (mode === 'contrast') {
       const { findings, screens } = await contrast(browser, base);
       const lines = [...findings].sort();
@@ -555,7 +644,7 @@ server.listen(0, '127.0.0.1', async () => {
       code = findings.length ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else {
-      throw new Error(`unknown mode "${mode}" (use check, list, shots, contrast, keyboard or all)`);
+      throw new Error(`unknown mode "${mode}" (use check, list, shots, contrast, keyboard, centre, source or all)`);
     }
   } catch (e) {
     console.error('AUDIT failed to run: ' + e.message);

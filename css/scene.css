@@ -385,6 +385,8 @@ html .hl-calls { margin-top: 12px; }
 /* the same fault on the dice stages' pays panel (Two Dice, Dice, Coin Flip, Over or Under, Suit Hunt, Wheel) and the Pick a Box grid:
    at 1280px they sat at x 138 while the controls under them centre at x 640 */
 .game .dice-panel, .game.pickbox > .pb-grid { margin-left: auto; margin-right: auto; }
+/* Suit Hunt: the card's row came straight after the four suit buttons, with no gap (0px at 390 and 1280px), so the card touched them */
+.game.suithunt .hl-row { margin-top: 14px; }
 /* Mines: the mine that went off has a red-yellow burst and a pink mark, which measured 2.4:1 (needs 4.5:1). The burst keeps full opacity (the app dims disabled buttons to half, and the rest of a finished round stays dimmed) and its mark takes dark ink. Found by tools/playtest/draws-check.cjs. */
 .mn-screen .mn-cell.boom { opacity: 1; }
 .mn-screen .mn-cell.boom .mn-bomb { color: #2a0410; }
@@ -408,3 +410,5 @@ html .hl-calls { margin-top: 12px; }
 /* Blackjack tile: each card is the 3D card picture (tools/assets/blackjack-cards.py, assets/machine/blackjack-card.webp), which holds the card's body and its soft shadow in an 18 px margin (22 px below). The rank and suit stay text on top; the flat CSS shadow is off so the picture's shadow is the only one. */
 .art.art-bj .mini-card.mini-3d { background: none; box-shadow: none; }
 .art.art-bj .mini-card.mini-3d::before { content: ''; position: absolute; z-index: -1; inset: -18px -18px -22px -18px; background: url('../assets/machine/blackjack-card.webp') center / 100% 100% no-repeat; }
+/* a soft light across the card's face, from main (art lane, b6c7bb8): kept over the rendered card. Its stacked edge (a box-shadow) is not kept: the rendered card's own edge and shadow do that job, and the rule below would have been overridden anyway. */
+.art-bj .mini-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0.06) 100%); }
