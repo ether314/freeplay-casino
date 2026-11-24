@@ -1825,6 +1825,21 @@ const scenarios = {
     t.check('no chests this week adds no count', ((await none.locator('.pg-chest-card').textContent()) || '').trim() === 'Chest waiting: 10 to 50 XP');
   },
 
+  async gpattempts(t) {
+    // The Gem Pairs board shows the attempts so far: one wrong pair turned over is "1 attempt".
+    const page = await t.page();
+    await open(page, t.base, '#/memory');
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    const srcs = await page.locator('.gp-card .gp-front img').evaluateAll((imgs) => imgs.map((i) => i.getAttribute('src')));
+    const other = srcs.findIndex((s) => s !== srcs[0]);
+    t.check('the board has a card that differs from the first', other > 0, JSON.stringify(srcs.slice(0, 4)));
+    const cards = page.locator('.gp-card');
+    await cards.nth(0).click();
+    await cards.nth(other).click();
+    await page.waitForTimeout(1200);
+    t.check('one wrong pair shows "1 attempt"', ((await page.locator('.gp-attempts').textContent()) || '').trim() === '1 attempt', await page.locator('.gp-attempts').textContent());
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
