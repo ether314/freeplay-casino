@@ -56,7 +56,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and p
 
 ## Checks index (run from the repo root)
 
-One command runs the 31 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 33 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -86,6 +86,8 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `showertaps.cjs` | `node tools/playtest/showertaps.cjs` | the coin shower's canvas passes taps through (pointer-events none), so a tap reaches the control beneath | about 10 s |
 | `choicestick.cjs` | `node tools/playtest/choicestick.cjs` | the music and sound-effect choices survive a reload | about 10 s |
 | `duckdialog.cjs` | `node tools/playtest/duckdialog.cjs` | the sound is ducked while the break or limit dialog is open, and returns when it closes | about 10 s |
+| `levelchime.cjs` | `node tools/playtest/levelchime.cjs` | a round that raises the level and unlocks an achievement plays the fanfare and the chime once each | about 10 s |
+| `idlequiet.cjs` | `node tools/playtest/idlequiet.cjs` | the lobby plays no sound for ten seconds with no input | about 15 s |
 | `bannerduck.cjs` | `node tools/playtest/bannerduck.cjs` | the music steps back to 30% under a big-win banner and returns | about 10 s |
 | `turbospeed.cjs` | `node tools/playtest/turbospeed.cjs` | a Turbo spin takes about 0.44 of a normal one (the README says about half) | about 20 s |
 | `loopfade.cjs` | `node tools/playtest/loopfade.cjs` | a new loop fades in from silence over about 0.7 s, and the old loop fades out when the route changes and is removed | about 10 s |
@@ -768,6 +770,10 @@ Open, in order:
     chime twice. The watcher now plays the chime once per 800 ms and still sparkles each toast (`js/fx.js`). Finding: the chime had stopped playing on
     `main`, because toasts moved into the page's live region and the watcher observed only the body's direct children. It now watches the whole
     body (filtered to toasts). `tools/playtest/quietchime.cjs`: quiet toasts off gives 1 chime for 2 toasts; on gives none.
+166. DONE (2026-11-23): a round that raises the level and unlocks an achievement plays each cue once. `tools/playtest/levelchime.cjs`: from 24 XP
+    (one short of level 2), one round gives the level-up fanfare (`win`, once) and the achievement chime (`chime`, once).
+167. DONE (2026-11-23): the lobby makes no sound while idle. `tools/playtest/idlequiet.cjs`: ten seconds with no input gives no sound call at all, so
+    the watchers and the ambient animations play nothing on their own.
 
 ## Changes to goal
 
