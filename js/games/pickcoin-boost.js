@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Pick a Coin Boost',
     subtitle: 'One in three · 102% return',
-    note: 'Three coins. One hides the win, placed at random when you play. Picking it pays 2.06 to 1 on your stake, with the stake back. One in 3 wins, so the return is 102% on average. Play money.',
+    note: 'Three coins. One hides the win, placed at random when you play. Picking it pays 2.06 to 1 on your stake, with the stake back. One in 3 wins, so the return is 102% on average.',
   });
 }

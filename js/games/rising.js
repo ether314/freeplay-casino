@@ -102,7 +102,7 @@ export function mount(root, ctx) {
       message,
       h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Each card higher · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Any other order · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Three cards, dealt one at a time. Each must rank higher than the one before (2 low, ace high). A rising run pays 5.95 to 1 on your stake, with the stake back. The return is 95.94% on average. Play money.' }),
+      h('p', { class: 'hint', text: 'Three cards, dealt one at a time. Each must rank higher than the one before (2 low, ace high). A rising run pays 5.95 to 1 on your stake, with the stake back. The return is 95.94% on average.' }),
     ),
   );
   return {

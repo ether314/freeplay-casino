@@ -17,7 +17,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Triple Heads',
     subtitle: 'Three coins · 96% return',
-    note: 'Three fair coins. Three heads pays 6.68 to 1 on your stake, with the stake back. Any other result loses. One outcome in eight wins, so the return is 96% on average. Play money.',
+    note: 'Three fair coins. Three heads pays 6.68 to 1 on your stake, with the stake back. Any other result loses. One outcome in eight wins, so the return is 96% on average.',
   });
 }
 

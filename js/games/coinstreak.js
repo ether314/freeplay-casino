@@ -10,6 +10,6 @@ export function mount(root, ctx) {
     rungs: FLIPS,
     title: 'Coin Streak',
     subtitle: 'Five coin flips · 96% return',
-    note: 'Each flip holds half the time. Cash out after any flip to keep its multiplier; a miss loses the stake. Cashing out after any flip returns 96% on average. Play money.',
+    note: 'Each flip holds half the time. Cash out after any flip to keep its multiplier; a miss loses the stake. Cashing out after any flip returns 96% on average.',
   });
 }

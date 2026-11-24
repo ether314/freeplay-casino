@@ -19,7 +19,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Ace Hunt',
     subtitle: 'One card · 96% return',
-    note: 'One card from a full deck. Four of the 52 are aces, and an ace pays 11.5 to 1 on your stake, with the stake back. The return is 96.15% on average. Play money.',
+    note: 'One card from a full deck. Four of the 52 are aces, and an ace pays 11.5 to 1 on your stake, with the stake back. The return is 96.15% on average.',
   });
 }
 

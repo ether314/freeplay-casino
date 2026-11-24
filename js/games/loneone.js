@@ -112,6 +112,6 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Lone One',
     subtitle: 'Three dice · 95.83% return',
-    note: 'Three dice. Exactly one showing a 1 (75 of 216 rolls) pays 1.76 to 1 on your stake, with the stake back. None, or two or more, loses. The return is 95.83% on average. Play money.',
+    note: 'Three dice. Exactly one showing a 1 (75 of 216 rolls) pays 1.76 to 1 on your stake, with the stake back. None, or two or more, loses. The return is 95.83% on average.',
   });
 }

@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Triple Pick Boost',
     subtitle: 'Three dice · 102% return',
-    note: 'Choose one face. Roll three dice: if all three show your face (1 roll in 216) it pays 219.32 to 1 on your stake, with the stake back. Anything else loses. The return is 102% on average. Play money.',
+    note: 'Choose one face. Roll three dice: if all three show your face (1 roll in 216) it pays 219.32 to 1 on your stake, with the stake back. Anything else loses. The return is 102% on average.',
   });
 }

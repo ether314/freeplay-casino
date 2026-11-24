@@ -22,7 +22,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Coin Pattern',
     subtitle: 'Three coins · 96% return',
-    note: 'Pick one of the eight ways three coins can fall, in order (heads or tails for each coin). Three fair coins are flipped; if they match your pattern exactly, it pays 6.68 to 1 on your stake, with the stake back. Anything else loses. Each pattern has a chance of 1 in 8, and the return is 96.00% on average. Play money.',
+    note: 'Pick one of the eight ways three coins can fall, in order (heads or tails for each coin). Three fair coins are flipped; if they match your pattern exactly, it pays 6.68 to 1 on your stake, with the stake back. Anything else loses. Each pattern has a chance of 1 in 8, and the return is 96.00% on average.',
   });
 }
 

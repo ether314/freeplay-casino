@@ -97,7 +97,7 @@ export function mount(root, ctx) {
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, diceEls), message),
       h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Three different faces · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Any match · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'Three dice. If all three faces are different, the bet pays 0.73 to 1 on your stake, with the stake back. Any match loses. 120 of the 216 rolls win. The return is 96.11% on average. Play money.' }),
+      h('p', { class: 'hint', text: 'Three dice. If all three faces are different, the bet pays 0.73 to 1 on your stake, with the stake back. Any match loses. 120 of the 216 rolls win. The return is 96.11% on average.' }),
     ),
   );
   return {

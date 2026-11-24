@@ -7,6 +7,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Two Faces Boost',
     subtitle: 'One die · 102% return',
-    note: 'Choose two faces of one die, then roll. If either of your faces comes up (2 in 6) it pays 2.06 to 1 on your stake, with the stake back. Any other face loses. The return is 102% on average. Play money.',
+    note: 'Choose two faces of one die, then roll. If either of your faces comes up (2 in 6) it pays 2.06 to 1 on your stake, with the stake back. Any other face loses. The return is 102% on average.',
   });
 }

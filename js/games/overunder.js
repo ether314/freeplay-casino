@@ -131,6 +131,6 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Over or Under Seven',
     subtitle: 'Two dice · 95.83% return',
-    note: 'Two dice. Over wins on 8 to 12, Under on 2 to 6, and a total of 7 loses both. A win pays 1.3 to 1 on your stake, and the stake comes back. The return is 95.83% on average. Play money.',
+    note: 'Two dice. Over wins on 8 to 12, Under on 2 to 6, and a total of 7 loses both. A win pays 1.3 to 1 on your stake, and the stake comes back. The return is 95.83% on average.',
   });
 }
