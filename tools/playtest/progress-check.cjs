@@ -463,6 +463,52 @@ async function main() {
     JSON.stringify({ recentBefore: beforeClear.recent, recentAfter: afterClear.recent, best: afterClear.best, xp: afterClear.xp }),
   );
 
+  // 23. Self-limits: a lower round limit applies at once, a raised one waits until tomorrow, and the limit stays within 10 to 2,000.
+  const lowerCap = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  const lowered = lowerCap.setRoundCap(100);
+  const raiseCap = await loadModule(JSON.stringify({ ...base, xp: 0, roundCap: 100 }));
+  const raised = raiseCap.setRoundCap(250);
+  const tomorrowCap = await loadModule(JSON.stringify({ ...base, xp: 0, day: YESTERDAY, roundCap: 100, nextRoundCap: 250 }));
+  const clampCap = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  const clampLow = clampCap.setRoundCap(3);
+  const clampHigh = clampCap.setRoundCap(99999);
+  const capOk =
+    lowered.applied === true &&
+    lowerCap.getState().roundCap === 100 &&
+    lowerCap.getState().nextRoundCap === null &&
+    raised.applied === false &&
+    raised.next === 250 &&
+    raiseCap.getState().roundCap === 100 &&
+    raiseCap.getState().nextRoundCap === 250 &&
+    tomorrowCap.getState().roundCap === 250 &&
+    tomorrowCap.getState().nextRoundCap === null &&
+    clampLow.cap === 10 &&
+    clampHigh.applied === false &&
+    clampHigh.next === 2000;
+  check(
+    'a lower round limit applies at once, a raised one waits until tomorrow, and the limit stays in range',
+    capOk,
+    JSON.stringify({ lowered, raised, tomorrow: tomorrowCap.getState().roundCap, clampLow, clampHigh }),
+  );
+
+  // 24. Lifetime counters add up: wagered and won sum the bets and payouts, and biggestWin is the largest payout.
+  const lifeTotals = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  lifeTotals.placeBet(100);
+  lifeTotals.placeBet(300);
+  lifeTotals.payout(1000);
+  lifeTotals.payout(250);
+  const lifetime = lifeTotals.getState().stats;
+  check(
+    'lifetime counters add up: wagered, won and the biggest win',
+    lifetime.wagered === 400 && lifetime.won === 1250 && lifetime.biggestWin === 1000,
+    JSON.stringify({ wagered: lifetime.wagered, won: lifetime.won, biggestWin: lifetime.biggestWin }),
+  );
+
+  // 25. No instant refill: the store exports no function that adds coins on request (CLAUDE.md leaves refills out).
+  const exported = Object.keys(await loadModule(undefined));
+  const refills = exported.filter((name) => /extra|refill|grant/i.test(name));
+  check('the store exports no instant refill', refills.length === 0, refills.join(', '));
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }
