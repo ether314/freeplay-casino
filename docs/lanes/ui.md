@@ -898,10 +898,19 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 
 ## Section 45 backlog (2026-11-24: the phone lap from `alldiffboost`, the desktop lap after it, and the centring check for the 32 screens it skips; take them in order)
 
-1. **Review lap at 390 px from `alldiffboost`.** Check: `shots --after alldiffboost --count 6 --widths 390 --out <scratchpad>/lap35`; each
+1. **Review lap at 390 px from `alldiffboost`.** DONE 2026-11-24 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean.
+   The two-pill rows (Face Cards, Red Five: two pills, then "Otherwise · lose" alone and centred) are the wrap the lane has accepted for
+   pills before. The review cursor is `aces5boost`. Check, as written: `shots --after alldiffboost --count 6 --widths 390 --out <scratchpad>/lap35`; each
    first screen looked at; any clipped control, misplaced button, lone item in a row, lone-word plaque or currency wording fixed with a
    measurement or recorded here. The review cursor moves to the last screen looked at.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width; any stage that looks off-centre is measured
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-11-24 (hightotal, oddthree, oddthreeboost, samesuit, thirteen,
+   thirteenboost): clean on the screens; one systematic fault found by measuring every game (not only these six): in about 48 card games the
+   line under the cards sat 2px into their bottom edge (the message and the cards touched), against 14px elsewhere. Fixed in `css/scene.css`
+   (a 16px top margin on the message after a card row, leaving out Hi-Lo and Heads Red, which already have 14px and 12px). Measured after the
+   fix at 390 and 1280px: every card game 12 to 18px. Recorded, not fixed yet: 12 stages put their line at 0px under the stage (Gem
+   Breaker, Gem Swap, Pachinko, Coin Pusher, Pick a Box and its boost, Ladder and its boost, Coin Streak and its boost, Walk and its
+   boost); each needs its own look before a rule. The review cursor is `samesuit`, the last screen of this lap (the shots tool
+   printed the same). Check, as written: the same bar at desktop width; any stage that looks off-centre is measured
    before a rule is written, scoped to that game.
 3. **The centring check for the screens it skips.** Check: `node tools/ui/audit.cjs centre` reports on the 32 screens without a `.bj-panel`
    (they are listed in the mode's output once it counts them), measuring each stage against the centre of the game's own column
@@ -1147,6 +1156,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 - 2026-11-23: Review lap 34 (allsame, anypair, eitherbig, justonebig, loneone, mixedcoins; 390 px): clean. Cursor moved to `allsame`. Section 30 done: the filter chips have no single chip on a last row from 390 to 1280 px (rows of 2 or 3 from 390 to 899; one row of five from 900 px); the full audit at 900 px is clean (252 layout, 254 contrast, 253 keyboard). Section 31 written.
 - 2026-11-23: Review lap 33 (bigdie, bothbig, doubleheads, majoritycoins, odddie, tripleheads; 390 px): clean. Cursor moved to `bothbig`. Section 29 done. Item 2 (lobby middle widths): the tiles read as title, blurb, ENTER from 850 to 1040 px and the ENTER buttons are level. Found: the filter chips at 760 to 850 px left "Free play · 18" alone on the second row (four on the first). Fixed: from 481 to 899 px the filters are the same two-column grid as the phones, with "All games" on its own line (`@media (min-width: 481px) and (max-width: 899px)`, `css/app.css`). Measured: from 390 to 899 px every row has two or three chips and the last row is never single; from 900 px all five share one row. Section 30 written. CORRECTION, same day: the first version of the brace change broke the 560 px block (the ENTER and touch-target rules applied only from 481 to 899 px; the audit found 42 px targets at 320 and 390 px). It was committed and the ship was started, but the ship stopped on a merge conflict, so main never had it. The brace is fixed in f4d98a7, and the full audit at 390 px is clean on 252 layout, 254 contrast and 253 keyboard screens. The earlier line 'quick lobby audit clean' was wrong: the check was piped into `tail`, which hid its exit code.
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 45 items 1 and 2 done: the phone lap from alldiffboost (six screens, clean; cursor aces5boost) and the desktop lap from aces5boost (six screens, clean; cursor samesuit). Measuring every game found the card games' prompt touching their cards (about 48 games, 2px in); now 14px, `css/scene.css`. Twelve stages with the prompt at 0px are recorded for their own look. Item 3 (the 32 screens without a controls block) is next.
 - 2026-11-24: Section 43 item 3 done: the full `audit all` on the tree after the Section 42 and 43 changes is clean (layout 252, contrast 508, keyboard 257; DONE exit=0). Section 44 done (its item 3 clean on 256 screens; 32 screens still unchecked by the centre mode). Section 45 written; the phone lap from alldiffboost is next.
 - 2026-11-24: Section 44 items 1 and 2 done: the phone lap from bellbonus (six screens, clean; cursor twinboost) and the desktop lap from twinboost (six screens, clean; cursor alldiffboost).
 - 2026-11-24: Section 44 item 3 built: `node tools/ui/audit.cjs centre` (a new mode) measures each game's stage at 1280 px against the centre of its controls. Positive control: a probe without the Pick a Box rule reports `pickbox` and `pickboxboost`, exit 1. Section 43 item 3 (the full audit) is still running in the background at the time of writing.
