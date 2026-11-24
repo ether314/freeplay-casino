@@ -509,6 +509,23 @@ async function main() {
   const refills = exported.filter((name) => /extra|refill|grant/i.test(name));
   check('the store exports no instant refill', refills.length === 0, refills.join(', '));
 
+  // 26. A break closes the tables until it ends.
+  const onBreak = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  onBreak.startBreak(5);
+  const betDuring = onBreak.placeBet(100);
+  const reasonDuring = onBreak.lockReason();
+  const breakOver = await loadModule(JSON.stringify({ ...base, xp: 0, breakUntil: Date.now() - 1000 }));
+  const betAfter = breakOver.placeBet(100);
+  check(
+    'a break closes the tables until it ends',
+    betDuring === false &&
+      reasonDuring !== null &&
+      reasonDuring.kind === 'break' &&
+      betAfter === true &&
+      breakOver.getState().balance === 9900,
+    JSON.stringify({ betDuring, kind: reasonDuring && reasonDuring.kind, betAfter, balance: breakOver.getState().balance }),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }

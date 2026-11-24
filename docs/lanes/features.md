@@ -63,9 +63,6 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Break check.** `startBreak` closes the tables: a bet is refused while the break runs, and placed again once the break has
-      passed. Check: `progress-check.cjs` starts a five-minute break and refuses a bet, then loads a save whose break has ended
-      and places one. No screen change.
 - [ ] **Daily coins check.** `claimDaily` tops the balance up to `DAILY_COINS` once a day and never takes it above that. Check:
       `progress-check.cjs` claims from 2,000 (gains 8,000), claims again (gains 0), and reads the balance. No screen change.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
@@ -171,6 +168,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Break check (no game change): `progress-check.cjs` (26 checks, all passing). A five-minute break refuses a bet with the
+  `break` reason; a save whose break has ended takes the same bet. Proved by ignoring breaks in `lockReason` on purpose: the bet
+  during the break was placed and the check failed (25 of 26).
 - Extra coins function removed (no game change): `grantExtraCoins` and `EXTRA_COINS` are deleted from `js/store.js`. Nothing
   called them. The ui lane removed the lobby's "GET ₿500.00 MORE" button on 2026-11-23 (an instant refill, which CLAUDE.md leaves
   out) and asked this lane to delete the store function. `progress-check.cjs` check 25 asserts the store exports no refill;
