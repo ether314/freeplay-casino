@@ -1850,6 +1850,21 @@ const scenarios = {
     t.check('one wrong pair shows "1 attempt"', ((await page.locator('.gp-attempts').textContent()) || '').trim() === '1 attempt', await page.locator('.gp-attempts').textContent());
   },
 
+  async qdround(t) {
+    // Quick Draw names the round on its pad: "Round 1 of 5. Wait for green…", then "Round 2 of 5" after the first timed tap.
+    const page = await t.page();
+    await open(page, t.base, '#/reaction');
+    await start(page);
+    await page.waitForTimeout(150);
+    const label = () => page.locator('.qd-label').textContent();
+    t.check('the first round is named on the pad', /^Round 1 of 5\. Wait for green/.test((await label()) || ''), await label());
+    await page.waitForFunction(() => /TAP/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 6000 });
+    await page.locator('.qd-pad').click({ force: true });
+    await page.waitForFunction(() => /ms/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 3000 }).catch(() => {});
+    await page.waitForTimeout(1200);
+    t.check('after one timed tap the next round is named', /^Round 2 of 5\. Wait for green/.test((await label()) || ''), await label());
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
