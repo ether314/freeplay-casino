@@ -45,8 +45,11 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Latest achievement on the Arcade page.** The Arcade page names the newest arcade achievement unlocked ("Latest: Lucky
-      day"), or says none. Check: seeded `achievements` with `lucky-day` at a time shows "Latest: Lucky day"; none shows nothing.
+- [ ] **Perfect score on the mini-game's best label.** The overlay header's best reads "120 of 150" for High Striker (and
+      "204 of 204" style for Gem Echo, "60 of 90" for Gem Dig, "120 of 120" for Gem Pairs). Check: a seeded best of 120 on
+      `#/strike` reads "120 of 150" in `.mg-best`; the existing best-survives checks change to the new text.
+- [ ] **New-best margin on the game overlay.** A new best names the margin over the old one ("New best, +12"). Needs
+      `recordArcade` to return the previous best. Check: a seeded best of 40 and a play of 52 shows "New best, +12".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -106,6 +109,11 @@ Nothing is blocked.
 
 ## Shipped
 
+- Latest arcade achievement: "Latest: Perfect memory." on the Arcade page, nothing before any (`latestArcadeText` in
+  `js/features/arcade.js`, `groupOf` in `js/features/achievements.js`). Checked by `features.cjs` (arcadelatest).
+- Game names link: the Progress page's "Your games" and arcade bests tables link each game (`js/features/progress.js`).
+  Checked by `features.cjs` (tablelinks). Also steadied the whack score check: it waits briefly for the score, since the
+  score can trail the last tap when many pages run at once. Full check: 396 checks pass after these changes.
 - Next in the arcade: the Arcade page names the next arcade achievement with its fraction (`nextInGroup` in
   `js/features/achievements.js`, `arcadeNextText` in `js/features/arcade.js`). Checked by `features.cjs` (arcadenext).
   Full check: 392 checks pass after this change.

@@ -100,6 +100,11 @@ const GROUPS = {
   Weekly: ['weekly-3'],
 };
 
+/** The group an achievement id belongs to (Floor, Arcade, Daily, Weekly), or Other. */
+export function groupOf(id) {
+  return Object.keys(GROUPS).find((g) => GROUPS[g].includes(id)) ?? 'Other';
+}
+
 /** The first locked achievement of a group, in list order, or null when the group is done. Pure given the saved unlocks. */
 export function nextInGroup(unlocked, group, defs = ACHIEVEMENTS) {
   return defs.find((a) => !unlocked[a.id] && (GROUPS[group] || []).includes(a.id)) ?? null;
