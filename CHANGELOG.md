@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's title is 3D gold lettering
+
+- The title on the plaque is "GEM RUSH" as beveled gold lettering, rendered in Blender (`tools/assets/gemrush-logo.py`, `assets/machine/logo-gem-rush.png`). The text stays in the page, hidden from assistive tech, and the screen-reader heading names the game.
+- Change: `tools/assets/gemrush-logo.py` and `assets/machine/logo-gem-rush.png` (new), `css/scene.css` (the logo), `js/games/slots.js` (the title is aria-hidden on the base Gem Rush and its Boost), `tools/playtest/gem-rush-machine.cjs` (a check on the logo picture).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 468 screens. A person should look (see `REVIEW.md`).
+
 ## Art lane: the Seven Sins show their own glow on a win
 
 - Each of the seven sin symbols shows a glow in its sin's colour when it wins: sloth green, gluttony orange, envy teal, greed gold, wrath red, pride violet, lust rose. The glow is rendered from each sin's own SVG in Chromium and composited with ImageMagick (`tools/assets/sins-halos.sh`, `assets/sins/win/`).
@@ -1018,6 +1024,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Odd Three Boost** (table, cards): an odd total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.93:1 on the base). The return is 102.0733%, exact over all 22,100 hands (`tools/simulate-oddthree.mjs`, which now prints both).
 - **Flush Three Boost** (table, cards): all one suit pays 18.70:1 for the boost, the closest two-decimal pay to 102% (17.55:1 on the base). The return is 101.9765%, exact over all 22,100 hands (`tools/simulate-flushthree.mjs`).
 - **All Different Boost** (table, dice): three different faces pay 0.84:1 for the boost, the closest two-decimal pay to 102% (0.73:1 on the base). The return is 102.2222%, exact over all 216 rolls (`tools/simulate-alldiff.mjs`).
+- **Rising Three Boost** (table, cards): a rising run pays 6.39:1 for the boost, the closest two-decimal pay to 102% (5.95:1 on the base). The return is 102.0110%, exact over all 132,600 ordered draws (`tools/simulate-rising.mjs`, which now prints both).
+- **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).
@@ -1676,6 +1684,9 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Mini-game XP total:** the Arcade page says what the mini-games have paid in all ("Mini-games have paid 445 XP."), counting each play's XP and its first-play and pick bonuses. The total is kept across a progress reset, and starts from this version. Checked by `features.cjs` (arcadexp).
 - **Today's pick in the Arcade table:** the pick's row carries a "Today's pick" tag next to its name. Checked by `features.cjs` (pickrow: only today's pick row has the tag).
 - **Play count on Most played:** the lobby card's line gives the count: "Most played: Whack-a-Gem · 9 plays". Checked by `features.cjs` (mostplayed: whack with 9 plays shows the count; no plays hides the line).
+- **Three more achievements:** Weekly sweep (50 XP) for claiming all three weekly challenges in one week, with its count on the Progress page ("2 of 3 challenges"); Flawless pairs (50 XP) for a perfect Gem Pairs, 120 points, with its fraction ("116 of 120 points"); Lucky day (25 XP) for a daily chest and the daily pick on the same day. Checked by `features.cjs` (achievements3: each unlocks at its goal and not one short).
+- **Achievement groups:** a line above the Progress page's achievements counts each group: "Floor 0 of 11 · Arcade 3 of 15 · Daily 0 of 5 · Weekly 0 of 1". Checked by `features.cjs` (achgroups: three seeded Arcade unlocks show "Arcade 3 of 15"; the other groups show their own counts).
+- **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.

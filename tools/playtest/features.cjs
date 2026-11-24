@@ -181,8 +181,9 @@ const scenarios = {
     await page.waitForTimeout(150);
     t.check('starts with three lives', /♥ ♥ ♥/.test((await page.locator('.gc-lives').textContent()) || ''));
     const before = await page.locator('.gc-basket').evaluate((e) => e.style.transform);
+    // Hold the key until the basket has moved (frames can be throttled when many pages run at once), up to three seconds.
     await page.keyboard.down('ArrowLeft');
-    await page.waitForTimeout(300);
+    await page.waitForFunction((b) => document.querySelector('.gc-basket').style.transform !== b, before, { timeout: 3000 }).catch(() => {});
     await page.keyboard.up('ArrowLeft');
     t.check('arrow keys move the basket', before !== (await page.locator('.gc-basket').evaluate((e) => e.style.transform)));
     const box = await page.locator('.gc-field').boundingBox();
@@ -1423,6 +1424,54 @@ const scenarios = {
     const d = new Date();
     const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     t.check('only today\'s pick row carries the tag', JSON.stringify(tagged) === JSON.stringify([pickModule.dailyPickId(today)]), JSON.stringify(tagged));
+  },
+
+  async blurbwrapdesktop(t) {
+    // At desktop width every mini-game's lobby blurb fits the two lines its tile reserves, so no tile grows a third line.
+    const MINI = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
+    const page = await t.page();
+    await open(page, t.base, '#/');
+    const rows = await page.evaluate((ids) => ids.map((id) => {
+      const e = document.querySelector(`a.tile[href="#/${id}"] .tile-blurb`);
+      return { id, height: Math.round(e.getBoundingClientRect().height), line: parseFloat(getComputedStyle(e).lineHeight) };
+    }), MINI);
+    const tall = rows.filter((r) => r.height > r.line * 2 + 1);
+    t.check('every mini-game blurb fits two lines at desktop width', tall.length === 0, JSON.stringify(tall.length ? tall : rows.map((r) => r.height)));
+  },
+
+  async achievements3(t) {
+    // Weekly sweep (three weekly challenges claimed this week), Flawless pairs (Gem Pairs 120) and Lucky day (chest and pick on one day).
+    const W = await weekly();
+    const start = W.weekStart();
+    const two = await t.page({ seed: { week: { start, rounds: 0, payouts: 0, wagered: 0, games: [], claimed: ['rounds25', 'payouts5'] } } });
+    await open(two, t.base, '#/progress');
+    t.check('two weekly claims do not unlock Weekly sweep', !((await state(two)).achievements || {})['weekly-3']);
+    t.check('the Progress page shows 2 of 3 challenges', ((await two.locator('.pg-achs').textContent()) || '').includes('2 of 3 challenges'));
+    const three = await t.page({ seed: { week: { start, rounds: 0, payouts: 0, wagered: 0, games: [], claimed: ['rounds25', 'payouts5', 'arcade5'] } } });
+    await open(three, t.base, '#/');
+    t.check('three weekly claims in one week unlock Weekly sweep', !!((await state(three)).achievements || {})['weekly-3']);
+    const memOk = await t.page({ seed: { arcade: { best: { memory: 120 }, plays: 1, counts: { memory: 1 } } } });
+    await open(memOk, t.base, '#/');
+    t.check('a perfect Gem Pairs unlocks Flawless pairs', !!((await state(memOk)).achievements || {})['memory-120']);
+    const memShort = await t.page({ seed: { arcade: { best: { memory: 116 }, plays: 1, counts: { memory: 1 } } } });
+    await open(memShort, t.base, '#/progress');
+    const memState = await state(memShort);
+    t.check('116 in Gem Pairs does not, and shows 116 of 120 points', !(memState.achievements || {})['memory-120'] && ((await memShort.locator('.pg-achs').textContent()) || '').includes('116 of 120 points'));
+    const sameDay = await t.page({ seed: { chestDay: '2026-01-05', pickDay: '2026-01-05' } });
+    await open(sameDay, t.base, '#/');
+    t.check('a chest and a pick on the same day unlock Lucky day', !!((await state(sameDay)).achievements || {})['lucky-day']);
+    const otherDay = await t.page({ seed: { chestDay: '2026-01-05', pickDay: '2026-01-06' } });
+    await open(otherDay, t.base, '#/');
+    t.check('a chest and a pick on different days do not', !((await state(otherDay)).achievements || {})['lucky-day']);
+  },
+
+  async achgroups(t) {
+    // The Progress page counts achievements by group: three seeded Arcade unlocks show "Arcade 3 of 15" and the rest show their own counts.
+    const page = await t.page({ seed: { achievements: { 'whack-30': 1700000000000, 'stack-10': 1700000000000, 'catch-150': 1700000000000 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-ach-groups').textContent()) || '').trim();
+    t.check('three Arcade unlocks show "Arcade 3 of 15"', line.includes('Arcade 3 of 15'), line);
+    t.check('the other groups show none, Floor out of 11', line.includes('Floor 0 of 11') && line.includes('Daily 0 of 5') && line.includes('Weekly 0 of 1'), line);
   },
 
   async dailybonus(t) {

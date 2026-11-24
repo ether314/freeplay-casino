@@ -45,6 +45,11 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Today's pick tag on the lobby tile.** The tile of today's pick carries a "Today's pick" pill, top right, so the
+      daily bonus is visible from the lobby. Check: `ONLY=lobby`-style check: only the pick's tile has the pill, and the
+      tile text blocks keep their height.
+- [ ] **Arcade week lists the games.** The Arcade week row on the Progress page names the mini-games played this week
+      ("Played: Whack-a-Gem, Stack Tower, Gem Pairs, Quick Draw"). Check: a seeded week with four games shows those names.
 - [ ] **Last played on the Arcade table.** Each row says when the game was last played ("Last played Nov 20"), from a
       `lastPlayed` day kept in the store. Check: a seeded day shows that line; an unplayed game shows nothing.
 - [ ] **Plays this week per game.** The Arcade table counts each game's plays this week ("3 this week"), from a weekly
@@ -108,6 +113,16 @@ Nothing is blocked.
 
 ## Shipped
 
+- Achievement groups: a line above the Progress page's achievements counts each group ("Floor 0 of 11 · Arcade 3 of 15 ·
+  Daily 0 of 5 · Weekly 0 of 1"), from `groupCounts` in `js/features/achievements.js`. Checked by `features.cjs`
+  (achgroups). Full check: 358 checks pass after this change.
+- Three more achievements: Weekly sweep (three weekly claims in one week), Flawless pairs (Gem Pairs 120) and Lucky day
+  (chest and pick on the same day), in `js/features/achievements.js`. Checked by `features.cjs` (achievements3). Full
+  check: 357 checks pass after this change.
+- Five more blurbs fit the lobby tile at desktop width: Gem Pairs, Gem Catch, Gem Echo, Lockpick and Gem Dig have shorter
+  blurbs, each keeping "points and XP only" (`js/main.js`, the mini-game entries). Checked by `features.cjs`
+  (blurbwrapdesktop; main's blurbfit covers phone width). The Gem Catch arrow-key check now holds the key until the basket
+  moves, because frames are throttled when six pages run at once. Full check: 344 checks pass. Layout audit clean (233).
 - Achievements this week: "N unlocked this week." under the achievement XP line, from the unlock times (`achievementsSince`
   in `js/features/progress.js`). Checked by `features.cjs` (achweek: one this week, one 30 days ago shows "1"; none shows nothing)
 - Weekly reset date: the weekly section says "New challenges Monday, Nov 30." (`nextWeekStart`, `resetText`; the Monday
