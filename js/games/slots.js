@@ -31,7 +31,7 @@ function flyCoins(rl, wins, target) {
     const cellH = r.height / 3;
     const x0 = r.left + r.width / 2 - 20;
     const y0 = r.top + cellH * row + cellH / 2 - 20;
-    const coin = h('img', { class: 'gr-coin', src: 'assets/symbols-3d/webp/coin-288.webp', alt: '', 'aria-hidden': 'true' });
+    const coin = h('img', { class: 'gr-coin', src: 'assets/machine/coin-gold.png', alt: '', 'aria-hidden': 'true' }); // the Blender-rendered gold coin (tools/assets/gemrush-coin.py)
     coin.style.left = `${x0}px`;
     coin.style.top = `${y0}px`;
     document.body.append(coin);

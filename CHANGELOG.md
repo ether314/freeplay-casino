@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's win coin is a rendered gold coin with a ruby
+
+- The coins that fly from a win to the WIN counter are now a gold coin with a bevelled rim and a ruby in its face, rendered in Blender (`tools/assets/gemrush-coin.py`, `assets/machine/coin-gold.png`). They replace the flat lobby coin.
+- Change: `tools/assets/gemrush-coin.py` and `assets/machine/coin-gold.png` (new), `js/games/slots.js` (the coin's source, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the coin's picture).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes (the flying coins use the rendered coin; no page errors). The coin is only seen during a win; a person should look (see `REVIEW.md`).
+
 ## Art lane: the newest games' lobby tiles show their own game
 
 - Triple Pick shows three dice, Pick a Suit two hearts, Pick a Colour two black cards, and Rock Paper Scissors three hands, instead of the two-dice or card-fan pictures they shared. Gem Echo's tile is a clean square of gems, no longer cut off and blurred. Pick a Rank keeps its card fan.

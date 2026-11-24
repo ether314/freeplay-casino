@@ -26,13 +26,12 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 8 backlog (each item names its check; take them in order)
 
-1. **Review lap 9 from `pickrank`** (the same check as the standing item 2: `shots --after pickrank --count 6`).
-2. **Progress card buttons at 320 px.** Check: `shots --ids lobby --widths 320 --folds 2`: the two buttons under the progress
+1. **Progress card buttons at 320 px.** Check: `shots --ids lobby --widths 320 --folds 2`: the two buttons under the progress
    card stack with their 10 px gap, and nothing runs past the card edge (layout audit clean at 320 px).
-3. **All audits at 1440 px.** Check: `node tools/ui/audit.cjs all --widths 1440 --report FILE` (about eight minutes, in the
+2. **All audits at 1440 px.** Check: `node tools/ui/audit.cjs all --widths 1440 --report FILE` (about eight minutes, in the
    background) is clean, or each finding is fixed.
 
-Review cursor: pickrank
+Review cursor: rps
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -49,6 +48,7 @@ Review cursor: pickrank
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 9 (pickcolor, pickcolorboost, pickrankboost, picksuit, picksuitboost, rps; 390 px): clean. Cursor moved to `rps`. Progress card at 320 px (section 8 item 2, done): the two buttons stack with their gap and nothing passes the card edge; "Today's pick" ended in a lone word ("once"), so the pick link has `text-wrap: pretty` (`css/app.css`).
 - 2026-11-23: The widest desktop lobby (section 7 item 1, done): at 1440 px the content stays in its 1,000 px column, and the hero, the progress card and the games row share its edges; no stretched band. The two buttons under the progress card touched at 1440 px (inline elements, no gap); `.pg-card a.pg-open { margin: 0 10px 8px 0 }` in `css/app.css`. Section 7 done; section 8 written.
 - 2026-11-23: Owner's rule, applied to every lane through the shared rules: at 98% of the weekly usage limit, stop, write the notes, create `.claude/USAGE-PAUSE`, merge to `main` and end the turn; do no work until the weekly limit resets, then delete the file and resume (`docs/lanes/README.md`, "Weekly usage limit: stop at 98%"; `CLAUDE.md`; `tools/lane-keepalive.sh` lets the turn end while the file exists).
 - 2026-11-23: Review lap 8 (doublepick, doublepickboost, eitherbigboost, pickrank, triplepick, triplepickboost; 390 px): clean. Cursor moved to `pickrank`. Text floor (section 7 item 2, done): no visible text under 11 px at 390 px (216 routes) or 1280 px (216 routes) after two fixes: the top-bar "PLAY MONEY ONLY" tag was 10 px on every route (now 11 px, `.brand-tag`), and horse numbers were 10 px at desktop widths (now 12 px at every width). At 768 px the 12 px floor was already clean.
