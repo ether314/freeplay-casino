@@ -1331,6 +1331,43 @@ const TRACKS = {
       if (loop % 2 === 1 && s === 6) INST.bell(t, chord.notes[3] + 12, 0.4, 0.4, inst.pump);
     },
   },
+  // a quick hand game for Rock Paper Scissors: a bright, bouncy G major with a plucked comp and a light bell (item 178)
+  rps: {
+    title: 'Hand Game',
+    bpm: 112,
+    gain: 0.65, // item 178: a full-loop mean reads about 0.43 at full gain, above the band; this brings it to about 0.28
+    swing: 0.12,
+    bars: 8,
+    chords: [
+      { root: 43, third: 4, notes: [55, 59, 62, 67] },
+      { root: 40, third: 3, notes: [52, 55, 59, 64] },
+      { root: 36, third: 4, notes: [48, 52, 55, 60] },
+      { root: 38, third: 4, notes: [50, 54, 57, 62] },
+      { root: 43, third: 4, notes: [55, 59, 62, 67] },
+      { root: 40, third: 3, notes: [52, 55, 59, 64] },
+      [{ root: 36, third: 4, notes: [48, 52, 55, 60] }, { root: 38, third: 4, notes: [50, 54, 57, 62] }],
+      { root: 43, third: 4, notes: [55, 59, 62, 67] },
+    ],
+    drums: { kick: 'g.....g...g.....', snare: '....g.......g...', hat: 'x.x.x.x.x.x.x.x.' },
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 6: [c.root + 7, 2], 8: [c.root + c.third, 2], 14: [c.root + 7, 2] })[s],
+    bassInst: 'upright',
+    comp: { inst: 'epiano', pat: 'x.x.x.x.x.x.x.x.', vel: 0.4 },
+    pad: false,
+    leadInst: 'vibes',
+    melody: parseMelody([
+      'E5 . G5 . A5 . G5 . B5 . A5 . G5 . E5 .',
+      'D5 . G5 . A5 . C6 . B5 . G5 . A5 . D5 .',
+      'E5 . G5 . B5 . D6 . C6 . B5 . A5 . G5 .',
+      'C5 . E5 . G5 . A5 . G5 . E5 . C5 . D5 .',
+      'E5 . G5 . A5 . G5 . B5 . A5 . G5 . E5 .',
+      'D5 . G5 . A5 . C6 . B5 . G5 . A5 . D5 .',
+      'E5 . G5 . B5 . D6 . C6 . B5 . A5 - - -',
+      'G5 - - - - - - - - - - - - - - -',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (s === 10 && bar % 4 === 3) INST.bell(t, chord.notes[1] + 12, 0.3, 0.35, inst.pump);
+    },
+  },
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -1341,18 +1378,19 @@ const TRACKS = {
 // first, and "ace" must not match inside "faces" (the die-face games).
 const FAMILIES = [
   // single games and boosts, matched exactly (item 177): the free-play games share the arcade loop, a boost plays its base game's loop
+  [/^rps(boost)?$/, 'rps'], // Rock Paper Scissors and its boost: the Hand Game loop (item 178)
   [/^(bingo|lottery|lockpick|memory)$/, 'arcade'],
   [/^minesboost$/, 'minefield'],
   [/^rouletteboost$/, 'redblack'],
   [/^pickthree(boost)?$/, 'keno'], // pick numbers, count the matches: the keno loop
   [/^vaultkey(boost)?$/, 'vault'], // find the key, then open a vault door
-  [/coin|heads|tails|exactlytwo|firsttail|longestrun/, 'cointoss'], // the coin games (Exactly Two counts three coins) get their own loop, before the dice rule
+  [/coin|heads|tails|exactlytwo|firsttail|longestrun|rollflip/, 'cointoss'], // the coin games (Exactly Two counts three coins) get their own loop, before the dice rule
   [/overunder|luckyseven|sevenoreleven|hightotal|over14|oddtotal|thirteen|lowthree|lowdice|overunderboost/, 'totals'], // the total games
   [/bothbig|eitherbig|justonebig|bigdie|odddie|pairparity|anypair|allsame|alldiff|doubles|nosix|loneone|dicethirteen|quadheads|tripleheads|doubleheads|twofaces|threefaces|fourfaces|fivefaces|facepick|doublepick|triplepick/, 'patterns'], // the face-matching games
   [/threecard|fivecard|plus3|threecolor|flush|samesuit|samecolor|suithunt|acehunt|aceorking|aces5|twinorsuit|doubleace|samehalf|bothblack/, 'poker'], // the poker-style card games
   [/(?<!f)ace|card|suit|baccarat|blackjack|hilo|reddog|redfive|twin|flush|bothblack|samecolor|neighbour|bothhigh|bothlow|pickcolor|pickrank|dragontiger|starpair|topcard|^faces(boost)?$|^oddthree(boost)?$|^rising(boost)?$/, 'felt'], // Face Cards, Odd Three and Rising Three are card games, not dice
   [/twodice|diceduel|dicerun|sixsymbols|sixcount/, 'rally'], // the two-, three- and six-dice rolls get their own loop, before the general dice rule
-  [/dice|repeatroll|sumtoten|topdie|die$|doubles|sicbo|craps|faces?|sixsymbols|sixcount|luckyseven|sevenoreleven|nosix|loneone|bothbig|eitherbig|justonebig|coin|heads|tails|exactlytwo|samehalf|overunder|chuckaluck|thirteen|hightotal|oddthree|over14|lowthree|oddtotal|pairparity|anypair|allsame|alldiff|rising/, 'tumble'],
+  [/dice|repeatroll|sumtoten|topdie|newhigh|die$|doubles|sicbo|craps|faces?|sixsymbols|sixcount|luckyseven|sevenoreleven|nosix|loneone|bothbig|eitherbig|justonebig|coin|heads|tails|exactlytwo|samehalf|overunder|chuckaluck|thirteen|hightotal|oddthree|over14|lowthree|oddtotal|pairparity|anypair|allsame|alldiff|rising/, 'tumble'],
 ];
 // Gem Rush plays one of these tunes, picked at random each time the game opens (art lane, 2026-11-23)
 const GEM_RUSH_TUNES = ['gem', 'gemcrown', 'gemjackpot', 'gemstomp', 'gemvelvet'];
