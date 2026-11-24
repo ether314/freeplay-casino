@@ -354,6 +354,7 @@ in the lobby and its simulator matches the README.
 - [x] Next game, continued (done: Roll and Flip, see the Done list): the lobby covers most classic mechanics.
 - [x] Next family after Roll and Flip: Two From the Bag (the bag draw without replacement, see the Done list). It is the family the earlier list called an urn.
 - [x] Next family after Two From the Bag: Six Again (exploding dice, see the Done list).
+- [x] Keyboard and contrast audits on the ten screens added this session (Roll and Flip, Two From the Bag, New High, Six Again, Let It Ride, each with its boost): keyboard clean on 10 screens; contrast clean on 20 screens at 390 and 1280 px.
 - [x] Next family after Six Again: Let It Ride, a multi-decision poker game (see the Done list).
 - [ ] Next family after Let It Ride: the families left are thin. Checked and rejected this pass: Keep and Reroll (a Dice Pool with one reroll; close to Six Count), a dart ring (a weighted Face Pick), a digit lottery (close to Pick Three of Ten), an order of four suits (close to Coin Pattern), and a second red draw (close to Ace First). Still open: bowling and darts need board geometry or an agreed weighting, and Caribbean Stud is close to Three Card Poker. Write the simulator first; it goes in the lobby only once it prints an exact figure.
 - [ ] For the art lane: Let It Ride and its boost use the poker picture (`lobby.artFiveCard`), which Pick a Rank and the poker games share. A picture of three bets or of a withdrawal would tell them apart.
