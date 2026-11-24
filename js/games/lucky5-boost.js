@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Lucky Five Boost',
     subtitle: 'Player-favoured · 102% return',
-    note: 'Player-favoured: the same five reels and three lines, with richer lemon wins. The return is 101.95% on average, so over time the house pays back more than it takes. Play money.',
+    note: 'Player-favoured: the same five reels and three lines, with richer lemon wins. The return is 101.95% on average, so over time the house pays back more than it takes.',
   });
 }

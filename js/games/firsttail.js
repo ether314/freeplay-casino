@@ -22,7 +22,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'First Tail',
     subtitle: 'Six coins · 96% return',
-    note: 'Pick the flip on which the first tail lands, 1 to 6. Up to six fair coins are flipped, stopping at the first tail. If it lands on your flip you win, paying 0.92 to 1 for flip one, 2.84 to 1 for flip two, and so on, doubling the odds each time: flip six pays 60.44 to 1. Each pick returns 96.00% on average. Play money.',
+    note: 'Pick the flip on which the first tail lands, 1 to 6. Up to six fair coins are flipped, stopping at the first tail. If it lands on your flip you win, paying 0.92 to 1 for flip one, 2.84 to 1 for flip two, and so on, doubling the odds each time: flip six pays 60.44 to 1. Each pick returns 96.00% on average.',
   });
 }
 

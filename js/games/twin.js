@@ -22,7 +22,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Twin Cards',
     subtitle: 'Two cards · 96% return',
-    note: 'Two cards. A matching rank (a pair of twos through aces) pays 15.32 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average. Play money.',
+    note: 'Two cards. A matching rank (a pair of twos through aces) pays 15.32 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average.',
   });
 }
 

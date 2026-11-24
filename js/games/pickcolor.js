@@ -23,7 +23,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Pick a Color',
     subtitle: 'Two cards · 96% return',
-    note: 'Choose red or black. Two cards are drawn from a fresh deck: if both are your color (half the deck, 650 of the 2,652 ordered pairs, about 1 in 4) it pays 2.92 to 1 on your stake, with the stake back. Anything else loses. The return is 96.08% on average. Play money.',
+    note: 'Choose red or black. Two cards are drawn from a fresh deck: if both are your color (half the deck, 650 of the 2,652 ordered pairs, about 1 in 4) it pays 2.92 to 1 on your stake, with the stake back. Anything else loses. The return is 96.08% on average.',
   });
 }
 

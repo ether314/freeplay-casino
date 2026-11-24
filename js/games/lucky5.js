@@ -137,6 +137,6 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Lucky Five',
     subtitle: 'Five reels · three lines · 96.19% return',
-    note: 'Five reels, three lines. Each line pays from the left: three or more of one symbol in a row. Each line takes the full bet, so a spin costs three bets. The return is 96.19% on average. Play money.',
+    note: 'Five reels, three lines. Each line pays from the left: three or more of one symbol in a row. Each line takes the full bet, so a spin costs three bets. The return is 96.19% on average.',
   });
 }

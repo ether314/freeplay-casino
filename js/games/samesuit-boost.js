@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Same Suit Boost',
     subtitle: 'Two cards · 102% return',
-    note: 'Two cards. A matching suit pays 3.34 to 1 on your stake, with the stake back. Different suits lose. The return is 102% on average. Play money.',
+    note: 'Two cards. A matching suit pays 3.34 to 1 on your stake, with the stake back. Different suits lose. The return is 102% on average.',
   });
 }

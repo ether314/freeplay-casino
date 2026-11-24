@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Same Half',
     subtitle: 'Two dice · 96% return',
-    note: 'Two dice. Both showing 1 to 3, or both showing 4 to 6 (18 of 36 rolls), pays 0.92 to 1 on your stake, with the stake back. A split roll loses. The return is 96% on average. Play money.',
+    note: 'Two dice. Both showing 1 to 3, or both showing 4 to 6 (18 of 36 rolls), pays 0.92 to 1 on your stake, with the stake back. A split roll loses. The return is 96% on average.',
   });
 }
 

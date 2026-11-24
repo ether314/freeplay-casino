@@ -22,7 +22,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Same Suit',
     subtitle: 'Two cards · 96% return',
-    note: 'Two cards. A matching suit pays 3.08 to 1 on your stake, with the stake back. Different suits lose. The return is 96% on average. Play money.',
+    note: 'Two cards. A matching suit pays 3.08 to 1 on your stake, with the stake back. Different suits lose. The return is 96% on average.',
   });
 }
 

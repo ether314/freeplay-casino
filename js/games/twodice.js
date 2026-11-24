@@ -136,6 +136,6 @@ export function mount(root, ctx) {
     num: 3456,
     title: 'Two Dice Total',
     subtitle: 'Pick a total · about 96% return',
-    note: 'Two dice, total 2 to 12. A 7 is the most likely total (one roll in six), 2 and 12 the least. Each total pays its odds, so the return is 96% on average. Play money.',
+    note: 'Two dice, total 2 to 12. A 7 is the most likely total (one roll in six), 2 and 12 the least. Each total pays its odds, so the return is 96% on average.',
   });
 }

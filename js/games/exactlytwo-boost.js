@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Exactly Two Boost',
     subtitle: 'Three coins · 102% return',
-    note: 'Three fair coins. Exactly two heads (3 of 8 outcomes) pays 1.72 to 1 on your stake, with the stake back. Zero, one or three heads lose. The return is 102% on average. Play money.',
+    note: 'Three fair coins. Exactly two heads (3 of 8 outcomes) pays 1.72 to 1 on your stake, with the stake back. Zero, one or three heads lose. The return is 102% on average.',
   });
 }

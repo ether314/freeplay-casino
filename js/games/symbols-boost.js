@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     perMatch: BOOST_PER_MATCH,
     title: 'Six Symbols Boost',
     subtitle: 'Player-favoured · 102% return',
-    note: 'Player-favoured: the same three dice, with 1.2 to 1 for each matching die. The return is 102.13% on average, so over time the house pays back more than it takes. Play money.',
+    note: 'Player-favoured: the same three dice, with 1.2 to 1 for each matching die. The return is 102.13% on average, so over time the house pays back more than it takes.',
   });
 }

@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Exactly Two',
     subtitle: 'Three coins · 96% return',
-    note: 'Three fair coins. Exactly two heads (3 of 8 outcomes) pays 1.56 to 1 on your stake, with the stake back. Zero, one or three heads lose. The return is 96% on average. Play money.',
+    note: 'Three fair coins. Exactly two heads (3 of 8 outcomes) pays 1.56 to 1 on your stake, with the stake back. Zero, one or three heads lose. The return is 96% on average.',
   });
 }
 

@@ -104,7 +104,7 @@ export function mount(root, ctx) {
       message,
       h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Two faces · ${PAY[2]}:1` }), h('span', { class: 'ck-pay', text: `Three faces · ${PAY[3]}:1` }), h('span', { class: 'ck-pay', text: 'Otherwise · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Three cards. Jacks, queens and kings are faces. Two faces pay 6 to 1 and three pay 11.5 to 1, with the stake back. Anything else loses. The return is 96.06% on average. Play money.' }),
+      h('p', { class: 'hint', text: 'Three cards. Jacks, queens and kings are faces. Two faces pay 6 to 1 and three pay 11.5 to 1, with the stake back. Anything else loses. The return is 96.06% on average.' }),
     ),
   );
   return {

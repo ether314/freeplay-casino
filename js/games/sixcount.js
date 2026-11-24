@@ -97,7 +97,7 @@ export function mount(root, ctx) {
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice', style: 'gap:10px' }, diceEls), message),
       h('div', { class: 'ck-pays' }, payRows),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'Four dice. Each six pays on the count: one six 0.2 to 1, two 1.62 to 1, three 9 to 1, four 50 to 1, and no six loses. The return is 95.99% on average. Play money.' }),
+      h('p', { class: 'hint', text: 'Four dice. Each six pays on the count: one six 0.2 to 1, two 1.62 to 1, three 9 to 1, four 50 to 1, and no six loses. The return is 95.99% on average.' }),
     ),
   );
   return {

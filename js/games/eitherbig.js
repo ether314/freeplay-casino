@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Either Big',
     subtitle: 'Two dice · 96% return',
-    note: 'Two dice. If at least one shows a 5 or 6 (20 of 36 rolls) it pays 0.73 to 1 on your stake, with the stake back. Otherwise it loses. The return is 96.11% on average. Play money.',
+    note: 'Two dice. If at least one shows a 5 or 6 (20 of 36 rolls) it pays 0.73 to 1 on your stake, with the stake back. Otherwise it loses. The return is 96.11% on average.',
   });
 }
 

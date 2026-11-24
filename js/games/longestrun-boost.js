@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     table: BOOST_RETURN,
     title: 'Longest Run Boost',
     subtitle: 'Four coins · 102% return',
-    note: 'Four fair coins are flipped. The longest run of heads pays: two in a row 1.3 times the stake, three 3.2 times, four 3.42 times. No run of two, or a single head, loses. The return is 102.00% on average. Play money.',
+    note: 'Four fair coins are flipped. The longest run of heads pays: two in a row 1.3 times the stake, three 3.2 times, four 3.42 times. No run of two, or a single head, loses. The return is 102.00% on average.',
   });
 }

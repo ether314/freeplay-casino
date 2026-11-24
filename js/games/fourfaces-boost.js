@@ -7,6 +7,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Four Faces Boost',
     subtitle: 'One die · 102% return',
-    note: 'Choose four faces of one die, then roll. If one of your four comes up (4 in 6) it pays 0.53 to 1 on your stake, with the stake back. The other two faces lose. The return is 102% on average. Play money.',
+    note: 'Choose four faces of one die, then roll. If one of your four comes up (4 in 6) it pays 0.53 to 1 on your stake, with the stake back. The other two faces lose. The return is 102% on average.',
   });
 }

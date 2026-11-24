@@ -17,7 +17,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Odd Die',
     subtitle: 'One die · 96% return',
-    note: 'One die. An odd face (1, 3 or 5) pays 0.92 to 1 on your stake, with the stake back. An even face loses. The return is 96% on average. Play money.',
+    note: 'One die. An odd face (1, 3 or 5) pays 0.92 to 1 on your stake, with the stake back. An even face loses. The return is 96% on average.',
   });
 }
 

@@ -23,7 +23,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Both High',
     subtitle: 'Two cards · 95.93% return',
-    note: 'Two cards. Ten, jack, queen and king are 10 or higher (16 of 52 cards). Both at 10 or higher (240 of 2,652 ordered pairs) pays 9.6 to 1 on your stake, with the stake back. Otherwise it loses. The return is 95.93% on average. Play money.',
+    note: 'Two cards. Ten, jack, queen and king are 10 or higher (16 of 52 cards). Both at 10 or higher (240 of 2,652 ordered pairs) pays 9.6 to 1 on your stake, with the stake back. Otherwise it loses. The return is 95.93% on average.',
   });
 }
 

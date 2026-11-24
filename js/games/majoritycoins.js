@@ -17,7 +17,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Majority Coins',
     subtitle: 'Three coins · 96% return',
-    note: 'Three fair coins. Two or three heads pays 0.92 to 1 on your stake, with the stake back. One head or none loses. Four of eight outcomes win, so the return is 96% on average. Play money.',
+    note: 'Three fair coins. Two or three heads pays 0.92 to 1 on your stake, with the stake back. One head or none loses. Four of eight outcomes win, so the return is 96% on average.',
   });
 }
 
