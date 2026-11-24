@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Mines tile shows the game's five-by-five board
+
+- The Mines lobby tile drew a three-column grid, but the Mines board is five by five. The tile now shows that board, with six gems and two mines. Mines Boost (new on main) uses the same tile.
+- Change: `artMines` in `js/lobby.js` (the shared lobby file; one function, minimal) and a scoped rule in `css/scene.css`. The lobby and Mines fingerprint baselines were refreshed. The lobby's extra height comes from main's two new boost tiles (Mines Boost and Keno Boost), not from this change.
+- Checked: the Mines and Mines Boost tiles at 390 px against the game's board, the Mines route at 390 px, the contrast audit (clean at 390 and 1280 px), and the layout audit on the lobby and both Mines routes. Not checked: a tablet width.
+
 ## Art lane: Gem Rush's crown win tints the bezel and the WIN counter too
 
 - On a crown wild line win the window bezel flashes violet and gold, and the WIN counter takes a violet glow, so the crown's win is seen across the whole machine. Off under reduced motion.
@@ -1756,6 +1762,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Today's pick pill:** the pill on today's pick tile says its XP ("Today's pick · +10 XP") until the day's bonus is in, then "Today's pick · claimed". Checked by `features.cjs` (pickpillstate: the states; at 390 px the pill does not cover the badge) and the layout audit (clean across the lobby and 243 game screens).
 - **Best notes on the Progress page:** the arcade bests on the Progress page carry the Arcade table's notes: Lockpick's guesses, Gem Dig's gems and Quick Draw's milliseconds. Checked by `features.cjs` (progressnotes: 80 Lockpick, 60 Gem Dig and 300 Quick Draw each show their note).
 - **Next in the arcade:** the Arcade page names the next arcade achievement with its fraction ("Next in the arcade: Arcade regular, 0 of 10 games."), moving on as each is earned. Checked by `features.cjs` (arcadenext: a new player is pointed at Arcade regular; ten plays move it to Quick hands).
+- **Latest arcade achievement:** the Arcade page names the newest arcade achievement ("Latest: Perfect memory."), and nothing before the first. Checked by `features.cjs` (latestarcade).
+- **Game names link:** the game names in the Progress page's "Your games" and arcade bests tables link to each game. Checked by `features.cjs` (tablelinks).
 - **Today's pick on the lobby tile:** the tile of today's pick carries a "Today's pick" pill on its picture, top right, so the daily bonus shows in the lobby. Only that tile has it. Checked by `features.cjs` (picktile: only today's pick tile has the pill, and it sits inside the picture) and the layout audit (clean across the lobby and 236 game screens).
 - **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
