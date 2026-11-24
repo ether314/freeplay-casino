@@ -200,6 +200,8 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 - [x] The Blender models (`assets/3d/`): checked by the art lane (self-review, not an outside artist). The gem glints are softened, the studio metals keep their gloss in the GLB (the roughness export is fixed), the coin's ₿ and rim are in the Vault Rush reels and the lobby hero, and the hero has its own warm studio light so the coin reads as gold.
 - [x] The GIMP polish (`tools/assets/gimp/polish.scm`) has run on all ten reel sprites: a sharpen and a saturation lift of +8. Checked by the art lane against the pre-polish sprites at reel size (self-review): it is subtle, adds crispness and colour, and does not clip or halo the alpha edge, so the settings stay.
 
+- [ ] The Blackjack tile's cards (2026-11-24, art lane): the two cards are a rendered card body (`assets/machine/blackjack-card.webp`, `tools/assets/blackjack-cards.py`) with a soft shadow and the rank and suit as text on top. The tilt is small (9 degrees), so the depth comes mostly from the shadow and the rounded edge. The art lane checked the tile at 390 px and that the cards sit inside their margins; whether they read as 3D cards to a person on a phone is for a person to judge.
+
 ## Pull requests
 
 - [ ] The 14 commits after PR #1 (since `80927a8`) are on `claude/pensive-hamilton-uj2vv2` with no open PR.

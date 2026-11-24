@@ -23,7 +23,8 @@ const FLIP_ROUTES = ['coinflip', 'quadheads', 'tripleheads', 'majoritycoins', 'e
 // slots (base Gem Rush) is 1,237 KB since its machine pictures became WebP (2026-11-24; they were 3,860 KB as PNG); the limit is about 10% above that.
 // The JavaScript on every route grew from about 398 KB (2026-11-23) to 507 KB as the other lanes merged their games and features (main.js still imports every game statically: see the lazy-loading item in docs/lanes/art.md), so the limits moved with it; the art itself (the sprites, 206 KB on the lobby) did not grow.
 const WEIGHT_ROUTES = ['-', 'vaultrush', 'gemhd', 'gem3d', 'blackjack', 'dice', 'slots'];
-const WEIGHT_BUDGET = '--budget=-:1630,vaultrush:1600,gemhd:1600,gem3d:1100,blackjack:1100,dice:640,slots:1360';
+// the lobby limit is 1,680 KB since the Blackjack tile's card pictures (`assets/machine/blackjack-card.webp`, 37 KB at three times the size, 2026-11-24): the lobby measured 1,604 KB without them and 1,641 KB with them
+const WEIGHT_BUDGET = '--budget=-:1680,vaultrush:1600,gemhd:1600,gem3d:1100,blackjack:1100,dice:640,slots:1360';
 // the routes whose scenes were drawn on 2026-11-23, run at a tablet width too (768): the cover crops and the hero's container breakpoints behave differently there
 const SCENE_ROUTES = ['catch', 'stack', 'whack', 'memory', 'reaction', 'mines', 'keno', 'lottery', 'gemstack', 'gembreaker', 'plinko', 'crash', 'horses', 'baccarat'];
 const CONTRAST_ROUTES = ['baccarat', 'dragontiger', 'dice', 'hilo', 'plinko', 'marbles', 'pachinko', 'horses'];

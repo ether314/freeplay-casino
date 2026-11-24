@@ -20,7 +20,9 @@ const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW'
 export const artSlots = () => h('div', { class: 'art art-slots art-machine' }, h('div', { class: 'art-rays' }), sym3('ruby', 'l'), sym3('diamond', 'c'), sym3('emerald', 'r'));
 export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('crown', 'l'), sym3('diamond', 'c'), sym3('seven', 'r'));
 export const artVault = () => h('div', { class: 'art art-vault' }, h('div', { class: 'art-rays' }), sym3('coin', 'l'), sym3('crown', 'c'), sym3('coin', 'r'), h('span', { class: 'bubble b1', text: '₿2.50' }), h('span', { class: 'bubble b2', text: 'MINI' }));
-export const artBlackjack = () => h('div', { class: 'art art-bj' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false), miniCard('K', '♥', true), h('div', { class: 'mini-chips' }, h('i'), h('i'), h('i')));
+// the Blackjack tile's cards: the same face, with the card's 3D body (a Blender picture, tools/assets/blackjack-cards.py) behind it in css/scene.css
+const miniCard3d = (r, suit, red) => h('div', { class: 'mini-card mini-3d' + (red ? ' red' : ''), 'aria-hidden': 'true' }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
+export const artBlackjack = () => h('div', { class: 'art art-bj' }, h('div', { class: 'art-rays' }), miniCard3d('A', '♠', false), miniCard3d('K', '♥', true), h('div', { class: 'mini-chips' }, h('i'), h('i'), h('i')));
 const die = (cls, face) => {
   const pips = { 1: [[50, 50]], 2: [[30, 30], [70, 70]], 3: [[30, 30], [50, 50], [70, 70]], 4: [[30, 30], [70, 30], [30, 70], [70, 70]], 5: [[30, 30], [70, 30], [50, 50], [30, 70], [70, 70]], 6: [[30, 28], [70, 28], [30, 50], [70, 50], [30, 72], [70, 72]] }[face];
   return s('svg', { class: 'die ' + cls, viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('rect', { x: 4, y: 4, width: 92, height: 92, rx: 20, fill: '#fff7e0', stroke: '#fff0b8', 'stroke-width': 3 }), ...pips.map(([x, y]) => s('circle', { cx: x, cy: y, r: 8.5, fill: '#2a1648' })));

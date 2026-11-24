@@ -8,6 +8,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On a big win (ten times the bet or more) the WIN counter shows a small heap of gold coins with rubies on top, in its bottom-right corner, rendered in Blender (`tools/assets/gemrush-pile.py`, `assets/machine/coin-pile.webp`). It is kept clear of the amount.
 - Change: `tools/assets/gemrush-pile.py`, `assets/machine/coin-pile.png` and `.webp` (new), `css/scene.css` (the WIN cell's background on a big win), `tools/playtest/gem-rush-machine.cjs` (a check on a forced big win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 498 screens. A person should look (see `REVIEW.md`).
+## Art lane: the Blackjack tile's cards are rendered
+
+- The two cards on the Blackjack tile were flat boxes. Each is now a rendered card body with a soft shadow in its margin (`assets/machine/blackjack-card.webp`), with the rank and suit on top as before.
+- Change: `miniCard3d` in `js/lobby.js` (the shared lobby file; one helper and one call), and three rules at the end of `css/scene.css` (`.art.art-bj .mini-card.mini-3d`). The picture is 37 KB at three times the size; the lobby limit moved from 1,630 to 1,680 KB in `check-all.cjs` for it (the lobby measured 1,604 KB without it).
+- Checked: the Blackjack tile at 390 px (the cards sit inside their margins), the layout audit at 320 and 390 px (clean), the full contrast audit at 390 and 1280 px (508 screens, clean), and the lobby and Blackjack fingerprints (re-baselined; the lobby's move is from main's new tiles, confirmed on a clean export of HEAD). Not checked: a person's view of the depth (see `REVIEW.md`).
+
 ## Art lane: a finished round keeps its results bright
 
 - The disabled fade (half opacity) dimmed the results of a finished round: the lost mines and the safe gems on Mines, and the drawn numbers on Lucky Numbers, at 2.0 to 2.9:1. Those cells now keep full brightness, and the Mines safe gem takes the dark green ink the Keno hits use (5.9:1 at 390 px). The unrevealed and open cells stay dimmed as inactive, which WCAG exempts.
