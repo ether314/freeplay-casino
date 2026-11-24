@@ -727,6 +727,15 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    of 263 name their game. return-text `--lobby`: 0 mismatches; the same 12 screens state no return for their tile. Check, as written (kept): `name-check.cjs`, `title-check.cjs` and `return-text.cjs --lobby` are run once;
    each count is written in the log. A mismatch on a new route is fixed in the game's file (copy only), named in the commit, or recorded for its lane.
 
+## Section 118 backlog (2026-11-24: how responsive the lobby is while it loads, now that it lists 263 games: the long main-thread tasks, the size of the page in DOM nodes, and when the first tile is on screen; take them in order)
+
+1. **Long tasks on the lobby and two games at load.** Check, as written: a script at 390 by 844 px loads the lobby, Dice and Gem Rush, and counts the
+   `longtask` entries (over 50 ms) and their total blocked time. The counts are written here; any single task over 200 ms is printed with its start time,
+   and a fix is in the file that does the work (the UI lane's own first).
+2. **The size of the page.** Check, as written: the number of DOM elements on the lobby and on one game screen after load is written here, with the number of
+   tile images. A count over 10,000 elements is noted with what makes it; the fix, if one is needed, is a lazy render of the tiles (UI lane, `js/lobby.js`).
+3. **When the first tile is on screen.** Check, as written: the time from navigation to the first `.tile` in the viewport (three runs, median) is written here.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1285,6 +1294,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 117 closed (shipped as 17c2872c). Section 118 written (long tasks at load, DOM size, time to the first tile). Starting item 1.
 - 2026-11-24: Section 117 done: full smoke over every route, no page or console errors (264); full audit clean (layout 263, contrast 530, keyboard 264); names 263 of 263, titles 263 of 263, lobby returns 0 mismatches. Section 118 next.
 - 2026-11-24: Section 117 item 1 done: the full smoke over the lobby and all 263 routes has no page or console errors. Item 2 (the full audit) is running in the background.
 - 2026-11-24: Section 116 closed (shipped as 33858183). Section 117 written (a full smoke over every route for page errors; the full audit; names and returns on the current list). Starting item 1 in the background.
