@@ -45,6 +45,14 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Achievement groups on the Progress page.** Each achievement is grouped (Floor, Arcade, Daily, Weekly), and the
+      heading gives each group's count: "Arcade 3 of 9". Check: three seeded arcade unlocks show "Arcade 3 of 9"; the other
+      groups show their own counts.
+- [ ] **Today's pick tag on the lobby tile.** The tile of today's pick carries a "Today's pick" pill, top right, so the
+      daily bonus is visible from the lobby. Check: `ONLY=lobby`-style check: only the pick's tile has the pill, and the
+      tile text blocks keep their height.
+- [ ] **Arcade week lists the games.** The Arcade week row on the Progress page names the mini-games played this week
+      ("Played: Whack-a-Gem, Stack Tower, Gem Pairs, Quick Draw"). Check: a seeded week with four games shows those names.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -102,6 +110,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Three more achievements: Weekly sweep (three weekly claims in one week), Flawless pairs (Gem Pairs 120) and Lucky day
+  (chest and pick on the same day), in `js/features/achievements.js`. Checked by `features.cjs` (achievements3). Full
+  check: 357 checks pass after this change.
 - Five more blurbs fit the lobby tile at desktop width: Gem Pairs, Gem Catch, Gem Echo, Lockpick and Gem Dig have shorter
   blurbs, each keeping "points and XP only" (`js/main.js`, the mini-game entries). Checked by `features.cjs`
   (blurbwrapdesktop; main's blurbfit covers phone width). The Gem Catch arrow-key check now holds the key until the basket

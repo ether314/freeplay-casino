@@ -37,6 +37,9 @@ export const ACHIEVEMENTS = [
   { id: 'strike-150', name: 'Dead centre', text: 'Score 150 in High Striker (a perfect game).', xp: 40, test: (st) => (st.arcade.best.strike ?? 0) >= 150 },
   { id: 'echo-204', name: 'Perfect memory', text: 'Score 204 in Gem Echo (a perfect game).', xp: 40, test: (st) => (st.arcade.best.echo ?? 0) >= 204 },
   { id: 'dig-90', name: 'Gem finder', text: 'Score 90 in Gem Dig (all three gems).', xp: 40, test: (st) => (st.arcade.best.dig ?? 0) >= 90 },
+  { id: 'weekly-3', name: 'Weekly sweep', text: 'Claim all three weekly challenges in one week.', xp: 50, test: (st) => (st.week?.claimed || []).length >= 3 },
+  { id: 'memory-120', name: 'Flawless pairs', text: 'Score 120 in Gem Pairs (eight attempts, no misses).', xp: 50, test: (st) => (st.arcade.best.memory ?? 0) >= 120 },
+  { id: 'lucky-day', name: 'Lucky day', text: "Open today's chest and claim today's pick on the same day.", xp: 25, test: (st) => !!st.pickDay && st.pickDay === st.chestDay },
   { id: 'pick-7', name: 'Pick regular', text: 'Claim the daily pick bonus on seven days.', xp: 50, test: (st) => (st.stats.picks || 0) >= 7 },
   { id: 'lockpick-80', name: 'Safecracker', text: 'Score 80 or more in Lockpick (three guesses or fewer).', xp: 40, test: (st) => (st.arcade.best.lockpick ?? 0) >= 80 },
 ];
@@ -65,6 +68,8 @@ const PROGRESS = {
   'strike-150': { goal: 150, value: (st) => st.arcade.best.strike ?? 0, unit: 'points' },
   'lockpick-80': { goal: 80, value: (st) => st.arcade.best.lockpick ?? 0, unit: 'points' },
   'pick-7': { goal: 7, value: (st) => st.stats.picks || 0, unit: 'days' },
+  'weekly-3': { goal: 3, value: (st) => (st.week?.claimed || []).length, unit: 'challenges' },
+  'memory-120': { goal: 120, value: (st) => st.arcade.best.memory ?? 0, unit: 'points' },
   'echo-204': { goal: 204, value: (st) => st.arcade.best.echo ?? 0, unit: 'points' },
   'dig-90': { goal: 90, value: (st) => st.arcade.best.dig ?? 0, unit: 'points' },
   'match-100': { goal: 100, value: (st) => st.arcade.best.memory ?? 0, unit: 'points' },
