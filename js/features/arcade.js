@@ -46,6 +46,18 @@ export function sortOrder(entries, key, dir) {
   return [...entries].sort((a, b) => (dir === 'asc' ? value(a) - value(b) : value(b) - value(a))).map((e) => e.id);
 }
 
+/** What a best score means in plain words, after its unit: Lockpick's guesses and Quick Draw's average. Empty for the rest.
+ *  Quick Draw's score is 600 minus the average in milliseconds (reaction.js), so 515 is about 85 ms. */
+export function bestNote(id, best) {
+  if (!(best > 0)) return '';
+  if (id === 'lockpick' && best % 10 === 0) {
+    const n = 11 - best / 10;
+    return ` (${n} ${n === 1 ? 'guess' : 'guesses'})`;
+  }
+  if (id === 'reaction') return ` (about ${600 - best} ms)`;
+  return '';
+}
+
 export function mount(root) {
   const st = store.getState();
   const counts = st.arcade.counts || {};
@@ -62,7 +74,7 @@ export function mount(root) {
     const best = st.arcade.best[g.id];
     const tr = h('tr', { 'data-id': g.id, class: g.id === pick.id ? 'arcade-suggested' : null },
       h('td', {}, h('a', { href: '#/' + g.id, text: g.name }), h('div', { class: 'muted small', text: g.blurb })),
-      h('td', { class: 'num' }, h('span', { text: best == null ? 'Not played' : `${best} ${g.unit}${g.id === 'lockpick' && best > 0 && best % 10 === 0 ? ` (${11 - best / 10} ${11 - best / 10 === 1 ? 'guess' : 'guesses'})` : ''}` }), PERFECT_SCORE[g.id] ? h('div', { class: 'muted small arcade-perfect', text: `Perfect score ${PERFECT_SCORE[g.id]}` }) : null),
+      h('td', { class: 'num' }, h('span', { text: best == null ? 'Not played' : `${best} ${g.unit}${bestNote(g.id, best)}` }), PERFECT_SCORE[g.id] ? h('div', { class: 'muted small arcade-perfect', text: `Perfect score ${PERFECT_SCORE[g.id]}` }) : null),
       h('td', { class: 'num', text: String(counts[g.id] || 0) }),
       h('td', { class: 'num pg-recent', text: (st.arcade.recent?.[g.id] || []).join(' · ') || 'No scores yet' }));
     byId[g.id] = tr;
