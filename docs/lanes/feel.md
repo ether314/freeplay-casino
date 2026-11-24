@@ -65,7 +65,7 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 184: a chip burst when the Gem Pairs board is cleared (free play, a win celebration, with a check that clears the board).
+- Item 185: a result cue for Bingo when a line completes (silent by decision until now), forced with the draw order.
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -73,7 +73,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and p
 
 ## Checks index (run from the repo root)
 
-One command runs the 40 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 41 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -90,6 +90,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `routetracks.cjs` | `node tools/playtest/routetracks.cjs` | every lobby route starts a music loop, and none starts Velvet Table (the lounge loop) unless it is in the decided list (in the runner: about one minute) | about 1 min |
 | `arcadeburst.cjs` | `node tools/playtest/arcadeburst.cjs` | Lucky Numbers throws a burst of coins on a draw of three or more matches, not on a loss, and not with reduced motion (the draw is forced) | about 30 s |
 | `marbleburst.cjs` | `node tools/playtest/marbleburst.cjs` | the marble race throws a burst of coins when the backed marble (Blue) wins, and a race it loses throws none; races run until one of each (about 20 to 400 s, not in the runner) | 20 to 400 s |
+| `memoryburst.cjs` | `node tools/playtest/memoryburst.cjs` | clearing Gem Pairs throws one burst of coins at the end, none part-way, and the board ends on its result | about 15 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -893,10 +894,15 @@ Open, in order:
     games lane should look at this before the Marble Race return is trusted. A task suggestion for that lane timed out twice when queued, so
     this note and the commit 5bb8aa88 are the record; the games lane should take it up from here.
 
-184. OPEN: a chip burst when the Gem Pairs board is cleared (all eight pairs found: free play, a win celebration, as the lottery). One line
-    in `finish()` of `js/minigames/memory.js` (features lane's file; the commit names it). Check: a new `tools/playtest/memoryburst.cjs`
-    clears a board (it flips each pair by the card faces it reads from the page, as feelcover does), and the burst (ten coins) appears once;
-    a board part-way through throws none.
+184. DONE (2026-11-24): clearing Gem Pairs throws a burst of coins once, at the end (a celebration only; the game pays no money). One line in
+    `finish()` of `js/minigames/memory.js` (the features lane's file; the commit names it), and `chipBurst` is imported from `js/fx.js`.
+    `tools/playtest/memoryburst.cjs` clears the board pair by pair, reading each hidden card's face: no coins at four pairs, ten at the end,
+    and the result is shown (`New best, +120` on a fresh page). Added to the runner (41 checks).
+
+185. OPEN: a result cue for Bingo when a line completes. Bingo has been silent by decision (no result cue), and that was never tested
+    against a win. Decide with the games lane's file (`js/games/bingo.js`, a small change named in the commit): a chime and a coin burst on a
+    completed line, free play. Check: a new `tools/playtest/bingoline.cjs` forces a line, by reading the card's numbers and feeding the draw
+    order through the test queue (as arcadeburst.cjs does for the lottery), and the line throws the burst once; a card with no line throws none.
 
 ## Changes to goal
 
