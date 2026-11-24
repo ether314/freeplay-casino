@@ -67,6 +67,12 @@ Each item is one cycle and names the check that proves it.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Try next line names the first-play bonus.** The Arcade page's "Try next" line adds the least-played game's first-play bonus: "Try next: Gem Pairs (played 0 times) · first play +15 XP." Check: with no plays, the line names +15 XP; once Gem Pairs has a play the line moves on.
+- [ ] **Layout sweep for this lane's screens (recurring).** With the audit refused, run the separate layout tools on the lane's
+      routes: `tools/ui/text-widows.cjs` (no one-word last line on `strike`), `tools/playtest/text-overlap.cjs --width=320` and
+      `--width=390` on `whack stack memory reaction catch echo strike lockpick dig arcade progress` (0 overlaps), and
+      `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
+      `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
+      notes as "Cross-lane, for the owners". No screen change without a finding.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -154,6 +160,12 @@ Each item is one cycle and names the check that proves it.
   (b) keep the inline line and drop the sort.
 
 ## Whole-lobby runs
+
+- 2026-11-24 about 21:00 UTC, the separate layout tools (features lane's routes): `text-overlap` at 320 and 390 px on 11 routes,
+  0 overlaps (670 and 618 text boxes). `name-check`, `title-check`, `focus-return` (292 dialogs), `dialog-widows`, `picture-gap`
+  (0 gaps under 10 px), `title-sizes` and `small-text` (0 text under 11 px) show nothing on the lane's routes. `fold-check` and
+  `text-widows` show nothing on the lane's routes after the High Striker fix. `landscape-check` shows Start below the viewport on
+  the mini-games (recorded as a height limit).
 
 - 2026-11-24 about 20:00 UTC (features lane, on `main` at a93b425, after the store changes in this session): 279 routes,
   no page errors, exit 0 under `SMOKE_STRICT=1`, 12 routes at once, run in the background with `PROGRESS` in the scratchpad.
