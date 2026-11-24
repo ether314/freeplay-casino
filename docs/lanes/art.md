@@ -228,6 +228,18 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 320 px: the goal and net, the keeper on the line, the ball on the spot and the pitch read clearly, and the text sits below. Decision: keep the Penalty Shootout at 320 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the 1 to 50 grid and the pick count read clearly. The top-right bulb is cut by the board edge, which is the games lane's Keno note in REVIEW.md. Decision: keep the Keno picture.)
 - [x] (done 2026-11-24, by eye at 1280 px: the three stat cards, the Start card and the rules fit comfortably at desktop width. Decision: keep the Stack Tower at 1280 px.)
+- [x] (done 2026-11-24, by eye at 320 px: the wheel reads with its numbers and the green zero, the spin control sits in the centre, and the bet table starts below. Decision: keep the roulette at 320 px.)
+- [x] (done 2026-11-24, by eye at 320 px: the three dice on the felt, the small and big bets with the single faces in a four-column grid, and the chips and stake read clearly. Decision: keep Sic Bo at 320 px.)
+- [x] (done 2026-11-24, by eye at 320 px: the three reel slots and the free-spin prompt read clearly, but the pays pills wrap to uneven heights; that is the games lane's, now at 320 px in REVIEW.md. Decision: keep the picture.)
+- [x] (done 2026-11-24, by eye at 1280 px: the three picks, the draw circles, the bet row and the Draw button are clear and centred, with the rules below. The draw slots are the games lane's, already in REVIEW.md. Decision: keep Two From the Bag at 1280 px.)
+- [x] (done 2026-11-24, by eye at 1280 px: the score, lives and best cards, the Start card and its rules read clearly, and the layout is centred. Decision: keep Gem Catch at 1280 px.)
+- [x] (done 2026-11-24, by eye at 1280 px: the 7 x 7 grid, the six pick circles, the draw area and the Draw button read clearly and sit centred. Decision: keep Lucky Numbers at 1280 px.)
+- [x] (done 2026-11-24, by eye at 320 px: the reels show their gems, bars and stars, and the Spin control and balance are clear. The GEM RUSH plaque sits over the top rim with a lamp at each corner, which reads as the design rather than a fault. Decision: keep the Gem Rush cabinet at 320 px.)
+- [x] (done 2026-11-24, by eye at 1280 px: the heroines and the queen sit clearly on their circles in the reel window, the PRETTY GIRLS plaque is clean, and the copy and buttons sit below. Decision: keep the girls at 1280 px.)
+- [x] (done 2026-11-24, by eye at 1280 px: the plaque sits on one line, the bulb ring runs round the gold frame, and the reels show their gems, bars and 7s clearly. Decision: keep the Gem Rush 3D HD cabinet at 1280 px.)
+- [x] (done 2026-11-24, by eye at 1280 px: the VAULT RUSH 3D plaque, the frame and the reels with their rubies, crowns, coins and 7 read clearly. Decision: keep the Vault Rush cabinet at 1280 px.)
+- [x] (done 2026-11-24, by eye at 1280 px: the GEM RUSH 3D plaque, the bulb-ring frame and the reels (hearts, gold bars, gems, drops and a 7) read clearly. Decision: keep the Gem Rush 3D cabinet at 1280 px.)
+- [x] (done 2026-11-24, by eye at 320 px: the five safe-roll picks stack one to a row, the five step boxes sit as four and one, and the chips read clearly. Decision: keep Dice Climb at 320 px.)
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
