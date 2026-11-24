@@ -187,6 +187,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: the lobby's tiles between 481 and 849px put PLAY under the blurb
+
+- Between 481 and 849px a lobby tile had its PLAY button beside its title, which left the title a narrow column: at 600px 108 of the 185 wrapping titles had one word alone on a third line ("European Roulette / Boost" in three lines). PLAY sits under the blurb now, as it already does from 850px, so each title has the whole tile. At 600px that leaves 3 such titles; at 768px none wraps to a lone word.
+- **Change:** `css/app.css` (the tile's single-column band from 481px to 849px; the blurb keeps four lines so the PLAY buttons stay level in each row).
+- **Checked:** the PLAY buttons are level in every row at 600, 768 and 1024px (spread 0); the audit is clean at 320, 390, 600 and 768px (256 game screens and the lobby each).
+
 ## UI lane: Repeat Roll's and Top Die's picks sit three to a row on wide screens
 
 - Repeat Roll's six roll counts and Top Die's six faces left one pick alone on the second row from 1024px up ("7 rolls" and "Highest 6" by themselves). They sit three to a row, centred, from 961px.

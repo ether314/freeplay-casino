@@ -670,6 +670,15 @@ body .game.gemstack .gs-screen { touch-action: none; }
   .tile-title { min-height: 3em; }
   .tile-play { grid-row: 3; grid-column: 1; justify-self: start; }
 }
+/* Between 481 and 849px the lobby tile's PLAY sits beside its title, which left the title a narrow column: at 600px 108 of the 185
+   wrapping titles had one word alone on a third line. PLAY moves under the blurb (as it already does from 850px), and the title has the
+   whole tile. */
+@media (min-width: 481px) and (max-width: 849px) {
+  .tile-info { grid-template-columns: 1fr; }
+  .tile-title { min-height: 3em; }
+  .tile-play { grid-row: 3; grid-column: 1; justify-self: start; }
+  .tile-blurb { min-height: 4em; }
+}
 /* the Mines grid is square and 380 px wide at most: on a screen shorter than about 900 px it is also limited by the height left for the
    controls below it (its Start button was 68 px below a 768 px screen) */
 body .mn-grid { width: min(380px, 92vw, calc(100vh - 470px)); }
