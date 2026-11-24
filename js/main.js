@@ -76,6 +76,7 @@ import * as repeatRoll from './games/repeatroll.js';
 import * as repeatRollBoost from './games/repeatroll-boost.js';
 import * as topDie from './games/topdie.js';
 import * as topDieBoost from './games/topdie-boost.js';
+import * as blackjackBoost from './games/blackjack-boost.js';
 import * as fivecard from './games/fivecard.js';
 import * as fivecardBoost from './games/fivecard-boost.js';
 import * as pickbox from './games/pickbox.js';
@@ -265,6 +266,7 @@ const GAMES = [
   { id: 'gem3d', name: 'Gem Rush 3D', cat: 'slots', blurb: 'Real 3D drum reels \u00b7 10 lines \u00b7 wild & scatter', mod: gem3d, art: lobby.artGem3d },
   { id: 'vaultrush', name: 'Vault Rush', cat: 'slots', blurb: 'Hold & Win respins · 4 jackpots', mod: vault3d, art: lobby.artVault },
   { id: 'blackjack', name: 'Blackjack', cat: 'table', blurb: '6 decks · pays 3:2 · double down', mod: blackjack, art: lobby.artBlackjack },
+  { id: 'blackjackboost', name: 'Blackjack Boost', cat: 'bonus', blurb: 'Player-favored · 6 decks · naturals pay 2.2:1 · 102% return', mod: blackjackBoost, art: lobby.artBlackjack },
   { id: 'roulette', name: 'European Roulette', cat: 'table', blurb: 'Single zero · all the classic bets', mod: roulette, art: lobby.artRoulette },
   { id: 'rouletteboost', name: 'European Roulette Boost', cat: 'bonus', blurb: 'Player-favored · single zero · 102% return', mod: rouletteBoost, art: lobby.artRoulette },
   { id: 'dice', name: 'Dice Roll', cat: 'table', blurb: 'Pick your odds · 1 to 100 · 96% return', mod: dice, art: lobby.artDice },
@@ -545,6 +547,7 @@ TRACK_FOR.repeatroll = 'lounge';
 TRACK_FOR.repeatrollboost = 'lounge';
 TRACK_FOR.topdie = 'lounge';
 TRACK_FOR.topdieboost = 'lounge';
+TRACK_FOR.blackjackboost = 'lounge';
 TRACK_FOR.gemswap = 'gem';
 TRACK_FOR.penalty = 'vault';
 TRACK_FOR.lottery = 'lounge';

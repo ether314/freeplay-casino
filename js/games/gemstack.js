@@ -167,7 +167,7 @@ export function mount(root) {
     score = tower.length;
     scoreEl.textContent = String(score);
     spark(b.position.x, b.position.y, c, 14);
-    sfx(score % 5 === 0 ? 'chime' : 'stop');
+    sfx(score % 5 === 0 ? 'chime' : 'coin'); // a landed block is a win (it raises the tower and glows): a result sound, not the thud
     resultGlow(root, 2, 1); // a block that lands raises the tower a level: a win glow (one line, games lane)
     if (perfect) {
       popups.push({ text: 'Perfect!', x: b.position.x, y: b.position.y - BLOCK_H, life: 1 });

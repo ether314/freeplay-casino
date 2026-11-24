@@ -39,14 +39,14 @@ Now in place:
 Open:
 - Item 83: a separate sound for each sin's seal (needs a small games-lane change in the slot kit).
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
-- Item 113 and 114: this section (done by the rewrite) and an audit of the changelog against the feel lane's commits.
+- Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
 three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and pachinko have no result cue, by decision.
 
 ## Checks index (run from the repo root)
 
-One command runs the 28 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 31 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -73,6 +73,10 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `controlsound.cjs` | `node tools/playtest/controlsound.cjs` | a bet amount press plays one click; the M key turns the sound off and on with one toast each | about 10 s |
 | `storerounds.cjs` | `node tools/playtest/storerounds.cjs` | two big wins 100 ms apart show one banner and one fanfare; a round adds bet and win to the chip ledger | about 10 s |
 | `showerclean.cjs` | `node tools/playtest/showerclean.cjs` | the coin shower's canvas is removed within six seconds; none is drawn under reduced motion | about 15 s |
+| `showertaps.cjs` | `node tools/playtest/showertaps.cjs` | the coin shower's canvas passes taps through (pointer-events none), so a tap reaches the control beneath | about 10 s |
+| `choicestick.cjs` | `node tools/playtest/choicestick.cjs` | the music and sound-effect choices survive a reload | about 10 s |
+| `duckdialog.cjs` | `node tools/playtest/duckdialog.cjs` | the sound is ducked while the break or limit dialog is open, and returns when it closes | about 10 s |
+| `bannerduck.cjs` | `node tools/playtest/bannerduck.cjs` | the music steps back to 30% under a big-win banner and returns | about 10 s |
 | `turbospeed.cjs` | `node tools/playtest/turbospeed.cjs` | a Turbo spin takes about 0.44 of a normal one (the README says about half) | about 20 s |
 | `loopfade.cjs` | `node tools/playtest/loopfade.cjs` | a new loop fades in from silence over about 0.7 s, and the old loop fades out when the route changes and is removed | about 10 s |
 | `gemtunes.cjs` | `node tools/playtest/gemtunes.cjs` | Gem Rush plays a different tune on different opens (ten opens, at least two titles) | about 40 s |
@@ -706,14 +710,49 @@ Open, in order:
 150. DONE (2026-11-23): Gem Rush picks a tune at random on each open. `tools/playtest/gemtunes.cjs`: ten fresh opens gave four titles (Star Scatter
     Stomp, Jackpot Swing, Velvet Crown, Crown Rush).
 
-151. OPEN: refresh the full-lobby coverage record after items 144 to 150. Run `feelcover.cjs` over the 196 lobby routes in five batches (40, 40, 40,
-    40, 36 ids, from the `id:` entries in `js/main.js`). Write the counts and the exempt list into item 111's record. Check: no new gaps against
-    item 111 (none), or each new one is named and fixed or listed under Blocked.
+151. DONE (2026-11-23): the lobby coverage record refreshed after items 144 to 150. `feelcover.cjs` over all 196 routes in five batches (40, 40, 40,
+    40, 36): no undriven route, no gap that repeats. Batch 01 flagged fourfacesboost and gemstack once each; both passed on a rerun (their sounds
+    and glows depend on a timer or a bust inside the six rounds). Exempt, with reasons: bingo, coin pusher, pachinko.
+
 152. DONE (2026-11-23): the whole lobby through the smoke test after items 144 to 150. `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1` in five batches (40, 40,
     40, 40, 36): 196 routes, no page or console error.
 
 153. DONE (2026-11-23): both halves of the loudness guard after the gain changes. `TRACKS_PART=1` (14 loops) and `TRACKS_PART=2` (14 loops) both exit 0:
     every loop is in the band (0.216 for Velvet Table to 0.333 for Wheel Spin; the lobby 0.291, reported only).
+154. DONE (2026-11-23): a landed gem stack block plays a win-type sound. Decision: a landing plays `coin` (a result sound), and the `chime` still rings
+    every five levels; the `stop` thud is gone from the landing (`js/games/gemstack.js`, one line, games lane). Three `feelcover.cjs` runs: coin and
+    chime-free win glows (8 to 10 each), no gaps. The sound is for the listening review.
+
+155. DONE (2026-11-23): fourfacesboost is driven reliably. Its controls are the die faces (⚀ to ⚅) and a Roll button: the driver now picks one face
+    per round, cycling through all six, before the roll. Three runs pass, with a win or a loss each time (a random roll: four wins and four
+    losses in one run, eight glows each).
+
+156. DONE (2026-11-23): the State section's open list matches the backlog. It listed items 113 and 114 (both finished) and did not list 83 and 94 in
+    the same form; it now lists the open items, and this line is the check.
+157. DONE (2026-11-23): the big-win banner reads at phone width. A screenshot at 390 px (scratchpad, `phone390-banner.png`): the title "BIG WIN" is
+    whole, the banner is the full width, and the page does not scroll sideways (scroll width 390, viewport 390). One observation, not changed: the
+    coin shower (z-index 75) draws over the banner for its first second or so, so coins cross the amount, which is still readable in the frame.
+    Moving the banner above the shower is a visual call for the ui lane's `css/app.css` (the `.bw` layer), so it is recorded here, not made.
+
+158. DONE (2026-11-23): the coin shower does not block taps. `tools/playtest/showertaps.cjs`: the shower's canvas has `pointer-events: none`, so a tap
+    during a 10x shower reaches the control beneath. Reported, not judged: the big-win banner is a separate layer that closes on a tap (`js/fx.js`,
+    `onclick: close`), so it covers the screen for its few seconds by design.
+159. DONE (2026-11-23): the big-win amount is not crossed by coins. Decision: the banner sits above the shower. `css/motion.css` (the feel lane's file,
+    loaded after `app.css`) sets `.bw { z-index: 80 }`, above the shower's 75; the banner's dark layer dims the coins behind it. The phone-width
+    screenshot (`phone390b-banner.png` in the scratchpad) shows "₿45.00" whole. Observation for the features and ui lanes, not changed here: two
+    achievement toasts that unlock together stack on top of each other at the bottom of the screen.
+
+160. DONE (2026-11-23): the listening-review items are complete. REVIEW.md's Sound section has an unchecked line for each new cue: the music loops, the
+    Hold & Win payout rattle, the arcade results, and the memory, Gem Stack and Gem Swap glows. The Gem Stack line now says the landing plays a coin
+    (item 154). None is ticked.
+161. DONE (2026-11-23): the music and sound choices are remembered. `tools/playtest/choicestick.cjs`: music off and effects on, a reload keeps both.
+
+162. DONE (2026-11-23): the sound quiets during a dialog. `tools/playtest/duckdialog.cjs` seeds a break, loads the lobby, and reads `isDucked()` (a
+    read-only helper added to `js/audio.js`): true with the lock dialog open, false after "Back to lobby". The reality-check dialog uses the same duck.
+163. DONE (2026-11-23): the one-command runner has every quick check in the index. `tools/playtest/feelall.sh` now runs 31 scripts, the same 31 as the
+    quick rows of the Checks index (choicestick, duckdialog and showertaps were missing; bannerduck was in the runner but not the index).
+164. OPEN: the runner's measured time goes in the Checks index. `bash tools/playtest/feelall.sh` on the tree, timed. Check: the time is written in the
+    index's note, and every one of the 31 prints PASS.
 
 ## Changes to goal
 
