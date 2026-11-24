@@ -430,16 +430,20 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    are opened, and their Close button (or the dialog's last control) is checked to be inside the viewport or inside a dialog that scrolls. Each
    route that fails is printed and recorded here, and fixed in `css/app.css` if the fix is a few pixels.
 
-## Section 101 backlog (2026-11-24: a compact top bar on short phones, so the main action comes into view on more landscape screens; the audit and the landscape check run after it; take them in order)
+## Section 101 backlog (2026-11-24: a compact top bar on short phones, measured first: it would not bring the action into view, so it is not made; the lobby is then read at landscape size; take them in order)
 
-1. **A compact top bar for short viewports.** Baseline: `landscape-check.cjs` lists 484 routes whose main action is below the viewport at 844 by
+1. **DONE 2026-11-24, not changed: a compact top bar for short viewports.** Measured first, at 844 by 390 px: the top bar is 105 px tall (two rows at this width), and the game header adds about 50 px. The dice Roll sits 886 px down the page, the slots Spin 952 px, the roulette Spin 1043 px. A compact bar would save about 50 px, which leaves the Roll about 450 px below the viewport's edge, so the count would not change. The premise did not hold, and the bar stays as it is. The landscape limit is the height of the games' stages, not the header. Original plan, for the record: Baseline: `landscape-check.cjs` lists 484 routes whose main action is below the viewport at 844 by
    390 or 667 by 375 px. Change: at `max-height: 500px` the top bar drops its "Session" pill and tightens its padding and the balance pill, in
    `css/app.css` only, so the header takes less height on a phone held sideways. Check, as written: the count after the change is written here
    with the before count; the portrait layout is not changed (the rule sits in a `max-height` query, and the portrait audit is run in item 2).
-2. **The full audit after item 1.** Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all-audit5.txt` run as a direct background
+2. **NOT NEEDED: the full audit after item 1 (item 1 made no change).** Original check, for the record: `node tools/ui/audit.cjs all --report <scratchpad>/all-audit5.txt`, recorded here. `node tools/ui/audit.cjs all --report <scratchpad>/all-audit5.txt` run as a direct background
    command, reporting `ALL: clean` with its counts, recorded here.
-3. **The landscape check after item 1.** Check, as written: `node tools/ui/landscape-check.cjs` run again: sideways stays at 0, the Close count stays at
+3. **Person check, moved to REVIEW.md (done in the same commit as item 4).** A phone held sideways is a check only a person can do on a real phone, so it goes in `REVIEW.md` as an unchecked item (the measured numbers from section 100 are in its line). It does not block the lane. Original check, for the record: `node tools/ui/landscape-check.cjs` run again after item 1. `node tools/ui/landscape-check.cjs` run again: sideways stays at 0, the Close count stays at
    0, and the main-action count is written here against the baseline of 484. A rise in any count is explained or fixed.
+
+4. **MEASURED 2026-11-24, a person's call: the lobby at landscape phone sizes.** No sideways scroll at 844 by 390 or 667 by 375 px. The first game tile starts 1104 px down at 844 by 390 (1493 px at 667 by 375), after the hero and the filters, so no game's PLAY line is in the first screen. Portrait is the same kind of stack (REVIEW.md puts the list at 1417 px at 390 by 844). Whether a shorter hero on short screens is wanted is for the owner: it is written as an unchecked line in `REVIEW.md`, not changed here. Check, as written: at 844 by 390 px and 667 by 375 px, the lobby (`#/`) has no sideways scroll, and the
+   first screen shows at least one game tile with its PLAY line and the filter chips reachable. Measured with a script first; any fault is fixed in
+   `css/app.css` and the count written here.
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -849,6 +853,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 101: the compact top bar was measured first and not made (the Roll is 886 px down, so a 50 px bar saving cannot bring it in); the lobby at landscape sizes measured (first tile at 1104 px, no sideways scroll); the phone-held-sideways person check is an unchecked REVIEW.md line. No open landscape items remain in the lane; section 102 next.
 - 2026-11-24: Section 100 done: landscape phones at 844 by 390 and 667 by 375 px over 256 routes: sideways 0; Close out of reach 0 of 540 dialogs; main action below the viewport on 484 of 512 screens (a limit of the phone's height, recorded). Section 101 written: a compact top bar for short viewports, then the audit and the landscape check again.
 - 2026-11-24: Section 99 closed (items 1 to 3, shipped as f232050). Section 100 written (landscape phones: sideways scroll, the main action, the dialogs' Close buttons). Starting item 1.
 - 2026-11-24: Section 99 done: items 1 to 3. Scans after the 13 px change: all clean; the fold list gained `gem3d` by 1 px and moved four table games down by 2 to 21 px (accepted, recorded in item 3). Full audit clean.
