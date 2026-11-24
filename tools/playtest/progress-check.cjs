@@ -868,6 +868,43 @@ async function main() {
     soakProblems.slice(0, 4).join('\n        '),
   );
 
+  // 39. Games most played first, the chip ledger newest first, and session XP counts only the XP earned since this load.
+  const order = await loadModule(JSON.stringify({ ...base, xp: 40 }));
+  order.setCurrentGame('slots');
+  order.placeBet(100);
+  order.finishRound();
+  order.finishRound();
+  order.setCurrentGame('dice');
+  for (let i = 0; i < 3; i++) {
+    order.placeBet(100);
+    order.finishRound();
+  }
+  order.setCurrentGame('keno');
+  for (let i = 0; i < 3; i++) {
+    order.placeBet(500);
+    order.finishRound();
+  }
+  const gameOrder = order.getGameStats().map((g) => g.id).join(',');
+  order.setCurrentGame(null);
+  order.payout(250);
+  const orderLedger = order.getHistory();
+  const sessionBefore = order.sessionXp();
+  const xpNow = order.getState().xp;
+  const reloadedOrder = await loadModule(mem.get(KEY));
+  const orderOk =
+    gameOrder === 'keno,dice,slots' &&
+    orderLedger[0].k === 'win' &&
+    orderLedger[0].a === 250 &&
+    orderLedger[1].k === 'bet' &&
+    sessionBefore > 0 &&
+    sessionBefore === xpNow - 40 &&
+    reloadedOrder.sessionXp() === 0;
+  check(
+    'games most played first, the ledger newest first, and session XP counts only this load',
+    orderOk,
+    JSON.stringify({ gameOrder, newest: orderLedger[0], before: orderLedger[1] && orderLedger[1].k, sessionBefore, xpNow, reloaded: reloadedOrder.sessionXp() }),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }
