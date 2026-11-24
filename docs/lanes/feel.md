@@ -640,6 +640,13 @@ Open, in order:
 126. DONE (2026-11-23): the loudness guard runs in two foreground halves. `TRACKS_PART=1 node tools/playtest/tracks.cjs --all` (14 loops, 4 min 11 s)
     and `TRACKS_PART=2` (14 loops): together the 28 loops, each once. Half 2 put Pattern Dice at 0.351, on the band's edge; its gain is now 1.25
     (0.311 on the next run). Both halves pass.
+127. DONE (2026-11-23): one spin sound per spin on the slot machines. `tools/playtest/spinsound.cjs` presses Spin once on each of six machines
+    (slots, slotsboost, vaultrush, vaultboost, gem3d, gemhd) and counts the `spin` calls in the sound log 300 ms later: one each. It does not
+    count a spin on a stopped reel; the stop sound is `stop`, separate.
+
+128. DONE (2026-11-23): the lobby's hover tick fires once per tile entered. `tools/playtest/hovertick.cjs` moves the mouse across three tiles (three
+    ticks) and then within the last one (none). The tiles sit below the first screen, so the check scrolls each into view first.
+
 129. DONE (2026-11-23): one stop sound per reel. `tools/playtest/stopcount.cjs` spins each of the six slot machines once and counts the stop calls
     after the spin settles: five on each, matching the five reels (the `.reel` elements on the two 2D machines; the slot kit's five on the four
     machines that draw their reels on a canvas, recorded as `kit`).
@@ -684,6 +691,12 @@ Open, in order:
 
 145. DONE (2026-11-23): the coin shower leaves no canvas behind. `tools/playtest/showerclean.cjs`: a 10x round draws its shower (two canvases
     during it), and none is left six seconds later; with reduced motion no shower canvas is drawn at all.
+146. DONE (2026-11-23): two big wins in quick succession show one banner. `tools/playtest/storerounds.cjs`: two 10x rounds in the same tick give one
+    BIG WIN banner and one `big` fanfare, because the watcher merges them. (A pair of rounds spaced by a timer was not reliable: on a busy
+    page the 100 ms wait took about 400 ms, and a second big win more than 300 ms after the first is allowed to announce, as designed.)
+
+147. DONE (2026-11-23): the chip history records each round. The same check: a round at 5.00 back on 7.50 adds `bet` 500, then `win` 750.
+
 148. DONE (2026-11-23): a new loop fades in, not cut in. `tools/playtest/loopfade.cjs` measures the level: 0.035 in the first 300 ms after a loop
     starts, 0.21 at 1 second. (The bus gain reads its scheduled target at once, so the fades are measured from the level; `trackState()` in
     `js/audio.js` lists the loops still playing, for the test.)
