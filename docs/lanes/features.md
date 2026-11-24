@@ -45,6 +45,11 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Default order on the Arcade table.** A "Default order" button clears the Best or Plays sort and puts the rows back in
+      list order. Check: after two clicks on Best, "Default order" restores the first row to Whack-a-Gem and clears aria-sort.
+- [ ] **Achievement XP this week.** The achievements line says how much XP the achievements unlocked this week paid ("20 XP
+      from achievements this week"). Check: seeded unlocks now (10 XP each, first-round and first-win) show that line; a
+      30-day-old unlock adds nothing.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
