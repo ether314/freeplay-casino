@@ -191,7 +191,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 1280 px: the wheel sits to the left with the spin button and prompt beside it, and the full bet table below reads clearly with its numbers, colours and outside bets. Decision: keep the desktop roulette.)
 - [x] (done 2026-11-24, by eye at 320 px: the six lanes with their numbered horses, the six colour-coded picks, the chips and the bet controls all fit and read clearly. Decision: keep the Horse Race at 320 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the five picks wrap onto two rows, and the track and finish line read clearly. The track is empty before the race, the games-lane note already in REVIEW.md. Decision: keep the Marble Race at 320 px.)
-- [ ] Crash at 1280 px, by eye: the multiplier scene and the controls at desktop width (`tools/ui/audit.cjs shots --ids crash --widths 1280 --count 1`). Read the scene against the controls, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 1280 px: the 1.00x scene sits above the controls, and the auto cash-out row fits on one line, so the wrap in REVIEW.md is a phone-width matter only. Decision: keep the Crash screen at 1280 px.)
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
