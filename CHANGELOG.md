@@ -37,6 +37,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `artMines` in `js/lobby.js` (the shared lobby file; one function, minimal) and a scoped rule in `css/scene.css`. The lobby and Mines fingerprint baselines were refreshed. The lobby's extra height comes from main's two new boost tiles (Mines Boost and Keno Boost), not from this change.
 - Checked: the Mines and Mines Boost tiles at 390 px against the game's board, the Mines route at 390 px, the contrast audit (clean at 390 and 1280 px), and the layout audit on the lobby and both Mines routes. Not checked: a tablet width.
 
+## Art lane: the Blackjack tile's cards have depth
+
+- The two cards on the Blackjack tile have a stacked edge and a light sheen, so they read as cards rather than flat boards. The rank and the suit stay as text, crisp at any size.
+- Change: `css/scene.css` (the `.art-bj .mini-card` edge and sheen, at the end of the file).
+- Checked: `node tools/ui/audit.cjs --ids blackjack --widths 320,390` is clean; the contrast audit is clean across 508 screens.
+
 ## Art lane: the Roulette tiles show a 3D wheel
 
 - The European Roulette and Roulette Boost tiles show a 3D wheel, rendered in Blender (`tools/assets/roulette-wheel.py`, `assets/machine/roulette-wheel.webp`): 37 pockets in the real order, a gold rim and a gold hub. It keeps the flat wheel's size and its hover spin.
@@ -1859,6 +1865,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).
+- **Quick Draw's best with its average:** the header's best reads "515 (about 85 ms)", as the Arcade table does. Checked by `features.cjs` (reactionlabel and the reaction best-survives check) and the layout audit (clean across the lobby and 252 game screens).
 - **Today's pick on the lobby tile:** the tile of today's pick carries a "Today's pick" pill on its picture, top right, so the daily bonus shows in the lobby. Only that tile has it. Checked by `features.cjs` (picktile: only today's pick tile has the pill, and it sits inside the picture) and the layout audit (clean across the lobby and 236 game screens).
 - **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.

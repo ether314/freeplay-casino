@@ -143,6 +143,7 @@ of a few minutes.
   every commit, name the files you add, and do not `git add -A` blind.
 - Before re-running a sweep, `git diff --stat <last swept commit>..origin/main`. If nothing it covers changed, skip it.
 - Write one line per pass in your lane notes. A paragraph per pass makes the file unreadable within a day.
+- A check piped into `tail` or `head` exits 0 whatever it found: `node tools/ui/audit.cjs ... | tail -1 && git commit` commits on a failing audit. Run the check on its own, read its exit code, and only then commit or ship.
 
 ### Layout audit (any lane)
 

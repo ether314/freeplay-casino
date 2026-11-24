@@ -171,7 +171,7 @@ const scenarios = {
     t.check('best saved and counted once', typeof st.arcade.best.reaction === 'number' && st.arcade.counts.reaction === 1, JSON.stringify(st.arcade));
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(400);
-    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String(st.arcade.best.reaction));
+    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === `${st.arcade.best.reaction} (about ${600 - st.arcade.best.reaction} ms)`);
   },
 
   async catch(t) {
@@ -1867,6 +1867,13 @@ const scenarios = {
     const one = await t.page({ seed: { arcade: { best: { stack: 1 }, plays: 1, counts: { stack: 1 } } } });
     await open(one, t.base, '#/stack');
     t.check('a best of 1 reads "1 slab"', ((await one.locator('.mg-best').textContent()) || '').trim() === '1 slab', await one.locator('.mg-best').textContent());
+  },
+
+  async reactionlabel(t) {
+    // Quick Draw's header names its best with the average: 515 is about 85 ms.
+    const page = await t.page({ seed: { arcade: { best: { reaction: 515 }, plays: 1, counts: { reaction: 1 } } } });
+    await open(page, t.base, '#/reaction');
+    t.check('a best of 515 reads "515 (about 85 ms)" before any play', ((await page.locator('.mg-best').textContent()) || '').trim() === '515 (about 85 ms)', await page.locator('.mg-best').textContent());
   },
 
   async dailybonus(t) {
