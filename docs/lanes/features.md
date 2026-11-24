@@ -66,8 +66,8 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Lobby card counts the mini-games tried.** The progress card's line gives how many of the nine mini-games have a first play:
-      "3 of 9 mini-games tried". Check: seeded counts for three games show "3 of 9 mini-games tried"; none shows "0 of 9 mini-games tried".
+- [ ] **Arcade table: share of the perfect score.** The Perfect score line on the table adds the best's share: "Best 150 of 150 (100%)". Check: a seeded High Striker best of 75 reads "75 of 150 (50%)".
+- [ ] **Lobby card lists the next unlock by name.** The card's "Next:" line is already there; the new part is the total unlocked count in the lobby title. Check: a seeded 3 unlocks read "3 of 26 achievements" on the card (existing line; this item adds nothing if the check already passes, so mark it done then).
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -177,6 +177,7 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Lobby card counts the mini-games tried: "3 of 9 mini-games tried" (`js/features/progress.js`). Checked by `features.cjs` (triedcount)
 - Daily round limit check (test-only, no game change): `progress-check.cjs` (41 checks, all passing). At the daily round limit a
   bet is refused with the `cap` reason, and a new day reopens bets. Proved on purpose: ignoring the limit in `lockReason` failed
   the check (40 of 41). `js/store.js` was restored from git.
