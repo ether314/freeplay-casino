@@ -297,6 +297,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: focus goes to the new screen when a game opens or the lobby returns
+
+- After opening a game (or going back to the lobby) with the keyboard, focus used to be lost to the top of the page. It now lands on the screen's heading, so the next Tab continues from the new screen. Every arcade game's title is also a level-one heading now.
+- **Change:** `js/main.js` (the router focuses the screen's heading), `js/minigames/frame.js` (the arcade title's role), `css/app.css` (no outline on that programmatic focus).
+- **Checked:** focus reads the game's name after opening it, and the lobby's heading after the Lobby link; the layout audit is clean on Dice, Whack-a-Gem and the lobby.
+
 ## UI lane: screen readers announce toasts and the result lines
 
 - A screen reader did not announce the toasts ("+10 XP for ...") or a game's result line ("You win ₿10"). They are announced politely now, without moving focus.

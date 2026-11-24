@@ -590,13 +590,17 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    the screen uses) is found and its live attribute read. A result line that is not announced is given `aria-live="polite"` in its own file, or in
    `css/app.css` if it is a class; the count before and after is written here.
 
-## Section 110 backlog (2026-11-24: moving between screens without a page load: where focus lands after a game opens and after its Lobby link, and whether each screen has one heading; take them in order)
+## Section 110 backlog (2026-11-24: moving between screens without a page load: where focus lands after a game opens and after its Lobby link, and whether each screen has one heading; both done)
 
-1. **Focus moves to the new screen.** Check, as written: a script at 390 by 844 px focuses a game tile in the lobby and presses Enter, then reads
+1. **DONE 2026-11-24: focus moves to the new screen.** Before: after Enter on the Dice tile, and after the Lobby link, focus was on `body`. After: the
+   router (`js/main.js`, `route()`) focuses the screen's `h1` with `preventScroll` (or the screen), so focus reads \"Dice Roll\" after the game opens and the
+   lobby's heading after the link; the outline is off for that programmatic focus (`css/app.css`). Check, as written (kept): a script at 390 by 844 px focuses a game tile in the lobby and presses Enter, then reads
    `document.activeElement`; the same after the game's `← Lobby` link is pressed. Focus must be on the new screen's heading or on `main` (a single-page
    change would otherwise leave it on a removed element, which is `body`). A focus that lands on `body` is fixed in `js/main.js` (`route()`: focus the
    screen's heading, or `main` with `tabindex="-1"`), and the readings before and after are written here.
-2. **One heading per screen.** Check, as written: each route at 390 px has exactly one `h1` (visible, or the visually hidden one). A route with none or with
+2. **DONE 2026-11-24: one heading per screen.** Before: 249 routes had one `h1`, and 9 had none (the arcade mini-games, whose title is an `h2` built by
+   `js/minigames/frame.js`). After: the frame's title carries `role="heading" aria-level="1"`, so it is the screen's level-one heading and keeps its look;
+   258 of 258 screens (the lobby included) have exactly one. Check, as written (kept): each route at 390 px has exactly one `h1` (visible, or the visually hidden one). A route with none or with
    two is printed and recorded; the lobby's heading is the brand. The count is written here.
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
@@ -1102,6 +1106,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 110 done: focus moves to the new screen's heading on each route change (was body); one level-one heading on all 258 screens (the arcade frame's title given role heading, aria-level 1). Layout audit clean on Dice, Whack-a-Gem and the lobby. Section 111 next.
 - 2026-11-24: Section 109 closed (shipped as 66de515). Section 110 written (focus after moving between screens; one heading per screen). Starting item 1.
 - 2026-11-24: Section 109 done: landmarks present (no change); toasts in one polite status region (js/ui.js); result and message lines polite through the shared helper h() (three checked, 123 class names covered). Layout audit clean on the three games and the lobby. Section 110 next.
 - 2026-11-24: Section 108 closed (shipped as 5be0bbd): the filter tabs answer the arrow keys; the skip link is the first stop (44 px). Section 109 written (landmarks, toasts, the game result as a live region). Starting item 1.
