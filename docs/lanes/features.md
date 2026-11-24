@@ -64,9 +64,10 @@ specifics:
 Each item is one cycle and names the check that proves it.
 
 
-- [ ] **Soak with a reload after every action.** The 60-day soak reloads the save once a day. Check: `progress-check.cjs`
-      reloads the saved text after every action of the same soak (the same random play, seeded), and compares each with the
-      live state. A field that an action changes without saving fails here. No screen change.
+- [ ] **Soak with transfers and resets.** In the same 60-day soak, every ten days the progress is exported and imported into a
+      fresh save, and every twenty days progress is reset. Check: after each export and import, the receiving save's XP and
+      lifetime counters are at least the sender's; after each reset, XP is 0 and the balance, `stats`, `games` and achievements
+      are kept. `progress-check.cjs`. No screen change.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -174,6 +175,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Per-action soak reload (test-only, no game change): the 60-day soak now reloads the saved text after every action and compares
+  it with the live state (`progress-check.cjs`, 38 checks, about six seconds). Proved on purpose: deleting the save from
+  `setRoundCap` failed it at once ("roundCap: 106 vs 193").
 - Soak check (test-only, no game change): `progress-check.cjs` (38 checks, all passing, about one second). Sixty simulated days of
   random play through the store's own calls, with the clock replaced for the run and restored after. Each day the saved state
   loads back unchanged, the fields stay usable, the history stays at most 200, and the lifetime counters never fall. The run must
