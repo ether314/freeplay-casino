@@ -231,6 +231,9 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 320 px: the wheel reads with its numbers and the green zero, the spin control sits in the centre, and the bet table starts below. Decision: keep the roulette at 320 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the three dice on the felt, the small and big bets with the single faces in a four-column grid, and the chips and stake read clearly. Decision: keep Sic Bo at 320 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the three reel slots and the free-spin prompt read clearly, but the pays pills wrap to uneven heights; that is the games lane's, now at 320 px in REVIEW.md. Decision: keep the picture.)
+- [x] (done 2026-11-24, by eye at 1280 px: the three picks, the draw circles, the bet row and the Draw button are clear and centred, with the rules below. The draw slots are the games lane's, already in REVIEW.md. Decision: keep Two From the Bag at 1280 px.)
+- [ ] Gem Catch at 1280 px, by eye: the play field, the basket and the score cards at desktop width (`tools/ui/audit.cjs shots --ids catch --widths 1280 --count 1`). Read the field and the cards, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [ ] Lucky Numbers at 1280 px, by eye: the grid of 49 and the draw area at desktop width (`tools/ui/audit.cjs shots --ids lottery --widths 1280 --count 1`). Read the grid against the draw, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
