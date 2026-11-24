@@ -418,17 +418,28 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    `name-check.cjs`, `dialog-widows.cjs`, `focus-return.cjs`, `title-sizes.cjs`, `fold-check.cjs` and `picture-gap.cjs --min 10` are each run
    once, and each count is written in the log as one line. Any count that changed is explained or fixed.
 
-## Section 100 backlog (2026-11-24: the audit tests only portrait widths, so phones held sideways get a check of their own: no sideways scroll, the main action reachable, and the dialogs' Close buttons in reach; take them in order)
+## Section 100 backlog (2026-11-24: the audit tests only portrait widths, so phones held sideways get a check of their own: no sideways scroll, the main action reachable, and the dialogs' Close buttons in reach; items 1 and 3 done, item 2 measured as a limit)
 
-1. **Landscape phones: no sideways scroll, every route.** Check, as written: `node tools/ui/landscape-check.cjs` opens every route at 844 by 390 px
+1. **DONE 2026-11-24: landscape phones, no sideways scroll.** `node tools/ui/landscape-check.cjs`: 512 screens (256 routes at 844 by 390 and at 667 by 375): 0 sideways. Check, as written (kept for the record): `node tools/ui/landscape-check.cjs` opens every route at 844 by 390 px
    and 667 by 375 px (a phone held sideways), and prints each route whose page scrolls sideways (`scrollWidth` above the viewport width). It
    exits 0 with no rows, or each row is fixed in `css/app.css`, and the count is written here before and after.
-2. **Landscape phones: the main action reachable.** Check, as written: the same script measures the main action button (the one `fold-check.cjs`
+2. **MEASURED 2026-11-24, a limit: landscape phones, the main action reachable.** The same script: the main action sits below the viewport's bottom edge on 484 of the 512 landscape screens. A 375 to 390 px height leaves little after the top bar and the stage, so a player scrolls to reach the action on nearly every screen. That is the height of the phone, not a fault in one game. The fix is a compact top bar for short viewports, which is a layout decision for section 101, item 1. Check, as written (kept for the record): the same script measures the main action button (the one `fold-check.cjs`
    finds) at 844 by 390 px. Each route where the button's top edge is below the viewport is printed as a row; the count is recorded here. The rule
    of section 95 applies: a table game that needs a scroll is recorded as a limit, and no game is changed for a landscape view without a cause.
-3. **Landscape phones: the dialogs' Close buttons in reach.** Check, as written: the "Your numbers" dialog and each Paytable at 844 by 390 px
+3. **DONE 2026-11-24: landscape phones, the dialogs' Close buttons in reach.** 540 dialogs ("Your numbers" and each Paytable at both sizes): 0 Close buttons out of reach after scrolling the dialog into view. Check, as written (kept for the record): the "Your numbers" dialog and each Paytable at 844 by 390 px
    are opened, and their Close button (or the dialog's last control) is checked to be inside the viewport or inside a dialog that scrolls. Each
    route that fails is printed and recorded here, and fixed in `css/app.css` if the fix is a few pixels.
+
+## Section 101 backlog (2026-11-24: a compact top bar on short phones, so the main action comes into view on more landscape screens; the audit and the landscape check run after it; take them in order)
+
+1. **A compact top bar for short viewports.** Baseline: `landscape-check.cjs` lists 484 routes whose main action is below the viewport at 844 by
+   390 or 667 by 375 px. Change: at `max-height: 500px` the top bar drops its "Session" pill and tightens its padding and the balance pill, in
+   `css/app.css` only, so the header takes less height on a phone held sideways. Check, as written: the count after the change is written here
+   with the before count; the portrait layout is not changed (the rule sits in a `max-height` query, and the portrait audit is run in item 2).
+2. **The full audit after item 1.** Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all-audit5.txt` run as a direct background
+   command, reporting `ALL: clean` with its counts, recorded here.
+3. **The landscape check after item 1.** Check, as written: `node tools/ui/landscape-check.cjs` run again: sideways stays at 0, the Close count stays at
+   0, and the main-action count is written here against the baseline of 484. A rise in any count is explained or fixed.
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -838,6 +849,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 100 done: landscape phones at 844 by 390 and 667 by 375 px over 256 routes: sideways 0; Close out of reach 0 of 540 dialogs; main action below the viewport on 484 of 512 screens (a limit of the phone's height, recorded). Section 101 written: a compact top bar for short viewports, then the audit and the landscape check again.
 - 2026-11-24: Section 99 closed (items 1 to 3, shipped as f232050). Section 100 written (landscape phones: sideways scroll, the main action, the dialogs' Close buttons). Starting item 1.
 - 2026-11-24: Section 99 done: items 1 to 3. Scans after the 13 px change: all clean; the fold list gained `gem3d` by 1 px and moved four table games down by 2 to 21 px (accepted, recorded in item 3). Full audit clean.
 - 2026-11-24: Section 99 item 1 done: small text 12 px to 13 px on the lane's classes in app.css (902 to 49 elements under 13 px). Handed on: 33 arcade stat labels (minigames.css, features lane), 14 keno pay pills (keno.css) and 2 blackjack 3D hand labels (bj3d.css), both games lane. Full audit running (item 2).

@@ -172,6 +172,7 @@ of a few minutes.
 - `node tools/ui/focus-return.cjs` opens "Your numbers" and each Paytable at 390 px, closes each with Escape, and checks that focus is back on the control that opened it. It exits 1 on any.
 - `node tools/ui/name-check.cjs` checks that every game screen's heading and Paytable title name the game its lobby tile names. It exits 1 on a mismatch.
 - `node tools/ui/small-text.cjs [--below 11]` counts the visible text under that size at 390 px on every route, and names the classes and sizes that account for it. It is a measurement and exits 0.
+- `node tools/ui/landscape-check.cjs` opens every route at 844 by 390 and 667 by 375 px (a phone held sideways) and prints sideways scroll, a main action button below the viewport, and a dialog whose Close button cannot be reached. The button count is a height limit, recorded rather than fixed.
 - `node tools/ui/dialog-widows.cjs` counts the paragraphs in "Your numbers" and each game's Paytable at 390 px whose last line holds one word. It exits 1 on any.
 - `node tools/ui/picture-gap.cjs [--min 10]` measures the gap above and below each game's picture at 390 px on every route
   that has one, and exits 1 when any is closer than `--min` px. It is a measurement, not part of `all`; it takes about a minute.
