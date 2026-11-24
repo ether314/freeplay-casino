@@ -11,6 +11,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `css/motion.css` (the ring's inset and its breakpoint, one rule: a minimal change to the feel lane's file), `tools/assets/gemrush-ring.py` and both `assets/machine/bulb-ring*.svg` (regenerated), and the new `tools/playtest/bulb-ring.cjs`.
 - Checked: `node tools/playtest/bulb-ring.cjs` passes at 390, 410, 420, 430, 480, 520, 560, 599, 600, 768 and 1280 px. Every straight-edge bulb sits 2 px or more outside the frame, and 96 to 99 % of the bulbs in view read as lit in a screenshot. `gem-rush-machine.cjs` and `motion-reduce.cjs` pass.
 - Also checked: the winning and big-win states at 390 and 1280 px (96 to 98 % of the bulbs in view lit).
+- Fingerprint: the Gem Rush screen (`slots`) was re-recorded in `tools/assets/fingerprints.json` at 390 px, because the ring moved its first screen (read by eye: the ring sits round the frame). No other route's stored picture changed.
 - Guard run: `tools/assets/check-all.cjs` runs the ring check as its `bulb-ring` step, on the quick run and the full run. The check covers 15 widths now (320 px, and 1024 to 1920 px as well).
 - Smaller: each bulb part is one `<use>` placement, so the wide picture is 22.9 KB (was 36.0 KB) and the narrow one 10.3 KB (was 15.9 KB). The drawing matches the old one in place; its edge pixels differ by anti-aliasing (up to 2 levels per channel at the design size).
 - Not checked: a real phone.
