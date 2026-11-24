@@ -979,6 +979,9 @@ function route() {
   const game = GAMES.find((g) => g.id === id);
   if (game) lobby.rememberGame(game.id);
   const page = !game && id === 'progress' ? progress : !game && id === 'arcade' ? arcadePage : !game && id === 'play-money' ? lobby.playMoney : null;
+  // the tab names the screen: the game, or the page (the title was 'Freeplay' on every route)
+  const pageName = !game && id === 'progress' ? 'Your numbers' : !game && id === 'arcade' ? 'Arcade' : !game && id === 'play-money' ? 'Play money' : '';
+  document.title = game ? `${game.name} · Freeplay` : pageName ? `${pageName} · Freeplay` : 'Freeplay';
   current = (game ? game.mod : page || lobby).mount(view, ctx);
   store.setCurrentGame(game ? game.id : null);
   setTrack(trackFor(game ? game.id : '', TRACK_FOR[game ? game.id : page ? (page === arcadePage || page === lobby.playMoney ? 'lobby' : 'progress') : 'lobby']));

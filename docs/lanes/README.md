@@ -174,6 +174,7 @@ of a few minutes.
 - `node tools/ui/small-text.cjs [--below 11]` counts the visible text under that size at 390 px on every route, and names the classes and sizes that account for it. It is a measurement and exits 0.
 - `node tools/ui/landscape-check.cjs [--viewports 320x568]` opens every route at 844 by 390 and 667 by 375 px (a phone held sideways; `--viewports` sets other sizes) and prints sideways scroll, a main action button below the viewport, and a dialog whose Close button cannot be reached. The button count is a height limit, recorded rather than fixed.
 - `node tools/ui/text-widows.cjs` counts the one-word last lines in each screen's paragraphs and hints, the lobby's text, and the titles, at 390, 1280 and 320 px. The lobby's three-word titles are a recorded limit (section 104).
+- `node tools/ui/title-check.cjs` checks that every game route's browser tab title names the game its lobby tile names. It exits 1 on a mismatch.
 - `node tools/ui/dialog-widows.cjs` counts the paragraphs in "Your numbers" and each game's Paytable at 390 px whose last line holds one word. It exits 1 on any.
 - `node tools/ui/picture-gap.cjs [--min 10]` measures the gap above and below each game's picture at 390 px on every route
   that has one, and exits 1 when any is closer than `--min` px. It is a measurement, not part of `all`; it takes about a minute.

@@ -497,6 +497,22 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    rules text under the title) takes three lines or more, and lists the routes. A note over three lines at 320 px is recorded, not changed, unless it
    pushes the main action below the fold of the 320 by 568 px screen, which is then fixed in `css/app.css` if the fix is a few pixels.
 
+## Section 105 backlog (2026-11-24: three things a player meets that no check has covered: the browser tab title on each route, the order in which Tab visits the controls against where they sit on the screen, and the image weight the lobby loads before its first tile; take them in order)
+
+1. **DONE 2026-11-24: the browser tab title names the game on every route.** Measured first: every route's title was "Freeplay". The router in `js/main.js`
+   (`route()`) now sets `document.title` to "<game name> · Freeplay" (or the page's name for Your numbers, Arcade and Play money). `title-check.cjs`:
+   256 game routes, 256 titles naming their game, 0 mismatches; the lobby stays "Freeplay". Check, as written (kept for the record): `node tools/ui/title-check.cjs` opens every route and reads
+   `document.title`; each must contain the lobby tile's name (the same test as `name-check.cjs`, ignoring case and punctuation). The lobby's own title
+   is printed too. A route whose title names something else is printed and fixed where the title is set (the router in `js/main.js`, a minimal change,
+   named in the commit). The count is written here.
+2. **Tab order follows the layout on every game screen at 390 px.** Check, as written: a script at 390 by 844 px takes the visible focusable controls in
+   Tab order and reports each place where a control comes after another that sits more than 40 px lower on the screen (a reading-order break). Routes with
+   a break are printed. A break caused by CSS (`order`, a grid placement, or an absolute position) is fixed in `css/app.css`; one in a game's markup is
+   recorded here as a handoff to the games lane.
+3. **The lobby's image weight before the first tile.** Check, as written: a script loads the lobby at 390 by 844 px and totals the bytes of images
+   requested before the first tile is on screen (`performance` entries for `img` and CSS backgrounds). The total is written here. If it is over 300 KB,
+   the lobby's tile images get `loading="lazy"` in `js/lobby.js` (a shared file: fetch and merge `origin/main` first), and the total is written again.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -905,6 +921,8 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 105 item 1 done: the tab title was "Freeplay" on every route; the router now names the game (256 of 256, `title-check.cjs`). Shared file js/main.js, a one-line change.
+- 2026-11-24: Section 104 closed (shipped as e644d68). Section 105 written (tab titles, tab order against the layout, lobby image weight before the first tile). Starting item 1.
 - 2026-11-24: Section 104: paragraph widows 16 to 1 (text-wrap balance on the short notes and overlays, pretty on the hints); lobby title widows 86 (three-word titles, the owner's call, recorded); notes at 320 px: 245 of 256 screens with three lines or more (game copy, recorded). Full audit running after the text-wrap change.
 - 2026-11-24: Section 103 closed (shipped as f98381e). Section 104 written (widows in the screens' paragraphs, titles at 320 px, notes at 320 px). Starting item 1.
 - 2026-11-24: Section 103 done: search placeholder fits (108 of 222 px); filter chips: none clipped, two wrap; dialogs at 320 by 568: 271 opened, 0 Close out of reach, 0 sideways; the main action below the 568 px viewport on 238 of 257 (a height limit, recorded).
