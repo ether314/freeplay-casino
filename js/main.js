@@ -167,6 +167,7 @@ import * as allDifferent from './games/alldiff.js';
 import * as allDifferentBoost from './games/alldiff-boost.js';
 import * as redFive from './games/redfive.js';
 import * as faceCards from './games/faces.js';
+import * as faceCardsBoost from './games/faces-boost.js';
 import * as redFiveBoost from './games/redfive-boost.js';
 import * as aces5 from './games/aces5.js';
 import * as thirteen from './games/thirteen.js';
@@ -324,6 +325,7 @@ const GAMES = [
   { id: 'alldiffboost', name: 'All Different Boost', cat: 'bonus', blurb: 'Player-favored · three dice · three different faces pay 0.84× · 102% return', mod: allDifferentBoost, art: lobby.artAllDiff },
   { id: 'redfive', name: 'Red Five', cat: 'table', blurb: 'Five cards · four or five reds pay · 96% return', mod: redFive, art: lobby.artRedFive },
   { id: 'faces', name: 'Face Cards', cat: 'table', blurb: 'Three cards · two or three faces pay · 96% return', mod: faceCards, art: lobby.artFaces },
+  { id: 'facesboost', name: 'Face Cards Boost', cat: 'bonus', blurb: 'Player-favored · three cards · two or three faces pay · 102% return', mod: faceCardsBoost, art: lobby.artFaces },
   { id: 'redfiveboost', name: 'Red Five Boost', cat: 'bonus', blurb: 'Player-favoured · five cards · about 102% return', mod: redFiveBoost, art: lobby.artRedFive },
   { id: 'aces5', name: 'Five Card Aces', cat: 'table', blurb: 'Five cards · two or more aces pay · 96% return', mod: aces5, art: lobby.artAces5 },
   { id: 'thirteen', name: 'Thirteen', cat: 'table', blurb: 'Two cards · values add to 13 · 12.26× · 96% return', mod: thirteen, art: lobby.artThirteen },
@@ -582,6 +584,7 @@ TRACK_FOR.alldiff = 'lounge';
 TRACK_FOR.alldiffboost = 'lounge';
 TRACK_FOR.redfive = 'lounge';
 TRACK_FOR.faces = 'lounge';
+TRACK_FOR.facesboost = 'lounge';
 TRACK_FOR.redfiveboost = 'lounge';
 TRACK_FOR.aces5 = 'lounge';
 TRACK_FOR.thirteen = 'lounge';
@@ -777,7 +780,7 @@ function openNumbers() {
   const body = h(
     'div',
     { class: 'numbers' },
-    h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)} · ${se.rounds} rounds · ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} of ${st.roundCap} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per ₿1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
+    h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)} · ${se.rounds}\u00a0rounds · ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} of ${st.roundCap} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per ₿1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
     h('p', { class: 'honest', text: 'Most games here pay back less than you put in, on average (slots about 99%, roulette 97.3%, blackjack about 99% at best). Short runs can look very different. Long runs do not. The three Player-favoured games (Boost Dice, Coin Flip, Lucky Wheel) pay back 102% on average, so over time the house loses money on them. They are here for fun, and their numbers show up in your totals like any other game.' }),
     h('h3', { text: 'Your limits' }),
     h('div', { class: 'setting' }, h('label', {}, 'Rounds per day ', capInput), h('button', { class: 'btn btn-ghost', text: 'Save', onclick: () => {

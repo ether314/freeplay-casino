@@ -433,6 +433,9 @@ new MutationObserver((records) => {
     if (!r.target.classList?.contains('gp-card') || !r.target.classList.contains('match')) continue;
     if ((r.oldValue || '').split(/\s+/).includes('match')) continue;
     if (performance.now() - lastMatchAt > 150) sfx('chime', 2); // both cards of a pair are marked together: one chime
+    // the matched card also lights up, as a win does (900 ms, the same keyframes as the result glow)
+    r.target.classList.add('fx-win');
+    setTimeout(() => r.target.classList.remove('fx-win'), 900);
     lastMatchAt = performance.now();
   }
   // a mismatch turns both cards back over: one soft card sound for the pair (`up` removed, no `match`)

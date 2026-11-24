@@ -30,6 +30,14 @@ export function leastPlayed(counts) {
   return best;
 }
 
+/** "Last played Nov 20" for a YYYY-MM-DD day, or '' when never played. Pure. */
+export function lastPlayedLabel(day) {
+  if (!day) return '';
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const [, m, d] = day.split('-').map(Number);
+  return `Last played ${months[m - 1]} ${d}`;
+}
+
 /** The n highest bests, highest first: [{ id, name, best, unit }]. Games not played yet are left out. Pure. */
 export function topBests(best, games = ARCADE_GAMES, n = 3) {
   return games
@@ -78,7 +86,7 @@ export function mount(root) {
     const tr = h('tr', { 'data-id': g.id, class: g.id === pick.id ? 'arcade-suggested' : null },
       h('td', {}, h('a', { href: '#/' + g.id, text: g.name }), g.id === dailyPickId(store.today()) ? h('span', { class: 'arcade-pick-tag', text: "Today's pick" }) : null, h('div', { class: 'muted small', text: g.blurb })),
       h('td', { class: 'num' }, h('span', { text: best == null ? 'Not played' : `${best} ${g.unit}${bestNote(g.id, best)}` }), PERFECT_SCORE[g.id] ? h('div', { class: 'muted small arcade-perfect', text: `Perfect score ${PERFECT_SCORE[g.id]}` }) : null),
-      h('td', { class: 'num', text: String(counts[g.id] || 0) }),
+      h('td', { class: 'num' }, h('span', { text: String(counts[g.id] || 0) }), st.arcade.lastPlayed?.[g.id] ? h('div', { class: 'muted small arcade-last', text: lastPlayedLabel(st.arcade.lastPlayed[g.id]) }) : null),
       h('td', { class: 'num pg-recent', text: (st.arcade.recent?.[g.id] || []).join(' · ') || 'No scores yet' }));
     byId[g.id] = tr;
     return tr;
