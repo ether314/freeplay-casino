@@ -45,8 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Arcade week lists the games.** The Arcade week row on the Progress page names the mini-games played this week
-      ("Played: Whack-a-Gem, Stack Tower, Gem Pairs, Quick Draw"). Check: a seeded week with four games shows those names.
 - [ ] **Unlocked only on the Progress page.** A box next to "Locked only" shows only the unlocked achievements. Check: one
       unlock with the box on leaves one row; with it off, all rows show.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -108,6 +106,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Play today's pick link: a "Play today's pick" button on the Arcade page goes to the day's pick (`js/features/arcade.js`).
+  Checked by `features.cjs` (playpick: the href is today's pick)
 - Play today's pick: a button on the Arcade page goes to today's pick (`js/features/arcade.js`). Checked by
   `features.cjs` (pickplay). Full check: 370 checks pass after this change.
 - Plays this week per game: the Arcade table shows "N this week" under a game's count, from a weekly per-game counter
