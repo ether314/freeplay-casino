@@ -42,7 +42,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 2. **Full audit at 390 px after the face-tab gap.** DONE 2026-11-24: `all --widths 390` is clean (layout 256 screens, contrast 258, keyboard 257; exit 0).
 3. **Picture spacing across the dice and coin games.** DONE 2026-11-24: `node tools/ui/picture-gap.cjs` (committed with this section) measures the gap above and below the picture on every route that has one: 100 pictures at 390 px, none closer than 10 px to a neighbour. Above a picture: 10 px under the face-tab row (facepick, fivefaces, fourfaces, threefaces, twofaces and their boosts), 12 px under the game header (84 routes), 14 px under the dp-faces and rps-hands rows (doublepick, triplepick, rps and their boosts). Below: 10 px in most games; 18 px where a picture sits above a picks row (chuckaluck, sixsymbols, twodice and their boosts). Decision: the check is a minimum of 10 px, and the extra 2 to 8 px are the header and row spacing that the other screens share, so no CSS changed. Rejected: forcing exactly 10 px above every picture, which would move 79 screens for 2 px. A positive control (`--min 11`) fails with 95 pictures and exits 1.
 
-Review cursor: ladder (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
+Review cursor: samecolorboost (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
 
 ## Section 46 backlog (2026-11-24: the phone lap from `suithuntboost`, the desktop lap after it, and the picture-gap check in the docs; take them in order)
 
@@ -1413,6 +1413,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: 390 px review lap after ladder (ladderboost, lucky5boost, overunder, overunderboost, samecolor, samecolorboost; the printed next cursor is samecolorboost). Clean. Over or Under Seven Boost's title wraps to two balanced lines under its back link, and the odds pills read at phone width. No change. Review cursor is `samecolorboost`.
 - 2026-11-24: 390 px review lap after tripleboost (reddog, reddogboost, sixsymbols, sixsymbolsboost, twodiceboost, ladder; the printed next cursor is ladder). Clean. Red Dog's spread pills, Six Symbols' match pills and Two Dice Total Boost's payout line read at phone width; Ladder's rungs fit. No change. Review cursor is `ladder`.
 - 2026-11-24: 390 px review lap after fivecardboost (lucky5, pickbox, pickboxboost, triple, tripleboost, twodice; the printed next cursor is tripleboost). Clean. Pick a Box's odds pills, Triple Seven's paylines and Two Dice Total's payout line read at phone width. No change. Review cursor is `tripleboost`.
 - 2026-11-24: 390 px review lap after lottery (coinpusher, fivecard, fivecardboost, gemswap, pachinko, penalty; the printed next cursor is fivecardboost). Clean. Five Card Deal's odds pills wrap in pairs as designed, Coin Pusher, Gem Swap, Pachinko and Penalty Shootout read at phone width. No change. Review cursor is `fivecardboost`.
