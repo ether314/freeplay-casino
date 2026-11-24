@@ -55,6 +55,9 @@ server.listen(0, '127.0.0.1', async () => {
   const dprArg = process.argv.find((x) => x.startsWith("--dpr="));
   const dpr = dprArg ? +dprArg.slice(6) : 1;
   const widths = process.argv.slice(2).filter((x) => !x.startsWith("--")).map(Number).filter(Boolean);
+  // --border: count the dotted border instead of the card's edge. The card's border is an 8 px inset with a 4 px dotted line (css/app.css, .hero-card::before), and the
+  // check hides that line while it samples, so a model that crosses it is counted only with this option (art lane, 2026-11-24)
+  const borderInset = process.argv.includes("--border") ? 8 : 0;
   let bad = 0;
   for (const width of widths.length ? widths : [1280, 800, 390, 320]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: dpr });
@@ -63,11 +66,11 @@ server.listen(0, '127.0.0.1', async () => {
     // only the 3D canvas is visible in the frames: the card's text and its dotted border are drawn over the canvas, and they are not models (the border's
     // bulbs crossed the canvas's left edge, and the text reached it at 800 px; both were counted as touches on 2026-11-24)
     await page.addStyleTag({ content: '.hero-card::before, .hero-card > :not(.hero-3d) { visibility: hidden !important; }' });
-    const geo = await page.evaluate(() => {
+    const geo = await page.evaluate((INSET) => {
       const card = document.querySelector('.hero-card').getBoundingClientRect();
       const cv = document.querySelector('.hero-3d').getBoundingClientRect();
-      return { x: cv.x, y: cv.y, w: cv.width, h: cv.height, bounds: [Math.max(0, card.x - cv.x), Math.max(0, card.y - cv.y), Math.min(cv.width, card.x + card.width - cv.x), Math.min(cv.height, card.y + card.height - cv.y)] };
-    });
+      return { x: cv.x, y: cv.y, w: cv.width, h: cv.height, bounds: [Math.max(0, card.x + INSET - cv.x), Math.max(0, card.y + INSET - cv.y), Math.min(cv.width, card.x + card.width - INSET - cv.x), Math.min(cv.height, card.y + card.height - INSET - cv.y)] };
+    }, borderInset);
     const frames = [];
     for (let i = 0; i < 40; i++) {
       frames.push((await page.screenshot({ clip: { x: geo.x, y: geo.y, width: geo.w, height: geo.h } })).toString('base64'));
