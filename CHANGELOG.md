@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's winning star scatter has a sparkle burst
+
+- A winning star scatter shows a gold glow with four sparkle rays behind it. The burst is built from the existing star sprite with ImageMagick (`tools/assets/gemrush-burst.sh`, `assets/symbols-3d/webp/star-burst*.webp`). Only the winning star cells switch to it; a resting star is unchanged. The crown's halo uses the same mechanism.
+- Change: `tools/assets/gemrush-burst.sh` and the two WebP pictures (new), `js/games/slots.js` (the winning picture for each symbol, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check that forces three stars to pay), `docs/lanes/art.md`.
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes, including four burst cells on a forced star win and the crown halo. The layout is unchanged. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's crown wild has a halo when it wins
 
 - A winning crown wild shows a soft gold halo behind it. The halo is built from the existing crown sprite with ImageMagick (`tools/assets/gemrush-crown.sh`, `assets/symbols-3d/webp/crown-halo*.webp`), and only the winning crown cells switch to it. A resting crown is unchanged.
