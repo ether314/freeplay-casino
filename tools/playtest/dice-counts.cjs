@@ -1,6 +1,8 @@
-// Dice on the lobby tiles against the blurbs (art lane, 2026-11-24). A tile whose blurb says "two dice", "three dice", ... must draw that many dice in its picture
+// Dice and coins on the lobby tiles against the blurbs (art lane, 2026-11-24). A tile whose blurb says "two dice", "three dice", ... must draw that many dice in its picture
 // (the `.die` elements of the tile's art). Before this check, ten three-dice games drew two dice and Four Dice Hands drew two; this stops that coming back.
 // Three tiles are not counted as dice and are listed in KNOWN with the reason: their pictures are not `.die` elements.
+//
+// The same for coins: a blurb's "Two coins" against the coin pictures.
 //
 // Usage: node tools/playtest/dice-counts.cjs     (run from the repo root; needs Playwright with Chromium; about ten seconds). Exit 0 when every count matches.
 const http = require('http');
@@ -14,6 +16,7 @@ const KNOWN = {
   chuckaluck: 'three dice drawn as text glyphs (.ck-mini), not .die elements',
   sixsymbols: 'three symbol faces (the game is "six symbols"), not dice',
   sixsymbolsboost: 'three symbol faces (the game is "six symbols"), not dice',
+  firsttail: 'the blurb says "up to six coins", a maximum the player picks, so the picture shows one coin',
 };
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
 const server = http.createServer((req, res) => {
@@ -32,12 +35,13 @@ server.listen(0, '127.0.0.1', async () => {
       const id = t.getAttribute('href').slice(2); if (seen.has(id)) continue; seen.add(id);
       const art = t.querySelector('.art'); if (!art) continue;
       const dice = [...art.querySelectorAll('.die')].filter((d) => !d.closest('.art-rays')).length;
+      const coins = [...art.querySelectorAll('img[src*="coin"]')].filter((d) => !d.closest('.art-rays')).length;
       const blurb = (t.querySelector('.blurb, .tile-blurb, p, .sub') || t).textContent.replace(/\s+/g, ' ').trim();
-      out.push({ id, dice, blurb });
+      out.push({ id, dice, coins, blurb });
     }
     return out;
   });
-  const rx = /\b(one|two|three|four|five|six)\s+dice\b/i;
+  const rx = /\b(one|two|three|four|five|six)\s+(dice|die)\b/i;
   let checked = 0, skipped = 0; const bad = [];
   for (const r of rows) {
     const m = r.blurb.match(rx);
@@ -47,9 +51,20 @@ server.listen(0, '127.0.0.1', async () => {
     const want = WORDS[m[1].toLowerCase()];
     if (r.dice !== want) bad.push(`${r.id}: the blurb says ${m[1]} dice, the picture draws ${r.dice} ("${r.blurb.slice(0, 80)}")`);
   }
+  // coins: a blurb's "Two coins" or "Three coins" against the coin pictures (img.sym with a coin file, the bonus tiles)
+  const crx = /\b(one|two|three|four|five|six)\s+coins?\b/i;
+  let coinChecked = 0;
+  for (const r of rows) {
+    const m = r.blurb.match(crx);
+    if (!m || KNOWN[r.id]) continue;
+    coinChecked++;
+    const want = WORDS[m[1].toLowerCase()];
+    if (r.coins !== want) bad.push(`${r.id}: the blurb says ${m[1]} coins, the picture draws ${r.coins} ("${r.blurb.slice(0, 80)}")`);
+  }
+  console.log(`tiles whose blurb names a coin count: ${coinChecked}`);
   console.log(`tiles whose blurb names a dice count: ${checked + skipped} of ${rows.length} (${checked} counted, ${skipped} listed in KNOWN)`);
   for (const b of bad) console.log('MISMATCH ' + b);
-  console.log(bad.length ? `${bad.length} mismatch(es)` : 'all dice counts match the blurbs');
+  console.log(bad.length ? `${bad.length} mismatch(es)` : 'all dice and coin counts match the blurbs');
   await browser.close();
   server.close();
   process.exitCode = bad.length ? 1 : 0;
