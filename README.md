@@ -159,6 +159,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Dice Thirteen | Roll three dice; a total of exactly 13 (21 of 216 rolls) pays 8.9:1 (stake back too); any other total loses | 96.2500% exact (`node tools/simulate-dicethirteen.mjs`, enumerates all 216 rolls) |
 | Dice Thirteen Boost (player-favoured) | Roll three dice; a total of exactly 13 pays 9.49:1 (stake back too), about 102% | 101.9861% exact (`node tools/simulate-dicethirteen.mjs`, enumerates all 216 rolls) |
 | Both Black | Two cards; both black (650 of 2,652 ordered pairs) pays 2.92:1 (stake back too); any red card loses | 96.0784% exact (`node tools/simulate-bothblack.mjs`, enumerates all 2,652 ordered pairs) |
+| Both Black Boost (player-favored) | Both Black at the closest two-decimal pay to 102%: both black pays 3.16:1 (stake back too) | 101.9608% (`node tools/simulate-bothblack.mjs`, enumerates all 2,652 ordered pairs) |
 | Pick a Coin | Three coins; one hides the win, placed at random when you play. Picking it pays 1.88:1 (stake back too); the other two lose | 96.0000% exact (`node tools/simulate-pickcoin.mjs`, enumerates all choices) |
 | Pick a Coin Boost (player-favored) | Pick a Coin at 102%: the hidden coin pays 2.06:1 (stake back too) | 102.0000% exact (`node tools/simulate-pickcoin.mjs`, enumerates all choices) |
 | Pick a Card | Four cards; one hides the win, placed at random when you play. Picking it pays 2.84:1 (stake back too); the other three lose | 96.0000% exact (`node tools/simulate-pickcard.mjs`, enumerates all choices) |
