@@ -45,9 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Mini-game XP total.** The Arcade page says how much XP the mini-games have paid in all. It needs a lifetime
-      `arcade.xp` in the store, added to in `recordArcade`. Check: seeded `arcade.xp` of 420 shows "Mini-games have paid
-      420 XP."
 - [ ] **Mini-game blurbs fit two lines.** On the lobby, the Whack-a-Gem and Gem Dig blurbs wrap to three lines, which makes
       their tiles about 49 px taller than Stack Tower's (measured 146.75 px against 97.5 px for the text under the picture).
       The blurbs reserve two lines. Check: `ONLY=tilebest` plus a new check that every mini-game's text block is the same
@@ -56,6 +53,8 @@ Each item is one cycle and names the check that proves it.
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
+- Last five, empty and clear recent scores: `main` shipped both while this lane had "No scores yet" in progress. The
+  cell text is the same on both sides, and there is one `lastfiveempty` scenario (main's), so the duplicate check is gone.
 - Checks that read XP totals must not depend on today's date. The daily pick changes every day and pays 10 XP, so a check
   that plays a fixed game broke on 2026-11-24, when that game became the pick. The scenarios now use `plainGames()`, the
   games that are not today's pick; a check that fails only on some dates is a bug in the check.
@@ -107,6 +106,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Mini-game XP total: "Mini-games have paid N XP." on the Arcade page, from a lifetime `arcade.xp` added to in
+  `recordArcade` (pick and first-play bonuses included) and kept across a progress reset (`js/store.js`,
+  `js/features/arcade.js`). Checked by `features.cjs` (arcadexp: a seeded 420 shows; a first play adds what it paid)
 - Clear recent scores: a button on the Arcade page empties every game's Last five column (`clearRecentScores` in the
   store); bests, play counts and the sort stay (`js/features/arcade.js`). Checked by `features.cjs` (clearrecent: the cell
   clears; after a reload the best and plays are unchanged)
