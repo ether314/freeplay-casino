@@ -671,7 +671,7 @@ const scenarios = {
     await open(page, t.base, '#/arcade');
     const cell = (id) => page.locator(`tr[data-id="${id}"] td.pg-recent`).textContent();
     t.check('an unplayed game says "No scores yet"', ((await cell('catch')) || '').trim() === 'No scores yet', await cell('catch'));
-    t.check('a played game lists its scores', ((await cell('whack')) || '').trim() === '9', await cell('whack'));
+    t.check('a played game lists its scores', ((await cell('whack')) || '').trim() === '9 (avg 9)', await cell('whack'));
   },
 
   async clearrecent(t) {
@@ -910,7 +910,7 @@ const scenarios = {
     const page = await t.page({ seed: { arcade: { best: { whack: 9 }, plays: 2, counts: { whack: 2 }, recent: { whack: [9, 4] }, xp: 0 } } });
     await open(page, t.base, '#/arcade');
     const cell = ((await page.locator('tr[data-id="whack"] td.pg-recent').textContent()) || '').trim();
-    t.check('the newest score comes first', cell === '4 · 9', cell);
+    t.check('the newest score comes first, then the rounded average', cell === '4 · 9 (avg 7)', cell);
   },
 
   async variety(t) {
@@ -1207,15 +1207,15 @@ const scenarios = {
     const page = await t.page({ seed: { arcade: { best: { whack: 50 }, plays: 5, counts: { whack: 5 }, recent: { whack: [10, 20, 30, 40, 50] } } } });
     await open(page, t.base, '#/arcade');
     const row = () => page.locator('.arcade-page tbody tr[data-id="whack"] .pg-recent').textContent();
-    t.check('a seeded list shows its five scores, newest first', ((await row()) || '').trim() === '50 · 40 · 30 · 20 · 10', await row());
+    t.check('a seeded list shows its five scores, newest first', ((await row()) || '').trim() === '50 · 40 · 30 · 20 · 10 (avg 30)', await row());
     await page.evaluate(async () => { const m = await import('/js/store.js'); m.recordArcade('whack', 99, 0); });
     await open(page, t.base, '#/');   // same URL with a new hash does not re-mount the page, so pass through the lobby
     await open(page, t.base, '#/arcade');
-    t.check('a new score moves the list along, and the oldest drops off', ((await row()) || '').trim() === '99 · 50 · 40 · 30 · 20', await row());
+    t.check('a new score moves the list along, and the oldest drops off', ((await row()) || '').trim() === '99 · 50 · 40 · 30 · 20 (avg 48)', await row());
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(300);
     await open(page, t.base, '#/arcade');
-    t.check('the list survives a reload', ((await row()) || '').trim() === '99 · 50 · 40 · 30 · 20', await row());
+    t.check('the list survives a reload', ((await row()) || '').trim() === '99 · 50 · 40 · 30 · 20 (avg 48)', await row());
   },
 
   async firstplay(t) {
