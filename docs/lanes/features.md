@@ -98,6 +98,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Two perfect-score achievements: Perfect memory (Gem Echo 204) and Gem finder (Gem Dig 90), 40 XP each, with fractions
+  on the Progress page (`js/features/achievements.js`). Checked by `features.cjs` (perfectach). Full check: 319 checks
+  pass after this change.
 - Locked only: a box above the Progress page's achievements hides the unlocked ones (`js/features/progress.js`). Checked
   by `features.cjs` (lockedonly). Full check: 315 checks pass after this change. The box has its own class, not
   `pg-setting`, because the settings check takes the first `pg-setting` checkbox on the page.

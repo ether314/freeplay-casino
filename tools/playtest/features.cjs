@@ -632,6 +632,15 @@ const scenarios = {
     t.check('a chest opened today shows "Chest opened today" and the range', (await opened.locator('.pg-chest-card').textContent()).trim() === 'Chest opened today (10 to 50 XP)', await opened.locator('.pg-chest-card').textContent());
   },
 
+  async suggestedrow(t) {
+    // Only the row of the "Try next" game is marked; with no plays that is the first game in the list.
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 2, counts: { whack: 2 }, recent: {} } } });
+    await open(page, t.base, '#/arcade');
+    const marked = await page.locator('.pg-arcade tbody tr.arcade-suggested').evaluateAll((rows) => rows.map((r) => r.dataset.id));
+    const pick = await page.locator('.arcade-next a').getAttribute('href');
+    t.check('exactly one row is marked, and it is the Try next game', marked.length === 1 && pick === '#/' + marked[0], JSON.stringify({ marked, pick }));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1215,6 +1224,21 @@ const scenarios = {
     t.check('with the box on, one unlocked leaves the others', (await shown()) === all - 1, `${await shown()} of ${all}`);
     await page.locator('.pg-locked-box').uncheck();
     t.check('unticking brings every row back', (await shown()) === all, `${await shown()} of ${all}`);
+  },
+
+  async perfectach(t) {
+    // Perfect Gem Echo (204) and perfect Gem Dig (90) each unlock; one point short of either does not.
+    const at = await t.page({ seed: { arcade: { best: { echo: 204, dig: 90 }, plays: 2, counts: { echo: 1, dig: 1 } } } });
+    await open(at, t.base, '#/');
+    const got = (await state(at)).achievements || {};
+    t.check('a perfect Gem Echo unlocks Perfect memory', !!got['echo-204'], JSON.stringify(Object.keys(got)));
+    t.check('a perfect Gem Dig unlocks Gem finder', !!got['dig-90'], JSON.stringify(Object.keys(got)));
+    const short = await t.page({ seed: { arcade: { best: { echo: 200, dig: 60 }, plays: 2, counts: { echo: 1, dig: 1 } } } });
+    await open(short, t.base, '#/progress');
+    const not = (await state(short)).achievements || {};
+    t.check('short of perfect, neither unlocks', !not['echo-204'] && !not['dig-90'], JSON.stringify(Object.keys(not)));
+    const text = (await short.locator('.pg-achs').textContent()) || '';
+    t.check('the Progress page shows the fractions', text.includes('200 of 204 points') && text.includes('60 of 90 points'), text.slice(0, 200));
   },
 
   async dailybonus(t) {
