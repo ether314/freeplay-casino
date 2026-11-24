@@ -42,7 +42,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 2. **Full audit at 390 px after the face-tab gap.** DONE 2026-11-24: `all --widths 390` is clean (layout 256 screens, contrast 258, keyboard 257; exit 0).
 3. **Picture spacing across the dice and coin games.** DONE 2026-11-24: `node tools/ui/picture-gap.cjs` (committed with this section) measures the gap above and below the picture on every route that has one: 100 pictures at 390 px, none closer than 10 px to a neighbour. Above a picture: 10 px under the face-tab row (facepick, fivefaces, fourfaces, threefaces, twofaces and their boosts), 12 px under the game header (84 routes), 14 px under the dp-faces and rps-hands rows (doublepick, triplepick, rps and their boosts). Below: 10 px in most games; 18 px where a picture sits above a picks row (chuckaluck, sixsymbols, twodice and their boosts). Decision: the check is a minimum of 10 px, and the extra 2 to 8 px are the header and row spacing that the other screens share, so no CSS changed. Rejected: forcing exactly 10 px above every picture, which would move 79 screens for 2 px. A positive control (`--min 11`) fails with 95 pictures and exits 1.
 
-Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
+Review cursor: rollflip (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
 
 ## Section 46 backlog (2026-11-24: the phone lap from `suithuntboost`, the desktop lap after it, and the picture-gap check in the docs; take them in order)
 
@@ -775,6 +775,48 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    software GL, which a phone's GPU does not). Dice, WebGL on: 2 tasks, 206 ms (was 177). Check, as written (kept): the lobby's long tasks at four times throttle, with and without WebGL, are read again after item 2; the
    numbers are written here beside the baseline (40 tasks, 1,641 ms blocked, longest 941 ms with WebGL; 40 tasks, 1,348 ms, longest 791 ms without).
 
+## Section 121 backlog (2026-11-24: the lazy tile art has two costs a player could feel, checked now: a blank picture frame after a fast scroll, and the time a filter or the search takes to redraw the list on a throttled CPU; both done, no change)
+
+1. **DONE 2026-11-24, no change: no blank picture after a fast scroll.** On the throttled lobby, three jumps (to 9,000, 30,000 and 60,000 px): 3 to 4 tiles
+   visible each time, and 0 of them without art at 100 ms. The observer's 600 px margin is enough. Check, as written (kept): a script at 390 by 844 px on the lobby, four times throttled, jumps to a scroll position
+   deep in the list and reads, 100 ms later (before the observer has had time to build the art), how many visible tiles have no `.art`. The count is
+   written here for three jumps. A count above 2 on any jump is fixed by widening the observer's margin in `js/lobby.js` (600 px now), and the count after.
+2. **DONE 2026-11-24, no change: the filter and the search redraw quickly.** Throttled 4 times, WebGL off: filters Slots 32 ms, All games 72 ms, Table
+   games 41 ms; search "d" 29 ms, "di" 24 ms, "dice" 9 ms (34 tiles left). All under 300 ms. Check, as written (kept): on the lobby, four times throttled, the time from a filter click (Slots) and from
+   typing "dice" in the search box to the list being redrawn (the tiles count changed) is written here, three runs each. Over 300 ms is noted with the
+   cost; the list is rebuilt in `renderTiles` (`js/lobby.js`).
+
+## Section 122 backlog (2026-11-24: the watch items that depend on other lanes' merges, and one that is the art lane's to decide; take them in order, each read when its lane's change lands)
+
+1. **Watch: the 3D hero's WebGL start on the lobby (the art lane's).** Check, as written: the lobby's longest task at four times throttle with WebGL on
+   (baseline 2,452 ms, the 3D hero's software-rendered start in this container) is read again when `js/hero3d.js` or `js/three-kit.js` changes. The art lane
+   decides whether the hero starts after first paint; the UI lane only records the number.
+2. **Watch: the blackjack layout shift (the games lane's table).** Check, as written: the layout-shift total on a fresh load of `blackjack` at 390 by 844 px
+   (baseline 0.205, section 115) is read again when the games lane's table changes. Below 0.1 is the target.
+3. **Watch: the scan suite after the next lobby or game change.** Check, as written: after the next merge that touches `js/lobby.js` or a game's file, the
+   scripts that read the lobby (`name-check`, `title-check`, `return-text --lobby`, `small-text`, `fold-check`) are run once, and each count is written in the log.
+
+## Section 123 backlog (2026-11-24: the tap targets on phones, measured where a tap lands (the board games' cells and bet buttons are the REVIEW items this bears on); take them in order)
+
+1. **DONE 2026-11-24: tap targets under 44 px, every route at 390 px.** `node tools/ui/tap-size.cjs` (committed with this section): for every element with a
+   pointer cursor, the element a tap at its centre reaches (the nearest link or button there, else the innermost pointer element) is measured. 3,673 pointer
+   targets on 262 routes: 1 under 44 px, the Whack-a-Gem mound (`span.wg-mound`, 51 by 20 px, features lane, `css/minigames.css`). Handed on; the features lane
+   decides whether the mound or the gem above it is the target. The first versions of the probe counted children that inherit the pointer cursor, and a
+   probe read Gem Swap's cells mid-animation (38 px); settled, they are 50 by 50 px. Check, as written (kept):
+2. **DONE 2026-11-24: the board games' tap sizes (the REVIEW items).** Gem Swap's cells are 50 by 50 px settled, Sic Bo's and baccarat's bet targets are the
+   buttons around their labels (44 px or more), and Roulette's spots are 44 px or more. The REVIEW items about tapping them stay unticked: whether a board is
+   easy to tap is for a person on a phone. Check, as written (kept):
+
+## Section 124 backlog (2026-11-24: the gaps between neighbouring tap targets (mis-tap risk), and the watch items that follow the other lanes' merges; take them in order)
+
+1. **DONE 2026-11-24, recorded, not changed: the gaps between neighbouring tap targets.** A probe at 390 px, every route: 20,390 pairs of targets, 23 closer
+   than 4 px: Penalty Shootout 11 (its aim zones touch by design), Dig 6 (its cells touch in a grid), and one each on Echo, Stack, Reaction, Strike and Whack-a-Gem
+   (overlaps with overlays). A packed grid of cells is the standard board; the games and features lanes decide whether a gap is wanted. The REVIEW item
+   about the Gem Swap board stays a person's check. Check, as written (kept):
+2. **Watch: the tap sizes and the gaps after the games and features lanes change their boards.** Check, as written: `tap-size.cjs` (now 1 under 44 px, the Whack-a-Gem
+   mound) and the gap probe (23 pairs under 4 px) are read again after those lanes merge, and each count is written in the log. A new target under 44 px on a
+   route the UI lane owns is fixed in `css/app.css`; one in a game's file is handed to its lane.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1318,11 +1360,11 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 7 (2026-11-24: the laps continue from `vaultrush`, the cursor the last desktop lap printed; take them in order)
 
-1. **Review lap at 390 px from `vaultrush`.** Check: `shots --after vaultrush --count 6 --widths 390 --out <scratchpad>/lap64`; each first screen
+1. **Review lap at 390 px from `vaultrush`.** DONE 2026-11-24 (blackjack, blackjackboost, diceclimb, diceclimbboost, sumtoten, sumtotenboost): clean. The Sum to Ten "Total" line sat flush left; it is one of the two faults the desktop lap below found, not this one. The printed cursor is `sumtotenboost`. Check, as written: `shots --after vaultrush --count 6 --widths 390 --out <scratchpad>/lap64`; each first screen
    looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a measurement or
    recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). The last full run was clean on the current tree.
+2. **Review lap at 1280 px from `sumtotenboost`.** DONE 2026-11-24 (dicerace, diceraceboost, newhigh, newhighboost, rollflip, rollflipboost): two faults, fixed in `css/scene.css`. The Dice Race lanes had no styles at all (the name, the track and the total stacked as plain text, and the progress bar had no height, so it was invisible); they are a grid row now, gold for You and violet for House. Sum to Ten's "Total" line sat flush left; it is centred. Measured: the race is centred at 340px, and the total's text is centred at 195px (390) and 640px (1280). The printed cursor is `rollflipboost`. Check, as written: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). This block's full run is next, after the Dice Race change ships.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -1349,6 +1391,12 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: 390 px review pass, two laps from gem3d (vaultrush, blackjack, blackjackboost, diceclimb, diceclimbboost, sumtoten; dicerace, diceraceboost, newhigh, newhighboost, rollflip, sumtotenboost). Clean: the 13 px labels, the chips and the bet rows sit as before on the new games (Dice Climb, Sum to Ten, Dice Race, New High, Roll and Flip) and the existing ones. Cursor for the next lap is rollflip. Review cursor is `rollflip`.
+- 2026-11-24: Section 124 done: 23 neighbouring target pairs closer than 4 px (Penalty Shootout's zones and Dig's grid touch by design; recorded for their lanes). Watch item 2 stands.
+- 2026-11-24: Section 123 done: tap targets measured where a tap lands: 1 under 44 px across 262 routes (Whack-a-Gem's mound, features lane). tap-size.cjs committed. Gem Swap's cells are 50 px settled.
+- 2026-11-24: Restart scheduled: a one-day wake-up (trigger trig_0197mKjh3DxFeVYouyfYPJrs, fires 2026-11-25 17:06 UTC) reads the Section 122 watch items again. The lane's open work is those watch items, each waiting on another lane's merge; nothing else is open in the UI lane.
+- 2026-11-24: Section 121 done: no blank tile picture after fast jumps (0 of 3 jumps); the filter and search redraw in 9 to 72 ms throttled. Section 122 written: three watch items that wait for other lanes' merges (the 3D hero's WebGL start: art lane; the blackjack shift: games lane; a scan run after the next lobby change).
+- 2026-11-24: Section 120 closed (shipped as 14b34fab). Section 121 written (blank tile pictures after a fast scroll; the filter and search redraw under the throttle). Starting item 1.
 - 2026-11-24: Section 120 done: the lobby's 263 tiles were built at once (a hash change to the lobby 1.9 s under a 4x throttle); their art is now built as each tile nears the screen (351 ms); without WebGL the throttled lobby has 3 long tasks (was 40), longest 441 ms (was 791). The 3D hero's software WebGL start (2.4 s here) is the art lane's. Full audit running.
 - 2026-11-24: Section 119 watch reading 1 recorded (shipped as c4cbff86). Section 120 written: the lobby under a four-times CPU throttle (a phone stand-in) shows 40 long tasks and 1.6 s blocked; without WebGL, still 40 tasks and 1.3 s, so the cost is the lobby's own build of 263 tiles. Starting item 1.
 - 2026-11-24: Section 119 item 1 done; item 2 watch reading 1 (lobby long tasks: same order as the baseline). Item 3 waits for the games lane's table change, which this lane does not control. Every open item left is a re-measure that depends on other lanes' merges; no new UI-lane work is open.
@@ -1599,6 +1647,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
 - 2026-11-24: the laps block (formerly 'Section 109 backlog' here) is not numbered now: another session closed its own Section 109 (landmarks, toasts) and is at Section 112. The laps start from `dicethirteenboost`.
 - 2026-11-24: laps 4 items 1 and 2 done: the phone lap from doublesboost (six screens, clean; printed cursor topcardboost) and the desktop lap from topcardboost (six screens, clean; printed cursor nosixboost). Item 3 (a full audit alone) is due after the next pair of laps, which start from `nosixboost`.
+- 2026-11-24: laps 7 items 1 and 2 done: the phone lap from vaultrush (six screens, clean; printed cursor sumtotenboost) and the desktop lap from sumtotenboost (six screens; two faults fixed: the Dice Race lanes had no CSS, and Sum to Ten's total sat flush left; printed cursor rollflipboost). The full audit runs next, after this ships.
 - 2026-11-24: full audit alone after the arcade label change: ALL clean (layout 271, contrast 546, keyboard 272; DONE exit=0). Laps backlog 7 written (from `vaultrush`).
 - 2026-11-24: laps 6 item 2 done: the desktop lap from strike (six screens, clean; printed cursor vaultrush). The full audit after the arcade label change runs alone next.
 - 2026-11-24: laps 6 item 1 done: the phone lap from wheel found the arcade stat tile labelled Time on eight games that show other things; fixed with a per-game timeLabel (features lane's folder, labels only, said in the commit). Playtest scenarios for the arcade HUD pass; layout clean on nine games at 320, 390, 1280. The printed cursor is `strike`.

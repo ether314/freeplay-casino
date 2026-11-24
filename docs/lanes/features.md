@@ -74,10 +74,16 @@ Each item is one cycle and names the check that proves it.
       seeded week plays summing to 4 show that heading; a fresh week shows "This week (0)".
 - [ ] **Dash for no plays this week.** A row's This week cell reads "—" when the game has no plays this week, not "0". Check:
       an unplayed game's This week cell reads "—"; a game with three plays reads "3".
+- [ ] **The result overlay names the pick bonus.** When a game played today's pick pays its bonus, the result line adds
+      "Today's pick: +10 XP." Check: the Stack Tower result for a pick play that drops off target shows that line; a second play
+      of the same day does not.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
+
+- Quick Draw's Score has no target to name. It reads 600 when a round starts (the average is zero before the first tap),
+  so "of 600" would describe a value that is not a target. Left as it is.
 
 - Shipped with two failing checks (7e15c0a2, reached main): the Gem Catch lives change broke a lives-sampling check and the
   hidden-stat check. The fix (c7890cb2) relaxed the sampler to any step down from three, and moved the hidden-stat check to
@@ -152,6 +158,12 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Newest achievement on the lobby card: "Latest: Lucky day." in the progress block (`latestLine` in
+  `js/features/progress.js`). Checked by `features.cjs` (cardlatest) and the layout audit (clean, 271 screens and the
+  lobby). Full check: 468 checks pass.
+- Top score in the Score stat: Gem Pairs "120 of 120" and Lockpick "0 of 100" (`js/minigames/memory.js`,
+  `js/minigames/lockpick.js`); the header values scale on phones (`css/minigames.css`). Checked by `features.cjs` and the
+  layout audit (clean, all 271 screens). Full check: 465 checks pass.
 - The target during play: the Score stat reads "N of P" in Gem Echo, Gem Dig and High Striker (`js/minigames/echo.js`,
   `dig.js`, `strike.js`). Checked by `features.cjs` (echo, dig, strike) and the layout audit (clean, 267 game screens and
   the lobby). Full check: 460 checks pass after this change.

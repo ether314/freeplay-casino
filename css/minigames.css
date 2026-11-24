@@ -32,13 +32,13 @@
 }
 .mg-hud {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin: 14px 0;
 }
 /* A game with no timer leaves its Time stat empty: hide that stat and let Score and Best share the row. */
 .mg-hud:has(.mg-time:empty) {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .mg-stat:has(> .mg-time:empty) {
   display: none;
@@ -59,8 +59,12 @@
   opacity: 0.75;
 }
 .mg-stat strong {
-  font-size: 1.5rem;
+  /* Scales down on phones so a value such as "120 of 120" or "Swing 1 of 5" fits its box; 1.5rem on wide screens. */
+  font-size: clamp(0.8rem, 4.2vw, 1.5rem);
   font-variant-numeric: tabular-nums;
+  align-self: stretch;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 .mg-stage {
   position: relative;
