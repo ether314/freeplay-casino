@@ -557,6 +557,21 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    (`css/app.css`, `css/scene.css`, `css/play.css`). Each animation still running is listed, and a `prefers-reduced-motion` rule in `css/app.css` stops
    it. The count before and after is written here. The feel lane's `css/motion.css` is not changed.
 
+## Section 108 backlog (2026-11-24: the lobby's keyboard contracts: the filter chips are tabs and must answer the arrow keys, and a keyboard player can skip the lobby's header to reach the games; both done; the full audit is clean on contrast and keyboard, and the layout after the 44 px fix)
+
+1. **DONE 2026-11-24: the filter chips answer the arrow keys.** Before: ArrowRight on the first chip did nothing (focus and selection stayed). After: ArrowRight
+   moves to \"Slots\" and selects it; Left, Right, Home and End are handled in `js/lobby.js` (`onkeydown` on each chip; focus is put back on the re-rendered
+   chip). Check, as written (kept): a script at 1280 px focuses the first filter chip, presses ArrowRight, and reads which
+   chip has focus and which is `aria-selected`. The chips are `role="tab"` (in `js/lobby.js`), so the ARIA pattern expects the arrow keys to move between
+   them and select the one reached. If focus does not move, the arrow keys are added to the chips' keydown handling in `js/lobby.js` (Left and Right move and
+   select, Home and End go to the ends), and the check is run again and written here.
+2. **DONE 2026-11-24: a skip link.** Before: 15 Tab stops from the top of the lobby to the first game tile. After: the first Tab reaches \"Skip to games\" (in
+   `index.html`, the first control on the page, visible only when focused), and Enter moves focus to the first tile on the lobby and to the screen (`main`) on a
+   game (handler in `js/main.js`; style in `css/app.css`). The first full audit found the link 42 px tall (a tap target needs 44): it has `min-height: 44px` now,
+   and the layout audit is clean on 256 game screens and the lobby; the keyboard audit is clean on 257 screens. Check, as written (kept): a script counts the Tab stops from the top of the lobby to its first game tile. If the count
+   is more than 8, a "Skip to games" link is added as the first focusable control in `js/lobby.js`: visible only when it has focus, and it moves focus to the first
+   tile. The count before and after is written here.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -977,6 +992,8 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 108 items 1 and 2 done: the filter tabs answer the arrow keys (ArrowRight selects Slots); a Skip to games button is the first control (Enter moves focus to the first tile, or to the screen on a game). The full audit is running after the index.html change.
+- 2026-11-24: Section 107 closed (shipped as aa990da). Section 108 written (filter chips and the arrow keys; a skip link to the games). Starting item 1.
 - 2026-11-24: Section 107 done: filter chips report the on-state (aria-selected, one true); the sound toggle flips aria-pressed and its label; reduced motion stops the lobby's tile rays, hero card and floating symbols (262 running animations to 3, the 3D canvases handed on). Section 108 next.
 - 2026-11-24: Section 106 done: no visible control without a name (0 of 257 screens; probe checked with a positive control); every field named; the page declares lang=en and a viewport that does not lock zoom. Section 107 written (filter chips, sound toggle, reduced motion). Starting item 1.
 - 2026-11-24: Section 105 closed (shipped as 87b7897). Section 106 written (accessible names, field labels, page language and viewport). Starting item 1.

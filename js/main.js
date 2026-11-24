@@ -988,6 +988,11 @@ function route() {
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
+// the first control on the page: a keyboard player can skip the header and reach the first game tile (or the screen)
+document.getElementById('skip-link')?.addEventListener('click', () => {
+  if (!view.hasAttribute('tabindex')) view.tabIndex = -1;
+  (document.querySelector('.tile') || view).focus();
+});
 store.subscribe(renderWallet);
 renderWallet();
 startAchievements();
