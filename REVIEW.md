@@ -169,6 +169,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
       11 to 13 blocks. Check whether a person can aim it by eye and whether the best height feels worth chasing.
 - [ ] Gem Stack: the "Perfect!" popup and the coin sound on a centred drop, and the collapse sound when a tower falls.
 - [ ] Gem Stack on a phone: a tap on the play area drops a block, and the page does not scroll or zoom during play.
+      Measured 2026-11-23 (UI lane, headless touch at 390px): a tap on the play area leaves the page where it was (scroll 0, zoom 1). A swipe on it used to pan the page 165px; the play area now takes no pan or zoom gesture (`body .game.gemstack .gs-screen`, `css/app.css`), and the swipe leaves the page where it was. Whether a block drops where a person taps needs a person.
 - [ ] Coin Pusher: the plate pushes coins off the edge at a pace that feels right, and the coins read as coins on the shelf.
       Headless tapping pushed off 46 coins in 40 seconds; nobody has played it.
 - [ ] Coin Pusher: a coin dropped right on the plate or on a pile does not stick in the pile or pass through the plate.
