@@ -734,9 +734,11 @@ Open, in order:
 158. DONE (2026-11-23): the coin shower does not block taps. `tools/playtest/showertaps.cjs`: the shower's canvas has `pointer-events: none`, so a tap
     during a 10x shower reaches the control beneath. Reported, not judged: the big-win banner is a separate layer that closes on a tap (`js/fx.js`,
     `onclick: close`), so it covers the screen for its few seconds by design.
-159. OPEN: the big-win amount is not crossed by coins. Decide between the banner above the shower (a z-index in `css/motion.css`, the feel lane's
-    file, which sits after `app.css`) and the current order. Check: a screenshot at 390 px a second into a 10x shower shows the amount whole; the
-    decision is written here either way.
+159. DONE (2026-11-23): the big-win amount is not crossed by coins. Decision: the banner sits above the shower. `css/motion.css` (the feel lane's file,
+    loaded after `app.css`) sets `.bw { z-index: 80 }`, above the shower's 75; the banner's dark layer dims the coins behind it. The phone-width
+    screenshot (`phone390b-banner.png` in the scratchpad) shows "₿45.00" whole. Observation for the features and ui lanes, not changed here: two
+    achievement toasts that unlock together stack on top of each other at the bottom of the screen.
+
 160. DONE (2026-11-23): the listening-review items are complete. REVIEW.md's Sound section has an unchecked line for each new cue: the music loops, the
     Hold & Win payout rattle, the arcade results, and the memory, Gem Stack and Gem Swap glows. The Gem Stack line now says the landing plays a coin
     (item 154). None is ticked.

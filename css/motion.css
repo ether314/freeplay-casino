@@ -180,3 +180,6 @@
   0%, 70% { transform: translateX(-120%); }
   90%, 100% { transform: translateX(120%); }
 }
+
+/* the big-win banner sits above the coin shower (75), so its amount reads over the coins (lane notes item 159) */
+.bw { z-index: 80; }
