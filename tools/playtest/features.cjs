@@ -1977,6 +1977,82 @@ const scenarios = {
     t.check('the Score stat names the top: 120 of 120 at the start', ((await page.locator('.mg-score').textContent()) || '').trim() === '120 of 120', await page.locator('.mg-score').textContent());
   },
 
+  async gppick(t) {
+    // On a day when Gem Pairs is the daily pick, a finished board names the bonus once in its result overlay.
+    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
+    const pad = (n) => String(n).padStart(2, '0');
+    let when = null;
+    for (let i = 0; i < 12 && !when; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() + i);
+      const day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      if (pickModule.dailyPickId(day) === 'memory') when = d;
+    }
+    t.check('a day in the next twelve has Gem Pairs as the pick', !!when);
+    if (!when) return;
+    const page = await t.page();
+    await page.clock.setFixedTime(when);
+    await open(page, t.base, '#/memory');
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await solvePairs(page, false);
+    await page.waitForFunction(
+      () => {
+        const o = document.querySelector('.mg-overlay');
+        return !!o && !o.hidden && !!o.querySelector('h3');
+      },
+      null,
+      { timeout: 30000 },
+    );
+    await page.waitForTimeout(300);
+    const overlayAll = await page.locator('.mg-overlay').innerText();
+    const named = overlayAll.match(/Today's pick/g) || [];
+    t.check(
+      'a finished Gem Pairs board on its pick day names the bonus once in the result',
+      named.length === 1 && /Today's pick: \+10 XP\./.test(overlayAll),
+      JSON.stringify({ named: named.length, overlayAll: overlayAll.slice(0, 240) }),
+    );
+  },
+
+  async qdpick(t) {
+    // On a day when Quick Draw is the daily pick, a finished five-round game names the bonus once in its result overlay.
+    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
+    const pad = (n) => String(n).padStart(2, '0');
+    let when = null;
+    for (let i = 0; i < 12 && !when; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() + i);
+      const day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      if (pickModule.dailyPickId(day) === 'reaction') when = d;
+    }
+    t.check('a day in the next twelve has Quick Draw as the pick', !!when);
+    if (!when) return;
+    const page = await t.page();
+    await page.clock.setFixedTime(when);
+    await open(page, t.base, '#/reaction');
+    await start(page);
+    for (let round = 0; round < 5; round++) {
+      await page.waitForFunction(() => /TAP/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 20000 });
+      await page.locator('.qd-pad').click({ force: true });
+      await page.waitForTimeout(250);
+    }
+    await page.waitForFunction(
+      () => {
+        const o = document.querySelector('.mg-overlay');
+        return !!o && !o.hidden && !!o.querySelector('h3');
+      },
+      null,
+      { timeout: 30000 },
+    );
+    await page.waitForTimeout(300);
+    const overlayAll = await page.locator('.mg-overlay').innerText();
+    const named = overlayAll.match(/Today's pick/g) || [];
+    t.check(
+      'a finished Quick Draw game on its pick day names the bonus once in the result',
+      named.length === 1 && /Today's pick: \+10 XP\./.test(overlayAll),
+      JSON.stringify({ named: named.length, overlayAll: overlayAll.slice(0, 240) }),
+    );
+  },
+
   async qdround(t) {
     // Quick Draw names the round on its pad: "Round 1 of 5. Wait for green…", then "Round 2 of 5" after the first timed tap.
     const page = await t.page();
@@ -2145,6 +2221,10 @@ const scenarios = {
     // The shared result overlay names the bonus once: the bonus line is its own paragraph, so read it directly.
     const picks = await page.locator('.mg-overlay .mg-pick').allTextContents();
     t.check('the pick play names its bonus on the result, once', picks.length === 1 && picks[0].trim() === "Today's pick: +10 XP.", JSON.stringify({ picks, first: first.slice(0, 80) }));
+    // Every line of the result overlay, as a player reads it, names the bonus once.
+    const overlayAll = await page.locator('.mg-overlay').innerText();
+    const named = (overlayAll.match(/Today's pick/g) || []).length;
+    t.check('the pick bonus is named once in the whole result overlay', named === 1, JSON.stringify({ named, overlayAll: overlayAll.slice(0, 240) }));
     await page.locator('.mg-overlay button', { hasText: /Try again/ }).click();
     await page.waitForTimeout(300);
     const second = await playToEnd();

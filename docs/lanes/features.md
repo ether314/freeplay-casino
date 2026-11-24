@@ -77,7 +77,8 @@ Each item is one cycle and names the check that proves it.
 - Save, reset and table checks are Node checks in `tools/playtest/progress-check.cjs` (about a second, no browser). A new
   check of that kind goes there, not in `features.cjs`, so it runs in seconds.
 - The "Perfect drops", "Arcade week header total", "Dash for no plays" and "result overlay names the pick bonus" backlog items
-  were removed on 2026-11-24: each is on `main` and listed under Shipped. The per-game pick notes stay open below.
+  were removed on 2026-11-24: each is on `main` and listed under Shipped. The per-game pick notes are done through the shared
+  result overlay (see Shipped), so they were removed from the backlog too.
 - Quick Draw's Score has no target to name. It reads 600 when a round starts (the average is zero before the first tap),
   so "of 600" would describe a value that is not a target. Left as it is.
 
@@ -124,16 +125,15 @@ Each item is one cycle and names the check that proves it.
 
 - 2026-11-24, state of the backlog: no open item can be built without a screen change. The pure-logic checks in
   `tools/playtest/progress-check.cjs` (37 checks) cover the save, the rewards, the self-limits, the weekly and pick tables,
-  and the achievement and level tables. Every item left (Hard field, the two pick notes, the remaining pick notes) changes a
-  game screen and waits on the layout audit below. The next step is the audit, from a session where it is allowed.
+  and the achievement and level tables. The one item left that changes a screen is Hard field, which waits on the layout
+  audit below and on the Gem Dig file (see Decisions). The next step is the audit, from a session where it is allowed.
 - Layout audit (`node tools/ui/audit.cjs`): refused permission by the auto-mode classifier in this session (2026-11-24),
   so no change that alters a screen can be checked here. Every remaining backlog item except the recurring smoke run
-  changes a screen. Unblock: run the audit from a session where it is allowed (or grant the Bash permission), then ship
-  the pick notes (commit 4901aab, reverted on the lane branch) and the backlog items that need the audit.
-- The pick note on Gem Pairs' and Quick Draw's results (commit 4901aab, reverted on the lane branch so it does not reach
-  `main` unaudited; re-apply once the layout audit can run; `pickNote` in `js/minigames/frame.js` stays on `main` with Stack Tower). The features check passes (476 checks, including `pickgames`). The layout audit
-  could not be run in this session: the permission for it was refused. Not on `main` yet: it needs the audit and a smoke
-  run before it ships. The code is committed on the lane branch only.
+  changes a screen. Unblock: run the audit from a session where it is allowed (or grant the Bash permission), then build
+  Hard field, and the backlog items that need the audit.
+- The pick notes on the results (commit 4901aab, reverted on the lane branch) are superseded and must not be re-applied. The
+  result overlay in `js/minigames/frame.js` already names the bonus once for all nine mini-games (`takePickXp`); re-applying
+  `pickNote` would name it twice. Checked by `features.cjs` (pickoverlay, stackpick, gppick, qdpick) on 2026-11-24.
 - Arcade table sort by this week's plays. Needs its own "This week" column: the table has no room for a fifth column at 320 px
   without a design pass, and the "N this week" line in the Plays cell is already tested by main (`.arcade-week` checks). Its
   check also needs fixing: ascending order puts unplayed games first, so the second click lands on an unplayed game, not
@@ -171,6 +171,11 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Pick bonus checks for Gem Pairs and Quick Draw (test-only, no game code or screen changed): `features.cjs` now has `gppick`
+  (a finished Gem Pairs board on its pick day) and `qdpick` (five Quick Draw rounds on its pick day). Both assert the bonus is
+  named once in the whole result overlay, and `stackpick` checks the same across the overlay. All pass, and the whole features
+  run is ALL PASSED. The reverted pick-note commit 4901aab is not re-applied: the shared frame line already covers these games,
+  so re-applying would name the bonus twice.
 - Gem Pairs attempts on the pill: a 120 best reads "Best 120 · 8 attempts" on the lobby and "120 points (8 attempts)" on the table (`bestNote` in `js/features/arcade.js`). Checked by `features.cjs` (memorypill)
 - The pick bonus on every result, once: the shared frame's line (`js/minigames/frame.js`); Stack Tower's duplicate note is removed. Checked by `features.cjs` (pickoverlay, and the Stack Tower pick check reads the bonus paragraph once)
 - Week calendar check (no game change): `progress-check.cjs` (37 checks, all passing). For every day of 2026, `weekStart` is a
