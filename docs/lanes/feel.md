@@ -65,15 +65,15 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 185: a result cue for Bingo when a line completes (silent by decision until now), forced with the draw order.
+- Item 186: a result cue and glow for Pachinko, the last arcade game with none (silent by decision until now).
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
-three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and pachinko have no result cue, by decision.
+three-coin coin-pusher pulse is not driven (its physics decides it). Pachinko has no result cue, by decision. Bingo's completed line has its glow and coin burst now (item 185); its big-win fanfare was already there.
 
 ## Checks index (run from the repo root)
 
-One command runs the 41 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 42 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -91,6 +91,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `arcadeburst.cjs` | `node tools/playtest/arcadeburst.cjs` | Lucky Numbers throws a burst of coins on a draw of three or more matches, not on a loss, and not with reduced motion (the draw is forced) | about 30 s |
 | `marbleburst.cjs` | `node tools/playtest/marbleburst.cjs` | the marble race throws a burst of coins when the backed marble (Blue) wins, and a race it loses throws none; races run until one of each (about 20 to 400 s, not in the runner) | 20 to 400 s |
 | `memoryburst.cjs` | `node tools/playtest/memoryburst.cjs` | clearing Gem Pairs throws one burst of coins at the end, none part-way, and the board ends on its result | about 15 s |
+| `bingoline.cjs` | `node tools/playtest/bingoline.cjs` | Bingo's completed line glows and throws a burst of coins, with none before it (the caller runs until a line completes) | about 50 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -899,10 +900,15 @@ Open, in order:
     `tools/playtest/memoryburst.cjs` clears the board pair by pair, reading each hidden card's face: no coins at four pairs, ten at the end,
     and the result is shown (`New best, +120` on a fresh page). Added to the runner (41 checks).
 
-185. OPEN: a result cue for Bingo when a line completes. Bingo has been silent by decision (no result cue), and that was never tested
-    against a win. Decide with the games lane's file (`js/games/bingo.js`, a small change named in the commit): a chime and a coin burst on a
-    completed line, free play. Check: a new `tools/playtest/bingoline.cjs` forces a line, by reading the card's numbers and feeding the draw
-    order through the test queue (as arcadeburst.cjs does for the lottery), and the line throws the burst once; a card with no line throws none.
+185. DONE (2026-11-24): a completed Bingo line glows and throws a coin burst (free play; a celebration only). The premise was partly wrong: a
+    completed line already played the big-win fanfare (`sfx('big')`), and the earlier note that Bingo had no result cue was out of date.
+    What was missing was the visual: `js/games/bingo.js` (games lane's file; the commit names it) calls `resultGlow(root, 2, 1)` and
+    `chipBurst(root)` in `checkWin`. `tools/playtest/bingoline.cjs` turns on Auto call and lets the caller run (about 45 calls): no coins
+    before the win, ten after, and the glow is seen. Two runs: 45 and 44 calls, both pass (about 50 s each). Added to the runner (42 checks).
+
+186. OPEN: a result cue and glow for Pachinko, the last arcade game with none (silent by decision). The ball drops are physics, so a
+    forced result is not simple (as the marble race, item 183): run drops until a payout bucket pays, within a two-minute check. Check: a
+    new `tools/playtest/pachinkoline.cjs` sees a payout glow and a cue on a bucket that pays, and no glow on a bucket that does not.
 
 ## Changes to goal
 
