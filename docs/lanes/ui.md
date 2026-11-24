@@ -665,6 +665,16 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    (the 33 arcade stat labels in `css/minigames.css`, the 14 keno pay pills in `css/keno.css`, and the blackjack 3D hand labels in `css/bj3d.css`) are
    counted, and the count is written here. It falls when those lanes act; the UI lane does not change their files.
 
+## Section 114 backlog (2026-11-24: two keyboard measures no audit has taken: how many Tab presses it takes to reach each game's main action, and whether Tab stays inside an open dialog; take them in order)
+
+1. **The main action is a few Tab presses away on every game.** Check, as written: on each game route at 390 px, a fresh page presses Tab from the top until
+   the game's main action (Roll, Spin, Deal, Draw, Flip, Play, Walk, Pick, Start or Bet) has focus, and counts the presses. The count is written here as the
+   largest and the median; each route over 25 presses is printed with its count. A route over 25 is a markup order question for its game (handed on), not a
+   CSS change.
+2. **Tab stays inside an open dialog.** Check, as written: "Your numbers" and each Paytable is opened by a click; Tab is pressed 30 times; each time the
+   focused element must be inside the dialog (`role="dialog"`). A Tab that leaves the dialog is printed; a fix is in `js/ui.js` (the dialog's focus loop),
+   which the UI lane owns. The count is written here.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1205,6 +1215,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 113 closed (shipped as 425abda). Section 114 written (Tab presses to each game's main action; Tab staying inside an open dialog). Starting item 1.
 - 2026-11-24: Section 113 done: the sweep on 261 routes plus the lobby is clean in every check that has a zero target; the recorded limits are unchanged (lobby return figures 12, title widows, fold list 24). small-text fixed to measure SVG text at its drawn size: 43 elements under 13 px, all in other lanes' files. Section 114 next.
 - 2026-11-24: Section 112 done: bet-button edges measured on the straight sides (Deal 2.4:1, Roll over 1.7:1, the rest higher or about 1:1 on the coin chips, identified by their labels; no change, reasoning in item 1). Section 113 starts: the regression sweep on 262 routes.
 - 2026-11-24: Section 112 item 2 done (0 of 262 screens scroll sideways at 640 px). Item 1 (bet-button edges) stays open. Section 113 written (a regression sweep on all 262 routes; the games' return figures; the 12 px text the other lanes still have).
