@@ -632,6 +632,15 @@ const scenarios = {
     t.check('a chest opened today shows "Chest opened today" and the range', (await opened.locator('.pg-chest-card').textContent()).trim() === 'Chest opened today (10 to 50 XP)', await opened.locator('.pg-chest-card').textContent());
   },
 
+  async suggestedrow(t) {
+    // Only the row of the "Try next" game is marked; with no plays that is the first game in the list.
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 2, counts: { whack: 2 }, recent: {} } } });
+    await open(page, t.base, '#/arcade');
+    const marked = await page.locator('.pg-arcade tbody tr.arcade-suggested').evaluateAll((rows) => rows.map((r) => r.dataset.id));
+    const pick = await page.locator('.arcade-next a').getAttribute('href');
+    t.check('exactly one row is marked, and it is the Try next game', marked.length === 1 && pick === '#/' + marked[0], JSON.stringify({ marked, pick }));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
