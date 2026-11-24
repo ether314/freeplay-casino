@@ -386,9 +386,10 @@ Review cursor: twinorsuitboost
 
 ## Section 42 backlog (2026-11-24: the phone lap from `reddog`, the desktop lap after it, and two checks for the currency fix; take them in order)
 
-1. **Review lap at 390 px from `reddog`.** Check: `shots --after reddog --count 6 --widths 390 --out <scratchpad>/lap29`; each first
-   screen looked at; any clipped control, misplaced button, lone-word plaque or currency wording fixed with a measurement or recorded here.
-   The review cursor moves to the last screen looked at.
+1. **Review lap at 390 px from `reddog`.** DONE 2026-11-24 (reddogboost, sixsymbols, sixsymbolsboost, twodiceboost, ladder, ladderboost).
+   One fault: Two Dice's eleven totals left a lone 12 on its own row at 390 px (rows 4, 6, 1). Fixed in `css/scene.css`: the label
+   takes its own line and the totals come six to a row, five on the second, centred (four, four, three at 340 px and narrower). Measured
+   rows: 4, 4, 3 at 320 px; 6, 5 from 360 to 480 px. The review cursor is `ladderboost`.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width. Where a stage looks off-centre, measure
    its centre against the `.bj-panel` centre (the controls under it) before changing it, and fix it with a rule scoped to that game.
 3. **A check for the low-balance message.** Check: a committed headless script `tools/playtest/low-balance-toast.cjs` that opens a bet game
@@ -414,6 +415,7 @@ Review cursor: twinorsuitboost
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 42 item 1 done: the phone lap from reddog (six screens, five clean). Found: Two Dice's eleven totals left a lone 12 at 390 px; the label now has its own line and the totals come six to a row (four to a row at 340 px and narrower), `css/scene.css`. Audit clean on seven routes at 320, 360, 390 and 1280 px. Review cursor is ladderboost.
 - 2026-11-24: Section 41 done: the phone lap from penalty (six screens, clean; cursor `triple`), then the desktop lap from `triple` (six screens; cursor `reddog`). Found: the Pick a Box grid and the dice pays panels sat in the left column at 1280 px, now centred in `css/scene.css`; the "dollar tokens" message in 94 games and three copy lines now say ₿ or "your balance" (commit dff0eac, cross-lane, one line each). Layout audit clean on 10 routes at 320, 390 and 1280 px. Section 42 written (the phone lap from `reddog` is next).
 
 - 2026-11-23: Review lap 32 (luckyseven, luckysevenboost, oddtotal, pairparityboost, twinorsuit, twinorsuitboost; 390 px): clean. Cursor moved to `twinorsuitboost`. Section 28 item 1 done. Item 2 (tile band edges): the 12 px padding band reached only 1180 px and the tiles below 850 px are three columns of about 256 to 268 px, so the titles ran to three or four lines at 899 px (69 titles) and 900 px (26). Fixed: the lobby tile's title takes the full width and ENTER goes under the blurb from 850 to 1040 px (`@media (min-width: 850px) and (max-width: 1040px)`), with each title given two lines (`min-height: 3em`) so rows stay level; the narrower side padding now applies from 900 px at every width (one title was three lines at 1281 px). Measured 850 to 1920 px: no title past two lines, ENTER level in every row. Full `all` at 1280 px clean (251 layout, 253 contrast, 252 keyboard). Section 29 written.
