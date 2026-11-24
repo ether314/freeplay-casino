@@ -233,6 +233,16 @@ server.listen(0, '127.0.0.1', async () => {
     check(sinSrc.length > 0 && sinSrc.every((s) => !s.includes('symbols-3d')), 'Pride keeps its own symbols (no HD sprites, no machine dressing)');
     check((await page.$('.machine-gem-rush')) === null, 'Pride does not carry the Gem Rush machine class');
 
+    // 3. Gem Rush Boost is the same machine: the velvet window, the HD sprites and the machine dressing, with its own title
+    await page.goto(base + '#/slotsboost', { waitUntil: 'load' });
+    await page.waitForSelector('.machine-gem-rush .strip img', { timeout: 15000 });
+    await page.waitForTimeout(600);
+    const boostReels = await page.$eval('.machine-gem-rush .reels', (r) => getComputedStyle(r).backgroundImage);
+    check(boostReels.includes('reel-velvet.png'), 'Gem Rush Boost has the velvet reel window');
+    const boostTitle = await page.$eval('.machine-gem-rush .logo', (l) => l.textContent.trim());
+    check(/GEM RUSH BOOST/i.test(boostTitle), `Gem Rush Boost keeps its own title ("${boostTitle}")`);
+    const boostSprites = await page.$$eval('.machine-gem-rush .strip img', (imgs) => imgs.length > 0 && imgs.every((i) => (i.getAttribute('src') || '').includes('symbols-3d/webp/')));
+    check(boostSprites, 'Gem Rush Boost draws the HD sprites');
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
