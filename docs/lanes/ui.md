@@ -42,7 +42,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 2. **Full audit at 390 px after the face-tab gap.** DONE 2026-11-24: `all --widths 390` is clean (layout 256 screens, contrast 258, keyboard 257; exit 0).
 3. **Picture spacing across the dice and coin games.** DONE 2026-11-24: `node tools/ui/picture-gap.cjs` (committed with this section) measures the gap above and below the picture on every route that has one: 100 pictures at 390 px, none closer than 10 px to a neighbour. Above a picture: 10 px under the face-tab row (facepick, fivefaces, fourfaces, threefaces, twofaces and their boosts), 12 px under the game header (84 routes), 14 px under the dp-faces and rps-hands rows (doublepick, triplepick, rps and their boosts). Below: 10 px in most games; 18 px where a picture sits above a picks row (chuckaluck, sixsymbols, twodice and their boosts). Decision: the check is a minimum of 10 px, and the extra 2 to 8 px are the header and row spacing that the other screens share, so no CSS changed. Rejected: forcing exactly 10 px above every picture, which would move 79 screens for 2 px. A positive control (`--min 11`) fails with 95 pictures and exits 1.
 
-Review cursor: echo (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
+Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
 
 ## Section 46 backlog (2026-11-24: the phone lap from `suithuntboost`, the desktop lap after it, and the picture-gap check in the docs; take them in order)
 
@@ -324,7 +324,7 @@ Review cursor: echo (moved by section 89 item 2; the section 45 cursor was `suit
 ## Section 92 backlog (2026-11-24: the 600 px pass is complete; the next width is 1024 px, where the desktop-only rules (from 961 px and from 1024 px) apply; take them in order)
 
 1. **1024 px pass, from the list's first game.** Check, as written: `shots --ids slots,gem3d,vaultrush,blackjack,roulette,rouletteboost --widths 1024 --out <scratchpad>/pass4-1024`, read by eye; any clipped control, lone item in a row, lone word in a title, or a pick or pay row with one item alone is measured and fixed in `css/app.css`, or recorded here.
-2. **1024 px pass, the rest of the list, six per lap.** Each lap runs `shots --after <cursor> --count 6 --widths 1024 --out <scratchpad>/pass4-1024-<n>` and reads the six screens by eye; the printed next cursor is recorded in the log. The pass ends when its cursor returns to `gem3d` (entry 2), which the first lap has already read.
+2. **DONE 2026-11-24: 1024 px pass, the rest of the list, six per lap.** Each lap runs `shots --after <cursor> --count 6 --widths 1024 --out <scratchpad>/pass4-1024-<n>` and reads the six screens by eye; the printed next cursor is recorded in the log. The pass ends when its cursor returns to `gem3d` (entry 2), which the first lap has already read.
 3. **A full audit after the 1024 px pass.** Check, as written: `node tools/ui/audit.cjs all --report FILE` run in the foreground with a Bash timeout of 600000 ms (the run takes about ten minutes; read the report's `DONE` line), reporting `ALL: clean` with its counts, recorded here.
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
@@ -735,6 +735,7 @@ Review cursor: echo (moved by section 89 item 2; the section 45 cursor was `suit
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: 1024 px pass lap from echo (strike, lockpick, dig, memory, slots, gem3d); the cursor is back at gem3d, so the 1024 px pass is complete. Clean. Gem Rush and Gem Rush 3D reels and the Spin bars sit centred; the wheel and whack frames are scrolled to controls by the shot tool. Review cursor is `gem3d`.
 - 2026-11-24: 1024 px pass lap from walkboost (wheel x2, whack x2, stack x2, reaction x2, catch x2, echo x2). Clean. Second frames of wheel and whack are scrolled to the controls by the shot tool; not faults. Review cursor is `echo`.
 - 2026-11-24: 1024 px pass lap from threecolorboost (firsttail, firsttailboost, coinpattern, coinpatternboost, walk, walkboost). Clean. Review cursor is `walkboost`.
 - 2026-11-24: 1024 px pass lap from pickcolorboost (rps, rpsboost, plus3, plus3boost, threecolor, threecolorboost). Clean. Review cursor is `threecolorboost`.
