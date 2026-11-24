@@ -47,6 +47,8 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Chests this week.** The daily chest block says how many chests were opened this week ("3 chests this week"). Check: seeded
       chest days in this week count three; a chest from last week does not.
+- [ ] **Weekly XP on the lobby card.** The lobby card's progress line says how much XP this week has paid in total ("This week:
+      +85 XP"). Check: seeded week counters for two claims (25 and 60 XP) show "This week: +85 XP"; a new week shows "+0 XP".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -109,6 +111,8 @@ Nothing is blocked.
 - Weekly XP on the lobby card: "This week: +80 XP from challenges." from the claimed challenges' fixed XP
   (`weekClaimedXp` in `js/features/progress.js`). Checked by `features.cjs` (weekxpcard) and the layout audit (clean,
   247 game screens and the lobby). Full check: 405 checks pass after this change.
+- Chests this week: "N chests this week." in the daily chest block, from a weekly chest count (`week.chests`, added to in
+  `openChest`) (`chestsWeekLine` in `js/features/progress.js`). Checked by `features.cjs` (chestweek)
 - New-best margin: the new-best heading names the margin ("New best, +12") in seven mini-games. `recordArcade` returns the
   old best as `previous`; `newBestHeading` in `js/minigames/frame.js`. Checked by `features.cjs` (newbestmargin) and the
   layout audit (clean, 247 game screens and the lobby). Full check: 401 checks pass after this change.
