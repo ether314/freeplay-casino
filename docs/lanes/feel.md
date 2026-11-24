@@ -504,9 +504,10 @@ Open, in order:
 97. DONE (2026-11-23): reduced motion for the result pulse. `tools/playtest/pulsemotion.cjs` plays a loss sound on `echo` in two contexts:
     normal motion gives `fx-lose` as the computed animation; reduced motion adds the class, and the computed animation is `none`.
     The pulse still marks the view for the class-based check; only the motion is off.
-100. OPEN: the lobby's music waits for the first gesture. Browsers block sound until a click or key, and `listenForFirstGesture` in
-    `js/audio.js` is meant to start the current track on the first press. Check: a fresh page with the autoplay flag off plays no
-    music on load (`getState().track` is null), and one click starts the lobby loop (`getState().track` is its title).
+100. DONE (2026-11-23): the lobby's music waits for the first gesture. `tools/playtest/gesture.cjs` runs without the autoplay
+    exemption (the policy a player's browser applies): on load no track plays (`getState().track` is null), and one click
+    starts the lobby loop ("Lobby Groove"). No page errors.
+
 101. OPEN: the mute and the sound log agree. With sound off, `sfx` still records each call in `window.__sfxLog` (a test hook), and
     nothing plays. Check: a headless run that turns sound off, fires three cues, and reads the log (three calls) and the level (0).
 
