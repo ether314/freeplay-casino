@@ -1656,6 +1656,18 @@ const scenarios = {
     t.check('Quick Draw 300 shows its milliseconds on the Progress page', has('300 points (about 300 ms)'), JSON.stringify(texts));
   },
 
+  async arcadenext(t) {
+    // The Arcade page names the next arcade achievement with its fraction. A new player's is Arcade regular (0 of 10 games);
+    // with ten plays that one is done, so the next is Quick hands (0 of 30 points).
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/arcade');
+    const line = async (p) => ((await p.locator('.arcade-next-ach').textContent()) || '').trim();
+    t.check('a new player is pointed at Arcade regular, 0 of 10 games', (await line(fresh)) === 'Next in the arcade: Arcade regular, 0 of 10 games.', await line(fresh));
+    const played = await t.page({ seed: { arcade: { best: {}, plays: 10, counts: {} } } });
+    await open(played, t.base, '#/arcade');
+    t.check('ten plays move it on to Quick hands, 0 of 30 points', (await line(played)) === 'Next in the arcade: Quick hands, 0 of 30 points.', await line(played));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
