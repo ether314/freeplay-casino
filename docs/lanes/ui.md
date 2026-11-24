@@ -538,15 +538,21 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    instruction), a `<meta name="viewport">` with `width=device-width, initial-scale=1`, and no zoom lock (`user-scalable=no` or `maximum-scale=1`).
    Any that is missing or locks zoom is fixed in `index.html` and the check is written here.
 
-## Section 107 backlog (2026-11-24: three states that a player relies on are checked for what a screen reader and a reduced-motion setting see: the lobby's filter chips report which filter is on, the sound toggle reports its state, and the animations stop under reduced motion; take them in order)
+## Section 107 backlog (2026-11-24: three states that a player relies on are checked for what a screen reader and a reduced-motion setting see; all three done (the reduced-motion count is 262 to 3, the 3 being the art lane's canvases); take them in order)
 
-1. **The filter chips report the one that is on.** Check, as written: a script at 390 px reads each lobby filter chip (`.filter`) and its state: `aria-pressed`
+1. **DONE 2026-11-24, no change: the filter chips report the one that is on.** The chips are a `tablist` of `tab` buttons with `aria-selected`: exactly one
+   is `true` (All), and its class `on` agrees. Check, as written (kept): a script at 390 px reads each lobby filter chip (`.filter`) and its state: `aria-pressed`
    or `aria-current` must be `true` on the one that is on and absent or `false` on the others. A mismatch is fixed in `js/lobby.js` (the UI lane's file), and the
    count is written here before and after.
-2. **The sound toggle reports its state.** Check, as written: the sound control in the top bar has an accessible name that changes with its state (or
+2. **DONE 2026-11-24, no change: the sound toggle reports its state.** Clicked once: `aria-pressed` goes from `true` to `false` and its text from \"Sound on\"
+   to \"Sound off\". Check, as written (kept): the sound control in the top bar has an accessible name that changes with its state (or
    `aria-pressed` that matches it). The script toggles it once and reads it again; a control that reports the same state after the change is fixed in
    `js/main.js` (a minimal change, named in the commit).
-3. **Animations stop under reduced motion, in the UI lane's CSS.** Check, as written: with `prefers-reduced-motion: reduce` emulated, a script opens the
+3. **DONE 2026-11-24 for the UI lane's CSS: animations under reduced motion.** The lobby ran 262 animations with reduced motion on: 256 of them the tile
+   rays (`.art-rays`, a 50-second spin that the global 0.01 ms rule did not stop, because `getAnimations()` still listed it), plus the hero card's bulb border,
+   the floating hero gems and the scene's floating symbol. A reduced-motion rule in `css/app.css` sets `animation: none` on those four selectors: 262 to 3.
+   The 3 left are the 3D hero's canvases, which the art lane drives from JavaScript (`js/hero3d.js`): handed on. Dice runs 0 both before and after. Check,
+   as written (kept): with `prefers-reduced-motion: reduce` emulated, a script opens the
    lobby and one game screen and counts the running CSS animations (`document.getAnimations()`) that belong to the lane's own selectors
    (`css/app.css`, `css/scene.css`, `css/play.css`). Each animation still running is listed, and a `prefers-reduced-motion` rule in `css/app.css` stops
    it. The count before and after is written here. The feel lane's `css/motion.css` is not changed.
@@ -971,6 +977,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 107 done: filter chips report the on-state (aria-selected, one true); the sound toggle flips aria-pressed and its label; reduced motion stops the lobby's tile rays, hero card and floating symbols (262 running animations to 3, the 3D canvases handed on). Section 108 next.
 - 2026-11-24: Section 106 done: no visible control without a name (0 of 257 screens; probe checked with a positive control); every field named; the page declares lang=en and a viewport that does not lock zoom. Section 107 written (filter chips, sound toggle, reduced motion). Starting item 1.
 - 2026-11-24: Section 105 closed (shipped as 87b7897). Section 106 written (accessible names, field labels, page language and viewport). Starting item 1.
 - 2026-11-24: Section 105 done: tab titles named the game on every route (256 of 256; the router in js/main.js); Tab order breaks on 13 routes (markup in the games and features lanes, handed on); lobby image weight 661 KB at load, 652 KB after lazy tile symbols (target 300 KB not met; the background art handed to the art lane). Section 106 next.
