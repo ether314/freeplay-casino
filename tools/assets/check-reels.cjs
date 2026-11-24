@@ -185,10 +185,21 @@ server.listen(0, '127.0.0.1', async () => {
       if (spinningMid === 0) fail(`${m.route} spin ${k}: no reel was spinning 300 ms in`);
       if (spinningRest !== 0) fail(`${m.route} spin ${k}: ${spinningRest} reels still marked spinning at rest`);
       if (errors.length) fail(`${m.route} spin ${k}: page errors: ${errors.join('; ')}`);
+      // comparison image for the flat machines too (added 2026-11-24): the reels at rest | the expected grid from the same art, as for the 3D machines
+      const flatRest = path.join(outDir, `${m.route}-${k}-rest.png`);
+      fs.writeFileSync(flatRest, await page.locator('.reels').first().screenshot());
+      const fp = await ctx.newPage();
+      const flatCells = exp.srcs.map((col) => '<div>' + col.map((s) => `<div style="width:92px;height:92px;display:grid;place-items:center;background:#fff8e6;border-radius:10px;margin:4px"><img src="${base}${s}" style="width:80px;height:80px"></div>`).join('') + '</div>').join('');
+      await fp.setContent(`<body style="margin:0;background:#1a1040;display:flex;gap:2px;padding:10px;width:max-content">${flatCells}</body>`, { waitUntil: 'load' });
+      await fp.waitForTimeout(500);
+      const flatExp = path.join(outDir, `${m.route}-${k}-expected.png`);
+      await fp.screenshot({ path: flatExp, clip: { x: 0, y: 0, width: 520, height: 330 } });
+      try { execFileSync('montage', [flatRest, '-resize', '620x', flatExp, '-resize', '440x', '-tile', '2x1', '-geometry', '+6+0', '-background', '#111', '-gravity', 'center', path.join(outDir, `${m.route}-${k}-compare.png`)]); } catch { /* ImageMagick not installed: the two PNGs are still written */ }
+      await fp.close();
       await ctx.close();
     }
   }
-  if (run3d) console.log(`comparison images (read them: left is the drums at rest, right is what the math says): ${outDir}`);
+  if (run3d || runFlat) console.log(`comparison images (read them: left is the drums at rest, right is what the math says): ${outDir}`);
   console.log(failures ? `${failures} FAILED` : 'all assertions passed');
   await browser.close();
   server.close();
