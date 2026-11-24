@@ -342,13 +342,17 @@ Review cursor: samesuitboost
 
 ## Section 38 backlog (2026-11-24: the next desktop lap from `sicbo`, and the honest paragraph in "Your numbers"; take them in order)
 
-1. **Review lap at 1280 px from `sicbo`.** Check: `shots --after sicbo --count 6 --widths 1280`; each first screen looked at; any
-   clipped control, lone-word plaque or misplaced button fixed with a measurement or recorded here. The review cursor moves to the last
-   screen looked at.
-2. **The "Your numbers" paragraph at 390 px.** Check: scrolled to the bottom of the dialog, the last line of the honest paragraph (the
-   return note under the stats) is fully visible and not behind the sticky Close button (measured by boxes after scrolling).
-3. **The Paytable's first row at 320 px.** Check: the paytable's first row of odds is readable without sideways scroll inside the dialog
-   (scrollWidth against clientWidth of its table wrapper), at 320 px.
+1. **Review lap at 1280 px from `sicbo`.** DONE 2026-11-24 (bingo, craps, gem breaker, gem stack, lucky numbers, marble race). The
+   arcade screens (gem breaker, gem stack) are centred now (fixed earlier in this lap of notes). Bingo, lucky numbers and marble race
+   are centred and clean. Nothing new to fix. The printed cursor was `lottery`; the last screen looked at was `marbles`, so the review
+   cursor is `marbles`.
+2. **The "Your numbers" paragraph at 390 px.** DONE 2026-11-24: scrolled to its end (the `.modal` is the scroller, not `.modal-body`),
+   the honest paragraph sits 610 px above the sticky Close row and is fully visible. No change.
+3. **The Paytable's first row at 320 px.** DONE 2026-11-24, no change. The table is 276px in a 264px wrapper because an older phone rule
+   gives it `width: calc(100% + 12px)` with a −6px margin, on purpose, into the dialog's 12px padding. Nothing is clipped: at 320 and
+   360 px the table sits inside the dialog's edges (28 to 292 px inside 16 to 304 px) and the page does not scroll. The first draft of this
+   item measured the wrapper's scrollWidth, which counts that deliberate overflow as a scroll. Several experiments to shrink the table
+   were reverted; the stylesheet is back to its committed state.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -365,6 +369,7 @@ Review cursor: samesuitboost
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 38 done: the desktop lap from sicbo (clean); the Your numbers paragraph is fully visible when scrolled; the Paytable table sits inside its dialog at 320 and 360 px (its 12px overflow into the padding is deliberate; a scrollWidth check mistook it for a scroll; reverted the experiments). Review cursor is marbles.
 - 2026-11-23: Review lap 30 (hightotal, oddthree, oddthreeboost, samesuit, samesuitboost, thirteenboost; 390 px): clean. Cursor moved to `samesuitboost`. Section 26 done: the Paytable and "Your numbers" at 768 by 1024 and 1024 by 900 px fit their screens (dialog inside, nothing clipped, Close 95 by 46 px). Section 27 written.
 - 2026-11-23: Review lap 29 (aces5, aces5boost, faces, facesboost, redfiveboost, thirteen; 390 px): clean. Cursor moved to `thirteen`. Full `all` at 768 px (section 25 item 2, done): clean (248 layout, 250 contrast, 249 keyboard). The lobby's first screen (section 25 item 3, DECIDED): the first row of game tiles starts at 954 px at 1366 by 768, 1280 by 800 and 1440 by 900, because the hero, the daily card, the progress card and the filters come first. Decision: keep that order. The hero copy and the daily allowance are the lobby's identity, and the games are one scroll away; the alternatives (a compact progress card, which is the features lane's markup, or a "browse the games" link) would change the lobby's first impression, which the owner has set. Section 26 written.
 - 2026-11-24: Section 37 done: the phone lap from threecard (six screens, clean); both dialogs at 768 px (640 px wide by design, titles on one line, Close 46 px); full audit all clean (layout 247, contrast 498, keyboard 248; DONE exit=0). Review cursor is sicbo. Section 38 written.

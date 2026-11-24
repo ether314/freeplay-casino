@@ -674,6 +674,14 @@ Open, in order:
 142. DONE (2026-11-23): a bet amount button makes one click. `tools/playtest/controlsound.cjs`: pressing ₿5 on blackjack plays one `click` or `chip`.
 143. DONE (2026-11-23): the M key turns the sound off and on, one toast each. The same check: M gives `soundOn()` false and "Sound off"; M again gives
     true and "Sound on".
+144. OPEN: Turbo is about twice as fast, as the README says. Time one spin on a slot route with Turbo off, and one with Turbo on (the time from the
+    Spin press to the last `stop` call). Check: the Turbo spin takes between 0.4 and 0.7 of the normal time.
+145. OPEN: the coin shower leaves no canvas behind. After a big win's coin shower and banner, the overlay canvases are gone within six seconds, and
+    the DOM returns to its count before the win. Check: a store round at 10x, then the count of canvases in the document after six seconds.
+146. OPEN: two big wins in quick succession show one banner. `winBanner` ignores a second big win within 300 ms (`lastBigAt`). Check: two store
+    rounds at 10x, 100 ms apart, give one banner and one `big` call.
+147. OPEN: the chip history records each round. A store round (bet, then win) adds a `bet` and a `win` entry to the chip ledger (`store.history`).
+    Check: after one round at 5.00 back on 7.50, the ledger's last two entries are `bet` 500 and `win` 750.
 
 ## Changes to goal
 
