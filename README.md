@@ -46,6 +46,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Mines | 5×5 grid with 3, 5 or 10 mines. Reveal safe cells to raise the multiplier, then cash out or hit a mine | 96% at every cash-out point (exact, `node tools/simulate-mines.mjs`) |
 | Plinko | Drop a ball through eight rows of pegs into nine bins; the bin follows a binomial distribution. Edge bins pay 6.08×, centre 0.4× | 96% (exact, `node tools/simulate-plinko.mjs`) |
 | Scratch Card | Scratch a 3×3 grid; three of a kind wins 1.5×, 3×, 10× or 50×. The prize is set when you buy | 96% (exact, `node tools/simulate-scratch.mjs`) |
+| Scratch Card Boost (player-favored) | The same grid with the prize table raised to 102%: three of a kind pays 1.58×, 3.21×, 10.65× or 53.1× | 102.0000% exact (`node tools/simulate-scratch.mjs`) |
 | High-Low | Call higher or lower than a card; equal ranks push. The payout is set from the exact odds, ties counted in | 96% for every call (exact, `node tools/simulate-hilo.mjs`) |
 | High-Low Boost (player-favored) | High-Low with the payout set for a 102% return on every call, ties counted in | 102.0000% for every call, exact (`node tools/simulate-hilo.mjs`) |
 | Crash | A multiplier climbs from 1.00×; cash out before it crashes. Auto cash out at 1.5×, 2×, 5× or 10×. The crash point is drawn before the climb | 96% at any cash-out target (simulated, `node tools/simulate-crash.mjs`) |

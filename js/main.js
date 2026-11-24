@@ -41,6 +41,7 @@ import * as wheel from './games/wheel.js';
 import * as hilo from './games/hilo.js';
 import * as hiloBoost from './games/hilo-boost.js';
 import * as scratch from './games/scratch.js';
+import * as scratchBoost from './games/scratch-boost.js';
 import * as plinko from './games/plinko.js';
 import * as mines from './games/mines.js';
 import * as keno from './games/keno.js';
@@ -264,6 +265,7 @@ const GAMES = [
   { id: 'hilo', name: 'High-Low', cat: 'table', blurb: 'Higher or lower · ties push · 96% return', mod: hilo, art: lobby.artHilo },
   { id: 'hiloboost', name: 'High-Low Boost', cat: 'bonus', blurb: 'Player-favored · higher or lower · ties push · 102% return', mod: hiloBoost, art: lobby.artHilo },
   { id: 'scratch', name: 'Scratch Card', cat: 'table', blurb: 'Scratch three of a kind · 96% return', mod: scratch, art: lobby.artScratch },
+  { id: 'scratchboost', name: 'Scratch Card Boost', cat: 'bonus', blurb: 'Player-favored · scratch three of a kind · 102% return', mod: scratchBoost, art: lobby.artScratch },
   { id: 'plinko', name: 'Plinko', cat: 'table', blurb: 'Drop a ball · nine bins · 96% return', mod: plinko, art: lobby.artPlinko },
   { id: 'mines', name: 'Mines', cat: 'table', blurb: 'Reveal safe cells · cash out any time · 96% return', mod: mines, art: lobby.artMines },
   { id: 'keno', name: 'Keno', cat: 'table', blurb: 'Pick 10 of 80 · 96% return', mod: keno, art: lobby.artKeno },
@@ -496,6 +498,7 @@ TRACK_FOR.keno = 'keno';
 TRACK_FOR.crash = 'crash';
 TRACK_FOR.mines = 'minefield';
 TRACK_FOR.scratch = 'scratchfun';
+TRACK_FOR.scratchboost = 'scratchfun';
 TRACK_FOR.wheel = 'wheelspin';
 TRACK_FOR.roulette = 'redblack';
 TRACK_FOR.dragontiger = 'banker';
