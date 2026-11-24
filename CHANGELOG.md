@@ -8,6 +8,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On a big win (ten times the bet or more) the WIN counter shows a small heap of gold coins with rubies on top, in its bottom-right corner, rendered in Blender (`tools/assets/gemrush-pile.py`, `assets/machine/coin-pile.webp`). It is kept clear of the amount.
 - Change: `tools/assets/gemrush-pile.py`, `assets/machine/coin-pile.png` and `.webp` (new), `css/scene.css` (the WIN cell's background on a big win), `tools/playtest/gem-rush-machine.cjs` (a check on a forced big win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 498 screens. A person should look (see `REVIEW.md`).
+## Art lane: the big win's WIN amount has the same plate
+
+- On a big win the cell had its own background (the coin pile), with no plate, so the WIN amount sat on it. The big-win cell now has the same dark plate as the normal one, and it reads 4.8:1 at its worst glyph pixels once the big-win banner has cleared (the banner, the feel lane's overlay, covers the amount while it plays).
+- Change: one more background layer in `css/scene.css` (`.machine-gem-rush .cabinet.big-win .hud-cell.win`). `tools/playtest/machine-readouts.cjs` takes `--big=1`.
+- Checked: the machine after a forced five-sevens win at 390 px (the banner has cleared), and the win amount and line text in that state. Not checked: the banner's own look over the amount, which is the feel lane's.
+
 ## Art lane: Gem Rush's WIN amount reads on a dark plate
 
 - The WIN amount's gold digits sat on the bronze glow, and their darker part was close to it: 2.3:1 for the worst glyph pixels (3:1 is the large-text line). A soft dark plate now sits under the digits, so the same win reads 5.0:1 at its worst and 7.1:1 at the median.

@@ -300,7 +300,7 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 /* the WIN counter glow: a soft gold halo behind the win amount (tools/assets/gemrush-glow.py), centred and fading out at its edges */
 .machine-gem-rush .hud-cell.win { background: url('../assets/machine/glow-ring.webp') center / 100% 100% no-repeat; }
 /* on a big win the WIN cell shows a heap of coins at its bottom right (tools/assets/gemrush-pile.py), over the glow */
-.machine-gem-rush .cabinet.big-win .hud-cell.win { background: url('../assets/machine/coin-pile.webp') right bottom / 24% auto no-repeat, url('../assets/machine/glow-ring.webp') center / 100% 100% no-repeat; }
+.machine-gem-rush .cabinet.big-win .hud-cell.win { background: radial-gradient(ellipse 56% 62% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), url('../assets/machine/coin-pile.webp') right bottom / 24% auto no-repeat, url('../assets/machine/glow-ring.webp') center / 100% 100% no-repeat; }
 /* the stage: a Blender-rendered crystal backdrop (tools/assets/gemrush-stage.py) in place of the gradient, with the centre left dark for the cabinet */
 .stage.machine-gem-rush { background: url('../assets/machine/stage-gem.webp') center / cover no-repeat, #120a38; }
 /* phone widths: the tall crystal backdrop (tools/assets/gemrush-stage.py, portrait) so the crystals still frame the cabinet */

@@ -3,7 +3,7 @@
 // against the pixels behind them (the text is made transparent and the middle of the box is averaged, and a faded element is blended with the panel behind it).
 // A readout under its threshold fails: 4.5:1 for text, and the WIN amount is large text (3:1) at its 30 px size.
 //
-// Usage: node tools/playtest/machine-readouts.cjs [--out=DIR] [--width=390] [--route=slots]     (the screens go to --out, default the system temp folder)
+// Usage: node tools/playtest/machine-readouts.cjs [--out=DIR] [--width=390] [--route=slots] [--big=1]     (the screens go to --out, default the system temp folder)
 // Run it from the repo root. Needs Playwright with Chromium. About half a minute.
 const http = require('http');
 const fs = require('fs');
@@ -17,6 +17,8 @@ const flag = (n, d) => (args.find((a) => a.startsWith(`--${n}=`)) || `--${n}=${d
 const out = path.resolve(flag('out', path.join(os.tmpdir(), 'freeplay-machine-readouts')));
 const width = +flag('width', 390);
 const route = flag('route', 'slots');
+// --big forces five sevens on the middle line (a win of ten times the bet or more, which makes the cabinet's big-win state, for 2.2 s)
+const big = flag('big', '0') === '1';
 fs.mkdirSync(out, { recursive: true });
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
@@ -115,12 +117,14 @@ server.listen(0, '127.0.0.1', async () => {
     check(r >= need, `${sel} reads "${info.shown.slice(0, 50)}": ${r.toFixed(2)}:1 (needs ${need}:1; ${fg0.rgb} on ${bg.map(Math.round)}, ${info.size}px${alpha < 0.999 ? `, faded to ${alpha.toFixed(2)}` : ''})`);
   }
 
+  await page.addInitScript((b) => { window.__big = b; }, big);
   await page.goto(base + '#/' + route, { waitUntil: 'load' });
   await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
   // three sevens across the middle line: the random source is queued (js/rng.js), as in gem-rush-machine.cjs
   const stops = await page.evaluate(async () => {
     const m = await import('/js/games/slots-math.js');
-    const s = [0, 1, 2].map((r) => { for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === 'seven') return k; return -1; });
+    const reels = window.__big ? [0, 1, 2, 3, 4] : [0, 1, 2];
+    const s = reels.map((r) => { for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === 'seven') return k; return -1; });
     const queue = [...s, 0, 0];
     const orig = crypto.getRandomValues.bind(crypto);
     crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
@@ -130,9 +134,25 @@ server.listen(0, '127.0.0.1', async () => {
   await page.click('.machine-gem-rush .btn-spin');
   await page.waitForFunction(() => { const t = document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''; return t && !/Spinning/.test(t); }, null, { timeout: 20000 }).catch(() => {});
   // the celebration (the coins fly to the WIN counter and the cell flares) takes a few seconds: measure the settled screen
-  await page.waitForTimeout(6000);
-  const amount = await page.evaluate(() => document.querySelector('.machine-gem-rush .hud-cell.win .win-amount')?.textContent || '');
+  if (big) {
+    // the big-win banner (the feel lane's overlay, `.bw`, with its rays) covers the WIN cell while it plays, so the readout is measured after it has cleared
+    await page.waitForSelector('.machine-gem-rush .cabinet.big-win', { timeout: 15000 }).catch(() => {});
+    await page.waitForFunction(() => !document.querySelector('.bw'), null, { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(500);
+  } else {
+    await page.waitForTimeout(6000);
+  }
+  // the WIN amount counts up after a win: wait until it stops changing, or the two screenshots of it would show different digits
+  let last = '', still = 0;
+  for (let t = 0; t < 40 && still < 3; t++) {
+    const now = await page.evaluate(() => document.querySelector('.machine-gem-rush .hud-cell.win .win-amount')?.textContent || '');
+    still = now === last ? still + 1 : 0;
+    last = now;
+    await page.waitForTimeout(250);
+  }
+  const amount = last;
   check(/[1-9]/.test(amount), `the WIN amount is a win after the forced spin (${amount})`);
+  if (big) check(await page.evaluate(() => !document.querySelector('.bw')), 'the big-win banner has cleared before the WIN amount is measured');
   await gradientMeasure('.machine-gem-rush .hud-cell.win .win-amount', 3);
   await measure('.machine-gem-rush .win-lines', 4.5);
   await page.locator('.machine-gem-rush').screenshot({ path: path.join(out, `machine-${route}-${width}-win.png`) });
