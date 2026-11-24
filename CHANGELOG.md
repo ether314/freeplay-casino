@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's crown wild has a halo when it wins
+
+- A winning crown wild shows a soft gold halo behind it. The halo is built from the existing crown sprite with ImageMagick (`tools/assets/gemrush-crown.sh`, `assets/symbols-3d/webp/crown-halo*.webp`), and only the winning crown cells switch to it. A resting crown is unchanged.
+- Change: `tools/assets/gemrush-crown.sh` and the two WebP pictures (new), `js/games/slots.js` (the winning crown's source, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check that forces three crowns to pay).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes, including three haloed crown cells on a forced crown win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's WIN counter has a gold glow
 
 - The WIN counter sits on a soft gold halo, brightest behind the amount and fading to nothing at its edges, rendered in Blender (`tools/assets/gemrush-glow.py`, `assets/machine/glow-ring.png`). The amount stays readable at phone width.
@@ -960,6 +966,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Coin Streak Boost** (table, cards): the Coin Streak climb at a 102% return. Cash out after any of five flips for 1.02 ÷ 0.5^k times the stake (2.04× after one, 32.64× after five). Return 102.0000% at every cash-out point, exact (`tools/simulate-coinstreak.mjs`).
 - **Pick a Coin Boost** (2.06:1) and **Pick a Card Boost** (3.08:1): the Pick a Coin and Pick a Card rules at a 102% return. Each choice is equally likely, so the return is exact: 1/3 × 3.06 and 1/4 × 4.08 (`tools/simulate-pickcoin.mjs`, `tools/simulate-pickcard.mjs`).
 - **Horse Race Boost** (table): back one of six horses; a win returns 6.12 times the stake for a 102% return. Exact: (1/6) × 6.12 = 102.0000% (`tools/simulate-horses.mjs`, which now prints both returns). Horse Race and its boost share one screen.
+- **Neighbour Dice Boost** (table, dice): faces one apart pay 2.67:1 for the boost. 102% is not reachable with a two-decimal pay here, so 2.67 is the closest pay: 101.9444%, exact over all 36 rolls (`tools/simulate-neighbour.mjs`, which now prints both returns). Neighbour Dice and its boost share one screen.
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).
