@@ -181,8 +181,9 @@ const scenarios = {
     await page.waitForTimeout(150);
     t.check('starts with three lives', /♥ ♥ ♥/.test((await page.locator('.gc-lives').textContent()) || ''));
     const before = await page.locator('.gc-basket').evaluate((e) => e.style.transform);
+    // Hold the key until the basket has moved (frames can be throttled when many pages run at once), up to three seconds.
     await page.keyboard.down('ArrowLeft');
-    await page.waitForTimeout(300);
+    await page.waitForFunction((b) => document.querySelector('.gc-basket').style.transform !== b, before, { timeout: 3000 }).catch(() => {});
     await page.keyboard.up('ArrowLeft');
     t.check('arrow keys move the basket', before !== (await page.locator('.gc-basket').evaluate((e) => e.style.transform)));
     const box = await page.locator('.gc-field').boundingBox();
@@ -752,6 +753,16 @@ const scenarios = {
     t.check('the Monday after a Tuesday, and after a Monday, is Nov 30', got.tue === '2026-11-30' && got.mon === '2026-11-30', JSON.stringify(got));
     t.check('the reset line names the date', got.text === 'New challenges Monday, Nov 30.', got.text);
     t.check('the Progress page shows the reset line', /^New challenges /.test(((await page.locator('.pg-week-reset').textContent()) || '').trim()));
+  },
+
+  async achweek(t) {
+    // Achievements unlocked this week: one unlocked now and one 30 days ago shows "1 unlocked this week."; none shows nothing.
+    const page = await t.page({ seed: { achievements: { 'first-round': Date.now(), 'first-win': Date.now() - 30 * 86400000 } } });
+    await open(page, t.base, '#/progress');
+    t.check('one unlocked this week, and one from 30 days ago, shows "1 unlocked this week."', (await page.locator('.pg-ach-week').textContent()).trim() === '1 unlocked this week.', await page.locator('.pg-ach-week').textContent());
+    const none = await t.page({ seed: { achievements: { 'first-win': Date.now() - 30 * 86400000 } } });
+    await open(none, t.base, '#/progress');
+    t.check('none this week shows nothing', (await none.locator('.pg-ach-week').textContent()).trim() === '');
   },
 
   async variety(t) {
@@ -1413,6 +1424,19 @@ const scenarios = {
     const d = new Date();
     const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     t.check('only today\'s pick row carries the tag', JSON.stringify(tagged) === JSON.stringify([pickModule.dailyPickId(today)]), JSON.stringify(tagged));
+  },
+
+  async blurbwrapdesktop(t) {
+    // At desktop width every mini-game's lobby blurb fits the two lines its tile reserves, so no tile grows a third line.
+    const MINI = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
+    const page = await t.page();
+    await open(page, t.base, '#/');
+    const rows = await page.evaluate((ids) => ids.map((id) => {
+      const e = document.querySelector(`a.tile[href="#/${id}"] .tile-blurb`);
+      return { id, height: Math.round(e.getBoundingClientRect().height), line: parseFloat(getComputedStyle(e).lineHeight) };
+    }), MINI);
+    const tall = rows.filter((r) => r.height > r.line * 2 + 1);
+    t.check('every mini-game blurb fits two lines at desktop width', tall.length === 0, JSON.stringify(tall.length ? tall : rows.map((r) => r.height)));
   },
 
   async dailybonus(t) {

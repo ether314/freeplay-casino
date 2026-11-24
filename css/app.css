@@ -134,7 +134,7 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .hero-text { position: relative; z-index: 2; max-width: 56%; }
 .hero-eyebrow { display: inline-block; font-family: var(--display); font-size: 12px; letter-spacing: 0.24em; font-weight: 600; color: var(--gold2); border: 1px solid rgba(218, 178, 98, 0.6); border-radius: 99px; padding: 3px 12px; margin-bottom: 12px; background: rgba(12, 6, 9, 0.84); }
 .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; letter-spacing: 0.05em; margin-bottom: 12px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 rgba(40, 16, 0, 0.6)) drop-shadow(0 0 20px rgba(227, 180, 94, 0.25)); }
-.hero p { margin: 0; color: #f1e7d6; max-width: 40ch; font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.4; }
+.hero p { margin: 0; color: #f1e7d6; max-width: 40ch; font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.4; text-wrap: pretty; }
 .hero-gems { position: absolute; right: 18px; top: 10px; bottom: 10px; width: 46%; z-index: 1; pointer-events: none; }
 .hero-gems .sym { position: absolute; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 18px rgba(255, 226, 138, 0.35)); animation: float 5s ease-in-out infinite; }
 .hero-gems .g1 { width: 150px; right: 150px; top: 16px; }
@@ -144,7 +144,7 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 .claim { padding: 22px; border-radius: 22px; border: 1px solid rgba(218, 178, 98, 0.6); background: linear-gradient(180deg, rgba(227, 180, 94, 0.12), rgba(227, 180, 94, 0.02)), rgba(14, 8, 10, 0.8); display: flex; flex-direction: column; gap: 8px; justify-content: center; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4), inset 0 0 30px rgba(247, 201, 72, 0.08); }
-.claim p { margin: 0 0 6px; font-family: var(--serif); font-size: 18px; line-height: 1.35; color: #f1e7d6; }
+.claim p { margin: 0 0 6px; font-family: var(--serif); font-size: 18px; line-height: 1.35; color: #f1e7d6; text-wrap: pretty; }
 .featured { margin-top: auto; display: grid; gap: 3px; padding-top: 14px; border-top: 1px solid rgba(247, 201, 72, 0.25); color: var(--text); text-decoration: none; }
 .featured .label { color: var(--gold2); font-family: var(--display); font-weight: 600; letter-spacing: 0.2em; }
 .featured-name { font-family: var(--display); font-size: 22px; color: var(--gold2); letter-spacing: 0.02em; }
@@ -688,9 +688,9 @@ body .hr-track .hr-lane .hr-horse { font-size: 12px; }
 .footer a { color: var(--gold2); text-decoration: underline; text-underline-offset: 3px; letter-spacing: 0.12em; font-family: var(--display); font-weight: 600; }
 .pm-page { max-width: 640px; margin: 28px auto 0; padding: 40px clamp(20px, 5vw, 44px); border-radius: 22px; border: 1px solid rgba(218, 178, 98, 0.5); background: linear-gradient(180deg, rgba(227, 180, 94, 0.08), rgba(227, 180, 94, 0.01)), rgba(14, 8, 10, 0.8); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); }
 .pm-title { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 6vw, 40px); letter-spacing: 0.08em; margin-bottom: 14px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.pm-lede { font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.4; color: #f1e7d6; margin: 0 0 20px; }
+.pm-lede { font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.4; color: #f1e7d6; margin: 0 0 20px; text-wrap: pretty; }
 .pm-list { font-family: var(--serif); font-size: 19px; line-height: 1.5; color: #f1e7d6; margin: 0; padding-left: 1.2em; }
 .pm-list li { margin: 0 0 10px; }
 .pm-list li::marker { color: var(--gold); }
-.pm-back { display: inline-flex; margin-top: 26px; text-decoration: none; }
+.pm-back { display: inline-flex; margin-top: 26px; text-decoration: none; text-wrap: balance; }
 
