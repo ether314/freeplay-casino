@@ -45,8 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Chests this week on the lobby card.** The card's chest line adds this week's count: "Chest waiting · 3 this week". Check:
-      seeded `week.chests` of 3 shows "3 this week" on the card; none shows no count.
 - [ ] **Weekly reward preview.** Each weekly challenge row says what its claim pays before it is met ("Claim 40 XP when
       met"). Check: a row's button text names its XP both before and after the goal is met.
 - [ ] **Name heading on the Arcade table.** A "Game" heading sorts the rows by name, A to Z and back. Check: after one click
@@ -110,6 +108,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Chests this week on the card: the lobby card's chest line adds this week's count (`js/features/progress.js`). Checked
+  by `features.cjs` (chestcardweek) and the layout audit (clean, 249 game screens and the lobby). Full check: 413 checks
+  pass after this change.
 - Arcade group count: "Arcade 3 of 15 achievements." on the Arcade page, from `groupCounts` (`js/features/arcade.js`).
   Checked by `features.cjs` (arcadegroup). Full check: 409 checks pass after this change.
 - Weekly reward preview: an unmet weekly row's button reads "Claim 40 XP when met"; once met it reads "Claim 40 XP"
