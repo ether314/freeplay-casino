@@ -402,6 +402,13 @@ export function recordArcade(gameId, score, xp) {
   return { newBest, best: state.arcade.best[gameId], first, bonus, pick: pickBonus };
 }
 
+/** Empties the Last five scores of every mini-game. Bests, play counts and the sort are kept. */
+export function clearRecentScores() {
+  state.arcade.recent = {};
+  save();
+  emit();
+}
+
 /** Remembers the Arcade table's sort (see arcadeSort above). */
 export function setArcadeSort(sort) {
   state.arcadeSort = sort && ['best', 'plays'].includes(sort.key) && ['asc', 'desc'].includes(sort.dir) ? { key: sort.key, dir: sort.dir } : null;

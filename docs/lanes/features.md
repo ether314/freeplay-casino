@@ -47,10 +47,6 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Achievements on the Arcade page.** The Arcade page says how many achievements are unlocked, linking to the Progress
       page. Check: three seeded unlocks show "3 of 26 achievements"; the link goes to `#/progress`.
-- [ ] **Clear recent scores.** A button on the Arcade page clears the "Last five" scores of every game and leaves the bests and
-      play counts alone. Check: seeded recent scores clear, and the best and plays columns are unchanged after a reload.
-- [ ] **Last five, empty.** A game with no recent scores shows "No scores yet" in its Last five cell, not a dash. Check:
-      an unplayed game's cell reads "No scores yet"; a played game shows its scores.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -106,6 +102,11 @@ Nothing is blocked.
 
 ## Shipped
 
+- Clear recent scores: a button on the Arcade page empties every game's Last five column (`clearRecentScores` in the
+  store); bests, play counts and the sort stay (`js/features/arcade.js`). Checked by `features.cjs` (clearrecent: the cell
+  clears; after a reload the best and plays are unchanged)
+- Last five, empty: a game with no recent scores says "No scores yet" in that cell, not a dash. Checked by `features.cjs`
+  (lastfiveempty: an unplayed game says so; a played game lists its score)
 - Continue on the Arcade page: a line under "Try next" links to the last mini-game played, with its best
   (`js/features/arcade.js`). Checked by `features.cjs` (arcadecontinue). Full check: 324 checks pass after this change.
 - Arcade week: a weekly challenge for five different mini-games (`js/features/weekly.js`, `games` in the store's week).

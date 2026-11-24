@@ -673,6 +673,27 @@ const scenarios = {
     t.check('exactly one row is marked, and it is the Try next game', marked.length === 1 && pick === '#/' + marked[0], JSON.stringify({ marked, pick }));
   },
 
+  async lastfiveempty(t) {
+    // A game with no recent scores says so in its Last five cell; a played game lists its scores.
+    const page = await t.page({ seed: { arcade: { best: { whack: 9 }, plays: 1, counts: { whack: 1 }, recent: { whack: [9] } } } });
+    await open(page, t.base, '#/arcade');
+    const cell = (id) => page.locator(`tr[data-id="${id}"] td.pg-recent`).textContent();
+    t.check('an unplayed game says "No scores yet"', ((await cell('catch')) || '').trim() === 'No scores yet', await cell('catch'));
+    t.check('a played game lists its scores', ((await cell('whack')) || '').trim() === '9', await cell('whack'));
+  },
+
+  async clearrecent(t) {
+    // Clearing recent scores empties the Last five column only; bests and play counts stay, also after a reload.
+    const page = await t.page({ seed: { arcade: { best: { whack: 9 }, plays: 2, counts: { whack: 2 }, recent: { whack: [9, 4] } } } });
+    await open(page, t.base, '#/arcade');
+    await page.locator('button.arcade-clear').click();
+    t.check('the Last five cell is cleared', ((await page.locator('tr[data-id="whack"] td.pg-recent').textContent()) || '').trim() === 'No scores yet');
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    const row = await page.locator('tr[data-id="whack"]').evaluate((tr) => [...tr.children].map((td) => td.textContent.trim()));
+    t.check('after a reload the best and plays are unchanged', row[1] === '9 points' && row[2] === '2', JSON.stringify(row));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
