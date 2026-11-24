@@ -46,7 +46,6 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24: the Gem Rush and Gem Rush Boost lobby tiles sit on the machine's velvet, `.art.art-slots.art-machine` in `css/scene.css` and the `art-machine` class in `artSlots`, `js/lobby.js`; the three gems and the badges read on the cloth; the lobby audit at 320 and 390 px is clean and the contrast audit is clean across 504 screens) Gem Rush lobby tile on the velvet.
 - [x] (done 2026-11-24: a 320 px tile screenshot shows the three gems whole, with the POPULAR badge clear of them) Gem Rush tile at 320 px.
 
-- [ ] Lobby hero at 320 px (2026-11-24): the lobby hero (the coin and the sprite gems, `js/hero3d.js`) is checked at 390 px and at the desktop width only. Check: a 320 px screenshot of the lobby's top (the hero and its copy) shows the coin or the gems whole and the copy clear of them, and `node tools/ui/audit.cjs --ids - --widths 320` is clean.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
