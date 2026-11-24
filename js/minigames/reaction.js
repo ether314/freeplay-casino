@@ -40,7 +40,8 @@ export function mount(root, ctx) {
 
   function startRound() {
     phase = 'wait';
-    setPad('wait', 'Wait for green…');
+    // The round is named on the pad: round 1 is the first one played, counted from the rounds already timed.
+    setPad('wait', `Round ${times.length + 1} of ${ROUNDS}. Wait for green…`);
     fr.score.textContent = String(scoreFor(avg()));
     later(
       () => {
