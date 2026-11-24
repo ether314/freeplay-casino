@@ -29,10 +29,16 @@ const SMALL = `((below) => {
   for (const e of document.querySelectorAll('body *')) {
     const own = [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).map((n) => n.textContent.trim()).join(' ');
     if (!own) continue;
-    if (e.offsetParent === null || e.getBoundingClientRect().height === 0) continue;
+    // SVG elements have no offsetParent (undefined, not null), so they are tested by their boxes instead
+    const isSvg = e instanceof SVGElement;
+    if (!isSvg && e.offsetParent === null) continue;
+    if (e.getBoundingClientRect().height === 0) continue;
     if (hidden(e)) continue;
-    const size = parseFloat(getComputedStyle(e).fontSize);
-    if (size < below) out.push({ cls: String(e.className || e.tagName.toLowerCase()).split(' ')[0].slice(0, 30), text: own.slice(0, 30), size });
+    // an SVG label is drawn at its font size times the screen scale of its box, not at its size in SVG units
+    const ctm = isSvg && e.getScreenCTM ? e.getScreenCTM() : null;
+    const scale = ctm ? Math.hypot(ctm.a, ctm.b) : 1;
+    const size = parseFloat(getComputedStyle(e).fontSize) * (isSvg ? scale : 1);
+    if (size < below) out.push({ cls: String(e.getAttribute('class') || e.tagName.toLowerCase()).split(' ')[0].slice(0, 30), text: own.slice(0, 30), size });
   }
   return out;
 })(${BELOW})`;

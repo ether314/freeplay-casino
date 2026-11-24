@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the blackjack table has no hard edge at its top
+
+- A faint line ran across the top of the blackjack table at phone widths. The warm glow sprites behind the table sat too high and were cut off by the top of the 3D view.
+- Change: `js/bj3d.js`, the glow sprites sit lower, around the dealer and the rim of the table.
+- Checked: the 390 px table at 2x has no edge (`check-sharpness --dpr=3` and `check-3d-flat` pass on the blackjack route), and the 1280 px view is clean.
+
 ## Art lane: the Dice Climb tiles show one die
 
 - The Dice Climb and Dice Climb Boost tiles drew two dice, but the game rolls one six-sided die. Both tiles draw one die now.
