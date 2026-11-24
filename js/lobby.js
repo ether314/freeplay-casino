@@ -35,7 +35,7 @@ export const artOneDie = () => h('div', { class: 'art art-dice art-one' }, h('di
 export const artFourDice = () => h('div', { class: 'art art-dice art-four' }, h('div', { class: 'art-rays' }), h('div', { class: 'die-row' }, [[1, 6], [2, 6], [3, 6], [4, 6]].map(([n, f]) => die('x' + n, f))));
 export const artThreeDice = () => h('div', { class: 'art art-dice art-three' }, h('div', { class: 'art-rays' }), die('l', 2), die('c', 5), die('r', 4));
 export const artSuitPair = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('K', '♥', true), miniCard('2', '♥', true));
-export const artColourPair = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('K', '♠', false), miniCard('2', '♣', false));
+export const artColorPair = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('K', '♠', false), miniCard('2', '♣', false));
 export const artRPS = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), h('div', { class: 'rps-row' }, ['✊', '✋', '✌️'].map((e) => h('span', { class: 'rps-hand', 'aria-hidden': 'true', text: e }))));
 export const artCrash = () => h('div', { class: 'art art-crash' }, h('div', { class: 'art-rays' }), s('svg', { class: 'crash-art', viewBox: '0 0 120 90', 'aria-hidden': 'true' }, s('path', { d: 'M4 84 C40 80 60 70 74 44 S100 10 116 6', fill: 'none', stroke: '#ffe28a', 'stroke-width': 4, 'stroke-linecap': 'round' })), h('span', { class: 'bubble b2 crash-x', text: '×3.42' }));
 export const artBoostDice = () => h('div', { class: 'art art-bonus' }, h('div', { class: 'art-rays' }), die('l', 6), die('r', 4));

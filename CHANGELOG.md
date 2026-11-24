@@ -479,6 +479,18 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
 
+## UI lane: the lobby shows its games again
+
+- **Fixed:** on `main` the lobby showed no game tiles at all (`g.art is not a function` on load). The games lane renamed the
+  Pick a Color art to the American spelling in `js/main.js`, but the export in `js/lobby.js` kept the old spelling, so two games had no
+  picture and the whole lobby failed to build. The export is renamed to match (`js/lobby.js`).
+- **Check added:** `tools/playtest/smoke.cjs` now loads the lobby on every run, and a page error or an empty lobby fails it. Before, a run
+  with a list of games never opened the lobby, so this passed and the games checked fine. A positive control with the old name fails it.
+- **Checked:** the lobby renders all 263 tiles with no page errors; the lobby audit is clean; the smoke test passes on the lobby and on
+  Pick a Color, Pick a Color Boost, Same Color Pair, No Six and Top Card.
+- **Not checked:** the remaining `colour` export, `artSameColour` in `js/lobby.js`, is spelled the same on both sides, so it works; a
+  rename to `artSameColor` would be a tidy follow-up.
+
 ## UI lane: the line under Pick a Box and Gem Swap has room
 
 - The line under the Pick a Box grid (and its boost) and under the Gem Swap board sat about 6 to 8px from the stage. It has 14px now,

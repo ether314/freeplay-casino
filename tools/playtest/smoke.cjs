@@ -68,6 +68,18 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch();
   const report = {};
   try {
+    // The lobby itself, on every run (a game route alone never loads '#/'): a page error there, or no tiles at all, fails the run.
+    // A tile that throws while the lobby builds once left every tile blank on main, and the game routes all passed.
+    {
+      const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+      const lobbyErrors = [];
+      page.on('pageerror', (e) => lobbyErrors.push('pageerror: ' + e.message));
+      await page.goto(base + '#/', { waitUntil: 'load' });
+      await page.waitForTimeout(1500);
+      if ((await page.locator('a.tile').count()) === 0) lobbyErrors.push('no lobby tiles');
+      report.lobby = { clicks: 0, errors: lobbyErrors.length ? lobbyErrors.slice(0, 3) : 'none' };
+      await page.close();
+    }
     const ids = GAMES.length === 1 && GAMES[0] === 'all' ? await lobbyIds(browser, base) : GAMES;
     const queue = [...ids];
     const results = {};
