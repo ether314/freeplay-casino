@@ -63,8 +63,9 @@ export function mount(root, ctx) {
   const labels = ctx.labels ?? LABEL;
   const files = ctx.files ?? {};
   const dir = ctx.assetDir ?? 'assets/symbols';
-  // Only the base Gem Rush (no title passed) gets the HD sprites and the machine dressing; the sins and Boost keep theirs.
-  const gemRush = title === 'GEM RUSH';
+  // The base Gem Rush and its Boost (the same machine, its own title and paytable) get the HD sprites and the machine dressing;
+  // the sins keep their own symbols and look.
+  const gemRush = title === 'GEM RUSH' || title === 'GEM RUSH BOOST';
   const img = gemRush
     ? (name) => spriteImg(GEM_SPRITES[name] ?? name, labels[name] || name, name)
     : (name) => h('img', { src: `${dir}/${files[name] ?? name}.svg`, alt: labels[name] || name, draggable: 'false' });

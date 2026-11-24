@@ -427,10 +427,12 @@ Open, in order:
 84. DONE (2026-11-23): the Hold & Win bonus ends with a payout rattle. When the spin button's text leaves BONUS, `js/fx.js` plays
     one `coins` (16), once. The entry keeps the game's own `bonus` fanfare, so nothing doubles there. The first version planned a
     second `bonus`; dropped, because the start already plays one. Check: `node tools/playtest/bonusend.cjs` (entry 0, end 1, repeat 0).
-85. DONE (2026-11-23): a loudness guard. `node tools/playtest/tracks.cjs --all` plays each of the 24 tracks in `TRACKS` in three
-    2-second windows and exits 1 if a track's mean is outside 0.2 to 0.35. The lobby is reported, not judged (item 89). The first
-    run, with one window each, put six tracks outside; three windows still put six outside. Totals read 0.50 in one window and 0.23
-    in three. Single windows read up to twice their mean, so the guard uses three.
+85. DONE (2026-11-23): a loudness guard. `node tools/playtest/tracks.cjs --all` measures each of the 28 tracks in `TRACKS` in a
+    fresh page, with `Math.random` seeded, over one full loop (capped at 14 seconds to fit the run). It exits 1 for a mean outside
+    0.2 to 0.35; the lobby is reported, not judged (item 89). It took several rounds to get a measure that holds: short windows
+    sampled one section of an eight-bar loop; a loop switched after another read that loop's reverb and delay tails; and the
+    reverb and noise buffers are random, so each page differed. The earlier numbers in this item and in item 87 came from the
+    in-sequence method, and they were wrong.
 86. DONE (2026-11-23): the new cues obey the mute (`node tools/playtest/mutecues.cjs`: sound on, loop 0.47, chime 0.29, coin
     rattle 0.10; sound off, 0.02, 0, 0). With sound off (the M key), the Hold & Win payout rattle, the achievement chime and a
     family loop's start (Dice Rally, Card Room) make no sound: `getLevel()` stays at 0 through each. Check: a headless run that
@@ -438,16 +440,17 @@ Open, in order:
     0.02 with sound off, 0.39 on), so this extends that check to the new cues.
     The first run read the loop at 0.56 with sound off. The check itself had turned music back on, so the fix was in the check;
     `setSoundOn` (the M key) turns music and sound effects off together.
-87. DONE (2026-11-23), inside item 85's runs: the gains were set from three-window means. Before, then after: Minefield 1.5 to 0.85
-    (0.44 to 0.27); Pattern Dice 0.9 to 1.35 (0.17 to 0.24); Wheel Spin 2.5 (0.12 to 0.23, after 2 gave 0.19); Your Progress 1.7
-    (0.15 to 0.24); Vault Heist 0.55 (0.47 to 0.28); Hold and Win 0.5 (0.52 to 0.30). Poker Face, Red and Black, Lucky Draw, Dice
-    Rally and Heads or Tails were already in band and kept their gains. Dice Hall reads 0.25 to 0.33 across runs (its first window
-    runs high); it kept its gain.
-88. DONE (2026-11-23): the guard is repeatable. Three runs in a row (the last two after the lobby change): the largest spread in
-    any track's mean was 0.022 (Arcade), none over 0.03, and no track fell outside the band. The settle time and window count stay.
-89. DONE (2026-11-23): revisited item 6. The lobby read about 0.34 against game loops at 0.23 to 0.30, so the first screen was the
-    loudest. Decision: `gain: 0.85` on the lobby (rejected: leave it, since the readings were in the band's upper edge and the
-    game loops are the larger share of play). Now 0.295 (three windows: 0.31, 0.30, 0.27). Check: `--all`, no track outside 0.2 to 0.35.
+87. DONE (2026-11-23, corrected): the gains. The gains set earlier were calibrated on in-sequence readings, which read high. They
+    are set again from fresh-page full-loop means (seeded): Dice Hall 0.75 (reads 0.31), Wheel Spin 1.9 (0.32), Minefield 2 (0.23),
+    Your Progress 1.7 (0.33), Pattern Dice 1.35 (0.35), Vault Heist 0.75 (0.32), Hold and Win 0.65 (0.31), Dice Rally 0.42 (0.22).
+    Crown Rush 0.7 (0.30) and Jackpot Swing 0.55 (0.27) are the art lane's tunes; the feel lane set their gains as a minimal change.
+    The lobby is 0.65 (item 89). Poker Face, Red and Black, Lucky Draw and Heads or Tails kept their gains and are in band.
+88. DONE (2026-11-23): the guard repeats. Two seeded runs in a row, after the gain fixes: the largest change in a loop whose gain
+    did not change was 0.04. Item 88's earlier claim (a spread of 0.022) was for the in-sequence method and is withdrawn. Run-to-run
+    noise is about 0.04, which is why a loop is rerun before its gain is changed.
+89. DONE (2026-11-23), revised: the lobby. Item 6 kept its gain; the first pass here set `gain: 0.85` from an in-sequence reading of
+    0.34. A fresh-page full-loop reading at 0.85 is 0.36, so the lobby is now 0.65, which reads 0.30, the middle of the game loops
+    (0.25 to 0.33). Check: `--all` prints the lobby at 0.28 to 0.30, and no loop outside 0.2 to 0.35.
 90. DONE (2026-11-23): a coverage check, `tools/playtest/feelcover.cjs` (six rounds per route, `window.__sfxLog` and a glow log on;
     `GAMES=all` or a list, `SMOKE_JOBS`, `PROGRESS`). The first full run drove 164 of 196 routes: it pressed only the round button,
     so 32 were never pressed, and 19 went quiet. The second run also presses up to two other controls in `#main` each round; that
@@ -483,15 +486,39 @@ Open, in order:
 94. OPEN: a forced-win pass for the major games. The check counts any result sound, not the win one. Add `FORCE=win` to
     `feelcover.cjs`, which seeds the random source (test only, in an init script) so each round wins. Check: every major route under
     `FORCE=win` shows an `fx-win` glow and a sound that is not its loss sound (`lose`).
-95. OPEN: drive coin pusher's three-coin push. Its pulse fires only on a push of three coins or more (`js/games/coinpusher.js`), and six
-    rounds of the check never produced one. Find the push control (or the physics trigger) and add one step to `feelcover.cjs`. Check:
-    the check's `__glowLog` shows `fx-win` for coin pusher, and it passes.
-96. OPEN: Dice Hall's first window reads high (one run: 0.45, then 0.25 and 0.28; its mean is 0.25 to 0.33 across runs). Find out
-    whether the spike is at the start of the loop (a fill or a crash in bar 1) or a fade from the previous track. Check: `tools/playtest/tracks.cjs --all`
-    prints the three windows for `tumble`, and the first window is within 0.05 of the others over three runs.
+95. DONE (2026-11-23), exempt, not driven: coin pusher. Its pulse fires only on a push of three coins or more, and six rounds (eight
+    drops a round) pushed one coin at a time. Its animation is the plate flash and the coin burst on the tray, drawn on a canvas,
+    which the class count cannot see. `feelcover.cjs` lists it as exempt with that reason, as it does pachinko. The three-coin pulse
+    is still not driven: the physics decides it.
+98. DONE (2026-11-23): names that are never defined. `tools/playtest/sfxnames.cjs` reads every `sfx(...)` call under `js/` against the
+    SFX table (27 names). Checked: no call uses a missing name, and no table name is unused. Its own check was proven with a planted
+    typo (`sfx('clik')`), which it caught with exit 1; the probe file was removed. It skips comments and compared words such as
+    `w.type === 'scatter'`, which are data, not sound names.
+99. OPEN: refresh the whole-lobby coverage record after this section. Run `feelcover.cjs` over all 196 routes in five batches (the
+    ids are the `id:` entries in `js/main.js`; rebuild the batch files, they are not kept). Write the counts and the exempt list here.
+    Check: the run has no more gaps than the last full run (items 90 to 92), and the counts are in these notes.
+96. DONE (2026-11-23): Dice Hall's high first window. It is not a start transient and not a doubled track. From silence, at full
+    gain, a fresh page reads 0.23 to 0.27 in four scenarios; switching music off and on reads 0.24 to 0.30, so no second copy plays.
+    The high readings were short windows that caught a hit (one 1.2 second window read 0.57), or sampled one section of an eight-bar
+    loop. The fix is the full-loop mean in item 85, which reads 0.31 at gain 0.75.
 97. DONE (2026-11-23): reduced motion for the result pulse. `tools/playtest/pulsemotion.cjs` plays a loss sound on `echo` in two contexts:
     normal motion gives `fx-lose` as the computed animation; reduced motion adds the class, and the computed animation is `none`.
     The pulse still marks the view for the class-based check; only the motion is off.
+100. DONE (2026-11-23): the lobby's music waits for the first gesture. `tools/playtest/gesture.cjs` runs without the autoplay
+    exemption (the policy a player's browser applies): on load no track plays (`getState().track` is null), and one click
+    starts the lobby loop ("Lobby Groove"). No page errors.
+
+101. DONE (2026-11-23): the mute and the sound log agree. `tools/playtest/mutecues.cjs` now also reads `window.__sfxLog` during the
+    sound-off phase: the chime and the coin rattle are logged, and the level stays under 0.03 (0.02 and 0, with the rally loop at 0.02).
+102. OPEN: the route check's loudness line matches the loop check. `tools/playtest/tracks.cjs` without `--all` still reports the
+    loudness of Dice Rally and Dice Hall from one three-second window, which reads high or low by a fifth. Use the full-loop mean from
+    `--all` for those two routes. Check: the route check's loudness lines agree with `--all` within 0.04.
+103. DONE (2026-11-23): no game route plays the lobby loop by mistake. `tools/playtest/routeloop.cjs` opens each of the 196 lobby
+    routes in a fresh page, makes one click, and reads the track. None plays "Lobby Groove" by mistake and none errors. The routes
+    spread across 20 loops (Pattern Dice 34, Card Room 22, Velvet Table 22, Heads or Tails 23, Gem Rush Anthem 25, Poker Face 17,
+    Total Roll 17, Dice Hall 7, Dice Rally 8, Vault Heist 8, and single routes for the rest).
+
+
 
 
 ## Changes to goal

@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush Boost wears the same machine
+
+- Gem Rush Boost, the player-favoured variant of the first machine, now has the same look: the velvet reel window, the gold bezel, the frame, the crystal stage and the HD gem sprites. It keeps its own title and its boosted paytable.
+- Change: `js/games/slots.js` (the look applies to the Boost as well as the base game; the sins are unchanged), `tools/playtest/gem-rush-machine.cjs` (checks on the Boost route).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes, including the Boost checks; `node tools/ui/audit.cjs --ids slotsboost --widths 320,390` is clean. The Boost is the same machine, so its sounds, tunes and halos follow the base game. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's winning gems have a tinted halo
 
 - A winning cherry, lemon, grape, bell, bar or diamond shows a glow tinted to its own stone behind the sprite, the same mechanism as the crown, star and seven. One recipe builds them all (`tools/assets/gemrush-halos.sh`, `assets/symbols-3d/webp/<gem>-halo*.webp`). A resting symbol is unchanged.
@@ -746,7 +752,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Hold & Win payout:** when the Hold & Win bonus ends, a coin rattle plays once as the payout lands.
 - **Arcade results:** a win, a loss or a bust now lights the game view, as the casino games do, in the arcade games that have no token payout.
 - **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
-- **Music balance:** Wheel Spin, Your Progress and Pattern Dice were too quiet and are raised; Minefield, Vault Heist and Hold and Win were too loud and are lowered. Every loop now sits in the same range, and the lobby is a little quieter, level with the games.
+- **Music balance:** Wheel Spin, Your Progress, Pattern Dice and Minefield were too quiet and are raised; Dice Hall, Dice Rally, Vault Heist, Hold and Win and the lobby were too loud and are lowered. Every loop now sits in the same range.
 - **Total game music:** the over-or-under, lucky seven and high-total games play a new loop, Total Roll.
 - **Coin game music:** the coin games (Coin Flip, Pick a Coin and the other heads-or-tails games) play a new bouncy loop, Heads or Tails, instead of the Dice Hall track.
 - **Baccarat and Dragon Tiger music:** both play a new waltz, Banker Waltz, instead of the Card Room track.
@@ -997,6 +1003,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Double Ace Boost** (both aces pay 224.42:1) and **Twin Cards Boost** (a matching rank pays 16.34:1): the Double Ace and Twin Cards rules at a 102% return. Exact: 12/2652 × 225.42 and 156/2652 × 17.34 = 102.0000% (`tools/simulate-doubleace.mjs`, `tools/simulate-twin.mjs`).
 - **Same Suit Boost** (table, cards): a matching suit pays 3.34:1 for the boost. 102% is not reachable with a two-decimal pay here, so 3.34 is the closest pay (a tie with 3.33; the higher one is taken): 102.1176%, exact over all 2,652 ordered pairs (`tools/simulate-samesuit.mjs`).
 - **Both Black Boost** (table, cards): both black pays 3.16:1 for the boost, the closest two-decimal pay to 102% (2.92:1 on the base, 96.08%). The return is 101.9608%, exact over all 2,652 ordered pairs (`tools/simulate-bothblack.mjs`, which now prints both).
+- **Over Fourteen Boost** (table, cards): a total of 15 or more pays 1.21:1 for the boost (1.08:1 on the base). The return is exactly 102.0000% over all 2,652 ordered pairs (`tools/simulate-over14.mjs`, which now prints both).
+- **Lucky Seven Cards Boost** (table, cards): values totalling 7 pay 27.18:1 for the boost, the closest two-decimal pay to 102% (25.52:1 on the base). The return is 102.0090%, exact over all 2,652 ordered pairs (`tools/simulate-luckyseven.mjs`).
+- **Thirteen Boost** (table, cards): values adding to 13 pay 13.09:1 for the boost, the closest two-decimal pay to 102% (12.26:1 on the base). The return is 102.0090%, exact over all 2,652 ordered pairs (`tools/simulate-thirteen.mjs`).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).
@@ -1652,6 +1661,9 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Lockpick guesses on the Arcade table:** a Lockpick best shows the guesses behind it ("80 points (3 guesses)"). A score is (11 − guesses) × 10, so the count is read back from the score. Checked by `features.cjs` (lockpickguesses: 80 shows three guesses; other games and unplayed rows are unchanged).
 - **Quick Draw on the Arcade table:** the best reads as its average too: "515 points (about 85 ms)". Quick Draw's score is 600 minus the average in milliseconds. Checked by `features.cjs` (reactionms).
 - **Last five, empty:** a mini-game with no recent scores says "No scores yet" in its Last five cell, instead of a dash. Checked by `features.cjs` (lastfiveempty: an unplayed game says so; a played one shows its score).
+- **Mini-game XP total:** the Arcade page says what the mini-games have paid in all ("Mini-games have paid 445 XP."), counting each play's XP and its first-play and pick bonuses. The total is kept across a progress reset, and starts from this version. Checked by `features.cjs` (arcadexp).
+- **Today's pick in the Arcade table:** the pick's row carries a "Today's pick" tag next to its name. Checked by `features.cjs` (pickrow: only today's pick row has the tag).
+- **Play count on Most played:** the lobby card's line gives the count: "Most played: Whack-a-Gem · 9 plays". Checked by `features.cjs` (mostplayed: whack with 9 plays shows the count; no plays hides the line).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.

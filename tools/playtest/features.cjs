@@ -590,7 +590,7 @@ const scenarios = {
     // The lobby card names the mini-game played most often; with no plays the line is hidden.
     const page = await t.page({ seed: { arcade: { best: {}, plays: 11, counts: { whack: 9, stack: 2 }, recent: {} } } });
     await open(page, t.base, '#/');
-    t.check('whack with 9 plays shows "Most played: Whack-a-Gem"', (await page.locator('.pg-most').textContent()).trim() === 'Most played: Whack-a-Gem', await page.locator('.pg-most').textContent());
+    t.check('whack with 9 plays shows "Most played: Whack-a-Gem · 9 plays"', (await page.locator('.pg-most').textContent()).trim() === 'Most played: Whack-a-Gem · 9 plays', await page.locator('.pg-most').textContent());
     const none = await t.page({});
     await open(none, t.base, '#/');
     t.check('with no plays the line is hidden', !(await none.locator('.pg-most').isVisible()));
@@ -704,6 +704,17 @@ const scenarios = {
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(300);
     t.check('a first play adds what it paid to the total', (await page.locator('.arcade-xp').textContent()).trim() === `Mini-games have paid ${420 + paid} XP.`, `paid ${paid}: ${await page.locator('.arcade-xp').textContent()}`);
+  },
+
+  async blurbfit(t) {
+    // At phone width every arcade tile's text block is the same height as Whack-a-Gem's: no blurb wraps to an extra line.
+    const page = await t.page({ phone: true });
+    await open(page, t.base, '#/');
+    const ids = ['whack', 'stack', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig', 'memory'];
+    const heights = await page.evaluate((list) => Object.fromEntries(list.map((id) => [id, Math.round(document.querySelector(`a.tile[href="#/${id}"] .tile-info`).getBoundingClientRect().height)])), ids);
+    const base = heights.whack;
+    const off = Object.entries(heights).filter(([, h]) => h !== base);
+    t.check('every arcade tile text block is the same height as Whack-a-Gem at 390 px', off.length === 0, JSON.stringify({ base, off }));
   },
 
   async variety(t) {
@@ -1354,6 +1365,17 @@ const scenarios = {
     await open(page, t.base, '#/arcade');
     const cell = ((await page.locator('.arcade-page tr[data-id="reaction"] td.num > span').first().textContent()) || '').trim();
     t.check('the Quick Draw best reads as points and about its average', cell === '515 points (about 85 ms)', cell);
+  },
+
+  async pickrow(t) {
+    // The Arcade table tags today's pick with a "Today's pick" tag in its game cell; no other row has one.
+    const page = await t.page();
+    await open(page, t.base, '#/arcade');
+    const tagged = await page.locator('.arcade-page .arcade-pick-tag').evaluateAll((els) => els.map((e) => e.closest('tr').dataset.id));
+    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    t.check('only today\'s pick row carries the tag', JSON.stringify(tagged) === JSON.stringify([pickModule.dailyPickId(today)]), JSON.stringify(tagged));
   },
 
   async dailybonus(t) {
