@@ -344,7 +344,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 2. **DONE 2026-11-24: return figures on the lobby.** 256 tiles, 230 state a return. 215 compared with the game's header and 5 with its note: 0 mismatches. 12 tiles state a return that their screen does not state anywhere in visible text (envy, gemhd, girls, gluttony, greed, lust, pride, rouletteboost, sloth, slotsboost, vaultboost, wrath). That is a gap, not a contradiction, so the UI lane leaves the copy alone and hands it to the games lane: each screen should state its return in its header or Paytable. Check, as written: `node tools/ui/return-text.cjs --lobby` prints the number of lobby tiles and
    filter chips whose text states a return. If that number is zero, the item closes with that count written here. If it is not zero,
    each tile's figure is compared with its game's header, the same way as item 1, and any mismatch is fixed.
-3. **OPEN (next): one-word last lines in dialog paragraphs at 390 px.** Check, as written: a script opens each game's Paytable and the "Your numbers"
+3. **DONE 2026-11-24: one-word last lines in dialog paragraphs at 390 px.** `node tools/ui/dialog-widows.cjs`: 270 dialogs ("Your numbers" and each Paytable), 810 paragraphs, 0 one-word last lines, so no CSS change was needed. A positive control (the same measurement on forced widths) reports a widow at 165, 170, 270, 275 and 400 px, so the zero is a real count. Check, as written: a script opens each game's Paytable and the "Your numbers"
    dialog at 390 px, and counts the paragraphs whose last line holds one word (the line count is read with `Range.getClientRects`).
    Any such paragraph gets `text-wrap: pretty` on the dialog's paragraph rule in `css/app.css`, and the count is written here before
    and after. The check fails if the count is not zero after the change.
@@ -757,6 +757,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 94 done: item 3 `dialog-widows.cjs` 0 one-word last lines in 270 dialogs and 810 paragraphs at 390 px; the detector's positive control fires at five widths. The section is complete.
 - 2026-11-24: Section 94 items 1 and 2 done: Paytable scan 0 mismatches after one fix in `js/games/slots.js` (Gem Rush Boost's Paytable said 99%); lobby tiles 0 mismatches over 215 compared, 12 tiles state a return their screen does not show (handed to the games lane). Item 3 open.
 - 2026-11-24: Section 94 written (Paytable return scan, lobby return figures, one-word last lines in dialogs at 390 px).
 - 2026-11-24: Section 93 done: full audit `ALL: clean` (layout 256, contrast 516, keyboard 257); return-text scan 0 mismatches over 203 notes (after a rounding fix to the scan itself); picture-gap 0 of 100 under 10 px. New tool `tools/ui/return-text.cjs`. Ace Hunt Boost copy fixed in the games file. Review cursor is `gem3d`; the 1024 px pass is complete.
