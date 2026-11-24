@@ -1378,6 +1378,22 @@ const scenarios = {
     t.check('only today\'s pick row carries the tag', JSON.stringify(tagged) === JSON.stringify([pickModule.dailyPickId(today)]), JSON.stringify(tagged));
   },
 
+  async blurbfit(t) {
+    // Every mini-game's lobby blurb fits the two lines its tile reserves, at desktop and phone width, so the tiles line up.
+    const MINI = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
+    const measure = async (page) => page.evaluate((ids) => ids.map((id) => {
+      const e = document.querySelector(`a.tile[href="#/${id}"] .tile-blurb`);
+      return { id, height: Math.round(e.getBoundingClientRect().height), line: parseFloat(getComputedStyle(e).lineHeight) };
+    }), MINI);
+    for (const [label, opts] of [['desktop', {}], ['phone', { phone: true }]]) {
+      const page = await t.page(opts);
+      await open(page, t.base, '#/');
+      const rows = await measure(page);
+      const tall = rows.filter((r) => r.height > r.line * 2 + 1);
+      t.check(`every mini-game blurb fits two lines at ${label} width`, tall.length === 0, JSON.stringify(tall.length ? tall : rows.map((r) => r.height)));
+    }
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
