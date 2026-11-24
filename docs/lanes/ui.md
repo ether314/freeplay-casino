@@ -386,7 +386,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    focus lands elsewhere is recorded here and fixed in `js/ui.js` (the dialog's close code) or the game's own file, named in the commit.
    Section 68 checked the Close buttons by hand on a few screens; this checks every route.
 
-## Section 98 backlog (2026-11-24: the Vault Rush Boost plaque on one line, a full audit after it, and the small text on phone screens counted and the worst shared class fixed; take them in order)
+## Section 98 backlog (2026-11-24: the Vault Rush Boost plaque on one line, a full audit after it, and the small text on phone screens counted; all three done)
 
 1. **DONE 2026-11-24: Vault Rush Boost's plaque on one line.** The boosted 3D machine has the class `machine-vault-rush-boost` (`js/games/vault3d.js` `boostCfg`, added in `js/games/gem3d.js`), and `css/app.css` sets its logo to 0.68 of the base logo size, capped at 4.4vw. At 390 px the plaque is 37 px tall (75 px before), the logo one line at 320, 360, 390, 768 and 1280 px, and the Spin ends at 808 px (847 before). `fold-check.cjs` no longer lists `vaultboost`; the 23 other rows moved by up to 10 px between runs (dice 1038 to 1040, boostdice 1031 to 1039, threecard 891 to 881), none of them a vault screen, and the only new selector is scoped to the boosted machine. A 390 px screenshot reads "VAULT RUSH BOOST 3D" on one line, a little smaller than the base plaque, and the Spin sits above the fold. The original problem, for the record: its 3D plaque wraps "VAULT RUSH BOOST 3D" to two lines (75 px, against 47 px on Vault Rush 3D),
    which puts its Spin at 847 px (section 96, item 1). Fix: the boosted 3D machine gets its own class from the games file
@@ -397,10 +397,22 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    only the class's selector is new.
 2. **DONE 2026-11-24: the full audit after item 1.** `ALL: clean (layout 256 screens, contrast 516 screens, keyboard 257 screens)`, exit 0. Check, as written (kept for the record): `node tools/ui/audit.cjs all --report <scratchpad>/all-audit3.txt` run in the background
    (a direct background command, which notifies on completion), reporting `ALL: clean` with its counts, recorded here.
-3. **Small text on phone screens, counted.** Check, as written: a script at 390 px counts, per route, the visible text elements whose computed
+3. **DONE 2026-11-24: small text on phone screens, counted.** `node tools/ui/small-text.cjs`: 0 visible text elements under 11 px on any of the 256 routes at 390 px. The smallest phone text is 12 px: 902 elements at 12 px (labels 313, the footer paragraph on 256 routes, the Play money link on 256, pay pills 14, horse numbers 12, and a few more). A positive control at 13 px finds all 902, so the zero is real. Nothing is below the 11 px floor, so no CSS change; raising the 12 px text is section 99, item 1. Check, as written: a script at 390 px counts, per route, the visible text elements whose computed
    `font-size` is under 11 px (excluding `aria-hidden` and visually hidden text), and lists the routes with the most. If one shared class
    accounts for most of them, its size is raised in `css/app.css` to 11 px or more, if the layout audit stays clean; the count before and
    after is written here.
+
+## Section 99 backlog (2026-11-24: the 12 px text on phone screens raised to 13 px on the shared classes, then the audit and the scans run again; take them in order)
+
+1. **Raise the 12 px phone text to 13 px.** Check, as written: `node tools/ui/small-text.cjs --below 13` reports 902 elements at 12 px before the
+   change. After it, the count is written here with the classes it still lists. The change is made on the shared classes in `css/app.css`
+   (`.label`, the footer paragraph and the Play money link, `.kn-pay`, `.hr-horse`, `.pc-label`, `.bac-zone-odds`, `.hand-label`, and the `th` of the
+   paytables), and nothing else. A class that wraps a label at 320 px is measured and left at 12 px, with its reason written here.
+2. **The full audit after item 1.** Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all-audit4.txt` run in the background
+   as a direct background command, reporting `ALL: clean` with its counts, recorded here.
+3. **The scans again after the change.** Check, as written: `return-text.cjs`, `return-text.cjs --paytable`, `return-text.cjs --lobby`,
+   `name-check.cjs`, `dialog-widows.cjs`, `focus-return.cjs`, `title-sizes.cjs`, `fold-check.cjs` and `picture-gap.cjs --min 10` are each run
+   once, and each count is written in the log as one line. Any count that changed is explained or fixed.
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -810,6 +822,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 98 done: plaque on one line (item 1); the full audit clean (item 2); small text counted: 0 under 11 px, the smallest phone text is 12 px (902 elements; item 3). Section 99 written: raise the 12 px text to 13 px on the shared classes, then the audit and the scans again. Starting item 1.
 - 2026-11-24: Section 98 items 1 and 2 done: the Vault Rush Boost 3D plaque is one line (37 px, Spin at 808 px at 390 px; off the fold list); the full audit is clean after the change. Item 3 (small text on phones) is next.
 - 2026-11-24: Section 97 closed. Section 98 written; starting item 1 (the Vault Rush Boost plaque).
 - 2026-11-24: Section 97 done: names 256 (247 exact, 9 by containment, 0 mismatches); full audit clean again (layout 256, contrast 516, keyboard 257); focus returns to the opener in 270 of 270 dialogs at 390 px. Stray files at the repo's root from earlier mistakes (not in git): /lapnote.py, /lap55d, /lap55d-x, /home/user/scratch-unused, /fold2.txt, /focus2.txt. The user should delete them; a safety check blocks removing them here.
