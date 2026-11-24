@@ -25,6 +25,7 @@ export function mount(root, ctx) {
   root.append(fr.el);
   fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, PERFECT);
   fr.time.textContent = `Round 1 of ${ROUNDS}`;
+  fr.score.textContent = `0 of ${PERFECT}`;
 
   const status = h('p', { class: 'ge-status', 'aria-live': 'polite', text: '' });
   const pads = COLOURS.map((name, i) => h('button', { class: `ge-pad ge-${name}`, 'data-i': String(i), 'aria-label': `${name} gem`, onclick: () => press(i) }));
@@ -49,7 +50,7 @@ export function mount(root, ctx) {
     phase = 'show';
     status.textContent = `Round ${round} of ${ROUNDS}: watch`;
     fr.time.textContent = `Round ${round} of ${ROUNDS}`;
-    fr.score.textContent = String(score);
+    fr.score.textContent = `${score} of ${PERFECT}`;
     showFrom(0);
   }
 
@@ -77,7 +78,7 @@ export function mount(root, ctx) {
     }
     score += round;
     cue.tap();
-    fr.score.textContent = String(score);
+    fr.score.textContent = `${score} of ${PERFECT}`;
     pos += 1;
     if (pos === seq.length) {
       phase = 'show'; // no taps until the next sequence is shown

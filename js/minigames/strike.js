@@ -78,7 +78,7 @@ export function mount(root, ctx) {
     gauge.dataset.live = '0';
     gauge.dataset.pos = String(at);
     marker.style.bottom = `${at}%`;
-    fr.score.textContent = String(total);
+    fr.score.textContent = `${total} of ${PERFECT}`;
     status.textContent = `Stopped at ${at}: ${points} points.`;
     later(() => (swing === SWINGS ? finish() : next()), 900);
   }
@@ -103,7 +103,7 @@ export function mount(root, ctx) {
     swing = 0;
     total = 0;
     fr.hide();
-    fr.score.textContent = '0';
+    fr.score.textContent = `0 of ${PERFECT}`;
     next();
   }
 
