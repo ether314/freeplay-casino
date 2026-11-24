@@ -24,7 +24,7 @@ export function mount(root, ctx) {
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, PERFECT);
-  fr.time.textContent = '';
+  fr.time.textContent = `Round 1 of ${ROUNDS}`;
 
   const status = h('p', { class: 'ge-status', 'aria-live': 'polite', text: '' });
   const pads = COLOURS.map((name, i) => h('button', { class: `ge-pad ge-${name}`, 'data-i': String(i), 'aria-label': `${name} gem`, onclick: () => press(i) }));
@@ -48,6 +48,7 @@ export function mount(root, ctx) {
     pos = 0;
     phase = 'show';
     status.textContent = `Round ${round} of ${ROUNDS}: watch`;
+    fr.time.textContent = `Round ${round} of ${ROUNDS}`;
     fr.score.textContent = String(score);
     showFrom(0);
   }

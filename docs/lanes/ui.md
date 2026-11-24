@@ -626,9 +626,14 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    of each control (its border) is measured against the background behind it. A border under 3:1 (WCAG 1.4.11) is printed; a fix is a border colour in
    `css/app.css` on the lane's own selectors, and the ratios before and after are written here.
 
-## Section 112 backlog (2026-11-24: three checks the lane has not run: the bet buttons' edges against the felt (the follow-up from section 111), the reflow at 200% zoom (a 640 px wide page), and whether a focused control can sit under the sticky top bar; items 2 and 3 done, item 1 open)
+## Section 112 backlog (2026-11-24: three checks the lane has not run: the bet buttons' edges against the felt (the follow-up from section 111), the reflow at 200% zoom (a 640 px wide page), and whether a focused control can sit under the sticky top bar; all three done, item 1 measured and not changed)
 
-1. **The bet and action buttons have a visible edge against the felt.** Check, as written: on Dice and Blackjack at 390 px, the rendered pixels around each
+1. **MEASURED 2026-11-24, no change: the bet and action buttons' edges against the felt.** Sampled in the rendered screenshot on the straight middle of
+   each side (corners excluded: at a rounded corner both sides are background, which read as 1:1 and made the first version useless), median per button.
+   Dice: Roll under 8.9:1, Roll over 1.7:1, the coin chips (₿1 to ₿50) 1.04:1. Blackjack: the coin chips about 1.0 to 1.1:1, Clear 1.1:1, Deal 2.4:1.
+   These buttons carry their own text labels, and WCAG 1.4.11 asks for a 3:1 boundary only where the boundary is the sole way to identify a control, so no
+   border change is made here. The Deal and Roll Over edges are the weakest; if the owner wants them above 3:1, that is a design change to the bet controls
+   (a border in a lighter tone), to be decided, not a fault. Check, as written (kept): on Dice and Blackjack at 390 px, the rendered pixels around each
    visible button are sampled at several points along its edge (not one), and the lowest ratio between the button's fill at the edge and the background just
    outside it is recorded. Under 3:1 (WCAG 1.4.11) is printed; a fix is a border colour on the lane's own selectors in `css/app.css`.
 2. **DONE 2026-11-24, no change: reflow at 200% zoom.** At 640 px wide, 0 of 262 screens (the lobby and every game route) scroll sideways. Check, as written (kept): a 640 px wide page (what a 320 px phone shows at 200% zoom) on every route has no sideways scroll; each route
@@ -640,14 +645,23 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    order, and for each one that is scrolled into view (`scrollIntoView({ block: 'center' })`) its top edge must sit below the sticky top bar's bottom edge.
    A control hidden under the bar is printed; a fix is a `scroll-margin-top` on the lane's own selectors, or a tighter bar, and the count is written here.
 
-## Section 113 backlog (2026-11-24: a regression sweep after other lanes' changes (the route list is now 262, not 256), and two watch items on the games lane's answers; take them in order)
+## Section 113 backlog (2026-11-24: a regression sweep after other lanes' changes (the route list is now 261 plus the lobby), and two watch items on the games lane's answers; all three done)
 
-1. **The scan suite on all 262 routes.** Check, as written: `return-text.cjs` (default, `--paytable`, `--lobby`), `name-check.cjs`, `title-check.cjs`,
+1. **DONE 2026-11-24: the scan suite on all 261 game routes and the lobby.** return-text: 0 mismatches (notes 204; Paytables 10; lobby 220 compared, 12 screens
+   state no return for their tile). name-check: 261 headings, 0 mismatches (252 exact, 9 by containment). title-check: 261 of 261 name their game. text-widows:
+   93, the recorded limits only (lobby three-word titles; the arcade overlay line at 1280; four three-word game titles at 320). dialog-widows: 0 of 825.
+   focus-return: 275 of 275. title-sizes: two per width. fold-check: 24 folds, the same list as before, 0 gaps outside the band. picture-gap: 0 of 100
+   under 10 px. landscape-check: 0 sideways, 0 Close out of reach of 552 dialogs; the main action below the viewport on 494 of 524 (a height limit, recorded).
+   small-text: 43 elements under 13 px across 15 routes (see item 3). Check, as written (kept): `return-text.cjs` (default, `--paytable`, `--lobby`), `name-check.cjs`, `title-check.cjs`,
    `text-widows.cjs`, `dialog-widows.cjs`, `focus-return.cjs`, `title-sizes.cjs`, `fold-check.cjs`, `picture-gap.cjs --min 10`, `small-text.cjs --below 13`,
    and `landscape-check.cjs` are each run once; each count is written in the log as one line. A new mismatch is fixed or recorded.
 2. **The return figures of the new games.** Check, as written: `return-text.cjs --lobby` reports the screens whose tile states a return their own screen
    does not (the 12 recorded in section 94, item 2, plus any new). A count that rose is recorded with the games it names, for the games lane.
-3. **The 12 px text the games lane and the features lane still have.** Check, as written: `small-text.cjs --below 13` is run again; the remaining elements
+3. **DONE 2026-11-24: the 12 px text the other lanes still have.** `small-text.cjs --below 13` now: 43 elements across 15 routes: 25 arcade stat labels
+   (`span`, `css/minigames.css`, features lane), 14 keno pay pills (`.kn-pay`, `css/keno.css`, games lane), 4 blackjack 3D hand labels (`css/bj3d.css`, games
+   lane). Down from 902 at the start of section 99. A fix in the script on the way: its visibility test read SVG elements (whose `offsetParent` is undefined,
+   not null) as visible and their size in SVG units, so Roulette's wheel labels were counted at 7.4 px; they are now measured at their drawn size, and the
+   Roulette count is 0. Check, as written (kept): `small-text.cjs --below 13` is run again; the remaining elements
    (the 33 arcade stat labels in `css/minigames.css`, the 14 keno pay pills in `css/keno.css`, and the blackjack 3D hand labels in `css/bj3d.css`) are
    counted, and the count is written here. It falls when those lanes act; the UI lane does not change their files.
 
@@ -1192,6 +1206,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 113 done: the sweep on 261 routes plus the lobby is clean in every check that has a zero target; the recorded limits are unchanged (lobby return figures 12, title widows, fold list 24). small-text fixed to measure SVG text at its drawn size: 43 elements under 13 px, all in other lanes' files. Section 114 next.
+- 2026-11-24: Section 112 done: bet-button edges measured on the straight sides (Deal 2.4:1, Roll over 1.7:1, the rest higher or about 1:1 on the coin chips, identified by their labels; no change, reasoning in item 1). Section 113 starts: the regression sweep on 262 routes.
 - 2026-11-24: Section 112 item 2 done (0 of 262 screens scroll sideways at 640 px). Item 1 (bet-button edges) stays open. Section 113 written (a regression sweep on all 262 routes; the games' return figures; the 12 px text the other lanes still have).
 - 2026-11-24: Section 112 item 3 done: focused controls under the sticky bar 2 to 0 (scroll-padding-top 140 px on html; roulette's 1st 12 buttons). Items 1 (bet-button edges) and 2 (reflow at 640 px) are open.
 - 2026-11-24: Section 111 closed (shipped as a12ccc1). Section 112 written (bet-button edges, reflow at 640 px, focus not hidden under the sticky top bar). Starting item 3.

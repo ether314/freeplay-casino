@@ -420,7 +420,7 @@ export async function createBlackjackScene(container) {
   const glow = glowTexture(THREE, '255,214,140');
   const bokeh = Array.from({ length: 14 }, () => {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: 0xffd9a0, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.18 + Math.random() * 0.25 }));
-    s.position.set((Math.random() - 0.5) * 22, 1 + Math.random() * 5, -6 - Math.random() * 6);
+    s.position.set((Math.random() - 0.5) * 22, -4.5 + Math.random() * 3, -6 - Math.random() * 6);
     s.scale.setScalar(0.8 + Math.random() * 1.8);
     s.userData.phase = Math.random() * 6.28;
     scene.add(s);
