@@ -63,9 +63,12 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Achievement unlock check.** `unlockAchievement` returns true only on the first unlock, grants its XP once, and never
-      replaces the first unlock time. Check: `progress-check.cjs` unlocks one achievement twice and reads the XP, the time and
-      the return values. No screen change.
+- [ ] **Self-limit check.** The round limit (`setRoundCap`) applies at once when it is lowered, waits until tomorrow when it is
+      raised, and is clamped to 10 to 2,000 rounds. Check: `progress-check.cjs` lowers the cap (it applies), raises it (it
+      waits, `nextRoundCap` set), and loads a day-old save to see the raised cap apply. No screen change.
+- [ ] **Stats check.** The lifetime counters add up: `stats.wagered` and `stats.won` sum the bets and payouts, and
+      `stats.biggestWin` is the largest payout. Check: `progress-check.cjs` places two bets and pays two wins, then reads the
+      three counters. No screen change.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **The pick note on Gem Pairs' and Quick Draw's results.** Their result lines add `pickNote(r)` from `js/minigames/frame.js`,
@@ -168,6 +171,15 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Arcade record and recent scores checks (no game change): `tools/playtest/progress-check.cjs` (22 checks, all passing). A game
+  keeps its best, its play count and its last five scores in play order. Clearing recent scores empties the five and keeps the
+  bests, the play counts and the lifetime XP. Proved by keeping four recent scores and by keeping recent scores on clear, on
+  purpose: each check failed. `js/store.js` was restored from git. The first version of the clear check read a live object
+  after the clear, which emptied the "before" value too; the snapshot is now a copy.
+- Achievement unlock check (no game change): `tools/playtest/progress-check.cjs` (20 checks, all passing). An achievement
+  unlocks once: a repeat unlock returns false, pays nothing and keeps the first unlock time, and a time stored in an earlier save
+  is never replaced. Proved by letting repeat unlocks through on purpose: the check failed (the XP rose to 124 and the time
+  changed). `js/store.js` was restored from git.
 - Save round-trip check (no game change): `tools/playtest/progress-check.cjs` (19 checks, all passing). After a bet, a payout,
   a mini-game result, a daily bonus, a chest and a weekly claim, the saved text loads back in a fresh copy of the store with
   the same state, field by field. Proved by making `sanitize` drop `lastGame` on purpose: the check failed with

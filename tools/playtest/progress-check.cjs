@@ -401,6 +401,68 @@ async function main() {
   const diffs = differences(trip.getState(), reloaded);
   check('a save the game wrote loads back unchanged', diffs.length === 0, diffs.slice(0, 4).join('\n        '));
 
+  // 19. An achievement unlocks once: a repeat unlock returns false, pays nothing and keeps the first unlock time.
+  const ach = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  const first = ach.unlockAchievement('first-win', 25);
+  const firstTime = ach.getState().achievements['first-win'];
+  const repeatUnlock = ach.unlockAchievement('first-win', 99);
+  const afterRepeat = ach.getState();
+  const earlier = await loadModule(JSON.stringify({ ...base, xp: 0, achievements: { 'first-win': 1000 } }));
+  const earlierAgain = earlier.unlockAchievement('first-win', 25);
+  const earlierState = earlier.getState();
+  const achOk =
+    first === true &&
+    typeof firstTime === 'number' &&
+    firstTime > 0 &&
+    repeatUnlock === false &&
+    afterRepeat.xp === 25 &&
+    afterRepeat.achievements['first-win'] === firstTime &&
+    earlierAgain === false &&
+    earlierState.xp === 0 &&
+    earlierState.achievements['first-win'] === 1000;
+  check(
+    'an achievement unlocks once and keeps its first unlock time',
+    achOk,
+    JSON.stringify({ first, repeatUnlock, xp: afterRepeat.xp, time: afterRepeat.achievements['first-win'], earlierAgain, earlierXp: earlierState.xp }),
+  );
+
+  // 20. Arcade records: a game keeps its best, its play count and its last five scores, oldest first.
+  const arcade = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  for (const score of [5, 9, 3, 12, 7, 1, 4]) arcade.recordArcade('whack', score, 0);
+  const records = arcade.getState().arcade;
+  const recordOk =
+    records.best.whack === 12 &&
+    records.counts.whack === 7 &&
+    records.plays === 7 &&
+    JSON.stringify(records.recent.whack) === JSON.stringify([3, 12, 7, 1, 4]);
+  check(
+    'an arcade game keeps its best, its play count and its last five scores',
+    recordOk,
+    JSON.stringify({ best: records.best.whack, counts: records.counts.whack, plays: records.plays, recent: records.recent.whack }),
+  );
+
+  // 21. Clearing recent scores empties every game's last five, and keeps the bests, play counts and lifetime XP.
+  const cleared = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  cleared.recordArcade('whack', 40, 6);
+  cleared.recordArcade('stack', 9, 3);
+  const beforeClear = JSON.parse(JSON.stringify(cleared.getState().arcade)); // a copy: clearing edits the live object
+  cleared.clearRecentScores();
+  const afterClear = cleared.getState().arcade;
+  const clearOk =
+    JSON.stringify(beforeClear.recent.whack) === '[40]' &&
+    JSON.stringify(afterClear.recent) === '{}' &&
+    afterClear.best.whack === 40 &&
+    afterClear.best.stack === 9 &&
+    afterClear.counts.whack === 1 &&
+    afterClear.plays === 2 &&
+    afterClear.xp === beforeClear.xp &&
+    afterClear.xp > 0;
+  check(
+    'clearing recent scores keeps the bests, play counts and lifetime XP',
+    clearOk,
+    JSON.stringify({ recentBefore: beforeClear.recent, recentAfter: afterClear.recent, best: afterClear.best, xp: afterClear.xp }),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }
