@@ -66,6 +66,8 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Lobby card counts the mini-games tried.** The progress card's line gives how many of the nine mini-games have a first play:
+      "3 of 9 mini-games tried". Check: seeded counts for three games show "3 of 9 mini-games tried"; none shows "0 of 9 mini-games tried".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -179,6 +181,8 @@ Each item is one cycle and names the check that proves it.
   of its sources (255 on the seeded day). It then prints days to levels 5, 10 and 20 for light, typical and heavy days: light
   135 XP a day (level 10 in 15 days), typical 195 (11 days), heavy 645 (4 days). Proved on purpose: stopping the challenge reward
   made the check fail (237 added against 267). The pace itself is left as it is (see Decisions).
+- Stack Tower's lobby pill names its unit: "Best 12 slabs" (`js/lobby.js`). Checked by `features.cjs` (stackpill)
+- Quick Draw's lobby pill names its average: "Best 515 · about 85 ms" (`js/lobby.js`). Checked by `features.cjs` (reactionpill)
 - Stats order and session XP check (test-only, no game change): `progress-check.cjs` (39 checks, all passing). Games list most
   played first (rounds, then wagered: keno, dice, slots in the seeded case), the chip ledger lists the newest entry first, and
   `sessionXp` counts only the XP earned since the store loaded (it is 0 after a fresh load). Proved on purpose: reversing the
