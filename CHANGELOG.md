@@ -125,6 +125,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: the Suit Hunt card no longer touches its suit buttons
+
+- The card's row came straight after the four suit buttons, so the card's edge met them. It has 14px of room now, at phone and desktop
+  widths.
+- **Change:** `css/scene.css` (one rule scoped to Suit Hunt).
+- **Checked:** measured at 390 and 1280px (the gap was 0px, now 14px); the layout audit is clean on Suit Hunt at 320, 390 and 1280px.
+
 ## UI lane: Two Dice's totals sit in even rows on phones
 
 - **Phones:** the eleven totals in Two Dice Total (and its boost) no longer leave a lone 12 on its own row at 390px. The label has its own
