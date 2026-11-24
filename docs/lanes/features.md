@@ -63,11 +63,9 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Day rollover check.** A new local day adds one to `stats.days`, clears `roundsToday`, and keeps the lifetime counters.
-      Check: `progress-check.cjs` loads yesterday's save and reads those values. No screen change.
-- [ ] **Week rollover check.** A new week clears this week's counters and claimed challenges, and keeps the lifetime stats and
-      the arcade bests. Check: `progress-check.cjs` loads a save from last week with rounds and a claimed challenge, and reads
-      them back. No screen change.
+- [ ] **Import week check.** An import from the same week takes the larger weekly counters and the union of the claimed
+      challenges and mini-games. A file from another week leaves this week alone. Check: `progress-check.cjs` imports a
+      same-week file and a last-week file, and reads `week` after each. No screen change.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **The pick note on Gem Pairs' and Quick Draw's results.** Their result lines add `pickNote(r)` from `js/minigames/frame.js`,
@@ -171,6 +169,10 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Day and week rollover checks (no game change): `progress-check.cjs` (30 checks, all passing). A new local day adds one to
+  `stats.days`, clears `roundsToday`, and keeps the lifetime counters. A new week clears this week's counters and claimed
+  challenges, and keeps the lifetime stats and arcade bests. Proved on purpose: not clearing `roundsToday` failed the day check
+  (29 of 30), and not resetting the week failed the week check (29 of 30).
 - Daily coins check and Turbo switch check (no game change, shipped together in one commit): `progress-check.cjs` now runs 28
   checks, all passing. Daily coins top the balance up to the daily amount once a day (2,000 gains 8,000; a second claim gains 0),
   and never take a larger balance down. Turbo and Auto off works at once and turns Turbo off; turning them back on waits until

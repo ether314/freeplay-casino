@@ -567,6 +567,39 @@ async function main() {
     JSON.stringify({ offResult, onResult, afterOff: { quickAllowed: afterOff.quickAllowed, turbo: afterOff.turbo }, tomorrow: tomorrowQuick.getState().quickAllowed }),
   );
 
+  // 29. A new day adds one to stats.days, clears roundsToday, and keeps the lifetime counters.
+  const newDay = await loadModule(
+    JSON.stringify({ ...base, xp: 0, day: YESTERDAY, roundsToday: 40, stats: { ...base.stats, days: 4, rounds: 90 } }),
+  );
+  const dayState = newDay.getState();
+  check(
+    'a new day adds one to stats.days, clears roundsToday, and keeps the lifetime counters',
+    dayState.stats.days === 5 && dayState.roundsToday === 0 && dayState.stats.rounds === 90 && dayState.day === TODAY,
+    JSON.stringify({ days: dayState.stats.days, roundsToday: dayState.roundsToday, rounds: dayState.stats.rounds, day: dayState.day }),
+  );
+
+  // 30. A new week clears this week's counters and claimed challenges, and keeps the lifetime stats and the arcade bests.
+  const newWeek = await loadModule(
+    JSON.stringify({
+      ...base,
+      xp: 0,
+      week: { start: '2000-01-03', rounds: 25, payouts: 2, wagered: 500, chests: 1, xpClaimed: 40, games: ['whack'], plays: { whack: 3 }, claimed: ['rounds25'] },
+      stats: { ...base.stats, rounds: 90 },
+      arcade: { ...base.arcade, best: { whack: 300 }, plays: 3 },
+    }),
+  );
+  const weekState = newWeek.getState();
+  check(
+    'a new week clears this week and keeps the lifetime stats and arcade bests',
+    weekState.week.start === weekStart() &&
+      weekState.week.rounds === 0 &&
+      weekState.week.claimed.length === 0 &&
+      weekState.week.xpClaimed === 0 &&
+      weekState.stats.rounds === 90 &&
+      weekState.arcade.best.whack === 300,
+    JSON.stringify({ start: weekState.week.start, rounds: weekState.week.rounds, claimed: weekState.week.claimed, lifetimeRounds: weekState.stats.rounds, best: weekState.arcade.best }),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }
