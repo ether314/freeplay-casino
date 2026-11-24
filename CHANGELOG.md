@@ -3,6 +3,20 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush lobby tile's velvet is sharper on 3x phones
+
+- The Gem Rush lobby tile sits on its 512 px velvet, which was drawn 352 CSS px wide on a 390 px 3x phone: 2.06 device pixels per picture pixel. On a 3x phone the 1024 px copy is used now (1.03). 2x and 1x phones keep the 512 px file, so they are unchanged (2x reads 1.38, the weight trade-off the 512 px choice always made).
+- Weight: a 3x phone's lobby first load grows by 90 KB (1,759 KB to 1,849 KB). The 1x lobby is 1,656 KB, within its 1,680 KB limit, unchanged. The 3x lobby was already over that 1x limit before this change; its own 3x budget is a separate decision.
+- Change: `css/scene.css` (one `min-resolution` rule, its comment), with `tools/playtest/machine-pixels.cjs --route=-` as the check.
+
+## Art lane: the Gem Rush reel velvet and spin button are sharper on 3x phones
+
+- The spin button on a 3x phone was enlarged 1.61 times across (its 560 px copy is drawn 301 CSS px wide). A 784 px copy, `spin-gem-784.webp` (75 KB), is used from 2.5 device pixels per CSS pixel: 1.15 at 3x. 1x and 2x screens keep the 560 px file (2x reads 1.07, unchanged). The slots first load at 3x is 1,327 KB, budget 1,360 KB.
+- On a 3x phone the reel window's velvet was enlarged 1.67 times (its 512 px copy is drawn 285 CSS px wide). A 768 px copy, `reel-velvet-768.webp` (68 KB), is used from 2.5 device pixels per CSS pixel, below 600 px: 1.11 at 3x. 2x and 1x phones keep the 512 px file, and the desktop copy is unchanged.
+- Change: `css/scene.css` (a `min-resolution` rule for the reel window), `assets/machine/reel-velvet-768.webp` and its PNG source, `tools/assets/gemrush-velvet.py` (documents the 768 px render), `tools/playtest/machine-pixels.cjs` (chooses an `image-set()` candidate by the device's density).
+- Checked: `machine-pixels.cjs` at 390 px: 3x 1.11, 2x 1.11, 1x 0.56. `gem-rush-machine.cjs` and `unused-assets.cjs` pass. Slots first load 1,258 KB at 1x and 1,273 KB at 3x, budget 1,360 KB.
+- Not checked: the desktop copy is 1.43 at 2x and 2.14 at 3x on a 1280 px screen; that is queued.
+
 ## Art lane: the Gem Rush cabinet frame is sharper on 3x phones
 
 - The gold frame was drawn at 1.57 device pixels per picture pixel on a 3x phone, so its edges were enlarged and soft there. The frame is re-rendered at 624 px (it was 480) and its border slice moves from 46 to 60, so it is 1.20 device pixels per picture pixel at 3x.

@@ -294,10 +294,15 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .machine-gem-rush .logo { width: 5.6em; max-width: 100%; height: auto; aspect-ratio: 1024 / 256; background: url('../assets/machine/logo-gem-rush.webp') center / contain no-repeat; -webkit-background-clip: border-box; background-clip: border-box; color: transparent; -webkit-text-stroke: 0; line-height: 0; overflow: visible; filter: drop-shadow(0 4px 0 rgba(60, 30, 0, 0.8)) drop-shadow(0 0 14px rgba(247, 201, 72, 0.5)); }
 /* the reel window: a Blender-rendered violet velvet (tools/assets/gemrush-velvet.py) behind the symbols */
 .machine-gem-rush .reels { background: url('../assets/machine/reel-velvet.webp') center / cover, #170c42; }
+/* a 3x phone below 600 px draws the velvet 285 CSS px wide, so the 512 px file would be enlarged 1.67 times there: from 2.5 device pixels per CSS pixel the 768 px
+   copy is used (art lane, 2026-11-24; tools/playtest/machine-pixels.cjs: 1.11 at 3x, and a 2x phone keeps the 512 px file at 0.74 to 1.11) */
+@media (min-resolution: 2.5dppx) { .machine-gem-rush .reels { background-image: url('../assets/machine/reel-velvet-768.webp'); } }
 /* on a wide screen the cabinet's reel window is drawn at about 1.5x the 512 px velvet's size (at 1280 px it is 2.9x), so from 600 px the 1024 px copy is used (art lane, 2026-11-24); phones keep the 512 px file, which is only 0.9x there */
 @media (min-width: 600px) { .machine-gem-rush .reels { background-image: url('../assets/machine/reel-velvet-1024.webp'); } }
 /* the spin button: a Blender-rendered gold pill (tools/assets/gemrush-spin.py) as its background; the label stays in CSS */
 .machine-gem-rush .btn-spin { background: url('../assets/machine/spin-gem.webp') center / 100% 100% no-repeat; border: 0; }
+/* a 3x phone draws the button 903 device px wide, so from 2.5 device pixels per CSS pixel the 784 px copy is used (art lane, 2026-11-24; 1.15 at 3x, was 1.61) */
+@media (min-resolution: 2.5dppx) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-784.webp'); } }
 /* the reel glass: a GIMP-painted overlay of faint glare and scratches (tools/assets/gimp/glass.sh) over the reels, under the glare above */
 .machine-gem-rush .reels-wrap::before { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: url('../assets/machine/reel-glass.webp') center / 100% 100% no-repeat; }
 /* the window bezel: a thin Blender-rendered gold ring framing the reel window (tools/assets/gemrush-bezel.py), on the frame's ::after, which the frame's padding box (the window) bounds */
@@ -406,6 +411,9 @@ html .hl-calls { margin-top: 12px; }
 /* the Gem Rush lobby tile (and Boost's, the same machine) sits on the machine's velvet reel window (art lane, 2026-11-24). It must beat the
    .art.art-slots:not(.art-3d) rule above, hence the extra class. */
 .art.art-slots.art-machine { background: url('../assets/machine/reel-velvet.webp') center / cover, #170c42; }
+/* on a 3x phone the tile is 352 CSS px wide, so the 512 px copy would be enlarged 2.06 times: from 2.5 device pixels per CSS pixel the 1024 px copy is used
+   (art lane, 2026-11-24; tools/playtest/machine-pixels.cjs --route=-: about 1.03 at 3x). A 2x phone keeps the 512 px file (1.38, the weight trade-off) */
+@media (min-resolution: 2.5dppx) { .art.art-slots.art-machine { background-image: url('../assets/machine/reel-velvet-1024.webp'); } }
 
 /* the Roulette tiles' wheel is a Blender render (tools/assets/roulette-wheel.py) in place of the flat CSS wheel: the same size and hover
    spin, with the picture's own hub and a soft drop shadow (art lane, 2026-11-24) */

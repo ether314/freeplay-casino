@@ -29,37 +29,57 @@ const arg = (n, d) => { const a = process.argv.find((x) => x.startsWith(`--${n}=
 const WIDTH = Number(arg('width', 390));
 const DPR = Number(arg('dpr', 3));
 const MAX = arg('max', null) === null ? null : Number(arg('max', null));
+// the route: slots (the Gem Rush cabinet, the default) or - (the lobby, for the Gem Rush velvet tile)
+const ROUTE = arg('route', 'slots');
 
 // runs in the page: each picture of the cabinet, with the box it is drawn in (CSS px) and its source
-function pictures() {
+function pictures(route) {
   const out = [];
-  const url = (s) => { const m = /url\("?([^")]+)"?\)/.exec(s || ''); return m ? m[1] : null; };
+  // every url in a value, with its density when it is an image-set() candidate (a plain url is 1x)
+  const cands = (s) => {
+    const list = [];
+    const re = /url\("?([^")]+)"?\)(?:\s*(\d+(?:\.\d+)?)x)?/g;
+    let m;
+    while ((m = re.exec(s || ''))) list.push({ src: m[1], x: m[2] ? Number(m[2]) : 1 });
+    return list;
+  };
   const border = (name, el, pseudo) => {
     if (!el) return;
     const cs = getComputedStyle(el, pseudo || null);
-    const src = url(cs.borderImageSource);
-    if (!src) return;
-    out.push({ name, src, kind: 'border', css: parseFloat(cs.borderLeftWidth), slice: parseFloat(cs.borderImageSlice) });
+    const list = cands(cs.borderImageSource);
+    if (!list.length) return;
+    out.push({ name, cands: list, kind: 'border', css: parseFloat(cs.borderLeftWidth), slice: parseFloat(cs.borderImageSlice) });
   };
-  const bg = (name, el, size) => {
+  const bg = (name, el, size, pseudo) => {
     if (!el) return;
-    const cs = getComputedStyle(el);
-    const src = url(cs.backgroundImage);
-    if (!src) return;
+    const cs = getComputedStyle(el, pseudo || null);
+    const list = cands(cs.backgroundImage);
+    if (!list.length) return;
     const r = el.getBoundingClientRect();
-    out.push({ name, src, kind: 'bg', box: [r.width, r.height], size: size || cs.backgroundSize });
+    out.push({ name, cands: list, kind: 'bg', box: [r.width, r.height], size: size || cs.backgroundSize });
   };
+  if (route === '-') {
+    // the lobby's Gem Rush tile: its velvet is the tile's own background (css/scene.css, .art.art-slots.art-machine)
+    bg('lobby velvet tile', document.querySelector('.art.art-slots.art-machine'));
+    return out;
+  }
   const frame = document.querySelector('.machine-gem-rush .frame');
   border('cabinet frame', frame);
   border('window bezel', frame, '::after');
   border('title plaque', document.querySelector('.machine-gem-rush .plaque'));
-  bg('reel glass', document.querySelector('.machine-gem-rush .reels-wrap'));
+  bg('reel glass', document.querySelector('.machine-gem-rush .reels-wrap'), null, '::before');
   bg('reel velvet', document.querySelector('.machine-gem-rush .reels'));
   bg('spin button', document.querySelector('.machine-gem-rush .btn-spin'));
   bg('logo', document.querySelector('.machine-gem-rush .logo'));
   bg('stage', document.querySelector('.stage.machine-gem-rush'));
   return out;
 }
+
+// the candidate the browser draws at this device pixel ratio: the smallest density that covers it, else the largest
+const pick = (list, dpr) => {
+  const s = [...list].sort((a, b) => a.x - b.x);
+  return (s.find((c) => c.x >= dpr) || s[s.length - 1]).src;
+};
 
 async function sizes(page, srcs) {
   return page.evaluate(async (list) => {
@@ -80,12 +100,13 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: WIDTH, height: 844 }, deviceScaleFactor: DPR });
   try {
-    await page.goto(base + '#/slots', { waitUntil: 'load' });
-    await page.waitForSelector('.machine-gem-rush .frame', { timeout: 15000 });
+    await page.goto(base + (ROUTE === '-' ? '#/' : '#/' + ROUTE), { waitUntil: 'load' });
+    await page.waitForSelector(ROUTE === '-' ? '.art.art-slots.art-machine' : '.machine-gem-rush .frame', { timeout: 15000 });
     await page.waitForLoadState('networkidle');
-    const items = await page.evaluate(pictures);
-    const dims = await sizes(page, [...new Set(items.map((i) => i.src))].map((s) => new URL(s, base).href));
-    console.log(`Gem Rush cabinet at ${WIDTH} px, device pixel ratio ${DPR}: device pixels per image pixel (1.00 = sharp)`);
+    const items = await page.evaluate(pictures, ROUTE);
+    for (const it of items) it.src = pick(it.cands, DPR);
+    const dims = await sizes(page, [...new Set(items.flatMap((i) => i.cands.map((c) => c.src)))].map((s) => new URL(s, base).href));
+    console.log(`${ROUTE === '-' ? 'Lobby' : 'Gem Rush cabinet'} at ${WIDTH} px, device pixel ratio ${DPR}: device pixels per image pixel (1.00 = sharp)`);
     console.log(`${'picture'.padEnd(16)} ${'image'.padEnd(30)} ${'image px'.padEnd(12)} ${'drawn at (CSS px)'.padEnd(20)} ratio`);
     for (const it of items) {
       const [iw, ih] = dims[new URL(it.src, base).href] || [0, 0];
