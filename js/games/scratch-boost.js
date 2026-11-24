@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     tiers: BOOST_TIERS,
     title: 'Scratch Card Boost',
     subtitle: 'Three of a kind wins · 102% return',
-    note: 'Drag across the foil to scratch. The prize is set when you buy, so scratching only reveals it. Three of a kind pays 1.58×, 3.21×, 10.65× or 53.1×. The return is 102% on average. Play money.',
+    note: 'Drag across the foil to scratch. The prize is set when you buy, so scratching only reveals it. Three of a kind pays 1.58×, 3.21×, 10.65× or 53.1×. The return is 102% on average.',
   });
 }
