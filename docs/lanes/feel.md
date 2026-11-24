@@ -46,6 +46,8 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and p
 
 ## Checks index (run from the repo root)
 
+One command runs the 21 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
 | Script | Command | What it proves | Time |
@@ -659,6 +661,12 @@ Open, in order:
     profile has already collected today), clicks COLLECT once, and counts one `coins` call; the button is gone afterwards. The click is
     dispatched from the page: a pointer click timed out in Playwright's stability wait, while the element is on top at its centre (checked),
     so this is the test's wait, not a covered button.
+140. OPEN: no sound effect is too loud. Fire each of the 27 effects in `SFX` once in a fresh page with sound on, and sample the level: each peak
+    stays under 0.9 (no effect saturates the meter), and each audible effect peaks above 0.02. Check: a table of the 27 peaks; any outlier is
+    turned down in `js/audio.js`, and the table is written here.
+141. DONE (2026-11-23): one command for the quick feel checks. `bash tools/playtest/feelall.sh` runs 21 checks (the Checks index's quick rows),
+    prints PASS or FAIL for each, and exits 1 on any failure. On the current tree: all 21 pass, in 4 minutes 19 seconds. The long checks
+    (`tracks.cjs --all` in its two halves, the batched coverage and loop sweeps) are listed in the script's header.
 
 ## Changes to goal
 

@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Runs the feel lane's quick checks (each under a minute) and prints one line per check. Exits 1 if any check fails.
+# The long ones are not here: tracks.cjs --all (TRACKS_PART=1 and 2, about four minutes each) and the batched runs of feelcover.cjs
+# and routeloop.cjs over the whole lobby; see the Checks index in docs/lanes/feel.md.
+# Usage: bash tools/playtest/feelall.sh      (run from anywhere; it changes to the repo root)
+cd "$(dirname "$0")/../.." || exit 2
+fail=0
+run() {
+  local name="$1"; shift
+  if "$@" > /tmp/feelall-"$name".log 2>&1; then
+    echo "PASS  $name"
+  else
+    echo "FAIL  $name  (see /tmp/feelall-$name.log)"
+    fail=1
+  fi
+}
+run sfxnames   node tools/playtest/sfxnames.cjs
+run tracks     node tools/playtest/tracks.cjs
+run mutecues   node tools/playtest/mutecues.cjs
+run bonusend   node tools/playtest/bonusend.cjs
+run pulsemotion node tools/playtest/pulsemotion.cjs
+run pulsesound node tools/playtest/pulsesound.cjs
+run gesture    node tools/playtest/gesture.cjs
+run matchpulse node tools/playtest/matchpulse.cjs
+run climbtick  node tools/playtest/climbtick.cjs
+run spinsound  node tools/playtest/spinsound.cjs
+run stopcount  node tools/playtest/stopcount.cjs
+run hovertick  node tools/playtest/hovertick.cjs
+run searchtick node tools/playtest/searchtick.cjs
+run stackdrop  node tools/playtest/stackdrop.cjs
+run bigwin     node tools/playtest/bigwin.cjs
+run plinkocoins node tools/playtest/plinkocoins.cjs
+run roundglow  node tools/playtest/roundglow.cjs
+run dailycoins node tools/playtest/dailycoins.cjs
+run quietchime node tools/playtest/quietchime.cjs
+run eqbars     node tools/playtest/eqbars.cjs
+run bannerduck node tools/playtest/bannerduck.cjs
+exit $fail
