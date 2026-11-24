@@ -9,6 +9,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `js/bj3d.js`, the glow sprites sit lower, around the dealer and the rim of the table.
 - Checked: the 390 px table at 2x has no edge (`check-sharpness --dpr=3` and `check-3d-flat` pass on the blackjack route), and the 1280 px view is clean.
 
+## Art lane: the Sum to Ten tiles show one die
+
+- The Sum to Ten and Sum to Ten Boost tiles drew two dice, but the game rolls one die until the rolls reach 10. Both tiles draw one die now.
+- Change: `js/main.js` (the two tile bindings, a one-line change each, to `lobby.artOneDie`) and `tools/playtest/dice-counts.cjs` (both games in `GAME_DICE`, so a two-die tile fails the check).
+
 ## Art lane: the Dice Climb tiles show one die
 
 - The Dice Climb and Dice Climb Boost tiles drew two dice, but the game rolls one six-sided die. Both tiles draw one die now.
@@ -484,6 +489,19 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On phones, the top bar, the lobby and every game screen sit 16px from the edges (they sat 12px in). Wider screens grow the gutter with the width as before, and the desktop columns keep their 28px.
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
+
+## UI lane: the arcade stat tiles name what they show
+
+- **Fixed:** the middle stat tile of the arcade games was labelled **Time** on all nine games, but on eight of them it holds something
+  else: Gem Catch's lives, Gem Dig's digs left, Lockpick's guesses left, Gem Pairs' attempts, Stack Tower's perfect drops, and the
+  round or swing counts of Gem Echo, Quick Draw and High Striker. Each game now sets its own label (Lives, Digs, Guesses, Attempts,
+  Perfect), and the three round-style games say Progress. Whack-a-Gem keeps Time.
+- **Change:** `js/minigames/frame.js` (the frame takes a `timeLabel`, default Time) and one `timeLabel` line in each of eight games
+  (`js/minigames/catch.js`, `dig.js`, `echo.js`, `lockpick.js`, `memory.js`, `reaction.js`, `stack.js`, `strike.js`). The features lane owns
+  this folder; the change is labels only, and the values are unchanged.
+- **Checked:** every arcade route shows its new label at 390px with no page errors; the features playtest scenarios for the arcade games
+  and the HUD (lobby, whack, dig, lockpick, echo, reaction, stack, strike, catch, memory, hudtime, hudcounts, reactionlabel,
+  lockpicklabel, stackperfect, qdround, gpattempts) all pass; the layout audit is clean on the nine games at 320, 390 and 1280px.
 
 ## UI lane: the lobby shows its games again
 
