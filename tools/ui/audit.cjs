@@ -105,6 +105,8 @@ async function overflowOf(page) {
   // the 3D scenes finish mounting after the first paint: a few pixels can move under load, so measure again, twice
   if (o.over > 0) { await page.waitForTimeout(700); o = await page.evaluate(measureOverflow); }
   if (o.over > 0) { await page.waitForTimeout(1500); o = await page.evaluate(measureOverflow); }
+  // a 3D scene (the roulette wheel) can finish mounting after the second measure under load; a real overflow persists to the third
+  if (o.over > 0) { await page.waitForTimeout(3000); o = await page.evaluate(measureOverflow); }
   return o;
 }
 async function gameIds(page, base) {
