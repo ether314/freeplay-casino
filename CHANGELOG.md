@@ -187,6 +187,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: Repeat Roll's and Top Die's picks sit three to a row on wide screens
+
+- Repeat Roll's six roll counts and Top Die's six faces left one pick alone on the second row from 1024px up ("7 rolls" and "Highest 6" by themselves). They sit three to a row, centred, from 961px.
+- **Change:** `css/app.css` (from 961px, the six picks of Repeat Roll and Top Die).
+- **Checked:** three and three at 1024, 1280 and 1440px; at 390 and 600px the rows are unchanged; the layout audit is clean at 320 and 390px (256 game screens and the lobby).
+
 ## UI lane: Keno's pay row has no lone pill on wide screens
 
 - Keno Boost's seven pays wrapped to six and one from 1024px up, which left "4 hits · 1.07×" alone on the second row. They sit four to a row, centred, so seven make four and three at 481px and wider. Keno's own pays (one row that only just fitted) show four and three too.
