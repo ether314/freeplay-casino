@@ -796,6 +796,17 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 3. **Watch: the scan suite after the next lobby or game change.** Check, as written: after the next merge that touches `js/lobby.js` or a game's file, the
    scripts that read the lobby (`name-check`, `title-check`, `return-text --lobby`, `small-text`, `fold-check`) are run once, and each count is written in the log.
 
+## Section 123 backlog (2026-11-24: the tap targets on phones, measured where a tap lands (the board games' cells and bet buttons are the REVIEW items this bears on); take them in order)
+
+1. **DONE 2026-11-24: tap targets under 44 px, every route at 390 px.** `node tools/ui/tap-size.cjs` (committed with this section): for every element with a
+   pointer cursor, the element a tap at its centre reaches (the nearest link or button there, else the innermost pointer element) is measured. 3,673 pointer
+   targets on 262 routes: 1 under 44 px, the Whack-a-Gem mound (`span.wg-mound`, 51 by 20 px, features lane, `css/minigames.css`). Handed on; the features lane
+   decides whether the mound or the gem above it is the target. The first versions of the probe counted children that inherit the pointer cursor, and a
+   probe read Gem Swap's cells mid-animation (38 px); settled, they are 50 by 50 px. Check, as written (kept):
+2. **DONE 2026-11-24: the board games' tap sizes (the REVIEW items).** Gem Swap's cells are 50 by 50 px settled, Sic Bo's and baccarat's bet targets are the
+   buttons around their labels (44 px or more), and Roulette's spots are 44 px or more. The REVIEW items about tapping them stay unticked: whether a board is
+   easy to tap is for a person on a phone. Check, as written (kept):
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1370,6 +1381,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 123 done: tap targets measured where a tap lands: 1 under 44 px across 262 routes (Whack-a-Gem's mound, features lane). tap-size.cjs committed. Gem Swap's cells are 50 px settled.
 - 2026-11-24: Restart scheduled: a one-day wake-up (trigger trig_0197mKjh3DxFeVYouyfYPJrs, fires 2026-11-25 17:06 UTC) reads the Section 122 watch items again. The lane's open work is those watch items, each waiting on another lane's merge; nothing else is open in the UI lane.
 - 2026-11-24: Section 121 done: no blank tile picture after fast jumps (0 of 3 jumps); the filter and search redraw in 9 to 72 ms throttled. Section 122 written: three watch items that wait for other lanes' merges (the 3D hero's WebGL start: art lane; the blackjack shift: games lane; a scan run after the next lobby change).
 - 2026-11-24: Section 120 closed (shipped as 14b34fab). Section 121 written (blank tile pictures after a fast scroll; the filter and search redraw under the throttle). Starting item 1.

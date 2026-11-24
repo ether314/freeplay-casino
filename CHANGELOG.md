@@ -9,6 +9,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `js/bj3d.js`, the glow sprites sit lower, around the dealer and the rim of the table.
 - Checked: the 390 px table at 2x has no edge (`check-sharpness --dpr=3` and `check-3d-flat` pass on the blackjack route), and the 1280 px view is clean.
 
+## Art lane: the Six Again and Roll and Flip tiles show one die
+
+- Six Again and Roll and Flip roll one die, but their tiles drew two. Both pairs of tiles draw one die now.
+- Change: `js/main.js` (the four tile bindings, to `lobby.artOneDie`) and `tools/playtest/dice-counts.cjs` (the four games in `GAME_DICE`).
+
 ## Art lane: the Sum to Ten tiles show one die
 
 - The Sum to Ten and Sum to Ten Boost tiles drew two dice, but the game rolls one die until the rolls reach 10. Both tiles draw one die now.
@@ -2322,6 +2327,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Lives in Gem Catch's header:** the lives move from the box under the board into the header's Time stat ("2 lives"). Checked by `features.cjs` (catch: three lives in the Time stat; no separate box; hudtime) and the layout audit (clean across the lobby and 263 game screens).
 - **The target during play:** the Score stat names the perfect score while a game runs: Gem Echo "1 of 204", Gem Dig "0 of 90", High Striker "0 of 150". Checked by `features.cjs` (echo, dig, strike: the Score stat at the start and during the game) and the layout audit (clean across the lobby and 267 game screens).
 - **Top score in the Score stat:** Gem Pairs reads "120 of 120" at the start and "116 of 120" after nine attempts, and Lockpick reads "0 of 100" at the start. The header values scale down on phones so they fit their boxes. Checked by `features.cjs` (memory, lockpick, lockpicklabel, catch: the lives count down) and the layout audit (clean across all 271 screens).
+- **Newest achievement on the lobby card:** the card's progress block names the newest unlock ("Latest: Lucky day."), and nothing before the first unlock. Checked by `features.cjs` (cardlatest) and the layout audit (clean across the lobby and 271 screens).
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).
