@@ -337,14 +337,14 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 
 ## Section 94 backlog (2026-11-24: the return scan reads the Paytable dialogs too, the lobby is measured for return figures, and the dialog paragraphs are checked for one-word last lines at 390 px; take them in order)
 
-1. **Paytable return scan.** Check, as written: `node tools/ui/return-text.cjs --paytable` opens each game's Paytable (the link or button
+1. **DONE 2026-11-24: Paytable return scan.** 11 Paytables opened, 10 return figures checked: 1 mismatch, Gem Rush Boost's Paytable said "Long-run return is 99%" under a 102% header (`js/games/slots.js` shared Paytable, now switches the line for the boosted table). Now 0 mismatches. Check, as written: `node tools/ui/return-text.cjs --paytable` opens each game's Paytable (the link or button
    whose text is "Paytable"), reads the dialog's return figures and compares them with the header at the header's precision, like the
    default scan. It exits 0 with no rows, or each row is fixed as a copy change in the game's file, named in the commit, and listed here.
    It prints how many Paytables it opened, so the count can be checked against `grep -l Paytable js/games/*.js`.
-2. **Return figures on the lobby.** Check, as written: `node tools/ui/return-text.cjs --lobby` prints the number of lobby tiles and
+2. **DONE 2026-11-24: return figures on the lobby.** 256 tiles, 230 state a return. 215 compared with the game's header and 5 with its note: 0 mismatches. 12 tiles state a return that their screen does not state anywhere in visible text (envy, gemhd, girls, gluttony, greed, lust, pride, rouletteboost, sloth, slotsboost, vaultboost, wrath). That is a gap, not a contradiction, so the UI lane leaves the copy alone and hands it to the games lane: each screen should state its return in its header or Paytable. Check, as written: `node tools/ui/return-text.cjs --lobby` prints the number of lobby tiles and
    filter chips whose text states a return. If that number is zero, the item closes with that count written here. If it is not zero,
    each tile's figure is compared with its game's header, the same way as item 1, and any mismatch is fixed.
-3. **One-word last lines in dialog paragraphs at 390 px.** Check, as written: a script opens each game's Paytable and the "Your numbers"
+3. **OPEN (next): one-word last lines in dialog paragraphs at 390 px.** Check, as written: a script opens each game's Paytable and the "Your numbers"
    dialog at 390 px, and counts the paragraphs whose last line holds one word (the line count is read with `Range.getClientRects`).
    Any such paragraph gets `text-wrap: pretty` on the dialog's paragraph rule in `css/app.css`, and the count is written here before
    and after. The check fails if the count is not zero after the change.
@@ -757,6 +757,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 94 items 1 and 2 done: Paytable scan 0 mismatches after one fix in `js/games/slots.js` (Gem Rush Boost's Paytable said 99%); lobby tiles 0 mismatches over 215 compared, 12 tiles state a return their screen does not show (handed to the games lane). Item 3 open.
 - 2026-11-24: Section 94 written (Paytable return scan, lobby return figures, one-word last lines in dialogs at 390 px).
 - 2026-11-24: Section 93 done: full audit `ALL: clean` (layout 256, contrast 516, keyboard 257); return-text scan 0 mismatches over 203 notes (after a rounding fix to the scan itself); picture-gap 0 of 100 under 10 px. New tool `tools/ui/return-text.cjs`. Ace Hunt Boost copy fixed in the games file. Review cursor is `gem3d`; the 1024 px pass is complete.
 - 2026-11-24: 1024 px pass lap from echo (strike, lockpick, dig, memory, slots, gem3d); the cursor is back at gem3d, so the 1024 px pass is complete. Clean. Gem Rush and Gem Rush 3D reels and the Spin bars sit centred; the wheel and whack frames are scrolled to controls by the shot tool. Review cursor is `gem3d`.

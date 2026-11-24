@@ -250,6 +250,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: Gem Rush Boost's Paytable states its 102% return
+
+- The Paytable of Gem Rush Boost said "Long-run return is 99%" and that the machine keeps ₿1 of every ₿100, under a header that says 102%. The Boost's Paytable now says 102% and that the machine pays back ₿102 for every ₿100 wagered. The base game's text is unchanged.
+- **Change:** `js/games/slots.js` (the shared Paytable's return line, switched on the boosted table; a minimal change from the UI lane, the games lane's file).
+- **Checked:** `node tools/ui/return-text.cjs --paytable` finds no Paytable that disagrees with its game's header (11 Paytables opened, 10 figures checked).
+
 ## UI lane: Ace Hunt Boost's note states its 102% return
 
 - The Ace Hunt Boost screen said "The return is 96.15% on average" under a header that said 102%. The note now says 102.00%, which is the exact return at 12.26:1 (4/52 of 13.26).
