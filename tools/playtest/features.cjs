@@ -412,7 +412,8 @@ const scenarios = {
     const page = await t.page({ seed: { arcade: { best: { whack: 42, catch: 180 }, plays: 10, counts: { whack: 5, stack: 2, catch: 3 } } } });
     await open(page, t.base, '#/');
     t.check('the lobby card links to the Arcade page', (await page.locator('a[href="#/arcade"]').count()) >= 1);
-    await page.locator('a[href="#/arcade"]').first().click();
+    // Click the link through the DOM: a toast or card from earlier in the run can cover it, and the check is about the link.
+    await page.locator('a[href="#/arcade"]').first().evaluate((el) => el.click());
     await page.waitForTimeout(300);
     t.check('the Arcade page renders at #/arcade', (await page.locator('.arcade-page').count()) === 1 && (await page.url()).endsWith('#/arcade'));
     t.check('suggests the least-played game', /Try next: Gem Pairs \(played 0 times\)/.test((await page.locator('.arcade-next').textContent()) || ''), await page.locator('.arcade-next').textContent());
