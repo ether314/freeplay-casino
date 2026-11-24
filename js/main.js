@@ -165,12 +165,14 @@ import * as faceCards from './games/faces.js';
 import * as redFiveBoost from './games/redfive-boost.js';
 import * as aces5 from './games/aces5.js';
 import * as thirteen from './games/thirteen.js';
+import * as thirteenBoost from './games/thirteen-boost.js';
 import * as highTotal from './games/hightotal.js';
 import * as highTotalBoost from './games/hightotal-boost.js';
 import * as oddThree from './games/oddthree.js';
 import * as sameSuit from './games/samesuit.js';
 import * as sameSuitBoost from './games/samesuit-boost.js';
 import * as over14 from './games/over14.js';
+import * as over14Boost from './games/over14-boost.js';
 import * as lowDice from './games/lowdice.js';
 import * as lowDiceBoost from './games/lowdice-boost.js';
 import * as topCard from './games/topcard.js';
@@ -179,6 +181,7 @@ import * as pairParity from './games/pairparity.js';
 import * as oddTotal from './games/oddtotal.js';
 import * as oddTotalBoost from './games/oddtotal-boost.js';
 import * as luckySeven from './games/luckyseven.js';
+import * as luckySevenBoost from './games/luckyseven-boost.js';
 import * as twinOrSuit from './games/twinorsuit.js';
 import * as tripleHeads from './games/tripleheads.js';
 import * as tripleHeadsBoost from './games/tripleheads-boost.js';
@@ -310,17 +313,20 @@ const GAMES = [
   { id: 'redfiveboost', name: 'Red Five Boost', cat: 'bonus', blurb: 'Player-favoured · five cards · about 102% return', mod: redFiveBoost, art: lobby.artRedFive },
   { id: 'aces5', name: 'Five Card Aces', cat: 'table', blurb: 'Five cards · two or more aces pay · 96% return', mod: aces5, art: lobby.artAces5 },
   { id: 'thirteen', name: 'Thirteen', cat: 'table', blurb: 'Two cards · values add to 13 · 12.26× · 96% return', mod: thirteen, art: lobby.artThirteen },
+  { id: 'thirteenboost', name: 'Thirteen Boost', cat: 'bonus', blurb: 'Player-favored · two cards · values add to 13 · 13.09× · 102% return', mod: thirteenBoost, art: lobby.artThirteen },
   { id: 'hightotal', name: 'High Total', cat: 'table', blurb: 'Three dice · a total of 15 or more pays 9.37× · 96% return', mod: highTotal, art: lobby.artHighTotal },
   { id: 'oddthree', name: 'Odd Three', cat: 'table', blurb: 'Three cards · odd total pays 0.93× · 96% return', mod: oddThree, art: lobby.artOddThree },
   { id: 'samesuit', name: 'Same Suit', cat: 'table', blurb: 'Two cards · matching suit pays 3.08× · 96% return', mod: sameSuit, art: lobby.artSameSuit },
   { id: 'samesuitboost', name: 'Same Suit Boost', cat: 'bonus', blurb: 'Player-favored · two cards · matching suit pays 3.34× · 102% return', mod: sameSuitBoost, art: lobby.artSameSuit },
   { id: 'over14', name: 'Over Fourteen', cat: 'table', blurb: 'Two cards · values total 15 or more pays 1.08× · 96% return', mod: over14, art: lobby.artOver14 },
+  { id: 'over14boost', name: 'Over Fourteen Boost', cat: 'bonus', blurb: 'Player-favored · two cards · values total 15 or more pays 1.21× · 102% return', mod: over14Boost, art: lobby.artOver14 },
   { id: 'lowdice', name: 'Low Dice', cat: 'table', blurb: 'Two dice · a total of 4 or less pays 4.76× · 96% return', mod: lowDice, art: lobby.artLowDice },
   { id: 'lowdiceboost', name: 'Low Dice Boost', cat: 'bonus', blurb: 'Two dice · a total of 4 or less pays 5.12× · 102% return', mod: lowDiceBoost, art: lobby.artLowDice },
   { id: 'topcard', name: 'Top Card', cat: 'table', blurb: 'One card · ten or higher pays 2.12× · 96% return', mod: topCard, art: lobby.artTopCard },
   { id: 'pairparity', name: 'Pair Parity', cat: 'table', blurb: 'Two cards · both odd or both even pays 0.95× · 96% return', mod: pairParity, art: lobby.artPairParity },
   { id: 'oddtotal', name: 'Odd Total', cat: 'table', blurb: 'Two dice · an odd total pays 0.92× · 96% return', mod: oddTotal, art: lobby.artOddTotal },
   { id: 'luckyseven', name: 'Lucky Seven Cards', cat: 'table', blurb: 'Two cards · values total 7 pays 25.52× · 96% return', mod: luckySeven, art: lobby.artLuckySeven },
+  { id: 'luckysevenboost', name: 'Lucky Seven Cards Boost', cat: 'bonus', blurb: 'Player-favored · two cards · values total 7 pays 27.18× · 102% return', mod: luckySevenBoost, art: lobby.artLuckySeven },
   { id: 'twinorsuit', name: 'Twin or Suit', cat: 'table', blurb: 'Two cards · same rank or same suit pays 2.26× · 95.88% return', mod: twinOrSuit, art: lobby.artTwinOrSuit },
   { id: 'tripleheads', name: 'Triple Heads', cat: 'table', blurb: 'Three coins · three heads pays 6.68× · 96% return', mod: tripleHeads, art: lobby.artTripleHeads },
   { id: 'majoritycoins', name: 'Majority Coins', cat: 'table', blurb: 'Three coins · two or three heads pays 0.92× · 96% return', mod: majorityCoins, art: lobby.artMajorityCoins },
@@ -445,7 +451,7 @@ const GAMES = [
   { id: 'reaction', name: 'Quick Draw', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · tap on green · five rounds · points and XP only', mod: reaction, art: reaction.art },
   { id: 'catch', name: 'Gem Catch', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · slide the basket · three lives · points and XP only', mod: gemCatch, art: gemCatch.art },
   { id: 'echo', name: 'Gem Echo', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · repeat the gems, one more each round · points and XP only', mod: gemEcho, art: gemEcho.art },
-  { id: 'strike', name: 'High Striker', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stop the marker near the middle · five swings · points and XP only', mod: strike, art: strike.art },
+  { id: 'strike', name: 'High Striker', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stop the marker near the middle · five swings', mod: strike, art: strike.art },
   { id: 'lockpick', name: 'Lockpick', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · crack the three-digit code in ten guesses · points and XP only', mod: lockpick, art: lockpick.art },
   { id: 'dig', name: 'Gem Dig', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · dig three hidden gems in twelve digs · points and XP only', mod: gemDig, art: gemDig.art },
   { id: 'memory', name: 'Gem Pairs', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · find the pairs in few attempts · points and XP only', mod: memory, art: memory.art },
@@ -556,12 +562,14 @@ TRACK_FOR.faces = 'lounge';
 TRACK_FOR.redfiveboost = 'lounge';
 TRACK_FOR.aces5 = 'lounge';
 TRACK_FOR.thirteen = 'lounge';
+TRACK_FOR.thirteenboost = 'lounge';
 TRACK_FOR.hightotal = 'lounge';
 TRACK_FOR.hightotalboost = 'lounge';
 TRACK_FOR.oddthree = 'lounge';
 TRACK_FOR.samesuit = 'lounge';
 TRACK_FOR.samesuitboost = 'lounge';
 TRACK_FOR.over14 = 'lounge';
+TRACK_FOR.over14boost = 'lounge';
 TRACK_FOR.lowdice = 'lounge';
 TRACK_FOR.lowdiceboost = 'lounge';
 TRACK_FOR.topcard = 'lounge';
@@ -570,6 +578,7 @@ TRACK_FOR.pairparity = 'lounge';
 TRACK_FOR.oddtotal = 'lounge';
 TRACK_FOR.oddtotalboost = 'lounge';
 TRACK_FOR.luckyseven = 'lounge';
+TRACK_FOR.luckysevenboost = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';
 TRACK_FOR.tripleheadsboost = 'lounge';

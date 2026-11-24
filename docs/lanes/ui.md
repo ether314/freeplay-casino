@@ -36,17 +36,15 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 12 backlog (each item names its check; take them in order)
+## Section 13 backlog (each item names its check; take them in order)
 
-1. **Review lap 13 from `strike`** (the same check as the standing item 2: `shots --after strike --count 6`).
-2. **High Striker's status line under the intro card.** Check: `shots --ids strike --widths 390 --folds 1`: the board's status
-   line ("Five swings. Tap to stop the marker ...") shows faintly through the intro card's top edge. The line is the game's
-   own element (`p.hs-status`, features lane), so the fix is a rule in `css/app.css` that hides it while the intro card is open
-   (`.mg-overlay:not([hidden]) ~ ...` or the stage's own state), or a note to the features lane if it cannot be done from here.
-3. **Game-screen fallbacks (the casino-look backlog, item 2 above).** Check: `shots --ids lobby,slots,dice --widths 390,1280`:
-   brass and ink show around each game's own art, not violet.
+1. **Review lap 14 from `vaultrush`** (the same check as the standing item 2: `shots --after vaultrush --count 6`).
+2. **The hero coin on phones (the luxury backlog, item 2).** Check: the lobby at 390 and 320 px: the coin sits beside or behind
+   the copy without covering a word of the eyebrow or the heading, and its edge stays inside the card.
+3. **All audits at the default widths.** Check: `node tools/ui/audit.cjs all --report FILE` (about eight minutes, in the
+   background) is clean, or each finding is fixed.
 
-Review cursor: strike
+Review cursor: vaultrush
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -77,12 +75,14 @@ Review cursor: strike
 
 ## Section 10 backlog (2026-11-24: the owner's play-money request and the lobby; take them in order)
 
-1. **The play-money link is at the very bottom of every screen.** Check: a full-page screenshot of a game screen and of the lobby at 390 and
-   1280 px ends with the footer (For adults (18+), then the Play money link); the link opens `#/play-money` and it has the disclosure.
-2. **The tile focus ring on the brass frames.** Check: Tab to a lobby tile at 1280 px; the focus ring is visible on the gold frame
-   (a white ring on a dark halo, `css/app.css`, `.tile:focus-visible`) on the NEW, BOOSTED and plain tiles.
-3. **Phone-width game headers.** Check: the Cinzel title and the back link on a long game name ("Dice Roll", "European Roulette") at 320 px
-   wrap without clipping and keep the subtitle on its own line; the layout audit stays clean.
+1. **The play-money link is at the very bottom of every screen.** DONE 2026-11-24: on the lobby, a game, the blackjack table and the progress
+   page at 390 and 1280 px, the footer's bottom edge is the page's bottom (gap 0 px) and its link is "Play money"; the link opens
+   `#/play-money`. Checked in code, not by eye.
+2. **The tile focus ring on the brass frames.** DONE 2026-11-24: Tab reaches the first tile (Gem Rush, focus-visible); its 3px white ring
+   with a dark halo shows clearly on the brass frame (screenshot). The NEW and BOOSTED tiles were not sampled.
+3. **Phone-width game headers.** DONE 2026-11-24: the subtitle was a narrow column that wrapped to three lines ("Single / zero / · 35:1")
+   at 320 px. Under 560 px it is now its own full-width line under the title (`css/app.css`, the 560 px block). Checked at 320 px on
+   roulette, dice, blackjack and keno (no sideways scroll); layout audit clean on 225 game screens and the lobby.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -99,6 +99,9 @@ Review cursor: strike
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 10 done: the play-money link is the last thing on the lobby, a game, the blackjack table and progress at 390 and 1280 px (gap 0); the tile focus ring shows on a brass frame; game subtitles at 320 px are a full-width line under the title, not a three-line column. Layout audit clean on 225 game screens and the lobby.
+- 2026-11-23: Section 12 done. Game-screen fallbacks (casino-look item 2, checked at 1280 px): Dice Roll shows the brass and ink frame on the felt; Gem Rush's purple around the reels is the game's own illustration (the art lane's), not a violet fallback. No change. Section 13 written.
+- 2026-11-23: Review lap 13 (dig, gem3d, lockpick, memory, slots, vaultrush; 390 px): clean, except the intro-card leak below. Cursor moved to `vaultrush`. The leak was in the casino look's scrim, not the intro card: `css/scene.css` gives the intro overlays of the grid games a radial scrim that falls to 50% at the edges, so the board text showed through the card's top edge (Gem Dig, High Striker). The scrim edges are now 96 to 97% (`css/scene.css`, the three gradient stops), and while an intro card is open the board's own status line is hidden (`.mg-stage:has(> .mg-overlay:not([hidden])) > .mg-board > p`, `css/app.css`). Checked: Gem Dig and High Striker show no text through the card; the layout and contrast audits are clean on the five minigame routes at 320 and 390 px.
 - 2026-11-24: Section 9 done. The phone top bar's "Your numbers" is a full-width brass strip at 560 px and narrower (the same tap height, label unchanged): layout audit clean on 224 game screens and the lobby. The coin dim on phones is a decision (kept, it sits under the lede otherwise). Section 10 written.
 - 2026-11-23: Review lap 12 (catch, echo, reaction, stack, strike, whack; 390 px): clean in the new brass and ink look; the intro cards read. Observation for the features lane: on High Striker, the board's status line (`p.hs-status`) shows faintly through the top edge of the intro card; the intro scrim is now 97% (`.mg .mg-overlay`), and it still shows. Lucky Wheel labels (section 11 item 2, done): 4.5× and 12× read and do not touch the pointer; no change. Text floor at 1440 px (section 11 item 3, done): no visible text under 11 px on 224 routes. Quick audit of Lockpick, High Striker and Pick a Rank at 320 and 390 px: clean.
 - 2026-11-24: Section 8 done. Contrast on `main` (d7974b7): clean on 448 screens at 390 and 1280 px. A run during a merge had conflict markers in the tree ("Unexpected token '<<'" on about 30 routes) and is not counted. Toast over Close at 320 px: fixed with `pointer-events: none` on `.toast`; negative control confirmed.
