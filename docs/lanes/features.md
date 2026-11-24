@@ -79,6 +79,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Decisions
 
+- Quick Draw's Score has no target to name. It reads 600 when a round starts (the average is zero before the first tap),
+  so "of 600" would describe a value that is not a target. Left as it is.
+
 - Shipped with two failing checks (7e15c0a2, reached main): the Gem Catch lives change broke a lives-sampling check and the
   hidden-stat check. The fix (c7890cb2) relaxed the sampler to any step down from three, and moved the hidden-stat check to
   Dice. Lesson: run the full features suite before the ship, not after; the ship script runs only the smoke test.
@@ -152,6 +155,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Top score in the Score stat: Gem Pairs "120 of 120" and Lockpick "0 of 100" (`js/minigames/memory.js`,
+  `js/minigames/lockpick.js`); the header values scale on phones (`css/minigames.css`). Checked by `features.cjs` and the
+  layout audit (clean, all 271 screens). Full check: 465 checks pass.
 - The target during play: the Score stat reads "N of P" in Gem Echo, Gem Dig and High Striker (`js/minigames/echo.js`,
   `dig.js`, `strike.js`). Checked by `features.cjs` (echo, dig, strike) and the layout audit (clean, 267 game screens and
   the lobby). Full check: 460 checks pass after this change.

@@ -9,6 +9,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `js/bj3d.js`, the glow sprites sit lower, around the dealer and the rim of the table.
 - Checked: the 390 px table at 2x has no edge (`check-sharpness --dpr=3` and `check-3d-flat` pass on the blackjack route), and the 1280 px view is clean.
 
+## Art lane: the Sum to Ten tiles show one die
+
+- The Sum to Ten and Sum to Ten Boost tiles drew two dice, but the game rolls one die until the rolls reach 10. Both tiles draw one die now.
+- Change: `js/main.js` (the two tile bindings, a one-line change each, to `lobby.artOneDie`) and `tools/playtest/dice-counts.cjs` (both games in `GAME_DICE`, so a two-die tile fails the check).
+
 ## Art lane: the Dice Climb tiles show one die
 
 - The Dice Climb and Dice Climb Boost tiles drew two dice, but the game rolls one six-sided die. Both tiles draw one die now.
@@ -346,6 +351,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - The lobby's 189 tile pictures all loaded when the page opened, most of them far below the first screen. The tile pictures now wait until they are near the screen (about 653 KB of pictures at load, down from 661 KB; the rest is background art, which is not yet deferred).
 - **Change:** `js/lobby.js` (the tile symbols are `loading="lazy"`).
 - **Checked:** the layout audit is clean on the lobby and the slot screen.
+
+## UI lane: the lobby opens faster on a slow device
+
+- The lobby used to draw the pictures of all 263 games before it showed anything, which took about 1.9 seconds on a phone-class processor (a game opened in 130 ms). A game's picture is now drawn as it nears the screen, so the lobby opens in about 350 ms there and the pictures fill in as you scroll.
+- **Change:** `js/lobby.js` (the pictures wait for their tile to near the screen), `css/app.css` (the placeholder keeps each picture's place).
+- **Checked:** the layout audit is clean on the lobby and every game screen; the lobby loads without page errors.
 
 ## UI lane: the lobby shows its tiles again
 
@@ -1314,6 +1325,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Achievement chime:** it plays again for unlocks (it had stopped), and achievements that unlock in the same round chime once.
 - **Seven Sins seals:** each sin's seal rings its own chime, so the seven machines sound different on a seal win.
 - **Music families:** more routes play the loop of their family. The free-play games share the arcade loop, the boosts play their base game's loop (Mines Boost, Roulette Boost, Vault Key, Pick Three), Face Cards Boost, Odd Three Boost and Rising Three Boost play Card Room, and the card, coin and dice games join their families.
+- **Hand Game:** Rock Paper Scissors has its own music loop, a quick bright tune, instead of the shared lounge loop.
 - **Chip burst:** a win of three to ten times the stake throws a small burst of gold coins from the stage; off with reduced motion.
 - **Big win banner:** the amount sits above the coin shower, so the coins no longer cross it.
 - **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.
@@ -2299,6 +2311,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Perfect drops in the header:** Stack Tower's Time stat counts the perfect drops ("2 perfect"), and a new game reads "0 perfect". Checked by `features.cjs` (stackperfect: the count matches the perfect blocks the tower shows) and the layout audit (clean across the lobby and 263 game screens).
 - **Lives in Gem Catch's header:** the lives move from the box under the board into the header's Time stat ("2 lives"). Checked by `features.cjs` (catch: three lives in the Time stat; no separate box; hudtime) and the layout audit (clean across the lobby and 263 game screens).
 - **The target during play:** the Score stat names the perfect score while a game runs: Gem Echo "1 of 204", Gem Dig "0 of 90", High Striker "0 of 150". Checked by `features.cjs` (echo, dig, strike: the Score stat at the start and during the game) and the layout audit (clean across the lobby and 267 game screens).
+- **Top score in the Score stat:** Gem Pairs reads "120 of 120" at the start and "116 of 120" after nine attempts, and Lockpick reads "0 of 100" at the start. The header values scale down on phones so they fit their boxes. Checked by `features.cjs` (memory, lockpick, lockpicklabel, catch: the lives count down) and the layout audit (clean across all 271 screens).
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).

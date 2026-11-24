@@ -12,8 +12,6 @@ const JOBS = Number(process.env.ROUTE_JOBS || 8);
 const LOUNGE = 'Velvet Table';
 // the routes that stay on the lounge loop, each with its reason (item 177). A route not listed here that starts Velvet Table fails.
 const DECIDED_LOUNGE = {
-  rps: 'Rock Paper Scissors: a hand against the house, no dice or cards; a loop of its own is item 178',
-  rpsboost: 'the boost of Rock Paper Scissors (item 178)',
   walk: 'Random Walk: a short walk on a ladder, not coins, dice or cards; no family fits',
   walkboost: 'the boost of Random Walk',
 };
