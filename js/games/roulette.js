@@ -5,34 +5,12 @@ import { createWheel3D } from '../wheel3d.js';
 import { webglAvailable } from '../three-kit.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
+import { REDS, colorOf, multipleFor, BASE_TOTALS } from './roulette-math.js';
 
 const ORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
-const REDS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
-const colorOf = (n) => (n === 0 ? 'green' : REDS.has(n) ? 'red' : 'black');
 const CHIPS = [100, 500, 1000, 5000];
 const STEP = 360 / 37;
 const SPIN_MS = 5200;
-
-/** Total return multiple of the stake (stake included) when `key` is bet on and `n` comes up. */
-function returnMultiple(key, n) {
-  if (key.startsWith('n:')) return Number(key.slice(2)) === n ? 36 : 0;
-  if (n === 0) return 0;
-  switch (key) {
-    case 'red': return colorOf(n) === 'red' ? 2 : 0;
-    case 'black': return colorOf(n) === 'black' ? 2 : 0;
-    case 'even': return n % 2 === 0 ? 2 : 0;
-    case 'odd': return n % 2 === 1 ? 2 : 0;
-    case 'low': return n <= 18 ? 2 : 0;
-    case 'high': return n >= 19 ? 2 : 0;
-    case 'd1': return n <= 12 ? 3 : 0;
-    case 'd2': return n > 12 && n <= 24 ? 3 : 0;
-    case 'd3': return n > 24 ? 3 : 0;
-    case 'c1': return n % 3 === 1 ? 3 : 0;
-    case 'c2': return n % 3 === 2 ? 3 : 0;
-    case 'c3': return n % 3 === 0 ? 3 : 0;
-    default: return 0;
-  }
-}
 
 const polar = (r, deg) => {
   const a = (deg * Math.PI) / 180;
@@ -65,7 +43,14 @@ function buildWheel() {
   return svg;
 }
 
+const BASE_NOTE = 'Zero beats every outside bet · The house edge is 2.7% on every bet, always';
+
 export function mount(root, ctx) {
+  return mountRoulette(root, ctx, { totals: BASE_TOTALS, title: 'European Roulette', subtitle: 'Single zero · 35:1', note: BASE_NOTE });
+}
+
+/** The wheel, the table and the bets. `totals` sets what a win pays (BASE_TOTALS, or BOOST_TOTALS for the boost). */
+export function mountRoulette(root, ctx, { totals, title, subtitle, note }) {
   const { store } = ctx;
   let chip = 500;
   let busy = false;
@@ -232,7 +217,7 @@ export function mount(root, ctx) {
 
     let ret = 0;
     for (const [key, amt] of bets) {
-      const m = returnMultiple(key, n);
+      const m = multipleFor(key, n, totals);
       if (m) {
         ret += amt * m;
         spots.get(key).btn.classList.add('hit');
@@ -262,7 +247,7 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game roulette' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'European Roulette' }), h('span', { class: 'muted small', text: 'Single zero · 35:1' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h(
         'div',
         { class: 'rl-top' },
@@ -290,7 +275,7 @@ export function mount(root, ctx) {
         ),
         h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'TOTAL BET' }), totalEl, undoBtn, clearBtn, rebetBtn, spinBtn),
       ),
-      h('p', { class: 'hint', text: 'Zero beats every outside bet · The house edge is 2.7% on every bet, always' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   refresh();
