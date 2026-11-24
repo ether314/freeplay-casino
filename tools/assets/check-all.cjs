@@ -5,6 +5,7 @@
 //   check-hero-orbit.cjs  nothing in the lobby hero is cut off by the card's edge
 //   check-reels.cjs       the 3D reels and the flat reels land on the symbols the game's own math says
 //   check-sharpness.cjs   no raster <img> is stretched past its pixels on a 2x phone screen (every route; the quick run: the lobby)
+//   bulb-ring.cjs         (tools/playtest) the Gem Rush bulb ring sits round the outside of the cabinet at 11 widths, and reads lit in both win states (about a minute)
 //   weight.cjs            the lobby, three 3D games and Dice stay within their first-load budgets (about 10% over what they measured on 2026-11-23)
 //   fingerprint.cjs      (full run only, reported but never failing) routes whose first screen at 390 px differs from tools/assets/fingerprints.json: any lane's change can move a screen, so a moved route is for you to look at, not a failure
 //   check-boards.cjs      (full run only, reported but never failing) game boards whose pieces sit on a bare page, by route: a note for the next person to look at
@@ -34,6 +35,7 @@ const steps = [
   { name: '3d-flat', script: 'check-3d-flat.cjs', args: quick ? FLIP_ROUTES : [] },
   { name: 'hero-orbit', script: 'check-hero-orbit.cjs', args: quick ? ['1280'] : [] },
   { name: 'reels', script: 'check-reels.cjs', args: quick ? ['--3d'] : [] },
+  { name: 'bulb-ring', script: '../playtest/bulb-ring.cjs', args: [] }, // the Gem Rush bulb ring (tools/playtest): about a minute, and it runs on the quick run too
   ...(quick ? [] : [{ name: 'fingerprint', script: 'fingerprint.cjs', args: ['--check'], soft: true }]), // takes about 3 minutes; moved routes are listed, and are a prompt to look, not a failure
   { name: 'sharpness', script: 'check-sharpness.cjs', args: quick ? ['-'] : [] }, // about 2 minutes for every route
   ...(quick ? [] : [{ name: 'boards', script: 'check-boards.cjs', args: ['--strict'], soft: true }]), // about 5 minutes; bare boards are listed as a note, and do not fail the run

@@ -60,24 +60,35 @@ def bulbs_on(pts, spacing):
     return out, count
 
 
+def num(v):
+    """A coordinate to two decimals with the trailing zeros dropped: the same position, in fewer bytes."""
+    return f'{v:.2f}'.rstrip('0').rstrip('.')
+
+
 def ring_svg(w, h):
     pts = rounded_path(w, h, INSET, CORNER)
     bulbs, count = bulbs_on(pts, SPACING)
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}" width="{w:g}" height="{h:g}">',
+        # preserveAspectRatio="none": the picture fills the box it is drawn in (css/motion.css). The default ("meet") keeps the
+        # aspect and centres the picture, so at a width whose frame differs in shape the bulbs sat far inside the frame (art lane, 2026-11-24)
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}" width="{w:g}" height="{h:g}" preserveAspectRatio="none">',
         '<defs><radialGradient id="glow">'
         '<stop offset="0" stop-color="#fff6c8" stop-opacity="0.95"/>'
         '<stop offset="0.45" stop-color="#ffe59a" stop-opacity="0.5"/>'
         '<stop offset="1" stop-color="#ffd76a" stop-opacity="0"/>'
-        '</radialGradient></defs>',
+        '</radialGradient>'
+        # each part is defined once, at the origin, and placed with <use>: about a third fewer bytes. The drawing matches the old
+        # per-circle form in place; the edge pixels of the small circles differ by anti-aliasing only (up to 2 levels at 363 x 249 px)
+        f'<circle id="g" r="{GLOW_R:g}" fill="url(#glow)"/>'
+        # a dark seat under each bulb, so a lit bulb reads on the gold frame (cream on gold alone does not)
+        f'<circle id="s" r="{BULB_R + SEAT:g}" fill="#4a2a05"/>'
+        f'<circle id="b" r="{BULB_R:g}" fill="#fffbe0"/>'
+        '</defs>',
     ]
-    for x, y in bulbs:
-        parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{GLOW_R:g}" fill="url(#glow)"/>')
-    # a dark seat under each bulb, so a lit bulb reads on the gold frame (cream on gold alone does not)
-    for x, y in bulbs:
-        parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{BULB_R + SEAT:g}" fill="#4a2a05"/>')
-    for x, y in bulbs:
-        parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{BULB_R:g}" fill="#fffbe0"/>')
+    # three layers, in this order: every glow, then every seat, then every bulb (so no glow paints over a neighbouring bulb)
+    for ident in ('g', 's', 'b'):
+        for x, y in bulbs:
+            parts.append(f'<use href="#{ident}" x="{num(x)}" y="{num(y)}"/>')
     parts.append('</svg>')
     return '\n'.join(parts) + '\n', count
 

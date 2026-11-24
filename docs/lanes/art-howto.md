@@ -71,6 +71,8 @@ Used eight times on 2026-11-23 (Gem Catch, Stack Tower, Whack-a-Gem, Gem Pairs, 
 | A lit hero canvas capped at 2x | On a 3x phone the hero's gems were drawn at two-thirds of the density, then scaled up | `pixelRatioFor` in `js/three-kit.js`: a small stage up to 3, the 3D tables at 2 |
 | A test expectation that names a file that changed by design | The Gem Rush velvet checks failed when the cabinet switched to the 1024 px copy | Accept either file when the width decides it, and say so in the commit |
 | A narrow lobby tile whose picture sits under a badge | The BOOSTED pill covered the top-left card's rank at 320 px and the Lucky Wheel's rim at 849 px | Check the picture under each badge (`badge-overlap.cjs`); a 10 px drop on narrow tiles |
+| A ring of bulbs that sits inside its frame | A positioned pseudo-element's `inset` is measured from the padding box, which a 24 px border sits inside: `-15px` put the ring 9 px inside the gold and the bulbs about 20 px in | Read the box from the page (`clientWidth` and the computed `::before` inset) and the bulbs' pixels, as `tools/playtest/bulb-ring.cjs` does; the CSS number is not where it is drawn |
+| An SVG background that is letterboxed, not stretched | `background-size: 100% 100%` still keeps an SVG's own aspect when its `preserveAspectRatio` is the default ("meet"), so the picture was centred and the bulbs moved in at other widths | Set `preserveAspectRatio="none"` on the SVG root when it must fill its box; find where the picture really is with a count of the cream pixels by column |
 
 ## Habits that paid off
 
