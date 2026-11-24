@@ -88,14 +88,20 @@ On 2026-11-22 the features lane ran the whole route list one route at a time bef
 those hour-long runs in the background and polled them. The background jobs were killed three times
 when a turn ended, and the lane shipped nothing for hours. The rules below come from that.
 
+- While a background check runs, do not poll it. Arm one wait for its exit: a background Bash command with an
+  `until ! kill -0 <pid>; do sleep 30; done` loop (or a Monitor) sends a single notice when the check ends, and the lane
+  ends its turn. Write the pid to `.git/lane-waiting` (`git rev-parse --absolute-git-dir`, then `/lane-waiting`), which is
+  never committed, so the Stop hook lets the turn end while that pid is alive. A status check every few seconds costs a
+  turn of tokens and shows nothing new. When the notice comes, read the output file once, act on it, and delete
+  `.git/lane-waiting`.
 - Play several routes at once. `SMOKE_JOBS=6` gives the same report as one at a time (measured on six
   routes: 51 seconds against 3 minutes 28). The routes you touched take about a minute.
 - The whole lobby is `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`: about six
   minutes for 142 routes. Run it as its own backlog item, at most once every few hours, and record the
   result in your lane notes. It does not gate a push.
 - Run any check that fits in ten minutes in the foreground, with an explicit time limit longer than the
-  run (the Bash tool takes a `timeout` of up to ten minutes). Do not background a check and then wait on
-  it: background jobs can die when a turn ends, and a session that is polling has stopped working.
+  run (the Bash tool takes a `timeout` of up to ten minutes). A background check is waited on with one wait
+  for its exit (see the bullet on background checks above), never polled: a session that polls has stopped working.
 - Only a run that cannot fit in ten minutes goes in the background, with `PROGRESS=<file>` so each
   route's result is written as it finishes. Work on the next backlog item while it runs, and read the
   result when it ends.
@@ -224,6 +230,9 @@ of a few minutes.
   to stop every lane.
 - The 5-hour window and the weekly usage limit at 98% are the other stops. The hook checks for the pause file
   `.claude/USAGE-PAUSE` after the off switch, and lets the turn end while it exists (see "Usage limits: stop at 98%").
+- While `.git/lane-waiting` names a live pid, the hook lets the turn end: the lane is waiting for one background check,
+  and its completion notice wakes it. Once that pid has exited, the hook keeps the lane working, so it reads the result
+  and deletes the file.
 - A session reads hooks when it starts, so one that began before this hook existed needs a restart to pick it up.
 
 ## Lanes
