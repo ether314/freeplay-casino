@@ -156,6 +156,7 @@ import * as twin from './games/twin.js';
 import * as twoReel from './games/tworeel.js';
 import * as twoReelBoost from './games/tworeel-boost.js';
 import * as neighbour from './games/neighbour.js';
+import * as neighbourBoost from './games/neighbour-boost.js';
 import * as allDifferent from './games/alldiff.js';
 import * as redFive from './games/redfive.js';
 import * as faceCards from './games/faces.js';
@@ -297,6 +298,7 @@ const GAMES = [
   { id: 'tworeel', name: 'Twin Reels', cat: 'slots', blurb: 'Two reels · one line · matching pair wins · 96% return', mod: twoReel, art: lobby.artTwoReel },
   { id: 'tworeelboost', name: 'Twin Reels Boost', cat: 'bonus', blurb: 'Player-favoured · two reels · 102% return', mod: twoReelBoost, art: lobby.artTwoReel },
   { id: 'neighbour', name: 'Neighbour Dice', cat: 'table', blurb: 'Two dice · faces one apart win 2.46× · 96% return', mod: neighbour, art: lobby.artNeighbour },
+  { id: 'neighbourboost', name: 'Neighbour Dice Boost', cat: 'bonus', blurb: 'Player-favored · two dice · faces one apart · 102% return', mod: neighbourBoost, art: lobby.artNeighbour },
   { id: 'alldiff', name: 'All Different', cat: 'table', blurb: 'Three dice · three different faces win 0.73× · 96% return', mod: allDifferent, art: lobby.artAllDiff },
   { id: 'redfive', name: 'Red Five', cat: 'table', blurb: 'Five cards · four or five reds pay · 96% return', mod: redFive, art: lobby.artRedFive },
   { id: 'faces', name: 'Face Cards', cat: 'table', blurb: 'Three cards · two or three faces pay · 96% return', mod: faceCards, art: lobby.artFaces },
@@ -538,6 +540,7 @@ TRACK_FOR.twin = 'lounge';
 TRACK_FOR.tworeel = 'gem';
 TRACK_FOR.tworeelboost = 'gem';
 TRACK_FOR.neighbour = 'lounge';
+TRACK_FOR.neighbourboost = 'lounge';
 TRACK_FOR.alldiff = 'lounge';
 TRACK_FOR.redfive = 'lounge';
 TRACK_FOR.faces = 'lounge';
@@ -728,7 +731,7 @@ function openNumbers() {
   const body = h(
     'div',
     { class: 'numbers' },
-    h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)}· ${se.rounds} rounds · ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} of ${st.roundCap} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per ₿1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
+    h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)} · ${se.rounds} rounds · ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} of ${st.roundCap} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per ₿1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
     h('p', { class: 'honest', text: 'Most games here pay back less than you put in, on average (slots about 99%, roulette 97.3%, blackjack about 99% at best). Short runs can look very different. Long runs do not. The three Player-favoured games (Boost Dice, Coin Flip, Lucky Wheel) pay back 102% on average, so over time the house loses money on them. They are here for fun, and their numbers show up in your totals like any other game.' }),
     h('h3', { text: 'Your limits' }),
     h('div', { class: 'setting' }, h('label', {}, 'Rounds per day ', capInput), h('button', { class: 'btn btn-ghost', text: 'Save', onclick: () => {
