@@ -9,6 +9,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `js/bj3d.js`, the glow sprites sit lower, around the dealer and the rim of the table.
 - Checked: the 390 px table at 2x has no edge (`check-sharpness --dpr=3` and `check-3d-flat` pass on the blackjack route), and the 1280 px view is clean.
 
+## Art lane: the Six Again and Roll and Flip tiles show one die
+
+- Six Again and Roll and Flip roll one die, but their tiles drew two. Both pairs of tiles draw one die now.
+- Change: `js/main.js` (the four tile bindings, to `lobby.artOneDie`) and `tools/playtest/dice-counts.cjs` (the four games in `GAME_DICE`).
+
 ## Art lane: the Sum to Ten tiles show one die
 
 - The Sum to Ten and Sum to Ten Boost tiles drew two dice, but the game rolls one die until the rolls reach 10. Both tiles draw one die now.

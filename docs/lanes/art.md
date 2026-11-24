@@ -109,6 +109,7 @@ there are fewer, add concrete ones before starting work.
 - [ ] The Roulette tile's 3D wheel at 3x, by eye: crop the wheel at 3x on a 390 px phone and read the pockets and the gold rim. Check: the crop is read, and a decision line is here (the wheel is a 384 px render drawn at 180 px, about 2.1 device pixels per sprite pixel at 3x, so it may be soft).
 - [ ] The Craps dice tile at 3x, by eye: crop the Craps tile's dice at 3x on a 390 px phone and read the pips. Check: the crop is read, and the decision is recorded; if soft, name the sprite size and the next step.
 - [ ] The Mines tile's art at 3x, by eye: crop the Mines tile's grid at 3x on a 390 px phone and read the mines and gems. Check: the crop is read and a decision line is here.
+- [ ] Two From the Bag tile (`lobby.artCoinFlip` today, which shows a coin): the game draws two balls from a bag of two red and four blue. Draw a bag with balls in the tile's art (`tools/assets/` pipeline, the same way as the other tiles), bind both Two From the Bag tiles to it, and read the tile by eye at 390 px. Check: `tools/playtest/tile-art.cjs --width=390 twobag twobagboost` is clean, and the picture reads as balls.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
@@ -124,6 +125,7 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 - Done: the Sum to Ten tiles drew two dice (`lobby.artDice`), but the game rolls one die over and over. Both tiles now bind `lobby.artOneDie`, and `dice-counts.cjs` checks both at one die (`GAME_DICE`).
 - Next: the blackjack bokeh fix in `js/bj3d.js` line 423 (see the open item), then the checks above.
 - Guard harness (commit `7165e10`): `tools/assets/check-all.cjs` runs its steps two at a time (`--jobs=N`; the animation-timed steps run alone) and can check a snapshot of a commit (`--at=REV`, in a temporary worktree), so a full run no longer holds the lane's checkout. Run it as the standing item says.
+- Newest-game tiles by eye at 390 px (contact sheet, 2026-11-24): Sum to Ten and New High are right. Six Again and Roll and Flip drew two dice, but the games roll one die: both now bind `lobby.artOneDie` and are in `GAME_DICE`. Roll and Flip also sets a coin count, and a die-and-coins picture would say more; the die alone is the stopgap. Dice Race rolls one die for you and one for the house in turn, so its two dice stay. Two From the Bag draws balls from a bag, and its tile shows a coin: a bag-and-balls picture is a new art piece (open queue).
 - Usage: 5-hour figure not visible and weekly figure not visible from this session.
 
 ### Note for the next session (2026-11-24, the usage-rule and dice pass)
