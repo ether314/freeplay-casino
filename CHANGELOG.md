@@ -3,6 +3,11 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the art checks are back to green on the current main
+
+- Nothing changes for a player. The full guard run failed three checks on the current main: the reel check expected the old flat symbol pictures for base Gem Rush (the Gem Rush machine draws its sprites now); the 3D reel check could not see a spin on a slow page (the spin ends between two pictures); and the weight limits did not allow for the other lanes' JavaScript. Each is fixed in the checks. Contrast also found the question-mark tiles of Walk, First Tail and Coin Pattern at 2.6:1; they are lighter now.
+- Checked: the complete guard suite passes on the current main (14 of 14), and each fix was rerun on its own first. Not checked: a real phone.
+
 ## Art lane: the newest games' lobby tiles show their own game
 
 - Triple Pick shows three dice, Pick a Suit two hearts, Pick a Colour two black cards, and Rock Paper Scissors three hands, instead of the two-dice or card-fan pictures they shared. Gem Echo's tile is a clean square of gems, no longer cut off and blurred. Pick a Rank keeps its card fan.

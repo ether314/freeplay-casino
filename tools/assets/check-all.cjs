@@ -19,9 +19,10 @@ const path = require('path');
 
 const quick = process.argv.includes('--quick');
 const FLIP_ROUTES = ['coinflip', 'quadheads', 'tripleheads', 'majoritycoins', 'exactlytwo', 'coinmatch3', 'mixedcoins', 'doubleheads', 'tailseven', 'headsred', 'headshigh', 'memory', 'blackjack', 'baccarat'];
-// first-load weight limits in KB (gzipped, as nginx.conf serves): about 10% above what each measured on 2026-11-23, so a new 1 MB asset or an eager import of a big library fails here
+// first-load weight limits in KB (gzipped, as nginx.conf serves): about 10% above what each measured on 2026-11-24, so a new 1 MB asset or an eager import of a big library fails here.
+// The JavaScript on every route grew from about 398 KB (2026-11-23) to 507 KB as the other lanes merged their games and features (main.js still imports every game statically: see the lazy-loading item in docs/lanes/art.md), so the limits moved with it; the art itself (the sprites, 206 KB on the lobby) did not grow.
 const WEIGHT_ROUTES = ['-', 'vaultrush', 'gemhd', 'gem3d', 'blackjack', 'dice'];
-const WEIGHT_BUDGET = '--budget=-:1500,vaultrush:1500,gemhd:1500,gem3d:960,blackjack:960,dice:520';
+const WEIGHT_BUDGET = '--budget=-:1630,vaultrush:1600,gemhd:1600,gem3d:1100,blackjack:1100,dice:640';
 // the routes whose scenes were drawn on 2026-11-23, run at a tablet width too (768): the cover crops and the hero's container breakpoints behave differently there
 const SCENE_ROUTES = ['catch', 'stack', 'whack', 'memory', 'reaction', 'mines', 'keno', 'lottery', 'gemstack', 'gembreaker', 'plinko', 'crash', 'horses', 'baccarat'];
 const CONTRAST_ROUTES = ['baccarat', 'dragontiger', 'dice', 'hilo', 'plinko', 'marbles', 'pachinko', 'horses'];
