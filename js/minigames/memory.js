@@ -35,7 +35,7 @@ export function mount(root, ctx) {
   fr.time.textContent = '';
 
   // The attempts so far sit in the HUD's Time stat: each extra attempt costs a little, so the count is what the score is made of.
-  const attemptsText = (n) => `${n} ${n === 1 ? 'attempt' : 'attempts'}`;
+  const attemptsText = (n) => String(n);
   const grid = h('div', { class: 'gp-grid' });
   fr.board.append(grid);
   fr.time.textContent = attemptsText(0);
