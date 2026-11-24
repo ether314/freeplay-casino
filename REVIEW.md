@@ -204,6 +204,8 @@ or with `python3 -m http.server 8082`. Then work through the list above and upda
 ## Win banner over the next button (open question for the feel lane)
 
 - [ ] A round that returns 10 times the stake or more shows the big-win banner for about four seconds, and the banner covers the next button. On games whose 10× wins are common (Ace Hunt about one round in 13, High Total and Both High about one in ten), the next round waits for it. Question: should the banner stop blocking input (for example, dismiss on the next press, or show only the amount), or stay as it is? The games lane now follows the 10× rule everywhere; this is for the feel lane to decide. Not checked by a person.
+  - Games lane answer (2026-11-24; facts, not the decision, which stays with the feel lane): the banner is `.bw` in `css/app.css`, `position: fixed; inset: 0; z-index: 70`, so it covers the whole page. `winBanner` in `js/fx.js` closes it on any tap (that tap is used up by the close) and otherwise after 3.8 s. So for up to 3.8 s the next button cannot be pressed.
+  - The options for the feel lane: (a) `pointer-events: none` on `.bw`, so taps pass through and the banner stays as decoration; (b) a shorter timer (about 2 s) on frequent 10× games; (c) keep it as it is. The games lane recommends (a): it keeps the banner and removes the wait, and the games lane has already limited the banner to 10× rounds.
 
 ## Phone-width screenshots of six new games (for a person to look at)
 
