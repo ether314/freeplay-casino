@@ -139,7 +139,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 390 px: the six lanes, each with a horse and its number, and the finish line read clearly. The horses are small, but the numbers are legible, and the pick colours match the jockeys' silks. Decision: keep the Horse Race picture.)
 - [x] (done 2026-11-24, by eye at 390 px: the 7 x 7 grid from 1 to 49 is clear, the six dashed circles wait for the picks, and the draw area sits below the grid. Decision: keep the Lucky Numbers screen as it is.)
 - [x] (done 2026-11-24, by eye at 390 px: the B I N G O columns, the numbers and the FREE centre read clearly, and the ball and the prompt sit well. The header is about 50 px right of the other screens; the games lane's file, so it is in REVIEW.md. Decision: keep the card picture.)
-- [ ] Sic Bo table, by eye at 390 px: the dice, the bet cells and the sums (`tools/ui/audit.cjs shots --ids sicbo --widths 390 --count 1`). Read the cells against the sums, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 390 px: the three dice sit on the green felt, the small and big bets and the single-face bets 1 to 6 read clearly, and the stake row is below. Decision: keep the Sic Bo table as it is.)
 - [ ] Craps table, by eye at 390 px: the felt, the pass line and the dice (`tools/ui/audit.cjs shots --ids craps --widths 390 --count 1`). Read the layout against the bets, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
