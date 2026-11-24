@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Dice Climb tiles show one die
+
+- The Dice Climb and Dice Climb Boost tiles drew two dice, but the game rolls one six-sided die. Both tiles draw one die now.
+- Change: `js/lobby.js` (`artOneDie`, one tile function), `js/main.js` (the two bindings), and `tools/playtest/dice-counts.cjs` (a per-game die count, so a two-die tile for these games fails the check).
+- Checked: `dice-counts.cjs` exits 0 (68 counted, 3 listed in KNOWN; both Dice Climb tiles at one die). The Dice Climb tile at 390 px reads as one die.
+- Read and kept: Dice Roll (a number from 1 to 100) and Repeat Roll (one die rolled until a face repeats) keep their two-dice tiles. Two dice read as a 1-to-100 roll, and two matching faces show the repeat.
+
 ## Art lane: the 3D game tables are sharp on 3x phones
 
 - On a 3x phone the 3D tables (Gem Rush 3D and HD, Vault Rush and its Boost, Roulette and its Boost, Blackjack) were drawn at 2x and scaled up, so they looked soft. They are drawn at 3x now, all seven tables: the stage limit is 1,200,000 device pixels, up from 300,000 (Roulette, its Boost and Blackjack are the 358 px ones). Blackjack's felt was visibly soft by eye at 3x, so it is included. A stage made before its container was laid out kept the 2x fallback for good: the ratio now follows the stage's size at each resize.
@@ -2244,6 +2251,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Week on the floor and Month on the floor:** achievements for opening the floor on seven days (25 XP) and thirty days (75 XP), with fractions on the Progress page ("6 of 7 days"). Checked by `features.cjs` (daysach: seven and thirty unlock; six shows its fraction and does not).
 - **Quick Draw's start screen:** the hidden "Ready" label no longer sits behind the instructions; the pad is empty until a round starts. The no-timer games hide their empty Time stat, so Score and Best share the row. Checked by `features.cjs` (reactionlabel, hudtime) and `tools/playtest/text-overlap.cjs` (clean at 320 and 390 px for all nine mini-games), and the layout audit (clean across the lobby and 259 game screens).
 - **Digs and guesses left in the HUD:** Gem Dig's Time stat reads "11 digs left" and Lockpick's "9 guesses left", the same counts the status line gives. Checked by `features.cjs` (hudcounts) and the layout audit (clean across the lobby and 261 game screens).
+- **Gem Pairs attempts in the header:** the attempt count moves into the header's Time stat ("3 attempts"), so the board has no extra line. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt" in the Time stat, and there is no separate line).
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).

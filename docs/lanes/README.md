@@ -64,20 +64,22 @@ stops or idles.
 - The figures come from the session's usage display. If a session cannot see a figure, it does not guess one and does not stop on a
   guess: it works as usual, writes "weekly figure: not visible" (or "five-hour figure: not visible") at the top of its lane notes' log,
   and stops at 98% only once that figure is visible.
-- At 98% of either limit, start nothing new. Finish the step in hand, or stop at a point where nothing is half-committed, then:
+- At 98% on either limit, start nothing new. Finish the step in hand, or stop at a point where nothing is half-committed, then:
   1. Write your lane notes: what shipped, what is next (the backlog as it stands) and what was in flight.
-  2. Create the file `.claude/USAGE-PAUSE`. Its first line names the limit that stopped the lane (`limit: five-hour` or
-     `limit: weekly`), then the time you stopped, then the reset time if the usage display gives it (`reset: unknown` if it does not).
+  2. Create the file `.claude/USAGE-PAUSE`. Its first line names each limit at 98%: `limit: five-hour`, `limit: weekly`, or
+     `limit: five-hour weekly`. Then the time you stopped, then the reset time the usage display gives for that limit (`reset: <time>`,
+     or `reset: unknown` if it gives none).
   3. Commit the notes and the pause file and merge them to `main` with `node tools/lane/ship.cjs`. Nothing that runs has changed,
      so no `--smoke` is needed.
-  4. Schedule the restart: a session that has stopped asks for its own wake-up at the reset time (the `reset:` line; if the display gives
-     no reset time, five hours after the time stopped) with a scheduled message that reads this section. If no wake-up can be scheduled,
-     the lane's next scheduled run restarts it.
+  4. Schedule the restart: a session that has stopped asks for its own wake-up (`send_later`) at the reset time (the `reset:` line; if
+     the display gives no reset time, five hours after the time stopped), with the message: "Usage window reset: read both figures;
+     delete .claude/USAGE-PAUSE only if every limit it names is below 98%; then continue from the lane notes." If no wake-up can be
+     scheduled, the lane's next scheduled run restarts it.
   5. End the turn. The Stop hook lets a turn end while the file exists, so the lane waits.
 - While `.claude/USAGE-PAUSE` exists, do no work: no checks, no backlog items, no polling. Wait for the reset.
-- When the limit named in the file has reset (its figure is below 98%), delete `.claude/USAGE-PAUSE`, commit the deletion to `main` and
-  continue from the lane notes. A session that starts with the file present reads the figure for the limit the file names first, and
-  deletes the file only when that figure is below 98%. A five-hour pause that ends with the weekly figure still at 98% stays in place.
+- When the reset has come and every limit the file names is below 98%, delete `.claude/USAGE-PAUSE`, commit the deletion to `main`
+  and continue from the lane notes. A session that starts with the file present reads both figures first, and deletes the file only
+  when every limit it names is below 98%. A five-hour pause that ends with the weekly figure still at 98% stays in place.
 - Every lane follows this rule. It is in the shared rules that every lane reads (and `CLAUDE.md` imports them), and in
   `tools/lane-keepalive.sh`. The pause reaches the other lanes through `main`: a lane that merges `main` while paused
   stops too, and whichever lane resumes first removes the file for everyone.
@@ -88,14 +90,20 @@ On 2026-11-22 the features lane ran the whole route list one route at a time bef
 those hour-long runs in the background and polled them. The background jobs were killed three times
 when a turn ended, and the lane shipped nothing for hours. The rules below come from that.
 
+- While a background check runs, do not poll it. Arm one wait for its exit: a background Bash command with an
+  `until ! kill -0 <pid>; do sleep 30; done` loop (or a Monitor) sends a single notice when the check ends, and the lane
+  ends its turn. Write the pid to `.git/lane-waiting` (`git rev-parse --absolute-git-dir`, then `/lane-waiting`), which is
+  never committed, so the Stop hook lets the turn end while that pid is alive. A status check every few seconds costs a
+  turn of tokens and shows nothing new. When the notice comes, read the output file once, act on it, and delete
+  `.git/lane-waiting`.
 - Play several routes at once. `SMOKE_JOBS=6` gives the same report as one at a time (measured on six
   routes: 51 seconds against 3 minutes 28). The routes you touched take about a minute.
 - The whole lobby is `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`: about six
   minutes for 142 routes. Run it as its own backlog item, at most once every few hours, and record the
   result in your lane notes. It does not gate a push.
 - Run any check that fits in ten minutes in the foreground, with an explicit time limit longer than the
-  run (the Bash tool takes a `timeout` of up to ten minutes). Do not background a check and then wait on
-  it: background jobs can die when a turn ends, and a session that is polling has stopped working.
+  run (the Bash tool takes a `timeout` of up to ten minutes). A background check is waited on with one wait
+  for its exit (see the bullet on background checks above), never polled: a session that polls has stopped working.
 - Only a run that cannot fit in ten minutes goes in the background, with `PROGRESS=<file>` so each
   route's result is written as it finishes. Work on the next backlog item while it runs, and read the
   result when it ends.
@@ -224,6 +232,9 @@ of a few minutes.
   to stop every lane.
 - A usage limit at 98% (weekly or five-hour) is the other stop. The hook checks for the pause file `.claude/USAGE-PAUSE` after the off
   switch, and lets the turn end while it exists (see "Usage limits: stop at 98%").
+- While `.git/lane-waiting` names a live pid, the hook lets the turn end: the lane is waiting for one background check,
+  and its completion notice wakes it. Once that pid has exited, the hook keeps the lane working, so it reads the result
+  and deletes the file.
 - A session reads hooks when it starts, so one that began before this hook existed needs a restart to pick it up.
 
 ## Lanes

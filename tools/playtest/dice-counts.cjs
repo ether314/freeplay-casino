@@ -73,6 +73,12 @@ server.listen(0, '127.0.0.1', async () => {
     const want = WORDS[m[1].toLowerCase()];
     if (r.cards !== want) bad.push(`${r.id}: the blurb says ${m[1]} cards, the picture draws ${r.cards} ("${r.blurb.slice(0, 80)}")`);
   }
+  // games whose blurb names no count but whose game rolls a fixed number of dice: Dice Climb rolls one die (art lane, 2026-11-24)
+  const GAME_DICE = { diceclimb: 1, diceclimbboost: 1 };
+  for (const [id, want] of Object.entries(GAME_DICE)) {
+    const r = rows.find((x) => x.id === id);
+    if (r && r.dice !== want) bad.push(`${id}: the game rolls ${want} die, the picture draws ${r.dice}`);
+  }
   console.log(`tiles whose blurb names a card count: ${cardChecked}`);
   console.log(`tiles whose blurb names a coin count: ${coinChecked}`);
   console.log(`tiles whose blurb names a dice count: ${checked + skipped} of ${rows.length} (${checked} counted, ${skipped} listed in KNOWN)`);
