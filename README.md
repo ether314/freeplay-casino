@@ -102,6 +102,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Star Double Boost (player-favoured) | Star Double at 102%: seven 190:1, bar 36:1, bell 18:1, cherry 9.5:1, three stars 355:1 (a winning line with a star pays double, as in Star Double) | 102.0000% exact (`node tools/simulate-stardouble.mjs`, enumerates all 8,000 reel stops) |
 | Rising Three | Three cards dealt one at a time; each must rank higher than the one before (13.80% of draws). A rising run pays 5.95:1 (stake back too) | 95.9373% exact (`node tools/simulate-rising.mjs`, enumerates all 132,600 ordered draws) |
 | Twin Cards | Two cards face up. A matching rank pays 15.32:1 (stake back too); different ranks lose | 96.0000% exact (`node tools/simulate-twin.mjs`, enumerates all 2,652 ordered pairs) |
+| Twin Cards Boost (player-favored) | Twin Cards at 102%: a matching rank pays 16.34:1 (stake back too) | 102.0000% exact (`node tools/simulate-twin.mjs`, enumerates all 2,652 ordered pairs) |
 | Twin Reels | Two reels, one payline. Two matching symbols win: sevens 36:1, bars 16:1, bells 5:1, cherries 1:1 | 96.0000% exact (`node tools/simulate-tworeel.mjs`, enumerates all 100 stops) |
 | Twin Reels Boost (player-favoured) | Twin Reels on a boosted paytable: sevens 38:1, bars 18:1, bells 5.5:1, cherries 1:1 | 102.0000% exact (`node tools/simulate-tworeel.mjs`, enumerates all 100 stops) |
 | Neighbour Dice | Roll two dice; faces that differ by exactly one (10 of 36 rolls) pay 2.46:1 (stake back too); otherwise lose | 96.1111% exact (`node tools/simulate-neighbour.mjs`, enumerates all 36 rolls) |
@@ -144,6 +145,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Any Pair | Roll three dice; at least two alike (96 of 216 rolls) pays 1.16:1 (stake back too); all different loses | 96.0000% exact (`node tools/simulate-anypair.mjs`, enumerates all 216 rolls) |
 | All Same | Roll three dice; three matching faces (6 of 216 rolls) pay 33.56:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-allsame.mjs`, enumerates all 216 rolls) |
 | Double Ace | Two cards; both aces (12 of 2,652 ordered pairs) pay 211.16:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-doubleace.mjs`, enumerates all 2,652 ordered pairs) |
+| Double Ace Boost (player-favored) | Double Ace at 102%: both aces pay 224.42:1 (stake back too) | 102.0000% exact (`node tools/simulate-doubleace.mjs`, enumerates all 2,652 ordered pairs) |
 | Quad Heads Boost (player-favoured) | Quad Heads at a 102% return: four heads pays 15.32:1 (stake back too) | 102.0000% exact (`node tools/simulate-quadheads.mjs`, enumerates all sixteen outcomes) |
 | Exactly Two Boost (player-favoured) | Exactly Two at a 102% return: exactly two heads pays 1.72:1 (stake back too) | 102.0000% exact (`node tools/simulate-exactlytwo.mjs`, enumerates all eight outcomes) |
 | Coin Match Three Boost (player-favoured) | Coin Match Three at a 102% return: all three the same pays 3.08:1 (stake back too) | 102.0000% exact (`node tools/simulate-coinmatch3.mjs`, enumerates all eight outcomes) |
