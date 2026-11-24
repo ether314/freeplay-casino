@@ -480,3 +480,10 @@ html .hl-calls { margin-top: 12px; }
 .tile-frame { container-type: inline-size; }
 /* the Horse Race stack and the roulette wheels fill the picture already, and no badge sits on them: they keep their place */
 @container (max-width: 300px) { .art:not(.art-horses):not(:has(.mini-wheel)) { padding-top: 20px; } }
+
+/* the lobby tiles' symbols at phone widths (art lane, 2026-11-24): on a narrow art box (about 282 px at 320 px wide) three symbols of 92, 112
+   and 92 px overhang it (tile-art.cjs: coinmatch3 and its kin by 7 px). The symbols are capped in the narrow container, the centre one the largest. */
+@container (max-width: 300px) {
+  .art img.sym { max-width: 29cqi; }
+  .art img.sym.c { max-width: 34cqi; }
+}
