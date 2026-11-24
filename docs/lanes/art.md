@@ -242,7 +242,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 1280 px: the GEM RUSH 3D plaque, the bulb-ring frame and the reels (hearts, gold bars, gems, drops and a 7) read clearly. Decision: keep the Gem Rush 3D cabinet at 1280 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the five safe-roll picks stack one to a row, the five step boxes sit as four and one, and the chips read clearly. Decision: keep Dice Climb at 320 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the two picks and their returns, the die slot, the running total and the chips and Roll button read clearly. Decision: keep Six Again at 320 px.)
-- [ ] Dice Roll at 320 px, by eye: the number track and the odds buttons at the narrowest width (`tools/ui/audit.cjs shots --ids dice --widths 320 --count 1`). Read the track and the odds, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 320 px: the number track, the roll under and roll over choice, the win-chance slider and the cards read clearly. The PAYOUT ON WIN label wraps and drops its value out of line with the Multiplier card; that is the games lane's, now in REVIEW.md. Decision: keep the picture.)
 - [ ] Sum to Ten at 1280 px, by eye: the roll slots and the picks at desktop width (`tools/ui/audit.cjs shots --ids sumtoten --widths 1280 --count 1`). Read the slots and the picks, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
