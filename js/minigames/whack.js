@@ -2,7 +2,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame } from './frame.js';
+import { frame, newBestHeading } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'whack';
@@ -125,7 +125,7 @@ export function mount(root, ctx) {
     cue.finish(score > 0);
     if (r.newBest && score > 0) cue.best();
     fr.best.textContent = String(r.best);
-    const heading = r.newBest && score > 0 ? 'New best!' : 'Time!';
+    const heading = r.newBest && score > 0 ? newBestHeading(r, score) : 'Time!';
     fr.show(heading, `You scored ${score} and earned ${xp} XP.`, [
       { label: 'Play again', primary: true, onClick: start },
       { label: 'Lobby', onClick: () => (location.hash = '#/') },
