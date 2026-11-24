@@ -3,6 +3,18 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's crown win tints the bezel and the WIN counter too
+
+- On a crown wild line win the window bezel flashes violet and gold, and the WIN counter takes a violet glow, so the crown's win is seen across the whole machine. Off under reduced motion.
+- Change: `css/motion.css` (the bezel flash, the WIN glow and the reduced-motion guard), `tools/playtest/gem-rush-machine.cjs` (checks after the forced crown win).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 492 screens. A person should look (see `REVIEW.md`).
+
+## Art lane: the Gem Rush machine loads a third of what it did
+
+- The base Gem Rush page loaded 3.9 MB before it could play; the machine's pictures were PNG. They are WebP now, so the same page loads about 1.2 MB. The machine looks the same.
+- Change: WebP copies of the machine's pictures in `assets/machine/` (`tools/assets/machine-webp.py`, new; the PNGs stay as the sources), the references in `css/scene.css`, and the coin's file name in `js/games/slots.js` (the games lane's file, one line). The weight budget now covers the slots route.
+- Checked: the machine at 390 and 1280 px, contrast on the three machine routes at 1280 and 390 px, and the slots route's weight against its budget.
+
 ## Art lane: the tiles show the right number of dice and cards
 
 - Six lobby tiles showed the wrong number of pieces for their game, base and boost alike: All Different showed two dice (it rolls three), Six Count two (four), Odd Three, Flush Three and Face Cards two cards (three), and Coin Streak three coins (five flips). They now show three dice, four dice, three cards and five coins. The games are unchanged.
@@ -1072,6 +1084,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Scratch Card Boost** (table, grid): the prize table raised to 1.58×, 3.21×, 10.65× and 53.1× (1.5×, 3×, 10× and 50× on the base). Exact 102.0000% (`tools/simulate-scratch.mjs`, which now prints both). The tier table moves to js/games/scratch-math.js, and Scratch Card and its boost share one screen.
 - **Plinko Boost** (table, pegs): the nine bins pay 6.43×, 2.12×, 1.15×, 1.07× and 0.43× (edges to centre) instead of 6.08×, 2.0×, 1.1×, 1.0× and 0.4×. Exact 102.0000% over the binomial bins (`tools/simulate-plinko.mjs`, which now prints both). The multipliers move to js/games/plinko-math.js.
 - **Keno Boost** (table, numbers): every prize raised so the return is 102%: 4 hits 1.07×, 5 hits 3.17×, 6 hits 15.92×, 7 hits 106.25×, 8 hits 1062.47×, 9 hits 10625.01× and all ten 1216414.26× (96% on the base). Exact over the hypergeometric odds (`tools/simulate-keno.mjs`, which now imports the tables and prints both). The tables move to js/games/keno-math.js.
+- **Mines Boost** (table, grid): the cash-out multiplier after k safe reveals is target × C(25,k) / C(25−M,k), with the target 102% on the boost (96% on the base). Exact at every cash-out point for 3, 5 and 10 mines (`tools/simulate-mines.mjs`, which now prints both). The formula moves to js/games/mines-math.js.
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).

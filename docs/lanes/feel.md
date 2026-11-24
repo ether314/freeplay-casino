@@ -55,6 +55,10 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `mutecues.cjs` | `node tools/playtest/mutecues.cjs` | the loop, the chime and the coin rattle are heard with sound on, silent with it off, and logged | about 25 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
+| `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
+| `climbtick.cjs` | `node tools/playtest/climbtick.cjs` | the crash climb's ticks are rate-limited (at most about 13 in five seconds) | about 15 s |
+| `spinsound.cjs` | `node tools/playtest/spinsound.cjs` | one spin sound per press on the six slot machines | about 20 s |
+| `hovertick.cjs` | `node tools/playtest/hovertick.cjs` | the lobby's hover tick plays once per tile the mouse enters, not on each move | about 10 s |
 | `eqbars.cjs` | `node tools/playtest/eqbars.cjs` | the Sound button's bars move with the output level while sound is on, and hold still with it off | about 10 s |
 | `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
 | `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
@@ -607,7 +611,24 @@ Open, in order:
 122. DONE (2026-11-23): the Sound button's bars follow the output level. `tools/playtest/eqbars.cjs`: with the sound on and the lobby loop playing,
     the bars move by 0.46 (their heights are set from the level); with the sound off, they move by 0.02 after two seconds, the analyser's floor,
     about two pixels. The check passes at a threshold of 0.1 on, 0.03 off.
+123. DONE (2026-11-23): the lottery's coverage passes after it started waiting for Draw. `feelcover.cjs` on `lottery`, two runs: a loss sound
+    (`lose`) and four loss glows each time, no gaps.
 
+124. DONE (2026-11-23): the memory match pulse clears itself. `tools/playtest/matchpulse.cjs` flips a pair: both cards glow at 300 ms, and
+    none does after 1.5 seconds.
+
+125. DONE (2026-11-23): the crash climb's ticks are rate-limited. `tools/playtest/climbtick.cjs` bets on the crash route and counts `tick` for
+    five seconds: 2 ticks. The check proves the cap (at most 13 in five seconds); a round that crashes early would also give few ticks, so
+    it does not prove a steady climb.
+126. OPEN: split the loudness guard so each half runs in the foreground. `tools/playtest/tracks.cjs --all` takes about eight minutes for 28
+    loops, close to the ten-minute limit. Add `TRACKS_PART=1` and `TRACKS_PART=2` (the first and second half of `TRACK_DEFS`), so each takes
+    about four minutes. Check: the two halves together list all 28 loops once each, and the full `--all` still works.
+127. DONE (2026-11-23): one spin sound per spin on the slot machines. `tools/playtest/spinsound.cjs` presses Spin once on each of six machines
+    (slots, slotsboost, vaultrush, vaultboost, gem3d, gemhd) and counts the `spin` calls in the sound log 300 ms later: one each. It does not
+    count a spin on a stopped reel; the stop sound is `stop`, separate.
+
+128. DONE (2026-11-23): the lobby's hover tick fires once per tile entered. `tools/playtest/hovertick.cjs` moves the mouse across three tiles (three
+    ticks) and then within the last one (none). The tiles sit below the first screen, so the check scrolls each into view first.
 
 ## Changes to goal
 

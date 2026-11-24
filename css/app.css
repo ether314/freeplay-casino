@@ -237,7 +237,7 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .cabinet { position: relative; max-width: 780px; margin: 0 auto; }
 .plaque { position: relative; z-index: 3; width: max-content; max-width: 92%; margin: 0 auto -18px; text-align: center; padding: 8px 40px 14px; border-radius: 18px 18px 6px 6px; background: linear-gradient(180deg, #fff1b0, #d9a21b 35%, #8a5200 60%, #e9b92f); box-shadow: 0 0 0 3px #3a2200, 0 10px 24px rgba(0, 0, 0, 0.55); }
 .plaque::before { content: ''; position: absolute; inset: 4px; border-radius: 14px 14px 4px 4px; background: linear-gradient(180deg, #2a1763, #150c38); box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.8); }
-.logo { position: relative; display: block; font-family: var(--display); font-size: clamp(26px, 5.4vw, 44px); letter-spacing: 0.1em; line-height: 1.1; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px rgba(90, 54, 0, 0.6); filter: drop-shadow(0 3px 0 rgba(60, 30, 0, 0.8)) drop-shadow(0 0 16px rgba(247, 201, 72, 0.5)); }
+.logo { position: relative; display: block; text-wrap: balance; font-family: var(--display); font-size: clamp(26px, 5.4vw, 44px); letter-spacing: 0.1em; line-height: 1.1; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px rgba(90, 54, 0, 0.6); filter: drop-shadow(0 3px 0 rgba(60, 30, 0, 0.8)) drop-shadow(0 0 16px rgba(247, 201, 72, 0.5)); }
 .frame { position: relative; padding: 22px 16px 16px; border-radius: 26px; background: linear-gradient(145deg, #fff1b0, #d9a21b 28%, #7a4b00 52%, #e9b92f 78%, #fff0a8); box-shadow: 0 0 0 3px #3a2200, 0 22px 44px rgba(0, 0, 0, 0.6), 0 0 50px rgba(247, 201, 72, 0.22); }
 .frame::before { content: ''; position: absolute; inset: 5px; border-radius: 22px; border: 5px dotted #fffbe0; filter: drop-shadow(0 0 4px #ffd84a); opacity: 0.95; animation: bulbs 1.3s steps(2, jump-none) infinite; pointer-events: none; }
 @keyframes bulbs { 0% { border-color: #fffbe0; } 100% { border-color: #a8780a; } }
@@ -615,6 +615,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 @media (max-width: 480px) { body .kn-cell { font-size: 14px; } }
 /* the small caps labels (BET, BALANCE, TOTAL BET) are 11px on desktop; on phones they go to 12px, the smallest size the lobby uses for body copy */
 @media (max-width: 768px) { .label { font-size: 12px; } }
+/* the level in Cinzel, like the other lobby headings (minigames.css sets its sans face; this two-class rule wins) */
+.view .pg-card .pg-level { font-family: var(--display); font-weight: 700; letter-spacing: 0.05em; }
 /* the progress card's top row (YOUR PROGRESS and the level) squeezed onto two lines at 320 px: the row wraps when it must, and the level stays on one line */
 @media (max-width: 480px) {
   .pg-card-top { flex-wrap: wrap; row-gap: 2px; }
@@ -630,6 +632,9 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .win-lines { text-wrap: balance; }
 /* the picture above a game's mode buttons (Over or Under, Coin Flip, Mines, Dragon Tiger, Dice Roll) sat flush on them; a 10px gap */
 body .ck-screen, body .cf-screen, body .mn-screen, body .dt-felt, body .dice-felt { margin-bottom: 10px; }
+/* the blackjack 3D table is 4:3 and 900 px wide at most, so on a 900 px tall screen the Deal button sat 49 px below the fold: the table's width
+   is also limited by the height left for the header and the bet panel (about 300 px) */
+body .felt.is3d { width: min(900px, 100%, calc((100vh - 300px) * 4 / 3)); margin-left: auto; margin-right: auto; }
 /* the Sic Bo bet labels ("Small 4–10") broke after the dash, leaving "10" alone: each label stays on one line in its cell */
 .sb-bet { white-space: nowrap; }
 /* keno's top row on phones: the count has a line of its own, and Clear and Quick pick share the line below (Clear used to wrap alone) */
