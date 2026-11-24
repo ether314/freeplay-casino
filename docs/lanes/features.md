@@ -47,8 +47,6 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Arcade table sort by this week's plays.** A "This week" heading sorts the rows by this week's plays. Check: seeded week plays
       of 4 for stack and 1 for whack put Stack Tower first after one click, and Whack-a-Gem first after the second.
-- [ ] **Days on the floor on the lobby card.** The card's progress line adds the count: "12 days on the floor". Check: seeded
-      `stats.days` of 12 with today's day shows "12 days on the floor" on the card.
 - [ ] **Days achievements.** Week on the floor (seven days, 25 XP) and Month on the floor (30 days, 75 XP), counted by
       `stats.days`, with fractions on the Progress page ("4 of 7 days"). Check: seeded `stats.days` of 7 unlocks the first, 6
       shows "6 of 7 days"; 30 unlocks the second.
@@ -118,6 +116,8 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Days on the lobby card: "12 days on the floor." in the progress block (`floorLine` in `js/features/progress.js`).
+  Checked by `features.cjs` (floorcard) and the layout audit (clean, 259 game screens and the lobby). Full check: 434 checks pass.
 - Days on the floor: the Progress page counts each new local day the floor is opened (`stats.days`, rollover in
   `js/store.js`; line in `js/features/progress.js`). Checked by `features.cjs` (daysonfloor). Full check: 433 checks pass.
 - Average per chest: "Chests have paid 96 XP, 32 a chest." on the Progress page (`chestXpText` in
