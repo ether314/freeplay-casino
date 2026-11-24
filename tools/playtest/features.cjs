@@ -1008,6 +1008,16 @@ const scenarios = {
     t.check('a fresh week reads "This week (0)"', ((await fresh.locator('th[data-sort="week"] button').textContent()) || '').trim() === 'This week (0)');
   },
 
+  async weekdash(t) {
+    // A row's This week cell reads a dash when the game has no plays this week, and the count once it has.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, xpClaimed: 0, games: ['whack'], plays: { whack: 3 }, claimed: [] } } });
+    await open(page, t.base, '#/arcade');
+    const cell = (id) => page.locator(`tr[data-id="${id}"] td.num`).nth(2).textContent();
+    t.check('a game with three plays this week reads "3"', ((await cell('whack')) || '').trim() === '3', await cell('whack'));
+    t.check('an unplayed game this week reads a dash', ((await cell('catch')) || '').trim() === '—', await cell('catch'));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
