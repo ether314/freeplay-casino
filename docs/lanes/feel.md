@@ -52,7 +52,7 @@ Now in place:
   store (`onSfx` in `js/audio.js`, the pulse in `js/fx.js`). A game with its own glow keeps it. Big wins (10x and 30x) get the shower and
   banner, once.
 - **Coverage:** the full lobby, 196 routes, has a round sound, a result sound and an animation over six rounds (item 111). Exempt, with
-  reasons: bingo and pachinko (no win or loss by design), coin pusher (its animation is a canvas effect the class count cannot see).
+  reasons: pachinko (no win or loss by design), coin pusher (its animation is a canvas effect the class count cannot see).
 - **Mini-games and arcade:** a round start chip, score pops and penalty buzzes, a new-best fanfare, a memory match chime and glow, a stack
   drop thud, a stacked block's glow, a reaction chime and buzz, a catch-lives buzz, a lottery miss sound, a marble loss, a gem swap's match glow.
 - **Mute:** the Sound toggle silences every cue, the new ones included; the sound log still records each call (items 18, 101).
@@ -65,7 +65,7 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 196: Bingo leaves the coverage's exempt list: a completed line glows now (item 185), so the driver should see it.
+- Item 197: convert the rest of `feelcover.cjs`'s clicks to dispatched clicks, then rerun batches 1, 2, 5 and 6 at twelve jobs.
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -958,10 +958,13 @@ Open, in order:
     One run at twelve jobs, so the flake is cured for this batch, not proven; the other steps still use the 800 ms click, and a gap at
     twelve jobs should be rerun at six before it is counted.
 
-196. OPEN: Bingo leaves the coverage's exempt list (`BY_DESIGN` in `tools/playtest/feelcover.cjs`, the line that says "a card has no
-    loss"). A completed line now glows and throws the coin burst (item 185), so the driver should see a win. Check: `GAMES=bingo node
-    tools/playtest/feelcover.cjs` shows at least one win glow and a round sound on the route, and the exempt entry is removed (with the
-    line's reason kept in the notes). The driver presses Auto call or Call until a line, as bingoline.cjs does.
+196. DONE (2026-11-24): Bingo is driven and leaves the exempt list. `tools/playtest/feelcover.cjs` calls Bingo's Call button until a
+    line completes (dispatched clicks, at most 75 calls): the route plays `tick` and `big` and shows eight win glows, with no gap. Its
+    exempt entry is gone. Pachinko and the coin pusher stay exempt, with their reasons.
+
+197. OPEN: convert the rest of `tools/playtest/feelcover.cjs`'s clicks to dispatched clicks (item 195 did the Four Faces and Edge Walk
+    steps only), then rerun batches 1, 2, 5 and 6 at twelve jobs. Check: each of those batches shows no gap at twelve jobs, or a gap that
+    passes when rerun at six.
 
 ## Changes to goal
 

@@ -25,7 +25,6 @@ const DENY = /back|home|menu|sound|turbo|auto|limit|break|reset|help|close|cance
 // cannot see (lane notes items 91, 92 and 95)
 const EXEMPT = {
   coinpusher: 'canvas animation: the plate flashes and a coin lands on the tray with each push (js/games/coinpusher.js); the three-coin pulse is not driven',
-  bingo: 'a card has no loss: it waits for the next call, and only a full line plays big',
   pachinko: 'a free drop: every landing plays one coin and a particle burst (canvas), and no bin is a win or a loss',
 };
 const PLAIN = new Set(['click', 'chip', 'tick']); // the button and hover sounds, which do not count as a round sound
@@ -103,6 +102,15 @@ async function playOne(browser, base, id) {
       await page.locator('.mg-board').first().click({ timeout: 800 }).catch(() => {});
     }
     // coin pusher pays only when the plate pushes three coins at once, so drop several a round
+    // Bingo: call balls until a line completes (about 45 calls, item 196); each call is a dispatched click, so the round is quick
+    if (id === 'bingo') {
+      for (let c = 0; c < 75; c++) {
+        const done = await page.evaluate(() => !!document.querySelector('.dice-message.win') && /BINGO/.test(document.querySelector('.dice-message.win').textContent));
+        if (done) break;
+        await page.evaluate(() => [...document.querySelectorAll('#main button')].find((b) => b.textContent.trim() === 'Call')?.click());
+        await page.waitForTimeout(20);
+      }
+    }
     // Edge Walk needs an edge picked before its Walk button is enabled (item 194: the driver had no step for it)
     if (id === 'edgewalk' || id === 'edgewalkboost') {
       await page.locator('#main button.ew-pick').first().evaluate((el) => el.click()).catch(() => {});

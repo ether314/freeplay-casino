@@ -1101,6 +1101,28 @@ const scenarios = {
     t.check('a 30 best on Gem Echo names four rounds', pill === 'Best 30 · 4 rounds', pill);
   },
 
+  async diggems(t) {
+    // The Progress page counts the gems Gem Dig has given over all rounds: seeded 12 shows "Gem Dig: 12 gems found."; none shows 0.
+    const page = await t.page({ seed: { stats: { gems: 12 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-dig-gems').textContent()) || '').trim();
+    t.check('twelve lifetime gems show on the Progress page', line === 'Gem Dig: 12 gems found.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has found none', ((await fresh.locator('.pg-dig-gems').textContent()) || '').trim() === 'Gem Dig: 0 gems found.');
+  },
+
+  async memorypairs(t) {
+    // The Progress page counts the pairs Gem Pairs has matched over all rounds: seeded 40 shows "Gem Pairs: 40 pairs found."
+    const page = await t.page({ seed: { stats: { pairs: 40 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-memory-pairs').textContent()) || '').trim();
+    t.check('forty lifetime pairs show on the Progress page', line === 'Gem Pairs: 40 pairs found.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has matched none', ((await fresh.locator('.pg-memory-pairs').textContent()) || '').trim() === 'Gem Pairs: 0 pairs found.');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
