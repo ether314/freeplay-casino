@@ -28,7 +28,7 @@ export const xpForLevel = (level) => 25 * (level - 1) ** 2;
 import { weekStart, weekValue } from './features/weekly.js';
 import { dailyPickId, PICK_XP } from './features/pick.js';
 
-const freshWeek = () => ({ start: weekStart(), rounds: 0, payouts: 0, wagered: 0, chests: 0, games: [], plays: {}, claimed: [] });
+const freshWeek = () => ({ start: weekStart(), rounds: 0, payouts: 0, wagered: 0, chests: 0, xpClaimed: 0, games: [], plays: {}, claimed: [] });
 
 const fresh = () => ({
   balance: DAILY_COINS,
@@ -124,7 +124,7 @@ function sanitize(raw, base) {
   const ledger = Array.isArray(raw.history) ? raw.history.filter((e) => isObj(e) && num(e.t, null, 0) !== null && KINDS.has(e.k) && num(e.a, null, 0) !== null) : [];
   out.history = ledger.slice(-HISTORY_MAX).map((e) => ({ t: e.t, k: e.k, g: typeof e.g === 'string' ? e.g : null, a: e.a, b: num(e.b, 0, 0) }));
   const w = isObj(raw.week) ? raw.week : {};
-  out.week = { start: day(w.start, null), chests: Math.floor(num(w.chests, 0, 0, 1e6)), rounds: Math.floor(num(w.rounds, 0, 0, 1e7)), payouts: Math.floor(num(w.payouts, 0, 0, 1e7)), wagered: Math.floor(num(w.wagered, 0, 0, 1e12)), games: Array.isArray(w.games) ? w.games.filter((x) => typeof x === 'string' && x.length < 40).slice(0, 20) : [], plays: isObj(w.plays) ? Object.fromEntries(Object.entries(w.plays).filter(([id, v]) => id.length < 40 && Number.isFinite(v) && v > 0).slice(0, 40).map(([id, v]) => [id, Math.floor(num(v, 0, 0, 1e7))])) : {}, claimed: Array.isArray(w.claimed) ? w.claimed.filter((x) => typeof x === 'string').slice(0, 20) : [] };
+  out.week = { start: day(w.start, null), chests: Math.floor(num(w.chests, 0, 0, 1e6)), xpClaimed: Math.floor(num(w.xpClaimed, 0, 0, 1e7)), rounds: Math.floor(num(w.rounds, 0, 0, 1e7)), payouts: Math.floor(num(w.payouts, 0, 0, 1e7)), wagered: Math.floor(num(w.wagered, 0, 0, 1e12)), games: Array.isArray(w.games) ? w.games.filter((x) => typeof x === 'string' && x.length < 40).slice(0, 20) : [], plays: isObj(w.plays) ? Object.fromEntries(Object.entries(w.plays).filter(([id, v]) => id.length < 40 && Number.isFinite(v) && v > 0).slice(0, 40).map(([id, v]) => [id, Math.floor(num(v, 0, 0, 1e7))])) : {}, claimed: Array.isArray(w.claimed) ? w.claimed.filter((x) => typeof x === 'string').slice(0, 20) : [] };
   out.games = {};
   if (isObj(raw.games)) {
     for (const [id, g] of Object.entries(raw.games)) {
@@ -489,6 +489,7 @@ export function claimWeekly(challenge) {
   const p = weeklyProgress(challenge);
   if (!p.done || p.claimed) return 0;
   state.week.claimed.push(challenge.id);
+  state.week.xpClaimed = (state.week.xpClaimed || 0) + challenge.xp; // this week's XP from weekly challenges
   state.xp += challenge.xp;
   save();
   emit();
@@ -548,6 +549,7 @@ export function importProgress(raw) {
     state.week.claimed = [...new Set([...state.week.claimed, ...clean.week.claimed])];
     state.week.games = [...new Set([...(state.week.games || []), ...(clean.week.games || [])])];
     state.week.chests = Math.max(state.week.chests || 0, clean.week.chests || 0);
+    state.week.xpClaimed = Math.max(state.week.xpClaimed || 0, clean.week.xpClaimed || 0);
     for (const [id, v] of Object.entries(clean.week.plays || {})) state.week.plays[id] = Math.max(state.week.plays[id] || 0, v);
   }
   save();
