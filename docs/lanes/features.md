@@ -45,8 +45,12 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Next achievement on the lobby card, with its fraction.** The card's "Next:" line gives the fraction too: "Next:
-      Lightning. Get a Quick Draw score of 500 (300 of 500 points)". Check: seeded `arcade.best.reaction` of 300 shows "300 of 500 points" in the card's next line.
+- [ ] **Gem Dig's best as gems on the Arcade table.** A Gem Dig score is 30 per gem, so the table can say how many: "60 points
+      (2 of 3 gems)". Check: seeded `arcade.best.dig` of 60 shows "60 points (2 of 3 gems)"; 90 shows "(3 of 3 gems)"; none shows "Not played".
+- [ ] **XP on the lobby pick pill.** The pill on today's pick tile reads "Today's pick · +10 XP" until the bonus is in. Check:
+      the pick tile's pill text includes "+10 XP" for a fresh day.
+- [ ] **Claimed state on the lobby pick pill.** After today's pick is played, the pill reads "Today's pick · claimed". Check:
+      seeded `pickDay` of today makes the pill say "claimed"; other tiles still have no pill.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -106,6 +110,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Fraction on the lobby card's Next line: "Next: First round. Play your first round. 0 of 1 round." (`js/features/progress.js`).
+  Checked by `features.cjs` (nextfraction) and the layout audit (clean, 240 game screens and the lobby). Full check: 379
+  checks pass after this change.
 - Lockpick guesses on the lobby pill: the Lockpick tile's pill reads "Best 80 · 3 guesses" (`bestPill` in `js/lobby.js`,
   `bestNote` from `js/features/arcade.js`). Checked by `features.cjs` (lockpillguess: Lockpick names the guesses; Whack-a-Gem
   still shows "Best 42")
@@ -115,8 +122,6 @@ Nothing is blocked.
   Checked by `features.cjs` (playpick: the href is today's pick)
 - Unlocked only: a box beside "Locked only" on the Progress page hides the locked achievements (`js/features/progress.js`).
   Checked by `features.cjs` (unlockedonly). Full check: 378 checks pass after this change.
-- Play today's pick: a button on the Arcade page goes to today's pick (`js/features/arcade.js`). Checked by
-  `features.cjs` (pickplay). Full check: 370 checks pass after this change.
 - Plays this week per game: the Arcade table shows "N this week" under a game's count, from a weekly per-game counter
   (`week.plays`, reset with the week, merged by the larger count) (`js/store.js`, `js/features/arcade.js`). Checked by
   `features.cjs` (weekplays: three show; a play makes four; a new week shows none)

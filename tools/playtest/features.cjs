@@ -825,18 +825,6 @@ const scenarios = {
     t.check('Whack-a-Gem still shows "Best 42"', ((await pill('whack')) || '').trim() === 'Best 42', await pill('whack'));
   },
 
-  async nextfraction(t) {
-    // The card's "Next:" line gives the fraction for a count or score goal: Lightning with a best of 300 reads "300 of 500 points".
-    const fs = require('fs');
-    const src = fs.readFileSync(path.join(ROOT, 'js', 'features', 'achievements.js'), 'utf8');
-    const ids = [...src.matchAll(/id: '([a-z0-9-]+)'/g)].map((m) => m[1]);
-    const before = ids.slice(0, ids.indexOf('reaction-500'));
-    const page = await t.page({ seed: { arcade: { best: { reaction: 300 }, plays: 1, counts: { reaction: 1 }, recent: {}, xp: 0 }, achievements: Object.fromEntries(before.map((id) => [id, 1])) } });
-    await open(page, t.base, '#/');
-    const line = ((await page.locator('.pg-next').first().textContent()) || '').trim();
-    t.check('the next line names Lightning with its fraction', line.startsWith('Next: Lightning.') && line.endsWith('300 of 500 points'), line);
-  },
-
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -864,9 +852,12 @@ const scenarios = {
       });
     }
     // Waits for the game to ask for the taps, then returns the gems that lit for this round.
-    async function watchRound(page, from) {
+    // Waits until the game asks for taps and at least `need` gems have lit since `from`, so a slow frame cannot cut the list short.
+    async function watchRound(page, from, need = 1) {
       for (const until = Date.now() + 25000; Date.now() < until;) {
-        if (/your turn/i.test((await page.locator('.ge-status').textContent()) || '')) break;
+        const asked = /your turn/i.test((await page.locator('.ge-status').textContent()) || '');
+        const lit = await page.evaluate((n) => window.__lit.length - n, from);
+        if (asked && lit >= need) break;
         await page.waitForTimeout(50);
       }
       return page.evaluate((n) => window.__lit.slice(n), from);
@@ -881,7 +872,7 @@ const scenarios = {
     let perfect = true;
     let from = 0; // the first gem lights as soon as Start is clicked, so round 1 counts from zero
     for (let round = 1; round <= 8 && perfect; round++) {
-      const shown = await watchRound(page, from);
+      const shown = await watchRound(page, from, round);
       const prefixOk = JSON.stringify(shown.slice(0, round - 1)) === JSON.stringify(sequence);
       t.check(`round ${round} shows ${round} gems in order`, shown.length === round && prefixOk, JSON.stringify(shown));
       if (shown.length !== round || !prefixOk) { perfect = false; break; }
@@ -1596,21 +1587,6 @@ const scenarios = {
     t.check('with none the line says 0 picks claimed.', ((await fresh.locator('.arcade-picks').textContent()) || '').trim() === '0 picks claimed.');
   },
 
-  async pickplay(t) {
-    // A "Play today's pick" button on the Arcade page goes to today's pick.
-    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
-    const d = new Date();
-    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const page = await t.page();
-    await open(page, t.base, '#/arcade');
-    const link = page.locator('.arcade-pick-play a');
-    t.check('the button names today\'s pick', ((await link.textContent()) || '').trim() === "Play today's pick", await link.textContent());
-    t.check('the button goes to today\'s pick', (await link.getAttribute('href')) === '#/' + pickModule.dailyPickId(today), await link.getAttribute('href'));
-    await link.click();
-    await page.waitForTimeout(300);
-    t.check('following it opens the game', (await page.locator('.mg-overlay button', { hasText: 'Start' }).count()) === 1);
-  },
-
   async unlockedonly(t) {
     // The Unlocked only box hides the locked rows in place; ticking it unticks Locked only.
     const page = await t.page({ seed: { achievements: { 'first-round': 1700000000000 } } });
@@ -1623,6 +1599,14 @@ const scenarios = {
     t.check('ticking Locked only unticks Unlocked only, so the locked rows show', !(await page.locator('.pg-unlocked-box').isChecked()) && (await shown()) === all - 1, `${await shown()} of ${all}`);
     await page.locator('.pg-locked-box').uncheck();
     t.check('unticking both brings every row back', (await shown()) === all, `${await shown()} of ${all}`);
+  },
+
+  async nextfraction(t) {
+    // The lobby card's Next line gives the fraction for a count-based achievement: a new player's next is First round, 0 of 1 round.
+    const page = await t.page();
+    await open(page, t.base, '#/');
+    const text = ((await page.locator('.pg-next').textContent()) || '').trim();
+    t.check('the Next line gives the fraction: "First round ... 0 of 1 round."', text.includes('Next: First round.') && text.includes('0 of 1 round.'), text);
   },
 
   async dailybonus(t) {

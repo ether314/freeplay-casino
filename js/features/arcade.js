@@ -156,7 +156,6 @@ export function mount(root) {
     h('p', { class: 'arcade-pick' }, `Today's pick: ${ARCADE_GAMES.find((g) => g.id === dailyPickId(store.today())).name}. ${st.pickDay === store.today() ? 'Bonus claimed today.' : `Play it today for +${PICK_XP} XP, once.`}`),
     h('a', { class: 'btn btn-ghost arcade-play-pick', href: '#/' + dailyPickId(store.today()), text: "Play today's pick" }),
     h('p', { class: 'arcade-picks muted small', text: `${(st.stats.picks || 0)} ${(st.stats.picks || 0) === 1 ? 'pick' : 'picks'} claimed.` }),
-    h('p', { class: 'arcade-pick-play' }, h('a', { class: 'btn btn-primary', href: '#/' + dailyPickId(store.today()), text: "Play today's pick" })),
     h('p', { class: 'arcade-level muted small' }, h('a', { href: '#/progress', text: levelLine(st.xp) })),
     h('p', { class: 'arcade-totals', text: totalsText }),
     h('p', { class: 'arcade-bests muted small', text: bestsText }),
