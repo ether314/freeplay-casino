@@ -618,6 +618,14 @@ Open, in order:
 125. DONE (2026-11-23): the crash climb's ticks are rate-limited. `tools/playtest/climbtick.cjs` bets on the crash route and counts `tick` for
     five seconds: 2 ticks. The check proves the cap (at most 13 in five seconds); a round that crashes early would also give few ticks, so
     it does not prove a steady climb.
+126. OPEN: split the loudness guard so each half runs in the foreground. `tools/playtest/tracks.cjs --all` takes about eight minutes for 28
+    loops, close to the ten-minute limit. Add `TRACKS_PART=1` and `TRACKS_PART=2` (the first and second half of `TRACK_DEFS`), so each takes
+    about four minutes. Check: the two halves together list all 28 loops once each, and the full `--all` still works.
+127. OPEN: one spin sound per spin on the slot routes. The spin event is the goal's "spin" (sound and animation). Press Spin once on each slot
+    route (`slots`, `slotsboost`, `vaultrush`, `vaultboost`, `gemslot` if it exists) and count the `spin` calls in the sound log 300 ms after
+    the press. Check: exactly one `spin` per press on each route, with no spin on a stopped reel.
+128. OPEN: the lobby's hover tick fires once per tile entered. The tick is on `pointerenter` for a mouse, not on each move. Move the mouse across
+    three lobby tiles and count the `tick` calls in the sound log. Check: three ticks for three tiles, and none while the mouse stays on one.
 
 ## Changes to goal
 
