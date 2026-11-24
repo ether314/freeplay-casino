@@ -59,6 +59,11 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `climbtick.cjs` | `node tools/playtest/climbtick.cjs` | the crash climb's ticks are rate-limited (at most about 13 in five seconds) | about 15 s |
 | `spinsound.cjs` | `node tools/playtest/spinsound.cjs` | one spin sound per press on the six slot machines | about 20 s |
 | `hovertick.cjs` | `node tools/playtest/hovertick.cjs` | the lobby's hover tick plays once per tile the mouse enters, not on each move | about 10 s |
+| `stopcount.cjs` | `node tools/playtest/stopcount.cjs` | one stop sound per reel after each spin, on the six slot machines | about 40 s |
+| `searchtick.cjs` | `node tools/playtest/searchtick.cjs` | the lobby search box ticks once on focus, not for each letter | about 10 s |
+| `stackdrop.cjs` | `node tools/playtest/stackdrop.cjs` | each Space press on the stack route drops one block with one sound; a held key adds none | about 10 s |
+| `bigwin.cjs` | `node tools/playtest/bigwin.cjs` | a 10x round shows BIG WIN and a 30x round MEGA WIN, each once, with one fanfare | about 15 s |
+| `plinkocoins.cjs` | `node tools/playtest/plinkocoins.cjs` | on the plinko route a five-times round plays one coin cue and a four-times round none | about 10 s |
 | `eqbars.cjs` | `node tools/playtest/eqbars.cjs` | the Sound button's bars move with the output level while sound is on, and hold still with it off | about 10 s |
 | `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
 | `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
@@ -623,14 +628,29 @@ Open, in order:
 126. DONE (2026-11-23): the loudness guard runs in two foreground halves. `TRACKS_PART=1 node tools/playtest/tracks.cjs --all` (14 loops, 4 min 11 s)
     and `TRACKS_PART=2` (14 loops): together the 28 loops, each once. Half 2 put Pattern Dice at 0.351, on the band's edge; its gain is now 1.25
     (0.311 on the next run). Both halves pass.
-129. OPEN: one stop sound per reel. A slot spin's reels each stop with a `stop` (or `reelstop`) sound. On each slot machine (the six in item
-    127), the number of stop calls in the sound log after one spin equals the number of reels on the screen (`.reel` elements). Check: the
-    counts match on all six machines.
-130. OPEN: the lobby's search box ticks once when it gets focus. The focus listener (`focusin` in `js/fx.js`) plays one tick per focus, not
-    per key. Focus the search box, type three letters, and count the ticks. Check: one tick from the focus, none from the typing.
-131. OPEN: a stack drop makes one sound per press. Each Space press on `#/stack` drops a block (the thud) once; a held key or a repeat should
-    not drop or sound again. Press Space three times, and count the drop calls in the sound log. Check: three drops for three presses, and
-    none for a held key.
+129. DONE (2026-11-23): one stop sound per reel. `tools/playtest/stopcount.cjs` spins each of the six slot machines once and counts the stop calls
+    after the spin settles: five on each, matching the five reels (the `.reel` elements on the two 2D machines; the slot kit's five on the four
+    machines that draw their reels on a canvas, recorded as `kit`).
+
+130. DONE (2026-11-23): the search box ticks once on focus. `tools/playtest/searchtick.cjs` focuses `.game-search` (one tick) and types three
+    letters (none more).
+
+131. DONE (2026-11-23): a stack drop makes one sound per press. `tools/playtest/stackdrop.cjs`: three Space presses give three drops; a held
+    key gives one (its first press), and its auto-repeats none.
+132. DONE (2026-11-23): a big win is announced once. `tools/playtest/bigwin.cjs` runs a round through the store (`placeBet`, `payout`,
+    `finishRound`; amounts are in cents, so a bet of 500 is 5.00): a 10x return shows BIG WIN, a 30x return shows MEGA WIN, and each plays one
+    `big` fanfare and shows one banner.
+133. DONE (2026-11-23): the plinko cue plays once at five times the stake. `tools/playtest/plinkocoins.cjs` runs two store rounds on `#/plinko`: five
+    times the stake gives one `coins` call, four times gives none.
+
+134. DONE (2026-11-23): the big-win banner and its fanfare under reduced motion. `tools/playtest/bigwin.cjs` with `REDUCED_MOTION=1`: BIG WIN and
+    MEGA WIN each show one banner and play one `big` fanfare, the same as with motion on.
+135. OPEN: a push shows nothing. A round that returns exactly its stake (a push) gives no glow on the view and no banner. Store round at
+    5.00 back on 5.00. Check: `#main` gets no `fx-win` or `fx-lose`, and no BIG WIN or MEGA WIN appears.
+136. OPEN: a loss glows the view once. A round that returns nothing gives one `fx-lose` on `#main` and no banner. Check: one loss glow in a
+    store round at 5.00 with nothing back.
+137. OPEN: a win under the big threshold glows and stays quiet. A round returning 1.5 times the stake gives one `fx-win` on `#main`, and no
+    BIG WIN banner. Check: one win glow, zero banners.
 
 ## Changes to goal
 

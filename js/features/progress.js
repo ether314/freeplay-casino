@@ -69,6 +69,12 @@ export function lastChestLine(day) {
   return `Last opened ${months[m - 1]} ${d}.`;
 }
 
+/** "3 chests this week." or '' when none were opened this week. Pure. */
+export function chestsWeekLine(n) {
+  if (!n) return '';
+  return `${n} ${n === 1 ? 'chest' : 'chests'} this week.`;
+}
+
 function chestsLine(n) {
   return n === 1 ? '1 chest opened so far.' : `${n} chests opened so far.`;
 }
@@ -369,6 +375,7 @@ export function mount(root, ctx) {
           }),
           h('p', { class: 'muted small', text: 'XP only, once a day. It never adds dollar tokens.' }),
           h('p', { class: 'muted small pg-chests-opened', text: chestsLine(st.stats.chests || 0) }),
+          h('p', { class: 'muted small pg-chests-week', text: chestsWeekLine(st.week.chests || 0) }),
           h('p', { class: 'muted small pg-chest-last', text: lastChestLine(st.chestDay) }),
           h('p', { class: 'muted small pg-chest-xp', text: `Chests have paid ${st.stats.chestXp || 0} XP.` }),
         ),

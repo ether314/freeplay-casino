@@ -36,14 +36,14 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 23 backlog, 2026-11-23 (each item names its check)
+## Section 24 backlog, 2026-11-23 (each item names its check)
 
 1. **Review lap 27 from `stardouble`** (the same check as the standing item 2: `shots --after stardouble --count 6`).
-2. **Dice Roll's Roll above the fold at 1366 by 768.** Check: the Roll button's bottom is at or above 768 px (measure as in
-   section 22), and the dice picture and its stats still read at 390 px and 1280 px (`shots --ids dice`). The way there: a
-   height limit on the dice picture (`css/app.css`), not a change to the game's file.
-3. **European Roulette's Spin above the fold at 1366 by 768.** Check: the Spin button's bottom is at or above 768 px, and the wheel
-   still reads at 1366 px (`shots --ids roulette --widths 1366`). The way there: a height limit on the wheel's width (`css/app.css`).
+2. **Roulette's bets on a 768 px laptop: keep the decision, check it again if the layout changes.** DECIDED 2026-11-23: European
+   Roulette keeps its wheel (350 px) and its table (302 px); the Spin button is at 940 to 1000 px on a 768 px screen, so the page
+   scrolls once. The alternatives were a 200 px wheel, or the bet table zoomed to 80% (its spots would drop under 44 px); both make the
+   game harder to use than one scroll. Revisit only if the games lane moves the chips and Spin beside the table.
+3. **Full audit at the default widths after the Dice Roll change.** Check: `node tools/ui/audit.cjs all --report FILE` is clean.
 
 Review cursor: stardouble
 
@@ -310,13 +310,27 @@ Review cursor: stardouble
 
 ## Section 35 backlog (2026-11-24: the next phone lap and the lobby's small lists; take them in order)
 
-1. **Review lap at 390 px from `kenoboost`.** Check: `shots --after kenoboost --count 6 --widths 390`; each first screen looked at;
-   any clipped control, lone-word plaque or misplaced button fixed with a measurement or recorded here. The review cursor moves to
-   the last screen looked at.
-2. **The "Jump back in" strip at 320 px.** Check: with three recent games seeded (the app keeps the last four opened in this browser),
-   the strip's chips are one line each and no chip's label ends on one word; its heading is in Cinzel (measured).
-3. **The sound panel on desktop.** Check: at 1280 px the panel (opened from "...") uses the brass and the Cinzel labels, sits inside the
-   screen, and its volume slider has a visible focus ring (screenshot and a computed outline).
+1. **Review lap at 390 px from `kenoboost`.** DONE 2026-11-24 (baccarat, chuck-a-luck, dragon tiger, dragon tiger boost, horse race,
+   horse race boost). Two faults fixed: the six number pickers (Chuck-a-luck's YOUR NUMBER, Horse Race's YOUR HORSE) wrapped four and
+   then two; at phone width the label has its own line and the six numbers share one row (`css/scene.css`, scoped to rows of exactly
+   six: Two Dice and Pick Three use the same row class for ten or eleven numbers, and an unscoped rule squeezed them to 26 px, which the
+   audit caught). Measured at 320 px: one row, narrowest 46 px; at 390 px, 54 px. Review cursor: `horsesboost`.
+2. **The "Jump back in" strip at 320 px.** DONE 2026-11-24: seeded with three recent games (`freeplay.recent`). Each chip's name is one
+   line; the "Table" tag under it is a label, not a stray word, so it stays. The heading was in the sans; it is Cinzel now (`.jump > .label`,
+   `css/app.css`), like TODAY'S FEATURE. No overflow.
+3. **The sound panel on desktop.** DONE 2026-11-24: at 1280 px the panel sits inside the screen (848 to 1118 px); its volume slider has a
+   3px brass focus ring (focus-visible). DECIDED: the panel's control labels stay in the sans (14px, easier to read in a small control);
+   the brass is the frame and the slider. No change.
+
+## Section 36 backlog (2026-11-24: the desktop lap from `horsesboost` and the tablet lobby; take them in order)
+
+1. **Review lap at 1280 px from `horsesboost`.** Check: `shots --after horsesboost --count 6 --widths 1280`; each first screen looked at;
+   any clipped control, lone-word plaque or misplaced button fixed with a measurement or recorded here. The review cursor moves to the
+   last screen looked at.
+2. **The lobby's tile blurbs and ENTER buttons at 768 and 1024 px.** Check: no blurb ends its last line on one word (the Range measure,
+   as in Section 20), and every ENTER button sits inside its tile (measured on all tiles at both widths).
+3. **The play-money page at 768 and 1024 px.** Check: the page's card is centred, its lede and list stay under 75 characters a line
+   (measured), and the back button is not wider than its card.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -333,6 +347,10 @@ Review cursor: stardouble
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 35 done (see the log line above). Section 36 written (the desktop lap from horsesboost; the tablet lobby's blurbs and ENTER buttons; the play-money page at tablet widths).
+- 2026-11-24: Section 35 done: the phone lap from kenoboost (number pickers on one row; scoped after the audit caught Two Dice); the Jump back in heading is in Cinzel; the sound panel is inside the 1280 px screen with a brass slider focus ring (its labels stay sans, decided). Layout audit clean on 247 game screens and the lobby.
+- 2026-11-24: Section 35 item 1 done: the phone lap from kenoboost (six screens): the six number pickers share one row at phone width (scoped to rows of exactly six after the audit caught Two Dice and Pick Three). Layout audit clean on 247 game screens and the lobby. Review cursor is horsesboost.
+- 2026-11-23: Section 23 done. Dice Roll's Roll above the fold at 1366 by 768: it was 77 px below; the Roll button's bottom is now 757 px. On screens 820 px tall or less and 900 px wide or more, the roll number is 56 px and the felt and screen gaps are tighter (`@media (min-width: 900px) and (max-height: 820px)` in `css/app.css`); taller screens keep the game's sizes, and 390 px is unchanged. Picture still reads. Roulette: decided, not changed (section 24 item 2). Layout audit clean on dice and roulette at 320, 390, 1280 and 1366 px. Section 24 written.
 - 2026-11-23: Review lap 26 (acehunt, bellbonus, doubles, stardouble, suithunt, wildtriple; 390 px): clean. Cursor moved to `stardouble`. Full `all` at the default widths: clean (246 layout, 496 contrast, 247 keyboard). Section 22 done (item 2 recorded as decisions, the two known limits above). Section 23 written.
 - 2026-11-24: Section 34 done: the full audit all is clean (layout 246, contrast 496, keyboard 247; DONE exit=0). Section 35 written (the next phone lap from kenoboost, the Jump back in strip at 320 px, the sound panel on desktop).
 - 2026-11-24: Section 34 items 1 and 2 done: the desktop lap from minesboost (six first screens, clean; the horse race's below-the-fold screen clean). Review cursor is kenoboost. A full audit all started in the background (item 3).
