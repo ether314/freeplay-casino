@@ -74,7 +74,7 @@ server.listen(0, '127.0.0.1', async () => {
     if (r.cards !== want) bad.push(`${r.id}: the blurb says ${m[1]} cards, the picture draws ${r.cards} ("${r.blurb.slice(0, 80)}")`);
   }
   // games whose blurb names no count but whose game rolls a fixed number of dice: Dice Climb rolls one die (art lane, 2026-11-24)
-  const GAME_DICE = { diceclimb: 1, diceclimbboost: 1 };
+  const GAME_DICE = { diceclimb: 1, diceclimbboost: 1, sumtoten: 1, sumtotenboost: 1 };
   for (const [id, want] of Object.entries(GAME_DICE)) {
     const r = rows.find((x) => x.id === id);
     if (r && r.dice !== want) bad.push(`${id}: the game rolls ${want} die, the picture draws ${r.dice}`);
