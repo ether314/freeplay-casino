@@ -167,18 +167,29 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 22 backlog (2026-11-24: the play-money footer and the audit's coverage; take them in order)
 
-1. **The footer's "Play money" link is a 44 px tap target.** The footer link (`footer.footer a`) is an inline link about 18 px tall,
-   and the tap audit skips inline links, so nothing has measured it. Check: at 320 and 390 px the link's box is at least 44 px tall and
-   wide, measured on the lobby and on a game screen; the footer still sits at the very bottom (gap 0, measured).
-2. **The audit covers `#/play-money`.** The play-money page is not in the audit's lobby checks. Check: `node tools/ui/audit.cjs --quick`
-   checks the page for sideways scroll and tap targets at the lobby widths; a page with a 40 px button is reported (negative control).
-3. **The footer at 320 px.** Check: the footer's two lines fit within the 320 px screen with no sideways scroll on the lobby and on
-   the play-money page (measured).
+1. **The footer's "Play money" link is a 44 px tap target.** DONE 2026-11-24: it measured 89 by 16 px (an inline link, which the tap
+   audit skips). `.footer a` is now an inline block, 44 px tall and 113 px wide at 320 and 390 px, on the lobby, a game and the
+   play-money page. The footer still sits at the very bottom (gap 0).
+2. **The audit covers `#/play-money`.** DONE 2026-11-24: `tools/ui/audit.cjs` checks the page for sideways scroll at 320, 390, 768,
+   1024 and 1280 px, and for tap targets at 320 and 390 px (the phone rule; the tablet top bar is 34 to 40 px on purpose, so it is not
+   a tap finding at 768 px). Negative control: a 30 px back button is reported at both phone widths, then restored.
+3. **The footer at 320 px.** DONE 2026-11-24: no sideways scroll on the lobby or the play-money page at 320 px with the 44 px link.
 
 ## Blocked
 
 - Section 21, item 1 (blurbs at three or more lines at 1280 px, 78 of 240): blocked on the owner choosing shorter copy or wider
   tiles. Evidence: `tools/playtest/features.cjs` only checks the mini-games, and those are two lines at 1280 px.
+
+## Section 23 backlog (2026-11-24: the tablet top bar; take them in order)
+
+1. **The tablet top bar's tap targets at 768 px.** The top-bar buttons are 34 to 40 px tall at 768 px (the phone rule goes to 560 px,
+   so the audit does not require 44 px there, by design). Decide with the owner whether the tablet bar should meet 44 px. Check, if
+   yes: the buttons measure at least 44 px at 768 and 1024 px, and the layout audit stays clean. If no, record that here and move on.
+2. **The brand at 768 px.** The wordmark "Freeplay" is 26 px at 768 px. Check: the top bar at 768 px has the brand, the balance, the
+   sound button, the menu and "Your numbers" in one or two rows with no control clipped (measured), and the second row (if any) is
+   the strip used on phones (Section 9, item 1).
+3. **The top bar at 1024 px.** Check: at 1024 px the top bar is one row with every control at least 36 px tall and none wrapping its
+   label onto a second line (measured).
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -195,6 +206,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 22 done: the footer's Play money link was 89 by 16 px (an inline link the tap audit skips); it is now 113 by 44 px. The audit covers `#/play-money` (sideways scroll at five widths, tap targets at the phone widths), with a negative control. Layout audit clean on 240 game screens and the lobby. Section 23 written (the tablet top bar).
 - 2026-11-24: Section 21: item 1 blocked (owner decision, written up under Blocked); item 2 done (filter chips: one text run, 38 px beyond the text); item 3 done (subtitle centred on the title). Section 22 written: the footer's Play money link is an inline link the tap audit skips, so it is measured and fixed next.
 - 2026-11-24: Section 20 done: tile blurbs (0 orphans at 320 and 390 px, from 55 and 62), the featured blurb ("return" was alone at 390 px), the five game notes (all 2+ words at 13 px). Found and left: 78 blurbs at 1280 px run to 3 or 4 lines (before and after; a copy decision for the owner). Layout audit clean on 240 game screens and the lobby. Section 21 written.
 - 2026-11-23: Full `all` at the default widths: one contrast finding, the Envy tagline (4.46:1, pale gold on the green stage). Fixed: `html .stage.sin-envy .win-lines { color: #fff6d6 }` in `css/scene.css`, the sin's own stage rule. Rechecked: contrast clean on Envy, Wrath, Sloth, Pride and Greed; layout clean on those five at 320 and 390 px. The full run is to be repeated (section 18 item 2).

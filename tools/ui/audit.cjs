@@ -159,6 +159,22 @@ async function check(browser, base) {
     }
     await page.close();
     }));
+  // the play-money page (#/play-money, linked from the footer on every screen): sideways scroll and tap targets at the lobby widths
+  await Promise.all([320, 390, 768, 1024, 1280].map(async (w) => {
+    const page = await browser.newPage({ viewport: { width: w, height: 800 } });
+    page.on('pageerror', (e) => add('error', `play-money@${w}`, e.message.slice(0, 120)));
+    await page.goto(base + '#/play-money', { waitUntil: 'load' });
+    await page.waitForSelector('.pm-page', { timeout: 15000 });
+    await page.waitForTimeout(300);
+    const o = await overflowOf(page);
+    if (o.over > 0) add('overflow', `play-money@${w}`, `${o.over}px ${o.worst.join(' | ')}`);
+    if (w <= 390) { // the tap rule is for phones (see the header of this file); the tablet top bar is smaller on purpose
+      const t = await page.evaluate(measureTaps, { min: MIN_TAP, known: KNOWN_LIMITS.map((k) => k.sel), selectors: 'button, a, [role="button"]' });
+      const small = Object.entries(t.small);
+      if (small.length) add('tap', `play-money@${w}`, small.map(([k, n]) => `${k} x${n}`).join(', '));
+    }
+    await page.close();
+  }));
   if (opt.quick) return { findings, accepted, screens: 0 };
 
   const probe = await browser.newPage({ viewport: { width: 1280, height: 900 } });
