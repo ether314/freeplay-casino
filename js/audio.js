@@ -1368,6 +1368,43 @@ const TRACKS = {
       if (s === 10 && bar % 4 === 3) INST.bell(t, chord.notes[1] + 12, 0.3, 0.35, inst.pump);
     },
   },
+  // a stepping loop for Random Walk: a steady bass that steps like the walk, a soft D minor (item 179)
+  walk: {
+    title: 'Ladder Walk',
+    gain: 0.7, // item 179: the first setting; measured by tracks.cjs --all
+    bpm: 96,
+    swing: 0.2,
+    bars: 8,
+    chords: [
+      { root: 38, third: 3, notes: [50, 53, 57, 62] },
+      { root: 34, third: 4, notes: [46, 50, 53, 58] },
+      { root: 41, third: 4, notes: [53, 57, 60, 65] },
+      { root: 36, third: 4, notes: [48, 52, 55, 60] },
+      { root: 38, third: 3, notes: [50, 53, 57, 62] },
+      { root: 43, third: 3, notes: [55, 58, 62, 67] },
+      [{ root: 45, third: 4, notes: [57, 61, 64, 69] }, { root: 38, third: 3, notes: [50, 53, 57, 62] }],
+      { root: 38, third: 3, notes: [50, 53, 57, 62] },
+    ],
+    drums: { kick: 'g.......g...g...', snare: '....g.......g...', hat: 'x.x.x.x.x.x.x.x.' },
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 4: [c.root + 7, 2], 8: [c.root + c.third, 2], 12: [c.root + 7, 2] })[s],
+    bassInst: 'upright',
+    comp: { inst: 'epiano', pat: 'X...x...X...x...', vel: 0.4 },
+    pad: false,
+    leadInst: 'vibes',
+    melody: parseMelody([
+      'D5 . E5 . F5 . E5 . D5 . C5 . D5 . - -',
+      'Bb4 . C5 . D5 . C5 . Bb4 . A4 . Bb4 . - -',
+      'F5 . G5 . A5 . G5 . F5 . E5 . F5 . - -',
+      'G5 . A5 . Bb5 . A5 . G5 . F5 . E5 . D5 .',
+      'D5 . E5 . F5 . E5 . D5 . C5 . D5 . - -',
+      'Bb4 . C5 . D5 . C5 . Bb4 . A4 . Bb4 . - -',
+      'D5 . F5 . A5 . F5 . D5 - - - - - - -',
+      'D5 - - - - - - - - - - - - - - -',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (s === 6 && bar % 2 === 1) INST.bell(t, chord.notes[2] + 12, 0.25, 0.3, inst.pump);
+    },
+  },
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -1379,6 +1416,7 @@ const TRACKS = {
 const FAMILIES = [
   // single games and boosts, matched exactly (item 177): the free-play games share the arcade loop, a boost plays its base game's loop
   [/^rps(boost)?$/, 'rps'], // Rock Paper Scissors and its boost: the Hand Game loop (item 178)
+  [/^walk(boost)?$/, 'walk'], // Random Walk and its boost: the Ladder Walk loop (item 179)
   [/^(bingo|lottery|lockpick|memory)$/, 'arcade'],
   [/^minesboost$/, 'minefield'],
   [/^rouletteboost$/, 'redblack'],
@@ -1390,7 +1428,7 @@ const FAMILIES = [
   [/threecard|fivecard|plus3|threecolor|flush|samesuit|samecolor|suithunt|acehunt|aceorking|aces5|twinorsuit|doubleace|samehalf|bothblack/, 'poker'], // the poker-style card games
   [/(?<!f)ace|card|suit|baccarat|blackjack|hilo|reddog|redfive|twin|flush|bothblack|samecolor|neighbour|bothhigh|bothlow|pickcolor|pickrank|dragontiger|starpair|topcard|^faces(boost)?$|^oddthree(boost)?$|^rising(boost)?$/, 'felt'], // Face Cards, Odd Three and Rising Three are card games, not dice
   [/twodice|diceduel|dicerun|sixsymbols|sixcount/, 'rally'], // the two-, three- and six-dice rolls get their own loop, before the general dice rule
-  [/dice|repeatroll|sumtoten|topdie|newhigh|die$|doubles|sicbo|craps|faces?|sixsymbols|sixcount|luckyseven|sevenoreleven|nosix|loneone|bothbig|eitherbig|justonebig|coin|heads|tails|exactlytwo|samehalf|overunder|chuckaluck|thirteen|hightotal|oddthree|over14|lowthree|oddtotal|pairparity|anypair|allsame|alldiff|rising/, 'tumble'],
+  [/dice|repeatroll|sumtoten|topdie|newhigh|sixagain|die$|doubles|sicbo|craps|faces?|sixsymbols|sixcount|luckyseven|sevenoreleven|nosix|loneone|bothbig|eitherbig|justonebig|coin|heads|tails|exactlytwo|samehalf|overunder|chuckaluck|thirteen|hightotal|oddthree|over14|lowthree|oddtotal|pairparity|anypair|allsame|alldiff|rising/, 'tumble'],
 ];
 // Gem Rush plays one of these tunes, picked at random each time the game opens (art lane, 2026-11-23)
 const GEM_RUSH_TUNES = ['gem', 'gemcrown', 'gemjackpot', 'gemstomp', 'gemvelvet'];

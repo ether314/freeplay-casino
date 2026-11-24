@@ -49,7 +49,7 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 179: a loop of its own for Random Walk, the last route on the lounge loop.
+- Item 180: a loop of its own for Two From the Bag (and its boost), the last routes on the lounge loop.
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -838,14 +838,21 @@ Open, in order:
     Result: 263 routes, each with a track, no errors; Velvet Table 4 routes, all decided. Later the lobby grew to 267 (New High, New High
     Boost, Roll and Flip, Roll and Flip Boost, from the games lane): the sweep failed on them as undecided, and they were given Dice Hall
     (New High: three dice, as Top Die Boost) and Heads or Tails (Roll and Flip: the coins). The sweep now passes with 267 routes.
+    Later the lobby grew to 271 (Six Again and its boost, Two From the Bag and its boost, from the games lane): Six Again joins Dice Hall
+    (a six rolls again: dice), and Two From the Bag stays on Velvet Table with its reason (a draw of balls, no family). The sweep passes.
+    Each time the lobby grows, the sweep fails on the new routes until they get a family or a recorded reason.
 
 178. DONE (2026-11-24): Rock Paper Scissors has its own loop, the Hand Game (`js/audio.js`, the `rps` track, 112 bpm, a bright G
     major with a plucked comp and a bell). It reads 0.43 at full gain, above the 0.35 band, so its gain is 0.65: `tracks.cjs --all` (second
     half) reads 0.288 and passes every track in that half. `rps` and `rpsboost` start Hand Game (`routetracks.cjs`).
 
-179. OPEN: a loop of its own for Random Walk (and its boost), the last route on the lounge loop. Three steps of plus or minus one, then a
-    prediction. Check: a new track in `TRACKS` with the same shape as `rps` (`js/audio.js`), its gain set from `tracks.cjs --all` (second half,
-    band 0.2 to 0.35), `walk` and `walkboost` start it (`routetracks.cjs` reports it, and Velvet Table is empty).
+179. DONE (2026-11-24): Random Walk has its own loop, the Ladder Walk (`js/audio.js`, the `walk` track, 96 bpm, a soft D minor with
+    a steady stepping bass). Gain 0.7: `tracks.cjs --all` (second half) reads 0.242, inside the band, and passes every track in that half.
+    `walk` and `walkboost` start Ladder Walk (`routetracks.cjs`).
+
+180. OPEN: a loop of its own for Two From the Bag (and its boost), the last routes on the lounge loop: six balls, two red, a draw. Check: a
+    new track in `TRACKS` with the same shape as `walk` (`js/audio.js`), its gain set from `tracks.cjs --all` (the second half, band 0.2 to
+    0.35); `twobag` and `twobagboost` start it, and `routetracks.cjs` drops them from its decided list (no route on Velvet Table).
 
 ## Changes to goal
 
