@@ -35,7 +35,7 @@ export function mountRedDog(root, ctx, { spread, same, title, subtitle, note }) 
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
-  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
+  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
   const payRows = [`Same rank · ${same}:1`, 'Adjacent ranks · push', `Gap 1 · ${spread[1]}:1`, `Gap 2 · ${spread[2]}:1`, `Gap 3 · ${spread[3]}:1`, 'Outside or on an edge · lose'].map((text) => h('span', { class: 'ck-pay', text }));
 
   function setBet(v) {
