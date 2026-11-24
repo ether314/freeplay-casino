@@ -123,7 +123,18 @@ async function playOne(browser, base, id) {
       const b = others.nth((round * 5 + i * 3 + id.length) % n); // a fixed choice, so two runs of a route match
       if (await b.isVisible({ timeout: 200 }).catch(() => false)) await b.click({ timeout: 800 }).then(() => { actions++; }, () => {});
     }
-    await page.waitForTimeout(id === 'slots' || id === 'slotsboost' || id === 'vaultboost' || id === 'vaultrush' || id === 'blackjack' ? 2500 : 1500);
+    // gemswap: press Hint and swap the two cells it shows, a valid match; marbles: back a marble before the race starts
+    if (id === 'gemswap') {
+      await page.locator('#main button', { hasText: /^\s*Hint\s*$/ }).first().click({ timeout: 800 }).catch(() => {});
+      await page.waitForTimeout(150);
+      const hinted = await page.$$eval('#main button.gw-cell', (els) => els.map((b, k) => (b.classList.contains('hint') ? k : -1)).filter((k) => k >= 0));
+      for (const k of hinted.slice(0, 2)) {
+        await page.locator('#main button.gw-cell').nth(k).click({ timeout: 800 }).catch(() => {});
+        await page.waitForTimeout(250);
+      }
+    }
+    if (id === 'marbles') await page.locator('#main button.mb-pick').nth(round % 5).click({ timeout: 800 }).catch(() => {});
+    await page.waitForTimeout(id === 'slots' || id === 'slotsboost' || id === 'vaultboost' || id === 'vaultrush' || id === 'blackjack' ? 2500 : id === 'marbles' ? 6000 : 1500);
   }
   const logs = await page.evaluate(() => ({ sounds: window.__sfxLog.map((c) => c.name), glows: window.__glowLog }));
   await page.close();
