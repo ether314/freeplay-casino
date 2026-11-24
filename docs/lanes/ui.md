@@ -325,7 +325,15 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 
 1. **1024 px pass, from the list's first game.** Check, as written: `shots --ids slots,gem3d,vaultrush,blackjack,roulette,rouletteboost --widths 1024 --out <scratchpad>/pass4-1024`, read by eye; any clipped control, lone item in a row, lone word in a title, or a pick or pay row with one item alone is measured and fixed in `css/app.css`, or recorded here.
 2. **DONE 2026-11-24: 1024 px pass, the rest of the list, six per lap.** Each lap runs `shots --after <cursor> --count 6 --widths 1024 --out <scratchpad>/pass4-1024-<n>` and reads the six screens by eye; the printed next cursor is recorded in the log. The pass ends when its cursor returns to `gem3d` (entry 2), which the first lap has already read.
-3. **A full audit after the 1024 px pass.** Check, as written: `node tools/ui/audit.cjs all --report FILE` run in the foreground with a Bash timeout of 600000 ms (the run takes about ten minutes; read the report's `DONE` line), reporting `ALL: clean` with its counts, recorded here.
+3. **DONE 2026-11-24: a full audit after the 1024 px pass.** `ALL: clean (layout 256 screens, contrast 516 screens, keyboard 257 screens)`, exit 0.
+   Check, as written (for the record): `node tools/ui/audit.cjs all --report FILE` run in the foreground with a Bash timeout of 600000 ms (the run takes about ten minutes; read the report's `DONE` line), reporting `ALL: clean` with its counts, recorded here.
+
+## Section 93 backlog (2026-11-24: the 1024 px pass is complete; the full audit is read, a return-text scan catches the copy error found on the way, and the picture gaps are checked again; take them in order)
+
+1. **DONE 2026-11-24: read the full audit (section 92 item 3).** `ALL: clean` on 256 layout, 516 contrast and 257 keyboard screens. Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all-audit.txt` run in the background, read its `DONE` line and its counts. Any finding is fixed in `css/app.css` or recorded here with its reason. Record the counts in the log.
+2. **DONE 2026-11-24: return-text scan for game screens.** The first run found 41 rows, all rounding (a header of 96% against a note of 96.15). The scan now compares at the header's precision and finds 0 mismatches across 217 headers and 203 notes. The one real mismatch (Ace Hunt Boost, 96.15% against 102%) is fixed in `js/games/acehunt-boost.js`. The scan is `tools/ui/return-text.cjs`. The Ace Hunt Boost body said 96.15% against its header's 102%, and nothing checked the two. Build `tools/ui/return-text.cjs`: for every game route at 390 px, read the header's "N% return" (the `.game-head .small` text) and every "return is N%" or "returns N%" in the body, and print each route whose numbers differ by more than 0.01 points. Check: the script exits 0 with no rows, or each row it prints is listed here with its one-line copy fix in the games lane's file, named in the commit message. The header and the body are the games lane's text; the UI lane only fixes copy that contradicts its own header.
+3. **DONE 2026-11-24: picture gaps after the 1024 px pass.** `node tools/ui/picture-gap.cjs --min 10`: 100 pictures measured, 0 closer than 10 px, exit 0.
+   Check, as written (for the record): `node tools/ui/picture-gap.cjs --min 10` exits 0. Its output is recorded in the log as one line with the count of pictures measured. Any picture closer than 10 px to a neighbour is measured and fixed in `css/app.css`.
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -735,6 +743,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 93 done: full audit `ALL: clean` (layout 256, contrast 516, keyboard 257); return-text scan 0 mismatches over 203 notes (after a rounding fix to the scan itself); picture-gap 0 of 100 under 10 px. New tool `tools/ui/return-text.cjs`. Ace Hunt Boost copy fixed in the games file. Review cursor is `gem3d`; the 1024 px pass is complete.
 - 2026-11-24: 1024 px pass lap from echo (strike, lockpick, dig, memory, slots, gem3d); the cursor is back at gem3d, so the 1024 px pass is complete. Clean. Gem Rush and Gem Rush 3D reels and the Spin bars sit centred; the wheel and whack frames are scrolled to controls by the shot tool. Review cursor is `gem3d`.
 - 2026-11-24: 1024 px pass lap from walkboost (wheel x2, whack x2, stack x2, reaction x2, catch x2, echo x2). Clean. Second frames of wheel and whack are scrolled to the controls by the shot tool; not faults. Review cursor is `echo`.
 - 2026-11-24: 1024 px pass lap from threecolorboost (firsttail, firsttailboost, coinpattern, coinpatternboost, walk, walkboost). Clean. Review cursor is `walkboost`.
