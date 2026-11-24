@@ -121,10 +121,21 @@ Review cursor: chuckaluck
    `measureTaps` takes an optional `selectors`, the old callers are unchanged). It found the progress card's "Today's pick" link at
    39 px (320 px) and 20 px (390 px): `.pg-card a.pg-pick` is now a 44 px flex row. Negative control: without the ENTER rule the check
    reports 235 buttons at 42 px at both widths. Full layout audit clean on 235 game screens and the lobby.
-2. **Tile info panels line up in a row at 320 px.** Check: in each row of tiles, the info panels have the same height and their ENTER
-   buttons share a top edge (measured on all rows at 320 and 1280 px).
-3. **Focus rings on the filter chips and the sound button at 1280 px.** Check: Tab to a filter chip and to the sound button; the
-   focus-visible outline is at least 2 px and contrasts with the brass chip and the dark top bar (measured and screenshotted).
+2. **Tile info panels line up in a row at 320 px.** DONE 2026-11-24: measured on every row at 1280 px (79 rows, 3 tiles each in most):
+   one info height and one ENTER offset per row. At 320 px each tile is its own row, so the check holds trivially. No change.
+3. **Focus rings on the filter chips and the sound button at 1280 px.** DONE 2026-11-24: the selected chip's ring was the same brass as
+   its border, so it did not read as focus. An older `.filter:focus-visible` rule (`css/app.css`, later in the file, same specificity)
+   overrode a first attempt. It is now a 2px white ring at a 3px offset. The sound button's 3px brass ring already reads clearly.
+
+## Section 18 backlog (2026-11-24: the copy and the small type on phones; take them in order)
+
+1. **Small caps on the lobby labels at 320 px.** Check: the Cinzel labels ("MEMBERS' SALON", "TODAY'S FEATURE", the filter chips) are at
+   least 11 px at 320 px (the phone rule for `.hero-eyebrow` is 10 px today; measured) and each fits on one line, or wraps to a
+   balanced pair without a lone word.
+2. **Balance and bet numbers in Cinzel.** Check: the ₿ amounts in the top bar and on the bet line render at a size that reads at a
+   glance at 320 px (at least 16 px) and do not clip (measured with scrollWidth against clientWidth).
+3. **The sound panel's text.** Check: the "Music" and "Sound effects" labels and the volume readout are at least 12 px at 320 px, and
+   the panel stays inside the screen at 320 px (measured).
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -141,6 +152,7 @@ Review cursor: chuckaluck
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 17 done: the info panels line up in every row at 1280 px; the filter chip's focus ring is now a white 2px ring at a 3px offset (an older rule later in `css/app.css` had overridden the first attempt). Layout audit clean on 236 game screens and the lobby. Section 18 written (small caps, balance numerals, the sound panel at 320 px).
 - 2026-11-23: Keyboard at 1440 px clean (237 screens; section 16 item 1, done). Section 16 done; section 17 written.
 - 2026-11-24: Section 17 item 1 done: the audit now checks the lobby's tap targets at 320 and 390 px (it had none). It found the Today's pick link at 20 to 39 px, now 44 px. Negative control confirmed. Layout audit clean on 235 game screens and the lobby.
 - 2026-11-23: Review lap 17 (chuckaluck, dragontiger, keno, mines, plinko, scratch; 390 px): clean. Cursor moved to `chuckaluck`. Lockpick's lock digits (section 16 item 2, done): the digit boxes showed above the intro card at 390 and 1024 px; `.mg-stage:has(> .mg-overlay:not([hidden])) .lp-digit { visibility: hidden }` hides them while the card is open. Quick audit and contrast clean on Lockpick at 320 and 390 px.
