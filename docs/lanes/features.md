@@ -45,13 +45,15 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Arcade table sort by this week's plays.** A "This week" heading sorts the rows by this week's plays. Check: seeded week plays
-      of 4 for stack and 1 for whack put Stack Tower first after one click, and Whack-a-Gem first after the second.
 - [ ] **Days on the floor on the lobby card.** The card's progress line adds the count: "12 days on the floor". Check: seeded
       `stats.days` of 12 with today's day shows "12 days on the floor" on the card.
 - [ ] **Days achievements.** Week on the floor (seven days, 25 XP) and Month on the floor (30 days, 75 XP), counted by
       `stats.days`, with fractions on the Progress page ("4 of 7 days"). Check: seeded `stats.days` of 7 unlocks the first, 6
       shows "6 of 7 days"; 30 unlocks the second.
+- [ ] **Last five cell links to the chart of scores.** The Last five cell's scores link to the game's own screen. Check: each
+      score in the whack row is a link to `#/whack`.
+- [ ] **Chest range on the Arcade page.** The Arcade page's header names what a chest pays: "Daily chests pay 10 to 50 XP."
+      Check: the Arcade page line reads that range from the store's constants.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -118,6 +120,8 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Arcade table sort by this week's plays: a This week column, sorted by the week's plays (most first, then fewest)
+  (`js/features/arcade.js`, `js/store.js`). Checked by `features.cjs` (weeksort)
 - Days on the floor: the Progress page counts each new local day the floor is opened (`stats.days`, rollover in
   `js/store.js`; line in `js/features/progress.js`). Checked by `features.cjs` (daysonfloor). Full check: 433 checks pass.
 - Average per chest: "Chests have paid 96 XP, 32 a chest." on the Progress page (`chestXpText` in
