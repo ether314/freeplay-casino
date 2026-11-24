@@ -19,7 +19,9 @@ server.listen(0, '127.0.0.1', async () => {
   const report = { rounds: {}, errors: [] };
   try {
     for (const [mult, title] of [[10, 'BIG WIN'], [30, 'MEGA WIN']]) {
-      const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+      // REDUCED_MOTION=1 runs the same rounds with the reduce preference: the banner and its fanfare are still due
+      const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: process.env.REDUCED_MOTION === '1' ? 'reduce' : 'no-preference' });
+      const page = await context.newPage();
       page.on('pageerror', (e) => report.errors.push(e.message));
       await page.addInitScript(() => { window.__sfxLog = []; });
       await page.goto(base + '#/lobby', { waitUntil: 'load' });
@@ -37,7 +39,7 @@ server.listen(0, '127.0.0.1', async () => {
         const banners = [...document.querySelectorAll('*')].filter((e) => e.childElementCount === 0 && e.textContent.trim() === t).length;
         return { bigCalls, banners };
       }, [mult, title]);
-      await page.close();
+      await context.close();
     }
     report.ok = Object.entries(report.rounds).every(([, r]) => r.bigCalls === 1 && r.banners === 1) && report.errors.length === 0;
     console.log(JSON.stringify(report, null, 1));

@@ -643,8 +643,8 @@ Open, in order:
 133. DONE (2026-11-23): the plinko cue plays once at five times the stake. `tools/playtest/plinkocoins.cjs` runs two store rounds on `#/plinko`: five
     times the stake gives one `coins` call, four times gives none.
 
-134. OPEN: the big-win banner plays its fanfare under reduced motion. The fanfare is sound, and the banner's text should still show: with
-    reduced motion emulated, a 10x round gives one `big` call and one BIG WIN banner, as it does without it.
+134. DONE (2026-11-23): the big-win banner and its fanfare under reduced motion. `tools/playtest/bigwin.cjs` with `REDUCED_MOTION=1`: BIG WIN and
+    MEGA WIN each show one banner and play one `big` fanfare, the same as with motion on.
 
 ## Changes to goal
 
