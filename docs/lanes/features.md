@@ -66,15 +66,15 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Lobby card counts the mini-games tried.** The progress card's line gives how many of the nine mini-games have a first play:
-      "3 of 9 mini-games tried". Check: seeded counts for three games show "3 of 9 mini-games tried"; none shows "0 of 9 mini-games tried".
+- [ ] **Arcade table: share of the perfect score.** The Perfect score line on the table adds the best's share: "Best 150 of 150 (100%)". Check: a seeded High Striker best of 75 reads "75 of 150 (50%)".
+- [ ] **Lobby card lists the next unlock by name.** The card's "Next:" line is already there; the new part is the total unlocked count in the lobby title. Check: a seeded 3 unlocks read "3 of 26 achievements" on the card (existing line; this item adds nothing if the check already passes, so mark it done then).
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
 
-- XP pace left as it is (2026-11-24). A table round pays 1 XP, so at the 300-round cap a heavy day pays 300 XP from rounds
-  alone, and a heavy profile reaches level 10 in 4 days (`tools/playtest/xp-pacing.cjs`). The alternative: pay rounds at a
+- XP pace left as it is (2026-11-24). A table round pays 1 XP, so at the 300-round cap a heavy day pays about 300 XP from
+  rounds alone, and a heavy profile reaches level 10 in 4 days (`tools/playtest/xp-pacing.cjs`, with weekly challenges in). The alternative: pay rounds at a
   fraction of an XP, or cap the round XP a day. Not changed: the pace is the owner's call, and the numbers are on record.
 - `grantExtraCoins` is deleted, not kept behind a flag. CLAUDE.md leaves instant refills out, and nothing calls the function.
 - A damaged saved `nextRoundCap` means "no pending change", not 0. Rejected: clamping it to the 10-round minimum, which would
@@ -129,8 +129,9 @@ Each item is one cycle and names the check that proves it.
 ## Blocked
 
 - 2026-11-24, state of the backlog: no open item can be built without a screen change. The pure-logic checks in
-  `tools/playtest/progress-check.cjs` (39 checks, including two 60-day soaks through the store's own calls) cover the save,
-  the rewards, the self-limits, the weekly and pick tables, the achievement and level tables, and the session and sort rules. The one item left that changes a screen is Hard field, which waits on the layout
+  `tools/playtest/progress-check.cjs` (41 checks, including two 60-day soaks through the store's own calls) cover the save,
+  the rewards, the self-limits (round limit, breaks, reality check, Turbo switch, round cap), the weekly and pick tables, the
+  achievement and level tables, and the session and sort rules. `tools/playtest/xp-pacing.cjs` measures the XP pace. The one item left that changes a screen is Hard field, which waits on the layout
   audit below and on the Gem Dig file (see Decisions). The next step is the audit, from a session where it is allowed.
 - Layout audit (`node tools/ui/audit.cjs`): refused permission by the auto-mode classifier in this session (2026-11-24),
   so no change that alters a screen can be checked here. Every remaining backlog item except the recurring smoke run
@@ -176,11 +177,20 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Lobby card counts the mini-games tried: "3 of 9 mini-games tried" (`js/features/progress.js`). Checked by `features.cjs` (triedcount)
+- Daily round limit check (test-only, no game change): `progress-check.cjs` (41 checks, all passing). At the daily round limit a
+  bet is refused with the `cap` reason, and a new day reopens bets. Proved on purpose: ignoring the limit in `lockReason` failed
+  the check (40 of 41). `js/store.js` was restored from git.
+- Reality check (test-only, no game change): `progress-check.cjs` (40 checks, all passing). The reality check comes due after
+  the set minutes of play (20 by default), is cleared by acknowledging it, and is never due at zero minutes. Proved on purpose:
+  an acknowledgement that does not clear the timer failed the check (39 of 40). `js/store.js` was restored from git.
 - XP pacing simulator (test-only, no game change): `tools/playtest/xp-pacing.cjs`. It plays one ordinary day through the store
   (40 rounds, the bonus, the chest, the challenge, four arcade plays with the pick), and checks that the XP added equals the sum
-  of its sources (255 on the seeded day). It then prints days to levels 5, 10 and 20 for light, typical and heavy days: light
-  135 XP a day (level 10 in 15 days), typical 195 (11 days), heavy 645 (4 days). Proved on purpose: stopping the challenge reward
-  made the check fail (237 added against 267). The pace itself is left as it is (see Decisions).
+  of its sources (264 on the seeded day). Weekly challenges are included: three a week, averaged over seven weeks, about 24.5 XP
+  a day, and a fully met week must pay the rewards it has. It then prints days to levels 5, 10 and 20 for light, typical and
+  heavy days: light 159 XP a day (level 10 in 13 days), typical 219 (10 days), heavy 669 (4 days). Proved on purpose: stopping
+  the challenge reward failed the check (237 added against 267), and stopping the weekly reward failed it (0 added against 200).
+  The pace itself is left as it is (see Decisions).
 - Stack Tower's lobby pill names its unit: "Best 12 slabs" (`js/lobby.js`). Checked by `features.cjs` (stackpill)
 - Quick Draw's lobby pill names its average: "Best 515 · about 85 ms" (`js/lobby.js`). Checked by `features.cjs` (reactionpill)
 - Stats order and session XP check (test-only, no game change): `progress-check.cjs` (39 checks, all passing). Games list most

@@ -79,10 +79,30 @@ async function main() {
   if (chest < fresh.CHEST_MIN_XP || chest > fresh.CHEST_MAX_XP) problems.push(`chest ${chest}`);
   if (gained !== parts) problems.push(`the day added ${gained} XP, the parts add to ${parts}`);
 
-  // 2. Days to each level at each profile's steady daily XP. The XP needed for a level is the store's own curve.
+  // 2. Weekly challenges: three a week. Claiming all three on a fully met week must pay the sum of their rewards.
+  const weekly = await import(pathToFileURL(path.join(JS, 'features', 'weekly.js')).href);
+  const thisWeek = weekly.weekStart();
+  const threeChallenges = weekly.challengesFor(thisWeek);
+  const fullWeek = { start: thisWeek, rounds: 1e6, payouts: 1e6, wagered: 1e6, chests: 0, xpClaimed: 0, games: ['a', 'b', 'c', 'd', 'e'], plays: {}, claimed: [] };
+  const weekRun = await loadModule(JSON.stringify({ ...base, xp: 0, day: DAY, claimedDay: DAY, week: fullWeek }));
+  const weekXpBefore = weekRun.getState().xp;
+  const weekPaid = threeChallenges.reduce((sum, c) => sum + weekRun.claimWeekly(c), 0);
+  const weekAdded = weekRun.getState().xp - weekXpBefore;
+  const weekModel = threeChallenges.reduce((sum, c) => sum + c.xp, 0);
+  if (weekPaid !== weekModel || weekAdded !== weekModel) {
+    problems.push(`the week's three challenges paid ${weekPaid} and added ${weekAdded} XP, the rewards add to ${weekModel}`);
+  }
+  // The average week over seven consecutive weeks (the pool cycles), spread over seven days.
+  let sevenWeeks = 0;
+  for (let i = 0; i < 7; i++) {
+    sevenWeeks += weekly.challengesFor(weekly.weekStart(new RealDate(2026, 0, 5 + i * 7, 12))).reduce((sum, c) => sum + c.xp, 0);
+  }
+  const weeklyPerDay = sevenWeeks / 7 / 7;
+
+  // 3. Days to each level at each profile's steady daily XP. The XP needed for a level is the store's own curve.
   const daily = PROFILES.map((p) => {
-    const xp = p.rounds + fresh.DAILY_BONUS_XP + (p.rounds >= fresh.CHALLENGE_ROUNDS ? fresh.CHALLENGE_XP : 0) + CHEST_AVG + p.plays * p.playXp + (p.plays > 0 ? pick.PICK_XP : 0);
-    return { ...p, xp, days: LEVELS.map((L) => Math.ceil(fresh.xpForLevel(L) / xp)) };
+    const xp = p.rounds + fresh.DAILY_BONUS_XP + (p.rounds >= fresh.CHALLENGE_ROUNDS ? fresh.CHALLENGE_XP : 0) + CHEST_AVG + p.plays * p.playXp + (p.plays > 0 ? pick.PICK_XP : 0) + weeklyPerDay;
+    return { ...p, xp: Math.round(xp), days: LEVELS.map((L) => Math.ceil(fresh.xpForLevel(L) / xp)) };
   });
 
   console.log(`First day, through the store: ${gained} XP = ${40} rounds + ${bonus} bonus + ${chest} chest + ${challenge} challenge + ${arcadeXp} arcade (${plays.map((p) => `${p.id}${p.pick ? ' pick' : ''}`).join(', ')}).`);
@@ -93,7 +113,8 @@ async function main() {
     console.log(`  ${p.name.padEnd(9)}${String(p.rounds).padStart(8)}${String(p.plays).padStart(7)}${String(p.xp).padStart(10)}${p.days.map((d) => `${d} days`.padStart(10)).join('')}`);
   }
   console.log('');
-  console.log(`Not counted: weekly challenges (up to 3 a week), achievements (one-time XP) and the first-play bonus after the first day.`);
+  console.log(`Weekly challenges add about ${weeklyPerDay.toFixed(1)} XP a day (three a week, averaged over seven weeks), included above.`);
+  console.log(`Not counted: achievements (one-time XP) and the first-play bonus after the first day.`);
 
   if (problems.length) {
     console.log('');

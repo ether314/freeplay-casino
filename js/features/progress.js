@@ -227,6 +227,7 @@ export function progressCard() {
   const bar = h('i');
   const line = h('p', { class: 'muted small' });
   const floorLine = h('p', { class: 'muted small pg-floor' });
+  const triedLine = h('p', { class: 'muted small pg-tried' });
   const latestLine = h('p', { class: 'muted small pg-latest' });
   const recap = h('p', { class: 'pg-recap small' });
   const nextLine = h('p', { class: 'pg-next small' });
@@ -256,6 +257,8 @@ export function progressCard() {
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
     floorLine.textContent = daysLine(st.stats.days || 0);
+    const tried = ARCADE_IDS.filter((id) => (st.arcade.counts?.[id] || 0) > 0).length;
+    triedLine.textContent = `${tried} of ${ARCADE_IDS.length} mini-games tried`;
     // The newest unlock of any group, or nothing before the first one.
     const newest = Object.entries(st.achievements || {}).sort((a, b) => b[1] - a[1])[0];
     const newestDef = newest ? ACHIEVEMENTS.find((a) => a.id === newest[0]) : null;
@@ -287,6 +290,7 @@ export function progressCard() {
     chestLine,
     line,
     floorLine,
+    triedLine,
     latestLine,
     recap,
     nextLine,

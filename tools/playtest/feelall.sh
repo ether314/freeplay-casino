@@ -31,6 +31,7 @@ run repeatrolltrack node tools/playtest/repeatrolltrack.cjs
 run routetracks   node tools/playtest/routetracks.cjs
 run arcadeburst  node tools/playtest/arcadeburst.cjs
 run memoryburst node tools/playtest/memoryburst.cjs
+run bingoline   node tools/playtest/bingoline.cjs
 run bonusend   node tools/playtest/bonusend.cjs
 run pulsemotion node tools/playtest/pulsemotion.cjs
 run pulsesound node tools/playtest/pulsesound.cjs
