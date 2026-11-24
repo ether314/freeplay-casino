@@ -456,3 +456,10 @@ html .hl-calls { margin-top: 12px; }
 .art.art-fan4 .mini-card:nth-of-type(3) { transform: rotate(-3deg); }
 .art.art-fan4 .mini-card:nth-of-type(4) { transform: rotate(3deg); }
 .art.art-fan4 .mini-card:nth-of-type(5) { transform: rotate(9deg); }
+
+/* Narrow lobby tiles (about 300 px of tile or less: the phones and the three-column grid at tablet widths): the picture moves down 10 px (20 px of top padding,
+   the art is border-box), so the NEW and BOOSTED pill at the top-left corner clears the top-left card of a three-card fan and the Lucky Wheel's rim (the
+   badge check, tools/playtest/badge-overlap.cjs, at 320 and 849 px; art lane, 2026-11-24). The tile frame is the container. */
+.tile-frame { container-type: inline-size; }
+/* the Horse Race stack and the roulette wheels fill the picture already, and no badge sits on them: they keep their place */
+@container (max-width: 300px) { .art:not(.art-horses):not(:has(.mini-wheel)) { padding-top: 20px; } }

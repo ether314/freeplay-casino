@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby's badges clear the pictures on narrow tiles
+
+- On narrow lobby tiles (phones and the tablet grid), the NEW and BOOSTED badges sat over the top-left card of a three-card game and the Lucky Wheel's rim. The picture moves down 10 px on those tiles, so the badge clears it. The wide tiles are unchanged.
+- Change: `css/scene.css` (the tile frame's size container and the narrow-tile rule at the end of the file).
+- Checked: the badge check passes at 320 and 849 px; the tile sweep is clean at 320, 390, 600, 849 and 1280 px; the layout audit is clean; the quick guard passes 8 of 8.
+
 ## Art lane: the card tiles show the cards their games deal
 
 - The one-card games (Ace Hunt, Suit Hunt, Top Card, Ace or King, and their boosts) showed two cards. They show one.
