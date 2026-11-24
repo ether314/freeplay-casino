@@ -42,7 +42,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 2. **Full audit at 390 px after the face-tab gap.** DONE 2026-11-24: `all --widths 390` is clean (layout 256 screens, contrast 258, keyboard 257; exit 0).
 3. **Picture spacing across the dice and coin games.** DONE 2026-11-24: `node tools/ui/picture-gap.cjs` (committed with this section) measures the gap above and below the picture on every route that has one: 100 pictures at 390 px, none closer than 10 px to a neighbour. Above a picture: 10 px under the face-tab row (facepick, fivefaces, fourfaces, threefaces, twofaces and their boosts), 12 px under the game header (84 routes), 14 px under the dp-faces and rps-hands rows (doublepick, triplepick, rps and their boosts). Below: 10 px in most games; 18 px where a picture sits above a picks row (chuckaluck, sixsymbols, twodice and their boosts). Decision: the check is a minimum of 10 px, and the extra 2 to 8 px are the header and row spacing that the other screens share, so no CSS changed. Rejected: forcing exactly 10 px above every picture, which would move 79 screens for 2 px. A positive control (`--min 11`) fails with 95 pictures and exits 1.
 
-Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
+Review cursor: girls (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
 
 ## Section 46 backlog (2026-11-24: the phone lap from `suithuntboost`, the desktop lap after it, and the picture-gap check in the docs; take them in order)
 
@@ -796,6 +796,27 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 3. **Watch: the scan suite after the next lobby or game change.** Check, as written: after the next merge that touches `js/lobby.js` or a game's file, the
    scripts that read the lobby (`name-check`, `title-check`, `return-text --lobby`, `small-text`, `fold-check`) are run once, and each count is written in the log.
 
+## Section 123 backlog (2026-11-24: the tap targets on phones, measured where a tap lands (the board games' cells and bet buttons are the REVIEW items this bears on); take them in order)
+
+1. **DONE 2026-11-24: tap targets under 44 px, every route at 390 px.** `node tools/ui/tap-size.cjs` (committed with this section): for every element with a
+   pointer cursor, the element a tap at its centre reaches (the nearest link or button there, else the innermost pointer element) is measured. 3,673 pointer
+   targets on 262 routes: 1 under 44 px, the Whack-a-Gem mound (`span.wg-mound`, 51 by 20 px, features lane, `css/minigames.css`). Handed on; the features lane
+   decides whether the mound or the gem above it is the target. The first versions of the probe counted children that inherit the pointer cursor, and a
+   probe read Gem Swap's cells mid-animation (38 px); settled, they are 50 by 50 px. Check, as written (kept):
+2. **DONE 2026-11-24: the board games' tap sizes (the REVIEW items).** Gem Swap's cells are 50 by 50 px settled, Sic Bo's and baccarat's bet targets are the
+   buttons around their labels (44 px or more), and Roulette's spots are 44 px or more. The REVIEW items about tapping them stay unticked: whether a board is
+   easy to tap is for a person on a phone. Check, as written (kept):
+
+## Section 124 backlog (2026-11-24: the gaps between neighbouring tap targets (mis-tap risk), and the watch items that follow the other lanes' merges; take them in order)
+
+1. **DONE 2026-11-24, recorded, not changed: the gaps between neighbouring tap targets.** A probe at 390 px, every route: 20,390 pairs of targets, 23 closer
+   than 4 px: Penalty Shootout 11 (its aim zones touch by design), Dig 6 (its cells touch in a grid), and one each on Echo, Stack, Reaction, Strike and Whack-a-Gem
+   (overlaps with overlays). A packed grid of cells is the standard board; the games and features lanes decide whether a gap is wanted. The REVIEW item
+   about the Gem Swap board stays a person's check. Check, as written (kept):
+2. **Watch: the tap sizes and the gaps after the games and features lanes change their boards.** Check, as written: `tap-size.cjs` (now 1 under 44 px, the Whack-a-Gem
+   mound) and the gap probe (23 pairs under 4 px) are read again after those lanes merge, and each count is written in the log. A new target under 44 px on a
+   route the UI lane owns is fixed in `css/app.css`; one in a game's file is handed to its lane.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1379,6 +1400,13 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: 390 px review lap from greed (envy, girls, gluttony, lust, sloth, wrath). Clean. The seven sins screens read alike at phone width: plaque, reels, Spin and balance rows, and the caption lines. Review cursor is `girls`.
+- 2026-11-24: 390 px review lap from dice (greed, pride, slotsboost, vaultboost, crash, crashboost). Clean. Vault Rush Boost 3D's plaque is on one line (section 98); the slot cabinets and the Crash rows read at phone width. No change. Review cursor is `greed`.
+- 2026-11-24: 390 px review lap from letitride (dice, edgewalk, edgewalkboost, letitrideboost, roulette, rouletteboost). Clean. The roulette board and the Edge Walk position row read at phone width; the European Roulette Boost title breaks as Europe- an / Roulette Boost, balanced. No change. Review cursor is `dice`.
+- 2026-11-24: 390 px review lap from rollflip (letitride, rollflipboost, sixagain, sixagainboost, twobag, twobagboost). Clean. Roll and Flip Boost and Two From the Bag Boost put the title on its own row under the back link, the decided 600 px rule (the back link stays on one line; the title wraps). No change. Review cursor is `letitride`.
+- 2026-11-24: 390 px review pass, two laps from gem3d (vaultrush, blackjack, blackjackboost, diceclimb, diceclimbboost, sumtoten; dicerace, diceraceboost, newhigh, newhighboost, rollflip, sumtotenboost). Clean: the 13 px labels, the chips and the bet rows sit as before on the new games (Dice Climb, Sum to Ten, Dice Race, New High, Roll and Flip) and the existing ones. Cursor for the next lap is rollflip. Review cursor is `rollflip`.
+- 2026-11-24: Section 124 done: 23 neighbouring target pairs closer than 4 px (Penalty Shootout's zones and Dig's grid touch by design; recorded for their lanes). Watch item 2 stands.
+- 2026-11-24: Section 123 done: tap targets measured where a tap lands: 1 under 44 px across 262 routes (Whack-a-Gem's mound, features lane). tap-size.cjs committed. Gem Swap's cells are 50 px settled.
 - 2026-11-24: Restart scheduled: a one-day wake-up (trigger trig_0197mKjh3DxFeVYouyfYPJrs, fires 2026-11-25 17:06 UTC) reads the Section 122 watch items again. The lane's open work is those watch items, each waiting on another lane's merge; nothing else is open in the UI lane.
 - 2026-11-24: Section 121 done: no blank tile picture after fast jumps (0 of 3 jumps); the filter and search redraw in 9 to 72 ms throttled. Section 122 written: three watch items that wait for other lanes' merges (the 3D hero's WebGL start: art lane; the blackjack shift: games lane; a scan run after the next lobby change).
 - 2026-11-24: Section 120 closed (shipped as 14b34fab). Section 121 written (blank tile pictures after a fast scroll; the filter and search redraw under the throttle). Starting item 1.

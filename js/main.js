@@ -58,6 +58,7 @@ import * as gemHd from './games/gem-hd.js';
 import * as dragonTiger from './games/dragontiger.js';
 import * as dragonTigerBoost from './games/dragontiger-boost.js';
 import * as chuckaluck from './games/chuckaluck.js';
+import * as chuckaluckBoost from './games/chuckaluck-boost.js';
 import * as horses from './games/horses.js';
 import * as horsesBoost from './games/horses-boost.js';
 import * as baccarat from './games/baccarat.js';
@@ -93,6 +94,8 @@ import * as sixAgain from './games/sixagain.js';
 import * as sixAgainBoost from './games/sixagain-boost.js';
 import * as letItRide from './games/letitride.js';
 import * as letItRideBoost from './games/letitride-boost.js';
+import * as edgeWalk from './games/edgewalk.js';
+import * as edgeWalkBoost from './games/edgewalk-boost.js';
 import * as fivecard from './games/fivecard.js';
 import * as fivecardBoost from './games/fivecard-boost.js';
 import * as pickbox from './games/pickbox.js';
@@ -291,14 +294,16 @@ const GAMES = [
   { id: 'diceraceboost', name: 'Dice Race Boost', cat: 'bonus', blurb: 'Player-favored · you vs the house · first to 10 · 102% return', mod: diceRaceBoost, art: lobby.artDice },
   { id: 'newhigh', name: 'New High', cat: 'table', blurb: 'Three dice, then a fourth · beat the high · 96% return', mod: newHigh, art: lobby.artThreeDice },
   { id: 'newhighboost', name: 'New High Boost', cat: 'bonus', blurb: 'Player-favored · three dice, then a fourth · 102% return', mod: newHighBoost, art: lobby.artThreeDice },
-  { id: 'rollflip', name: 'Roll and Flip', cat: 'table', blurb: 'A die sets the coin count · all heads or a tail · 96% return', mod: rollFlip, art: lobby.artDice },
-  { id: 'rollflipboost', name: 'Roll and Flip Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a die sets the coin count · 102% return', mod: rollFlipBoost, art: lobby.artDice },
+  { id: 'rollflip', name: 'Roll and Flip', cat: 'table', blurb: 'A die sets the coin count · all heads or a tail · 96% return', mod: rollFlip, art: lobby.artOneDie },
+  { id: 'rollflipboost', name: 'Roll and Flip Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a die sets the coin count · 102% return', mod: rollFlipBoost, art: lobby.artOneDie },
   { id: 'twobag', name: 'Two From the Bag', cat: 'table', blurb: 'Six balls, two red · none, one or both red · 96% return', mod: twoBag, art: lobby.artCoinFlip },
   { id: 'twobagboost', name: 'Two From the Bag Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six balls, two red · 102% return', mod: twoBagBoost, art: lobby.artCoinFlip },
-  { id: 'sixagain', name: 'Six Again', cat: 'table', blurb: 'A six rolls again · reach 10 or stay under · 96% return', mod: sixAgain, art: lobby.artDice },
-  { id: 'sixagainboost', name: 'Six Again Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a six rolls again · reach 10 · 102% return', mod: sixAgainBoost, art: lobby.artDice },
+  { id: 'sixagain', name: 'Six Again', cat: 'table', blurb: 'A six rolls again · reach 10 or stay under · 96% return', mod: sixAgain, art: lobby.artOneDie },
+  { id: 'sixagainboost', name: 'Six Again Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a six rolls again · reach 10 · 102% return', mod: sixAgainBoost, art: lobby.artOneDie },
   { id: 'letitride', name: 'Let It Ride', cat: 'table', blurb: 'Three bets · ride or withdraw · 97% return', mod: letItRide, art: lobby.artFiveCard },
   { id: 'letitrideboost', name: 'Let It Ride Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three bets · pair of tens 1.5 to 1 · 102% return', mod: letItRideBoost, art: lobby.artFiveCard },
+  { id: 'edgewalk', name: 'Edge Walk', cat: 'table', blurb: 'Walk from 0 · reach +2 or -4 first · 96% return', mod: edgeWalk, art: lobby.artCoinFlip },
+  { id: 'edgewalkboost', name: 'Edge Walk Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · walk from 0 · reach an edge first · 102% return', mod: edgeWalkBoost, art: lobby.artCoinFlip },
   { id: 'roulette', name: 'European Roulette', cat: 'table', blurb: 'Single zero · all the classic bets', mod: roulette, art: lobby.artRoulette },
   { id: 'rouletteboost', name: 'European Roulette Boost', cat: 'bonus', blurb: 'Player-favored · single zero · 102% return', mod: rouletteBoost, art: lobby.artRoulette },
   { id: 'dice', name: 'Dice Roll', cat: 'table', blurb: 'Pick your odds · 1 to 100 · 96% return', mod: dice, art: lobby.artDice },
@@ -324,6 +329,7 @@ const GAMES = [
   { id: 'dragontiger', name: 'Dragon Tiger', cat: 'table', blurb: 'Higher card wins · ties return half · 96% return', mod: dragonTiger, art: lobby.artDragonTiger },
   { id: 'dragontigerboost', name: 'Dragon Tiger Boost', cat: 'bonus', blurb: 'Player-favored · higher card wins 1.13× · 102% return', mod: dragonTigerBoost, art: lobby.artDragonTiger },
   { id: 'chuckaluck', name: 'Chuck-a-luck', cat: 'table', blurb: 'Three dice · pick your number · 96% return', mod: chuckaluck, art: lobby.artChuck },
+  { id: 'chuckaluckboost', name: 'Chuck-a-luck Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three dice · two matches 2.88 to 1 · 102% return', mod: chuckaluckBoost, art: lobby.artChuck },
   { id: 'horses', name: 'Horse Race', cat: 'table', blurb: 'Six horses · one in six · 96% return', mod: horses, art: lobby.artHorses },
   { id: 'horsesboost', name: 'Horse Race Boost', cat: 'bonus', blurb: 'Player-favored · six horses · one in six · 102% return', mod: horsesBoost, art: lobby.artHorses },
   { id: 'baccarat', name: 'Baccarat', cat: 'table', blurb: 'Player, Banker or Tie · 98.9% best bet', mod: baccarat, art: lobby.artBaccarat },
@@ -553,6 +559,7 @@ for (const sin of SINS) TRACK_FOR[sin.id] = 'sins';
 TRACK_FOR.girls = 'gem';
 TRACK_FOR.gemhd = 'gemhd';
 TRACK_FOR.chuckaluck = 'lounge';
+TRACK_FOR.chuckaluckboost = 'lounge';
 TRACK_FOR.horses = 'paddock';
 TRACK_FOR.keno = 'keno';
 TRACK_FOR.crash = 'crash';
@@ -596,6 +603,8 @@ TRACK_FOR.sixagain = 'lounge';
 TRACK_FOR.sixagainboost = 'lounge';
 TRACK_FOR.letitride = 'lounge';
 TRACK_FOR.letitrideboost = 'lounge';
+TRACK_FOR.edgewalk = 'lounge';
+TRACK_FOR.edgewalkboost = 'lounge';
 TRACK_FOR.gemswap = 'gem';
 TRACK_FOR.penalty = 'vault';
 TRACK_FOR.lottery = 'lounge';

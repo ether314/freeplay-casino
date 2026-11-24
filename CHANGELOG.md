@@ -9,6 +9,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `js/bj3d.js`, the glow sprites sit lower, around the dealer and the rim of the table.
 - Checked: the 390 px table at 2x has no edge (`check-sharpness --dpr=3` and `check-3d-flat` pass on the blackjack route), and the 1280 px view is clean.
 
+## Art lane: the Six Again and Roll and Flip tiles show one die
+
+- Six Again and Roll and Flip roll one die, but their tiles drew two. Both pairs of tiles draw one die now.
+- Change: `js/main.js` (the four tile bindings, to `lobby.artOneDie`) and `tools/playtest/dice-counts.cjs` (the four games in `GAME_DICE`).
+
 ## Art lane: the Sum to Ten tiles show one die
 
 - The Sum to Ten and Sum to Ten Boost tiles drew two dice, but the game rolls one die until the rolls reach 10. Both tiles draw one die now.
@@ -1336,6 +1341,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Seven Sins seals:** each sin's seal rings its own chime, so the seven machines sound different on a seal win.
 - **Music families:** more routes play the loop of their family. The free-play games share the arcade loop, the boosts play their base game's loop (Mines Boost, Roulette Boost, Vault Key, Pick Three), Face Cards Boost, Odd Three Boost and Rising Three Boost play Card Room, and the card, coin and dice games join their families.
 - **Hand Game:** Rock Paper Scissors has its own music loop, a quick bright tune, instead of the shared lounge loop.
+- **Ladder Walk:** Random Walk has its own music loop, a stepping tune in D minor, instead of the shared lounge loop.
 - **Chip burst:** a win of three to ten times the stake throws a small burst of gold coins from the stage; off with reduced motion.
 - **Big win banner:** the amount sits above the coin shower, so the coins no longer cross it.
 - **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.
@@ -1630,6 +1636,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Two From the Bag** and **Two From the Bag Boost** (table, balls): a bag holds two red and four blue balls, and two are drawn without replacement. Pick no red, one red or both red; the chances are 6, 8 and 1 in 15. Every base pick is exact at 96% (2.4, 1.8 and 14.4 times the stake). On the boost, no red and both red are exact at 102%, and one red pays the closest two-decimal multiple, 101.8667%. Exact over all 30 ordered draws (`tools/simulate-twobag.mjs`). The art is the coin picture for now.
 - **Six Again** and **Six Again Boost** (table, dice): a die is rolled, and a six adds to the total and rolls again. Pick whether the total reaches 10, or stays under 10. The chance of reaching 10 is 1 in 12, so reaching 10 pays exactly 96% (11.52 times the stake) and 102% on the boost (12.24 times). Staying under 10 pays the closest two-decimal multiple, 1.05 times the stake (96.25%), and 1.11 times on the boost (101.75%). Exact by recursion, checked by full enumeration and a seeded Monte Carlo run (`tools/simulate-sixagain.mjs`). The art is the Dice Roll picture for now.
 - **Let It Ride** and **Let It Ride Boost** (table, cards): three equal bets, with the first and second withdrawn or ridden after the third and fourth cards. The third bet always stays. The usual pay table; a pair of tens or better pays 1 to 1. Under the house's suggested strategy the return is 96.6597%, and on the boost (a pair of tens or better at 1.5 to 1) 101.9903%. Exact over all 51,979,200 deals (`tools/simulate-letitride.mjs`). The art is the poker picture for now.
+- **Edge Walk** and **Edge Walk Boost** (table, coins): a counter starts at 0 and moves on each fair flip, and the walk ends at the first edge it reaches, +2 or -4. Pick the edge it reaches first. The chances are 2 in 3 and 1 in 3, so both picks are exact: 96% on the base (1.44 and 2.88 times the stake) and 102% on the boost (1.53 and 3.06 times). Exact by a probability walk over every position (`tools/simulate-edgewalk.mjs`). The art is the coin picture for now.
+- **Chuck-a-luck Boost** (bonus, dice): the same three dice and number, with two matches paying 2.88:1 and three matches 11.12:1 (one match stays 1:1). Exact at 102% over all 216 rolls (`tools/simulate-chuck.mjs`, which now checks both returns). The pays now live in `js/games/chuck-rules.js`, shared by the screen and the simulator; the base game is unchanged at 96%.
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
@@ -2322,6 +2330,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Lives in Gem Catch's header:** the lives move from the box under the board into the header's Time stat ("2 lives"). Checked by `features.cjs` (catch: three lives in the Time stat; no separate box; hudtime) and the layout audit (clean across the lobby and 263 game screens).
 - **The target during play:** the Score stat names the perfect score while a game runs: Gem Echo "1 of 204", Gem Dig "0 of 90", High Striker "0 of 150". Checked by `features.cjs` (echo, dig, strike: the Score stat at the start and during the game) and the layout audit (clean across the lobby and 267 game screens).
 - **Top score in the Score stat:** Gem Pairs reads "120 of 120" at the start and "116 of 120" after nine attempts, and Lockpick reads "0 of 100" at the start. The header values scale down on phones so they fit their boxes. Checked by `features.cjs` (memory, lockpick, lockpicklabel, catch: the lives count down) and the layout audit (clean across all 271 screens).
+- **Newest achievement on the lobby card:** the card's progress block names the newest unlock ("Latest: Lucky day."), and nothing before the first unlock. Checked by `features.cjs` (cardlatest) and the layout audit (clean across the lobby and 271 screens).
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).

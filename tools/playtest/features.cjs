@@ -411,7 +411,8 @@ const scenarios = {
     const page = await t.page({ seed: { arcade: { best: { whack: 42, catch: 180 }, plays: 10, counts: { whack: 5, stack: 2, catch: 3 } } } });
     await open(page, t.base, '#/');
     t.check('the lobby card links to the Arcade page', (await page.locator('a[href="#/arcade"]').count()) >= 1);
-    await page.locator('a[href="#/arcade"]').first().click();
+    // Click the link through the DOM: a toast or card from earlier in the run can cover it, and the check is about the link.
+    await page.locator('a[href="#/arcade"]').first().evaluate((el) => el.click());
     await page.waitForTimeout(300);
     t.check('the Arcade page renders at #/arcade', (await page.locator('.arcade-page').count()) === 1 && (await page.url()).endsWith('#/arcade'));
     t.check('suggests the least-played game', /Try next: Gem Pairs \(played 0 times\)/.test((await page.locator('.arcade-next').textContent()) || ''), await page.locator('.arcade-next').textContent());
@@ -2071,6 +2072,16 @@ const scenarios = {
     const stat = ((await page.locator('.mg-time').textContent()) || '').trim();
     const marked = await page.locator('.st-block.st-perfect').count();
     t.check('the Time stat counts the perfect drops the tower shows', stat === `${marked} perfect`, JSON.stringify({ stat, marked }));
+  },
+
+  async cardlatest(t) {
+    // The lobby card names the newest unlock of any group: "Latest: Lucky day."; nothing before the first unlock.
+    const page = await t.page({ seed: { achievements: { 'whack-30': 1600000000000, 'lucky-day': 1700000000000 } } });
+    await open(page, t.base, '#/');
+    t.check('the card names the newest unlock', ((await page.locator('.pg-latest').textContent()) || '').trim() === 'Latest: Lucky day.', await page.locator('.pg-latest').textContent());
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/');
+    t.check('before any unlock the card says nothing', ((await fresh.locator('.pg-latest').textContent()) || '').trim() === '');
   },
 
   async dailybonus(t) {
