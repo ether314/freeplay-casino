@@ -64,9 +64,6 @@ specifics:
 Each item is one cycle and names the check that proves it.
 
 
-- [ ] **Soak with a reload after every action.** The 60-day soak reloads the save once a day. Check: `progress-check.cjs`
-      reloads the saved text after every action of the same soak (the same random play, seeded), and compares each with the
-      live state. A field that an action changes without saving fails here. No screen change.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -127,8 +124,8 @@ Each item is one cycle and names the check that proves it.
 ## Blocked
 
 - 2026-11-24, state of the backlog: no open item can be built without a screen change. The pure-logic checks in
-  `tools/playtest/progress-check.cjs` (37 checks) cover the save, the rewards, the self-limits, the weekly and pick tables,
-  and the achievement and level tables. The one item left that changes a screen is Hard field, which waits on the layout
+  `tools/playtest/progress-check.cjs` (39 checks, including two 60-day soaks through the store's own calls) cover the save,
+  the rewards, the self-limits, the weekly and pick tables, the achievement and level tables, and the session and sort rules. The one item left that changes a screen is Hard field, which waits on the layout
   audit below and on the Gem Dig file (see Decisions). The next step is the audit, from a session where it is allowed.
 - Layout audit (`node tools/ui/audit.cjs`): refused permission by the auto-mode classifier in this session (2026-11-24),
   so no change that alters a screen can be checked here. Every remaining backlog item except the recurring smoke run
@@ -174,6 +171,19 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Stats order and session XP check (test-only, no game change): `progress-check.cjs` (39 checks, all passing). Games list most
+  played first (rounds, then wagered: keno, dice, slots in the seeded case), the chip ledger lists the newest entry first, and
+  `sessionXp` counts only the XP earned since the store loaded (it is 0 after a fresh load). Proved on purpose: reversing the
+  game sort failed the check (38 of 39), and counting all XP as session XP failed it (38 of 39).
+- Soak with transfers and resets (test-only, no game change): every ten days the progress is exported and imported into a fresh
+  save, and every twenty days it is reset. The receiver keeps at least the sender's XP, stats, arcade plays, per-game rounds and
+  achievements; a reset clears XP and history and keeps the balance, stats, games and achievements. The soak's coverage check now
+  reads what the run reached on any day, since the last reset clears the end state (`progress-check.cjs`, 38 checks, about six
+  seconds). Proved on purpose: stopping imports from raising XP failed it (xp 0 < 1793 on day 29); removing the history cap also
+  failed it.
+- Per-action soak reload (test-only, no game change): the 60-day soak now reloads the saved text after every action and compares
+  it with the live state (`progress-check.cjs`, 38 checks, about six seconds). Proved on purpose: deleting the save from
+  `setRoundCap` failed it at once ("roundCap: 106 vs 193").
 - Soak check (test-only, no game change): `progress-check.cjs` (38 checks, all passing, about one second). Sixty simulated days of
   random play through the store's own calls, with the clock replaced for the run and restored after. Each day the saved state
   loads back unchanged, the fields stay usable, the history stays at most 200, and the lifetime counters never fall. The run must

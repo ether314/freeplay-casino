@@ -65,7 +65,7 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 183: a chip burst for the marble race's win (the picked marble first), with a check that forces or finds a win.
+- Item 184: a chip burst when the Gem Pairs board is cleared (free play, a win celebration, with a check that clears the board).
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -89,6 +89,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `lobbybatch.cjs` | `node tools/playtest/lobbybatch.cjs 1 2`, then `2 2` | the whole lobby, in two batches of about 130 routes, each under ten minutes, with no errors (not in the runner: it takes two calls) | about 6 min each |
 | `routetracks.cjs` | `node tools/playtest/routetracks.cjs` | every lobby route starts a music loop, and none starts Velvet Table (the lounge loop) unless it is in the decided list (in the runner: about one minute) | about 1 min |
 | `arcadeburst.cjs` | `node tools/playtest/arcadeburst.cjs` | Lucky Numbers throws a burst of coins on a draw of three or more matches, not on a loss, and not with reduced motion (the draw is forced) | about 30 s |
+| `marbleburst.cjs` | `node tools/playtest/marbleburst.cjs` | the marble race throws a burst of coins when the backed marble (Blue) wins, and a race it loses throws none; races run until one of each (about 20 to 400 s, not in the runner) | 20 to 400 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -883,10 +884,19 @@ Open, in order:
     three-match draw throws ten coins, a loss throws none, and reduced motion throws none. The marble race stays open as item 183: its
     winner comes from the physics, so it cannot be forced the same way.
 
-183. OPEN: a chip burst for the marble race's win, when the picked marble finishes first (`js/games/marbles.js`, `finish`, where the
-    result glow is set). The race is physics, so a forced win is not simple: either find where the race takes its randomness (the
-    `randInt` calls, if any, for the start), or run races until the picked marble wins, within a two-minute check. Check: a race that the
-    picked marble wins throws the burst, and a race it loses does not.
+183. DONE (2026-11-24): the marble race throws a burst of coins when the backed marble finishes first (`js/games/marbles.js`, `finish`,
+    beside the glow; a games-lane file, a two-line change named in the commit). `tools/playtest/marbleburst.cjs` backs Blue and runs races
+    until it has measured one win and one loss: the win threw ten coins, the loss none (33 s). Red is not used: see the finding below.
+    Finding, not fixed (the games lane's file): the race is not fair to every colour. In a probe (scratch, not in the repo), Red finished
+    3rd to 5th in all 25 races of the check, and Gold in 4 of 4 races (5, 4, 5, 4). Blue won 3 of 4 (2, 1, 1, 1) and Violet 3 of 4 (1, 5, 1,
+    1). The start positions and the release order differ by colour (`js/games/marbles.js`, `start`: x = 100 + i*12, y = 40 - i*14). The
+    games lane should look at this before the Marble Race return is trusted. A task suggestion for that lane timed out twice when queued, so
+    this note and the commit 5bb8aa88 are the record; the games lane should take it up from here.
+
+184. OPEN: a chip burst when the Gem Pairs board is cleared (all eight pairs found: free play, a win celebration, as the lottery). One line
+    in `finish()` of `js/minigames/memory.js` (features lane's file; the commit names it). Check: a new `tools/playtest/memoryburst.cjs`
+    clears a board (it flips each pair by the card faces it reads from the page, as feelcover does), and the burst (ten coins) appears once;
+    a board part-way through throws none.
 
 ## Changes to goal
 

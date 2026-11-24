@@ -786,6 +786,8 @@ async function main() {
     const soakGames = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
     const soakAchievements = ['first-win', 'big-hit', 'rounds-100'];
     let last = soak.getState();
+    // What the run reached on any day (a reset can clear a figure again, so the end state is not enough).
+    const reached = { history: 0, plays: false, dailyClaims: false, chests: false };
     for (let day = 0; day < 60; day++) {
       clockMs = new RealDate(2026, 0, 5 + day, 12).getTime(); // noon, one calendar day after the last
       soak.claimDaily(); // the balance top-up, once a day
@@ -801,8 +803,16 @@ async function main() {
         else if (r < 0.9) soak.claimWeekly(pick(WEEKLY_POOL));
         else if (r < 0.94) soak.unlockAchievement(pick(soakAchievements), Math.floor(roll() * 30));
         else soak.setRoundCap(10 + Math.floor(roll() * 400));
+        // After every action, the text the game last saved must load back to the live state.
+        const afterAction = (await loadModule(mem.get(KEY))).getState();
+        const actionDiffs = differences(soak.getState(), afterAction);
+        if (actionDiffs.length && soakProblems.length < 10) soakProblems.push(`day ${day}, action ${n}: save differs at ${actionDiffs[0]}`);
       }
       const now = soak.getState();
+      reached.history = Math.max(reached.history, now.history.length);
+      reached.plays ||= now.arcade.plays > 0;
+      reached.dailyClaims ||= now.stats.dailyClaims > 0;
+      reached.chests ||= now.stats.chests > 0;
       const reloaded = (await loadModule(mem.get(KEY))).getState();
       const diffs = differences(now, reloaded);
       if (diffs.length) soakProblems.push(`day ${day}: save differs at ${diffs[0]}`);
@@ -813,11 +823,40 @@ async function main() {
         soakProblems.push(`day ${day}: a lifetime counter fell`);
       }
       last = now;
+      // Every ten days, the progress moves to a fresh browser: the receiver must end with at least the sender's lifetime figures.
+      if (day % 10 === 9) {
+        const sent = soak.getState();
+        const exported = JSON.parse(JSON.stringify(soak.exportProgress()));
+        const receiver = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+        const result = receiver.importProgress(exported);
+        const got = receiver.getState();
+        const lower = [];
+        if (!result || result.ok !== true) lower.push('import refused');
+        if (got.xp < sent.xp) lower.push(`xp ${got.xp} < ${sent.xp}`);
+        for (const k of Object.keys(sent.stats)) if (got.stats[k] < sent.stats[k]) lower.push(`stats.${k}`);
+        if (got.arcade.plays < sent.arcade.plays) lower.push('arcade.plays');
+        for (const [id, g] of Object.entries(sent.games)) if ((got.games[id]?.rounds || 0) < g.rounds) lower.push(`games.${id}.rounds`);
+        for (const id of Object.keys(sent.achievements)) if (!(id in got.achievements)) lower.push(`achievement ${id}`);
+        if (lower.length) soakProblems.push(`day ${day}: the transfer lowered ${lower.slice(0, 3).join(', ')}`);
+      }
+      // Every twenty days, the progress is reset: XP and history clear, and the lifetime figures stay.
+      if (day % 20 === 19) {
+        const before = soak.getState();
+        soak.resetProgress();
+        const after = soak.getState();
+        const kept =
+          JSON.stringify(after.stats) === JSON.stringify(before.stats) &&
+          JSON.stringify(after.games) === JSON.stringify(before.games) &&
+          JSON.stringify(after.achievements) === JSON.stringify(before.achievements) &&
+          after.balance === before.balance;
+        if (after.xp !== 0 || after.history.length !== 0 || !kept) soakProblems.push(`day ${day}: a reset did not keep the lifetime figures`);
+        last = after; // a reset lowers XP on purpose, so the counters are compared again from here
+      }
     }
     // The run must reach the paths it exists to test, or a clean result proves nothing.
-    if (last.history.length < soak.HISTORY_MAX || last.arcade.plays === 0 || last.stats.dailyClaims === 0 || last.stats.chests === 0) {
+    if (reached.history < soak.HISTORY_MAX || !reached.plays || !reached.dailyClaims || !reached.chests) {
       soakProblems.push(
-        `the soak did not reach every path: history ${last.history.length}, plays ${last.arcade.plays}, daily claims ${last.stats.dailyClaims}, chests ${last.stats.chests}`,
+        `the soak did not reach every path: history ${reached.history}, plays ${reached.plays}, daily claims ${reached.dailyClaims}, chests ${reached.chests}`,
       );
     }
   } finally {
@@ -827,6 +866,43 @@ async function main() {
     '60 simulated days of play keep the save, the fields and the counters sound',
     soakProblems.length === 0,
     soakProblems.slice(0, 4).join('\n        '),
+  );
+
+  // 39. Games most played first, the chip ledger newest first, and session XP counts only the XP earned since this load.
+  const order = await loadModule(JSON.stringify({ ...base, xp: 40 }));
+  order.setCurrentGame('slots');
+  order.placeBet(100);
+  order.finishRound();
+  order.finishRound();
+  order.setCurrentGame('dice');
+  for (let i = 0; i < 3; i++) {
+    order.placeBet(100);
+    order.finishRound();
+  }
+  order.setCurrentGame('keno');
+  for (let i = 0; i < 3; i++) {
+    order.placeBet(500);
+    order.finishRound();
+  }
+  const gameOrder = order.getGameStats().map((g) => g.id).join(',');
+  order.setCurrentGame(null);
+  order.payout(250);
+  const orderLedger = order.getHistory();
+  const sessionBefore = order.sessionXp();
+  const xpNow = order.getState().xp;
+  const reloadedOrder = await loadModule(mem.get(KEY));
+  const orderOk =
+    gameOrder === 'keno,dice,slots' &&
+    orderLedger[0].k === 'win' &&
+    orderLedger[0].a === 250 &&
+    orderLedger[1].k === 'bet' &&
+    sessionBefore > 0 &&
+    sessionBefore === xpNow - 40 &&
+    reloadedOrder.sessionXp() === 0;
+  check(
+    'games most played first, the ledger newest first, and session XP counts only this load',
+    orderOk,
+    JSON.stringify({ gameOrder, newest: orderLedger[0], before: orderLedger[1] && orderLedger[1].k, sessionBefore, xpNow, reloaded: reloadedOrder.sessionXp() }),
   );
 
   console.log(`\n${count - failed} of ${count} checks passed.`);
