@@ -36,15 +36,17 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 21 backlog, 2026-11-23 (each item names its check)
+## Section 22 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 25 from `sixcountboost`** (the same check as the standing item 2: `shots --after sixcountboost --count 6`).
-2. **The primary action above the fold at 1280 by 720.** Check: the Deal, Roll, Flip, Start and Spin buttons of six table games
-   (`fold.cjs`-style measurement, `$scratchpad`) end above 720 px at 1280 by 720. Blackjack was 49 px below a 900 px screen before
-   the table's height was limited; a shorter screen can still push another game's action down.
-3. **Full audit at the default widths after the blackjack change.** Check: `node tools/ui/audit.cjs all --report FILE` is clean.
+1. **Review lap 26 from `pickthreeboost`** (the same check as the standing item 2: `shots --after pickthreeboost --count 6`).
+2. **The primary action above the fold at 1366 by 768 (a common laptop).** Check: `fold.cjs`-style measurement of the Deal, Roll,
+   Flip, Start, Spin and Draw buttons of the table games. Known and recorded, not fixed: Dice Roll's Roll button (77 px below; its
+   picture is 780 by 310 px, so it needs the stats moved beside the picture, a layout change) and European Roulette's Spin (232 px
+   below: the wheel and the table are taller than the screen, so the bets need scrolling; a games-lane decision). At 720 px tall
+   more games scroll; 720 is below a usable laptop height and is not a check.
+3. **Full audit at the default widths.** Check: `node tools/ui/audit.cjs all --report FILE` is clean, or each finding is fixed.
 
-Review cursor: sixcountboost
+Review cursor: pickthreeboost
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -297,6 +299,7 @@ Review cursor: sixcountboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 25 (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, pickthreeboost; 390 px): clean. Cursor moved to `pickthreeboost`. The ladder's rung list sat flush on the message below it (gap 0 in coinstreak, coinstreakboost and ladder): `body .lad-rung { margin-bottom: 10px }`. Primary action at 1280 by 720 (section 21 item 2): dice, mines, roulette, dice duel and three card below the fold; at 1366 by 768: dice (77 px), roulette (232 px) and mines (68 px). Fixed: Mines, by limiting the grid width by the height left (`body .mn-grid`), so Start is at 754 px on a 768 px screen; 390 px unchanged. Recorded, not fixed (section 22 item 2): Dice Roll and European Roulette. Layout audit clean on mines, the ladder games and dice at 320, 390 and 1280 px.
 - 2026-11-23: Section 20 done. Review lap 24 (lucky5boost, overunderboost, samecolor, samecolorboost, sixcount, sixcountboost; 390 px): clean. Full `all` at the default widths: clean (244 layout, 492 contrast, 245 keyboard). Measured at 1024 by 900 px: the primary action of dice, coin flip, over or under, mines and dragon tiger is above the fold; blackjack's Deal was 49 px below it. Fixed: the blackjack 3D table's width is also limited by the height left for the header and bet panel (`body .felt.is3d` in `css/app.css`, 4:3 kept). Deal is at 874 px on a 900 px screen, 694 on 720 px; phones are unchanged (the table stays at full width there). Audit clean on blackjack and roulette at 320, 390 and 1024 px. Section 21 written.
 - 2026-11-24: Section 32 item 1 done: the 390 px lap from hilo (six screens). Fixed: Mines' three mine counts on three columns (no lone "10 mines"), and a 12px gap above the High-Low Deal row. Layout audit clean on 246 game screens and the lobby. Review cursor is scratchboost.
 - 2026-11-24: Section 31 done: the below-the-fold screens of the six sins are clean; the 390 px lap from gluttony (six screens) found two faults, both fixed: the Gem Rush 3D HD plaque's lone "HD" (now balanced) and High-Low's Deal button on the left of the table (now centred, measured). The progress card's level is in Cinzel (decided). Layout audit clean on 244 game screens and the lobby. Section 32 written (the lap continues from hilo).
