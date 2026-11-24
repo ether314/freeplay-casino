@@ -333,10 +333,11 @@ All original, synthesized live in the browser with the Web Audio API (`js/audio.
   button in the top bar turns both off and on; press **M** from anywhere (except a text field) to do the same. The small
   ⋯ button beside it opens Music, Sound effects and a volume slider. Your choice is remembered, and sound quiets itself
   during reality-check, break and limit dialogs.
-- **Five tracks:** *Lobby Groove* (jazzy funk), *Gem Rush Anthem* (driving arcade electro), *Vault Heist* (funk,
-  brass stabs), *Velvet Table* (lounge swing for blackjack and roulette) and *Coin Rush* (a bright 138 bpm pulse for the
-  free-play games). The track changes with the screen.
-- **Effects:** reel spin and stop, win jingles, a big-win fanfare, coin showers, chips, cards, roulette ball ticks.
+- **A loop for each game family:** *Lobby Groove* (jazzy funk) on the lobby, and its own loop for the dice rolls, the coin
+  games, the card games, roulette, baccarat, the vault bonus, the sins and more. The track changes with the screen, and a
+  big win briefly steps the music back so its fanfare reads over it.
+- **Effects:** reel spin and stop, win jingles, a big-win fanfare, coin showers, chips, cards, roulette ball ticks. A win, a
+  loss or a bust also lights the game view; a slot win that pays no more than the bet stays quiet (see Turbo and Auto spins).
 - The equalizer bars on the Sound button follow the real output level. Browsers allow no sound before a visitor's first
   interaction with the page, so the music starts at that first press rather than at page load.
 

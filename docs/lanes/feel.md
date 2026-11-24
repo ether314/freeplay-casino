@@ -588,9 +588,11 @@ Open, in order:
     big-win banner opens, and returns it over about a second; the sound effects are not ducked, so the fanfare plays at full level.
     `tools/playtest/bannerduck.cjs` reads the bus gain: 0.72 before, 0.22 during, 0.66 about 2.6 seconds in.
 
-118. OPEN: the README's music and sound section describes the result pulse. `README.md` is a shared file: fetch and merge `main` first. Add one
-    line: a win, a loss or a bust lights the game view (not on quiet wins, which the slots keep silent, as the README already says). Check:
-    the line is accurate against `js/fx.js` and `js/slotkit`'s quiet path, and the README section still reads cleanly.
+118. DONE (2026-11-23): the README's music and sound section matches the game. The "Five tracks" bullet described the start of the lane; it now
+    says a loop per game family, and the big-win duck. The effects bullet says a win, loss or bust lights the view, and that slot wins that
+    pay no more than the bet stay quiet (the slot kit's `quiet` path, which the pulse never sees). `README.md` is a shared file: the
+    change is these two bullets only.
+
 119. DONE (2026-11-23): the progress page plays its own loop. `routeloop.cjs` on `#/progress` prints "Your Progress", with no error.
 
 
