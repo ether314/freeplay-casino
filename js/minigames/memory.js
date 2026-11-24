@@ -2,7 +2,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, bestLabel, newBestHeading } from './frame.js';
+import { frame, bestLabel, newBestHeading, pickNote } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'memory';
@@ -121,7 +121,7 @@ export function mount(root, ctx) {
     fr.best.textContent = bestLabel(r.best, top);
     const heading = r.newBest && score > 0 ? newBestHeading(r, score) : 'All pairs found';
     later(() => {
-      fr.show(heading, `You found every pair in ${attempts} attempts: ${score} points and ${xp} XP.`, [
+      fr.show(heading, `You found every pair in ${attempts} attempts: ${score} points and ${xp} XP.${pickNote(r)}`, [
         { label: 'Play again', primary: true, onClick: start },
         { label: 'Lobby', onClick: () => (location.hash = '#/') },
       ]);
