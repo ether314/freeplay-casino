@@ -31,6 +31,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `artMines` in `js/lobby.js` (the shared lobby file; one function, minimal) and a scoped rule in `css/scene.css`. The lobby and Mines fingerprint baselines were refreshed. The lobby's extra height comes from main's two new boost tiles (Mines Boost and Keno Boost), not from this change.
 - Checked: the Mines and Mines Boost tiles at 390 px against the game's board, the Mines route at 390 px, the contrast audit (clean at 390 and 1280 px), and the layout audit on the lobby and both Mines routes. Not checked: a tablet width.
 
+## Art lane: the Gem Rush lobby tile sits on the machine's velvet
+
+- The Gem Rush tile in the lobby (and Gem Rush Boost's, the same machine) has the machine's violet velvet behind its three gems, not the old flat rays.
+- Change: `js/lobby.js` (an `art-machine` class on `artSlots`, one line, announced), `css/scene.css` (the tile background, at the end of the file with a higher specificity so it beats the general slot tile rule).
+- Checked: `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 504 screens; the tile at 320 px keeps the three gems whole. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's crown win tints the bezel and the WIN counter too
 
 - On a crown wild line win the window bezel flashes violet and gold, and the WIN counter takes a violet glow, so the crown's win is seen across the whole machine. Off under reduced motion.

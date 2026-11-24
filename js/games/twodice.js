@@ -28,7 +28,7 @@ export function mountTwoDice(root, ctx, { num, title, subtitle, note }) {
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
-  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
+  const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
   const payEl = h('strong', { class: 'cf-pay', text: '' });
 
   function setPick(t) {
@@ -114,7 +114,7 @@ export function mountTwoDice(root, ctx, { num, title, subtitle, note }) {
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, diceEls), message),
       h('div', { class: 'ck-picks' }, h('span', { class: 'label', text: 'YOUR TOTAL' }), pickBtns),
-      h('div', { class: 'dice-panel' }, h('div', { class: 'dice-stat' }, h('span', { class: 'label', text: 'PAYS ON A WIN (FOR A $1 STAKE)' }), payEl)),
+      h('div', { class: 'dice-panel' }, h('div', { class: 'dice-stat' }, h('span', { class: 'label', text: 'PAYS ON A WIN (FOR A ₿1 STAKE)' }), payEl)),
       h(
         'div',
         { class: 'bj-panel' },

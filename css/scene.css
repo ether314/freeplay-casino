@@ -375,3 +375,7 @@ html .hl-calls { margin-top: 12px; }
 /* Mines: the mine that went off has a red-yellow burst and a pink mark, which measured 2.4:1 (needs 4.5:1). The burst keeps full opacity (the app dims disabled buttons to half, and the rest of a finished round stays dimmed) and its mark takes dark ink. Found by tools/playtest/draws-check.cjs. */
 .mn-screen .mn-cell.boom { opacity: 1; }
 .mn-screen .mn-cell.boom .mn-bomb { color: #2a0410; }
+
+/* the Gem Rush lobby tile (and Boost's, the same machine) sits on the machine's velvet reel window (art lane, 2026-11-24). It must beat the
+   .art.art-slots:not(.art-3d) rule above, hence the extra class. */
+.art.art-slots.art-machine { background: url('../assets/machine/reel-velvet.webp') center / cover, #170c42; }

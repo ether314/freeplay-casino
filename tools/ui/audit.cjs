@@ -91,7 +91,9 @@ const measureTaps = ({ min, known, selectors }) => {
 const measureCopy = () => {
   const clone = document.body.cloneNode(true);
   clone.querySelectorAll('footer, script, style').forEach((e) => e.remove());
-  return /play money/i.test(clone.textContent) ? 'play money in the copy' : '';
+  // the tokens are crypto tokens (₿), never dollars: a dollar amount on a screen is reported too
+  if (/play money/i.test(clone.textContent)) return 'play money in the copy';
+  return /\$\s?\d/.test(clone.textContent) ? 'a dollar amount in the copy (the tokens are ₿)' : '';
 };
 const measureDialog = () => {
   const m = document.querySelector('.modal');

@@ -918,6 +918,16 @@ const scenarios = {
     t.check('a second click reverses it, so Whack-a-Gem comes first', (await first()) === 'whack', String(await first()));
   },
 
+  async rowcount(t) {
+    // The Arcade table's line says how many games it lists; with the unplayed filter on it says how many are shown.
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 2, counts: { whack: 1, stack: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    const line = () => page.locator('.arcade-count').textContent();
+    t.check('with no filter the line says "9 mini-games"', ((await line()) || '').trim() === '9 mini-games', await line());
+    await page.locator('.arcade-unplayed').check();
+    t.check('with the unplayed filter on it says "7 of 9 mini-games"', ((await line()) || '').trim() === '7 of 9 mini-games', await line());
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
