@@ -1075,7 +1075,7 @@ const scenarios = {
       t.check('best saved, XP and no token change', st.arcade.best.lockpick === (11 - n) * 10 && st.xp > 0 && st.balance === 10000, JSON.stringify({ best: st.arcade.best.lockpick, xp: st.xp, balance: st.balance }));
       await page.reload({ waitUntil: 'load' });
       await page.waitForTimeout(400);
-      t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String((11 - n) * 10));
+      t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === `${(11 - n) * 10} (${n} ${n === 1 ? 'guess' : 'guesses'})`);
     }
 
     // Ten guesses that are all the same and wrong end the game with no points (a lucky 0-0-0 code would end it earlier, which is fine).
@@ -1865,6 +1865,13 @@ const scenarios = {
     const page = await t.page({ seed: { arcade: { best: { reaction: 515 }, plays: 1, counts: { reaction: 1 } } } });
     await open(page, t.base, '#/reaction');
     t.check('a best of 515 reads "515 (about 85 ms)" before any play', ((await page.locator('.mg-best').textContent()) || '').trim() === '515 (about 85 ms)', await page.locator('.mg-best').textContent());
+  },
+
+  async lockpicklabel(t) {
+    // Lockpick's header names its best with the guesses behind it: 80 is three guesses.
+    const page = await t.page({ seed: { arcade: { best: { lockpick: 80 }, plays: 1, counts: { lockpick: 1 } } } });
+    await open(page, t.base, '#/lockpick');
+    t.check('a best of 80 reads "80 (3 guesses)" before any play', ((await page.locator('.mg-best').textContent()) || '').trim() === '80 (3 guesses)', await page.locator('.mg-best').textContent());
   },
 
   async dailybonus(t) {
