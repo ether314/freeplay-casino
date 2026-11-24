@@ -72,7 +72,7 @@ export function mount(root, ctx) {
     cue.finish(cracked);
     if (r.newBest && points > 0) cue.best();
     fr.best.textContent = bestText(r.best);
-    fr.score.textContent = String(points);
+    fr.score.textContent = `${points} of 100`;
     status.textContent = cracked ? `Cracked in ${guesses} ${guesses === 1 ? 'guess' : 'guesses'}.` : `Out of guesses. The code was ${code.join(' ')}.`;
     fr.show(cracked ? 'Cracked' : 'Out of guesses', cracked ? `The code opened after ${guesses} ${guesses === 1 ? 'guess' : 'guesses'}: ${points} points and ${xp} XP.` : `The code was ${code.join(' ')}. No points this time, and ${xp} XP for playing.`, [
       { label: 'Play again', primary: true, onClick: start },
@@ -89,7 +89,7 @@ export function mount(root, ctx) {
     history.replaceChildren();
     digits.forEach((d) => (d.value = '5'));
     fr.hide();
-    fr.score.textContent = '0';
+    fr.score.textContent = '0 of 100';
     status.textContent = `Guess 1 of ${MAX_GUESSES}.`;
     fr.time.textContent = guessesLeft();
   }
