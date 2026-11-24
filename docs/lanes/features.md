@@ -66,13 +66,13 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Try next line names the first-play bonus.** The Arcade page's "Try next" line adds the least-played game's first-play bonus: "Try next: Gem Pairs (played 0 times) · first play +15 XP." Check: with no plays, the line names +15 XP; once Gem Pairs has a play the line moves on.
 - [ ] **Layout sweep for this lane's screens (recurring).** With the audit refused, run the separate layout tools on the lane's
       routes: `tools/ui/text-widows.cjs` (no one-word last line on `strike`), `tools/playtest/text-overlap.cjs --width=320` and
       `--width=390` on `whack stack memory reaction catch echo strike lockpick dig arcade progress` (0 overlaps), and
       `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
       `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
       notes as "Cross-lane, for the owners". No screen change without a finding.
+- [ ] **Gem Dig result names the digs used.** The result line says how many digs the round took: "You found 3 of 3 gems in 7 digs." Check: a scripted round that clears in seven digs names seven; the per-round digs reach the score only through the same count.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -196,6 +196,8 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Try next line names the first-play bonus: "· first play +15 XP" while the suggested game is unplayed (`js/features/arcade.js`). Checked by `features.cjs` (trynextbonus)
+- Gem Echo's pill names its rounds: "Best 30 · 4 rounds" (`js/features/arcade.js`, `js/lobby.js`). Checked by `features.cjs` (echopill)
 - High Striker's intro no longer ends on a single word at 1280 px (CSS only: `text-wrap: pretty` on `.hs-status` in
   `css/minigames.css`). Found by `tools/ui/text-widows.cjs`, which now reports 98 one-word last lines instead of 99, with
   High Striker gone from the list. Also checked: `features.cjs` strike scenario (ALL PASSED), `tools/playtest/text-overlap.cjs`
