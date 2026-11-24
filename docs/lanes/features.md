@@ -74,6 +74,11 @@ Each item is one cycle and names the check that proves it.
       "10 guesses left". Both stats are visible, so the HUD keeps three columns.
 - [ ] **Perfect drops in Stack Tower's Time stat.** The stat shows how many drops were perfect ("3 perfect"). Check: a seeded
       tower with one perfect drop shows "1 perfect" after a drop that lands exactly; a new game shows "0 perfect".
+- [ ] **Rounds in the HUD's Time stat.** Gem Echo and Quick Draw name the round in the Time stat ("Round 2 of 8", "Round 2 of
+      5"), as the status line and the pad already do. Check: after one cleared round, Gem Echo's Time stat reads "Round 2 of 8"
+      and a Quick Draw round reads "Round 2 of 5".
+- [ ] **Gem Pairs attempts in the HUD's Time stat.** The attempt count moves from the line above the board into the Time stat,
+      so the board has no extra line. Check: after one wrong pair the Time stat reads "1 attempt"; `.gp-attempts` is gone.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
