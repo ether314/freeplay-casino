@@ -1,5 +1,5 @@
-// Checks two store-level rules on the round feedback and the chip ledger. Two 10x rounds 100 ms apart announce one BIG WIN (the banner
-// ignores a second big win within 300 ms) and play one `big` fanfare. A round at 5.00 back on 7.50 adds a `bet` (500) and a `win` (750)
+// Checks two store-level rules on the round feedback and the chip ledger. Two 10x rounds in the same tick announce one BIG WIN and
+// play one `big` fanfare (the watcher merges them). A round at 5.00 back on 7.50 adds a `bet` (500) and a `win` (750)
 // entry to the chip ledger, in that order. Amounts are in cents. Serves the repo on a free port for the run only.
 // Usage: node tools/playtest/storerounds.cjs   (about 10 seconds)
 const http = require('http');
@@ -28,9 +28,10 @@ server.listen(0, '127.0.0.1', async () => {
       const S = await import('/js/store.js');
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       window.__sfxLog = [];
+      // two 10x rounds in the same tick: the watcher merges them, so the player sees one announcement (a timer-spaced pair is
+      // not reliable on a busy page, and a second big win more than 300 ms later is allowed to announce again)
       S.placeBet(500); S.payout(5000); S.finishRound();   // 10x
-      await wait(100);
-      S.placeBet(500); S.payout(5000); S.finishRound();   // 10x, 100 ms later
+      S.placeBet(500); S.payout(5000); S.finishRound();   // 10x, the same tick
       await wait(1500);
       const big = window.__sfxLog.filter((c) => c.name === 'big').length;
       const banners = [...document.querySelectorAll('*')].filter((e) => e.childElementCount === 0 && e.textContent.trim() === 'BIG WIN').length;

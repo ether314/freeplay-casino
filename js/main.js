@@ -68,6 +68,7 @@ import * as craps from './games/craps.js';
 import * as crapsBoost from './games/craps-boost.js';
 import * as gembreaker from './games/gembreaker.js';
 import * as threecard from './games/threecard.js';
+import * as threecardBoost from './games/threecard-boost.js';
 import * as pachinko from './games/pachinko.js';
 import * as sicbo from './games/sicbo.js';
 import * as sicboBoost from './games/sicbo-boost.js';
@@ -290,6 +291,7 @@ const GAMES = [
   { id: 'baccarat', name: 'Baccarat', cat: 'table', blurb: 'Player, Banker or Tie · 98.9% best bet', mod: baccarat, art: lobby.artBaccarat },
   { id: 'baccaratboost', name: 'Baccarat Boost', cat: 'bonus', blurb: 'Player-favored · Player, Banker or Tie · 102% return', mod: baccaratBoost, art: lobby.artBaccarat },
   { id: 'threecard', name: 'Three Card Poker', cat: 'table', blurb: 'Ante, then play or fold · ante bonus · 98% return', mod: threecard, art: lobby.artThreeCard },
+  { id: 'threecardboost', name: 'Three Card Poker Boost', cat: 'bonus', blurb: 'Player-favored · ante, then play or fold · 102% return', mod: threecardBoost, art: lobby.artThreeCard },
   { id: 'sicbo', name: 'Sic Bo', cat: 'table', blurb: 'Three dice · small, big or a single number · 97% return', mod: sicbo, art: lobby.artSicBo },
   { id: 'sicboboost', name: 'Sic Bo Boost', cat: 'bonus', blurb: 'Player-favored · three dice · 102% return', mod: sicboBoost, art: lobby.artSicBo },
   { id: 'craps', name: 'Craps', cat: 'table', blurb: 'Pass line · come-out and point · 98.6% return', mod: craps, art: lobby.artCraps },
@@ -527,6 +529,7 @@ TRACK_FOR.craps = 'lounge';
 TRACK_FOR.crapsboost = 'lounge';
 TRACK_FOR.gembreaker = 'arcade';
 TRACK_FOR.threecard = 'lounge';
+TRACK_FOR.threecardboost = 'lounge';
 TRACK_FOR.pachinko = 'gem';
 TRACK_FOR.sicbo = 'lounge';
 TRACK_FOR.sicboboost = 'lounge';

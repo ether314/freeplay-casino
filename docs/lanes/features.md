@@ -45,10 +45,21 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Weekly reward preview.** Each weekly challenge row says what its claim pays before it is met ("Claim 40 XP when
-      met"). Check: a row's button text names its XP both before and after the goal is met.
 - [ ] **Attempts on the Gem Pairs board.** The board shows the attempts so far beside the score ("3 attempts"), so the
       cost of each extra attempt is visible. Check: after one wrong pair is turned over, `.gp-attempts` reads "1 attempt".
+- [ ] **Stack Tower's best label in slabs.** The overlay header's best reads "10 slabs", as the Arcade table does. Check:
+      seeded `arcade.best.stack` of 10 reads "10 slabs" in `.mg-best`; the stack best-survives check expects it.
+- [ ] **Quick Draw's best label with milliseconds.** The header's best reads "515 (about 85 ms)", as the Arcade table does.
+      Check: seeded `arcade.best.reaction` of 515 reads that in `.mg-best`; the reaction best-survives check expects it.
+- [ ] **Lockpick's best label with guesses.** The header's best reads "80 (3 guesses)". Check: seeded `arcade.best.lockpick`
+      of 80 reads that in `.mg-best`; the lockpick best-survives check expects it.
+- [ ] **Arcade table row count.** The Arcade table's heading line says how many games are listed ("9 mini-games"), and
+      the bests-only filter count updates it ("3 of 9 played"). Check: with no filter the line says "9 mini-games"; with two
+      games played and the unplayed filter on it says "7 of 9 mini-games".
+- [ ] **Last five, newest first.** The Last five cell lists the newest score first. Check: seeded recent scores [9, 4] (9 the
+      older) show "4 · 9" in the whack row.
+- [ ] **First-play bonus on unplayed rows.** An unplayed game's row says what its first play pays ("First play: +15 XP").
+      Check: a new player's catch row shows "First play: +15 XP"; a played game's row shows no such line.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -108,6 +119,10 @@ Nothing is blocked.
 
 ## Shipped
 
+- Round on the Quick Draw pad: "Round 2 of 5. Wait for green…" (`js/minigames/reaction.js`). Checked by `features.cjs`
+  (qdround) and the layout audit (clean, 251 game screens and the lobby). Full check: 421 checks pass after this change.
+- Attempts on the Gem Pairs board: "N attempts" above the cards (`js/minigames/memory.js`). Checked by `features.cjs`
+  (gpattempts) and the layout audit (clean, 251 game screens and the lobby). Full check: 416 checks pass after this change.
 - Arcade table row count: "9 mini-games", or "7 of 9 mini-games" with the unplayed filter on (`js/features/arcade.js`).
   Checked by `features.cjs` (rowcount)
 - Chests this week on the card: the lobby card's chest line adds this week's count (`js/features/progress.js`). Checked

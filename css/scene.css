@@ -375,3 +375,19 @@ html .hl-calls { margin-top: 12px; }
 /* Mines: the mine that went off has a red-yellow burst and a pink mark, which measured 2.4:1 (needs 4.5:1). The burst keeps full opacity (the app dims disabled buttons to half, and the rest of a finished round stays dimmed) and its mark takes dark ink. Found by tools/playtest/draws-check.cjs. */
 .mn-screen .mn-cell.boom { opacity: 1; }
 .mn-screen .mn-cell.boom .mn-bomb { color: #2a0410; }
+
+/* Mines, after a round: the cells that carry the result (the mines and the safe gems) keep full brightness, and the unrevealed cells stay dimmed as inactive. The disabled fade (app.css, half opacity) put the lost mines and the gems at 2.0 to 2.6:1. Found by tools/playtest/draws-check.cjs. */
+.mn-screen .mn-cell.mine, .mn-screen .mn-cell.safe { opacity: 1; }
+/* Lucky Numbers, after a draw: the numbers drawn but not picked are the result, so they keep full brightness (the fade put them at 2.9:1); the open numbers stay dimmed as inactive. */
+.lt-panel .lt-num.drawn:not(.on) { opacity: 1; }
+/* Mines' safe gem (◆) on the green safe cell: the gold measured 2.8:1 at full brightness, so it takes the dark green ink the Keno hits use. */
+.mn-screen .mn-cell.safe .mn-gem { color: #06240f; }
+
+/* the Gem Rush lobby tile (and Boost's, the same machine) sits on the machine's velvet reel window (art lane, 2026-11-24). It must beat the
+   .art.art-slots:not(.art-3d) rule above, hence the extra class. */
+.art.art-slots.art-machine { background: url('../assets/machine/reel-velvet.webp') center / cover, #170c42; }
+
+/* the Roulette tiles' wheel is a Blender render (tools/assets/roulette-wheel.py) in place of the flat CSS wheel: the same size and hover
+   spin, with the picture's own hub and a soft drop shadow (art lane, 2026-11-24) */
+.mini-wheel.mini-wheel-3d { width: 180px; height: 180px; background: url('../assets/machine/roulette-wheel.webp') center / contain no-repeat; border: 0; box-shadow: none; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5)); }
+.mini-wheel.mini-wheel-3d::after { display: none; }

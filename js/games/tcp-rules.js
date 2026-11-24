@@ -88,14 +88,20 @@ export function shouldPlay(cards) {
 }
 
 /**
- * Settles a played hand. Returns the net result in units of the ante, excluding the ante bonus:
- * +1 when the dealer does not qualify (the ante wins, the play bet is returned), +2 win, 0 tie, -2 loss.
+ * The boost's pay on a win: 1.10 to 1 (the closest two-decimal pay to a 102% return, from tools/simulate-tcp.mjs).
+ * The base pays 1 to 1.
  */
-export function settlePlayed(playerCards, dealerCards) {
-  if (!dealerQualifies(dealerCards)) return 1;
+export const BOOST_PAY = 1.1;
+
+/**
+ * Settles a played hand. Returns the net result in units of the ante, excluding the ante bonus. `pay` is the pay to 1:
+ * +pay when the dealer does not qualify (the ante wins at pay to 1, the play bet is returned), +2 × pay win, 0 tie, -2 loss.
+ */
+export function settlePlayed(playerCards, dealerCards, pay = 1) {
+  if (!dealerQualifies(dealerCards)) return pay;
   const p = scoreHand(playerCards);
   const d = scoreHand(dealerCards);
-  return p > d ? 2 : p < d ? -2 : 0;
+  return p > d ? 2 * pay : p < d ? -2 : 0;
 }
 
 const CAT_NAME = ['High card', 'Pair', 'Flush', 'Straight', 'Three of a kind', 'Straight flush'];
