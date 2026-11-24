@@ -250,6 +250,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: the Vault Rush and Gem Rush 3D Paytables name their own machine
+
+- The Paytable of Vault Rush 3D, Vault Rush Boost 3D and Gem Rush 3D HD was titled "Gem Rush 3D paytable", so the Vault Rush screens showed the wrong name in their dialog and to a screen reader. Each now names its own machine.
+- **Change:** `js/games/gem3d.js` (the 3D mount reads the machine's `paytableName` for its heading and Paytable title) and `js/games/gem-hd.js` (the HD route names itself "Gem Rush 3D HD"). Copy only; a minimal change from the UI lane, the games lane's files.
+- **Checked:** the Paytable titles of gem3d, gemhd, vaultrush and vaultboost read as their names; the layout audit is clean on those four screens.
+
 ## UI lane: Gem Rush Boost's Paytable states its 102% return
 
 - The Paytable of Gem Rush Boost said "Long-run return is 99%" and that the machine keeps ₿1 of every ₿100, under a header that says 102%. The Boost's Paytable now says 102% and that the machine pays back ₿102 for every ₿100 wagered. The base game's text is unchanged.

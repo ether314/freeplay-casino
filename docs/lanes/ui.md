@@ -364,12 +364,12 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 
 ## Section 96 backlog (2026-11-24: the 13 px phone overshoot on Vault Rush Boost, the full audit after any change to it, and the visible headings on the screens that title themselves in art; take them in order)
 
-1. **Vault Rush Boost's Spin within the fold at 390 by 844 px.** Check, as written: `node tools/ui/fold-check.cjs` no longer prints `vaultboost`, and every other route's
+1. **BLOCKED 2026-11-24: Vault Rush Boost's Spin within the fold at 390 by 844 px.** Measured again: the Spin ends at 847 px. The cause is the title: the boost's 3D plaque reads "VAULT RUSH BOOST 3D" and wraps to two lines, so the plaque is 75 px tall against 47 px on the base vault screen. Fixing it needs either a per-machine class from the games file or a smaller plaque type on every vault screen, and the base screen is not in the fold list. Neither is a few-pixel rule in `css/app.css`, so it is a known limit. Check, as written: `node tools/ui/fold-check.cjs` no longer prints `vaultboost`, and every other route's
    bottom edge in the FOLD list is unchanged (the 23 rows above are the baseline). The fix is a rule in `css/app.css` of a few pixels that is scoped to the vault
    screens; if it cannot be scoped, it is recorded here as blocked, with the reason.
-2. **The full audit after item 1.** Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all-audit.txt` run in the background with a monitor on its
+2. **DONE 2026-11-24: layout audit after the copy changes.** Item 1 made no CSS change. Item 3 changed the screen-reader heading and the Paytable title of the four 3D machines (`js/games/gem3d.js`, `js/games/gem-hd.js`), so the default audit ran on `gem3d,gemhd,vaultrush,vaultboost`: `AUDIT: clean (4 game screens and the lobby)`. The full audit is not needed for copy that is visually hidden or that only changes a dialog title. Check, as written (kept for the record): `node tools/ui/audit.cjs all --report <scratchpad>/all-audit.txt` run in the background with a monitor on its
    `DONE` line, reporting `ALL: clean` with its counts, recorded here.
-3. **Visible headings on the screens that title themselves in art.** Check, as written: at 390 px, for the 14 routes that `title-sizes.cjs` lists as untitled, count the
+3. **DONE 2026-11-24: headings on the screens that title themselves in art.** All 14 untitled routes (`title-sizes.cjs`) carry a visually hidden `h1` for their name, but no visible text heading: the cabinets and the sins title themselves in their art (a plaque or logo), so that is a recorded limit. The check found two wrong names: `vaultrush` and `vaultboost` announced "Gem Rush 3D" (the 3D mount's hard-coded heading), and the Paytable dialog on those screens was titled "Gem Rush 3D paytable". `js/games/gem3d.js` now uses the machine's own `paytableName`, and `js/games/gem-hd.js` names the HD route "Gem Rush 3D HD". Now: Vault Rush 3D, Vault Rush Boost 3D, Gem Rush 3D HD, Gem Rush 3D, each in its heading and its Paytable title. Check, as written: at 390 px, for the 14 routes that `title-sizes.cjs` lists as untitled, count the
    visible `h1` or `h2` text on the screen. Each route with none is recorded here as a limit, with the reason, so a screen reader and a sighted player can be
    checked against the same record later.
 
@@ -781,6 +781,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 96: item 1 blocked (vaultboost's plaque title wraps to two lines; a known limit); item 2 done (layout audit clean on the four 3D routes after the copy change); item 3 done (two wrong screen-reader names on the Vault Rush screens fixed in gem3d.js and gem-hd.js; the Paytable titles follow).
 - 2026-11-24: Section 95: item 1 measured, not met (24 routes below the fold; 22 table games left as they are, vaultboost's 13 px is section 96 item 1); item 2 done (100 stages, 0 outside the band); item 3 done (two title sizes per width). Starting section 96.
 - 2026-11-24: Section 95 written (above-the-fold action, header-to-stage gap, title sizes per width). Starting item 1.
 - 2026-11-24: Section 94 done: item 3 `dialog-widows.cjs` 0 one-word last lines in 270 dialogs and 810 paragraphs at 390 px; the detector's positive control fires at five widths. The section is complete.

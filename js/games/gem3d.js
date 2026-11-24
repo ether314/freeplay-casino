@@ -499,7 +499,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     // The Star pays anywhere on the reels, so its row shows the scatter pays, labelled as such.
     rows.push(h('tr', {}, h('td', {}, paytableIcon('star', cfg.sprites)), h('td', { text: 'Star (anywhere)' }), ...[3, 4, 5].map((k) => h('td', { text: '×' + SCATTER_PAY[k] }))));
     modal({
-      title: 'Gem Rush 3D paytable',
+      title: `${cfg.paytableName ?? 'Gem Rush 3D'} paytable`,
       className: 'wide',
       body: h(
         'div',
@@ -525,7 +525,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     h(
       'section',
       { class: 'game slots' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: 'Gem Rush 3D' }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: cfg.paytableName ?? 'Gem Rush 3D' }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       kit.stage,
       h('p', { class: 'hint', text: 'Move your pointer over the machine to look around · Space to spin · Turbo and Auto spins are optional and come with limits' }),
     ),
