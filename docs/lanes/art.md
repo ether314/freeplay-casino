@@ -56,7 +56,13 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 
 - Phone crystal tips: on a 390 px phone the cabinet covers the upper half of the stage and the dark band covers the lower part, so brighter crystals do not show. A brighter render (emission 0.8) also pushed the tagline to 3.91:1 and was reverted (the audit is clean on the committed picture). What would unblock it: a phone layout where the stage shows the backdrop around the controls, a ui-lane decision.
 
-### Note for the next session (2026-11-24)
+### Note for the next session (2026-11-24, ninth and later passes)
+
+- Shipped this stretch: the Gem Rush bulb ring (two pictures, `tools/assets/gemrush-ring.py`, unblocked from Blocked), the badge check, the dice, coin and card counts, the unused-asset check, and the game screens read at 390, 768 and 1280 px.
+- What runs next, in order: the three standing checks in the queue. The newest-game and grid-range checks run on each pass; the tile sweep after a ui-lane layout commit runs whenever `css` or `js` changes from the ui lane (none has landed since `21fd3a9`).
+- Still blocked: the phone crystal tips (a ui-lane decision on the phone stage, unchanged on `21fd3a9`) and the bulb ring's visual check by a person.
+- Not the art lane's to take: lazy loading and per-game stylesheets (ui and games lanes), minifying three.js (the permission system refused it; leave it refused), and the REVIEW.md items for the features and feel lanes.
+- If the next pass finds nothing triggered, it records the standing pass and the pointer, and does not invent work.
 
 - Main now serves the machine pictures as WebP (another lane converted them and rewrote the CSS url() to .webp). The machine check reads either format, matching the basename with a dot, and fetches gemrush-frame.webp.
 - A stray file may sit at the filesystem root, /machine-run10.log, from a shell redirect with an unset variable. Removing it was refused by the safety check, so a person should delete it.
