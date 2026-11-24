@@ -905,6 +905,14 @@ const scenarios = {
     t.check('with the unplayed filter on it says "7 of 9 mini-games"', ((await line()) || '').trim() === '7 of 9 mini-games', await line());
   },
 
+  async lastfivenewest(t) {
+    // The Last five cell lists the newest score first: seeded [9, 4] (9 the older) reads "4 · 9".
+    const page = await t.page({ seed: { arcade: { best: { whack: 9 }, plays: 2, counts: { whack: 2 }, recent: { whack: [9, 4] }, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    const cell = ((await page.locator('tr[data-id="whack"] td.pg-recent').textContent()) || '').trim();
+    t.check('the newest score comes first', cell === '4 · 9', cell);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
