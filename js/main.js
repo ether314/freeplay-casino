@@ -33,6 +33,7 @@ import * as audio from './audio.js';
 import { setTrack, duck, trackFor } from './audio.js';
 import * as blackjack from './games/blackjack.js';
 import * as roulette from './games/roulette.js';
+import * as rouletteBoost from './games/roulette-boost.js';
 import * as dice from './games/dice.js';
 import * as crash from './games/crash.js';
 import * as crashBoost from './games/crash-boost.js';
@@ -63,6 +64,7 @@ import * as baccarat from './games/baccarat.js';
 import * as gemstack from './games/gemstack.js';
 import * as coinpusher from './games/coinpusher.js';
 import * as craps from './games/craps.js';
+import * as crapsBoost from './games/craps-boost.js';
 import * as gembreaker from './games/gembreaker.js';
 import * as threecard from './games/threecard.js';
 import * as pachinko from './games/pachinko.js';
@@ -257,6 +259,7 @@ const GAMES = [
   { id: 'vaultrush', name: 'Vault Rush', cat: 'slots', blurb: 'Hold & Win respins · 4 jackpots', mod: vault3d, art: lobby.artVault },
   { id: 'blackjack', name: 'Blackjack', cat: 'table', blurb: '6 decks · pays 3:2 · double down', mod: blackjack, art: lobby.artBlackjack },
   { id: 'roulette', name: 'European Roulette', cat: 'table', blurb: 'Single zero · all the classic bets', mod: roulette, art: lobby.artRoulette },
+  { id: 'rouletteboost', name: 'European Roulette Boost', cat: 'bonus', blurb: 'Player-favored · single zero · 102% return', mod: rouletteBoost, art: lobby.artRoulette },
   { id: 'dice', name: 'Dice Roll', cat: 'table', blurb: 'Pick your odds · 1 to 100 · 96% return', mod: dice, art: lobby.artDice },
   { id: 'crash', name: 'Crash', cat: 'table', blurb: 'Cash out before it crashes · auto cash out', mod: crash, art: lobby.artCrash },
   { id: 'crashboost', name: 'Crash Boost', cat: 'bonus', blurb: 'Player-favored · cash out before it crashes · 102% return', mod: crashBoost, art: lobby.artCrash },
@@ -286,6 +289,7 @@ const GAMES = [
   { id: 'threecard', name: 'Three Card Poker', cat: 'table', blurb: 'Ante, then play or fold · ante bonus · 98% return', mod: threecard, art: lobby.artThreeCard },
   { id: 'sicbo', name: 'Sic Bo', cat: 'table', blurb: 'Three dice · small, big or a single number · 97% return', mod: sicbo, art: lobby.artSicBo },
   { id: 'craps', name: 'Craps', cat: 'table', blurb: 'Pass line · come-out and point · 98.6% return', mod: craps, art: lobby.artCraps },
+  { id: 'crapsboost', name: 'Craps Boost', cat: 'bonus', blurb: 'Player-favored · pass line · 102% return', mod: crapsBoost, art: lobby.artCraps },
   { id: 'gemstack', name: 'Gem Stack', cat: 'arcade', blurb: 'Free play · no tokens · stack the gems', mod: gemstack, art: lobby.artGemStack },
   { id: 'gembreaker', name: 'Gem Breaker', cat: 'arcade', blurb: 'Free play · breakout · break the gems', mod: gembreaker, art: lobby.artGemBreaker },
   { id: 'bingo', name: 'Bingo', cat: 'arcade', blurb: 'Free play · call the balls · complete a line', mod: bingo, art: lobby.artBingo },
@@ -495,7 +499,7 @@ const GAMES = [
   { id: 'memory', name: 'Gem Pairs', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · find the pairs · points and XP only', mod: memory, art: memory.art },
 ];
 
-const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', dice: 'lounge', crash: 'gem', crashboost: 'gem', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault', hilo: 'lounge', scratch: 'vault', plinko: 'gem', plinkoboost: 'gem', mines: 'lounge', minesboost: 'lounge', keno: 'gem', kenoboost: 'gem', slotsboost: 'gem', vaultboost: 'vault' };
+const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', rouletteboost: 'lounge', dice: 'lounge', crash: 'gem', crashboost: 'gem', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault', hilo: 'lounge', scratch: 'vault', plinko: 'gem', plinkoboost: 'gem', mines: 'lounge', minesboost: 'lounge', keno: 'gem', kenoboost: 'gem', slotsboost: 'gem', vaultboost: 'vault' };
 TRACK_FOR.hiloboost = 'lounge';
 for (const sin of SINS) TRACK_FOR[sin.id] = 'sins';
 TRACK_FOR.girls = 'gem';
@@ -515,6 +519,7 @@ TRACK_FOR.baccarat = 'banker';
 TRACK_FOR.gemstack = 'arcade';
 TRACK_FOR.coinpusher = 'arcade';
 TRACK_FOR.craps = 'lounge';
+TRACK_FOR.crapsboost = 'lounge';
 TRACK_FOR.gembreaker = 'arcade';
 TRACK_FOR.threecard = 'lounge';
 TRACK_FOR.pachinko = 'gem';

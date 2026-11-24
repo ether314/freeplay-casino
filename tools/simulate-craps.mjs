@@ -3,7 +3,7 @@
 // is won with probability w(p) / (w(p) + w(7)) once it is set, where w(7) = 6. Then 1,000,000 rounds are played through the
 // same rules as the table, as a cross-check.
 // Usage: node tools/simulate-craps.mjs
-import { playRound, PASS_LINE_RETURN } from '../js/games/craps-rules.js';
+import { playRound, PASS_LINE_RETURN, BOOST_PASS_LINE_RETURN } from '../js/games/craps-rules.js';
 
 const WAYS = { 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1 };
 const pct = (x) => (x * 100).toFixed(4) + '%';
@@ -15,6 +15,7 @@ for (const p of [4, 5, 6, 8, 9, 10]) {
 }
 console.log(`Chance of winning the pass line (exact): ${pWin.toFixed(10)}  (= 244/495 = ${(244 / 495).toFixed(10)})`);
 console.log(`Return (pays 1 to 1): ${pct(pWin * PASS_LINE_RETURN)}  house edge ${pct(1 - pWin * PASS_LINE_RETURN)}`);
+console.log(`Craps Boost return (pays 1.07 to 1): ${pct(pWin * BOOST_PASS_LINE_RETURN)}`);
 
 const N = 1_000_000;
 const die = () => Math.floor(Math.random() * 6) + 1;

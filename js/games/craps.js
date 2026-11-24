@@ -18,7 +18,14 @@ function dieEl() {
 }
 const showFace = (d, face) => d.pips.forEach((p, i) => p.classList.toggle('on', PIPS[face].includes(i + 1)));
 
+const BASE_NOTE = 'A 7 or 11 on the come-out wins; 2, 3 or 12 loses. Any other total becomes the point: roll it again before a 7 to win. Pass line pays 1 to 1, a return of 98.59% on average.';
+
 export function mount(root, ctx) {
+  return mountCraps(root, ctx, { payout: PASS_LINE_RETURN, title: 'Craps', subtitle: 'Pass line · 98.6% return', note: BASE_NOTE });
+}
+
+/** One pass-line bet at a time. `payout` is the total multiple a win returns, stake included: 2 on the base, 2.07 on the boost. */
+export function mountCraps(root, ctx, { payout, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -92,7 +99,7 @@ export function mount(root, ctx) {
     }
 
     const won = res.result === 'win';
-    const ret = won ? stake * PASS_LINE_RETURN : 0;
+    const ret = won ? stake * payout : 0;
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (won) {
@@ -116,10 +123,10 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game craps' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Craps' }), h('span', { class: 'muted small', text: 'Pass line · 98.6% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'felt craps-felt' }, h('div', { class: 'craps-dice' }, dice.map((d) => d.el)), message, log),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'PASS LINE' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'A 7 or 11 on the come-out wins; 2, 3 or 12 loses. Any other total becomes the point: roll it again before a 7 to win. Pass line pays 1 to 1, a return of 98.59% on average.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   setDice(1, 1);
