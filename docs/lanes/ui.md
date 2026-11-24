@@ -716,7 +716,8 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 
 ## Section 117 backlog (2026-11-24: the lobby broke on main for one merge, and the lane's checks ran before the newest games arrived; three regression runs on what main is now (263 tiles): every route opened for page errors, the full layout audit, and the name and return checks on the current route list; take them in order)
 
-1. **Every route opens with no page error.** Check, as written: `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` run in the
+1. **DONE 2026-11-24: every route opens with no page error.** The full smoke test (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`) over the lobby and all 263
+   tiles: 264 routes, 0 with a page error or a console error. Check, as written (kept): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` run in the
    background with `PROGRESS=<scratchpad file>`, read when it finishes. The report's count of routes with an error, and each route named, is written here.
    Any error is fixed in the file that throws, or the owning lane is named in the log.
 2. **The full layout, contrast and keyboard audit on the current route list.** Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all-audit9.txt`
@@ -1274,6 +1275,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 117 item 1 done: the full smoke over the lobby and all 263 routes has no page or console errors. Item 2 (the full audit) is running in the background.
 - 2026-11-24: Section 116 closed (shipped as 33858183). Section 117 written (a full smoke over every route for page errors; the full audit; names and returns on the current list). Starting item 1 in the background.
 - 2026-11-24: Section 116 done (light scheme: no change; forced colours: borders added; watch: lobby returns 0 mismatches, 12 unchanged; 12 px text 48 across 15 routes, all in other lanes' files). Section 117 next.
 - 2026-11-24: LOBBY WAS BROKEN ON MAIN for one merge: the games lane's spelling commit (760b4eee) made main.js reference lobby.artColorPair, which lobby.js did not export; every tile failed ('g.art is not a function'). Fixed by a one-line export in js/lobby.js (5105594b). The smoke test (tools/playtest/smoke.cjs) now always opens the lobby, so this would have failed the ship. Games lane: please keep the lobby exports in step with the entries.
