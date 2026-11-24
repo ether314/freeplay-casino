@@ -250,6 +250,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: Ace Hunt Boost's note states its 102% return
+
+- The Ace Hunt Boost screen said "The return is 96.15% on average" under a header that said 102%. The note now says 102.00%, which is the exact return at 12.26:1 (4/52 of 13.26).
+- **Change:** `js/games/acehunt-boost.js` (one line, the copy only; a minimal change from the UI lane, the games lane's file).
+- **Checked:** `node tools/ui/return-text.cjs` finds no header and note that disagree on any game screen (217 headers, 203 notes).
+
 ## UI lane: the game header's back link stays on one line at 600px
 
 - At 600px a long game title (European Roulette Boost, Cherry Scatter Boost and about twenty more) squeezed "← Lobby" into a narrow column, so "Lobby" sat alone under the arrow. The link stays on one line now, and the title wraps instead.
