@@ -1,4 +1,4 @@
-// Mixed Coins Boost: the Mixed Coins rule with a player-favoured pay: 1.04:1 profit, for a 102.00% return, exact (tools/simulate-mixedcoins.mjs).
+// Mixed Coins Boost: the Mixed Coins rule with a player-favored pay: 1.04:1 profit, for a 102.00% return, exact (tools/simulate-mixedcoins.mjs).
 import { mountMixedCoins } from './mixedcoins.js';
 import { BOOST_PAY } from './mixedcoins-math.js';
 

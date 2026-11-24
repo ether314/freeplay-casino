@@ -17,7 +17,7 @@ for (let a = 0; a < 52; a++)
         }
 console.log(`hands: ${hands.toLocaleString('en-US')}; red counts ${JSON.stringify(counts)}`);
 console.log(`Red Five return: ${((back / 100 / hands) * 100).toFixed(4)}%  (pays ${JSON.stringify(PAY)})`);
-// Player-favoured variant: the same hands on the boosted paytable.
+// Player-favored variant: the same hands on the boosted paytable.
 let boost = 0;
 for (let a = 0; a < 52; a++)
   for (let b = a + 1; b < 52; b++)

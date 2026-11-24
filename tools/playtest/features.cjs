@@ -1085,6 +1085,7 @@ const scenarios = {
     // 2. A real game: five swings, each tapped at a different moment. The gauge records where each one stopped, and the
     //    points must match the scoring function at that position, swing by swing.
     await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    t.check('the Time stat names swing 1 of 5 once the game starts', ((await page.locator('.mg-time').textContent()) || '').trim() === 'Swing 1 of 5', await page.locator('.mg-time').textContent());
     let total = 0;
     const stops = [];
     let prev = null;

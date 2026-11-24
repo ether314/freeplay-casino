@@ -1,4 +1,4 @@
-// Card Run Boost: the Card Run rule with a player-favoured payout: a run pays 31.02:1, for a 102% return
+// Card Run Boost: the Card Run rule with a player-favored payout: a run pays 31.02:1, for a 102% return
 // (tools/simulate-cardrun.mjs).
 import { mountCardRun } from './cardrun.js';
 import { BOOST_PAY } from './cardrun-math.js';

@@ -22,7 +22,7 @@ export function mount(root, ctx) {
   });
 }
 
-/** Shared by Pick Three of Ten (96%) and its player-favoured variant: same numbers and draw, different pays and labels. */
+/** Shared by Pick Three of Ten (96%) and its player-favored variant: same numbers and draw, different pays and labels. */
 export function mountPickThree(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;

@@ -4,7 +4,7 @@
 import { valueOf } from './thirteen-math.js';
 
 export const BOOST_PAY = 1.21;
-// Player-favoured variant: 1.21 gives exactly 102%: 1.02 × 2652 ÷ 1224 − 1 = 1.21.
+// Player-favored variant: 1.21 gives exactly 102%: 1.02 × 2652 ÷ 1224 − 1 = 1.21.
 export const PAY = 1.08;
 
 /** True when the two values add up to 15 or more. */

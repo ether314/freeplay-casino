@@ -15,4 +15,4 @@ for (const a of STRIP)
 console.log(`reel stops: ${n} (${STOPS} per reel)`);
 console.log(`winning stops: ${wins} (${((wins / n) * 100).toFixed(3)}%)`);
 console.log(`Triple Seven return: ${((back / 100 / n) * 100).toFixed(4)}%`);
-console.log(`Triple Seven Boost return: ${(rtpFor(BOOST_PAY) * 100).toFixed(4)}%  (player-favoured paytable, same strips)`);
+console.log(`Triple Seven Boost return: ${(rtpFor(BOOST_PAY) * 100).toFixed(4)}%  (player-favored paytable, same strips)`);

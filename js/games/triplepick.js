@@ -22,7 +22,7 @@ export function mount(root, ctx) {
   });
 }
 
-/** Shared by Triple Pick (96%) and its player-favoured variant: same dice and rule, different pay and labels. */
+/** Shared by Triple Pick (96%) and its player-favored variant: same dice and rule, different pay and labels. */
 export function mountTriplePick(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;

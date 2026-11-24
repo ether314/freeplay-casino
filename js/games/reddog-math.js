@@ -7,7 +7,7 @@
 /** Profit multiple by gap (ranks strictly between the two cards, 1 to 11). The stake comes back on a win. */
 export const SPREAD = [0, 3.5, 1.95, 1.17, 0.78, 0.59, 0.39, 0.29, 0.2, 0.16, 0.12, 0.08]; // index = gap; index 0 unused
 export const SAME_RANK = 5;
-// Player-favoured spread: about 102% (tuned in tools/simulate-reddog.mjs).
+// Player-favored spread: about 102% (tuned in tools/simulate-reddog.mjs).
 export const BOOST_SPREAD = [0, 3.5, 2.2, 1.32, 0.88, 0.67, 0.44, 0.33, 0.23, 0.18, 0.14, 0.09];
 export const BOOST_SAME_RANK = 5.7; // with BOOST_SPREAD: 102.0748%
 

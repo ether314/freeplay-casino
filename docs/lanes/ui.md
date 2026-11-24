@@ -1224,8 +1224,18 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
    each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a
    measurement or recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from `coinmatch3boost`.** DONE 2026-11-24 (bigdieboost, bothbigboost, doubleheadsboost, majoritycoinsboost, odddieboost, tripleheadsboost): clean. The printed cursor is `bothbigboost`. Check, as written: the same bar at desktop width, with the same measures first.
-3. **A full `audit all` after the laps, one run at a time.** Check: `node tools/ui/audit.cjs all --report <scratchpad>/allN.txt` with a new
+3. **A full `audit all` after the laps, one run at a time.** DONE 2026-11-24: ALL clean on the settled tree (layout 261 screens, contrast 526,
+   keyboard 262; `DONE exit=0`), run alone in the foreground. Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/allN.txt` with a new
    report name and no other audit running (`ps` shows none). The check is clean on `DONE exit=0`.
+
+## Laps backlog 4 (2026-11-24: the laps continue from `doublesboost`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `doublesboost`.** Check: `shots --after doublesboost --count 6 --widths 390 --out <scratchpad>/lap56`; each first
+   screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a
+   measurement or recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone in the foreground** (the check in Laps backlog 3, item 3). A run that overlaps another is not
+   counted, and the report name is new each time.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -1490,6 +1500,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 - 2026-11-23: Review lap 33 (bigdie, bothbig, doubleheads, majoritycoins, odddie, tripleheads; 390 px): clean. Cursor moved to `bothbig`. Section 29 done. Item 2 (lobby middle widths): the tiles read as title, blurb, ENTER from 850 to 1040 px and the ENTER buttons are level. Found: the filter chips at 760 to 850 px left "Free play · 18" alone on the second row (four on the first). Fixed: from 481 to 899 px the filters are the same two-column grid as the phones, with "All games" on its own line (`@media (min-width: 481px) and (max-width: 899px)`, `css/app.css`). Measured: from 390 to 899 px every row has two or three chips and the last row is never single; from 900 px all five share one row. Section 30 written. CORRECTION, same day: the first version of the brace change broke the 560 px block (the ENTER and touch-target rules applied only from 481 to 899 px; the audit found 42 px targets at 320 and 390 px). It was committed and the ship was started, but the ship stopped on a merge conflict, so main never had it. The brace is fixed in f4d98a7, and the full audit at 390 px is clean on 252 layout, 254 contrast and 253 keyboard screens. The earlier line 'quick lobby audit clean' was wrong: the check was piped into `tail`, which hid its exit code.
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
 - 2026-11-24: the laps block (formerly 'Section 109 backlog' here) is not numbered now: another session closed its own Section 109 (landmarks, toasts) and is at Section 112. The laps start from `dicethirteenboost`.
+- 2026-11-24: Laps backlog 4 written (from `doublesboost`). The next session starts from it.
+- 2026-11-24: laps 3 item 3 done: the full audit alone in the foreground is clean on the settled tree (layout 261, contrast 526, keyboard 262; DONE exit=0).
 - 2026-11-24: laps 3 continued: the phone lap from bothbigboost (six screens, clean; printed cursor samehalfboost) and the desktop lap from samehalfboost (six screens, clean; printed cursor doublesboost). The laps continue from `doublesboost`.
 - 2026-11-24: laps 3 items 1 and 2 done again: the phone lap from cherryscatterboost (six screens, clean; printed cursor coinmatch3boost) and the desktop lap from coinmatch3boost (six screens, clean; printed cursor bothbigboost). Laps continue from `bothbigboost`.
 - 2026-11-24: laps 3: the phone lap from dicerun (six screens, clean; printed cursor starpair) and the desktop lap from starpair (six screens, clean; printed cursor cherryscatterboost). The laps continue from `cherryscatterboost`.

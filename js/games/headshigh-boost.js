@@ -1,4 +1,4 @@
-// Heads and High Boost: the Heads and High rule with a player-favoured pay: 3.08:1 profit, for a 102.00% return, exact (tools/simulate-headshigh.mjs).
+// Heads and High Boost: the Heads and High rule with a player-favored pay: 3.08:1 profit, for a 102.00% return, exact (tools/simulate-headshigh.mjs).
 import { mountHeadsandHigh } from './headshigh.js';
 import { BOOST_PAY } from './headshigh-math.js';
 

@@ -2,7 +2,7 @@
 // 216 rolls total 15 or more, so the return is 20/216 × 10.37 = 96.02%. Pure functions only, so tools/simulate-hightotal.mjs can
 // enumerate all 216 rolls.
 export const PAY = 9.37;
-// Player-favoured variant: 10.02:1 profit, for a 102.00% return, exact.
+// Player-favored variant: 10.02:1 profit, for a 102.00% return, exact.
 export const BOOST_PAY = 10.02;
 export const THRESHOLD = 15;
 

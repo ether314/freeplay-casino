@@ -9,7 +9,7 @@ export const STOPS = STRIP.length; // 20
 // Profit multiple per win (the stake comes back as well). Three of a kind pays by symbol; a lone cherry on the first
 // reel pays 3:1 when the row is not three cherries.
 export const PAY = { seven: 200, bar: 25, bell: 15, cherry: 10, firstCherry: 3 };
-// Player-favoured variant: a richer cherry and bell, for a 102.05% return (see rtpFor).
+// Player-favored variant: a richer cherry and bell, for a 102.05% return (see rtpFor).
 export const BOOST_PAY = { seven: 200, bar: 25, bell: 16, cherry: 17, firstCherry: 3 };
 
 /** Profit multiple for three symbols (null = blank). Returns 0 for a losing row. */

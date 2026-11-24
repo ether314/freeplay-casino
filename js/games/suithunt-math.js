@@ -2,7 +2,7 @@
 // the stake back as well. Any other card loses. Exact return: 13/52 × 3.84 = 96%. Pure functions only, so
 // tools/simulate-suithunt.mjs can check every card for every suit.
 export const PAY = 2.84;
-// Player-favoured variant: 3.08:1 profit, for a 102.00% return, exact.
+// Player-favored variant: 3.08:1 profit, for a 102.00% return, exact.
 export const BOOST_PAY = 3.08;
 export const SUITS = ['spades', 'hearts', 'diamonds', 'clubs'];
 

@@ -1,4 +1,4 @@
-// Just One Big Boost: the Just One Big rule with a player-favoured pay: 1.3:1 profit, for a 102.00% return, exact (tools/simulate-justonebig.mjs).
+// Just One Big Boost: the Just One Big rule with a player-favored pay: 1.3:1 profit, for a 102.00% return, exact (tools/simulate-justonebig.mjs).
 import { mountJustOneBig } from './justonebig.js';
 import { BOOST_PAY } from './justonebig-math.js';
 

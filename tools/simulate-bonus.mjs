@@ -1,4 +1,4 @@
-// Exact checks for the Player-favoured games (these return more than 100% on average, by design).
+// Exact checks for the Player-favored games (these return more than 100% on average, by design).
 // Uses the same formulas as js/games/boost-dice.js (dice at 1.02), coinflip.js and wheel.js.
 const pct = (x) => (x * 100).toFixed(3) + '%';
 

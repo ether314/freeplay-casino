@@ -2,7 +2,7 @@
 // other card loses. Exact return: 4/52 × 12.5 = 96.1538%. Pure functions only, so tools/simulate-acehunt.mjs can check
 // every card.
 export const PAY = 11.5;
-// Player-favoured variant: 12.26:1 profit, for a 102.00% return, exact.
+// Player-favored variant: 12.26:1 profit, for a 102.00% return, exact.
 export const BOOST_PAY = 12.26;
 
 /** True for an ace. A card is 0..51; rank = card % 13, and rank 12 is the ace. */
