@@ -125,6 +125,20 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: the Pick a Box and dice stages sit in the middle, and the balance toast says ₿
+
+- **Desktop:** at 1280px the Pick a Box grid and the pays panel of Two Dice, Dice, Coin Flip, Over or Under, Suit Hunt and Wheel sat
+  on the left of the page while the controls under them were centred. They are centred now. Phone widths are unchanged.
+- **Copy:** the "Not enough dollar tokens for that bet." message in 94 games now reads "Not enough ₿ for that bet.", the same currency
+  as the balance and the chips. The Arcade and Progress pages say "your balance" where they said "dollar tokens".
+- **Change:** `css/scene.css` (the centring), `js/games/*.js` (one message string each), `js/features/arcade.js` and
+  `js/features/progress.js` (three lines of copy).
+- **Checked:** the layout audit is clean at 320, 390 and 1280px on the eight routes whose layout changed and two others (Ace First,
+  Big Die). Six 1280px screens were read by eye before the fix (Lucky Five, Pick a Box, Pick a Box Boost, Red Dog, Triple Seven
+  Boost, Two Dice).
+- **Not checked:** the low-balance message itself, which shows only on a bet the balance cannot cover, was not seen on screen. A person
+  should read the Arcade and Progress lines on a phone.
+
 ## UI lane: follow-up fixes from the review laps (the casino look, continued)
 
 - **Dialogs:** Tab and Shift+Tab stay inside an open dialog ("Your numbers", the Paytables; it let focus reach the page behind it), and
