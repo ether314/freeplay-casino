@@ -742,6 +742,27 @@ async function main() {
     `not arcade: ${notArcade.join(', ')}; unnamed: ${unnamed.join(', ')}`,
   );
 
+  // 37. The week calendar, for every day of 2026: weekStart is a Monday, daysLeftInWeek counts 7 on a Monday down to 1 on a
+  // Sunday, and nextWeekStart is seven days after weekStart. Dates are read and written in local time, as the game does.
+  const calendar = await import(pathToFileURL(path.join(JS, 'features', 'weekly.js')).href);
+  const calendarProblems = [];
+  for (let i = 0; i < 365; i++) {
+    const at = new Date(2026, 0, 1 + i, 12); // noon, so no time-zone shift can move the day
+    const start = calendar.weekStart(at);
+    const startDay = new Date(`${start}T12:00:00`);
+    if (startDay.getDay() !== 1) calendarProblems.push(`${start} is not a Monday`);
+    const expectedNext = new Date(startDay);
+    expectedNext.setDate(expectedNext.getDate() + 7);
+    if (calendar.nextWeekStart(at) !== ymd(expectedNext)) calendarProblems.push(`next week after ${ymd(at)}`);
+    const expectedLeft = at.getDay() === 0 ? 1 : 8 - at.getDay(); // Monday 7, Tuesday 6 … Saturday 2, Sunday 1
+    if (calendar.daysLeftInWeek(at) !== expectedLeft) calendarProblems.push(`days left on ${ymd(at)}`);
+  }
+  check(
+    'the week calendar agrees for every day of 2026: Monday starts, days left, and the next week',
+    calendarProblems.length === 0,
+    calendarProblems.slice(0, 4).join('; '),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }
