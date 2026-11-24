@@ -995,6 +995,10 @@ function route() {
   store.setCurrentGame(game ? game.id : null);
   setTrack(trackFor(game ? game.id : '', TRACK_FOR[game ? game.id : page ? (page === arcadePage || page === lobby.playMoney ? 'lobby' : 'progress') : 'lobby']));
   window.scrollTo(0, 0);
+  // a change of screen leaves no focused control: focus moves to the new screen's heading, or to the screen (section 110)
+  const target = view.querySelector('h1') || view;
+  if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+  target.focus({ preventScroll: true });
 }
 window.addEventListener('hashchange', route);
 // the first control on the page: a keyboard player can skip the header and reach the first game tile (or the screen)

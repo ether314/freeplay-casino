@@ -203,6 +203,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `css/scene.css` (the `.art-bj .mini-card` edge and sheen, at the end of the file).
 - Checked: `node tools/ui/audit.cjs --ids blackjack --widths 320,390` is clean; the contrast audit is clean across 508 screens.
 
+## Art lane: the Gem Rush reels send phones a lighter symbol copy
+
+- On a 3x phone the reel symbols now load a 192 px copy (about 13 to 26 KB each) instead of the 288 px one, which carried 1.7 times the pixels the screen can show. The 2x desktop and the 384 px file are unchanged.
+- Change: `tools/assets/tile-sprites.sh` (writes the 192 px copies), `assets/symbols-3d/webp/*-192.webp` (new), `js/games/slots.js` (the reel cell's srcset and sizes).
+- Checked: `tools/assets/check-sharpness.cjs` at 3x on a 390 px phone (192 px at 1.12) and at 2x on a 1280 px desktop (384 px at 1.31); nothing is soft.
+
 ## Art lane: the lobby's symbol tiles fit their art at phone and tablet widths
 
 - On the coin tiles (Coin Match Three, Coin Pattern, Majority Coins, Pick a Coin, Triple Heads, Exactly Two and Cherry Scatter's kin), the three symbols overhung the picture's box by up to 14 px between 481 and 849 px, and by 7 px at 320 px. Their pictures are now capped in the box's own units, so they fit at every width from 320 to 1280 px.
@@ -296,6 +302,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - A winning Lucky Seven shows a warm gold halo behind it, the same mechanism as the crown's halo and the star's burst. Built with ImageMagick from the existing seven sprite (`tools/assets/gemrush-seven.sh`, `assets/symbols-3d/webp/seven-halo*.webp`). Only the winning sevens switch; a resting seven is unchanged.
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
+
+## UI lane: focus goes to the new screen when a game opens or the lobby returns
+
+- After opening a game (or going back to the lobby) with the keyboard, focus used to be lost to the top of the page. It now lands on the screen's heading, so the next Tab continues from the new screen. Every arcade game's title is also a level-one heading now.
+- **Change:** `js/main.js` (the router focuses the screen's heading), `js/minigames/frame.js` (the arcade title's role), `css/app.css` (no outline on that programmatic focus).
+- **Checked:** focus reads the game's name after opening it, and the lobby's heading after the Lobby link; the layout audit is clean on Dice, Whack-a-Gem and the lobby.
 
 ## UI lane: screen readers announce toasts and the result lines
 
