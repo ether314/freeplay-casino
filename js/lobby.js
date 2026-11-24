@@ -236,7 +236,7 @@ export function mount(root, ctx) {
     const best = store.getState().arcade?.best?.[g.id];
     if (best == null) return null;
     // Lockpick's pill names the guesses behind the best ("Best 80 · 3 guesses"); the other games show the score alone.
-    const guesses = g.id === 'lockpick' ? bestNote(g.id, best).replace(/^ \(|\)$/g, '') : '';
+    const guesses = g.id === 'lockpick' || g.id === 'memory' ? bestNote(g.id, best).replace(/^ \(|\)$/g, '') : '';
     return h('span', { class: 'tile-best', text: `Best ${best.toLocaleString('en-US')}${guesses ? ` · ${guesses}` : ''}` });
   };
   // A tile's art (its pictures are a few dozen elements) is built when the tile nears the screen, not all 263 at once (section 120).
