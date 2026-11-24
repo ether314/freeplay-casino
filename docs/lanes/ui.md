@@ -38,14 +38,14 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 24 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 27 from `stardouble`** (the same check as the standing item 2: `shots --after stardouble --count 6`).
+1. **Review lap 28 from `tworeel`** (the same check as the standing item 2: `shots --after tworeel --count 6`).
 2. **Roulette's bets on a 768 px laptop: keep the decision, check it again if the layout changes.** DECIDED 2026-11-23: European
    Roulette keeps its wheel (350 px) and its table (302 px); the Spin button is at 940 to 1000 px on a 768 px screen, so the page
    scrolls once. The alternatives were a 200 px wheel, or the bet table zoomed to 80% (its spots would drop under 44 px); both make the
    game harder to use than one scroll. Revisit only if the games lane moves the chips and Spin beside the table.
-3. **Full audit at the default widths after the Dice Roll change.** Check: `node tools/ui/audit.cjs all --report FILE` is clean.
+3. **Full audit at the default widths after the Dice Roll change.** DONE 2026-11-23: clean on 247 layout, 498 contrast and 248 keyboard screens.
 
-Review cursor: stardouble
+Review cursor: tworeel
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -333,6 +333,7 @@ Review cursor: stardouble
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 27 (rising, risingboost, stardoubleboost, twin, twinboost, tworeel; 390 px): clean except the game prompt. Twin Cards left "rank." alone on its last line, and the same happens in 45 of 220 games' prompts (`.dice-message`, shared). `.dice-message { text-wrap: balance }` in `css/app.css`: 0 of 220 after. Cursor moved to `tworeel`. Layout audit clean on twin, overunder, gemswap and dice at 320 and 390 px.
 - 2026-11-23: Section 23 done. Dice Roll's Roll above the fold at 1366 by 768: it was 77 px below; the Roll button's bottom is now 757 px. On screens 820 px tall or less and 900 px wide or more, the roll number is 56 px and the felt and screen gaps are tighter (`@media (min-width: 900px) and (max-height: 820px)` in `css/app.css`); taller screens keep the game's sizes, and 390 px is unchanged. Picture still reads. Roulette: decided, not changed (section 24 item 2). Layout audit clean on dice and roulette at 320, 390, 1280 and 1366 px. Section 24 written.
 - 2026-11-23: Review lap 26 (acehunt, bellbonus, doubles, stardouble, suithunt, wildtriple; 390 px): clean. Cursor moved to `stardouble`. Full `all` at the default widths: clean (246 layout, 496 contrast, 247 keyboard). Section 22 done (item 2 recorded as decisions, the two known limits above). Section 23 written.
 - 2026-11-24: Section 34 done: the full audit all is clean (layout 246, contrast 496, keyboard 247; DONE exit=0). Section 35 written (the next phone lap from kenoboost, the Jump back in strip at 320 px, the sound panel on desktop).
