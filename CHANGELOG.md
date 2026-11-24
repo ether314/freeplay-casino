@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## UI lane: the Baccarat road odds no longer leave a lone "1" on a line
+
+- On phones, a road cell's odds ("pays 0.95 to 1") wrapped the final "1" onto a line of its own, in Baccarat and Baccarat Boost. The two lines now balance, so the break falls between "pays 0.95" and "to 1".
+- **Change:** `css/app.css` (one rule: `text-wrap: balance` on `.bac-zone-odds`). The games lane's `css/baccarat.css` is unchanged.
+- **Checked:** at 390 px the odds now measure two lines (59 px and 33 px) where the second held only the "1". The phone review lap of six routes (Baccarat, Baccarat Boost, Horse Race Boost, Three Card Poker, Three Card Poker Boost, Sic Bo) found nothing else to change.
+
 ## Art lane: the blackjack table has no hard edge at its top
 
 - A faint line ran across the top of the blackjack table at phone widths. The warm glow sprites behind the table sat too high and were cut off by the top of the 3D view.
