@@ -36,15 +36,15 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 33 backlog, 2026-11-23 (each item names its check)
+## Section 34 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 37 from `bothblack`** (the same check as the standing item 2: `shots --after bothblack --count 6`).
-2. **The lobby at 1280 by 800, screenshot.** Check: `shots --ids lobby --widths 1280 --folds 1`: the hero, the daily card and the
-   progress card share their column edges, and the filter row and the first tiles have no clipped text.
-3. **Full audit at 768 px.** Check: `node tools/ui/audit.cjs all --widths 768 --report FILE` is clean (last run at 768 was before the
-   tile-title and filter-chip changes of section 29 and 30).
+1. **Review lap 38 from `facepick`** (the same check as the standing item 2: `shots --after facepick --count 6`).
+2. **Full audit at 1366 px.** Check: `node tools/ui/audit.cjs all --widths 1366 --report FILE` is clean.
+3. **REVIEW.md, the UI items.** DONE 2026-11-23: the phone-width item is ticked with the current audit numbers (256 layout screens clean
+   at 320 and 390 px); the real-phone tap feel stays an open line for a person. Blackjack's "table could be larger" (REVIEW.md) is a judgement
+   for the owner; the felt is 366 by 275 px at 390 px (fits, and the bet controls are below it).
 
-Review cursor: bothblack
+Review cursor: facepick
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -444,6 +444,7 @@ Review cursor: bothblack
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 37 (bothblackboost, facepick, pickcard, pickcardboost, pickcoin, pickcoinboost; 390 px): clean. Cursor moved to `facepick`. Section 33 done: the lobby at 1280 by 800 (hero, daily and progress cards share their edges, nothing clipped); the full audit at 768 px is clean (256 layout, 258 contrast, 257 keyboard). REVIEW.md: the phone-width item was out of date (it cited 91 and 99 screens and a roulette, keno and lottery state from before the 44px work); it is updated to the current audit results and ticked, and the real-phone tap feel stays open. Section 34 written.
 - 2026-11-23: Review lap 36 (bothblack, dicethirteen, dicethirteenboost, loneoneboost, nosix, smalldoubles; 390 px): clean. Dice Thirteen Boost's exact-13 chips sit 10 px below the picture (the picture-spacing rule covers them). Cursor moved to `bothblack`. Section 32 done: full audit at 320 px clean (256 layout, 258 contrast, 257 keyboard); full audit at the default widths clean (256 layout, 516 contrast, 257 keyboard). Section 33 written.
 - 2026-11-23: Review lap 35 (doubleace, doubleaceboost, flushthree, flushthreeboost, quadheads, quadheadsboost; 390 px): clean. Chips at 320 and 360 px: rows of two or three, no single last-row chip. Full `all` at 1440 px: clean (254 layout, 256 contrast, 255 keyboard). Section 31 done. Section 32 written. The weekly usage limit reset during this section; no pause file was written, and the work resumed from the notes.
 - 2026-11-23: Review lap 34 (allsame, anypair, eitherbig, justonebig, loneone, mixedcoins; 390 px): clean. Cursor moved to `allsame`. Section 30 done: the filter chips have no single chip on a last row from 390 to 1280 px (rows of 2 or 3 from 390 to 899; one row of five from 900 px); the full audit at 900 px is clean (252 layout, 254 contrast, 253 keyboard). Section 31 written.

@@ -66,15 +66,14 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 ## Visual polish (no full pass has been done)
 
-- [ ] Phone width (390px): every new game screen fits without sideways scrolling.
-      UI lane, headless Chromium (the only check so far; not a real phone, not a person):
-      - Current `main`: all 91 game screens have no sideways overflow at 390px, and all 99 at 320px.
-      - The lobby, top bar, sound panel, Your numbers and Paytable dialogs are clean from 320px to 1280px.
-      - European Roulette: the betting grid scales to fit phones (its cells are small, 22 to 28px wide).
-      - Keno cells are 38px at 390px (80 numbers in 8 columns); they cannot reach 44px without a scrolling board.
-      - Lottery numbers stay at 42px, because 44px would not fit 320px.
-      - Under 44px, owned by the games lane's stylesheets: roulette spots, keno and lottery cells.
-      Not yet checked on a real phone (an open check, not a gate): tap feel for all of the above.
+- [x] Phone width (390px): every game screen fits without sideways scrolling.
+      UI lane, headless Chromium, `node tools/ui/audit.cjs all` on 2026-11-23: 256 layout screens clean at 320px and 390px (the lobby
+      and every game), and no finding at 1280px or 1440px. Not a real phone: see the open tap-feel line below.
+      - The lobby, top bar, sound panel, Your numbers and Paytable dialogs are clean at every width from 320px to 1440px.
+      - Keno cells are 45px or more at every phone width from 320px to 561px; lottery numbers are 44px or more from 320px to 480px.
+      - European Roulette's phone layout is a vertical table with 44px bets (320px to 560px).
+      - The phone-width check runs against the audit's own rules, which are listed in `docs/lanes/README.md` ("Layout audit").
+- [ ] Phone tap feel (an open check, not a gate): a person on a real phone taps the game controls above and says whether they feel right.
 - [x] The 3D and flat symbol art on Gem Rush 3D HD looks deliberate: checked by the art lane in the game (`screenshots/gem-hd-polished.png`). The HD reels use the same gold and gem finish throughout.
 - [ ] The ₿ symbol renders on a real phone and on Windows and macOS (it showed correctly in headless Chromium on Linux, with a fallback font).
       Check the chips, the balance and the coin icon read as a currency mark.
