@@ -1769,6 +1769,8 @@ export function duckMusicFor(ms) {
   }, ms);
 }
 export const musicGain = () => (musicBus ? musicBus.gain.value : null);
+/** The loops still playing, each with its bus gain (for tests of the fades): the new loop, and any loop still fading out. */
+export const trackState = () => instances.map((i) => ({ name: i.name, stopping: i.stopping, gain: +i.bus.gain.value.toFixed(3) }));
 export function duck(on) {
   ducked = !!on;
   if (master) master.gain.setTargetAtTime(state.vol * 0.9 * (ducked ? 0.25 : 1), ctx.currentTime, 0.15);

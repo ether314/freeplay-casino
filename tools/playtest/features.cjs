@@ -918,6 +918,16 @@ const scenarios = {
     t.check('a second click reverses it, so Whack-a-Gem comes first', (await first()) === 'whack', String(await first()));
   },
 
+  async rowcount(t) {
+    // The Arcade table's line says how many games it lists; with the unplayed filter on it says how many are shown.
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 2, counts: { whack: 1, stack: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    const line = () => page.locator('.arcade-count').textContent();
+    t.check('with no filter the line says "9 mini-games"', ((await line()) || '').trim() === '9 mini-games', await line());
+    await page.locator('.arcade-unplayed').check();
+    t.check('with the unplayed filter on it says "7 of 9 mini-games"', ((await line()) || '').trim() === '7 of 9 mini-games', await line());
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1811,6 +1821,18 @@ const scenarios = {
     await open(page, t.base, '#/arcade');
     const text = ((await page.locator('.arcade-group').textContent()) || '').trim();
     t.check('three arcade unlocks show "Arcade 3 of 15 achievements."', text === 'Arcade 3 of 15 achievements.', text);
+  },
+
+  async chestcardweek(t) {
+    // The lobby card's chest line adds this week's count once there is one: "Chest waiting: 10 to 50 XP · 3 this week".
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, games: [], claimed: [], chests: 3 } } });
+    await open(page, t.base, '#/');
+    const line = ((await page.locator('.pg-chest-card').textContent()) || '').trim();
+    t.check('three chests this week show on the card', line === 'Chest waiting: 10 to 50 XP · 3 this week', line);
+    const none = await t.page();
+    await open(none, t.base, '#/');
+    t.check('no chests this week adds no count', ((await none.locator('.pg-chest-card').textContent()) || '').trim() === 'Chest waiting: 10 to 50 XP');
   },
 
   async dailybonus(t) {
