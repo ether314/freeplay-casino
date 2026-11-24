@@ -58,7 +58,7 @@ export function mountLucky5(root, ctx, { pay, title, subtitle, note }) {
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
     const wager = bet * 3;
-    if (!store.placeBet(wager)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(wager)) return toast('Not enough ₿ for that bet.');
     busy = true;
     const stake = bet;
     paint();

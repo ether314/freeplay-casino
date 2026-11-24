@@ -36,14 +36,14 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 28 backlog, 2026-11-23 (each item names its check)
+## Section 29 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 32 from `pairparity`** (the same check as the standing item 2: `shots --after pairparity --count 6`).
-2. **The tile title band at its edges.** Check: at 899, 900, 1180 and 1181 px no tile title runs to three lines and every row's PLAY
-   buttons are level (the measurement in `$scratchpad/titles.cjs`, widths changed). The band is `(min-width: 900px) and (max-width: 1180px)`.
-3. **Full audit at 1280 px.** Check: `node tools/ui/audit.cjs all --widths 1280 --report FILE` is clean.
+1. **Review lap 33 from `twinorsuitboost`** (the same check as the standing item 2: `shots --after twinorsuitboost --count 6`).
+2. **The lobby's middle widths, screenshot.** Check: `shots --ids lobby --widths 850,1040 --folds 2`: the tiles read as title, blurb,
+   then ENTER, the titles sit on one or two lines, and the ENTER buttons are level across each row.
+3. **Full audit at 1366 px.** Check: `node tools/ui/audit.cjs all --widths 1366 --report FILE` is clean.
 
-Review cursor: pairparity
+Review cursor: twinorsuitboost
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -368,8 +368,35 @@ Review cursor: pairparity
    same. The chip label is ₿ now in all 94 (`js/games/`, one token each: cross-lane, minimal, noted in the commit); Two Dice's "FOR A $1
    STAKE" label too. The audit's copy check now reports a dollar amount on any screen as well as "play money" (it caught Two Dice
    before the fix). Layout audit clean on 250 game screens and the lobby. The printed cursor is `fivecard`; the review cursor is `penalty`.
-3. **A full `audit all` after the two laps.** TODO: run in the background after the chip change (the layout audit is clean; contrast and
-   keyboard are not yet run on this change).
+3. **A full `audit all` after the two laps.** DONE 2026-11-24: clean (layout 251 screens, contrast 506, keyboard 252; DONE exit=0).
+
+## Section 41 backlog (2026-11-24: the phone lap from `penalty` and the desktop lap after it; take them in order)
+
+1. **Review lap at 390 px from `penalty`.** DONE 2026-11-24 (fivecard, fivecardboost, triple, pachinko, coinpusher, gemswap): clean.
+   The review cursor is `triple`.
+2. **Review lap at 1280 px from `triple`.** DONE 2026-11-24 (pickbox, pickboxboost, twodice, lucky5, tripleboost, reddog). Two faults,
+   both fixed in `css/scene.css` (commit dff0eac): the Pick a Box grid sat at x 138 while the controls under it centre at x 640, and the
+   pays panel of Two Dice, Dice, Coin Flip, Over or Under, Suit Hunt and Wheel did the same (measured at 1280 px). Both centre at 640 now;
+   phone widths are unchanged. The review cursor is `reddog`. (The summary had said `twodice`; the shots tool's route order and its
+   printed next cursor both say `reddog`, the last of the six.)
+3. **Any other currency or money wording.** DONE 2026-11-24: the copy check is clean on every screen, and the Paytable and the stats
+   dialog show only ₿. The source had two more kinds the copy check cannot see: the "Not enough dollar tokens for that bet." message in
+   94 games (it appears on no audited screen), and three lines on the Arcade and Progress pages. They now read "Not enough ₿ for that
+   bet." and "your balance" (commit dff0eac, one line per file, cross-lane). The only "dollar" words left are in code comments.
+
+## Section 42 backlog (2026-11-24: the phone lap from `reddog`, the desktop lap after it, and two checks for the currency fix; take them in order)
+
+1. **Review lap at 390 px from `reddog`.** Check: `shots --after reddog --count 6 --widths 390 --out <scratchpad>/lap29`; each first
+   screen looked at; any clipped control, misplaced button, lone-word plaque or currency wording fixed with a measurement or recorded here.
+   The review cursor moves to the last screen looked at.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width. Where a stage looks off-centre, measure
+   its centre against the `.bj-panel` centre (the controls under it) before changing it, and fix it with a rule scoped to that game.
+3. **A check for the low-balance message.** Check: a committed headless script `tools/playtest/low-balance-toast.cjs` that opens a bet game
+   with a balance below its stake (the balance is in the `freeplay.v1` key of `localStorage`; see `js/store.js`), presses Deal, and asserts
+   that the message reads "Not enough ₿ for that bet." and has no "dollar" in it. It runs in under two minutes and exits 1 on a miss.
+4. **A source check for money wording.** Check: a `source` mode in `tools/ui/audit.cjs` scans the string literals in `js/` (comments
+   ignored) for "dollar" and "play money", and exits 1 on any hit. It is clean on the current tree, and a scratch copy with one probe
+   string exits 1.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -386,6 +413,11 @@ Review cursor: pairparity
 
 ## Log (one line per pass)
 
+- weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 41 done: the phone lap from penalty (six screens, clean; cursor `triple`), then the desktop lap from `triple` (six screens; cursor `reddog`). Found: the Pick a Box grid and the dice pays panels sat in the left column at 1280 px, now centred in `css/scene.css`; the "dollar tokens" message in 94 games and three copy lines now say ₿ or "your balance" (commit dff0eac, cross-lane, one line each). Layout audit clean on 10 routes at 320, 390 and 1280 px. Section 42 written (the phone lap from `reddog` is next).
+
+- 2026-11-23: Review lap 32 (luckyseven, luckysevenboost, oddtotal, pairparityboost, twinorsuit, twinorsuitboost; 390 px): clean. Cursor moved to `twinorsuitboost`. Section 28 item 1 done. Item 2 (tile band edges): the 12 px padding band reached only 1180 px and the tiles below 850 px are three columns of about 256 to 268 px, so the titles ran to three or four lines at 899 px (69 titles) and 900 px (26). Fixed: the lobby tile's title takes the full width and ENTER goes under the blurb from 850 to 1040 px (`@media (min-width: 850px) and (max-width: 1040px)`), with each title given two lines (`min-height: 3em`) so rows stay level; the narrower side padding now applies from 900 px at every width (one title was three lines at 1281 px). Measured 850 to 1920 px: no title past two lines, ENTER level in every row. Full `all` at 1280 px clean (251 layout, 253 contrast, 252 keyboard). Section 29 written.
+- 2026-11-24: Section 40 done: the full audit all after the chip change is clean (layout 251, contrast 506, keyboard 252; DONE exit=0). Section 41 written (the phone lap from penalty, the desktop lap after it, the currency check).
 - 2026-11-23: Review lap 31 (lowdice, lowdiceboost, over14, over14boost, pairparity, topcard; 390 px): clean. Cursor moved to `pairparity`. Section 27 done. Item 2 (tile titles at 768 px): clean, no title past two lines and PLAY level in every row. At 1024 px seven titles (European Roulette Boost, Over or Under Seven Boost, Cherry Scatter Boost and others) ran to three lines, because the PLAY button and the tile's side padding left the title 159 px in a 309 px tile. Fixed: in the 900 to 1180 px band, the tile's side padding is 12 px and the PLAY padding 12 px (`css/app.css`); no title is past two lines at 768 or 1024 px, and PLAY stays level. Full `all` at 1024 px after the change: clean (249 layout, 251 contrast, 250 keyboard). Section 28 written.
 - 2026-11-24: Section 40 items 1 and 2 done: the phone lap from sicbo (clean) and the desktop lap from marbles. Found: dollar signs on the chips of 94 games (and one label in Two Dice); now ₿, and the audit's copy check reports dollar amounts too. Layout audit clean on 250 game screens and the lobby. Review cursor is penalty.
 - 2026-11-24: Section 38 items done (see above). Section 39 done: a changelog entry for the review-lap fixes, and a layout audit clean on 249 game screens and the lobby. Section 40 written (the phone lap from sicbo, the desktop lap from marbles, a full audit).

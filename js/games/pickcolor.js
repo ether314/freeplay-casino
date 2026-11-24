@@ -90,7 +90,7 @@ export function mountPickColor(root, ctx, { pay, title, subtitle, note }) {
     if (!ctx.ensurePlayable()) return;
     if (chosen < 0) return toast('Choose a color first.');
     if (bet < MIN_BET) return toast('Pick a bet first.');
-    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(bet)) return toast('Not enough ₿ for that bet.');
     busy = true;
     const stake = bet;
     const color = chosen;
