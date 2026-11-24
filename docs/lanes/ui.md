@@ -817,6 +817,15 @@ Review cursor: girls (moved by section 89 item 2; the section 45 cursor was `sui
    mound) and the gap probe (23 pairs under 4 px) are read again after those lanes merge, and each count is written in the log. A new target under 44 px on a
    route the UI lane owns is fixed in `css/app.css`; one in a game's file is handed to its lane.
 
+## Section 125 backlog (2026-11-24: the phone review pass continues (cursor girls), and each fault it finds is fixed the same way as the last one; take them in order)
+
+1. **DONE 2026-11-24: Gem Rush 3D HD's plaque on one line at phone width.** The review lap from `girls` showed "GEM RUSH 3D HD" on two lines in its plaque
+   (75 px, against 47 px on Gem Rush 3D). Measured at 320, 390 and 1280 px: the HD title wraps at 320 and 390 px (14 characters against 11). Fix: the HD machine
+   gets `machine-gem-rush-hd` from `js/games/gem-hd.js` (a minimal change, the class hook from section 98), and `css/app.css` sets its logo to 0.78 of the base
+   size, capped at 5vw. After: one line at 320 (36 px), 390 (39 px) and 1280 px (60 px); the layout audit is clean on Gem Rush 3D and the HD machine.
+2. **Phone review pass, cursor `girls`.** The laps before it (from `gem3d`, `vaultrush` to `greed`, and `girls` to `scratch`) read clean apart from item 1. The
+   pass continues in six-screen laps from the cursor the lap prints; a fault is fixed in `css/app.css` or handed to the lane that owns the file.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1364,7 +1373,16 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
    looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a measurement or
    recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from `sumtotenboost`.** DONE 2026-11-24 (dicerace, diceraceboost, newhigh, newhighboost, rollflip, rollflipboost): two faults, fixed in `css/scene.css`. The Dice Race lanes had no styles at all (the name, the track and the total stacked as plain text, and the progress bar had no height, so it was invisible); they are a grid row now, gold for You and violet for House. Sum to Ten's "Total" line sat flush left; it is centred. Measured: the race is centred at 340px, and the total's text is centred at 195px (390) and 640px (1280). The printed cursor is `rollflipboost`. Check, as written: the same bar at desktop width, with the same measures first.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). This block's full run is next, after the Dice Race change ships.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). DONE 2026-11-24 after the Dice Race and Sum to Ten change shipped: ALL clean on the settled tree (layout 273 screens, contrast 550, keyboard 274; DONE exit=0), run alone in the background.
+
+## Laps backlog 8 (2026-11-24: the laps continue from `rollflipboost`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `rollflipboost`.** Check: `shots --after rollflipboost --count 6 --widths 390 --out <scratchpad>/lap66`; each first
+   screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout inside a centred
+   stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures; a readout's text
+   centre is measured with a Range, as for Sum to Ten). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). The last full run was clean on the settled tree.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -1391,6 +1409,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 125 done: the review lap from girls found Gem Rush 3D HD's plaque wrapping at phone width; fixed like Vault Rush Boost (machine class, smaller logo); one line at 320, 390 and 1280 px.
 - 2026-11-24: 390 px review lap from greed (envy, girls, gluttony, lust, sloth, wrath). Clean. The seven sins screens read alike at phone width: plaque, reels, Spin and balance rows, and the caption lines. Review cursor is `girls`.
 - 2026-11-24: 390 px review lap from dice (greed, pride, slotsboost, vaultboost, crash, crashboost). Clean. Vault Rush Boost 3D's plaque is on one line (section 98); the slot cabinets and the Crash rows read at phone width. No change. Review cursor is `greed`.
 - 2026-11-24: 390 px review lap from letitride (dice, edgewalk, edgewalkboost, letitrideboost, roulette, rouletteboost). Clean. The roulette board and the Edge Walk position row read at phone width; the European Roulette Boost title breaks as Europe- an / Roulette Boost, balanced. No change. Review cursor is `dice`.
@@ -1651,6 +1670,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
 - 2026-11-24: the laps block (formerly 'Section 109 backlog' here) is not numbered now: another session closed its own Section 109 (landmarks, toasts) and is at Section 112. The laps start from `dicethirteenboost`.
 - 2026-11-24: laps 4 items 1 and 2 done: the phone lap from doublesboost (six screens, clean; printed cursor topcardboost) and the desktop lap from topcardboost (six screens, clean; printed cursor nosixboost). Item 3 (a full audit alone) is due after the next pair of laps, which start from `nosixboost`.
+- 2026-11-24: full audit alone on the settled tree after the Dice Race and Sum to Ten change: ALL clean (layout 273, contrast 550, keyboard 274; DONE exit=0). Laps backlog 8 written (from `rollflipboost`).
 - 2026-11-24: laps 7 items 1 and 2 done: the phone lap from vaultrush (six screens, clean; printed cursor sumtotenboost) and the desktop lap from sumtotenboost (six screens; two faults fixed: the Dice Race lanes had no CSS, and Sum to Ten's total sat flush left; printed cursor rollflipboost). The full audit runs next, after this ships.
 - 2026-11-24: full audit alone after the arcade label change: ALL clean (layout 271, contrast 546, keyboard 272; DONE exit=0). Laps backlog 7 written (from `vaultrush`).
 - 2026-11-24: laps 6 item 2 done: the desktop lap from strike (six screens, clean; printed cursor vaultrush). The full audit after the arcade label change runs alone next.

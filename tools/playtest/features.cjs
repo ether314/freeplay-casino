@@ -2084,6 +2084,40 @@ const scenarios = {
     t.check('before any unlock the card says nothing', ((await fresh.locator('.pg-latest').textContent()) || '').trim() === '');
   },
 
+  async stackpick(t) {
+    // On a day when Stack Tower is the daily pick, its result names the bonus; a second game that day does not.
+    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
+    const pad = (n) => String(n).padStart(2, '0');
+    let when = null;
+    for (let i = 0; i < 12 && !when; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() + i);
+      const day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      if (pickModule.dailyPickId(day) === 'stack') when = d;
+    }
+    t.check('a day in the next twelve has Stack Tower as the pick', !!when);
+    if (!when) return;
+    const page = await t.page();
+    await page.clock.setFixedTime(when);
+    await open(page, t.base, '#/stack');
+    await start(page);
+    const playToEnd = async () => {
+      for (let i = 0; i < 150; i++) {
+        await page.keyboard.press('Space');
+        await page.waitForTimeout(240);
+        if ((await page.locator('.mg-overlay:not([hidden]) h3').count()) > 0) break;
+      }
+      await page.waitForTimeout(900);
+      return overlayText(page);
+    };
+    const first = await playToEnd();
+    t.check('the pick play names its bonus on the result', first.includes("Today's pick: +10 XP."), first.slice(0, 200));
+    await page.locator('.mg-overlay button', { hasText: /Try again/ }).click();
+    await page.waitForTimeout(300);
+    const second = await playToEnd();
+    t.check('a second game that day does not name the bonus again', !second.includes("Today's pick"), second.slice(0, 200));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
