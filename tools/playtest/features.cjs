@@ -798,6 +798,24 @@ const scenarios = {
     t.check('a new week shows no weekly counts', (await fresh.locator('.arcade-week').count()) === 0);
   },
 
+  async playpick(t) {
+    // The Arcade page has a "Play today's pick" link to the game the pick names, on any day.
+    const page = await t.page();
+    await open(page, t.base, '#/arcade');
+    const href = await page.locator('a.arcade-play-pick').getAttribute('href');
+    const want = await page.evaluate(async () => { const p = await import('/js/features/pick.js'); const st = await import('/js/store.js'); return '#/' + p.dailyPickId(st.today()); });
+    t.check("the link goes to today's pick", href === want, `${href} vs ${want}`);
+  },
+
+  async arcadelevel(t) {
+    // The Arcade page's header line gives the level and its title, linking to the Progress page.
+    const page = await t.page({ seed: { xp: 100 } });
+    await open(page, t.base, '#/arcade');
+    const link = page.locator('.arcade-level a');
+    t.check('100 XP shows "Level 3 · Regular" on the Arcade page', (await link.textContent()).trim() === 'Level 3 · Regular', await link.textContent());
+    t.check('the level line links to the Progress page', (await link.getAttribute('href')) === '#/progress');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1570,6 +1588,20 @@ const scenarios = {
     await link.click();
     await page.waitForTimeout(300);
     t.check('following it opens the game', (await page.locator('.mg-overlay button', { hasText: 'Start' }).count()) === 1);
+  },
+
+  async unlockedonly(t) {
+    // The Unlocked only box hides the locked rows in place; ticking it unticks Locked only.
+    const page = await t.page({ seed: { achievements: { 'first-round': 1700000000000 } } });
+    await open(page, t.base, '#/progress');
+    const all = await page.locator('.pg-achs li.pg-ach').count();
+    const shown = () => page.locator('.pg-achs li.pg-ach:not([hidden])').count();
+    await page.locator('.pg-unlocked-box').check();
+    t.check('with Unlocked only on, just the one unlocked row shows', (await shown()) === 1, `${await shown()} of ${all}`);
+    await page.locator('.pg-locked-box').check();
+    t.check('ticking Locked only unticks Unlocked only, so the locked rows show', !(await page.locator('.pg-unlocked-box').isChecked()) && (await shown()) === all - 1, `${await shown()} of ${all}`);
+    await page.locator('.pg-locked-box').uncheck();
+    t.check('unticking both brings every row back', (await shown()) === all, `${await shown()} of ${all}`);
   },
 
   async dailybonus(t) {

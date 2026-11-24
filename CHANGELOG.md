@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush has a phone stage
+
+- At phone widths (600 px and below) the crystal backdrop is a tall picture (`tools/assets/gemrush-stage.py portrait`, `assets/machine/stage-gem-portrait.png`), so the crystals still frame the cabinet. The lower part of the stage has a darker band, so the tagline keeps its contrast.
+- The crystals are quieter on a phone than on the desktop: that is the trade for readability.
+- Change: `tools/assets/gemrush-stage.py` (a portrait option), `assets/machine/stage-gem-portrait.png` (new), `css/scene.css` (the phone stage), `tools/playtest/gem-rush-machine.cjs` (a check at 390 px).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 474 screens. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's title is 3D gold lettering
 
 - The title on the plaque is "GEM RUSH" as beveled gold lettering, rendered in Blender (`tools/assets/gemrush-logo.py`, `assets/machine/logo-gem-rush.png`). The text stays in the page, hidden from assistive tech, and the screen-reader heading names the game.
@@ -1031,6 +1038,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Face Cards Boost** (table, cards): two faces pay 6.43:1 and three pay 12.3:1 on the boost (6:1 and 11.5:1 on the base). The closest two-decimal pays to 102%: 101.9964%, exact over all 22,100 hands (`tools/simulate-faces.mjs`, which now prints both).
 - **Five Card Aces Boost** (table, cards): two aces pay 19.15:1, three 106.15:1 and four 1,590.91:1 on the boost (18, 100 and 1,500 on the base), the closest two-decimal pays to 102%. The return is 102.0008%, exact over all 2,598,960 hands (`tools/simulate-aces5.mjs`, which now prints both).
 - **Five Card Deal Boost** (table, cards): the best hand pays on a scale 1.0605 times the base (jacks or better pair 2.18:1, straight flush 530.36:1). Closest two-decimal pays to 102%: 101.999954%, shown as 102.0000%, exact over all 2,598,960 hands (`tools/simulate-fivecard.mjs`, which now prints both).
+- **Dragon Tiger Boost** (table, cards): the higher card pays 1.13:1 for the boost (1:1 on the base), a tie still returns half the stake. The closest two-decimal pay to 102%: 102.1538%, exact over the 13 ranks (`tools/simulate-dragon.mjs`, which now prints both).
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
@@ -1695,6 +1703,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Arcade week names the games:** the Arcade week row on the Progress page lists the mini-games played this week ("Played: Whack-a-Gem, Stack Tower, Gem Pairs, Quick Draw"). Checked by `features.cjs` (weekplayed: the clock is set to a week that has Arcade week, and the row names the four games).
 - **Picks claimed on the Arcade page:** the pick line has the lifetime total ("6 picks claimed."), as the Progress page does. Checked by `features.cjs` (arcadepicks: six shows; none shows "0 picks claimed.").
 - **Play today's pick:** the Arcade page has a "Play today's pick" button under the pick line, going straight to the game. Checked by `features.cjs` (pickplay: the button names the pick, goes to it, and opens the game).
+- **Unlocked only:** a box beside "Locked only" on the Progress page shows only the unlocked achievements. Ticking one unticks the other. Checked by `features.cjs` (unlockedonly: one unlock leaves one row; ticking Locked only unticks it; unticking both brings every row back).
 - **Today's pick on the lobby tile:** the tile of today's pick carries a "Today's pick" pill on its picture, top right, so the daily bonus shows in the lobby. Only that tile has it. Checked by `features.cjs` (picktile: only today's pick tile has the pill, and it sits inside the picture) and the layout audit (clean across the lobby and 236 game screens).
 - **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.

@@ -1,6 +1,7 @@
 // The Arcade page (#/arcade): every mini-game with its best score, its play count and a link to play it.
 // It suggests the least-played one, so there is always a next game to try. Points and XP only; nothing here touches tokens.
 import * as store from '../store.js';
+import { levelTitle } from './levels.js';
 import { h, toast } from '../ui.js';
 import { dailyPickId, PICK_XP } from './pick.js';
 import { ACHIEVEMENTS, achievementCount } from './achievements.js';
@@ -28,6 +29,12 @@ export function leastPlayed(counts) {
   let best = ARCADE_GAMES[0];
   for (const g of ARCADE_GAMES) if ((counts[g.id] || 0) < (counts[best.id] || 0)) best = g;
   return best;
+}
+
+/** "Level 3 · Regular" for a total XP amount. Pure. */
+export function levelLine(xp) {
+  const level = store.levelFor(xp);
+  return `Level ${level} · ${levelTitle(level)}`;
 }
 
 /** "Last played Nov 20" for a YYYY-MM-DD day, or '' when never played. Pure. */
@@ -147,8 +154,10 @@ export function mount(root) {
       ' Only games I have not played yet'),
     h('ol', { class: 'arcade-top' }, topBests(st.arcade.best).map((t) => h('li', {}, h('strong', { text: t.name }), h('span', { class: 'muted small', text: ` · ${t.best} ${t.unit}` })))),
     h('p', { class: 'arcade-pick' }, `Today's pick: ${ARCADE_GAMES.find((g) => g.id === dailyPickId(store.today())).name}. ${st.pickDay === store.today() ? 'Bonus claimed today.' : `Play it today for +${PICK_XP} XP, once.`}`),
+    h('a', { class: 'btn btn-ghost arcade-play-pick', href: '#/' + dailyPickId(store.today()), text: "Play today's pick" }),
     h('p', { class: 'arcade-picks muted small', text: `${(st.stats.picks || 0)} ${(st.stats.picks || 0) === 1 ? 'pick' : 'picks'} claimed.` }),
     h('p', { class: 'arcade-pick-play' }, h('a', { class: 'btn btn-primary', href: '#/' + dailyPickId(store.today()), text: "Play today's pick" })),
+    h('p', { class: 'arcade-level muted small' }, h('a', { href: '#/progress', text: levelLine(st.xp) })),
     h('p', { class: 'arcade-totals', text: totalsText }),
     h('p', { class: 'arcade-bests muted small', text: bestsText }),
     clear,
