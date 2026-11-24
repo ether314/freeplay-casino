@@ -180,6 +180,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (one rule at 560px and below, for `.dice-readout` with an odd last tile).
 - **Checked:** the three tiles sit in two rows at 320, 390 and 560px, with the third at the full width inside the 16px gutter; the layout audit is clean at 320 and 390px (256 game screens and the lobby).
 
+## UI lane: the odds rows stay balanced up to 768px
+
+- The two-column odds rows (the rule from the lone-pill fix) now apply up to 768px, not only on phones: at 600px, Five Card Deal, Twin Reels Boost, Cherry Scatter Boost and Longest Run each left one pill alone on the last row.
+- **Change:** `css/app.css` (the odds rule's range, 768px and below).
+- **Checked:** no odds row at 390, 600 or 768px leaves a lone pill (the scan of all routes); the layout audit is clean at 600 and 768px (256 game screens and the lobby each).
+
 ## UI lane: the Best score stays on one line on phones
 
 - Gem Echo, Gem Pairs and High Striker showed their best as "0 of 204" on two lines at 390px, so that tile was twice as tall as its neighbours. On phones (480px and below) the Score, Time and Best values stay on one line and scale with the width: 19.5px at 390px, 16px at 320px.

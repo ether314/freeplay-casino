@@ -671,9 +671,10 @@ body .mn-grid { width: min(380px, 92vw, calc(100vh - 470px)); }
    games at 390 px ("rank.", "Pick a face."); balanced wrapping leaves none */
 .dice-message { text-wrap: balance; }
 /* The odds pills under a game (.ck-pays: First Tail, 21 Plus Three, Bell Bonus and about thirty more) wrapped to a lone pill on the
-   last row at 390 px (rows of 2, 3, 1; or 2, 1). From three pills up, a phone gets two columns sized to their labels, centred; an odd
-   last pill sits centred across both. Two-pill boxes keep their stacked look. Labels that do not fit a column wrap inside it. */
-@media (max-width: 480px) {
+   last row at 390 px (rows of 2, 3, 1; or 2, 1), and at 600 px (Five Card Deal's last row was one pill). From three pills up, a phone or
+   small tablet (768 px and below) gets two columns sized to their labels, centred; an odd last pill sits centred across both. Two-pill
+   boxes keep their stacked look. Labels that do not fit a column wrap inside it. */
+@media (max-width: 768px) {
   body .ck-pays:has(> .ck-pay:nth-child(3)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; align-items: center; gap: 8px; }
   body .ck-pays:has(> .ck-pay:nth-child(3)) > .ck-pay:last-child:nth-child(odd) { grid-column: 1 / -1; }
   body .ck-pays:has(> .ck-pay:nth-child(3)) > .ck-pay { text-wrap: balance; }

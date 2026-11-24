@@ -91,7 +91,13 @@ Review cursor: plinkoboost (moved by section 52 item 2; the section 45 cursor wa
 
 1. **Review lap at 390 px from `plinkoboost`.** Check, as written: `shots --after plinkoboost --count 6 --widths 390 --out <scratchpad>/lap53`; each first screen looked at; any clipped control, misplaced button, lone item in a row, lone-word plaque or currency wording fixed with a measurement or recorded here. The review cursor moves to the printed next cursor.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --out <scratchpad>/lap53d`), and any stage that looks off-centre measured with `node tools/ui/audit.cjs centre --report FILE` before a rule is written.
-3. **The odds rows and the stat values between 481 and 768 px.** The two-column odds rule and the one-line stat rule stop at 480 px, and the widow and stat checks run at 320 and 390 px only. Check, as written: run the odds scan and the stat scan at 600 px across all routes (the scratch scripts used for sections 49 and 50, with `W=600`, or the audit's `--widths 600` once the checks cover it); a widow, a stat value that wraps, or a pill that leaves the gutter is fixed with a rule for the 481 to 768 px band, or recorded here as accepted with its reason.
+3. **The odds rows and the stat values between 481 and 768 px.** DONE 2026-11-24. The stat scan at 600 px: clean (0). The odds scan at 600 px: five rows left a lone pill (Five Card Deal, Twin Reels Boost, Cherry Scatter Boost, Longest Run and its boost); the two-column rule now applies up to 768 px (`css/app.css`), and the scan at 390, 600 and 768 px finds no widow in the band (the 390 entries are the known centring artifact, checked on screen). The audit's `widow` kind now runs up to 768 px; `--widths 600,768` is clean (256 game screens and the lobby each). The stat check stays at 480 px: the band's scan is clean. Check, as written: run the odds scan and the stat scan at 600 px across all routes (the scratch scripts used for sections 49 and 50, with `W=600`, or the audit's `--widths 600` once the checks cover it); a widow, a stat value that wraps, or a pill that leaves the gutter is fixed with a rule for the 481 to 768 px band, or recorded here as accepted with its reason.
+
+## Section 54 backlog (2026-11-24: the review laps from `threecard`, and Keno's partial last row closed as a known limit; take them in order)
+
+1. **Review lap at 390 px from `threecard`.** Check, as written: `shots --after threecard --count 6 --widths 390 --out <scratchpad>/lap54`; each first screen looked at; any clipped control, misplaced button, lone item in a row (the audit's `widow` kind covers the odds rows), lone-word plaque or currency wording fixed with a measurement or recorded here. The review cursor moves to the printed next cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --out <scratchpad>/lap54d`), and any stage that looks off-centre measured with `node tools/ui/audit.cjs centre --report FILE` before a rule is written.
+3. **Keno's partial last row, closed.** Check, as written: `grep -n "Keno's last board row" docs/lanes/ui.md` finds the Known limits line; the Keno routes (`keno`, `kenoboost`) at 320 and 390 px are the only ones it names; the layout audit at `--widths 320,390` stays clean. Nothing is changed in the game or in the CSS.
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -479,6 +485,7 @@ Review cursor: plinkoboost (moved by section 52 item 2; the section 45 cursor wa
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
 - None at present: every tap target the audit measures at 390px is 44px or more. Add a line here and an entry in `KNOWN_LIMITS` if a future game cannot meet it.
+- Keno's last board row is partial (80 cells in six columns leave "79 80" on the last row at 390px, and in seven columns three cells). It is the grid's remainder, not a lone pill: a full row would need a different number of cells. Not changed (Section 53, lap 53).
 
 ## What is already done
 
@@ -491,6 +498,7 @@ Review cursor: plinkoboost (moved by section 52 item 2; the section 45 cursor wa
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 53 done: lap 53 at 390 px (dragontiger, dragontigerboost, keno, kenoboost, mines, minesboost) clean; lap 53 at 1280 px (baccarat, baccaratboost, chuckaluck, horses, horsesboost, threecard) clean. The odds scan at 600 px found five lone pills; the two-column rule now covers up to 768 px (`css/app.css`); scans at 390, 600 and 768 px clean in the band; the audit's `widow` kind runs to 768 px and `--widths 600,768` is clean (256 screens each). Keno's partial last row is a known limit. Review cursor is `threecard`. Section 54 written.
 - 2026-11-24: Section 52 done: lap 52 at 390 px (boostdice, coinflip, gemhd, girls, gluttony, lust) clean; lap 52 at 1280 px (hilo, hiloboost, scratch, scratchboost, plinko, plinkoboost) clean; the full `all` with the widow and stat checks is clean (layout 256, contrast 516, keyboard 257; exit 0). Review cursor is `plinkoboost`. Section 53 written (laps from `plinkoboost`, and the odds and stat scans at 481 to 768 px).
 - 2026-11-24: Section 51 done: the `stat` kind is in the layout audit (a value wrapping or wider than its tile at 480 px and below); the tree is clean at 320 and 390 px, and a probe with the stat rule removed reports three findings and exits 1. Review cursor is `sloth`. Section 52 written (laps from `sloth`, and a full audit with the widow and stat checks).
 - 2026-11-24: Section 51 items 1 and 2 done: lap 51 at 390 px (crash, crashboost, dice, roulette, rouletteboost, slotsboost): Dice Roll's lone third readout tile spans the width (560 px and below); the layout audit at 320 and 390 px is clean (exit 0). Lap 51 at 1280 px (envy, greed, pride, sloth, vaultboost, wrath): clean. Review cursor is `sloth`. Item 3 (the stat-value check) is next.
