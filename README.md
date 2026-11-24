@@ -22,9 +22,9 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Game | Rules | Honest long-run return |
 |---|---|---|
 | Gem Rush Boost (player-favoured) | Gem Rush on a boosted paytable: every payout scaled by 1.02/0.99, so the house pays back more than it takes | 102.0000% exact (`node tools/simulate-slots-exact.mjs`) |
-| Pretty Girls | Slot machine with illustrated heroines (mage, archer, explorer, chef, astronaut, musician, painter), a queen wild and a star scatter | 99.0000% (same paytable as Gem Rush) |
-| Seven Deadly Sins (7 machines) | Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust: one slot machine each, sharing nine symbols (a halo wild, a star scatter) | 99.0000% each (same paytable as Gem Rush) |
-| Gem Rush 3D HD | Gem Rush 3D with five of its symbols rendered from Blender models (tools/assets/): ruby, topaz, amethyst, emerald and diamond. Same math as Gem Rush 3D | 99.0000% (same paytable) |
+| Pretty Girls | Slot machine with illustrated heroines (mage, archer, explorer, chef, astronaut, musician, painter), a queen wild and a star scatter | 99.0000% (same paytable as Gem Rush; exact, `node tools/simulate-slots-exact.mjs`) |
+| Seven Deadly Sins (7 machines) | Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust: one slot machine each, sharing nine symbols (a halo wild, a star scatter) | 99.0000% each (same paytable as Gem Rush; exact, `node tools/simulate-slots-exact.mjs`) |
+| Gem Rush 3D HD | Gem Rush 3D with five of its symbols rendered from Blender models (tools/assets/): ruby, topaz, amethyst, emerald and diamond. Same math as Gem Rush 3D | 99.0000% (same paytable; exact, `node tools/simulate-slots-exact.mjs`) |
 | Horse Race | Back one of six horses; each has a one-in-six chance and a win returns 5.76 times the stake | 96.0000% exact (`node tools/simulate-horses.mjs`) |
 | Horse Race Boost (player-favored) | Horse Race at 102%: a win returns 6.12 times the stake (back one of six horses, one in six) | 102.0000% exact (`node tools/simulate-horses.mjs`) |
 | Three Card Poker | Ante, then play (a second bet equal to the ante) or fold. Dealer needs Queen high or better; the ante pays 1 to 1 if the dealer does not qualify. An ante bonus pays on your hand either way: straight flush 5 to 1, three of a kind 4 to 1, straight 1 to 1. Suggested play: Queen-6-4 or better | 97.9853% exact with the suggested play and the ante bonus (`node tools/simulate-tcp.mjs`) |
@@ -46,8 +46,8 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | European Roulette | 3D wheel and ball; single zero, straight 35:1, dozens/columns 2:1, even money 1:1 | 97.2973% on every bet (exact, `node tools/simulate-roulette.mjs`) |
 | European Roulette Boost (player-favored) | The same wheel with the pays raised: straight-up 36.74:1, dozens and columns 2.15:1, even money 1.10:1 | 102.0000% straight-up, 102.1622% on outside bets (exact, closest pays, `node tools/simulate-roulette.mjs`) |
 | Boost Dice (player-favoured) | Dice Roll at a 102% return. The house loses money on average here | 101.99% to 102.00% (exact, `node tools/simulate-bonus.mjs`; the other boost rows name their own simulators) |
-| Coin Flip (player-favoured) | Call heads or tails; a right call pays 2.04×. Calls are right half the time | 102% (exact) |
-| Lucky Wheel (player-favoured) | One spin, five segments: 0×, 1.25×, 2.2×, 4.5× and 12×, with a 102% return | 102% (exact, all 100 draws) |
+| Coin Flip (player-favoured) | Call heads or tails; a right call pays 2.04×. Calls are right half the time | 102.0000% (exact, `node tools/simulate-bonus.mjs`) |
+| Lucky Wheel (player-favoured) | One spin, five segments: 0×, 1.25×, 2.2×, 4.5× and 12×, with a 102% return | 102.0000% (exact, all 100 draws, `node tools/simulate-bonus.mjs`) |
 | Keno | Pick 10 of 80; 20 are drawn. Pay depends on how many of your picks come up. The top prize is about one round in nine million | 96% (exact, `node tools/simulate-keno.mjs`) |
 | Keno Boost (player-favored) | Keno with every prize raised: 4 hits 1.07×, 5 hits 3.17×, 6 hits 15.92×, 7 hits 106.25×, 8 hits 1062.47×, 9 hits 10625.01×, all 10 hit 1216414.26× | 102.0000% exact (`node tools/simulate-keno.mjs`) |
 | Mines | 5×5 grid with 3, 5 or 10 mines. Reveal safe cells to raise the multiplier, then cash out or hit a mine | 96% at every cash-out point (exact, `node tools/simulate-mines.mjs`) |
