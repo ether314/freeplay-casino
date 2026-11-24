@@ -66,13 +66,14 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Try next line names the first-play bonus.** The Arcade page's "Try next" line adds the least-played game's first-play bonus: "Try next: Gem Pairs (played 0 times) · first play +15 XP." Check: with no plays, the line names +15 XP; once Gem Pairs has a play the line moves on.
 - [ ] **Layout sweep for this lane's screens (recurring).** With the audit refused, run the separate layout tools on the lane's
       routes: `tools/ui/text-widows.cjs` (no one-word last line on `strike`), `tools/playtest/text-overlap.cjs --width=320` and
       `--width=390` on `whack stack memory reaction catch echo strike lockpick dig arcade progress` (0 overlaps), and
       `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
       `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
       notes as "Cross-lane, for the owners". No screen change without a finding.
+- [ ] **Lifetime gems found on Gem Dig.** The Progress page says how many gems Gem Dig has given over all rounds: "Gem Dig: 12 gems found." A lifetime `stats.gems` counter (kept across a progress reset) is added to when a round ends. Check: a seeded `stats.gems` of 12 shows that line; none shows "Gem Dig: 0 gems found."
+- [ ] **Lifetime pairs found in Gem Pairs.** The Progress page says how many pairs Gem Pairs has matched over all rounds: "Gem Pairs: 40 pairs found." A lifetime `stats.pairs` counter (kept across a reset) is added to on each match. Check: a seeded `stats.pairs` of 40 shows that line; a new game adds one per match.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -196,6 +197,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Gem Dig result names the digs used: "You found 3 of 3 gems in 7 digs: 90 points and 42 XP." (`js/minigames/dig.js`). Checked by `features.cjs` (dig: the named count equals the cells dug)
+- Try next line names the first-play bonus: "· first play +15 XP" while the suggested game is unplayed (`js/features/arcade.js`). Checked by `features.cjs` (trynextbonus)
+- Gem Echo's pill names its rounds: "Best 30 · 4 rounds" (`js/features/arcade.js`, `js/lobby.js`). Checked by `features.cjs` (echopill)
 - High Striker's intro no longer ends on a single word at 1280 px (CSS only: `text-wrap: pretty` on `.hs-status` in
   `css/minigames.css`). Found by `tools/ui/text-widows.cjs`, which now reports 98 one-word last lines instead of 99, with
   High Striker gone from the list. Also checked: `features.cjs` strike scenario (ALL PASSED), `tools/playtest/text-overlap.cjs`
