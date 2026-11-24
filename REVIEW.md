@@ -54,6 +54,7 @@ open for anyone to check later, but they no longer block work.
       totals update as each card lands, and the winning hand glows.
 
 ## Mini-games (features lane)
+- [ ] Gem Dig (`#/dig`, `js/minigames/dig.js`) and Gem Echo (`#/echo`): the titles "Gem Dig" and "Gem Echo" are set in a bold sans-serif, while the other game titles (Gem Stack, Keno, Plinko) use the display serif. Found by the art lane on 2026-11-24 at 390 px. Features lane: set the title in the display face like the rest, or say why this one differs.
 - [ ] Keno board (`#/keno`, 390 px): the lit bulb at the board's top-left corner is cut in half by the board's left edge. Found by the art lane on 2026-11-24. Games lane: move the corner bulb inside the edge, or let the bulb row start a little further in.
 - [ ] Lobby filter pill "Player-favored · 126" (390 px): the pill breaks at its hyphen onto two lines ("Player-" and "favored · 126"). Found by the art lane on 2026-11-24. UI lane: keep the word together, or set the pill's text so the count sits on its own line.
 - [ ] Lobby tile heights, Two From the Bag (and Three Card Poker Boost, whose title also wraps to two lines): at 390 px the Boost tile is 310 px tall and its Play tile 284 px, because "Two From the Bag Boost" wraps to two lines (title 51 px against 26 px). At 320 px both are 320 px. Measured by the art lane on 2026-11-24. UI lane: decide whether the Boost title should fit one line at 390 px, or whether the lobby should give tiles in a row the same height.
