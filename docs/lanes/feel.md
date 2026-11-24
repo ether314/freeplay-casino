@@ -513,9 +513,11 @@ Open, in order:
 102. OPEN: the route check's loudness line matches the loop check. `tools/playtest/tracks.cjs` without `--all` still reports the
     loudness of Dice Rally and Dice Hall from one three-second window, which reads high or low by a fifth. Use the full-loop mean from
     `--all` for those two routes. Check: the route check's loudness lines agree with `--all` within 0.04.
-103. OPEN: no game route plays the lobby loop by mistake. Visit each game route in a fresh page and read `getState().track`; a route
-    whose track is "Lobby Groove" is a missed `TRACK_FOR` entry (or an intended share, to be written down). Check: the sweep prints
-    each route's track, and every route is either a different loop or listed as an intended share.
+103. DONE (2026-11-23): no game route plays the lobby loop by mistake. `tools/playtest/routeloop.cjs` opens each of the 196 lobby
+    routes in a fresh page, makes one click, and reads the track. None plays "Lobby Groove" by mistake and none errors. The routes
+    spread across 20 loops (Pattern Dice 34, Card Room 22, Velvet Table 22, Heads or Tails 23, Gem Rush Anthem 25, Poker Face 17,
+    Total Roll 17, Dice Hall 7, Dice Rally 8, Vault Heist 8, and single routes for the rest).
+
 
 
 

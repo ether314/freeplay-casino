@@ -1663,6 +1663,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Last five, empty:** a mini-game with no recent scores says "No scores yet" in its Last five cell, instead of a dash. Checked by `features.cjs` (lastfiveempty: an unplayed game says so; a played one shows its score).
 - **Mini-game XP total:** the Arcade page says what the mini-games have paid in all ("Mini-games have paid 445 XP."), counting each play's XP and its first-play and pick bonuses. The total is kept across a progress reset, and starts from this version. Checked by `features.cjs` (arcadexp).
 - **Today's pick in the Arcade table:** the pick's row carries a "Today's pick" tag next to its name. Checked by `features.cjs` (pickrow: only today's pick row has the tag).
+- **Play count on Most played:** the lobby card's line gives the count: "Most played: Whack-a-Gem · 9 plays". Checked by `features.cjs` (mostplayed: whack with 9 plays shows the count; no plays hides the line).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.
