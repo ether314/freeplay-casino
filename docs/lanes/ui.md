@@ -36,14 +36,14 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 29 backlog, 2026-11-23 (each item names its check)
+## Section 30 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 33 from `twinorsuitboost`** (the same check as the standing item 2: `shots --after twinorsuitboost --count 6`).
-2. **The lobby's middle widths, screenshot.** Check: `shots --ids lobby --widths 850,1040 --folds 2`: the tiles read as title, blurb,
-   then ENTER, the titles sit on one or two lines, and the ENTER buttons are level across each row.
-3. **Full audit at 1366 px.** Check: `node tools/ui/audit.cjs all --widths 1366 --report FILE` is clean.
+1. **Review lap 34 from `bothbig`** (the same check as the standing item 2: `shots --after bothbig --count 6`).
+2. **The filter chips at every width from 390 to 1280 px.** Check: `$scratchpad/chips.cjs` (rows, and chips on the last row) shows no
+   row with a single chip on the last row at any width in that range.
+3. **Full audit at 900 px.** Check: `node tools/ui/audit.cjs all --widths 900 --report FILE` is clean.
 
-Review cursor: twinorsuitboost
+Review cursor: bothbig
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -428,6 +428,7 @@ Review cursor: twinorsuitboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 33 (bigdie, bothbig... see the lap: bigdie, bothbig, doubleheads, majoritycoins, odddie, tripleheads; 390 px): clean. Cursor moved to `bothbig`. Section 29 done. Item 2 (lobby middle widths): the tiles read as title, blurb, ENTER from 850 to 1040 px and the ENTER buttons are level. Found: the filter chips at 760 to 850 px left "Free play · 18" alone on the second row (four on the first). Fixed: from 481 to 899 px the filters are the same two-column grid as the phones, with "All games" on its own line (`@media (min-width: 481px) and (max-width: 899px)`, `css/app.css`). Measured: from 390 to 899 px every row has two or three chips and the last row is never single; from 900 px all five share one row. Section 30 written. CORRECTION, same day: the first version of the brace change broke the 560 px block (the ENTER and touch-target rules applied only from 481 to 899 px; the audit found 42 px targets at 320 and 390 px). It was committed and the ship was started, but the ship stopped on a merge conflict, so main never had it. The brace is fixed in f4d98a7, and the full audit at 390 px is clean on 252 layout, 254 contrast and 253 keyboard screens. The earlier line 'quick lobby audit clean' was wrong: the check was piped into `tail`, which hid its exit code.
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
 - 2026-11-24: Section 42 done: the desktop lap from ladderboost (six screens, clean; cursor sixcount). Two checks committed: `node tools/ui/audit.cjs source` (no browser; clean on 386 files) and `tools/playtest/low-balance-toast.cjs` (Two Dice, Pick a Box and Lucky Five show "Not enough ₿ for that bet."). Both have positive controls that fail as they should. Section 43 written (the phone lap from sixcount is next).
 - 2026-11-24: Section 42 item 1 done: the phone lap from reddog (six screens, five clean). Found: Two Dice's eleven totals left a lone 12 at 390 px; the label now has its own line and the totals come six to a row (four to a row at 340 px and narrower), `css/scene.css`. Audit clean on seven routes at 320, 360, 390 and 1280 px. Review cursor is ladderboost.
