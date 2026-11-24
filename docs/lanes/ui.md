@@ -39,7 +39,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 ## Section 19 backlog, 2026-11-23 (the lap-and-audit sections; each item names its check)
 
 1. **Review lap 23 from `reddogboost`** (the same check as the standing item 2: `shots --after reddogboost --count 6`).
-2. **Full audit at 320 px.** Check: `node tools/ui/audit.cjs all --widths 320 --report FILE` is clean, or each finding is fixed.
+2. **Full audit at 320 px.** DONE 2026-11-23: clean on 242 layout, 243 contrast and 243 keyboard screens (after the tagline fix).
 
 Review cursor: reddogboost
 
@@ -221,6 +221,16 @@ Review cursor: reddogboost
    still on the page). Before: focus on the body. After: "Your numbers". Every dialog that uses `modal()` gets this (the Paytable, the
    limit lock screen is not dismissible and is unchanged). Quick audit clean.
 
+## Section 27 backlog (2026-11-24: focus in dialogs; done, see the log)
+
+1. **Tab stays inside an open dialog.** DONE 2026-11-24, with a fix: "Your numbers" let focus leave the dialog (33 of 40 Tab presses
+   landed on the page behind it, though it is `aria-modal`). `modal()` in `js/ui.js` is now a focus trap: Tab and Shift+Tab wrap
+   between the dialog's first and last control. After: 0 of 40 Tab presses and 0 of 20 Shift+Tab presses leave it.
+2. **The sound panel closes on Escape and returns focus.** DONE 2026-11-24 (measured, no change): Escape closes `.snd-panel` and focus
+   returns to the "..." button.
+3. **The Paytable dialog traps focus and returns it.** DONE 2026-11-24: on Slots, 0 of 40 Tab presses leave the dialog; Escape closes
+   it and focus returns to the "Paytable" link.
+
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
 - None at present: every tap target the audit measures at 390px is 44px or more. Add a line here and an entry in `KNOWN_LIMITS` if a future game cannot meet it.
@@ -236,6 +246,8 @@ Review cursor: reddogboost
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 27 done: `modal()` traps focus (Tab left "Your numbers" 33 times in 40 presses; now 0), and Escape returns focus to the opener in every dialog. The sound panel and the Paytable already returned focus correctly. Layout audit clean on 241 game screens and the lobby.
+- 2026-11-23: Full `all` at 320 px: four contrast findings, all the slot taglines (`.win-lines`, 4.12 to 4.36:1 on the brass stages at 320 px: slots, slotsboost, vaultboost, vaultrush). Fixed in `css/app.css`: the tagline colour is `#fff6d6` (was the gold token), on every slot, which keeps the Envy override. Recheck clean on those routes at 320 px; the tagline reads at 390 px. The full run is repeated to confirm (section 19 item 2).
 - 2026-11-24: Section 26 done: the play-money page is in the contrast audit (clean; a grey negative control is reported); Tab reaches its back button after 5 presses with a brass ring, and Enter returns to the lobby; Escape closes "Your numbers" and focus now returns to it (`js/ui.js`: `modal()` restores the opener's focus; before, focus fell to the body).
 - 2026-11-24: Section 25 done: `audit all` clean on the current tree (layout 242, contrast 486, keyboard 243); the desktop lobby at 1440 px shares one 1060 px column; the daily title breaks as the best three-word break at 320 px (decided). Section 26 written: the play-money page is not in the contrast audit yet.
 - 2026-11-23: Review lap 22 (lucky5, pickboxboost, reddog, reddogboost, tripleboost, twodice; 390 px): clean. Cursor moved to `reddogboost`. The lobby at 390 px after the casino look (section 19 item 2, done): the tiles, badges, ENTER buttons and hero sit inside their frames; one fault: the filter chips left "Free play · 18" alone on the last row. Fixed: on phones the chips are a two-column grid with "All games" on its own full-width line, so the other four fill two rows (`.filters` in the 480 px block, `css/app.css`), and `.filter { text-wrap: balance }`. Quick lobby audit clean at 320, 390 and 768 px. Note for the future: the grid assumes an odd number of filters with "All games" first; a sixth filter needs this rule rechecked.

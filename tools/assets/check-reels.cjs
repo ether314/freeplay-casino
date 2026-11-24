@@ -30,7 +30,8 @@ const GAMES = [
 // The flat machines. `files` maps a symbol key to a file name; the img src is `${dir}/${file}.svg`, as in slots.js. SINS is filled in from js/games/sins.js in the page.
 const SIN_IDS = ['pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust'];
 const FLAT = [
-  { route: 'slots', dir: 'assets/symbols', files: () => ({}), boost: false },
+  // base Gem Rush draws the Blender sprites since the Gem Rush machine work (js/games/slots.js GEM_SPRITES, the 288 px copies from the srcset): keep this map in step with GEM_SPRITES
+  { route: 'slots', dir: 'assets/symbols-3d/webp', ext: '-288.webp', files: () => ({ cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven', diamond: 'diamond', star: 'star', crown: 'crown' }), boost: false },
   { route: 'slotsboost', dir: 'assets/symbols', files: () => ({}), boost: true },
   { route: 'girls', dir: 'assets/girls', files: async () => (await import('/js/games/girls.js')).GIRL_FILES, boost: false },
   // files() is sent to the page as source text, so it cannot use variables from here: the route id is passed to it instead
@@ -91,8 +92,10 @@ server.listen(0, '127.0.0.1', async () => {
       const scene = await page.$('.scene3d');
       const shot = async () => (await scene.screenshot()).toString('base64');
       await page.getByRole('button', { name: 'SPIN', exact: true }).click();
+      // the cabinet is marked `fx-spinning` for the whole spin (js/fx.js spinning(), set by the 3D game): a state check that does not depend on how fast the page can take a picture
+      let spinSeen = await page.evaluate(() => !!document.querySelector('.fx-spinning'));
       const mid = [];
-      for (let i = 0; i < 3; i++) { await page.waitForTimeout(250); mid.push(await shot()); }
+      for (let i = 0; i < 3; i++) { await page.waitForTimeout(250); spinSeen = spinSeen || await page.evaluate(() => !!document.querySelector('.fx-spinning')); mid.push(await shot()); }
       await page.waitForFunction(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'SPIN'); return b && !b.disabled; }, null, { timeout: 30000 }).catch(() => {});
       await page.waitForFunction(() => !document.querySelector('.bw'), null, { timeout: 15000 }).catch(() => {});
       await page.waitForTimeout(1200);
@@ -110,7 +113,11 @@ server.listen(0, '127.0.0.1', async () => {
         for (const c of expected.counts) if (!text.includes(c + '×')) fail(`the win line does not mention ${c}×`);
       }
       // reels in motion change the picture a lot between frames; at rest only the win-line pulse and ambient shimmer do (2 to 14 here, against 16 to 62 in motion on the first version of this check)
-      if (!(motion > 8 && settle < 20 && settle < 0.5 * motion)) fail(`reels do not look like they moved then stopped (motion ${motion}, rest ${settle})`);
+      // Two ways to show the reels moved. The pictures: a big change between mid-spin frames and a small one at rest. Or the state: the cabinet was marked spinning during the spin (the spin ends before the next picture on a slow page, which
+      // is what made the picture check fail on this machine: 3 frames a second, each picture 2 to 3 seconds). The landed cells and the balance are checked separately, and do not depend on either.
+      const picturesMoved = motion > 8 && settle < 20 && settle < 0.5 * motion;
+      if (!picturesMoved && !spinSeen) fail(`reels do not look like they moved then stopped (motion ${motion}, rest ${settle}; the cabinet was never marked spinning)`);
+      else if (!picturesMoved) console.log(`  note: the pictures do not show the spin (motion ${motion}, rest ${settle}), but the cabinet was marked spinning and then stopped`);
       if (errors.length) fail('page errors: ' + errors.join('; '));
       // comparison image: drums at rest | expected grid from the same art
       const restPng = path.join(outDir, `${game.route}-${k}-rest.png`);
@@ -141,13 +148,13 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForSelector('.reels .reel', { timeout: 20000 });
       await page.waitForTimeout(1200);
       // the expected landed sources and the expected win, from the game's own math and file map
-      const exp = await page.evaluate(async ({ stops, dir, boost, filesSrc, route }) => {
+      const exp = await page.evaluate(async ({ stops, dir, ext, boost, filesSrc, route }) => {
         const math = await import('/js/games/slots-math.js');
         const files = await (new Function('return (' + filesSrc + ')'))()(route);
         const grid = math.gridAt(stops);
         const ev = boost ? math.evaluate(grid, 500, math.BOOST_PAYTABLE, math.BOOST_SCATTER_PAY) : math.evaluate(grid, 500);
-        return { srcs: grid.map((col) => col.map((n) => `${dir}/${files[n] ?? n}.svg`)), total: ev.total };
-      }, { stops, dir: m.dir, boost: m.boost, filesSrc: m.files.toString(), route: m.route });
+        return { srcs: grid.map((col) => col.map((n) => `${dir}/${files[n] ?? n}${ext}`)), total: ev.total };
+      }, { stops, dir: m.dir, ext: m.ext || '.svg', boost: m.boost, filesSrc: m.files.toString(), route: m.route });
       const readBalance = () => page.evaluate(() => { const t = document.querySelector('.pill.coin')?.textContent || ''; const n = t.replace(/[^0-9.]/g, ''); return Math.round(parseFloat(n) * 100); });
       const readBet = () => page.evaluate(() => { const mm = document.body.innerText.match(/TOTAL BET\s*\n?\s*\u20bf\s*([\d.,]+)/); return mm ? Math.round(parseFloat(mm[1].replace(/,/g, '')) * 100) : 500; });
       const before = await readBalance();

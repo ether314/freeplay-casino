@@ -572,11 +572,19 @@ Open, in order:
 111. DONE (2026-11-23): the closing lobby coverage record, after items 104 to 110. `feelcover.cjs` over all 196 routes in five batches (40,
     40, 40, 40, 36): no gaps and no undriven routes. Exempt, with reasons: bingo, coin pusher, pachinko. Last full record (item 99) had 6
     flags; the three that were timing-sensitive (gemstack, gemswap, marbles) now pass on the routes' own changes (items 105 and 110).
-113. OPEN: rewrite the State section of this file. It still describes the start of the session. Replace it with the current state: what
-    is done, what is open (the numbers from the Backlog), the checks index, and the last full record (item 111). Check: every open item
-    in the State section is an open item in the Backlog, and the State section names no finished item as open.
-114. OPEN: audit the changelog against the feel lane's commits. List the commits since 2026-11-22 that change behaviour (not notes or tools)
-    and check each has a line under "## Feel lane". Check: every user-visible change has a changelog line, or the audit names what is missing.
+113. DONE (2026-11-23): the State section is rewritten to the current status (see State above), with the open items and the checks index.
+
+114. DONE (2026-11-23): the changelog audit. The ten behaviour changes of this section (Gem Stack landing, Gem Swap match, Marble Race loss,
+    Memory match, Arcade results, Lottery miss, Music balance, Coin and card music, Dice rolls music, Hold & Win payout) each have a
+    line under "## Feel lane". A spot check of 19 earlier names (the music loops, the big-win, mega-win and achievement cues, the stack
+    drop) found each one too. No gap.
+115. OPEN: the listening review covers the new cues. REVIEW.md is a shared file: fetch and merge `main` before editing it. Add one unchecked
+    line per new cue the listening review should judge: Dice Rally, Heads or Tails and Card Room on their routes, the Hold & Win payout
+    rattle, the arcade result pulse, the lottery loss, the memory match glow, the marble loss and the Gem Stack landing glow. Nobody
+    ticks them (lane rules). Check: REVIEW.md has an unchecked line for each, and none is ticked.
+116. OPEN: re-run the cheap checks and record the results. The notes' DONE claims rest on these: `tracks.cjs` (about 30 s), `mutecues.cjs`,
+    `bonusend.cjs`, `pulsemotion.cjs`, `gesture.cjs`, `sfxnames.cjs`. Check: every one exits 0 on the tree at the time of the run, and the
+    date and the result go into the Checks index as a line.
 
 ## Changes to goal
 

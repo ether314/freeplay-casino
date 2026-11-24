@@ -3,6 +3,10 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the art checks are back to green on the current main
+
+- Nothing changes for a player. The full guard run failed three checks on the current main: the reel check expected the old flat symbol pictures for base Gem Rush (the Gem Rush machine draws its sprites now); the 3D reel check could not see a spin on a slow page (the spin ends between two pictures); and the weight limits did not allow for the other lanes' JavaScript. Each is fixed in the checks. Contrast also found the question-mark tiles of Walk, First Tail and Coin Pattern at 2.6:1; they are lighter now.
+- Checked: the complete guard suite passes on the current main (14 of 14), and each fix was rerun on its own first. Not checked: a real phone.
 ## Art lane: Gem Rush's window flashes on a big win
 
 - On a big win (ten times the bet or more, the rumble's trigger) the gold window bezel brightens, four times over half a second. Off under reduced motion.
