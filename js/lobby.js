@@ -103,7 +103,7 @@ export const artDoubles = () => h('div', { class: 'art art-dice' }, h('div', { c
 export const artAceHunt = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false), miniCard('A', '♥', true));
 export const artSuitHunt = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('Q', '♠', false), miniCard('5', '♦', true));
 export const artWildTriple = () => h('div', { class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('seven', 'l'), sym('crown', 'c'), sym('bell', 'r'));
-export const artBellBonus = () => h('div', { class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('bell', 'l'), sym('bell', 'c'), sym('bell', 'r'));
+export const artBellBonus = () => h('div', { class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('bell-gold', 'l'), sym('bell-gold', 'c'), sym('bell-gold', 'r'));
 export const artStarDouble = () => h('div', { class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('star', 'l'), sym('star', 'c'), sym('seven', 'r'));
 export const artRising = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('4', '♣', false), miniCard('7', '♥', true), miniCard('K', '♠', false));
 export const artTwin = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('8', '♠', false), miniCard('8', '♦', true));
