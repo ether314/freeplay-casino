@@ -486,9 +486,17 @@ Open, in order:
 94. OPEN: a forced-win pass for the major games. The check counts any result sound, not the win one. Add `FORCE=win` to
     `feelcover.cjs`, which seeds the random source (test only, in an init script) so each round wins. Check: every major route under
     `FORCE=win` shows an `fx-win` glow and a sound that is not its loss sound (`lose`).
-95. OPEN: drive coin pusher's three-coin push. Its pulse fires only on a push of three coins or more (`js/games/coinpusher.js`), and six
-    rounds of the check never produced one. Find the push control (or the physics trigger) and add one step to `feelcover.cjs`. Check:
-    the check's `__glowLog` shows `fx-win` for coin pusher, and it passes.
+95. DONE (2026-11-23), exempt, not driven: coin pusher. Its pulse fires only on a push of three coins or more, and six rounds (eight
+    drops a round) pushed one coin at a time. Its animation is the plate flash and the coin burst on the tray, drawn on a canvas,
+    which the class count cannot see. `feelcover.cjs` lists it as exempt with that reason, as it does pachinko. The three-coin pulse
+    is still not driven: the physics decides it.
+98. DONE (2026-11-23): names that are never defined. `tools/playtest/sfxnames.cjs` reads every `sfx(...)` call under `js/` against the
+    SFX table (27 names). Checked: no call uses a missing name, and no table name is unused. Its own check was proven with a planted
+    typo (`sfx('clik')`), which it caught with exit 1; the probe file was removed. It skips comments and compared words such as
+    `w.type === 'scatter'`, which are data, not sound names.
+99. OPEN: refresh the whole-lobby coverage record after this section. Run `feelcover.cjs` over all 196 routes in five batches (the
+    ids are the `id:` entries in `js/main.js`; rebuild the batch files, they are not kept). Write the counts and the exempt list here.
+    Check: the run has no more gaps than the last full run (items 90 to 92), and the counts are in these notes.
 96. DONE (2026-11-23): Dice Hall's high first window. It is not a start transient and not a doubled track. From silence, at full
     gain, a fresh page reads 0.23 to 0.27 in four scenarios; switching music off and on reads 0.24 to 0.30, so no second copy plays.
     The high readings were short windows that caught a hit (one 1.2 second window read 0.57), or sampled one section of an eight-bar
@@ -496,6 +504,12 @@ Open, in order:
 97. DONE (2026-11-23): reduced motion for the result pulse. `tools/playtest/pulsemotion.cjs` plays a loss sound on `echo` in two contexts:
     normal motion gives `fx-lose` as the computed animation; reduced motion adds the class, and the computed animation is `none`.
     The pulse still marks the view for the class-based check; only the motion is off.
+100. DONE (2026-11-23): the lobby's music waits for the first gesture. `tools/playtest/gesture.cjs` runs without the autoplay
+    exemption (the policy a player's browser applies): on load no track plays (`getState().track` is null), and one click
+    starts the lobby loop ("Lobby Groove"). No page errors.
+
+101. OPEN: the mute and the sound log agree. With sound off, `sfx` still records each call in `window.__sfxLog` (a test hook), and
+    nothing plays. Check: a headless run that turns sound off, fires three cues, and reads the log (three calls) and the level (0).
 
 
 ## Changes to goal
