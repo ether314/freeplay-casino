@@ -3,7 +3,7 @@
 import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
 import { ACHIEVEMENTS, achievementCount, achievementProgress } from './achievements.js';
-import { challengesFor, daysLeftInWeek, weekStart } from './weekly.js';
+import { challengesFor, daysLeftInWeek, weekStart, weekValue } from './weekly.js';
 import { levelTitle } from './levels.js';
 import { dailyPickId, PICK_XP } from './pick.js';
 
@@ -146,7 +146,7 @@ export function mostPlayed(counts) {
 /** How many of this week's challenges are met and not yet claimed. Pure given the saved week. */
 export function readyWeekly(week) {
   const start = week.start || weekStart();
-  return challengesFor(start).filter((c) => (week[c.key] || 0) >= c.goal && !(week.claimed || []).includes(c.id)).length;
+  return challengesFor(start).filter((c) => weekValue(week, c) >= c.goal && !(week.claimed || []).includes(c.id)).length;
 }
 
 /** XP still needed to reach the next level. Pure given the store's level table. */

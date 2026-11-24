@@ -45,13 +45,19 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Arcade week.** A weekly challenge: play five different mini-games this week, 40 XP. Check: seeded week counters
-      with four different mini-games do not complete it, and five do; the weekly section shows "4 of 5". Needs a pool
-      entry in `js/features/weekly.js` and a per-week count of distinct mini-games in the store.
+- [ ] **Continue on the Arcade page.** The Arcade page links to the mini-game played last, with its best, as the lobby card
+      does. Check: a seeded `lastGame` of `dig` shows a link to `#/dig` reading "Continue: Gem Dig · best 90"; none shows nothing.
+- [ ] **Achievements on the Arcade page.** The Arcade page says how many achievements are unlocked, linking to the Progress
+      page. Check: three seeded unlocks show "3 of 26 achievements"; the link goes to `#/progress`.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
+- Checks that read XP totals must not depend on today's date. The daily pick changes every day and pays 10 XP, so a check
+  that plays a fixed game broke on 2026-11-24, when that game became the pick. The scenarios now use `plainGames()`, the
+  games that are not today's pick; a check that fails only on some dates is a bug in the check.
+- Arcade week is a seventh weekly challenge. The three weekly challenges still come from offsets 0, 2 and 4, which are
+  distinct for any pool of at least five, so this does not change how a week's three are chosen, only which pool they come from.
 
 - Hard field stays open rather than being built now: Gem Dig on `main` came from another features session, and the
   bigger field would change its file. Build it on top of `main`'s version once that session is done with the file.
@@ -98,6 +104,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Arcade week: a weekly challenge for five different mini-games (`js/features/weekly.js`, `games` in the store's week).
+  Checked by `features.cjs` (arcadeweek; the weekly rotation checks expect seven). Full check: 322 checks pass after this
+  change. Date-dependent first-play and session-recap checks now use games that are not today's pick.
 - Two perfect-score achievements: Perfect memory (Gem Echo 204) and Gem finder (Gem Dig 90), 40 XP each, with fractions
   on the Progress page (`js/features/achievements.js`). Checked by `features.cjs` (perfectach). Full check: 319 checks
   pass after this change.
