@@ -825,6 +825,21 @@ const scenarios = {
     t.check('Whack-a-Gem still shows "Best 42"', ((await pill('whack')) || '').trim() === 'Best 42', await pill('whack'));
   },
 
+  async pickpill(t) {
+    // The pick tile's pill says "+10 XP" on a fresh day, and "claimed" once today's pick bonus is in.
+    const pick = await t.page();
+    await open(pick, t.base, '#/');
+    const pill = async (p) => ((await p.locator('a.tile .tile-pick').first().textContent()) || '').trim();
+    const fresh = await pill(pick);
+    t.check('a fresh day shows "+10 XP" on the pick pill', fresh.endsWith('+10 XP'), fresh);
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const done = await t.page({ seed: { pickDay: today } });
+    await open(done, t.base, '#/');
+    t.check('after the bonus is claimed the pick pill says claimed', (await pill(done)).endsWith('claimed'), await pill(done));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
