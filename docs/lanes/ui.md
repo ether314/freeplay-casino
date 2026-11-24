@@ -1597,6 +1597,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Log (one line per pass)
 
+- 2026-11-24: Laps backlog 32 item 2 done: the 1280 px lap from `crash` (crashboost, greed, pride, gemrush, vaultboost, wrath): clean, no change; printed cursor `wrath`. Item 3 (a full `audit all` alone) is due after laps 33, so it stays open in block 32.
 - 2026-11-24: Laps backlog 32 item 1 done: the 390 px lap from `letitrideboost` (edgewalk, edgewalkboost, roulette, rouletteboost, dice, crash): clean, no change; printed cursor `crash`. Item 2 (the 1280 px lap from `crash`) runs next.
 - 2026-11-24: Laps backlog 30 complete (item 3: full `audit all` alone in the background, clean: layout 278, contrast 560, keyboard 279; DONE exit=0). Code change: the new `tools/ui/arcade-hud.cjs` measures each arcade stat's text extent (a box measure cannot see overflow, because the value is stretched to its box). It found Gem Pairs' "120 of 120" running out of its box; main already had a fix (4.1vw, 2px tile padding, css/app.css), which I kept over mine. Clean on nine routes at 320, 344, 359, 360, 390, 430, 480 px; the positive control is reported; the layout audit is clean on the nine routes at 320 and 390 px. Laps backlog 30 is complete.
 - 2026-11-24: full audit alone after laps 30 and the Gem Pairs stat fix: ALL clean (layout 278, contrast 560, keyboard 279; DONE exit=0). Laps backlog 31 is next, from `sumtotenboost`.
