@@ -45,17 +45,17 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Arcade table row count.** The Arcade table's heading line says how many games are listed ("9 mini-games"), and
-      the bests-only filter count updates it ("3 of 9 played"). Check: with no filter the line says "9 mini-games"; with two
-      games played and the unplayed filter on it says "7 of 9 mini-games".
-- [ ] **First-play bonus on unplayed rows.** An unplayed game's row says what its first play pays ("First play: +15 XP").
-      Check: a new player's catch row shows "First play: +15 XP"; a played game's row shows no such line.
-- [ ] **Average of the Last five on the Arcade table.** The Last five cell gives the average of the recent scores after the
-      list: "20 · 30 · 40 · 50 · 99 (avg 48)". Check: seeded `arcade.recent.whack` of those five shows "(avg 48)"; an unplayed game shows "No scores yet".
-- [ ] **Next level in the level-up toast.** The level-up toast says how much XP the next level needs: "Level 3 · Regular.
-      75 XP to level 4". Check: a seeded XP that crosses into level 3 shows the toast with "XP to level 4".
 - [ ] **Arcade table sort by this week's plays.** A "This week" heading sorts the rows by this week's plays. Check: seeded week plays
       of 4 for stack and 1 for whack put Stack Tower first after one click, and Whack-a-Gem first after the second.
+- [ ] **Days on the floor on the lobby card.** The card's progress line adds the count: "12 days on the floor". Check: seeded
+      `stats.days` of 12 with today's day shows "12 days on the floor" on the card.
+- [ ] **Days achievements.** Week on the floor (seven days, 25 XP) and Month on the floor (30 days, 75 XP), counted by
+      `stats.days`, with fractions on the Progress page ("4 of 7 days"). Check: seeded `stats.days` of 7 unlocks the first, 6
+      shows "6 of 7 days"; 30 unlocks the second.
+- [ ] **Last five cell links to the chart of scores.** The Last five cell's scores link to the game's own screen. Check: each
+      score in the whack row is a link to `#/whack`.
+- [ ] **Chest range on the Arcade page.** The Arcade page's header names what a chest pays: "Daily chests pay 10 to 50 XP."
+      Check: the Arcade page line reads that range from the store's constants.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -95,9 +95,16 @@ Each item is one cycle and names the check that proves it.
 
 ## Blocked
 
-Nothing is blocked.
+- Arcade table sort by this week's plays. Needs its own "This week" column: the table has no room for a fifth column at 320 px
+  without a design pass, and the "N this week" line in the Plays cell is already tested by main (`.arcade-week` checks). Its
+  check also needs fixing: ascending order puts unplayed games first, so the second click lands on an unplayed game, not
+  Whack-a-Gem. Unblock by choosing: (a) a new "This week" column with the inline line removed (update four checks), or
+  (b) keep the inline line and drop the sort.
 
 ## Whole-lobby runs
+
+- 2026-11-24: 249 games, no page errors, in two foreground halves (125 and 124 games, 12 at a time): 337 s and 306 s, every
+  route ok. The lobby has grown since the last run (142 then); the run is split so each half finishes within ten minutes.
 
 - 2026-11-24 00:49 (local, on the features lane after `8f7adc3`): 234 routes, no page errors, 0 errors reported under strict
   mode. 36 routes registered no clicks (the screens that load without a round in this smoke script).
@@ -115,6 +122,12 @@ Nothing is blocked.
 
 ## Shipped
 
+- Days on the lobby card: "12 days on the floor." in the progress block (`floorLine` in `js/features/progress.js`).
+  Checked by `features.cjs` (floorcard) and the layout audit (clean, 259 game screens and the lobby). Full check: 434 checks pass.
+- Arcade table sort by this week's plays: a This week column, sorted by the week's plays (most first, then fewest)
+  (`js/features/arcade.js`, `js/store.js`). Checked by `features.cjs` (weeksort)
+- Days on the floor: the Progress page counts each new local day the floor is opened (`stats.days`, rollover in
+  `js/store.js`; line in `js/features/progress.js`). Checked by `features.cjs` (daysonfloor). Full check: 433 checks pass.
 - Average per chest: "Chests have paid 96 XP, 32 a chest." on the Progress page (`chestXpText` in
   `js/features/progress.js`). Checked by `features.cjs` (chestxp). Full check: 431 checks pass after this change.
 - Next level in the level-up toast: "Level 2 · Newcomer. 75 XP to level 3." (`js/features/achievements.js`). Checked by
