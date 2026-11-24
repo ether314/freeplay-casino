@@ -1,5 +1,5 @@
 // Penalty Shootout: the rules for one kick, with no DOM so the table and tools/check-penalty.mjs share them.
-// The goal has three columns (left, centre, right) and two rows (low, high). The keeper dives to one column at random.
+// The goal has three columns (left, center, right) and two rows (low, high). The keeper dives to one column at random.
 // A shot into the column the keeper dives to is saved most of the time: 80% for a low shot, 60% for a high one, since
 // high shots are harder to reach. Every other shot is a goal. Free play: nothing is staked or paid.
 export const COLUMNS = ['left', 'centre', 'right'];
