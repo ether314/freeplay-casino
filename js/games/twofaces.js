@@ -74,7 +74,7 @@ export function mountTwoFaces(root, ctx, { pay, title, subtitle, note }) {
     if (picks.length !== 2) return toast('Choose two faces first.');
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
-    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(bet)) return toast('Not enough ₿ for that bet.');
     busy = true;
     const stake = bet;
     const mine = picks.slice();

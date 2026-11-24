@@ -372,12 +372,31 @@ Review cursor: bothbig
 
 ## Section 41 backlog (2026-11-24: the phone lap from `penalty` and the desktop lap after it; take them in order)
 
-1. **Review lap at 390 px from `penalty`.** Check: `shots --after penalty --count 6 --widths 390`; each first screen looked at; any clipped
-   control, lone-word plaque, misplaced button or dollar sign fixed with a measurement or recorded here. The review cursor moves to the last
-   screen looked at.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width.
-3. **Any other currency or money wording.** Check: the copy check (`tools/ui/audit.cjs`) is clean on every screen, and the Paytable and
-   the stats dialog show only ₿ amounts (measured by the copy check and by reading the dialog text).
+1. **Review lap at 390 px from `penalty`.** DONE 2026-11-24 (fivecard, fivecardboost, triple, pachinko, coinpusher, gemswap): clean.
+   The review cursor is `triple`.
+2. **Review lap at 1280 px from `triple`.** DONE 2026-11-24 (pickbox, pickboxboost, twodice, lucky5, tripleboost, reddog). Two faults,
+   both fixed in `css/scene.css` (commit dff0eac): the Pick a Box grid sat at x 138 while the controls under it centre at x 640, and the
+   pays panel of Two Dice, Dice, Coin Flip, Over or Under, Suit Hunt and Wheel did the same (measured at 1280 px). Both centre at 640 now;
+   phone widths are unchanged. The review cursor is `reddog`. (The summary had said `twodice`; the shots tool's route order and its
+   printed next cursor both say `reddog`, the last of the six.)
+3. **Any other currency or money wording.** DONE 2026-11-24: the copy check is clean on every screen, and the Paytable and the stats
+   dialog show only ₿. The source had two more kinds the copy check cannot see: the "Not enough dollar tokens for that bet." message in
+   94 games (it appears on no audited screen), and three lines on the Arcade and Progress pages. They now read "Not enough ₿ for that
+   bet." and "your balance" (commit dff0eac, one line per file, cross-lane). The only "dollar" words left are in code comments.
+
+## Section 42 backlog (2026-11-24: the phone lap from `reddog`, the desktop lap after it, and two checks for the currency fix; take them in order)
+
+1. **Review lap at 390 px from `reddog`.** Check: `shots --after reddog --count 6 --widths 390 --out <scratchpad>/lap29`; each first
+   screen looked at; any clipped control, misplaced button, lone-word plaque or currency wording fixed with a measurement or recorded here.
+   The review cursor moves to the last screen looked at.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width. Where a stage looks off-centre, measure
+   its centre against the `.bj-panel` centre (the controls under it) before changing it, and fix it with a rule scoped to that game.
+3. **A check for the low-balance message.** Check: a committed headless script `tools/playtest/low-balance-toast.cjs` that opens a bet game
+   with a balance below its stake (the balance is in the `freeplay.v1` key of `localStorage`; see `js/store.js`), presses Deal, and asserts
+   that the message reads "Not enough ₿ for that bet." and has no "dollar" in it. It runs in under two minutes and exits 1 on a miss.
+4. **A source check for money wording.** Check: a `source` mode in `tools/ui/audit.cjs` scans the string literals in `js/` (comments
+   ignored) for "dollar" and "play money", and exits 1 on any hit. It is clean on the current tree, and a scratch copy with one probe
+   string exits 1.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -395,6 +414,9 @@ Review cursor: bothbig
 ## Log (one line per pass)
 
 - 2026-11-23: Review lap 33 (bigdie, bothbig... see the lap: bigdie, bothbig, doubleheads, majoritycoins, odddie, tripleheads; 390 px): clean. Cursor moved to `bothbig`. Section 29 done. Item 2 (lobby middle widths): the tiles read as title, blurb, ENTER from 850 to 1040 px and the ENTER buttons are level. Found: the filter chips at 760 to 850 px left "Free play · 18" alone on the second row (four on the first). Fixed: from 481 to 899 px the filters are the same two-column grid as the phones, with "All games" on its own line (`@media (min-width: 481px) and (max-width: 899px)`, `css/app.css`). Measured: from 390 to 899 px every row has two or three chips and the last row is never single; from 900 px all five share one row. Quick lobby audit clean at 320 to 1280 px. Section 30 written.
+- weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 41 done: the phone lap from penalty (six screens, clean; cursor `triple`), then the desktop lap from `triple` (six screens; cursor `reddog`). Found: the Pick a Box grid and the dice pays panels sat in the left column at 1280 px, now centred in `css/scene.css`; the "dollar tokens" message in 94 games and three copy lines now say ₿ or "your balance" (commit dff0eac, cross-lane, one line each). Layout audit clean on 10 routes at 320, 390 and 1280 px. Section 42 written (the phone lap from `reddog` is next).
+
 - 2026-11-23: Review lap 32 (luckyseven, luckysevenboost, oddtotal, pairparityboost, twinorsuit, twinorsuitboost; 390 px): clean. Cursor moved to `twinorsuitboost`. Section 28 item 1 done. Item 2 (tile band edges): the 12 px padding band reached only 1180 px and the tiles below 850 px are three columns of about 256 to 268 px, so the titles ran to three or four lines at 899 px (69 titles) and 900 px (26). Fixed: the lobby tile's title takes the full width and ENTER goes under the blurb from 850 to 1040 px (`@media (min-width: 850px) and (max-width: 1040px)`), with each title given two lines (`min-height: 3em`) so rows stay level; the narrower side padding now applies from 900 px at every width (one title was three lines at 1281 px). Measured 850 to 1920 px: no title past two lines, ENTER level in every row. Full `all` at 1280 px clean (251 layout, 253 contrast, 252 keyboard). Section 29 written.
 - 2026-11-24: Section 40 done: the full audit all after the chip change is clean (layout 251, contrast 506, keyboard 252; DONE exit=0). Section 41 written (the phone lap from penalty, the desktop lap after it, the currency check).
 - 2026-11-23: Review lap 31 (lowdice, lowdiceboost, over14, over14boost, pairparity, topcard; 390 px): clean. Cursor moved to `pairparity`. Section 27 done. Item 2 (tile titles at 768 px): clean, no title past two lines and PLAY level in every row. At 1024 px seven titles (European Roulette Boost, Over or Under Seven Boost, Cherry Scatter Boost and others) ran to three lines, because the PLAY button and the tile's side padding left the title 159 px in a 309 px tile. Fixed: in the 900 to 1180 px band, the tile's side padding is 12 px and the PLAY padding 12 px (`css/app.css`); no title is past two lines at 768 or 1024 px, and PLAY stays level. Full `all` at 1024 px after the change: clean (249 layout, 251 contrast, 250 keyboard). Section 28 written.

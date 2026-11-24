@@ -73,7 +73,7 @@ export function mountThreeFaces(root, ctx, { pay, title, subtitle, note }) {
     if (picks.length !== 3) return toast('Choose three faces first.');
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
-    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(bet)) return toast('Not enough ₿ for that bet.');
     busy = true;
     const stake = bet;
     const mine = picks.slice();
