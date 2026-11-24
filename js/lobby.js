@@ -28,6 +28,8 @@ const die = (cls, face) => {
   return s('svg', { class: 'die ' + cls, viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('rect', { x: 4, y: 4, width: 92, height: 92, rx: 20, fill: '#fff7e0', stroke: '#fff0b8', 'stroke-width': 3 }), ...pips.map(([x, y]) => s('circle', { cx: x, cy: y, r: 8.5, fill: '#2a1648' })));
 };
 export const artDice = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 5), die('r', 3));
+// one die, for Dice Climb: the game rolls one six-sided die each time (art lane, 2026-11-24; the two-die tile was the wrong picture)
+export const artOneDie = () => h('div', { class: 'art art-dice art-one' }, h('div', { class: 'art-rays' }), die('c', 4));
 // the newest games (art lane, 2026-11-23): each tile shows its own game, not the card fan the older card games share
 // four dice, for Six Count (art lane, 2026-11-24): the tile had two dice for a four-dice game
 export const artFourDice = () => h('div', { class: 'art art-dice art-four' }, h('div', { class: 'art-rays' }), h('div', { class: 'die-row' }, [[1, 6], [2, 6], [3, 6], [4, 6]].map(([n, f]) => die('x' + n, f))));
