@@ -645,6 +645,45 @@ async function main() {
     JSON.stringify({ sameState, afterOther }),
   );
 
+  // 32. The daily challenge: ten rounds in one day make it ready, and it pays its XP once a day.
+  const short10 = await loadModule(JSON.stringify({ ...base, xp: 0, roundsToday: 9 }));
+  const notReady = short10.claimChallenge();
+  const ten = await loadModule(JSON.stringify({ ...base, xp: 0, roundsToday: 10 }));
+  const isReady = ten.challenge().ready;
+  const challengeXp = ten.claimChallenge();
+  const challengeAgain = ten.claimChallenge();
+  const challengeOk =
+    notReady === 0 &&
+    short10.getState().xp === 0 &&
+    isReady === true &&
+    challengeXp === ten.CHALLENGE_XP &&
+    challengeAgain === 0 &&
+    ten.getState().xp === ten.CHALLENGE_XP &&
+    ten.challenge().done === true;
+  check(
+    'the daily challenge is ready at ten rounds and pays its XP once a day',
+    challengeOk,
+    JSON.stringify({ notReady, isReady, challengeXp, challengeAgain, xp: ten.getState().xp }),
+  );
+
+  // 33. The Arcade sort and the mini-game settings survive a reload; a value that is not valid is dropped on load.
+  const prefs = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  prefs.setArcadeSort({ key: 'week', dir: 'desc' });
+  prefs.setSetting('quietToasts', true);
+  const reloadedPrefs = (await loadModule(mem.get(KEY))).getState();
+  const invalid = (await loadModule(JSON.stringify({ ...base, xp: 0, arcadeSort: { key: 'chips', dir: 'up' }, settings: { reducedEffects: 'yes', quietToasts: true } }))).getState();
+  const prefsOk =
+    JSON.stringify(reloadedPrefs.arcadeSort) === '{"key":"week","dir":"desc"}' &&
+    reloadedPrefs.settings.quietToasts === true &&
+    invalid.arcadeSort === null &&
+    invalid.settings.reducedEffects === false &&
+    invalid.settings.quietToasts === true;
+  check(
+    'the Arcade sort and settings survive a reload; an invalid value is dropped on load',
+    prefsOk,
+    JSON.stringify({ sort: reloadedPrefs.arcadeSort, settings: reloadedPrefs.settings, invalid: { sort: invalid.arcadeSort, settings: invalid.settings } }),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }

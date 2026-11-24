@@ -63,6 +63,11 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
+- [ ] **Achievement table check.** Every achievement has a unique id, a non-negative XP, a `test` that returns a boolean on a
+      fresh state, and belongs to exactly one group in `GROUPS`. Check: `progress-check.cjs` reads `ACHIEVEMENTS` and `GROUPS`
+      from `js/features/achievements.js` (if that module loads in Node; if not, the check says so and the item moves to Blocked).
+      No screen change.
+
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **The pick note on Gem Pairs' and Quick Draw's results.** Their result lines add `pickNote(r)` from `js/minigames/frame.js`,
@@ -166,6 +171,10 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Daily challenge and settings checks (no game change): `progress-check.cjs` (33 checks, all passing). The daily challenge is
+  ready at ten rounds in one day and pays its XP once a day. The Arcade sort and the mini-game settings survive a reload, and an
+  invalid value is dropped on load. Proved on purpose: a challenge with no round count failed (32 of 33), and a settings value
+  kept as given failed (`reducedEffects: "yes"` kept; 32 of 33).
 - Import week check (no game change): `progress-check.cjs` (31 checks, all passing). An import from this week takes the larger
   weekly counters (rounds, payouts, wagered, chests, weekly XP) and the union of claimed challenges and mini-games; a file from
   another week leaves this week alone. Proved on purpose: merging other weeks' files failed the check (30 of 31).
