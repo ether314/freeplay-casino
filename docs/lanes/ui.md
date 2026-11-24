@@ -42,7 +42,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 2. **Full audit at 390 px after the face-tab gap.** DONE 2026-11-24: `all --widths 390` is clean (layout 256 screens, contrast 258, keyboard 257; exit 0).
 3. **Picture spacing across the dice and coin games.** DONE 2026-11-24: `node tools/ui/picture-gap.cjs` (committed with this section) measures the gap above and below the picture on every route that has one: 100 pictures at 390 px, none closer than 10 px to a neighbour. Above a picture: 10 px under the face-tab row (facepick, fivefaces, fourfaces, threefaces, twofaces and their boosts), 12 px under the game header (84 routes), 14 px under the dp-faces and rps-hands rows (doublepick, triplepick, rps and their boosts). Below: 10 px in most games; 18 px where a picture sits above a picks row (chuckaluck, sixsymbols, twodice and their boosts). Decision: the check is a minimum of 10 px, and the extra 2 to 8 px are the header and row spacing that the other screens share, so no CSS changed. Rejected: forcing exactly 10 px above every picture, which would move 79 screens for 2 px. A positive control (`--min 11`) fails with 95 pictures and exits 1.
 
-Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
+Review cursor: pride (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
 
 ## Section 46 backlog (2026-11-24: the phone lap from `suithuntboost`, the desktop lap after it, and the picture-gap check in the docs; take them in order)
 
@@ -320,6 +320,12 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 1. **600 px pass, from the list's first game.** DONE 2026-11-24 (slots, gem3d, vaultrush, blackjack, roulette, rouletteboost): read by eye; the Lobby back link wrapped in the boost headers (European Roulette Boost: "Lobby" under the arrow). Measured across all routes: the back link wrapped in 22 games at 600px (none at 390px or 1280px). Fixed in `css/app.css`: `.game-head a.back { white-space: nowrap; flex: 0 0 auto }`, so the title wraps instead. After: 0 wraps at 390, 600 and 1280px; the title scan at 600px leaves four three-word titles (kept, Known limits); the layout audit is clean at 320, 390, 600 and 768px. Check, as written: `shots --ids slots,gem3d,vaultrush,blackjack,roulette,rouletteboost --widths 600 --out <scratchpad>/pass3-600` read by eye (any clipped control, lone item in a row, lone word in a title, or a pick or pay row with a single item alone); any finding is measured and fixed in `css/app.css`, or recorded here.
 2. **600 px pass, the rest of the list, six per lap.** Next: `shots --after rouletteboost --count 6 --widths 600`. Each lap runs `shots --after <cursor> --count 6 --widths 600 --out <scratchpad>/pass3-600-<n>` and reads the six screens by eye; the printed next cursor is recorded in the log. The pass ends at the list's last game.
 3. **A stop for the pass.** If a whole lap at 600 px is clean and finds nothing, the next lap still runs; a pass is only ended by its cursor reaching the list's last game, never by a clean lap.
+
+## Section 92 backlog (2026-11-24: the 600 px pass is complete; the next width is 1024 px, where the desktop-only rules (from 961 px and from 1024 px) apply; take them in order)
+
+1. **1024 px pass, from the list's first game.** Check, as written: `shots --ids slots,gem3d,vaultrush,blackjack,roulette,rouletteboost --widths 1024 --out <scratchpad>/pass4-1024`, read by eye; any clipped control, lone item in a row, lone word in a title, or a pick or pay row with one item alone is measured and fixed in `css/app.css`, or recorded here.
+2. **1024 px pass, the rest of the list, six per lap.** Each lap runs `shots --after <cursor> --count 6 --widths 1024 --out <scratchpad>/pass4-1024-<n>` and reads the six screens by eye; the printed next cursor is recorded in the log. The pass ends when its cursor returns to `gem3d` (entry 2), which the first lap has already read.
+3. **A full audit after the 1024 px pass.** Check, as written: `node tools/ui/audit.cjs all --report FILE` run in the foreground with a Bash timeout of 600000 ms (the run takes about ten minutes; read the report's `DONE` line), reporting `ALL: clean` with its counts, recorded here.
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -729,6 +735,9 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: 1024 px pass lap from rouletteboost (crash, crashboost, dice, pride, slotsboost, vaultboost). Clean. Review cursor is `pride`.
+- 2026-11-24: 1024 px pass lap from the list's first game (slots, gem3d, vaultrush, blackjack, roulette, rouletteboost). Clean; the tables sit in the centre and the back links stay on one line. Review cursor is `rouletteboost`.
+- 2026-11-24: 600 px pass lap from gem3d (blackjack, crash, dice, roulette, rouletteboost, vaultrush). The 600 px pass is complete: its laps ran in list order from slots (entry 1) to memory (entry 256), then wrapped to gem3d and crash, which the pass had already read. Clean; European Roulette Boost's title breaks evenly and the back links stay on one line. Review cursor is `crash`.
 - 2026-11-24: 600 px pass lap from echo (dig, gem3d, lockpick, memory, slots, strike). Clean. Review cursor is `gem3d`.
 - 2026-11-24: 600 px pass lap from walkboost (catch, echo, reaction, stack, whack, wheel). Clean; the arcade HUD tiles level at 600 px. Review cursor is `echo`.
 - 2026-11-24: 600 px pass lap from threecolorboost (coinpattern, coinpatternboost, firsttail, firsttailboost, walk, walkboost). Clean. Review cursor is `walkboost`.
