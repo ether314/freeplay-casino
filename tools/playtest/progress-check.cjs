@@ -526,6 +526,47 @@ async function main() {
     JSON.stringify({ betDuring, kind: reasonDuring && reasonDuring.kind, betAfter, balance: breakOver.getState().balance }),
   );
 
+  // 27. The daily coins top the balance up to DAILY_COINS once a day, and never take a larger balance down.
+  const coins = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 2000, claimedDay: YESTERDAY }));
+  const topUp = coins.claimDaily();
+  const topUpAgain = coins.claimDaily();
+  const rich = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 12000, claimedDay: YESTERDAY }));
+  const richClaim = rich.claimDaily();
+  const coinsOk =
+    topUp === coins.DAILY_COINS - 2000 &&
+    topUpAgain === 0 &&
+    coins.getState().balance === coins.DAILY_COINS &&
+    coins.getState().stats.dailyClaims === 1 &&
+    richClaim === 0 &&
+    rich.getState().balance === 12000;
+  check(
+    'the daily coins top the balance up to the daily amount once a day, and never take it down',
+    coinsOk,
+    JSON.stringify({ topUp, topUpAgain, balance: coins.getState().balance, richClaim, richBalance: rich.getState().balance }),
+  );
+
+  // 28. The Turbo and Auto switch: turning it off works at once and turns Turbo off; turning it back on waits until tomorrow.
+  const quick = await loadModule(JSON.stringify({ ...base, xp: 0, turbo: true }));
+  const offResult = quick.setQuickAllowed(false);
+  const afterOff = quick.getState();
+  const onResult = quick.setQuickAllowed(true);
+  const afterOn = quick.getState();
+  const tomorrowQuick = await loadModule(JSON.stringify({ ...base, xp: 0, day: YESTERDAY, quickAllowed: false, nextQuickAllowed: true }));
+  const quickOk =
+    offResult.allowed === false &&
+    afterOff.quickAllowed === false &&
+    afterOff.turbo === false &&
+    onResult.pending === true &&
+    afterOn.quickAllowed === false &&
+    afterOn.nextQuickAllowed === true &&
+    tomorrowQuick.getState().quickAllowed === true &&
+    tomorrowQuick.getState().nextQuickAllowed === null;
+  check(
+    'turning Turbo and Auto off works at once, and turning them back on waits until tomorrow',
+    quickOk,
+    JSON.stringify({ offResult, onResult, afterOff: { quickAllowed: afterOff.quickAllowed, turbo: afterOff.turbo }, tomorrow: tomorrowQuick.getState().quickAllowed }),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }
