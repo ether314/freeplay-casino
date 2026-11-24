@@ -15,6 +15,7 @@
 //      least 95 % of those in view read as lit (cream) in a screenshot at full brightness (the flash is turned off for the check)
 //   5. the ring is inside the viewport from side to side, so no edge clips it
 //   6. no page errors
+//   7. at 390 and 1280 px, checks 4 hold with the cabinet in its win states: `winning` (the flare) and `big-win` (the WIN heap)
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -44,6 +45,8 @@ const MIN_CLEAR = 2;       // px a bulb's centre must sit outside the gold edge
 const LIT_MIN = 0.95;      // share of the bulbs in view that must read as lit
 const VISIBLE_MIN = 0.5;   // share of the bulbs that must be in view at all, so a check cannot pass by hiding them
 const CORNER_BAND = 30;    // px from a frame corner where the bulbs follow the rounded corner, judged by the straight edges instead
+const STATE_WIDTHS = [390, 1280];
+const STATES = [{ name: 'winning', cls: 'winning' }, { name: 'big-win', cls: 'big-win' }];
 
 const shotsIdx = process.argv.indexOf('--shots');
 const SHOTS = shotsIdx > -1 ? process.argv[shotsIdx + 1] : null;
@@ -56,6 +59,13 @@ function readRing(file) {
   return { w: Number(m[1]), h: Number(m[2]), bulbs };
 }
 const RINGS = { narrow: readRing('bulb-ring.svg'), wide: readRing('bulb-ring-wide.svg') };
+
+// the bulb centres on the screen: the picture is stretched to the ring's box
+function bulbPoints(g, ring) {
+  const sx = g.ring.w / ring.w;
+  const sy = g.ring.h / ring.h;
+  return ring.bulbs.map(([cx, cy]) => ({ x: g.ring.x + cx * sx, y: g.ring.y + cy * sy }));
+}
 
 // runs in the page: the frame's box, and the ring's box from the ::before's computed inset (left, top, right, bottom)
 function geometry() {
@@ -118,6 +128,24 @@ async function litShare({ src, pts, shown }) {
   return { share: seen ? lit / seen : 0, seen, unlit };
 }
 
+// the screenshot of the frame and 40 px round it, and the share of the bulbs in view that read as lit in it
+async function litIn(page, g, pts, label) {
+  const f = g.frame;
+  const clip = { x: Math.max(0, f.x - 40), y: Math.max(0, f.y - 40) };
+  clip.width = Math.min(g.vw, f.right + 40) - clip.x;
+  clip.height = Math.min(g.vh, f.bottom + 40) - clip.y;
+  const png = await page.screenshot({ clip });
+  if (SHOTS) fs.writeFileSync(path.join(SHOTS, `${label}.png`), png);
+  const shown = await page.evaluate(visibility, pts.map((p) => [p.x, p.y]));
+  const res = await page.evaluate(litShare, {
+    src: 'data:image/png;base64,' + png.toString('base64'),
+    pts: pts.map((p) => [p.x - clip.x, p.y - clip.y]),
+    shown,
+  });
+  res.where = res.unlit.slice(0, 4).map((u) => `(${u.x}, ${u.y}) in the shot`).join(', ') || 'none';
+  return res;
+}
+
 const failures = [];
 const rows = [];
 
@@ -134,16 +162,16 @@ server.listen(0, '127.0.0.1', async () => {
         await page.waitForSelector('.machine-gem-rush .frame', { timeout: 15000 });
         await page.waitForLoadState('networkidle');
         // full brightness for the check: the bulbs flash between full and 40 %, and the flash is not what this check measures
-        await page.addStyleTag({ content: '.machine-gem-rush .frame::before { animation: none !important; }' });
+        // the big-win rumble shakes the whole cabinet for about two seconds, so a screenshot taken during it measures the bulbs in
+        // the wrong place: the cabinet is held still for the check (the bezel flash and the plaque halo are left running)
+        await page.addStyleTag({ content: '.machine-gem-rush .frame::before { animation: none !important; } .machine-gem-rush .cabinet.big-win { animation: none !important; }' });
         await page.waitForTimeout(300);
 
         const g = await page.evaluate(geometry);
         const kind = width >= WIDE_FROM ? 'wide' : 'narrow';
         const ring = RINGS[kind];
-        const sx = g.ring.w / ring.w;
-        const sy = g.ring.h / ring.h;
-        const stretch = Math.abs(sx / sy - 1) * 100;
-        const pts = ring.bulbs.map(([cx, cy]) => ({ x: g.ring.x + cx * sx, y: g.ring.y + cy * sy }));
+        const stretch = Math.abs((g.ring.w / ring.w) / (g.ring.h / ring.h) - 1) * 100;
+        const pts = bulbPoints(g, ring);
 
         // signed distance from each bulb centre to the gold frame's outer edge: positive outside the frame, negative inside
         const f = g.frame;
@@ -162,24 +190,11 @@ server.listen(0, '127.0.0.1', async () => {
         });
         const minClear = Math.min(...straight);
 
-        // the screenshot of the frame and 40 px round it, clipped to the viewport
-        const clip = { x: Math.max(0, f.x - 40), y: Math.max(0, f.y - 40) };
-        clip.width = Math.min(g.vw, f.right + 40) - clip.x;
-        clip.height = Math.min(g.vh, f.bottom + 40) - clip.y;
-        const png = await page.screenshot({ clip });
-        if (SHOTS) fs.writeFileSync(path.join(SHOTS, `bulb-ring-${width}.png`), png);
-        const shown = await page.evaluate(visibility, pts.map((p) => [p.x, p.y]));
-        const { share: lit, seen, unlit } = await page.evaluate(litShare, {
-          src: 'data:image/png;base64,' + png.toString('base64'),
-          pts: pts.map((p) => [p.x - clip.x, p.y - clip.y]),
-          shown,
-        });
-        const where = unlit.slice(0, 4).map((u) => `(${u.x}, ${u.y}) in the shot`).join(', ') || 'none';
-
+        const { share: lit, seen, where } = await litIn(page, g, pts, `bulb-ring-${width}`);
         const inside = g.ring.x >= 0 && g.ring.x + g.ring.w <= g.vw;
         const pictureOk = g.picture.includes(kind === 'wide' ? 'bulb-ring-wide.svg' : 'bulb-ring.svg');
         const tag = `${width} px (${kind})`;
-        rows.push(`${tag.padEnd(16)} frame ${f.w.toFixed(0)} x ${f.h.toFixed(0)}  ring ${g.ring.w.toFixed(0)} x ${g.ring.h.toFixed(0)}  ` +
+        rows.push(`${tag.padEnd(22)} frame ${f.w.toFixed(0)} x ${f.h.toFixed(0)}  ring ${g.ring.w.toFixed(0)} x ${g.ring.h.toFixed(0)}  ` +
           `stretch ${stretch.toFixed(1)} %  nearest straight-edge bulb ${minClear.toFixed(1)} px outside the gold  ` +
           `in view ${seen} of ${pts.length}, lit ${(lit * 100).toFixed(0)} % of those  ` +
           `ring inside the viewport: ${inside ? 'yes' : 'no'}`);
@@ -191,6 +206,22 @@ server.listen(0, '127.0.0.1', async () => {
         if (seen < pts.length * VISIBLE_MIN) failures.push(`${tag}: only ${seen} of ${pts.length} bulbs are in view (needs ${VISIBLE_MIN * 100} %), so the lit test would prove little`);
         if (lit < LIT_MIN) failures.push(`${tag}: only ${(lit * 100).toFixed(0)} % of the bulbs in view read as lit (needs ${LIT_MIN * 100} %); unlit, first ones: ${where}`);
         if (!inside) failures.push(`${tag}: the ring runs past the viewport's side (${g.ring.x.toFixed(0)} to ${(g.ring.x + g.ring.w).toFixed(0)} px)`);
+
+        // the win states: the same lit test with the cabinet's class set (the flare, and the WIN heap on a big win)
+        if (STATE_WIDTHS.includes(width)) {
+          for (const st of STATES) {
+            await page.evaluate((c) => document.querySelector('.machine-gem-rush .cabinet').classList.add(c), st.cls);
+            await page.waitForTimeout(200);
+            const gs = await page.evaluate(geometry);
+            const ptsS = bulbPoints(gs, ring);
+            const r = await litIn(page, gs, ptsS, `bulb-ring-${width}-${st.name}`);
+            const tagS = `${width} px (${kind}, ${st.name})`;
+            rows.push(`${tagS.padEnd(22)} in view ${r.seen} of ${ptsS.length}, lit ${(r.share * 100).toFixed(0)} % of those`);
+            if (r.seen < ptsS.length * VISIBLE_MIN) failures.push(`${tagS}: only ${r.seen} of ${ptsS.length} bulbs are in view (needs ${VISIBLE_MIN * 100} %)`);
+            if (r.share < LIT_MIN) failures.push(`${tagS}: only ${(r.share * 100).toFixed(0)} % of the bulbs in view read as lit (needs ${LIT_MIN * 100} %); unlit, first ones: ${r.where}`);
+            await page.evaluate((c) => document.querySelector('.machine-gem-rush .cabinet').classList.remove(c), st.cls);
+          }
+        }
         for (const e of errors) failures.push(`${tag}: page error: ${e}`);
       } catch (e) {
         failures.push(`${width} px: could not run: ${e.message}`);
@@ -208,5 +239,5 @@ server.listen(0, '127.0.0.1', async () => {
     for (const f of failures) console.log('  ' + f);
     process.exit(1);
   }
-  console.log(`\nAll ${WIDTHS.length} widths pass.`);
+  console.log(`\nAll ${WIDTHS.length} widths pass, and the win states at ${STATE_WIDTHS.join(' and ')} px.`);
 });
