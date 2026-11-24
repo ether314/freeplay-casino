@@ -1041,6 +1041,14 @@ const scenarios = {
     t.check('the next result does not repeat it', out.second === '', JSON.stringify(out));
   },
 
+  async memorypill(t) {
+    // Gem Pairs' pill names its attempts: a best of 120 is 8 attempts; a best of 100 is 13.
+    const page = await t.page({ seed: { arcade: { best: { memory: 120 }, plays: 1, counts: { memory: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/');
+    const pill = ((await page.locator('a.tile[href="#/memory"] .tile-best').textContent()) || '').trim();
+    t.check('a 120 best on Gem Pairs names 8 attempts', pill === 'Best 120 · 8 attempts', pill);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
