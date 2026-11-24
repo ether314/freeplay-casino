@@ -64,11 +64,12 @@ server.listen(0, '127.0.0.1', async () => {
     const rows = [];
     const els = await page.locator(sel).elementHandles();
     let covered = 0;
+    const coverers = new Set();
     for (const el of els) {
       if (!(await el.isVisible())) continue;
-      // a box that another element covers at its middle (a toast, an overlay) is not measured: its background is the cover
-      const hidden = await el.evaluate((e) => { const r = e.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !(top && (top === e || e.contains(top))); });
-      if (hidden) { covered++; continue; }
+      // a box that another element covers at its middle (a toast, an overlay) is not measured: its background is the cover. The box is centred first, so the sticky bars do not cover it by position
+      const hidden = await el.evaluate((e) => { e.scrollIntoView({ block: 'center', inline: 'nearest' }); const r = e.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); const ok = top && (top === e || e.contains(top)); return ok ? null : (top ? `${top.tagName.toLowerCase()}.${String(top.className).trim().split(/\s+/).join('.')}` : 'nothing'); });
+      if (hidden) { covered++; coverers.add(hidden); continue; }
       const info = await el.evaluate((e) => { const s = getComputedStyle(e); return { text: s.color, size: parseFloat(s.fontSize), weight: +s.fontWeight, glyphs: (e.textContent || '').trim(), label: (e.textContent || '').trim() + ' ' + e.className }; });
       const fg0 = parseCss(info.text);
       const bg = await background(el, tmp);
@@ -85,7 +86,7 @@ server.listen(0, '127.0.0.1', async () => {
       const need = large || !letters ? 3 : 4.5; // a mark with no letters is a graphic: 3:1
       rows.push({ label: info.label.trim().slice(0, 60), ratio: ratio(fg, bg), need, fg: fg.map(Math.round), bg, size: info.size, alpha: +alpha.toFixed(2) });
     }
-    if (covered) console.log(`     ${sel}: ${covered} covered by another element, not measured`);
+    if (covered) console.log(`     ${sel}: ${covered} covered by another element, not measured (by ${[...coverers].slice(0, 3).join(', ')})`);
     return rows;
   }
 
@@ -109,6 +110,8 @@ server.listen(0, '127.0.0.1', async () => {
   check(midBalls < balls, `keno: the screen was taken mid-draw (${midBalls} of ${balls} balls)`);
   check(drawn === 20 && balls === 20, `keno: 20 numbers drawn (${drawn} drawn cells, ${balls} balls)`);
   check(hits === (await page.locator('.kn-ball.hit').count()), `keno: ${hits} hit cells match the hit balls`);
+  // the achievement toast (the features lane's) slides over the bottom of the board for a few seconds: wait for it to clear
+  await page.waitForTimeout(4500);
   await page.locator('.kn-screen').screenshot({ path: path.join(out, `keno-${width}-end.png`) });
   for (const sel of ['.kn-cell.drawn.hit', '.kn-cell.drawn.miss', '.kn-cell.pick', '.kn-cell:not(.pick):not(.drawn)', '.kn-ball.hit', '.kn-ball:not(.hit)']) {
     const rows = await measure(page, sel, tmp);
@@ -129,9 +132,11 @@ server.listen(0, '127.0.0.1', async () => {
   // the picks are disabled (half faded) while the draw runs: measure once the Draw button is enabled again
   await page.waitForFunction(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'Draw'); return b && !b.disabled; }, null, { timeout: 30000 }).catch(() => {});
   await page.waitForTimeout(300);
+  await page.locator('.lt-panel').screenshot({ path: path.join(out, `lottery-${width}-panel.png`) });
   await page.locator('.lt-draw-wrap').screenshot({ path: path.join(out, `lottery-${width}-end.png`) });
   const ltBalls = await page.locator('.lt-ball').count();
   check(ltBalls >= 6, `lottery: ${ltBalls} draw balls on the screen after the draw`);
+  await page.waitForTimeout(4500); // the same toast may still be up
   await page.evaluate(() => window.scrollTo(0, 0)); // the picks sit under the sticky header once the page has scrolled to the draw
   await page.waitForTimeout(200);
   for (const sel of ['.lt-ball', '.lt-pick.set', '.lt-num.on', '.lt-num.drawn:not(.on)', '.lt-num:not(.on):not(.drawn)']) {
