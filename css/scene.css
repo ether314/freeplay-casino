@@ -333,3 +333,9 @@ button.mb-pick { color: #0b0614; }
 
 /* The base Gem Rush tile is the machine's own look (art lane, 2026-11-24, against the Gem Rush machine): a deeper violet cabinet with the machine's gold frame as an inset ring. CSS only, so the tile adds no bytes to the lobby (the machine's pictures are 0.2 to 1.4 MB, too heavy for a tile). Gem Rush 3D has the same classes with `art-3d`, so it keeps its own tile. */
 .art.art-slots:not(.art-3d) { background: radial-gradient(circle at 50% 42%, #7a3fd0, #3a1880 60%, #170a40 100%); box-shadow: inset 0 0 0 4px #e8c46a, inset 0 0 0 10px rgba(30, 12, 66, 0.7); }
+
+/* Tiles that matched their game's shape (art lane, 2026-11-24): Six Count shows four dice in a row (the tile had two), Coin Streak five coins for five flips. */
+.art.art-dice.art-four .die-row { position: relative; z-index: 2; display: flex; gap: 8px; }
+.art.art-dice.art-four .die-row .die { width: 62px; height: 62px; transform: none; }
+.art.art-vault .streak5 { position: relative; z-index: 2; display: flex; gap: 6px; align-items: center; }
+.art.art-vault .streak5 .sym { width: 46px; height: 46px; }

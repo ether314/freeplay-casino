@@ -825,22 +825,6 @@ const scenarios = {
     t.check('Whack-a-Gem still shows "Best 42"', ((await pill('whack')) || '').trim() === 'Best 42', await pill('whack'));
   },
 
-  async arcadelines(t) {
-    // The Arcade page names the first locked arcade achievement with its fraction, and the newest unlocked one.
-    const fresh = await t.page();
-    await open(fresh, t.base, '#/arcade');
-    const next = () => fresh.locator('.arcade-next-ach').textContent();
-    t.check('a new player is pointed at Arcade regular with its fraction', ((await next()) || '').trim() === 'Next in the arcade: Arcade regular, 0 of 10 games', await next());
-    t.check('a new player has no latest arcade achievement', ((await fresh.locator('.arcade-latest').textContent()) || '').trim() === '');
-    const latest = await t.page({ seed: { achievements: { 'whack-30': 1000 } } });
-    await open(latest, t.base, '#/arcade');
-    t.check('the newest arcade unlock shows as Latest', ((await latest.locator('.arcade-latest').textContent()) || '').trim() === 'Latest: Quick hands', await latest.locator('.arcade-latest').textContent());
-    const moved = await t.page({ seed: { achievements: { 'arcade-10': 1000 } } });
-    await open(moved, t.base, '#/arcade');
-    const after = ((await moved.locator('.arcade-next-ach').textContent()) || '').trim();
-    t.check('ten games unlocks Arcade regular and the line moves on', after.startsWith('Next in the arcade: Quick hands'), after);
-  },
-
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1670,6 +1654,18 @@ const scenarios = {
     t.check('Lockpick 80 shows its guesses on the Progress page', has('80 points (3 guesses)'), JSON.stringify(texts));
     t.check('Gem Dig 60 shows its gems on the Progress page', has('60 points (2 of 3 gems)'), JSON.stringify(texts));
     t.check('Quick Draw 300 shows its milliseconds on the Progress page', has('300 points (about 300 ms)'), JSON.stringify(texts));
+  },
+
+  async arcadenext(t) {
+    // The Arcade page names the next arcade achievement with its fraction. A new player's is Arcade regular (0 of 10 games);
+    // with ten plays that one is done, so the next is Quick hands (0 of 30 points).
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/arcade');
+    const line = async (p) => ((await p.locator('.arcade-next-ach').textContent()) || '').trim();
+    t.check('a new player is pointed at Arcade regular, 0 of 10 games', (await line(fresh)) === 'Next in the arcade: Arcade regular, 0 of 10 games.', await line(fresh));
+    const played = await t.page({ seed: { arcade: { best: {}, plays: 10, counts: {} } } });
+    await open(played, t.base, '#/arcade');
+    t.check('ten plays move it on to Quick hands, 0 of 30 points', (await line(played)) === 'Next in the arcade: Quick hands, 0 of 30 points.', await line(played));
   },
 
   async dailybonus(t) {

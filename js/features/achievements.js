@@ -93,14 +93,17 @@ export function achievementProgress(id, st) {
 export const achievementCount = () => ACHIEVEMENTS.filter((a) => store.hasAchievement(a.id)).length;
 
 // The groups the Progress page counts by. Every achievement is in one group; anything not listed falls into Other.
-/** The Arcade group's ids, in list order (the mini-game achievements). */
-export const ARCADE_ACHIEVEMENTS = ['arcade-10', 'whack-30', 'whack-100', 'stack-10', 'stack-25', 'match-100', 'memory-120', 'reaction-500', 'sampler', 'catch-150', 'quick-study', 'strike-150', 'echo-204', 'dig-90', 'lockpick-80'];
 const GROUPS = {
   Floor: ['first-round', 'first-win', 'big-hit', 'high-roller', 'rounds-100', 'rounds-1000', 'time-1h', 'time-10h', 'level-5', 'level-10', 'variety-10'],
   Arcade: ['arcade-10', 'whack-30', 'whack-100', 'stack-10', 'stack-25', 'match-100', 'memory-120', 'reaction-500', 'sampler', 'catch-150', 'quick-study', 'strike-150', 'echo-204', 'dig-90', 'lockpick-80'],
   Daily: ['daily-3', 'daily-30', 'chests-10', 'lucky-day', 'pick-7'],
   Weekly: ['weekly-3'],
 };
+
+/** The first locked achievement of a group, in list order, or null when the group is done. Pure given the saved unlocks. */
+export function nextInGroup(unlocked, group, defs = ACHIEVEMENTS) {
+  return defs.find((a) => !unlocked[a.id] && (GROUPS[group] || []).includes(a.id)) ?? null;
+}
 
 /** How many achievements of each group are unlocked, in display order: [{ name, got, total }]. Pure given the saved unlocks. */
 export function groupCounts(unlocked, defs = ACHIEVEMENTS) {

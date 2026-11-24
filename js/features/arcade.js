@@ -4,7 +4,7 @@ import * as store from '../store.js';
 import { levelTitle } from './levels.js';
 import { h, toast } from '../ui.js';
 import { dailyPickId, PICK_XP } from './pick.js';
-import { ACHIEVEMENTS, ARCADE_ACHIEVEMENTS, achievementCount, achievementProgress } from './achievements.js';
+import { ACHIEVEMENTS, achievementCount, achievementProgress, nextInGroup } from './achievements.js';
 import { PERFECT as STRIKE_PERFECT } from '../minigames/strike.js';
 import { PERFECT as ECHO_PERFECT } from '../minigames/echo.js';
 import { PERFECT as DIG_PERFECT } from '../minigames/dig.js';
@@ -35,20 +35,6 @@ export function leastPlayed(counts) {
 export function levelLine(xp) {
   const level = store.levelFor(xp);
   return `Level ${level} · ${levelTitle(level)}`;
-}
-
-/** The newest unlocked arcade achievement ("Latest: Quick hands") or '' when none; and the first locked one with its
- *  fraction ("Next in the arcade: Arcade regular, 0 of 10 games"). Pure given the unlock times and the state. */
-export function arcadeAchievementLines(st) {
-  const defs = ARCADE_ACHIEVEMENTS.map((id) => ACHIEVEMENTS.find((a) => a.id === id)).filter(Boolean);
-  const unlocked = st.achievements || {};
-  const latest = defs.filter((a) => unlocked[a.id]).sort((a, b) => unlocked[b.id] - unlocked[a.id])[0];
-  const next = defs.find((a) => !unlocked[a.id]);
-  const progress = next ? achievementProgress(next.id, st) : null;
-  return {
-    latest: latest ? `Latest: ${latest.name}` : '',
-    next: next ? `Next in the arcade: ${next.name}${progress ? `, ${progress.text}` : ''}` : 'Every arcade achievement is unlocked.',
-  };
 }
 
 /** "Last played Nov 20" for a YYYY-MM-DD day, or '' when never played. Pure. */
@@ -86,6 +72,14 @@ export function bestNote(id, best) {
   if (id === 'reaction') return ` (about ${600 - best} ms)`;
   if (id === 'dig' && best % 30 === 0) return ` (${best / 30} of 3 gems)`; // Gem Dig scores 30 a gem
   return '';
+}
+
+/** The next arcade achievement, with its fraction when it counts something: "Next in the arcade: Quick hands, 0 of 30 points." */
+function arcadeNextText(st) {
+  const next = nextInGroup(st.achievements || {}, 'Arcade');
+  if (!next) return 'Every arcade achievement is unlocked.';
+  const pr = achievementProgress(next.id, st);
+  return `Next in the arcade: ${next.name}${pr ? `, ${pr.text}` : ''}.`;
 }
 
 export function mount(root) {
@@ -160,6 +154,7 @@ export function mount(root) {
       ? h('p', { class: 'arcade-continue' }, h('a', { href: '#/' + st.lastGame, text: `Continue: ${ARCADE_GAMES.find((g) => g.id === st.lastGame)?.name ?? st.lastGame} · best ${st.arcade.best[st.lastGame] ?? 0}` }))
       : null,
     h('p', { class: 'arcade-achs' }, h('a', { href: '#/progress', text: `${achievementCount()} of ${ACHIEVEMENTS.length} achievements` })),
+    h('p', { class: 'arcade-next-ach muted small', text: arcadeNextText(st) }),
     h('label', { class: 'arcade-filter' },
       h('input', {
         type: 'checkbox',
@@ -172,8 +167,6 @@ export function mount(root) {
     h('a', { class: 'btn btn-ghost arcade-play-pick', href: '#/' + dailyPickId(store.today()), text: "Play today's pick" }),
     h('p', { class: 'arcade-picks muted small', text: `${(st.stats.picks || 0)} ${(st.stats.picks || 0) === 1 ? 'pick' : 'picks'} claimed.` }),
     h('p', { class: 'arcade-level muted small' }, h('a', { href: '#/progress', text: levelLine(st.xp) })),
-    h('p', { class: 'arcade-latest muted small', text: arcadeAchievementLines(st).latest }),
-    h('p', { class: 'arcade-next-ach muted small', text: arcadeAchievementLines(st).next }),
     h('p', { class: 'arcade-totals', text: totalsText }),
     h('p', { class: 'arcade-bests muted small', text: bestsText }),
     clear,
