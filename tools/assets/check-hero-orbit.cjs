@@ -4,6 +4,8 @@
 // loads the lobby at the given widths, samples the hero over one full orbit of the diamond (7.9 s), and counts the frames in which model-coloured pixels (the white diamond,
 // the gold coin, the red ruby) touch any of the card's visible edges. The frames are analysed inside the page, so no image library is needed.
 //
+// The frames show only the canvas: the card's text and dotted border are hidden while they are sampled, so the touches counted are model pixels.
+//
 // Usage: node tools/assets/check-hero-orbit.cjs [width ...]      (default: 1280 800 390)
 // Exit code 1 if any frame touches an edge. Needs Playwright with Chromium (npm i -g playwright). Software WebGL makes this take about 15 s per width.
 const http = require('http');
@@ -55,6 +57,9 @@ server.listen(0, '127.0.0.1', async () => {
     const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
     await page.goto(base, { waitUntil: 'load' });
     await page.waitForTimeout(3500);
+    // only the 3D canvas is visible in the frames: the card's text and its dotted border are drawn over the canvas, and they are not models (the border's
+    // bulbs crossed the canvas's left edge, and the text reached it at 800 px; both were counted as touches on 2026-11-24)
+    await page.addStyleTag({ content: '.hero-card::before, .hero-card > :not(.hero-3d) { visibility: hidden !important; }' });
     const geo = await page.evaluate(() => {
       const card = document.querySelector('.hero-card').getBoundingClientRect();
       const cv = document.querySelector('.hero-3d').getBoundingClientRect();

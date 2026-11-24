@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby hero's ruby sits a little further right
+
+- The ruby in the lobby hero's 3D orbit is centred 0.1 units further right, so its edge no longer touches the canvas's left edge (it grazed it on about one frame in 150 at 1280 px). On screen the change is small; the orbit is otherwise as it was.
+- The hero orbit guard (`tools/assets/check-hero-orbit.cjs`) now samples only the 3D canvas. It had counted the card's dotted border and its text as models, so it reported cuts that were not there.
+- Change: `js/hero3d.js` (one line, the ruby's position), `tools/assets/check-hero-orbit.cjs`.
+- Checked: the hero orbit guard passes at 1280, 800 and 390 px; `node tools/assets/check-all.cjs --quick` passes all 8 guards; a negative control (a wider diamond orbit) still fails the guard at 1280 px.
+
 ## Art lane: Gem Rush's big win puts a heap of coins on the WIN counter
 
 - On a big win (ten times the bet or more) the WIN counter shows a small heap of gold coins with rubies on top, in its bottom-right corner, rendered in Blender (`tools/assets/gemrush-pile.py`, `assets/machine/coin-pile.webp`). It is kept clear of the amount.
