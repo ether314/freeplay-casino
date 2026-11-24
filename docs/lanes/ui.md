@@ -38,12 +38,10 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 19 backlog, 2026-11-23 (the lap-and-audit sections; each item names its check)
 
-1. **Review lap 22 from `pickbox`** (the same check as the standing item 2: `shots --after pickbox --count 6`).
-2. **The lobby at 390 px, after the casino look.** Check: `shots --ids lobby --widths 390 --folds 3`: the tile titles, the badges
-   and the PLAY buttons sit inside their frames, and the filter chips do not leave a lone chip on the last row.
-3. **Full audit at 320 px.** Check: `node tools/ui/audit.cjs all --widths 320 --report FILE` is clean, or each finding is fixed.
+1. **Review lap 23 from `reddogboost`** (the same check as the standing item 2: `shots --after reddogboost --count 6`).
+2. **Full audit at 320 px.** Check: `node tools/ui/audit.cjs all --widths 320 --report FILE` is clean, or each finding is fixed.
 
-Review cursor: pickbox
+Review cursor: reddogboost
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -203,6 +201,25 @@ Review cursor: pickbox
    paytable" with `text-wrap: balance` on `.modal h2` (`css/app.css`). The orphan rule is for running prose; a title of three words at
    this width has no better break. The dialog stays inside the screen with no sideways scroll.
 
+## Section 25 backlog (2026-11-24: the full check and the desktop columns; done, see the log)
+
+1. **`audit all` on the current tree.** DONE 2026-11-24: clean (layout 242 screens, contrast 486, keyboard 243; the report ends
+   `DONE exit=0`). Ran in the background while the daily title was measured.
+2. **The daily card's title at 320 px.** DECIDED, no change: "Daily tokens / collected" is the best break for a three-word title at
+   that width (the same case as the Paytable title, Section 24 item 3). With a claim due it is one line.
+3. **The desktop lobby at 1440 px.** DONE 2026-11-24: the hero, the daily card and the tile grid share one column of 1060 px
+   (218 to 1222 px); no overflow. No change.
+
+## Section 26 backlog (2026-11-24: the play-money page in the audits; take them in order)
+
+1. **The contrast audit covers `#/play-money`.** The page is outside the contrast run (it checks the lobby and the games). Check: the
+   contrast mode checks the page at 390 and 1280 px and reports nothing; a negative control with the page's text set to #555 is
+   reported, then the stylesheet is restored (measured both ways).
+2. **Tab reaches the play-money page's back button with a visible focus ring.** Check: on `#/play-money` at 390 px, Tab reaches
+   "Back to the gaming floor" (focus-visible), its ring is at least 2 px, and Enter follows the link to `#/`.
+3. **"Your numbers" closes with Escape and gives focus back.** Check: at 390 px, the button opens the dialog, Escape closes it, and
+   focus returns to the "Your numbers" button (measured with document.activeElement).
+
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
 - None at present: every tap target the audit measures at 390px is 44px or more. Add a line here and an entry in `KNOWN_LIMITS` if a future game cannot meet it.
@@ -218,6 +235,8 @@ Review cursor: pickbox
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 25 done: `audit all` clean on the current tree (layout 242, contrast 486, keyboard 243); the desktop lobby at 1440 px shares one 1060 px column; the daily title breaks as the best three-word break at 320 px (decided). Section 26 written: the play-money page is not in the contrast audit yet.
+- 2026-11-23: Review lap 22 (lucky5, pickboxboost, reddog, reddogboost, tripleboost, twodice; 390 px): clean. Cursor moved to `reddogboost`. The lobby at 390 px after the casino look (section 19 item 2, done): the tiles, badges, ENTER buttons and hero sit inside their frames; one fault: the filter chips left "Free play · 18" alone on the last row. Fixed: on phones the chips are a two-column grid with "All games" on its own full-width line, so the other four fill two rows (`.filters` in the 480 px block, `css/app.css`), and `.filter { text-wrap: balance }`. Quick lobby audit clean at 320, 390 and 768 px. Note for the future: the grid assumes an odd number of filters with "All games" first; a sixth filter needs this rule rechecked.
 - 2026-11-24: Section 23 done (see above). Section 24 done: the hero ring and tile motion stop under reduced motion; the Gem Rush plaque is centred on its cabinet at 1280 px; the Paytable title is balanced at 320 px (`.modal h2 { text-wrap: balance }`). Layout audit clean on 241 game screens and the lobby.
 - 2026-11-23: Full `all` at the default widths, repeated: clean (layout 240 screens, contrast 482, keyboard 241). The Envy tagline fix (`css/scene.css`) holds. Section 18 done; section 19 written. Review cursor back at `pickbox`.
 - 2026-11-24: Section 23 done: the tablet top bar keeps 36 to 40 px buttons (decided: WCAG AA is 24 px; the audit's 44 px is the phone rule), with the menu button now 36 px minimum between 561 and 1100 px; the 768 px bar is two visible rows with nothing clipped; the 1024 px bar is one row. Layout audit clean on 241 game screens and the lobby.
