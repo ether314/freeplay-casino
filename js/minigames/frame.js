@@ -39,3 +39,6 @@ export function frame({ title, rules }) {
 
 /** The best label in a game's header: "120" when there is no known perfect, "120 of 150" when there is. */
 export const bestLabel = (best, perfect) => (perfect ? `${best} of ${perfect}` : String(best));
+
+/** The heading after a new best: "New best, +12" when it beat the old best by 12. `r` is what recordArcade returned. */
+export const newBestHeading = (r, score) => `New best, +${score - r.previous}`;

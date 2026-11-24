@@ -105,7 +105,7 @@ const scenarios = {
       const up = page.locator('.wg-hole.up');
       for (let i = 0, n = await up.count(); i < n; i++) await up.nth(i).click({ timeout: 300, force: true }).catch(() => {});
       await page.waitForTimeout(80);
-      if (await page.locator('.mg-overlay:not([hidden]) h3', { hasText: /Time!|New best!/ }).count()) break;
+      if (await page.locator('.mg-overlay:not([hidden]) h3', { hasText: /Time!|New best/ }).count()) break;
     }
     const text = await overlayText(page);
     const score = Number((text.match(/scored (\d+)/) || [])[1] ?? -1);
@@ -1721,6 +1721,16 @@ const scenarios = {
     t.check('the Your games row for dice links to it', diceHref === '#/dice', String(diceHref));
     const whackHref = await page.locator('.pg-bests tbody a', { hasText: 'Whack-a-Gem' }).first().getAttribute('href');
     t.check('the arcade bests row for Whack-a-Gem links to it', whackHref === '#/whack', String(whackHref));
+  },
+
+  async newbestmargin(t) {
+    // A new best names the margin over the old one. recordArcade returns the old best; the heading helper adds the difference.
+    const page = await t.page({ seed: { arcade: { best: { whack: 40 }, plays: 1, counts: { whack: 1 } } } });
+    await open(page, t.base, '#/');
+    const r = await page.evaluate(async () => { const m = await import('/js/store.js'); return m.recordArcade('whack', 52, 10); });
+    t.check('recordArcade returns the old best', r.previous === 40 && r.newBest === true, JSON.stringify({ previous: r.previous, newBest: r.newBest }));
+    const heading = await page.evaluate(async (res) => { const f = await import('/js/minigames/frame.js'); return f.newBestHeading(res, 52); }, r);
+    t.check('the heading names the margin: "New best, +12"', heading === 'New best, +12', heading);
   },
 
   async dailybonus(t) {

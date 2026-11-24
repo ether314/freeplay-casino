@@ -3,7 +3,7 @@
 // A wrong tap ends the game. Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, bestLabel } from './frame.js';
+import { frame, bestLabel, newBestHeading } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'echo';
@@ -97,7 +97,7 @@ export function mount(root, ctx) {
     if (r.newBest && score > 0) cue.best();
     fr.best.textContent = bestLabel(r.best, PERFECT);
     status.textContent = won ? 'All eight rounds cleared.' : `Wrong gem in round ${round}.`;
-    const heading = won ? (score === PERFECT ? 'Perfect echo' : 'All eight rounds') : r.newBest && score > 0 ? 'New best!' : 'Game over';
+    const heading = won ? (score === PERFECT ? 'Perfect echo' : 'All eight rounds') : r.newBest && score > 0 ? newBestHeading(r, score) : 'Game over';
     const text = won ? `You finished all ${ROUNDS} rounds: ${score} points and ${xp} XP.` : `You reached round ${round} of ${ROUNDS}: ${score} points and ${xp} XP.`;
     fr.show(heading, text, [
       { label: 'Play again', primary: true, onClick: start },

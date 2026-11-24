@@ -404,7 +404,7 @@ export function recordArcade(gameId, score, xp) {
   state.arcade.lastPlayed = { ...(state.arcade.lastPlayed || {}), [gameId]: today() };
   save();
   emit();
-  return { newBest, best: state.arcade.best[gameId], first, bonus, pick: pickBonus };
+  return { newBest, best: state.arcade.best[gameId], previous: prev, first, bonus, pick: pickBonus };
 }
 
 /** Empties the Last five scores of every mini-game. Bests, play counts and the sort are kept. */
