@@ -145,6 +145,15 @@ export function mount(root) {
       th.querySelector('button').textContent = on ? `${label} ${sort.dir === 'asc' ? '▲' : '▼'}` : label;
     });
   }
+  // Default order: clears the sort and puts the rows back in list order.
+  function clearSort() {
+    store.setArcadeSort(null);
+    tbody.replaceChildren(...ARCADE_GAMES.map((g) => byId[g.id]));
+    thead.querySelectorAll('th[data-sort]').forEach((th) => {
+      th.setAttribute('aria-sort', 'none');
+      th.querySelector('button').textContent = th.dataset.sort === 'best' ? 'Best' : 'Plays';
+    });
+  }
   function applySort(key) {
     const cur = store.getState().arcadeSort;
     const dir = cur && cur.key === key && cur.dir === 'desc' ? 'asc' : 'desc';
@@ -177,6 +186,7 @@ export function mount(root) {
     h('p', { class: 'arcade-totals', text: totalsText }),
     h('p', { class: 'arcade-bests muted small', text: bestsText }),
     clear,
+    h('button', { class: 'btn btn-ghost arcade-default', text: 'Default order', onclick: clearSort }),
     h('p', { class: 'arcade-xp muted small', text: `Mini-games have paid ${st.arcade.xp || 0} XP.` }),
     h('p', { class: 'arcade-firsts muted small', text: firstsText }),
     h('div', { class: 'pg-table-wrap pg-arcade' }, h('table', { class: 'pg-table' }, thead, tbody))));
