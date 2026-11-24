@@ -563,8 +563,14 @@ Open, in order:
     after its landing sound, one line and an import in `js/games/gemstack.js`, games lane). Three runs of `feelcover.cjs`: 8 win glows and
     the bust loss each time, no gaps.
 
-111. OPEN: close the lobby record after items 104 to 110. Run `feelcover.cjs` over the five batches and write the counts, and the exempt list,
-    into item 99's record (or a new item 111 record here). Check: the counts are in these notes, and the flags are no more than item 109's.
+111. DONE (2026-11-23): the closing lobby coverage record, after items 104 to 110. `feelcover.cjs` over all 196 routes in five batches (40,
+    40, 40, 40, 36): no gaps and no undriven routes. Exempt, with reasons: bingo, coin pusher, pachinko. Last full record (item 99) had 6
+    flags; the three that were timing-sensitive (gemstack, gemswap, marbles) now pass on the routes' own changes (items 105 and 110).
+113. OPEN: rewrite the State section of this file. It still describes the start of the session. Replace it with the current state: what
+    is done, what is open (the numbers from the Backlog), the checks index, and the last full record (item 111). Check: every open item
+    in the State section is an open item in the Backlog, and the State section names no finished item as open.
+114. OPEN: audit the changelog against the feel lane's commits. List the commits since 2026-11-22 that change behaviour (not notes or tools)
+    and check each has a line under "## Feel lane". Check: every user-visible change has a changelog line, or the audit names what is missing.
 
 ## Changes to goal
 
