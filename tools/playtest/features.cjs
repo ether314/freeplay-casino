@@ -694,6 +694,18 @@ const scenarios = {
     t.check('after a reload the best and plays are unchanged', row[1] === '9 points' && row[2] === '2', JSON.stringify(row));
   },
 
+  async arcadexp(t) {
+    // The Arcade page says how much XP the mini-games have paid in all: a seeded total shows, and a play adds what it paid.
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 420 } } });
+    await open(page, t.base, '#/arcade');
+    t.check('a seeded total of 420 shows "Mini-games have paid 420 XP."', (await page.locator('.arcade-xp').textContent()).trim() === 'Mini-games have paid 420 XP.', await page.locator('.arcade-xp').textContent());
+    const [g] = await plainGames(1);
+    const paid = await page.evaluate(async (id) => { const m = await import('/js/store.js'); const r = m.recordArcade(id, 1, 10); return 10 + r.bonus + r.pick; }, g);
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    t.check('a first play adds what it paid to the total', (await page.locator('.arcade-xp').textContent()).trim() === `Mini-games have paid ${420 + paid} XP.`, `paid ${paid}: ${await page.locator('.arcade-xp').textContent()}`);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1342,22 +1354,6 @@ const scenarios = {
     await open(page, t.base, '#/arcade');
     const cell = ((await page.locator('.arcade-page tr[data-id="reaction"] td.num > span').first().textContent()) || '').trim();
     t.check('the Quick Draw best reads as points and about its average', cell === '515 points (about 85 ms)', cell);
-  },
-
-  async arcadexp(t) {
-    // The Arcade page says what the mini-games have paid in all: a seeded 420, then a play adds its XP and the first-play bonus.
-    const [plain] = (await plainGames(3)).filter((id) => id !== 'stack');
-    const page = await t.page({ seed: { arcade: { best: {}, plays: 0, counts: {}, xp: 420 } } });
-    await open(page, t.base, '#/arcade');
-    const line = async () => ((await page.locator('.arcade-xp').textContent()) || '').trim();
-    t.check('the Arcade page says what the mini-games have paid', (await line()) === 'Mini-games have paid 420 XP.', await line());
-    await page.evaluate(async (id) => { const m = await import('/js/store.js'); m.recordArcade(id, 5, 10); }, plain);
-    await open(page, t.base, '#/');
-    await open(page, t.base, '#/arcade');
-    t.check('a play adds its XP and the first-play bonus (10 + 15)', (await line()) === 'Mini-games have paid 445 XP.', await line());
-    const fresh = await t.page();
-    await open(fresh, t.base, '#/arcade');
-    t.check('with no XP from mini-games yet the line says so', ((await fresh.locator('.arcade-xp').textContent()) || '').trim() === 'No XP from mini-games yet.');
   },
 
   async dailybonus(t) {

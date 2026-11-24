@@ -107,8 +107,8 @@ Nothing is blocked.
 ## Shipped
 
 - Mini-game XP total: "Mini-games have paid N XP." on the Arcade page, from a lifetime `arcade.xp` added to in
-  `recordArcade` and cleared by a progress reset (`js/store.js`, `js/features/arcade.js`). It starts from this version,
-  so earlier plays are not counted. Checked by `features.cjs` (arcadexp). Full check: 338 checks pass after this change.
+  `recordArcade` (pick and first-play bonuses included) and kept across a progress reset (`js/store.js`,
+  `js/features/arcade.js`). Checked by `features.cjs` (arcadexp: a seeded 420 shows; a first play adds what it paid)
 - Clear recent scores: a button on the Arcade page empties every game's Last five column (`clearRecentScores` in the
   store); bests, play counts and the sort stay (`js/features/arcade.js`). Checked by `features.cjs` (clearrecent: the cell
   clears; after a reload the best and plays are unchanged)
