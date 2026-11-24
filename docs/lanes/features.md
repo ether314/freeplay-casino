@@ -45,8 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Level on the Arcade page.** The Arcade page's header line gives the level and its title ("Level 3 · Regular"),
-      linking to the Progress page. Check: seeded XP that reaches level 3 shows "Level 3 · Regular" on `#/arcade`.
 - [ ] **Lockpick guesses on the lobby pill.** The lobby tile's best pill names the guesses for Lockpick: "Best 80 · 3 guesses".
       Check: seeded `arcade.best.lockpick` of 80 shows that text on the Lockpick tile; Whack-a-Gem still shows "Best 42".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -111,6 +109,8 @@ Nothing is blocked.
 - Fraction on the lobby card's Next line: "Next: First round. Play your first round. 0 of 1 round." (`js/features/progress.js`).
   Checked by `features.cjs` (nextfraction) and the layout audit (clean, 240 game screens and the lobby). Full check: 379
   checks pass after this change.
+- Level on the Arcade page: the header line reads "Level 3 · Regular" and links to Progress (`levelLine` in
+  `js/features/arcade.js`). Checked by `features.cjs` (arcadelevel: 100 XP shows it; the link goes to `#/progress`)
 - Play today's pick link: a "Play today's pick" button on the Arcade page goes to the day's pick (`js/features/arcade.js`).
   Checked by `features.cjs` (playpick: the href is today's pick)
 - Unlocked only: a box beside "Locked only" on the Progress page hides the locked achievements (`js/features/progress.js`).

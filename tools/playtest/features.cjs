@@ -807,6 +807,15 @@ const scenarios = {
     t.check("the link goes to today's pick", href === want, `${href} vs ${want}`);
   },
 
+  async arcadelevel(t) {
+    // The Arcade page's header line gives the level and its title, linking to the Progress page.
+    const page = await t.page({ seed: { xp: 100 } });
+    await open(page, t.base, '#/arcade');
+    const link = page.locator('.arcade-level a');
+    t.check('100 XP shows "Level 3 · Regular" on the Arcade page', (await link.textContent()).trim() === 'Level 3 · Regular', await link.textContent());
+    t.check('the level line links to the Progress page', (await link.getAttribute('href')) === '#/progress');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -834,9 +843,12 @@ const scenarios = {
       });
     }
     // Waits for the game to ask for the taps, then returns the gems that lit for this round.
-    async function watchRound(page, from) {
+    // Waits until the game asks for taps and at least `need` gems have lit since `from`, so a slow frame cannot cut the list short.
+    async function watchRound(page, from, need = 1) {
       for (const until = Date.now() + 25000; Date.now() < until;) {
-        if (/your turn/i.test((await page.locator('.ge-status').textContent()) || '')) break;
+        const asked = /your turn/i.test((await page.locator('.ge-status').textContent()) || '');
+        const lit = await page.evaluate((n) => window.__lit.length - n, from);
+        if (asked && lit >= need) break;
         await page.waitForTimeout(50);
       }
       return page.evaluate((n) => window.__lit.slice(n), from);
@@ -851,7 +863,7 @@ const scenarios = {
     let perfect = true;
     let from = 0; // the first gem lights as soon as Start is clicked, so round 1 counts from zero
     for (let round = 1; round <= 8 && perfect; round++) {
-      const shown = await watchRound(page, from);
+      const shown = await watchRound(page, from, round);
       const prefixOk = JSON.stringify(shown.slice(0, round - 1)) === JSON.stringify(sequence);
       t.check(`round ${round} shows ${round} gems in order`, shown.length === round && prefixOk, JSON.stringify(shown));
       if (shown.length !== round || !prefixOk) { perfect = false; break; }
