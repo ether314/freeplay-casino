@@ -63,17 +63,14 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
+- [ ] **Weekly claim check.** `claimWeekly` pays a challenge's XP once, and only when the challenge is done and not yet claimed.
+      Check: `progress-check.cjs` claims an unfinished challenge (0 XP), then a finished one (its XP), then the same one again
+      (0 XP), and reads the XP and `week.xpClaimed` after each. No screen change.
+- [ ] **History cap check.** The chip history keeps the newest `HISTORY_MAX` (200) entries, oldest first. Check:
+      `progress-check.cjs` writes 250 ledger entries through the store's own calls and reads 200 back, with the newest last.
+      No screen change.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Perfect drops in Stack Tower's Time stat.** The stat shows how many drops were perfect ("3 perfect"). Check: a seeded
-      tower with one perfect drop shows "1 perfect" after a drop that lands exactly; a new game shows "0 perfect".
-      BLOCKED: two attempts, neither lands a perfect drop reliably in a headless run (blind Space presses over four games;
-      a 240 ms cadence). What would unblock it: a seeded or stepped mover in `js/minigames/stack.js`, or reading the moving
-      slab's position and pressing at the exact moment in the check. Not built; no unproven check is shipped.
-- [ ] **Arcade week header total.** The Arcade table's This week heading shows the week's total plays: "This week (4)". Check:
-      seeded week plays summing to 4 show that heading; a fresh week shows "This week (0)".
-- [ ] **Dash for no plays this week.** A row's This week cell reads "—" when the game has no plays this week, not "0". Check:
-      an unplayed game's This week cell reads "—"; a game with three plays reads "3".
 - [ ] **The pick note on Gem Pairs' and Quick Draw's results.** Their result lines add `pickNote(r)` from `js/minigames/frame.js`,
       as Stack Tower's does. Check: with the clock set to a day Gem Pairs is the pick, a perfect run's result reads "Today's
       pick: +10 XP."; the same for Quick Draw on its day.
@@ -84,6 +81,12 @@ Each item is one cycle and names the check that proves it.
 
 ## Decisions
 
+- A damaged saved `nextRoundCap` means "no pending change", not 0. Rejected: clamping it to the 10-round minimum, which would
+  cap a player at a limit they never set.
+- Save, reset and table checks are Node checks in `tools/playtest/progress-check.cjs` (about a second, no browser). A new
+  check of that kind goes there, not in `features.cjs`, so it runs in seconds.
+- The "Perfect drops", "Arcade week header total", "Dash for no plays" and "result overlay names the pick bonus" backlog items
+  were removed on 2026-11-24: each is on `main` and listed under Shipped. The per-game pick notes stay open below.
 - Quick Draw's Score has no target to name. It reads 600 when a round starts (the average is zero before the first tap),
   so "of 600" would describe a value that is not a target. Left as it is.
 
@@ -168,6 +171,22 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Daily rewards check (no game change): `tools/playtest/progress-check.cjs` (16 checks, all passing). The XP bonus (25 XP)
+  and the chest (10 to 50 XP) each pay on the first claim of the day and not again, and the arcade pick pays `PICK_XP` once,
+  on the first play of its day (the second play of the same day pays 0 bonus). Proved by removing the once-a-day guard from
+  `claimDailyBonus` on purpose: the second claim paid 25 again and the check failed. `js/store.js` was restored from git.
+- Level curve check (no game change): `levelFor` and `xpForLevel` agree from level 2 to 60, so each level starts where
+  `xpForLevel` says and one XP less is the level before. `tools/playtest/progress-check.cjs` (15 checks, all passing). Proved by
+  changing the level divisor from 25 to 26 on purpose: the check failed at levels 2 to 6, and `js/store.js` was restored from git.
+- Import and reset checks (no game change): `tools/playtest/progress-check.cjs` now covers `importProgress` and `resetProgress`
+  (the script now runs 14 checks, all passing). A wrong-format import is refused and changes nothing. A valid export takes the larger
+  counters, never lowers one, and never carries the balance. A reset clears the floor and keeps the balance, the lifetime
+  tallies and the achievements. Proved by breaking the never-lower rule on purpose: the import check failed (rounds 10, not 40),
+  and the file was restored from git. No layout change, so no audit was needed.
+- Damaged saves keep the floor open: a saved pending round cap that is not a valid number is now ignored, not read as 0
+  (`js/store.js`, `sanitize`). Before, `Math.floor(null)` made it 0, so the next day's rounds were capped at zero. Checked by
+  `tools/playtest/progress-check.cjs`: the damaged-cap checks reproduced the bug before the fix, and all 11 checks pass after
+  it, including 400 seeded damaged saves. No layout change, so no audit was needed.
 - The result overlay names the pick bonus: "Today's pick: +10 XP." once after a pick play (`js/minigames/frame.js`, `takePickXp` in `js/store.js`). Checked by `features.cjs` (pickoverlay)
 - Lifetime counters in the progress file: the export carries `stats` and the import takes the larger value for each
   counter (`js/store.js`). Checked by `features.cjs` (transfer). Full check: 473 checks pass after this change. No layout

@@ -189,6 +189,7 @@ import * as aceHuntBoost from './games/acehunt-boost.js';
 import * as suitHunt from './games/suithunt.js';
 import * as suitHuntBoost from './games/suithunt-boost.js';
 import * as wildTriple from './games/wildtriple.js';
+import * as wildTripleBoost from './games/wildtriple-boost.js';
 import * as bellBonus from './games/bellbonus.js';
 import * as bellBonusBoost from './games/bellbonus-boost.js';
 import * as starDouble from './games/stardouble.js';
@@ -299,8 +300,8 @@ const GAMES = [
   { id: 'rollflipboost', name: 'Roll and Flip Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a die sets the coin count · 102% return', mod: rollFlipBoost, art: lobby.artDieCoin },
   { id: 'twobag', name: 'Two From the Bag', cat: 'table', blurb: 'Six balls, two red · none, one or both red · 96% return', mod: twoBag, art: lobby.artBalls },
   { id: 'twobagboost', name: 'Two From the Bag Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six balls, two red · 102% return', mod: twoBagBoost, art: lobby.artBalls },
-  { id: 'sixagain', name: 'Six Again', cat: 'table', blurb: 'A six rolls again · reach 10 or stay under · 96% return', mod: sixAgain, art: lobby.artOneDie },
-  { id: 'sixagainboost', name: 'Six Again Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a six rolls again · reach 10 · 102% return', mod: sixAgainBoost, art: lobby.artOneDie },
+  { id: 'sixagain', name: 'Six Again', cat: 'table', blurb: 'A six rolls again · reach 10 or stay under · 96% return', mod: sixAgain, art: lobby.artSixDie },
+  { id: 'sixagainboost', name: 'Six Again Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a six rolls again · reach 10 · 102% return', mod: sixAgainBoost, art: lobby.artSixDie },
   { id: 'letitride', name: 'Let It Ride', cat: 'table', blurb: 'Three bets · ride or withdraw · 97% return', mod: letItRide, art: lobby.artFiveCard },
   { id: 'letitrideboost', name: 'Let It Ride Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three bets · pair of tens 1.5 to 1 · 102% return', mod: letItRideBoost, art: lobby.artFiveCard },
   { id: 'edgewalk', name: 'Edge Walk', cat: 'table', blurb: 'Walk from 0 · reach +2 or -4 first · 96% return', mod: edgeWalk, art: lobby.artCoinFlip },
@@ -386,6 +387,7 @@ const GAMES = [
   { id: 'acehunt', name: 'Ace Hunt', cat: 'table', blurb: 'One card · find an ace · 11.5× · 96% return', mod: aceHunt, art: lobby.artAceHunt },
   { id: 'suithunt', name: 'Suit Hunt', cat: 'table', blurb: 'Pick a suit · one card · 2.84× · 96% return', mod: suitHunt, art: lobby.artSuitHunt },
   { id: 'wildtriple', name: 'Crown Wild Triple', cat: 'slots', blurb: 'Three reels · one line · crowns are wild · 95.90% return', mod: wildTriple, art: lobby.artWildTriple },
+  { id: 'wildtripleboost', name: 'Crown Wild Triple Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · wild crowns · three cherries 17.94 to 1 · 102% return', mod: wildTripleBoost, art: lobby.artWildTriple },
   { id: 'bellbonus', name: 'Bell Bonus', cat: 'slots', blurb: 'Three reels · three bells give a free spin · 96.03% return', mod: bellBonus, art: lobby.artBellBonus },
   { id: 'bellbonusboost', name: 'Bell Bonus Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three reels · free spin on three bells · 102% return', mod: bellBonusBoost, art: lobby.artBellBonus },
   { id: 'stardouble', name: 'Star Double', cat: 'slots', blurb: 'Three reels · stars are wild and double a win · 96.18% return', mod: starDouble, art: lobby.artStarDouble },
@@ -647,6 +649,7 @@ TRACK_FOR.acehuntboost = 'lounge';
 TRACK_FOR.suithunt = 'lounge';
 TRACK_FOR.suithuntboost = 'lounge';
 TRACK_FOR.wildtriple = 'gem';
+TRACK_FOR.wildtripleboost = 'gem';
 TRACK_FOR.bellbonus = 'gem';
 TRACK_FOR.bellbonusboost = 'gem';
 TRACK_FOR.stardouble = 'gem';
