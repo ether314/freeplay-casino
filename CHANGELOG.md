@@ -357,6 +357,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `js/lobby.js` (the tile symbols are `loading="lazy"`).
 - **Checked:** the layout audit is clean on the lobby and the slot screen.
 
+## UI lane: the Gem Rush 3D HD plaque fits on one line on phones
+
+- Its title wrapped to two lines at phone width (a taller plaque than the other Gem Rush machines). It is set smaller on phones now, so it reads "GEM RUSH 3D HD" on one line, like Gem Rush 3D.
+- **Change:** `js/games/gem-hd.js` (the HD machine's title class, a minimal change from the UI lane), `css/app.css` (the smaller logo for that class).
+- **Checked:** at 320, 390 and 1280 px the plaque is one line; the layout audit is clean on Gem Rush 3D and the HD machine.
+
 ## UI lane: the lobby opens faster on a slow device
 
 - The lobby used to draw the pictures of all 263 games before it showed anything, which took about 1.9 seconds on a phone-class processor (a game opened in 130 ms). A game's picture is now drawn as it nears the screen, so the lobby opens in about 350 ms there and the pictures fill in as you scroll.

@@ -273,6 +273,8 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
    same width, one line at every width (it wrapped to two lines, a 75 px plaque, and pushed the Spin below the 390 by 844 px fold).
    The 4.4vw cap keeps it on one line at 320 px. */
 .machine-vault-rush-boost .plaque .logo { font-size: min(calc(clamp(26px, 5.4vw, 44px) * 0.68), 4.4vw); }
+/* Gem Rush 3D HD's title has 14 characters against 11 on Gem Rush 3D: at 390 px it wrapped to two lines (a 75 px plaque), so it is set smaller (section 125) */
+.machine-gem-rush-hd .plaque .logo { font-size: min(calc(clamp(26px, 5.4vw, 44px) * 0.78), 5vw); }
 .logo { position: relative; display: block; text-wrap: balance; font-family: var(--display); font-size: clamp(26px, 5.4vw, 44px); letter-spacing: 0.1em; line-height: 1.1; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px rgba(90, 54, 0, 0.6); filter: drop-shadow(0 3px 0 rgba(60, 30, 0, 0.8)) drop-shadow(0 0 16px rgba(247, 201, 72, 0.5)); }
 .frame { position: relative; padding: 22px 16px 16px; border-radius: 26px; background: linear-gradient(145deg, #fff1b0, #d9a21b 28%, #7a4b00 52%, #e9b92f 78%, #fff0a8); box-shadow: 0 0 0 3px #3a2200, 0 22px 44px rgba(0, 0, 0, 0.6), 0 0 50px rgba(247, 201, 72, 0.22); }
 .frame::before { content: ''; position: absolute; inset: 5px; border-radius: 22px; border: 5px dotted #fffbe0; filter: drop-shadow(0 0 4px #ffd84a); opacity: 0.95; animation: bulbs 1.3s steps(2, jump-none) infinite; pointer-events: none; }

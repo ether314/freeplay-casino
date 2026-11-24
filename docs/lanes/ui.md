@@ -817,6 +817,15 @@ Review cursor: girls (moved by section 89 item 2; the section 45 cursor was `sui
    mound) and the gap probe (23 pairs under 4 px) are read again after those lanes merge, and each count is written in the log. A new target under 44 px on a
    route the UI lane owns is fixed in `css/app.css`; one in a game's file is handed to its lane.
 
+## Section 125 backlog (2026-11-24: the phone review pass continues (cursor girls), and each fault it finds is fixed the same way as the last one; take them in order)
+
+1. **DONE 2026-11-24: Gem Rush 3D HD's plaque on one line at phone width.** The review lap from `girls` showed "GEM RUSH 3D HD" on two lines in its plaque
+   (75 px, against 47 px on Gem Rush 3D). Measured at 320, 390 and 1280 px: the HD title wraps at 320 and 390 px (14 characters against 11). Fix: the HD machine
+   gets `machine-gem-rush-hd` from `js/games/gem-hd.js` (a minimal change, the class hook from section 98), and `css/app.css` sets its logo to 0.78 of the base
+   size, capped at 5vw. After: one line at 320 (36 px), 390 (39 px) and 1280 px (60 px); the layout audit is clean on Gem Rush 3D and the HD machine.
+2. **Phone review pass, cursor `girls`.** The laps before it (from `gem3d`, `vaultrush` to `greed`, and `girls` to `scratch`) read clean apart from item 1. The
+   pass continues in six-screen laps from the cursor the lap prints; a fault is fixed in `css/app.css` or handed to the lane that owns the file.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1391,6 +1400,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 125 done: the review lap from girls found Gem Rush 3D HD's plaque wrapping at phone width; fixed like Vault Rush Boost (machine class, smaller logo); one line at 320, 390 and 1280 px.
 - 2026-11-24: 390 px review lap from greed (envy, girls, gluttony, lust, sloth, wrath). Clean. The seven sins screens read alike at phone width: plaque, reels, Spin and balance rows, and the caption lines. Review cursor is `girls`.
 - 2026-11-24: 390 px review lap from dice (greed, pride, slotsboost, vaultboost, crash, crashboost). Clean. Vault Rush Boost 3D's plaque is on one line (section 98); the slot cabinets and the Crash rows read at phone width. No change. Review cursor is `greed`.
 - 2026-11-24: 390 px review lap from letitride (dice, edgewalk, edgewalkboost, letitrideboost, roulette, rouletteboost). Clean. The roulette board and the Edge Walk position row read at phone width; the European Roulette Boost title breaks as Europe- an / Roulette Boost, balanced. No change. Review cursor is `dice`.
