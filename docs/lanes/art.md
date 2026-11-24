@@ -46,6 +46,9 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24: the Gem Rush and Gem Rush Boost lobby tiles sit on the machine's velvet, `.art.art-slots.art-machine` in `css/scene.css` and the `art-machine` class in `artSlots`, `js/lobby.js`; the three gems and the badges read on the cloth; the lobby audit at 320 and 390 px is clean and the contrast audit is clean across 504 screens) Gem Rush lobby tile on the velvet.
 - [x] (done 2026-11-24: a 320 px tile screenshot shows the three gems whole, with the POPULAR badge clear of them) Gem Rush tile at 320 px.
 
+- [ ] Lobby badges at 320 px (2026-11-24): the NEW, BOOSTED, CLASSIC, 3D and FREE PLAY badges are small text on a dark chip over the tile's picture, and were measured at 390 and 1280 px only. Check: `node tools/assets/check-contrast.cjs --width=320 -` (the lobby) finds no text under its threshold, and a 320 px lobby screenshot shows the badges clear of each tile's picture.
+- [ ] Girls tile at 320 px (2026-11-24): the girls lobby tile (the scatter, the busts) is checked at 390 px only. Check: a 320 px screenshot of the girls tile shows the picture whole and the copy inside the tile, and `node tools/ui/audit.cjs --ids girls --widths 320` is clean.
+- [ ] Blackjack table at 320 px (2026-11-24): the cards on the table (`bj-screen`, the felt) are checked on the tile, not on the table. Check: a 320 px screenshot of `blackjack` after a deal shows the cards and the felt whole, and `node tools/ui/audit.cjs --ids blackjack --widths 320` is clean.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
