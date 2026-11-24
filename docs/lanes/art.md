@@ -126,6 +126,8 @@ An earlier `build.py` and `rig.py` were removed in favour of main's studio pipel
 
 ## Done log (index; the full entries are in `docs/lanes/art-done.md`)
 
+weekly figure: not visible (2026-11-24: the usage figure could not be read from this session, so the lane works as usual and stops at 98% once the figure is visible)
+
 65 finished entries, oldest first, one line each. Open `art-done.md` for the details, the measurements and what was not checked. When you ship an item, move it from the Open queue
 to the end of `## Done log` in `art-done.md` and add a line here.
 
