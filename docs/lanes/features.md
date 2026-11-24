@@ -128,6 +128,10 @@ Each item is one cycle and names the check that proves it.
 
 ## Blocked
 
+- Layout audit (`node tools/ui/audit.cjs`): refused permission by the auto-mode classifier in this session (2026-11-24),
+  so no change that alters a screen can be checked here. Every remaining backlog item except the recurring smoke run
+  changes a screen. Unblock: run the audit from a session where it is allowed (or grant the Bash permission), then ship
+  the pick notes (commit 4901aab, reverted on the lane branch) and the backlog items that need the audit.
 - The pick note on Gem Pairs' and Quick Draw's results (commit 4901aab, reverted on the lane branch so it does not reach
   `main` unaudited; re-apply once the layout audit can run; `pickNote` in `js/minigames/frame.js` stays on `main` with Stack Tower). The features check passes (476 checks, including `pickgames`). The layout audit
   could not be run in this session: the permission for it was refused. Not on `main` yet: it needs the audit and a smoke
