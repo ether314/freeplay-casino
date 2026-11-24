@@ -63,7 +63,7 @@ export function mountLadder(root, ctx, { target, title, subtitle, note, p = P_HO
     if (busy || climbing) return;
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
-    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(bet)) return toast('Not enough ₿ for that bet.');
     climbing = { stake: bet, rungs: 0 };
     message.className = 'dice-message';
     message.textContent = 'Climb a rung, or cash out now.';

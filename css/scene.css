@@ -372,6 +372,9 @@ html .hl-calls { margin-top: 12px; }
 
 /* the arcade play fields (Gem Breaker and the other canvas games) are 380px wide and sat on the left of the page: centred now */
 .gs-screen, .gs-hud { margin-left: auto; margin-right: auto; }
+/* the same fault on the dice stages' pays panel (Two Dice, Dice, Coin Flip, Over or Under, Suit Hunt, Wheel) and the Pick a Box grid:
+   at 1280px they sat at x 138 while the controls under them centre at x 640 */
+.game .dice-panel, .game.pickbox > .pb-grid { margin-left: auto; margin-right: auto; }
 /* Mines: the mine that went off has a red-yellow burst and a pink mark, which measured 2.4:1 (needs 4.5:1). The burst keeps full opacity (the app dims disabled buttons to half, and the rest of a finished round stays dimmed) and its mark takes dark ink. Found by tools/playtest/draws-check.cjs. */
 .mn-screen .mn-cell.boom { opacity: 1; }
 .mn-screen .mn-cell.boom .mn-bomb { color: #2a0410; }
