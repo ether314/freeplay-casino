@@ -22,6 +22,7 @@
 //   tap       a button or link smaller than 44 px on a 390 px phone
 //   gutter    the game column or the lobby's hero sits less than 16 px from a viewport edge, at phone widths up to 533 px
 //   widow     an odds row (.ck-pays, three or more pills) leaves one pill alone on its last row, at phone widths up to 480 px
+//   stat      an arcade stat value (.mg-stat strong: Score, Time, Best) wraps onto a second line or is wider than its tile, at phone widths up to 480 px
 //   dialog    "Your numbers" or a Paytable that runs past the screen or clips a cell
 //   error     a page error while a screen loads
 //   contrast  (mode `contrast` only) text under WCAG AA, measured on the pixels behind it; see contrastOf
@@ -40,6 +41,7 @@ const MIN_TAP = 44;
 const GUTTER = 16; // the phone side gutter in the goal; the page's side padding is clamp(16px, 3vw, 28px) (css/app.css)
 const GUTTER_MAX_WIDTH = 533; // at 533 px and below, 3vw is under 16px, so the gutter is 16px
 const WIDOW_MAX_WIDTH = 480; // the two-column odds rule (css/app.css) applies at 480 px and below
+const STAT_MAX_WIDTH = 480; // the one-line stat value rule (css/app.css) applies at 480 px and below
 const WORKERS = 8;
 const KNOWN_LIMITS = [
 ];
@@ -214,6 +216,26 @@ async function widowsOf(page) {
   });
 }
 
+// the arcade stat values (.mg-stat strong): a value taller than 1.5 lines wraps; a value wider than its tile overflows it
+async function statsOf(page) {
+  return page.evaluate(() => {
+    const out = [];
+    for (const s of document.querySelectorAll('.mg-stat strong')) {
+      const b = s.getBoundingClientRect();
+      if (b.height === 0) continue;
+      const cs = getComputedStyle(s);
+      const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
+      const par = s.parentElement;
+      const pcs = getComputedStyle(par);
+      const inner = par.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight);
+      const text = s.textContent.trim().slice(0, 16);
+      if (b.height > lh * 1.5) out.push(`"${text}" wraps onto ${Math.round(b.height / lh)} lines`);
+      else if (b.width > inner + 0.5) out.push(`"${text}" is ${Math.round(b.width - inner)}px wider than its tile`);
+    }
+    return out;
+  });
+}
+
 async function check(browser, base) {
   const findings = [];
   const accepted = {};
@@ -296,6 +318,9 @@ async function check(browser, base) {
       }
       if (w <= WIDOW_MAX_WIDTH) {
         for (const d of await widowsOf(page)) add('widow', `${id}@${w}`, d);
+      }
+      if (w <= STAT_MAX_WIDTH) {
+        for (const d of await statsOf(page)) add('stat', `${id}@${w}`, d);
       }
       const gameCopy = await page.evaluate(measureCopy);
       if (gameCopy) add('copy', `${id}@${w}`, gameCopy);
