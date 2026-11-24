@@ -590,7 +590,7 @@ const scenarios = {
     // The lobby card names the mini-game played most often; with no plays the line is hidden.
     const page = await t.page({ seed: { arcade: { best: {}, plays: 11, counts: { whack: 9, stack: 2 }, recent: {} } } });
     await open(page, t.base, '#/');
-    t.check('whack with 9 plays shows "Most played: Whack-a-Gem"', (await page.locator('.pg-most').textContent()).trim() === 'Most played: Whack-a-Gem', await page.locator('.pg-most').textContent());
+    t.check('whack with 9 plays shows "Most played: Whack-a-Gem · 9 plays"', (await page.locator('.pg-most').textContent()).trim() === 'Most played: Whack-a-Gem · 9 plays', await page.locator('.pg-most').textContent());
     const none = await t.page({});
     await open(none, t.base, '#/');
     t.check('with no plays the line is hidden', !(await none.locator('.pg-most').isVisible()));

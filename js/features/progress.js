@@ -177,7 +177,7 @@ export function progressCard() {
     readyLine.textContent = ready ? `${ready} weekly challenge${ready > 1 ? 's' : ''} ready to claim` : '';
     readyLine.hidden = !ready;
     const top = mostPlayed(st.arcade.counts);
-    mostLine.textContent = top ? `Most played: ${GAME_NAMES[top] || top}` : '';
+    mostLine.textContent = top ? `Most played: ${GAME_NAMES[top] || top} · ${st.arcade.counts[top]} ${st.arcade.counts[top] === 1 ? 'play' : 'plays'}` : '';
     mostLine.hidden = !top;
     const range = `${store.CHEST_MIN_XP} to ${store.CHEST_MAX_XP} XP`;
     chestLine.textContent = store.canOpenChest() ? `Chest waiting: ${range}` : `Chest opened today (${range})`;
