@@ -26,7 +26,8 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.modal-backdrop', { timeout: 10000 }).catch(() => {});
     await page.waitForTimeout(400);
     report.duckedWithDialog = await page.evaluate(async () => (await import('/js/audio.js')).isDucked());
-    await page.locator('.modal-backdrop button', { hasText: 'Back to lobby' }).first().click({ timeout: 3000 }).catch(() => {});
+    // a dispatched click (a pointer click can wait in Playwright's stability check on this page)
+    await page.evaluate(() => [...document.querySelectorAll('.modal-backdrop button')].find((b) => b.textContent.trim() === 'Back to lobby')?.click());
     await page.waitForTimeout(400);
     report.duckedAfterClose = await page.evaluate(async () => (await import('/js/audio.js')).isDucked());
     report.ok = report.duckedWithDialog === true && report.duckedAfterClose === false && report.errors.length === 0;

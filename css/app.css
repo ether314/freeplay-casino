@@ -105,6 +105,8 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .live-region { display: contents; }
 /* the screen takes focus when it opens (js/main.js route()): no ring on that programmatic focus (section 110) */
 .view:focus, .view h1:focus { outline: none; }
+/* a control brought into view (Tab, Shift+Tab, a jump) lands below the sticky top bar, not under it (section 112) */
+html { scroll-padding-top: 140px; }
 /* the skip link is the first control on the page: off screen until a keyboard player reaches it (section 108) */
 .skip-link { position: absolute; left: 8px; top: -60px; z-index: 100; min-height: 44px; display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 10px; background: #f6d46a; color: #1a0f08; font: 800 15px/1.2 var(--display, sans-serif); text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,0.5); }
 .skip-link:focus { top: 8px; outline: 3px solid #fff; outline-offset: 2px; }

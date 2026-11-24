@@ -36,6 +36,13 @@
   gap: 8px;
   margin: 14px 0;
 }
+/* A game with no timer leaves its Time stat empty: hide that stat and let Score and Best share the row. */
+.mg-hud:has(.mg-time:empty) {
+  grid-template-columns: repeat(2, 1fr);
+}
+.mg-stat:has(> .mg-time:empty) {
+  display: none;
+}
 .mg-stat {
   display: flex;
   flex-direction: column;
