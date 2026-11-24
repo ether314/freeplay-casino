@@ -159,7 +159,7 @@ export const artCoinMatch3 = () => h('div', { class: 'art art-bonus' }, h('div',
 export const artExactlyTwo = () => h('div', { class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), sym('coin', 'r'));
 export const artLowThree = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 1), die('c', 2));
 export const artDiceRun = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('r', 3), die('n', 4));
-export const artRoulette = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), h('div', { class: 'mini-wheel' }));
+export const artRoulette = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), h('div', { class: 'mini-wheel mini-wheel-3d' }));
 
 // "Jump back in": the last few games opened on this device. It is a convenience kept in this browser only.
 const RECENT_KEY = 'freeplay.recent';

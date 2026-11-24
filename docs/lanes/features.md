@@ -45,9 +45,10 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Arcade table row count.** The Arcade table's heading line says how many games are listed ("9 mini-games"), and
-      the bests-only filter count updates it ("3 of 9 played"). Check: with no filter the line says "9 mini-games"; with two
-      games played and the unplayed filter on it says "7 of 9 mini-games".
+- [ ] **Last five, newest first.** The Last five cell lists the newest score first. Check: seeded recent scores [9, 4] (9 the
+      older) show "4 · 9" in the whack row.
+- [ ] **First-play bonus on unplayed rows.** An unplayed game's row says what its first play pays ("First play: +15 XP").
+      Check: a new player's catch row shows "First play: +15 XP"; a played game's row shows no such line.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 

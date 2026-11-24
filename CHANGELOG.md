@@ -37,6 +37,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `artMines` in `js/lobby.js` (the shared lobby file; one function, minimal) and a scoped rule in `css/scene.css`. The lobby and Mines fingerprint baselines were refreshed. The lobby's extra height comes from main's two new boost tiles (Mines Boost and Keno Boost), not from this change.
 - Checked: the Mines and Mines Boost tiles at 390 px against the game's board, the Mines route at 390 px, the contrast audit (clean at 390 and 1280 px), and the layout audit on the lobby and both Mines routes. Not checked: a tablet width.
 
+## Art lane: the Roulette tiles show a 3D wheel
+
+- The European Roulette and Roulette Boost tiles show a 3D wheel, rendered in Blender (`tools/assets/roulette-wheel.py`, `assets/machine/roulette-wheel.webp`): 37 pockets in the real order, a gold rim and a gold hub. It keeps the flat wheel's size and its hover spin.
+- Change: `tools/assets/roulette-wheel.py` and `assets/machine/roulette-wheel.webp` (new), `js/lobby.js` (the Roulette tile's wheel class in `artRoulette`, one line, announced), `css/scene.css` (the picture, at the end of the file).
+- Checked: `node tools/ui/audit.cjs --ids roulette,rouletteboost --widths 320,390` is clean; the contrast audit is clean across 506 screens. A person should look (see `REVIEW.md`).
+
 ## Art lane: the Gem Rush lobby tile sits on the machine's velvet
 
 - The Gem Rush tile in the lobby (and Gem Rush Boost's, the same machine) has the machine's violet velvet behind its three gems, not the old flat rays.
