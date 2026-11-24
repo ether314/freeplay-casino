@@ -61,6 +61,7 @@ import * as chuckaluck from './games/chuckaluck.js';
 import * as horses from './games/horses.js';
 import * as horsesBoost from './games/horses-boost.js';
 import * as baccarat from './games/baccarat.js';
+import * as baccaratBoost from './games/baccarat-boost.js';
 import * as gemstack from './games/gemstack.js';
 import * as coinpusher from './games/coinpusher.js';
 import * as craps from './games/craps.js';
@@ -69,6 +70,7 @@ import * as gembreaker from './games/gembreaker.js';
 import * as threecard from './games/threecard.js';
 import * as pachinko from './games/pachinko.js';
 import * as sicbo from './games/sicbo.js';
+import * as sicboBoost from './games/sicbo-boost.js';
 import * as fivecard from './games/fivecard.js';
 import * as fivecardBoost from './games/fivecard-boost.js';
 import * as pickbox from './games/pickbox.js';
@@ -286,8 +288,10 @@ const GAMES = [
   { id: 'horses', name: 'Horse Race', cat: 'table', blurb: 'Six horses · one in six · 96% return', mod: horses, art: lobby.artHorses },
   { id: 'horsesboost', name: 'Horse Race Boost', cat: 'bonus', blurb: 'Player-favored · six horses · one in six · 102% return', mod: horsesBoost, art: lobby.artHorses },
   { id: 'baccarat', name: 'Baccarat', cat: 'table', blurb: 'Player, Banker or Tie · 98.9% best bet', mod: baccarat, art: lobby.artBaccarat },
+  { id: 'baccaratboost', name: 'Baccarat Boost', cat: 'bonus', blurb: 'Player-favored · Player, Banker or Tie · 102% return', mod: baccaratBoost, art: lobby.artBaccarat },
   { id: 'threecard', name: 'Three Card Poker', cat: 'table', blurb: 'Ante, then play or fold · ante bonus · 98% return', mod: threecard, art: lobby.artThreeCard },
   { id: 'sicbo', name: 'Sic Bo', cat: 'table', blurb: 'Three dice · small, big or a single number · 97% return', mod: sicbo, art: lobby.artSicBo },
+  { id: 'sicboboost', name: 'Sic Bo Boost', cat: 'bonus', blurb: 'Player-favored · three dice · 102% return', mod: sicboBoost, art: lobby.artSicBo },
   { id: 'craps', name: 'Craps', cat: 'table', blurb: 'Pass line · come-out and point · 98.6% return', mod: craps, art: lobby.artCraps },
   { id: 'crapsboost', name: 'Craps Boost', cat: 'bonus', blurb: 'Player-favored · pass line · 102% return', mod: crapsBoost, art: lobby.artCraps },
   { id: 'gemstack', name: 'Gem Stack', cat: 'arcade', blurb: 'Free play · no tokens · stack the gems', mod: gemstack, art: lobby.artGemStack },
@@ -516,6 +520,7 @@ TRACK_FOR.roulette = 'redblack';
 TRACK_FOR.dragontiger = 'banker';
 TRACK_FOR.dragontigerboost = 'banker';
 TRACK_FOR.baccarat = 'banker';
+TRACK_FOR.baccaratboost = 'banker';
 TRACK_FOR.gemstack = 'arcade';
 TRACK_FOR.coinpusher = 'arcade';
 TRACK_FOR.craps = 'lounge';
@@ -524,6 +529,7 @@ TRACK_FOR.gembreaker = 'arcade';
 TRACK_FOR.threecard = 'lounge';
 TRACK_FOR.pachinko = 'gem';
 TRACK_FOR.sicbo = 'lounge';
+TRACK_FOR.sicboboost = 'lounge';
 TRACK_FOR.gemswap = 'gem';
 TRACK_FOR.penalty = 'vault';
 TRACK_FOR.lottery = 'lounge';

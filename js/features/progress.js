@@ -233,7 +233,8 @@ export function progressCard() {
     mostLine.textContent = top ? `Most played: ${GAME_NAMES[top] || top} · ${st.arcade.counts[top]} ${st.arcade.counts[top] === 1 ? 'play' : 'plays'}` : '';
     mostLine.hidden = !top;
     const range = `${store.CHEST_MIN_XP} to ${store.CHEST_MAX_XP} XP`;
-    chestLine.textContent = store.canOpenChest() ? `Chest waiting: ${range}` : `Chest opened today (${range})`;
+    const chestsWeek = st.week.chests || 0;
+    chestLine.textContent = (store.canOpenChest() ? `Chest waiting: ${range}` : `Chest opened today (${range})`) + (chestsWeek ? ` · ${chestsWeek} this week` : '');
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
     recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;

@@ -35,5 +35,11 @@ run dailycoins node tools/playtest/dailycoins.cjs
 run quietchime node tools/playtest/quietchime.cjs
 run eqbars     node tools/playtest/eqbars.cjs
 run sfxlevels  node tools/playtest/sfxlevels.cjs
+run controlsound node tools/playtest/controlsound.cjs
+run storerounds node tools/playtest/storerounds.cjs
+run showerclean node tools/playtest/showerclean.cjs
+run turbospeed node tools/playtest/turbospeed.cjs
+run loopfade   node tools/playtest/loopfade.cjs
+run gemtunes   node tools/playtest/gemtunes.cjs
 run bannerduck node tools/playtest/bannerduck.cjs
 exit $fail

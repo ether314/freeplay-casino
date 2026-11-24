@@ -83,3 +83,13 @@ export const RETURN = {
 
 /** On a tie, Player and Banker bets push: the stake comes back. */
 export const PUSH_RETURN = 1;
+
+/**
+ * The boost: the closest two-decimal pay to a 102% return on each bet, from the exact odds (tools/simulate-baccarat.mjs).
+ * The Banker has no commission on the boost, so it pays 1.02 to 1.
+ */
+export const BOOST_RETURN = {
+  player: 2.07, // pays 1.07:1
+  banker: 2.02, // pays 1.02:1
+  tie: 10.69, // pays 9.69:1
+};
