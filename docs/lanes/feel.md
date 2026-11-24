@@ -65,7 +65,7 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 186: a result cue and glow for Pachinko, the last arcade game with none (silent by decision until now).
+- Item 188: time the runner's two halves now that it has 42 checks, and split them again if one passes eight minutes.
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -92,6 +92,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `marbleburst.cjs` | `node tools/playtest/marbleburst.cjs` | the marble race throws a burst of coins when the backed marble (Blue) wins, and a race it loses throws none; races run until one of each (about 20 to 400 s, not in the runner) | 20 to 400 s |
 | `memoryburst.cjs` | `node tools/playtest/memoryburst.cjs` | clearing Gem Pairs throws one burst of coins at the end, none part-way, and the board ends on its result | about 15 s |
 | `bingoline.cjs` | `node tools/playtest/bingoline.cjs` | Bingo's completed line glows and throws a burst of coins, with none before it (the caller runs until a line completes) | about 50 s |
+| `coinpusherpush.cjs` | `node tools/playtest/coinpusherpush.cjs` | a push of three coins pulses the view (the one coin-pusher cue; not in the runner, see item 187: about one push in a thousand drops) | 1 to 3 min |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -906,9 +907,20 @@ Open, in order:
     `chipBurst(root)` in `checkWin`. `tools/playtest/bingoline.cjs` turns on Auto call and lets the caller run (about 45 calls): no coins
     before the win, ten after, and the glow is seen. Two runs: 45 and 44 calls, both pass (about 50 s each). Added to the runner (42 checks).
 
-186. OPEN: a result cue and glow for Pachinko, the last arcade game with none (silent by decision). The ball drops are physics, so a
-    forced result is not simple (as the marble race, item 183): run drops until a payout bucket pays, within a two-minute check. Check: a
-    new `tools/playtest/pachinkoline.cjs` sees a payout glow and a cue on a bucket that pays, and no glow on a bucket that does not.
+186. DECIDED (2026-11-24), no code: Pachinko has no result. It is a free-play histogram: a ball lands and is counted, and nothing pays
+    or loses (`js/games/pachinko.js`: "nothing is staked or paid"). A result cue would have nothing to report. It keeps its drop sound
+    (`chip`) and its landing coin (`coin`) with a burst of particles. Rejected: a cue for each bin, which would be noise on a counter.
+
+187. BLOCKED (2026-11-24): the coin pusher's three-coin pulse, not driven by any check. `tools/playtest/coinpusherpush.cjs` drops coins
+    at the game's pace, moving the pointer to a random place on the shelf before each drop, and waits for a push of three. Evidence: four
+    runs, 245, 245, 107 and 422 drops; one three-coin push (107 drops, 48 s, the pulse seen), and none in the other 774 drops. Pushes of one
+    or two coins are common (320 and 30 in the last run). A three-coin push is too rare to be a check that passes reliably. Unblock: a
+    test seam in `js/games/coinpusher.js` (the games lane's file) that lands three coins together, or a plate that pushes more often in a
+    test build. The check stays in `tools/playtest/` for a person or a later session; it is not in the runner.
+
+188. OPEN: time the runner's two halves now that it has 42 checks (`FEELALL_PART=1 bash tools/playtest/feelall.sh` and `FEELALL_PART=2`).
+    Check: each half is timed and written in the Checks index. If one passes eight minutes, split the runner again, so each half stays
+    well inside the ten-minute limit of one foreground call.
 
 ## Changes to goal
 
