@@ -55,6 +55,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `mutecues.cjs` | `node tools/playtest/mutecues.cjs` | the loop, the chime and the coin rattle are heard with sound on, silent with it off, and logged | about 25 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
+| `eqbars.cjs` | `node tools/playtest/eqbars.cjs` | the Sound button's bars move with the output level while sound is on, and hold still with it off | about 10 s |
 | `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
 | `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
 | `sfxnames.cjs` | `node tools/playtest/sfxnames.cjs` | every sound name called exists in the SFX table; none unused (no browser) | under 1 s |
@@ -601,8 +602,10 @@ Open, in order:
 121. DONE (2026-11-23): the result pulse runs with the sound off. `tools/playtest/pulsesound.cjs` turns the sound off and fires a win and a loss:
     `fx-win` and `fx-lose` show on the game view each time. The mute silences the sound only.
 
-122. OPEN: the Sound button's bars follow the real output level, as the README says. Check: with music on, the level bars move (the level is
-    above zero for a few seconds); with sound off, they stay flat.
+122. DONE (2026-11-23): the Sound button's bars follow the output level. `tools/playtest/eqbars.cjs`: with the sound on and the lobby loop playing,
+    the bars move by 0.46 (their heights are set from the level); with the sound off, they move by 0.02 after two seconds, the analyser's floor,
+    about two pixels. The check passes at a threshold of 0.1 on, 0.03 off.
+
 
 ## Changes to goal
 

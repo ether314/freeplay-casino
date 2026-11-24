@@ -202,6 +202,7 @@ export function mount(root, ctx) {
   const noMatch = h('p', { class: 'muted no-match', text: 'No games match that search.', hidden: true });
 
   // Today's arcade pick: a small pill on the artwork, top right. Only the pick carries it.
+  // The pick pill says what the pick is worth today: "+10 XP" until its bonus is claimed, then "claimed".
   const pickPill = (g) => {
     if (g.id !== dailyPickId(store.today())) return null;
     const claimed = store.getState().pickDay === store.today();
