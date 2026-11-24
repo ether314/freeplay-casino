@@ -47,8 +47,6 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Arcade week lists the games.** The Arcade week row on the Progress page names the mini-games played this week
       ("Played: Whack-a-Gem, Stack Tower, Gem Pairs, Quick Draw"). Check: a seeded week with four games shows those names.
-- [ ] **Picks claimed on the Arcade page.** The Arcade page's pick line gives the lifetime total: "6 picks claimed." Check:
-      seeded `stats.picks` of 6 shows that line on `#/arcade`; none shows "0 picks claimed."
 - [ ] **Play today's pick from the Arcade page.** A "Play today's pick" link sits next to the pick line, going to the pick's
       game. Check: the link's href is `#/<pick id>` for today's `dailyPickId`, and the link is there on every day.
 - [ ] **Unlocked only on the Progress page.** A box next to "Locked only" shows only the unlocked achievements. Check: one
@@ -115,6 +113,8 @@ Nothing is blocked.
 - Plays this week per game: the Arcade table shows "N this week" under a game's count, from a weekly per-game counter
   (`week.plays`, reset with the week, merged by the larger count) (`js/store.js`, `js/features/arcade.js`). Checked by
   `features.cjs` (weekplays: three show; a play makes four; a new week shows none)
+- Picks claimed on the Arcade page: the pick line gives the lifetime total (`js/features/arcade.js`). Checked by
+  `features.cjs` (arcadepicks). Full check: 368 checks pass after this change.
 - Arcade week names the games: the Arcade week row lists the mini-games played this week (`js/features/progress.js`).
   Checked by `features.cjs` (weekplayed: the clock is set to a week that has Arcade week, so the row is tested, not
   skipped). Full check: 362 checks pass after this change.

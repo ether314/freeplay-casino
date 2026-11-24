@@ -1546,6 +1546,17 @@ const scenarios = {
     t.check('the Arcade week row names the four games played', text === 'Played: Whack-a-Gem, Stack Tower, Gem Pairs, Quick Draw', text);
   },
 
+  async arcadepicks(t) {
+    // The Arcade page gives the lifetime count of daily picks claimed, as the Progress page does.
+    const page = await t.page({ seed: { stats: { picks: 6 } } });
+    await open(page, t.base, '#/arcade');
+    const text = ((await page.locator('.arcade-picks').textContent()) || '').trim();
+    t.check('six picks claimed shows "6 picks claimed."', text === '6 picks claimed.', text);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/arcade');
+    t.check('with none the line says 0 picks claimed.', ((await fresh.locator('.arcade-picks').textContent()) || '').trim() === '0 picks claimed.');
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
