@@ -2133,7 +2133,9 @@ const scenarios = {
       return overlayText(page);
     };
     const first = await playToEnd();
-    t.check('the pick play names its bonus on the result', first.includes("Today's pick: +10 XP."), first.slice(0, 200));
+    // The shared result overlay names the bonus once: the bonus line is its own paragraph, so read it directly.
+    const picks = await page.locator('.mg-overlay .mg-pick').allTextContents();
+    t.check('the pick play names its bonus on the result, once', picks.length === 1 && picks[0].trim() === "Today's pick: +10 XP.", JSON.stringify({ picks, first: first.slice(0, 80) }));
     await page.locator('.mg-overlay button', { hasText: /Try again/ }).click();
     await page.waitForTimeout(300);
     const second = await playToEnd();
