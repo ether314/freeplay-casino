@@ -54,6 +54,7 @@ open for anyone to check later, but they no longer block work.
       totals update as each card lands, and the winning hand glows.
 
 ## Mini-games (features lane)
+- [ ] Edge Walk (`#/edgewalk`, 390 px): the walk's track wraps, so the +2 edge sits alone on a second row under -4 to +1, and the track does not read as one line. Found by the art lane on 2026-11-24. Games lane: fit the six steps and the two edges on one row at 390 px (smaller cells, or a scroll inside the track).
 - [ ] Two From the Bag (`#/twobag`, 390 px): the two draw slots are plain circles with "?" until the draw, while the tile shows balls. Suggestion from the art lane (2026-11-24): show a red or blue ball in each slot once it is drawn (the balls are in `js/games/twobag-math.js`'s draw). Games lane's decision.
 - [ ] Marble Race (`#/marbles`, 390 px): the track is empty in the idle state, so the five picks (1 to 5, in colour) have no marble on the track to match. Found by the art lane on 2026-11-24. Games lane: show the five marbles at the top of the track before the race, in the same colours as the picks.
 - [ ] Blackjack Boost (`#/blackjackboost`): the header says "naturals pay 2.2:1" and the rules line says "Naturals pay 2.20 to 1". Found by the art lane on 2026-11-24. Games lane: use one notation for the naturals pay on both lines.
