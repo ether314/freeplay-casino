@@ -78,8 +78,6 @@ Each item is one cycle and names the check that proves it.
 - [ ] **Rounds in the HUD's Time stat.** Gem Echo and Quick Draw name the round in the Time stat ("Round 2 of 8", "Round 2 of
       5"), as the status line and the pad already do. Check: after one cleared round, Gem Echo's Time stat reads "Round 2 of 8"
       and a Quick Draw round reads "Round 2 of 5".
-- [ ] **Gem Pairs attempts in the HUD's Time stat.** The attempt count moves from the line above the board into the Time stat,
-      so the board has no extra line. Check: after one wrong pair the Time stat reads "1 attempt"; `.gp-attempts` is gone.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -150,6 +148,8 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Gem Pairs attempts in the header: "N attempts" in the Time stat, from the board's old extra line (`js/minigames/memory.js`).
+  Checked by `features.cjs` (gpattempts, hudtime). Full check: 451 checks pass after this change.
 - Digs and guesses left in the HUD: Gem Dig's Time stat reads "11 digs left", Lockpick's "9 guesses left"
   (`js/minigames/dig.js`, `js/minigames/lockpick.js`). Checked by `features.cjs` (hudcounts) and the layout audit (clean,
   261 game screens and the lobby). Full check: 447 checks pass after this change.
