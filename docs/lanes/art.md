@@ -251,7 +251,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 320 px: the three stat cards fit (including "0 of 204"), and the Start card and rules read clearly. Decision: keep Gem Echo at 320 px.)
 - [x] (done 2026-11-24, by eye at 1280 px: the goal, the keeper, the ball on the spot and the pitch read clearly, and the text sits below. Decision: keep the Penalty Shootout at 1280 px.)
 - [x] (done 2026-11-24, by eye at 1280 px: the three stat cards, the Start card and the rules read clearly and sit centred. Decision: keep Gem Dig at 1280 px.)
-- [ ] Keno Boost at 1280 px, by eye: the 80-number grid and the bulb rim at desktop width (`tools/ui/audit.cjs shots --ids kenoboost --widths 1280 --count 1`). Read the grid and the rim, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 1280 px: the 1 to 80 grid sits inside a complete bulb rim, and the pays row and chips read clearly. Decision: keep Keno Boost at 1280 px.)
 - [x] (done 2026-11-24, by eye at 1280 px: the peg pyramid and the nine bins with their pays read clearly, and the outer bins sit inside the board with room to spare. The margin note in REVIEW.md is for 320 px only. Decision: keep Plinko at 1280 px.)
 - [ ] Pachinko at 1280 px, by eye: the pin grid and the seven bins at desktop width (`tools/ui/audit.cjs shots --ids pachinko --widths 1280 --count 1`). Read the bins and their counts, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
