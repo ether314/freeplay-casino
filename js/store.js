@@ -91,7 +91,9 @@ function sanitize(raw, base) {
   out.claimedDay = day(raw.claimedDay, base.claimedDay);
   out.roundsToday = Math.floor(num(raw.roundsToday, 0, 0, 1e6));
   out.roundCap = Math.floor(num(raw.roundCap, base.roundCap, 10, 2000));
-  out.nextRoundCap = raw.nextRoundCap == null ? null : Math.floor(num(raw.nextRoundCap, null, 10, 2000));
+  // A damaged value is "no pending change" (null), never 0: Math.floor(null) is 0, and a 0 cap locks the next day's floor.
+  const nextCap = num(raw.nextRoundCap, null, 10, 2000);
+  out.nextRoundCap = nextCap === null ? null : Math.floor(nextCap);
   out.realityMinutes = Math.floor(num(raw.realityMinutes, base.realityMinutes, 0, 1440));
   out.breakUntil = num(raw.breakUntil, 0, 0);
   out.quickAllowed = flag(raw.quickAllowed, base.quickAllowed);

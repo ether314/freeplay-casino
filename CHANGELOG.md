@@ -2292,6 +2292,10 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - The road and the zone glow have not been checked on a touch device.
 ## Features lane: mini-games and player progress
 
+### Fixed: a damaged save could lock the floor
+
+- **Damaged pending round cap:** a saved pending cap that was not a number in range (text, true or false, 5 or 2500) became a cap of 0, so the next day's floor was locked at zero rounds. A damaged value now means "no pending change", and a valid pending cap still applies the next day. Checked by `tools/playtest/progress-check.cjs`, which also covers 400 seeded damaged saves, older saves, and the weekly and pick tables.
+
 ### Added: progress details
 
 - **Your games:** the Progress page lists the ten most played table games with rounds, net and biggest win.
