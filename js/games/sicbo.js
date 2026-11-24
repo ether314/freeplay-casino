@@ -6,7 +6,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
-import { multiplier, describeRoll } from './sicbo-rules.js';
+import { multiplier, describeRoll, BASE_PAYS } from './sicbo-rules.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const ROLL_MS = 420;
@@ -20,7 +20,14 @@ function dieEl() {
 }
 const showFace = (d, face) => d.pips.forEach((p, i) => p.classList.toggle('on', PIPS[face].includes(i + 1)));
 
+const BASE_NOTE = 'Small is a total of 4 to 10, big is 11 to 17; both pay 1 to 1 and lose on any triple. A single number pays 1 to 1 for each die that shows it (2 to 1 for two, 3 to 1 for three). Small and big return 97.22%; a single number returns 92.13%.';
+
 export function mount(root, ctx) {
+  return mountSicBo(root, ctx, { pays: BASE_PAYS, title: 'Sic Bo', subtitle: 'Three dice · small and big 97%', note: BASE_NOTE });
+}
+
+/** The table for Sic Bo (pays: BASE_PAYS) and Sic Bo Boost (pays: BOOST_PAYS). */
+export function mountSicBo(root, ctx, { pays, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let pick = 'small';
@@ -95,7 +102,7 @@ export function mount(root, ctx) {
     readout.textContent = `${d.join(' · ')}  =  ${r.total}${r.triple ? '  ·  triple' : ''}`;
     await sleep(260);
 
-    const m = multiplier(chosen, d);
+    const m = multiplier(chosen, d, pays);
     const ret = Math.round(stake * m);
     if (ret > 0) store.payout(ret);
     store.finishRound();
@@ -122,11 +129,12 @@ export function mount(root, ctx) {
     message.textContent = text;
     betBtns.forEach((b) => b.classList.toggle('hit', b.dataset.bet === String(chosen) && won));
 
-    await sleep(300);
-    betBtns.forEach((b) => b.classList.remove('hit'));
+    // Unlock the table as soon as the result shows; only the win highlight waits a moment before it clears.
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
     paint();
+    await sleep(300);
+    betBtns.forEach((b) => b.classList.remove('hit'));
   }
 
   paint();
@@ -134,11 +142,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game sicbo' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Sic Bo' }), h('span', { class: 'muted small', text: 'Three dice · small and big 97%' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'felt sb-felt' }, h('div', { class: 'craps-dice sb-dice' }, dice.map((x) => x.el)), readout, message),
       h('div', { class: 'sb-bets', role: 'group', 'aria-label': 'Bets' }, betBtns),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'STAKE' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'Small is a total of 4 to 10, big is 11 to 17; both pay 1 to 1 and lose on any triple. A single number pays 1 to 1 for each die that shows it (2 to 1 for two, 3 to 1 for three). Small and big return 97.22%; a single number returns 92.13%.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   choose(pick);
