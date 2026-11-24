@@ -539,13 +539,22 @@ Open, in order:
 104. DONE (2026-11-23): memory drives to a matched pair. The driver reads each card's face (the picture in its front), flips two
     face-down cards that match, and the match pulses both cards. A match lights the matched card (`fx-win`, 900 ms, in the match
     watcher of `js/fx.js`). Checked three runs: the chime and 12 win pulses each time, no gaps.
-105. OPEN: make gemswap and marbles repeatable. Find their tap targets (the gem cells and the marble lanes), press them in a fixed
-    order, and let each round finish before the next. Check: two runs of `feelcover.cjs` on gemswap and marbles agree.
+105. DONE (2026-11-23): gemswap and marbles are repeatable, and both had missing results. Gemswap: the driver presses Hint and swaps the
+    two cells it shows (a valid match); a match now glows as a win (`resultGlow` after its coin or chime, one line in `js/games/gemswap.js`).
+    Marbles: a losing pick played only `tick`; your marble's finish now plays `lose` and glows as a loss, and first place keeps `big`
+    (two lines in `js/games/marbles.js`). Checked two runs: gemswap 18 win glows, marbles `lose` each time, no gaps.
+
 106. DONE (2026-11-23): an index of the checks, in the State section (above "Backlog"): one row per script in `tools/playtest/` with
     its command, what it proves, and its time. The quick commands were run to confirm they still work; the long ones ran in batches
     in this section (items 99 and 103).
 
-
+107. OPEN: vault3d's bonus follows the same rules as vaultrush. Run the payout-rattle check (`bonusend.cjs`) on `#/vault3d` as well as
+    `#/vaultrush`, and check the music while the button reads BONUS is "Hold and Win". Check: entry 0, end 1, repeat 0 on both routes,
+    and the track title during the bonus.
+108. OPEN: the seven sins play their chorale. Run `routeloop.cjs` on the sin routes (pride, greed, wrath, envy, sloth, gluttony, lust) and
+    expect "Seven Chorale" on each. Check: no sin route plays another loop by mistake.
+109. OPEN: refresh the coverage record for the routes changed in items 104 and 105 (memory, gemswap, marbles, blackjack). Check: `feelcover.cjs`
+    on those four plus their batch neighbours shows no new gap, and the counts are written here.
 
 ## Changes to goal
 
