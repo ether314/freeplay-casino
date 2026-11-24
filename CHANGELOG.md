@@ -291,6 +291,18 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: the lobby's tile rays and hero stop turning with reduced motion
+
+- With "reduce motion" on in the system settings, the lobby's tile rays (a 50-second spin behind every tile), the hero card's bulb border and its floating gems kept moving. They are still now. The 3D hero's own animation is unchanged.
+- **Change:** `css/app.css` (a reduced-motion rule for those four selectors).
+- **Checked:** with reduced motion emulated, the lobby runs 3 animations (the 3D hero canvases), down from 262; the layout audit is clean on the lobby and the slot screen.
+
+## UI lane: the lobby's tile pictures load as the player scrolls
+
+- The lobby's 189 tile pictures all loaded when the page opened, most of them far below the first screen. The tile pictures now wait until they are near the screen (about 653 KB of pictures at load, down from 661 KB; the rest is background art, which is not yet deferred).
+- **Change:** `js/lobby.js` (the tile symbols are `loading="lazy"`).
+- **Checked:** the layout audit is clean on the lobby and the slot screen.
+
 ## UI lane: the browser tab names the game
 
 - Every game's tab (and its bookmark or history entry) said only "Freeplay". It now says the game's name, for example "Dice Roll · Freeplay", and the pages say "Your numbers · Freeplay", "Arcade · Freeplay" or "Play money · Freeplay".
@@ -422,6 +434,15 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On phones, the top bar, the lobby and every game screen sit 16px from the edges (they sat 12px in). Wider screens grow the gutter with the width as before, and the desktop columns keep their 28px.
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
+
+## UI lane: the card games' prompt sits clear of the cards
+
+- In about 48 card games (Five Card Aces, Red Dog, Same Suit, Thirteen, Twin Cards, Acehunt, Rising Three and the others) the line under
+  the cards ("Set your stake, then deal ...") touched the cards' bottom edge. It has the same 14px gap as the other games now, at phone
+  and desktop widths. Hi-Lo and Heads Red keep their own spacing.
+- **Change:** `css/scene.css` (one rule for a card row followed by the prompt, leaving out Hi-Lo and Heads Red).
+- **Checked:** measured on all 256 game screens at 390 and 1280px: each card game's prompt is 12 to 18px below its cards; the layout audit
+  is clean on a sample of twelve card games at 320, 390 and 1280px.
 
 ## UI lane: the Suit Hunt card no longer touches its suit buttons
 

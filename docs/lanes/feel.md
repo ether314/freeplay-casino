@@ -706,14 +706,22 @@ Open, in order:
 150. DONE (2026-11-23): Gem Rush picks a tune at random on each open. `tools/playtest/gemtunes.cjs`: ten fresh opens gave four titles (Star Scatter
     Stomp, Jackpot Swing, Velvet Crown, Crown Rush).
 
-151. OPEN: refresh the full-lobby coverage record after items 144 to 150. Run `feelcover.cjs` over the 196 lobby routes in five batches (40, 40, 40,
-    40, 36 ids, from the `id:` entries in `js/main.js`). Write the counts and the exempt list into item 111's record. Check: no new gaps against
-    item 111 (none), or each new one is named and fixed or listed under Blocked.
+151. DONE (2026-11-23): the lobby coverage record refreshed after items 144 to 150. `feelcover.cjs` over all 196 routes in five batches (40, 40, 40,
+    40, 36): no undriven route, no gap that repeats. Batch 01 flagged fourfacesboost and gemstack once each; both passed on a rerun (their sounds
+    and glows depend on a timer or a bust inside the six rounds). Exempt, with reasons: bingo, coin pusher, pachinko.
+
 152. DONE (2026-11-23): the whole lobby through the smoke test after items 144 to 150. `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1` in five batches (40, 40,
     40, 40, 36): 196 routes, no page or console error.
 
 153. DONE (2026-11-23): both halves of the loudness guard after the gain changes. `TRACKS_PART=1` (14 loops) and `TRACKS_PART=2` (14 loops) both exit 0:
     every loop is in the band (0.216 for Velvet Table to 0.333 for Wheel Spin; the lobby 0.291, reported only).
+154. OPEN: a landed gem stack block plays a win-type sound. Since item 110 a landing glows as a win, but its sound is the `stop` thud, which is not
+    a result sound, so the coverage check passes only when a bust happens in six rounds. Decision: a landing plays `coin` (a result sound), and the
+    `chime` every five levels stays. Check: gemstack passes `feelcover.cjs` in three runs without a bust.
+155. OPEN: fourfacesboost is driven reliably. It flagged once (no sound, no glow) in a full run and passed on a rerun. Read its controls, add the
+    step it needs, and run it three times. Check: three passing runs of `feelcover.cjs` on fourfacesboost.
+156. OPEN: the feel notes name what is still open. Keep the State section's "Open" list in line with the backlog: items 83, 94 and any added after
+    them. Check: every OPEN item in the Backlog appears in the State section, and no finished item does.
 
 ## Changes to goal
 
