@@ -4,6 +4,7 @@
 // Physics: Matter.js, loaded through js/physics.js.
 import { h, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
+import { resultGlow } from '../fx.js';
 import { loadMatter } from '../physics.js';
 import { paintBackdrop } from '../backdrop.js';
 
@@ -116,7 +117,8 @@ export function mount(root) {
     m.done = true;
     order.push(m.i);
     m.place = order.length;
-    sfx(m.i === pick && m.place === 1 ? 'big' : 'tick');
+    sfx(m.i === pick ? (m.place === 1 ? 'big' : 'lose') : 'tick'); // your marble's finish is the result
+    if (m.i === pick) resultGlow(root, m.place === 1 ? 2 : 0, 1);
     particles.push(...burst(m.body.position.x, FINISH_Y, COLORS[m.i], reducedMotion() ? 0 : 8));
   }
 

@@ -45,16 +45,12 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Arcade week lists the games.** The Arcade week row on the Progress page names the mini-games played this week
-      ("Played: Whack-a-Gem, Stack Tower, Gem Pairs, Quick Draw"). Check: a seeded week with four games shows those names.
-- [ ] **Plays this week per game.** The Arcade table counts each game's plays this week ("3 this week"), from a weekly
-      per-game counter that resets with the week. Check: seeded week plays of 3 for whack show "3 this week"; a new week shows none.
-- [ ] **Picks claimed on the Arcade page.** The Arcade page's pick line gives the lifetime total: "6 picks claimed." Check:
-      seeded `stats.picks` of 6 shows that line on `#/arcade`; none shows "0 picks claimed."
-- [ ] **Play today's pick from the Arcade page.** A "Play today's pick" link sits next to the pick line, going to the pick's
-      game. Check: the link's href is `#/<pick id>` for today's `dailyPickId`, and the link is there on every day.
-- [ ] **Unlocked only on the Progress page.** A box next to "Locked only" shows only the unlocked achievements. Check: one
-      unlock with the box on leaves one row; with it off, all rows show.
+- [ ] **Next achievement on the lobby card, with its fraction.** The card's "Next:" line gives the fraction too: "Next:
+      Lightning. Get a Quick Draw score of 500 (300 of 500 points)". Check: seeded `arcade.best.reaction` of 300 shows "300 of 500 points" in the card's next line.
+- [ ] **Level on the Arcade page.** The Arcade page's header line gives the level and its title ("Level 3 · Regular"),
+      linking to the Progress page. Check: seeded XP that reaches level 3 shows "Level 3 · Regular" on `#/arcade`.
+- [ ] **Lockpick guesses on the lobby pill.** The lobby tile's best pill names the guesses for Lockpick: "Best 80 · 3 guesses".
+      Check: seeded `arcade.best.lockpick` of 80 shows that text on the Lockpick tile; Whack-a-Gem still shows "Best 42".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -114,6 +110,17 @@ Nothing is blocked.
 
 ## Shipped
 
+- Play today's pick link: a "Play today's pick" button on the Arcade page goes to the day's pick (`js/features/arcade.js`).
+  Checked by `features.cjs` (playpick: the href is today's pick)
+- Unlocked only: a box beside "Locked only" on the Progress page hides the locked achievements (`js/features/progress.js`).
+  Checked by `features.cjs` (unlockedonly). Full check: 378 checks pass after this change.
+- Play today's pick: a button on the Arcade page goes to today's pick (`js/features/arcade.js`). Checked by
+  `features.cjs` (pickplay). Full check: 370 checks pass after this change.
+- Plays this week per game: the Arcade table shows "N this week" under a game's count, from a weekly per-game counter
+  (`week.plays`, reset with the week, merged by the larger count) (`js/store.js`, `js/features/arcade.js`). Checked by
+  `features.cjs` (weekplays: three show; a play makes four; a new week shows none)
+- Picks claimed on the Arcade page: the pick line gives the lifetime total (`js/features/arcade.js`). Checked by
+  `features.cjs` (arcadepicks). Full check: 368 checks pass after this change.
 - Arcade week names the games: the Arcade week row lists the mini-games played this week (`js/features/progress.js`).
   Checked by `features.cjs` (weekplayed: the clock is set to a week that has Arcade week, so the row is tested, not
   skipped). Full check: 362 checks pass after this change.

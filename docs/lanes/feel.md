@@ -47,7 +47,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `tracks.cjs` | `node tools/playtest/tracks.cjs` | each dice and card route starts its own loop, and the two loudness lines | about 30 s |
 | `tracks.cjs --all` | `node tools/playtest/tracks.cjs --all` | every loop's mean over one full loop, fresh page, seeded; exits 1 outside 0.2 to 0.35 (the lobby is reported only) | about 8 min, foreground |
 | `mutecues.cjs` | `node tools/playtest/mutecues.cjs` | the loop, the chime and the coin rattle are heard with sound on, silent with it off, and logged | about 25 s |
-| `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat | about 10 s |
+| `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
 | `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
 | `sfxnames.cjs` | `node tools/playtest/sfxnames.cjs` | every sound name called exists in the SFX table; none unused (no browser) | under 1 s |
@@ -539,13 +539,23 @@ Open, in order:
 104. DONE (2026-11-23): memory drives to a matched pair. The driver reads each card's face (the picture in its front), flips two
     face-down cards that match, and the match pulses both cards. A match lights the matched card (`fx-win`, 900 ms, in the match
     watcher of `js/fx.js`). Checked three runs: the chime and 12 win pulses each time, no gaps.
-105. OPEN: make gemswap and marbles repeatable. Find their tap targets (the gem cells and the marble lanes), press them in a fixed
-    order, and let each round finish before the next. Check: two runs of `feelcover.cjs` on gemswap and marbles agree.
+105. DONE (2026-11-23): gemswap and marbles are repeatable, and both had missing results. Gemswap: the driver presses Hint and swaps the
+    two cells it shows (a valid match); a match now glows as a win (`resultGlow` after its coin or chime, one line in `js/games/gemswap.js`).
+    Marbles: a losing pick played only `tick`; your marble's finish now plays `lose` and glows as a loss, and first place keeps `big`
+    (two lines in `js/games/marbles.js`). Checked two runs: gemswap 18 win glows, marbles `lose` each time, no gaps.
+
 106. DONE (2026-11-23): an index of the checks, in the State section (above "Backlog"): one row per script in `tools/playtest/` with
     its command, what it proves, and its time. The quick commands were run to confirm they still work; the long ones ran in batches
     in this section (items 99 and 103).
 
+107. DONE (2026-11-23): the vault bonus on both vault routes. There is no `vault3d` route: `vaultrush` mounts `vault3d.js`, and `vaultboost`
+    mounts the same module's `mountBoost`. `tools/playtest/bonusend.cjs` now runs both: no coin sound on entry, one on the end, none on a
+    repeat, and the music reads "Hold and Win" during the bonus (music on, the bonus music starts only with it on).
 
+108. OPEN: the seven sins play their chorale. Run `routeloop.cjs` on the sin routes (pride, greed, wrath, envy, sloth, gluttony, lust) and
+    expect "Seven Chorale" on each. Check: no sin route plays another loop by mistake.
+109. OPEN: refresh the coverage record for the routes changed in items 104 and 105 (memory, gemswap, marbles, blackjack). Check: `feelcover.cjs`
+    on those four plus their batch neighbours shows no new gap, and the counts are written here.
 
 ## Changes to goal
 
