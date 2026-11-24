@@ -17,7 +17,15 @@ globalThis.localStorage = {
   setItem: (k, v) => void mem.set(k, String(v)),
   removeItem: (k) => void mem.delete(k),
 };
-globalThis.window = { addEventListener() {} }; // store.js saves on pagehide
+globalThis.window = { addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }) }; // store.js saves on pagehide
+// achievements.js imports ui.js, which reads the DOM when it loads. This stub lets it load; nothing here draws.
+const domStub = new Proxy(function () {}, {
+  get: (t, p) => (p === Symbol.toPrimitive ? () => '' : p === 'then' ? undefined : domStub),
+  apply: () => domStub,
+  construct: () => domStub,
+  set: () => true,
+});
+globalThis.document = domStub;
 
 let loads = 0;
 // Each import is a fresh copy of store.js, which reads the save when it loads, as a page load does.
@@ -598,6 +606,140 @@ async function main() {
       weekState.stats.rounds === 90 &&
       weekState.arcade.best.whack === 300,
     JSON.stringify({ start: weekState.week.start, rounds: weekState.week.rounds, claimed: weekState.week.claimed, lifetimeRounds: weekState.stats.rounds, best: weekState.arcade.best }),
+  );
+
+  // 31. An import from this week takes the larger weekly counters and the union of claimed challenges and games;
+  // a file from another week leaves this week alone.
+  const thisWeekStart = weekStart();
+  const weekImport = await loadModule(
+    JSON.stringify({
+      ...base,
+      xp: 0,
+      week: { start: thisWeekStart, rounds: 30, payouts: 1, wagered: 900, chests: 1, xpClaimed: 40, games: ['whack'], plays: { whack: 2 }, claimed: ['rounds25'] },
+    }),
+  );
+  const sameWeek = weekImport.importProgress({
+    format: weekImport.PROGRESS_FORMAT,
+    version: 1,
+    week: { start: thisWeekStart, rounds: 12, payouts: 4, wagered: 1500, chests: 0, xpClaimed: 80, games: ['dice', 'whack'], plays: { whack: 1, dice: 5 }, claimed: ['payouts5'] },
+  });
+  const sameState = weekImport.getState().week;
+  weekImport.importProgress({
+    format: weekImport.PROGRESS_FORMAT,
+    version: 1,
+    week: { start: '2000-01-03', rounds: 999, payouts: 99, wagered: 99999, chests: 9, xpClaimed: 999, games: ['stack'], plays: { stack: 9 }, claimed: ['arcade5'] },
+  });
+  const afterOther = weekImport.getState().week;
+  const sorted = (list) => [...list].sort().join(',');
+  const weekImportOk =
+    sameWeek.ok === true &&
+    sameState.rounds === 30 &&
+    sameState.payouts === 4 &&
+    sameState.wagered === 1500 &&
+    sameState.chests === 1 &&
+    sameState.xpClaimed === 80 &&
+    sorted(sameState.claimed) === 'payouts5,rounds25' &&
+    sorted(sameState.games) === 'dice,whack' &&
+    sameState.plays.whack === 2 &&
+    sameState.plays.dice === 5 &&
+    afterOther.rounds === 30 &&
+    afterOther.wagered === 1500 &&
+    sorted(afterOther.claimed) === 'payouts5,rounds25' &&
+    sorted(afterOther.games) === 'dice,whack' &&
+    afterOther.plays.stack === undefined;
+  check(
+    'an import from this week takes the larger weekly counters; another week leaves this week alone',
+    weekImportOk,
+    JSON.stringify({ sameState, afterOther }),
+  );
+
+  // 32. The daily challenge: ten rounds in one day make it ready, and it pays its XP once a day.
+  const short10 = await loadModule(JSON.stringify({ ...base, xp: 0, roundsToday: 9 }));
+  const notReady = short10.claimChallenge();
+  const ten = await loadModule(JSON.stringify({ ...base, xp: 0, roundsToday: 10 }));
+  const isReady = ten.challenge().ready;
+  const challengeXp = ten.claimChallenge();
+  const challengeAgain = ten.claimChallenge();
+  const challengeOk =
+    notReady === 0 &&
+    short10.getState().xp === 0 &&
+    isReady === true &&
+    challengeXp === ten.CHALLENGE_XP &&
+    challengeAgain === 0 &&
+    ten.getState().xp === ten.CHALLENGE_XP &&
+    ten.challenge().done === true;
+  check(
+    'the daily challenge is ready at ten rounds and pays its XP once a day',
+    challengeOk,
+    JSON.stringify({ notReady, isReady, challengeXp, challengeAgain, xp: ten.getState().xp }),
+  );
+
+  // 33. The Arcade sort and the mini-game settings survive a reload; a value that is not valid is dropped on load.
+  const prefs = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  prefs.setArcadeSort({ key: 'week', dir: 'desc' });
+  prefs.setSetting('quietToasts', true);
+  const reloadedPrefs = (await loadModule(mem.get(KEY))).getState();
+  const invalid = (await loadModule(JSON.stringify({ ...base, xp: 0, arcadeSort: { key: 'chips', dir: 'up' }, settings: { reducedEffects: 'yes', quietToasts: true } }))).getState();
+  const prefsOk =
+    JSON.stringify(reloadedPrefs.arcadeSort) === '{"key":"week","dir":"desc"}' &&
+    reloadedPrefs.settings.quietToasts === true &&
+    invalid.arcadeSort === null &&
+    invalid.settings.reducedEffects === false &&
+    invalid.settings.quietToasts === true;
+  check(
+    'the Arcade sort and settings survive a reload; an invalid value is dropped on load',
+    prefsOk,
+    JSON.stringify({ sort: reloadedPrefs.arcadeSort, settings: reloadedPrefs.settings, invalid: { sort: invalid.arcadeSort, settings: invalid.settings } }),
+  );
+
+  // 34. The achievement table: unique ids, whole XP of zero or more, a test that returns a boolean on a fresh save,
+  // and a group for every achievement (groupOf is never 'Other').
+  const achievements = await import(pathToFileURL(path.join(JS, 'features', 'achievements.js')).href);
+  const table = achievements.ACHIEVEMENTS;
+  const ids = table.map((a) => a.id);
+  const tableProblems = [];
+  if (new Set(ids).size !== ids.length) tableProblems.push('duplicate ids');
+  for (const a of table) {
+    if (!Number.isInteger(a.xp) || a.xp < 0) tableProblems.push(`${a.id}: xp ${a.xp}`);
+    let testOk = false;
+    try {
+      testOk = typeof a.test === 'function' && typeof a.test(fresh) === 'boolean';
+    } catch {
+      testOk = false;
+    }
+    if (!testOk) tableProblems.push(`${a.id}: test`);
+    if (achievements.groupOf(a.id) === 'Other') tableProblems.push(`${a.id}: no group`);
+  }
+  check(
+    'the achievement table is complete: unique ids, whole XP, a boolean test, and a group for each',
+    tableProblems.length === 0,
+    tableProblems.slice(0, 5).join('; '),
+  );
+
+  // 35. Level titles: every level from 1 to 60 has a title, and the title thresholds rise from level 1.
+  const levels = await import(pathToFileURL(path.join(JS, 'features', 'levels.js')).href);
+  const untitled = [];
+  for (let L = 1; L <= 60; L++) {
+    const title = levels.levelTitle(L);
+    if (typeof title !== 'string' || title.trim() === '') untitled.push(L);
+  }
+  const thresholds = levels.LEVEL_TITLES.map(([level]) => level);
+  const risingFromOne = thresholds[0] === 1 && thresholds.every((v, i) => i === 0 || v > thresholds[i - 1]);
+  check(
+    'every level from 1 to 60 has a title, and the thresholds rise from level 1',
+    untitled.length === 0 && risingFromOne,
+    `untitled: ${untitled.slice(0, 5).join(', ')}; thresholds: ${thresholds.join(', ')}`,
+  );
+
+  // 36. Every pick game is an arcade game with a name and a blurb, so the pick line can name it.
+  const arcadeMod = await import(pathToFileURL(path.join(JS, 'features', 'arcade.js')).href);
+  const arcadeIds = new Set(arcadeMod.ARCADE_GAMES.map((g) => g.id));
+  const notArcade = pickModule.PICK_IDS.filter((id) => !arcadeIds.has(id));
+  const unnamed = arcadeMod.ARCADE_GAMES.filter((g) => !g.name || !g.blurb).map((g) => g.id);
+  check(
+    'every pick game is an arcade game with a name and a blurb',
+    notArcade.length === 0 && unnamed.length === 0,
+    `not arcade: ${notArcade.join(', ')}; unnamed: ${unnamed.join(', ')}`,
   );
 
   console.log(`\n${count - failed} of ${count} checks passed.`);

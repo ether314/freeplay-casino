@@ -42,7 +42,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 2. **Full audit at 390 px after the face-tab gap.** DONE 2026-11-24: `all --widths 390` is clean (layout 256 screens, contrast 258, keyboard 257; exit 0).
 3. **Picture spacing across the dice and coin games.** DONE 2026-11-24: `node tools/ui/picture-gap.cjs` (committed with this section) measures the gap above and below the picture on every route that has one: 100 pictures at 390 px, none closer than 10 px to a neighbour. Above a picture: 10 px under the face-tab row (facepick, fivefaces, fourfaces, threefaces, twofaces and their boosts), 12 px under the game header (84 routes), 14 px under the dp-faces and rps-hands rows (doublepick, triplepick, rps and their boosts). Below: 10 px in most games; 18 px where a picture sits above a picks row (chuckaluck, sixsymbols, twodice and their boosts). Decision: the check is a minimum of 10 px, and the extra 2 to 8 px are the header and row spacing that the other screens share, so no CSS changed. Rejected: forcing exactly 10 px above every picture, which would move 79 screens for 2 px. A positive control (`--min 11`) fails with 95 pictures and exits 1.
 
-Review cursor: hiloboost (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
+Review cursor: chuckaluckboost (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
 
 ## Section 46 backlog (2026-11-24: the phone lap from `suithuntboost`, the desktop lap after it, and the picture-gap check in the docs; take them in order)
 
@@ -1416,12 +1416,48 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 12 (2026-11-24: the laps continue from `sicboboost`, the cursor the last desktop lap printed; take them in order)
 
-1. **Review lap at 390 px from `sicboboost`.** Check: `shots --after sicboboost --count 6 --widths 390 --out <scratchpad>/lap74`; each first screen looked at;
+1. **Review lap at 390 px from `sicboboost`.** DONE 2026-11-24 (craps, crapsboost, repeatroll, repeatrollboost, topdie, topdieboost): clean. The printed cursor is `crapsboost`. Check, as written: `shots --after sicboboost --count 6 --widths 390 --out <scratchpad>/lap74`; each first screen looked at;
    any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage,
    or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves
    to the printed cursor.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
+2. **Review lap at 1280 px from `crapsboost`.** DONE 2026-11-24 (bingo, gembreaker, gemstack, lottery, marbles, penalty): clean. The printed cursor is `penalty`. Check, as written: the same bar at desktop width, with the same measures first.
 3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). The next full run is due after laps 12 (the last full run was after the Baccarat and Pachinko change).
+
+## Laps backlog 13 (2026-11-24: the laps continue from `penalty`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `penalty`.** DONE 2026-11-24 (coinpusher, fivecard, fivecardboost, gemswap, pachinko, triple): clean. The printed cursor is `triple`. Check, as written: `shots --after penalty --count 6 --widths 390 --out <scratchpad>/lap76`; each first screen looked at;
+   any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage,
+   or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves
+   to the printed cursor.
+2. **Review lap at 1280 px from `penalty`'s successor `triple`.** DONE 2026-11-24 (lucky5, pickbox, pickboxboost, reddog, tripleboost, twodice): clean. The printed cursor is `reddog`. Check, as written: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 13: the last full run was after the Baccarat and Pachinko change.
+
+## Laps backlog 14 (2026-11-24: the laps continue from `reddog`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `reddog`.** DONE 2026-11-24 (ladder, ladderboost, reddogboost, sixsymbols, sixsymbolsboost, twodiceboost): clean. The printed cursor is `ladderboost`. Check, as written: `shots --after reddog --count 6 --widths 390 --out <scratchpad>/lap78`; each first screen looked at;
+   any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage,
+   or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves
+   to the printed cursor.
+2. **Review lap at 1280 px from `ladderboost`.** DONE 2026-11-24 (lucky5boost, overunder, overunderboost, samecolor, samecolorboost, sixcount): clean. The printed cursor is `sixcount`. Check, as written: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 14: the last full run was after the Baccarat and Pachinko change.
+
+## Laps backlog 15 (2026-11-24: the laps continue from `sixcount`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `sixcount`.** DONE 2026-11-24 (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, sixcountboost): clean. The printed cursor is `pickthree`. Check, as written: `shots --after sixcount --count 6 --widths 390 --out <scratchpad>/lap80`; each first screen looked at;
+   any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage,
+   or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves
+   to the printed cursor.
+2. **Review lap at 1280 px from `pickthree`.** DONE 2026-11-24 (acehunt, doubles, pickthreeboost, suithunt, wildtriple, wildtripleboost): clean. The printed cursor is `wildtripleboost`. Check, as written: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 15: the last full run was after the Baccarat and Pachinko change.
+
+## Laps backlog 16 (2026-11-24: the laps continue from `wildtripleboost`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `wildtripleboost`.** Check: `shots --after wildtripleboost --count 6 --widths 390 --out <scratchpad>/lap82`; each first screen
+   looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred
+   stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor
+   moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 16: the last full run was after the Baccarat and Pachinko change.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -1448,6 +1484,9 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: full layout audit after the arcade and game merges (`node tools/ui/audit.cjs`): clean on 278 game screens and the lobby (exit 0; output in the scratchpad, audit-full-1.log). Review cursor is `chuckaluckboost`; the next lap starts from there.
+- 2026-11-24: 390 px review lap after minesboost (keno, kenoboost, dragontiger, dragontigerboost, chuckaluck, chuckaluckboost; the printed next cursor is chuckaluckboost). Clean. Keno's pay rows and Dragon Tiger's side picker read at phone width. No change. The list has now had one full pass this session: this lap wraps onto routes read in the first lap after the resume. Review cursor is `chuckaluckboost`.
+- 2026-11-24: 390 px review lap after hiloboost (mines, plinko, plinkoboost, scratch, scratchboost, minesboost; the printed next cursor is minesboost). Clean. Plinko's bin strip, Scratch Card's grid and buy row, and the Mines and Mines Boost titles read at phone width. No change. Review cursor is `minesboost`.
 - 2026-11-24: 390 px review lap after lust (boostdice, coinflip, gemhd, girls, hilo, hiloboost; the printed next cursor is hiloboost). Clean. Boost Dice's odds slider and Coin Flip's side pills read at phone width; the Gem Rush 3D HD plaque and the Pretty Girls title read in full; High-Low's bet and deal rows fit. No change. Review cursor is `hiloboost`.
 - 2026-11-24: 390 px review lap after pride (envy, gluttony, greed, lust, sloth, wrath; the printed next cursor is lust). Clean. The six sin slots' plaques, taglines, Spin rows and bet rows read at phone width. No change. Review cursor is `lust`.
 - 2026-11-24: 390 px review lap after rouletteboost (crash, crashboost, dice, pride, slotsboost, vaultboost; the printed next cursor is pride). Clean. Crash's auto cash-out row and bet row, Dice Roll's odds slider and payout panel, and the Pride, Gem Rush and Vault Rush Boost plaques read at phone width. No change. Review cursor is `pride`.
