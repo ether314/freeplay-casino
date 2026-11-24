@@ -435,6 +435,15 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
 
+## UI lane: the card games' prompt sits clear of the cards
+
+- In about 48 card games (Five Card Aces, Red Dog, Same Suit, Thirteen, Twin Cards, Acehunt, Rising Three and the others) the line under
+  the cards ("Set your stake, then deal ...") touched the cards' bottom edge. It has the same 14px gap as the other games now, at phone
+  and desktop widths. Hi-Lo and Heads Red keep their own spacing.
+- **Change:** `css/scene.css` (one rule for a card row followed by the prompt, leaving out Hi-Lo and Heads Red).
+- **Checked:** measured on all 256 game screens at 390 and 1280px: each card game's prompt is 12 to 18px below its cards; the layout audit
+  is clean on a sample of twelve card games at 320, 390 and 1280px.
+
 ## UI lane: the Suit Hunt card no longer touches its suit buttons
 
 - Four, Three, Five and Two Faces: the face-tab row has a 10px gap above its picture (it sat flush on it).
@@ -1219,6 +1228,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Arcade results:** a win, a loss or a bust now lights the game view, as the casino games do, in the arcade games that have no token payout.
 - **Gem Swap match:** a valid swap that pays glows as a win.
 - **Marble Race loss:** when your marble finishes second or lower, the race plays a loss sound and the view glows as a loss.
+- **Gem Stack landing sound:** a block that lands plays a coin (the chime still rings every five levels), not the stop thud.
 - **Gem Stack landing:** each block that lands on the tower glows as a win.
 - **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.
 - **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
@@ -2181,6 +2191,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Chest week:** an achievement (30 XP) for opening five daily chests in one week, with its count on the Progress page ("4 of 5 chests"). Checked by `features.cjs` (chestweek: five unlock it; four do not and show the fraction).
 - **Arcade group count:** the Arcade page gives the arcade achievements' count ("Arcade 3 of 15 achievements."), the same count as the Progress page's groups line. Checked by `features.cjs` (arcadegroup: three arcade unlocks show it).
 - **Chests this week on the card:** the lobby card's chest line adds this week's count ("Chest waiting: 10 to 50 XP · 3 this week"), and nothing when there are none. Checked by `features.cjs` (chestcardweek) and the layout audit (clean across the lobby and 249 game screens).
+- **Next level in the level-up toast:** the toast says how much XP the next level needs ("Level 2 · Newcomer. 75 XP to level 3."). Checked by `features.cjs` (leveltoast: the toast names the XP to level 3; a reload does not repeat it) and the layout audit (clean across the lobby and 256 game screens).
+- **Average per chest:** the Progress page's chest line gives the average once there are chests ("Chests have paid 96 XP, 32 a chest."). Checked by `features.cjs` (chestxp: three chests that paid 96 show 32 a chest; a seeded total with no chests shows as before).
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).
