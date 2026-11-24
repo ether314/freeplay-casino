@@ -70,6 +70,10 @@ Each item is one cycle and names the check that proves it.
       BLOCKED: two attempts, neither lands a perfect drop reliably in a headless run (blind Space presses over four games;
       a 240 ms cadence). What would unblock it: a seeded or stepped mover in `js/minigames/stack.js`, or reading the moving
       slab's position and pressing at the exact moment in the check. Not built; no unproven check is shipped.
+- [ ] **Arcade week header total.** The Arcade table's This week heading shows the week's total plays: "This week (4)". Check:
+      seeded week plays summing to 4 show that heading; a fresh week shows "This week (0)".
+- [ ] **Dash for no plays this week.** A row's This week cell reads "—" when the game has no plays this week, not "0". Check:
+      an unplayed game's This week cell reads "—"; a game with three plays reads "3".
 - [ ] **The result overlay names the pick bonus.** When a game played today's pick pays its bonus, the result line adds
       "Today's pick: +10 XP." Check: the Stack Tower result for a pick play that drops off target shows that line; a second play
       of the same day does not.
@@ -154,6 +158,10 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- The pick bonus on the result: Stack Tower's result names "Today's pick: +10 XP." on the day it is the pick
+  (`pickNote` in `js/minigames/frame.js`, used in `js/minigames/stack.js`). The other games' results are not changed yet
+  (a follow-up if wanted). Checked by `features.cjs` (stackpick) and the layout audit (clean, 273 screens and the lobby).
+  Full check: 472 checks pass.
 - Arcade week header total: the This week heading reads "This week (4)" (`features.cjs`: weekheader).
 - Dash for no plays this week: a row's This week cell reads "—" until the game has a play (`features.cjs`: weekdash).
 - Newest achievement on the lobby card: "Latest: Lucky day." in the progress block (`latestLine` in
