@@ -1083,6 +1083,14 @@ const scenarios = {
     t.check('a game with no best shows no share', (await page.locator('tr[data-id="catch"] .arcade-share').count()) === 0);
   },
 
+  async trynextbonus(t) {
+    // The Try next line names the first-play bonus while the suggested game is unplayed; a played one drops it.
+    const page = await t.page();
+    await open(page, t.base, '#/arcade');
+    const line = ((await page.locator('.arcade-next').textContent()) || '').trim();
+    t.check('a new player\'s Try next line names the 15 XP first play', line.endsWith('· first play +15 XP'), line);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
