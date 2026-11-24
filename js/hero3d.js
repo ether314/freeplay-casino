@@ -84,13 +84,13 @@ export async function mountHero3D(container) {
     coin.rotation.y = t * 0.8 * k + 0.4;
     coin.rotation.x = 0.28 + Math.sin(t * 0.7) * 0.08 * k;
     coin.position.y = Math.sin(t * 1.3) * 0.1 * k;
-    // the hero card (overflow hidden) shows about +-1.47 units on the right at the coin's depth, less as a model comes toward the camera, and the diamond is
-    // about 0.95 wide, so its centre has to stay inside +-0.95 or it is cut off by the card's edge (it was, for a quarter to a third of its orbit, with a swing of 1.4 and a shift of 0.2)
-    diamond.position.set(Math.cos(t * 0.8) * 0.95 - 0.05, Math.sin(t * 1.1) * 0.6 + 0.5, Math.sin(t * 0.8) * 0.9);
+    // at 1024 px the card's right edge is about 1.37 units from the centre, and the diamond (about 0.95 wide) reached it when its centre passed 0.9 (14 of 150
+    // frames, 2026-11-24), so the swing is 0.8 and the centre sits at -0.1: its tips keep about 0.2 units clear of the card's edge on each side at 1024 px
+    diamond.position.set(Math.cos(t * 0.8) * 0.8 - 0.1, Math.sin(t * 1.1) * 0.6 + 0.5, Math.sin(t * 0.8) * 0.9);
     // tilted toward the camera so the table and facets show, rather than the thin edge
     diamond.rotation.set(-0.45, t * 0.9 * k, 0.1);
-    // a smaller orbit, centred a little left, so the ruby never reaches the card's edge
-    ruby.position.set(Math.cos(t * 0.7 + 3) * 1.15 - 0.35, Math.sin(t * 0.9 + 2) * 0.5 - 0.6, Math.sin(t * 0.7 + 3) * 0.8);
+    // a smaller orbit, centred a little left, so the ruby's edge stays clear of the canvas's left edge (at -0.35 it grazed that edge on 1 frame in 150 at 1280 px, 2026-11-24)
+    ruby.position.set(Math.cos(t * 0.7 + 3) * 1.15 - 0.25,Math.sin(t * 0.9 + 2) * 0.5 - 0.6, Math.sin(t * 0.7 + 3) * 0.8);
     ruby.rotation.set(0, t * 0.7 * k + 1, 0.1);
     renderer.render(scene, camera);
   };

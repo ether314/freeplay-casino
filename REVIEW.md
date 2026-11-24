@@ -64,17 +64,23 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 - [x] Quick Draw and Gem Pairs: feel reviewed by the owner, 2026-11-22.
 - [ ] Gem Catch: the basket slides smoothly under a mouse, a touch drag and the arrow keys; the falling pace feels fair; a bomb and a missed gem both read as a lost life. Non-blocking follow-up; automated checks passed.
 
+- [ ] Quick Draw (Reaction): on the start screen a faint "Ready" label sits behind the instruction line "Five rounds. Wait for the green, then tap as fast as you can." (the art lane's text-under-text check, `tools/playtest/text-overlap.cjs`, found it at 320 and 390 px, 2026-11-24; the label is `js/minigames/reaction.js`, `.qd-label`). It shows as a dim ghost behind the text. Features lane's to decide: hide the label until the round starts, or give it its own line. Not changed by the art lane.
+
 ## Visual polish (no full pass has been done)
 
-- [ ] Phone width (390px): every new game screen fits without sideways scrolling.
-      UI lane, headless Chromium (the only check so far; not a real phone, not a person):
-      - Current `main`: all 91 game screens have no sideways overflow at 390px, and all 99 at 320px.
-      - The lobby, top bar, sound panel, Your numbers and Paytable dialogs are clean from 320px to 1280px.
-      - European Roulette: the betting grid scales to fit phones (its cells are small, 22 to 28px wide).
-      - Keno cells are 38px at 390px (80 numbers in 8 columns); they cannot reach 44px without a scrolling board.
-      - Lottery numbers stay at 42px, because 44px would not fit 320px.
-      - Under 44px, owned by the games lane's stylesheets: roulette spots, keno and lottery cells.
-      Not yet checked on a real phone (an open check, not a gate): tap feel for all of the above.
+- [x] Phone width (390px): every game screen fits without sideways scrolling.
+- [ ] A phone held sideways (844 by 390 px, and a small phone at 667 by 375 px): play a game and open the lobby on a real phone.
+      Measured 2026-11-24 (UI lane, headless, `node tools/ui/landscape-check.cjs`): no sideways scroll on 514 screens. The main action
+      (Roll, Spin, Deal) is below the bottom edge on 484 of 512 game screens, because the phone is short and the stage is tall; a player
+      scrolls to reach it. In the lobby the first game tile starts 1104px down at 844 by 390 (1493px at 667 by 375), after the hero and
+      the filters. A person should say whether that is acceptable, or whether the hero should be shorter on a short screen.
+      UI lane, headless Chromium, `node tools/ui/audit.cjs all` on 2026-11-23: 256 layout screens clean at 320px and 390px (the lobby
+      and every game), and no finding at 1280px or 1440px. Not a real phone: see the open tap-feel line below.
+      - The lobby, top bar, sound panel, Your numbers and Paytable dialogs are clean at every width from 320px to 1440px.
+      - Keno cells are 45px or more at every phone width from 320px to 561px; lottery numbers are 44px or more from 320px to 480px.
+      - European Roulette's phone layout is a vertical table with 44px bets (320px to 560px).
+      - The phone-width check runs against the audit's own rules, which are listed in `docs/lanes/README.md` ("Layout audit").
+- [ ] Phone tap feel (an open check, not a gate): a person on a real phone taps the game controls above and says whether they feel right.
 - [x] The 3D and flat symbol art on Gem Rush 3D HD looks deliberate: checked by the art lane in the game (`screenshots/gem-hd-polished.png`). The HD reels use the same gold and gem finish throughout.
 - [ ] The ₿ symbol renders on a real phone and on Windows and macOS (it showed correctly in headless Chromium on Linux, with a fallback font).
       Check the chips, the balance and the coin icon read as a currency mark.
@@ -104,6 +110,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 - [ ] Gem Swap: the clear and cascade timing reads clearly; a cascade is visibly different from a first clear.
 - [ ] Gem Swap on a phone: the 6x6 board is easy to tap without mis-tapping a neighbour.
+      Measured 2026-11-23 at 390px (UI lane, headless): all 36 cells are 51px square, so the size is above 44px; whether a neighbour is mis-tapped needs a person.
 
 ## Gems and the lobby (rendered, not judged by an artist)
 
@@ -119,6 +126,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 - [ ] Sic Bo: the readout (the dice, the total and any triple) is read at a glance, and the bet that hit is obvious.
 - [ ] Sic Bo: the eight bet buttons are easy to tell apart on a phone.
+      Measured 2026-11-23 at 390px (UI lane, headless): all eight bet buttons are 56px tall, with one-line labels; telling them apart by eye needs a person.
 
 ## Pachinko (nobody has played it)
 
@@ -129,6 +137,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 - [ ] Blackjack: the table reads as a table on a real phone and on a real GPU (the headless check used software WebGL).
 - [ ] Blackjack on a phone: the table could be larger; it fits but is small next to the bet controls.
+      Changed 2026-11-23 (UI lane, headless, 390px and 320px): the table is 16:14 on phones up to 480px (was 4:3), so the felt is 366 by 320px at 390px; Deal stays at 687px of 844px. Still a judgement for a person whether it reads as large enough.
 
 ## Three Card Poker (nobody has played it)
 
@@ -145,6 +154,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 ## Lobby search (nobody has used it)
 
 - [ ] The search box is easy to find on a phone, and the per-filter counts read as useful rather than noisy.
+      Measured 2026-11-23 (UI lane, headless): the box is 46px tall, one scroll below the hero, the progress card and the filters, directly above the game list (390 by 844 px: top at 1417 px). Whether that is easy to find needs a person.
 - [ ] The keyboard focus ring on a game tile is visible on every tile colour.
       UI lane, headless: the focus ring is a white ring on a dark halo; checked on six tiles with purple, green, brown, red, blue and green art. A person should confirm on a real screen.
 
@@ -158,6 +168,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 - [ ] Craps: the dice rattle (`dice` sound) and the point chime are audible and not harsh.
 - [ ] Craps: the dice tumble reads as a roll, and the log reads clearly on a phone.
 - [ ] "Jump back in": the chips wrap well on a phone, and the order (newest first) is what a person expects.
+      Changed 2026-11-23 (UI lane, headless): on phones (480px and narrower) the chips are a two-column grid; four recent games make two rows of two at 320 and 390px (before: a lone chip on the last row). One recent game, or three, puts the odd chip across the full row. The order is newest first in the code; whether that is what a person expects needs a person.
 
 ## Free play (nobody has played Gem Stack)
 
@@ -165,6 +176,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
       11 to 13 blocks. Check whether a person can aim it by eye and whether the best height feels worth chasing.
 - [ ] Gem Stack: the "Perfect!" popup and the coin sound on a centred drop, and the collapse sound when a tower falls.
 - [ ] Gem Stack on a phone: a tap on the play area drops a block, and the page does not scroll or zoom during play.
+      Measured 2026-11-23 (UI lane, headless touch at 390px): a tap on the play area leaves the page where it was (scroll 0, zoom 1). A swipe on it used to pan the page 165px; the play area now takes no pan or zoom gesture (`body .game.gemstack .gs-screen`, `css/app.css`), and the swipe leaves the page where it was. Whether a block drops where a person taps needs a person.
 - [ ] Coin Pusher: the plate pushes coins off the edge at a pace that feels right, and the coins read as coins on the shelf.
       Headless tapping pushed off 46 coins in 40 seconds; nobody has played it.
 - [ ] Coin Pusher: a coin dropped right on the plate or on a pile does not stick in the pile or pass through the plate.
@@ -199,6 +211,12 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
       Update: each machine now also has its own illustrated backdrop (`assets/bg-sin-<name>.svg`), so they differ by look, not only by colour.
 - [x] The Blender models (`assets/3d/`): checked by the art lane (self-review, not an outside artist). The gem glints are softened, the studio metals keep their gloss in the GLB (the roughness export is fixed), the coin's ₿ and rim are in the Vault Rush reels and the lobby hero, and the hero has its own warm studio light so the coin reads as gold.
 - [x] The GIMP polish (`tools/assets/gimp/polish.scm`) has run on all ten reel sprites: a sharpen and a saturation lift of +8. Checked by the art lane against the pre-polish sprites at reel size (self-review): it is subtle, adds crispness and colour, and does not clip or halo the alpha edge, so the settings stay.
+
+- [ ] The Blackjack tile's cards (2026-11-24, art lane): the two cards are a rendered card body (`assets/machine/blackjack-card.webp`, `tools/assets/blackjack-cards.py`) with a soft shadow and the rank and suit as text on top. The tilt is 16 degrees (raised from 9 later on 2026-11-24, so the rounded edge shows more), with the shadow and the rounded edge giving the depth. The art lane checked the card at 320 and 390 px, the table at 320, 768 and 1024 px, that the cards sit inside their margins, and the tile sweeps and badge check are clean; whether they read as 3D cards to a person on a phone is for a person to judge.
+
+- [ ] The big-win banner covers the Gem Rush WIN cell while it plays (2026-11-24, found by the art lane's timing check on a forced five-sevens win): the cabinet's big-win state and the banner start together at about 3 s; the big-win state ends at about 5.6 s and the banner at about 7.7 s, so the WIN amount and its coin pile (the art lane's big-win background) are only ever seen through the banner's translucent rays. Feel lane's to decide: a shorter banner, or leave the WIN cell clear of it. Not changed by the art lane.
+
+- [ ] Horse Race at 390 and 768 px (art lane, 2026-11-24): each runner's number now sits on a small white disc (`css/scene.css`, `.hr-horse`), so the jockeys' silk colour shows only around the disc. Do the numbers read as race bibs, and does the track still read as a race? Screenshots: `screenshots/asset-horses-390.png`, `screenshots/asset-horses-768.png`.
 
 ## Pull requests
 

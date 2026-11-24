@@ -300,8 +300,8 @@ const GAMES = [
   { id: 'sicboboost', name: 'Sic Bo Boost', cat: 'bonus', blurb: 'Player-favored · three dice · 102% return', mod: sicboBoost, art: lobby.artSicBo },
   { id: 'repeatroll', name: 'Repeat Roll', cat: 'table', blurb: 'Roll until a face repeats · pick the count · 96% return', mod: repeatRoll, art: lobby.artDice },
   { id: 'repeatrollboost', name: 'Repeat Roll Boost', cat: 'bonus', blurb: 'Player-favored · roll until a face repeats · 102% return', mod: repeatRollBoost, art: lobby.artDice },
-  { id: 'topdie', name: 'Top Die', cat: 'table', blurb: 'Three dice · predict the highest · 96% return', mod: topDie, art: lobby.artDice },
-  { id: 'topdieboost', name: 'Top Die Boost', cat: 'bonus', blurb: 'Player-favored · three dice · predict the highest · 102% return', mod: topDieBoost, art: lobby.artDice },
+  { id: 'topdie', name: 'Top Die', cat: 'table', blurb: 'Three dice · predict the highest · 96% return', mod: topDie, art: lobby.artThreeDice },
+  { id: 'topdieboost', name: 'Top Die Boost', cat: 'bonus', blurb: 'Player-favored · three dice · predict the highest · 102% return', mod: topDieBoost, art: lobby.artThreeDice },
   { id: 'craps', name: 'Craps', cat: 'table', blurb: 'Pass line · come-out and point · 98.6% return', mod: craps, art: lobby.artCraps },
   { id: 'crapsboost', name: 'Craps Boost', cat: 'bonus', blurb: 'Player-favored · pass line · 102% return', mod: crapsBoost, art: lobby.artCraps },
   { id: 'gemstack', name: 'Gem Stack', cat: 'arcade', blurb: 'Free play · no tokens · stack the gems', mod: gemstack, art: lobby.artGemStack },
@@ -313,8 +313,8 @@ const GAMES = [
   { id: 'gemswap', name: 'Gem Swap', cat: 'arcade', blurb: 'Free play · match three · cascades', mod: gemswap, art: lobby.artGemSwap },
   { id: 'pachinko', name: 'Pachinko', cat: 'arcade', blurb: 'Free play · drop the balls · watch the bins fill', mod: pachinko, art: lobby.artPachinko },
   { id: 'coinpusher', name: 'Coin Pusher', cat: 'arcade', blurb: 'Free play · no tokens · push the coins off', mod: coinpusher, art: lobby.artCoinPusher },
-  { id: 'fivecard', name: 'Five Card Deal', cat: 'table', blurb: 'Five cards · best hand pays · 96.18% return', mod: fivecard, art: lobby.artFiveCard },
-  { id: 'fivecardboost', name: 'Five Card Deal Boost', cat: 'bonus', blurb: 'Player-favored · five cards · best hand pays · 102% return', mod: fivecardBoost, art: lobby.artFiveCard },
+  { id: 'fivecard', name: 'Five Card Deal', cat: 'table', blurb: 'Five cards · best hand pays · 96.18% return', mod: fivecard, art: lobby.artFive5 },
+  { id: 'fivecardboost', name: 'Five Card Deal Boost', cat: 'bonus', blurb: 'Player-favored · five cards · best hand pays · 102% return', mod: fivecardBoost, art: lobby.artFive5 },
   { id: 'triple', name: 'Triple Seven', cat: 'slots', blurb: 'Three reels · one line · 96.11% return', mod: triple, art: lobby.artTriple },
   { id: 'pickbox', name: 'Pick a Box', cat: 'table', blurb: 'Instant win · six boxes · 96% return', mod: pickbox, art: lobby.artPickBox },
   { id: 'pickboxboost', name: 'Pick a Box Boost', cat: 'bonus', blurb: 'Player-favoured · six boxes · 102% return', mod: pickboxBoost, art: lobby.artPickBox },
@@ -431,7 +431,7 @@ const GAMES = [
   { id: 'lowthree', name: 'Low Three', cat: 'table', blurb: 'Three dice · a total of 7 or less pays 4.93× · 96% return', mod: lowThree, art: lobby.artLowThree },
   { id: 'dicerun', name: 'Dice Run', cat: 'table', blurb: 'Three dice · three in a row pays 7.64× · 96% return', mod: diceRun, art: lobby.artDiceRun },
   { id: 'cardrun', name: 'Card Run', cat: 'table', blurb: 'Three cards · three consecutive ranks pays 29.14× · 96% return', mod: cardRun, art: lobby.artFiveCard },
-  { id: 'dicerunboost', name: 'Dice Run Boost', cat: 'bonus', blurb: 'Three dice · three in a row pays 8.18× · 102% return', mod: diceRunBoost, art: lobby.artDice },
+  { id: 'dicerunboost', name: 'Dice Run Boost', cat: 'bonus', blurb: 'Three dice · three in a row pays 8.18× · 102% return', mod: diceRunBoost, art: lobby.artDiceRun },
   { id: 'cardrunboost', name: 'Card Run Boost', cat: 'bonus', blurb: 'Three cards · three consecutive ranks pays 31.02× · 102% return', mod: cardRunBoost, art: lobby.artFiveCard },
   { id: 'acefirst', name: 'Ace First', cat: 'table', blurb: 'Turn cards until the first ace · ace first pays 3× · 96% return', mod: aceFirst, art: lobby.artFiveCard },
   { id: 'acefirstboost', name: 'Ace First Boost', cat: 'bonus', blurb: 'Turn cards until the first ace · player-favoured · 101.98% return', mod: aceFirstBoost, art: lobby.artFiveCard },
@@ -442,12 +442,12 @@ const GAMES = [
   { id: 'vaultkeyboost', name: 'Vault Key Boost', cat: 'bonus', blurb: 'Find the key, then pick a vault door · up to 6.12× · 102% return', mod: vaultKeyBoost, art: lobby.artPickBox },
   { id: 'cherryscatter', name: 'Cherry Scatter', cat: 'slots', blurb: 'Two-row window · cherries pay anywhere · 96% return', mod: cherryScatter, art: lobby.artTriple },
   { id: 'cherryscatterboost', name: 'Cherry Scatter Boost', cat: 'bonus', blurb: 'Player-favoured · cherries pay anywhere · 101.99% return', mod: cherryScatterBoost, art: lobby.artTriple },
-  { id: 'fourdice', name: 'Four Dice Hands', cat: 'table', blurb: 'Four dice make a hand · four of a kind pays 63.36× · 96% return', mod: fourDice, art: lobby.artDice },
-  { id: 'fourdiceboost', name: 'Four Dice Hands Boost', cat: 'bonus', blurb: 'Four dice make a hand · four of a kind pays 76.32× · 102% return', mod: fourDiceBoost, art: lobby.artDice },
-  { id: 'longestrun', name: 'Longest Run', cat: 'table', blurb: 'Four coins · the longest run of heads pays · 96% return', mod: longestRunGame, art: lobby.artCoinFlip },
-  { id: 'longestrunboost', name: 'Longest Run Boost', cat: 'bonus', blurb: 'Four coins · the longest run of heads pays more · 102% return', mod: longestRunBoost, art: lobby.artCoinFlip },
-  { id: 'exactlytwoboost', name: 'Exactly Two Boost', cat: 'bonus', blurb: 'Three coins · exactly two heads pays 1.72× · 102% return', mod: exactlyTwoBoost, art: lobby.artCoinFlip },
-  { id: 'coinmatch3boost', name: 'Coin Match Three Boost', cat: 'bonus', blurb: 'Three coins · all the same pays 3.08× · 102% return', mod: coinMatchThreeBoost, art: lobby.artCoinFlip },
+  { id: 'fourdice', name: 'Four Dice Hands', cat: 'table', blurb: 'Four dice make a hand · four of a kind pays 63.36× · 96% return', mod: fourDice, art: lobby.artFourDice },
+  { id: 'fourdiceboost', name: 'Four Dice Hands Boost', cat: 'bonus', blurb: 'Four dice make a hand · four of a kind pays 76.32× · 102% return', mod: fourDiceBoost, art: lobby.artFourDice },
+  { id: 'longestrun', name: 'Longest Run', cat: 'table', blurb: 'Four coins · the longest run of heads pays · 96% return', mod: longestRunGame, art: lobby.artQuadHeads },
+  { id: 'longestrunboost', name: 'Longest Run Boost', cat: 'bonus', blurb: 'Four coins · the longest run of heads pays more · 102% return', mod: longestRunBoost, art: lobby.artQuadHeads },
+  { id: 'exactlytwoboost', name: 'Exactly Two Boost', cat: 'bonus', blurb: 'Three coins · exactly two heads pays 1.72× · 102% return', mod: exactlyTwoBoost, art: lobby.artExactlyTwo },
+  { id: 'coinmatch3boost', name: 'Coin Match Three Boost', cat: 'bonus', blurb: 'Three coins · all the same pays 3.08× · 102% return', mod: coinMatchThreeBoost, art: lobby.artCoinMatch3 },
   { id: 'doubleheadsboost', name: 'Double Heads Boost', cat: 'bonus', blurb: 'Two coins · 102% return · 3.08× profit', mod: doubleHeadsBoost, art: lobby.artDoubleHeads },
   { id: 'tripleheadsboost', name: 'Triple Heads Boost', cat: 'bonus', blurb: 'Three coins · 102% return · 7.16× profit', mod: tripleHeadsBoost, art: lobby.artTripleHeads },
   { id: 'majoritycoinsboost', name: 'Majority Coins Boost', cat: 'bonus', blurb: 'Three coins · 102% return · 1.04× profit', mod: majorityCoinsBoost, art: lobby.artMajorityCoins },
@@ -483,8 +483,8 @@ const GAMES = [
   { id: 'doublepickboost', name: 'Double Pick Boost', cat: 'bonus', blurb: 'Choose a face · both dice show it pays 35.72× · 102% return', mod: doublePickBoost, art: lobby.artDice },
   { id: 'triplepick', name: 'Triple Pick', cat: 'table', blurb: 'Choose a face · all three dice show it pays 206.36× · 96% return', mod: triplePick, art: lobby.artThreeDice },
   { id: 'triplepickboost', name: 'Triple Pick Boost', cat: 'bonus', blurb: 'Choose a face · all three dice show it pays 219.32× · 102% return', mod: triplePickBoost, art: lobby.artThreeDice },
-  { id: 'pickrank', name: 'Pick a Rank', cat: 'table', blurb: 'Choose a rank · both cards match it pays 211.16× · 96% return', mod: pickRank, art: lobby.artFiveCard },
-  { id: 'pickrankboost', name: 'Pick a Rank Boost', cat: 'bonus', blurb: 'Choose a rank · both cards match it pays 224.42× · 102% return', mod: pickRankBoost, art: lobby.artFiveCard },
+  { id: 'pickrank', name: 'Pick a Rank', cat: 'table', blurb: 'Choose a rank · both cards match it pays 211.16× · 96% return', mod: pickRank, art: lobby.artPickRank },
+  { id: 'pickrankboost', name: 'Pick a Rank Boost', cat: 'bonus', blurb: 'Choose a rank · both cards match it pays 224.42× · 102% return', mod: pickRankBoost, art: lobby.artPickRank },
   { id: 'picksuit', name: 'Pick a Suit', cat: 'table', blurb: 'Choose a suit · both cards match it pays 15.32× · 96% return', mod: pickSuit, art: lobby.artSuitPair },
   { id: 'picksuitboost', name: 'Pick a Suit Boost', cat: 'bonus', blurb: 'Choose a suit · both cards match it pays 16.34× · 102% return', mod: pickSuitBoost, art: lobby.artSuitPair },
   { id: 'pickcolor', name: 'Pick a Color', cat: 'table', blurb: 'Choose a color · both cards match it pays 2.92× · 96% return', mod: pickColor, art: lobby.artColourPair },
@@ -497,8 +497,8 @@ const GAMES = [
   { id: 'threecolorboost', name: 'Three of a Color Boost', cat: 'bonus', blurb: 'Player-favored · three cards · all one color pays 3.34× · 102% return', mod: threeColorBoost, art: lobby.artFiveCard },
   { id: 'firsttail', name: 'First Tail', cat: 'table', blurb: 'Pick the flip of the first tail · up to six coins · 96% return', mod: firstTail, art: lobby.artCoinFlip },
   { id: 'firsttailboost', name: 'First Tail Boost', cat: 'bonus', blurb: 'Player-favored · pick the flip of the first tail · 102% return', mod: firstTailBoost, art: lobby.artCoinFlip },
-  { id: 'coinpattern', name: 'Coin Pattern', cat: 'table', blurb: 'Pick a pattern of three coins in order · 96% return', mod: coinPattern, art: lobby.artCoinFlip },
-  { id: 'coinpatternboost', name: 'Coin Pattern Boost', cat: 'bonus', blurb: 'Player-favored · pick a pattern of three coins · 102% return', mod: coinPatternBoost, art: lobby.artCoinFlip },
+  { id: 'coinpattern', name: 'Coin Pattern', cat: 'table', blurb: 'Pick a pattern of three coins in order · 96% return', mod: coinPattern, art: lobby.artCoinMatch3 },
+  { id: 'coinpatternboost', name: 'Coin Pattern Boost', cat: 'bonus', blurb: 'Player-favored · pick a pattern of three coins · 102% return', mod: coinPatternBoost, art: lobby.artCoinMatch3 },
   { id: 'walk', name: 'Random Walk', cat: 'table', blurb: 'Three steps of plus or minus one · predict where you end · 96% return', mod: walk, art: lobby.artLadder },
   { id: 'walkboost', name: 'Random Walk Boost', cat: 'bonus', blurb: 'Player-favored · three steps · predict where you end · 102% return', mod: walkBoost, art: lobby.artLadder },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favoured · 102% return · one spin', mod: wheel, art: lobby.artWheel },
@@ -979,6 +979,9 @@ function route() {
   const game = GAMES.find((g) => g.id === id);
   if (game) lobby.rememberGame(game.id);
   const page = !game && id === 'progress' ? progress : !game && id === 'arcade' ? arcadePage : !game && id === 'play-money' ? lobby.playMoney : null;
+  // the tab names the screen: the game, or the page (the title was 'Freeplay' on every route)
+  const pageName = !game && id === 'progress' ? 'Your numbers' : !game && id === 'arcade' ? 'Arcade' : !game && id === 'play-money' ? 'Play money' : '';
+  document.title = game ? `${game.name} · Freeplay` : pageName ? `${pageName} · Freeplay` : 'Freeplay';
   current = (game ? game.mod : page || lobby).mount(view, ctx);
   store.setCurrentGame(game ? game.id : null);
   setTrack(trackFor(game ? game.id : '', TRACK_FOR[game ? game.id : page ? (page === arcadePage || page === lobby.playMoney ? 'lobby' : 'progress') : 'lobby']));

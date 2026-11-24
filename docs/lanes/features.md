@@ -50,6 +50,8 @@ Each item is one cycle and names the check that proves it.
 - [ ] **Arcade table row count.** The Arcade table's heading line says how many games are listed ("9 mini-games"), and
       the bests-only filter count updates it ("3 of 9 played"). Check: with no filter the line says "9 mini-games"; with two
       games played and the unplayed filter on it says "7 of 9 mini-games".
+- [ ] **First-play bonus on unplayed rows.** An unplayed game's row says what its first play pays ("First play: +15 XP").
+      Check: a new player's catch row shows "First play: +15 XP"; a played game's row shows no such line.
 - [ ] **Average of the Last five on the Arcade table.** The Last five cell gives the average of the recent scores after the
       list: "20 · 30 · 40 · 50 · 99 (avg 48)". Check: seeded `arcade.recent.whack` of those five shows "(avg 48)"; an unplayed game shows "No scores yet".
 - [ ] **Next level in the level-up toast.** The level-up toast says how much XP the next level needs: "Level 3 · Regular.
@@ -119,6 +121,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Average of the last five: the Last five cell ends "(avg 30)", the rounded average (`recentText` in
+  `js/features/arcade.js`). Checked by `features.cjs` (arcadehistory, lastfiveempty, lastfivenewest, clearrecent). Full
+  check: 426 checks pass after this change.
 - First-play bonus on unplayed rows: an unplayed Arcade row reads "First play: +15 XP" under its count (`js/features/arcade.js`).
   Checked by `features.cjs` (firstplayrow)
 - Lockpick's best with its guesses: "80 (3 guesses)" in the header (`js/minigames/lockpick.js`). Checked by
