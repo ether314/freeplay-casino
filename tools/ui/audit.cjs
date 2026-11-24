@@ -15,6 +15,7 @@
 //   node tools/ui/audit.cjs source --report FILE  money wording in the strings of js/ ("dollar" anywhere; "play money" only in the disclosure); no browser
 //   node tools/ui/audit.cjs centre --report FILE  each game's stage at 1280 px within 24 px of the centre of the controls under it (about a minute)
 //   node tools/ui/audit.cjs gap --report FILE     the line under each stage at least 8 px from it at 1280 px (about a minute)
+//   node tools/ui/audit.cjs pills --report FILE   the rows of pills under a stage at 390 px, with no row left holding one pill alone (about a minute)
 //   node tools/ui/audit.cjs shots --after keno --count 6 --out DIR     screenshots for the review loop
 //   node tools/ui/audit.cjs shots --ids lobby,slots --widths 390,1280 --out DIR
 //
@@ -635,7 +636,16 @@ const CENTRE_SELECTORS = ['.dice-panel', '.pb-grid', '.sc-grid', '.ck-screen', '
 const centreOf = (selectors) => {
   // the controls under the stage; a screen without them is measured against its game column (the section's own box, which holds the title row)
   const ref = document.querySelector('.game .bj-panel') || document.querySelector('section.game');
-  if (!ref) return { ref: false, off: [], fallback: false };
+  if (!ref) {
+    // the mini-games (Catch, Dig, Echo, Lockpick, Memory, Reaction, Stack, Strike, Whack) have a .mg root, measured against the view column
+    const mg = document.querySelector('.mg');
+    const view = document.querySelector('.view');
+    if (!mg || !view) return { ref: false, off: [], fallback: false };
+    const a = mg.getBoundingClientRect();
+    const v = view.getBoundingClientRect();
+    const d = (a.left + a.right) / 2 - (v.left + v.right) / 2;
+    return { ref: true, fallback: true, off: Math.abs(d) > 24 ? [`.mg centre ${Math.round((a.left + a.right) / 2)}, view ${Math.round((v.left + v.right) / 2)}`] : [] };
+  }
   const fallback = !document.querySelector('.game .bj-panel');
   const rb = ref.getBoundingClientRect();
   const rc = (rb.left + rb.right) / 2;
@@ -654,6 +664,7 @@ async function centre(browser, base) {
   const findings = [];
   let screens = 0;
   let noRef = 0;
+  const noRefIds = [];
   let fallbacks = 0;
   const probe = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   let ids = await gameIds(probe, base);
@@ -668,19 +679,30 @@ async function centre(browser, base) {
     await page.waitForTimeout(500);
     const r = await page.evaluate(centreOf, CENTRE_SELECTORS);
     screens++;
-    if (!r.ref) { noRef++; return; }
+    if (!r.ref) { noRef++; noRefIds.push(id); return; }
     if (r.fallback) fallbacks++;
     if (CENTRE_EXEMPT[id] || !r.off.length) return;
     findings.push(`centre   ${id.padEnd(24)} ${r.off.join('; ')}`);
   });
-  return { findings, screens, noRef, fallbacks };
+  return { findings, screens, noRef, fallbacks, noRefIds: noRefIds.sort() };
 }
 
 // ---- `gap`: the line under a game's stage (its .dice-message) at 1280 px, against the lowest visible part of the stage above it. A line
-// under 8px from the stage reads as cramped; the card games had theirs 2px into the cards until Section 45 gave them 14px. GAP_EXEMPT names a
-// route that is meant to sit that close, with the reason; it is empty today.
+// under 8px from the stage reads as cramped; the card games had theirs 2px into the cards until Section 45 gave them 14px. GAP_EXEMPT names
+// a route whose line is clear of its stage although the measure reads 0 (the stage's own box touches the line): each reason was read by eye
+// on a 1280px screenshot in Section 46.
 const GAP_MIN = 8;
-const GAP_EXEMPT = {};
+const GAP_EXEMPT = {
+  gembreaker: 'read by eye at 1280px: about 10px from the canvas frame to the line; the canvas box is what touches it',
+  coinpusher: 'read by eye at 1280px: about 12px from the shelf frame to the line',
+  pachinko: 'the count boxes sit between the board and the line; the line is about 18px below them',
+  ladder: 'read by eye at 1280px: about 14px from the last rung to the line',
+  ladderboost: 'read by eye at 1280px: about 14px from the last rung to the line',
+  coinstreak: 'read by eye at 1280px: about 14px from the last rung to the line',
+  coinstreakboost: 'read by eye at 1280px: about 14px from the last rung to the line',
+  walk: 'read by eye at 1280px: about 18px from the three cards to "Ends at ?"',
+  walkboost: 'read by eye at 1280px: about 18px from the three cards to "Ends at ?"',
+};
 const gapOf = () => {
   const msg = document.querySelector('.game .dice-message');
   if (!msg) return null;
@@ -717,6 +739,50 @@ async function gap(browser, base) {
   return { findings, screens, none };
 }
 
+// ---- `pills`: the rows of pills under a stage (.ck-pays: the odds and rules chips) at 390 px. A set reads as a paragraph when its rows
+// narrow downward (full rows, then a shorter last one, or single pills stacked). A row that holds more pills than the one above it
+// (1, 1, 2, 2, 2) is reported: a shorter row sits above a fuller one. PILLS_ACCEPTED names a route with the reason.
+const PILLS_ACCEPTED = {};
+const pillsOf = () => {
+  const out = [];
+  for (const box of document.querySelectorAll('.game .ck-pays')) {
+    // a pill joins a row when its vertical centre is within half a pill's height of the row's first pill (a two-line pill sits a little off)
+    const rows = [];
+    for (const p of box.querySelectorAll(':scope > .ck-pay')) {
+      const b = p.getBoundingClientRect();
+      if (b.width === 0) continue;
+      const cy = (b.top + b.bottom) / 2;
+      const row = rows.find((r) => Math.abs(r.cy - cy) < b.height / 2);
+      if (row) row.n++;
+      else rows.push({ cy, n: 1 });
+    }
+    const counts = rows.sort((a, b) => a.cy - b.cy).map((r) => r.n);
+    if (counts.some((c, i) => i > 0 && c > counts[i - 1])) out.push(counts.join('+'));
+  }
+  return out;
+};
+async function pills(browser, base) {
+  const findings = [];
+  let screens = 0;
+  const probe = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  let ids = await gameIds(probe, base);
+  await probe.close();
+  if (opt.ids) ids = list(opt.ids);
+  await workers(ids, WORKERS, async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    return { page };
+  }, async (id, ctx) => {
+    const { page } = ctx;
+    await page.goto(base + '#/' + id, { waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    const r = await page.evaluate(pillsOf);
+    screens++;
+    if (!r.length || PILLS_ACCEPTED[id]) return;
+    findings.push(`pills    ${id.padEnd(24)} rows of pills ${r.join(', ')} (a shorter row above a fuller one)`);
+  });
+  return { findings, screens };
+}
+
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   let code = 0;
@@ -747,6 +813,13 @@ server.listen(0, '127.0.0.1', async () => {
       lines.forEach((l) => console.log(l));
       code = findings.length ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
+    } else if (mode === 'pills') {
+      const { findings, screens } = await pills(browser, base);
+      const lines = [...findings].sort();
+      lines.push(findings.length ? `PILLS: ${findings.length} set(s) of pills have a shorter row above a fuller one, on ${screens} screens at 390 px` : `PILLS: clean (${screens} screens at 390 px)`);
+      lines.forEach((l) => console.log(l));
+      code = findings.length ? 1 : 0;
+      if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else if (mode === 'gap') {
       const { findings, screens, none } = await gap(browser, base);
       const lines = [...findings].sort();
@@ -755,9 +828,10 @@ server.listen(0, '127.0.0.1', async () => {
       code = findings.length ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else if (mode === 'centre') {
-      const { findings, screens, noRef, fallbacks } = await centre(browser, base);
+      const { findings, screens, noRef, fallbacks, noRefIds } = await centre(browser, base);
       const lines = [...findings].sort();
-      lines.push(findings.length ? `CENTRE: ${findings.length} stage(s) off-centre on ${screens} screens` : `CENTRE: clean (${screens} screens at 1280 px; ${screens - noRef - fallbacks} against their controls, ${fallbacks} against their game column, ${noRef} with no stage to measure)`);
+      if (noRefIds.length) lines.push(`not measured (no game section): ${noRefIds.join(', ')}`);
+      lines.push(findings.length ? `CENTRE: ${findings.length} stage(s) off-centre on ${screens} screens` : `CENTRE: clean (${screens} screens at 1280 px; ${screens - noRef - fallbacks} against their controls, ${fallbacks} against their game column, ${noRef} not measured: no game section)`);
       lines.forEach((l) => console.log(l));
       code = findings.length ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
@@ -777,7 +851,7 @@ server.listen(0, '127.0.0.1', async () => {
       code = findings.length ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else {
-      throw new Error(`unknown mode "${mode}" (use check, list, shots, contrast, keyboard, centre, gap, source or all)`);
+      throw new Error(`unknown mode "${mode}" (use check, list, shots, contrast, keyboard, centre, gap, pills, source or all)`);
     }
   } catch (e) {
     console.error('AUDIT failed to run: ' + e.message);

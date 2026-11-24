@@ -46,7 +46,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and p
 
 ## Checks index (run from the repo root)
 
-One command runs the 28 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 31 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -74,6 +74,9 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `storerounds.cjs` | `node tools/playtest/storerounds.cjs` | two big wins 100 ms apart show one banner and one fanfare; a round adds bet and win to the chip ledger | about 10 s |
 | `showerclean.cjs` | `node tools/playtest/showerclean.cjs` | the coin shower's canvas is removed within six seconds; none is drawn under reduced motion | about 15 s |
 | `showertaps.cjs` | `node tools/playtest/showertaps.cjs` | the coin shower's canvas passes taps through (pointer-events none), so a tap reaches the control beneath | about 10 s |
+| `choicestick.cjs` | `node tools/playtest/choicestick.cjs` | the music and sound-effect choices survive a reload | about 10 s |
+| `duckdialog.cjs` | `node tools/playtest/duckdialog.cjs` | the sound is ducked while the break or limit dialog is open, and returns when it closes | about 10 s |
+| `bannerduck.cjs` | `node tools/playtest/bannerduck.cjs` | the music steps back to 30% under a big-win banner and returns | about 10 s |
 | `turbospeed.cjs` | `node tools/playtest/turbospeed.cjs` | a Turbo spin takes about 0.44 of a normal one (the README says about half) | about 20 s |
 | `loopfade.cjs` | `node tools/playtest/loopfade.cjs` | a new loop fades in from silence over about 0.7 s, and the old loop fades out when the route changes and is removed | about 10 s |
 | `gemtunes.cjs` | `node tools/playtest/gemtunes.cjs` | Gem Rush plays a different tune on different opens (ten opens, at least two titles) | about 40 s |
@@ -726,11 +729,30 @@ Open, in order:
 
 156. DONE (2026-11-23): the State section's open list matches the backlog. It listed items 113 and 114 (both finished) and did not list 83 and 94 in
     the same form; it now lists the open items, and this line is the check.
-157. OPEN: the big-win banner reads at phone width. Screenshot the BIG WIN banner at 390 px (a store round at 10x, with the banner up), save the
-    PNG in the scratchpad, and read it. Check: the title and amount are whole, not clipped, and the banner fits the width with no sideways scroll.
+157. DONE (2026-11-23): the big-win banner reads at phone width. A screenshot at 390 px (scratchpad, `phone390-banner.png`): the title "BIG WIN" is
+    whole, the banner is the full width, and the page does not scroll sideways (scroll width 390, viewport 390). One observation, not changed: the
+    coin shower (z-index 75) draws over the banner for its first second or so, so coins cross the amount, which is still readable in the frame.
+    Moving the banner above the shower is a visual call for the ui lane's `css/app.css` (the `.bw` layer), so it is recorded here, not made.
+
 158. DONE (2026-11-23): the coin shower does not block taps. `tools/playtest/showertaps.cjs`: the shower's canvas has `pointer-events: none`, so a tap
     during a 10x shower reaches the control beneath. Reported, not judged: the big-win banner is a separate layer that closes on a tap (`js/fx.js`,
     `onclick: close`), so it covers the screen for its few seconds by design.
+159. DONE (2026-11-23): the big-win amount is not crossed by coins. Decision: the banner sits above the shower. `css/motion.css` (the feel lane's file,
+    loaded after `app.css`) sets `.bw { z-index: 80 }`, above the shower's 75; the banner's dark layer dims the coins behind it. The phone-width
+    screenshot (`phone390b-banner.png` in the scratchpad) shows "₿45.00" whole. Observation for the features and ui lanes, not changed here: two
+    achievement toasts that unlock together stack on top of each other at the bottom of the screen.
+
+160. DONE (2026-11-23): the listening-review items are complete. REVIEW.md's Sound section has an unchecked line for each new cue: the music loops, the
+    Hold & Win payout rattle, the arcade results, and the memory, Gem Stack and Gem Swap glows. The Gem Stack line now says the landing plays a coin
+    (item 154). None is ticked.
+161. DONE (2026-11-23): the music and sound choices are remembered. `tools/playtest/choicestick.cjs`: music off and effects on, a reload keeps both.
+
+162. DONE (2026-11-23): the sound quiets during a dialog. `tools/playtest/duckdialog.cjs` seeds a break, loads the lobby, and reads `isDucked()` (a
+    read-only helper added to `js/audio.js`): true with the lock dialog open, false after "Back to lobby". The reality-check dialog uses the same duck.
+163. DONE (2026-11-23): the one-command runner has every quick check in the index. `tools/playtest/feelall.sh` now runs 31 scripts, the same 31 as the
+    quick rows of the Checks index (choicestick, duckdialog and showertaps were missing; bannerduck was in the runner but not the index).
+164. OPEN: the runner's measured time goes in the Checks index. `bash tools/playtest/feelall.sh` on the tree, timed. Check: the time is written in the
+    index's note, and every one of the 31 prints PASS.
 
 ## Changes to goal
 

@@ -42,4 +42,7 @@ run turbospeed node tools/playtest/turbospeed.cjs
 run loopfade   node tools/playtest/loopfade.cjs
 run gemtunes   node tools/playtest/gemtunes.cjs
 run bannerduck node tools/playtest/bannerduck.cjs
+run choicestick node tools/playtest/choicestick.cjs
+run duckdialog node tools/playtest/duckdialog.cjs
+run showertaps node tools/playtest/showertaps.cjs
 exit $fail

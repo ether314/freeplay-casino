@@ -401,6 +401,9 @@ html .hl-calls { margin-top: 12px; }
 /* The card games (about 48 at 1280px, Five Card Aces, Red Dog, Same Suit and the rest): the message under the cards sat 2px into them,
    against 14px for the other stages. A 16px top margin on the message after a card row gives the same 14px. */
 .game:not(.hilo):not(.headsred) .hl-row + .dice-message { margin-top: 16px; }
+/* Pick a Box (and its boost) and Gem Swap: the line under the box or the board was about 6 to 8px from it at 1280px; it has the 14px
+   the other stages have now */
+.game.pickbox .dice-message, .game.gemswap .dice-message { margin-top: 14px; }
 /* Mines: the mine that went off has a red-yellow burst and a pink mark, which measured 2.4:1 (needs 4.5:1). The burst keeps full opacity (the app dims disabled buttons to half, and the rest of a finished round stays dimmed) and its mark takes dark ink. Found by tools/playtest/draws-check.cjs. */
 .mn-screen .mn-cell.boom { opacity: 1; }
 .mn-screen .mn-cell.boom .mn-bomb { color: #2a0410; }
@@ -477,3 +480,10 @@ html .hl-calls { margin-top: 12px; }
 .tile-frame { container-type: inline-size; }
 /* the Horse Race stack and the roulette wheels fill the picture already, and no badge sits on them: they keep their place */
 @container (max-width: 300px) { .art:not(.art-horses):not(:has(.mini-wheel)) { padding-top: 20px; } }
+
+/* the lobby tiles' symbols at phone widths (art lane, 2026-11-24): on a narrow art box (about 282 px at 320 px wide) three symbols of 92, 112
+   and 92 px overhang it (tile-art.cjs: coinmatch3 and its kin by 7 px). The symbols are capped in the narrow container, the centre one the largest. */
+@container (max-width: 300px) {
+  .art img.sym { max-width: 29cqi; }
+  .art img.sym.c { max-width: 34cqi; }
+}

@@ -5,7 +5,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { PAYTABLE, LINES, BOOST_PAYTABLE, BOOST_SCATTER_PAY } from './slots-math.js';
-import { STRIP_LENGTH, gridAt, evaluate, coinCells, pickCoin, runBonus, TRIGGER, CELLS, START_RESPINS, GRAND, COIN_TABLE } from './holdwin-math.js';
+import { STRIP_LENGTH, gridAt, evaluate, coinCells, pickCoin, runBonus, TRIGGER, CELLS, START_RESPINS, GRAND, COIN_TABLE, BOOST_SCALE } from './holdwin-math.js';
 import * as gem from './gem3d.js';
 import * as flat from './vaultrush.js';
 
@@ -164,7 +164,7 @@ export function mount(root, ctx) {
 }
 
 // Vault Rush Boost 3D: the same drum reels on the boosted paytable and coin scale (about 102% return).
-export const boostCfg = { ...cfg, title: 'VAULT RUSH BOOST 3D', paytableName: 'Vault Rush Boost 3D', machineClass: 'machine-vault-rush-boost', pay: BOOST_PAYTABLE, scatterPay: BOOST_SCATTER_PAY, scale: 1.0314 };
+export const boostCfg = { ...cfg, title: 'VAULT RUSH BOOST 3D', paytableName: 'Vault Rush Boost 3D', machineClass: 'machine-vault-rush-boost', pay: BOOST_PAYTABLE, scatterPay: BOOST_SCATTER_PAY, scale: BOOST_SCALE };
 export function mountBoost(root, ctx) {
   return gem.mount(root, ctx, boostCfg);
 }
