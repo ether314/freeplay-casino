@@ -25,6 +25,7 @@ run sfxnames   node tools/playtest/sfxnames.cjs
 run tracks     node tools/playtest/tracks.cjs
 run mutecues   node tools/playtest/mutecues.cjs
 run sealpitch  node tools/playtest/sealpitch.cjs
+run chipburst node tools/playtest/chipburst.cjs
 run bonusend   node tools/playtest/bonusend.cjs
 run pulsemotion node tools/playtest/pulsemotion.cjs
 run pulsesound node tools/playtest/pulsesound.cjs

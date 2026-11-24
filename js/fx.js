@@ -288,6 +288,31 @@ export function winSparkles(el, n = 12) {
   setTimeout(() => layer.remove(), 1100);
 }
 
+// ---- a small burst of gold coins from the middle of a stage, for a win of three to ten times the stake (the shower takes over at ten) ----
+export function chipBurst(el, n = 10) {
+  if (!el || reducedMotion()) return;
+  const r = el.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const layer = h('div', { class: 'fx-chip-layer', 'aria-hidden': 'true' });
+  layer.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:60;';
+  document.body.append(layer);
+  const x = r.left + r.width / 2;
+  const y = r.top + r.height / 2;
+  for (let i = 0; i < n; i++) {
+    const c = h('img', { class: 'fx-chip', src: 'assets/symbols/coin.svg', alt: '' });
+    const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.5; // most of the coins go up first
+    const d = 70 + Math.random() * 90;
+    c.style.left = x + 'px';
+    c.style.top = y + 'px';
+    c.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px');
+    c.style.setProperty('--dy', (Math.sin(a) * d).toFixed(1) + 'px');
+    c.style.setProperty('--rot', (Math.random() * 540 - 270).toFixed(0) + 'deg');
+    c.style.animationDelay = (i * 0.02).toFixed(2) + 's';
+    layer.append(c);
+  }
+  setTimeout(() => layer.remove(), 1600);
+}
+
 // ---- spin shimmer: a light sheen across the stage while a round is running ----
 export function spinning(el, on) {
   el?.classList.toggle('fx-spinning', !!on);
@@ -312,6 +337,8 @@ subscribe(() => {
     // a big win (ten times the stake or more) gets the coin shower and banner, unless the game showed its own
     // plinko: a landing that pays five times the stake or more gets the coin sound on top of the cash-out
     if (stake > 0 && ret >= stake * 5 && ret < stake * 10 && location.hash === '#/plinko') sfx('coins', 20);
+    // a win of three times the stake or more, under ten times, throws a small burst of coins (item 172)
+    if (stake > 0 && ret >= stake * 3 && ret < stake * 10) chipBurst(document.getElementById('main'));
     if (stake > 0 && ret >= stake * 10 && performance.now() - lastBigAt > 300) {
       // thirty times the stake or more is a mega win, the same as the slot machines show
       const mega = ret >= stake * 30;
