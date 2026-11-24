@@ -1058,6 +1058,14 @@ const scenarios = {
     t.check('Whack-a-Gem still shows "Best 42"', (await pill('whack')) === 'Best 42', await pill('whack'));
   },
 
+  async reactionpill(t) {
+    // Quick Draw's pill names its average: a best of 515 is about 85 ms.
+    const page = await t.page({ seed: { arcade: { best: { reaction: 515 }, plays: 1, counts: { reaction: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/');
+    const pill = ((await page.locator('a.tile[href="#/reaction"] .tile-best').textContent()) || '').trim();
+    t.check('a 515 best on Quick Draw names about 85 ms', pill === 'Best 515 · about 85 ms', pill);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
