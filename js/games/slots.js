@@ -145,7 +145,7 @@ export function mount(root, ctx) {
       // a winning crown wild shows its halo (tools/assets/gemrush-crown.sh) and a winning star scatter its burst (tools/assets/gemrush-burst.sh);
       // srcset is dropped so the new src is used
       if (gemRush) {
-        const WIN_PICTURE = { crown: 'crown-halo', star: 'star-burst', seven: 'seven-halo' };
+        const WIN_PICTURE = { crown: 'crown-halo', star: 'star-burst', seven: 'seven-halo', cherry: 'ruby-halo', lemon: 'topaz-halo', grape: 'amethyst-halo', bell: 'emerald-halo', bar: 'bars-halo', diamond: 'diamond-halo' };
         for (const w of result.wins) {
           for (const [reel, row] of w.cells) {
             const cell = rl.cell(reel, row);
