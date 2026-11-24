@@ -572,6 +572,18 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    is more than 8, a "Skip to games" link is added as the first focusable control in `js/lobby.js`: visible only when it has focus, and it moves focus to the first
    tile. The count before and after is written here.
 
+## Section 109 backlog (2026-11-24: three things a screen-reader user depends on, checked on the lobby and a game screen: the page's landmarks, the toast messages being announced, and the game's result message being a live region; take them in order)
+
+1. **The page has its landmarks.** Check, as written: a script on the lobby and one game screen at 390 px lists the landmark roles present (`banner`,
+   `main`, `contentinfo`, `navigation`, and `region` with a name), and the `main` element is the screen's content. A missing landmark is added in
+   `js/main.js` or `index.html` (a minimal change, named in the commit); the list before and after is written here.
+2. **Toast messages are announced.** Check, as written: the toast container (`.toast`, from `js/ui.js`) is checked for `aria-live` (or `role="status"` or
+   `role="alert"`). A toast that appears is found, its live attribute is read, and a container without one is given `role="status"` in `js/ui.js`; the
+   check is run again and written here.
+3. **The game's result is a live region.** Check, as written: on a game screen, the result message (`.dice-message` or the screen's message line, whichever
+   the screen uses) is found and its live attribute read. A result line that is not announced is given `aria-live="polite"` in its own file, or in
+   `css/app.css` if it is a class; the count before and after is written here.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1058,6 +1070,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 108 closed (shipped as 5be0bbd): the filter tabs answer the arrow keys; the skip link is the first stop (44 px). Section 109 written (landmarks, toasts, the game result as a live region). Starting item 1.
 - 2026-11-24: Section 108 items 1 and 2 done: the filter tabs answer the arrow keys (ArrowRight selects Slots); a Skip to games button is the first control (Enter moves focus to the first tile, or to the screen on a game). The full audit is running after the index.html change.
 - 2026-11-24: Section 107 closed (shipped as aa990da). Section 108 written (filter chips and the arrow keys; a skip link to the games). Starting item 1.
 - 2026-11-24: Section 107 done: filter chips report the on-state (aria-selected, one true); the sound toggle flips aria-pressed and its label; reduced motion stops the lobby's tile rays, hero card and floating symbols (262 running animations to 3, the 3D canvases handed on). Section 108 next.
