@@ -1486,11 +1486,17 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 1280 px from `luckyseven`'s next, `doubleheads`.** DONE 2026-11-24 (bigdie, bothbig, eitherbig, justonebig, mixedcoins, odddie): clean. The printed cursor is `mixedcoins`. Check, as written: the same bar at desktop width, with the same measures first.
 3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). DONE 2026-11-24 after laps 19: ALL clean on the settled tree (layout 278 screens, contrast 560, keyboard 279; DONE exit=0), run alone in the background with one wait for its exit.
 
+## Laps backlog 27 (2026-11-24: the laps continue from `acehuntboost`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `acehuntboost`.** Check: `shots --after acehuntboost --count 6 --widths 390 --out <scratchpad>/lap104`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 27.
+
 ## Laps backlog 26 (2026-11-24: the laps continue from `mixedcoinsboost`, the cursor the last desktop lap printed; take them in order)
 
-1. **Review lap at 390 px from `mixedcoinsboost`.** Check: `shots --after mixedcoinsboost --count 6 --widths 390 --out <scratchpad>/lap102`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the printed cursor.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 26: the last full run was after laps 19.
+1. **Review lap at 390 px from `mixedcoinsboost`.** DONE 2026-11-24 (aceorkingboost, doublesboost, headshighboost, headsredboost, justonebigboost, suithuntboost): clean. The printed cursor is `justonebigboost`. Check, as written: `shots --after mixedcoinsboost --count 6 --widths 390 --out <scratchpad>/lap102`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from `justonebigboost`.** DONE 2026-11-24 (acehuntboost, anypairboost, bothhighboost, bothlowboost, fivefacesboost, topcardboost): clean. The printed cursor is `acehuntboost`. Check, as written: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). OVERDUE: the last full run was after laps 19; it runs next, alone, after this block ships.
 
 ## Laps backlog 25 (2026-11-24: the laps continue from `bigdieboost`, the cursor the last desktop lap printed; take them in order)
 
