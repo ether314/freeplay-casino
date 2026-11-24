@@ -357,6 +357,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `js/lobby.js` (the tile symbols are `loading="lazy"`).
 - **Checked:** the layout audit is clean on the lobby and the slot screen.
 
+## UI lane: the Gem Rush 3D HD plaque fits on one line on phones
+
+- Its title wrapped to two lines at phone width (a taller plaque than the other Gem Rush machines). It is set smaller on phones now, so it reads "GEM RUSH 3D HD" on one line, like Gem Rush 3D.
+- **Change:** `js/games/gem-hd.js` (the HD machine's title class, a minimal change from the UI lane), `css/app.css` (the smaller logo for that class).
+- **Checked:** at 320, 390 and 1280 px the plaque is one line; the layout audit is clean on Gem Rush 3D and the HD machine.
+
 ## UI lane: the lobby opens faster on a slow device
 
 - The lobby used to draw the pictures of all 263 games before it showed anything, which took about 1.9 seconds on a phone-class processor (a game opened in 130 ms). A game's picture is now drawn as it nears the screen, so the lobby opens in about 350 ms there and the pictures fill in as you scroll.
@@ -2331,6 +2337,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **The target during play:** the Score stat names the perfect score while a game runs: Gem Echo "1 of 204", Gem Dig "0 of 90", High Striker "0 of 150". Checked by `features.cjs` (echo, dig, strike: the Score stat at the start and during the game) and the layout audit (clean across the lobby and 267 game screens).
 - **Top score in the Score stat:** Gem Pairs reads "120 of 120" at the start and "116 of 120" after nine attempts, and Lockpick reads "0 of 100" at the start. The header values scale down on phones so they fit their boxes. Checked by `features.cjs` (memory, lockpick, lockpicklabel, catch: the lives count down) and the layout audit (clean across all 271 screens).
 - **Newest achievement on the lobby card:** the card's progress block names the newest unlock ("Latest: Lucky day."), and nothing before the first unlock. Checked by `features.cjs` (cardlatest) and the layout audit (clean across the lobby and 271 screens).
+- **The pick bonus on the result:** on a day when Stack Tower is the daily pick, its result says "Today's pick: +10 XP." once; a second game that day does not. Checked by `features.cjs` (stackpick, with the clock set to a pick day) and the layout audit (clean across the lobby and 273 screens).
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).

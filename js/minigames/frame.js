@@ -45,3 +45,6 @@ export const bestLabel = (best, perfect) => (perfect ? `${best} of ${perfect}` :
 
 /** The heading after a new best: "New best, +12" when it beat the old best by 12. `r` is what recordArcade returned. */
 export const newBestHeading = (r, score) => `New best, +${score - r.previous}`;
+
+/** The line that names the daily pick's bonus on a result: " Today's pick: +10 XP." when this play paid it, else nothing. `r` is recordArcade's result. */
+export const pickNote = (r) => (r && r.pick ? ` Today's pick: +${r.pick} XP.` : '');
