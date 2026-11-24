@@ -86,9 +86,16 @@ Each item is one cycle and names the check that proves it.
 
 ## Blocked
 
-Nothing is blocked.
+- Arcade table sort by this week's plays. Needs its own "This week" column: the table has no room for a fifth column at 320 px
+  without a design pass, and the "N this week" line in the Plays cell is already tested by main (`.arcade-week` checks). Its
+  check also needs fixing: ascending order puts unplayed games first, so the second click lands on an unplayed game, not
+  Whack-a-Gem. Unblock by choosing: (a) a new "This week" column with the inline line removed (update four checks), or
+  (b) keep the inline line and drop the sort.
 
 ## Whole-lobby runs
+
+- 2026-11-24: 249 games, no page errors, in two foreground halves (125 and 124 games, 12 at a time): 337 s and 306 s, every
+  route ok. The lobby has grown since the last run (142 then); the run is split so each half finishes within ten minutes.
 
 - 2026-11-24 00:49 (local, on the features lane after `8f7adc3`): 234 routes, no page errors, 0 errors reported under strict
   mode. 36 routes registered no clicks (the screens that load without a round in this smoke script).
