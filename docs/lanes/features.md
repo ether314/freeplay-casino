@@ -63,9 +63,11 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Achievement unlock check.** `unlockAchievement` returns true only on the first unlock, grants its XP once, and never
-      replaces the first unlock time. Check: `progress-check.cjs` unlocks one achievement twice and reads the XP, the time and
-      the return values. No screen change.
+- [ ] **Arcade record check.** `recordArcade` keeps each game's best, its play count, and its last five scores in play order
+      (oldest first, five at most). Check: `progress-check.cjs` plays seven scores in one game and reads the best, the count and
+      the last five. No screen change.
+- [ ] **Recent scores check.** `clearRecentScores` empties every game's last five scores and keeps the bests, the play counts
+      and the lifetime XP. Check: `progress-check.cjs` clears after a few plays and reads the four values. No screen change.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **The pick note on Gem Pairs' and Quick Draw's results.** Their result lines add `pickNote(r)` from `js/minigames/frame.js`,
@@ -168,6 +170,10 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Achievement unlock check (no game change): `tools/playtest/progress-check.cjs` (20 checks, all passing). An achievement
+  unlocks once: a repeat unlock returns false, pays nothing and keeps the first unlock time, and a time stored in an earlier save
+  is never replaced. Proved by letting repeat unlocks through on purpose: the check failed (the XP rose to 124 and the time
+  changed). `js/store.js` was restored from git.
 - Save round-trip check (no game change): `tools/playtest/progress-check.cjs` (19 checks, all passing). After a bet, a payout,
   a mini-game result, a daily bonus, a chest and a weekly claim, the saved text loads back in a fresh copy of the store with
   the same state, field by field. Proved by making `sanitize` drop `lastGame` on purpose: the check failed with
