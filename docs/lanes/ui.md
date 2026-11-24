@@ -1479,12 +1479,21 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 19 (2026-11-24: the laps continue from `luckyseven`, the cursor the last desktop lap printed; take them in order)
 
-1. **Review lap at 390 px from `luckyseven`.** Check: `shots --after luckyseven --count 6 --widths 390 --out <scratchpad>/lap88`; each first screen looked at;
+1. **Review lap at 390 px from `luckyseven`.** DONE 2026-11-24 (doubleheads, luckysevenboost, majoritycoins, tripleheads, twinorsuit, twinorsuitboost): clean. The printed cursor is `doubleheads`. Check, as written: `shots --after luckyseven --count 6 --widths 390 --out <scratchpad>/lap88`; each first screen looked at;
+   any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or
+   currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the
+   printed cursor.
+2. **Review lap at 1280 px from `luckyseven`'s next, `doubleheads`.** DONE 2026-11-24 (bigdie, bothbig, eitherbig, justonebig, mixedcoins, odddie): clean. The printed cursor is `mixedcoins`. Check, as written: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 19: the last full run was after the Baccarat and Pachinko change.
+
+## Laps backlog 20 (2026-11-24: the laps continue from `mixedcoins`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `mixedcoins`.** Check: `shots --after mixedcoins --count 6 --widths 390 --out <scratchpad>/lap90`; each first screen looked at;
    any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or
    currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the
    printed cursor.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 19: the last full run was after the Baccarat and Pachinko change.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due now, after laps 20: the last full run was after the Baccarat and Pachinko change.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
