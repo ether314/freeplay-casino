@@ -74,6 +74,11 @@ Each item is one cycle and names the check that proves it.
       seeded week plays summing to 4 show that heading; a fresh week shows "This week (0)".
 - [ ] **Dash for no plays this week.** A row's This week cell reads "—" when the game has no plays this week, not "0". Check:
       an unplayed game's This week cell reads "—"; a game with three plays reads "3".
+- [ ] **The result overlay names the pick bonus.** When a game played today's pick pays its bonus, the result line adds
+      "Today's pick: +10 XP." Check: the Stack Tower result for a pick play that drops off target shows that line; a second play
+      of the same day does not.
+- [ ] **The lobby card names the newest achievement.** The card's progress block adds "Latest: Lucky day." (the newest unlock of
+      any group, or nothing before one). Check: a seeded unlock of `lucky-day` shows that line on the card; none shows nothing.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
