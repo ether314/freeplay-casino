@@ -250,6 +250,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: the phone text is 13px where it was 12px
+
+- The small caps labels (BET, BALANCE, TOTAL BET), the footer and its Play money link, the horse numbers, the baccarat odds, the Pick a Color label, the wheel's table headings and the "Jump back in" heading were 12px on phones. They are 13px now, which is easier to read at arm's length.
+- **Change:** `css/app.css` only. The arcade stat labels, the keno pay pills and the 3D blackjack hand labels are still 12px, in other lanes' stylesheets; they are recorded for those lanes.
+- **Checked:** no visible text under 13px on the lane's classes; the layout audit is clean on all 256 routes; a few table games sit 2 to 21 px lower, all already below the fold.
+
 ## UI lane: Vault Rush Boost 3D's title fits on one line
 
 - The plaque of Vault Rush Boost 3D wrapped "VAULT RUSH BOOST 3D" to two lines, which made the plaque 75 px tall and put the Spin button at 847 px on a 390 by 844 px phone, below the fold. Its title is now set at 0.68 of the base logo size (capped for 320 px), so it sits on one line and the Spin is at 808 px.
