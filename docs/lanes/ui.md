@@ -36,16 +36,14 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 41 backlog, 2026-11-23 (each item names its check)
+## Section 42 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 42 from `starpairboost`** (the same check as the standing item 2: `shots --after starpairboost --count 6`).
-2. **Gem Stack's play area (REVIEW.md).** DONE 2026-11-23: a tap leaves the page put (scroll 0, zoom 1); a swipe used to pan the page 165 px and
-   now does not (`body .game.gemstack .gs-screen { touch-action: none }`, scoped to Gem Stack; the other four games that share `.gs-screen` are
-   unchanged). Audit clean on Gem Stack, Coin Pusher, Gem Breaker, Marbles and Pachinko at 320 and 390 px. Whether a block drops where a person
-   taps stays with a person.
-3. **Full audit at 1280 px (regression).** Check: `node tools/ui/audit.cjs all --widths 1280 --report FILE` is clean.
+1. **Review lap 43 from `fourdice`** (the same check as the standing item 2: `shots --after fourdice --count 6`).
+2. **Keyboard at 390 px (regression after the Jump back in and Gem Stack changes).** Check: `node tools/ui/audit.cjs keyboard --widths 390 --report FILE`
+   is clean.
+3. **Full audit at 320 px (regression).** Check: `node tools/ui/audit.cjs all --widths 320 --report FILE` is clean.
 
-Review cursor: starpairboost
+Review cursor: fourdice
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -445,6 +443,7 @@ Review cursor: starpairboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 42 (cherryscatter, cherryscatterboost, fourdice, lowthreeboost, vaultkey, vaultkeyboost; 390 px): clean. Cursor moved to `fourdice`. Section 41 done: item 1 (lap 42) clean; item 2 (Gem Stack, above); item 3, the full audit at 1280 px: clean (256 layout, 258 contrast, 257 keyboard). Section 42 written.
 - 2026-11-23: Section 40 item 2 done: Gem Stack's play area. A tap leaves the page put; a swipe on it panned the page by 165 px, so the screen takes no pan or zoom gesture now (scoped to `.game.gemstack`, because `.gs-screen` is shared with four other canvas games). Audit clean on the five canvas games at 320 and 390 px. Section 41 written.
 - 2026-11-23: Section 39 done: item 1 (review lap 41: acefirst, acefirstboost, cardrunboost, dicerunboost, starpair, starpairboost; 390 px) clean; items 2 and 3 done (lobby search and Jump back in, measured and fixed). Cursor moved to `starpairboost`. Section 40 written.
 - 2026-11-23: Section 39 items 2 and 3 done. Lobby search (REVIEW.md): 46 px tall, one scroll below the hero, the progress card and the filters (top at 1417 px at 390 by 844); position kept; evidence added, item left open. Jump back in (REVIEW.md): a lone 'Keno' chip on the last row at 320 and 390 px with four recent games; now a two-column grid on phones (`.jump-list` in `css/app.css`), two rows of two; one or three chips leave the odd one across the full row. Measured at 320, 390, 600 and 1024 px; quick lobby audit clean at 320, 390, 768 and 1024 px. Lap 41 still to take (the cursor stays at `cardrun`).
