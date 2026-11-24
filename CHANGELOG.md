@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Seven Sins show their own glow on a win
+
+- Each of the seven sin symbols shows a glow in its sin's colour when it wins: sloth green, gluttony orange, envy teal, greed gold, wrath red, pride violet, lust rose. The glow is rendered from each sin's own SVG in Chromium and composited with ImageMagick (`tools/assets/sins-halos.sh`, `assets/sins/win/`).
+- Change: `tools/assets/sins-halos.sh` and the sin win pictures (new), `js/games/sins.js` (the map handed to each sin machine), `js/games/slots.js` (the win pictures come from the machine's context, with the gem map as the default; the plain symbols now carry their symbol name for it), `tools/playtest/gem-rush-machine.cjs` (a Pride check on a forced win).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes, with Pride's winning sevens showing the sin's own glow; `node tools/ui/audit.cjs --ids pride,sloth --widths 320,390` is clean. The sins' symbols, labels and paytable are unchanged. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush Boost wears the same machine
 
 - Gem Rush Boost, the player-favoured variant of the first machine, now has the same look: the velvet reel window, the gold bezel, the frame, the crystal stage and the HD gem sprites. It keeps its own title and its boosted paytable.
