@@ -734,6 +734,13 @@ body .hr-track .hr-lane .hr-horse { font-size: 12px; }
 .jump-cat { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
 /* the strip's heading (JUMP BACK IN) in the display face, like the lobby's other small headings (TODAY'S FEATURE) */
 .jump > .label { font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: 0.2em; color: var(--gold2); }
+/* the Jump back in chips on phones: a two-column grid, and a lone chip (one or three recent games) spans the row, so no chip is left
+   alone on the last row (the flex wrap left 'Keno' alone at 320 and 390 px; REVIEW.md, Jump back in) */
+@media (max-width: 480px) {
+  .jump-list { display: grid; grid-template-columns: 1fr 1fr; }
+  .jump-list > .jump-chip { min-width: 0; }
+  .jump-list > .jump-chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 
 /* Lobby: search, the per-filter counts' spacing, and a visible keyboard focus on the game tiles. */
 .search-row { display: flex; margin: -4px 0 16px; }

@@ -147,6 +147,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 ## Lobby search (nobody has used it)
 
 - [ ] The search box is easy to find on a phone, and the per-filter counts read as useful rather than noisy.
+      Measured 2026-11-23 (UI lane, headless): the box is 46px tall, one scroll below the hero, the progress card and the filters, directly above the game list (390 by 844 px: top at 1417 px). Whether that is easy to find needs a person.
 - [ ] The keyboard focus ring on a game tile is visible on every tile colour.
       UI lane, headless: the focus ring is a white ring on a dark halo; checked on six tiles with purple, green, brown, red, blue and green art. A person should confirm on a real screen.
 
@@ -160,6 +161,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 - [ ] Craps: the dice rattle (`dice` sound) and the point chime are audible and not harsh.
 - [ ] Craps: the dice tumble reads as a roll, and the log reads clearly on a phone.
 - [ ] "Jump back in": the chips wrap well on a phone, and the order (newest first) is what a person expects.
+      Changed 2026-11-23 (UI lane, headless): on phones (480px and narrower) the chips are a two-column grid; four recent games make two rows of two at 320 and 390px (before: a lone chip on the last row). One recent game, or three, puts the odd chip across the full row. The order is newest first in the code; whether that is what a person expects needs a person.
 
 ## Free play (nobody has played Gem Stack)
 

@@ -39,10 +39,12 @@ empty, run the audit and the screenshot review loop and add what they find.
 ## Section 39 backlog, 2026-11-23 (each item names its check)
 
 1. **Review lap 41 from `cardrun`** (the same check as the standing item 2: `shots --after cardrun --count 6`).
-2. **The lobby search box on a phone (REVIEW.md, "Lobby search").** Check: at 390 x 844 the search box is in the first screen (its top
-   above 844 px) and at least 44 px tall; its placeholder reads. Measure, then record. "Per-filter counts read as useful" stays a judgement.
-3. **"Jump back in" chips on a phone (REVIEW.md, "Craps and the lobby").** Check: at 320 and 390 px the chips do not leave a single chip
-   alone on the last row (measure the chip rows). "Newest first" is checked by reading the code, not by a person.
+2. **The lobby search box on a phone (REVIEW.md, "Lobby search").** DONE 2026-11-23: 46 px tall, one scroll below the hero, the progress card
+   and the filters, directly above the game list (top at 1417 px on a 390 by 844 phone). Position kept (the lobby order was decided in section 25);
+   'easy to find' stays with a person; measurement added under the REVIEW.md item.
+3. **"Jump back in" chips on a phone (REVIEW.md, "Craps and the lobby").** DONE 2026-11-23: four recent chips were 3 rows with 'Keno' alone at 320 and 390 px;
+   now a two-column grid on phones (`.jump-list`, `css/app.css`), two rows of two; one or three chips put the odd one across the full row.
+   Newest first is read from the code; the 'expected' judgement stays with a person.
 
 Review cursor: cardrun
 
@@ -444,6 +446,7 @@ Review cursor: cardrun
 
 ## Log (one line per pass)
 
+- 2026-11-23: Section 39 items 2 and 3 done. Lobby search (REVIEW.md): 46 px tall, one scroll below the hero, the progress card and the filters (top at 1417 px at 390 by 844); position kept; evidence added, item left open. Jump back in (REVIEW.md): a lone 'Keno' chip on the last row at 320 and 390 px with four recent games; now a two-column grid on phones (`.jump-list` in `css/app.css`), two rows of two; one or three chips leave the odd one across the full row. Measured at 320, 390, 600 and 1024 px; quick lobby audit clean at 320, 390, 768 and 1024 px. Lap 41 still to take (the cursor stays at `cardrun`).
 - 2026-11-23: Review lap 40 (cardrun, coinmatch3, dicerun, exactlytwo, lowthree, samehalf; 390 px): clean. Cursor moved to `cardrun`. Section 38 done: blackjack at 320, 390, 480 and 481 px (the 16:14 table to 480 px, Deal fold ok, contrast clean); the full audit at 1024 px clean (256 layout, 258 contrast, 257 keyboard). Section 39 written.
 - 2026-11-23: Section 37 done. Blackjack on a phone (REVIEW.md, "could be larger"): the felt is 4:3 at 366 by 275 px at 390 px, and Deal ends at 641 px of 844 px, so there was room to grow it. `@media (max-width: 480px) { body .felt.is3d { aspect-ratio: 16 / 14 } }` (`css/app.css`): the felt is 366 by 320 px at 390 px, and Deal at 687 px. The first try (up to 560 px) put the felt at 461 px tall at 560 px and 396 px at 561 px, too sharp a step, so the rule stops at 480 px. Full audit at 390 px clean (256 layout, 258 contrast, 257 keyboard). REVIEW.md: evidence added under the blackjack item, left unticked; changelog line added. Section 38 written.
 - 2026-11-23: Review lap 39 (aceorking, bothhigh, bothlow, headsred, sevenoreleven, tailseven; 390 px): clean. Cursor moved to `sevenoreleven`. Section 36 done: the full audit at 900 px is clean (256 layout, 258 contrast, 257 keyboard). Section 37 written.
