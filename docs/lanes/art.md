@@ -204,9 +204,9 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, sampled by eye: the screenshot tool wrote two screens here, and the first rows of tiles were read earlier. The table-game tiles were read one by one in this pass (Dice Race, Six Again, Roll and Flip, Chuck-a-luck, Sic Bo, Craps, Edge Walk, Bell Bonus, Gem Stack, Gem Breaker, Echo, Dig, Gem Pairs, Girls, Let It Ride, New High, Two From the Bag, Gem Rush), and the full lobby sweep at 390 px has 0 findings on 273 tiles. Decision: the tile set is kept as it is.)
 - [x] (done 2026-11-24, by eye at 390 px: three dice on the Sic Bo tile, which matches its "Three dice" blurb, and the tile check is clean. Decision: keep.)
 - [x] (done 2026-11-24, by eye at 390 px: two dice on the Craps tile, which matches the pass-line game, and the tile check is clean. Decision: keep.)
-- [ ] Gem Rush 3D tile, by eye at 390 px: the tile's art against the Gem Rush 3D cabinet (`tools/playtest/tile-art.cjs --width=390 gem3d`). Write a decision line here. Check: the tile is read and the decision is here.
-- [ ] Vault Rush tile, by eye at 390 px: the tile's art against the Vault Rush cabinet (`tools/playtest/tile-art.cjs --width=390 vaultrush`). Write a decision line here. Check: the tile is read and the decision is here.
-- [ ] Gem Rush HD tile, by eye at 390 px: the tile's art against the Gem Rush 3D HD cabinet (`tools/playtest/tile-art.cjs --width=390 gemhd`). Write a decision line here. Check: the tile is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 390 px: Gem Rush 3D tile: a crown, a diamond and a 7 on the purple backdrop, matching the 3D drum reels; the tile check is clean. Decision: keep.)
+- [x] (done 2026-11-24, by eye at 390 px: Vault Rush tile: coins and a crown with a MINI badge, matching the Hold and Win respins; the tile check is clean. Decision: keep.)
+- [x] (done 2026-11-24, by eye at 390 px: Gem Rush 3D HD tile: the same crown, diamond and 7 with the HD badge, which fits the rendered-gems blurb; the tile check is clean. Decision: keep.)
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
