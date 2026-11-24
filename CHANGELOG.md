@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby hero's diamond swings a little less
+
+- At 1024 px wide the diamond's tip reached the hero card's right edge on about one frame in ten. Its swing is now 0.8 (was 0.95) and its centre sits 0.05 further left. The orbit is otherwise as it was.
+- Change: `js/hero3d.js` (one line, the diamond's position), the comment above it.
+- Checked: the hero orbit guard passes at 320, 390, 768, 800, 1024 and 1280 px; 150 frames at 1024 px show no tip at the card's edge.
+
 ## Art lane: the lobby hero's ruby sits a little further right
 
 - The ruby in the lobby hero's 3D orbit is centred 0.1 units further right, so its edge no longer touches the canvas's left edge (it grazed it on about one frame in 150 at 1280 px). On screen the change is small; the orbit is otherwise as it was.
