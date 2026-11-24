@@ -79,6 +79,21 @@ stops or idles.
   `tools/lane-keepalive.sh`. The pause reaches the other lanes through `main`: a lane that merges `main` while paused
   stops too, and whichever lane resumes first removes the file for everyone.
 
+### 5-hour usage window: stop at 98%, restart when it resets
+
+- The usage display also shows the 5-hour window. Read its figure with the weekly figure, at the start of every session and
+  before each new section.
+- Below 98%: work as usual. If the figure is not visible, work as usual and write "5-hour figure: not visible" at the top of
+  the lane notes' log, as for the weekly figure. The stop below applies only once the figure is visible.
+- At 98% of the 5-hour window: finish the step in hand, or stop where nothing is half-committed. Write the lane notes (what
+  shipped, what is next, what was in flight). Create `.claude/USAGE-PAUSE` with `window: 5h`, the time stopped, and the reset
+  time if the display gives it (`reset: unknown` if not). Commit and merge both to `main` with `node tools/lane/ship.cjs`.
+- Restart: before the turn ends, schedule a wake-up with `send_later` for the reset time (or 300 minutes after the stop when the
+  reset is unknown). Its message: "5-hour window reset: read the usage figure. Below 98%: delete .claude/USAGE-PAUSE, commit the
+  deletion to main, and continue from the lane notes. Still at 98%: schedule the wake-up again." The Stop hook lets the turn
+  end while the pause file exists, and the wake-up is what restarts the lane. There is no clock in the hook.
+- If the weekly figure is also at 98%, the weekly rule governs: keep the pause until the weekly figure is below 98%.
+
 ### Never sit waiting on a test
 
 On 2026-11-22 the features lane ran the whole route list one route at a time before each push, put
