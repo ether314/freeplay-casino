@@ -401,6 +401,31 @@ async function main() {
   const diffs = differences(trip.getState(), reloaded);
   check('a save the game wrote loads back unchanged', diffs.length === 0, diffs.slice(0, 4).join('\n        '));
 
+  // 19. An achievement unlocks once: a repeat unlock returns false, pays nothing and keeps the first unlock time.
+  const ach = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  const first = ach.unlockAchievement('first-win', 25);
+  const firstTime = ach.getState().achievements['first-win'];
+  const repeatUnlock = ach.unlockAchievement('first-win', 99);
+  const afterRepeat = ach.getState();
+  const earlier = await loadModule(JSON.stringify({ ...base, xp: 0, achievements: { 'first-win': 1000 } }));
+  const earlierAgain = earlier.unlockAchievement('first-win', 25);
+  const earlierState = earlier.getState();
+  const achOk =
+    first === true &&
+    typeof firstTime === 'number' &&
+    firstTime > 0 &&
+    repeatUnlock === false &&
+    afterRepeat.xp === 25 &&
+    afterRepeat.achievements['first-win'] === firstTime &&
+    earlierAgain === false &&
+    earlierState.xp === 0 &&
+    earlierState.achievements['first-win'] === 1000;
+  check(
+    'an achievement unlocks once and keeps its first unlock time',
+    achOk,
+    JSON.stringify({ first, repeatUnlock, xp: afterRepeat.xp, time: afterRepeat.achievements['first-win'], earlierAgain, earlierXp: earlierState.xp }),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }
