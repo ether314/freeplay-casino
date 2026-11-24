@@ -45,9 +45,11 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Arcade bests total.** The Arcade page says the points-scoring bests add up to a total ("Bests add up to 512 points").
-      Check: seeded bests of 300 (memory) and 42 (whack) show "Bests add up to 342 points"; stack's slabs are left out; no
-      bests show nothing.
+- [ ] **Weekly reset date.** The Progress page says when the weekly challenges next change ("New challenges Monday, Nov 30").
+      Check: a pure helper gives the Monday after the current week for Tuesday Nov 24 2026 as Nov 30, and for a Monday as the
+      Monday a week later; the page shows the line.
+- [ ] **Achievements this week.** The Progress page says how many achievements were unlocked this week ("2 unlocked this
+      week"). Check: seeded unlocks at now and 30 days ago show "1 unlocked this week"; none this week shows nothing.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
