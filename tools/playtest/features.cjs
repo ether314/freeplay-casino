@@ -754,6 +754,16 @@ const scenarios = {
     t.check('the Progress page shows the reset line', /^New challenges /.test(((await page.locator('.pg-week-reset').textContent()) || '').trim()));
   },
 
+  async achweek(t) {
+    // Achievements unlocked this week: one unlocked now and one 30 days ago shows "1 unlocked this week."; none shows nothing.
+    const page = await t.page({ seed: { achievements: { 'first-round': Date.now(), 'first-win': Date.now() - 30 * 86400000 } } });
+    await open(page, t.base, '#/progress');
+    t.check('one unlocked this week, and one from 30 days ago, shows "1 unlocked this week."', (await page.locator('.pg-ach-week').textContent()).trim() === '1 unlocked this week.', await page.locator('.pg-ach-week').textContent());
+    const none = await t.page({ seed: { achievements: { 'first-win': Date.now() - 30 * 86400000 } } });
+    await open(none, t.base, '#/progress');
+    t.check('none this week shows nothing', (await none.locator('.pg-ach-week').textContent()).trim() === '');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];

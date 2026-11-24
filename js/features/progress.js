@@ -83,6 +83,11 @@ export function resetText(day) {
   return `New challenges ${new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}.`;
 }
 
+function achievementsWeekLine(unlocked) {
+  const n = achievementsSince(unlocked, weekStart());
+  return n ? `${n} unlocked this week.` : '';
+}
+
 function daysLeftLabel(n) {
   return n === 1 ? 'Last day to finish this week’s challenges.' : `${n} days left to finish this week’s challenges.`;
 }
@@ -144,6 +149,13 @@ function dailyLine() {
 }
 
 /** XP the unlocked achievements pay, from their definitions. Pure. */
+/** How many achievements were unlocked on or after the YYYY-MM-DD `start` (local midnight). Pure. */
+export function achievementsSince(unlocked, start) {
+  const [y, m, d] = start.split('-').map(Number);
+  const from = new Date(y, m - 1, d).getTime();
+  return Object.values(unlocked || {}).filter((t) => t >= from).length;
+}
+
 export function achievementXp(unlocked, defs = ACHIEVEMENTS) {
   return defs.filter((a) => unlocked[a.id]).reduce((sum, a) => sum + a.xp, 0);
 }
@@ -345,6 +357,7 @@ export function mount(root, ctx) {
       nextHint(st),
       h('h3', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
       h('p', { class: 'muted small pg-ach-xp', text: `${achievementXp(st.achievements)} XP from achievements` }),
+      h('p', { class: 'muted small pg-ach-week', text: achievementsWeekLine(st.achievements) }),
       h(
         'div',
         { class: 'pg-recent' },
