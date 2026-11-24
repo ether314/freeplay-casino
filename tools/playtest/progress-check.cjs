@@ -924,6 +924,19 @@ async function main() {
     JSON.stringify({ notYetDue, isDue, clearedByAck, dueAgain, neverDue }),
   );
 
+  // 41. The daily round limit: at the limit, bets stop with the cap reason; a new day reopens them.
+  const limited = await loadModule(JSON.stringify({ ...base, xp: 0, roundCap: 10 }));
+  for (let i = 0; i < 10; i++) limited.finishRound();
+  const betAtLimit = limited.placeBet(100);
+  const capReason = limited.lockReason();
+  const nextDay = await loadModule(JSON.stringify({ ...base, xp: 0, roundCap: 10, day: YESTERDAY, roundsToday: 10 }));
+  const betNextDay = nextDay.placeBet(100);
+  check(
+    'the daily round limit stops bets until the next day',
+    betAtLimit === false && capReason !== null && capReason.kind === 'cap' && betNextDay === true,
+    JSON.stringify({ betAtLimit, kind: capReason && capReason.kind, betNextDay }),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }

@@ -176,6 +176,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Daily round limit check (test-only, no game change): `progress-check.cjs` (41 checks, all passing). At the daily round limit a
+  bet is refused with the `cap` reason, and a new day reopens bets. Proved on purpose: ignoring the limit in `lockReason` failed
+  the check (40 of 41). `js/store.js` was restored from git.
 - Reality check (test-only, no game change): `progress-check.cjs` (40 checks, all passing). The reality check comes due after
   the set minutes of play (20 by default), is cleared by acknowledging it, and is never due at zero minutes. Proved on purpose:
   an acknowledgement that does not clear the timer failed the check (39 of 40). `js/store.js` was restored from git.
