@@ -157,7 +157,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 390 px: the die slot sits above six coin slots, the two picks and their returns read clearly, and the chips and Roll are below. Decision: keep the Roll and Flip screen.)
 - [x] (done 2026-11-24, by eye at 390 px: the die slot, the running total and the two picks with their returns read clearly, and the rules text explains the 96% return. Decision: keep the Six Again screen.)
 - [x] (done 2026-11-24, by eye at 390 px: the two picks and their returns read clearly, the You and House lanes have their tracks and totals, and the die slot, chips and Race button sit below. Decision: keep the Dice Race screen.)
-- [ ] Edge Walk screen, by eye at 390 px: the line, the walker and the status line (`tools/ui/audit.cjs shots --ids edgewalk --widths 390 --count 1`). Read the walker against its status line, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 390 px: the two picks and their returns read clearly, and the walker's start at 0 is marked. The step track wraps, with the +2 edge alone on a second row; the games lane's, so it is in REVIEW.md. Decision: keep the picture.)
 - [ ] Chuck-a-luck screen, by eye at 390 px: the three dice and the picks (`tools/ui/audit.cjs shots --ids chuckaluckboost --widths 390 --count 1`). Read the dice against the picks, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
