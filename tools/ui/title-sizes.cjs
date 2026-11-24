@@ -1,0 +1,70 @@
+// Counts the computed font size of each game screen's visible title (.game-head h1, not the visually
+// hidden .sr heading; or an arcade mini-game's .mg-head h2) at 390 and 1280 px, on every route. The slot
+// cabinets and the sins title themselves in an image or hidden text, so they are counted as untitled. At most two sizes per width are expected: the
+// title size of the phone rule and of the desktop rule. Each size used by fewer routes than that, or
+// any third size, is listed with its routes.
+// Usage: node tools/ui/title-sizes.cjs
+// Exits 1 when any width shows more than two sizes.
+const http = require('http'), fs = require('fs'), path = require('path');
+const { execFileSync } = require('child_process');
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '../..');
+const WIDTHS = [390, 1280];
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
+const srv = http.createServer((q, r) => {
+  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
+  if (p.endsWith('/')) p += 'index.html';
+  fs.readFile(p, (e, d) => {
+    if (e) { r.writeHead(404); r.end(); return; }
+    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
+    r.end(d);
+  });
+});
+const ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
+  .split('\n').map((s) => s.trim()).filter(Boolean);
+
+(async () => {
+  await new Promise((ok) => srv.listen(0, ok));
+  const port = srv.address().port;
+  const b = await chromium.launch();
+  let exit = 0;
+  for (const width of WIDTHS) {
+    const rows = [];
+    let next = 0;
+    async function worker() {
+      const pg = await b.newPage({ viewport: { width, height: 844 } });
+      while (next < ids.length) {
+        const id = ids[next++];
+        await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+        await pg.waitForTimeout(400);
+        const size = await pg.evaluate(() => {
+          // the classic game header's title, or an arcade mini-game's title (its own frame's h2)
+          const h = [...document.querySelectorAll('.game-head h1:not(.sr), .mg-head h2')].find((e) => e.offsetParent !== null && e.getBoundingClientRect().height > 0);
+          return h ? getComputedStyle(h).fontSize : null;
+        });
+        rows.push({ id, size });
+      }
+      await pg.close();
+    }
+    await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
+
+    const bySize = new Map();
+    for (const { id, size } of rows) {
+      if (size === null) continue;
+      if (!bySize.has(size)) bySize.set(size, []);
+      bySize.get(size).push(id);
+    }
+    const sizes = [...bySize.entries()].sort((a, b2) => b2[1].length - a[1].length);
+    console.log(`width ${width}: ${rows.length} routes, ${rows.filter((r) => r.size === null).length} without a visible title; ${sizes.length} sizes: ${sizes.map(([s, ids2]) => `${s} (${ids2.length})`).join(', ')}`);
+    const untitled = rows.filter((r) => r.size === null).map((r) => r.id);
+    if (untitled.length) console.log(`  no visible .game-head h1 on ${untitled.length}: ${untitled.join(', ')}`);
+    if (sizes.length > 2) {
+      exit = 1;
+      for (const [s, ids2] of sizes.slice(2)) console.log(`  OUTLIER ${s} on ${ids2.join(', ')}`);
+    }
+  }
+  await b.close();
+  srv.close();
+  process.exit(exit);
+})().catch((e) => { console.error(e); process.exit(2); });

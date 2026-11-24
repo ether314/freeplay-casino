@@ -1,0 +1,75 @@
+// Counts the visible text on every game screen at 390 px that is set below 11 px: the elements whose own text
+// is visible, and that are not aria-hidden or visually hidden. It prints the total, the routes with the most,
+// and the shared classes that account for them, so a fix can go to one rule in css/app.css.
+// Usage: node tools/ui/small-text.cjs [--below 11]
+// A measurement: it exits 0, and the count is written in the lane notes before and after any change.
+const http = require('http'), fs = require('fs'), path = require('path');
+const { execFileSync } = require('child_process');
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '../..');
+const BELOW = Number((process.argv.includes('--below') && process.argv[process.argv.indexOf('--below') + 1]) || 11);
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
+const srv = http.createServer((q, r) => {
+  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
+  if (p.endsWith('/')) p += 'index.html';
+  fs.readFile(p, (e, d) => {
+    if (e) { r.writeHead(404); r.end(); return; }
+    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
+    r.end(d);
+  });
+});
+const ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
+  .split('\n').map((s) => s.trim()).filter(Boolean);
+
+// Page code: the small visible text elements, as [class, text, size] triples.
+const SMALL = `((below) => {
+  const out = [];
+  const hidden = (e) => e.closest('[aria-hidden="true"]') || (e.classList && e.classList.contains('sr'));
+  for (const e of document.querySelectorAll('body *')) {
+    const own = [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).map((n) => n.textContent.trim()).join(' ');
+    if (!own) continue;
+    if (e.offsetParent === null || e.getBoundingClientRect().height === 0) continue;
+    if (hidden(e)) continue;
+    const size = parseFloat(getComputedStyle(e).fontSize);
+    if (size < below) out.push({ cls: String(e.className || e.tagName.toLowerCase()).split(' ')[0].slice(0, 30), text: own.slice(0, 30), size });
+  }
+  return out;
+})(${BELOW})`;
+
+(async () => {
+  await new Promise((ok) => srv.listen(0, ok));
+  const port = srv.address().port;
+  const b = await chromium.launch();
+  const rows = [];
+  let next = 0;
+  async function worker() {
+    const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
+    while (next < ids.length) {
+      const id = ids[next++];
+      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.waitForTimeout(400);
+      rows.push({ id, items: await pg.evaluate(SMALL) });
+    }
+    await pg.close();
+  }
+  await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
+  await b.close();
+  srv.close();
+
+  rows.sort((x, y) => (x.id < y.id ? -1 : 1));
+  const byClass = new Map();
+  let total = 0;
+  for (const { items } of rows) {
+    for (const it of items) {
+      total++;
+      const k = `${it.cls} ${it.size.toFixed(1)}px`;
+      byClass.set(k, (byClass.get(k) || 0) + 1);
+    }
+  }
+  const worst = rows.filter((r) => r.items.length).sort((a, b2) => b2.items.length - a.items.length).slice(0, 8);
+  console.log(`text elements under ${BELOW}px at 390 px: ${total} across ${rows.filter((r) => r.items.length).length} of ${ids.length} routes`);
+  console.log('routes with the most: ' + worst.map((r) => `${r.id} (${r.items.length})`).join(', '));
+  console.log('classes and sizes: ' + [...byClass.entries()].sort((a, b2) => b2[1] - a[1]).slice(0, 12).map(([k, n]) => `${k} x${n}`).join('; '));
+  process.exit(0);
+})().catch((e) => { console.error(e); process.exit(2); });
