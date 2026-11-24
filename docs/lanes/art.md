@@ -113,7 +113,7 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 - Shipped: the usage-limit rule (both windows), the one-wait rule and the Stop hook's `.git/lane-waiting` check (`tools/lane-keepalive.sh`), and Dice Climb's one-die tile. Smoke passed on gemhd, vaultrush, gem3d, girls, blackjack, diceclimb, diceclimbboost, dice, keno, sumtoten and sumtotenboost.
 - Guard run on the art state before the merge (`885999f`): assets, 3d-flat, hero-orbit, reels, bulb-ring, sharpness and sharp-3x passed. Its background run stopped at its 30-minute limit after sharp-3x. The nine steps after it (boards, weight, weight-3x, contrast, contrast-320, contrast-768, lobby-1280, lobby-320, lobby-768) have not run on any tree. Run them on `8da8f50`: `node tools/assets/check-all.cjs` runs every guard from the start, so allow about 40 minutes and run it in the background with one wait.
 - Open decision: the fingerprint check reports 217 of 263 routes moved and 41 new (a soft note, not a failure). Look at which routes moved and why before running `node tools/assets/fingerprint.cjs --update`. Do not update it blind.
-- Check: the Sum to Ten tiles use `lobby.artDice` (three dice). Confirm those games roll two dice with `tools/playtest/dice-counts.cjs`, and fix the tile if not.
+- Done: the Sum to Ten tiles drew two dice (`lobby.artDice`), but the game rolls one die over and over. Both tiles now bind `lobby.artOneDie`, and `dice-counts.cjs` checks both at one die (`GAME_DICE`).
 - Next: the blackjack bokeh fix in `js/bj3d.js` line 423 (see the open item), then the checks above.
 - Usage: 5-hour figure not visible and weekly figure not visible from this session.
 
