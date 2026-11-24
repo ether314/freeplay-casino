@@ -22,8 +22,9 @@ const srv = http.createServer((q, r) => {
     r.end(d);
   });
 });
-const ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
-  .split('\n').map((s) => s.trim()).filter(Boolean);
+// the lobby ('' is the hash-less lobby route) is checked too, first
+const ids = [''].concat(execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
+  .split('\n').map((s) => s.trim()).filter(Boolean));
 
 const FIND = (label) => `[...document.querySelectorAll('button, a')].find((e) => e.offsetParent !== null && e.textContent.trim().toLowerCase() === '${label}')`;
 const ACTIONS = `['roll','spin','deal','draw','flip','play','walk','pick','start','bet']`;
@@ -44,7 +45,19 @@ const ACTIONS = `['roll','spin','deal','draw','flip','play','walk','pick','start
       await pg.setViewportSize({ width: vp.width, height: vp.height });
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
       await pg.waitForTimeout(400);
-      const tag = `${id} ${vp.width}x${vp.height}`;
+      const tag = `${id || 'lobby'} ${vp.width}x${vp.height}`;
+      if (id === '') {
+        // the lobby: where its first game tile starts, and whether its PLAY line is in the first screen
+        const first = await pg.evaluate(() => {
+          const t = [...document.querySelectorAll('.tile')].find((e) => e.offsetParent !== null);
+          if (!t) return null;
+          const r = t.getBoundingClientRect();
+          const play = t.querySelector('.tile-play');
+          const pr = play ? play.getBoundingClientRect() : null;
+          return { top: Math.round(r.top), playBottom: pr ? Math.round(pr.bottom) : null };
+        });
+        rows.push(`LOBBY    ${tag} first tile top ${first ? first.top : 'none'} px, its PLAY bottom ${first && first.playBottom !== null ? first.playBottom : 'none'} px (viewport ${vp.height})`);
+      }
       counts.screens++;
       const side = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       if (side > 1) { counts.sideways++; rows.push(`SIDEWAYS ${tag} scrolls ${side} px sideways`); }
