@@ -693,13 +693,18 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    italic, and two more) set `font-display: swap`. Check, as written (kept): each `@font-face` rule in `css/` and `index.html` is listed with its `font-display`
    value; a face without `swap` or `optional` is printed. A fix sets `font-display: swap` on the UI lane's own `@font-face` rules; the count is written here.
 
-## Section 116 backlog (2026-11-24: two settings a player may have on that the page has not been checked under: the light colour scheme and the forced-colours (high contrast) mode; plus one watch item, the 12 px and return-figure counts, re-read after the other lanes act; take them in order)
+## Section 116 backlog (2026-11-24: two settings a player may have on that the page has not been checked under: the light colour scheme and the forced-colours (high contrast) mode; plus one watch item, the 12 px and return-figure counts, re-read after the other lanes act; items 1 and 2 done, item 3 is the watch)
 
-1. **The page is still dark, and readable, under a light system setting.** Check, as written: with `prefers-color-scheme: light` emulated, the lobby and two
+1. **DONE 2026-11-24, no change: the page is still dark under a light system setting.** The root already declares `color-scheme: dark`, and the sampled
+   background pixels are identical under the light and dark settings (the corner is 36, 15, 21 in both). Check, as written (kept): with `prefers-color-scheme: light` emulated, the lobby and two
    game screens are checked for the body's background colour (it must stay the dark ground, not white), and for light text on a light background (the same
    contrast test as the audit's, on the sampled pixels). A page that turns light is printed; a fix is an explicit `color-scheme: dark` on `:root` in
    `css/app.css`, and the readings before and after are written here.
-2. **The controls are still visible under forced colours.** Check, as written: with `forcedColors: 'active'` emulated (Windows high contrast), the lobby and
+2. **DONE 2026-11-24: the controls are visible under forced colours.** Before: under forced colours the backgrounds drop, and the bare controls (no border, no
+   outline) were 266 of 278 on the lobby, 7 of 17 on Dice and 6 of 64 on Roulette. The forced-colours block in `css/app.css` gives the tiles, the filter tabs,
+   the buttons, the coin chips and the search box a 1px system-colour border, and the links an underline. After: 3 of 278 on the lobby, 2 of 17 on Dice and
+   2 of 64 on Roulette, all text links (the brand, Play money, Today's pick), each named by its text. The coin chips needed `body .chip`, because the chips'
+   own `border: 0` comes later in the sheet. The layout audit is clean on Dice and Roulette. Check, as written (kept): with `forcedColors: 'active'` emulated (Windows high contrast), the lobby and
    two game screens are checked for the number of visible buttons and chips that have no border or outline left after the forced palette is applied. A
    control with neither is printed; a fix is a `forced-colors: active` rule in `css/app.css` that gives the lane's controls a 1px border. The count before
    and after is written here.
@@ -1257,6 +1262,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 116 items 1 and 2 done: the page stays dark under a light system setting (no change); under forced colours the bare controls went from 266 of 278 on the lobby to 3 (text links), with a border rule in app.css. Item 3 (watch) remains.
 - 2026-11-24: Section 115 done: layout shift 0 to 0.009 on all but Blackjack (0.205, the 3D table's switch, handed on to the games lane); lobby LCP median 800 ms; five of five font faces use swap. Section 116 next.
 - 2026-11-24: Section 114 done: the main action is 8 Tab presses away at the median, one route (Dig) over 25; Tab stays inside all 276 dialogs. Section 115 written (layout shift on load, lobby LCP, font display). Starting item 1.
 - 2026-11-24: Section 113 closed (shipped as 425abda). Section 114 written (Tab presses to each game's main action; Tab staying inside an open dialog). Starting item 1.
