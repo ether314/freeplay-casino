@@ -1499,7 +1499,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
    currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the
    printed cursor.
 2. **Review lap at 1280 px from `quadheads`.** DONE 2026-11-24 (flushthree, flushthreeboost, loneoneboost, nosix, quadheadsboost, smalldoubles): clean. The printed cursor is `nosix`. Check, as written: the same bar at desktop width, with the same measures first.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 21: the last full run was after the Baccarat and Pachinko change.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Carried to Laps backlog 21, item 3.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
