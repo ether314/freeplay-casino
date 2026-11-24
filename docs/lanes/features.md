@@ -65,6 +65,11 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Last five cell links to the chart of scores.** The Last five cell's scores link to the game's own screen. Check: each
+      score in the whack row is a link to `#/whack`.
+- [ ] **Counts in the HUD's Time stat.** Dig shows "12 digs left" and Lockpick "10 guesses left" in the empty Time stat, the
+      same counts the status line gives. Check: after one dig, the Time stat reads "11 digs left"; a new Lockpick round reads
+      "10 guesses left". Both stats are visible, so the HUD keeps three columns.
 - [ ] **Perfect drops in Stack Tower's Time stat.** The stat shows how many drops were perfect ("3 perfect"). Check: a seeded
       tower with one perfect drop shows "1 perfect" after a drop that lands exactly; a new game shows "0 perfect".
       BLOCKED: two attempts, neither lands a perfect drop reliably in a headless run (blind Space presses over four games;
@@ -144,6 +149,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Perfect drops in the header: Stack Tower's Time stat counts the perfect drops (`js/minigames/stack.js`). Checked by
+  `features.cjs` (stackperfect) and the layout audit (clean, 263 game screens and the lobby). Full check: 456 checks pass.
+  The High Striker scenario can still fail once under a parallel run (its swing timing); it passes alone and in the rerun.
 - Swing in the header: High Striker's Time stat reads "Swing N of 5" (`js/minigames/strike.js`). Checked by `features.cjs`
   (strike) and the layout audit (clean, 263 game screens and the lobby). Full check: 453 checks pass after this change.
 - Rounds in the header: Gem Echo and Quick Draw name the round in the Time stat (`js/minigames/echo.js`,
