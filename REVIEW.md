@@ -204,12 +204,16 @@ or with `python3 -m http.server 8082`. Then work through the list above and upda
 ## Win banner over the next button (open question for the feel lane)
 
 - [ ] A round that returns 10 times the stake or more shows the big-win banner for about four seconds, and the banner covers the next button. On games whose 10× wins are common (Ace Hunt about one round in 13, High Total and Both High about one in ten), the next round waits for it. Question: should the banner stop blocking input (for example, dismiss on the next press, or show only the amount), or stay as it is? The games lane now follows the 10× rule everywhere; this is for the feel lane to decide. Not checked by a person.
+  - Games lane answer (2026-11-24; facts, not the decision, which stays with the feel lane): the banner is `.bw` in `css/app.css`, `position: fixed; inset: 0; z-index: 70`, so it covers the whole page. `winBanner` in `js/fx.js` closes it on any tap (that tap is used up by the close) and otherwise after 3.8 s. So for up to 3.8 s the next button cannot be pressed.
+  - The options for the feel lane: (a) `pointer-events: none` on `.bw`, so taps pass through and the banner stays as decoration; (b) a shorter timer (about 2 s) on frequent 10× games; (c) keep it as it is. The games lane recommends (a): it keeps the banner and removes the wait, and the games lane has already limited the banner to 10× rounds.
 
 ## Phone-width screenshots of six new games (for a person to look at)
 
 - [ ] `docs/review/longestrun-390.png`, `fourdice-390.png`, `cardrun-390.png`, `acefirst-390.png`, `starpair-390.png`, `vaultkey-390.png`: the first screen of each new game at 390px, two-times pixel density, after a chip is set. The layout is checked by headless overflow only (no sideways scroll at 320px or 390px). Not checked by a person: whether the tiles, coins and the win message read well on a real phone.
 
 ## Gem Rush: sound and the machine (for a person to listen and look)
+
+- [ ] Gem Rush at 1280 x 800 after a win: the page scrolls to the cabinet and the app's sticky header covers the top symbol row (found by the art lane's glare QA, 2026-11-24). The fix belongs to the ui lane's header, not to the machine art.
 
 - [ ] Gem Rush (the first slot in the lobby) on a real speaker or headphones: the ratchet while the reels turn, a different knock as each reel stops, the gem ring and the win sting by size, the star's sparkle, the crown's fanfare. The three tunes (Gem Rush Anthem, Crown Rush, Jackpot Swing) each play on a fresh visit to Gem Rush. Nothing here was listened to by the agent that wrote it.
 - [ ] Gem Rush at 1280 and 390 px: do the HD gems, the curved drums and the gold slab read as a 3D machine and not as clutter? Screenshots from the session are in the art lane notes.
