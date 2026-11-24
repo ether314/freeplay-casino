@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the mine that goes off is readable
+
+- On a lost Mines round the mine that went off showed a pink mark on a red-yellow burst, at 2.4:1 (needs 4.5:1). The burst keeps full brightness and its mark takes dark ink, so the mine that ended the round reads at 6.7:1 or more. The other mines still dim with the rest of the finished round.
+- Change: two rules at the end of `css/scene.css` (`.mn-screen .mn-cell.boom`). The result lines were already above 9:1.
+- Checked: `tools/playtest/draws-check.cjs` (new, with the Keno and Lucky Numbers checks): a lost round and a cash-out on Mines at 390 px, with the result lines and the mine marks measured. Not checked: a tablet width.
+
 ## Art lane: Keno's hit numbers are readable
 
 - The numbers Keno draws as hits were white on green, at 2.7:1 in the middle of the cell (needs 4.5:1). They take a dark green ink now, the same as the green balls under the board (10:1). The hit cells keep their green.

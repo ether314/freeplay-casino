@@ -354,3 +354,7 @@ html .hl-calls { margin-top: 12px; }
 
 /* Keno's hit numbers: white digits on the green gradient measured 2.7:1 at the middle of the cell (needs 4.5:1), so they take a dark green ink, the same as the green balls below the board (which measure 10:1). Found by tools/playtest/draws-check.cjs. */
 .kn-screen .kn-cell.drawn.hit { color: #06240f; text-shadow: none; }
+
+/* Mines: the mine that went off has a red-yellow burst and a pink mark, which measured 2.4:1 (needs 4.5:1). The burst keeps full opacity (the app dims disabled buttons to half, and the rest of a finished round stays dimmed) and its mark takes dark ink. Found by tools/playtest/draws-check.cjs. */
+.mn-screen .mn-cell.boom { opacity: 1; }
+.mn-screen .mn-cell.boom .mn-bomb { color: #2a0410; }
