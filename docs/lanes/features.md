@@ -63,13 +63,11 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Import check.** `importProgress` refuses a file that is not a Freeplay progress export and changes nothing. A valid
-      export takes the larger of each lifetime counter (`stats`, `arcade.plays`, `games`) and never lowers one. Check:
-      `tools/playtest/progress-check.cjs` imports a wrong-format object, then a higher and a lower export, and reads the
-      counters back. No screen change.
-- [ ] **Reset check.** `resetProgress` starts the floor again: XP, history, arcade bests and the day markers clear. It keeps the
-      balance, the limits, the lifetime tallies (`stats`, `games`, `arcade.xp`) and the achievements. Check:
-      `tools/playtest/progress-check.cjs` seeds a save with each, resets, and reads them back. No screen change.
+- [ ] **Level curve check.** `levelFor` and `xpForLevel` agree: from level 2 to 60, `levelFor(xpForLevel(L))` is L and one XP
+      less is L − 1. Check: `tools/playtest/progress-check.cjs` loops over those levels. No screen change.
+- [ ] **Daily rewards check.** Each daily reward pays once a day and not again the same day: the XP daily bonus (25 XP), the
+      chest (10 to 50 XP) and the arcade pick (`PICK_XP`). Check: `progress-check.cjs` claims each twice on one day, and reads
+      the XP after each claim. No screen change.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **The pick note on Gem Pairs' and Quick Draw's results.** Their result lines add `pickNote(r)` from `js/minigames/frame.js`,
@@ -172,6 +170,11 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Import and reset checks (no game change): `tools/playtest/progress-check.cjs` now covers `importProgress` and `resetProgress`
+  (the script now runs 14 checks, all passing). A wrong-format import is refused and changes nothing. A valid export takes the larger
+  counters, never lowers one, and never carries the balance. A reset clears the floor and keeps the balance, the lifetime
+  tallies and the achievements. Proved by breaking the never-lower rule on purpose: the import check failed (rounds 10, not 40),
+  and the file was restored from git. No layout change, so no audit was needed.
 - Damaged saves keep the floor open: a saved pending round cap that is not a valid number is now ignored, not read as 0
   (`js/store.js`, `sanitize`). Before, `Math.floor(null)` made it 0, so the next day's rounds were capped at zero. Checked by
   `tools/playtest/progress-check.cjs`: the damaged-cap checks reproduced the bug before the fix, and all 11 checks pass after
