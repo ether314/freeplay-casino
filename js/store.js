@@ -518,6 +518,7 @@ export function exportProgress() {
     challengeDay: s.challengeDay,
     chestDay: s.chestDay,
     week: s.week,
+    stats: s.stats, // lifetime counters: rounds, days on the floor, picks, chests (a file never lowers them)
   };
 }
 
@@ -545,6 +546,7 @@ export function importProgress(raw) {
   state.dailyBonusDay = [state.dailyBonusDay, clean.dailyBonusDay].filter(Boolean).sort().pop() || null;
   state.challengeDay = [state.challengeDay, clean.challengeDay].filter(Boolean).sort().pop() || null;
   state.chestDay = [state.chestDay, clean.chestDay].filter(Boolean).sort().pop() || null;
+  for (const k of Object.keys(state.stats)) state.stats[k] = Math.max(state.stats[k] || 0, (clean.stats && clean.stats[k]) || 0);
   if (clean.week.start && clean.week.start === state.week.start) {
     for (const k of ['rounds', 'payouts', 'wagered']) state.week[k] = Math.max(state.week[k], clean.week[k]);
     state.week.claimed = [...new Set([...state.week.claimed, ...clean.week.claimed])];
