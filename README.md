@@ -279,9 +279,13 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Coin Pusher | Free play: coins dropped onto a sliding plate; the count is for fun | No return: free play |
 | Gem Breaker | Free play: a breakout game; no tokens are staked | No return: free play |
 | Gem Catch | Free play: a catch game for points and XP | No return: free play |
+| Gem Dig | Free play: three gems hidden in a 5 × 5 field; twelve digs, and a gem scores 30 points | No return: free play |
+| Gem Echo | Free play: repeat a sequence of lit gems; each round adds one, and points are scored per gem | No return: free play |
 | Gem Pairs | Free play: a memory game for points and XP | No return: free play |
 | Gem Stack | Free play: drop gem blocks onto a tower; no tokens are staked | No return: free play |
 | Gem Swap | Free play: a match-three puzzle for points; no tokens are staked | No return: free play. The rules are checked by `node tools/check-swap.mjs` |
+| High Striker | Free play: five swings of a marker; stop it near the middle of the gauge, points only | No return: free play |
+| Lockpick | Free play: crack a three-digit code in at most ten guesses, points only | No return: free play |
 | Lucky Numbers | Free play: pick six numbers from 49; the odds are shown, no prize money | No return: free play. The odds are checked by `node tools/check-lottery.mjs` |
 | Marble Race | Free play: back a marble; the physics decides the order | No return: free play |
 | Pachinko | Free play: drop balls through the pins into seven bins | No return: free play |
