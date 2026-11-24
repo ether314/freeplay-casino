@@ -290,11 +290,20 @@ Review cursor: sixcountboost
 1. **The copy check is in every layout run.** DONE 2026-11-24: `tools/ui/audit.cjs` reports "play money" wording in the copy of the
    lobby and of every game screen (the footer and the play-money page are excluded). Full layout run clean on 246 screens, and a
    negative control (the sentence put back in one note) is reported. Check: the standing layout run keeps it (nothing to do).
-2. **Review lap at 390 px from `plinkoboost`.** Check: `shots --after plinkoboost --count 6 --widths 390`; each first screen looked at;
-   clipped controls, lone-word plaques and misplaced buttons fixed with a measurement or recorded here.
-3. **Keep the copy clean as new games arrive.** Check: at each merge of `main`, the audit's copy check is clean (it runs in the
-   layout audit). A new game that adds "Play money." fails the audit; the fix is the one-sentence removal in its note, as in the
-   sweep above. Recorded here so the games lane sees the rule when it adds games.
+2. **Review lap at 390 px from `plinkoboost`.** DONE 2026-11-24 (dragon tiger, dragon tiger boost, keno, keno boost, mines, mines
+   boost): clean. The Mines three-column row reads well. The keno bulbs sit on the top edge of the first row: the marquee design, left
+   as it is. The printed cursor was `dragontigerboost`; the screens ran to `minesboost`, so the review cursor is `minesboost`.
+3. **Keep the copy clean as new games arrive.** STANDING: at each merge of `main`, the copy check runs in the layout audit. A new game
+   that adds "Play money." fails it; the fix is the one-sentence removal in its note, as in the sweep above. Recorded so the games lane
+   sees the rule when it adds games.
+
+## Section 34 backlog (2026-11-24: the desktop lap continues from `minesboost`; take them in order)
+
+1. **Review lap at 1280 px from `minesboost`.** Check: `shots --after minesboost --count 6 --widths 1280` gives six screens; each first
+   screen is looked at, and any clipped control, lone-word plaque or misplaced button is fixed with a measurement or recorded here.
+2. **The `-2` screens of that lap.** Check: the six screens below the fold of item 1 are looked at (the same bar).
+3. **A full `audit all` after the lap's fixes.** Check: `node tools/ui/audit.cjs all --report FILE` in the background is clean (layout,
+   contrast, keyboard), and the report ends `DONE exit=0`.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -311,6 +320,7 @@ Review cursor: sixcountboost
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 33 done: the phone lap from plinkoboost (six screens) is clean; the copy check is standing in the layout audit. Review cursor is minesboost. Section 34 written (the desktop lap continues, its below-the-fold screens, and a full audit).
 - 2026-11-24: Section 32 item 2 done: the 1280 px lap from scratchboost (six screens): eight games from main carried "Play money." again; swept. Audit: a copy check for "play money" in the lobby and every game screen (footer and play-money page excluded), negative control caught. Full layout audit clean on 246 game screens and the lobby. Section 33 written (the review lap from plinkoboost; the copy check stays in every run).
 - 2026-11-23: Section 20 done. Review lap 24 (lucky5boost, overunderboost, samecolor, samecolorboost, sixcount, sixcountboost; 390 px): clean. Full `all` at the default widths: clean (244 layout, 492 contrast, 245 keyboard). Measured at 1024 by 900 px: the primary action of dice, coin flip, over or under, mines and dragon tiger is above the fold; blackjack's Deal was 49 px below it. Fixed: the blackjack 3D table's width is also limited by the height left for the header and bet panel (`body .felt.is3d` in `css/app.css`, 4:3 kept). Deal is at 874 px on a 900 px screen, 694 on 720 px; phones are unchanged (the table stays at full width there). Audit clean on blackjack and roulette at 320, 390 and 1024 px. Section 21 written.
 - 2026-11-24: Section 32 item 1 done: the 390 px lap from hilo (six screens). Fixed: Mines' three mine counts on three columns (no lone "10 mines"), and a 12px gap above the High-Low Deal row. Layout audit clean on 246 game screens and the lobby. Review cursor is scratchboost.
