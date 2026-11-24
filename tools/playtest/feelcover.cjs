@@ -83,7 +83,8 @@ async function playOne(browser, base, id) {
     if (id === 'keno') await page.locator('button', { hasText: 'Quick pick' }).first().click({ timeout: 1500 }).catch(() => {});
     // Four Faces needs four faces picked before the roll (item 194: it had one, so the roll never ran); the four faces are the same each round
     if (id === 'fourfacesboost' || id === 'fourfaces') {
-      for (const face of ['⚀', '⚁', '⚂', '⚃']) await page.locator('#main button', { hasText: face }).first().click({ timeout: 800 }).catch(() => {});
+      // dispatched in the page (item 195): a Playwright click can time out under load and leave the round unstarted
+      for (const face of ['⚀', '⚁', '⚂', '⚃']) await page.locator('#main button', { hasText: face }).first().evaluate((el) => el.click()).catch(() => {});
     }
     for (const label of ACTIONS) {
       const btn = page.locator('button', { hasText: new RegExp('^\\s*' + label + '\\s*$', 'i') }).filter({ hasNot: page.locator('[disabled]') }).first();
@@ -104,7 +105,7 @@ async function playOne(browser, base, id) {
     // coin pusher pays only when the plate pushes three coins at once, so drop several a round
     // Edge Walk needs an edge picked before its Walk button is enabled (item 194: the driver had no step for it)
     if (id === 'edgewalk' || id === 'edgewalkboost') {
-      await page.locator('#main button.ew-pick').first().click({ timeout: 800 }).catch(() => {});
+      await page.locator('#main button.ew-pick').first().evaluate((el) => el.click()).catch(() => {});
       await page.waitForTimeout(150);
     }
     if (id === 'coinpusher') for (let c = 0; c < 8; c++) await page.locator('#main button', { hasText: 'Drop a coin' }).first().click({ timeout: 300 }).catch(() => {});

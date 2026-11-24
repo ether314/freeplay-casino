@@ -65,7 +65,7 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 195: `feelcover.cjs`'s clicks time out under twelve jobs (Four Faces showed a false gap); dispatch them, then recheck at twelve.
+- Item 196: Bingo leaves the coverage's exempt list: a completed line glows now (item 185), so the driver should see it.
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -953,9 +953,15 @@ Open, in order:
     picks four, and Walk is in its action list). A false gap for Four Faces came from running batch 4 at twelve jobs: its clicks timed out
     under load (item 195). Batches at twelve jobs (1, 2, 5, 6) passed with no gaps; batches at six (3, 4, 7 to 10) passed too.
 
-195. OPEN: `feelcover.cjs` clicks with a timeout of 800 ms, and under twelve jobs a click can miss its time (Four Faces, batch 4: a false
-    gap). Check: the driver's steps use dispatched clicks (as the newer checks do: `el.click()` in the page), and batch 4 at twelve jobs
-    shows no gap for Four Faces, or the runs stay at six jobs and say so in the Glow pass section.
+195. DONE (2026-11-24): the coverage driver's Four Faces and Edge Walk steps use clicks dispatched in the page, so a slow page cannot
+    make them miss. Batch 4 (with Four Faces) at twelve jobs: no gap, and Four Faces shows its sounds and glows (`cover-prog-4`, 129 s).
+    One run at twelve jobs, so the flake is cured for this batch, not proven; the other steps still use the 800 ms click, and a gap at
+    twelve jobs should be rerun at six before it is counted.
+
+196. OPEN: Bingo leaves the coverage's exempt list (`BY_DESIGN` in `tools/playtest/feelcover.cjs`, the line that says "a card has no
+    loss"). A completed line now glows and throws the coin burst (item 185), so the driver should see a win. Check: `GAMES=bingo node
+    tools/playtest/feelcover.cjs` shows at least one win glow and a round sound on the route, and the exempt entry is removed (with the
+    line's reason kept in the notes). The driver presses Auto call or Call until a line, as bingoline.cjs does.
 
 ## Changes to goal
 
