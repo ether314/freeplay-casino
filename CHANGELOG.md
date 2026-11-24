@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush cabinet frame is sharper on 3x phones
+
+- The gold frame was drawn at 1.57 device pixels per picture pixel on a 3x phone, so its edges were enlarged and soft there. The frame is re-rendered at 624 px (it was 480) and its border slice moves from 46 to 60, so it is 1.20 device pixels per picture pixel at 3x.
+- Change: `tools/assets/gemrush-frame.py` (the render size), `assets/machine/gemrush-frame.png` and `.webp` (51 KB, was 36 KB), `css/scene.css` (the border-image slice, one number and its comment: the UI lane's file, a minimal change), and the new `tools/playtest/machine-pixels.cjs`, which reads each cabinet picture's device pixels per image pixel at any width and density.
+- Checked: `machine-pixels.cjs` at 390 px and 3x: the frame 1.20, and the window bezel 0.77, plaque 0.95 and logo 0.43 unchanged. `gem-rush-machine.cjs` and `bulb-ring.cjs` pass. Slots first load 1,279 KB, budget 1,360 KB.
+- Not checked: how the frame looks by eye on a 3x phone. The reel velvet (1.67), the spin button (1.61) and the portrait stage (1.83) are over the limit too; they are the next items in the lane's notes.
+
 ## Art lane: the Gem Rush bulb ring sits round the outside of the cabinet
 
 - The cabinet's marquee bulbs were drawn about 20 px inside the gold frame. The ring is placed from the frame's padding box, which sits 24 px inside the border, and its inset ignored that border. The ring is 15 px outside the frame now, and the bulbs run round its outside at every width checked.
