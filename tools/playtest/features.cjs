@@ -1049,6 +1049,15 @@ const scenarios = {
     t.check('a 120 best on Gem Pairs names 8 attempts', pill === 'Best 120 · 8 attempts', pill);
   },
 
+  async stackpill(t) {
+    // Stack Tower's best pill names its unit: a best of 12 reads "Best 12 slabs"; Whack-a-Gem keeps "Best 42".
+    const page = await t.page({ seed: { arcade: { best: { stack: 12, whack: 42 }, plays: 2, counts: { stack: 1, whack: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/');
+    const pill = async (id) => ((await page.locator(`a.tile[href="#/${id}"] .tile-best`).textContent()) || '').trim();
+    t.check('Stack Tower\'s pill names its slabs', (await pill('stack')) === 'Best 12 slabs', await pill('stack'));
+    t.check('Whack-a-Gem still shows "Best 42"', (await pill('whack')) === 'Best 42', await pill('whack'));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
