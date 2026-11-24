@@ -35,9 +35,13 @@ export function mount(root, ctx) {
 
   // The attempts so far, beside the score: each extra attempt costs a little, so the count is what the score is made of.
   const attemptsText = (n) => `${n} ${n === 1 ? 'attempt' : 'attempts'}`;
-  const attemptsEl = h('p', { class: 'gp-attempts muted small', text: attemptsText(0) });
   const grid = h('div', { class: 'gp-grid' });
-  fr.board.append(attemptsEl, grid);
+  fr.board.append(grid);
+  // The attempt count lives in the HUD's Time stat, so the board has no extra line.
+  const setAttempts = (n) => {
+    fr.time.textContent = attemptsText(n);
+  };
+  setAttempts(0);
 
   let cards = [];
   let open = [];
@@ -57,7 +61,7 @@ export function mount(root, ctx) {
     if (open.length < 2) return;
     attempts += 1;
     fr.score.textContent = String(scoreFor(attempts));
-    attemptsEl.textContent = attemptsText(attempts);
+    setAttempts(attempts);
     busy = true;
     const [a, b] = open;
     if (a.sym === b.sym) {
@@ -97,7 +101,7 @@ export function mount(root, ctx) {
     open = [];
     matched = 0;
     attempts = 0;
-    attemptsEl.textContent = attemptsText(0);
+    setAttempts(0);
     busy = false;
   }
 

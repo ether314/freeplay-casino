@@ -1905,7 +1905,8 @@ const scenarios = {
     await cards.nth(0).click();
     await cards.nth(other).click();
     await page.waitForTimeout(1200);
-    t.check('one wrong pair shows "1 attempt"', ((await page.locator('.gp-attempts').textContent()) || '').trim() === '1 attempt', await page.locator('.gp-attempts').textContent());
+    t.check('one wrong pair reads "1 attempt" in the Time stat', ((await page.locator('.mg-time').textContent()) || '').trim() === '1 attempt', await page.locator('.mg-time').textContent());
+    t.check('the board has no separate attempts line', (await page.locator('.gp-attempts').count()) === 0);
   },
 
   async qdround(t) {
@@ -1987,9 +1988,10 @@ const scenarios = {
   },
 
   async hudtime(t) {
-    // A game with no timer hides its empty Time stat, so Score and Best share the row. Whack-a-Gem keeps all three.
+    // A game with no timer or counter hides its empty Time stat, so Score and Best share the row. Whack-a-Gem keeps all three.
+    // (Gem Pairs now puts its attempt count in the Time stat, so Quick Draw is the no-counter game here.)
     const memory = await t.page();
-    await open(memory, t.base, '#/memory');
+    await open(memory, t.base, '#/reaction');
     t.check('a game with no timer hides the empty Time stat', !(await memory.locator('.mg-time').locator('xpath=..').isVisible()));
     const whack = await t.page();
     await open(whack, t.base, '#/whack');
