@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's window flashes on a big win
+
+- On a big win (ten times the bet or more, the rumble's trigger) the gold window bezel brightens, four times over half a second. Off under reduced motion.
+- Change: `css/motion.css` (the flash and its reduced-motion guard), `tools/playtest/gem-rush-machine.cjs` (the check).
+- Checked: `tools/playtest/gem-rush-machine.cjs` reads the flash on a big win; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean.
+
 ## Art lane: Gem Rush has a phone stage
 
 - At phone widths (600 px and below) the crystal backdrop is a tall picture (`tools/assets/gemrush-stage.py portrait`, `assets/machine/stage-gem-portrait.png`), so the crystals still frame the cabinet. The lower part of the stage has a darker band, so the tagline keeps its contrast.
@@ -1039,6 +1045,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Five Card Aces Boost** (table, cards): two aces pay 19.15:1, three 106.15:1 and four 1,590.91:1 on the boost (18, 100 and 1,500 on the base), the closest two-decimal pays to 102%. The return is 102.0008%, exact over all 2,598,960 hands (`tools/simulate-aces5.mjs`, which now prints both).
 - **Five Card Deal Boost** (table, cards): the best hand pays on a scale 1.0605 times the base (jacks or better pair 2.18:1, straight flush 530.36:1). Closest two-decimal pays to 102%: 101.999954%, shown as 102.0000%, exact over all 2,598,960 hands (`tools/simulate-fivecard.mjs`, which now prints both).
 - **Dragon Tiger Boost** (table, cards): the higher card pays 1.13:1 for the boost (1:1 on the base), a tie still returns half the stake. The closest two-decimal pay to 102%: 102.1538%, exact over the 13 ranks (`tools/simulate-dragon.mjs`, which now prints both).
+- **High-Low Boost** (table, cards): the higher-or-lower payout set for a 102% return on every call, ties counted in: (1.02 − P(tie)) / P(win). Exact on every rank and call, 102.0000% (`tools/simulate-hilo.mjs`, which now prints both). High-Low and its boost share one screen, and the odds moved to js/games/hilo-math.js.
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).

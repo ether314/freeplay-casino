@@ -7,28 +7,30 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { RTP, odds, payoutFor } from './hilo-math.js';
 
-export const RTP = 0.96;
 const CHIPS = [100, 500, 1000, 5000];
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 const SUITS = ['♠', '♥', '♦', '♣'];
 const PAUSE_MS = 650;
-
-/** Exact odds for a call on current rank r (1..13). Returns { pWin, pTie, mult } where mult is the total return on a win. */
-export function odds(r, call) {
-  const pTie = 1 / 13;
-  const pWin = call === 'higher' ? (13 - r) / 13 : (r - 1) / 13;
-  return { pWin, pTie, mult: pWin > 0 ? (RTP - pTie) / pWin : 0 };
-}
-/** Units returned for a stake on a win. */
-export const payoutFor = (stake, r, call) => Math.floor(stake * odds(r, call).mult);
 
 function cardEl(rank, suit, cls = '') {
   const red = suit === '♥' || suit === '♦';
   return h('div', { class: 'hl-card ' + cls + (red ? ' red' : '') }, h('span', { class: 'hl-r', text: RANKS[rank - 1] }), h('span', { class: 'hl-s', text: suit }));
 }
 
+/** The base game: every call returns 96% with ties counted in. */
 export function mount(root, ctx) {
+  return mountHiLo(root, ctx, {
+    rtp: RTP,
+    title: 'High-Low',
+    subtitle: '96% return · ties push',
+    note: 'Call higher or lower than your card. Equal ranks push. The odds shown are exact, so every call returns 96% on average, ties included.',
+  });
+}
+
+/** Shared by High-Low (96%) and its player-favored variant: same cards and rule, different return target and labels. */
+export function mountHiLo(root, ctx, { rtp, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -64,8 +66,8 @@ export function mount(root, ctx) {
     dealBtn.disabled = bet < MIN_BET;
     higherBtn.hidden = lowerBtn.hidden = !playing;
     if (playing) {
-      const hi = odds(current.rank, 'higher');
-      const lo = odds(current.rank, 'lower');
+      const hi = odds(current.rank, 'higher', rtp);
+      const lo = odds(current.rank, 'lower', rtp);
       higherMult.textContent = hi.pWin ? hi.mult.toFixed(2) + '×' : 'no chance';
       lowerMult.textContent = lo.pWin ? lo.mult.toFixed(2) + '×' : 'no chance';
       higherBtn.disabled = hi.pWin === 0;
@@ -94,7 +96,7 @@ export function mount(root, ctx) {
   async function call(side) {
     if (!current || busy) return;
     const { rank, stake } = current;
-    const o = odds(rank, side);
+    const o = odds(rank, side, rtp);
     if (!o.pWin) return;
     busy = true;
     higherBtn.disabled = lowerBtn.disabled = true;
@@ -116,7 +118,7 @@ export function mount(root, ctx) {
       kind = 'push';
       text = `Same rank. Push, your ${fmt(stake)} is back.`;
     } else if (won) {
-      ret = payoutFor(stake, rank, side);
+      ret = payoutFor(stake, rank, side, rtp);
       kind = 'win';
       text = `${RANKS[r2 - 1]}! You win ${fmt(ret - stake)}.`;
     } else {
@@ -151,11 +153,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game hilo' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'High-Low' }), h('span', { class: 'muted small', text: '96% return · ties push' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       table,
       h('div', { class: 'hl-calls' }, lowerBtn, dealBtn, higherBtn),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn))),
-      h('p', { class: 'hint', text: 'Call higher or lower than your card. Equal ranks push. The odds shown are exact, so every call returns 96% on average, ties included.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
