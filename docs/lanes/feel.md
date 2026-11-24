@@ -737,9 +737,9 @@ Open, in order:
 159. OPEN: the big-win amount is not crossed by coins. Decide between the banner above the shower (a z-index in `css/motion.css`, the feel lane's
     file, which sits after `app.css`) and the current order. Check: a screenshot at 390 px a second into a 10x shower shows the amount whole; the
     decision is written here either way.
-160. OPEN: the listening-review items for this section are complete. Each new item in REVIEW.md's Sound section names what to judge; check that
-    `REVIEW.md` still has one unchecked line for each of: the new music loops, the payout rattle, the arcade results, and the Gem Stack landing
-    sound (now a coin, item 154). Check: the four lines exist, and none is ticked.
+160. DONE (2026-11-23): the listening-review items are complete. REVIEW.md's Sound section has an unchecked line for each new cue: the music loops, the
+    Hold & Win payout rattle, the arcade results, and the memory, Gem Stack and Gem Swap glows. The Gem Stack line now says the landing plays a coin
+    (item 154). None is ticked.
 
 ## Changes to goal
 
