@@ -1496,7 +1496,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 1. **Review lap at 390 px from `horsesboost`.** DONE 2026-11-24 (baccarat, baccaratboost, sicbo, sicboboost, threecard, threecardboost): clean. The printed cursor is `sicboboost`. Check, as written: `shots --after horsesboost --count 6 --widths 390 --out <scratchpad>/lap120`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, value past its tile, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap`, and a Range measure of stat values are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from `sicboboost`.** DONE 2026-11-24 (craps, crapsboost, repeatroll, repeatrollboost, topdie, topdieboost): clean. The printed cursor is `crapsboost`. Check, as written: the same bar at desktop width, with the same measures first.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 36 (the last full run was after laps 30).
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). DONE 2026-11-24 after laps 35: ALL clean on the settled tree (layout 278 screens, contrast 560, keyboard 279; DONE exit=0), run alone with one wait for its exit.
 
 ## Laps backlog 34 (2026-11-24: the laps continue from `scratchboost`, the cursor the last desktop lap printed; take them in order)
 
@@ -1615,6 +1615,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Log (one line per pass)
 
+- 2026-11-24: full audit alone after laps 35: ALL clean (layout 278, contrast 560, keyboard 279; DONE exit=0). Laps backlog 36 is next, from `crapsboost`.
 - 2026-11-24: Laps backlog 32 item 2 done: the 1280 px lap from `crash` (crashboost, greed, pride, gemrush, vaultboost, wrath): clean, no change; printed cursor `wrath`. Item 3 (a full `audit all` alone) is due after laps 33, so it stays open in block 32.
 - 2026-11-24: Laps backlog 32 item 1 done: the 390 px lap from `letitrideboost` (edgewalk, edgewalkboost, roulette, rouletteboost, dice, crash): clean, no change; printed cursor `crash`. Item 2 (the 1280 px lap from `crash`) runs next.
 - 2026-11-24: Laps backlog 30 complete (item 3: full `audit all` alone in the background, clean: layout 278, contrast 560, keyboard 279; DONE exit=0). Code change: the new `tools/ui/arcade-hud.cjs` measures each arcade stat's text extent (a box measure cannot see overflow, because the value is stretched to its box). It found Gem Pairs' "120 of 120" running out of its box; main already had a fix (4.1vw, 2px tile padding, css/app.css), which I kept over mine. Clean on nine routes at 320, 344, 359, 360, 390, 430, 480 px; the positive control is reported; the layout audit is clean on the nine routes at 320 and 390 px. Laps backlog 30 is complete.
