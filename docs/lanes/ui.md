@@ -38,12 +38,10 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 19 backlog, 2026-11-23 (the lap-and-audit sections; each item names its check)
 
-1. **Review lap 22 from `pickbox`** (the same check as the standing item 2: `shots --after pickbox --count 6`).
-2. **The lobby at 390 px, after the casino look.** Check: `shots --ids lobby --widths 390 --folds 3`: the tile titles, the badges
-   and the PLAY buttons sit inside their frames, and the filter chips do not leave a lone chip on the last row.
-3. **Full audit at 320 px.** Check: `node tools/ui/audit.cjs all --widths 320 --report FILE` is clean, or each finding is fixed.
+1. **Review lap 23 from `reddogboost`** (the same check as the standing item 2: `shots --after reddogboost --count 6`).
+2. **Full audit at 320 px.** Check: `node tools/ui/audit.cjs all --widths 320 --report FILE` is clean, or each finding is fixed.
 
-Review cursor: pickbox
+Review cursor: reddogboost
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -208,6 +206,7 @@ Review cursor: pickbox
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 22 (lucky5, pickboxboost, reddog, reddogboost, tripleboost, twodice; 390 px): clean. Cursor moved to `reddogboost`. The lobby at 390 px after the casino look (section 19 item 2, done): the tiles, badges, ENTER buttons and hero sit inside their frames; one fault: the filter chips left "Free play · 18" alone on the last row. Fixed: on phones the chips are a two-column grid with "All games" on its own full-width line, so the other four fill two rows (`.filters` in the 480 px block, `css/app.css`), and `.filter { text-wrap: balance }`. Quick lobby audit clean at 320, 390 and 768 px. Note for the future: the grid assumes an odd number of filters with "All games" first; a sixth filter needs this rule rechecked.
 - 2026-11-23: Full `all` at the default widths, repeated: clean (layout 240 screens, contrast 482, keyboard 241). The Envy tagline fix (`css/scene.css`) holds. Section 18 done; section 19 written. Review cursor back at `pickbox`.
 - 2026-11-24: Section 23 done: the tablet top bar keeps 36 to 40 px buttons (decided: WCAG AA is 24 px; the audit's 44 px is the phone rule), with the menu button now 36 px minimum between 561 and 1100 px; the 768 px bar is two visible rows with nothing clipped; the 1024 px bar is one row. Layout audit clean on 241 game screens and the lobby.
 - 2026-11-24: Section 22 done: the footer's Play money link was 89 by 16 px (an inline link the tap audit skips); it is now 113 by 44 px. The audit covers `#/play-money` (sideways scroll at five widths, tap targets at the phone widths), with a negative control. Layout audit clean on 240 game screens and the lobby. Section 23 written (the tablet top bar).
