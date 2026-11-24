@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Double Ace Boost',
     subtitle: 'Two cards · 102% return',
-    note: 'Two cards. Both aces (12 of 2,652 ordered pairs) pay 224.42 to 1 on your stake, with the stake back. Anything else loses. The return is 102% on average. Play money.',
+    note: 'Two cards. Both aces (12 of 2,652 ordered pairs) pay 224.42 to 1 on your stake, with the stake back. Anything else loses. The return is 102% on average.',
   });
 }
