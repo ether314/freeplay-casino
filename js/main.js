@@ -185,7 +185,7 @@ import * as twin from './games/twin.js';
 import * as twinBoost from './games/twin-boost.js';
 import * as twoReel from './games/tworeel.js';
 import * as twoReelBoost from './games/tworeel-boost.js';
-import * as neighbour from './games/neighbour.js';
+import * as neighbor from './games/neighbour.js';
 import * as neighbourBoost from './games/neighbour-boost.js';
 import * as allDifferent from './games/alldiff.js';
 import * as allDifferentBoost from './games/alldiff-boost.js';
@@ -368,8 +368,8 @@ const GAMES = [
   { id: 'twinboost', name: 'Twin Cards Boost', cat: 'bonus', blurb: 'Player-favored · two cards · same rank pays 16.34× · 102% return', mod: twinBoost, art: lobby.artTwin },
   { id: 'tworeel', name: 'Twin Reels', cat: 'slots', blurb: 'Two reels · one line · matching pair wins · 96% return', mod: twoReel, art: lobby.artTwoReel },
   { id: 'tworeelboost', name: 'Twin Reels Boost', cat: 'bonus', blurb: 'Player-favored · two reels · 102% return', mod: twoReelBoost, art: lobby.artTwoReel },
-  { id: 'neighbour', name: 'Neighbour Dice', cat: 'table', blurb: 'Two dice · faces one apart win 2.46× · 96% return', mod: neighbour, art: lobby.artNeighbour },
-  { id: 'neighbourboost', name: 'Neighbour Dice Boost', cat: 'bonus', blurb: 'Player-favored · two dice · faces one apart · 102% return', mod: neighbourBoost, art: lobby.artNeighbour },
+  { id: 'neighbour', name: 'Neighbor Dice', cat: 'table', blurb: 'Two dice · faces one apart win 2.46× · 96% return', mod: neighbor, art: lobby.artNeighbour },
+  { id: 'neighbourboost', name: 'Neighbor Dice Boost', cat: 'bonus', blurb: 'Player-favored · two dice · faces one apart · 102% return', mod: neighbourBoost, art: lobby.artNeighbour },
   { id: 'alldiff', name: 'All Different', cat: 'table', blurb: 'Three dice · three different faces win 0.73× · 96% return', mod: allDifferent, art: lobby.artThreeDice },
   { id: 'alldiffboost', name: 'All Different Boost', cat: 'bonus', blurb: 'Player-favored · three dice · three different faces pay 0.84× · 102% return', mod: allDifferentBoost, art: lobby.artThreeDice },
   { id: 'redfive', name: 'Red Five', cat: 'table', blurb: 'Five cards · four or five reds pay · 96% return', mod: redFive, art: lobby.artRedFive },
