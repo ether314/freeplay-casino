@@ -107,6 +107,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Arcade bests total: "Bests add up to 342 points." under the totals line, summing the points-scoring bests (slabs left
+  out; nothing with no bests) (`js/features/arcade.js`). Checked by `features.cjs` (bestsadd)
 - Play count on Most played: "Most played: Whack-a-Gem · 9 plays" on the lobby card (`js/features/progress.js`). Checked
   by `features.cjs` (mostplayed). Full check: 339 checks pass after this change.
 - Today's pick in the Arcade table: the pick's row carries a "Today's pick" tag (`js/features/arcade.js`,
