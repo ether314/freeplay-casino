@@ -199,7 +199,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 320 px: the track wraps as five steps and then +1 and +2, the games lane's note in REVIEW.md with this width added. The picks and the stakes read clearly. Decision: keep the picture; the track layout is theirs.)
 - [x] (done 2026-11-24, by eye at 320 px: the two picks, the You and House lanes with their totals, the die slot and the chips read clearly. Decision: keep Dice Race at 320 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the three dice read clearly and the numbers 1 to 6 sit above the pays. The title breaks at its hyphen and one pays pill wraps unevenly; both are the games lane's, recorded in REVIEW.md. Decision: keep the picture.)
-- [ ] Two From the Bag at 320 px, by eye: the draw circles and the three picks at the narrowest width (`tools/ui/audit.cjs shots --ids twobag --widths 320 --count 1`). Read the picks and the draw slots, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 320 px: the three picks and their returns read clearly, and the chips and Draw sit below. The draw slots are the games lane's, already in REVIEW.md. Decision: keep Two From the Bag at 320 px.)
 - [ ] Roll and Flip at 320 px, by eye: the die, the coin slots and the picks at the narrowest width (`tools/ui/audit.cjs shots --ids rollflip --widths 320 --count 1`). Read the die and the coins against the picks, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
