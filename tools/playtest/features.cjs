@@ -935,6 +935,26 @@ const scenarios = {
     t.check('no plays shows "All games: 0 plays."', ((await none.locator('.pg-bests-total').textContent()) || '').trim() === 'All games: 0 plays.');
   },
 
+  async weeksort(t) {
+    // The This week heading sorts by this week's plays: Stack Tower (4) first, then the zero-play games in list order (Gem Pairs).
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, xpClaimed: 0, games: ['whack', 'stack'], plays: { whack: 1, stack: 4 }, claimed: [] } } });
+    await open(page, t.base, '#/arcade');
+    const first = () => page.locator('.pg-arcade tbody tr').first().getAttribute('data-id');
+    await page.locator('button.arcade-sort[data-key="week"]').click();
+    t.check('the first click puts this week\'s most played game first', (await first()) === 'stack', String(await first()));
+    await page.locator('button.arcade-sort[data-key="week"]').click();
+    t.check('a second click reverses it: the first game with no plays this week comes first', (await first()) === 'memory', String(await first()));
+  },
+
+  async arcadechest(t) {
+    // The Arcade page's header names what a daily chest pays, read from the store's limits.
+    const page = await t.page();
+    await open(page, t.base, '#/arcade');
+    const line = ((await page.locator('.arcade-chest').textContent()) || '').trim();
+    t.check('the Arcade page says daily chests pay 10 to 50 XP', line === 'Daily chests pay 10 to 50 XP.', line);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1644,7 +1664,7 @@ const scenarios = {
     await open(page, t.base, '#/progress');
     const line = ((await page.locator('.pg-ach-groups').textContent()) || '').trim();
     t.check('three Arcade unlocks show "Arcade 3 of 15"', line.includes('Arcade 3 of 15'), line);
-    t.check('the other groups show none, Floor out of 11', line.includes('Floor 0 of 11') && line.includes('Daily 0 of 6') && line.includes('Weekly 0 of 1') && !line.includes('Other'), line);
+    t.check('the other groups show none, Floor out of 13', line.includes('Floor 0 of 13') && line.includes('Daily 0 of 6') && line.includes('Weekly 0 of 1') && !line.includes('Other'), line);
   },
 
   async picktile(t) {
@@ -1894,6 +1914,44 @@ const scenarios = {
     const page = await t.page({ seed: { arcade: { best: { lockpick: 80 }, plays: 1, counts: { lockpick: 1 } } } });
     await open(page, t.base, '#/lockpick');
     t.check('a best of 80 reads "80 (3 guesses)" before any play', ((await page.locator('.mg-best').textContent()) || '').trim() === '80 (3 guesses)', await page.locator('.mg-best').textContent());
+  },
+
+  async daysonfloor(t) {
+    // Each new local day the floor is opened adds one day on the floor. Seeded five with today's day shows five; seeded five with an
+    // older day shows six once the floor opens.
+    const pad = (n) => String(n).padStart(2, '0');
+    const d = new Date();
+    const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const same = await t.page({ seed: { day: today, stats: { days: 5 } } });
+    await open(same, t.base, '#/progress');
+    t.check('the same day adds nothing: 5 days on the floor', ((await same.locator('.pg-days').textContent()) || '').trim() === '5 days on the floor.', await same.locator('.pg-days').textContent());
+    const older = await t.page({ seed: { day: '2020-01-01', stats: { days: 5 } } });
+    await open(older, t.base, '#/progress');
+    t.check('a new day adds one: 6 days on the floor', ((await older.locator('.pg-days').textContent()) || '').trim() === '6 days on the floor.', await older.locator('.pg-days').textContent());
+  },
+
+  async floorcard(t) {
+    // The lobby card names the days on the floor, the same count the Progress page gives.
+    const pad = (n) => String(n).padStart(2, '0');
+    const d = new Date();
+    const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const page = await t.page({ seed: { day: today, stats: { days: 12 } } });
+    await open(page, t.base, '#/');
+    t.check('the lobby card says 12 days on the floor', ((await page.locator('.pg-floor').textContent()) || '').trim() === '12 days on the floor.', await page.locator('.pg-floor').textContent());
+  },
+
+  async daysach(t) {
+    // Week on the floor (seven days) and Month on the floor (thirty days): six days shows "6 of 7 days" and does not unlock.
+    const seven = await t.page({ seed: { stats: { days: 7 } } });
+    await open(seven, t.base, '#/progress');
+    const got = (await state(seven)).achievements || {};
+    t.check('seven days unlock Week on the floor', !!got['days-7'] && !got['days-30'], JSON.stringify(Object.keys(got)));
+    const six = await t.page({ seed: { stats: { days: 6 } } });
+    await open(six, t.base, '#/progress');
+    t.check('six days do not, and the page shows 6 of 7 days', !((await state(six)).achievements || {})['days-7'] && ((await six.locator('.pg-achs').textContent()) || '').includes('6 of 7 days'));
+    const thirty = await t.page({ seed: { stats: { days: 30 } } });
+    await open(thirty, t.base, '#/');
+    t.check('thirty days unlock Month on the floor', !!((await state(thirty)).achievements || {})['days-30']);
   },
 
   async dailybonus(t) {

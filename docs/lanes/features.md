@@ -1,5 +1,7 @@
 # Lane: features
 
+Usage figures: five-hour figure: not visible; weekly figure: not visible (checked 2026-11-24, this session has no usage display).
+
 ## Goal
 
 Give players reasons to come back. Small skill or arcade mini-games, plus platform features: achievements, a player
@@ -28,6 +30,24 @@ The lane's own check is `node tools/playtest/features.cjs` (16 scenarios, 72 che
 every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and add a scenario for each new feature.
 `BREAK=best node tools/playtest/features.cjs` must fail: it proves the check still notices a broken store.
 
+## Usage limits (five-hour and weekly)
+
+The shared rule is in `docs/lanes/README.md` ("Usage limits: stop at 98%"). This lane follows it as written, with these
+specifics:
+
+- Read the five-hour figure and the weekly figure before each new backlog item and again before each push. If a figure is
+  not visible, write "five-hour figure: not visible" (or "weekly figure: not visible") at the top of this file and keep
+  working; do not stop on a guess.
+- At 98% of either figure, finish the step in hand, then: write this file (what shipped, the backlog as it stands, what
+  was in flight); create `.claude/USAGE-PAUSE` whose first line is `limit: five-hour` or `limit: weekly`, then the time
+  stopped, then `reset: <time>` if the display gives one, otherwise `reset: unknown`; commit and ship with
+  `node tools/lane/ship.cjs`.
+- Schedule the restart with a scheduled message to this session at the reset time, or five hours after the stop when no
+  reset time is shown. The message reads: "Read the Usage limits section of docs/lanes/features.md; check the figure the
+  pause file names; if it is below 98%, delete `.claude/USAGE-PAUSE`, ship that, and continue from the Backlog."
+- While the pause file exists, do no work. When the restart message arrives and the named figure is still at 98% or not
+  visible, leave the file in place and schedule the next check in 30 minutes.
+
 ## Design rules this lane keeps
 
 - Mini-games and the daily bonus pay **XP and arcade points, never dollar tokens**. Tokens keep their one daily top-up
@@ -47,10 +67,18 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Arcade table sort by this week's plays.** A "This week" heading sorts the rows by this week's plays. Check: seeded week plays
       of 4 for stack and 1 for whack put Stack Tower first after one click, and Whack-a-Gem first after the second.
+- [ ] **Days on the floor on the lobby card.** The card's progress line adds the count: "12 days on the floor". Check: seeded
+      `stats.days` of 12 with today's day shows "12 days on the floor" on the card.
+- [ ] **Last five cell links to the chart of scores.** The Last five cell's scores link to the game's own screen. Check: each
+      score in the whack row is a link to `#/whack`.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
+
+- The lane stops at 98% of the five-hour limit as well as the weekly one, and restarts when that five-hour window resets
+  (requested by the owner, 2026-11-24). The restart is a scheduled message to the session, so a stop does not depend on a
+  person. A figure this session cannot see is never guessed at, so the lane keeps working until the figure is visible.
 - Last five, empty and clear recent scores: `main` shipped both while this lane had "No scores yet" in progress. The
   cell text is the same on both sides, and there is one `lastfiveempty` scenario (main's), so the duplicate check is gone.
 - Checks that read XP totals must not depend on today's date. The daily pick changes every day and pays 10 XP, so a check
@@ -113,6 +141,17 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Week on the floor and Month on the floor: achievements for seven and thirty days on the floor, in the Floor group
+  (`js/features/achievements.js`). Checked by `features.cjs` (daysach; the group line now says Floor 0 of 13). Full check:
+  438 checks pass after this change.
+- Chest range on the Arcade page: "Daily chests pay 10 to 50 XP." in the Arcade header, read from the store's limits
+  (`js/features/arcade.js`). Checked by `features.cjs` (arcadechest)
+- Days on the lobby card: "12 days on the floor." in the progress block (`floorLine` in `js/features/progress.js`).
+  Checked by `features.cjs` (floorcard) and the layout audit (clean, 259 game screens and the lobby). Full check: 434 checks pass.
+- Arcade table sort by this week's plays: a This week column, sorted by the week's plays (most first, then fewest)
+  (`js/features/arcade.js`, `js/store.js`). Checked by `features.cjs` (weeksort)
+- Days on the floor: the Progress page counts each new local day the floor is opened (`stats.days`, rollover in
+  `js/store.js`; line in `js/features/progress.js`). Checked by `features.cjs` (daysonfloor). Full check: 433 checks pass.
 - Average per chest: "Chests have paid 96 XP, 32 a chest." on the Progress page (`chestXpText` in
   `js/features/progress.js`). Checked by `features.cjs` (chestxp). Full check: 431 checks pass after this change.
 - Next level in the level-up toast: "Level 2 · Newcomer. 75 XP to level 3." (`js/features/achievements.js`). Checked by

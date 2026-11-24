@@ -45,4 +45,6 @@ run bannerduck node tools/playtest/bannerduck.cjs
 run choicestick node tools/playtest/choicestick.cjs
 run duckdialog node tools/playtest/duckdialog.cjs
 run showertaps node tools/playtest/showertaps.cjs
+run levelchime node tools/playtest/levelchime.cjs
+run idlequiet  node tools/playtest/idlequiet.cjs
 exit $fail

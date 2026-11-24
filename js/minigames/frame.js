@@ -14,7 +14,7 @@ export function frame({ title, rules }) {
   const el = h(
     'section',
     { class: 'mg', 'aria-label': title },
-    h('header', { class: 'mg-head' }, h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }), h('h2', { text: title })),
+    h('header', { class: 'mg-head' }, h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }), h('h2', { text: title, role: 'heading', 'aria-level': '1' })),
     h('div', { class: 'mg-hud' }, stat('Score', score), stat('Time', time), stat('Best', best)),
     stage,
     h('p', { class: 'mg-rules muted small', text: rules }),
