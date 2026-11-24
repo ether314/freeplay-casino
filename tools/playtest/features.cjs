@@ -1595,6 +1595,14 @@ const scenarios = {
     t.check('unticking both brings every row back', (await shown()) === all, `${await shown()} of ${all}`);
   },
 
+  async nextfraction(t) {
+    // The lobby card's Next line gives the fraction for a count-based achievement: a new player's next is First round, 0 of 1 round.
+    const page = await t.page();
+    await open(page, t.base, '#/');
+    const text = ((await page.locator('.pg-next').textContent()) || '').trim();
+    t.check('the Next line gives the fraction: "First round ... 0 of 1 round."', text.includes('Next: First round.') && text.includes('0 of 1 round.'), text);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');

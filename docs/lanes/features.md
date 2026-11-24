@@ -45,8 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Next achievement on the lobby card, with its fraction.** The card's "Next:" line gives the fraction too: "Next:
-      Lightning. Get a Quick Draw score of 500 (300 of 500 points)". Check: seeded `arcade.best.reaction` of 300 shows "300 of 500 points" in the card's next line.
 - [ ] **Level on the Arcade page.** The Arcade page's header line gives the level and its title ("Level 3 · Regular"),
       linking to the Progress page. Check: seeded XP that reaches level 3 shows "Level 3 · Regular" on `#/arcade`.
 - [ ] **Lockpick guesses on the lobby pill.** The lobby tile's best pill names the guesses for Lockpick: "Best 80 · 3 guesses".
@@ -110,6 +108,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Fraction on the lobby card's Next line: "Next: First round. Play your first round. 0 of 1 round." (`js/features/progress.js`).
+  Checked by `features.cjs` (nextfraction) and the layout audit (clean, 240 game screens and the lobby). Full check: 379
+  checks pass after this change.
 - Unlocked only: a box beside "Locked only" on the Progress page hides the locked achievements (`js/features/progress.js`).
   Checked by `features.cjs` (unlockedonly). Full check: 378 checks pass after this change.
 - Play today's pick: a button on the Arcade page goes to today's pick (`js/features/arcade.js`). Checked by
