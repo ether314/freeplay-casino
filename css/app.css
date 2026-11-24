@@ -687,7 +687,8 @@ body .hr-track .hr-lane .hr-horse { font-size: 12px; }
 .game-search::placeholder { color: var(--muted); font-weight: 600; }
 .game-search:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 .no-match { text-align: center; margin: 24px 0; }
-.filter:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+/* keyboard focus on a filter chip: a white ring, so it stays apart from the brass plate of the chip that is on (its border is the same brass) */
+.filter:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* Rendered 3D symbols on the tiles: the PNGs have more empty space around them than the vector art, so they are drawn a little larger. */
 .art .sym.sym3d { width: 108px; }
