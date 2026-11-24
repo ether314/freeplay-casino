@@ -1,6 +1,6 @@
 // "Vault Rush": 5x3, 10 lines, wild crown, plus bonus coins. 6+ coins start Hold & Win:
 // coins lock, 3 respins, every new coin resets the respins, fill all 15 cells for the GRAND.
-// Math lives in holdwin-math.js (simulated, see tools/simulate-holdwin.mjs).
+// Math lives in holdwin-math.js (exact, see tools/simulate-holdwin.mjs).
 import { h, fmt, modal, countUp, reducedMotion, isModalOpen, toast, sleep } from '../ui.js';
 import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { sfx } from '../audio.js';
