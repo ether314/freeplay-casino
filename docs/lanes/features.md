@@ -64,10 +64,10 @@ specifics:
 Each item is one cycle and names the check that proves it.
 
 
-- [ ] **Soak with transfers and resets.** In the same 60-day soak, every ten days the progress is exported and imported into a
-      fresh save, and every twenty days progress is reset. Check: after each export and import, the receiving save's XP and
-      lifetime counters are at least the sender's; after each reset, XP is 0 and the balance, `stats`, `games` and achievements
-      are kept. `progress-check.cjs`. No screen change.
+- [ ] **Stats order and session XP check.** `getGameStats` lists games most played first (rounds, then wagered), `getHistory`
+      lists the chip ledger newest first, and `sessionXp` counts only the XP earned since the store loaded. Check:
+      `progress-check.cjs` seeds three games with different rounds and reads the order; reads the ledger order after a bet
+      and a payout; and reads `sessionXp` after a mini-game, then after a fresh load. No screen change.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -175,6 +175,12 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Soak with transfers and resets (test-only, no game change): every ten days the progress is exported and imported into a fresh
+  save, and every twenty days it is reset. The receiver keeps at least the sender's XP, stats, arcade plays, per-game rounds and
+  achievements; a reset clears XP and history and keeps the balance, stats, games and achievements. The soak's coverage check now
+  reads what the run reached on any day, since the last reset clears the end state (`progress-check.cjs`, 38 checks, about six
+  seconds). Proved on purpose: stopping imports from raising XP failed it (xp 0 < 1793 on day 29); removing the history cap also
+  failed it.
 - Per-action soak reload (test-only, no game change): the 60-day soak now reloads the saved text after every action and compares
   it with the live state (`progress-check.cjs`, 38 checks, about six seconds). Proved on purpose: deleting the save from
   `setRoundCap` failed it at once ("roundCap: 106 vs 193").
