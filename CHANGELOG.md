@@ -285,6 +285,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: the notes and the arcade rules no longer end on a lone word
+
+- A game's short notes, the arcade games' rules and start cards, and the keno and mines hints ended with one word alone on a line in 16 places across the phone, tablet and desktop widths. They are balanced now (one word fewer on the last line, and the lines even out).
+- **Change:** `css/app.css` (text wrapping on those paragraphs). Nothing else moves.
+- **Checked:** `node tools/ui/text-widows.cjs` finds 1 such paragraph left (the arcade overlay's line at 1280 px); the layout audit is clean.
+
 ## UI lane: lobby titles on the narrowest phones take two lines, not three
 
 - At 320px nine lobby tile titles ran to three lines. Under 360px the titles are 15px (they are 17px on wider phones), and only one title ("European Roulette Boost") still takes three lines.

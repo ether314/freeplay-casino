@@ -476,16 +476,24 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    their Close button is checked for reach by scrolling the dialog into view (the same test as `landscape-check.cjs`). Any dialog whose Close cannot be
    reached is printed and recorded; a fix is a few pixels in `css/app.css`.
 
-## Section 104 backlog (2026-11-24: the widow check has covered only the dialogs; the screens' own paragraphs (the notes, the hints, the honest lines), the lobby's text, and the titles at 320 px are measured the same way; take them in order)
+## Section 104 backlog (2026-11-24: the widow check has covered only the dialogs; the screens' own paragraphs, the lobby's text and the titles are now measured too; items 1 to 3 measured, with the title and note limits recorded; take them in order)
 
-1. **One-word last lines in the screens' paragraphs, 390 and 1280 px.** Check, as written: `node tools/ui/text-widows.cjs` measures every visible paragraph
+1. **DONE 2026-11-24: one-word last lines in the screens' paragraphs, 390 and 1280 px.** `text-wrap` in `css/app.css`: `balance` on the muted notes,
+   the arcade rules and overlays (`p.muted`, `.mg-rules`, `.honest`, `.mg-overlay p`), on the keno and mines hints; `pretty` stays on the other hints. Paragraph
+   widows went from 16 (7 at 390, 5 at 1280, 4 at 320) to 1 (the arcade overlay's line at 1280). The rest of the count is lobby titles, see item 2.
+   `balance` on every hint made longer notes at 320 px leave a lone word, so it is only on the short ones. Check, as written (kept for the record): `node tools/ui/text-widows.cjs` measures every visible paragraph
    (`p`, `.hint`, `.honest`, `.muted`, `.tile-blurb`, the game note) on each game screen and the lobby at 390 and at 1280 px, and prints each whose last line
    holds one word. It exits 0 with no rows, or each route's paragraph gets `text-wrap: pretty` in `css/app.css` (a rule scoped to the paragraph's class), and
    the counts before and after are written here.
-2. **One-word last lines in the titles at 320 px.** Check, as written: the same script, at 320 px, measures the game titles (`.game-head h1`, `.mg-head h2`)
+2. **MEASURED 2026-11-24, a limit: one-word last lines in the lobby titles.** `text-wrap: balance` is already on the tile titles. The 86 that remain are three-word
+   titles that split two words and one ("Small Doubles / Boost"), at 320 px (52), 390 px (3) and 1280 px (31). A title's narrow tile cannot take two words on
+   a line at 320, and the owner decided the three-word titles (section 74, "owner's call"). Recorded, not changed. The detector counts a one-word line only
+   after a line of two or more words, so a deliberate "European / Roulette" break is not a widow. Check, as written (kept for the record): the same script, at 320 px, measures the game titles (`.game-head h1`, `.mg-head h2`)
    and the lobby tile titles (`.tile-title`). A title with one word alone on its last line is printed; a fix is `text-wrap: balance` on the title rule
    (already set on the game title, so a row here means a rule to add), in `css/app.css`.
-3. **The notes that wrap to three lines at 320 px.** Check, as written: the same script counts, at 320 px, the screens whose game note (`p.muted`, the
+3. **MEASURED 2026-11-24, a limit: the notes at 320 px.** 245 of 256 screens have a note (`p.muted`, the rules, a hint or the honest line) of three lines or
+   more at 320 px. The notes are game copy, which the games lane owns, so the UI lane does not shorten them; the count is recorded. The main action's fold at
+   320 by 568 is section 103's measure. Check, as written (kept for the record): the same script counts, at 320 px, the screens whose game note (`p.muted`, the
    rules text under the title) takes three lines or more, and lists the routes. A note over three lines at 320 px is recorded, not changed, unless it
    pushes the main action below the fold of the 320 by 568 px screen, which is then fixed in `css/app.css` if the fix is a few pixels.
 
@@ -897,6 +905,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 104: paragraph widows 16 to 1 (text-wrap balance on the short notes and overlays, pretty on the hints); lobby title widows 86 (three-word titles, the owner's call, recorded); notes at 320 px: 245 of 256 screens with three lines or more (game copy, recorded). Full audit running after the text-wrap change.
 - 2026-11-24: Section 103 closed (shipped as f98381e). Section 104 written (widows in the screens' paragraphs, titles at 320 px, notes at 320 px). Starting item 1.
 - 2026-11-24: Section 103 done: search placeholder fits (108 of 222 px); filter chips: none clipped, two wrap; dialogs at 320 by 568: 271 opened, 0 Close out of reach, 0 sideways; the main action below the 568 px viewport on 238 of 257 (a height limit, recorded).
 - 2026-11-24: Section 102 closed (shipped as 3dd587f). Section 103 written (lobby search placeholder, filter chips, and dialogs at 320 by 568). Starting item 1.
