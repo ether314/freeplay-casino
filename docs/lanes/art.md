@@ -47,7 +47,6 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24: a 320 px tile screenshot shows the three gems whole, with the POPULAR badge clear of them) Gem Rush tile at 320 px.
 
 - [ ] Bell symbol art (2026-11-24, found by the tile sweep and the standing check): the machines' `bell` symbol is drawn as an emerald (the reel files map `bell` to `emerald`, `tools/assets/check-reels.cjs`), so Bell Bonus's tile shows three emeralds for a blurb that says "three bells give a free spin". Check: a bell picture is rendered for the symbol (`tools/assets/studio.py`, the reel sprite at its three sizes, and its `.glb` if it is a 3D reel), used by the reels and the Bell Bonus tile, and Bell Bonus's tile at 390 px shows bells; the reel checks (`check-reels.cjs`) pass.
-- [ ] Top Die feature card at 390 px (2026-11-24): the daily "Today's feature" card shows text only (Top Die, its line), while the game tiles have pictures. Check: a decision is written here, with a 390 px screenshot: either the card gets a small picture of its game's dice (a minimal, announced change in the lobby's shared file) or it stays text, with the reason.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
