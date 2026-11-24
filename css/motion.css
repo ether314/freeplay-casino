@@ -90,10 +90,11 @@
 /* the bulbs are baked into the frame image (tools/assets/gemrush-frame.py), so the old dotted chase is off: the marquee
    flashes on the frame's light instead, faster while the machine turns and while the last drum is slow */
 /* the bulbs: a picture of glowing bulbs on a rounded path 15 px outside the frame (art lane, 2026-11-24: tools/assets/gemrush-ring.py writes the narrow ring and
-   the wide one, which follows the corners; the old dotted border could not glow). They blink together, as the dots did. The narrow ring is used below 410 px, where its bulbs still sit 2 px or more outside the frame; from 410 px the wide one is used (the narrow one's bulbs slip inside the frame as it widens: tools/playtest/bulb-ring.cjs).
+   the wide one, which follows the corners; the old dotted border could not glow). They blink together, as the dots did. Three pictures, each the size of the frame it is drawn round (tools/assets/gemrush-ring.py): the narrow one below 410 px, the middle one from 410 px to 509 px, and the wide one from 510 px. Each keeps its bulbs 2 px or more outside the frame (tools/playtest/bulb-ring.cjs).
    The inset is measured from the padding box, which sits 24 px inside the frame's border, so -39 px (24 + 15) puts the ring 15 px outside the gold (it was -15 px, which put the bulbs 20 px inside it; tools/playtest/bulb-ring.cjs) */
 .machine-gem-rush .frame::before { inset: -39px; border: 0; border-radius: 12px; background: url('../assets/machine/bulb-ring.svg') center / 100% 100% no-repeat; animation: gr-bulbs 1.3s steps(2, jump-none) infinite; }
-@media (min-width: 410px) { .machine-gem-rush .frame::before { background-image: url('../assets/machine/bulb-ring-wide.svg'); } }
+@media (min-width: 410px) { .machine-gem-rush .frame::before { background-image: url('../assets/machine/bulb-ring-mid.svg'); } }
+@media (min-width: 510px) { .machine-gem-rush .frame::before { background-image: url('../assets/machine/bulb-ring-wide.svg'); } }
 @keyframes gr-bulbs { 0% { opacity: 1; } 100% { opacity: 0.4; } }
 .machine-gem-rush .cabinet.fx-spinning .frame { animation: gr-marquee 0.6s steps(2, jump-none) infinite; }
 @keyframes gr-marquee {
