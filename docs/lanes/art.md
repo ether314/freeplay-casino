@@ -238,7 +238,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 1280 px: the heroines and the queen sit clearly on their circles in the reel window, the PRETTY GIRLS plaque is clean, and the copy and buttons sit below. Decision: keep the girls at 1280 px.)
 - [x] (done 2026-11-24, by eye at 1280 px: the plaque sits on one line, the bulb ring runs round the gold frame, and the reels show their gems, bars and 7s clearly. Decision: keep the Gem Rush 3D HD cabinet at 1280 px.)
 - [x] (done 2026-11-24, by eye at 1280 px: the VAULT RUSH 3D plaque, the frame and the reels with their rubies, crowns, coins and 7 read clearly. Decision: keep the Vault Rush cabinet at 1280 px.)
-- [ ] Gem Rush 3D at 1280 px, by eye: the 3D reels and the frame at desktop width (`tools/ui/audit.cjs shots --ids gem3d --widths 1280 --count 1`). Read the reels and the frame, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 1280 px: the GEM RUSH 3D plaque, the bulb-ring frame and the reels (hearts, gold bars, gems, drops and a 7) read clearly. Decision: keep the Gem Rush 3D cabinet at 1280 px.)
 - [ ] Dice Climb at 320 px, by eye: the climb track, the safe-roll buttons and the die at the narrowest width (`tools/ui/audit.cjs shots --ids diceclimb --widths 320 --count 1`). Read the track and the buttons, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
