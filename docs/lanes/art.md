@@ -35,6 +35,10 @@ there are fewer, add concrete ones before starting work.
 - [ ] Burst at the narrowest width: the star burst on a winning star keeps the star whole at 320 px. Check: a forced three-star win (scatter) at 320 px, screenshot of the reels, the star whole and its burst inside its cell.
 - [ ] Lucky Numbers hit cells at 320 px: the gold hit cells and their numbers stay readable. Check: `node tools/assets/check-contrast.cjs --width=320 lottery` passes, and a mid-draw screenshot at 320 px shows the hits clearly.
 - [ ] Keno hit balls at 320 px: the green hit balls stay distinct from the white ones. Check: `node tools/assets/check-contrast.cjs --width=320 keno` passes, and an end-of-draw screenshot at 320 px shows the hit balls clearly.
+- [ ] Lucky Numbers board cells (2026-11-24): the grid's drawn and matched numbers (`.lt-num`) are not in `tools/playtest/draws-check.cjs`. Check: the drawn and matched states are measured at 390 and 1280 px, and each reaches 4.5:1 (or the colour is raised in `css/scene.css`, and the measurement is repeated).
+- [ ] Mines safe gem at desktop width (2026-11-24): the gem mark (◆) on a safe cell measures 3.9:1 at 1280 px and 5.8:1 at 390 px, held to the 3:1 graphic rule. Check: `node tools/playtest/draws-check.cjs --width=1280` shows the mark at 4.5:1 or more on the two Mines routes, or the 3:1 decision is recorded here as kept, with the reason the hover and the cell's brightness change it.
+- [ ] Big-win state at tablet width: with the big-win state forced, the WIN cell's coin heap and the bezel flash read at 768 px and 1024 px. Check: a 768 px and a 1024 px screenshot of the WIN cell and the window show the heap clear of the amount, and `node tools/ui/audit.cjs --ids slots --widths 768,1024` is clean.
+- [ ] Sin win pictures at phone width: the seven sins' winning glow pictures keep their cells whole at 390 px. Check: a forced three-sevens win on `pride` at 390 px shows each winning cell whole, and `node tools/ui/audit.cjs --ids pride,sloth --widths 320,390` is clean.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
@@ -238,6 +242,10 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - Keno and Lucky Numbers draws (2026-11-24): Keno's hit numbers take dark green ink (6.2:1, from 2.7:1); Lucky Numbers passes; `tools/playtest/draws-check.cjs`
 - Keno and Lucky Numbers draws (2026-11-24, from main): mid-draw and end screens at 390 px; the start-state contrast check (0 of 177)
 - Mines result lines and the lost mine (2026-11-24): the exploded mine's mark now dark ink on its burst (6.7:1, from 2.4:1); result lines above 9:1; `tools/playtest/draws-check.cjs`
+- Keno and Lucky Numbers draws at desktop width (2026-11-24): `draws-check.cjs --width=1280`, all pass; screens read
+- Mines Boost round states (2026-11-24): the same Mines measurement on `minesboost` at 390 px, all pass
+- Coin heap on a big win (2026-11-24, from main): `gemrush-pile.py`, `assets/machine/coin-pile.webp`, at the WIN counter
+- Coin heap at 320 px (2026-11-24, from main): the heap clear of the WIN amount
 - Gem Rush machine at tablet widths (2026-11-24, from main): 768 x 1024 and 1024 x 768 screens; contrast clean on `slots` at 768 px (0 of 19)
 - Landing flare on the WIN counter (2026-11-24, from main): `flyCoins` adds `.landed`; `gr-land` in `css/motion.css`
 - Crown tint on the window bezel (2026-11-24, from main): `gr-bezel-crown` in `css/motion.css`, checked by `gem-rush-machine.cjs`
