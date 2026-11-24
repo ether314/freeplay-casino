@@ -124,8 +124,8 @@ Each item is one cycle and names the check that proves it.
 ## Blocked
 
 - 2026-11-24, state of the backlog: no open item can be built without a screen change. The pure-logic checks in
-  `tools/playtest/progress-check.cjs` (37 checks) cover the save, the rewards, the self-limits, the weekly and pick tables,
-  and the achievement and level tables. The one item left that changes a screen is Hard field, which waits on the layout
+  `tools/playtest/progress-check.cjs` (39 checks, including two 60-day soaks through the store's own calls) cover the save,
+  the rewards, the self-limits, the weekly and pick tables, the achievement and level tables, and the session and sort rules. The one item left that changes a screen is Hard field, which waits on the layout
   audit below and on the Gem Dig file (see Decisions). The next step is the audit, from a session where it is allowed.
 - Layout audit (`node tools/ui/audit.cjs`): refused permission by the auto-mode classifier in this session (2026-11-24),
   so no change that alters a screen can be checked here. Every remaining backlog item except the recurring smoke run
