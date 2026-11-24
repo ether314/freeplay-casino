@@ -870,6 +870,43 @@ const scenarios = {
     t.check('opening a chest counts it this week', ((await fresh.locator('.pg-chests-week').textContent()) || '').trim() === '1 chest this week.', await fresh.locator('.pg-chests-week').textContent());
   },
 
+  async weekxp(t) {
+    // The weekly section says how much XP the weekly challenges have paid this week; a new week says nothing.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, xpClaimed: 80, games: [], plays: {}, claimed: [] } } });
+    await open(page, t.base, '#/progress');
+    t.check('80 XP claimed this week shows on the weekly section', ((await page.locator('.pg-week-xp').textContent()) || '').trim() === '80 XP claimed from weekly challenges this week.', await page.locator('.pg-week-xp').textContent());
+    const fresh = await t.page({});
+    await open(fresh, t.base, '#/progress');
+    t.check('a new week says nothing', ((await fresh.locator('.pg-week-xp').textContent()) || '').trim() === '');
+    // Claiming a met weekly challenge adds its XP to this week's total.
+    const met = await t.page({ seed: { week: { start: W.weekStart(), rounds: 1000, payouts: 0, wagered: 0, xpClaimed: 0, games: [], plays: {}, claimed: [] } } });
+    await open(met, t.base, '#/progress');
+    const paid = await met.evaluate(async () => {
+      const w = await import('/js/features/weekly.js');
+      const st = await import('/js/store.js');
+      const c = w.challengesFor(st.getState().week.start).find((x) => x.key === 'rounds');
+      return st.claimWeekly(c);
+    });
+    await met.reload({ waitUntil: 'load' });
+    await met.waitForTimeout(300);
+    t.check('claiming a met challenge adds its XP to the week', ((await met.locator('.pg-week-xp').textContent()) || '').trim() === `${paid} XP claimed from weekly challenges this week.` && paid > 0, `${paid}: ${await met.locator('.pg-week-xp').textContent()}`);
+  },
+
+  async rewardpreview(t) {
+    // A weekly row names its claim's XP before the goal is met ("Claim 40 XP when met") and drops "when met" once it is.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, xpClaimed: 0, games: [], plays: {}, claimed: [] } } });
+    await open(page, t.base, '#/progress');
+    const btn = page.locator('.pg-weekly-claim').first();
+    const before = ((await btn.textContent()) || '').trim();
+    t.check('before the goal, the button says it pays on being met', /^Claim \d+ XP when met$/.test(before), before);
+    const met = await t.page({ seed: { week: { start: W.weekStart(), rounds: 1000, payouts: 1000, wagered: 10000000, xpClaimed: 0, games: [], plays: {}, claimed: [] } } });
+    await open(met, t.base, '#/progress');
+    const after = ((await met.locator('.pg-weekly-claim').first().textContent()) || '').trim();
+    t.check('once met, the button says Claim N XP', /^Claim \d+ XP$/.test(after), after);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1579,7 +1616,7 @@ const scenarios = {
     await open(page, t.base, '#/progress');
     const line = ((await page.locator('.pg-ach-groups').textContent()) || '').trim();
     t.check('three Arcade unlocks show "Arcade 3 of 15"', line.includes('Arcade 3 of 15'), line);
-    t.check('the other groups show none, Floor out of 11', line.includes('Floor 0 of 11') && line.includes('Daily 0 of 5') && line.includes('Weekly 0 of 1'), line);
+    t.check('the other groups show none, Floor out of 11', line.includes('Floor 0 of 11') && line.includes('Daily 0 of 6') && line.includes('Weekly 0 of 1') && !line.includes('Other'), line);
   },
 
   async picktile(t) {
@@ -1731,6 +1768,30 @@ const scenarios = {
     t.check('recordArcade returns the old best', r.previous === 40 && r.newBest === true, JSON.stringify({ previous: r.previous, newBest: r.newBest }));
     const heading = await page.evaluate(async (res) => { const f = await import('/js/minigames/frame.js'); return f.newBestHeading(res, 52); }, r);
     t.check('the heading names the margin: "New best, +12"', heading === 'New best, +12', heading);
+  },
+
+  async weekxpcard(t) {
+    // The lobby card says how much XP this week's claimed challenges have paid: two claims of 40 and 40 make +80; a new week +0.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, games: [], claimed: ['rounds25', 'payouts5'] } } });
+    await open(page, t.base, '#/');
+    const line = async (p) => ((await p.locator('.pg-week-xp').textContent()) || '').trim();
+    t.check('two claims this week show +80 XP on the card', (await line(page)) === 'This week: +80 XP from challenges.', await line(page));
+    const fresh = await t.page({ seed: { week: { start: W.weekStart(new Date(Date.now() - 8 * 864e5)), rounds: 0, payouts: 0, wagered: 0, games: [], claimed: ['rounds25'] } } });
+    await open(fresh, t.base, '#/');
+    t.check('a new week shows +0 XP', (await line(fresh)) === 'This week: +0 XP from challenges.', await line(fresh));
+  },
+
+  async chestweek(t) {
+    // Chest week: five daily chests this week. Five unlock it; four show "4 of 5 chests" on the Progress page.
+    const W = await weekly();
+    const start = W.weekStart();
+    const five = await t.page({ seed: { week: { start, rounds: 0, payouts: 0, wagered: 0, games: [], claimed: [], chests: 5 } } });
+    await open(five, t.base, '#/');
+    t.check('five chests this week unlock Chest week', !!((await state(five)).achievements || {})['chest-week']);
+    const four = await t.page({ seed: { week: { start, rounds: 0, payouts: 0, wagered: 0, games: [], claimed: [], chests: 4 } } });
+    await open(four, t.base, '#/progress');
+    t.check('four chests do not, and the page shows 4 of 5 chests', !((await state(four)).achievements || {})['chest-week'] && ((await four.locator('.pg-achs').textContent()) || '').includes('4 of 5 chests'));
   },
 
   async dailybonus(t) {
