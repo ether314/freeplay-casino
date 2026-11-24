@@ -49,8 +49,6 @@ Each item is one cycle and names the check that proves it.
       ("Played: Whack-a-Gem, Stack Tower, Gem Pairs, Quick Draw"). Check: a seeded week with four games shows those names.
 - [ ] **Plays this week per game.** The Arcade table counts each game's plays this week ("3 this week"), from a weekly
       per-game counter that resets with the week. Check: seeded week plays of 3 for whack show "3 this week"; a new week shows none.
-- [ ] **Play today's pick from the Arcade page.** A "Play today's pick" link sits next to the pick line, going to the pick's
-      game. Check: the link's href is `#/<pick id>` for today's `dailyPickId`, and the link is there on every day.
 - [ ] **Unlocked only on the Progress page.** A box next to "Locked only" shows only the unlocked achievements. Check: one
       unlock with the box on leaves one row; with it off, all rows show.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -112,6 +110,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Play today's pick: a button on the Arcade page goes to today's pick (`js/features/arcade.js`). Checked by
+  `features.cjs` (pickplay). Full check: 370 checks pass after this change.
 - Picks claimed on the Arcade page: the pick line gives the lifetime total (`js/features/arcade.js`). Checked by
   `features.cjs` (arcadepicks). Full check: 368 checks pass after this change.
 - Arcade week names the games: the Arcade week row lists the mini-games played this week (`js/features/progress.js`).
