@@ -1367,6 +1367,17 @@ const scenarios = {
     t.check('the Quick Draw best reads as points and about its average', cell === '515 points (about 85 ms)', cell);
   },
 
+  async pickrow(t) {
+    // The Arcade table tags today's pick with a "Today's pick" tag in its game cell; no other row has one.
+    const page = await t.page();
+    await open(page, t.base, '#/arcade');
+    const tagged = await page.locator('.arcade-page .arcade-pick-tag').evaluateAll((els) => els.map((e) => e.closest('tr').dataset.id));
+    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    t.check('only today\'s pick row carries the tag', JSON.stringify(tagged) === JSON.stringify([pickModule.dailyPickId(today)]), JSON.stringify(tagged));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
