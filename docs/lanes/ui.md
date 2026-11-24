@@ -1286,7 +1286,15 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
    any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a measurement or
    recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from `firsttail`.** DONE 2026-11-24 (coinpattern, coinpatternboost, firsttailboost, walk, walkboost, wheel): clean. The printed cursor is `wheel`. Check, as written: the same bar at desktop width, with the same measures first.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). The last full run was clean on the merged tree.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). DONE 2026-11-24: ALL clean on the current tree (layout 265 screens, contrast 534, keyboard 266; DONE exit=0), run alone in the background.
+
+## Laps backlog 6 (2026-11-24: the laps continue from `wheel`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `wheel`.** Check: `shots --after wheel --count 6 --widths 390 --out <scratchpad>/lap62`; each first screen looked at;
+   any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a measurement or
+   recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). The last full run was clean on the current tree.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -1561,6 +1569,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
 - 2026-11-24: the laps block (formerly 'Section 109 backlog' here) is not numbered now: another session closed its own Section 109 (landmarks, toasts) and is at Section 112. The laps start from `dicethirteenboost`.
 - 2026-11-24: laps 4 items 1 and 2 done: the phone lap from doublesboost (six screens, clean; printed cursor topcardboost) and the desktop lap from topcardboost (six screens, clean; printed cursor nosixboost). Item 3 (a full audit alone) is due after the next pair of laps, which start from `nosixboost`.
+- 2026-11-24: full audit alone on the current tree: ALL clean (layout 265, contrast 534, keyboard 266; DONE exit=0). Laps backlog 6 written (from `wheel`).
 - 2026-11-24: laps 5 items 1 and 2 done: the phone lap from rps (six screens, clean; printed cursor firsttail) and the desktop lap from firsttail (six screens, clean; printed cursor wheel). The next pair starts from `wheel`.
 - 2026-11-24: full audit alone on the merged tree after the lobby fix: ALL clean (layout 263, contrast 530, keyboard 264; DONE exit=0). Laps backlog 5 written (from `rps`).
 - 2026-11-24: laps 4 continued: the phone lap from nosixboost (six screens, clean; printed cursor pickrank) and the desktop lap from pickrank (six screens, clean; printed cursor rps). The lobby audit (--quick) is clean on the merged tree after the incident. A full audit runs alone next, to confirm the whole tree.
