@@ -46,10 +46,12 @@ server.listen(0, '127.0.0.1', async () => {
     await pg.waitForTimeout(1500);
     while (next < ids.length) {
       const id = ids[next++];
-      const res = await pg.evaluate((id) => {
+      const res = await pg.evaluate(async (id) => {
         const tile = document.querySelector(`a.tile[href="#/${id}"]`);
         if (!tile) return { missing: true };
         tile.scrollIntoView({ block: 'center' });
+        // the art is drawn when the tile comes into view, a moment after the scroll (art lane, 2026-11-24): wait up to 2 s for it, so a tile is not called NO ART for being late
+        for (let i = 0; i < 20 && !tile.querySelector('.art'); i++) await new Promise((r) => setTimeout(r, 100));
         const art = tile.querySelector('.art');
         if (!art) return { noArt: true };
         const ar = art.getBoundingClientRect();

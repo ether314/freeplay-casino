@@ -1,5 +1,6 @@
 // Shared layout for the arcade mini-games: header, score line, a stage, and an overlay for start and results.
 import { h } from '../ui.js';
+import { takePickXp } from '../store.js';
 
 const stat = (label, val) => h('div', { class: 'mg-stat' }, h('span', { text: label }), val);
 
@@ -20,9 +21,11 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     h('p', { class: 'mg-rules muted small', text: rules }),
   );
   const show = (heading, text, buttons) => {
+    const pick = takePickXp(); // a pick play's bonus, shown once on its result
     overlay.replaceChildren(
       h('h3', { text: heading }),
       h('p', { text }),
+      pick ? h('p', { class: 'mg-pick muted small', text: `Today's pick: +${pick} XP.` }) : null,
       h(
         'div',
         { class: 'mg-actions' },

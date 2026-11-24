@@ -131,6 +131,14 @@ Each item is one cycle and names the check that proves it.
 
 ## Blocked
 
+- Layout audit (`node tools/ui/audit.cjs`): refused permission by the auto-mode classifier in this session (2026-11-24),
+  so no change that alters a screen can be checked here. Every remaining backlog item except the recurring smoke run
+  changes a screen. Unblock: run the audit from a session where it is allowed (or grant the Bash permission), then ship
+  the pick notes (commit 4901aab, reverted on the lane branch) and the backlog items that need the audit.
+- The pick note on Gem Pairs' and Quick Draw's results (commit 4901aab, reverted on the lane branch so it does not reach
+  `main` unaudited; re-apply once the layout audit can run; `pickNote` in `js/minigames/frame.js` stays on `main` with Stack Tower). The features check passes (476 checks, including `pickgames`). The layout audit
+  could not be run in this session: the permission for it was refused. Not on `main` yet: it needs the audit and a smoke
+  run before it ships. The code is committed on the lane branch only.
 - Arcade table sort by this week's plays. Needs its own "This week" column: the table has no room for a fifth column at 320 px
   without a design pass, and the "N this week" line in the Plays cell is already tested by main (`.arcade-week` checks). Its
   check also needs fixing: ascending order puts unplayed games first, so the second click lands on an unplayed game, not
@@ -163,6 +171,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Lifetime counters in the progress file: the export carries `stats` and the import takes the larger value for each
+  counter (`js/store.js`). Checked by `features.cjs` (transfer). Full check: 473 checks pass after this change. No layout
+  change, so no audit was needed for this one.
 - The pick bonus on the result: Stack Tower's result names "Today's pick: +10 XP." on the day it is the pick
   (`pickNote` in `js/minigames/frame.js`, used in `js/minigames/stack.js`). The other games' results are not changed yet
   (a follow-up if wanted). Checked by `features.cjs` (stackpick) and the layout audit (clean, 273 screens and the lobby).
