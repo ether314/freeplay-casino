@@ -103,6 +103,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 - [ ] Gem Swap: the clear and cascade timing reads clearly; a cascade is visibly different from a first clear.
 - [ ] Gem Swap on a phone: the 6x6 board is easy to tap without mis-tapping a neighbour.
+      Measured 2026-11-23 at 390px (UI lane, headless): all 36 cells are 51px square, so the size is above 44px; whether a neighbour is mis-tapped needs a person.
 
 ## Gems and the lobby (rendered, not judged by an artist)
 
@@ -118,6 +119,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 - [ ] Sic Bo: the readout (the dice, the total and any triple) is read at a glance, and the bet that hit is obvious.
 - [ ] Sic Bo: the eight bet buttons are easy to tell apart on a phone.
+      Measured 2026-11-23 at 390px (UI lane, headless): all eight bet buttons are 56px tall, with one-line labels; telling them apart by eye needs a person.
 
 ## Pachinko (nobody has played it)
 
