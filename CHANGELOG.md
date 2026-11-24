@@ -203,6 +203,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `css/scene.css` (the `.art-bj .mini-card` edge and sheen, at the end of the file).
 - Checked: `node tools/ui/audit.cjs --ids blackjack --widths 320,390` is clean; the contrast audit is clean across 508 screens.
 
+## Art lane: the lobby's symbol tiles fit their art at phone and tablet widths
+
+- On the coin tiles (Coin Match Three, Coin Pattern, Majority Coins, Pick a Coin, Triple Heads, Exactly Two and Cherry Scatter's kin), the three symbols overhung the picture's box by up to 14 px between 481 and 849 px, and by 7 px at 320 px. Their pictures are now capped in the box's own units, so they fit at every width from 320 to 1280 px.
+- Change: `css/scene.css` (the narrow-container rule at the end of the file, the symbol cap in `cqi`).
+- Checked: `tools/playtest/tile-art.cjs` exits 0 at fourteen widths (320, 390, 481, 520, 560, 600, 640, 680, 720, 760, 800, 849, 1024 and 1280 px), 256 tiles each. The coin tile at 320 px reads with its three coins whole.
+
 ## Art lane: the Roulette tiles show a 3D wheel
 
 - The European Roulette and Roulette Boost tiles show a 3D wheel, rendered in Blender (`tools/assets/roulette-wheel.py`, `assets/machine/roulette-wheel.webp`): 37 pockets in the real order, a gold rim and a gold hub. It keeps the flat wheel's size and its hover spin.
@@ -1238,6 +1244,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Marble Race loss:** when your marble finishes second or lower, the race plays a loss sound and the view glows as a loss.
 - **Gem Stack landing sound:** a block that lands plays a coin (the chime still rings every five levels), not the stop thud.
 - **Gem Stack landing:** each block that lands on the tower glows as a win.
+- **Big win banner:** the amount sits above the coin shower, so the coins no longer cross it.
 - **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.
 - **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
 - **Music balance:** Wheel Spin, Your Progress, Pattern Dice and Minefield were too quiet and are raised; Dice Hall, Dice Rally, Vault Heist, Hold and Win and the lobby were too loud and are lowered. Every loop now sits in the same range.
@@ -1519,6 +1526,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Three Card Poker Boost** (table, cards): a win pays 1.10 to 1 on the play bet and the ante, and the ante pays 1.10 to 1 when the dealer does not qualify. The return is 102.0958% with the suggested play and the ante bonus, the closest two-decimal pay to 102% (the base is 97.9853%). Exact over all 407 million deals (`tools/simulate-tcp.mjs`, which now prints both and checks the pay). The screen is shared (`mountThreeCard`), and the pay is `BOOST_PAY` in js/games/tcp-rules.js.
 - **Repeat Roll** and **Repeat Roll Boost** (table, dice): roll a die until a face comes up a second time, and pick how many rolls it takes (2 to 7). The chances are 1/6, 5/18, 5/18, 5/27, 25/324 and 5/324. Each pick pays the closest two-decimal multiple to 96% (the boost, 102%), so the return differs a little by pick: 95.9259% to 96.1111% on the base and 101.9444% to 102.0370% on the boost. Exact over all 6^7 sequences of rolls (`tools/simulate-repeatroll.mjs`). Both share one screen (`mountRepeatRoll`), and the pays are in js/games/repeatroll-math.js. The art is the Dice Roll picture for now; the art lane owns the new pictures.
 - **Top Die** and **Top Die Boost** (table, dice): roll three dice and predict the highest face (1 to 6). The chances are 1/216 up to 91/216. Each pick pays the closest two-decimal multiple to 96% (the boost, 102%), so the return differs a little by pick: 95.9259% to 96.0556% on the base and 101.9213% to 102.0370% on the boost. Exact over all 216 rolls (`tools/simulate-topdie.mjs`). Both share one screen (`mountTopDie`), and the pays are in js/games/topdie-math.js. The art is the Dice Roll picture for now.
+- **Blackjack** (table, cards): each hand is now dealt from a fresh six-deck shoe, instead of one shoe that is reshuffled when it runs low. The old shoe made the return depend on the cards left, so no exact figure existed. The return under the suggested chart (basic strategy without splits) is 99.0993%, exact (`tools/simulate-blackjack.mjs`, which also has a Monte Carlo cross-check). The README said "about 99%". The rules and the chart are in js/games/blackjack-rules.js.
+- **Blackjack Boost** (table, cards): naturals pay 2.2 to 1 instead of 3 to 2, for 101.9892% under the same chart (the closest two-decimal pay to 102%). The table is shared (`mountBlackjack`).
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
