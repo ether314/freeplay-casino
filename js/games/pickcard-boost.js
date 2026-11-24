@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Pick a Card Boost',
     subtitle: 'One in four · 102% return',
-    note: 'Four cards. One hides the win, placed at random when you play. Picking it pays 3.08 to 1 on your stake, with the stake back. One in 4 wins, so the return is 102% on average. Play money.',
+    note: 'Four cards. One hides the win, placed at random when you play. Picking it pays 3.08 to 1 on your stake, with the stake back. One in 4 wins, so the return is 102% on average.',
   });
 }
