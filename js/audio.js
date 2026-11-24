@@ -1453,7 +1453,7 @@ const TRACKS = {
 const FAMILIES = [
   // single games and boosts, matched exactly (item 177): the free-play games share the arcade loop, a boost plays its base game's loop
   [/^rps(boost)?$/, 'rps'], // Rock Paper Scissors and its boost: the Hand Game loop (item 178)
-  [/^walk(boost)?$/, 'walk'], // Random Walk and its boost: the Ladder Walk loop (item 179)
+  [/^(walk|edgewalk)(boost)?$/, 'walk'], // Random Walk and Edge Walk, with their boosts: the Ladder Walk loop (items 179, 180)
   [/^twobag(boost)?$/, 'bag'], // Two From the Bag and its boost: the Bag Draw loop (item 180)
   [/^(bingo|lottery|lockpick|memory)$/, 'arcade'],
   [/^minesboost$/, 'minefield'],
@@ -1463,7 +1463,7 @@ const FAMILIES = [
   [/coin|heads|tails|exactlytwo|firsttail|longestrun|rollflip/, 'cointoss'], // the coin games (Exactly Two counts three coins) get their own loop, before the dice rule
   [/overunder|luckyseven|sevenoreleven|hightotal|over14|oddtotal|thirteen|lowthree|lowdice|overunderboost/, 'totals'], // the total games
   [/bothbig|eitherbig|justonebig|bigdie|odddie|pairparity|anypair|allsame|alldiff|doubles|nosix|loneone|dicethirteen|quadheads|tripleheads|doubleheads|twofaces|threefaces|fourfaces|fivefaces|facepick|doublepick|triplepick/, 'patterns'], // the face-matching games
-  [/threecard|fivecard|plus3|threecolor|flush|samesuit|samecolor|suithunt|acehunt|aceorking|aces5|twinorsuit|doubleace|samehalf|bothblack/, 'poker'], // the poker-style card games
+  [/threecard|fivecard|plus3|threecolor|letitride|flush|samesuit|samecolor|suithunt|acehunt|aceorking|aces5|twinorsuit|doubleace|samehalf|bothblack/, 'poker'], // the poker-style card games
   [/(?<!f)ace|card|suit|baccarat|blackjack|hilo|reddog|redfive|twin|flush|bothblack|samecolor|neighbour|bothhigh|bothlow|pickcolor|pickrank|dragontiger|starpair|topcard|^faces(boost)?$|^oddthree(boost)?$|^rising(boost)?$/, 'felt'], // Face Cards, Odd Three and Rising Three are card games, not dice
   [/twodice|diceduel|dicerun|sixsymbols|sixcount/, 'rally'], // the two-, three- and six-dice rolls get their own loop, before the general dice rule
   [/dice|repeatroll|sumtoten|topdie|newhigh|sixagain|die$|doubles|sicbo|craps|faces?|sixsymbols|sixcount|luckyseven|sevenoreleven|nosix|loneone|bothbig|eitherbig|justonebig|coin|heads|tails|exactlytwo|samehalf|overunder|chuckaluck|thirteen|hightotal|oddthree|over14|lowthree|oddtotal|pairparity|anypair|allsame|alldiff|rising/, 'tumble'],

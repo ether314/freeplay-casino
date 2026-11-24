@@ -31,6 +31,7 @@ and reduced-motion support.
   figures, so it does not delete a file another lane's pause created. Commit 025c3f9d's message says "pause lifted", which is wrong: it
   only tried to remove the file, and the merge brought it back. While the file exists, this lane does no work and does not ship to `main`.
   The owner decides: delete `.claude/USAGE-PAUSE` once the reset has come and both figures are below 98%, or confirm that it may go.
+  Resolved (2026-11-24): another lane removed the file from `main`, so this lane merged `main` and resumed. The owner had said keep going.
   In flight, unchanged: item 180. The sweep result (`routetracks-8.json`, 275 routes) says four routes from the games lane are on Velvet
   Table and need families: Edge Walk and its boost (the Ladder Walk, as a walk from zero), Let It Ride and its boost (Poker Face, three cards).
 
@@ -64,7 +65,7 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 180: a loop of its own for Two From the Bag (and its boost), the last routes on the lounge loop.
+- Item 181: `routetracks.cjs` in the runner, under two minutes, so the lounge guard runs with the rest.
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -865,9 +866,16 @@ Open, in order:
     a steady stepping bass). Gain 0.7: `tracks.cjs --all` (second half) reads 0.242, inside the band, and passes every track in that half.
     `walk` and `walkboost` start Ladder Walk (`routetracks.cjs`).
 
-180. OPEN: a loop of its own for Two From the Bag (and its boost), the last routes on the lounge loop: six balls, two red, a draw. Check: a
-    new track in `TRACKS` with the same shape as `walk` (`js/audio.js`), its gain set from `tracks.cjs --all` (the second half, band 0.2 to
-    0.35); `twobag` and `twobagboost` start it, and `routetracks.cjs` drops them from its decided list (no route on Velvet Table).
+180. DONE (2026-11-24): Two From the Bag has its own loop, the Bag Draw (`js/audio.js`, the `bag` track, 104 bpm, a swung A minor).
+    Gain 0.7: `tracks.cjs --all` (second half) reads 0.255, inside the band. `twobag` and `twobagboost` start Bag Draw. The sweep found
+    two more routes from the games lane on the lounge loop, and both now have families: Edge Walk and its boost join Ladder Walk (a walk
+    from zero, as Random Walk), and Let It Ride and its boost join Poker Face (three cards). `routetracks.cjs`: 278 routes, each with a
+    track, none on Velvet Table, no errors. The lounge exception list is empty.
+
+181. OPEN: `tools/playtest/routetracks.cjs` joins the one-command runner (`feelall.sh`, part 2), so the lounge guard runs with the other
+    checks. It takes about three minutes now, which is too long to add without a change. Check: it finishes in under two minutes (more
+    pages at once, or reading each track from the page the route opens, not a new one), the runner's part 2 still finishes under ten
+    minutes, and a route that lands on Velvet Table fails the runner.
 
 ## Changes to goal
 
