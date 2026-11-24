@@ -714,15 +714,17 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    and `small-text.cjs --below 13` (the 43 elements, in the arcade, keno and blackjack stylesheets) are read again. A count that moved is written here with
    the change that moved it.
 
-## Section 117 backlog (2026-11-24: the lobby broke on main for one merge, and the lane's checks ran before the newest games arrived; three regression runs on what main is now (263 tiles): every route opened for page errors, the full layout audit, and the name and return checks on the current route list; take them in order)
+## Section 117 backlog (2026-11-24: the lobby broke on main for one merge, and the lane's checks ran before the newest games arrived; three regression runs on what main is now (263 tiles); all three done)
 
 1. **DONE 2026-11-24: every route opens with no page error.** The full smoke test (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`) over the lobby and all 263
    tiles: 264 routes, 0 with a page error or a console error. Check, as written (kept): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` run in the
    background with `PROGRESS=<scratchpad file>`, read when it finishes. The report's count of routes with an error, and each route named, is written here.
    Any error is fixed in the file that throws, or the owning lane is named in the log.
-2. **The full layout, contrast and keyboard audit on the current route list.** Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all-audit9.txt`
+2. **DONE 2026-11-24: the full layout, contrast and keyboard audit on the current list.** `ALL: clean (layout 263 screens, contrast 530 screens, keyboard 264
+   screens)`, exit 0. Check, as written (kept): `node tools/ui/audit.cjs all --report <scratchpad>/all-audit9.txt`
    run as a direct background command; `ALL: clean` with its counts is written here, or each finding is fixed or recorded.
-3. **The names and returns of the current route list.** Check, as written: `name-check.cjs`, `title-check.cjs` and `return-text.cjs --lobby` are run once;
+3. **DONE 2026-11-24: the names and returns of the current list.** name-check: 263 headings, 0 mismatches (254 exact, 9 by containment). title-check: 263
+   of 263 name their game. return-text `--lobby`: 0 mismatches; the same 12 screens state no return for their tile. Check, as written (kept): `name-check.cjs`, `title-check.cjs` and `return-text.cjs --lobby` are run once;
    each count is written in the log. A mismatch on a new route is fixed in the game's file (copy only), named in the commit, or recorded for its lane.
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
@@ -1275,6 +1277,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 117 done: full smoke over every route, no page or console errors (264); full audit clean (layout 263, contrast 530, keyboard 264); names 263 of 263, titles 263 of 263, lobby returns 0 mismatches. Section 118 next.
 - 2026-11-24: Section 117 item 1 done: the full smoke over the lobby and all 263 routes has no page or console errors. Item 2 (the full audit) is running in the background.
 - 2026-11-24: Section 116 closed (shipped as 33858183). Section 117 written (a full smoke over every route for page errors; the full audit; names and returns on the current list). Starting item 1 in the background.
 - 2026-11-24: Section 116 done (light scheme: no change; forced colours: borders added; watch: lobby returns 0 mismatches, 12 unchanged; 12 px text 48 across 15 routes, all in other lanes' files). Section 117 next.
