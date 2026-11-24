@@ -176,6 +176,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Reality check (test-only, no game change): `progress-check.cjs` (40 checks, all passing). The reality check comes due after
+  the set minutes of play (20 by default), is cleared by acknowledging it, and is never due at zero minutes. Proved on purpose:
+  an acknowledgement that does not clear the timer failed the check (39 of 40). `js/store.js` was restored from git.
 - XP pacing simulator (test-only, no game change): `tools/playtest/xp-pacing.cjs`. It plays one ordinary day through the store
   (40 rounds, the bonus, the chest, the challenge, four arcade plays with the pick), and checks that the XP added equals the sum
   of its sources (264 on the seeded day). Weekly challenges are included: three a week, averaged over seven weeks, about 24.5 XP
