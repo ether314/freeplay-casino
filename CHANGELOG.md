@@ -125,6 +125,16 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: Two Dice's totals sit in even rows on phones
+
+- **Phones:** the eleven totals in Two Dice Total (and its boost) no longer leave a lone 12 on its own row at 390px. The label has its own
+  line, and the totals come six to a row with five on the second, centred (four, four and three at 340px and narrower). Each total is
+  at least 44px wide at every phone width.
+- **Change:** `css/scene.css` (a rule scoped to a label and eleven numbers, below 481px).
+- **Checked:** the layout audit is clean at 320, 360, 390 and 1280px on Two Dice, Two Dice Boost, Pick a Box, Pick a Box Boost, Dice and
+  Wheel. Measured rows: 4, 4, 3 at 320px; 6, 5 from 360 to 480px.
+- **Not checked:** at 481 to 560px the totals come seven and four; that is not a lone item, so it was left as it is.
+
 ## UI lane: the Pick a Box and dice stages sit in the middle, and the balance toast says ₿
 
 - **Desktop:** at 1280px the Pick a Box grid and the pays panel of Two Dice, Dice, Coin Flip, Over or Under, Suit Hunt and Wheel sat
