@@ -763,6 +763,72 @@ async function main() {
     calendarProblems.slice(0, 4).join('; '),
   );
 
+  // 38. Soak: 60 simulated days of random play through the store's own calls. Each day the saved state must load back
+  // unchanged, every field must stay usable, the history must stay capped, and the lifetime counters must never fall.
+  // The clock is replaced for the run (Date.now and new Date()), so each day is a real calendar day, and restored after.
+  const RealDate = Date;
+  let clockMs = new RealDate(2026, 0, 5, 12).getTime();
+  class SoakDate extends RealDate {
+    constructor(...args) {
+      if (args.length) super(...args);
+      else super(clockMs);
+    }
+    static now() {
+      return clockMs;
+    }
+  }
+  const soakProblems = [];
+  globalThis.Date = SoakDate;
+  try {
+    const roll = rng(20261124);
+    const pick = (list) => list[Math.floor(roll() * list.length)];
+    const soak = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+    const soakGames = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
+    const soakAchievements = ['first-win', 'big-hit', 'rounds-100'];
+    let last = soak.getState();
+    for (let day = 0; day < 60; day++) {
+      clockMs = new RealDate(2026, 0, 5 + day, 12).getTime(); // noon, one calendar day after the last
+      soak.claimDaily(); // the balance top-up, once a day
+      for (let n = 0; n < 40; n++) {
+        const r = roll();
+        if (r < 0.3) soak.placeBet(100 + Math.floor(roll() * 5) * 100);
+        else if (r < 0.5) soak.payout(Math.floor(roll() * 400));
+        else if (r < 0.6) soak.finishRound({ fast: roll() < 0.2, auto: roll() < 0.1 });
+        else if (r < 0.7) soak.recordArcade(pick(soakGames), Math.floor(roll() * 150), Math.floor(roll() * 40));
+        else if (r < 0.75) soak.claimDailyBonus();
+        else if (r < 0.8) soak.openChest();
+        else if (r < 0.85) soak.claimChallenge();
+        else if (r < 0.9) soak.claimWeekly(pick(WEEKLY_POOL));
+        else if (r < 0.94) soak.unlockAchievement(pick(soakAchievements), Math.floor(roll() * 30));
+        else soak.setRoundCap(10 + Math.floor(roll() * 400));
+      }
+      const now = soak.getState();
+      const reloaded = (await loadModule(mem.get(KEY))).getState();
+      const diffs = differences(now, reloaded);
+      if (diffs.length) soakProblems.push(`day ${day}: save differs at ${diffs[0]}`);
+      const bad = problems(now, KEYS);
+      if (now.history.length > soak.HISTORY_MAX) bad.push(`history ${now.history.length}`);
+      if (bad.length) soakProblems.push(`day ${day}: ${bad.join(', ')}`);
+      if (now.xp < last.xp || now.stats.rounds < last.stats.rounds || now.stats.wagered < last.stats.wagered || now.stats.won < last.stats.won) {
+        soakProblems.push(`day ${day}: a lifetime counter fell`);
+      }
+      last = now;
+    }
+    // The run must reach the paths it exists to test, or a clean result proves nothing.
+    if (last.history.length < soak.HISTORY_MAX || last.arcade.plays === 0 || last.stats.dailyClaims === 0 || last.stats.chests === 0) {
+      soakProblems.push(
+        `the soak did not reach every path: history ${last.history.length}, plays ${last.arcade.plays}, daily claims ${last.stats.dailyClaims}, chests ${last.stats.chests}`,
+      );
+    }
+  } finally {
+    globalThis.Date = RealDate;
+  }
+  check(
+    '60 simulated days of play keep the save, the fields and the counters sound',
+    soakProblems.length === 0,
+    soakProblems.slice(0, 4).join('\n        '),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }
