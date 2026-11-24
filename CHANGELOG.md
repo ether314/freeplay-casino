@@ -496,6 +496,16 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
 
+## UI lane: Dice Race shows two progress lanes; Sum to Ten's total is centred
+
+- **Dice Race (and its boost):** the two lanes had no styles, so "You" and "House" stacked as plain text with their progress bars
+  invisible. Each lane is now a name, a visible track and a total: gold for You, violet for House, and the total on the right.
+- **Sum to Ten (and its boost):** the running total ("Total: 0") sat flush left under the tiles; it is centred now.
+- **Change:** `css/scene.css` (rules for the Dice Race lanes and one for the Sum to Ten total).
+- **Checked:** the race readout measures 340px wide and centred at 390 and 1280px, with each track filling in a scratch run; the Sum to Ten
+  total's text is centred at 195px (390) and 640px (1280); the layout audit is clean on the four routes at 320, 390 and 1280px; the
+  smoke test passes on the four routes and on Pick a Box and Five Card Deal.
+
 ## UI lane: the arcade stat tiles name what they show
 
 - **Fixed:** the middle stat tile of the arcade games was labelled **Time** on all nine games, but on eight of them it holds something
@@ -1619,6 +1629,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Roll and Flip** and **Roll and Flip Boost** (table, dice, coins): a die is rolled, and that many coins are flipped. Pick all heads, or at least one tail. The chance of all heads is 21 in 128. Each pick pays the closest two-decimal multiple to 96% (the boost, 102%): 95.9766% and 96.1328% on the base, 102.0469% and 101.9844% on the boost. Exact over all 126 die-and-coin patterns (`tools/simulate-rollflip.mjs`). The art is the Dice Roll picture for now.
 - **Two From the Bag** and **Two From the Bag Boost** (table, balls): a bag holds two red and four blue balls, and two are drawn without replacement. Pick no red, one red or both red; the chances are 6, 8 and 1 in 15. Every base pick is exact at 96% (2.4, 1.8 and 14.4 times the stake). On the boost, no red and both red are exact at 102%, and one red pays the closest two-decimal multiple, 101.8667%. Exact over all 30 ordered draws (`tools/simulate-twobag.mjs`). The art is the coin picture for now.
 - **Six Again** and **Six Again Boost** (table, dice): a die is rolled, and a six adds to the total and rolls again. Pick whether the total reaches 10, or stays under 10. The chance of reaching 10 is 1 in 12, so reaching 10 pays exactly 96% (11.52 times the stake) and 102% on the boost (12.24 times). Staying under 10 pays the closest two-decimal multiple, 1.05 times the stake (96.25%), and 1.11 times on the boost (101.75%). Exact by recursion, checked by full enumeration and a seeded Monte Carlo run (`tools/simulate-sixagain.mjs`). The art is the Dice Roll picture for now.
+- **Let It Ride** and **Let It Ride Boost** (table, cards): three equal bets, with the first and second withdrawn or ridden after the third and fourth cards. The third bet always stays. The usual pay table; a pair of tens or better pays 1 to 1. Under the house's suggested strategy the return is 96.6597%, and on the boost (a pair of tens or better at 1.5 to 1) 101.9903%. Exact over all 51,979,200 deals (`tools/simulate-letitride.mjs`). The art is the poker picture for now.
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
