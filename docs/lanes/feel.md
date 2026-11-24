@@ -890,7 +890,8 @@ Open, in order:
     Finding, not fixed (the games lane's file): the race is not fair to every colour. In a probe (scratch, not in the repo), Red finished
     3rd to 5th in all 25 races of the check, and Gold in 4 of 4 races (5, 4, 5, 4). Blue won 3 of 4 (2, 1, 1, 1) and Violet 3 of 4 (1, 5, 1,
     1). The start positions and the release order differ by colour (`js/games/marbles.js`, `start`: x = 100 + i*12, y = 40 - i*14). The
-    games lane should look at this before the Marble Race return is trusted. Logged as a task suggestion for that lane.
+    games lane should look at this before the Marble Race return is trusted. A task suggestion for that lane timed out twice when queued, so
+    this note and the commit 5bb8aa88 are the record; the games lane should take it up from here.
 
 184. OPEN: a chip burst when the Gem Pairs board is cleared (all eight pairs found: free play, a win celebration, as the lottery). One line
     in `finish()` of `js/minigames/memory.js` (features lane's file; the commit names it). Check: a new `tools/playtest/memoryburst.cjs`
