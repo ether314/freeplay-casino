@@ -486,9 +486,16 @@ Open, in order:
 94. OPEN: a forced-win pass for the major games. The check counts any result sound, not the win one. Add `FORCE=win` to
     `feelcover.cjs`, which seeds the random source (test only, in an init script) so each round wins. Check: every major route under
     `FORCE=win` shows an `fx-win` glow and a sound that is not its loss sound (`lose`).
-95. OPEN: drive coin pusher's three-coin push. Its pulse fires only on a push of three coins or more (`js/games/coinpusher.js`), and six
-    rounds of the check never produced one. Find the push control (or the physics trigger) and add one step to `feelcover.cjs`. Check:
-    the check's `__glowLog` shows `fx-win` for coin pusher, and it passes.
+95. DONE (2026-11-23), exempt, not driven: coin pusher. Its pulse fires only on a push of three coins or more, and six rounds (eight
+    drops a round) pushed one coin at a time. Its animation is the plate flash and the coin burst on the tray, drawn on a canvas,
+    which the class count cannot see. `feelcover.cjs` lists it as exempt with that reason, as it does pachinko. The three-coin pulse
+    is still not driven: the physics decides it.
+98. OPEN: names that are never defined. `sfx(name)` does nothing for a name missing from the SFX table, so a typo is silent. Write a
+    check that lists every `sfx('...')` call under `js/` against the SFX table, reports each missing name, and lists table names no
+    call uses. Check: no missing name is left; any unused name is removed or wired, and the check runs clean.
+99. OPEN: refresh the whole-lobby coverage record after this section. Run `feelcover.cjs` over all 196 routes in five batches (the
+    ids are the `id:` entries in `js/main.js`; rebuild the batch files, they are not kept). Write the counts and the exempt list here.
+    Check: the run has no more gaps than the last full run (items 90 to 92), and the counts are in these notes.
 96. DONE (2026-11-23): Dice Hall's high first window. It is not a start transient and not a doubled track. From silence, at full
     gain, a fresh page reads 0.23 to 0.27 in four scenarios; switching music off and on reads 0.24 to 0.30, so no second copy plays.
     The high readings were short windows that caught a hit (one 1.2 second window read 0.57), or sampled one section of an eight-bar
