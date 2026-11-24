@@ -6,6 +6,7 @@ import { ACHIEVEMENTS, achievementCount, achievementProgress, groupCounts } from
 import { challengesFor, daysLeftInWeek, nextWeekStart, weekStart, weekValue } from './weekly.js';
 import { levelTitle } from './levels.js';
 import { dailyPickId, PICK_XP } from './pick.js';
+import { bestNote } from './arcade.js';
 
 const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch', echo: 'Gem Echo', strike: 'High Striker', lockpick: 'Lockpick', dig: 'Gem Dig' };
 const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
@@ -395,7 +396,7 @@ export function mount(root, ctx) {
             {},
             ARCADE_IDS.map((id) => {
               const best = st.arcade.best[id];
-              return h('tr', {}, h('td', { text: GAME_NAMES[id] }), h('td', { text: best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}` }), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
+              return h('tr', {}, h('td', { text: GAME_NAMES[id] }), h('td', { text: best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}${bestNote(id, best)}` }), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
             }),
           ),
         ),

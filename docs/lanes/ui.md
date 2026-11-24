@@ -36,12 +36,14 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 19 backlog, 2026-11-23 (the lap-and-audit sections; each item names its check)
+## Section 20 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 23 from `reddogboost`** (the same check as the standing item 2: `shots --after reddogboost --count 6`).
-2. **Full audit at 320 px.** DONE 2026-11-23: clean on 242 layout, 243 contrast and 243 keyboard screens (after the tagline fix).
+1. **Review lap 24 from `overunder`** (the same check as the standing item 2: `shots --after overunder --count 6`).
+2. **Full audit at the default widths.** Check: `node tools/ui/audit.cjs all --report FILE` is clean, or each finding is fixed.
+3. **Coin and dice picture spacing at 1024 px.** Check: `shots --ids overunder,coinflip,dice,mines --widths 1024 --folds 1`: the
+   10 px gap under each picture reads as a gap, not a seam, and the mode buttons are not pushed below the fold on a 900 px screen.
 
-Review cursor: reddogboost
+Review cursor: overunder
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -231,6 +233,31 @@ Review cursor: reddogboost
 3. **The Paytable dialog traps focus and returns it.** DONE 2026-11-24: on Slots, 0 of 40 Tab presses leave the dialog; Escape closes
    it and focus returns to the "Paytable" link.
 
+## Section 28 backlog (2026-11-24: keyboard on the current tree; done, see the log)
+
+1. **Keyboard audit after the dialog change.** DONE 2026-11-24: `audit keyboard` clean on 244 screens (report ends `DONE exit=0`).
+2. **The brand link's focus ring at 1280 px.** DONE 2026-11-24 (measured, no change): a 3px brass outline, 3px offset, on the dark bar.
+3. **The game's "Lobby" back link's focus ring.** DONE 2026-11-24 (measured, no change): the same 3px brass outline and offset.
+
+## Section 29 backlog (2026-11-24: small type and labels on the game screens; done, see the log)
+
+1. **Every game's note is at least 12 px at 320 px.** DONE 2026-11-24: 13 px on dice, blackjack, roulette, crash and Gem Rush Boost; last lines have 2 to 8 words. No change. Check: on five games (dice, blackjack, roulette, crash, Gem Rush Boost) the
+   `p.hint` note is at least 12 px at 320 px (measured), and its last line has two or more words.
+2. **The HUD labels at 320 px.** DONE 2026-11-24: 12 px on one line each (BALANCE, WIN, TOTAL BET, WIN CHANCE, MULTIPLIER, PAYOUT ON WIN,
+   PROFIT ON WIN, BET). No change.
+3. **The chip labels on the table games at 320 px.** DONE 2026-11-24: ₿1, ₿5, ₿10 and ₿50 are 16 px and unclipped on roulette and
+   blackjack. No change.
+
+## Section 30 backlog (2026-11-24: a visual review lap at 1280 px, then the phone lobby; take them in order)
+
+1. **Review lap at 1280 px from `vaultboost`.** Check: `shots --after vaultboost --count 6 --widths 1280` produces six screens; each is
+   looked at, and a clipped control, a mismatched button or a stray colour is fixed or recorded here. The cursor moves to the last
+   screen printed.
+2. **The NEW and BOOSTED tile frames at 1280 px.** Check: the boosted tiles' green frame reads as part of the brass set (screenshot),
+   and the NEW badge is legible on its tile art (contrast audit clean, so measured by eye on the screenshot).
+3. **The phone lobby after every change.** Check: one screenshot at 390 px of the hero, the daily card and the first tiles, looked at
+   once: the marquee ring, the eyebrow, the lede, the card and the ENTER buttons all sit where they should.
+
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
 - None at present: every tap target the audit measures at 390px is 44px or more. Add a line here and an entry in `KNOWN_LIMITS` if a future game cannot meet it.
@@ -246,6 +273,9 @@ Review cursor: reddogboost
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 29 done with no change: game notes 13 px and 2+ words on five games at 320 px; HUD labels 12 px on one line; chip values 16 px and unclipped. Section 30 written (a review lap at 1280 px from vaultboost, the tile frames, the phone lobby).
+- 2026-11-24: Section 28 done: keyboard audit clean on 244 screens after the dialog change; the brand link and the game's Lobby link show a 3px brass focus ring. Section 29 written (note and HUD label sizes at 320 px, the bet chip values).
+- 2026-11-23: Review lap 23 (ladder, ladderboost, overunder, sixsymbols, sixsymbolsboost, twodiceboost; 390 px): clean. Section 19 done. Mode buttons under the game picture sat flush on it (gap 0) in five games (overunder, coinflip, mines, dragontiger, dice); `body .ck-screen, .cf-screen, .mn-screen, .dt-felt, .dice-felt { margin-bottom: 10px }` in `css/app.css`. Layout audit clean on the six games at 320 and 390 px. Suit Hunt already had 12 px and is unchanged. Section 20 written.
 - 2026-11-24: Section 27 done: `modal()` traps focus (Tab left "Your numbers" 33 times in 40 presses; now 0), and Escape returns focus to the opener in every dialog. The sound panel and the Paytable already returned focus correctly. Layout audit clean on 241 game screens and the lobby.
 - 2026-11-23: Full `all` at 320 px: four contrast findings, all the slot taglines (`.win-lines`, 4.12 to 4.36:1 on the brass stages at 320 px: slots, slotsboost, vaultboost, vaultrush). Fixed in `css/app.css`: the tagline colour is `#fff6d6` (was the gold token), on every slot, which keeps the Envy override. Recheck clean on those routes at 320 px; the tagline reads at 390 px. The full run is repeated to confirm (section 19 item 2).
 - 2026-11-24: Section 26 done: the play-money page is in the contrast audit (clean; a grey negative control is reported); Tab reaches its back button after 5 presses with a brass ring, and Enter returns to the lobby; Escape closes "Your numbers" and focus now returns to it (`js/ui.js`: `modal()` restores the opener's focus; before, focus fell to the body).

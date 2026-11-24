@@ -45,6 +45,11 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Latest achievement on the Arcade page.** The Arcade page names the newest arcade achievement unlocked ("Latest: Lucky
+      day"), or says none. Check: seeded `achievements` with `lucky-day` at a time shows "Latest: Lucky day"; none shows nothing.
+- [ ] **Next arcade achievement on the Arcade page.** The Arcade page gives the first locked arcade achievement with its
+      fraction: "Next in the arcade: Arcade regular, 0 of 10 games". Check: a new player sees that line; a seeded 10 plays
+      moves it on to the next one.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -104,6 +109,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Best notes on the Progress page: the arcade bests carry the Arcade table's notes (`bestNote` from `js/features/arcade.js`).
+  Checked by `features.cjs` (progressnotes). Full check: 390 checks pass after this change.
 - Today's pick pill: "Today's pick · +10 XP", then "Today's pick · claimed" once the bonus is in (`pickPill` in
   `js/lobby.js`). Checked by `features.cjs` (pickpillstate) and the layout audit (clean, 243 game screens and the lobby).
   Full check: 387 checks pass after this change.
