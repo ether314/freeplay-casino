@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the 3D game tables are sharp on 3x phones
+
+- On a 3x phone the 3D tables (Gem Rush 3D and HD, Vault Rush and its Boost) were drawn at 2x and scaled up, so they looked soft. They are drawn at 3x now: the stage limit is 700,000 device pixels, up from 300,000. The three 358 px tables (Roulette, its Boost and Blackjack) stay at 2x: at 3x they would cost about 2.25 times the pixels of the others, so that is a deliberate trade, and the limit is one number in `js/three-kit.js`.
+- Cost: the tables draw about 2.25 times as many pixels on a 3x phone. This was not measured on a phone; headless rendering cannot say. An old 3x phone is the thing to watch.
+- Checked: `check-sharpness.cjs --dpr=3` across all 260 routes: the four tables are no longer soft, and the three accepted ones are listed. The quick guard run passes all 10 guards. The 2x sweep is unchanged and clean.
+
 ## Art lane: the Gem Rush lobby tile's velvet is sharper on 3x phones
 
 - The Gem Rush lobby tile sits on its 512 px velvet, which was drawn 352 CSS px wide on a 390 px 3x phone: 2.06 device pixels per picture pixel. On a 3x phone the 1024 px copy is used now (1.03). 2x and 1x phones keep the 512 px file, so they are unchanged (2x reads 1.38, the weight trade-off the 512 px choice always made).
