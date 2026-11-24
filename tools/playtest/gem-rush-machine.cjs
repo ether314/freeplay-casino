@@ -100,6 +100,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(halo === 'gr-halo', `a big win flares the plaque halo (animation: ${halo})`);
     const bezelFlash = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.add('big-win'); const n = getComputedStyle(cab.querySelector('.frame'), '::after').animationName; cab.classList.remove('big-win'); return n; });
     check(bezelFlash === 'gr-bezel', `a big win flashes the window bezel (animation: ${bezelFlash})`);
+    const pileBg = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.add('big-win'); const n = getComputedStyle(cab.querySelector('.hud-cell.win')).backgroundImage; cab.classList.remove('big-win'); return n; });
+    check(pileBg.includes('coin-pile.webp'), 'a big win puts the coin heap on the WIN counter');
     const line = await page.$eval('.machine-gem-rush .win-lines', (el) => el.textContent.trim());
     check(line.length > 0 && !/Spinning/.test(line), `a spin shows its result (last: "${line.slice(0, 60)}")`);
 
