@@ -36,7 +36,7 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 19 backlog (each item names its check; take them in order)
+## Section 19 backlog, 2026-11-23 (the lap-and-audit sections; each item names its check)
 
 1. **Review lap 22 from `pickbox`** (the same check as the standing item 2: `shots --after pickbox --count 6`).
 2. **The lobby at 390 px, after the casino look.** Check: `shots --ids lobby --widths 390 --folds 3`: the tile titles, the badges
