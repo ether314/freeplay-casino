@@ -65,7 +65,7 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 194: re-run the whole-lobby coverage (`feelcover.cjs`) after the new bursts, in batches, and record the result.
+- Item 195: `feelcover.cjs`'s clicks time out under twelve jobs (Four Faces showed a false gap); dispatch them, then recheck at twelve.
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -947,10 +947,15 @@ Open, in order:
     is about a minute, but the number of races is chance, and the worst case is 25 races (about 6 minutes). The runner's second half already
     takes about five minutes, so the check stays by hand. The Checks index has its times.
 
-194. OPEN: re-run the whole-lobby coverage (`tools/playtest/feelcover.cjs`, in batches as item 175 does for the smoke test) after the
-    bursts and glows of items 172 to 190. Check: every route the driver plays reports its glow or cue counts, the routes on the EXEMPT
-    list are the same (bingo, coin pusher and pachinko, with their reasons, and Gem Breaker's clear, blocked under item 191), and the
-    result is written under the Smoke runs or the Glow pass section with its date.
+194. DONE (2026-11-24): the whole-lobby coverage re-run (`feelcover.cjs`, 278 routes, in ten batches of 30 at six jobs). Every route
+    reports its sounds and glows, with no gap. Three gaps were the driver's own, not the games': Edge Walk and its boost were never picked or
+    walked (the driver now presses an `.ew-pick` and then Walk); Four Faces and its boost needed four faces picked, not one (the driver now
+    picks four, and Walk is in its action list). A false gap for Four Faces came from running batch 4 at twelve jobs: its clicks timed out
+    under load (item 195). Batches at twelve jobs (1, 2, 5, 6) passed with no gaps; batches at six (3, 4, 7 to 10) passed too.
+
+195. OPEN: `feelcover.cjs` clicks with a timeout of 800 ms, and under twelve jobs a click can miss its time (Four Faces, batch 4: a false
+    gap). Check: the driver's steps use dispatched clicks (as the newer checks do: `el.click()` in the page), and batch 4 at twelve jobs
+    shows no gap for Four Faces, or the runs stay at six jobs and say so in the Glow pass section.
 
 ## Changes to goal
 
