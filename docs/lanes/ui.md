@@ -807,6 +807,16 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    buttons around their labels (44 px or more), and Roulette's spots are 44 px or more. The REVIEW items about tapping them stay unticked: whether a board is
    easy to tap is for a person on a phone. Check, as written (kept):
 
+## Section 124 backlog (2026-11-24: the gaps between neighbouring tap targets (mis-tap risk), and the watch items that follow the other lanes' merges; take them in order)
+
+1. **DONE 2026-11-24, recorded, not changed: the gaps between neighbouring tap targets.** A probe at 390 px, every route: 20,390 pairs of targets, 23 closer
+   than 4 px: Penalty Shootout 11 (its aim zones touch by design), Dig 6 (its cells touch in a grid), and one each on Echo, Stack, Reaction, Strike and Whack-a-Gem
+   (overlaps with overlays). A packed grid of cells is the standard board; the games and features lanes decide whether a gap is wanted. The REVIEW item
+   about the Gem Swap board stays a person's check. Check, as written (kept):
+2. **Watch: the tap sizes and the gaps after the games and features lanes change their boards.** Check, as written: `tap-size.cjs` (now 1 under 44 px, the Whack-a-Gem
+   mound) and the gap probe (23 pairs under 4 px) are read again after those lanes merge, and each count is written in the log. A new target under 44 px on a
+   route the UI lane owns is fixed in `css/app.css`; one in a game's file is handed to its lane.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1381,6 +1391,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 124 done: 23 neighbouring target pairs closer than 4 px (Penalty Shootout's zones and Dig's grid touch by design; recorded for their lanes). Watch item 2 stands.
 - 2026-11-24: Section 123 done: tap targets measured where a tap lands: 1 under 44 px across 262 routes (Whack-a-Gem's mound, features lane). tap-size.cjs committed. Gem Swap's cells are 50 px settled.
 - 2026-11-24: Restart scheduled: a one-day wake-up (trigger trig_0197mKjh3DxFeVYouyfYPJrs, fires 2026-11-25 17:06 UTC) reads the Section 122 watch items again. The lane's open work is those watch items, each waiting on another lane's merge; nothing else is open in the UI lane.
 - 2026-11-24: Section 121 done: no blank tile picture after fast jumps (0 of 3 jumps); the filter and search redraw in 9 to 72 ms throttled. Section 122 written: three watch items that wait for other lanes' merges (the 3D hero's WebGL start: art lane; the blackjack shift: games lane; a scan run after the next lobby change).
