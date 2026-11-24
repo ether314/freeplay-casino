@@ -155,7 +155,9 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Dice Thirteen Boost (player-favoured) | Roll three dice; a total of exactly 13 pays 9.49:1 (stake back too), about 102% | 101.9861% exact (`node tools/simulate-dicethirteen.mjs`, enumerates all 216 rolls) |
 | Both Black | Two cards; both black (650 of 2,652 ordered pairs) pays 2.92:1 (stake back too); any red card loses | 96.0784% exact (`node tools/simulate-bothblack.mjs`, enumerates all 2,652 ordered pairs) |
 | Pick a Coin | Three coins; one hides the win, placed at random when you play. Picking it pays 1.88:1 (stake back too); the other two lose | 96.0000% exact (`node tools/simulate-pickcoin.mjs`, enumerates all choices) |
+| Pick a Coin Boost (player-favored) | Pick a Coin at 102%: the hidden coin pays 2.06:1 (stake back too) | 102.0000% exact (`node tools/simulate-pickcoin.mjs`, enumerates all choices) |
 | Pick a Card | Four cards; one hides the win, placed at random when you play. Picking it pays 2.84:1 (stake back too); the other three lose | 96.0000% exact (`node tools/simulate-pickcard.mjs`, enumerates all choices) |
+| Pick a Card Boost (player-favored) | Pick a Card at 102%: the hidden card pays 3.08:1 (stake back too) | 102.0000% exact (`node tools/simulate-pickcard.mjs`, enumerates all choices) |
 | Face Pick | Choose one face of a die; if your face comes up (1 in 6) it pays 4.76:1 (stake back too); any other face loses | 96.0000% exact (`node tools/simulate-facepick.mjs`, enumerates all 36 pick-and-roll pairs) |
 | Two Faces Boost (player-favoured) | Two Faces at a 102% return: either chosen face pays 2.06:1 (stake back too) | 102.0000% exact (`node tools/simulate-twofaces.mjs`, enumerates all pick pairs and rolls) |
 | All Same Boost (player-favoured) | All Same at a 102% return: three matching faces pay 35.72:1 (stake back too) | 102.0000% exact (`node tools/simulate-allsame.mjs`, enumerates all 216 rolls) |

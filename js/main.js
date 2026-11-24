@@ -76,7 +76,9 @@ import * as diceThirteen from './games/dicethirteen.js';
 import * as diceThirteenBoost from './games/dicethirteen-boost.js';
 import * as bothBlack from './games/bothblack.js';
 import * as pickCoin from './games/pickcoin.js';
+import * as pickCoinBoost from './games/pickcoin-boost.js';
 import * as pickCard from './games/pickcard.js';
+import * as pickCardBoost from './games/pickcard-boost.js';
 import * as facePick from './games/facepick.js';
 import * as twoFaces from './games/twofaces.js';
 import * as twoFacesBoost from './games/twofaces-boost.js';
@@ -333,7 +335,9 @@ const GAMES = [
   { id: 'dicethirteenboost', name: 'Dice Thirteen Boost', cat: 'bonus', blurb: 'Three dice · a total of exactly 13 pays 9.49× · 101.99% return', mod: diceThirteenBoost, art: lobby.artDiceThirteen },
   { id: 'bothblack', name: 'Both Black', cat: 'table', blurb: 'Two cards · both black pays 2.92× · 96% return', mod: bothBlack, art: lobby.artBothBlack },
   { id: 'pickcoin', name: 'Pick a Coin', cat: 'table', blurb: 'Three coins · pick the one that hides the win · 96% return', mod: pickCoin, art: lobby.artPickCoin },
+  { id: 'pickcoinboost', name: 'Pick a Coin Boost', cat: 'bonus', blurb: 'Player-favored · pick the hidden coin pays 2.06× · 102% return', mod: pickCoinBoost, art: lobby.artPickCoin },
   { id: 'pickcard', name: 'Pick a Card', cat: 'table', blurb: 'Four cards · pick the one that hides the win · 96% return', mod: pickCard, art: lobby.artPickCard },
+  { id: 'pickcardboost', name: 'Pick a Card Boost', cat: 'bonus', blurb: 'Player-favored · pick the hidden card pays 3.08× · 102% return', mod: pickCardBoost, art: lobby.artPickCard },
   { id: 'facepick', name: 'Face Pick', cat: 'table', blurb: 'One die · your face comes up pays 4.76× · 96% return', mod: facePick, art: lobby.artFacePick },
   { id: 'twofaces', name: 'Two Faces', cat: 'table', blurb: 'One die · either of two faces pays 1.88× · 96% return', mod: twoFaces, art: lobby.artTwoFaces },
   { id: 'threefaces', name: 'Three Faces', cat: 'table', blurb: 'One die · one of three faces pays 0.92× · 96% return', mod: threeFaces, art: lobby.artThreeFaces },
@@ -590,7 +594,9 @@ TRACK_FOR.dicethirteen = 'lounge';
 TRACK_FOR.dicethirteenboost = 'lounge';
 TRACK_FOR.bothblack = 'lounge';
 TRACK_FOR.pickcoin = 'lounge';
+TRACK_FOR.pickcoinboost = 'lounge';
 TRACK_FOR.pickcard = 'lounge';
+TRACK_FOR.pickcardboost = 'lounge';
 TRACK_FOR.facepick = 'lounge';
 TRACK_FOR.twofaces = 'lounge';
 TRACK_FOR.twofacesboost = 'lounge';
