@@ -1326,6 +1326,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Seven Sins seals:** each sin's seal rings its own chime, so the seven machines sound different on a seal win.
 - **Music families:** more routes play the loop of their family. The free-play games share the arcade loop, the boosts play their base game's loop (Mines Boost, Roulette Boost, Vault Key, Pick Three), Face Cards Boost, Odd Three Boost and Rising Three Boost play Card Room, and the card, coin and dice games join their families.
 - **Hand Game:** Rock Paper Scissors has its own music loop, a quick bright tune, instead of the shared lounge loop.
+- **Ladder Walk:** Random Walk has its own music loop, a stepping tune in D minor, instead of the shared lounge loop.
 - **Chip burst:** a win of three to ten times the stake throws a small burst of gold coins from the stage; off with reduced motion.
 - **Big win banner:** the amount sits above the coin shower, so the coins no longer cross it.
 - **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.
