@@ -3,6 +3,17 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's win coin is a rendered gold coin with a ruby
+
+- The coins that fly from a win to the WIN counter are now a gold coin with a bevelled rim and a ruby in its face, rendered in Blender (`tools/assets/gemrush-coin.py`, `assets/machine/coin-gold.png`). They replace the flat lobby coin.
+- Change: `tools/assets/gemrush-coin.py` and `assets/machine/coin-gold.png` (new), `js/games/slots.js` (the coin's source, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the coin's picture).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes (the flying coins use the rendered coin; no page errors). The coin is only seen during a win; a person should look (see `REVIEW.md`).
+
+## Art lane: the newest games' lobby tiles show their own game
+
+- Triple Pick shows three dice, Pick a Suit two hearts, Pick a Colour two black cards, and Rock Paper Scissors three hands, instead of the two-dice or card-fan pictures they shared. Gem Echo's tile is a clean square of gems, no longer cut off and blurred. Pick a Rank keeps its card fan.
+- Change: four tile functions in `js/lobby.js` and eight one-line tile bindings in `js/main.js` (both shared, announced); a few rules at the end of `css/scene.css`. No game file changed.
+- Checked: lobby contrast at 1280, 390 and 320 px, a screenshot of each new tile, smoke on eight routes, and the layout fingerprints (the lobby and the games that moved on main were refreshed; each was looked at).
 ## Art lane: Gem Rush's stage is graded, and the bezel is checked at phone width
 
 - The crystal stage backdrop has a GIMP grade (`tools/assets/gimp/stage-grade.sh`, applied in place to `assets/machine/stage-gem.png`): a saturation lift so the crystals keep their colour, and a gamma of 0.96 so the centre stays dark. There is no vignette in this pass.
@@ -940,6 +951,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **First Tail** and **First Tail Boost** (table, coins): pick the flip on which the first tail of up to six coins lands. A pick of flip n pays 0.96 × 2^n − 1 (the boost 1.02 × 2^n − 1), so every pick returns 96.0000% (102.0000%), exact (`tools/simulate-firsttail.mjs`).
 - **Coin Pattern** and **Coin Pattern Boost** (table, coins): pick one of the eight ways three coins can fall in order. If the flips match your pattern exactly, the pay is 6.68:1 (the boost 7.16:1). Return 96.0000% and 102.0000%, exact over all eight patterns (`tools/simulate-coinpattern.mjs`).
 - **Random Walk** and **Random Walk Boost** (table, steps): three fair steps of +1 or -1; predict where the walk ends. An end at -1 or +1 pays 1.56:1, at -3 or +3 pays 6.68:1 (the boost 1.72:1 and 7.16:1). Every pick returns 96.0000% (102.0000%), exact over all eight walks (`tools/simulate-walk.mjs`).
+- **Coin Streak Boost** (table, cards): the Coin Streak climb at a 102% return. Cash out after any of five flips for 1.02 ÷ 0.5^k times the stake (2.04× after one, 32.64× after five). Return 102.0000% at every cash-out point, exact (`tools/simulate-coinstreak.mjs`).
+- **Pick a Coin Boost** (2.06:1) and **Pick a Card Boost** (3.08:1): the Pick a Coin and Pick a Card rules at a 102% return. Each choice is equally likely, so the return is exact: 1/3 × 3.06 and 1/4 × 4.08 (`tools/simulate-pickcoin.mjs`, `tools/simulate-pickcard.mjs`).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).
