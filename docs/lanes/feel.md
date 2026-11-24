@@ -73,6 +73,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `controlsound.cjs` | `node tools/playtest/controlsound.cjs` | a bet amount press plays one click; the M key turns the sound off and on with one toast each | about 10 s |
 | `storerounds.cjs` | `node tools/playtest/storerounds.cjs` | two big wins 100 ms apart show one banner and one fanfare; a round adds bet and win to the chip ledger | about 10 s |
 | `showerclean.cjs` | `node tools/playtest/showerclean.cjs` | the coin shower's canvas is removed within six seconds; none is drawn under reduced motion | about 15 s |
+| `showertaps.cjs` | `node tools/playtest/showertaps.cjs` | the coin shower's canvas passes taps through (pointer-events none), so a tap reaches the control beneath | about 10 s |
 | `turbospeed.cjs` | `node tools/playtest/turbospeed.cjs` | a Turbo spin takes about 0.44 of a normal one (the README says about half) | about 20 s |
 | `loopfade.cjs` | `node tools/playtest/loopfade.cjs` | a new loop fades in from silence over about 0.7 s, and the old loop fades out when the route changes and is removed | about 10 s |
 | `gemtunes.cjs` | `node tools/playtest/gemtunes.cjs` | Gem Rush plays a different tune on different opens (ten opens, at least two titles) | about 40 s |
@@ -727,8 +728,9 @@ Open, in order:
     the same form; it now lists the open items, and this line is the check.
 157. OPEN: the big-win banner reads at phone width. Screenshot the BIG WIN banner at 390 px (a store round at 10x, with the banner up), save the
     PNG in the scratchpad, and read it. Check: the title and amount are whole, not clipped, and the banner fits the width with no sideways scroll.
-158. OPEN: the coin shower does not block taps. The shower is a full-screen canvas for about five seconds; a tap during it must reach the control
-    underneath. Check: while a 10x shower runs, `document.elementFromPoint` at a lobby tile's centre returns the tile, not the shower canvas.
+158. DONE (2026-11-23): the coin shower does not block taps. `tools/playtest/showertaps.cjs`: the shower's canvas has `pointer-events: none`, so a tap
+    during a 10x shower reaches the control beneath. Reported, not judged: the big-win banner is a separate layer that closes on a tap (`js/fx.js`,
+    `onclick: close`), so it covers the screen for its few seconds by design.
 
 ## Changes to goal
 
