@@ -835,6 +835,19 @@ const scenarios = {
     t.check('the arcade unlock shows as Latest', ((await seeded.locator('.arcade-latest').textContent()) || '').trim() === 'Latest: Quick hands.', await seeded.locator('.arcade-latest').textContent());
   },
 
+  async defaultorder(t) {
+    // Two clicks on Best sort it; Default order puts the rows back in list order and clears the headings' aria-sort.
+    const page = await t.page({ seed: { arcade: { best: { memory: 300, whack: 42 }, plays: 2, counts: { memory: 1, whack: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    await page.locator('button.arcade-sort[data-key="best"]').click();
+    await page.locator('button.arcade-sort[data-key="best"]').click();
+    await page.locator('button.arcade-default').click();
+    await page.waitForTimeout(200);
+    const first = await page.locator('.pg-arcade tbody tr').first().getAttribute('data-id');
+    t.check('Default order puts Whack-a-Gem back first', first === 'whack', String(first));
+    t.check('the Best heading no longer says it is sorted', (await page.locator('th[data-sort="best"]').getAttribute('aria-sort')) === 'none');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
