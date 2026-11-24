@@ -23,7 +23,7 @@ export function mount(root, ctx) {
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, PERFECT);
-  fr.time.textContent = '';
+  fr.time.textContent = `Swing 1 of ${SWINGS}`;
 
   const marker = h('div', { class: 'hs-marker', 'aria-hidden': 'true' });
   const gauge = h('button', { class: 'hs-gauge', 'aria-label': 'Stop the marker', 'data-live': '0', onclick: stop }, h('span', { class: 'hs-sweet', 'aria-hidden': 'true' }), marker);
@@ -62,6 +62,7 @@ export function mount(root, ctx) {
     live = true;
     gauge.dataset.live = '1';
     status.textContent = `Swing ${swing} of ${SWINGS}: tap to stop the marker.`;
+    fr.time.textContent = `Swing ${swing} of ${SWINGS}`;
     raf = requestAnimationFrame(tick);
   }
 

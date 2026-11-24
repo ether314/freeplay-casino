@@ -1,4 +1,4 @@
-// Neighbour Dice: roll two dice. Faces that differ by exactly one pay 2.46:1; anything else loses. Return 96.11%, exact over all
+// Neighbor Dice: roll two dice. Faces that differ by exactly one pay 2.46:1; anything else loses. Return 96.11%, exact over all
 // 36 rolls (tools/simulate-neighbour.mjs).
 import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
@@ -16,13 +16,13 @@ const ROLL_MS = 900;
 export function mount(root, ctx) {
   return mountNeighbour(root, ctx, {
     pay: PAY,
-    title: 'Neighbour Dice',
+    title: 'Neighbor Dice',
     subtitle: 'Two dice · 96% return',
     note: 'Two dice. If the faces differ by exactly one (2 and 3, 4 and 5, and so on), the bet pays 2.46 to 1 on your stake, with the stake back. Ten of 36 rolls win. The return is 96.11% on average.',
   });
 }
 
-/** Shared by Neighbour Dice (96%) and its player-favored variant: same dice and rule, different pay and labels. */
+/** Shared by Neighbor Dice (96%) and its player-favored variant: same dice and rule, different pay and labels. */
 export function mountNeighbour(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;

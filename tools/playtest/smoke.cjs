@@ -68,7 +68,8 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch();
   const report = {};
   try {
-    const ids = GAMES.length === 1 && GAMES[0] === 'all' ? await lobbyIds(browser, base) : GAMES;
+    // the lobby ('' is #/) is always checked: a lobby that throws shows no tiles, and the game routes would not notice
+    const ids = ['', ...(GAMES.length === 1 && GAMES[0] === 'all' ? await lobbyIds(browser, base) : GAMES)];
     const queue = [...ids];
     const results = {};
     const worker = async () => {

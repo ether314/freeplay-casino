@@ -185,7 +185,7 @@ import * as twin from './games/twin.js';
 import * as twinBoost from './games/twin-boost.js';
 import * as twoReel from './games/tworeel.js';
 import * as twoReelBoost from './games/tworeel-boost.js';
-import * as neighbour from './games/neighbour.js';
+import * as neighbor from './games/neighbour.js';
 import * as neighbourBoost from './games/neighbour-boost.js';
 import * as allDifferent from './games/alldiff.js';
 import * as allDifferentBoost from './games/alldiff-boost.js';
@@ -345,8 +345,8 @@ const GAMES = [
   { id: 'overunder', name: 'Over or Under Seven', cat: 'table', blurb: 'Two dice · over or under · a seven loses both · 95.83% return', mod: overunder, art: lobby.artOverUnder },
   { id: 'overunderboost', name: 'Over or Under Seven Boost', cat: 'bonus', blurb: 'Player-favored · two dice · 102% return', mod: overunderBoost, art: lobby.artOverUnder },
   { id: 'lucky5boost', name: 'Lucky Five Boost', cat: 'bonus', blurb: 'Player-favored · five reels · three lines · 102% return', mod: lucky5Boost, art: lobby.artLucky5 },
-  { id: 'samecolor', name: 'Same Colour Pair', cat: 'table', blurb: 'Two cards · both red or both black · 96.08% return', mod: sameColour, art: lobby.artSameColour },
-  { id: 'samecolorboost', name: 'Same Colour Pair Boost', cat: 'bonus', blurb: 'Player-favored · two cards · both red or both black pays 1.08× · 102% return', mod: sameColourBoost, art: lobby.artSameColour },
+  { id: 'samecolor', name: 'Same Color Pair', cat: 'table', blurb: 'Two cards · both red or both black · 96.08% return', mod: sameColour, art: lobby.artSameColour },
+  { id: 'samecolorboost', name: 'Same Color Pair Boost', cat: 'bonus', blurb: 'Player-favored · two cards · both red or both black pays 1.08× · 102% return', mod: sameColourBoost, art: lobby.artSameColour },
   { id: 'sixcount', name: 'Six Count', cat: 'table', blurb: 'Four dice · count the sixes · 95.99% return', mod: sixCount, art: lobby.artFourDice },
   { id: 'sixcountboost', name: 'Six Count Boost', cat: 'bonus', blurb: 'Player-favored · four dice · count the sixes · 102% return', mod: sixCountBoost, art: lobby.artFourDice },
   { id: 'coinstreak', name: 'Coin Streak', cat: 'table', blurb: 'Five coin flips · cash out any time · 96% return', mod: coinStreak, art: lobby.artCoinStreak },
@@ -368,8 +368,8 @@ const GAMES = [
   { id: 'twinboost', name: 'Twin Cards Boost', cat: 'bonus', blurb: 'Player-favored · two cards · same rank pays 16.34× · 102% return', mod: twinBoost, art: lobby.artTwin },
   { id: 'tworeel', name: 'Twin Reels', cat: 'slots', blurb: 'Two reels · one line · matching pair wins · 96% return', mod: twoReel, art: lobby.artTwoReel },
   { id: 'tworeelboost', name: 'Twin Reels Boost', cat: 'bonus', blurb: 'Player-favored · two reels · 102% return', mod: twoReelBoost, art: lobby.artTwoReel },
-  { id: 'neighbour', name: 'Neighbour Dice', cat: 'table', blurb: 'Two dice · faces one apart win 2.46× · 96% return', mod: neighbour, art: lobby.artNeighbour },
-  { id: 'neighbourboost', name: 'Neighbour Dice Boost', cat: 'bonus', blurb: 'Player-favored · two dice · faces one apart · 102% return', mod: neighbourBoost, art: lobby.artNeighbour },
+  { id: 'neighbour', name: 'Neighbor Dice', cat: 'table', blurb: 'Two dice · faces one apart win 2.46× · 96% return', mod: neighbor, art: lobby.artNeighbour },
+  { id: 'neighbourboost', name: 'Neighbor Dice Boost', cat: 'bonus', blurb: 'Player-favored · two dice · faces one apart · 102% return', mod: neighbourBoost, art: lobby.artNeighbour },
   { id: 'alldiff', name: 'All Different', cat: 'table', blurb: 'Three dice · three different faces win 0.73× · 96% return', mod: allDifferent, art: lobby.artThreeDice },
   { id: 'alldiffboost', name: 'All Different Boost', cat: 'bonus', blurb: 'Player-favored · three dice · three different faces pay 0.84× · 102% return', mod: allDifferentBoost, art: lobby.artThreeDice },
   { id: 'redfive', name: 'Red Five', cat: 'table', blurb: 'Five cards · four or five reds pay · 96% return', mod: redFive, art: lobby.artRedFive },
@@ -501,8 +501,8 @@ const GAMES = [
   { id: 'pickrankboost', name: 'Pick a Rank Boost', cat: 'bonus', blurb: 'Choose a rank · both cards match it pays 224.42× · 102% return', mod: pickRankBoost, art: lobby.artPickRank },
   { id: 'picksuit', name: 'Pick a Suit', cat: 'table', blurb: 'Choose a suit · both cards match it pays 15.32× · 96% return', mod: pickSuit, art: lobby.artSuitPair },
   { id: 'picksuitboost', name: 'Pick a Suit Boost', cat: 'bonus', blurb: 'Choose a suit · both cards match it pays 16.34× · 102% return', mod: pickSuitBoost, art: lobby.artSuitPair },
-  { id: 'pickcolor', name: 'Pick a Color', cat: 'table', blurb: 'Choose a color · both cards match it pays 2.92× · 96% return', mod: pickColor, art: lobby.artColourPair },
-  { id: 'pickcolorboost', name: 'Pick a Color Boost', cat: 'bonus', blurb: 'Choose a color · both cards match it pays 3.16× · 102% return', mod: pickColorBoost, art: lobby.artColourPair },
+  { id: 'pickcolor', name: 'Pick a Color', cat: 'table', blurb: 'Choose a color · both cards match it pays 2.92× · 96% return', mod: pickColor, art: lobby.artColorPair },
+  { id: 'pickcolorboost', name: 'Pick a Color Boost', cat: 'bonus', blurb: 'Choose a color · both cards match it pays 3.16× · 102% return', mod: pickColorBoost, art: lobby.artColorPair },
   { id: 'rps', name: 'Rock Paper Scissors', cat: 'table', blurb: 'Pick a hand · against the house · a tie returns your stake · 96% return', mod: rps, art: lobby.artRPS },
   { id: 'rpsboost', name: 'Rock Paper Scissors Boost', cat: 'bonus', blurb: 'Player-favored · pick a hand against the house · 102% return', mod: rpsBoost, art: lobby.artRPS },
   { id: 'plus3', name: '21 Plus Three', cat: 'table', blurb: 'Your two cards and the dealer\'s up card · a straight pays 9.16× · 96% return', mod: plus3, art: lobby.artFiveCard },

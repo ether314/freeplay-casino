@@ -105,6 +105,14 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .live-region { display: contents; }
 /* the screen takes focus when it opens (js/main.js route()): no ring on that programmatic focus (section 110) */
 .view:focus, .view h1:focus { outline: none; }
+/* forced colours (Windows high contrast) drop the backgrounds: the lobby's game tiles, the filter tabs and the buttons would lose their edges, so they get a
+   system-colour border (section 116) */
+@media (forced-colors: active) {
+  .tile, .filter, .btn, .btn-spin, .icon-btn, .pill, .game-search, .skip-link, .game-head a.back { border: 1px solid ButtonText; }
+  body .chip { border: 1px solid ButtonText; }
+  a, .brand { text-decoration: underline; }
+  .tile:focus-visible, .filter:focus-visible, .btn:focus-visible, .icon-btn:focus-visible, .chip:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+}
 /* a control brought into view (Tab, Shift+Tab, a jump) lands below the sticky top bar, not under it (section 112) */
 html { scroll-padding-top: 140px; }
 /* the skip link is the first control on the page: off screen until a keyboard player reaches it (section 108) */

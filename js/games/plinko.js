@@ -1,7 +1,7 @@
 // Plinko: drop a ball through eight rows of pegs into one of nine bins. Each peg sends it left or right at random,
 // so the bin follows a binomial distribution: bin k has C(8,k)/256 chance. The bin is drawn when you drop, and the
 // ball's path is built to land there, so the animation only shows a result that was already decided.
-// Multipliers (on the stake): edges 6.08×, then 2.0×, 1.1×, 1.0×, 0.4× in the centre. Return = 96% exactly.
+// Multipliers (on the stake): edges 6.08×, then 2.0×, 1.1×, 1.0×, 0.4× in the center. Return = 96% exactly.
 import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
@@ -74,13 +74,13 @@ function buildBoard(mults) {
   return { svg, ball, binW, bins, ballX, W, H };
 }
 
-/** The base game: the edge bins pay 6.08×, the centre 0.4×, a 96% return. */
+/** The base game: the edge bins pay 6.08×, the center 0.4×, a 96% return. */
 export function mount(root, ctx) {
   return mountPlinko(root, ctx, {
     mults: MULTS,
     title: 'Plinko',
     subtitle: '9 bins · 96% return',
-    note: 'Each peg sends the ball left or right at random, so the middle bins are the most likely. The edge bins pay 6.08× and the centre pays 0.4×. The return is 96% on average.',
+    note: 'Each peg sends the ball left or right at random, so the middle bins are the most likely. The edge bins pay 6.08× and the center pays 0.4×. The return is 96% on average.',
   });
 }
 
