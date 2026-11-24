@@ -49,8 +49,11 @@ Each item is one cycle and names the check that proves it.
       seeded `week.chests` of 3 shows "3 this week" on the card; none shows no count.
 - [ ] **Weekly reward preview.** Each weekly challenge row says what its claim pays before it is met ("Claim 40 XP when
       met"). Check: a row's button text names its XP both before and after the goal is met.
-- [ ] **Name heading on the Arcade table.** A "Game" heading sorts the rows by name, A to Z and back. Check: after one click
-      the first row is Gem Catch (alphabetically first), and a second click puts Whack-a-Gem first.
+- [ ] **Arcade table row count.** The Arcade table's heading line says how many games are listed ("9 mini-games"), and
+      the bests-only filter count updates it ("3 of 9 played"). Check: with no filter the line says "9 mini-games"; with two
+      games played and the unplayed filter on it says "7 of 9 mini-games".
+- [ ] **Lobby card shows the pick game name.** The progress card's "Today's pick" line names the game ("Today's pick: Gem
+      Dig, +10 XP once"). Check: the card's pick link text contains the name from `dailyPickId(today)`.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -110,6 +113,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Name heading on the Arcade table: the Game heading sorts A to Z, then Z to A (`sortOrder` in `js/features/arcade.js`; the
+  store accepts the `name` key). Checked by `features.cjs` (namesort: Gem Catch first, then Whack-a-Gem)
 - Arcade group count: "Arcade 3 of 15 achievements." on the Arcade page, from `groupCounts` (`js/features/arcade.js`).
   Checked by `features.cjs` (arcadegroup). Full check: 409 checks pass after this change.
 - Weekly reward preview: an unmet weekly row's button reads "Claim 40 XP when met"; once met it reads "Claim 40 XP"
