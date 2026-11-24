@@ -36,18 +36,19 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 11 backlog (each item names its check; take them in order)
+## Section 12 backlog (each item names its check; take them in order)
 
-1. **Review lap 12 from `wheel`** (the same check as the standing item 2: `shots --after wheel --count 6`).
-2. **Lucky Wheel's small segments at 390 px.** Check: `shots --ids wheel --widths 390 --folds 2`, zoom on the wheel and its
-   pointer: the 4.5× and 12× labels read and do not touch the pointer. If they do not, a rule in `css/app.css` (the wheel's
-   canvas is set by the game; the labels may be a lane's art, so record which lane owns the fix).
-3. **The 11 px floor at 1440 px.** Check: `W=1440 MIN=11 node $scratchpad/textsize.cjs` lists no visible text under 11 px
-   except the decided desktop small caps.
+1. **Review lap 13 from `strike`** (the same check as the standing item 2: `shots --after strike --count 6`).
+2. **High Striker's status line under the intro card.** Check: `shots --ids strike --widths 390 --folds 1`: the board's status
+   line ("Five swings. Tap to stop the marker ...") shows faintly through the intro card's top edge. The line is the game's
+   own element (`p.hs-status`, features lane), so the fix is a rule in `css/app.css` that hides it while the intro card is open
+   (`.mg-overlay:not([hidden]) ~ ...` or the stage's own state), or a note to the features lane if it cannot be done from here.
+3. **Game-screen fallbacks (the casino-look backlog, item 2 above).** Check: `shots --ids lobby,slots,dice --widths 390,1280`:
+   brass and ink show around each game's own art, not violet.
 
-Review cursor: wheel
+Review cursor: strike
 
-## Section 8 backlog (2026-11-24: the casino look; take them in order)
+## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** Check: `node tools/ui/audit.cjs contrast --report FILE` reports no lines. It was run after the
    shared colour change; the two findings (baccarat's Player label, marble numerals) were fixed in `css/app.css` and `css/scene.css`.
@@ -72,6 +73,7 @@ Review cursor: wheel
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 12 (catch, echo, reaction, stack, strike, whack; 390 px): clean in the new brass and ink look; the intro cards read. Observation for the features lane: on High Striker, the board's status line (`p.hs-status`) shows faintly through the top edge of the intro card; the intro scrim is now 97% (`.mg .mg-overlay`), and it still shows. Lucky Wheel labels (section 11 item 2, done): 4.5× and 12× read and do not touch the pointer; no change. Text floor at 1440 px (section 11 item 3, done): no visible text under 11 px on 224 routes. Quick audit of Lockpick, High Striker and Pick a Rank at 320 and 390 px: clean.
 - 2026-11-23: `all` at 1024 px clean (layout 220 screens, contrast 221, keyboard 221). Section 10 done. Section 11 written.
 - 2026-11-23: Review lap 11 (coinpattern, coinpatternboost, firsttailboost, walk, walkboost, wheel; 390 px): clean. Cursor moved to `wheel`. Observation, not changed (the wheel is the features lane's canvas art): on Lucky Wheel the labels of the two smallest segments (4.5× and 12×) are cramped where they meet the pointer. Your numbers at 390 px scrolled to the limits (section 10 item 1, done): the limit fields, the Save and Close buttons and the break buttons sit inside the dialog with no overlaps.
 - 2026-11-24: The casino look (Cinzel and EB Garamond, ink and brass, a members' salon lobby, "Welcome to the House"). Play money moved to `#/play-money`, linked from the footer; the helpline is removed (owner's request). Layout audit clean (lobby and 216 game screens). Contrast: re-run after two fixes (baccarat's Player label, marble numerals); result on the next line.
