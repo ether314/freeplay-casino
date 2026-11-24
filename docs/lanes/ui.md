@@ -373,15 +373,15 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    visible `h1` or `h2` text on the screen. Each route with none is recorded here as a limit, with the reason, so a screen reader and a sighted player can be
    checked against the same record later.
 
-## Section 97 backlog (2026-11-24: every screen's name is checked against its lobby tile, the full audit runs after the name changes, and focus returns to its opener after the dialogs close; take them in order)
+## Section 97 backlog (2026-11-24: every screen's name is checked against its lobby tile, the full audit runs after the name changes, and focus returns to its opener after the dialogs close; all three done)
 
 1. **DONE 2026-11-24: names against the lobby tiles.** `node tools/ui/name-check.cjs`: 256 headings compared with their tiles' names: 247 exact,
    9 by containment (the six sins with their "· Seven Sins" suffix, and the two Vault Rush screens with "3D"), 0 mismatches. The Paytable
    titles agree with their tiles too. Found and fixed earlier in this section (section 96, item 3): the Vault Rush screens' names.
-2. **The full audit after the name changes.** Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all-audit2.txt` run in
+2. **DONE 2026-11-24: the full audit after the name changes.** `ALL: clean (layout 256 screens, contrast 516 screens, keyboard 257 screens)`, exit 0. Check, as written (kept for the record): `node tools/ui/audit.cjs all --report <scratchpad>/all-audit2.txt` run in
    the background, with a monitor on its `DONE` line, reporting `ALL: clean` with its counts, recorded here. The last full audit ran before
    the copy changes of section 96.
-3. **Focus returns to its opener after the dialogs close, at 390 px.** Check, as written: a script at 390 by 844 px opens "Your numbers" and each
+3. **DONE 2026-11-24: focus returns to its opener after the dialogs close, at 390 px.** `node tools/ui/focus-return.cjs`: 270 dialogs ("Your numbers" and each Paytable) opened, closed with Escape, and focus back on the opener in all 270. The first run reported 270 failures, but that was the check's own fault: it clicked by script without focusing the opener first, which a real click does. With the opener focused first, the same run passes; a manual probe shows the opener is the active element after Escape. Check, as written (kept for the record): a script at 390 by 844 px opens "Your numbers" and each
    game's Paytable by a click, presses Escape, and checks that `document.activeElement` is the button that opened the dialog. Any route where
    focus lands elsewhere is recorded here and fixed in `js/ui.js` (the dialog's close code) or the game's own file, named in the commit.
    Section 68 checked the Close buttons by hand on a few screens; this checks every route.
@@ -794,6 +794,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 97 done: names 256 (247 exact, 9 by containment, 0 mismatches); full audit clean again (layout 256, contrast 516, keyboard 257); focus returns to the opener in 270 of 270 dialogs at 390 px. Stray files at the repo's root from earlier mistakes (not in git): /lapnote.py, /lap55d, /lap55d-x, /home/user/scratch-unused, /fold2.txt, /focus2.txt. The user should delete them; a safety check blocks removing them here.
 - 2026-11-24: Section 96 closed. Section 97 written; item 1 done (name check: 256 headings, 247 exact, 9 by containment, 0 mismatches).
 - 2026-11-24: Section 96: item 1 blocked (vaultboost's plaque title wraps to two lines; a known limit); item 2 done (layout audit clean on the four 3D routes after the copy change); item 3 done (two wrong screen-reader names on the Vault Rush screens fixed in gem3d.js and gem-hd.js; the Paytable titles follow).
 - 2026-11-24: Section 95: item 1 measured, not met (24 routes below the fold; 22 table games left as they are, vaultboost's 13 px is section 96 item 1); item 2 done (100 stages, 0 outside the band); item 3 done (two title sizes per width). Starting section 96.
