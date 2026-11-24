@@ -178,7 +178,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 390 px: the GEM RUSH 3D plaque, the bulb-ring frame and the reels (emeralds, gold coins, gold bars, the crown and the drops) read clearly, and the Spin button sits below. Decision: keep the Gem Rush 3D cabinet.)
 - [x] (done 2026-11-24, by eye at 390 px: the queen in the gold medallion, with a heroine either side in their own circles on the magenta rays, matches the blurb "Heroines and a queen", and the tile check is clean. Decision: keep the Girls tile.)
 - [x] (done 2026-11-24, by eye at 390 px: the number display, the 0 to 100 track with its fill, the roll under and roll over choice, the win-chance slider and the multiplier, payout and profit cards read clearly. Decision: keep the Dice Roll screen.)
-- [ ] New High screen, by eye at 390 px: the three dice, then the fourth (`tools/ui/audit.cjs shots --ids newhigh --widths 390 --count 1`). Read the dice against the blurb's three-then-four, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 390 px: three die slots and a "?" fourth show the three-then-four sequence, the two picks and their odds read clearly, and the chips and Roll sit below. Decision: keep the New High screen.)
 - [ ] Three Card Poker screen, by eye at 390 px: the hand, the ante and the play or fold buttons (`tools/ui/audit.cjs shots --ids threecard --widths 390 --count 1`). Read the cards and buttons against the blurb, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
