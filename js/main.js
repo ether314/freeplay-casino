@@ -61,6 +61,7 @@ import * as chuckaluck from './games/chuckaluck.js';
 import * as horses from './games/horses.js';
 import * as horsesBoost from './games/horses-boost.js';
 import * as baccarat from './games/baccarat.js';
+import * as baccaratBoost from './games/baccarat-boost.js';
 import * as gemstack from './games/gemstack.js';
 import * as coinpusher from './games/coinpusher.js';
 import * as craps from './games/craps.js';
@@ -286,6 +287,7 @@ const GAMES = [
   { id: 'horses', name: 'Horse Race', cat: 'table', blurb: 'Six horses · one in six · 96% return', mod: horses, art: lobby.artHorses },
   { id: 'horsesboost', name: 'Horse Race Boost', cat: 'bonus', blurb: 'Player-favored · six horses · one in six · 102% return', mod: horsesBoost, art: lobby.artHorses },
   { id: 'baccarat', name: 'Baccarat', cat: 'table', blurb: 'Player, Banker or Tie · 98.9% best bet', mod: baccarat, art: lobby.artBaccarat },
+  { id: 'baccaratboost', name: 'Baccarat Boost', cat: 'bonus', blurb: 'Player-favored · Player, Banker or Tie · 102% return', mod: baccaratBoost, art: lobby.artBaccarat },
   { id: 'threecard', name: 'Three Card Poker', cat: 'table', blurb: 'Ante, then play or fold · ante bonus · 98% return', mod: threecard, art: lobby.artThreeCard },
   { id: 'sicbo', name: 'Sic Bo', cat: 'table', blurb: 'Three dice · small, big or a single number · 97% return', mod: sicbo, art: lobby.artSicBo },
   { id: 'craps', name: 'Craps', cat: 'table', blurb: 'Pass line · come-out and point · 98.6% return', mod: craps, art: lobby.artCraps },
@@ -516,6 +518,7 @@ TRACK_FOR.roulette = 'redblack';
 TRACK_FOR.dragontiger = 'banker';
 TRACK_FOR.dragontigerboost = 'banker';
 TRACK_FOR.baccarat = 'banker';
+TRACK_FOR.baccaratboost = 'banker';
 TRACK_FOR.gemstack = 'arcade';
 TRACK_FOR.coinpusher = 'arcade';
 TRACK_FOR.craps = 'lounge';

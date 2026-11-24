@@ -115,7 +115,7 @@ function sanitize(raw, base) {
       if (Array.isArray(list)) out.arcade.recent[id] = list.map((v) => num(v, null, 0)).filter((v) => v !== null).slice(-5);
     }
   }
-  out.arcadeSort = isObj(raw.arcadeSort) && ['best', 'plays'].includes(raw.arcadeSort.key) && ['asc', 'desc'].includes(raw.arcadeSort.dir) ? { key: raw.arcadeSort.key, dir: raw.arcadeSort.dir } : null;
+  out.arcadeSort = isObj(raw.arcadeSort) && ['best', 'plays', 'name'].includes(raw.arcadeSort.key) && ['asc', 'desc'].includes(raw.arcadeSort.dir) ? { key: raw.arcadeSort.key, dir: raw.arcadeSort.dir } : null;
   out.settings = { ...base.settings };
   if (isObj(raw.settings)) for (const k of Object.keys(base.settings)) out.settings[k] = flag(raw.settings[k], base.settings[k]);
   out.achievements = {};
@@ -416,7 +416,7 @@ export function clearRecentScores() {
 
 /** Remembers the Arcade table's sort (see arcadeSort above). */
 export function setArcadeSort(sort) {
-  state.arcadeSort = sort && ['best', 'plays'].includes(sort.key) && ['asc', 'desc'].includes(sort.dir) ? { key: sort.key, dir: sort.dir } : null;
+  state.arcadeSort = sort && ['best', 'plays', 'name'].includes(sort.key) && ['asc', 'desc'].includes(sort.dir) ? { key: sort.key, dir: sort.dir } : null;
   save();
   emit();
 }

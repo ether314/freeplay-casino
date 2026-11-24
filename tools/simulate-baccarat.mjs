@@ -3,7 +3,7 @@
 // Then it plays a million hands with Math.random through the same code, as a cross-check on the enumeration.
 //
 // Usage: node tools/simulate-baccarat.mjs
-import { play, RETURN, PUSH_RETURN } from '../js/games/baccarat-rules.js';
+import { play, RETURN, BOOST_RETURN, PUSH_RETURN } from '../js/games/baccarat-rules.js';
 
 // Each card: rank 1..13 with probability 1/13. The rules only use the value, so value 0 has weight 4/13 (ten and faces).
 const WEIGHT = [4, 1, 1, 1, 1, 1, 1, 1, 1, 1]; // index = value 0..9 => weight out of 13 (4 + 9 = 13)
@@ -44,6 +44,15 @@ const rtp = {
 console.log(`Return, Player bet (1:1, a tie pushes):     ${pct(rtp.player)}`);
 console.log(`Return, Banker bet (0.95:1, a tie pushes):  ${pct(rtp.banker)}`);
 console.log(`Return, Tie bet (8:1):                      ${pct(rtp.tie)}`);
+
+const boost = {
+  player: exact.player * BOOST_RETURN.player + exact.tie * PUSH_RETURN,
+  banker: exact.banker * BOOST_RETURN.banker + exact.tie * PUSH_RETURN,
+  tie: exact.tie * BOOST_RETURN.tie,
+};
+console.log(`Boost return, Player bet (1.07:1, a tie pushes): ${pct(boost.player)}`);
+console.log(`Boost return, Banker bet (1.02:1, a tie pushes): ${pct(boost.banker)}`);
+console.log(`Boost return, Tie bet (9.69:1):                  ${pct(boost.tie)}`);
 
 // Monte Carlo through the same rules: a cross-check that the rules code does what the enumeration assumes.
 const N = 1_000_000;
