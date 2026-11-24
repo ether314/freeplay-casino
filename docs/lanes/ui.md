@@ -38,12 +38,9 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 18 backlog (each item names its check; take them in order)
 
-1. **Review lap 19 from `craps`** (the same check as the standing item 2: `shots --after craps --count 6`).
-2. **Review lap 20 after lap 19** (the same check, from the cursor that lap 19 prints).
-3. **All audits at the default widths.** Check: `node tools/ui/audit.cjs all --report FILE` (about eight minutes, in the
-   background) is clean, or each finding is fixed.
-
-Review cursor: craps
+1. **Review lap 21 from `pickbox`** (the same check as the standing item 2: `shots --after pickbox --count 6`).
+2. **Full audit: check the Envy tagline again.** Check: `node tools/ui/audit.cjs all --report FILE` at the default widths is
+   clean (the Envy tagline was the one finding, fixed in `css/scene.css`; the run must now pass with no finding).
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -185,6 +182,8 @@ Review cursor: craps
 ## Log (one line per pass)
 
 - 2026-11-24: Section 20 done: tile blurbs (0 orphans at 320 and 390 px, from 55 and 62), the featured blurb ("return" was alone at 390 px), the five game notes (all 2+ words at 13 px). Found and left: 78 blurbs at 1280 px run to 3 or 4 lines (before and after; a copy decision for the owner). Layout audit clean on 240 game screens and the lobby. Section 21 written.
+- 2026-11-23: Full `all` at the default widths: one contrast finding, the Envy tagline (4.46:1, pale gold on the green stage). Fixed: `html .stage.sin-envy .win-lines { color: #fff6d6 }` in `css/scene.css`, the sin's own stage rule. Rechecked: contrast clean on Envy, Wrath, Sloth, Pride and Greed; layout clean on those five at 320 and 390 px. The full run is to be repeated (section 18 item 2).
+- 2026-11-23: Review lap 19 (bingo, gembreaker, gemstack, lottery, marbles, penalty; 390 px): clean. Review lap 20 (coinpusher, fivecard, gemswap, pachinko, pickbox, triple; 390 px): clean. Cursor moved to `pickbox`. Section 18 items 1 and 2 done (laps 19 and 20, both clean); section 18 item 3 running (the full default-width audit).
 - 2026-11-24: Section 19 done: the hero at 768 px (text 326 px, COLLECT 46 px); the progress card's buttons balanced at 390 px ("settings" was alone); the stage plaques checked on screenshots at 320 px. Layout audit clean on 239 game screens and the lobby. Section 20 written (tile blurbs, the featured blurb, the game notes).
 - 2026-11-24: Section 18 done: the hero eyebrow is 11 px at 390 px (was 10); "The Gaming Floor" is one line at 360 px and below ("Floor" was alone at 320 px); balance and bet numerals and the sound panel measured clean at 320 px. Layout audit clean on 237 game screens and the lobby. Section 19 written (tablet hero, the progress card's buttons, the game stage plaques).
 - 2026-11-23: Review lap 18 (baccarat, craps, horses, horsesboost, sicbo, threecard; 390 px): clean, except Sic Bo's bet labels: "Small 4–10" broke after the dash (`.sb-bet { white-space: nowrap }`, `css/app.css`). Cursor moved to `craps`. Keno (section 17 item 2, done): on phones the count has its own line and Quick pick and Clear share the line below (`.kn-top > :first-child`, phone rule). Your numbers at 320 px (section 17 item 3, done): fits, nothing clipped; the session figure kept "₿0.00 · 0 rounds" on one line with a non-breaking space in the shared `js/main.js` line (one character). Section 17 done; section 18 written.
