@@ -699,6 +699,12 @@ body .mg-stat strong.mg-time:empty::before { content: '\2013'; }
 @media (max-width: 560px) {
   body .dice-readout > .dice-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+/* Keno's pay row (.kn-pays, seven pays) wrapped to a lone pill: Keno Boost at 1024 px and wider put "4 hits" alone on the second row
+   (882px of pills in a 780px row). From 481 px, four pills to a row, centred, so seven make 4 and 3. (At phone width the rows are
+   2, 3, 2 and need no change.) */
+@media (min-width: 481px) {
+  body .kn-pays:has(> :nth-child(7)) > * { flex: 0 0 calc(25% - 5px); }
+}
 /* The pick rows of Lucky Numbers (.lt-picks, six numbers) and Marble Race (.mb-picks, five marbles) are flex rows that wrap beside the
    stat block at 390 px: five numbers and one, four marbles and one. At 480 px and below they are grids: the numbers in two rows of
    three, the marbles in one row of five (44px each, the audit's tap size), or two rows of three and two below 360 px. */
