@@ -600,6 +600,51 @@ async function main() {
     JSON.stringify({ start: weekState.week.start, rounds: weekState.week.rounds, claimed: weekState.week.claimed, lifetimeRounds: weekState.stats.rounds, best: weekState.arcade.best }),
   );
 
+  // 31. An import from this week takes the larger weekly counters and the union of claimed challenges and games;
+  // a file from another week leaves this week alone.
+  const thisWeekStart = weekStart();
+  const weekImport = await loadModule(
+    JSON.stringify({
+      ...base,
+      xp: 0,
+      week: { start: thisWeekStart, rounds: 30, payouts: 1, wagered: 900, chests: 1, xpClaimed: 40, games: ['whack'], plays: { whack: 2 }, claimed: ['rounds25'] },
+    }),
+  );
+  const sameWeek = weekImport.importProgress({
+    format: weekImport.PROGRESS_FORMAT,
+    version: 1,
+    week: { start: thisWeekStart, rounds: 12, payouts: 4, wagered: 1500, chests: 0, xpClaimed: 80, games: ['dice', 'whack'], plays: { whack: 1, dice: 5 }, claimed: ['payouts5'] },
+  });
+  const sameState = weekImport.getState().week;
+  weekImport.importProgress({
+    format: weekImport.PROGRESS_FORMAT,
+    version: 1,
+    week: { start: '2000-01-03', rounds: 999, payouts: 99, wagered: 99999, chests: 9, xpClaimed: 999, games: ['stack'], plays: { stack: 9 }, claimed: ['arcade5'] },
+  });
+  const afterOther = weekImport.getState().week;
+  const sorted = (list) => [...list].sort().join(',');
+  const weekImportOk =
+    sameWeek.ok === true &&
+    sameState.rounds === 30 &&
+    sameState.payouts === 4 &&
+    sameState.wagered === 1500 &&
+    sameState.chests === 1 &&
+    sameState.xpClaimed === 80 &&
+    sorted(sameState.claimed) === 'payouts5,rounds25' &&
+    sorted(sameState.games) === 'dice,whack' &&
+    sameState.plays.whack === 2 &&
+    sameState.plays.dice === 5 &&
+    afterOther.rounds === 30 &&
+    afterOther.wagered === 1500 &&
+    sorted(afterOther.claimed) === 'payouts5,rounds25' &&
+    sorted(afterOther.games) === 'dice,whack' &&
+    afterOther.plays.stack === undefined;
+  check(
+    'an import from this week takes the larger weekly counters; another week leaves this week alone',
+    weekImportOk,
+    JSON.stringify({ sameState, afterOther }),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }
