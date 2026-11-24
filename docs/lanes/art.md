@@ -255,7 +255,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 1280 px: the peg pyramid and the nine bins with their pays read clearly, and the outer bins sit inside the board with room to spare. The margin note in REVIEW.md is for 320 px only. Decision: keep Plinko at 1280 px.)
 - [x] (done 2026-11-24, by eye at 1280 px: the pin grid and the seven bins with their counts read clearly, and the board sits centred with the tap area below. Decision: keep Pachinko at 1280 px.)
 - [x] (done 2026-11-24, by eye at 1280 px: the stat cards, the Start card and the rules read clearly and sit centred. Decision: keep Quick Draw at 1280 px.)
-- [ ] Lucky Numbers at 320 px and 390 px: a second read of the draw area at 390 px (`tools/ui/audit.cjs shots --ids lottery --widths 390 --count 2`). Read the draw area and the Draw button on the second screen, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 390 px, second screen: the foot of the grid, the draw label, the pick prompt, the Quick pick, Clear and Draw buttons, and the odds card read clearly. Decision: keep the Lucky Numbers draw area as it is.)
 - [ ] Gem Breaker at 1280 px, by eye: the brick rows and the paddle at desktop width (`tools/ui/audit.cjs shots --ids gembreaker --widths 1280 --count 1`). Read the bricks and the paddle, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
