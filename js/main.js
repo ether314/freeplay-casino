@@ -167,6 +167,7 @@ import * as allDifferent from './games/alldiff.js';
 import * as allDifferentBoost from './games/alldiff-boost.js';
 import * as redFive from './games/redfive.js';
 import * as faceCards from './games/faces.js';
+import * as faceCardsBoost from './games/faces-boost.js';
 import * as redFiveBoost from './games/redfive-boost.js';
 import * as aces5 from './games/aces5.js';
 import * as thirteen from './games/thirteen.js';
@@ -324,6 +325,7 @@ const GAMES = [
   { id: 'alldiffboost', name: 'All Different Boost', cat: 'bonus', blurb: 'Player-favored · three dice · three different faces pay 0.84× · 102% return', mod: allDifferentBoost, art: lobby.artAllDiff },
   { id: 'redfive', name: 'Red Five', cat: 'table', blurb: 'Five cards · four or five reds pay · 96% return', mod: redFive, art: lobby.artRedFive },
   { id: 'faces', name: 'Face Cards', cat: 'table', blurb: 'Three cards · two or three faces pay · 96% return', mod: faceCards, art: lobby.artFaces },
+  { id: 'facesboost', name: 'Face Cards Boost', cat: 'bonus', blurb: 'Player-favored · three cards · two or three faces pay · 102% return', mod: faceCardsBoost, art: lobby.artFaces },
   { id: 'redfiveboost', name: 'Red Five Boost', cat: 'bonus', blurb: 'Player-favoured · five cards · about 102% return', mod: redFiveBoost, art: lobby.artRedFive },
   { id: 'aces5', name: 'Five Card Aces', cat: 'table', blurb: 'Five cards · two or more aces pay · 96% return', mod: aces5, art: lobby.artAces5 },
   { id: 'thirteen', name: 'Thirteen', cat: 'table', blurb: 'Two cards · values add to 13 · 12.26× · 96% return', mod: thirteen, art: lobby.artThirteen },
@@ -582,6 +584,7 @@ TRACK_FOR.alldiff = 'lounge';
 TRACK_FOR.alldiffboost = 'lounge';
 TRACK_FOR.redfive = 'lounge';
 TRACK_FOR.faces = 'lounge';
+TRACK_FOR.facesboost = 'lounge';
 TRACK_FOR.redfiveboost = 'lounge';
 TRACK_FOR.aces5 = 'lounge';
 TRACK_FOR.thirteen = 'lounge';
