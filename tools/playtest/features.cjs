@@ -1780,6 +1780,14 @@ const scenarios = {
     t.check('four chests do not, and the page shows 4 of 5 chests', !((await state(four)).achievements || {})['chest-week'] && ((await four.locator('.pg-achs').textContent()) || '').includes('4 of 5 chests'));
   },
 
+  async arcadegroup(t) {
+    // The Arcade page gives the arcade achievements' count, the same count as the Progress page's Arcade group.
+    const page = await t.page({ seed: { achievements: { 'whack-30': 1700000000000, 'stack-10': 1700000000000, 'catch-150': 1700000000000 } } });
+    await open(page, t.base, '#/arcade');
+    const text = ((await page.locator('.arcade-group').textContent()) || '').trim();
+    t.check('three arcade unlocks show "Arcade 3 of 15 achievements."', text === 'Arcade 3 of 15 achievements.', text);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
