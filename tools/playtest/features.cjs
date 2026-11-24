@@ -171,7 +171,7 @@ const scenarios = {
     t.check('best saved and counted once', typeof st.arcade.best.reaction === 'number' && st.arcade.counts.reaction === 1, JSON.stringify(st.arcade));
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(400);
-    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String(st.arcade.best.reaction));
+    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === `${st.arcade.best.reaction} (about ${600 - st.arcade.best.reaction} ms)`);
   },
 
   async catch(t) {
@@ -905,6 +905,14 @@ const scenarios = {
     t.check('with the unplayed filter on it says "7 of 9 mini-games"', ((await line()) || '').trim() === '7 of 9 mini-games', await line());
   },
 
+  async lastfivenewest(t) {
+    // The Last five cell lists the newest score first: seeded [9, 4] (9 the older) reads "4 · 9".
+    const page = await t.page({ seed: { arcade: { best: { whack: 9 }, plays: 2, counts: { whack: 2 }, recent: { whack: [9, 4] }, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    const cell = ((await page.locator('tr[data-id="whack"] td.pg-recent').textContent()) || '').trim();
+    t.check('the newest score comes first', cell === '4 · 9', cell);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1195,19 +1203,19 @@ const scenarios = {
   },
 
   async arcadehistory(t) {
-    // The last five scores per mini-game, newest last. A seeded list shows as it is; a new score moves the list along.
+    // The last five scores per mini-game, shown newest first. A seeded list shows reversed; a new score moves the list along.
     const page = await t.page({ seed: { arcade: { best: { whack: 50 }, plays: 5, counts: { whack: 5 }, recent: { whack: [10, 20, 30, 40, 50] } } } });
     await open(page, t.base, '#/arcade');
     const row = () => page.locator('.arcade-page tbody tr[data-id="whack"] .pg-recent').textContent();
-    t.check('a seeded list shows its five scores in order', ((await row()) || '').trim() === '10 · 20 · 30 · 40 · 50', await row());
+    t.check('a seeded list shows its five scores, newest first', ((await row()) || '').trim() === '50 · 40 · 30 · 20 · 10', await row());
     await page.evaluate(async () => { const m = await import('/js/store.js'); m.recordArcade('whack', 99, 0); });
     await open(page, t.base, '#/');   // same URL with a new hash does not re-mount the page, so pass through the lobby
     await open(page, t.base, '#/arcade');
-    t.check('a new score moves the list along, and the oldest drops off', ((await row()) || '').trim() === '20 · 30 · 40 · 50 · 99', await row());
+    t.check('a new score moves the list along, and the oldest drops off', ((await row()) || '').trim() === '99 · 50 · 40 · 30 · 20', await row());
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(300);
     await open(page, t.base, '#/arcade');
-    t.check('the list survives a reload', ((await row()) || '').trim() === '20 · 30 · 40 · 50 · 99', await row());
+    t.check('the list survives a reload', ((await row()) || '').trim() === '99 · 50 · 40 · 30 · 20', await row());
   },
 
   async firstplay(t) {
@@ -1850,6 +1858,13 @@ const scenarios = {
     const one = await t.page({ seed: { arcade: { best: { stack: 1 }, plays: 1, counts: { stack: 1 } } } });
     await open(one, t.base, '#/stack');
     t.check('a best of 1 reads "1 slab"', ((await one.locator('.mg-best').textContent()) || '').trim() === '1 slab', await one.locator('.mg-best').textContent());
+  },
+
+  async reactionlabel(t) {
+    // Quick Draw's header names its best with the average: 515 is about 85 ms.
+    const page = await t.page({ seed: { arcade: { best: { reaction: 515 }, plays: 1, counts: { reaction: 1 } } } });
+    await open(page, t.base, '#/reaction');
+    t.check('a best of 515 reads "515 (about 85 ms)" before any play', ((await page.locator('.mg-best').textContent()) || '').trim() === '515 (about 85 ms)', await page.locator('.mg-best').textContent());
   },
 
   async dailybonus(t) {

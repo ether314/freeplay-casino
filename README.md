@@ -246,7 +246,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Dice Run | Roll three dice; three consecutive values in any order (24 of 216 rolls) pays 7.64:1 (stake back too); anything else loses | 96.0000% exact (`node tools/simulate-dicerun.mjs`, enumerates all 216 rolls) |
 | Low Three Boost (player-favoured) | Low Three at about 102%: a total of 7 or less pays 5.29:1 (stake back too) | 101.9213% exact (`node tools/simulate-lowthree.mjs`, enumerates all 216 rolls) |
 | Low Three | Roll three dice; a total of 7 or less (35 of 216 rolls) pays 4.93:1 (stake back too); anything higher loses | 96.0880% exact (`node tools/simulate-lowthree.mjs`, enumerates all 216 rolls) |
-| Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 96% at every chance (exact, `node tools/simulate-dice.mjs`) |
+| Dice Roll | Roll 1 to 100 and bet under or over a chance you pick (1% to 98%); payout is 96 divided by the chance | 95.991% to 96.000% at every chance on a ₿100 stake (exact over all 100 rolls; each payout is floored to the cent, so smaller stakes return a little less, `node tools/simulate-dice.mjs`) |
 | Six Symbols | Pick one of six symbols; roll three dice. Each die showing your symbol pays 1.08:1 on your stake, with the stake back as well; no match loses | 96.1296% exact (`node tools/simulate-symbols.mjs`, enumerates all 216 rolls) |
 | Gem Rush 3D | The Gem Rush math on real 3D drum reels; same paytable as Gem Rush | 99.0000% (same paytable as Gem Rush, `node tools/simulate-slots-exact.mjs`) |
 | Bingo | Free play: a 5x5 card and 75 balls; no prizes | No return: free play. The rules are checked by `node tools/check-bingo.mjs` |

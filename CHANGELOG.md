@@ -131,6 +131,16 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: Two Dice's totals sit in even rows on phones
+
+- **Phones:** the eleven totals in Two Dice Total (and its boost) no longer leave a lone 12 on its own row at 390px. The label has its own
+  line, and the totals come six to a row with five on the second, centred (four, four and three at 340px and narrower). Each total is
+  at least 44px wide at every phone width.
+- **Change:** `css/scene.css` (a rule scoped to a label and eleven numbers, below 481px).
+- **Checked:** the layout audit is clean at 320, 360, 390 and 1280px on Two Dice, Two Dice Boost, Pick a Box, Pick a Box Boost, Dice and
+  Wheel. Measured rows: 4, 4, 3 at 320px; 6, 5 from 360 to 480px.
+- **Not checked:** at 481 to 560px the totals come seven and four; that is not a lone item, so it was left as it is.
+
 ## UI lane: the Pick a Box and dice stages sit in the middle, and the balance toast says ₿
 
 - **Desktop:** at 1280px the Pick a Box grid and the pays panel of Two Dice, Dice, Coin Flip, Over or Under, Suit Hunt and Wheel sat
@@ -1855,6 +1865,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).
+- **Quick Draw's best with its average:** the header's best reads "515 (about 85 ms)", as the Arcade table does. Checked by `features.cjs` (reactionlabel and the reaction best-survives check) and the layout audit (clean across the lobby and 252 game screens).
 - **Today's pick on the lobby tile:** the tile of today's pick carries a "Today's pick" pill on its picture, top right, so the daily bonus shows in the lobby. Only that tile has it. Checked by `features.cjs` (picktile: only today's pick tile has the pill, and it sits inside the picture) and the layout audit (clean across the lobby and 236 game screens).
 - **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
