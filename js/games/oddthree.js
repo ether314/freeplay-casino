@@ -18,7 +18,18 @@ const SIZE = 'width:84px;height:124px;padding:6px 8px;';
 const cardEl = (c) => h('div', { class: 'hl-card flip-in' + (Math.floor(c / 13) === 1 || Math.floor(c / 13) === 2 ? ' red' : ''), style: SIZE, 'aria-label': `${RANK[c % 13]} of ${['spades', 'hearts', 'diamonds', 'clubs'][Math.floor(c / 13)]}` }, h('span', { class: 'hl-r', style: 'font-size:26px', text: RANK[c % 13] }), h('span', { class: 'hl-s', style: 'font-size:20px', text: SYMS[Math.floor(c / 13)] }));
 const ghost = () => h('div', { class: 'hl-slot', style: 'width:84px;height:124px' }, h('div', { class: 'hl-card ghost', style: SIZE }));
 
+/** The base game: an odd total pays 0.93 to 1, a 96% return. */
 export function mount(root, ctx) {
+  return mountOddThree(root, ctx, {
+    pay: PAY,
+    title: 'Odd Three',
+    subtitle: 'Three cards · 96% return',
+    note: 'Three cards. Ace is 1, two to ten are face value, jack 11, queen 12, king 13. An odd total pays 0.93 to 1 on your stake, with the stake back. An even total loses. The return is 96.10% on average.',
+  });
+}
+
+/** Shared by Odd Three (96%) and its player-favored variant: same cards and rule, different pay and labels. */
+export function mountOddThree(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -70,7 +81,7 @@ export function mount(root, ctx) {
       if (!reducedMotion() && i < 2) await sleep(DEAL_MS);
     }
     const won = isOdd(hand[0], hand[1], hand[2]);
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     const total = hand.reduce((s, c) => s + valueOf(c), 0);
@@ -101,12 +112,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game oddthree' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Odd Three' }), h('span', { class: 'muted small', text: 'Three cards · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       rowEl,
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Odd total · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Even total · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Odd total · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Even total · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Three cards. Ace is 1, two to ten are face value, jack 11, queen 12, king 13. An odd total pays 0.93 to 1 on your stake, with the stake back. An even total loses. The return is 96.10% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

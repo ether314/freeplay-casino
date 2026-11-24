@@ -16,6 +16,13 @@ const rndSym = () => SYMBOLS[randInt(SYMBOLS.length)];
 
 // Gem Rush draws the Blender-rendered sprites (the same ones Gem Rush 3D HD uses), from tools/assets/tile-sprites.sh.
 const GEM_SPRITES = { cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven', diamond: 'diamond', star: 'star', crown: 'crown' };
+// The Gem Rush win pictures: each winning symbol's halo or burst, built by the tools/assets/gemrush-*.sh recipes
+const GEM_WIN_PICTURES = Object.fromEntries(
+  Object.entries({ crown: 'crown-halo', star: 'star-burst', seven: 'seven-halo', cherry: 'ruby-halo', lemon: 'topaz-halo', grape: 'amethyst-halo', bell: 'emerald-halo', bar: 'bars-halo', diamond: 'diamond-halo' }).map(
+    ([sym, name]) => [sym, `assets/symbols-3d/webp/${name}-288.webp`],
+  ),
+);
+
 // three of these on the middle line of the first three drums is the anticipation cue (see spin)
 const TOP_SYMBOLS = ['seven', 'diamond', 'bar'];
 
@@ -31,7 +38,7 @@ function flyCoins(rl, wins, target) {
     const cellH = r.height / 3;
     const x0 = r.left + r.width / 2 - 20;
     const y0 = r.top + cellH * row + cellH / 2 - 20;
-    const coin = h('img', { class: 'gr-coin', src: 'assets/symbols-3d/webp/coin-288.webp', alt: '', 'aria-hidden': 'true' });
+    const coin = h('img', { class: 'gr-coin', src: 'assets/machine/coin-gold.png', alt: '', 'aria-hidden': 'true' }); // the Blender-rendered gold coin (tools/assets/gemrush-coin.py)
     coin.style.left = `${x0}px`;
     coin.style.top = `${y0}px`;
     document.body.append(coin);
@@ -63,11 +70,12 @@ export function mount(root, ctx) {
   const labels = ctx.labels ?? LABEL;
   const files = ctx.files ?? {};
   const dir = ctx.assetDir ?? 'assets/symbols';
-  // Only the base Gem Rush (no title passed) gets the HD sprites and the machine dressing; the sins and Boost keep theirs.
-  const gemRush = title === 'GEM RUSH';
+  // The base Gem Rush and its Boost (the same machine, its own title and paytable) get the HD sprites and the machine dressing;
+  // the sins keep their own symbols and look.
+  const gemRush = title === 'GEM RUSH' || title === 'GEM RUSH BOOST';
   const img = gemRush
     ? (name) => spriteImg(GEM_SPRITES[name] ?? name, labels[name] || name, name)
-    : (name) => h('img', { src: `${dir}/${files[name] ?? name}.svg`, alt: labels[name] || name, draggable: 'false' });
+    : (name) => h('img', { src: `${dir}/${files[name] ?? name}.svg`, alt: labels[name] || name, draggable: 'false', 'data-sym': name });
   const heading = ctx.heading ?? (title === 'GEM RUSH' ? 'Gem Rush' : 'Gem Rush Boost');
   const { store } = ctx;
   let betIdx = 2;
@@ -89,7 +97,11 @@ export function mount(root, ctx) {
 
   const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx] });
   const kit = buildStage({ theme: ctx.theme ?? 'gem', title, tagline: ctx.tagline ?? 'Match 3 or more from the left on any of 10 lines.', reelsEl: rl.reelsEl, winEl, betEl, spinBtn, bump: setBet, store, tools: controls.el });
-  if (gemRush) kit.stage.classList.add('machine-gem-rush');
+  if (gemRush) {
+    kit.stage.classList.add('machine-gem-rush');
+    // the title is a picture now (tools/assets/gemrush-logo.py): the text is decoration, and the screen-reader heading (h1.sr) names the game
+    kit.stage.querySelector('.logo')?.setAttribute('aria-hidden', 'true');
+  }
   controls.attach(kit.cabinet);
 
   const describe = (w) => (w.type === 'scatter' ? `${w.count} ${labels.star ?? 'Stars'}` : `${w.count}× ${labels[w.symbol]}`);
@@ -142,6 +154,21 @@ export function mount(root, ctx) {
       store.payout(result.total);
       const quiet = isQuietWin(result.total, bet);
       showWins(kit, rl, result.wins, { quiet, sound: gemRush ? (w) => gemWinSound(w, result.total / bet) : null });
+      // a winning symbol shows its picture: the gems' halos and the crown, star and seven (gemrush-*.sh), or a sin machine's own glow
+      // (ctx.winPictures, from sins.js); srcset is dropped so the new src is used
+      const winPictures = ctx.winPictures ?? (gemRush ? GEM_WIN_PICTURES : null);
+      if (winPictures) {
+        for (const w of result.wins) {
+          for (const [reel, row] of w.cells) {
+            const cell = rl.cell(reel, row);
+            const picture = winPictures[cell?.dataset.sym];
+            if (picture) {
+              cell.removeAttribute('srcset');
+              cell.src = picture;
+            }
+          }
+        }
+      }
       // a big win (ten times the bet or more) makes the whole cabinet rumble (css/motion.css, .big-win)
       if (gemRush && result.total >= bet * 10) {
         kit.cabinet.classList.remove('big-win');
@@ -207,7 +234,7 @@ export function mount(root, ctx) {
       { class: 'game slots' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: heading }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       kit.stage,
-      h('p', { class: 'hint', text: 'Space to spin · Turbo and Auto spins are optional and come with limits · Crypto tokens are play money' }),
+      h('p', { class: 'hint', text: 'Space to spin · Turbo and Auto spins are optional and come with limits' }),
     ),
   );
 

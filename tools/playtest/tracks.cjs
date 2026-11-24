@@ -39,35 +39,66 @@ server.listen(0, '127.0.0.1', async () => {
       A.setMusic(true);
     });
     if (process.argv.includes('--all')) {
-      // every track in TRACKS, one mean level each; a track outside 0.2 to 0.35 fails the run
-      report.tracks = await page.evaluate(async () => {
-        const A = await import('/js/audio.js');
-        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-        const out = {};
-        A.setMusic(true);
-        for (const [name, def] of Object.entries(A.TRACK_DEFS)) {
-          A.setTrack(name);
+      // every track in TRACKS, one mean level each over a full loop, measured in a fresh page: a loop switched in a long-running page
+      // reads high for reasons that are not the loop (the previous loop's tails, timing), so each loop starts clean.
+      // A loop outside 0.2 to 0.35 fails the run. The lobby is reported, not judged (lane notes item 89).
+      const names = await page.evaluate(async () => Object.keys((await import('/js/audio.js')).TRACK_DEFS));
+      report.tracks = {};
+      for (const name of names) {
+        const fresh = await browser.newPage({ viewport: { width: 390, height: 844 } });
+        // the reverb impulse and noise buffers use Math.random, so each page would differ; a fixed seed makes runs repeat
+        await fresh.addInitScript(() => {
+          let seed = 12345;
+          Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+        });
+        await fresh.goto(base + '#/lobby', { waitUntil: 'load' });
+        await fresh.waitForTimeout(400);
+        report.tracks[name] = await fresh.evaluate(async (trackName) => {
+          const A = await import('/js/audio.js');
+          const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+          A.setMusic(true);
+          A.setTrack(trackName);
           await wait(800);
-          // three 2-second windows, because one window reads noisily (the mean is their average)
-          const windows = [];
-          for (let w = 0; w < 3; w++) {
-            let sum = 0; let n = 0; const t0 = performance.now();
-            while (performance.now() - t0 < 2000) { sum += A.getLevel(); n++; await wait(25); }
-            windows.push(sum / n);
-          }
-          const mean = windows.reduce((a, b) => a + b, 0) / windows.length;
-          out[name] = { title: def.title, mean: +mean.toFixed(3), windows: windows.map((m) => +m.toFixed(3)) };
-        }
-        A.setMusic(false);
-        return out;
-      });
-      // the lobby is the reference track (lane notes item 6 decided against changing its gain), so it is reported but not judged
+          // the mean over one full loop (eight bars, capped at 14 seconds to fit the run): a short window samples one section
+          // of the loop and reads its density, not its level
+          const def = A.TRACK_DEFS[trackName];
+          const loopMs = Math.min(14000, (def.bars * 16 * 60000) / def.bpm / 4);
+          let sum = 0; let n = 0; const t0 = performance.now();
+          while (performance.now() - t0 < loopMs) { sum += A.getLevel(); n++; await wait(25); }
+          return { title: def.title, mean: +(sum / n).toFixed(3), seconds: +(loopMs / 1000).toFixed(1) };
+        }, name);
+        await fresh.close();
+      }
       report.outside = Object.entries(report.tracks).filter(([k, t]) => k !== 'lobby' && (t.mean < 0.2 || t.mean > 0.35)).map(([k]) => k);
       report.failed = report.outside;
       console.log(JSON.stringify(report, null, 1));
       if (report.outside.length || report.errors.length) process.exitCode = 1;
       return;
     }
+    // the same measure as --all: a fresh page, a seeded random source, and the mean over one full loop of that route's track
+    const freshLoopMean = async (route) => {
+      const fresh = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      await fresh.addInitScript(() => {
+        let seed = 12345;
+        Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      });
+      await fresh.goto(base + '#/' + route, { waitUntil: 'load' });
+      await fresh.waitForTimeout(800);
+      const mean = await fresh.evaluate(async () => {
+        const A = await import('/js/audio.js');
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        A.setMusic(true);
+        await wait(300);
+        const title = A.getState().track;
+        const def = Object.values(A.TRACK_DEFS).find((d) => d.title === title);
+        const loopMs = Math.min(14000, (def.bars * 16 * 60000) / def.bpm / 4);
+        let sum = 0; let n = 0; const t0 = performance.now();
+        while (performance.now() - t0 < loopMs) { sum += A.getLevel(); n++; await wait(25); }
+        return +(sum / n).toFixed(3);
+      });
+      await fresh.close();
+      return mean;
+    };
     for (const id of Object.keys(EXPECT)) {
       await page.evaluate((hash) => { location.hash = hash; }, '#/' + id);
       await page.waitForTimeout(1500);
@@ -81,11 +112,10 @@ server.listen(0, '127.0.0.1', async () => {
           mean = +(sum / n).toFixed(3);
         }
         return { title, mean };
-      }, id === 'twodice' || id === 'dice');
+      }, false); // the loudness below is measured fresh, not in this page
       report.routes[id] = { track: row.title, expected: EXPECT[id], ok: row.title === EXPECT[id] };
-      if (id === 'twodice') report.loudness['Dice Rally'] = row.mean;
-      if (id === 'dice') report.loudness['Dice Hall'] = row.mean;
     }
+    report.loudness = { 'Dice Rally': await freshLoopMean('twodice'), 'Dice Hall': await freshLoopMean('dice') };
     report.failed = Object.entries(report.routes).filter(([, r]) => !r.ok).map(([id]) => id);
     console.log(JSON.stringify(report, null, 1));
     if (report.failed.length || report.errors.length) process.exitCode = 1;

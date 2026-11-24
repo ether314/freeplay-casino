@@ -20,7 +20,7 @@ export function mount(root, ctx) {
     table: RETURN,
     title: 'Star Pair',
     subtitle: 'Two picks · 96% return',
-    note: 'Ten tiles hide three stars. Pick two. Two stars return 6 times the stake, one star returns 1.2 times, and none loses. The return is 96.00% on average. Play money.',
+    note: 'Ten tiles hide three stars. Pick two. Two stars return 6 times the stake, one star returns 1.2 times, and none loses. The return is 96.00% on average.',
   });
 }
 

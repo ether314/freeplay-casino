@@ -109,7 +109,7 @@ export function mount(root, ctx) {
       message,
       h('div', { class: 'ck-pays' }, payRows),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), spinBtn)),
-      h('p', { class: 'hint', text: 'Three reels, one payline. The crown is wild: it stands in for any symbol, so three of a kind can include crowns. Three crowns pay the top prize. The return is 95.90% on average. Play money.' }),
+      h('p', { class: 'hint', text: 'Three reels, one payline. The crown is wild: it stands in for any symbol, so three of a kind can include crowns. Three crowns pay the top prize. The return is 95.90% on average.' }),
     ),
   );
   return {

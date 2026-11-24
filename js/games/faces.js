@@ -17,7 +17,18 @@ const SIZE = 'width:84px;height:124px;padding:6px 8px;';
 const cardEl = (c) => h('div', { class: 'hl-card flip-in' + (Math.floor(c / 13) === 1 || Math.floor(c / 13) === 2 ? ' red' : ''), style: SIZE, 'aria-label': `${RANK[c % 13]} of ${['spades', 'hearts', 'diamonds', 'clubs'][Math.floor(c / 13)]}` }, h('span', { class: 'hl-r', style: 'font-size:26px', text: RANK[c % 13] }), h('span', { class: 'hl-s', style: 'font-size:20px', text: SYMS[Math.floor(c / 13)] }));
 const ghost = () => h('div', { class: 'hl-slot', style: 'width:84px;height:124px' }, h('div', { class: 'hl-card ghost', style: SIZE }));
 
+/** The base game: two faces pay 6 to 1 and three faces pay 11.5 to 1, a 96% return. */
 export function mount(root, ctx) {
+  return mountFaceCards(root, ctx, {
+    pay: PAY,
+    title: 'Face Cards',
+    subtitle: 'Three cards · 96% return',
+    note: 'Three cards. Jacks, queens and kings are faces. Two faces pay 6 to 1 and three pay 11.5 to 1, with the stake back. Anything else loses. The return is 96.06% on average.',
+  });
+}
+
+/** Shared by Face Cards (96%) and its player-favored variant: same cards and rule, different pay and labels. */
+export function mountFaceCards(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -69,7 +80,7 @@ export function mount(root, ctx) {
       if (!reducedMotion() && i < 2) await sleep(DEAL_MS);
     }
     const k = faceCount(hand);
-    const ret = returnFor(stake, k);
+    const ret = returnFor(stake, k, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (ret === 0) {
@@ -99,12 +110,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game faces' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Face Cards' }), h('span', { class: 'muted small', text: 'Three cards · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       rowEl,
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Two faces · ${PAY[2]}:1` }), h('span', { class: 'ck-pay', text: `Three faces · ${PAY[3]}:1` }), h('span', { class: 'ck-pay', text: 'Otherwise · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Two faces · ${pay[2]}:1` }), h('span', { class: 'ck-pay', text: `Three faces · ${pay[3]}:1` }), h('span', { class: 'ck-pay', text: 'Otherwise · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Three cards. Jacks, queens and kings are faces. Two faces pay 6 to 1 and three pay 11.5 to 1, with the stake back. Anything else loses. The return is 96.06% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

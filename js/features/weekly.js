@@ -9,6 +9,7 @@ export const WEEKLY_POOL = [
   { id: 'payouts15', text: 'Collect 15 payouts', key: 'payouts', goal: 15, xp: 80 },
   { id: 'wager500', text: 'Wager $500.00 in total', key: 'wagered', goal: 50000, xp: 40 },
   { id: 'wager2000', text: 'Wager $2,000.00 in total', key: 'wagered', goal: 200000, xp: 80 },
+  { id: 'arcade5', text: 'Play five different mini-games', key: 'games', goal: 5, xp: 40 },
 ];
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -22,7 +23,19 @@ export function weekStart(date = new Date()) {
   return ymd(d);
 }
 
+/** How far a week has got toward a challenge. Most counters are numbers; `games` is a list of distinct mini-game ids, counted by length. */
+export function weekValue(week, challenge) {
+  const v = week ? week[challenge.key] : 0;
+  return Array.isArray(v) ? v.length : v || 0;
+}
+
 /** Days left in the week that contains `date`, counting today: 7 on a Monday, 1 on a Sunday. */
+/** The Monday after the week that contains `date`, as YYYY-MM-DD in local time. Pure. */
+export function nextWeekStart(date = new Date()) {
+  const [y, m, d] = weekStart(date).split('-').map(Number);
+  return ymd(new Date(y, m - 1, d + 7));
+}
+
 export function daysLeftInWeek(date = new Date()) {
   return 7 - ((new Date(date).getDay() + 6) % 7);
 }
@@ -33,8 +46,8 @@ export function weekNumber(start) {
   return Math.floor(Date.UTC(y, m - 1, d) / (7 * 86400000));
 }
 
-/** The three challenges for the week that starts on `start`. The pool has six entries and the offsets 0, 2 and 4 are
- *  distinct modulo six, so the three are always different, and the same week always gives the same three. */
+/** The three challenges for the week that starts on `start`. The offsets 0, 2 and 4 are distinct modulo any pool of at
+ *  least five entries, so the three are always different, and the same week always gives the same three. */
 export function challengesFor(start) {
   const L = WEEKLY_POOL.length;
   const s = ((weekNumber(start) % L) + L) % L;

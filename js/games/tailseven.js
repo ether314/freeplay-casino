@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Tails and Even',
     subtitle: 'Coin and die · 96% return',
-    note: 'One coin and one die. Tails with a 2, 4 or 6 (3 of 12 combinations) pays 2.84 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average. Play money.',
+    note: 'One coin and one die. Tails with a 2, 4 or 6 (3 of 12 combinations) pays 2.84 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average.',
   });
 }
 

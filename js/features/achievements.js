@@ -37,6 +37,9 @@ export const ACHIEVEMENTS = [
   { id: 'strike-150', name: 'Dead centre', text: 'Score 150 in High Striker (a perfect game).', xp: 40, test: (st) => (st.arcade.best.strike ?? 0) >= 150 },
   { id: 'echo-204', name: 'Perfect memory', text: 'Score 204 in Gem Echo (a perfect game).', xp: 40, test: (st) => (st.arcade.best.echo ?? 0) >= 204 },
   { id: 'dig-90', name: 'Gem finder', text: 'Score 90 in Gem Dig (all three gems).', xp: 40, test: (st) => (st.arcade.best.dig ?? 0) >= 90 },
+  { id: 'weekly-3', name: 'Weekly sweep', text: 'Claim all three weekly challenges in one week.', xp: 50, test: (st) => (st.week?.claimed || []).length >= 3 },
+  { id: 'memory-120', name: 'Flawless pairs', text: 'Score 120 in Gem Pairs (eight attempts, no misses).', xp: 50, test: (st) => (st.arcade.best.memory ?? 0) >= 120 },
+  { id: 'lucky-day', name: 'Lucky day', text: "Open today's chest and claim today's pick on the same day.", xp: 25, test: (st) => !!st.pickDay && st.pickDay === st.chestDay },
   { id: 'pick-7', name: 'Pick regular', text: 'Claim the daily pick bonus on seven days.', xp: 50, test: (st) => (st.stats.picks || 0) >= 7 },
   { id: 'lockpick-80', name: 'Safecracker', text: 'Score 80 or more in Lockpick (three guesses or fewer).', xp: 40, test: (st) => (st.arcade.best.lockpick ?? 0) >= 80 },
 ];
@@ -65,6 +68,8 @@ const PROGRESS = {
   'strike-150': { goal: 150, value: (st) => st.arcade.best.strike ?? 0, unit: 'points' },
   'lockpick-80': { goal: 80, value: (st) => st.arcade.best.lockpick ?? 0, unit: 'points' },
   'pick-7': { goal: 7, value: (st) => st.stats.picks || 0, unit: 'days' },
+  'weekly-3': { goal: 3, value: (st) => (st.week?.claimed || []).length, unit: 'challenges' },
+  'memory-120': { goal: 120, value: (st) => st.arcade.best.memory ?? 0, unit: 'points' },
   'echo-204': { goal: 204, value: (st) => st.arcade.best.echo ?? 0, unit: 'points' },
   'dig-90': { goal: 90, value: (st) => st.arcade.best.dig ?? 0, unit: 'points' },
   'match-100': { goal: 100, value: (st) => st.arcade.best.memory ?? 0, unit: 'points' },
@@ -86,6 +91,27 @@ export function achievementProgress(id, st) {
 }
 
 export const achievementCount = () => ACHIEVEMENTS.filter((a) => store.hasAchievement(a.id)).length;
+
+// The groups the Progress page counts by. Every achievement is in one group; anything not listed falls into Other.
+const GROUPS = {
+  Floor: ['first-round', 'first-win', 'big-hit', 'high-roller', 'rounds-100', 'rounds-1000', 'time-1h', 'time-10h', 'level-5', 'level-10', 'variety-10'],
+  Arcade: ['arcade-10', 'whack-30', 'whack-100', 'stack-10', 'stack-25', 'match-100', 'memory-120', 'reaction-500', 'sampler', 'catch-150', 'quick-study', 'strike-150', 'echo-204', 'dig-90', 'lockpick-80'],
+  Daily: ['daily-3', 'daily-30', 'chests-10', 'lucky-day', 'pick-7'],
+  Weekly: ['weekly-3'],
+};
+
+/** How many achievements of each group are unlocked, in display order: [{ name, got, total }]. Pure given the saved unlocks. */
+export function groupCounts(unlocked, defs = ACHIEVEMENTS) {
+  const groupOf = (id) => Object.keys(GROUPS).find((g) => GROUPS[g].includes(id)) ?? 'Other';
+  const out = {};
+  for (const a of defs) {
+    const g = groupOf(a.id);
+    out[g] ??= { name: g, got: 0, total: 0 };
+    out[g].total += 1;
+    if (unlocked[a.id]) out[g].got += 1;
+  }
+  return Object.values(out);
+}
 
 let ready = false;
 function sweep() {

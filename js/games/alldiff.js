@@ -12,7 +12,18 @@ const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const ROLL_MS = 900;
 
+/** The base game: three different faces pay 0.73 to 1, a 96% return. */
 export function mount(root, ctx) {
+  return mountAllDifferent(root, ctx, {
+    pay: PAY,
+    title: 'All Different',
+    subtitle: 'Three dice · 96% return',
+    note: 'Three dice. If all three faces are different, the bet pays 0.73 to 1 on your stake, with the stake back. Any match loses. 120 of the 216 rolls win. The return is 96.11% on average.',
+  });
+}
+
+/** Shared by All Different (96%) and its player-favored variant: same cards and rule, different pay and labels. */
+export function mountAllDifferent(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -62,7 +73,7 @@ export function mount(root, ctx) {
     }
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
     const won = allDifferent(faces[0], faces[1], faces[2]);
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     const label = faces.join(' · ');
@@ -93,11 +104,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game alldiff' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'All Different' }), h('span', { class: 'muted small', text: 'Three dice · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, diceEls), message),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Three different faces · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Any match · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Three different faces · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Any match · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'Three dice. If all three faces are different, the bet pays 0.73 to 1 on your stake, with the stake back. Any match loses. 120 of the 216 rolls win. The return is 96.11% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

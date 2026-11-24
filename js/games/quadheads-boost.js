@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Quad Heads Boost',
     subtitle: 'Four coins · 102% return',
-    note: 'Four fair coins. All four heads (1 in 16) pays 15.32 to 1 on your stake, with the stake back. Anything else loses. The return is 102% on average. Play money.',
+    note: 'Four fair coins. All four heads (1 in 16) pays 15.32 to 1 on your stake, with the stake back. Anything else loses. The return is 102% on average.',
   });
 }

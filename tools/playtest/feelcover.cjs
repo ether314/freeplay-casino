@@ -18,13 +18,15 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
 const ACTIONS = ['Spin', 'Roll', 'Race', 'Flip', 'Deal', 'Drop', 'Buy card', 'Play', 'Start', 'Bet', 'Quick pick', 'Reveal all', 'Draw',
-  'Try this code', 'Start race', 'Call'];
+  'Try this code', 'Start race', 'Call', 'Drop a coin', 'Hit', 'Stand'];
 // controls the extra presses leave alone: navigation, settings, help and the way out
 const DENY = /back|home|menu|sound|turbo|auto|limit|break|reset|help|close|cancel|exit|rules|how|info|quit|buy/i;
-// routes with no win or loss by design; they pass with the reason shown (lane notes item 92)
-const BY_DESIGN = {
+// routes that pass with a stated reason: no win or loss by design, or an animation drawn on a canvas, which the class count
+// cannot see (lane notes items 91, 92 and 95)
+const EXEMPT = {
+  coinpusher: 'canvas animation: the plate flashes and a coin lands on the tray with each push (js/games/coinpusher.js); the three-coin pulse is not driven',
   bingo: 'a card has no loss: it waits for the next call, and only a full line plays big',
-  pachinko: 'a free drop: every landing plays one coin, and no bin is a win or a loss',
+  pachinko: 'a free drop: every landing plays one coin and a particle burst (canvas), and no bin is a win or a loss',
 };
 const PLAIN = new Set(['click', 'chip', 'tick']); // the button and hover sounds, which do not count as a round sound
 const RESULT = new Set(['win', 'lose', 'bust', 'chime', 'coins', 'cashout', 'big', 'bonus', 'scratch', 'coin', 'wheel', 'respin']);
@@ -95,7 +97,20 @@ async function playOne(browser, base, id) {
       await page.keyboard.press('Space').catch(() => {});
       await page.locator('.mg-board').first().click({ timeout: 800 }).catch(() => {});
     }
-    if (id === 'memory') for (let c = 0; c < 2; c++) await page.locator('#main button.gp-card:not([disabled])').nth(c).click({ timeout: 800 }).catch(() => {});
+    // coin pusher pays only when the plate pushes three coins at once, so drop several a round
+    if (id === 'coinpusher') for (let c = 0; c < 8; c++) await page.locator('#main button', { hasText: 'Drop a coin' }).first().click({ timeout: 300 }).catch(() => {});
+    if (id === 'memory') {
+      // flip a pair: the face of each card is the img in its front; take two face-down cards that show the same picture,
+      // by their absolute index among all the cards (the face-down list shrinks as cards turn over)
+      const cards = await page.$$eval('#main button.gp-card', (els) => els.map((b) => ({ src: b.querySelector('img')?.getAttribute('src') || '', down: !b.classList.contains('up') && !b.disabled })));
+      let pair = null;
+      for (let i = 0; i < cards.length && !pair; i++) for (let j = i + 1; j < cards.length && !pair; j++) if (cards[i].down && cards[j].down && cards[i].src && cards[i].src === cards[j].src) pair = [i, j];
+      for (const k of pair || [cards.findIndex((c) => c.down), cards.findIndex((c, i) => c.down && i > 0)]) {
+        if (k < 0) continue;
+        await page.locator('#main button.gp-card').nth(k).click({ timeout: 800 }).catch(() => {});
+        await page.waitForTimeout(150);
+      }
+    }
     if (id === 'lottery' && round === 0) {
       for (let n = 1; n <= 6; n++) await page.locator('#main button', { hasText: new RegExp('^' + n + '$') }).first().click({ timeout: 800 }).catch(() => {});
       await page.waitForTimeout(2500);
@@ -108,7 +123,18 @@ async function playOne(browser, base, id) {
       const b = others.nth((round * 5 + i * 3 + id.length) % n); // a fixed choice, so two runs of a route match
       if (await b.isVisible({ timeout: 200 }).catch(() => false)) await b.click({ timeout: 800 }).then(() => { actions++; }, () => {});
     }
-    await page.waitForTimeout(id === 'slots' || id === 'slotsboost' || id === 'vaultboost' || id === 'vaultrush' ? 2500 : 1500);
+    // gemswap: press Hint and swap the two cells it shows, a valid match; marbles: back a marble before the race starts
+    if (id === 'gemswap') {
+      await page.locator('#main button', { hasText: /^\s*Hint\s*$/ }).first().click({ timeout: 800 }).catch(() => {});
+      await page.waitForTimeout(150);
+      const hinted = await page.$$eval('#main button.gw-cell', (els) => els.map((b, k) => (b.classList.contains('hint') ? k : -1)).filter((k) => k >= 0));
+      for (const k of hinted.slice(0, 2)) {
+        await page.locator('#main button.gw-cell').nth(k).click({ timeout: 800 }).catch(() => {});
+        await page.waitForTimeout(250);
+      }
+    }
+    if (id === 'marbles') await page.locator('#main button.mb-pick').nth(round % 5).click({ timeout: 800 }).catch(() => {});
+    await page.waitForTimeout(id === 'slots' || id === 'slotsboost' || id === 'vaultboost' || id === 'vaultrush' || id === 'blackjack' ? 2500 : id === 'marbles' ? 6000 : 1500);
   }
   const logs = await page.evaluate(() => ({ sounds: window.__sfxLog.map((c) => c.name), glows: window.__glowLog }));
   await page.close();
@@ -122,7 +148,7 @@ async function playOne(browser, base, id) {
   if (!resultSound) gaps.push('no result sound');
   if (glow.win + glow.lose + glow.pop + glow.hurt === 0) gaps.push('no animation');
   if (actions === 0) return { driven: false, sounds: names, glow, gaps: [], errors: errors.length ? errors.slice(0, 3) : 'none' };
-  if (BY_DESIGN[id]) return { driven: true, actions, sounds: names, glow, gaps: [], designed: BY_DESIGN[id], errors: errors.length ? errors.slice(0, 3) : 'none' };
+  if (EXEMPT[id]) return { driven: true, actions, sounds: names, glow, gaps: [], designed: EXEMPT[id], errors: errors.length ? errors.slice(0, 3) : 'none' };
   return { driven: true, actions, sounds: names, glow, gaps, errors: errors.length ? errors.slice(0, 3) : 'none' };
 }
 

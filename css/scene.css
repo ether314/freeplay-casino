@@ -16,8 +16,8 @@ html .btn-primary { color: #2b1700; }
 /* Slot HUD labels (BALANCE, WIN, TOTAL BET): at phone width the SPIN button's gold glow spills onto the TOTAL BET label, and the shared --muted lavender measured 2.6 to 3.2:1 there
    (check-contrast.cjs --width=390), before this session's art as well. A lighter lavender clears 4.5:1. */
 .hud .label { color: #f1ecfc; }
-/* The active lobby filter chip: app.css fades its gradient from #9a63ff, and white 14px text measured 4.15:1 against that light end (check-contrast.cjs on the lobby), the same before this session's art. A slightly deeper start clears 4.5:1. */
-.filter.on { background: linear-gradient(180deg, #8655f2, #5a2cc0); }
+/* The active lobby filter chip is now the brass plate (app.css); its text is dark brown on the brass, which measures above 4.5:1 across the gradient. */
+.filter.on { background: var(--brass); }
 /* The empty-reel placeholder "—" on the single-line slots (Triple Seven, Wild Triple, Bell Bonus, Star Double, Twin Reels and their boosts): the games draw their cream reel cells with an inline `background:#fff8e6`
    and put the shared pale --muted lavender in them, which is 2.1:1 on cream (check-contrast.cjs --all, the only failing pattern on any of the 146 routes). A deeper violet reads as a placeholder at 5:1. Matching the
    inline style keeps this to one rule instead of an edit in seven games-lane files. */
@@ -86,6 +86,8 @@ html .stage.sin-pride { background: url('../assets/bg-sin-pride.svg') center bot
 html .stage.sin-greed { background: url('../assets/bg-sin-greed.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #1e6a44 0%, #0c3a24 45%, #04150d 85%); }
 html .stage.sin-wrath { background: url('../assets/bg-sin-wrath.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #9a2a12 0%, #4a0e0a 45%, #140404 85%); }
 html .stage.sin-envy { background: url('../assets/bg-sin-envy.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #3f7a2a 0%, #1f4016 45%, #081406 85%); }
+/* the Envy tagline is pale gold on the green stage: 4.46:1 at its lightest, so it is lifted to a near-white gold there (WCAG AA) */
+html .stage.sin-envy .win-lines { color: #fff6d6; }
 html .stage.sin-sloth { background: url('../assets/bg-sin-sloth.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #2e6464 0%, #163a3c 45%, #061416 85%); }
 html .stage.sin-gluttony { background: url('../assets/bg-sin-gluttony.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #7a3262 0%, #3c1632 45%, #120510 85%); }
 html .stage.sin-lust { background: url('../assets/bg-sin-lust.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #9a1c4a 0%, #4a0c24 45%, #14040a 85%); }
@@ -203,7 +205,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .mg:has(.st-board) .mg-overlay,
 .mg:has(.wg-grid) .mg-overlay,
 .mg:has(.gp-grid) .mg-overlay,
-.mg:has(.qd-pad) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.82) 0%, rgba(14, 6, 28, 0.82) 55%, rgba(14, 6, 28, 0.5) 100%); }
+.mg:has(.qd-pad) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.96) 55%, rgba(14, 6, 28, 0.97) 100%); }
 
 /* The number grids (art lane): Mines is a rock face with ore veins showing between the tiles, Keno a marquee, Lucky Numbers a field of clovers. The backdrop replaces only the panel's flat gradient, which stays
    as the fallback; the cells keep their own colours. Keno and Lucky Numbers have translucent cells with light text, so both pictures stay dark in the middle. The longer selectors beat the games' own sheets. */
@@ -284,6 +286,9 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
    well fills the padding box, inside the ring, so no gradient shows through over the frame. */
 .machine-gem-rush .plaque { padding: 0 26px; background: none; border: 18px solid transparent; border-image: url('../assets/machine/gemrush-plaque.png') 57 / 18px stretch; }
 .machine-gem-rush .plaque::before { inset: 0; border-radius: 0; }
+/* the title: "GEM RUSH" as Blender-rendered beveled gold (tools/assets/gemrush-logo.py) is the logo's background; the text stays in the page
+   for screen readers and is transparent, so the picture is what shows */
+.machine-gem-rush .logo { width: 5.6em; max-width: 100%; height: auto; aspect-ratio: 1024 / 256; background: url('../assets/machine/logo-gem-rush.png') center / contain no-repeat; -webkit-background-clip: border-box; background-clip: border-box; color: transparent; -webkit-text-stroke: 0; line-height: 0; overflow: visible; filter: drop-shadow(0 4px 0 rgba(60, 30, 0, 0.8)) drop-shadow(0 0 14px rgba(247, 201, 72, 0.5)); }
 /* the reel window: a Blender-rendered violet velvet (tools/assets/gemrush-velvet.py) behind the symbols */
 .machine-gem-rush .reels { background: url('../assets/machine/reel-velvet.png') center / cover, #170c42; }
 /* the spin button: a Blender-rendered gold pill (tools/assets/gemrush-spin.py) as its background; the label stays in CSS */
@@ -292,8 +297,12 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .machine-gem-rush .reels-wrap::before { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: url('../assets/machine/reel-glass.png') center / 100% 100% no-repeat; }
 /* the window bezel: a thin Blender-rendered gold ring framing the reel window (tools/assets/gemrush-bezel.py), on the frame's ::after, which the frame's padding box (the window) bounds */
 .machine-gem-rush .frame::after { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; border: 9px solid transparent; border-image: url('../assets/machine/window-bezel.png') 35 / 9px stretch; }
+/* the WIN counter glow: a soft gold halo behind the win amount (tools/assets/gemrush-glow.py), centred and fading out at its edges */
+.machine-gem-rush .hud-cell.win { background: url('../assets/machine/glow-ring.png') center / 100% 100% no-repeat; }
 /* the stage: a Blender-rendered crystal backdrop (tools/assets/gemrush-stage.py) in place of the gradient, with the centre left dark for the cabinet */
 .stage.machine-gem-rush { background: url('../assets/machine/stage-gem.png') center / cover no-repeat, #120a38; }
+/* phone widths: the tall crystal backdrop (tools/assets/gemrush-stage.py, portrait) so the crystals still frame the cabinet */
+@media (max-width: 600px) { .stage.machine-gem-rush { background: linear-gradient(180deg, rgba(18, 10, 56, 0) 34%, rgba(18, 10, 56, 0.97) 64%), url('../assets/machine/stage-gem-portrait.png') center / cover no-repeat, #120a38; } }
 
 /* Card spots on the bare page (art lane, the board audit of 2026-11-23): twenty card games draw their empty card spots (`.hl-slot`) on the page. Each spot gets the card family's felt (bg-table.svg, the one behind the Five Card tiles) in a gold frame, and its empty card a gold dash, as the games fixed on the same day do.
    A spot inside a `.felt` table (High-Low's) keeps the table's own picture, which the `:not` leaves alone. Specificity is that of `.game .hl-slot:not(...)`, above the game sheets, which set no background on these spots. */
@@ -305,12 +314,14 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .mg:has(.ge-grid) .mg-stage { background: url('../assets/bg-gem.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.hs-wrap) .mg-stage { background: url('../assets/bg-whack.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.lp-digit) .mg-stage { background: linear-gradient(rgba(14, 6, 28, 0.5), rgba(14, 6, 28, 0.5)), url('../assets/bg-vault.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
-.mg:has(.ge-grid) .mg-overlay, .mg:has(.hs-wrap) .mg-overlay, .mg:has(.lp-digit) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.82) 0%, rgba(14, 6, 28, 0.82) 55%, rgba(14, 6, 28, 0.5) 100%); }
+.mg:has(.ge-grid) .mg-overlay, .mg:has(.hs-wrap) .mg-overlay, .mg:has(.lp-digit) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.96) 55%, rgba(14, 6, 28, 0.97) 100%); }
 .mg-stage:has(.mg-overlay:not([hidden])) .lp-try { visibility: hidden; }
 /* Gem Dig (the features lane's, on main from 2026-11-23): the rock face of the Mines backdrop, since the game digs for gems in a field. Same pattern as the three stages above. */
 .mg:has(.gd-grid) .mg-stage { background: url('../assets/bg-mines.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
-.mg:has(.gd-grid) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.82) 0%, rgba(14, 6, 28, 0.82) 55%, rgba(14, 6, 28, 0.5) 100%); }
+.mg:has(.gd-grid) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.96) 55%, rgba(14, 6, 28, 0.97) 100%); }
 
+/* Marble Race's picker numbers sit on pastel marbles (the audit measured 4.49:1 on the palest one, just under 4.5:1 after the new display face). A darker ink clears it. button.mb-pick outranks marbles.css. */
+button.mb-pick { color: #0b0614; }
 /* The newest games' lobby tiles (art lane, 2026-11-23; the bindings are in js/main.js): Triple Pick shows three dice (the middle one sits higher), Pick a Suit two hearts, Pick a Colour two black cards, Rock Paper Scissors the three hands
    on gold tokens. Gem Echo's tile is a square of pads, centred: its grid was inset from the tile's edges and ran past the bottom, so its pads were cut and blurred. */
 .art-dice .die.c { transform: translateY(-14px) rotate(2deg); z-index: 3; }

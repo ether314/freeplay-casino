@@ -6,6 +6,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { PAY } from './dragontiger-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -17,7 +18,18 @@ function cardEl(rank, suit, cls = '') {
   return h('div', { class: 'dt-card ' + cls + (red ? ' red' : '') }, h('span', { class: 'dt-r', text: RANKS[rank - 1] }), h('span', { class: 'dt-s', text: suit }));
 }
 
+/** The base game: the higher card pays 1 to 1, a 96% return. */
 export function mount(root, ctx) {
+  return mountDragonTiger(root, ctx, {
+    pay: PAY,
+    title: 'Dragon Tiger',
+    subtitle: 'Higher card wins · 96% return',
+    note: 'One card to each side; the higher card wins. Equal ranks are a tie: half your stake comes back. The return is 96% on average.',
+  });
+}
+
+/** Shared by Dragon Tiger (96%) and its player-favored variant: same cards and rule, different win pay and labels. */
+export function mountDragonTiger(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let side = 'dragon';
@@ -94,7 +106,7 @@ export function mount(root, ctx) {
     } else {
       const winner = d > t ? 'dragon' : 'tiger';
       if (winner === side) {
-        ret = stake * 2;
+        ret = Math.round(stake * (1 + pay));
         kind = 'win';
         text = `${winner === 'dragon' ? 'Dragon' : 'Tiger'} wins! You win ${fmt(stake)}.`;
       } else {
@@ -126,11 +138,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game dragontiger' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Dragon Tiger' }), h('span', { class: 'muted small', text: 'Higher card wins · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'felt dt-felt' }, h('div', { class: 'dt-row' }, dragonSlot, h('div', { class: 'dt-vs', text: 'VS' }), tigerSlot), message),
       h('div', { class: 'dice-modes' }, sideBtns),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'One card to each side; the higher card wins. Equal ranks are a tie: half your stake comes back. The return is 96% on average.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

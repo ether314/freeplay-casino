@@ -2,8 +2,8 @@
 // chip history and settings. Everything here is local and play money: XP and points never become tokens.
 import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
-import { ACHIEVEMENTS, achievementCount, achievementProgress } from './achievements.js';
-import { challengesFor, daysLeftInWeek, weekStart } from './weekly.js';
+import { ACHIEVEMENTS, achievementCount, achievementProgress, groupCounts } from './achievements.js';
+import { challengesFor, daysLeftInWeek, nextWeekStart, weekStart, weekValue } from './weekly.js';
 import { levelTitle } from './levels.js';
 import { dailyPickId, PICK_XP } from './pick.js';
 
@@ -77,6 +77,17 @@ function picksLine(n) {
   return n === 1 ? '1 pick claimed.' : `${n} picks claimed.`;
 }
 
+/** "New challenges Monday, Nov 30." for the YYYY-MM-DD Monday that starts the next week. Pure. */
+export function resetText(day) {
+  const [y, m, d] = day.split('-').map(Number);
+  return `New challenges ${new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}.`;
+}
+
+function achievementsWeekLine(unlocked) {
+  const n = achievementsSince(unlocked, weekStart());
+  return n ? `${n} unlocked this week.` : '';
+}
+
 function daysLeftLabel(n) {
   return n === 1 ? 'Last day to finish this week’s challenges.' : `${n} days left to finish this week’s challenges.`;
 }
@@ -98,12 +109,18 @@ function weeklySection() {
     return h('li', { class: 'pg-weekly-row' + (p.claimed ? ' on' : ''), 'data-id': c.id },
       h('strong', { text: c.text }),
       h('span', { class: 'muted small', text: `${fmtValue(c, Math.min(p.value, p.goal))} of ${fmtValue(c, p.goal)} this week · ${c.xp} XP` }),
+      c.key === 'games' ? h('span', { class: 'muted small pg-week-played', text: `Played: ${(store.getState().week.games || []).map((id) => GAME_NAMES[id] || id).join(', ') || 'none yet'}` }) : null,
       button);
   });
   const w = store.getState().week;
+  const resetLine = h('p', { class: 'pg-week-reset small', text: resetText(nextWeekStart()) });
   const glance = h('p', { class: 'pg-week-line small', text: `This week so far: ${w.rounds} table rounds, ${fmt(w.wagered)} wagered, ${w.payouts} payouts.` });
+  const weekGames = (w.games || []).length;
+  const weekGamesLine = h('p', { class: 'pg-week-games small', text: weekGames ? `${weekGames} ${weekGames === 1 ? 'mini-game' : 'mini-games'} played this week.` : '' });
   return h('section', { class: 'pg-weekly', 'aria-label': "This week's challenges" },
     glance,
+    resetLine,
+    weekGamesLine,
     h('h3', { class: 'pg-h3', text: "This week's challenges" }),
     h('p', { class: 'muted small', text: 'Three a week, the same for everyone on the same week. Missing a week costs nothing, and each one pays its XP once.' }),
     h('p', { class: 'muted small pg-days-left', text: daysLeftLabel(daysLeftInWeek()) }),
@@ -133,6 +150,13 @@ function dailyLine() {
 }
 
 /** XP the unlocked achievements pay, from their definitions. Pure. */
+/** How many achievements were unlocked on or after the YYYY-MM-DD `start` (local midnight). Pure. */
+export function achievementsSince(unlocked, start) {
+  const [y, m, d] = start.split('-').map(Number);
+  const from = new Date(y, m - 1, d).getTime();
+  return Object.values(unlocked || {}).filter((t) => t >= from).length;
+}
+
 export function achievementXp(unlocked, defs = ACHIEVEMENTS) {
   return defs.filter((a) => unlocked[a.id]).reduce((sum, a) => sum + a.xp, 0);
 }
@@ -146,7 +170,7 @@ export function mostPlayed(counts) {
 /** How many of this week's challenges are met and not yet claimed. Pure given the saved week. */
 export function readyWeekly(week) {
   const start = week.start || weekStart();
-  return challengesFor(start).filter((c) => (week[c.key] || 0) >= c.goal && !(week.claimed || []).includes(c.id)).length;
+  return challengesFor(start).filter((c) => weekValue(week, c) >= c.goal && !(week.claimed || []).includes(c.id)).length;
 }
 
 /** XP still needed to reach the next level. Pure given the store's level table. */
@@ -177,14 +201,15 @@ export function progressCard() {
     readyLine.textContent = ready ? `${ready} weekly challenge${ready > 1 ? 's' : ''} ready to claim` : '';
     readyLine.hidden = !ready;
     const top = mostPlayed(st.arcade.counts);
-    mostLine.textContent = top ? `Most played: ${GAME_NAMES[top] || top}` : '';
+    mostLine.textContent = top ? `Most played: ${GAME_NAMES[top] || top} · ${st.arcade.counts[top]} ${st.arcade.counts[top] === 1 ? 'play' : 'plays'}` : '';
     mostLine.hidden = !top;
     const range = `${store.CHEST_MIN_XP} to ${store.CHEST_MAX_XP} XP`;
     chestLine.textContent = store.canOpenChest() ? `Chest waiting: ${range}` : `Chest opened today (${range})`;
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
     recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;
-    nextLine.textContent = next ? `Next: ${next.name}. ${next.text}` : 'Every achievement is unlocked.';
+    const nextFraction = next ? achievementProgress(next.id, st) : null;
+    nextLine.textContent = next ? `Next: ${next.name}. ${next.text}${nextFraction ? ` ${nextFraction.text}.` : ''}` : 'Every achievement is unlocked.';
     const pickId = dailyPickId(store.today());
     pickLink.href = '#/' + pickId;
     pickLink.textContent = `Today's pick: ${GAME_NAMES[pickId]}, ${st.pickDay === store.today() ? 'bonus claimed' : `+${PICK_XP} XP once`}`;
@@ -243,6 +268,12 @@ export function mount(root, ctx) {
 
     // The list is built once per render; the checkbox above hides the unlocked rows in place.
     const achs = h('ul', { class: 'pg-achs' });
+    // Two boxes filter the list in place: Locked only and Unlocked only (ticking one unticks the other).
+    const applyAchFilter = () => achs.querySelectorAll('.pg-ach').forEach((li) => {
+      li.hidden = (lockedBox.checked && li.classList.contains('on')) || (unlockedBox.checked && !li.classList.contains('on'));
+    });
+    const lockedBox = h('input', { type: 'checkbox', class: 'pg-locked-box', onchange: () => { if (lockedBox.checked) unlockedBox.checked = false; applyAchFilter(); } });
+    const unlockedBox = h('input', { type: 'checkbox', class: 'pg-unlocked-box', onchange: () => { if (unlockedBox.checked) lockedBox.checked = false; applyAchFilter(); } });
     const badges = ACHIEVEMENTS.map((a) => {
       const when = st.achievements[a.id];
       return h(
@@ -288,7 +319,7 @@ export function mount(root, ctx) {
 
     page.replaceChildren(
       h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }),
-      h('header', { class: 'pg-head' }, h('h2', { text: 'Your progress' }), h('p', { class: 'muted', text: 'Play money only. XP, level and achievements never add dollar tokens and never cash out.' })),
+      h('header', { class: 'pg-head' }, h('h2', { text: 'Your progress' }), h('p', { class: 'muted', text: 'XP, level and achievements never add tokens and never cash out.' })),
       h(
         'div',
         { class: 'pg-top' },
@@ -333,7 +364,9 @@ export function mount(root, ctx) {
       weeklySection(),
       nextHint(st),
       h('h3', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
+      h('p', { class: 'muted small pg-ach-groups', text: groupCounts(st.achievements).map((g) => `${g.name} ${g.got} of ${g.total}`).join(' · ') }),
       h('p', { class: 'muted small pg-ach-xp', text: `${achievementXp(st.achievements)} XP from achievements` }),
+      h('p', { class: 'muted small pg-ach-week', text: achievementsWeekLine(st.achievements) }),
       h(
         'div',
         { class: 'pg-recent' },
@@ -342,7 +375,8 @@ export function mount(root, ctx) {
           ? h('ul', { class: 'pg-recent-list' }, recentAchievements(st.achievements).map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: ` · ${new Date(when).toLocaleDateString()}` }))))
           : h('p', { class: 'muted small', text: 'No achievements yet. Play a round to get your first.' }),
       ),
-      h('label', { class: 'pg-locked-only' }, h('input', { type: 'checkbox', class: 'pg-locked-box', onchange: (e) => achs.querySelectorAll('.pg-ach').forEach((li) => (li.hidden = e.target.checked && li.classList.contains('on'))) }), h('span', { text: ' Locked only' })),
+      h('label', { class: 'pg-locked-only' }, lockedBox, h('span', { text: ' Locked only' })),
+      h('label', { class: 'pg-locked-only' }, unlockedBox, h('span', { text: ' Unlocked only' })),
       achs,
       h('h3', { class: 'pg-h3', text: 'Your games' }),
       gameRows.length

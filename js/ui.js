@@ -44,9 +44,12 @@ export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)'
 
 export function modal({ title, body, actions = [{ label: 'OK', value: true, primary: true }], dismissible = true, className = '' }) {
   return new Promise((resolve) => {
+    // the control that had focus when the dialog opened ("Your numbers", a Paytable link): focus goes back there on close
+    const opener = document.activeElement;
     const close = (value) => {
       backdrop.remove();
       document.removeEventListener('keydown', onKey);
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
       resolve(value);
     };
     const onKey = (e) => {

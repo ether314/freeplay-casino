@@ -45,13 +45,21 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Arcade week.** A weekly challenge: play five different mini-games this week, 40 XP. Check: seeded week counters
-      with four different mini-games do not complete it, and five do; the weekly section shows "4 of 5". Needs a pool
-      entry in `js/features/weekly.js` and a per-week count of distinct mini-games in the store.
+- [ ] **XP on the lobby pick pill.** The pill on today's pick tile reads "Today's pick · +10 XP" until the bonus is in. Check:
+      the pick tile's pill text includes "+10 XP" for a fresh day.
+- [ ] **Claimed state on the lobby pick pill.** After today's pick is played, the pill reads "Today's pick · claimed". Check:
+      seeded `pickDay` of today makes the pill say "claimed"; other tiles still have no pill.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
+- Last five, empty and clear recent scores: `main` shipped both while this lane had "No scores yet" in progress. The
+  cell text is the same on both sides, and there is one `lastfiveempty` scenario (main's), so the duplicate check is gone.
+- Checks that read XP totals must not depend on today's date. The daily pick changes every day and pays 10 XP, so a check
+  that plays a fixed game broke on 2026-11-24, when that game became the pick. The scenarios now use `plainGames()`, the
+  games that are not today's pick; a check that fails only on some dates is a bug in the check.
+- Arcade week is a seventh weekly challenge. The three weekly challenges still come from offsets 0, 2 and 4, which are
+  distinct for any pool of at least five, so this does not change how a week's three are chosen, only which pool they come from.
 
 - Hard field stays open rather than being built now: Gem Dig on `main` came from another features session, and the
   bigger field would change its file. Build it on top of `main`'s version once that session is done with the file.
@@ -84,6 +92,8 @@ Nothing is blocked.
 
 ## Whole-lobby runs
 
+- 2026-11-24 00:49 (local, on the features lane after `8f7adc3`): 234 routes, no page errors, 0 errors reported under strict
+  mode. 36 routes registered no clicks (the screens that load without a round in this smoke script).
 - 2026-11-23 20:57 (local, on the features lane after `a63d835`): 203 routes, no page errors, 0 errors reported under
   strict mode. 29 routes registered no clicks: acehunt, acehuntboost, aceorking, aceorkingboost, bingo, coinpusher,
   doublepick, doublepickboost, gembreaker, gemswap, marbles, pachinko, penalty, pickcolor, pickcolorboost, pickrank,
@@ -98,6 +108,82 @@ Nothing is blocked.
 
 ## Shipped
 
+- Next achievement fraction: the card's "Next:" line adds the goal's fraction ("· 300 of 500 points") from
+  `achievementProgress` (`js/features/progress.js`). Checked by `features.cjs` (nextfraction)
+- Gem Dig's best as gems: "60 points (2 of 3 gems)" on the Arcade table, from `bestNote` in `js/features/arcade.js`
+  (30 a gem). Checked by `features.cjs` (digtable). Full check: 384 checks pass after this change.
+- Fraction on the lobby card's Next line: "Next: First round. Play your first round. 0 of 1 round." (`js/features/progress.js`).
+  Checked by `features.cjs` (nextfraction) and the layout audit (clean, 240 game screens and the lobby). Full check: 379
+  checks pass after this change.
+- Lockpick guesses on the lobby pill: the Lockpick tile's pill reads "Best 80 · 3 guesses" (`bestPill` in `js/lobby.js`,
+  `bestNote` from `js/features/arcade.js`). Checked by `features.cjs` (lockpillguess: Lockpick names the guesses; Whack-a-Gem
+  still shows "Best 42")
+- Level on the Arcade page: the header line reads "Level 3 · Regular" and links to Progress (`levelLine` in
+  `js/features/arcade.js`). Checked by `features.cjs` (arcadelevel: 100 XP shows it; the link goes to `#/progress`)
+- Play today's pick link: a "Play today's pick" button on the Arcade page goes to the day's pick (`js/features/arcade.js`).
+  Checked by `features.cjs` (playpick: the href is today's pick)
+- Unlocked only: a box beside "Locked only" on the Progress page hides the locked achievements (`js/features/progress.js`).
+  Checked by `features.cjs` (unlockedonly). Full check: 378 checks pass after this change.
+- Plays this week per game: the Arcade table shows "N this week" under a game's count, from a weekly per-game counter
+  (`week.plays`, reset with the week, merged by the larger count) (`js/store.js`, `js/features/arcade.js`). Checked by
+  `features.cjs` (weekplays: three show; a play makes four; a new week shows none)
+- Picks claimed on the Arcade page: the pick line gives the lifetime total (`js/features/arcade.js`). Checked by
+  `features.cjs` (arcadepicks). Full check: 368 checks pass after this change.
+- Arcade week names the games: the Arcade week row lists the mini-games played this week (`js/features/progress.js`).
+  Checked by `features.cjs` (weekplayed: the clock is set to a week that has Arcade week, so the row is tested, not
+  skipped). Full check: 362 checks pass after this change.
+- Last played on the Arcade table: each row's Plays cell says "Last played Nov 20" under the count, from `arcade.lastPlayed`
+  (`lastPlayedLabel` in `js/features/arcade.js`). Checked by `features.cjs` (lastplayed: a seeded day shows; an unplayed game
+  shows nothing; a play sets today)
+- Today's pick on the lobby tile: a "Today's pick" pill on the picture, top right (`pickPill` in `js/lobby.js`, the
+  `.tile-pick` rule in `css/minigames.css`). A small shared-file change: one import and one helper in `js/lobby.js`.
+  Checked by `features.cjs` (picktile) and the layout audit (clean, 236 game screens and the lobby). Full check: 361 checks
+  pass after this change.
+- Achievement groups: a line above the Progress page's achievements counts each group ("Floor 0 of 11 · Arcade 3 of 15 ·
+  Daily 0 of 5 · Weekly 0 of 1"), from `groupCounts` in `js/features/achievements.js`. Checked by `features.cjs`
+  (achgroups). Full check: 358 checks pass after this change.
+- Three more achievements: Weekly sweep (three weekly claims in one week), Flawless pairs (Gem Pairs 120) and Lucky day
+  (chest and pick on the same day), in `js/features/achievements.js`. Checked by `features.cjs` (achievements3). Full
+  check: 357 checks pass after this change.
+- Five more blurbs fit the lobby tile at desktop width: Gem Pairs, Gem Catch, Gem Echo, Lockpick and Gem Dig have shorter
+  blurbs, each keeping "points and XP only" (`js/main.js`, the mini-game entries). Checked by `features.cjs`
+  (blurbwrapdesktop; main's blurbfit covers phone width). The Gem Catch arrow-key check now holds the key until the basket
+  moves, because frames are throttled when six pages run at once. Full check: 344 checks pass. Layout audit clean (233).
+- Achievements this week: "N unlocked this week." under the achievement XP line, from the unlock times (`achievementsSince`
+  in `js/features/progress.js`). Checked by `features.cjs` (achweek: one this week, one 30 days ago shows "1"; none shows nothing)
+- Weekly reset date: the weekly section says "New challenges Monday, Nov 30." (`nextWeekStart`, `resetText`; the Monday
+  after the current week). Checked by `features.cjs` (weekreset: a Tuesday and a Monday give Nov 30; the line shows)
+- Mini-games this week: the Progress page's weekly line says "3 mini-games played this week." from the week's distinct
+  mini-game ids; a fresh week shows nothing (`js/features/progress.js`). Checked by `features.cjs` (weekgames)
+- Arcade bests total: "Bests add up to 342 points." under the totals line, summing the points-scoring bests (slabs left
+  out; nothing with no bests) (`js/features/arcade.js`). Checked by `features.cjs` (bestsadd)
+- Play count on Most played: "Most played: Whack-a-Gem · 9 plays" on the lobby card (`js/features/progress.js`). Checked
+  by `features.cjs` (mostplayed). Full check: 339 checks pass after this change.
+- Today's pick in the Arcade table: the pick's row carries a "Today's pick" tag (`js/features/arcade.js`,
+  `.arcade-pick-tag` in `css/minigames.css`). Checked by `features.cjs` (pickrow). Full check: 340 checks pass.
+- Mini-game blurbs fit two lines: High Striker's blurb is shortened ("...five swings"), so at 390 px every arcade tile's
+  text block is the same height as Whack-a-Gem's (93 px; it was 109 px for High Striker). Checked by `features.cjs`
+  (blurbfit: a phone-width check of all nine arcade tiles)
+- Mini-game XP total: "Mini-games have paid N XP." on the Arcade page, from a lifetime `arcade.xp` added to in
+  `recordArcade` (pick and first-play bonuses included) and kept across a progress reset (`js/store.js`,
+  `js/features/arcade.js`). Checked by `features.cjs` (arcadexp: a seeded 420 shows; a first play adds what it paid)
+- Clear recent scores: a button on the Arcade page empties every game's Last five column (`clearRecentScores` in the
+  store); bests, play counts and the sort stay (`js/features/arcade.js`). Checked by `features.cjs` (clearrecent: the cell
+  clears; after a reload the best and plays are unchanged)
+- Last five, empty: a game with no recent scores says "No scores yet" in that cell, not a dash. Checked by `features.cjs`
+  (lastfiveempty: an unplayed game says so; a played game lists its score)
+- Quick Draw on the Arcade table: the best reads "515 points (about 85 ms)" (`bestNote` in `js/features/arcade.js`).
+  Checked by `features.cjs` (reactionms). Also fixed the tile check (tilebest): it compared whack with stack, whose blurbs
+  differ; it now compares whack with and without its best. Full check: 332 checks pass after this change.
+- Lockpick guesses on the Arcade table: a best shows its guess count, read back from the score (`js/features/arcade.js`).
+  Checked by `features.cjs` (lockpickguesses). Full check: 330 checks pass after this change.
+- Achievement count on the Arcade page: "3 of 26 achievements", linking to the Progress page (`js/features/arcade.js`).
+  Checked by `features.cjs` (arcadeachs). Full check: 328 checks pass after this change.
+- Continue on the Arcade page: a line under "Try next" links to the last mini-game played, with its best
+  (`js/features/arcade.js`). Checked by `features.cjs` (arcadecontinue). Full check: 324 checks pass after this change.
+- Arcade week: a weekly challenge for five different mini-games (`js/features/weekly.js`, `games` in the store's week).
+  Checked by `features.cjs` (arcadeweek; the weekly rotation checks expect seven). Full check: 322 checks pass after this
+  change. Date-dependent first-play and session-recap checks now use games that are not today's pick.
 - Two perfect-score achievements: Perfect memory (Gem Echo 204) and Gem finder (Gem Dig 90), 40 XP each, with fractions
   on the Progress page (`js/features/achievements.js`). Checked by `features.cjs` (perfectach). Full check: 319 checks
   pass after this change.

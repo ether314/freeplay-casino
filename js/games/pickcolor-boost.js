@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Pick a Color Boost',
     subtitle: 'Two cards · 101.96% return',
-    note: 'Choose red or black. Two cards are drawn from a fresh deck: if both are your color (half the deck, 650 of the 2,652 ordered pairs, about 1 in 4) it pays 3.16 to 1 on your stake, with the stake back. Anything else loses. The return is 101.96% on average. Play money.',
+    note: 'Choose red or black. Two cards are drawn from a fresh deck: if both are your color (half the deck, 650 of the 2,652 ordered pairs, about 1 in 4) it pays 3.16 to 1 on your stake, with the stake back. Anything else loses. The return is 101.96% on average.',
   });
 }

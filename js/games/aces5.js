@@ -17,7 +17,18 @@ const SIZE = 'width:64px;height:92px;padding:6px 7px;';
 const cardEl = (c) => h('div', { class: 'hl-card flip-in' + (Math.floor(c / 13) === 1 || Math.floor(c / 13) === 2 ? ' red' : ''), style: SIZE, 'aria-label': `${RANK[c % 13]} of ${['spades', 'hearts', 'diamonds', 'clubs'][Math.floor(c / 13)]}` }, h('span', { class: 'hl-r', style: 'font-size:24px', text: RANK[c % 13] }), h('span', { class: 'hl-s', style: 'font-size:20px', text: SYMS[Math.floor(c / 13)] }));
 const emptySlot = () => h('div', { class: 'hl-slot', style: 'width:64px;height:92px' }, h('div', { class: 'hl-card ghost', style: SIZE }));
 
+/** The base game: two aces pay 18 to 1, three 100 to 1 and four 1,500 to 1, a 96% return. */
 export function mount(root, ctx) {
+  return mountFiveCardAces(root, ctx, {
+    pay: PAY,
+    title: 'Five Card Aces',
+    subtitle: 'Five cards · 96% return',
+    note: 'Five cards from a full deck. Two aces pay 18 to 1, three pay 100 to 1 and four pay 1,500 to 1, with the stake back. Anything else loses. The return is 96.17% on average.',
+  });
+}
+
+/** Shared by Five Card Aces (96%) and its player-favored variant: same cards and rule, different pay and labels. */
+export function mountFiveCardAces(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -69,7 +80,7 @@ export function mount(root, ctx) {
       if (!reducedMotion()) await sleep(DEAL_MS);
     }
     const k = aceCount(hand);
-    const ret = returnFor(stake, k);
+    const ret = returnFor(stake, k, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (ret === 0) {
@@ -99,12 +110,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game aces5' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Five Card Aces' }), h('span', { class: 'muted small', text: 'Five cards · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       rowEl,
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Two aces · ${PAY[2]}:1` }), h('span', { class: 'ck-pay', text: `Three aces · ${PAY[3]}:1` }), h('span', { class: 'ck-pay', text: `Four aces · ${PAY[4]}:1` })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Two aces · ${pay[2]}:1` }), h('span', { class: 'ck-pay', text: `Three aces · ${pay[3]}:1` }), h('span', { class: 'ck-pay', text: `Four aces · ${pay[4]}:1` })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Five cards from a full deck. Two aces pay 18 to 1, three pay 100 to 1 and four pay 1,500 to 1, with the stake back. Anything else loses. The return is 96.17% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

@@ -57,8 +57,12 @@ server.listen(0, '127.0.0.1', async () => {
     check(glass.includes('reel-glass.png'), 'the reel glass is the GIMP-painted overlay');
     const bezel = await page.$eval('.machine-gem-rush .frame', (x) => getComputedStyle(x, '::after').borderImageSource);
     check(bezel.includes('window-bezel.png'), 'the window bezel is the Blender-rendered gold ring');
+    const logo = await page.$eval('.machine-gem-rush .logo', (x) => getComputedStyle(x).backgroundImage);
+    check(logo.includes('logo-gem-rush.png'), 'the title is the Blender-rendered 3D gold logo');
     const stage = await page.$eval('.stage.machine-gem-rush', (x) => getComputedStyle(x).backgroundImage);
     check(stage.includes('stage-gem.png'), 'the stage is the Blender-rendered crystal backdrop');
+    const winGlow = await page.$eval('.machine-gem-rush .hud-cell.win', (x) => getComputedStyle(x).backgroundImage);
+    check(winGlow.includes('glow-ring.png'), 'the WIN counter has the Blender-rendered gold glow');
 
     // 2. spins land and show a result, with every picture still loaded
     const bad = [];
@@ -94,6 +98,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(rumble === 'gr-rumble', `a big win rumbles the cabinet (animation: ${rumble})`);
     const halo = await page.$eval('.machine-gem-rush .cabinet', (c) => { c.classList.add('big-win'); const n = getComputedStyle(c.querySelector('.plaque')).animationName; c.classList.remove('big-win'); return n; });
     check(halo === 'gr-halo', `a big win flares the plaque halo (animation: ${halo})`);
+    const bezelFlash = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.add('big-win'); const n = getComputedStyle(cab.querySelector('.frame'), '::after').animationName; cab.classList.remove('big-win'); return n; });
+    check(bezelFlash === 'gr-bezel', `a big win flashes the window bezel (animation: ${bezelFlash})`);
     const line = await page.$eval('.machine-gem-rush .win-lines', (el) => el.textContent.trim());
     check(line.length > 0 && !/Spinning/.test(line), `a spin shows its result (last: "${line.slice(0, 60)}")`);
 
@@ -116,6 +122,9 @@ server.listen(0, '127.0.0.1', async () => {
     check(names.filter((n) => n === 'ratchet').length === spins, `the drum ratchets once a spin (${spins} spins; balance ${diag.bal}, modal ${diag.modal}, last: ${diag.last})`);
     check(names.filter((n) => n === 'reelstop').length === spins * 5, 'each reel knocks as it stops (five a spin)');
     check(coinsInFlight > 0, `a win sends coins to the WIN counter (${coinsInFlight} in flight as it lands)`);
+    const coinSrc = await page.$$eval('.gr-coin', (els) => els.map((e) => e.getAttribute('src')));
+    check(coinSrc.length > 0 && coinSrc.every((s) => s.includes('coin-gold.png')), 'the flying coins are the Blender-rendered gold coin');
+
     check(heard, `a win rings or sings within ${spins} spins (gemring, tier, shimmer or royal)`);
 
     // 2d. anticipation: force three sevens across the first three drums on the middle line (the random source is queued,
@@ -141,7 +150,63 @@ server.listen(0, '127.0.0.1', async () => {
     check(tensionPlayed, 'the riser (tension) plays with it');
     const middle = await page.$$eval('.machine-gem-rush .strip', (strips) => strips.slice(0, 3).map((st) => st.children[2]?.alt || ''));
     check(middle.every((alt) => alt === 'Lucky 7'), `the three sevens land on the middle line (${middle.join(' | ')})`);
+    const sevenHalo = await page.$$eval('.machine-gem-rush .strip img[data-sym="seven"]', (imgs) => imgs.filter((i) => (i.getAttribute('src') || '').includes('seven-halo')).length);
+    check(sevenHalo > 0, `the winning sevens show the Lucky Seven halo (${sevenHalo} cells)`);
     check((await page.$('.machine-gem-rush .cabinet.anticipate')) === null, 'the anticipation cue clears when the spin ends');
+
+    // 2e. the crown wild: three crowns across the first three drums on the middle line pay, and the winning crowns show the haloed picture
+    const crownStops = await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      const s = [0, 1, 2].map((r) => {
+        for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === 'crown') return k;
+        return -1;
+      });
+      const queue = [...s, 0, 0];
+      const orig = crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+      return s;
+    });
+    check(crownStops.every((k) => k >= 0), `three crowns can be lined up on the middle line (stops ${crownStops.join(', ')})`);
+    await page.click('.machine-gem-rush .btn-spin');
+    await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
+    const haloed = await page.$$eval('.machine-gem-rush .strip img[data-sym="crown"]', (imgs) => imgs.filter((i) => (i.getAttribute('src') || '').includes('crown-halo')).length);
+    check(haloed > 0, `a winning crown shows the haloed picture (${haloed} cells)`);
+    // 2f. the star scatter: three stars across the first three drums on the middle line pay anywhere, and the winning stars show the burst
+    const starStops = await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      const s = [0, 1, 2].map((r) => {
+        for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === 'star') return k;
+        return -1;
+      });
+      const queue = [...s, 0, 0];
+      const orig = crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+      return s;
+    });
+    check(starStops.every((k) => k >= 0), `three stars can be lined up on the middle line (stops ${starStops.join(', ')})`);
+    await page.click('.machine-gem-rush .btn-spin');
+    await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
+    const burst = await page.$$eval('.machine-gem-rush .strip img[data-sym="star"]', (imgs) => imgs.filter((i) => (i.getAttribute('src') || '').includes('star-burst')).length);
+    check(burst > 0, `a winning star shows the burst (${burst} cells)`);
+    // 2g. the paying gems: four cherries (rubies, which pay from four up) and three diamonds across the middle line pay, and the winning cells show their halo
+    for (const [sym, pic, drums] of [['cherry', 'ruby-halo', 4], ['diamond', 'diamond-halo', 3], ['lemon', 'topaz-halo', 4], ['grape', 'amethyst-halo', 3], ['bell', 'emerald-halo', 3], ['bar', 'bars-halo', 3]]) {
+      const gemStops = await page.evaluate(async ([symbol, n]) => {
+        const m = await import('/js/games/slots-math.js');
+        const s = Array.from({ length: n }, (_, r) => {
+          for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === symbol) return k;
+          return -1;
+        });
+        const queue = [...s, 0, 0];
+        const orig = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+        return s;
+      }, [sym, drums]);
+      check(gemStops.every((k) => k >= 0), `${drums} of the ${sym} symbol can be lined up on the middle line (stops ${gemStops.join(', ')})`);
+      await page.click('.machine-gem-rush .btn-spin');
+      await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
+      const haloCells = await page.$$eval(`.machine-gem-rush .strip img[data-sym="${sym}"]`, (imgs, p) => imgs.filter((i) => (i.getAttribute('src') || '').includes(p)).length, pic);
+      check(haloCells > 0, `a winning ${sym} shows its halo (${pic}, ${haloCells} cells)`);
+    }
 
     // 2c. music: Gem Rush picks one of its five tunes each time it opens; other games keep theirs
     const tunes = await page.evaluate(async () => {
@@ -172,6 +237,46 @@ server.listen(0, '127.0.0.1', async () => {
     check(sinSrc.length > 0 && sinSrc.every((s) => !s.includes('symbols-3d')), 'Pride keeps its own symbols (no HD sprites, no machine dressing)');
     check((await page.$('.machine-gem-rush')) === null, 'Pride does not carry the Gem Rush machine class');
 
+    // 3. Gem Rush Boost is the same machine: the velvet window, the HD sprites and the machine dressing, with its own title
+    await page.goto(base + '#/slotsboost', { waitUntil: 'load' });
+    await page.waitForSelector('.machine-gem-rush .strip img', { timeout: 15000 });
+    await page.waitForTimeout(600);
+    const boostReels = await page.$eval('.machine-gem-rush .reels', (r) => getComputedStyle(r).backgroundImage);
+    check(boostReels.includes('reel-velvet.png'), 'Gem Rush Boost has the velvet reel window');
+    const boostTitle = await page.$eval('.machine-gem-rush .logo', (l) => l.textContent.trim());
+    check(/GEM RUSH BOOST/i.test(boostTitle), `Gem Rush Boost keeps its own title ("${boostTitle}")`);
+    const boostSprites = await page.$$eval('.machine-gem-rush .strip img', (imgs) => imgs.length > 0 && imgs.every((i) => (i.getAttribute('src') || '').includes('symbols-3d/webp/')));
+    check(boostSprites, 'Gem Rush Boost draws the HD sprites');
+    // 4. a sin machine's win: Pride's sevens (its own symbol) line up on the middle line, and the winning cells carry the shared win glow
+    await page.goto(base + '#/pride', { waitUntil: 'load' });
+    await page.waitForSelector('.strip img', { timeout: 15000 });
+    await page.waitForTimeout(600);
+    for (let k = 0; k < 2; k++) await page.click('button.step[aria-label="Lower bet"]');
+    const prideStops = await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      const s = [0, 1, 2].map((r) => {
+        for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === 'seven') return k;
+        return -1;
+      });
+      const queue = [...s, 0, 0];
+      const orig = crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+      return s;
+    });
+    check(prideStops.every((k) => k >= 0), `Pride: three sevens can be lined up (stops ${prideStops.join(', ')})`);
+    await page.click('.btn-spin');
+    await page.waitForFunction(() => !document.querySelector('.btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.win-lines')?.textContent || ''), null, { timeout: 30000 });
+    const prideWin = await page.$$eval('.strip img.win', (imgs) => imgs.map((i) => ({ anim: getComputedStyle(i).animationName, src: i.getAttribute('src') || '' })));
+    check(prideWin.length > 0 && prideWin.every((c) => c.anim.includes('winpop')), `Pride's winning sevens carry the shared win glow (${prideWin.length} cells)`);
+    check(prideWin.length > 0 && prideWin.every((c) => c.src.includes('sins/win/pride-win')), 'Pride\'s winning sevens show the sin\'s own win glow (sins/win/pride-win)');
+
+    // 5. the phone stage: at 390 px the tall crystal backdrop (stage-gem-portrait) replaces the landscape one
+    await page.goto(base + '#/slots', { waitUntil: 'load' });
+    await page.waitForSelector('.machine-gem-rush .strip img', { timeout: 15000 });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(400);
+    const phoneStage = await page.$eval('.stage.machine-gem-rush', (x) => getComputedStyle(x).backgroundImage);
+    check(phoneStage.includes('stage-gem-portrait.png'), 'at 390 px the stage is the tall crystal backdrop');
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);

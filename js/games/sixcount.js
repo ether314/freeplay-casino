@@ -12,7 +12,18 @@ const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const ROLL_MS = 900;
 
+/** The base game: one six pays 0.2 to 1, two 1.62 to 1, three 9 to 1 and four 50 to 1, a 96% return. */
 export function mount(root, ctx) {
+  return mountSixCount(root, ctx, {
+    pay: PAY,
+    title: 'Six Count',
+    subtitle: 'Four dice · 95.99% return',
+    note: 'Four dice. Each six pays on the count: one six 0.2 to 1, two 1.62 to 1, three 9 to 1, four 50 to 1, and no six loses. The return is 95.99% on average.',
+  });
+}
+
+/** Shared by Six Count (96%) and its player-favored variant: same cards and rule, different pay and labels. */
+export function mountSixCount(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -26,7 +37,7 @@ export function mount(root, ctx) {
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
-  const payRows = [1, 2, 3, 4].map((k) => h('span', { class: 'ck-pay', text: `${k} six${k > 1 ? 'es' : ''} · ${PAY[k]}:1` }));
+  const payRows = [1, 2, 3, 4].map((k) => h('span', { class: 'ck-pay', text: `${k} six${k > 1 ? 'es' : ''} · ${pay[k]}:1` }));
 
   function setBet(v) {
     if (busy) return;
@@ -63,7 +74,7 @@ export function mount(root, ctx) {
     }
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
     const k = sixes(faces);
-    const ret = returnFor(stake, k);
+    const ret = returnFor(stake, k, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (k === 0) {
@@ -93,11 +104,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game sixcount' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Six Count' }), h('span', { class: 'muted small', text: 'Four dice · 95.99% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice', style: 'gap:10px' }, diceEls), message),
       h('div', { class: 'ck-pays' }, payRows),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'Four dice. Each six pays on the count: one six 0.2 to 1, two 1.62 to 1, three 9 to 1, four 50 to 1, and no six loses. The return is 95.99% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

@@ -71,10 +71,10 @@ const measureOverflow = () => {
     .map((el) => `${el.tagName.toLowerCase()}.${String(el.className.baseVal === undefined ? el.className : el.className.baseVal).split(' ')[0]} right=${Math.round(el.getBoundingClientRect().right)}`);
   return { over, worst };
 };
-const measureTaps = ({ min, known }) => {
+const measureTaps = ({ min, known, selectors }) => {
   const small = {};
   const accepted = {};
-  for (const el of document.querySelectorAll('button, a, [role="button"]')) {
+  for (const el of document.querySelectorAll(selectors || 'button, a, [role="button"]')) {
     const cs = getComputedStyle(el);
     const r = el.getBoundingClientRect();
     if (r.width === 0 || r.height === 0 || cs.visibility === 'hidden' || cs.display === 'none') continue;
@@ -105,6 +105,8 @@ async function overflowOf(page) {
   // the 3D scenes finish mounting after the first paint: a few pixels can move under load, so measure again, twice
   if (o.over > 0) { await page.waitForTimeout(700); o = await page.evaluate(measureOverflow); }
   if (o.over > 0) { await page.waitForTimeout(1500); o = await page.evaluate(measureOverflow); }
+  // a 3D scene (the roulette wheel) can finish mounting after the second measure under load; a real overflow persists to the third
+  if (o.over > 0) { await page.waitForTimeout(3000); o = await page.evaluate(measureOverflow); }
   return o;
 }
 async function gameIds(page, base) {
@@ -139,6 +141,12 @@ async function check(browser, base) {
     await page.waitForTimeout(500);
     const o = await overflowOf(page);
     if (o.over > 0) add('overflow', `lobby@${w}`, `${o.over}px ${o.worst.join(' | ')}`);
+    // the lobby's tap targets at the two narrow phone widths; .tile-play is the ENTER label (a span, so the generic selector misses it)
+    if (w === 320 || w === TAP_WIDTH) {
+      const t = await page.evaluate(measureTaps, { min: MIN_TAP, known: KNOWN_LIMITS.map((k) => k.sel), selectors: 'button, a, [role="button"], .tile-play' });
+      const small = Object.entries(t.small);
+      if (small.length) add('tap', `lobby@${w}`, small.map(([k, n]) => `${k} x${n}`).join(', '));
+    }
     if (w <= 390) {
       const btn = page.locator('button', { hasText: /^\s*Your numbers\s*$/ }).first();
       if (await btn.isVisible().catch(() => false)) {
@@ -151,6 +159,22 @@ async function check(browser, base) {
     }
     await page.close();
     }));
+  // the play-money page (#/play-money, linked from the footer on every screen): sideways scroll and tap targets at the lobby widths
+  await Promise.all([320, 390, 768, 1024, 1280].map(async (w) => {
+    const page = await browser.newPage({ viewport: { width: w, height: 800 } });
+    page.on('pageerror', (e) => add('error', `play-money@${w}`, e.message.slice(0, 120)));
+    await page.goto(base + '#/play-money', { waitUntil: 'load' });
+    await page.waitForSelector('.pm-page', { timeout: 15000 });
+    await page.waitForTimeout(300);
+    const o = await overflowOf(page);
+    if (o.over > 0) add('overflow', `play-money@${w}`, `${o.over}px ${o.worst.join(' | ')}`);
+    if (w <= 390) { // the tap rule is for phones (see the header of this file); the tablet top bar is smaller on purpose
+      const t = await page.evaluate(measureTaps, { min: MIN_TAP, known: KNOWN_LIMITS.map((k) => k.sel), selectors: 'button, a, [role="button"]' });
+      const small = Object.entries(t.small);
+      if (small.length) add('tap', `play-money@${w}`, small.map(([k, n]) => `${k} x${n}`).join(', '));
+    }
+    await page.close();
+  }));
   if (opt.quick) return { findings, accepted, screens: 0 };
 
   const probe = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -368,7 +392,8 @@ async function contrastOf(page, where) {
 async function contrast(browser, base) {
   const widths = opt.widths ? list(opt.widths).map(Number) : [390, 1280];
   const probe = await browser.newPage();
-  const ids = opt.ids ? list(opt.ids).map((x) => (x === 'lobby' ? '' : x)) : [''].concat(await gameIds(probe, base));
+  // the lobby, every game, and the play-money page (linked from the footer on every screen)
+  const ids = opt.ids ? list(opt.ids).map((x) => (x === 'lobby' ? '' : x)) : [''].concat(await gameIds(probe, base), ['play-money']);
   await probe.close();
   const findings = [];
   let screens = 0;

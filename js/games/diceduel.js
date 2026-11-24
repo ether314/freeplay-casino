@@ -12,7 +12,18 @@ const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const ROLL_MS = 900;
 
+/** The base game: a higher total wins 0.91 to 1, and equal totals push, a 96% return. */
 export function mount(root, ctx) {
+  return mountDiceDuel(root, ctx, {
+    pay: PAY,
+    title: 'Dice Duel',
+    subtitle: 'You vs the house · 96% return',
+    note: 'You and the house each roll two dice. A higher total wins 0.91 to 1; a lower total loses; equal totals push and your stake comes back. The return is 96.01% on average.',
+  });
+}
+
+/** Shared by Dice Duel (96%) and its player-favored variant: same cards and rule, different pay and labels. */
+export function mountDiceDuel(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -74,7 +85,7 @@ export function mount(root, ctx) {
     yourTotal.textContent = String(myTotal);
     houseTotal.textContent = String(houseSum);
     const res = result(myTotal, houseSum);
-    const ret = returnFor(stake, res);
+    const ret = returnFor(stake, res, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (res === 'push') {
@@ -108,16 +119,16 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game diceduel' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Dice Duel' }), h('span', { class: 'muted small', text: 'You vs the house · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' },
         h('div', { class: 'dice-stat' }, h('span', { class: 'label', text: 'YOU' }), yourTotal),
         h('div', { class: 'ck-dice' }, yourDice),
         h('div', { class: 'dice-stat' }, h('span', { class: 'label', text: 'HOUSE' }), houseTotal),
         h('div', { class: 'ck-dice' }, houseDice),
         message),
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Higher total · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Equal · push' }), h('span', { class: 'ck-pay', text: 'Lower · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Higher total · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Equal · push' }), h('span', { class: 'ck-pay', text: 'Lower · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'You and the house each roll two dice. A higher total wins 0.91 to 1; a lower total loses; equal totals push and your stake comes back. The return is 96.01% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

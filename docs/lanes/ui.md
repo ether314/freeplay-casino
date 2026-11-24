@@ -14,6 +14,18 @@ empty, run the audit and the screenshot review loop and add what they find.
 - Art is approved going forward. No person, review item, time or clock is a gate. Merging to main needs no approval.
 - Open review items stay unticked in `REVIEW.md` as a record; they never block work.
 
+## Decisions by the owner (2026-11-24)
+
+- The casino look, in full: ink and oxblood, brass for the metal, a green felt accent; Cinzel for titles and buttons; EB Garamond
+  for the lobby's prose. The owner asked for "ultimate luxury" and casino text, not a light touch.
+- Play money is no longer shown on the screens. The top-bar tag, the hero, the coin tooltip and each game's rules note are gone.
+  The disclosure is on its own page, `#/play-money`, and the footer on every screen links to it at the very bottom.
+- The helpline line (1-800-GAMBLER) is removed from the footer, the limit lock screen and "Your numbers", at the owner's request.
+  Recorded because it is a responsible-play resource. The tokens have no cash value and no cash-out, which is why this went ahead.
+  The line is one constant in `js/main.js`; restoring it is one revert. Rejected: keeping it on the play-money page, because the
+  owner asked for the contact numbers to go.
+- The README and CHANGELOG still say "play money" (they are documentation, not the UI). Left as they are.
+
 ## Standing work (take the first item that is not blocked; add new items as they turn up)
 
 1. **Audit after every merge that touches `css/`, `js/games/` or `js/lobby.js`:** `node tools/ui/audit.cjs`. Fix every
@@ -24,12 +36,190 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 7 backlog (each item names its check; take them in order)
+## Section 19 backlog, 2026-11-23 (the lap-and-audit sections; each item names its check)
 
-1. **The widest desktop lobby.** Check: `shots --ids lobby --widths 1440 --folds 1`: the hero, the daily card and the
-   progress card sit in the same column widths as at 1280 px, with no stretched or empty band beyond the content width.
+1. **Review lap 23 from `reddogboost`** (the same check as the standing item 2: `shots --after reddogboost --count 6`).
+2. **Full audit at 320 px.** Check: `node tools/ui/audit.cjs all --widths 320 --report FILE` is clean, or each finding is fixed.
 
-Review cursor: pickrank
+Review cursor: reddogboost
+
+## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
+
+1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
+   had two lines (baccarat's Player label, marble numerals); both are fixed in `css/app.css` and `css/scene.css`.
+2. **Game-screen fallbacks.** `scene.css` still gives some stages a violet fallback (`.stage.gem`, the `.art-*` tile fallbacks, the
+   mini-game boards). Check: `shots --ids lobby,slots,dice --widths 390,1280` shows brass and ink, not violet, around each game's own art.
+   The illustrated backdrops are the art lane's; only the fallbacks are ours.
+   DECIDED 2026-11-24, no change: the violet sits under `bg-gem.svg` and the `.art-*` tile art, which the art lane owns and the owner
+   approved, so a fallback colour change would not be visible. Rejected: recolouring the fallbacks anyway (no visible effect, and it
+   would move the games lane's stage colours for nothing).
+3. **Toasts, the sound panel and "Your numbers" on phones.** DONE 2026-11-24: the three open at 320 and 390 px with no sideways scroll.
+   One real fault: at 320 px a toast sat over the "Your numbers" Close button, so a tap there could land on the toast. `.toast` now has
+   `pointer-events: none` (`css/app.css`). Checked: Close taps through a toast at 320 and 390 px; a negative control with the old
+   behaviour blocks at 320 px, so the check can fail.
+
+## Section 9 backlog (2026-11-24: luxury details; done, see the log)
+
+1. **Top bar on phones.** DONE 2026-11-24. "Your numbers" is a full-width brass-trimmed strip under the balance at 560 px and
+   narrower (`css/app.css`, the 560 px block). The row is kept on purpose: it keeps the button reachable, and the audit depends on it.
+   Layout audit clean on 224 game screens and the lobby; the label and the 44 px tap height are unchanged.
+2. **The hero coin on phones.** DECIDED 2026-11-24, no change: the sprite gems are dimmed on phones on purpose (`opacity` 0.35 at
+   70 percent width, 0.2 at 480 px, `css/app.css`). The bottom coin would sit under the lede at 390 px if it were full strength. The
+   3D hero is hidden behind the sprites until it loads, which is also by design. Rejected: raising the opacity, because the coin
+   would overlap the text.
+3. **Docs still say play money.** README and CHANGELOG (older entries) describe play money. These are documentation, not the UI.
+   Check: the owner decides whether the README's opening lines change; until then nothing changes. Recorded, not blocking.
+
+## Section 10 backlog (2026-11-24: the owner's play-money request and the lobby; take them in order)
+
+1. **The play-money link is at the very bottom of every screen.** DONE 2026-11-24: on the lobby, a game, the blackjack table and the progress
+   page at 390 and 1280 px, the footer's bottom edge is the page's bottom (gap 0 px) and its link is "Play money"; the link opens
+   `#/play-money`. Checked in code, not by eye.
+2. **The tile focus ring on the brass frames.** DONE 2026-11-24: Tab reaches the first tile (Gem Rush, focus-visible); its 3px white ring
+   with a dark halo shows clearly on the brass frame (screenshot). The NEW and BOOSTED tiles were not sampled.
+3. **Phone-width game headers.** DONE 2026-11-24: the subtitle was a narrow column that wrapped to three lines ("Single / zero / · 35:1")
+   at 320 px. Under 560 px it is now its own full-width line under the title (`css/app.css`, the 560 px block). Checked at 320 px on
+   roulette, dice, blackjack and keno (no sideways scroll); layout audit clean on 225 game screens and the lobby.
+
+## Section 14 backlog (2026-11-24: focus, chips and headers at the edges; take them in order)
+
+1. **Focus rings on the NEW and BOOSTED tiles.** DONE 2026-11-24: focus-visible on Dice Roll (NEW) and Gem Rush Boost (BOOSTED) at 1280 px;
+   the 3px white ring with its dark halo shows on both frames (screenshots). No change.
+2. **Filter chips at 320 px.** DONE 2026-11-24: every chip is one line (44 px tall) at 320 and 390 px; at 320 px the chips stack one per
+   row, left-aligned, which the notes already accepted as the ragged wrap. Contrast audit clean. No change.
+3. **Long game titles on desktop.** DONE 2026-11-24: at 1280 px "Triple Pick Boost" and "European Roulette" sit on one row with the
+   back link and the subtitle; measured boxes do not overlap and the page does not scroll sideways. No change.
+
+## Section 15 backlog (2026-11-24: copy that reads well; take them in order)
+
+1. **No orphans in the prose.** DONE 2026-11-24: measured with a Range. The hero lede ended on "hurry." alone at 320 px; `text-wrap:
+   pretty` on `.hero p`, `.claim p` and `.pm-lede` fixes it (last line "no hurry."). Every paragraph at 320, 360 and 390 px now ends with 2+ words.
+2. **The play-money page at 320 px.** DONE 2026-11-24: no sideways scroll at 320 or 390 px; the back button is 70 px tall at 320 px
+   (two lines) and 46 px at 390 px; "cash-out" and "top-up" never split. The button's two lines are balanced (`text-wrap: balance`),
+   so "floor" no longer stands alone.
+3. **The lobby heading row at 768 and 1280 px.** DONE 2026-11-24: measured. At 768 px the chips wrap onto two rows 16 px below the
+   heading's hairline; at 1024 and 1280 px they share one row. No overlap in any case. No change.
+
+## Section 16 backlog (2026-11-24: the rest of the lobby and the hero; take them in order)
+
+1. **The hero paragraph size on 1280 px.** DONE 2026-11-24 (threshold corrected: the first draft said "40 characters or fewer", which
+   is not a real line-length rule). The lede is 20 px serif italic against 16 px sans body, and sets 49 and 21 characters per line,
+   inside the usual 45 to 75 range for reading. No change.
+2. **The daily card's button.** DONE 2026-11-24: with a claim due (seeded `claimedDay` in `localStorage` before the first load), COLLECT
+   is a brass plate 46 px tall, the full width of the card's content, on one line at 320 and 390 px, clear of the copy. No change.
+3. **The tile ENTER button at 320 px.** DONE 2026-11-24: all 234 ENTER buttons were 42 px tall at 320 px (the tap audit measures at 390
+   px only, so it missed them). `.tile-play { min-height: 44px }` on phones (`css/app.css`, the 560 px block). Now 44 px at 320 and 390 px,
+   every one inside its tile, no title reaching a button. Layout audit clean on 234 game screens and the lobby.
+
+## Section 17 backlog (2026-11-24: the tap audit at the narrowest phone; take them in order)
+
+1. **Tap audit at 320 px.** DONE 2026-11-24: the audit had no lobby tap check at all, and the generic selector misses the ENTER label
+   (a span). The lobby now gets the tap check at 320 and 390 px, with `.tile-play` added to the selectors (`tools/ui/audit.cjs`;
+   `measureTaps` takes an optional `selectors`, the old callers are unchanged). It found the progress card's "Today's pick" link at
+   39 px (320 px) and 20 px (390 px): `.pg-card a.pg-pick` is now a 44 px flex row. Negative control: without the ENTER rule the check
+   reports 235 buttons at 42 px at both widths. Full layout audit clean on 235 game screens and the lobby.
+2. **Tile info panels line up in a row at 320 px.** DONE 2026-11-24: measured on every row at 1280 px (79 rows, 3 tiles each in most):
+   one info height and one ENTER offset per row. At 320 px each tile is its own row, so the check holds trivially. No change.
+3. **Focus rings on the filter chips and the sound button at 1280 px.** DONE 2026-11-24: the selected chip's ring was the same brass as
+   its border, so it did not read as focus. An older `.filter:focus-visible` rule (`css/app.css`, later in the file, same specificity)
+   overrode a first attempt. It is now a 2px white ring at a 3px offset. The sound button's 3px brass ring already reads clearly.
+
+## Section 18 backlog (2026-11-24: the copy and the small type on phones; take them in order)
+
+1. **Small caps on the lobby labels at 320 px.** DONE 2026-11-24: the eyebrow was 10 px at 390 px (a later phone rule), now 11 px on
+   one line at 390 px and two balanced lines at 320 px. "The Gaming Floor" was left with "Floor" alone at 320 px; it is 22 px and
+   one line at 360 px and below. The labels are 12 px; the filter chips are one line each (44 px). `css/app.css`.
+2. **Balance and bet numbers in Cinzel.** DONE 2026-11-24: at 320 px the top-bar balance is 16 px and the bet is 24 px; neither clips
+   (scrollWidth against clientWidth). No change.
+3. **The sound panel's text.** DONE 2026-11-24: the panel (opened from "...") is inside the 320 px screen (12 to 308 px); its labels
+   are 14 px and its note 13 px. No change.
+
+## Section 19 backlog (2026-11-24: tablet, the progress card and the game stages; take them in order)
+
+1. **The hero at 768 px.** DONE 2026-11-24: the hero text is 326 px wide; the lede sets 45 and 25 characters per line; with a claim
+   due, COLLECT is 46 px tall in a 310 px card; no overflow. No change.
+2. **The progress card's buttons at 320 px.** DONE 2026-11-24: at 390 px "Achievements, chip history and settings" left "settings" alone;
+   `.pg-card .btn { text-wrap: balance }` fixes it. Both buttons now end on 3 and 5 words at 320 and 390 px and are 70 px tall.
+3. **The game stage plaques at 320 px.** DONE 2026-11-24, on screenshots: the plaque sits on the cabinet's top frame (the designed
+   overlap) and the first row of symbols starts below it on Gem Rush; Vault Rush Boost 3D has no symbol under its plaque. A box test
+   counted five symbol boxes touching the Gem Rush plaque's bounding box; the picture shows they are below it. No change.
+
+## Section 20 backlog (2026-11-24: the rest of the lobby's prose and the tiles' small print; take them in order)
+
+1. **Tile blurbs on phones.** DONE 2026-11-24: 55 of 240 blurbs at 320 px and 62 at 390 px ended on one word. `text-wrap: pretty` on
+   `.tile-blurb` fixed most; the last two words of each blurb are now joined by a non-breaking space in `js/lobby.js`. Now 0 orphans at
+   320 and 390 px; all blurbs 12.5 px. Found on the way, not fixed (the same before and after): 78 blurbs at 1280 px run to three or four
+   lines (the mini-game blurbs are two lines, which is what `tools/playtest/features.cjs` checks). Decision: leave the copy; the
+   rows stay aligned (see Section 17, item 2).
+2. **The featured-today blurb.** DONE 2026-11-24: at 390 px it ended on "return" alone; the last two words are now joined (`js/lobby.js`).
+   Now 4, 2 and 2 words on the last line at 320, 360 and 390 px; the name is one line at all three.
+3. **The game note under the controls.** DONE 2026-11-24: dice (8 words), blackjack (6), crash (2), roulette (3) and gem3d (2) all end
+   on two or more words at 390 px, at 13 px. No change.
+
+## Section 21 backlog (2026-11-24: the copy's small type at 1280 px; take them in order)
+
+1. **Blurbs on desktop at three or more lines.** BLOCKED on an owner decision (see Section 20, item 1): shorten the copy (the games
+   lane's blurbs in `js/main.js`) or widen the tiles at 1280 px. Not changed. Written up in the Blocked notes below.
+2. **The lobby filters' counts at 1280 px.** DONE 2026-11-24: each chip is one text run ("All games · 240"), so the count shares the
+   name's baseline by construction; every chip is 38 px wider than its text (36 px padding and the 2 px border). No change.
+3. **The game header subtitle at 1280 px.** DONE 2026-11-24 (reworded: the first wording compared sizes that differ by design). On
+   Triple Pick Boost and European Roulette the subtitle (13 px) is vertically centred on the title (26 px) with no gap, and sits to the
+   right of the title's box. No change.
+
+## Section 22 backlog (2026-11-24: the play-money footer and the audit's coverage; take them in order)
+
+1. **The footer's "Play money" link is a 44 px tap target.** DONE 2026-11-24: it measured 89 by 16 px (an inline link, which the tap
+   audit skips). `.footer a` is now an inline block, 44 px tall and 113 px wide at 320 and 390 px, on the lobby, a game and the
+   play-money page. The footer still sits at the very bottom (gap 0).
+2. **The audit covers `#/play-money`.** DONE 2026-11-24: `tools/ui/audit.cjs` checks the page for sideways scroll at 320, 390, 768,
+   1024 and 1280 px, and for tap targets at 320 and 390 px (the phone rule; the tablet top bar is 34 to 40 px on purpose, so it is not
+   a tap finding at 768 px). Negative control: a 30 px back button is reported at both phone widths, then restored.
+3. **The footer at 320 px.** DONE 2026-11-24: no sideways scroll on the lobby or the play-money page at 320 px with the 44 px link.
+
+## Blocked
+
+- Section 21, item 1 (blurbs at three or more lines at 1280 px, 78 of 240): blocked on the owner choosing shorter copy or wider
+  tiles. Evidence: `tools/playtest/features.cjs` only checks the mini-games, and those are two lines at 1280 px.
+
+## Section 23 backlog (2026-11-24: the tablet top bar; take them in order)
+
+1. **The tablet top bar's tap targets at 768 px.** DECIDED 2026-11-24, by the lane: the tablet bar keeps 36 to 40 px buttons. The audit's
+   44 px rule is for phones, and 24 px is the WCAG 2.2 AA minimum, which these meet. The menu button was 34 px at 1024 px; it is now a
+   36 px minimum between 561 and 1100 px (`css/app.css`). Not changed to 44 px: a 44 px bar would push "Your numbers" to a third row.
+2. **The brand at 768 px.** DONE 2026-11-24: the bar is two visible rows: brand, balance, Session, sound and menu on the first, and
+   "Your numbers" alone at the right on the second (screenshot). Nothing clipped; no sideways scroll. The lone button at tablet width is
+   left as it is (the phone strip is full-width; a full-width tablet strip would also change the one-row layout at 900 px).
+3. **The top bar at 1024 px.** DONE 2026-11-24: one row (bar 61 px tall); the controls are 36, 38 and 40 px tall; no label wraps.
+
+## Section 24 backlog (2026-11-24: motion, the stage plaque and the dialogs; done, see the log)
+
+1. **Reduced motion stops the hero ring and the tile motion.** DONE 2026-11-24: with `reducedMotion: 'reduce'` the bulb ring's animation
+   runs for about 0 s and it stays at full opacity; the tiles have no animation. No change.
+2. **The Gem Rush plaque at 1280 px is centred on its cabinet.** DONE 2026-11-24: its centre is 0 px from the cabinet's centre, with
+   centred text. No change.
+3. **The Paytable title at 320 px breaks as well as a three-word title can.** DONE 2026-11-24: "Gem Rush paytable" breaks as "Gem Rush /
+   paytable" with `text-wrap: balance` on `.modal h2` (`css/app.css`). The orphan rule is for running prose; a title of three words at
+   this width has no better break. The dialog stays inside the screen with no sideways scroll.
+
+## Section 25 backlog (2026-11-24: the full check and the desktop columns; done, see the log)
+
+1. **`audit all` on the current tree.** DONE 2026-11-24: clean (layout 242 screens, contrast 486, keyboard 243; the report ends
+   `DONE exit=0`). Ran in the background while the daily title was measured.
+2. **The daily card's title at 320 px.** DECIDED, no change: "Daily tokens / collected" is the best break for a three-word title at
+   that width (the same case as the Paytable title, Section 24 item 3). With a claim due it is one line.
+3. **The desktop lobby at 1440 px.** DONE 2026-11-24: the hero, the daily card and the tile grid share one column of 1060 px
+   (218 to 1222 px); no overflow. No change.
+
+## Section 26 backlog (2026-11-24: the play-money page in the audits; take them in order)
+
+1. **The contrast audit covers `#/play-money`.** DONE 2026-11-24: `tools/ui/audit.cjs` contrast mode includes the page; clean at 390
+   and 1280 px. Negative control: the lede and list at #555 measure 2.45 to 2.57:1 and are reported; the stylesheet is restored.
+2. **Tab reaches the play-money page's back button with a visible focus ring.** DONE 2026-11-24: Tab reaches "Back to the gaming floor"
+   after 5 presses at 390 px; focus-visible, a 3px brass outline; Enter goes to `#/` (the lobby hero is shown).
+3. **"Your numbers" closes with Escape and gives focus back.** DONE 2026-11-24, with a fix: Escape closed the dialog, but focus fell to
+   the body. `modal()` in `js/ui.js` now records the focused control when a dialog opens and returns focus there on close (if it is
+   still on the page). Before: focus on the body. After: "Your numbers". Every dialog that uses `modal()` gets this (the Paytable, the
+   limit lock screen is not dismissible and is unchanged). Quick audit clean.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -46,6 +236,46 @@ Review cursor: pickrank
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 26 done: the play-money page is in the contrast audit (clean; a grey negative control is reported); Tab reaches its back button after 5 presses with a brass ring, and Enter returns to the lobby; Escape closes "Your numbers" and focus now returns to it (`js/ui.js`: `modal()` restores the opener's focus; before, focus fell to the body).
+- 2026-11-24: Section 25 done: `audit all` clean on the current tree (layout 242, contrast 486, keyboard 243); the desktop lobby at 1440 px shares one 1060 px column; the daily title breaks as the best three-word break at 320 px (decided). Section 26 written: the play-money page is not in the contrast audit yet.
+- 2026-11-23: Review lap 22 (lucky5, pickboxboost, reddog, reddogboost, tripleboost, twodice; 390 px): clean. Cursor moved to `reddogboost`. The lobby at 390 px after the casino look (section 19 item 2, done): the tiles, badges, ENTER buttons and hero sit inside their frames; one fault: the filter chips left "Free play · 18" alone on the last row. Fixed: on phones the chips are a two-column grid with "All games" on its own full-width line, so the other four fill two rows (`.filters` in the 480 px block, `css/app.css`), and `.filter { text-wrap: balance }`. Quick lobby audit clean at 320, 390 and 768 px. Note for the future: the grid assumes an odd number of filters with "All games" first; a sixth filter needs this rule rechecked.
+- 2026-11-24: Section 23 done (see above). Section 24 done: the hero ring and tile motion stop under reduced motion; the Gem Rush plaque is centred on its cabinet at 1280 px; the Paytable title is balanced at 320 px (`.modal h2 { text-wrap: balance }`). Layout audit clean on 241 game screens and the lobby.
+- 2026-11-23: Full `all` at the default widths, repeated: clean (layout 240 screens, contrast 482, keyboard 241). The Envy tagline fix (`css/scene.css`) holds. Section 18 done; section 19 written. Review cursor back at `pickbox`.
+- 2026-11-24: Section 23 done: the tablet top bar keeps 36 to 40 px buttons (decided: WCAG AA is 24 px; the audit's 44 px is the phone rule), with the menu button now 36 px minimum between 561 and 1100 px; the 768 px bar is two visible rows with nothing clipped; the 1024 px bar is one row. Layout audit clean on 241 game screens and the lobby.
+- 2026-11-24: Section 22 done: the footer's Play money link was 89 by 16 px (an inline link the tap audit skips); it is now 113 by 44 px. The audit covers `#/play-money` (sideways scroll at five widths, tap targets at the phone widths), with a negative control. Layout audit clean on 240 game screens and the lobby. Section 23 written (the tablet top bar).
+- 2026-11-24: Section 21: item 1 blocked (owner decision, written up under Blocked); item 2 done (filter chips: one text run, 38 px beyond the text); item 3 done (subtitle centred on the title). Section 22 written: the footer's Play money link is an inline link the tap audit skips, so it is measured and fixed next.
+- 2026-11-24: Section 20 done: tile blurbs (0 orphans at 320 and 390 px, from 55 and 62), the featured blurb ("return" was alone at 390 px), the five game notes (all 2+ words at 13 px). Found and left: 78 blurbs at 1280 px run to 3 or 4 lines (before and after; a copy decision for the owner). Layout audit clean on 240 game screens and the lobby. Section 21 written.
+- 2026-11-23: Full `all` at the default widths: one contrast finding, the Envy tagline (4.46:1, pale gold on the green stage). Fixed: `html .stage.sin-envy .win-lines { color: #fff6d6 }` in `css/scene.css`, the sin's own stage rule. Rechecked: contrast clean on Envy, Wrath, Sloth, Pride and Greed; layout clean on those five at 320 and 390 px. The full run is to be repeated (section 18 item 2).
+- 2026-11-23: Review lap 19 (bingo, gembreaker, gemstack, lottery, marbles, penalty; 390 px): clean. Review lap 20 (coinpusher, fivecard, gemswap, pachinko, pickbox, triple; 390 px): clean. Cursor moved to `pickbox`. Section 18 items 1 and 2 done (laps 19 and 20, both clean); section 18 item 3 running (the full default-width audit).
+- 2026-11-24: Section 19 done: the hero at 768 px (text 326 px, COLLECT 46 px); the progress card's buttons balanced at 390 px ("settings" was alone); the stage plaques checked on screenshots at 320 px. Layout audit clean on 239 game screens and the lobby. Section 20 written (tile blurbs, the featured blurb, the game notes).
+- 2026-11-24: Section 18 done: the hero eyebrow is 11 px at 390 px (was 10); "The Gaming Floor" is one line at 360 px and below ("Floor" was alone at 320 px); balance and bet numerals and the sound panel measured clean at 320 px. Layout audit clean on 237 game screens and the lobby. Section 19 written (tablet hero, the progress card's buttons, the game stage plaques).
+- 2026-11-23: Review lap 18 (baccarat, craps, horses, horsesboost, sicbo, threecard; 390 px): clean, except Sic Bo's bet labels: "Small 4–10" broke after the dash (`.sb-bet { white-space: nowrap }`, `css/app.css`). Cursor moved to `craps`. Keno (section 17 item 2, done): on phones the count has its own line and Quick pick and Clear share the line below (`.kn-top > :first-child`, phone rule). Your numbers at 320 px (section 17 item 3, done): fits, nothing clipped; the session figure kept "₿0.00 · 0 rounds" on one line with a non-breaking space in the shared `js/main.js` line (one character). Section 17 done; section 18 written.
+- 2026-11-24: Section 17 done: the info panels line up in every row at 1280 px; the filter chip's focus ring is now a white 2px ring at a 3px offset (an older rule later in `css/app.css` had overridden the first attempt). Layout audit clean on 236 game screens and the lobby. Section 18 written (small caps, balance numerals, the sound panel at 320 px).
+- 2026-11-23: Keyboard at 1440 px clean (237 screens; section 16 item 1, done). Section 16 done; section 17 written.
+- 2026-11-24: Section 17 item 1 done: the audit now checks the lobby's tap targets at 320 and 390 px (it had none). It found the Today's pick link at 20 to 39 px, now 44 px. Negative control confirmed. Layout audit clean on 235 game screens and the lobby.
+- 2026-11-23: Review lap 17 (chuckaluck, dragontiger, keno, mines, plinko, scratch; 390 px): clean. Cursor moved to `chuckaluck`. Lockpick's lock digits (section 16 item 2, done): the digit boxes showed above the intro card at 390 and 1024 px; `.mg-stage:has(> .mg-overlay:not([hidden])) .lp-digit { visibility: hidden }` hides them while the card is open. Quick audit and contrast clean on Lockpick at 320 and 390 px.
+- 2026-11-24: Section 16 done. The lede measured at 49 and 21 characters per line (no change). The COLLECT button is a full-width brass plate, 46 px, one line at 320 and 390 px (seeded claim). The tile ENTER buttons were 42 px at 320 px and are now 44 px on phones (`css/app.css`); the tap audit only measures at 390 px, which is why it missed them. Layout audit clean on 234 game screens and the lobby. Section 17 written (the tap audit at 320 px first).
+- 2026-11-23: Review lap 16 (boostdice, coinflip, gemhd, girls, hilo, lust; 390 px): clean. Cursor moved to `hilo`. Slot taglines (section 15 item 2, done): the tagline under the reels (`.win-lines`, built in `js/games/slotkit.js`) left a single word on its last line on 9 of 14 slot screens; `.win-lines { text-wrap: balance }` in `css/app.css` leaves none. Quick audit of the slot routes at 320 and 390 px clean. Contrast at 1440 px (section 15 item 3, done): clean on 234 screens. Section 15 done; section 16 written.
+- 2026-11-24: Section 15 done: orphans fixed with `text-wrap: pretty` (the hero lede ended on "hurry." alone at 320 px), the play-money back button balanced, the lobby heading row measured clean at 768, 1024 and 1280 px. Layout audit clean on 233 game screens and the lobby. Section 16 written.
+- 2026-11-24: Section 14 done with no code change: the NEW and BOOSTED tiles show the focus ring; the filter chips are one line each at 320 and 390 px; the long desktop titles do not overlap their back link or subtitle. Section 15 written (orphans in the prose, the play-money page at 320 px, the lobby heading row).
+- 2026-11-24: Section 13 item 3 done: `audit all` clean (layout 228 screens, contrast 458, keyboard 229). Section 14 written (focus rings on NEW and BOOSTED tiles, filter chips at 320 px, long titles on desktop).
+- 2026-11-24: Section 13 items 1 and 2 done. Review lap 14 (blackjack, crash, roulette, Gem Rush Boost, Vault Rush Boost 3D, dice; 390 px): the slot title plaques were left-aligned after the font change, now centred (`.plaque`). Hero coin measured at 320 to 1280 px: clear of the words, inside the card. Cursor moved to `vaultboost`.
+- 2026-11-23: Review lap 15 (envy, gluttony, greed, pride, sloth, wrath; 390 px): clean; each sin slot has its own backdrop colour, no violet fallback. Observation: the taglines leave "lines." alone on some sin slots (section 15 item 2). Cursor moved to `gluttony`. Roulette's 4px overflow (section 14 item 2): it is a transient during the 3D wheel's mount. The page is 390 px wide once settled, and the first sample after load is 394 px with no element box past 390 px. The audit now measures a third time after 3 seconds (`tools/ui/audit.cjs`, `overflowOf`), so a slow mount under load is measured settled, while a real overflow still persists and fails. Layout audit clean on 228 screens and the lobby. Intro cards at 1024 px (section 14 item 3, done): centred, legible, no board text through the card.
+- 2026-11-23: `all` at the default widths: layout 1 finding, roulette at 390 px, 4px overflow. The same check run alone on roulette twice: clean both times. Recorded as the known mount flake (the 3D wheel mounts after the first paint, under load); item 2 of section 14 looks for its cause. Contrast and keyboard clean. Section 13 done; section 14 written.
+- 2026-11-23: Review lap 14 (blackjack, crash, dice, roulette, slotsboost, vaultboost; 390 px): clean in the new look; the phone top bar's full-width "Your numbers" strip sits well. Cursor moved to `vaultboost`. The hero coin on phones (section 13 item 2, done): at 320 and 390 px it sits small in the top-right corner, above and clear of the eyebrow and the heading, inside the card.
+- 2026-11-24: Section 10 done: the play-money link is the last thing on the lobby, a game, the blackjack table and progress at 390 and 1280 px (gap 0); the tile focus ring shows on a brass frame; game subtitles at 320 px are a full-width line under the title, not a three-line column. Layout audit clean on 225 game screens and the lobby.
+- 2026-11-23: Section 12 done. Game-screen fallbacks (casino-look item 2, checked at 1280 px): Dice Roll shows the brass and ink frame on the felt; Gem Rush's purple around the reels is the game's own illustration (the art lane's), not a violet fallback. No change. Section 13 written.
+- 2026-11-23: Review lap 13 (dig, gem3d, lockpick, memory, slots, vaultrush; 390 px): clean, except the intro-card leak below. Cursor moved to `vaultrush`. The leak was in the casino look's scrim, not the intro card: `css/scene.css` gives the intro overlays of the grid games a radial scrim that falls to 50% at the edges, so the board text showed through the card's top edge (Gem Dig, High Striker). The scrim edges are now 96 to 97% (`css/scene.css`, the three gradient stops), and while an intro card is open the board's own status line is hidden (`.mg-stage:has(> .mg-overlay:not([hidden])) > .mg-board > p`, `css/app.css`). Checked: Gem Dig and High Striker show no text through the card; the layout and contrast audits are clean on the five minigame routes at 320 and 390 px.
+- 2026-11-24: Section 9 done. The phone top bar's "Your numbers" is a full-width brass strip at 560 px and narrower (the same tap height, label unchanged): layout audit clean on 224 game screens and the lobby. The coin dim on phones is a decision (kept, it sits under the lede otherwise). Section 10 written.
+- 2026-11-23: Review lap 12 (catch, echo, reaction, stack, strike, whack; 390 px): clean in the new brass and ink look; the intro cards read. Observation for the features lane: on High Striker, the board's status line (`p.hs-status`) shows faintly through the top edge of the intro card; the intro scrim is now 97% (`.mg .mg-overlay`), and it still shows. Lucky Wheel labels (section 11 item 2, done): 4.5× and 12× read and do not touch the pointer; no change. Text floor at 1440 px (section 11 item 3, done): no visible text under 11 px on 224 routes. Quick audit of Lockpick, High Striker and Pick a Rank at 320 and 390 px: clean.
+- 2026-11-24: Section 8 done. Contrast on `main` (d7974b7): clean on 448 screens at 390 and 1280 px. A run during a merge had conflict markers in the tree ("Unexpected token '<<'" on about 30 routes) and is not counted. Toast over Close at 320 px: fixed with `pointer-events: none` on `.toast`; negative control confirmed.
+- 2026-11-23: `all` at 1024 px clean (layout 220 screens, contrast 221, keyboard 221). Section 10 done. Section 11 written.
+- 2026-11-23: Review lap 11 (coinpattern, coinpatternboost, firsttailboost, walk, walkboost, wheel; 390 px): clean. Cursor moved to `wheel`. Observation, not changed (the wheel is the features lane's canvas art): on Lucky Wheel the labels of the two smallest segments (4.5× and 12×) are cramped where they meet the pointer. Your numbers at 390 px scrolled to the limits (section 10 item 1, done): the limit fields, the Save and Close buttons and the break buttons sit inside the dialog with no overlaps.
+- 2026-11-24: The casino look (Cinzel and EB Garamond, ink and brass, a members' salon lobby, "Welcome to the House"). Play money moved to `#/play-money`, linked from the footer; the helpline is removed (owner's request). Layout audit clean (lobby and 216 game screens). Contrast: re-run after two fixes (baccarat's Player label, marble numerals); result on the next line.
+- 2026-11-23: Review lap 10 (firsttail, plus3, plus3boost, rpsboost, threecolor, threecolorboost; 390 px): clean. Cursor moved to `firsttail`. Sound panel at 1024 px (section 9 item 2, done): opens under the top bar (63 px; "Your numbers" ends at 50 px), Escape closes it and focus returns to the options button. "Your numbers" dialog at 390 and 1280 px (item 3, done): fits, nothing clipped, Close is 80 by 48 px. The dialog scrolls inside itself (the note and the limits sit below the fold). One fix: the session figure read "₿0.00· 0 rounds" (a missing space in the shared `js/main.js`; minimal change, one space). Section 9 done; section 10 written.
+- 2026-11-23: `all` at 1440 px clean (layout 217 screens, contrast 218, keyboard 218). Section 8 done. Section 9 written.
+- 2026-11-23: Review lap 9 (pickcolor, pickcolorboost, pickrankboost, picksuit, picksuitboost, rps; 390 px): clean. Cursor moved to `rps`. Progress card at 320 px (section 8 item 2, done): the two buttons stack with their gap and nothing passes the card edge; "Today's pick" ended in a lone word ("once"), so the pick link has `text-wrap: pretty` (`css/app.css`).
+- 2026-11-23: The widest desktop lobby (section 7 item 1, done): at 1440 px the content stays in its 1,000 px column, and the hero, the progress card and the games row share its edges; no stretched band. The two buttons under the progress card touched at 1440 px (inline elements, no gap); `.pg-card a.pg-open { margin: 0 10px 8px 0 }` in `css/app.css`. Section 7 done; section 8 written.
 - 2026-11-23: Owner's rule, applied to every lane through the shared rules: at 98% of the weekly usage limit, stop, write the notes, create `.claude/USAGE-PAUSE`, merge to `main` and end the turn; do no work until the weekly limit resets, then delete the file and resume (`docs/lanes/README.md`, "Weekly usage limit: stop at 98%"; `CLAUDE.md`; `tools/lane-keepalive.sh` lets the turn end while the file exists).
 - 2026-11-23: Review lap 8 (doublepick, doublepickboost, eitherbigboost, pickrank, triplepick, triplepickboost; 390 px): clean. Cursor moved to `pickrank`. Text floor (section 7 item 2, done): no visible text under 11 px at 390 px (216 routes) or 1280 px (216 routes) after two fixes: the top-bar "PLAY MONEY ONLY" tag was 10 px on every route (now 11 px, `.brand-tag`), and horse numbers were 10 px at desktop widths (now 12 px at every width). At 768 px the 12 px floor was already clean.
 - 2026-11-23: Full `all` at the default widths: clean (layout 216 screens, contrast 434, keyboard 217). Section 6 done. Section 7 written.

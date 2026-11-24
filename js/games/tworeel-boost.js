@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Twin Reels Boost',
     subtitle: 'Player-favoured · 102% return',
-    note: 'Player-favoured: the same two reels, with richer pairs (sevens 38 to 1, bars 18 to 1, bells 5.5 to 1, cherries 1 to 1). The return is 102% on average, so over time the house pays back more than it takes. Play money.',
+    note: 'Player-favoured: the same two reels, with richer pairs (sevens 38 to 1, bars 18 to 1, bells 5.5 to 1, cherries 1 to 1). The return is 102% on average, so over time the house pays back more than it takes.',
   });
 }
