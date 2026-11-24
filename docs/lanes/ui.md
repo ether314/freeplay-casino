@@ -1262,6 +1262,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: LOBBY WAS BROKEN ON MAIN for one merge: the games lane's spelling commit (760b4eee) made main.js reference lobby.artColorPair, which lobby.js did not export; every tile failed ('g.art is not a function'). Fixed by a one-line export in js/lobby.js (5105594b). The smoke test (tools/playtest/smoke.cjs) now always opens the lobby, so this would have failed the ship. Games lane: please keep the lobby exports in step with the entries.
 - 2026-11-24: Section 116 items 1 and 2 done: the page stays dark under a light system setting (no change); under forced colours the bare controls went from 266 of 278 on the lobby to 3 (text links), with a border rule in app.css. Item 3 (watch) remains.
 - 2026-11-24: Section 115 done: layout shift 0 to 0.009 on all but Blackjack (0.205, the 3D table's switch, handed on to the games lane); lobby LCP median 800 ms; five of five font faces use swap. Section 116 next.
 - 2026-11-24: Section 114 done: the main action is 8 Tab presses away at the median, one route (Dig) over 25; Tab stays inside all 276 dialogs. Section 115 written (layout shift on load, lobby LCP, font display). Starting item 1.
