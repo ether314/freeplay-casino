@@ -163,7 +163,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 390 px: the ten roll slots, the running total and the four roll-count picks with their pays read clearly, and the rules text gives the chances. Decision: keep the Sum to Ten screen.)
 - [x] (done 2026-11-24, by eye at 390 px: the five card slots, the Ride and Withdraw buttons, the chips and Deal read clearly, and the copy names the boost's pair-of-tens pay. Decision: keep the Let It Ride Boost screen.)
 - [x] (done 2026-11-24, by eye at 390 px: the 80 numbers and the 10-of-80 count read clearly. The same top-left bulb is cut as on Keno, so the note in REVIEW.md now names both screens. Decision: keep the Keno Boost picture.)
-- [ ] Craps screen at 320 px, by eye (`tools/ui/audit.cjs shots --ids craps --widths 320 --count 1`). Read the dice, the Roll button and the rules text at the narrowest width, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 320 px: the dice, the prompt, the four chips and the Roll button read clearly, and the bet controls drop to their own row without clipping. Decision: keep the Craps screen at 320 px.)
 - [ ] Lobby tiles at 320 px, by eye: the first two rows of tiles at the narrowest width (`tools/ui/audit.cjs shots --ids lobby --widths 320 --count 1`, then the second screenshot). Read the tiles' pictures and titles, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
