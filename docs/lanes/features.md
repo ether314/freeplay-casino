@@ -63,8 +63,11 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Daily coins check.** `claimDaily` tops the balance up to `DAILY_COINS` once a day and never takes it above that. Check:
-      `progress-check.cjs` claims from 2,000 (gains 8,000), claims again (gains 0), and reads the balance. No screen change.
+- [ ] **Day rollover check.** A new local day adds one to `stats.days`, clears `roundsToday`, and keeps the lifetime counters.
+      Check: `progress-check.cjs` loads yesterday's save and reads those values. No screen change.
+- [ ] **Week rollover check.** A new week clears this week's counters and claimed challenges, and keeps the lifetime stats and
+      the arcade bests. Check: `progress-check.cjs` loads a save from last week with rounds and a claimed challenge, and reads
+      them back. No screen change.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **The pick note on Gem Pairs' and Quick Draw's results.** Their result lines add `pickNote(r)` from `js/minigames/frame.js`,
@@ -168,6 +171,11 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Daily coins check and Turbo switch check (no game change, shipped together in one commit): `progress-check.cjs` now runs 28
+  checks, all passing. Daily coins top the balance up to the daily amount once a day (2,000 gains 8,000; a second claim gains 0),
+  and never take a larger balance down. Turbo and Auto off works at once and turns Turbo off; turning them back on waits until
+  tomorrow. Proved on purpose: a claim that ignores the balance gave −2,000 and failed; pending Turbo switches that never apply
+  failed (27 of 28).
 - Break check (no game change): `progress-check.cjs` (26 checks, all passing). A five-minute break refuses a bet with the
   `break` reason; a save whose break has ended takes the same bet. Proved by ignoring breaks in `lockReason` on purpose: the bet
   during the break was placed and the check failed (25 of 26).
