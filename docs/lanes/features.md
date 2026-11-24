@@ -65,8 +65,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Days on the floor on the lobby card.** The card's progress line adds the count: "12 days on the floor". Check: seeded
-      `stats.days` of 12 with today's day shows "12 days on the floor" on the card.
 - [ ] **Counts in the HUD's Time stat.** Dig shows "12 digs left" and Lockpick "10 guesses left" in the empty Time stat, the
       same counts the status line gives. Check: after one dig, the Time stat reads "11 digs left"; a new Lockpick round reads
       "10 guesses left". Both stats are visible, so the HUD keeps three columns.
