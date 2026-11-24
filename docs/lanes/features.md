@@ -45,10 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Mini-game blurbs fit two lines.** On the lobby, the Whack-a-Gem and Gem Dig blurbs wrap to three lines, which makes
-      their tiles about 49 px taller than Stack Tower's (measured 146.75 px against 97.5 px for the text under the picture).
-      The blurbs reserve two lines. Check: `ONLY=tilebest` plus a new check that every mini-game's text block is the same
-      height at 390 px; shorten the blurbs in `js/main.js` (the mini-game entries) until they fit.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -106,6 +102,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Mini-game blurbs fit two lines: High Striker's blurb is shortened ("...five swings"), so at 390 px every arcade tile's
+  text block is the same height as Whack-a-Gem's (93 px; it was 109 px for High Striker). Checked by `features.cjs`
+  (blurbfit: a phone-width check of all nine arcade tiles)
 - Mini-game XP total: "Mini-games have paid N XP." on the Arcade page, from a lifetime `arcade.xp` added to in
   `recordArcade` (pick and first-play bonuses included) and kept across a progress reset (`js/store.js`,
   `js/features/arcade.js`). Checked by `features.cjs` (arcadexp: a seeded 420 shows; a first play adds what it paid)

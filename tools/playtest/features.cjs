@@ -706,6 +706,17 @@ const scenarios = {
     t.check('a first play adds what it paid to the total', (await page.locator('.arcade-xp').textContent()).trim() === `Mini-games have paid ${420 + paid} XP.`, `paid ${paid}: ${await page.locator('.arcade-xp').textContent()}`);
   },
 
+  async blurbfit(t) {
+    // At phone width every arcade tile's text block is the same height as Whack-a-Gem's: no blurb wraps to an extra line.
+    const page = await t.page({ phone: true });
+    await open(page, t.base, '#/');
+    const ids = ['whack', 'stack', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig', 'memory'];
+    const heights = await page.evaluate((list) => Object.fromEntries(list.map((id) => [id, Math.round(document.querySelector(`a.tile[href="#/${id}"] .tile-info`).getBoundingClientRect().height)])), ids);
+    const base = heights.whack;
+    const off = Object.entries(heights).filter(([, h]) => h !== base);
+    t.check('every arcade tile text block is the same height as Whack-a-Gem at 390 px', off.length === 0, JSON.stringify({ base, off }));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
