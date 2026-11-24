@@ -162,6 +162,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: the Best score stays on one line on phones
+
+- Gem Echo, Gem Pairs and High Striker showed their best as "0 of 204" on two lines at 390px, so that tile was twice as tall as its neighbours. On phones (480px and below) the Score, Time and Best values stay on one line and scale with the width: 19.5px at 390px, 16px at 320px.
+- **Change:** `css/app.css` (one rule at 480px and below, for `.mg-stat strong`).
+- **Checked:** no arcade stat value wraps or overflows at 320 or 390px (every route); the layout audit is clean at 320 and 390px (256 game screens and the lobby).
+
 ## UI lane: the odds rows on phones have no lone pill
 
 - Games with three or more odds pills under the picture (First Tail, 21 Plus Three, Red Dog, Star Double, Bell Bonus and about thirty more, boosts included) left one pill alone on the last row at 390px. They are two columns now, and an odd last pill sits centred across both.
