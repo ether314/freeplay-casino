@@ -1,7 +1,7 @@
 // Plays one Keno round, one Lucky Numbers draw, and a Mines round each way (a mine, and a cash-out) on mines and minesboost, at a phone width, takes screens, and measures the text on the drawn numbers and the result lines.
 // The text is measured against the pixels behind it: the element's own text is made transparent, its middle is screenshotted, and the average colour there is the background. A drawn number is
 // reported with its contrast ratio (WCAG: 4.5:1 for text under 24 px, 3:1 for larger or bold 18.66 px and up). A mark with no letters (Mines' ◆ and ✸) is a graphic, held to 3:1 as the
-// art audit holds letterless punctuation (WCAG 1.4.11). It fails a number under its threshold.
+// art audit holds letterless punctuation (WCAG 1.4.11). Digits are text. It fails a number under its threshold.
 //
 // Usage: node tools/playtest/draws-check.cjs [--out=DIR] [--width=390]     (the screens go to --out, default the system temp folder)
 // Run it from the repo root. Needs Playwright with Chromium and ImageMagick (`convert`). About a minute.
@@ -68,7 +68,7 @@ server.listen(0, '127.0.0.1', async () => {
       const bg = await background(el, tmp);
       if (!fg || !bg) continue;
       const large = info.size >= 24 || (info.weight >= 700 && info.size >= 18.66);
-      const letters = /[A-Za-z]/.test(info.glyphs); // the element's own text, not its class names
+      const letters = /[A-Za-z0-9]/.test(info.glyphs); // the element's own text (digits are text), not its class names
       const need = large || !letters ? 3 : 4.5; // a mark with no letters is a graphic: 3:1
       rows.push({ label: info.label.trim().slice(0, 60), ratio: ratio(fg.rgb, bg), need, fg: fg.rgb, bg, size: info.size });
     }
@@ -113,13 +113,15 @@ server.listen(0, '127.0.0.1', async () => {
   await page.getByRole('button', { name: 'Draw', exact: true }).click();
   await page.waitForTimeout(700);
   await page.locator('.lt-panel').first().screenshot({ path: path.join(out, `lottery-${width}-mid.png`) }).catch(() => {});
-  await page.waitForTimeout(6000);
+  // the picks are disabled (half faded) while the draw runs: measure once the Draw button is enabled again
+  await page.waitForFunction(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'Draw'); return b && !b.disabled; }, null, { timeout: 30000 }).catch(() => {});
+  await page.waitForTimeout(300);
   await page.locator('.lt-draw-wrap').screenshot({ path: path.join(out, `lottery-${width}-end.png`) });
   const ltBalls = await page.locator('.lt-ball').count();
   check(ltBalls >= 6, `lottery: ${ltBalls} draw balls on the screen after the draw`);
   await page.evaluate(() => window.scrollTo(0, 0)); // the picks sit under the sticky header once the page has scrolled to the draw
   await page.waitForTimeout(200);
-  for (const sel of ['.lt-ball', '.lt-pick.set']) {
+  for (const sel of ['.lt-ball', '.lt-pick.set', '.lt-num.on', '.lt-num.drawn:not(.on)', '.lt-num:not(.on):not(.drawn)']) {
     const rows = await measure(page, sel, tmp);
     if (!rows.length) { console.log(`     ${sel}: none on the screen`); continue; }
     const worst = rows.reduce((a, b) => (b.ratio < a.ratio ? b : a));
