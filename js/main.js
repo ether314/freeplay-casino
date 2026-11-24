@@ -58,6 +58,7 @@ import * as gemHd from './games/gem-hd.js';
 import * as dragonTiger from './games/dragontiger.js';
 import * as dragonTigerBoost from './games/dragontiger-boost.js';
 import * as chuckaluck from './games/chuckaluck.js';
+import * as chuckaluckBoost from './games/chuckaluck-boost.js';
 import * as horses from './games/horses.js';
 import * as horsesBoost from './games/horses-boost.js';
 import * as baccarat from './games/baccarat.js';
@@ -328,6 +329,7 @@ const GAMES = [
   { id: 'dragontiger', name: 'Dragon Tiger', cat: 'table', blurb: 'Higher card wins · ties return half · 96% return', mod: dragonTiger, art: lobby.artDragonTiger },
   { id: 'dragontigerboost', name: 'Dragon Tiger Boost', cat: 'bonus', blurb: 'Player-favored · higher card wins 1.13× · 102% return', mod: dragonTigerBoost, art: lobby.artDragonTiger },
   { id: 'chuckaluck', name: 'Chuck-a-luck', cat: 'table', blurb: 'Three dice · pick your number · 96% return', mod: chuckaluck, art: lobby.artChuck },
+  { id: 'chuckaluckboost', name: 'Chuck-a-luck Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three dice · two matches 2.88 to 1 · 102% return', mod: chuckaluckBoost, art: lobby.artChuck },
   { id: 'horses', name: 'Horse Race', cat: 'table', blurb: 'Six horses · one in six · 96% return', mod: horses, art: lobby.artHorses },
   { id: 'horsesboost', name: 'Horse Race Boost', cat: 'bonus', blurb: 'Player-favored · six horses · one in six · 102% return', mod: horsesBoost, art: lobby.artHorses },
   { id: 'baccarat', name: 'Baccarat', cat: 'table', blurb: 'Player, Banker or Tie · 98.9% best bet', mod: baccarat, art: lobby.artBaccarat },
@@ -557,6 +559,7 @@ for (const sin of SINS) TRACK_FOR[sin.id] = 'sins';
 TRACK_FOR.girls = 'gem';
 TRACK_FOR.gemhd = 'gemhd';
 TRACK_FOR.chuckaluck = 'lounge';
+TRACK_FOR.chuckaluckboost = 'lounge';
 TRACK_FOR.horses = 'paddock';
 TRACK_FOR.keno = 'keno';
 TRACK_FOR.crash = 'crash';
