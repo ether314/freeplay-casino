@@ -219,7 +219,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 320 px: the pin grid, the seven bins with their counts, and the bin slots below read clearly, with the tap prompt at the foot. Decision: keep the Pachinko board at 320 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the five brick rows, the paddle and ball on the synthwave grid, the lives and level, and the Launch button read clearly. Decision: keep the Gem Breaker screen at 320 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the three stat cards fit ("Digs left 12" and "Best 0 of 90" included), and the Start card and its rules read clearly. Decision: keep Gem Dig at 320 px.)
-- [ ] Craps at 1280 px, by eye: the felt, the dice and the bet layout at desktop width (`tools/ui/audit.cjs shots --ids craps --widths 1280 --count 1`). Read the felt against the bets, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 1280 px: the green felt with its two dice, the chips, the pass-line bet with the Roll button, and the rules read clearly and sit centred. Decision: keep the Craps table at 1280 px.)
 - [ ] Blackjack at 320 px, by eye: the table, the bet row and the Deal button at the narrowest width (`tools/ui/audit.cjs shots --ids blackjack --widths 320 --count 1`). Read the table and the bet row, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
