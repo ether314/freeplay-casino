@@ -1639,6 +1639,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Log (one line per pass)
 
+- 2026-11-24: Laps backlog 38 item 2 done: the 1280 px lap from `sixcount` (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, sixcountboost): clean, no change; printed cursor `pickthree`.
+- 2026-11-24: Laps backlog 38 item 1 done: the 390 px lap from `ladderboost` (lucky5boost, overunder, overunderboost, samecolor, samecolorboost, sixcount): clean, no change; printed cursor `sixcount`. Item 2 (the 1280 px lap from `sixcount`) runs next.
 - 2026-11-24: full `audit all` alone, with the arcade HUD check as its fourth step (tools/ui/audit.cjs, committed as 06c1c09b): ALL clean (layout 278 screens, contrast 560, keyboard 279, arcade HUD 9 routes; DONE exit=0). It ran before laps 33, which block 32's item 3 names as its trigger; it counts for that item, and the next full run is due after laps 35. Next: block 32 is complete; the next open block on main takes over.
 - 2026-11-24: full audit alone after laps 35: ALL clean (layout 278, contrast 560, keyboard 279; DONE exit=0). Laps backlog 36 is next, from `crapsboost`.
 - 2026-11-24: Laps backlog 32 item 2 done: the 1280 px lap from `crash` (crashboost, greed, pride, gemrush, vaultboost, wrath): clean, no change; printed cursor `wrath`. Item 3 (a full `audit all` alone) is due after laps 33, so it stays open in block 32.
