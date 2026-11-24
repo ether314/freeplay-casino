@@ -47,6 +47,11 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Most played count on the lobby card.** The card's "Most played" line gives the play count: "Most played: Whack-a-Gem
       · 9 plays". Check: seeded whack with 9 plays shows that line; no plays hides it.
+- [ ] **Arcade bests total.** The Arcade page says the points-scoring bests add up to a total ("Bests add up to 512 points").
+      Check: seeded bests of 300 (memory) and 42 (whack) show "Bests add up to 342 points"; stack's slabs are left out; no
+      bests show nothing.
+- [ ] **Mini-games this week.** The Progress page says how many different mini-games were played this week ("3 mini-games
+      played this week"). Check: a seeded week with three distinct mini-games shows that line; a new week shows none.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 

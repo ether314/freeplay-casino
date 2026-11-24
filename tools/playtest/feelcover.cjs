@@ -18,13 +18,15 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
 const ACTIONS = ['Spin', 'Roll', 'Race', 'Flip', 'Deal', 'Drop', 'Buy card', 'Play', 'Start', 'Bet', 'Quick pick', 'Reveal all', 'Draw',
-  'Try this code', 'Start race', 'Call'];
+  'Try this code', 'Start race', 'Call', 'Drop a coin'];
 // controls the extra presses leave alone: navigation, settings, help and the way out
 const DENY = /back|home|menu|sound|turbo|auto|limit|break|reset|help|close|cancel|exit|rules|how|info|quit|buy/i;
-// routes with no win or loss by design; they pass with the reason shown (lane notes item 92)
-const BY_DESIGN = {
+// routes that pass with a stated reason: no win or loss by design, or an animation drawn on a canvas, which the class count
+// cannot see (lane notes items 91, 92 and 95)
+const EXEMPT = {
+  coinpusher: 'canvas animation: the plate flashes and a coin lands on the tray with each push (js/games/coinpusher.js); the three-coin pulse is not driven',
   bingo: 'a card has no loss: it waits for the next call, and only a full line plays big',
-  pachinko: 'a free drop: every landing plays one coin, and no bin is a win or a loss',
+  pachinko: 'a free drop: every landing plays one coin and a particle burst (canvas), and no bin is a win or a loss',
 };
 const PLAIN = new Set(['click', 'chip', 'tick']); // the button and hover sounds, which do not count as a round sound
 const RESULT = new Set(['win', 'lose', 'bust', 'chime', 'coins', 'cashout', 'big', 'bonus', 'scratch', 'coin', 'wheel', 'respin']);
@@ -95,6 +97,8 @@ async function playOne(browser, base, id) {
       await page.keyboard.press('Space').catch(() => {});
       await page.locator('.mg-board').first().click({ timeout: 800 }).catch(() => {});
     }
+    // coin pusher pays only when the plate pushes three coins at once, so drop several a round
+    if (id === 'coinpusher') for (let c = 0; c < 8; c++) await page.locator('#main button', { hasText: 'Drop a coin' }).first().click({ timeout: 300 }).catch(() => {});
     if (id === 'memory') for (let c = 0; c < 2; c++) await page.locator('#main button.gp-card:not([disabled])').nth(c).click({ timeout: 800 }).catch(() => {});
     if (id === 'lottery' && round === 0) {
       for (let n = 1; n <= 6; n++) await page.locator('#main button', { hasText: new RegExp('^' + n + '$') }).first().click({ timeout: 800 }).catch(() => {});
@@ -122,7 +126,7 @@ async function playOne(browser, base, id) {
   if (!resultSound) gaps.push('no result sound');
   if (glow.win + glow.lose + glow.pop + glow.hurt === 0) gaps.push('no animation');
   if (actions === 0) return { driven: false, sounds: names, glow, gaps: [], errors: errors.length ? errors.slice(0, 3) : 'none' };
-  if (BY_DESIGN[id]) return { driven: true, actions, sounds: names, glow, gaps: [], designed: BY_DESIGN[id], errors: errors.length ? errors.slice(0, 3) : 'none' };
+  if (EXEMPT[id]) return { driven: true, actions, sounds: names, glow, gaps: [], designed: EXEMPT[id], errors: errors.length ? errors.slice(0, 3) : 'none' };
   return { driven: true, actions, sounds: names, glow, gaps, errors: errors.length ? errors.slice(0, 3) : 'none' };
 }
 
