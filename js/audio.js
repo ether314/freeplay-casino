@@ -1405,6 +1405,43 @@ const TRACKS = {
       if (s === 6 && bar % 2 === 1) INST.bell(t, chord.notes[2] + 12, 0.25, 0.3, inst.pump);
     },
   },
+  // a shuffle for Two From the Bag: six balls, a draw, a bright A minor with a swung hat and a plucked comp (item 180)
+  bag: {
+    title: 'Bag Draw',
+    gain: 0.7, // item 180: the first setting; measured by tracks.cjs --all
+    bpm: 104,
+    swing: 0.25,
+    bars: 8,
+    chords: [
+      { root: 45, third: 3, notes: [57, 60, 64, 69] },
+      { root: 41, third: 4, notes: [53, 57, 60, 65] },
+      { root: 36, third: 4, notes: [48, 52, 55, 60] },
+      { root: 43, third: 4, notes: [55, 59, 62, 67] },
+      { root: 45, third: 3, notes: [57, 60, 64, 69] },
+      { root: 38, third: 3, notes: [50, 53, 57, 62] },
+      [{ root: 40, third: 4, notes: [52, 56, 59, 64] }, { root: 45, third: 3, notes: [57, 60, 64, 69] }],
+      { root: 45, third: 3, notes: [57, 60, 64, 69] },
+    ],
+    drums: { kick: 'g.....g.g.....g.', snare: '....g.......g...', hat: 'x.x.x.x.x.x.x.x.' },
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 6: [c.root + 7, 2], 8: [c.root + c.third, 2], 12: [c.root + 7, 2] })[s],
+    bassInst: 'upright',
+    comp: { inst: 'epiano', pat: 'x..x..x..x..x...', vel: 0.4 },
+    pad: false,
+    leadInst: 'vibes',
+    melody: parseMelody([
+      'A4 . C5 . E5 . C5 . A4 . G4 . A4 - - -',
+      'F4 . A4 . C5 . A4 . F4 . E4 . F4 - - -',
+      'E4 . G4 . C5 . G4 . E4 . D4 . C4 - - -',
+      'G4 . B4 . D5 . B4 . G4 . F4 . G4 - - -',
+      'A4 . C5 . E5 . C5 . A4 . G4 . A4 - - -',
+      'D4 . F4 . A4 . F4 . D4 . C4 . D4 - - -',
+      'E4 . G4 . B4 . D5 . B4 . G4 . E4 . . .',
+      'A4 - - - - - - - - - - - - - - -',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (s === 10 && bar % 4 === 1) INST.bell(t, chord.notes[1] + 12, 0.3, 0.35, inst.pump);
+    },
+  },
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -1417,6 +1454,7 @@ const FAMILIES = [
   // single games and boosts, matched exactly (item 177): the free-play games share the arcade loop, a boost plays its base game's loop
   [/^rps(boost)?$/, 'rps'], // Rock Paper Scissors and its boost: the Hand Game loop (item 178)
   [/^walk(boost)?$/, 'walk'], // Random Walk and its boost: the Ladder Walk loop (item 179)
+  [/^twobag(boost)?$/, 'bag'], // Two From the Bag and its boost: the Bag Draw loop (item 180)
   [/^(bingo|lottery|lockpick|memory)$/, 'arcade'],
   [/^minesboost$/, 'minefield'],
   [/^rouletteboost$/, 'redblack'],

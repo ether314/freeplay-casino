@@ -16,7 +16,15 @@ and reduced-motion support.
   `.claude/USAGE-PAUSE` is created with `limit: five-hour` (or `limit: weekly`), the time stopped, and the reset time.
 - The restart is scheduled: at the reset time the lane asks for a scheduled message that reads the shared rule, and resumes from these
   notes once the figure for the limit it names is below 98%. The file is deleted then, and the deletion is committed to `main`.
-- Usage figures this session: weekly figure: not visible; five-hour figure: not visible. The session's usage display is not in its
+- Usage figures this session: weekly figure: not visible; five-hour figure: not visible.
+- Paused by the owner at 2026-11-24 17:23Z, until after the reset. The owner did not name the limit, so `.claude/USAGE-PAUSE` says
+  `limit: five-hour`; correct it if it was the weekly limit. Shipped before the pause: 90eaf321 (items 177 to 179: every lobby route
+  has a decided loop, Rock Paper Scissors has the Hand Game, Random Walk has the Ladder Walk). In flight: item 180 (Two From the Bag
+  gets the Bag Draw loop). `js/audio.js` (the `bag` track, gain 0.7, measured 0.255 by `tracks.cjs --all`, and the `twobag` family
+  rule) and `tools/playtest/routetracks.cjs` (the lounge exception list emptied) are uncommitted; a lobby sweep was running when the
+  pause began, and its result was not read. On resume: read the sweep result (`routetracks.cjs`; it may fail if the lobby changed, and
+  any new route on Velvet Table needs a family), commit item 180 with its changelog line ("Two From the Bag: its own loop, the Bag Draw"),
+  and ship with `--smoke twobag,twobagboost,dice,slots`. Open items at the pause: 94, 169, 180. The session's usage display is not in its
   context, so it does not guess a figure, and it works as usual until a figure is visible.
 
 ## Owned files
