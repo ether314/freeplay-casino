@@ -1074,6 +1074,15 @@ const scenarios = {
     t.check('three games tried reads "3 of 9 mini-games tried"', line === '3 of 9 mini-games tried', line);
   },
 
+  async perfectshare(t) {
+    // The table's perfect line adds the best's share: a best of 75 for High Striker (150 perfect) reads "75 of 150 (50%)".
+    const page = await t.page({ seed: { arcade: { best: { strike: 75 }, plays: 1, counts: { strike: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    const share = ((await page.locator('tr[data-id="strike"] .arcade-share').textContent()) || '').trim();
+    t.check('a best of 75 shows its share of the perfect 150', share === '75 of 150 (50%)', share);
+    t.check('a game with no best shows no share', (await page.locator('tr[data-id="catch"] .arcade-share').count()) === 0);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];

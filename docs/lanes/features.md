@@ -66,13 +66,20 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Arcade table: share of the perfect score.** The Perfect score line on the table adds the best's share: "Best 150 of 150 (100%)". Check: a seeded High Striker best of 75 reads "75 of 150 (50%)".
-- [ ] **Lobby card lists the next unlock by name.** The card's "Next:" line is already there; the new part is the total unlocked count in the lobby title. Check: a seeded 3 unlocks read "3 of 26 achievements" on the card (existing line; this item adds nothing if the check already passes, so mark it done then).
+- [ ] **Try next line names the first-play bonus.** The Arcade page's "Try next" line adds the least-played game's first-play bonus: "Try next: Gem Pairs (played 0 times) · first play +15 XP." Check: with no plays, the line names +15 XP; once Gem Pairs has a play the line moves on.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
 
+- While the layout audit is refused (2026-11-24), a change to one of this lane's screens may ship when the separate layout
+  tools in the README pass on the affected routes: `text-widows`, `text-overlap` (320 and 390 px), `fold-check`, `name-check`,
+  `focus-return`, `dialog-widows`, `small-text`. The change must not add text or controls to a screen; it may only fix wrapping
+  or layout. The full audit still has to run before any larger screen change (Hard field).
+- Cross-lane, for the owners (found 2026-11-24, not changed here): `fold-check` reports the Deal, Roll and Spin buttons of
+  threecard, threecardboost, topdie, topdieboost and wheel below the 844 px fold; `text-widows` reports 94 one-word lines on the
+  lobby (the ui lane); `landscape-check` reports Start buttons below the viewport on the mini-games at 667 by 375 and 844 by 390
+  px (recorded as a height limit in the README, so left as it is).
 - XP pace left as it is (2026-11-24). A table round pays 1 XP, so at the 300-round cap a heavy day pays about 300 XP from
   rounds alone, and a heavy profile reaches level 10 in 4 days (`tools/playtest/xp-pacing.cjs`, with weekly challenges in). The alternative: pay rounds at a
   fraction of an XP, or cap the round XP a day. Not changed: the pace is the owner's call, and the numbers are on record.
@@ -177,6 +184,12 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- High Striker's intro no longer ends on a single word at 1280 px (CSS only: `text-wrap: pretty` on `.hs-status` in
+  `css/minigames.css`). Found by `tools/ui/text-widows.cjs`, which now reports 98 one-word last lines instead of 99, with
+  High Striker gone from the list. Also checked: `features.cjs` strike scenario (ALL PASSED), `tools/playtest/text-overlap.cjs`
+  on strike at 320 and 390 px (0 overlaps). The layout audit is still refused, so this change was checked with the separate
+  layout tools listed in the README instead (see Decisions).
+- Arcade table share of the perfect score: "75 of 150 (50%)" under the perfect line (`js/features/arcade.js`). Checked by `features.cjs` (perfectshare)
 - Lobby card counts the mini-games tried: "3 of 9 mini-games tried" (`js/features/progress.js`). Checked by `features.cjs` (triedcount)
 - Daily round limit check (test-only, no game change): `progress-check.cjs` (41 checks, all passing). At the daily round limit a
   bet is refused with the `cap` reason, and a new day reopens bets. Proved on purpose: ignoring the limit in `lockReason` failed
