@@ -682,6 +682,12 @@ Open, in order:
 
 145. DONE (2026-11-23): the coin shower leaves no canvas behind. `tools/playtest/showerclean.cjs`: a 10x round draws its shower (two canvases
     during it), and none is left six seconds later; with reduced motion no shower canvas is drawn at all.
+148. OPEN: a new loop fades in, it is not cut in. `startTrack` ramps the bus up over 0.7 s. Check: `musicGain()` right after `setTrack` is under
+    40% of the loop's gain, and reaches the gain within one second.
+149. OPEN: a route change fades the old loop out. Start the lobby loop, then switch to a game route; the lobby's bus gain falls below half within
+    0.6 s and reaches zero within 2 s. Check: the readings from a headless run.
+150. OPEN: Gem Rush picks a tune at random on each open. Open the Gem Rush machine ten times in fresh pages and record the track titles. Check: at
+    least two different titles (the `trackFor` pick is working, and the machines do not always play the same tune).
 
 ## Changes to goal
 
