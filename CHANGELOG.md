@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's WIN counter has a gold glow
+
+- The WIN counter sits on a soft gold halo, brightest behind the amount and fading to nothing at its edges, rendered in Blender (`tools/assets/gemrush-glow.py`, `assets/machine/glow-ring.png`). The amount stays readable at phone width.
+- Change: `tools/assets/gemrush-glow.py` and `assets/machine/glow-ring.png` (new), `css/scene.css` (the WIN cell's background), `tools/playtest/gem-rush-machine.cjs` (a check on the glow). Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots` is clean; the contrast audit is clean across 436 screens. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's win coin is a rendered gold coin with a ruby
 
 - The coins that fly from a win to the WIN counter are now a gold coin with a bevelled rim and a ruby in its face, rendered in Blender (`tools/assets/gemrush-coin.py`, `assets/machine/coin-gold.png`). They replace the flat lobby coin.
@@ -1606,6 +1612,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Two perfect-score achievements:** Perfect memory (40 XP) for a perfect Gem Echo, 204 points; Gem finder (40 XP) for a perfect Gem Dig, 90 points (all three gems). Each shows its fraction on the Progress page until it unlocks. Checked by `features.cjs` (perfectach: the perfect scores unlock each; one point short does not, and the Progress page shows "200 of 204 points" and "60 of 90 points").
 - **Arcade week:** a weekly challenge: play five different mini-games this week, 40 XP. A repeat play of a game does not count again. It is one of the seven weekly challenges, so it comes up in some weeks. Checked by `features.cjs` (arcadeweek: four games show 4 of 5; a repeat does not count; the fifth completes it), and the weekly rotation checks now expect seven challenges.
 - **Continue on the Arcade page:** a line under "Try next" links to the mini-game you played last, with its best ("Continue: Gem Dig · best 90"), as the lobby card does. Checked by `features.cjs` (arcadecontinue: the line names the game and its best and links to it; none before any play).
+- **Achievement count on the Arcade page:** the Arcade page says how many achievements are unlocked ("3 of 26 achievements") and links to the Progress page. Checked by `features.cjs` (arcadeachs: three seeded unlocks show; the link opens the Progress page).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.
