@@ -1486,10 +1486,28 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 1280 px from `luckyseven`'s next, `doubleheads`.** DONE 2026-11-24 (bigdie, bothbig, eitherbig, justonebig, mixedcoins, odddie): clean. The printed cursor is `mixedcoins`. Check, as written: the same bar at desktop width, with the same measures first.
 3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). DONE 2026-11-24 after laps 19: ALL clean on the settled tree (layout 278 screens, contrast 560, keyboard 279; DONE exit=0), run alone in the background with one wait for its exit.
 
+## Laps backlog 25 (2026-11-24: the laps continue from `bigdieboost`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `bigdieboost`.** Check: `shots --after bigdieboost --count 6 --widths 390 --out <scratchpad>/lap100`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 25: the last full run was after laps 19.
+
+## Laps backlog 24 (2026-11-24: the laps continue from `vaultkeyboost`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `vaultkeyboost`.** DONE 2026-11-24 (cherryscatter, cherryscatterboost, fourdice, fourdiceboost, longestrun, longestrunboost): clean. The printed cursor is `longestrunboost`. Check, as written: `shots --after vaultkeyboost --count 6 --widths 390 --out <scratchpad>/lap98`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from `longestrunboost`.** DONE 2026-11-24 (bigdieboost, coinmatch3boost, doubleheadsboost, exactlytwoboost, majoritycoinsboost, tripleheadsboost): clean. The printed cursor is `bigdieboost`. Check, as written: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 24: the last full run was after laps 19.
+
+## Laps backlog 23 (2026-11-24: the laps continue from `exactlytwo`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `exactlytwo`.** DONE 2026-11-24 (acefirst, cardrun, cardrunboost, dicerun, dicerunboost, lowthree): clean. The printed cursor is `acefirst`. Check, as written: `shots --after exactlytwo --count 6 --widths 390 --out <scratchpad>/lap96`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from `acefirst`.** DONE 2026-11-24 (acefirstboost, lowthreeboost, starpair, starpairboost, vaultkey, vaultkeyboost): clean. The printed cursor is `vaultkeyboost`. Check, as written: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 23: the last full run was after laps 19.
+
 ## Laps backlog 22 (2026-11-24: the laps continue from `fourfaces`, the cursor the last desktop lap printed; take them in order)
 
-1. **Review lap at 390 px from `fourfaces`.** Check: `shots --after fourfaces --count 6 --widths 390 --out <scratchpad>/lap94`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the printed cursor.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
+1. **Review lap at 390 px from `fourfaces`.** DONE 2026-11-24 (aceorking, facepickboost, fivefaces, headshigh, headsred, tailseven): clean. The printed cursor is `aceorking`. Check, as written: `shots --after fourfaces --count 6 --widths 390 --out <scratchpad>/lap94`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from `aceorking`.** DONE 2026-11-24 (bothhigh, bothlow, coinmatch3, exactlytwo, samehalf, sevenoreleven): clean. The printed cursor is `exactlytwo`. Check, as written: the same bar at desktop width, with the same measures first.
 3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 22: the last full run was after laps 19.
 
 ## Laps backlog 21 (2026-11-24: the laps continue from `nosix`, the cursor the last desktop lap printed; take them in order)
@@ -1531,6 +1549,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Log (one line per pass)
 
+- 2026-11-24: Laps backlog 21 item 2 done: the 1280 px lap from `pickcoinboost` (facepick, fourfaces, pickcard, pickcardboost, threefaces, twofaces): clean, no change; printed cursor `fourfaces`. Item 3 (a full `audit all` alone) runs next, in the background.
+- 2026-11-24: Laps backlog 21 item 1 done: the 390 px lap from `nosix` (bothblack, bothblackboost, dicethirteen, dicethirteenboost, pickcoin, pickcoinboost): clean, no change; printed cursor `pickcoinboost`. Item 2 (the 1280 px lap from `pickcoinboost`) is next.
 - 2026-11-24: 390 and 1280 px laps from `reddog` on the lane branch (Ladder, Ladder Boost, Red Dog Boost, Six Symbols, Six Symbols Boost, Two Dice Total Boost): clean, no change. The lane branch's own Laps backlog 15 was superseded by the laps on main (15 to 21), so main's notes are kept.
 - 2026-11-24: full audit alone after laps 19: ALL clean (layout 278, contrast 560, keyboard 279; DONE exit=0). The laps 19 notes sat unpushed on the lane branch while the audit ran; the stop hook caught it. Next: laps backlog 20, from `mixedcoins`.
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
