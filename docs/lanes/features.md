@@ -75,6 +75,8 @@ Each item is one cycle and names the check that proves it.
       BLOCKED: two attempts, neither lands a perfect drop reliably in a headless run (blind Space presses over four games;
       a 240 ms cadence). What would unblock it: a seeded or stepped mover in `js/minigames/stack.js`, or reading the moving
       slab's position and pressing at the exact moment in the check. Not built; no unproven check is shipped.
+- [ ] **Lives in Gem Catch's header.** The lives move from the box under the board into the Time stat ("2 lives"), so the
+      board has no separate lives box. Check: after one missed gem the Time stat reads "2 lives" and `.gc-lives-box` is gone.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -145,6 +147,8 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Swing in the header: High Striker's Time stat reads "Swing N of 5" (`js/minigames/strike.js`). Checked by `features.cjs`
+  (strike) and the layout audit (clean, 263 game screens and the lobby). Full check: 453 checks pass after this change.
 - Rounds in the header: Gem Echo and Quick Draw name the round in the Time stat (`js/minigames/echo.js`,
   `js/minigames/reaction.js`). Checked by `features.cjs` (echo, qdround) and the layout audit (clean). Full check: 452
   checks pass after this change.
