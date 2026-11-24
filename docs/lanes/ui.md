@@ -445,6 +445,19 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    first screen shows at least one game tile with its PLAY line and the filter chips reachable. Measured with a script first; any fault is fixed in
    `css/app.css` and the count written here.
 
+## Section 102 backlog (2026-11-24: the logo pictures on the cabinets and the sins carry text for a screen reader, the lobby tiles' PLAY lines sit at one spacing, and the lobby titles at 320 px are counted for lines; take them in order)
+
+1. **Logo pictures carry their names.** Check, as written: a script at 390 px visits every route and lists each visible `img` in a plaque or logo
+   (`.logo`, `.plaque img`, or an image whose class contains `logo`) whose `alt` is empty or does not contain the screen's name. It exits 0 with no
+   rows, or each row is fixed in the file that builds the picture, named in the commit (a lane's own file, or a minimal change to another), and the count
+   is written here before and after.
+2. **The PLAY line's spacing in the lobby tiles at 390 px.** Check, as written: a script measures, for each lobby tile, the gap between the bottom of its
+   blurb and the top of its PLAY line at 390 px, and at 1280 px. The gaps should sit in one band (8 to 24 px); a tile outside it is printed, and the
+   outliers are brought into the band with a rule in `css/app.css`. The count before and after is written here.
+3. **Lobby titles at 320 px: the line count.** Check, as written: a script at 320 px counts, for each lobby tile, the lines its title takes (from the title's
+   rectangles) and whether it is clipped (`scrollHeight` above `clientHeight`). Any tile with three or more lines, or a clipped title, is printed; a
+   fix is a rule in `css/app.css` if it is a few pixels. The counts are written here.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -853,6 +866,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 101 closed. Section 102 written (logo alt text; the lobby tile PLAY spacing; lobby title lines at 320 px). Starting item 1.
 - 2026-11-24: Section 101: the compact top bar was measured first and not made (the Roll is 886 px down, so a 50 px bar saving cannot bring it in); the lobby at landscape sizes measured (first tile at 1104 px, no sideways scroll); the phone-held-sideways person check is an unchecked REVIEW.md line. No open landscape items remain in the lane; section 102 next.
 - 2026-11-24: Section 100 done: landscape phones at 844 by 390 and 667 by 375 px over 256 routes: sideways 0; Close out of reach 0 of 540 dialogs; main action below the viewport on 484 of 512 screens (a limit of the phone's height, recorded). Section 101 written: a compact top bar for short viewports, then the audit and the landscape check again.
 - 2026-11-24: Section 99 closed (items 1 to 3, shipped as f232050). Section 100 written (landscape phones: sideways scroll, the main action, the dialogs' Close buttons). Starting item 1.
