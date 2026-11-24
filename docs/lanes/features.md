@@ -63,9 +63,6 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Save round-trip check.** A save the game wrote loads back unchanged. Check: `progress-check.cjs` makes a bet, a payout,
-      a mini-game result, a daily bonus, a chest and a weekly claim, then loads the saved text in a fresh copy of the store and
-      compares the two states field by field. No screen change.
 - [ ] **Achievement unlock check.** `unlockAchievement` returns true only on the first unlock, grants its XP once, and never
       replaces the first unlock time. Check: `progress-check.cjs` unlocks one achievement twice and reads the XP, the time and
       the return values. No screen change.
@@ -171,6 +168,10 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Save round-trip check (no game change): `tools/playtest/progress-check.cjs` (19 checks, all passing). After a bet, a payout,
+  a mini-game result, a daily bonus, a chest and a weekly claim, the saved text loads back in a fresh copy of the store with
+  the same state, field by field. Proved by making `sanitize` drop `lastGame` on purpose: the check failed with
+  `lastGame: "whack" vs null`. `js/store.js` was restored from git.
 - History cap check (no game change): `tools/playtest/progress-check.cjs` (18 checks, all passing). 125 bets, each paid back out,
   leave the newest 200 of the 250 ledger entries, oldest first, and the balance unchanged. Proved by disabling the cap in
   `log` on purpose: 250 entries were kept and the check failed. `js/store.js` was restored from git.
