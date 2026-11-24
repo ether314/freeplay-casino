@@ -65,6 +65,8 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `bigwin.cjs` | `node tools/playtest/bigwin.cjs` | a 10x round shows BIG WIN and a 30x round MEGA WIN, each once, with one fanfare | about 15 s |
 | `plinkocoins.cjs` | `node tools/playtest/plinkocoins.cjs` | on the plinko route a five-times round plays one coin cue and a four-times round none | about 10 s |
 | `roundglow.cjs` | `node tools/playtest/roundglow.cjs` | a push shows no glow or banner; a loss glows the view once; a small win glows once and no banner | about 15 s |
+| `dailycoins.cjs` | `node tools/playtest/dailycoins.cjs` | the daily tokens COLLECT plays one coin shower and the button goes | about 10 s |
+| `quietchime.cjs` | `node tools/playtest/quietchime.cjs` | with quiet toasts on, an achievement unlock plays no chime and shows no toast; with them off, one each | about 15 s |
 | `eqbars.cjs` | `node tools/playtest/eqbars.cjs` | the Sound button's bars move with the output level while sound is on, and hold still with it off | about 10 s |
 | `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
 | `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
@@ -650,6 +652,13 @@ Open, in order:
 136. DONE (2026-11-23): a loss glows the view once. The same check: nothing back gives one `fx-lose` and no banner.
 137. DONE (2026-11-23): a small win glows once and stays quiet. The same check: 1.5 times the stake gives one `fx-win`, no banner. The first
     version counted the view's mutation records and read two glows for one add; the check now counts the real `add` calls to the view's class list.
+138. DONE (2026-11-23): quiet toasts silence the achievement chime. `tools/playtest/quietchime.cjs`: a first round unlocks two achievements; with
+    quiet toasts off that gives two toasts and two chimes, with them on none of either.
+
+139. DONE (2026-11-23): the daily claim plays one coin shower. `tools/playtest/dailycoins.cjs` seeds an old claim date and an empty purse (a fresh
+    profile has already collected today), clicks COLLECT once, and counts one `coins` call; the button is gone afterwards. The click is
+    dispatched from the page: a pointer click timed out in Playwright's stability wait, while the element is on top at its centre (checked),
+    so this is the test's wait, not a covered button.
 
 ## Changes to goal
 

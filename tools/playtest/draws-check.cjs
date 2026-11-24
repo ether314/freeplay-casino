@@ -1,6 +1,7 @@
-// Plays one Keno round, one Lucky Numbers draw and one Mines round each way (a mine, and a cash-out) at a phone width, takes screens, and measures the text on the drawn numbers and the result lines.
+// Plays one Keno round, one Lucky Numbers draw, and a Mines round each way (a mine, and a cash-out) on mines and minesboost, at a phone width, takes screens, and measures the text on the drawn numbers and the result lines.
 // The text is measured against the pixels behind it: the element's own text is made transparent, its middle is screenshotted, and the average colour there is the background. A drawn number is
-// reported with its contrast ratio (WCAG: 4.5:1 for text under 24 px, 3:1 for larger or bold 18.66 px and up). It fails a number under its threshold.
+// reported with its contrast ratio (WCAG: 4.5:1 for text under 24 px, 3:1 for larger or bold 18.66 px and up). A mark with no letters (Mines' ◆ and ✸) is a graphic, held to 3:1 as the
+// art audit holds letterless punctuation (WCAG 1.4.11). It fails a number under its threshold.
 //
 // Usage: node tools/playtest/draws-check.cjs [--out=DIR] [--width=390]     (the screens go to --out, default the system temp folder)
 // Run it from the repo root. Needs Playwright with Chromium and ImageMagick (`convert`). About a minute.
@@ -62,12 +63,14 @@ server.listen(0, '127.0.0.1', async () => {
       // a box that another element covers at its middle (a toast, an overlay) is not measured: its background is the cover
       const hidden = await el.evaluate((e) => { const r = e.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !(top && (top === e || e.contains(top))); });
       if (hidden) { covered++; continue; }
-      const info = await el.evaluate((e) => { const s = getComputedStyle(e); return { text: s.color, size: parseFloat(s.fontSize), weight: +s.fontWeight, label: (e.textContent || '').trim() + ' ' + e.className }; });
+      const info = await el.evaluate((e) => { const s = getComputedStyle(e); return { text: s.color, size: parseFloat(s.fontSize), weight: +s.fontWeight, glyphs: (e.textContent || '').trim(), label: (e.textContent || '').trim() + ' ' + e.className }; });
       const fg = parseCss(info.text);
       const bg = await background(el, tmp);
       if (!fg || !bg) continue;
       const large = info.size >= 24 || (info.weight >= 700 && info.size >= 18.66);
-      rows.push({ label: info.label.trim().slice(0, 60), ratio: ratio(fg.rgb, bg), need: large ? 3 : 4.5, fg: fg.rgb, bg, size: info.size });
+      const letters = /[A-Za-z]/.test(info.glyphs); // the element's own text, not its class names
+      const need = large || !letters ? 3 : 4.5; // a mark with no letters is a graphic: 3:1
+      rows.push({ label: info.label.trim().slice(0, 60), ratio: ratio(fg.rgb, bg), need, fg: fg.rgb, bg, size: info.size });
     }
     if (covered) console.log(`     ${sel}: ${covered} covered by another element, not measured`);
     return rows;
@@ -124,10 +127,10 @@ server.listen(0, '127.0.0.1', async () => {
   }
 
   // Mines: a round that hits a mine and a round cashed out, measured on the result line and the revealed cells
-  async function mineRound(mode) {
+  async function mineRound(route, mode) {
     for (let t = 0; t < 10; t++) {
       const p = await ctx.newPage();
-      await p.goto(base + '#/mines', { waitUntil: 'load' });
+      await p.goto(base + '#/' + route, { waitUntil: 'load' });
       await p.waitForSelector('.mn-cell');
       await p.getByRole('button', { name: 'Start', exact: true }).click();
       await p.waitForTimeout(200);
@@ -151,15 +154,15 @@ server.listen(0, '127.0.0.1', async () => {
     }
     return null;
   }
-  for (const [mode, sels] of [['lose', ['.dice-message', '.mn-bomb']], ['cash', ['.dice-message', '.mn-cell.safe', '.mn-cell:not(.safe):not(.mine)']]]) {
-    const p = await mineRound(mode);
-    if (!p) { check(false, `mines ${mode}: no round of that kind in 10 tries`); continue; }
-    await p.locator('.mn-screen').screenshot({ path: path.join(out, `mines-${width}-${mode}.png`) });
+  for (const route of ['mines', 'minesboost']) for (const [mode, sels] of [['lose', ['.dice-message', '.mn-bomb']], ['cash', ['.dice-message', '.mn-cell.safe', '.mn-cell:not(.safe):not(.mine)']]]) {
+    const p = await mineRound(route, mode);
+    if (!p) { check(false, `${route} ${mode}: no round of that kind in 10 tries`); continue; }
+    await p.locator('.mn-screen').screenshot({ path: path.join(out, `${route}-${width}-${mode}.png`) });
     for (const sel of sels) {
       const rows = await measure(p, sel, tmp);
-      if (!rows.length) { console.log(`     mines ${mode} ${sel}: none on the screen`); continue; }
+      if (!rows.length) { console.log(`     ${route} ${mode} ${sel}: none on the screen`); continue; }
       const worst = rows.reduce((a, b) => (b.ratio < a.ratio ? b : a));
-      check(worst.ratio >= worst.need, `mines ${mode} ${sel}: ${rows.length} measured, lowest ${worst.ratio.toFixed(2)}:1 (needs ${worst.need}:1; ${worst.fg} on ${worst.bg}, text ${worst.size}px)`);
+      check(worst.ratio >= worst.need, `${route} ${mode} ${sel}: ${rows.length} measured, lowest ${worst.ratio.toFixed(2)}:1 (needs ${worst.need}:1; ${worst.fg} on ${worst.bg}, text ${worst.size}px)`);
     }
     await p.close();
   }
