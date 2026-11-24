@@ -46,7 +46,7 @@ const fresh = () => ({
   xp: 0,
   achievements: {}, // id -> unlock time; achievements are never removed
   history: [], // chip ledger, oldest first: { t, k: 'bet' | 'win' | 'claim', g: game id, a: amount, b: balance after }
-  arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 0 }, // best score, play count, the last five scores per mini-game id, and lifetime mini-game XP
+  arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {} }, // best score, play count, the last five scores, lifetime mini-game XP, and the day each game was last played
   arcadeSort: null, // the Arcade table's sort: { key: 'best' | 'plays', dir: 'asc' | 'desc' }, or null for the list order
   dailyBonusDay: null, // the day the XP daily bonus was last claimed
   challengeDay: null, // the day today's challenge was claimed
@@ -104,10 +104,11 @@ function sanitize(raw, base) {
   out.pickDay = raw.pickDay == null ? null : day(raw.pickDay, null);
   out.stats = { ...base.stats };
   if (isObj(raw.stats)) for (const k of Object.keys(base.stats)) out.stats[k] = num(raw.stats[k], base.stats[k], 0);
-  out.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: 0 };
+  out.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {} };
   if (isObj(raw.arcade)) out.arcade.xp = Math.floor(num(raw.arcade.xp, 0, 0, 1e9));
   if (isObj(raw.arcade)) {
     out.arcade.plays = Math.floor(num(raw.arcade.plays, 0, 0));
+    if (isObj(raw.arcade.lastPlayed)) for (const [id, v] of Object.entries(raw.arcade.lastPlayed)) if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && id.length < 40) out.arcade.lastPlayed[id] = v;
     if (isObj(raw.arcade.best)) for (const [id, v] of Object.entries(raw.arcade.best)) out.arcade.best[id] = num(v, 0, 0);
     if (isObj(raw.arcade.counts)) for (const [id, v] of Object.entries(raw.arcade.counts)) out.arcade.counts[id] = Math.floor(num(v, 0, 0));
     if (isObj(raw.arcade.recent)) for (const [id, list] of Object.entries(raw.arcade.recent)) {
@@ -399,6 +400,7 @@ export function recordArcade(gameId, score, xp) {
   state.arcade.recent = { ...(state.arcade.recent || {}), [gameId]: [...((state.arcade.recent || {})[gameId] || []), score].slice(-5) };
   state.xp += xp + bonus + pickBonus;
   state.arcade.xp = (state.arcade.xp || 0) + xp + bonus + pickBonus; // lifetime XP from the mini-games
+  state.arcade.lastPlayed = { ...(state.arcade.lastPlayed || {}), [gameId]: today() };
   save();
   emit();
   return { newBest, best: state.arcade.best[gameId], first, bonus, pick: pickBonus };
@@ -430,7 +432,7 @@ export function resetProgress() {
   sessionStartXp = 0;
   state.xp = 0;
   state.history = [];
-  state.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: state.arcade.xp || 0 }; // the lifetime XP total survives a reset
+  state.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: state.arcade.xp || 0, lastPlayed: {} }; // the lifetime XP total survives a reset
   state.lastGame = null;
   state.pickDay = null;
   state.dailyBonusDay = null;
