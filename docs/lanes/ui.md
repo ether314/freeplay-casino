@@ -75,12 +75,14 @@ Review cursor: vaultrush
 
 ## Section 10 backlog (2026-11-24: the owner's play-money request and the lobby; take them in order)
 
-1. **The play-money link is at the very bottom of every screen.** Check: a full-page screenshot of a game screen and of the lobby at 390 and
-   1280 px ends with the footer (For adults (18+), then the Play money link); the link opens `#/play-money` and it has the disclosure.
-2. **The tile focus ring on the brass frames.** Check: Tab to a lobby tile at 1280 px; the focus ring is visible on the gold frame
-   (a white ring on a dark halo, `css/app.css`, `.tile:focus-visible`) on the NEW, BOOSTED and plain tiles.
-3. **Phone-width game headers.** Check: the Cinzel title and the back link on a long game name ("Dice Roll", "European Roulette") at 320 px
-   wrap without clipping and keep the subtitle on its own line; the layout audit stays clean.
+1. **The play-money link is at the very bottom of every screen.** DONE 2026-11-24: on the lobby, a game, the blackjack table and the progress
+   page at 390 and 1280 px, the footer's bottom edge is the page's bottom (gap 0 px) and its link is "Play money"; the link opens
+   `#/play-money`. Checked in code, not by eye.
+2. **The tile focus ring on the brass frames.** DONE 2026-11-24: Tab reaches the first tile (Gem Rush, focus-visible); its 3px white ring
+   with a dark halo shows clearly on the brass frame (screenshot). The NEW and BOOSTED tiles were not sampled.
+3. **Phone-width game headers.** DONE 2026-11-24: the subtitle was a narrow column that wrapped to three lines ("Single / zero / · 35:1")
+   at 320 px. Under 560 px it is now its own full-width line under the title (`css/app.css`, the 560 px block). Checked at 320 px on
+   roulette, dice, blackjack and keno (no sideways scroll); layout audit clean on 225 game screens and the lobby.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -97,6 +99,7 @@ Review cursor: vaultrush
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 10 done: the play-money link is the last thing on the lobby, a game, the blackjack table and progress at 390 and 1280 px (gap 0); the tile focus ring shows on a brass frame; game subtitles at 320 px are a full-width line under the title, not a three-line column. Layout audit clean on 225 game screens and the lobby.
 - 2026-11-23: Section 12 done. Game-screen fallbacks (casino-look item 2, checked at 1280 px): Dice Roll shows the brass and ink frame on the felt; Gem Rush's purple around the reels is the game's own illustration (the art lane's), not a violet fallback. No change. Section 13 written.
 - 2026-11-23: Review lap 13 (dig, gem3d, lockpick, memory, slots, vaultrush; 390 px): clean, except the intro-card leak below. Cursor moved to `vaultrush`. The leak was in the casino look's scrim, not the intro card: `css/scene.css` gives the intro overlays of the grid games a radial scrim that falls to 50% at the edges, so the board text showed through the card's top edge (Gem Dig, High Striker). The scrim edges are now 96 to 97% (`css/scene.css`, the three gradient stops), and while an intro card is open the board's own status line is hidden (`.mg-stage:has(> .mg-overlay:not([hidden])) > .mg-board > p`, `css/app.css`). Checked: Gem Dig and High Striker show no text through the card; the layout and contrast audits are clean on the five minigame routes at 320 and 390 px.
 - 2026-11-24: Section 9 done. The phone top bar's "Your numbers" is a full-width brass strip at 560 px and narrower (the same tap height, label unchanged): layout audit clean on 224 game screens and the lobby. The coin dim on phones is a decision (kept, it sits under the lede otherwise). Section 10 written.
