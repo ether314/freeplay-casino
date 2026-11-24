@@ -368,8 +368,16 @@ Review cursor: pairparity
    same. The chip label is ₿ now in all 94 (`js/games/`, one token each: cross-lane, minimal, noted in the commit); Two Dice's "FOR A $1
    STAKE" label too. The audit's copy check now reports a dollar amount on any screen as well as "play money" (it caught Two Dice
    before the fix). Layout audit clean on 250 game screens and the lobby. The printed cursor is `fivecard`; the review cursor is `penalty`.
-3. **A full `audit all` after the two laps.** TODO: run in the background after the chip change (the layout audit is clean; contrast and
-   keyboard are not yet run on this change).
+3. **A full `audit all` after the two laps.** DONE 2026-11-24: clean (layout 251 screens, contrast 506, keyboard 252; DONE exit=0).
+
+## Section 41 backlog (2026-11-24: the phone lap from `penalty` and the desktop lap after it; take them in order)
+
+1. **Review lap at 390 px from `penalty`.** Check: `shots --after penalty --count 6 --widths 390`; each first screen looked at; any clipped
+   control, lone-word plaque, misplaced button or dollar sign fixed with a measurement or recorded here. The review cursor moves to the last
+   screen looked at.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width.
+3. **Any other currency or money wording.** Check: the copy check (`tools/ui/audit.cjs`) is clean on every screen, and the Paytable and
+   the stats dialog show only ₿ amounts (measured by the copy check and by reading the dialog text).
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -386,6 +394,7 @@ Review cursor: pairparity
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 40 done: the full audit all after the chip change is clean (layout 251, contrast 506, keyboard 252; DONE exit=0). Section 41 written (the phone lap from penalty, the desktop lap after it, the currency check).
 - 2026-11-23: Review lap 31 (lowdice, lowdiceboost, over14, over14boost, pairparity, topcard; 390 px): clean. Cursor moved to `pairparity`. Section 27 done. Item 2 (tile titles at 768 px): clean, no title past two lines and PLAY level in every row. At 1024 px seven titles (European Roulette Boost, Over or Under Seven Boost, Cherry Scatter Boost and others) ran to three lines, because the PLAY button and the tile's side padding left the title 159 px in a 309 px tile. Fixed: in the 900 to 1180 px band, the tile's side padding is 12 px and the PLAY padding 12 px (`css/app.css`); no title is past two lines at 768 or 1024 px, and PLAY stays level. Full `all` at 1024 px after the change: clean (249 layout, 251 contrast, 250 keyboard). Section 28 written.
 - 2026-11-24: Section 40 items 1 and 2 done: the phone lap from sicbo (clean) and the desktop lap from marbles. Found: dollar signs on the chips of 94 games (and one label in Two Dice); now ₿, and the audit's copy check reports dollar amounts too. Layout audit clean on 250 game screens and the lobby. Review cursor is penalty.
 - 2026-11-24: Section 38 items done (see above). Section 39 done: a changelog entry for the review-lap fixes, and a layout audit clean on 249 game screens and the lobby. Section 40 written (the phone lap from sicbo, the desktop lap from marbles, a full audit).

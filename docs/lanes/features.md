@@ -53,6 +53,9 @@ Each item is one cycle and names the check that proves it.
       Check: seeded `arcade.best.reaction` of 515 reads that in `.mg-best`; the reaction best-survives check expects it.
 - [ ] **Lockpick's best label with guesses.** The header's best reads "80 (3 guesses)". Check: seeded `arcade.best.lockpick`
       of 80 reads that in `.mg-best`; the lockpick best-survives check expects it.
+- [ ] **Arcade table row count.** The Arcade table's heading line says how many games are listed ("9 mini-games"), and
+      the bests-only filter count updates it ("3 of 9 played"). Check: with no filter the line says "9 mini-games"; with two
+      games played and the unplayed filter on it says "7 of 9 mini-games".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
