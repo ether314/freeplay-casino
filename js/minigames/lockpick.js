@@ -23,7 +23,9 @@ export function mount(root, ctx) {
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
-  fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
+  // The best with its guesses, as the Arcade table names it: "80 (3 guesses)". A score is (11 - guesses) x 10.
+  const bestText = (n) => (n > 0 && n % 10 === 0 ? `${n} (${11 - n / 10} ${11 - n / 10 === 1 ? 'guess' : 'guesses'})` : String(n));
+  fr.best.textContent = bestText(store.getState().arcade.best[ID] ?? 0);
   fr.time.textContent = '';
 
   const digits = Array.from({ length: DIGITS }, (_, i) => {
@@ -65,7 +67,7 @@ export function mount(root, ctx) {
     const r = store.recordArcade(ID, points, xp);
     cue.finish(cracked);
     if (r.newBest && points > 0) cue.best();
-    fr.best.textContent = String(r.best);
+    fr.best.textContent = bestText(r.best);
     fr.score.textContent = String(points);
     status.textContent = cracked ? `Cracked in ${guesses} ${guesses === 1 ? 'guess' : 'guesses'}.` : `Out of guesses. The code was ${code.join(' ')}.`;
     fr.show(cracked ? 'Cracked' : 'Out of guesses', cracked ? `The code opened after ${guesses} ${guesses === 1 ? 'guess' : 'guesses'}: ${points} points and ${xp} XP.` : `The code was ${code.join(' ')}. No points this time, and ${xp} XP for playing.`, [

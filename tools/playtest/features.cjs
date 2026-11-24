@@ -408,7 +408,7 @@ const scenarios = {
     const rows = await page.locator('.pg-arcade tbody tr').evaluateAll((trs) => trs.map((tr) => ({ id: tr.dataset.id, best: tr.children[1].textContent.trim(), plays: tr.children[2].textContent.trim() })));
     const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
     t.check('whack shows its best and plays', byId.whack && byId.whack.best === '42 points' && byId.whack.plays === '5', JSON.stringify(byId.whack));
-    t.check('an unplayed game says so, with 0 plays', byId.reaction && byId.reaction.best === 'Not played' && byId.reaction.plays === '0', JSON.stringify(byId.reaction));
+    t.check('an unplayed game says so, with 0 plays', byId.reaction && byId.reaction.best === 'Not played' && byId.reaction.plays.startsWith('0'), JSON.stringify(byId.reaction));
     t.check('every mini-game is listed', rows.length === 9);
     await page.locator('.arcade-next a').click();
     await page.waitForTimeout(400);
@@ -913,6 +913,15 @@ const scenarios = {
     t.check('the newest score comes first', cell === '4 · 9', cell);
   },
 
+  async firstplayrow(t) {
+    // An unplayed game's row says what its first play pays; a played game's row does not.
+    const page = await t.page({ seed: { arcade: { best: { whack: 9 }, plays: 1, counts: { whack: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    const first = (id) => page.locator(`tr[data-id="${id}"] .arcade-first`);
+    t.check('an unplayed game says its first play pays 15 XP', ((await first('catch').textContent()) || '').trim() === 'First play: +15 XP', await first('catch').textContent().catch(() => 'missing'));
+    t.check('a played game says nothing about a first play', (await first('whack').count()) === 0);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1075,7 +1084,7 @@ const scenarios = {
       t.check('best saved, XP and no token change', st.arcade.best.lockpick === (11 - n) * 10 && st.xp > 0 && st.balance === 10000, JSON.stringify({ best: st.arcade.best.lockpick, xp: st.xp, balance: st.balance }));
       await page.reload({ waitUntil: 'load' });
       await page.waitForTimeout(400);
-      t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String((11 - n) * 10));
+      t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === `${(11 - n) * 10} (${n} ${n === 1 ? 'guess' : 'guesses'})`);
     }
 
     // Ten guesses that are all the same and wrong end the game with no points (a lucky 0-0-0 code would end it earlier, which is fine).
@@ -1865,6 +1874,13 @@ const scenarios = {
     const page = await t.page({ seed: { arcade: { best: { reaction: 515 }, plays: 1, counts: { reaction: 1 } } } });
     await open(page, t.base, '#/reaction');
     t.check('a best of 515 reads "515 (about 85 ms)" before any play', ((await page.locator('.mg-best').textContent()) || '').trim() === '515 (about 85 ms)', await page.locator('.mg-best').textContent());
+  },
+
+  async lockpicklabel(t) {
+    // Lockpick's header names its best with the guesses behind it: 80 is three guesses.
+    const page = await t.page({ seed: { arcade: { best: { lockpick: 80 }, plays: 1, counts: { lockpick: 1 } } } });
+    await open(page, t.base, '#/lockpick');
+    t.check('a best of 80 reads "80 (3 guesses)" before any play', ((await page.locator('.mg-best').textContent()) || '').trim() === '80 (3 guesses)', await page.locator('.mg-best').textContent());
   },
 
   async dailybonus(t) {
