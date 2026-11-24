@@ -476,6 +476,19 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    their Close button is checked for reach by scrolling the dialog into view (the same test as `landscape-check.cjs`). Any dialog whose Close cannot be
    reached is printed and recorded; a fix is a few pixels in `css/app.css`.
 
+## Section 104 backlog (2026-11-24: the widow check has covered only the dialogs; the screens' own paragraphs (the notes, the hints, the honest lines), the lobby's text, and the titles at 320 px are measured the same way; take them in order)
+
+1. **One-word last lines in the screens' paragraphs, 390 and 1280 px.** Check, as written: `node tools/ui/text-widows.cjs` measures every visible paragraph
+   (`p`, `.hint`, `.honest`, `.muted`, `.tile-blurb`, the game note) on each game screen and the lobby at 390 and at 1280 px, and prints each whose last line
+   holds one word. It exits 0 with no rows, or each route's paragraph gets `text-wrap: pretty` in `css/app.css` (a rule scoped to the paragraph's class), and
+   the counts before and after are written here.
+2. **One-word last lines in the titles at 320 px.** Check, as written: the same script, at 320 px, measures the game titles (`.game-head h1`, `.mg-head h2`)
+   and the lobby tile titles (`.tile-title`). A title with one word alone on its last line is printed; a fix is `text-wrap: balance` on the title rule
+   (already set on the game title, so a row here means a rule to add), in `css/app.css`.
+3. **The notes that wrap to three lines at 320 px.** Check, as written: the same script counts, at 320 px, the screens whose game note (`p.muted`, the
+   rules text under the title) takes three lines or more, and lists the routes. A note over three lines at 320 px is recorded, not changed, unless it
+   pushes the main action below the fold of the 320 by 568 px screen, which is then fixed in `css/app.css` if the fix is a few pixels.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -884,6 +897,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 103 closed (shipped as f98381e). Section 104 written (widows in the screens' paragraphs, titles at 320 px, notes at 320 px). Starting item 1.
 - 2026-11-24: Section 103 done: search placeholder fits (108 of 222 px); filter chips: none clipped, two wrap; dialogs at 320 by 568: 271 opened, 0 Close out of reach, 0 sideways; the main action below the 568 px viewport on 238 of 257 (a height limit, recorded).
 - 2026-11-24: Section 102 closed (shipped as 3dd587f). Section 103 written (lobby search placeholder, filter chips, and dialogs at 320 by 568). Starting item 1.
 - 2026-11-24: Section 102 done: logo names (no change: the hidden headings carry them); PLAY spacing (no change: the PLAY line sits beside the blurb); lobby titles at 320 px: 9 three-line titles to 1 (a 15px title under 360 px). Full audit running after the title rule.
