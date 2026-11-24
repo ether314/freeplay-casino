@@ -418,6 +418,18 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    `name-check.cjs`, `dialog-widows.cjs`, `focus-return.cjs`, `title-sizes.cjs`, `fold-check.cjs` and `picture-gap.cjs --min 10` are each run
    once, and each count is written in the log as one line. Any count that changed is explained or fixed.
 
+## Section 100 backlog (2026-11-24: the audit tests only portrait widths, so phones held sideways get a check of their own: no sideways scroll, the main action reachable, and the dialogs' Close buttons in reach; take them in order)
+
+1. **Landscape phones: no sideways scroll, every route.** Check, as written: `node tools/ui/landscape-check.cjs` opens every route at 844 by 390 px
+   and 667 by 375 px (a phone held sideways), and prints each route whose page scrolls sideways (`scrollWidth` above the viewport width). It
+   exits 0 with no rows, or each row is fixed in `css/app.css`, and the count is written here before and after.
+2. **Landscape phones: the main action reachable.** Check, as written: the same script measures the main action button (the one `fold-check.cjs`
+   finds) at 844 by 390 px. Each route where the button's top edge is below the viewport is printed as a row; the count is recorded here. The rule
+   of section 95 applies: a table game that needs a scroll is recorded as a limit, and no game is changed for a landscape view without a cause.
+3. **Landscape phones: the dialogs' Close buttons in reach.** Check, as written: the "Your numbers" dialog and each Paytable at 844 by 390 px
+   are opened, and their Close button (or the dialog's last control) is checked to be inside the viewport or inside a dialog that scrolls. Each
+   route that fails is printed and recorded here, and fixed in `css/app.css` if the fix is a few pixels.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -826,6 +838,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 99 closed (items 1 to 3, shipped as f232050). Section 100 written (landscape phones: sideways scroll, the main action, the dialogs' Close buttons). Starting item 1.
 - 2026-11-24: Section 99 done: items 1 to 3. Scans after the 13 px change: all clean; the fold list gained `gem3d` by 1 px and moved four table games down by 2 to 21 px (accepted, recorded in item 3). Full audit clean.
 - 2026-11-24: Section 99 item 1 done: small text 12 px to 13 px on the lane's classes in app.css (902 to 49 elements under 13 px). Handed on: 33 arcade stat labels (minigames.css, features lane), 14 keno pay pills (keno.css) and 2 blackjack 3D hand labels (bj3d.css), both games lane. Full audit running (item 2).
 - 2026-11-24: Section 98 done: plaque on one line (item 1); the full audit clean (item 2); small text counted: 0 under 11 px, the smallest phone text is 12 px (902 elements; item 3). Section 99 written: raise the 12 px text to 13 px on the shared classes, then the audit and the scans again. Starting item 1.
