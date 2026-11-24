@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## UI lane: a check now measures the arcade stat boxes; Gem Pairs' score fits at 320 px
+
+- The check `tools/ui/arcade-hud.cjs` measures each stat label and value by its text extent (a box measure cannot see overflow, because the value is stretched to its box). It found "120 of 120" running out of the Score box on Gem Pairs. The fix on `main` (the value size and the tile padding in `css/app.css`) makes it fit at every phone width from 320 to 480 px, and the check confirms it.
+- **Change:** new `tools/ui/arcade-hud.cjs` (shared tooling, listed in `docs/lanes/README.md`); its `--control` mode makes one value too wide on purpose and passes only if it is reported. No game code changed.
+- **Checked:** the check is clean on all nine arcade routes at 320, 344, 359, 360, 390, 430 and 480 px, its positive control is reported, and the layout audit is clean on the nine routes at 320 and 390 px.
+
 ## UI lane: the arcade stat boxes hold their values at phone width
 
 - Four arcade games printed a HUD value too long for its box, and it ran into the Best box: Gem Dig's "12 digs left", Gem Echo's "Round 1 of 8", Gem Pairs' "0 attempts" and High Striker's "Swing 1 of 5". Each label now names the unit ("Digs left", "Round", "Attempts", "Swing") and the value is the bare count, as Quick Draw already was.
@@ -1420,6 +1426,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Marble Race:** a win by the marble you backed throws a burst of coins, a celebration only.
 - **Gem Pairs:** clearing the board throws a burst of coins, a celebration only.
 - **Bingo:** a completed line glows and throws a burst of coins, a celebration only.
+- **Lockpick:** a cracked code glows and throws a burst of coins, a celebration only (points only, as before).
 - **Chip burst:** a win of three to ten times the stake throws a small burst of gold coins from the stage; off with reduced motion.
 - **Big win banner:** the amount sits above the coin shower, so the coins no longer cross it.
 - **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.

@@ -6,6 +6,7 @@ import * as store from '../store.js';
 import { h } from '../ui.js';
 import { frame } from './frame.js';
 import * as cue from './cue.js';
+import { resultGlow, chipBurst } from '../fx.js';
 
 const ID = 'lockpick';
 const DIGITS = 3;
@@ -64,6 +65,7 @@ export function mount(root, ctx) {
   }
 
   function end(cracked) {
+    if (cracked) { resultGlow(root, 2, 1); chipBurst(root); } // the code opens: the view glows and the coins fly (item 190; free play, no money)
     live = false;
     tryBtn.disabled = true;
     const points = cracked ? crackScore(guesses) : 0;
