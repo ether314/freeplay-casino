@@ -870,6 +870,29 @@ const scenarios = {
     t.check('opening a chest counts it this week', ((await fresh.locator('.pg-chests-week').textContent()) || '').trim() === '1 chest this week.', await fresh.locator('.pg-chests-week').textContent());
   },
 
+  async weekxp(t) {
+    // The weekly section says how much XP the weekly challenges have paid this week; a new week says nothing.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, xpClaimed: 80, games: [], plays: {}, claimed: [] } } });
+    await open(page, t.base, '#/progress');
+    t.check('80 XP claimed this week shows on the weekly section', ((await page.locator('.pg-week-xp').textContent()) || '').trim() === '80 XP claimed from weekly challenges this week.', await page.locator('.pg-week-xp').textContent());
+    const fresh = await t.page({});
+    await open(fresh, t.base, '#/progress');
+    t.check('a new week says nothing', ((await fresh.locator('.pg-week-xp').textContent()) || '').trim() === '');
+    // Claiming a met weekly challenge adds its XP to this week's total.
+    const met = await t.page({ seed: { week: { start: W.weekStart(), rounds: 1000, payouts: 0, wagered: 0, xpClaimed: 0, games: [], plays: {}, claimed: [] } } });
+    await open(met, t.base, '#/progress');
+    const paid = await met.evaluate(async () => {
+      const w = await import('/js/features/weekly.js');
+      const st = await import('/js/store.js');
+      const c = w.challengesFor(st.getState().week.start).find((x) => x.key === 'rounds');
+      return st.claimWeekly(c);
+    });
+    await met.reload({ waitUntil: 'load' });
+    await met.waitForTimeout(300);
+    t.check('claiming a met challenge adds its XP to the week', ((await met.locator('.pg-week-xp').textContent()) || '').trim() === `${paid} XP claimed from weekly challenges this week.` && paid > 0, `${paid}: ${await met.locator('.pg-week-xp').textContent()}`);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
