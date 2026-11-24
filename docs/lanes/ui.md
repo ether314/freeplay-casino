@@ -42,7 +42,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 2. **Full audit at 390 px after the face-tab gap.** DONE 2026-11-24: `all --widths 390` is clean (layout 256 screens, contrast 258, keyboard 257; exit 0).
 3. **Picture spacing across the dice and coin games.** DONE 2026-11-24: `node tools/ui/picture-gap.cjs` (committed with this section) measures the gap above and below the picture on every route that has one: 100 pictures at 390 px, none closer than 10 px to a neighbour. Above a picture: 10 px under the face-tab row (facepick, fivefaces, fourfaces, threefaces, twofaces and their boosts), 12 px under the game header (84 routes), 14 px under the dp-faces and rps-hands rows (doublepick, triplepick, rps and their boosts). Below: 10 px in most games; 18 px where a picture sits above a picks row (chuckaluck, sixsymbols, twodice and their boosts). Decision: the check is a minimum of 10 px, and the extra 2 to 8 px are the header and row spacing that the other screens share, so no CSS changed. Rejected: forcing exactly 10 px above every picture, which would move 79 screens for 2 px. A positive control (`--min 11`) fails with 95 pictures and exits 1.
 
-Review cursor: anypairboost (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
+Review cursor: lust (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
 
 ## Section 46 backlog (2026-11-24: the phone lap from `suithuntboost`, the desktop lap after it, and the picture-gap check in the docs; take them in order)
 
@@ -729,6 +729,7 @@ Review cursor: anypairboost (moved by section 89 item 2; the section 45 cursor w
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: 600 px pass laps from rouletteboost (crash, crashboost, dice, pride, slotsboost, vaultboost) and from pride (envy, gluttony, greed, lust, sloth, wrath). Both clean; the back links stay on one line. Review cursor is `lust`.
 - 2026-11-24: Section 90 done (second pass complete through list entry 216); section 91 item 1 done: the 600 px read of the first six games found the game header's "← Lobby" wrapping in 22 boost games at 600px; fixed (nowrap on the back link); layout audit clean at 320, 390, 600 and 768px. The audit now runs two widths at a time (four at once timed out the page loads). Review cursor for the 600 px pass is `rouletteboost`.
 - 2026-11-24: Second pass laps from headshighboost at 390 px and 1280 px (aceorkingboost, anypairboost, doublesboost, headsredboost, justonebigboost, suithuntboost); the second pass is complete through list entry 216. Both clean, no fix. The second pass ends here; the next lap starts the 600 px band. Review cursor is `anypairboost`.
 - 2026-11-24: Second pass laps from sevenorelevenboost at 390 px and 1280 px (samehalfboost, fourfacesboost, tailsevenboost, oddtotalboost). Both clean, no fix. Review cursor is `headshighboost`.
