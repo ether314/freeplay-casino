@@ -48,13 +48,30 @@ Review cursor: firsttail
 
 ## Section 8 backlog (2026-11-24: the casino look; take them in order)
 
-1. **Contrast after the new palette.** Check: `node tools/ui/audit.cjs contrast --report FILE` reports no lines. It was run after the
-   shared colour change; the two findings (baccarat's Player label, marble numerals) were fixed in `css/app.css` and `css/scene.css`.
+1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
+   had two lines (baccarat's Player label, marble numerals); both are fixed in `css/app.css` and `css/scene.css`.
 2. **Game-screen fallbacks.** `scene.css` still gives some stages a violet fallback (`.stage.gem`, the `.art-*` tile fallbacks, the
    mini-game boards). Check: `shots --ids lobby,slots,dice --widths 390,1280` shows brass and ink, not violet, around each game's own art.
    The illustrated backdrops are the art lane's; only the fallbacks are ours.
-3. **Toasts, the sound panel and "Your numbers" on phones.** Check: the three open at 320 and 390 px with no clipping, and the
-   toast's brass border reads on the felt.
+   DECIDED 2026-11-24, no change: the violet sits under `bg-gem.svg` and the `.art-*` tile art, which the art lane owns and the owner
+   approved, so a fallback colour change would not be visible. Rejected: recolouring the fallbacks anyway (no visible effect, and it
+   would move the games lane's stage colours for nothing).
+3. **Toasts, the sound panel and "Your numbers" on phones.** DONE 2026-11-24: the three open at 320 and 390 px with no sideways scroll.
+   One real fault: at 320 px a toast sat over the "Your numbers" Close button, so a tap there could land on the toast. `.toast` now has
+   `pointer-events: none` (`css/app.css`). Checked: Close taps through a toast at 320 and 390 px; a negative control with the old
+   behaviour blocks at 320 px, so the check can fail.
+
+## Section 9 backlog (2026-11-24: luxury details; take them in order)
+
+1. **Top bar on phones.** At 390 px "Your numbers" drops onto a second row under the balance, so the bar is two rows tall. Check:
+   at 390 and 320 px the bar is one row (crown or wordmark, balance, sound, menu, "Your numbers") or the second row is a deliberate
+   strip with brass hairlines; the layout audit is clean and no control is under 44 px.
+2. **The hero coin on phones.** In one capture at 390 px the coin beside the eyebrow looked dim, probably the 3D hero fading in after
+   idle. Check: a screenshot at 390 px taken 3 s after load shows the coin at the same brightness as at 1280 px; if it is the 3D hero
+   loading late, the sprite coin should show until the 3D one is ready (`js/hero3d.js` is the art lane's; the fallback in
+   `js/lobby.js` is ours).
+3. **Docs still say play money.** README and CHANGELOG (older entries) describe play money. These are documentation, not the UI.
+   Check: the owner decides whether the README's opening lines change; until then nothing changes. Recorded, not blocking.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -71,6 +88,7 @@ Review cursor: firsttail
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 8 done. Contrast on `main` (d7974b7): clean on 448 screens at 390 and 1280 px. A run during a merge had conflict markers in the tree ("Unexpected token '<<'" on about 30 routes) and is not counted. Toast over Close at 320 px: fixed with `pointer-events: none` on `.toast`; negative control confirmed.
 - 2026-11-24: The casino look (Cinzel and EB Garamond, ink and brass, a members' salon lobby, "Welcome to the House"). Play money moved to `#/play-money`, linked from the footer; the helpline is removed (owner's request). Layout audit clean (lobby and 216 game screens). Contrast: re-run after two fixes (baccarat's Player label, marble numerals); result on the next line.
 - 2026-11-23: Review lap 10 (firsttail, plus3, plus3boost, rpsboost, threecolor, threecolorboost; 390 px): clean. Cursor moved to `firsttail`. Sound panel at 1024 px (section 9 item 2, done): opens under the top bar (63 px; "Your numbers" ends at 50 px), Escape closes it and focus returns to the options button. "Your numbers" dialog at 390 and 1280 px (item 3, done): fits, nothing clipped, Close is 80 by 48 px. The dialog scrolls inside itself (the note and the limits sit below the fold). One fix: the session figure read "₿0.00· 0 rounds" (a missing space in the shared `js/main.js`; minimal change, one space). Section 9 done; section 10 written.
 - 2026-11-23: `all` at 1440 px clean (layout 217 screens, contrast 218, keyboard 218). Section 8 done. Section 9 written.
