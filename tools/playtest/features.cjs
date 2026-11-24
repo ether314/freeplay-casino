@@ -1733,6 +1733,18 @@ const scenarios = {
     t.check('the heading names the margin: "New best, +12"', heading === 'New best, +12', heading);
   },
 
+  async weekxpcard(t) {
+    // The lobby card says how much XP this week's claimed challenges have paid: two claims of 40 and 40 make +80; a new week +0.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, games: [], claimed: ['rounds25', 'payouts5'] } } });
+    await open(page, t.base, '#/');
+    const line = async (p) => ((await p.locator('.pg-week-xp').textContent()) || '').trim();
+    t.check('two claims this week show +80 XP on the card', (await line(page)) === 'This week: +80 XP from challenges.', await line(page));
+    const fresh = await t.page({ seed: { week: { start: W.weekStart(new Date(Date.now() - 8 * 864e5)), rounds: 0, payouts: 0, wagered: 0, games: [], claimed: ['rounds25'] } } });
+    await open(fresh, t.base, '#/');
+    t.check('a new week shows +0 XP', (await line(fresh)) === 'This week: +0 XP from challenges.', await line(fresh));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
