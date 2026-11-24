@@ -193,6 +193,16 @@ Review cursor: pickbox
    left as it is (the phone strip is full-width; a full-width tablet strip would also change the one-row layout at 900 px).
 3. **The top bar at 1024 px.** DONE 2026-11-24: one row (bar 61 px tall); the controls are 36, 38 and 40 px tall; no label wraps.
 
+## Section 24 backlog (2026-11-24: motion, the stage plaque and the dialogs; done, see the log)
+
+1. **Reduced motion stops the hero ring and the tile motion.** DONE 2026-11-24: with `reducedMotion: 'reduce'` the bulb ring's animation
+   runs for about 0 s and it stays at full opacity; the tiles have no animation. No change.
+2. **The Gem Rush plaque at 1280 px is centred on its cabinet.** DONE 2026-11-24: its centre is 0 px from the cabinet's centre, with
+   centred text. No change.
+3. **The Paytable title at 320 px breaks as well as a three-word title can.** DONE 2026-11-24: "Gem Rush paytable" breaks as "Gem Rush /
+   paytable" with `text-wrap: balance` on `.modal h2` (`css/app.css`). The orphan rule is for running prose; a title of three words at
+   this width has no better break. The dialog stays inside the screen with no sideways scroll.
+
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
 - None at present: every tap target the audit measures at 390px is 44px or more. Add a line here and an entry in `KNOWN_LIMITS` if a future game cannot meet it.
@@ -208,6 +218,7 @@ Review cursor: pickbox
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 23 done (see above). Section 24 done: the hero ring and tile motion stop under reduced motion; the Gem Rush plaque is centred on its cabinet at 1280 px; the Paytable title is balanced at 320 px (`.modal h2 { text-wrap: balance }`). Layout audit clean on 241 game screens and the lobby.
 - 2026-11-23: Full `all` at the default widths, repeated: clean (layout 240 screens, contrast 482, keyboard 241). The Envy tagline fix (`css/scene.css`) holds. Section 18 done; section 19 written. Review cursor back at `pickbox`.
 - 2026-11-24: Section 23 done: the tablet top bar keeps 36 to 40 px buttons (decided: WCAG AA is 24 px; the audit's 44 px is the phone rule), with the menu button now 36 px minimum between 561 and 1100 px; the 768 px bar is two visible rows with nothing clipped; the 1024 px bar is one row. Layout audit clean on 241 game screens and the lobby.
 - 2026-11-24: Section 22 done: the footer's Play money link was 89 by 16 px (an inline link the tap audit skips); it is now 113 by 44 px. The audit covers `#/play-money` (sideways scroll at five widths, tap targets at the phone widths), with a negative control. Layout audit clean on 240 game screens and the lobby. Section 23 written (the tablet top bar).
