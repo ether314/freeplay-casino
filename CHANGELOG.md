@@ -157,6 +157,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 ## UI lane: the Suit Hunt card no longer touches its suit buttons
 
+- Four, Three, Five and Two Faces: the face-tab row has a 10px gap above its picture (it sat flush on it).
 - Gem Stack on phones: a swipe on the play area no longer scrolls the page (the area takes taps only).
 - Jump back in on phones: the recent-game chips are a two-column grid, so no chip is left alone on the last row (four chips make two full rows).
 - Blackjack on phones up to 480px: the 3D table is a little taller (16:14, was 4:3), so it reads larger beside the bet controls. Deal stays above the fold on an 844px phone.

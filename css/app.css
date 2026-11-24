@@ -638,6 +638,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .win-lines { text-wrap: balance; }
 /* the picture above a game's mode buttons (Over or Under, Coin Flip, Mines, Dragon Tiger, Dice Roll) sat flush on them; a 10px gap */
 body .ck-screen, body .cf-screen, body .mn-screen, body .dt-felt, body .dice-felt { margin-bottom: 10px; }
+/* the face-tab row (Four Faces, Three Faces, Five Faces, Two Faces) sat flush on the picture below it: a 10px gap */
+body .ck-picks + .ck-screen { margin-top: 10px; }
 /* the blackjack 3D table is 4:3 and 900 px wide at most, so on a 900 px tall screen the Deal button sat 49 px below the fold: the table's width
    is also limited by the height left for the header and the bet panel (about 300 px) */
 body .felt.is3d { width: min(900px, 100%, calc((100vh - 300px) * 4 / 3)); margin-left: auto; margin-right: auto; }
