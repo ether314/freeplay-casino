@@ -384,20 +384,34 @@ Review cursor: twinorsuitboost
    94 games (it appears on no audited screen), and three lines on the Arcade and Progress pages. They now read "Not enough ₿ for that
    bet." and "your balance" (commit dff0eac, one line per file, cross-lane). The only "dollar" words left are in code comments.
 
-## Section 42 backlog (2026-11-24: the phone lap from `reddog`, the desktop lap after it, and two checks for the currency fix; take them in order)
+## Section 42 backlog (2026-11-24: the phone lap from `reddog`, the desktop lap after it, and two checks for the currency fix; done, see the log)
 
 1. **Review lap at 390 px from `reddog`.** DONE 2026-11-24 (reddogboost, sixsymbols, sixsymbolsboost, twodiceboost, ladder, ladderboost).
    One fault: Two Dice's eleven totals left a lone 12 on its own row at 390 px (rows 4, 6, 1). Fixed in `css/scene.css`: the label
    takes its own line and the totals come six to a row, five on the second, centred (four, four, three at 340 px and narrower). Measured
    rows: 4, 4, 3 at 320 px; 6, 5 from 360 to 480 px. The review cursor is `ladderboost`.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width. Where a stage looks off-centre, measure
-   its centre against the `.bj-panel` centre (the controls under it) before changing it, and fix it with a rule scoped to that game.
-3. **A check for the low-balance message.** Check: a committed headless script `tools/playtest/low-balance-toast.cjs` that opens a bet game
-   with a balance below its stake (the balance is in the `freeplay.v1` key of `localStorage`; see `js/store.js`), presses Deal, and asserts
-   that the message reads "Not enough ₿ for that bet." and has no "dollar" in it. It runs in under two minutes and exits 1 on a miss.
-4. **A source check for money wording.** Check: a `source` mode in `tools/ui/audit.cjs` scans the string literals in `js/` (comments
-   ignored) for "dollar" and "play money", and exits 1 on any hit. It is clean on the current tree, and a scratch copy with one probe
-   string exits 1.
+2. **Review lap at 1280 px from `ladderboost`.** DONE 2026-11-24 (overunder, overunderboost, lucky5boost, samecolor, samecolorboost,
+   sixcount): clean. One decorative gold particle drifts over small type on two screens (the header of Over or Under, one line of its
+   rules); it is the feel lane's ambient effect, not a layout fault, so it was left. The review cursor is `sixcount`.
+3. **A check for the low-balance message.** DONE 2026-11-24: `tools/playtest/low-balance-toast.cjs` (committed) takes Two Dice, Pick a Box
+   and Lucky Five to a ₿2.00 balance through the store's own `placeBet` (the balance is in cents: ₿5.00 is 500), presses the bet button and
+   reads the toast. All three show "Not enough ₿ for that bet." (about 16 seconds). Positive control: a scratch copy with the old wording
+   fails on Two Dice and exits 1.
+4. **A source check for money wording.** DONE 2026-11-24: `node tools/ui/audit.cjs source` (committed; no browser; 386 files in `js/`) is
+   clean. "dollar" is flagged anywhere in a string; "play money" only outside the four strings of the disclosure (the footer link, its page
+   and its route). Positive control: a scratch copy with two probe strings reports both, ignores a comment, and exits 1.
+
+## Section 43 backlog (2026-11-24: the phone lap from `sixcount`, the desktop lap after it, and a full audit; take them in order)
+
+1. **Review lap at 390 px from `sixcount`.** Check: `shots --after sixcount --count 6 --widths 390 --out <scratchpad>/lap31`; each first
+   screen looked at; any clipped control, misplaced button, lone item in a row, lone-word plaque or currency wording fixed with a
+   measurement or recorded here. The review cursor moves to the last screen looked at.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width. Where a stage looks off-centre, measure its
+   centre against the `.bj-panel` centre and fix it with a rule scoped to that game. Where a row of buttons leaves a lone item, count the
+   items per row at 320, 360 and 390 px (as for Two Dice) before changing it.
+3. **A full `audit all` after the Section 42 changes.** Check: start `node tools/ui/audit.cjs all --report <scratchpad>/all6.txt` in the
+   background (it takes about eight minutes), do items 1 and 2 while it runs, then read the report: layout, contrast and keyboard clean,
+   and `DONE exit=0`. Also `node tools/ui/audit.cjs source` and `node tools/playtest/low-balance-toast.cjs` clean. Record the counts here.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -415,6 +429,7 @@ Review cursor: twinorsuitboost
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 42 done: the desktop lap from ladderboost (six screens, clean; cursor sixcount). Two checks committed: `node tools/ui/audit.cjs source` (no browser; clean on 386 files) and `tools/playtest/low-balance-toast.cjs` (Two Dice, Pick a Box and Lucky Five show "Not enough ₿ for that bet."). Both have positive controls that fail as they should. Section 43 written (the phone lap from sixcount is next).
 - 2026-11-24: Section 42 item 1 done: the phone lap from reddog (six screens, five clean). Found: Two Dice's eleven totals left a lone 12 at 390 px; the label now has its own line and the totals come six to a row (four to a row at 340 px and narrower), `css/scene.css`. Audit clean on seven routes at 320, 360, 390 and 1280 px. Review cursor is ladderboost.
 - 2026-11-24: Section 41 done: the phone lap from penalty (six screens, clean; cursor `triple`), then the desktop lap from `triple` (six screens; cursor `reddog`). Found: the Pick a Box grid and the dice pays panels sat in the left column at 1280 px, now centred in `css/scene.css`; the "dollar tokens" message in 94 games and three copy lines now say ₿ or "your balance" (commit dff0eac, cross-lane, one line each). Layout audit clean on 10 routes at 320, 390 and 1280 px. Section 42 written (the phone lap from `reddog` is next).
 
