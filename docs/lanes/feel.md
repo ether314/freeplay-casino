@@ -670,6 +670,10 @@ Open, in order:
 141. DONE (2026-11-23): one command for the quick feel checks. `bash tools/playtest/feelall.sh` runs 21 checks (the Checks index's quick rows),
     prints PASS or FAIL for each, and exits 1 on any failure. On the current tree: all 21 pass, in 4 minutes 19 seconds. The long checks
     (`tracks.cjs --all` in its two halves, the batched coverage and loop sweeps) are listed in the script's header.
+142. OPEN: a bet amount button makes one click. On a table route (blackjack), pressing a bet amount (₿5) plays one `click` or `chip` call, and
+    no more. Check: one sound per press, counted in the sound log.
+143. OPEN: the M key turns the sound off and on, with one toast each time. Check: from the lobby, pressing M turns `soundOn()` off and shows the
+    "Sound off" toast; pressing it again turns it on and shows "Sound on".
 
 ## Changes to goal
 
