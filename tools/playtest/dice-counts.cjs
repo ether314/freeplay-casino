@@ -30,6 +30,12 @@ server.listen(0, '127.0.0.1', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.goto(base, { waitUntil: 'load' });
   await page.waitForTimeout(1500);
+  // the lobby builds a tile's art when the tile nears the screen (ui lane, section 120): scroll each tile in, then wait for its art
+  const allIds = await page.evaluate(() => [...new Set([...document.querySelectorAll('a.tile[href^="#/"]')].map((x) => x.getAttribute('href').slice(2)))]);
+  for (const id of allIds) {
+    await page.evaluate((id) => { const x = document.querySelector(`a.tile[href="#/${id}"]`); if (x) x.scrollIntoView({ block: 'center' }); }, id);
+    await page.waitForFunction((id) => { const x = document.querySelector(`a.tile[href="#/${id}"]`); return !x || !!x.querySelector('.art'); }, id, { timeout: 3000 }).catch(() => {});
+  }
   const rows = await page.evaluate(() => {
     const seen = new Set(); const out = [];
     for (const t of document.querySelectorAll('a.tile[href^="#/"]')) {
@@ -43,6 +49,8 @@ server.listen(0, '127.0.0.1', async () => {
     }
     return out;
   });
+  // a silent pass with no tiles counted is a failure: the lobby must have built the art on most tiles
+  if (rows.length < 200) { console.log(`only ${rows.length} tiles have art on the lobby; the count did not run`); process.exitCode = 1; }
   const rx = /\b(one|two|three|four|five|six)\s+(dice|die)\b/i;
   let checked = 0, skipped = 0; const bad = [];
   for (const r of rows) {
@@ -74,7 +82,8 @@ server.listen(0, '127.0.0.1', async () => {
     if (r.cards !== want) bad.push(`${r.id}: the blurb says ${m[1]} cards, the picture draws ${r.cards} ("${r.blurb.slice(0, 80)}")`);
   }
   // games whose blurb names no count but whose game rolls a fixed number of dice: Dice Climb rolls one die (art lane, 2026-11-24)
-  const GAME_DICE = { diceclimb: 1, diceclimbboost: 1, sumtoten: 1, sumtotenboost: 1 };
+  // (art lane, 2026-11-24): Roll and Flip and Six Again say "a die" or "a six" in the blurb, which the count above does not read; their code rolls one die
+  const GAME_DICE = { diceclimb: 1, diceclimbboost: 1, sumtoten: 1, sumtotenboost: 1, rollflip: 1, rollflipboost: 1, sixagain: 1, sixagainboost: 1 };
   for (const [id, want] of Object.entries(GAME_DICE)) {
     const r = rows.find((x) => x.id === id);
     if (r && r.dice !== want) bad.push(`${id}: the game rolls ${want} die, the picture draws ${r.dice}`);

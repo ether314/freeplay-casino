@@ -46,6 +46,9 @@ server.listen(0, '127.0.0.1', async () => {
     await pg.waitForTimeout(1500);
     while (next < ids.length) {
       const id = ids[next++];
+      // the lobby builds a tile's art when the tile nears the screen (ui lane, section 120): scroll the tile in, then wait for its art
+      await pg.evaluate((id) => { const t = document.querySelector(`a.tile[href="#/${id}"]`); if (t) t.scrollIntoView({ block: 'center' }); }, id);
+      await pg.waitForFunction((id) => { const t = document.querySelector(`a.tile[href="#/${id}"]`); return !t || !!t.querySelector('.art'); }, id, { timeout: 3000 }).catch(() => {});
       const res = await pg.evaluate((id) => {
         const tile = document.querySelector(`a.tile[href="#/${id}"]`);
         if (!tile) return { missing: true };

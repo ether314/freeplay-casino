@@ -30,6 +30,8 @@ const die = (cls, face) => {
 export const artDice = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 5), die('r', 3));
 // one die, for Dice Climb: the game rolls one six-sided die each time (art lane, 2026-11-24; the two-die tile was the wrong picture)
 export const artOneDie = () => h('div', { class: 'art art-dice art-one' }, h('div', { class: 'art-rays' }), die('c', 4));
+// Two From the Bag (art lane, 2026-11-24): six balls, two red, the rest white, as the game draws them from its bag
+export const artTwoBag = () => h('div', { class: 'art art-bag' }, h('div', { class: 'art-rays' }), h('div', { class: 'bag-row' }, ['red', 'white', 'white', 'red', 'white', 'white'].map((c) => h('i', { class: 'bag-' + c }))));
 // the newest games (art lane, 2026-11-23): each tile shows its own game, not the card fan the older card games share
 // four dice, for Six Count (art lane, 2026-11-24): the tile had two dice for a four-dice game
 export const artFourDice = () => h('div', { class: 'art art-dice art-four' }, h('div', { class: 'art-rays' }), h('div', { class: 'die-row' }, [[1, 6], [2, 6], [3, 6], [4, 6]].map(([n, f]) => die('x' + n, f))));

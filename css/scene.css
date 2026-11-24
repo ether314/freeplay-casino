@@ -487,3 +487,10 @@ html .hl-calls { margin-top: 12px; }
   .art img.sym { max-width: 29cqi; }
   .art img.sym.c { max-width: 34cqi; }
 }
+
+/* Two From the Bag's tile (art lane, 2026-11-24): six balls, two red, on a blue backdrop like the three-card felt. The balls are plain CSS. */
+.art.art-bag { background: radial-gradient(circle at 50% 42%, #2a4a8a, #0a1430 72%); }
+.art-bag .bag-row { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 52px); gap: 8px 12px; }
+.art-bag .bag-row i { display: block; width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 6px 10px rgba(0, 0, 0, 0.45); }
+.art-bag .bag-white { background: radial-gradient(circle at 35% 30%, #ffffff, #d9dce8 60%, #aab0c4); }
+.art-bag .bag-red { background: radial-gradient(circle at 35% 30%, #ff8b9a, #d11f3a 60%, #7a0b22); }

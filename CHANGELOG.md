@@ -227,6 +227,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/tile-sprites.sh` (writes the 192 px copies), `assets/symbols-3d/webp/*-192.webp` (new), `js/games/slots.js` (the reel cell's srcset and sizes).
 - Checked: `tools/assets/check-sharpness.cjs` at 3x on a 390 px phone (192 px at 1.12) and at 2x on a 1280 px desktop (384 px at 1.31); nothing is soft.
 
+## Art lane: Roll and Flip and Six Again show one die, and Two From the Bag shows its balls
+
+- Roll and Flip, Roll and Flip Boost, Six Again and Six Again Boost showed two dice on their tiles; their games roll one, so the tiles now show one die.
+- Two From the Bag and its Boost showed a gold coin; the game draws six balls, two red. The tiles now show six balls, two red, on a blue backdrop.
+- Change: `js/main.js` (the art field of those six tiles, announced), `js/lobby.js` (a `artTwoBag` tile picture), `css/scene.css` (the balls and backdrop, at the end of the file), `tools/playtest/tile-art.cjs` and `tools/playtest/dice-counts.cjs` (both wait for the lobby to build a tile's art; `dice-counts` now reads `a die` and fails on too few tiles).
+- Checked: `tile-art.cjs` exits 0 at 320 and 390 px; `dice-counts.cjs` exits 0 and fails on the old wiring; the contrast audit is clean across 550 screens; the layout audit is clean for the six routes at 320 and 390 px. A person should look at the bag (see `REVIEW.md`).
+
 ## Art lane: the lobby's symbol tiles fit their art at phone and tablet widths
 
 - On the coin tiles (Coin Match Three, Coin Pattern, Majority Coins, Pick a Coin, Triple Heads, Exactly Two and Cherry Scatter's kin), the three symbols overhung the picture's box by up to 14 px between 481 and 849 px, and by 7 px at 320 px. Their pictures are now capped in the box's own units, so they fit at every width from 320 to 1280 px.
