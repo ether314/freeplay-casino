@@ -646,6 +646,9 @@ body .felt.is3d { width: min(900px, 100%, calc((100vh - 300px) * 4 / 3)); margin
 @media (max-width: 480px) { body .felt.is3d { aspect-ratio: 16 / 14; } }
 /* the ladder's rung list sat flush on the message below it (gap 0): a 10px gap, as under the game pictures */
 body .lad-rung { margin-bottom: 10px; }
+/* Gem Stack's play area: a drag on it panned the page by 165 px in a touch test. The game takes taps only, so the area takes no pan or zoom
+   gesture (other canvas games share .gs-screen; only Gem Stack is changed here) */
+body .game.gemstack .gs-screen { touch-action: none; }
 /* the lobby tiles at 900 to 1180 px are about 300 px wide: the PLAY button and the side padding leave the title 159 px, so seven titles
    ran to three lines ("European Roulette Boost"); a little less padding gives the title room for two */
 @media (min-width: 900px) {
