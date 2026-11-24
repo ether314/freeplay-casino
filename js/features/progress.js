@@ -3,7 +3,7 @@
 import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
 import { ACHIEVEMENTS, achievementCount, achievementProgress } from './achievements.js';
-import { challengesFor, daysLeftInWeek, weekStart, weekValue } from './weekly.js';
+import { challengesFor, daysLeftInWeek, nextWeekStart, weekStart, weekValue } from './weekly.js';
 import { levelTitle } from './levels.js';
 import { dailyPickId, PICK_XP } from './pick.js';
 
@@ -77,6 +77,12 @@ function picksLine(n) {
   return n === 1 ? '1 pick claimed.' : `${n} picks claimed.`;
 }
 
+/** "New challenges Monday, Nov 30." for the YYYY-MM-DD Monday that starts the next week. Pure. */
+export function resetText(day) {
+  const [y, m, d] = day.split('-').map(Number);
+  return `New challenges ${new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}.`;
+}
+
 function daysLeftLabel(n) {
   return n === 1 ? 'Last day to finish this week’s challenges.' : `${n} days left to finish this week’s challenges.`;
 }
@@ -101,11 +107,13 @@ function weeklySection() {
       button);
   });
   const w = store.getState().week;
+  const resetLine = h('p', { class: 'pg-week-reset small', text: resetText(nextWeekStart()) });
   const glance = h('p', { class: 'pg-week-line small', text: `This week so far: ${w.rounds} table rounds, ${fmt(w.wagered)} wagered, ${w.payouts} payouts.` });
   const weekGames = (w.games || []).length;
   const weekGamesLine = h('p', { class: 'pg-week-games small', text: weekGames ? `${weekGames} ${weekGames === 1 ? 'mini-game' : 'mini-games'} played this week.` : '' });
   return h('section', { class: 'pg-weekly', 'aria-label': "This week's challenges" },
     glance,
+    resetLine,
     weekGamesLine,
     h('h3', { class: 'pg-h3', text: "This week's challenges" }),
     h('p', { class: 'muted small', text: 'Three a week, the same for everyone on the same week. Missing a week costs nothing, and each one pays its XP once.' }),
