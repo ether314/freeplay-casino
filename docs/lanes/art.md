@@ -250,6 +250,7 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - Keno and Lucky Numbers draws at desktop width (2026-11-24): `draws-check.cjs --width=1280`, all pass; screens read
 - Mines Boost round states (2026-11-24): the same Mines measurement on `minesboost` at 390 px, all pass
 - Lucky Numbers board cells (2026-11-24): the picks, drawn and open numbers measured at 390 and 1280 px, all at 4.5:1 or more; `draws-check.cjs`
+- Draw check at tablet width (2026-11-24): `draws-check.cjs --width=768` passes; the 768 px Keno and Lucky Numbers screens read
 - Nine items from main (2026-11-24): the coin heap at 320, 768 and on a big win, the Pride and star scatter bursts at 320 and 390 px, Lucky Numbers and Keno hit balls at 320 px, the draws at 320 px; see their entries in the done log
 - Coin heap on a big win (2026-11-24, from main): `gemrush-pile.py`, `assets/machine/coin-pile.webp`, at the WIN counter
 - Coin heap at 320 px (2026-11-24, from main): the heap clear of the WIN amount

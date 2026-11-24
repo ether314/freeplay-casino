@@ -36,14 +36,14 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 26 backlog, 2026-11-23 (each item names its check)
+## Section 27 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 30 from `thirteen`** (the same check as the standing item 2: `shots --after thirteen --count 6`).
-2. **The Paytable dialog at 768 and 1024 px.** Check: open a Paytable (a slot's "Paytable" link) at 768 and 1024 px: the dialog fits the
-   screen, no row clips, and its Close button is at least 44 px tall. The audit checks the Paytable at 390 px only.
-3. **"Your numbers" at 768 and 1024 px.** Check: open it at both widths: the dialog fits, nothing clips, and Close is at least 44 px tall.
+1. **Review lap 31 from `samesuitboost`** (the same check as the standing item 2: `shots --after samesuitboost --count 6`).
+2. **Lobby tile titles at 768 px.** Check: `shots --ids lobby --widths 768 --folds 2`: no tile title wraps to a third line, and each
+   tile's PLAY button sits level with the rest of its row (`.tile-play { align-self: start }`).
+3. **Full audit at 1024 px after the dialog checks.** Check: `node tools/ui/audit.cjs all --widths 1024 --report FILE` is clean.
 
-Review cursor: thirteen
+Review cursor: samesuitboost
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -365,6 +365,7 @@ Review cursor: thirteen
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 30 (hightotal, oddthree, oddthreeboost, samesuit, samesuitboost, thirteenboost; 390 px): clean. Cursor moved to `samesuitboost`. Section 26 done: the Paytable and "Your numbers" at 768 by 1024 and 1024 by 900 px fit their screens (dialog inside, nothing clipped, Close 95 by 46 px). Section 27 written.
 - 2026-11-23: Review lap 29 (aces5, aces5boost, faces, facesboost, redfiveboost, thirteen; 390 px): clean. Cursor moved to `thirteen`. Full `all` at 768 px (section 25 item 2, done): clean (248 layout, 250 contrast, 249 keyboard). The lobby's first screen (section 25 item 3, DECIDED): the first row of game tiles starts at 954 px at 1366 by 768, 1280 by 800 and 1440 by 900, because the hero, the daily card, the progress card and the filters come first. Decision: keep that order. The hero copy and the daily allowance are the lobby's identity, and the games are one scroll away; the alternatives (a compact progress card, which is the features lane's markup, or a "browse the games" link) would change the lobby's first impression, which the owner has set. Section 26 written.
 - 2026-11-24: Section 37 done: the phone lap from threecard (six screens, clean); both dialogs at 768 px (640 px wide by design, titles on one line, Close 46 px); full audit all clean (layout 247, contrast 498, keyboard 248; DONE exit=0). Review cursor is sicbo. Section 38 written.
 - 2026-11-23: Review lap 28 (alldiff, alldiffboost, neighbour, neighbourboost, redfive, tworeelboost; 390 px): clean, the prompts now break in balanced lines. Cursor moved to `redfive`. Section 24 done (item 1 lap 28, item 2 roulette decided, item 3 full audit clean). Section 25 written.
