@@ -47,7 +47,6 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24: a 320 px tile screenshot shows the three gems whole, with the POPULAR badge clear of them) Gem Rush tile at 320 px.
 
 - [ ] Gem Rush WIN readout in the big-win state (2026-11-24): the big-win cell has its own background (the coin pile and the glow, `.cabinet.big-win .hud-cell.win` in `css/scene.css`), so the plate of the normal win is not there. Check: a forced big win (a multiplier of 30 or more, which shows the banner) on `slots` at 390 px, after the celebration, measures the WIN amount with `tools/playtest/machine-readouts.cjs` (extended to take a big win) at 4.5:1 or more on its glyph-body pixels, and the screen is read; a plate goes into that rule if it does not.
-- [ ] Gem Rush machine readouts at tablet width (2026-11-24): `tools/playtest/machine-readouts.cjs` runs at 390 and 1280 px only. Check: `node tools/playtest/machine-readouts.cjs --width=768` and `--width=1024` pass, and the 768 px machine screen is read (the frame, plaque, reels and the WIN cell).
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
