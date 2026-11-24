@@ -2,6 +2,7 @@
 //   BLANK     the tile's art has no drawn picture: nothing but its light rays. (The Sic Bo tiles were blank in the lobby for this reason: their dice were
 //             styled on the Craps route, which the lobby does not load, and nothing checked it.)
 //   OVERFLOW  a picture of the art leaves the art's box by more than 4 px (the art is cut there; a deliberate overhang is decided in docs/lanes/art.md).
+//             An image counts by its drawn pixels (its alpha), not its box: a box has transparent margin, which the art's overflow hidden clips without cutting the picture.
 // A picture is an element that paints: an image, an SVG, a canvas, or an element with a background image, or a styled element with a visible box (the dice,
 // the cards, the symbols, the chips). The rays (`.art-rays`) and the tile's badge do not count.
 //
@@ -63,9 +64,23 @@ server.listen(0, '127.0.0.1', async () => {
         };
         const parts = [...art.querySelectorAll('*')].filter((e) => !e.closest('.art-rays') && !e.classList.contains('art-rays') && visible(e) && paints(e));
         const blank = parts.length === 0;
+        // an image's drawn pixels (its alpha bounds); any other element's box
+        const drawnBox = (e) => {
+          const box = e.getBoundingClientRect();
+          if (e.tagName.toUpperCase() !== 'IMG' || !e.complete || !e.naturalWidth) return box;
+          const c = document.createElement('canvas'); c.width = e.naturalWidth; c.height = e.naturalHeight;
+          const g = c.getContext('2d', { willReadFrequently: true });
+          try { g.drawImage(e, 0, 0); } catch (err) { return box; }
+          const px = g.getImageData(0, 0, c.width, c.height).data;
+          let x0 = c.width, x1 = -1, y0 = c.height, y1 = -1;
+          for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (px[(y * c.width + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+          if (x1 < 0) return box;
+          const sx = box.width / c.width, sy = box.height / c.height;
+          return { left: box.left + x0 * sx, right: box.left + (x1 + 1) * sx, top: box.top + y0 * sy, bottom: box.top + (y1 + 1) * sy, width: (x1 + 1 - x0) * sx, height: (y1 + 1 - y0) * sy };
+        };
         const overflow = [];
         for (const e of parts) {
-          const r = e.getBoundingClientRect();
+          const r = drawnBox(e);
           if (r.width < 6 || r.height < 6) continue;
           const over = Math.max(ar.left - r.left, r.right - ar.right, ar.top - r.top, r.bottom - ar.bottom, 0);
           if (over > 4) overflow.push(`${e.tagName.toLowerCase()}.${String(e.className).split(' ')[0] || '-'} by ${Math.round(over)}px`);
