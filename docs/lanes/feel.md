@@ -54,6 +54,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `tracks.cjs --all` | `node tools/playtest/tracks.cjs --all` | every loop's mean over one full loop, fresh page, seeded; exits 1 outside 0.2 to 0.35 (the lobby is reported only) | about 8 min, foreground |
 | `mutecues.cjs` | `node tools/playtest/mutecues.cjs` | the loop, the chime and the coin rattle are heard with sound on, silent with it off, and logged | about 25 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
+| `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
 | `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
 | `sfxnames.cjs` | `node tools/playtest/sfxnames.cjs` | every sound name called exists in the SFX table; none unused (no browser) | under 1 s |
@@ -594,7 +595,14 @@ Open, in order:
     change is these two bullets only.
 
 119. DONE (2026-11-23): the progress page plays its own loop. `routeloop.cjs` on `#/progress` prints "Your Progress", with no error.
+120. OPEN: a win pulse at phone width, looked at. Screenshot the lottery and the memory match at 390 px with the win pulse showing (the glow
+    class is on the game view), save the PNGs in the scratchpad, and read them. Check: the glow fills the view without clipping and without
+    sideways scroll (`node tools/ui/audit.cjs` covers the layout; this checks the glow).
+121. DONE (2026-11-23): the result pulse runs with the sound off. `tools/playtest/pulsesound.cjs` turns the sound off and fires a win and a loss:
+    `fx-win` and `fx-lose` show on the game view each time. The mute silences the sound only.
 
+122. OPEN: the Sound button's bars follow the real output level, as the README says. Check: with music on, the level bars move (the level is
+    above zero for a few seconds); with sound off, they stay flat.
 
 ## Changes to goal
 
