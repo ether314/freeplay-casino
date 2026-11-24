@@ -25,6 +25,6 @@ const worst = Math.min(...TOTALS.map((t) => (ways(t) * returnFor(STAKE, t)) / ro
 const best = Math.max(...TOTALS.map((t) => (ways(t) * returnFor(STAKE, t)) / rolls / STAKE));
 console.log(`return per total: lowest ${(worst * 100).toFixed(4)}%, highest ${(best * 100).toFixed(4)}% (target 96%, rounded down to whole cents)`);
 
-// Player-favoured variant: the same totals on the boosted numerator. Each total's return is ways/36 × payout (stake 100).
+// Player-favored variant: the same totals on the boosted numerator. Each total's return is ways/36 × payout (stake 100).
 const boostReturns = TOTALS.map((t) => (ways(t) * returnFor(100, t, BOOST_NUM)) / rolls / STAKE * 100);
 console.log(`Two Dice Total Boost return per total: lowest ${Math.min(...boostReturns).toFixed(4)}%, highest ${Math.max(...boostReturns).toFixed(4)}% (target 102%, rounded down to whole cents)`);

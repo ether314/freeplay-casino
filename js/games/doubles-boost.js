@@ -1,4 +1,4 @@
-// Lucky Doubles Boost: the Lucky Doubles rule with a player-favoured pay: 5.12:1 profit, for a 102.00% return, exact (tools/simulate-doubles.mjs).
+// Lucky Doubles Boost: the Lucky Doubles rule with a player-favored pay: 5.12:1 profit, for a 102.00% return, exact (tools/simulate-doubles.mjs).
 import { mountLuckyDoubles } from './doubles.js';
 import { BOOST_PAY } from './doubles-math.js';
 

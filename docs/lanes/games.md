@@ -2,7 +2,7 @@
 
 Owns: `js/games/`, `tools/simulate-*.mjs`, the README game table.
 Goal (set by the user): grow the library with new games of different types (table, slot, card, dice, instant-win), plus
-player-favoured variants where they fit the existing pattern. For each new game: `js/games/<name>.js`, a simulator in
+player-favored variants where they fit the existing pattern. For each new game: `js/games/<name>.js`, a simulator in
 `tools/simulate-<name>.mjs` that proves the return (exact enumeration preferred), a README row and a lobby entry.
 Done when each new game plays in the lobby and its simulator output matches the README claim.
 
@@ -14,12 +14,12 @@ weekly figure: not visible (this session shows no usage display; working as usua
 - Sic Bo: the version on main (another session's, with single-number bets too). This lane's copy was dropped in the merge.
 - Five Card Deal (card): 96.1768% exact over all hands. `js/games/fivecard.js`, `fivecard-math.js`, `tools/simulate-fivecard.mjs`.
 - Pick a Box (instant win): 96.0000% exact. `js/games/pickbox.js`, `pickbox-math.js`, `tools/simulate-pickbox.mjs`.
-- Dice Run Boost (three dice, player-favoured 8.18:1): 102.0000% exact over all 216 rolls. `js/games/dicerun-boost.js`, shared screen in `dicerun.js`.
+- Dice Run Boost (three dice, player-favored 8.18:1): 102.0000% exact over all 216 rolls. `js/games/dicerun-boost.js`, shared screen in `dicerun.js`.
 - Star Pair Boost (ten tiles, three stars, both stars return 6.9×): 102.0000% exact over all 5,400 cases. `js/games/starpair-boost.js`, shared screen in `starpair.js`.
 - Star Pair (ten tiles, three stars, pick two): 96.0000% exact over all 5,400 layout and pick cases. `js/games/starpair.js`, `starpair-math.js`, `tools/simulate-starpair.mjs`.
-- Ace First Boost (cards turned until the first ace, player-favoured): 101.9803% exact over all 270,725 ace placements. `js/games/acefirst-boost.js`, shared screen in `acefirst.js`.
+- Ace First Boost (cards turned until the first ace, player-favored): 101.9803% exact over all 270,725 ace placements. `js/games/acefirst-boost.js`, shared screen in `acefirst.js`.
 - Ace First (cards turned until the first ace): 96.0014% exact over all 270,725 ace placements. `js/games/acefirst.js`, `acefirst-math.js`, `tools/simulate-acefirst.mjs`.
-- Card Run Boost (three cards, player-favoured 31.02:1): 102.0004% exact over all 22,100 hands. `js/games/cardrun-boost.js`, shared screen in `cardrun.js`.
+- Card Run Boost (three cards, player-favored 31.02:1): 102.0004% exact over all 22,100 hands. `js/games/cardrun-boost.js`, shared screen in `cardrun.js`.
 - Card Run (three cards, three consecutive ranks): 96.0116% exact over all 22,100 hands. `js/games/cardrun.js`, `cardrun-math.js`, `tools/simulate-cardrun.mjs`.
 - Dice Run (three dice, three consecutive values): 96.0000% exact over all 216 rolls. `js/games/dicerun.js`, `dicerun-math.js`, `tools/simulate-dicerun.mjs`.
 - No Six Boost (101.8519%) and Either Big Boost (102.2222%): `js/games/{nosix,eitherbig}-boost.js`, shared screens in the base games.
@@ -57,6 +57,12 @@ weekly figure: not visible (this session shows no usage display; working as usua
 - Mines Boost (cash-out multiplier target × C(25,k) / C(25−M,k) with the target 102%): 102.0000% at every cash-out point for 3, 5 and 10 mines (exact). The base is 96.0000% at every point. The formula moves to `js/games/mines-math.js` (the target is a parameter); the screen is shared (`mountMines`). `js/games/mines*.js`, `tools/simulate-mines.mjs` (now prints both), `tools/playtest/mines.cjs`.
 - Whole-lobby smoke, 249 routes in two halves: no page errors on any route (see the backlog). The run took about five minutes per half, so it fits the foreground limit; split it again if the lobby grows past about 300 routes.
 - Sweep (`node tools/simulate-all.mjs`): 117 simulators, 116 with an exact figure that passes, 0 fail, 0 error. The one NOFIGURE is `simulate-slots.mjs`, a Monte Carlo cross-check by design. The Boost Dice summary row now cites only simulate-bonus.mjs, so that simulator is checked too.
+- README return claims audited against each simulator's per-item output. Agree: Ladder and Ladder Boost (95.85% to 96.26%, 101.76% to 102.40%), Mines, High-Low, First Tail, Coin Streak, Sic Bo, Repeat Roll, Top Die, Dice Climb, Sum to Ten. Wrong: Two Dice Total (fixed, below). Five rows named no simulator: Pretty Girls, Seven Deadly Sins and Gem Rush 3D HD use the Gem Rush paytable (`simulate-slots-exact.mjs`, 99.0000%); Coin Flip and Lucky Wheel are in `simulate-bonus.mjs` (102.0000%). They now name them. Limit: the sweep only checks that each figure appears in the simulator output, so a row can still give a true figure for the wrong item. Only a per-item reading catches that.
+- Two Dice Total README claim corrected. It said 95.97% on totals 5 and 9, but the simulator gives 95.9722% on totals 6 and 8 and 96.0000% on the rest. The game is unchanged (its comment already had the right range). The sweep could not catch this: it checks that each figure appears in the simulator output, not which total it belongs to. Limit noted here; a per-total check would need the row to name its totals.
+- Screen notes checked against their simulators: every "between X% and Y%" range in the game notes matches its simulator output. One was wrong: Top Die said 95.92% at the bottom, but the lowest pick is 95.9259%, which rounds to 95.93%. Corrected in js/games/topdie.js.
+- American spelling in the games lane's current text (the organization prefers American English): "favoured" became "favored" in js/games, the simulators, the README, js/main.js and these notes. The CHANGELOG history is unchanged. One word in js/lobby.js (the ui lane's file) changed too, so the lobby's "Player-favored" filter matches the README: `['bonus', 'Player-favored']`. The ui lane may want to know; its notes are its own.
+- Lane check runner: `tools/check-lane.mjs` takes `--only=<text>`, which runs only the checks whose label contains the text. A browser check that fits a tool call can now run alone (`node tools/check-lane.mjs --browser --only=Triple` passes). Existing options are unchanged. The full `--browser` run is still too long for one tool call, so split it, as in the earlier browser-check item.
+- Dice Race and Dice Race Boost: you and the house take turns rolling a die, and each side adds up its rolls; the first total to reach 10 wins, and you roll first, so there are no ties. Pick the winner. You win 66.0891% of races. The base pays 1.45 to 1 for you (95.8292%) and 2.83 to 1 for the house (95.9678%); the boost pays the closest two-decimal multiples to 102%, 101.7772% and 102.0718%. A race with stages: the stop comes from the running totals of both sides, not from one comparison (Dice Duel is a single comparison). The chance is computed by recursion, checked by forward propagation over the totals, and cross-checked by a 2-million-race Monte Carlo (`tools/simulate-dicerace.mjs`). Browser check: 12 fresh races on each route, no page errors; 320 px and audit clean.
 - Sum to Ten and Sum to Ten Boost: roll a die until the rolls add up to 10 or more, and predict how many rolls it takes (2, 3, 4, or 5 or more). The chances are exact: 1/6, 11/24, 5/18 and 7/72. Each pick pays the closest two-decimal multiple to 96% (102% on the boost): 95.7917% to 96.1111% on the base and 101.9444% to 102.2083% on the boost. A running-total stop rule, not a repeat or a bust. Exact by a dynamic programme, checked against enumeration of every sequence for 2 to 4 rolls and a 2-million-game Monte Carlo (`tools/simulate-sumtoten.mjs`). Browser check: 12 fresh rounds on each route across all four picks, no page errors; 320 px and audit clean.
 - Dice Climb and Dice Climb Boost: pick 1 to 5 safe rolls; a 1 or 2 busts the six-sided die, and 3 to 6 are safe. The chance of k safe rolls is (2/3)^k, so the base pays exactly 96% on every pick (multiples 1.44, 2.16, 3.24, 4.86, 7.29). The boost pays the closest two-decimal multiple to 102%: 101.9259% to 102.2222% (the two-roll pick is a tie between 2.29 and 2.30, which goes to the higher pay). Exact over every sequence of rolls (`tools/simulate-diceclimb.mjs`). Pick-the-count is a prediction, not a cash-out decision, so it is not Ladder or Coin Streak. Browser check: 12 fresh rounds on each route across all five picks, no page errors; 320 px and audit clean.
 - Usage rule (requested by the owner): the 5-hour usage window stops a lane at 98%, like the weekly limit, and the lane restarts when the window resets. `origin/main` already had this rule (section "Usage limits: stop at 98%", with `limit: five-hour` in the pause file and a scheduled wake-up), so the duplicate section and hook text from this branch were dropped in the merge. Nothing else changes.
@@ -111,7 +117,7 @@ weekly figure: not visible (this session shows no usage display; working as usua
 - Heads and Red (coin and card, combined): 96.0000% exact over all 104 combinations. `js/games/headsred.js`, `headsred-math.js`, `tools/simulate-headsred.mjs`.
 - Heads and High (coin and die, combined): 96.0000% exact over all 12 combinations. `js/games/headshigh.js`, `headshigh-math.js`, `tools/simulate-headshigh.mjs`.
 - Five Faces (one die, choose five faces): 95.8333% exact over all choices and rolls. `js/games/fivefaces.js`, `fivefaces-math.js`, `tools/simulate-fivefaces.mjs`.
-- Face Pick Boost (player-favoured one die): 102.0000% exact. `js/games/facepick-boost.js`, shares `mountFacePick` in `facepick.js`.
+- Face Pick Boost (player-favored one die): 102.0000% exact. `js/games/facepick-boost.js`, shares `mountFacePick` in `facepick.js`.
 - Four Faces (one die, choose four faces): 96.0000% exact over all choices and rolls. `js/games/fourfaces.js`, `fourfaces-math.js`, `tools/simulate-fourfaces.mjs`.
 - Three Faces (one die, choose three faces): 96.0000% exact over all choices and rolls. `js/games/threefaces.js`, `threefaces-math.js`, `tools/simulate-threefaces.mjs`.
 - Two Faces (one die, choose two faces): 96.0000% exact over all pick pairs and rolls. `js/games/twofaces.js`, `twofaces-math.js`, `tools/simulate-twofaces.mjs`.
@@ -122,7 +128,7 @@ weekly figure: not visible (this session shows no usage display; working as usua
 - Dice Thirteen (three dice, total exactly 13): 96.2500% exact over all 216 rolls. `js/games/dicethirteen.js`, `dicethirteen-math.js`, `tools/simulate-dicethirteen.mjs`.
 - No Six (three dice, no 6): 96.0648% exact over all 216 rolls. `js/games/nosix.js`, `nosix-math.js`, `tools/simulate-nosix.mjs`.
 - Small Doubles (two dice, double of 1, 2 or 3): 96.0000% exact over all 36 rolls. `js/games/smalldoubles.js`, `smalldoubles-math.js`, `tools/simulate-smalldoubles.mjs`.
-- Lone One Boost (player-favoured three dice): 102.0833% exact. `js/games/loneone-boost.js`, shares `mountLoneOne` in `loneone.js`.
+- Lone One Boost (player-favored three dice): 102.0833% exact. `js/games/loneone-boost.js`, shares `mountLoneOne` in `loneone.js`.
 - Flush Three (three cards, one suit): 96.0235% exact over all 22,100 hands. `js/games/flushthree.js`, `flushthree-math.js`, `tools/simulate-flushthree.mjs`.
 - Quad Heads (four coins, all heads): 96.0000% exact over all sixteen outcomes. `js/games/quadheads.js`, `quadheads-math.js`, `tools/simulate-quadheads.mjs`.
 - Double Ace (two cards, both aces): 96.0000% exact over all 2,652 ordered pairs. `js/games/doubleace.js`, `doubleace-math.js`, `tools/simulate-doubleace.mjs`.
@@ -150,12 +156,12 @@ weekly figure: not visible (this session shows no usage display; working as usua
 - High Total (three dice, total 15 or more): 96.0185% exact over all 216 rolls. `js/games/hightotal.js`, `hightotal-math.js`, `tools/simulate-hightotal.mjs`.
 - Thirteen (two cards, values add to 13): 96.0000% exact over all 2,652 ordered pairs. `js/games/thirteen.js`, `thirteen-math.js`, `tools/simulate-thirteen.mjs`.
 - Five Card Aces (five cards, count the aces): 96.1732% exact over all 2,598,960 hands. `js/games/aces5.js`, `aces5-math.js`, `tools/simulate-aces5.mjs`.
-- Red Five Boost (player-favoured five cards): 102.0228% exact. `js/games/redfive-boost.js`, shares `mountRedFive` in `redfive.js`.
+- Red Five Boost (player-favored five cards): 102.0228% exact. `js/games/redfive-boost.js`, shares `mountRedFive` in `redfive.js`.
 - Face Cards (three cards, count the faces): 96.0633% exact over all 22,100 hands. `js/games/faces.js`, `faces-math.js`, `tools/simulate-faces.mjs`.
 - Red Five (five cards, count the reds): 96.0404% exact over all 2,598,960 hands. `js/games/redfive.js`, `redfive-math.js`, `tools/simulate-redfive.mjs`.
 - All Different (three dice): 96.1111% exact over all 216 rolls. `js/games/alldiff.js`, `alldiff-math.js`, `tools/simulate-alldiff.mjs`.
 - Neighbour Dice (dice): 96.1111% exact over all 36 rolls. `js/games/neighbour.js`, `neighbour-math.js`, `tools/simulate-neighbour.mjs`.
-- Twin Reels Boost (player-favoured two-reel slot): 102.0000% exact. `js/games/tworeel-boost.js`, shares `mountTwoReel` in `tworeel.js`.
+- Twin Reels Boost (player-favored two-reel slot): 102.0000% exact. `js/games/tworeel-boost.js`, shares `mountTwoReel` in `tworeel.js`.
 - Twin Reels (two-reel slot): 96.0000% exact over all 100 stops. `js/games/tworeel.js`, `tworeel-math.js`, `tools/simulate-tworeel.mjs`.
 - Twin Cards (card pair): 96.0000% exact over all 2,652 ordered pairs. `js/games/twin.js`, `twin-math.js`, `tools/simulate-twin.mjs`.
 - Rising Three (card sequence): 95.9373% exact over all 132,600 ordered draws. `js/games/rising.js`, `rising-math.js`, `tools/simulate-rising.mjs`.
@@ -170,20 +176,20 @@ weekly figure: not visible (this session shows no usage display; working as usua
 - Coin Streak (flip-and-cash-out): 96.0000% at every cash-out point, exact. `js/games/coinstreak.js`, `coinstreak-math.js`, `tools/simulate-coinstreak.mjs`; shares `mountLadder`.
 - Six Count (dice): 95.9877% exact over all 1,296 rolls. `js/games/sixcount.js`, `sixcount-math.js`, `tools/simulate-sixcount.mjs`.
 - Same Colour Pair (card): 96.0784% exact over all 2,652 ordered pairs. `js/games/samecolor.js`, `samecolor-math.js`, `tools/simulate-samecolor.mjs`.
-- Lucky Five Boost (player-favoured five-reel slot): 101.9506% exact. `js/games/lucky5-boost.js`, shares `mountLucky5` in `lucky5.js`.
+- Lucky Five Boost (player-favored five-reel slot): 101.9506% exact. `js/games/lucky5-boost.js`, shares `mountLucky5` in `lucky5.js`.
 - Lucky Five (five-reel slot, three paylines): 96.1906% exact over 3,200,000 stops. `js/games/lucky5.js`, `lucky5-math.js`, `tools/simulate-lucky5.mjs`.
-- Over or Under Seven Boost (player-favoured dice): 102.0833% exact. `js/games/overunder-boost.js`, shares `mountOverUnder` in `overunder.js`.
+- Over or Under Seven Boost (player-favored dice): 102.0833% exact. `js/games/overunder-boost.js`, shares `mountOverUnder` in `overunder.js`.
 - Over or Under Seven (dice): 95.8333% exact over all 36 rolls. `js/games/overunder.js`, `overunder-math.js`, `tools/simulate-overunder.mjs`.
 - Ladder (climb with cash-out): 95.85% to 96.26% by cash-out point, cents rounded to nearest.
-- Ladder Boost (player-favoured climb): 101.76% to 102.40%. `js/games/ladder-boost.js`, shares `mountLadder` in `ladder.js`. `js/games/ladder.js`, `ladder-math.js`, `tools/simulate-ladder.mjs`.
-- Two Dice Total Boost (player-favoured dice): 101.94% to 102.00% by total. `js/games/twodice-boost.js`, shares `mountTwoDice` in `twodice.js`.
+- Ladder Boost (player-favored climb): 101.76% to 102.40%. `js/games/ladder-boost.js`, shares `mountLadder` in `ladder.js`. `js/games/ladder.js`, `ladder-math.js`, `tools/simulate-ladder.mjs`.
+- Two Dice Total Boost (player-favored dice): 101.94% to 102.00% by total. `js/games/twodice-boost.js`, shares `mountTwoDice` in `twodice.js`.
 - Two Dice Total (dice): about 96% (96.00% or 95.97% by total after cent rounding). `js/games/twodice.js`, `twodice-math.js`, `tools/simulate-twodice.mjs`.
-- Pick a Box Boost (player-favoured): 102.0000% exact. `js/games/pickbox-boost.js`, shares `pickbox.js` and `BOOST_PRIZES` in `pickbox-math.js`.
-- Six Symbols Boost (player-favoured dice): 102.1296% exact. `js/games/symbols-boost.js`, shares `mountSymbols` in `symbols.js`.
+- Pick a Box Boost (player-favored): 102.0000% exact. `js/games/pickbox-boost.js`, shares `pickbox.js` and `BOOST_PRIZES` in `pickbox-math.js`.
+- Six Symbols Boost (player-favored dice): 102.1296% exact. `js/games/symbols-boost.js`, shares `mountSymbols` in `symbols.js`.
 - Six Symbols (dice): 96.1296% exact over all 216 rolls. `js/games/symbols.js`, `symbols-math.js`, `tools/simulate-symbols.mjs`.
-- Red Dog Boost (player-favoured card): 102.0748% exact. `js/games/reddog-boost.js`, shares `mountRedDog` in `reddog.js`.
+- Red Dog Boost (player-favored card): 102.0748% exact. `js/games/reddog-boost.js`, shares `mountRedDog` in `reddog.js`.
 - Red Dog (card): 96.0014% exact over all 132,600 three-card draws. `js/games/reddog.js`, `reddog-math.js`, `tools/simulate-reddog.mjs`.
-- Triple Seven Boost (player-favoured slot): 102.0500% exact. `js/games/triple-boost.js`, shares `mountTriple` in `triple.js`.
+- Triple Seven Boost (player-favored slot): 102.0500% exact. `js/games/triple-boost.js`, shares `mountTriple` in `triple.js`.
 - Triple Seven (slot): 96.1125% exact over all 8,000 stops. `js/games/triple.js`, `triple-math.js`, `tools/simulate-triple.mjs`.
 
 ## Done-condition check (games lane)
@@ -194,7 +200,7 @@ Not checked by a person: how the tiles and screens look by eye, the sounds, and 
 
 ## Backlog
 
-- Player-favoured variant of Sic Bo or Five Card Deal, if it fits the 102% pattern (Boost Dice, Coin Flip, Lucky Wheel, Pick a Box Boost).
+- Player-favored variant of Sic Bo or Five Card Deal, if it fits the 102% pattern (Boost Dice, Coin Flip, Lucky Wheel, Pick a Box Boost).
 - Baccarat or Three Card Poker, if an exact enumeration can be written for the rules used.
 
 ## Constraints I work within
@@ -208,21 +214,21 @@ Not checked by a person: how the tiles and screens look by eye, the sounds, and 
 Keep at least three open items here (see Working unattended in `docs/lanes/README.md`). Tick an item when its game plays
 in the lobby and its simulator matches the README.
 
-- [x] Star Pair Boost: player-favoured, both stars return 6.9×, which is exactly 102.0000%.
-- [x] Low Three Boost: player-favoured, a total of 7 or less pays 5.29:1, about 101.92%.
+- [x] Star Pair Boost: player-favored, both stars return 6.9×, which is exactly 102.0000%.
+- [x] Low Three Boost: player-favored, a total of 7 or less pays 5.29:1, about 101.92%.
 - [x] A slot-type game that is not a one-line three-reel strip (held reels, or a two-row display), with a strip-enumeration simulator. (Cherry Scatter)
 - [x] An instant-win game whose result is not a single pick (a two-step reveal), with exact enumeration. (Vault Key)
-- [x] Vault Key Boost: player-favoured, doors return 2.04×, 4.08× and 6.12×, which is exactly 102.0000% (0.25 × 4.08).
+- [x] Vault Key Boost: player-favored, doors return 2.04×, 4.08× and 6.12×, which is exactly 102.0000% (0.25 × 4.08).
 - [x] Dropped: a dealer-versus-player card game (Casino War style). Dragon Tiger already is a one-card dealer duel, so it would be a near-duplicate.
-- [x] Cherry Scatter Boost: player-favoured, three 1.6×, four 3.2×, five 12.8×, six 68.6×, 101.9925%.
+- [x] Cherry Scatter Boost: player-favored, three 1.6×, four 3.2×, five 12.8×, six 68.6×, 101.9925%.
 - [x] Four Dice Hands: roll four dice and pay by hand (two pair, three of a kind, straight, four of a kind), enumerated over all 1,296 rolls.
-- [x] Four Dice Hands Boost: player-favoured, four of a kind returns 76.32×, the other hands unchanged, exactly 102.0000%.
-- [x] Lobby check: the new bonus and slots entries show under the right category tabs and in search (the lobby belongs to the ui lane, so only verify and report). Result: all 15 new names are in the lobby (tabs: All, Slots, Table games, Player-favoured, Free play) and search finds them. The eight new boost games had a generic PLAY badge instead of BOOSTED like the older boosts; fixed by adding them to the BADGE table in `js/lobby.js` (one line, announced in the commit).
-- [x] Lobby check, round two: the BOOSTED badge shows on all eight new boost tiles (one tile each) and the Player-favoured tab lists all eight.
+- [x] Four Dice Hands Boost: player-favored, four of a kind returns 76.32×, the other hands unchanged, exactly 102.0000%.
+- [x] Lobby check: the new bonus and slots entries show under the right category tabs and in search (the lobby belongs to the ui lane, so only verify and report). Result: all 15 new names are in the lobby (tabs: All, Slots, Table games, Player-favored, Free play) and search finds them. The eight new boost games had a generic PLAY badge instead of BOOSTED like the older boosts; fixed by adding them to the BADGE table in `js/lobby.js` (one line, announced in the commit).
+- [x] Lobby check, round two: the BOOSTED badge shows on all eight new boost tiles (one tile each) and the Player-favored tab lists all eight.
 - [x] `tools/simulate-all.mjs`: runs every simulator and checks each exact README figure against its output at the README's own precision. First full run: 92 pass, 0 fail, 0 error, 10 rows with no exact figure. Two early failures (Baccarat and Ladder) were the checker comparing at four decimals against two-decimal README figures; both now pass.
 - [x] Dropped: a scatter slot with a wild that counts as a cherry. With two wilds per strip, the three-cherry pay must be under 1× for the return to reach 96%, or the six-cherry pay goes past 180×; with one wild, five cherries pay nothing. Neither is a game a player would want, so the idea is recorded as a dead end.
 - [x] Dropped: Dice Climb (a push-your-luck ladder on dice). Ladder already holds a 4-in-5 rung chance with cash-out after any rung; dice odds would be the same mechanic, a near-duplicate.
-- [x] Longest Run Boost: player-favoured, runs pay 1.3×, 3.2× and 3.42×, exactly 102.0000% (the earlier 3.6× figure would have given 103.1%).
+- [x] Longest Run Boost: player-favored, runs pay 1.3×, 3.2× and 3.42×, exactly 102.0000% (the earlier 3.6× figure would have given 103.1%).
 - [x] Dropped: the dice-and-coin parity match. It is Heads and High with a die, so a near-duplicate.
 - [x] A coin game with a tiered streak pay, after checking Coin Streak and Triple Heads so it is not a near-duplicate. (Longest Run: pays by the longest run of heads, not a cash-out.)
 - [x] Quad Heads Boost: four coins, all heads pays 15.32× profit (16.32× back), exactly 102.0000%. Done with the shared-screen refactor.
@@ -254,7 +260,7 @@ in the lobby and its simulator matches the README.
 - [x] Phone width at 320px: all 34 games-lane routes added this session show no sideways overflow (headless, `narrow` check).
 - [x] Space-key check: on 14 table and dice games, pressing Space starts a round (the `onSpace` hotkey), verified in a headless browser, with no errors.
 - [x] Boost pairing: every boost tile in the lobby (48) has its base game in the lobby. Two of them, Over or Under Seven Boost and Lucky Five Boost, had no README row; rows are added with the figures their simulators print (102.0833% and 101.9506%).
-- [x] Boost pairing, both ways: all 52 lobby boost tiles have a README row, and every README player-favoured row is a lobby game (Boost Dice, Coin Flip and Lucky Wheel are player-favoured under their own names).
+- [x] Boost pairing, both ways: all 52 lobby boost tiles have a README row, and every README player-favored row is a lobby game (Boost Dice, Coin Flip and Lucky Wheel are player-favored under their own names).
 - [x] Rerun `stardouble` on its own: passes (the earlier error came from a merge in progress). Note: Star Double has no boost; the rerun name was a typo. its one error in the background run ("Unexpected token '<<'") came from loading files during a merge, and it passes when rerun on its own.
 - [x] The 320px overflow check over every lobby route (174 routes, run while the regression pass was still going): no sideways overflow.
 - [x] README gap: 18 lobby games had no README row under the same name. Checked one by one: Six Symbols (paid, 96.1296%) and Gem Rush 3D (same paytable as Gem Rush) got rows with their simulator figures; 14 free-play games got a row saying there is no return, with the rule checker named where one exists (Bingo, Gem Swap, Lucky Numbers, Penalty Shootout). Gem Rush and Vault Rush already had rows under longer names.
@@ -282,7 +288,7 @@ in the lobby and its simulator matches the README.
 - [x] Second full regression (`GAMES=all`, progress file `scratchpad/regress-2.jsonl`): 189 routes, 0 errors, 0 non-clean, and the run has ended (no process left).
 - [x] Star Double Boost: seven 190, bar 36, bell 18, cherry 9.5, three stars 355 gives exactly 102.0000% (solved from the win counts: 13p7 + 44pb + 99pbl + 184pc + ps = 7939).
 - [x] Free-play routes (Gem Breaker, Bingo, Marble Race, Penalty Shootout, Gem Swap, Pachinko, Coin Pusher): their own buttons pressed and the play area tapped for 10 rounds each, no page errors (`tools/playtest/freeplay.cjs`).
-- [x] Lobby tabs: 93 table, 14 free play and 64 player-favoured entries in `js/main.js`; the Player-favoured tab shows 64 tiles, each with a BOOSTED badge (`tools/playtest/tabs.cjs`).
+- [x] Lobby tabs: 93 table, 14 free play and 64 player-favored entries in `js/main.js`; the Player-favored tab shows 64 tiles, each with a BOOSTED badge (`tools/playtest/tabs.cjs`).
 - [x] Boost candidates: none left with a two-decimal pay within 0.3% of 102% (rescanned after Star Double).
 - [x] The six checks written this round are now in `tools/playtest/` (draw-flow, freeplay, narrow, space, tabs, roulette-pick), so a later session can rerun them.
 - [x] `tools/check-freeplay.mjs`: none of the 14 free-play games calls `placeBet`, `payout` or `finishRound`. A deliberate balance call in Whack-a-Gem fails it (checked, then restored).
@@ -316,7 +322,7 @@ in the lobby and its simulator matches the README.
 - [x] Phone-width layout audit (`node tools/ui/audit.cjs --ids` on the lobby's games added this session, 14 game screens and the lobby at 320 and 390 px): clean.
 - [x] Added `tools/check-unique.mjs` (lobby game ids, module imports, TRACK_FOR keys and BADGE keys listed once) to `tools/check-lane.mjs`. It found `TRACK_FOR.dragontiger` set twice, to 'lounge' (Dragon Tiger) and 'banker' (Banker Waltz); 'banker' was already in effect, so the stale 'lounge' line is removed and nothing changes at runtime.
 - [x] Full lobby smoke after the revert (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`, progress file in the scratchpad): 206 routes, 0 errors, 0 non-clean. 30 zero-click routes (no action pressed by the smoke test); each is named by a playtest script in `tools/playtest/` (the free-play routes by `freeplay.cjs`, the Draw routes by `draw-flow.cjs`, the Pick routes by `roulette-pick.cjs` and `triplepick.cjs`, and so on).
-- [ ] For the art lane: at 390 px, the Pick a Rank, Pick a Suit, Pick a Color and Rock Paper Scissors tiles show the same picture (A♠, K♥, Q♦ from `lobby.artFiveCard`), and 21 Plus Three and Three of a Color use it as well. Checked by screenshot of each tile. This lane does not own the art, so the art lane needs a distinct picture for each family. Nothing here edits art. Also checked: First Tail and Coin Pattern use `lobby.artCoinFlip`, which is the same coin picture as Coin Flip's tile. Random Walk uses `lobby.artLadder`, whose picture carries a "2.93×" multiplier badge that belongs to Ladder, so the Random Walk tile reads as a Ladder game. A picture that shows a number line of three steps would fix it.
+- [ ] For the art lane: at 390 px, the Pick a Rank, Pick a Suit, Pick a Color and Rock Paper Scissors tiles show the same picture (A♠, K♥, Q♦ from `lobby.artFiveCard`), and 21 Plus Three and Three of a Color use it as well. Checked by screenshot of each tile. This lane does not own the art, so the art lane needs a distinct picture for each family. Nothing here edits art. Also checked: First Tail and Coin Pattern use `lobby.artCoinFlip`, which is the same coin picture as Coin Flip's tile. Random Walk uses `lobby.artLadder`, whose picture carries a "2.93×" multiplier badge that belongs to Ladder, so the Random Walk tile reads as a Ladder game. A picture that shows a number line of three steps would fix it. Also: Top Die, Dice Climb, Sum to Ten and the Dice Roll picture they now share (`lobby.artDice`) need their own pictures, and so do Repeat Roll and the Dice Climb boost.
 - [x] 21 Plus Three and its boost, both exact: 95.9964% and 101.9910% over all 132,600 deals (`tools/simulate-plus3.mjs`). Pays chosen: a pair returns the stake (the standard 3-card table returns 81.79% without it), and the straight pays 9.16 (base) or 11 (boost), the closest two-decimal pays to 96% and 102%.
 - [x] Three of a Color and its boost: 96.0000% and 102.1176% (`tools/simulate-threecolor.mjs`). Browser check: `tools/playtest/threecolor.cjs`.
 - [x] Next game, a different mechanic: First Tail, a prediction on where the first tail of a coin run lands. Every pick is exact, so no pay had to be rounded. Browser check and 320 px check below.
@@ -332,8 +338,10 @@ in the lobby and its simulator matches the README.
 - [x] Whole-lobby smoke, run as two halves (each under ten minutes): `GAMES=<half> SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`. All 249 routes ran with no page errors (125 and 124, both exit 0). Recorded here as the lobby-wide check; it does not gate a push.
 - [x] Next game, a second family: Top Die, the highest of three dice (see the Done list). Next family, still open: pick one whose chances pass the rule in the item below, or whose return is stated per pick like Repeat Roll and Top Die.
 - [x] Next family, Dice Climb (see the Done list). Candidates checked and rejected as near-duplicates of lobby games: Middle Die (the order statistic of Top Die), Lowest Die (the same), a two-dice ordered pattern (the same chance as Double Pick), and a two-player dice race (Dice Duel). The next family must differ in structure from Top Die, Repeat Roll, Dice Climb, Ladder and Coin Streak.
-- [ ] Lane-wide browser checks: run `node tools/check-lane.mjs --quick --browser` (in the background if it runs past ten minutes, with output in the scratchpad) after each batch of new games, and record the result here. The quick checks passed on this batch; the browser part has not been run since Top Die.
+- [x] Lane-wide browser checks (`node tools/check-lane.mjs --browser`): all 13 browser checks pass (exit 0, no page errors on any route). The full command runs past the ten-minute tool limit, so the checks were run one at a time in foreground batches, each with its own limit, reading each one's errors list (`tools/playtest/*.cjs`). The check-lane run that stalled was not a hang: the Blackjack playtest takes about 80 seconds alone and was slowed by two overlapping runs.
 - [x] Next family, Sum to Ten (see the Done list): a running total that stops at 10, with the count of rolls as the pick. It differs from Repeat Roll (a repeat stops it) and from Dice Climb (a bust stops it).
+- [ ] Whole-lobby smoke again, after the next batch of games ships (run in two halves, as before: `GAMES=<half> SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, each half under ten minutes). Check: every route reports `"errors": "none"`. At most once every few hours.
+- [x] Next family, Dice Race (see the Done list): a race with stages, the family the earlier notes asked for. It differs from Dice Duel, which is one comparison.
 - [ ] Next game, continued: the lobby covers most classic mechanics. Checked and rejected so far: a grid pick (Pick a Box already does it), a dice-total board (its 5.912× pays hit the rounding problem noted above), and a four-step walk (the same family as Random Walk). Next: find a new family (for example a race with stages, a timed push-your-luck, or a hand built over several draws). Rule found while checking: a chance a/b in lowest terms gives an exact two-decimal pay for a 96% return only when a divides 96, because 0.96 × b / a must have at most two decimals. Chances with numerators 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48 or 96 (1/6, 1/3, 2/3, 3/8, 1/36, ...) keep the return exact. Chances such as 5/18 or 5/36 (dice sums, repeat counts) need a closest pay, so the return becomes a documented approximation with an exact figure. Write its simulator first; it goes in the lobby only once the simulator prints an exact figure.
 - [x] Simulator sweep (`node tools/simulate-all.mjs`): 113 simulators, 103 pass, 0 fail, 10 with no exact figure, 0 error. The First Tail rows had their figure in the description rather than the return column, so the sweep could not read it; the rows are fixed.
 - [x] Browser checks for the eight newest games are in `tools/check-lane.mjs --browser`. Run in the background (`check-browser-3.out`): all checks passed, exit 0. That covers the static checks, the id check, Double Pick, Triple Pick, Blackjack, Roulette and Pick a Three, the free-play routes, and First Tail, Coin Pattern, Random Walk, Three of a Color, 21 Plus Three, Rock Paper Scissors, Pick a Suit and Pick a Color, with their boosts.
@@ -345,7 +353,7 @@ in the lobby and its simulator matches the README.
 - [x] Layout audit across every route (`node tools/ui/audit.cjs`, report in the scratchpad): AUDIT clean, 216 game screens and the lobby at 320 and 390 px.
 - [x] Contrast and keyboard audits (run in the background): contrast clean (434 screens at 390 and 1280 px, WCAG AA); keyboard clean (217 screens, every visible control reachable with Tab and outlined when focused).
 - [x] Coin Streak Boost: 102.0000% at every cash-out point (`tools/simulate-coinstreak.mjs`). Browser check: 12 rounds, one rung then cash out, 6 wins, no page errors (`tools/playtest/coinstreakboost.cjs`). 320 px: no sideways overflow. The first two browser runs had too few wins because the check clicked Cash out before the rung had settled; fixed in the check, not the game.
-- [ ] Boosts for the base games with no boost id (about 21 at the last count; Blackjack has since been done, so only Bingo, which is free play, is left). Done with the reusable spec script and by hand: the single-pay two-card and dice games, the multi-pay games (Six Count, Face Cards, Five Card Aces, Five Card Deal, Scratch Card) where the pays are scaled by one factor and rounded, and the one-rule games (High-Low, whose payout is set from the odds, and Dragon Tiger). Left, one at a time, each needing its own look: the cash-out and board and slot games (Bingo, Blackjack). For each: decide the boost rule, write its simulator first, and take the closest two-decimal pay where exact 102% is unreachable.
+- [x] Boosts for the base games with no boost id: done. Blackjack was the last game with a return; Bingo is free play and has no return to boost. The old list of what was done is kept in the Done list.
 - [x] Pick a Coin Boost and Pick a Card Boost: 102.0000% each (`tools/simulate-pickcoin.mjs`, `tools/simulate-pickcard.mjs`). Browser check: 12 rounds each on all four routes, no page errors (`tools/playtest/pickboosts.cjs`). 320 px: no sideways overflow.
 - [x] Horse Race Boost: 102.0000% (`tools/simulate-horses.mjs`, which now prints both returns). Browser check: 12 rounds on each route, no page errors (`tools/playtest/horses.cjs`); 3 and 2 wins at one in six. 320 px: no sideways overflow. A first draft used 5.12 as the multiple, which returns 85.33%: the multiple here is the total returned, not the profit. Fixed before shipping.
 - [x] Neighbour Dice Boost: 101.9444% (closest two-decimal pay to 102%), `tools/simulate-neighbour.mjs`, which now prints both returns. Browser check: 12 rounds on each route, no page errors (`tools/playtest/neighbour.cjs`). 320 px: no sideways overflow. The README row says the figure is the closest pay, not an exact 102%.

@@ -2,7 +2,7 @@
 // Other rolls, including doubles of 4 to 6, lose. The return is 3/36 × 11.52 = 96%. Pure functions only, so tools/simulate-smalldoubles.mjs
 // can enumerate all 36 rolls.
 export const PAY = 10.52;
-// Player-favoured variant: 11.24:1 profit, for a 102.00% return, exact.
+// Player-favored variant: 11.24:1 profit, for a 102.00% return, exact.
 export const BOOST_PAY = 11.24;
 
 /** True for a double of 1, 2 or 3. */

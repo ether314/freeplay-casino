@@ -1,4 +1,4 @@
-// High Total Boost: the High Total rule with a player-favoured pay: 10.02:1 profit, for a 102.00% return, exact (tools/simulate-hightotal.mjs).
+// High Total Boost: the High Total rule with a player-favored pay: 10.02:1 profit, for a 102.00% return, exact (tools/simulate-hightotal.mjs).
 import { mountHighTotal } from './hightotal.js';
 import { BOOST_PAY } from './hightotal-math.js';
 

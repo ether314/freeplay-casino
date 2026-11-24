@@ -2,7 +2,7 @@
 // too). Otherwise the stake is lost. Two of the six faces win, so the return is 2/6 × 2.88 = 96%. Pure functions only, so
 // tools/simulate-twofaces.mjs can enumerate every pair of picks against every roll.
 export const PAY = 1.88;
-// Player-favoured variant: 2.06:1 profit, for a 102.00% return, exact.
+// Player-favored variant: 2.06:1 profit, for a 102.00% return, exact.
 export const BOOST_PAY = 2.06;
 
 /** True when the rolled face is one of the two picked faces. */

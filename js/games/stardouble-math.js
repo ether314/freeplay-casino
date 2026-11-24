@@ -6,7 +6,7 @@ export const STOPS = STRIP.length; // 20
 
 // Profit multiple for three of a kind by symbol, and for three stars. A line with a star pays double.
 export const PAY = { seven: 173, bar: 35, bell: 17, cherry: 9, star: 345 };
-// Player-favoured variant: (13 × 190 + 44 × 36 + 99 × 18 + 184 × 9.5 + 355 + 221) / 8000 = 1.02 exactly, so 102.00%.
+// Player-favored variant: (13 × 190 + 44 × 36 + 99 × 18 + 184 × 9.5 + 355 + 221) / 8000 = 1.02 exactly, so 102.00%.
 export const BOOST_PAY = { seven: 190, bar: 36, bell: 18, cherry: 9.5, star: 355 };
 export const DOUBLE = 2;
 

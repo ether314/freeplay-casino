@@ -1,4 +1,4 @@
-// Two Faces Boost: the Two Faces rule with a player-favoured pay: 2.06:1 profit, for a 102.00% return, exact (tools/simulate-twofaces.mjs).
+// Two Faces Boost: the Two Faces rule with a player-favored pay: 2.06:1 profit, for a 102.00% return, exact (tools/simulate-twofaces.mjs).
 import { mountTwoFaces } from './twofaces.js';
 import { BOOST_PAY } from './twofaces-math.js';
 

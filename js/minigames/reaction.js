@@ -22,7 +22,7 @@ export function mount(root, ctx) {
   // The best with its average, as the Arcade table names it: "515 (about 85 ms)". The score is CEIL minus the average.
   const bestText = (n) => (n > 0 ? `${n} (about ${CEIL - n} ms)` : String(n));
   fr.best.textContent = bestText(store.getState().arcade.best[ID] ?? 0);
-  fr.time.textContent = '';
+  fr.time.textContent = `Round 1 of ${ROUNDS}`;
 
   const pad = h('button', { class: 'qd-pad', 'aria-label': 'Reaction pad', onpointerdown: onTap, onclick: (e) => { if (e.detail === 0) onTap(e); } });
   const label = h('span', { class: 'qd-label', text: '' });
@@ -44,6 +44,7 @@ export function mount(root, ctx) {
     phase = 'wait';
     // The round is named on the pad: round 1 is the first one played, counted from the rounds already timed.
     setPad('wait', `Round ${times.length + 1} of ${ROUNDS}. Wait for green…`);
+    fr.time.textContent = `Round ${times.length + 1} of ${ROUNDS}`;
     fr.score.textContent = String(scoreFor(avg()));
     later(
       () => {

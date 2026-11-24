@@ -1,4 +1,4 @@
-// Ace or King Boost: the Ace or King rule with a player-favoured pay: 5.63:1 profit, for a 102.00% return, exact (tools/simulate-aceorking.mjs).
+// Ace or King Boost: the Ace or King rule with a player-favored pay: 5.63:1 profit, for a 102.00% return, exact (tools/simulate-aceorking.mjs).
 import { mountAceorKing } from './aceorking.js';
 import { BOOST_PAY } from './aceorking-math.js';
 

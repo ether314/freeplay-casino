@@ -33,15 +33,11 @@ export function mount(root, ctx) {
   fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, top);
   fr.time.textContent = '';
 
-  // The attempts so far, beside the score: each extra attempt costs a little, so the count is what the score is made of.
+  // The attempts so far sit in the HUD's Time stat: each extra attempt costs a little, so the count is what the score is made of.
   const attemptsText = (n) => `${n} ${n === 1 ? 'attempt' : 'attempts'}`;
   const grid = h('div', { class: 'gp-grid' });
   fr.board.append(grid);
-  // The attempt count lives in the HUD's Time stat, so the board has no extra line.
-  const setAttempts = (n) => {
-    fr.time.textContent = attemptsText(n);
-  };
-  setAttempts(0);
+  fr.time.textContent = attemptsText(0);
 
   let cards = [];
   let open = [];
@@ -61,7 +57,7 @@ export function mount(root, ctx) {
     if (open.length < 2) return;
     attempts += 1;
     fr.score.textContent = String(scoreFor(attempts));
-    setAttempts(attempts);
+    fr.time.textContent = attemptsText(attempts);
     busy = true;
     const [a, b] = open;
     if (a.sym === b.sym) {
@@ -101,7 +97,7 @@ export function mount(root, ctx) {
     open = [];
     matched = 0;
     attempts = 0;
-    setAttempts(0);
+    fr.time.textContent = attemptsText(0);
     busy = false;
   }
 

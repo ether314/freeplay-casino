@@ -2,7 +2,7 @@
 // too). Otherwise the stake is lost. The return is 6/36 × 5.76 = 96%. Pure functions only, so tools/simulate-lowdice.mjs can
 // enumerate all 36 rolls.
 export const PAY = 4.76;
-// Player-favoured variant: 5.12:1 profit (6.12× back), for 6/36 × 6.12 = 102.00% exactly.
+// Player-favored variant: 5.12:1 profit (6.12× back), for 6/36 × 6.12 = 102.00% exactly.
 export const BOOST_PAY = 5.12;
 export const LIMIT = 4;
 

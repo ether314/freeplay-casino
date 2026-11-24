@@ -1,4 +1,4 @@
-// Big Die Boost: the Big Die rule with a player-favoured pay: 2.06:1 profit, for a 102.00% return, exact (tools/simulate-bigdie.mjs).
+// Big Die Boost: the Big Die rule with a player-favored pay: 2.06:1 profit, for a 102.00% return, exact (tools/simulate-bigdie.mjs).
 import { mountBigDie } from './bigdie.js';
 import { BOOST_PAY } from './bigdie-math.js';
 

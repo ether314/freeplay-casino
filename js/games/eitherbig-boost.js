@@ -1,4 +1,4 @@
-// Either Big Boost: the Either Big rule with a player-favoured pay: 0.84:1 profit, for a 102.00% return, exact (tools/simulate-eitherbig.mjs).
+// Either Big Boost: the Either Big rule with a player-favored pay: 0.84:1 profit, for a 102.00% return, exact (tools/simulate-eitherbig.mjs).
 import { mountEitherBig } from './eitherbig.js';
 import { BOOST_PAY } from './eitherbig-math.js';
 

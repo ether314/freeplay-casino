@@ -1,4 +1,4 @@
-// Both Big Boost: the Both Big rule with a player-favoured pay: 8.18:1 profit, for a 102.00% return, exact (tools/simulate-bothbig.mjs).
+// Both Big Boost: the Both Big rule with a player-favored pay: 8.18:1 profit, for a 102.00% return, exact (tools/simulate-bothbig.mjs).
 import { mountBothBig } from './bothbig.js';
 import { BOOST_PAY } from './bothbig-math.js';
 

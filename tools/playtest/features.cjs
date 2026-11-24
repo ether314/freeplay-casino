@@ -1034,6 +1034,7 @@ const scenarios = {
     let from = 0; // the first gem lights as soon as Start is clicked, so round 1 counts from zero
     for (let round = 1; round <= 8 && perfect; round++) {
       const shown = await watchRound(page, from, round);
+      if (round === 2) t.check('the Time stat names round 2 of 8 while it is watched', ((await page.locator('.mg-time').textContent()) || '').trim() === 'Round 2 of 8', await page.locator('.mg-time').textContent());
       const prefixOk = JSON.stringify(shown.slice(0, round - 1)) === JSON.stringify(sequence);
       t.check(`round ${round} shows ${round} gems in order`, shown.length === round && prefixOk, JSON.stringify(shown));
       if (shown.length !== round || !prefixOk) { perfect = false; break; }
@@ -1905,8 +1906,8 @@ const scenarios = {
     await cards.nth(0).click();
     await cards.nth(other).click();
     await page.waitForTimeout(1200);
-    t.check('one wrong pair reads "1 attempt" in the Time stat', ((await page.locator('.mg-time').textContent()) || '').trim() === '1 attempt', await page.locator('.mg-time').textContent());
-    t.check('the board has no separate attempts line', (await page.locator('.gp-attempts').count()) === 0);
+    t.check('one wrong pair shows "1 attempt" in the Time stat', ((await page.locator('.mg-time').textContent()) || '').trim() === '1 attempt', await page.locator('.mg-time').textContent());
+    t.check('the board has no extra attempts line', (await page.locator('.gp-attempts').count()) === 0);
   },
 
   async qdround(t) {
@@ -1923,6 +1924,7 @@ const scenarios = {
     await page.waitForFunction(() => /ms/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 3000 }).catch(() => {});
     await page.waitForTimeout(1200);
     t.check('after one timed tap the next round is named', /^Round 2 of 5\. Wait for green/.test((await label()) || ''), await label());
+    t.check('the Time stat names round 2 of 5', ((await page.locator('.mg-time').textContent()) || '').trim() === 'Round 2 of 5', await page.locator('.mg-time').textContent());
   },
 
   async stackbest(t) {
@@ -1988,11 +1990,10 @@ const scenarios = {
   },
 
   async hudtime(t) {
-    // A game with no timer or counter hides its empty Time stat, so Score and Best share the row. Whack-a-Gem keeps all three.
-    // (Gem Pairs now puts its attempt count in the Time stat, so Quick Draw is the no-counter game here.)
-    const memory = await t.page();
-    await open(memory, t.base, '#/reaction');
-    t.check('a game with no timer hides the empty Time stat', !(await memory.locator('.mg-time').locator('xpath=..').isVisible()));
+    // A game with no timer hides its empty Time stat, so Score and Best share the row. Whack-a-Gem keeps all three.
+    const stack = await t.page();
+    await open(stack, t.base, '#/stack');
+    t.check('a game with no timer or count hides the empty Time stat', !(await stack.locator('.mg-time').locator('xpath=..').isVisible()));
     const whack = await t.page();
     await open(whack, t.base, '#/whack');
     t.check('Whack-a-Gem keeps its Time stat', await whack.locator('.mg-time').locator('xpath=..').isVisible());

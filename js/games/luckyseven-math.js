@@ -4,7 +4,7 @@
 import { valueOf } from './thirteen-math.js';
 
 export const BOOST_PAY = 27.18;
-// Player-favoured variant: 27.18 is the closest two-decimal pay to 102% (1.02 × 2652 ÷ 96 − 1 = 27.1775), so the return is 102.0090%.
+// Player-favored variant: 27.18 is the closest two-decimal pay to 102% (1.02 × 2652 ÷ 96 − 1 = 27.1775), so the return is 102.0090%.
 export const PAY = 25.52;
 
 /** True when the two values total exactly 7. */
