@@ -179,7 +179,8 @@ const scenarios = {
     await open(page, t.base, '#/catch');
     await start(page);
     await page.waitForTimeout(150);
-    t.check('starts with three lives', /♥ ♥ ♥/.test((await page.locator('.gc-lives').textContent()) || ''));
+    t.check('starts with three lives in the Time stat', ((await page.locator('.mg-time').textContent()) || '').trim() === '3 lives', await page.locator('.mg-time').textContent());
+    t.check('the board has no separate lives box', (await page.locator('.gc-lives-box').count()) === 0);
     const before = await page.locator('.gc-basket').evaluate((e) => e.style.transform);
     // Hold the key until the basket has moved (frames can be throttled when many pages run at once), up to three seconds.
     await page.keyboard.down('ArrowLeft');
@@ -197,6 +198,14 @@ const scenarios = {
       await page.waitForTimeout(60);
     }
     await page.mouse.move(box.x, box.y + box.height - 40); // park the basket; the lives drain and the round ends
+    // Sample the Time stat while the lives drain: a missed gem steps it down through "2 lives" to "1 life".
+    const seen = new Set();
+    for (let k = 0; k < 400; k++) {
+      seen.add(((await page.locator('.mg-time').textContent().catch(() => '')) || '').trim());
+      if ((await page.locator('.mg-overlay:not([hidden]) h3').count()) > 0) break;
+      await page.waitForTimeout(150);
+    }
+    t.check('the Time stat counts the lives down: "2 lives" then "1 life"', seen.has('2 lives') && seen.has('1 life'), JSON.stringify([...seen]));
     await finished(page, 60000);
     const text = await overlayText(page);
     const score = Number((text.match(/caught (\d+) points/) || [])[1] ?? -1);
@@ -1992,9 +2001,9 @@ const scenarios = {
 
   async hudtime(t) {
     // A game with no timer hides its empty Time stat, so Score and Best share the row. Whack-a-Gem keeps all three.
-    const stack = await t.page();
-    await open(stack, t.base, '#/stack');
-    t.check('a game with no timer or count hides the empty Time stat', !(await stack.locator('.mg-time').locator('xpath=..').isVisible()));
+    const catchGame = await t.page();
+    await open(catchGame, t.base, '#/catch');
+    t.check('a game with no timer or count hides the empty Time stat', !(await catchGame.locator('.mg-time').locator('xpath=..').isVisible()));
     const whack = await t.page();
     await open(whack, t.base, '#/whack');
     t.check('Whack-a-Gem keeps its Time stat', await whack.locator('.mg-time').locator('xpath=..').isVisible());
@@ -2015,6 +2024,22 @@ const scenarios = {
     await lock.locator('.lp-try').click();
     await lock.waitForTimeout(150);
     t.check('after one guess the Time stat reads 9 guesses left', ((await lock.locator('.mg-time').textContent()) || '').trim() === '9 guesses left', await lock.locator('.mg-time').textContent());
+  },
+
+  async stackperfect(t) {
+    // The Time stat counts the perfect drops: it matches the blocks the game marks as perfect, and a new game reads "0 perfect".
+    const page = await t.page();
+    await open(page, t.base, '#/stack');
+    t.check('a new game reads 0 perfect', ((await page.locator('.mg-time').textContent()) || '').trim() === '0 perfect', await page.locator('.mg-time').textContent());
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    for (let i = 0; i < 6; i++) {
+      await page.locator('.mg-stage').click({ position: { x: 150, y: 200 }, force: true });
+      await page.waitForTimeout(350);
+    }
+    await page.waitForTimeout(800);
+    const stat = ((await page.locator('.mg-time').textContent()) || '').trim();
+    const marked = await page.locator('.st-block.st-perfect').count();
+    t.check('the Time stat counts the perfect drops the tower shows', stat === `${marked} perfect`, JSON.stringify({ stat, marked }));
   },
 
   async dailybonus(t) {
