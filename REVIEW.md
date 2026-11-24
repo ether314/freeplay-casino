@@ -211,6 +211,8 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 - [ ] The big-win banner covers the Gem Rush WIN cell while it plays (2026-11-24, found by the art lane's timing check on a forced five-sevens win): the cabinet's big-win state and the banner start together at about 3 s; the big-win state ends at about 5.6 s and the banner at about 7.7 s, so the WIN amount and its coin pile (the art lane's big-win background) are only ever seen through the banner's translucent rays. Feel lane's to decide: a shorter banner, or leave the WIN cell clear of it. Not changed by the art lane.
 
+- [ ] Horse Race at 390 and 768 px (art lane, 2026-11-24): each runner's number now sits on a small white disc (`css/scene.css`, `.hr-horse`), so the jockeys' silk colour shows only around the disc. Do the numbers read as race bibs, and does the track still read as a race? Screenshots: `screenshots/asset-horses-390.png`, `screenshots/asset-horses-768.png`.
+
 ## Pull requests
 
 - [ ] The 14 commits after PR #1 (since `80927a8`) are on `claude/pensive-hamilton-uj2vv2` with no open PR.
