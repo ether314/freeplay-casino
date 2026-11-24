@@ -27,6 +27,7 @@ run mutecues   node tools/playtest/mutecues.cjs
 run sealpitch  node tools/playtest/sealpitch.cjs
 run chipburst node tools/playtest/chipburst.cjs
 run sealforce node tools/playtest/sealforce.cjs
+run repeatrolltrack node tools/playtest/repeatrolltrack.cjs
 run bonusend   node tools/playtest/bonusend.cjs
 run pulsemotion node tools/playtest/pulsemotion.cjs
 run pulsesound node tools/playtest/pulsesound.cjs

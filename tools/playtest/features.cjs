@@ -198,6 +198,14 @@ const scenarios = {
       await page.waitForTimeout(60);
     }
     await page.mouse.move(box.x, box.y + box.height - 40); // park the basket; the lives drain and the round ends
+    // Sample the Time stat while the lives drain: a missed gem steps it down through "2 lives" to "1 life".
+    const seen = new Set();
+    for (let k = 0; k < 400; k++) {
+      seen.add(((await page.locator('.mg-time').textContent().catch(() => '')) || '').trim());
+      if ((await page.locator('.mg-overlay:not([hidden]) h3').count()) > 0) break;
+      await page.waitForTimeout(150);
+    }
+    t.check('the Time stat counts the lives down: "2 lives" then "1 life"', seen.has('2 lives') && seen.has('1 life'), JSON.stringify([...seen]));
     await finished(page, 60000);
     const text = await overlayText(page);
     const score = Number((text.match(/caught (\d+) points/) || [])[1] ?? -1);

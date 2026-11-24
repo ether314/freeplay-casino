@@ -43,9 +43,9 @@ export function mount(root, ctx) {
   let spawnTimer = 0;
   let elapsed = 0;
 
+  // Lives are shown in the HUD's Time stat ("2 lives"), so the board has no separate lives box.
   const drawLives = () => {
-    // The lives are the header's Time stat: "3 lives", "1 life", and nothing left once the round ends.
-    fr.time.textContent = lives > 0 ? `${lives} ${lives === 1 ? 'life' : 'lives'}` : '0 lives';
+    fr.time.textContent = `${Math.max(0, lives)} ${lives === 1 ? 'life' : 'lives'}`;
   };
   const placeBasket = () => {
     basket.style.transform = `translate(${basketX}px, ${BASKET_Y}px)`;
@@ -72,7 +72,6 @@ export function mount(root, ctx) {
 
   function hud() {
     fr.score.textContent = String(score);
-    fr.time.textContent = '';
     drawLives();
   }
 
