@@ -685,10 +685,23 @@ body .mn-grid { width: min(380px, 92vw, calc(100vh - 470px)); }
 @media (max-width: 480px) {
   body .mg-stat strong { white-space: nowrap; font-size: clamp(1rem, 5vw, 1.5rem); }
 }
+/* Before a game starts, the arcade frame leaves the Time value empty, so the Time tile looked broken beside Score and Best (0).
+   An empty value shows a dash. Once play starts the frame sets a time, and the dash goes. */
+body .mg-stat strong.mg-time:empty::before { content: '\2013'; }
 /* Dice Roll's readout (.dice-readout) has three tiles and two columns at 560 px and below, so Profit on win sat alone on the last row.
    The odd tile spans both columns. */
 @media (max-width: 560px) {
   body .dice-readout > .dice-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* The pick rows of Lucky Numbers (.lt-picks, six numbers) and Marble Race (.mb-picks, five marbles) are flex rows that wrap beside the
+   stat block at 390 px: five numbers and one, four marbles and one. At 480 px and below they are grids: the numbers in two rows of
+   three, the marbles in one row of five (44px each, the audit's tap size), or two rows of three and two below 360 px. */
+@media (max-width: 480px) {
+  body .lt-picks { display: grid; grid-template-columns: repeat(3, 36px); justify-content: end; }
+  body .mb-picks { display: grid; grid-template-columns: repeat(5, 44px); gap: 6px; justify-content: end; }
+}
+@media (max-width: 359px) {
+  body .mb-picks { grid-template-columns: repeat(3, 44px); }
 }
 /* Dice Roll on a short laptop screen (about 820 px tall or less, 900 px wide or more): the roll number and the gaps are tighter, so the Roll
    button is above the fold at 1366 by 768 (it was 77 px below). Taller screens keep the game's own sizes. */
