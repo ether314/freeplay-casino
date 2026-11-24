@@ -121,6 +121,7 @@
   .machine-gem-rush .cabinet.big-win, .machine-gem-rush .strip img.win[data-sym] { animation: none !important; }
   .machine-gem-rush .plaque::after, .machine-gem-rush .cabinet .frame { animation: none !important; }
   .machine-gem-rush .cabinet.big-win .plaque { animation: none !important; }
+  .machine-gem-rush .cabinet.big-win .frame::after { animation: none !important; }
 }
 
 /* the coins that fly from a win to the WIN counter (fixed to the viewport, so the reels' clipping does not cut them) */
@@ -138,6 +139,12 @@
 /* the plaque halo: a warm glow behind the title that flares on a big win (the rumble's trigger, .big-win on the cabinet) */
 .machine-gem-rush .plaque { box-shadow: 0 0 0 3px #3a2200, 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 200, 90, 0.22); }
 .machine-gem-rush .cabinet.big-win .plaque { animation: gr-halo 0.5s ease-in-out 4; }
+/* the bezel flash: the window's gold ring brightens on a big win, the rumble's trigger (.big-win on the cabinet) */
+.machine-gem-rush .cabinet.big-win .frame::after { animation: gr-bezel 0.5s ease-in-out 4; }
+@keyframes gr-bezel {
+  0%, 100% { filter: none; }
+  50% { filter: brightness(1.6) drop-shadow(0 0 10px rgba(255, 236, 160, 0.9)); }
+}
 @keyframes gr-halo {
   0%, 100% { box-shadow: 0 0 0 3px #3a2200, 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 200, 90, 0.22); }
   50% { box-shadow: 0 0 0 3px #3a2200, 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 64px rgba(255, 236, 160, 0.85); }

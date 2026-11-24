@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's window flashes on a big win
+
+- On a big win (ten times the bet or more, the rumble's trigger) the gold window bezel brightens, four times over half a second. Off under reduced motion.
+- Change: `css/motion.css` (the flash and its reduced-motion guard), `tools/playtest/gem-rush-machine.cjs` (the check).
+- Checked: `tools/playtest/gem-rush-machine.cjs` reads the flash on a big win; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean.
+
 ## Art lane: Gem Rush has a phone stage
 
 - At phone widths (600 px and below) the crystal backdrop is a tall picture (`tools/assets/gemrush-stage.py portrait`, `assets/machine/stage-gem-portrait.png`), so the crystals still frame the cabinet. The lower part of the stage has a darker band, so the tagline keeps its contrast.
@@ -772,6 +778,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Arcade results:** a win, a loss or a bust now lights the game view, as the casino games do, in the arcade games that have no token payout.
 - **Gem Swap match:** a valid swap that pays glows as a win.
 - **Marble Race loss:** when your marble finishes second or lower, the race plays a loss sound and the view glows as a loss.
+- **Gem Stack landing:** each block that lands on the tower glows as a win.
 - **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
 - **Music balance:** Wheel Spin, Your Progress, Pattern Dice and Minefield were too quiet and are raised; Dice Hall, Dice Rally, Vault Heist, Hold and Win and the lobby were too loud and are lowered. Every loop now sits in the same range.
 - **Total game music:** the over-or-under, lucky seven and high-total games play a new loop, Total Roll.
