@@ -36,16 +36,15 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 24 backlog, 2026-11-23 (each item names its check)
+## Section 25 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 28 from `tworeel`** (the same check as the standing item 2: `shots --after tworeel --count 6`).
-2. **Roulette's bets on a 768 px laptop: keep the decision, check it again if the layout changes.** DECIDED 2026-11-23: European
-   Roulette keeps its wheel (350 px) and its table (302 px); the Spin button is at 940 to 1000 px on a 768 px screen, so the page
-   scrolls once. The alternatives were a 200 px wheel, or the bet table zoomed to 80% (its spots would drop under 44 px); both make the
-   game harder to use than one scroll. Revisit only if the games lane moves the chips and Spin beside the table.
-3. **Full audit at the default widths after the Dice Roll change.** DONE 2026-11-23: clean on 247 layout, 498 contrast and 248 keyboard screens.
+1. **Review lap 29 from `redfive`** (the same check as the standing item 2: `shots --after redfive --count 6`).
+2. **Full audit at 768 px after the prompt and dice changes.** Check: `node tools/ui/audit.cjs all --widths 768 --report FILE` is clean.
+3. **The lobby's first screen at 1366 by 768.** Check: the first row of game tiles starts above 768 px (measure the top of the first
+   `a.tile`). If it does not, the first row is the decision to record: the hero card is the first thing a visitor sees, and a
+   scroll to the games is expected there.
 
-Review cursor: tworeel
+Review cursor: redfive
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -335,12 +334,22 @@ Review cursor: tworeel
 
 ## Section 37 backlog (2026-11-24: the phone lap from `threecard` and the dialogs on tablets; take them in order)
 
-1. **Review lap at 390 px from `threecard`.** Check: `shots --after threecard --count 6 --widths 390`; each first screen looked at;
-   any clipped control, lone-word plaque or misplaced button fixed with a measurement or recorded here.
-2. **"Your numbers" and the Paytable at 768 px.** Check: both dialogs are no wider than 470 px, their titles are one line or a balanced
-   pair, and their Close button is 44 px tall (measured), with no sideways scroll.
-3. **A full `audit all` at the end of the lap.** Check: `node tools/ui/audit.cjs all --report FILE` in the background is clean, and the
-   report ends `DONE exit=0`.
+1. **Review lap at 390 px from `threecard`.** DONE 2026-11-24 (bingo, craps, gem breaker, gem stack, marble race, sic bo; first screens):
+   clean. Nothing to fix. Bingo's score wraps as "Quickest bingo – / Bingos 0", which reads. The review cursor was printed as `marbles`;
+   the last screen looked at was `sicbo`, so the review cursor is `sicbo`.
+2. **"Your numbers" and the Paytable at 768 px.** DONE 2026-11-24: both are 640 px wide (the `wide` dialog, on purpose; the 470 px in
+   the first draft of this item was wrong), titles on one line, Close 46 px tall, no sideways scroll. No change.
+3. **A full `audit all` at the end of the lap.** DONE 2026-11-24: clean (layout 247 screens, contrast 498, keyboard 248; DONE exit=0).
+
+## Section 38 backlog (2026-11-24: the next desktop lap from `sicbo`, and the honest paragraph in "Your numbers"; take them in order)
+
+1. **Review lap at 1280 px from `sicbo`.** Check: `shots --after sicbo --count 6 --widths 1280`; each first screen looked at; any
+   clipped control, lone-word plaque or misplaced button fixed with a measurement or recorded here. The review cursor moves to the last
+   screen looked at.
+2. **The "Your numbers" paragraph at 390 px.** Check: scrolled to the bottom of the dialog, the last line of the honest paragraph (the
+   return note under the stats) is fully visible and not behind the sticky Close button (measured by boxes after scrolling).
+3. **The Paytable's first row at 320 px.** Check: the paytable's first row of odds is readable without sideways scroll inside the dialog
+   (scrollWidth against clientWidth of its table wrapper), at 320 px.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -357,6 +366,8 @@ Review cursor: tworeel
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 37 done: the phone lap from threecard (six screens, clean); both dialogs at 768 px (640 px wide by design, titles on one line, Close 46 px); full audit all clean (layout 247, contrast 498, keyboard 248; DONE exit=0). Review cursor is sicbo. Section 38 written.
+- 2026-11-23: Review lap 28 (alldiff, alldiffboost, neighbour, neighbourboost, redfive, tworeelboost; 390 px): clean, the prompts now break in balanced lines. Cursor moved to `redfive`. Section 24 done (item 1 lap 28, item 2 roulette decided, item 3 full audit clean). Section 25 written.
 - 2026-11-23: Review lap 27 (rising, risingboost, stardoubleboost, twin, twinboost, tworeel; 390 px): clean except the game prompt. Twin Cards left "rank." alone on its last line, and the same happens in 45 of 220 games' prompts (`.dice-message`, shared). `.dice-message { text-wrap: balance }` in `css/app.css`: 0 of 220 after. Cursor moved to `tworeel`. Layout audit clean on twin, overunder, gemswap and dice at 320 and 390 px.
 - 2026-11-24: Section 36 done: the tablet lobby (247 blurbs, none orphaned; all ENTER buttons inside their tiles at 768 and 1024 px) and the play-money card (centred, 640 px, back button 298 px). Section 37 written (the phone lap from threecard, the dialogs at 768 px, a full audit).
 - 2026-11-24: Section 36 item 1 done: the desktop lap from horsesboost (six screens); the arcade play fields were left-aligned at 1280 px and are centred now (measured). Layout audit clean on 247 game screens and the lobby.

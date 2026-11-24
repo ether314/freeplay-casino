@@ -45,10 +45,14 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Weekly XP on the lobby card.** The lobby card's progress line says how much XP this week has paid in total ("This week:
+      +85 XP"). Check: seeded week counters for two claims (25 and 60 XP) show "This week: +85 XP"; a new week shows "+0 XP".
+- [ ] **Arcade group count on the Arcade page.** The Arcade page gives the arcade achievements' count: "Arcade 3 of 15"
+      (the same count the Progress page's groups line shows). Check: three seeded arcade unlocks show "Arcade 3 of 15" on `#/arcade`.
+- [ ] **Chests this week on the lobby card.** The card's chest line adds this week's count: "Chest waiting · 3 this week". Check:
+      seeded `week.chests` of 3 shows "3 this week" on the card; none shows no count.
 - [ ] **Chests this week.** The daily chest block says how many chests were opened this week ("3 chests this week"). Check: seeded
       chest days in this week count three; a chest from last week does not.
-- [ ] **Weekly reward preview.** Each weekly challenge row says what its claim pays before it is met ("Claim 40 XP when
-      met"). Check: a row's button text names its XP both before and after the goal is met.
 - [ ] **Name heading on the Arcade table.** A "Game" heading sorts the rows by name, A to Z and back. Check: after one click
       the first row is Gem Catch (alphabetically first), and a second click puts Whack-a-Gem first.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -110,6 +114,11 @@ Nothing is blocked.
 
 ## Shipped
 
+- Weekly reward preview: an unmet weekly row's button reads "Claim 40 XP when met"; once met it reads "Claim 40 XP"
+  (`js/features/progress.js`). Checked by `features.cjs` (rewardpreview)
+- Chest week: an achievement (30 XP) for five daily chests in one week (`js/features/achievements.js`), in the Daily
+  group. Checked by `features.cjs` (chestweek) and the group line (achgroups, Daily 0 of 6). Full check: 408 checks pass
+  after this change.
 - Weekly XP this week: "N XP claimed from weekly challenges this week." in the weekly section, not the lobby card (the card
   is already full; the weekly section is where the claims are made). From `week.xpClaimed`, added to in `claimWeekly`
   (`js/store.js`, `js/features/progress.js`). Checked by `features.cjs` (weekxp: a seeded 80 shows; a new week says nothing;
