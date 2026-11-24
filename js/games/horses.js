@@ -1,22 +1,29 @@
 // Horse Race: back one of six horses. Each horse has a 1-in-6 chance to win; a winning bet returns 5.76 times the stake.
-// Return: (1/6) × 5.76 = 96.0000%, checked in tools/simulate-horses.mjs. Whole cents for whole-token stakes.
+// Return: (1/6) × 5.76 = 96.0000%, checked in tools/simulate-horses.mjs. Shares the screen with Horse Race Boost (5.12 times).
 import { h, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { HORSES, MULTIPLE, returnFor } from './horses-math.js';
 
-export const HORSES = 6;
-export const MULTIPLE = 5.76;
 const COLOURS = ['#ff5d6c', '#ffd24a', '#22d283', '#7be8ff', '#b07aff', '#ff9ac8'];
 const CHIPS = [100, 500, 1000, 5000];
 const RACE_MS = 3200;
 
-/** Units returned on a win. */
-export const returnFor = (stake) => Math.round(stake * MULTIPLE);
-
+/** The base game: a win pays 5.76 times the stake, a 96% return. */
 export function mount(root, ctx) {
+  return mountHorses(root, ctx, {
+    multiple: MULTIPLE,
+    title: 'Horse Race',
+    subtitle: 'Six horses · 96% return',
+    note: 'Each horse has a one-in-six chance. A winning bet returns 5.76 times the stake, so the return is 96% on average.',
+  });
+}
+
+/** Shared by Horse Race (96%) and its player-favoured variant: same race and rule, different multiple and labels. */
+export function mountHorses(root, ctx, { multiple, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let pick = 0;
@@ -87,7 +94,7 @@ export function mount(root, ctx) {
     else await sleep(50);
 
     const won = winner === pick;
-    const ret = won ? returnFor(stake) : 0;
+    const ret = won ? returnFor(stake, multiple) : 0;
     if (ret > 0) store.payout(ret);
     store.finishRound();
     resultGlow(root, ret, stake);
@@ -124,11 +131,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game horses' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Horse Race' }), h('span', { class: 'muted small', text: 'Six horses · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'hr-screen' }, track, message),
       h('div', { class: 'hr-picks' }, h('span', { class: 'label', text: 'YOUR HORSE' }), pickBtns),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), raceBtn)),
-      h('p', { class: 'hint', text: 'Each horse has a one-in-six chance. A winning bet returns 5.76 times the stake, so the return is 96% on average.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
