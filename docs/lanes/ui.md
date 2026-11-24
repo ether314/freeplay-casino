@@ -321,6 +321,12 @@ Review cursor: crash (moved by section 89 item 2; the section 45 cursor was `sui
 2. **600 px pass, the rest of the list, six per lap.** Next: `shots --after rouletteboost --count 6 --widths 600`. Each lap runs `shots --after <cursor> --count 6 --widths 600 --out <scratchpad>/pass3-600-<n>` and reads the six screens by eye; the printed next cursor is recorded in the log. The pass ends at the list's last game.
 3. **A stop for the pass.** If a whole lap at 600 px is clean and finds nothing, the next lap still runs; a pass is only ended by its cursor reaching the list's last game, never by a clean lap.
 
+## Section 92 backlog (2026-11-24: the 600 px pass is complete; the next width is 1024 px, where the desktop-only rules (from 961 px and from 1024 px) apply; take them in order)
+
+1. **1024 px pass, from the list's first game.** Check, as written: `shots --ids slots,gem3d,vaultrush,blackjack,roulette,rouletteboost --widths 1024 --out <scratchpad>/pass4-1024`, read by eye; any clipped control, lone item in a row, lone word in a title, or a pick or pay row with one item alone is measured and fixed in `css/app.css`, or recorded here.
+2. **1024 px pass, the rest of the list, six per lap.** Each lap runs `shots --after <cursor> --count 6 --widths 1024 --out <scratchpad>/pass4-1024-<n>` and reads the six screens by eye; the printed next cursor is recorded in the log. The pass ends when its cursor returns to `gem3d` (entry 2), which the first lap has already read.
+3. **A full audit after the 1024 px pass.** Check, as written: `node tools/ui/audit.cjs all --report FILE` run in the foreground with a Bash timeout of 600000 ms (the run takes about ten minutes; read the report's `DONE` line), reporting `ALL: clean` with its counts, recorded here.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -729,7 +735,7 @@ Review cursor: crash (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
-- 2026-11-24: 600 px pass lap from gem3d (blackjack, crash, dice, roulette, rouletteboost, vaultrush); the 600 px pass has now covered every game from the list's start to vaultrush, and the laps from crash on repeat the start of the list. Clean; European Roulette Boost's title breaks evenly and the back links stay on one line. Review cursor is `crash`.
+- 2026-11-24: 600 px pass lap from gem3d (blackjack, crash, dice, roulette, rouletteboost, vaultrush). The 600 px pass is complete: its laps ran in list order from slots (entry 1) to memory (entry 256), then wrapped to gem3d and crash, which the pass had already read. Clean; European Roulette Boost's title breaks evenly and the back links stay on one line. Review cursor is `crash`.
 - 2026-11-24: 600 px pass lap from echo (dig, gem3d, lockpick, memory, slots, strike). Clean. Review cursor is `gem3d`.
 - 2026-11-24: 600 px pass lap from walkboost (catch, echo, reaction, stack, whack, wheel). Clean; the arcade HUD tiles level at 600 px. Review cursor is `echo`.
 - 2026-11-24: 600 px pass lap from threecolorboost (coinpattern, coinpatternboost, firsttail, firsttailboost, walk, walkboost). Clean. Review cursor is `walkboost`.
