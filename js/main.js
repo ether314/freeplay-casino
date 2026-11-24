@@ -134,6 +134,7 @@ import * as lucky5Boost from './games/lucky5-boost.js';
 import * as sameColour from './games/samecolor.js';
 import * as sixCount from './games/sixcount.js';
 import * as coinStreak from './games/coinstreak.js';
+import * as coinStreakBoost from './games/coinstreak-boost.js';
 import * as diceDuel from './games/diceduel.js';
 import * as pickThree from './games/pickthree.js';
 import * as pickThreeBoost from './games/pickthree-boost.js';
@@ -276,6 +277,7 @@ const GAMES = [
   { id: 'samecolor', name: 'Same Colour Pair', cat: 'table', blurb: 'Two cards · both red or both black · 96.08% return', mod: sameColour, art: lobby.artSameColour },
   { id: 'sixcount', name: 'Six Count', cat: 'table', blurb: 'Four dice · count the sixes · 95.99% return', mod: sixCount, art: lobby.artSixCount },
   { id: 'coinstreak', name: 'Coin Streak', cat: 'table', blurb: 'Five coin flips · cash out any time · 96% return', mod: coinStreak, art: lobby.artCoinStreak },
+  { id: 'coinstreakboost', name: 'Coin Streak Boost', cat: 'bonus', blurb: 'Player-favoured · five coin flips · cash out any time · 102% return', mod: coinStreakBoost, art: lobby.artCoinStreak },
   { id: 'diceduel', name: 'Dice Duel', cat: 'table', blurb: 'You vs the house · two dice each · push on a tie · 96% return', mod: diceDuel, art: lobby.artDiceDuel },
   { id: 'pickthree', name: 'Pick Three of Ten', cat: 'table', blurb: 'Pick three of ten · two or three matches pay · 96% return', mod: pickThree, art: lobby.artPickThree },
   { id: 'pickthreeboost', name: 'Pick Three of Ten Boost', cat: 'bonus', blurb: 'Pick three of ten · two match pays 4.25× · 102% return', mod: pickThreeBoost, art: lobby.artPickThree },
@@ -479,6 +481,7 @@ TRACK_FOR.lucky5boost = 'gem';
 TRACK_FOR.samecolor = 'lounge';
 TRACK_FOR.sixcount = 'lounge';
 TRACK_FOR.coinstreak = 'lounge';
+TRACK_FOR.coinstreakboost = 'lounge';
 TRACK_FOR.diceduel = 'lounge';
 TRACK_FOR.pickthree = 'lounge';
 TRACK_FOR.pickthreeboost = 'lounge';
