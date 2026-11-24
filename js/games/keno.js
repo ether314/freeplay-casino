@@ -6,18 +6,15 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { PAY, JACKPOT, payMultiple } from './keno-math.js';
 
 export const RTP = 0.96;
 export const SPOTS = 10;
 export const DRAWS = 20;
 export const NUMBERS = 80;
-// Pay in multiples of the stake, by how many of the 10 picks match. The 10-match jackpot is solved from the rest.
-export const PAY = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 1, 5: 3, 6: 15, 7: 100, 8: 1000, 9: 10000 };
-export const JACKPOT = 1144860.51;
 const CHIPS = [100, 500, 1000, 5000];
 const DRAW_MS = 110;
 
-export const payMultiple = (matches) => (matches === SPOTS ? JACKPOT : PAY[matches] ?? 0);
 
 /** Draws DRAWS distinct numbers from 1..NUMBERS. */
 export function drawNumbers() {
@@ -29,7 +26,19 @@ export function drawNumbers() {
   return pool.slice(0, DRAWS);
 }
 
+/** The base game: the prizes solved for a 96% return. */
 export function mount(root, ctx) {
+  return mountKeno(root, ctx, {
+    pay: PAY,
+    jackpot: JACKPOT,
+    title: 'Keno',
+    subtitle: 'Pick 10 of 80 · 96% return',
+    note: 'Pick exactly 10 numbers. Twenty numbers are drawn from 80. Pay depends on how many of yours come up. The pay table gives a 96% return on average. The top prize is very rare: about one round in nine million.',
+  });
+}
+
+/** Shared by Keno (96%) and its player-favored variant: same draw and rule, different prizes and labels. */
+export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let picks = new Set();
@@ -52,7 +61,7 @@ export function mount(root, ctx) {
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: CURRENCY + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
-  const payRow = h('div', { class: 'kn-pays' }, [[10, payMultiple(10)], [9, PAY[9]], [8, PAY[8]], [7, PAY[7]], [6, PAY[6]], [5, PAY[5]], [4, PAY[4]]].map(([m, p]) => h('span', { class: 'kn-pay', text: `${m} hit${m === 1 ? '' : 's'} · ${p >= 1000 ? p.toLocaleString('en-US') : p}×` })));
+  const payRow = h('div', { class: 'kn-pays' }, [[10, payMultiple(10, pay, jackpot)], [9, pay[9]], [8, pay[8]], [7, pay[7]], [6, pay[6]], [5, pay[5]], [4, pay[4]]].map(([m, p]) => h('span', { class: 'kn-pay', text: `${m} hit${m === 1 ? '' : 's'} · ${p >= 1000 ? p.toLocaleString('en-US') : p}×` })));
   const drawn = h('div', { class: 'kn-drawn' });
 
   function toggle(n) {
@@ -126,7 +135,7 @@ export function mount(root, ctx) {
     }
 
     const matches = hits.size;
-    const mult = payMultiple(matches);
+    const mult = payMultiple(matches, pay, jackpot);
     const ret = Math.round(stake * mult);
     if (ret > 0) store.payout(ret);
     store.finishRound();
@@ -163,10 +172,10 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game keno' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Keno' }), h('span', { class: 'muted small', text: 'Pick 10 of 80 · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'kn-screen' }, h('div', { class: 'kn-top' }, countEl, quickBtn, clearBtn), board, drawn, message),
       h('div', { class: 'bj-panel' }, payRow, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn), playBtn)),
-      h('p', { class: 'hint', text: 'Pick exactly 10 numbers. Twenty numbers are drawn from 80. Pay depends on how many of yours come up. The pay table gives a 96% return on average. The top prize is very rare: about one round in nine million.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
