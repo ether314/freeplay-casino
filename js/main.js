@@ -170,6 +170,7 @@ import * as thirteenBoost from './games/thirteen-boost.js';
 import * as highTotal from './games/hightotal.js';
 import * as highTotalBoost from './games/hightotal-boost.js';
 import * as oddThree from './games/oddthree.js';
+import * as oddThreeBoost from './games/oddthree-boost.js';
 import * as sameSuit from './games/samesuit.js';
 import * as sameSuitBoost from './games/samesuit-boost.js';
 import * as over14 from './games/over14.js';
@@ -217,6 +218,7 @@ import * as quadHeadsBoost from './games/quadheads-boost.js';
 import * as exactlyTwoBoost from './games/exactlytwo-boost.js';
 import * as coinMatchThreeBoost from './games/coinmatch3-boost.js';
 import * as flushThree from './games/flushthree.js';
+import * as flushThreeBoost from './games/flushthree-boost.js';
 import * as gemswap from './games/gemswap.js';
 import * as penalty from './games/penalty.js';
 import * as lottery from './games/lottery.js';
@@ -320,6 +322,7 @@ const GAMES = [
   { id: 'thirteenboost', name: 'Thirteen Boost', cat: 'bonus', blurb: 'Player-favored · two cards · values add to 13 · 13.09× · 102% return', mod: thirteenBoost, art: lobby.artThirteen },
   { id: 'hightotal', name: 'High Total', cat: 'table', blurb: 'Three dice · a total of 15 or more pays 9.37× · 96% return', mod: highTotal, art: lobby.artHighTotal },
   { id: 'oddthree', name: 'Odd Three', cat: 'table', blurb: 'Three cards · odd total pays 0.93× · 96% return', mod: oddThree, art: lobby.artOddThree },
+  { id: 'oddthreeboost', name: 'Odd Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · an odd total pays 1.05× · 102% return', mod: oddThreeBoost, art: lobby.artOddThree },
   { id: 'samesuit', name: 'Same Suit', cat: 'table', blurb: 'Two cards · matching suit pays 3.08× · 96% return', mod: sameSuit, art: lobby.artSameSuit },
   { id: 'samesuitboost', name: 'Same Suit Boost', cat: 'bonus', blurb: 'Player-favored · two cards · matching suit pays 3.34× · 102% return', mod: sameSuitBoost, art: lobby.artSameSuit },
   { id: 'over14', name: 'Over Fourteen', cat: 'table', blurb: 'Two cards · values total 15 or more pays 1.08× · 96% return', mod: over14, art: lobby.artOver14 },
@@ -351,6 +354,7 @@ const GAMES = [
   { id: 'quadheads', name: 'Quad Heads', cat: 'table', blurb: 'Four coins · all four heads pays 14.36× · 96% return', mod: quadHeads, art: lobby.artQuadHeads },
   { id: 'quadheadsboost', name: 'Quad Heads Boost', cat: 'bonus', blurb: 'Four coins · all four heads pays 15.32× · 102% return', mod: quadHeadsBoost, art: lobby.artQuadHeads },
   { id: 'flushthree', name: 'Flush Three', cat: 'table', blurb: 'Three cards · all one suit pays 17.55× · 96% return', mod: flushThree, art: lobby.artFlushThree },
+  { id: 'flushthreeboost', name: 'Flush Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · all one suit pays 18.70× · 102% return', mod: flushThreeBoost, art: lobby.artFlushThree },
   { id: 'loneoneboost', name: 'Lone One Boost', cat: 'bonus', blurb: 'Player-favoured · three dice · 102% return', mod: loneOneBoost, art: lobby.artLoneOne },
   { id: 'smalldoubles', name: 'Small Doubles', cat: 'table', blurb: 'Two dice · a double of 1, 2 or 3 pays 10.52× · 96% return', mod: smallDoubles, art: lobby.artSmallDoubles },
   { id: 'nosix', name: 'No Six', cat: 'table', blurb: 'Three dice · no 6 showing pays 0.66× · 96% return', mod: noSix, art: lobby.artNoSix },
@@ -573,6 +577,7 @@ TRACK_FOR.thirteenboost = 'lounge';
 TRACK_FOR.hightotal = 'lounge';
 TRACK_FOR.hightotalboost = 'lounge';
 TRACK_FOR.oddthree = 'lounge';
+TRACK_FOR.oddthreeboost = 'lounge';
 TRACK_FOR.samesuit = 'lounge';
 TRACK_FOR.samesuitboost = 'lounge';
 TRACK_FOR.over14 = 'lounge';
@@ -619,6 +624,7 @@ TRACK_FOR.quadheadsboost = 'lounge';
 TRACK_FOR.exactlytwoboost = 'lounge';
 TRACK_FOR.coinmatch3boost = 'lounge';
 TRACK_FOR.flushthree = 'lounge';
+TRACK_FOR.flushthreeboost = 'lounge';
 TRACK_FOR.loneoneboost = 'lounge';
 TRACK_FOR.smalldoubles = 'lounge';
 TRACK_FOR.smalldoublesboost = 'lounge';
