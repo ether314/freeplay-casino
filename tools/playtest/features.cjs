@@ -1066,6 +1066,14 @@ const scenarios = {
     t.check('a 515 best on Quick Draw names about 85 ms', pill === 'Best 515 · about 85 ms', pill);
   },
 
+  async triedcount(t) {
+    // The progress card says how many of the nine mini-games have a first play: three played reads "3 of 9 mini-games tried".
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 3, counts: { whack: 1, stack: 1, memory: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/');
+    const line = ((await page.locator('.pg-tried').first().textContent()) || '').trim();
+    t.check('three games tried reads "3 of 9 mini-games tried"', line === '3 of 9 mini-games tried', line);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
