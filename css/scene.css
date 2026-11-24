@@ -421,3 +421,6 @@ html .hl-calls { margin-top: 12px; }
   .felt.is3d .hand-player { left: auto; right: 20px; bottom: auto; top: 14px; text-align: right; }
   .felt.is3d .hand-player .hand-label { display: inline-block; width: max-content; }
 }
+
+/* Sic Bo's lobby tile (three dice, art-dice for their styles) keeps the machine's red velvet, which the dice tray's purple would otherwise cover (art lane, 2026-11-24). */
+.art.art-sicbo { background: radial-gradient(circle at 50% 42%, #7a2a2a, #2a0a0a 72%); }
