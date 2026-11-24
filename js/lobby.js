@@ -210,7 +210,7 @@ export function mount(root, ctx) {
       'a',
       { class: 'tile', href: '#/' + g.id, 'data-cat': g.cat },
       h('div', { class: 'tile-frame' }, g.art(), h('span', { class: 'badge', text: g.badge || BADGE[g.id] || 'PLAY' }), bestPill(g), pickPill(g), h('span', { class: 'shine' })),
-      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title', text: g.name }), h('div', { class: 'tile-blurb', text: g.blurb }), h('span', { class: 'tile-play', text: 'ENTER' })),
+      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title', text: g.name }), h('div', { class: 'tile-blurb', text: g.blurb.replace(/ (\S+)$/, '\u00a0$1') }), h('span', { class: 'tile-play', text: 'ENTER' })),
     );
 
   function renderTiles() {
@@ -246,7 +246,7 @@ export function mount(root, ctx) {
   // A featured game for the day: the same pick all day, a different one tomorrow. It is only a shortcut to a game.
   const featured = () => {
     const f = games[Math.floor(Date.now() / 86400000) % games.length];
-    return h('a', { class: 'featured', href: '#/' + f.id }, h('span', { class: 'label', text: 'TODAY’S FEATURE' }), h('span', { class: 'featured-name', text: f.name }), h('span', { class: 'featured-blurb', text: f.blurb }));
+    return h('a', { class: 'featured', href: '#/' + f.id }, h('span', { class: 'label', text: 'TODAY’S FEATURE' }), h('span', { class: 'featured-name', text: f.name }), h('span', { class: 'featured-blurb', text: f.blurb.replace(/ (\S+)$/, '\u00a0$1') }));
   };
 
   function renderClaim() {
