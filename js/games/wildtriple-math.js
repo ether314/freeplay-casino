@@ -6,6 +6,11 @@ export const STOPS = STRIP.length; // 20
 
 // Profit multiple (the stake comes back as well) for three of a kind by symbol, and for three crowns.
 export const PAY = { seven: 270, bar: 54, bell: 27, cherry: 14, crown: 720 };
+// The boost: three cherries pay 17.94 to 1 instead of 14 (the closest two-decimal pay to 102%; tools/simulate-wildtriple.mjs).
+// Cherries are the most common win (124 of 8,000 stops), so the change is the one a player sees most. Other single pays also reach 102%,
+// but each is hit less often (bars 72.77, bells 34.75, sevens 339.71, three crowns 1,208 exactly), so they would change less of the play.
+export const BOOST_CHERRY = 17.94;
+export const BOOST_PAY = { ...PAY, cherry: BOOST_CHERRY };
 
 /** Profit multiple for three reel symbols (null = blank). Wilds match any symbol. */
 export function profitFor(row, pay = PAY) {

@@ -15,6 +15,16 @@ const REEL = 'width:96px;height:96px;display:grid;place-items:center;border-radi
 const symImg = (name) => (name ? h('img', { src: `assets/symbols/${name}.svg`, alt: name, draggable: 'false', style: 'width:72%;height:72%' }) : h('span', { class: 'muted', text: '—' }));
 
 export function mount(root, ctx) {
+  return mountWildTriple(root, ctx, {
+    pays: PAY,
+    title: 'Crown Wild Triple',
+    subtitle: 'Wild crowns · 95.90% return',
+    hint: 'Three reels, one payline. The crown is wild: it stands in for any symbol, so three of a kind can include crowns. Three crowns pay the top prize. The return is 95.90% on average.',
+  });
+}
+
+/** Shared by Crown Wild Triple and its player-favored variant: the same reels and wild rule, with the pays from . */
+export function mountWildTriple(root, ctx, { pays, title, subtitle, hint }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -29,11 +39,11 @@ export function mount(root, ctx) {
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
   const payRows = [
-    `Three crowns · ${PAY.crown}:1`,
-    `Three sevens · ${PAY.seven}:1`,
-    `Three bars · ${PAY.bar}:1`,
-    `Three bells · ${PAY.bell}:1`,
-    `Three cherries · ${PAY.cherry}:1`,
+    `Three crowns · ${pays.crown}:1`,
+    `Three sevens · ${pays.seven}:1`,
+    `Three bars · ${pays.bar}:1`,
+    `Three bells · ${pays.bell}:1`,
+    `Three cherries · ${pays.cherry}:1`,
     'Crowns stand in for any symbol',
   ].map((text) => h('span', { class: 'ck-pay', text }));
 
@@ -73,7 +83,7 @@ export function mount(root, ctx) {
     reelCells.forEach((cell, i) => cell.replaceChildren(symImg(row[i])));
     sfx('spin');
     await sleep(reducedMotion() ? 0 : 250);
-    const ret = returnFor(stake, row);
+    const ret = returnFor(stake, row, pays);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     const profit = profitFor(row);
@@ -89,9 +99,9 @@ export function mount(root, ctx) {
       sfx('win');
       message.className = 'dice-message win';
       message.textContent = `Win! You win ${fmt(ret - stake)}.`;
-      if (profit >= PAY.seven) {
-        coinShower(profit >= PAY.crown ? 120 : 70);
-        if (ret >= 10 * stake) winBanner(profit >= PAY.crown ? 'THREE CROWNS' : 'BIG WIN', ret - stake);
+      if (profit >= pays.seven) {
+        coinShower(profit >= pays.crown ? 120 : 70);
+        if (ret >= 10 * stake) winBanner(profit >= pays.crown ? 'THREE CROWNS' : 'BIG WIN', ret - stake);
       }
     }
     busy = false;
@@ -104,12 +114,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game wildtriple' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Crown Wild Triple' }), h('span', { class: 'muted small', text: 'Wild crowns · 95.90% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ww-reels', style: 'display:flex;gap:12px;justify-content:center;margin:18px 0' }, reelCells),
       message,
       h('div', { class: 'ck-pays' }, payRows),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), spinBtn)),
-      h('p', { class: 'hint', text: 'Three reels, one payline. The crown is wild: it stands in for any symbol, so three of a kind can include crowns. Three crowns pay the top prize. The return is 95.90% on average.' }),
+      h('p', { class: 'hint', text: hint }),
     ),
   );
   return {
