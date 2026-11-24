@@ -21,11 +21,13 @@ globalThis.window = { addEventListener() {} }; // store.js saves on pagehide
 
 let loads = 0;
 // Each import is a fresh copy of store.js, which reads the save when it loads, as a page load does.
-async function load(raw) {
+async function loadModule(raw) {
   if (raw === undefined) mem.delete(KEY);
   else mem.set(KEY, raw);
-  const mod = await import(`${STORE}?load=${++loads}`);
-  return mod.getState();
+  return import(`${STORE}?load=${++loads}`);
+}
+async function load(raw) {
+  return (await loadModule(raw)).getState();
 }
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -205,6 +207,92 @@ async function main() {
   }
   check('every day has a pick from the pick list, the same for everyone', badPick.length === 0, badPick.slice(0, 3).join(', '));
   check('the picks come round every pick game in 400 days', seen.size === PICK_IDS.length, `${seen.size} of ${PICK_IDS.length}`);
+
+  // 11. An import that is not a progress export changes nothing.
+  const mine = await loadModule(JSON.stringify({ ...base, balance: 5000, xp: 50 }));
+  const refused = [
+    { format: 'something-else', version: 1, xp: 9999 },
+    { format: mine.PROGRESS_FORMAT, version: 2, xp: 9999 },
+    null,
+    'text',
+  ].map((raw) => mine.importProgress(raw));
+  const kept = mine.getState();
+  check(
+    'an import that is not a progress export changes nothing',
+    refused.every((r) => r && r.ok === false) && kept.xp === 50 && kept.balance === 5000,
+    JSON.stringify({ ok: refused.map((r) => r && r.ok), xp: kept.xp, balance: kept.balance }),
+  );
+
+  // 12. A valid export takes the larger lifetime counters, never lowers one, and never carries the balance.
+  const merge = await loadModule(
+    JSON.stringify({
+      ...base,
+      balance: 5000,
+      xp: 300,
+      stats: { ...base.stats, rounds: 40, days: 9 },
+      arcade: { ...base.arcade, plays: 12 },
+      games: { whack: { rounds: 5, wagered: 500, won: 400, biggest: 200 } },
+    }),
+  );
+  const result = merge.importProgress({
+    format: merge.PROGRESS_FORMAT,
+    version: 1,
+    balance: 99999,
+    xp: 800,
+    stats: { rounds: 10, days: 30 },
+    arcade: { best: {}, plays: 3, counts: {}, recent: {}, xp: 0, lastPlayed: {} },
+    games: { whack: { rounds: 2, wagered: 900, won: 100, biggest: 50 }, dice: { rounds: 7, wagered: 0, won: 0, biggest: 0 } },
+    achievements: {},
+    history: [],
+    week: {},
+  });
+  const merged = merge.getState();
+  check(
+    'an import takes the larger counters, never lowers one, and never carries the balance',
+    result.ok === true &&
+      merged.xp === 800 &&
+      merged.stats.rounds === 40 &&
+      merged.stats.days === 30 &&
+      merged.arcade.plays === 12 &&
+      merged.games.whack.rounds === 5 &&
+      merged.games.whack.wagered === 900 &&
+      merged.games.whack.biggest === 200 &&
+      merged.games.dice.rounds === 7 &&
+      merged.balance === 5000,
+    JSON.stringify({ ok: result.ok, xp: merged.xp, stats: merged.stats, plays: merged.arcade.plays, games: merged.games, balance: merged.balance }),
+  );
+
+  // 13. A reset starts the floor again, and keeps the balance, the lifetime tallies and the achievements.
+  const reset = await loadModule(
+    JSON.stringify({
+      ...base,
+      balance: 5000,
+      xp: 300,
+      achievements: { 'first-win': 123 },
+      stats: { ...base.stats, rounds: 40 },
+      games: { whack: { rounds: 5, wagered: 500, won: 400, biggest: 200 } },
+      arcade: { ...base.arcade, plays: 12, best: { whack: 300 }, xp: 77 },
+      history: [{ t: 1, k: 'bet', g: 'whack', a: 100, b: 4900 }],
+      dailyBonusDay: TODAY,
+      chestDay: TODAY,
+    }),
+  );
+  reset.resetProgress();
+  const after = reset.getState();
+  check(
+    'a reset starts the floor again and keeps the balance, lifetime tallies and achievements',
+    after.xp === 0 &&
+      after.history.length === 0 &&
+      Object.keys(after.arcade.best).length === 0 &&
+      after.dailyBonusDay === null &&
+      after.chestDay === null &&
+      after.balance === 5000 &&
+      after.stats.rounds === 40 &&
+      after.games.whack.rounds === 5 &&
+      after.arcade.xp === 77 &&
+      after.achievements['first-win'] === 123,
+    JSON.stringify({ xp: after.xp, history: after.history.length, best: after.arcade.best, balance: after.balance }),
+  );
 
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
