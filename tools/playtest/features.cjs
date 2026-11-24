@@ -1034,6 +1034,7 @@ const scenarios = {
     let from = 0; // the first gem lights as soon as Start is clicked, so round 1 counts from zero
     for (let round = 1; round <= 8 && perfect; round++) {
       const shown = await watchRound(page, from, round);
+      if (round === 2) t.check('the Time stat names round 2 of 8 while it is watched', ((await page.locator('.mg-time').textContent()) || '').trim() === 'Round 2 of 8', await page.locator('.mg-time').textContent());
       const prefixOk = JSON.stringify(shown.slice(0, round - 1)) === JSON.stringify(sequence);
       t.check(`round ${round} shows ${round} gems in order`, shown.length === round && prefixOk, JSON.stringify(shown));
       if (shown.length !== round || !prefixOk) { perfect = false; break; }
@@ -1923,6 +1924,7 @@ const scenarios = {
     await page.waitForFunction(() => /ms/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 3000 }).catch(() => {});
     await page.waitForTimeout(1200);
     t.check('after one timed tap the next round is named', /^Round 2 of 5\. Wait for green/.test((await label()) || ''), await label());
+    t.check('the Time stat names round 2 of 5', ((await page.locator('.mg-time').textContent()) || '').trim() === 'Round 2 of 5', await page.locator('.mg-time').textContent());
   },
 
   async stackbest(t) {
