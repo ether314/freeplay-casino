@@ -20,6 +20,7 @@
 // What the check measures:
 //   overflow  the page scrolls sideways (lobby at six widths, each game screen at 320 and 390 px)
 //   tap       a button or link smaller than 44 px on a 390 px phone
+//   gutter    the game column or the lobby's hero sits less than 16 px from a viewport edge, at phone widths up to 533 px
 //   dialog    "Your numbers" or a Paytable that runs past the screen or clips a cell
 //   error     a page error while a screen loads
 //   contrast  (mode `contrast` only) text under WCAG AA, measured on the pixels behind it; see contrastOf
@@ -35,6 +36,8 @@ const LOBBY_SIZES = [[320, 720], [360, 780], [390, 844], [768, 1024], [1024, 900
 const GAME_SIZES = [[320, 720], [390, 844]];
 const TAP_WIDTH = 390;
 const MIN_TAP = 44;
+const GUTTER = 16; // the phone side gutter in the goal; the page's side padding is clamp(16px, 3vw, 28px) (css/app.css)
+const GUTTER_MAX_WIDTH = 533; // at 533 px and below, 3vw is under 16px, so the gutter is 16px
 const WORKERS = 8;
 const KNOWN_LIMITS = [
 ];
@@ -172,6 +175,16 @@ async function workers(items, n, start, each) {
   }));
 }
 
+// the nearest distance from a viewport edge to the game column (.game) or the lobby's hero (.hero), in px; null when neither is on the page
+async function gutterOf(page) {
+  return page.evaluate(() => {
+    const e = document.querySelector('.game, .hero');
+    if (!e) return null;
+    const b = e.getBoundingClientRect();
+    return Math.min(Math.round(b.left), Math.round(innerWidth - b.right));
+  });
+}
+
 async function check(browser, base) {
   const findings = [];
   const accepted = {};
@@ -186,6 +199,10 @@ async function check(browser, base) {
     await page.waitForTimeout(500);
     const o = await overflowOf(page);
     if (o.over > 0) add('overflow', `lobby@${w}`, `${o.over}px ${o.worst.join(' | ')}`);
+    if (w <= GUTTER_MAX_WIDTH) {
+      const g = await gutterOf(page);
+      if (g !== null && g < GUTTER - 0.5) add('gutter', `lobby@${w}`, `${g}px from the edge, the goal is ${GUTTER}px`);
+    }
     const lobbyCopy = await page.evaluate(measureCopy);
     if (lobbyCopy) add('copy', `lobby@${w}`, lobbyCopy);
     // the lobby's tap targets at the two narrow phone widths; .tile-play is the ENTER label (a span, so the generic selector misses it)
@@ -244,6 +261,10 @@ async function check(browser, base) {
       await page.waitForTimeout(500);
       const o = await overflowOf(page);
       if (o.over > 0) add('overflow', `${id}@${w}`, `${o.over}px ${o.worst.join(' | ')}`);
+      if (w <= GUTTER_MAX_WIDTH) {
+        const g = await gutterOf(page);
+        if (g !== null && g < GUTTER - 0.5) add('gutter', `${id}@${w}`, `${g}px from the edge, the goal is ${GUTTER}px`);
+      }
       const gameCopy = await page.evaluate(measureCopy);
       if (gameCopy) add('copy', `${id}@${w}`, gameCopy);
       if (w === TAP_WIDTH) {
