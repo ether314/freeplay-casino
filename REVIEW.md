@@ -54,6 +54,7 @@ open for anyone to check later, but they no longer block work.
       totals update as each card lands, and the winning hand glows.
 
 ## Mini-games (features lane)
+- [ ] Blackjack Boost (`#/blackjackboost`): the header says "naturals pay 2.2:1" and the rules line says "Naturals pay 2.20 to 1". Found by the art lane on 2026-11-24. Games lane: use one notation for the naturals pay on both lines.
 - [ ] Bingo (`#/bingo`, 390 px): the "← Lobby" link and the "Bingo" title sit about 50 px right of where the other game screens put them (the link starts at x 85 against 32), so the header does not line up with the screen below. Found by the art lane on 2026-11-24. Games lane: align the header with the other screens.
 - [ ] Crash (`#/crash`, 390 px): the auto cash-out row wraps, so "5×" and "10×" sit alone on a second row under "Off", "1.5×" and "2×". Found by the art lane on 2026-11-24. Games lane: keep the row on one line, or lay the five values out as a tidy grid.
 - [ ] Gem Dig (`#/dig`, `js/minigames/dig.js`) and Gem Echo (`#/echo`): the titles "Gem Dig" and "Gem Echo" are set in a bold sans-serif, while the other game titles (Gem Stack, Keno, Plinko) use the display serif. Found by the art lane on 2026-11-24 at 390 px. Features lane: set the title in the display face like the rest, or say why this one differs.

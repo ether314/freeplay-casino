@@ -236,7 +236,7 @@ export function mount(root, ctx) {
     const best = store.getState().arcade?.best?.[g.id];
     if (best == null) return null;
     // Lockpick's pill names the guesses behind the best ("Best 80 · 3 guesses"); the other games show the score alone.
-    const guesses = g.id === 'lockpick' || g.id === 'memory' ? bestNote(g.id, best).replace(/^ \(|\)$/g, '') : '';
+    const guesses = ['lockpick', 'memory', 'reaction'].includes(g.id) ? bestNote(g.id, best).replace(/^ \(|\)$/g, '') : '';
     // Stack Tower's pill names its unit ("Best 12 slabs"); the points games keep the bare score.
     const unit = g.id === 'stack' ? ' slabs' : '';
     return h('span', { class: 'tile-best', text: `Best ${best.toLocaleString('en-US')}${unit}${guesses ? ` · ${guesses}` : ''}` });
