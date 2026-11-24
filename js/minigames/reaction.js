@@ -3,7 +3,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, newBestHeading, pickNote } from './frame.js';
+import { frame, newBestHeading } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'reaction';
@@ -105,7 +105,7 @@ export function mount(root, ctx) {
     fr.best.textContent = bestText(r.best);
     setPad('idle', 'Done');
     const heading = r.newBest && score > 0 ? newBestHeading(r, score) : 'Quick Draw';
-    fr.show(heading, `Average ${Math.round(avg())} ms over ${ROUNDS} rounds: ${score} points and ${xp} XP.${pickNote(r)}`, [
+    fr.show(heading, `Average ${Math.round(avg())} ms over ${ROUNDS} rounds: ${score} points and ${xp} XP.`, [
       { label: 'Play again', primary: true, onClick: start },
       { label: 'Lobby', onClick: () => (location.hash = '#/') },
     ]);

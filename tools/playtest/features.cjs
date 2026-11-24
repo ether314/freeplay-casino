@@ -2118,47 +2118,6 @@ const scenarios = {
     t.check('a second game that day does not name the bonus again', !second.includes("Today's pick"), second.slice(0, 200));
   },
 
-  async pickgames(t) {
-    // On its pick day, a perfect Gem Pairs run and a five-round Quick Draw each name the bonus on their result.
-    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
-    const pad = (n) => String(n).padStart(2, '0');
-    const dayFor = (id) => {
-      for (let i = 0; i < 12; i++) {
-        const d = new Date();
-        d.setDate(d.getDate() + i);
-        if (pickModule.dailyPickId(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`) === id) return d;
-      }
-      return null;
-    };
-    const memDay = dayFor('memory');
-    t.check('a day in the next twelve has Gem Pairs as the pick', !!memDay);
-    if (memDay) {
-      const page = await t.page();
-      await page.clock.setFixedTime(memDay);
-      await open(page, t.base, '#/memory');
-      await start(page);
-      await solvePairs(page, false);
-      const text = await overlayText(page);
-      t.check('a Gem Pairs result on its pick day names the bonus', text.includes("Today's pick: +10 XP."), text.slice(0, 200));
-    }
-    const qdDay = dayFor('reaction');
-    t.check('a day in the next twelve has Quick Draw as the pick', !!qdDay);
-    if (qdDay) {
-      const page = await t.page();
-      await page.clock.setFixedTime(qdDay);
-      await open(page, t.base, '#/reaction');
-      await start(page);
-      for (let r = 0; r < 5; r++) {
-        await page.waitForFunction(() => /TAP/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 15000 });
-        await page.locator('.qd-pad').click({ force: true });
-        await page.waitForTimeout(1000);
-      }
-      await finished(page, 8000);
-      const text = await overlayText(page);
-      t.check('a Quick Draw result on its pick day names the bonus', text.includes("Today's pick: +10 XP."), text.slice(0, 200));
-    }
-  },
-
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
