@@ -590,6 +590,15 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    the screen uses) is found and its live attribute read. A result line that is not announced is given `aria-live="polite"` in its own file, or in
    `css/app.css` if it is a class; the count before and after is written here.
 
+## Section 110 backlog (2026-11-24: moving between screens without a page load: where focus lands after a game opens and after its Lobby link, and whether each screen has one heading; take them in order)
+
+1. **Focus moves to the new screen.** Check, as written: a script at 390 by 844 px focuses a game tile in the lobby and presses Enter, then reads
+   `document.activeElement`; the same after the game's `← Lobby` link is pressed. Focus must be on the new screen's heading or on `main` (a single-page
+   change would otherwise leave it on a removed element, which is `body`). A focus that lands on `body` is fixed in `js/main.js` (`route()`: focus the
+   screen's heading, or `main` with `tabindex="-1"`), and the readings before and after are written here.
+2. **One heading per screen.** Check, as written: each route at 390 px has exactly one `h1` (visible, or the visually hidden one). A route with none or with
+   two is printed and recorded; the lobby's heading is the brand. The count is written here.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1093,6 +1102,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 109 closed (shipped as 66de515). Section 110 written (focus after moving between screens; one heading per screen). Starting item 1.
 - 2026-11-24: Section 109 done: landmarks present (no change); toasts in one polite status region (js/ui.js); result and message lines polite through the shared helper h() (three checked, 123 class names covered). Layout audit clean on the three games and the lobby. Section 110 next.
 - 2026-11-24: Section 108 closed (shipped as 5be0bbd): the filter tabs answer the arrow keys; the skip link is the first stop (44 px). Section 109 written (landmarks, toasts, the game result as a live region). Starting item 1.
 - 2026-11-24: Section 108 items 1 and 2 done: the filter tabs answer the arrow keys (ArrowRight selects Slots); a Skip to games button is the first control (Enter moves focus to the first tile, or to the screen on a game). The full audit is running after the index.html change.
