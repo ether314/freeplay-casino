@@ -3,11 +3,22 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## UI lane: the Baccarat road odds no longer leave a lone "1" on a line
+
+- On phones, a road cell's odds ("pays 0.95 to 1") wrapped the final "1" onto a line of its own, in Baccarat and Baccarat Boost. The two lines now balance, so the break falls between "pays 0.95" and "to 1".
+- **Change:** `css/app.css` (one rule: `text-wrap: balance` on `.bac-zone-odds`). The games lane's `css/baccarat.css` is unchanged.
+- **Checked:** at 390 px the odds now measure two lines (59 px and 33 px) where the second held only the "1". The phone review lap of six routes (Baccarat, Baccarat Boost, Horse Race Boost, Three Card Poker, Three Card Poker Boost, Sic Bo) found nothing else to change.
+
 ## Art lane: the blackjack table has no hard edge at its top
 
 - A faint line ran across the top of the blackjack table at phone widths. The warm glow sprites behind the table sat too high and were cut off by the top of the 3D view.
 - Change: `js/bj3d.js`, the glow sprites sit lower, around the dealer and the rim of the table.
 - Checked: the 390 px table at 2x has no edge (`check-sharpness --dpr=3` and `check-3d-flat` pass on the blackjack route), and the 1280 px view is clean.
+
+## Art lane: the Two From the Bag tiles show balls, not a coin
+
+- The Two From the Bag tiles showed a coin. The game draws two balls from a bag, so the tiles show three balls (red, blue and red) on the gold tray now.
+- Change: `js/lobby.js` (one new tile function, `artBalls`), `js/main.js` (the two tile bindings), and `tools/playtest/tile-art.cjs` (the check waits for a tile's art to be drawn after the scroll, so a late tile is not reported as NO ART).
 
 ## Art lane: the Six Again and Roll and Flip tiles show one die
 
@@ -506,6 +517,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On phones, the top bar, the lobby and every game screen sit 16px from the edges (they sat 12px in). Wider screens grow the gutter with the width as before, and the desktop columns keep their 28px.
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
+
+## UI lane: Six Again's total and Edge Walk's status line sit in the middle
+
+- **Six Again (and its boost):** the running "Total 0" line sat flush left, away from the centred tiles; it is centred now.
+- **Edge Walk (and its boost):** the status line under the track ("Start at 0", then "Heads: now at 1") sat flush left; it is centred now.
+- **Change:** `css/scene.css` (two rules, each scoped to its game).
+- **Checked:** the two lines' text is centred at 195px (390) and 640px (1280) in a measurement; the layout audit is clean on the four routes at 320, 390 and 1280px; the smoke test is run on the four routes and two others before the push.
 
 ## UI lane: Dice Race shows two progress lanes; Sum to Ten's total is centred
 

@@ -786,6 +786,8 @@ body .ck-picks > .label { flex: 0 0 100%; text-align: center; }
    (they were 10 and 11px); the game sets some of these in its own stylesheet, so these rules are a little more specific */
 /* horse numbers sit on the horse badges at every width: 13px */
 body .hr-track .hr-lane .hr-horse { font-size: 13px; }
+/* a road cell's odds ("pays 0.95 to 1") wrapped the "1" alone onto its own line: balance the two lines */
+body .bac-zone-odds { text-wrap: balance; }
 @media (max-width: 768px) {
   body .bac-zone-odds { font-size: 13px; }
   body .pc-label { font-size: 13px; }

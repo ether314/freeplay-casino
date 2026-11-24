@@ -381,6 +381,15 @@ export function claimDailyBonus() {
 /** XP for the first time each mini-game is played. Once per game, ever; reset progress does not give it again. */
 export const FIRST_PLAY_XP = 15;
 
+// The pick bonus of the last play, handed once to the result overlay that follows it (see takePickXp).
+let pendingPickXp = 0;
+/** Returns the pick bonus of the last mini-game play once, then 0. The result overlay shows it as "Today's pick: +10 XP." */
+export function takePickXp() {
+  const v = pendingPickXp;
+  pendingPickXp = 0;
+  return v;
+}
+
 export function recordArcade(gameId, score, xp) {
   rollover(state);
   // Distinct mini-games this week: the Arcade week challenge counts them, and a repeat play does not.
@@ -400,6 +409,7 @@ export function recordArcade(gameId, score, xp) {
   state.arcade.plays += 1;
   state.arcade.counts = { ...(state.arcade.counts || {}), [gameId]: ((state.arcade.counts || {})[gameId] || 0) + 1 };
   state.arcade.recent = { ...(state.arcade.recent || {}), [gameId]: [...((state.arcade.recent || {})[gameId] || []), score].slice(-5) };
+  pendingPickXp = pickBonus;
   state.xp += xp + bonus + pickBonus;
   state.arcade.xp = (state.arcade.xp || 0) + xp + bonus + pickBonus; // lifetime XP from the mini-games
   state.arcade.lastPlayed = { ...(state.arcade.lastPlayed || {}), [gameId]: today() };
