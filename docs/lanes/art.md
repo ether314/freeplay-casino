@@ -46,7 +46,6 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24: the Gem Rush and Gem Rush Boost lobby tiles sit on the machine's velvet, `.art.art-slots.art-machine` in `css/scene.css` and the `art-machine` class in `artSlots`, `js/lobby.js`; the three gems and the badges read on the cloth; the lobby audit at 320 and 390 px is clean and the contrast audit is clean across 504 screens) Gem Rush lobby tile on the velvet.
 - [x] (done 2026-11-24: a 320 px tile screenshot shows the three gems whole, with the POPULAR badge clear of them) Gem Rush tile at 320 px.
 
-- [ ] Hero fallback off the headline (2026-11-24): with WebGL off the hero's crown and gems sit faint behind the headline "Welcome to the House" (the fallback, found by the WebGL-off check). Check: the fallback pictures move to the card's edges at 390 px (in the hero's own CSS, `css/scene.css`, under the no-WebGL class the hero sets), the hero's copy is measured on the WebGL-off screen at 4.5:1 or more (`check-contrast.cjs` with WebGL off, or a per-pixel measure), and a screenshot is read.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
