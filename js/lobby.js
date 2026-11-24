@@ -256,6 +256,18 @@ export function mount(root, ctx) {
             renderFilters();
             renderTiles();
           },
+          // the tabs pattern: Left and Right move to the neighbour and select it; Home and End go to the ends
+          onkeydown: (e) => {
+            const order = ['all', 'slots', 'table', 'bonus', 'arcade'];
+            const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+            const next = step ? order[(order.indexOf(id) + step + order.length) % order.length] : e.key === 'Home' ? order[0] : e.key === 'End' ? order[order.length - 1] : null;
+            if (!next) return;
+            e.preventDefault();
+            filter = next;
+            renderFilters();
+            renderTiles();
+            filterBar.querySelector(`.filter:nth-child(${order.indexOf(next) + 1})`)?.focus();
+          },
         }),
       ),
     );

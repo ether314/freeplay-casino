@@ -297,6 +297,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: keyboard players can skip the header, and the filter tabs answer the arrow keys
+
+- A keyboard player used to press Tab fifteen times before reaching the first game. The first control on the page is now "Skip to games", which appears when it has focus; Enter moves to the first game (on a game screen, to the screen itself).
+- The lobby's filter buttons are tabs: Left and Right move between them and select the one reached, and Home and End go to the first and last.
+- **Change:** `index.html` (the skip button), `js/main.js` (its handler), `js/lobby.js` (the arrow keys), `css/app.css` (the skip button's style).
+- **Checked:** the keyboard audit is clean on 257 screens; the layout audit is clean on 256 game screens and the lobby.
+
 ## UI lane: the lobby's tile rays and hero stop turning with reduced motion
 
 - With "reduce motion" on in the system settings, the lobby's tile rays (a 50-second spin behind every tile), the hero card's bulb border and its floating gems kept moving. They are still now. The 3D hero's own animation is unchanged.
