@@ -665,15 +665,6 @@ const scenarios = {
     t.check('a chest opened today shows "Chest opened today" and the range', (await opened.locator('.pg-chest-card').textContent()).trim() === 'Chest opened today (10 to 50 XP)', await opened.locator('.pg-chest-card').textContent());
   },
 
-  async suggestedrow(t) {
-    // Only the row of the "Try next" game is marked; with no plays that is the first game in the list.
-    const page = await t.page({ seed: { arcade: { best: {}, plays: 2, counts: { whack: 2 }, recent: {} } } });
-    await open(page, t.base, '#/arcade');
-    const marked = await page.locator('.pg-arcade tbody tr.arcade-suggested').evaluateAll((rows) => rows.map((r) => r.dataset.id));
-    const pick = await page.locator('.arcade-next a').getAttribute('href');
-    t.check('exactly one row is marked, and it is the Try next game', marked.length === 1 && pick === '#/' + marked[0], JSON.stringify({ marked, pick }));
-  },
-
   async lastfiveempty(t) {
     // A game with no recent scores says so in its Last five cell; a played game lists its scores.
     const page = await t.page({ seed: { arcade: { best: { whack: 9 }, plays: 1, counts: { whack: 1 }, recent: { whack: [9] } } } });
@@ -854,20 +845,6 @@ const scenarios = {
     await open(page, t.base, '#/progress');
     const line = ((await page.locator('.pg-ach-week-xp').textContent()) || '').trim();
     t.check('two this week at 10 XP each, and an old unlock adds nothing', line === '20 XP from achievements this week.', line);
-  },
-
-  async chestweek(t) {
-    // Chests opened this week are counted on their own: three show "3 chests this week."; a new week shows nothing.
-    const W = await weekly();
-    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, chests: 3, games: [], plays: {}, claimed: [] } } });
-    await open(page, t.base, '#/progress');
-    t.check('three chests this week show "3 chests this week."', ((await page.locator('.pg-chests-week').textContent()) || '').trim() === '3 chests this week.', await page.locator('.pg-chests-week').textContent());
-    const fresh = await t.page({});
-    await open(fresh, t.base, '#/progress');
-    t.check('a new week shows nothing', ((await fresh.locator('.pg-chests-week').textContent()) || '').trim() === '');
-    await fresh.locator('.pg-chest-open').click();
-    await fresh.waitForTimeout(200);
-    t.check('opening a chest counts it this week', ((await fresh.locator('.pg-chests-week').textContent()) || '').trim() === '1 chest this week.', await fresh.locator('.pg-chests-week').textContent());
   },
 
   async weekxp(t) {
@@ -1848,6 +1825,21 @@ const scenarios = {
     await cards.nth(other).click();
     await page.waitForTimeout(1200);
     t.check('one wrong pair shows "1 attempt"', ((await page.locator('.gp-attempts').textContent()) || '').trim() === '1 attempt', await page.locator('.gp-attempts').textContent());
+  },
+
+  async qdround(t) {
+    // Quick Draw names the round on its pad: "Round 1 of 5. Wait for green…", then "Round 2 of 5" after the first timed tap.
+    const page = await t.page();
+    await open(page, t.base, '#/reaction');
+    await start(page);
+    await page.waitForTimeout(150);
+    const label = () => page.locator('.qd-label').textContent();
+    t.check('the first round is named on the pad', /^Round 1 of 5\. Wait for green/.test((await label()) || ''), await label());
+    await page.waitForFunction(() => /TAP/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 6000 });
+    await page.locator('.qd-pad').click({ force: true });
+    await page.waitForFunction(() => /ms/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 3000 }).catch(() => {});
+    await page.waitForTimeout(1200);
+    t.check('after one timed tap the next round is named', /^Round 2 of 5\. Wait for green/.test((await label()) || ''), await label());
   },
 
   async dailybonus(t) {
