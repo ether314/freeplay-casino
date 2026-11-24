@@ -11,7 +11,7 @@ import { paintBackdrop } from '../backdrop.js';
 const W = 360;
 const H = 540;
 const GROUND_Y = H - 36; // top of the ground, in world units
-const BLOCK_W = 136; // wider than the old 118 so a slightly off-centre drop still holds
+const BLOCK_W = 136; // wider than the old 118 so a slightly off-center drop still holds
 const BLOCK_H = 30;
 const SPAWN_Y = 70; // screen height of the hovering block
 const STEP = 1000 / 60; // fixed physics step, ms

@@ -1,5 +1,5 @@
 // Bingo: a 5x5 card and 75 balls. Pure rules, no DOM, shared by the table and tools/check-bingo.mjs. Free play: no prizes.
-// Columns: B 1-15, I 16-30, N 31-45, G 46-60, O 61-75. The centre square is free. A line is five squares in a row, a column
+// Columns: B 1-15, I 16-30, N 31-45, G 46-60, O 61-75. The center square is free. A line is five squares in a row, a column
 // or a diagonal. A square counts as marked when it is free or its number has been called.
 
 export const LETTERS = ['B', 'I', 'N', 'G', 'O'];
@@ -15,7 +15,7 @@ function shuffle(arr, random) {
   return arr;
 }
 
-/** A card as 25 cells (row-major). Each column holds five distinct numbers from its own range; the centre is FREE. */
+/** A card as 25 cells (row-major). Each column holds five distinct numbers from its own range; the center is FREE. */
 export function makeCard(random) {
   const cells = new Array(25);
   LETTERS.forEach((letter, col) => {

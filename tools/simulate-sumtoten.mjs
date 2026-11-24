@@ -1,11 +1,11 @@
 // Exact check of Sum to Ten. A six-sided die is rolled until the running total reaches 10 or more; the count of rolls is 2 or
-// more (a single roll cannot reach 10). Chances are checked two ways: a dynamic programme over the running total (exact), and a
+// more (a single roll cannot reach 10). Chances are checked two ways: a dynamic program over the running total (exact), and a
 // brute-force enumeration of every sequence of 2, 3 and 4 rolls (exact, 6^4 at most); the 5-or-more pick is one minus the others.
 // Each pay must be the closest two-decimal multiple to 96% (base) and 102% (boost). A Monte Carlo run of the same rule cross-checks.
 // Usage: node tools/simulate-sumtoten.mjs
 import { TARGET, FACES, PICKS, MULTIPLES, BOOST_MULTIPLES, CHANCE, bucketOf } from '../js/games/sumtoten-math.js';
 
-// Dynamic programme: the chance that the total first reaches TARGET on roll k, for k = 1 .. 12.
+// Dynamic program: the chance that the total first reaches TARGET on roll k, for k = 1 .. 12.
 const dpExact = {};
 let dist = new Array(TARGET).fill(0);
 dist[0] = 1;
@@ -45,7 +45,7 @@ for (const k of [2, 3, 4]) {
 
 for (const k of [2, 3, 4]) {
   if (Math.abs(brute[k] - dpExact[k]) > 1e-12 || Math.abs(dpExact[k] - CHANCE[k]) > 1e-12) {
-    console.error(`MISMATCH at ${k} rolls: brute ${brute[k]}, dynamic programme ${dpExact[k]}, closed form ${CHANCE[k]}`);
+    console.error(`MISMATCH at ${k} rolls: brute ${brute[k]}, dynamic program ${dpExact[k]}, closed form ${CHANCE[k]}`);
     process.exit(1);
   }
 }

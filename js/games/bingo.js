@@ -75,7 +75,7 @@ export function mount(root) {
     const v = card[i];
     if (v === FREE || !called.has(v)) {
       message.className = 'dice-message lose';
-      message.textContent = v === FREE ? 'The centre is free.' : `${ballName(v)} has not been called yet.`;
+      message.textContent = v === FREE ? 'The center is free.' : `${ballName(v)} has not been called yet.`;
       return;
     }
     if (dabbed.has(v)) dabbed.delete(v);
