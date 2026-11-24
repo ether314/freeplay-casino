@@ -324,9 +324,10 @@ Review cursor: stardouble
 
 ## Section 36 backlog (2026-11-24: the desktop lap from `horsesboost` and the tablet lobby; take them in order)
 
-1. **Review lap at 1280 px from `horsesboost`.** Check: `shots --after horsesboost --count 6 --widths 1280`; each first screen looked at;
-   any clipped control, lone-word plaque or misplaced button fixed with a measurement or recorded here. The review cursor moves to the
-   last screen looked at.
+1. **Review lap at 1280 px from `horsesboost`.** DONE 2026-11-24 (baccarat, craps, gem breaker, gem stack, sic bo, three card poker;
+   first screens). One fault fixed: the arcade play fields (Gem Breaker, Gem Stack and the other canvas games) are 380px wide and sat on
+   the left of the page, with the right two-thirds empty. `.gs-screen, .gs-hud` have auto margins now (`css/scene.css`); measured
+   centred at 390 and 1280 px. Review cursor: `threecard`.
 2. **The lobby's tile blurbs and ENTER buttons at 768 and 1024 px.** Check: no blurb ends its last line on one word (the Range measure,
    as in Section 20), and every ENTER button sits inside its tile (measured on all tiles at both widths).
 3. **The play-money page at 768 and 1024 px.** Check: the page's card is centred, its lede and list stay under 75 characters a line
@@ -347,6 +348,7 @@ Review cursor: stardouble
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 36 item 1 done: the desktop lap from horsesboost (six screens); the arcade play fields were left-aligned at 1280 px and are centred now (measured). Layout audit clean on 247 game screens and the lobby.
 - 2026-11-24: Section 35 done (see the log line above). Section 36 written (the desktop lap from horsesboost; the tablet lobby's blurbs and ENTER buttons; the play-money page at tablet widths).
 - 2026-11-24: Section 35 done: the phone lap from kenoboost (number pickers on one row; scoped after the audit caught Two Dice); the Jump back in heading is in Cinzel; the sound panel is inside the 1280 px screen with a brass slider focus ring (its labels stay sans, decided). Layout audit clean on 247 game screens and the lobby.
 - 2026-11-24: Section 35 item 1 done: the phone lap from kenoboost (six screens): the six number pickers share one row at phone width (scoped to rows of exactly six after the audit caught Two Dice and Pick Three). Layout audit clean on 247 game screens and the lobby. Review cursor is horsesboost.
