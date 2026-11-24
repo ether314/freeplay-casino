@@ -643,6 +643,9 @@ const scenarios = {
     const seeded = await t.page({ seed: { stats: { chestXp: 240 } } });
     await open(seeded, t.base, '#/progress');
     t.check('a seeded total of 240 shows "Chests have paid 240 XP."', (await seeded.locator('.pg-chest-xp').textContent()).trim() === 'Chests have paid 240 XP.', await seeded.locator('.pg-chest-xp').textContent());
+    const avg = await t.page({ seed: { stats: { chestXp: 96, chests: 3 } } });
+    await open(avg, t.base, '#/progress');
+    t.check('three chests that paid 96 XP show the average', (await avg.locator('.pg-chest-xp').textContent()).trim() === 'Chests have paid 96 XP, 32 a chest.', await avg.locator('.pg-chest-xp').textContent());
     const page = await t.page();
     await open(page, t.base, '#/progress');
     await page.locator('.pg-chest-open').click();
