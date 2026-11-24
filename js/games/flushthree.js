@@ -102,7 +102,7 @@ export function mount(root, ctx) {
       message,
       h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `All one suit · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Mixed suits · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Three cards. All three the same suit (1,144 of 22,100 hands) pays 17.55 to 1 on your stake, with the stake back. Mixed suits lose. The return is 96.02% on average. Play money.' }),
+      h('p', { class: 'hint', text: 'Three cards. All three the same suit (1,144 of 22,100 hands) pays 17.55 to 1 on your stake, with the stake back. Mixed suits lose. The return is 96.02% on average.' }),
     ),
   );
   return {

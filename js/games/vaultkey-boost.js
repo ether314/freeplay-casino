@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     prizes: BOOST_PRIZES,
     title: 'Vault Key Boost',
     subtitle: 'Two steps · 102% return',
-    note: 'Step one: pick one of four cards. One hides the key; the other three are locks and lose. Step two: the key opens a vault with three doors that return 2.04, 4.08 or 6.12 times the stake, in a random order. The return is 102.00% on average. Play money.',
+    note: 'Step one: pick one of four cards. One hides the key; the other three are locks and lose. Step two: the key opens a vault with three doors that return 2.04, 4.08 or 6.12 times the stake, in a random order. The return is 102.00% on average.',
   });
 }

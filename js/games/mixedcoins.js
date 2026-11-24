@@ -17,7 +17,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Mixed Coins',
     subtitle: 'Two coins · 96% return',
-    note: 'Two fair coins. One heads and one tails pays 0.92 to 1 on your stake, with the stake back. Matching faces lose. Two of four outcomes win, so the return is 96% on average. Play money.',
+    note: 'Two fair coins. One heads and one tails pays 0.92 to 1 on your stake, with the stake back. Matching faces lose. Two of four outcomes win, so the return is 96% on average.',
   });
 }
 

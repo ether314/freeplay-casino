@@ -17,7 +17,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Double Heads',
     subtitle: 'Two coins · 96% return',
-    note: 'Two fair coins. Two heads pays 2.84 to 1 on your stake, with the stake back. Any other result loses. One outcome in four wins, so the return is 96% on average. Play money.',
+    note: 'Two fair coins. Two heads pays 2.84 to 1 on your stake, with the stake back. Any other result loses. One outcome in four wins, so the return is 96% on average.',
   });
 }
 

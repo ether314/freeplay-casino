@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     target: BOOST_TARGET,
     title: 'Ladder Boost',
     subtitle: 'Player-favoured · 102% return',
-    note: 'Player-favoured: the same five rungs, with richer multipliers. Cashing out at any rung returns about 102% on average, so over time the house pays back more than it takes. Play money.',
+    note: 'Player-favoured: the same five rungs, with richer multipliers. Cashing out at any rung returns about 102% on average, so over time the house pays back more than it takes.',
   });
 }

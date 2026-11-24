@@ -7,6 +7,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Either Big Boost',
     subtitle: 'Two dice · 102.22% return',
-    note: 'Two dice. If at least one shows a 5 or 6 (20 of 36 rolls) it pays 0.84 to 1 on your stake, with the stake back. Otherwise it loses. The return is 102.22% on average. Play money.',
+    note: 'Two dice. If at least one shows a 5 or 6 (20 of 36 rolls) it pays 0.84 to 1 on your stake, with the stake back. Otherwise it loses. The return is 102.22% on average.',
   });
 }

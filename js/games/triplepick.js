@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Triple Pick',
     subtitle: 'Three dice · 96% return',
-    note: 'Choose one face. Roll three dice: if all three show your face (1 roll in 216) it pays 206.36 to 1 on your stake, with the stake back. Anything else loses. The return is 96.00% on average. Play money.',
+    note: 'Choose one face. Roll three dice: if all three show your face (1 roll in 216) it pays 206.36 to 1 on your stake, with the stake back. Anything else loses. The return is 96.00% on average.',
   });
 }
 

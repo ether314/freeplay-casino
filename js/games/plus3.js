@@ -22,7 +22,7 @@ export function mount(root, ctx) {
     table: PAY,
     title: '21 Plus Three',
     subtitle: 'Three cards · 96% return',
-    note: "Your two cards and the dealer's up card make a three-card poker hand. A straight flush pays 40 to 1, three of a kind 30 to 1, a straight 9.16 to 1 and a flush 5 to 1. A pair returns your stake. Any other hand loses. An ace can be high or low in a straight. The return is 96.00% on average. Play money.",
+    note: "Your two cards and the dealer's up card make a three-card poker hand. A straight flush pays 40 to 1, three of a kind 30 to 1, a straight 9.16 to 1 and a flush 5 to 1. A pair returns your stake. Any other hand loses. An ace can be high or low in a straight. The return is 96.00% on average.",
   });
 }
 

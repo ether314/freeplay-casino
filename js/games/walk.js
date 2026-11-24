@@ -25,7 +25,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Random Walk',
     subtitle: 'Three steps · 96% return',
-    note: 'Three fair steps, each +1 or -1 on a number line. Pick where the walk ends: -1 or +1 (three chances in eight) pays 1.56 to 1 on your stake, with the stake back; -3 or +3 (one chance in eight) pays 6.68 to 1. Any other end loses. Each pick returns 96.00% on average. Play money.',
+    note: 'Three fair steps, each +1 or -1 on a number line. Pick where the walk ends: -1 or +1 (three chances in eight) pays 1.56 to 1 on your stake, with the stake back; -3 or +3 (one chance in eight) pays 6.68 to 1. Any other end loses. Each pick returns 96.00% on average.',
   });
 }
 

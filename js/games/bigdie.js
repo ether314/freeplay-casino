@@ -17,7 +17,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Big Die',
     subtitle: 'One die · 96% return',
-    note: 'One die. A 5 or 6 (two of six faces) pays 1.88 to 1 on your stake, with the stake back. A 1 to 4 loses. The return is 96% on average. Play money.',
+    note: 'One die. A 5 or 6 (two of six faces) pays 1.88 to 1 on your stake, with the stake back. A 1 to 4 loses. The return is 96% on average.',
   });
 }
 

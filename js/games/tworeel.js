@@ -117,6 +117,6 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Twin Reels',
     subtitle: 'Two reels · one line · 96% return',
-    note: 'Two reels, one payline. Two matching symbols win: sevens 36 to 1, bars 16 to 1, bells 5 to 1, cherries 1 to 1. The return is 96% on average. Play money.',
+    note: 'Two reels, one payline. Two matching symbols win: sevens 36 to 1, bars 16 to 1, bells 5 to 1, cherries 1 to 1. The return is 96% on average.',
   });
 }

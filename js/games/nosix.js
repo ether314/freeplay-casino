@@ -17,7 +17,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'No Six',
     subtitle: 'Three dice · 96% return',
-    note: 'Three dice. If none shows a 6 (125 of 216 rolls) it pays 0.66 to 1 on your stake, with the stake back. Any 6 loses. The return is 96.06% on average. Play money.',
+    note: 'Three dice. If none shows a 6 (125 of 216 rolls) it pays 0.66 to 1 on your stake, with the stake back. Any 6 loses. The return is 96.06% on average.',
   });
 }
 

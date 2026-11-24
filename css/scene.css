@@ -16,8 +16,8 @@ html .btn-primary { color: #2b1700; }
 /* Slot HUD labels (BALANCE, WIN, TOTAL BET): at phone width the SPIN button's gold glow spills onto the TOTAL BET label, and the shared --muted lavender measured 2.6 to 3.2:1 there
    (check-contrast.cjs --width=390), before this session's art as well. A lighter lavender clears 4.5:1. */
 .hud .label { color: #f1ecfc; }
-/* The active lobby filter chip: app.css fades its gradient from #9a63ff, and white 14px text measured 4.15:1 against that light end (check-contrast.cjs on the lobby), the same before this session's art. A slightly deeper start clears 4.5:1. */
-.filter.on { background: linear-gradient(180deg, #8655f2, #5a2cc0); }
+/* The active lobby filter chip is now the brass plate (app.css); its text is dark brown on the brass, which measures above 4.5:1 across the gradient. */
+.filter.on { background: var(--brass); }
 /* The empty-reel placeholder "—" on the single-line slots (Triple Seven, Wild Triple, Bell Bonus, Star Double, Twin Reels and their boosts): the games draw their cream reel cells with an inline `background:#fff8e6`
    and put the shared pale --muted lavender in them, which is 2.1:1 on cream (check-contrast.cjs --all, the only failing pattern on any of the 146 routes). A deeper violet reads as a placeholder at 5:1. Matching the
    inline style keeps this to one rule instead of an edit in seven games-lane files. */
@@ -310,3 +310,6 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 /* Gem Dig (the features lane's, on main from 2026-11-23): the rock face of the Mines backdrop, since the game digs for gems in a field. Same pattern as the three stages above. */
 .mg:has(.gd-grid) .mg-stage { background: url('../assets/bg-mines.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.gd-grid) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.82) 0%, rgba(14, 6, 28, 0.82) 55%, rgba(14, 6, 28, 0.5) 100%); }
+
+/* Marble Race's picker numbers sit on pastel marbles (the audit measured 4.49:1 on the palest one, just under 4.5:1 after the new display face). A darker ink clears it. button.mb-pick outranks marbles.css. */
+button.mb-pick { color: #0b0614; }

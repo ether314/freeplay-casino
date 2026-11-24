@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Any Pair',
     subtitle: 'Three dice · 96% return',
-    note: 'Three dice. If at least two faces match (96 of 216 rolls) it pays 1.16 to 1 on your stake, with the stake back. All three different loses. The return is 96% on average. Play money.',
+    note: 'Three dice. If at least two faces match (96 of 216 rolls) it pays 1.16 to 1 on your stake, with the stake back. All three different loses. The return is 96% on average.',
   });
 }
 

@@ -290,7 +290,7 @@ export function mount(root, ctx) {
         ),
         h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'TOTAL BET' }), totalEl, undoBtn, clearBtn, rebetBtn, spinBtn),
       ),
-      h('p', { class: 'hint', text: 'Zero beats every outside bet · The house edge is 2.7% on every bet, always · Play money only' }),
+      h('p', { class: 'hint', text: 'Zero beats every outside bet · The house edge is 2.7% on every bet, always' }),
     ),
   );
   refresh();

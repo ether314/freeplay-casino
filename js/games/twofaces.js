@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Two Faces',
     subtitle: 'One die · 96% return',
-    note: 'Choose two faces of one die, then roll. If either of your faces comes up (2 in 6) it pays 1.88 to 1 on your stake, with the stake back. Any other face loses. The return is 96% on average. Play money.',
+    note: 'Choose two faces of one die, then roll. If either of your faces comes up (2 in 6) it pays 1.88 to 1 on your stake, with the stake back. Any other face loses. The return is 96% on average.',
   });
 }
 

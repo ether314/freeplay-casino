@@ -97,7 +97,7 @@ export function mount(root, ctx) {
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, diceEls), message),
       h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Faces one apart · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Otherwise · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'Two dice. If the faces differ by exactly one (2 and 3, 4 and 5, and so on), the bet pays 2.46 to 1 on your stake, with the stake back. Ten of 36 rolls win. The return is 96.11% on average. Play money.' }),
+      h('p', { class: 'hint', text: 'Two dice. If the faces differ by exactly one (2 and 3, 4 and 5, and so on), the bet pays 2.46 to 1 on your stake, with the stake back. Ten of 36 rolls win. The return is 96.11% on average.' }),
     ),
   );
   return {

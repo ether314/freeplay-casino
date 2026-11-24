@@ -7,6 +7,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'No Six Boost',
     subtitle: 'Three dice · 101.85% return',
-    note: 'Three dice. If none shows a 6 (125 of 216 rolls) it pays 0.76 to 1 on your stake, with the stake back. Any 6 loses. The return is 101.85% on average. Play money.',
+    note: 'Three dice. If none shows a 6 (125 of 216 rolls) it pays 0.76 to 1 on your stake, with the stake back. Any 6 loses. The return is 101.85% on average.',
   });
 }

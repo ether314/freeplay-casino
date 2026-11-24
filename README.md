@@ -276,8 +276,7 @@ licence and loaded only when one of these games opens.
   - **Lobby** (`js/hero3d.js`): a spinning gold coin with orbiting gems.
 - **Slots (flat):** gold-bevel cabinet, animated sunburst stage, payline overlay, sparkle bursts, big-win screen
   with a coin fountain (`js/games/slotkit.js`, `js/fx.js`).
-- **Type:** [Lilita One](https://fonts.google.com/specimen/Lilita+One) (SIL Open Font License 1.1), self-hosted in
-  `assets/fonts/` with its license. No external fonts, scripts or CDNs.
+- **Type:** [Cinzel](https://fonts.google.com/specimen/Cinzel) for titles, buttons and the balance plaque, and [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) for the lobby's prose (both SIL Open Font License 1.1). Lilita One (also OFL) still sets the canvas lettering in a few games. All are self-hosted in `assets/fonts/` with their licences. No external fonts, scripts or CDNs.
 - **Motion** respects the system "reduce motion" setting.
 
 ## Asset tools

@@ -107,7 +107,7 @@ export function mount(root, ctx) {
       message,
       h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Winning card · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Blank card · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), playBtn)),
-      h('p', { class: 'hint', text: 'Four cards. One hides the win, placed at random when you play. Picking it pays 2.84 to 1 on your stake, with the stake back. One in four wins, so the return is 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: 'Four cards. One hides the win, placed at random when you play. Picking it pays 2.84 to 1 on your stake, with the stake back. One in four wins, so the return is 96% on average.' }),
     ),
   );
   return {

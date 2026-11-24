@@ -103,7 +103,7 @@ export function mount(root, ctx) {
       message,
       h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Two aces · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Anything else · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Two cards. Both aces (12 of 2,652 ordered pairs) pay 211.16 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: 'Two cards. Both aces (12 of 2,652 ordered pairs) pay 211.16 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average.' }),
     ),
   );
   return {

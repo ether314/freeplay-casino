@@ -14,6 +14,18 @@ empty, run the audit and the screenshot review loop and add what they find.
 - Art is approved going forward. No person, review item, time or clock is a gate. Merging to main needs no approval.
 - Open review items stay unticked in `REVIEW.md` as a record; they never block work.
 
+## Decisions by the owner (2026-11-24)
+
+- The casino look, in full: ink and oxblood, brass for the metal, a green felt accent; Cinzel for titles and buttons; EB Garamond
+  for the lobby's prose. The owner asked for "ultimate luxury" and casino text, not a light touch.
+- Play money is no longer shown on the screens. The top-bar tag, the hero, the coin tooltip and each game's rules note are gone.
+  The disclosure is on its own page, `#/play-money`, and the footer on every screen links to it at the very bottom.
+- The helpline line (1-800-GAMBLER) is removed from the footer, the limit lock screen and "Your numbers", at the owner's request.
+  Recorded because it is a responsible-play resource. The tokens have no cash value and no cash-out, which is why this went ahead.
+  The line is one constant in `js/main.js`; restoring it is one revert. Rejected: keeping it on the play-money page, because the
+  owner asked for the contact numbers to go.
+- The README and CHANGELOG still say "play money" (they are documentation, not the UI). Left as they are.
+
 ## Standing work (take the first item that is not blocked; add new items as they turn up)
 
 1. **Audit after every merge that touches `css/`, `js/games/` or `js/lobby.js`:** `node tools/ui/audit.cjs`. Fix every
@@ -31,6 +43,16 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 Review cursor: pickrank
 
+## Section 8 backlog (2026-11-24: the casino look; take them in order)
+
+1. **Contrast after the new palette.** Check: `node tools/ui/audit.cjs contrast --report FILE` reports no lines. It was run after the
+   shared colour change; the two findings (baccarat's Player label, marble numerals) were fixed in `css/app.css` and `css/scene.css`.
+2. **Game-screen fallbacks.** `scene.css` still gives some stages a violet fallback (`.stage.gem`, the `.art-*` tile fallbacks, the
+   mini-game boards). Check: `shots --ids lobby,slots,dice --widths 390,1280` shows brass and ink, not violet, around each game's own art.
+   The illustrated backdrops are the art lane's; only the fallbacks are ours.
+3. **Toasts, the sound panel and "Your numbers" on phones.** Check: the three open at 320 and 390 px with no clipping, and the
+   toast's brass border reads on the felt.
+
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
 - None at present: every tap target the audit measures at 390px is 44px or more. Add a line here and an entry in `KNOWN_LIMITS` if a future game cannot meet it.
@@ -46,6 +68,7 @@ Review cursor: pickrank
 
 ## Log (one line per pass)
 
+- 2026-11-24: The casino look (Cinzel and EB Garamond, ink and brass, a members' salon lobby, "Welcome to the House"). Play money moved to `#/play-money`, linked from the footer; the helpline is removed (owner's request). Layout audit clean (lobby and 216 game screens). Contrast: re-run after two fixes (baccarat's Player label, marble numerals); result on the next line.
 - 2026-11-23: Owner's rule, applied to every lane through the shared rules: at 98% of the weekly usage limit, stop, write the notes, create `.claude/USAGE-PAUSE`, merge to `main` and end the turn; do no work until the weekly limit resets, then delete the file and resume (`docs/lanes/README.md`, "Weekly usage limit: stop at 98%"; `CLAUDE.md`; `tools/lane-keepalive.sh` lets the turn end while the file exists).
 - 2026-11-23: Review lap 8 (doublepick, doublepickboost, eitherbigboost, pickrank, triplepick, triplepickboost; 390 px): clean. Cursor moved to `pickrank`. Text floor (section 7 item 2, done): no visible text under 11 px at 390 px (216 routes) or 1280 px (216 routes) after two fixes: the top-bar "PLAY MONEY ONLY" tag was 10 px on every route (now 11 px, `.brand-tag`), and horse numbers were 10 px at desktop widths (now 12 px at every width). At 768 px the 12 px floor was already clean.
 - 2026-11-23: Full `all` at the default widths: clean (layout 216 screens, contrast 434, keyboard 217). Section 6 done. Section 7 written.

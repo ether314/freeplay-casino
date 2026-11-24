@@ -103,7 +103,7 @@ export function mount(root, ctx) {
       message,
       h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Same suit · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Different suits · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Two cards. A matching suit pays 3.08 to 1 on your stake, with the stake back. Different suits lose. The return is 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: 'Two cards. A matching suit pays 3.08 to 1 on your stake, with the stake back. Different suits lose. The return is 96% on average.' }),
     ),
   );
   return {

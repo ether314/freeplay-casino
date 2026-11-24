@@ -107,7 +107,7 @@ export function mount(root, ctx) {
       message,
       h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Right coin · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Empty coin · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), playBtn)),
-      h('p', { class: 'hint', text: 'Three coins. One hides the win, placed at random when you play. Picking it pays 1.88 to 1 on your stake, with the stake back. One in three wins, so the return is 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: 'Three coins. One hides the win, placed at random when you play. Picking it pays 1.88 to 1 on your stake, with the stake back. One in three wins, so the return is 96% on average.' }),
     ),
   );
   return {
