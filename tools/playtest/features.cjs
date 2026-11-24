@@ -1881,6 +1881,7 @@ const scenarios = {
     // Quick Draw names the round on its pad: "Round 1 of 5. Wait for green…", then "Round 2 of 5" after the first timed tap.
     const page = await t.page();
     await open(page, t.base, '#/reaction');
+    t.check('the start screen has no label behind its text', ((await page.locator('.qd-label').textContent()) || '') === '');
     await start(page);
     await page.waitForTimeout(150);
     const label = () => page.locator('.qd-label').textContent();
@@ -1952,6 +1953,16 @@ const scenarios = {
     const thirty = await t.page({ seed: { stats: { days: 30 } } });
     await open(thirty, t.base, '#/');
     t.check('thirty days unlock Month on the floor', !!((await state(thirty)).achievements || {})['days-30']);
+  },
+
+  async hudtime(t) {
+    // A game with no timer hides its empty Time stat, so Score and Best share the row. Whack-a-Gem keeps all three.
+    const memory = await t.page();
+    await open(memory, t.base, '#/memory');
+    t.check('a game with no timer hides the empty Time stat', !(await memory.locator('.mg-time').locator('xpath=..').isVisible()));
+    const whack = await t.page();
+    await open(whack, t.base, '#/whack');
+    t.check('Whack-a-Gem keeps its Time stat', await whack.locator('.mg-time').locator('xpath=..').isVisible());
   },
 
   async dailybonus(t) {

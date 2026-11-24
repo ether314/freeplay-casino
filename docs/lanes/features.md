@@ -71,6 +71,11 @@ Each item is one cycle and names the check that proves it.
       `stats.days` of 12 with today's day shows "12 days on the floor" on the card.
 - [ ] **Last five cell links to the chart of scores.** The Last five cell's scores link to the game's own screen. Check: each
       score in the whack row is a link to `#/whack`.
+- [ ] **Counts in the HUD's Time stat.** Dig shows "12 digs left" and Lockpick "10 guesses left" in the empty Time stat, the
+      same counts the status line gives. Check: after one dig, the Time stat reads "11 digs left"; a new Lockpick round reads
+      "10 guesses left". Both stats are visible, so the HUD keeps three columns.
+- [ ] **Perfect drops in Stack Tower's Time stat.** The stat shows how many drops were perfect ("3 perfect"). Check: a seeded
+      tower with one perfect drop shows "1 perfect" after a drop that lands exactly; a new game shows "0 perfect".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -141,6 +146,10 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Quick Draw's start screen: no label behind the instructions (`js/minigames/reaction.js`); games with no timer hide
+  their empty Time stat (`css/minigames.css`). Checked by `features.cjs` (reactionlabel, hudtime), the 320 and 390 px
+  text-overlap sweep of the nine mini-games (clean), and the layout audit (clean, 259 game screens). Full check: 442 checks
+  pass after this change.
 - Week on the floor and Month on the floor: achievements for seven and thirty days on the floor, in the Floor group
   (`js/features/achievements.js`). Checked by `features.cjs` (daysach; the group line now says Floor 0 of 13). Full check:
   438 checks pass after this change.
