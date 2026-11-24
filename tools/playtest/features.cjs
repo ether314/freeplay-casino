@@ -1344,6 +1344,22 @@ const scenarios = {
     t.check('the Quick Draw best reads as points and about its average', cell === '515 points (about 85 ms)', cell);
   },
 
+  async arcadexp(t) {
+    // The Arcade page says what the mini-games have paid in all: a seeded 420, then a play adds its XP and the first-play bonus.
+    const [plain] = (await plainGames(3)).filter((id) => id !== 'stack');
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 0, counts: {}, xp: 420 } } });
+    await open(page, t.base, '#/arcade');
+    const line = async () => ((await page.locator('.arcade-xp').textContent()) || '').trim();
+    t.check('the Arcade page says what the mini-games have paid', (await line()) === 'Mini-games have paid 420 XP.', await line());
+    await page.evaluate(async (id) => { const m = await import('/js/store.js'); m.recordArcade(id, 5, 10); }, plain);
+    await open(page, t.base, '#/');
+    await open(page, t.base, '#/arcade');
+    t.check('a play adds its XP and the first-play bonus (10 + 15)', (await line()) === 'Mini-games have paid 445 XP.', await line());
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/arcade');
+    t.check('with no XP from mini-games yet the line says so', ((await fresh.locator('.arcade-xp').textContent()) || '').trim() === 'No XP from mini-games yet.');
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
