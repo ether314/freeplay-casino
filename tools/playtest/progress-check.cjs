@@ -335,6 +335,52 @@ async function main() {
     JSON.stringify({ bonus1, bonus2, chest1, chest2, pick1, pick2, play1, play2, xp: got.xp, expectedXp }),
   );
 
+  // 16. A weekly challenge pays its XP once, and only when it is done.
+  const rounds25 = WEEKLY_POOL.find((c) => c.id === 'rounds25');
+  const thisWeek = (rounds) => ({ start: weekStart(), rounds, payouts: 0, wagered: 0, chests: 0, xpClaimed: 0, games: [], plays: {}, claimed: [] });
+  const short = await loadModule(JSON.stringify({ ...base, xp: 0, week: thisWeek(10) }));
+  const unfinished = short.claimWeekly(rounds25);
+  const finished = await loadModule(JSON.stringify({ ...base, xp: 0, week: thisWeek(25) }));
+  const paid = finished.claimWeekly(rounds25);
+  const again = finished.claimWeekly(rounds25);
+  const won = finished.getState();
+  const weeklyOk =
+    unfinished === 0 &&
+    short.getState().xp === 0 &&
+    paid === rounds25.xp &&
+    again === 0 &&
+    won.xp === rounds25.xp &&
+    won.week.xpClaimed === rounds25.xp &&
+    won.week.claimed.includes(rounds25.id);
+  check(
+    'a weekly challenge pays its XP once, and only when it is done',
+    weeklyOk,
+    JSON.stringify({ unfinished, paid, again, xp: won.xp, xpClaimed: won.week.xpClaimed, claimed: won.week.claimed }),
+  );
+
+  // 17. Chip history keeps the newest HISTORY_MAX entries, oldest first. Each bet is paid back out, so the balance holds.
+  const ledger = await loadModule(JSON.stringify({ ...base, history: [] }));
+  let placed = 0;
+  for (let i = 0; i < 125; i++) {
+    if (ledger.placeBet(100)) placed++;
+    ledger.payout(100);
+  }
+  const entries = ledger.getState().history;
+  const inOrder = entries.every((e, i) => i === 0 || entries[i - 1].t <= e.t);
+  const historyOk =
+    placed === 125 &&
+    entries.length === ledger.HISTORY_MAX &&
+    entries[0].k === 'bet' &&
+    entries[entries.length - 1].k === 'win' &&
+    entries.every((e) => e.a === 100) &&
+    inOrder &&
+    ledger.getState().balance === 10000;
+  check(
+    'chip history keeps the newest entries, oldest first',
+    historyOk,
+    JSON.stringify({ placed, length: entries.length, max: ledger.HISTORY_MAX, first: entries[0] && entries[0].k, last: entries[entries.length - 1] && entries[entries.length - 1].k }),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }

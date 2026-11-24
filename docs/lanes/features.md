@@ -63,12 +63,12 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Weekly claim check.** `claimWeekly` pays a challenge's XP once, and only when the challenge is done and not yet claimed.
-      Check: `progress-check.cjs` claims an unfinished challenge (0 XP), then a finished one (its XP), then the same one again
-      (0 XP), and reads the XP and `week.xpClaimed` after each. No screen change.
-- [ ] **History cap check.** The chip history keeps the newest `HISTORY_MAX` (200) entries, oldest first. Check:
-      `progress-check.cjs` writes 250 ledger entries through the store's own calls and reads 200 back, with the newest last.
-      No screen change.
+- [ ] **Save round-trip check.** A save the game wrote loads back unchanged. Check: `progress-check.cjs` makes a bet, a payout,
+      a mini-game result, a daily bonus, a chest and a weekly claim, then loads the saved text in a fresh copy of the store and
+      compares the two states field by field. No screen change.
+- [ ] **Achievement unlock check.** `unlockAchievement` returns true only on the first unlock, grants its XP once, and never
+      replaces the first unlock time. Check: `progress-check.cjs` unlocks one achievement twice and reads the XP, the time and
+      the return values. No screen change.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **The pick note on Gem Pairs' and Quick Draw's results.** Their result lines add `pickNote(r)` from `js/minigames/frame.js`,
@@ -171,6 +171,13 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- History cap check (no game change): `tools/playtest/progress-check.cjs` (18 checks, all passing). 125 bets, each paid back out,
+  leave the newest 200 of the 250 ledger entries, oldest first, and the balance unchanged. Proved by disabling the cap in
+  `log` on purpose: 250 entries were kept and the check failed. `js/store.js` was restored from git.
+- Weekly claim check (no game change): `tools/playtest/progress-check.cjs` (17 checks, all passing). A weekly challenge pays
+  its XP once, and only when the challenge is done: an unfinished one paid 0, the finished one paid its 40 XP, and a second
+  claim paid 0. Proved by removing the claim guard from `claimWeekly` on purpose: the unfinished claim and the second claim
+  both paid 40 and the check failed. `js/store.js` was restored from git.
 - Daily rewards check (no game change): `tools/playtest/progress-check.cjs` (16 checks, all passing). The XP bonus (25 XP)
   and the chest (10 to 50 XP) each pay on the first claim of the day and not again, and the arcade pick pays `PICK_XP` once,
   on the first play of its day (the second play of the same day pays 0 bonus). Proved by removing the once-a-day guard from
