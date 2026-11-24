@@ -40,6 +40,8 @@ export function mount(root, ctx) {
 
   let code = [];
   let guesses = 0;
+  // The HUD's Time stat names the guesses left, the same count the status line gives.
+  const guessesLeft = () => `${MAX_GUESSES - guesses} ${MAX_GUESSES - guesses === 1 ? 'guess' : 'guesses'} left`;
   let live = false;
 
   function newCode() {
@@ -57,6 +59,7 @@ export function mount(root, ctx) {
     cue.tap();
     if (guesses >= MAX_GUESSES) return end(false);
     status.textContent = `Guess ${guesses} of ${MAX_GUESSES}. ${MAX_GUESSES - guesses} left.`;
+    fr.time.textContent = guessesLeft();
   }
 
   function end(cracked) {
@@ -87,6 +90,7 @@ export function mount(root, ctx) {
     fr.hide();
     fr.score.textContent = '0';
     status.textContent = `Guess 1 of ${MAX_GUESSES}.`;
+    fr.time.textContent = guessesLeft();
   }
 
   fr.show('Lockpick', 'Crack a three-digit code in ten guesses or fewer. Every digit tells you whether the real one is higher, lower or right.', [{ label: 'Start', primary: true, onClick: start }]);
