@@ -116,10 +116,11 @@ Review cursor: chuckaluck
 
 ## Section 17 backlog (2026-11-24: the tap audit at the narrowest phone; take them in order)
 
-1. **Tap audit at 320 px.** The tap check (`tools/ui/audit.cjs`, `TAP_WIDTH = 390`) missed 42 px lobby buttons at 320 px. Extend the
-   check to the lobby at 320 px (the widths the lobby already checks for overflow), keeping the existing options working; the
-   commit message says what changed. Check: `node tools/ui/audit.cjs --ids lobby --widths 320` reports the lobby clean, and a scratch
-   copy with the `.tile-play` rule removed reports the 42 px buttons (a negative control).
+1. **Tap audit at 320 px.** DONE 2026-11-24: the audit had no lobby tap check at all, and the generic selector misses the ENTER label
+   (a span). The lobby now gets the tap check at 320 and 390 px, with `.tile-play` added to the selectors (`tools/ui/audit.cjs`;
+   `measureTaps` takes an optional `selectors`, the old callers are unchanged). It found the progress card's "Today's pick" link at
+   39 px (320 px) and 20 px (390 px): `.pg-card a.pg-pick` is now a 44 px flex row. Negative control: without the ENTER rule the check
+   reports 235 buttons at 42 px at both widths. Full layout audit clean on 235 game screens and the lobby.
 2. **Tile info panels line up in a row at 320 px.** Check: in each row of tiles, the info panels have the same height and their ENTER
    buttons share a top edge (measured on all rows at 320 and 1280 px).
 3. **Focus rings on the filter chips and the sound button at 1280 px.** Check: Tab to a filter chip and to the sound button; the
@@ -141,6 +142,7 @@ Review cursor: chuckaluck
 ## Log (one line per pass)
 
 - 2026-11-23: Keyboard at 1440 px clean (237 screens; section 16 item 1, done). Section 16 done; section 17 written.
+- 2026-11-24: Section 17 item 1 done: the audit now checks the lobby's tap targets at 320 and 390 px (it had none). It found the Today's pick link at 20 to 39 px, now 44 px. Negative control confirmed. Layout audit clean on 235 game screens and the lobby.
 - 2026-11-23: Review lap 17 (chuckaluck, dragontiger, keno, mines, plinko, scratch; 390 px): clean. Cursor moved to `chuckaluck`. Lockpick's lock digits (section 16 item 2, done): the digit boxes showed above the intro card at 390 and 1024 px; `.mg-stage:has(> .mg-overlay:not([hidden])) .lp-digit { visibility: hidden }` hides them while the card is open. Quick audit and contrast clean on Lockpick at 320 and 390 px.
 - 2026-11-24: Section 16 done. The lede measured at 49 and 21 characters per line (no change). The COLLECT button is a full-width brass plate, 46 px, one line at 320 and 390 px (seeded claim). The tile ENTER buttons were 42 px at 320 px and are now 44 px on phones (`css/app.css`); the tap audit only measures at 390 px, which is why it missed them. Layout audit clean on 234 game screens and the lobby. Section 17 written (the tap audit at 320 px first).
 - 2026-11-23: Review lap 16 (boostdice, coinflip, gemhd, girls, hilo, lust; 390 px): clean. Cursor moved to `hilo`. Slot taglines (section 15 item 2, done): the tagline under the reels (`.win-lines`, built in `js/games/slotkit.js`) left a single word on its last line on 9 of 14 slot screens; `.win-lines { text-wrap: balance }` in `css/app.css` leaves none. Quick audit of the slot routes at 320 and 390 px clean. Contrast at 1440 px (section 15 item 3, done): clean on 234 screens. Section 15 done; section 16 written.

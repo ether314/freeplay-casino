@@ -97,7 +97,11 @@ export function mount(root, ctx) {
 
   const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx] });
   const kit = buildStage({ theme: ctx.theme ?? 'gem', title, tagline: ctx.tagline ?? 'Match 3 or more from the left on any of 10 lines.', reelsEl: rl.reelsEl, winEl, betEl, spinBtn, bump: setBet, store, tools: controls.el });
-  if (gemRush) kit.stage.classList.add('machine-gem-rush');
+  if (gemRush) {
+    kit.stage.classList.add('machine-gem-rush');
+    // the title is a picture now (tools/assets/gemrush-logo.py): the text is decoration, and the screen-reader heading (h1.sr) names the game
+    kit.stage.querySelector('.logo')?.setAttribute('aria-hidden', 'true');
+  }
   controls.attach(kit.cabinet);
 
   const describe = (w) => (w.type === 'scatter' ? `${w.count} ${labels.star ?? 'Stars'}` : `${w.count}× ${labels[w.symbol]}`);
