@@ -99,7 +99,18 @@ async function playOne(browser, base, id) {
     }
     // coin pusher pays only when the plate pushes three coins at once, so drop several a round
     if (id === 'coinpusher') for (let c = 0; c < 8; c++) await page.locator('#main button', { hasText: 'Drop a coin' }).first().click({ timeout: 300 }).catch(() => {});
-    if (id === 'memory') for (let c = 0; c < 2; c++) await page.locator('#main button.gp-card:not([disabled])').nth(c).click({ timeout: 800 }).catch(() => {});
+    if (id === 'memory') {
+      // flip a pair: the face of each card is the img in its front; take two face-down cards that show the same picture,
+      // by their absolute index among all the cards (the face-down list shrinks as cards turn over)
+      const cards = await page.$$eval('#main button.gp-card', (els) => els.map((b) => ({ src: b.querySelector('img')?.getAttribute('src') || '', down: !b.classList.contains('up') && !b.disabled })));
+      let pair = null;
+      for (let i = 0; i < cards.length && !pair; i++) for (let j = i + 1; j < cards.length && !pair; j++) if (cards[i].down && cards[j].down && cards[i].src && cards[i].src === cards[j].src) pair = [i, j];
+      for (const k of pair || [cards.findIndex((c) => c.down), cards.findIndex((c, i) => c.down && i > 0)]) {
+        if (k < 0) continue;
+        await page.locator('#main button.gp-card').nth(k).click({ timeout: 800 }).catch(() => {});
+        await page.waitForTimeout(150);
+      }
+    }
     if (id === 'lottery' && round === 0) {
       for (let n = 1; n <= 6; n++) await page.locator('#main button', { hasText: new RegExp('^' + n + '$') }).first().click({ timeout: 800 }).catch(() => {});
       await page.waitForTimeout(2500);

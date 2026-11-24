@@ -765,6 +765,23 @@ const scenarios = {
     t.check('none this week shows nothing', (await none.locator('.pg-ach-week').textContent()).trim() === '');
   },
 
+  async lastplayed(t) {
+    // Each Arcade row says when its game was last played; an unplayed game shows nothing. A play sets today's day.
+    const page = await t.page({ seed: { arcade: { best: { whack: 9 }, plays: 1, counts: { whack: 1 }, recent: { whack: [9] }, xp: 0, lastPlayed: { whack: '2026-11-20' } } } });
+    await open(page, t.base, '#/arcade');
+    t.check('a game last played on Nov 20 says so', (await page.locator('tr[data-id="whack"] .arcade-last').textContent()).trim() === 'Last played Nov 20', await page.locator('tr[data-id="whack"] .arcade-last').textContent());
+    t.check('an unplayed game shows no last-played line', (await page.locator('tr[data-id="catch"] .arcade-last').count()) === 0);
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    await page.evaluate(async () => { const m = await import('/js/store.js'); m.recordArcade('catch', 1, 10); });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const want = `Last played ${months[d.getMonth()]} ${d.getDate()}`;
+    t.check('a play sets its game to today', (await page.locator('tr[data-id="catch"] .arcade-last').textContent()).trim() === want, `${want} (${today})`);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
