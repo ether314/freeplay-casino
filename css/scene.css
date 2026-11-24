@@ -487,3 +487,14 @@ html .hl-calls { margin-top: 12px; }
   .art img.sym { max-width: 29cqi; }
   .art img.sym.c { max-width: 34cqi; }
 }
+
+/* Dice Race (games lane): each lane is a name, a progress track and a total. Before these rules the lane had no styles, so the name, the
+   track (zero height, so invisible) and the total stacked as plain text, left of centre. The fill's width is set in dicerace.js (0 to 100%). */
+.dr-race .dr-lane { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) 2.2rem; align-items: center; gap: 10px; }
+.dr-race .dr-name { font-family: var(--display); font-weight: 700; letter-spacing: 0.06em; color: var(--gold2); text-align: left; }
+.dr-race .dr-track { height: 12px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line); overflow: hidden; }
+.dr-race .dr-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #b87a1a, #ffd24a); transition: width 0.4s ease; }
+.dr-race .dr-lane:last-child .dr-fill { background: linear-gradient(90deg, #5a2a8a, #b98cff); }
+.dr-race .dr-total { font-family: var(--display); font-size: 1.25rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+/* Sum to Ten: the running total sits under the tiles, centred like the rest of the stage (it had been flush left) */
+.game .st-total { text-align: center; }

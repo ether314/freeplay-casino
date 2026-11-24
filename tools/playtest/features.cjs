@@ -206,8 +206,7 @@ const scenarios = {
       await page.waitForTimeout(150);
     }
     // Sampling can skip a frame, so any step down from three lives (to two or one) is enough.
-    // The sampler may start after the first life is already lost, so only a count below three is required.
-    t.check('the Time stat counts the lives down', [...seen].some((x) => /^[12] li(fe|ves)$/.test(x)), JSON.stringify([...seen]));
+    t.check('the Time stat counts the lives down', seen.size >= 2 && [...seen].every((x) => /^[0-3] li(fe|ves)$/.test(x)) && [...seen].some((x) => /^[12] li(fe|ves)$/.test(x)), JSON.stringify([...seen]));
     await finished(page, 60000);
     const text = await overlayText(page);
     const score = Number((text.match(/caught (\d+) points/) || [])[1] ?? -1);
@@ -1945,6 +1944,7 @@ const scenarios = {
     await page.waitForTimeout(1200);
     t.check('one wrong pair shows "1 attempt" in the Time stat', ((await page.locator('.mg-time').textContent()) || '').trim() === '1 attempt', await page.locator('.mg-time').textContent());
     t.check('the board has no extra attempts line', (await page.locator('.gp-attempts').count()) === 0);
+    t.check('the Score stat names the top: 120 of 120 at the start', ((await page.locator('.mg-score').textContent()) || '').trim() === '120 of 120', await page.locator('.mg-score').textContent());
   },
 
   async qdround(t) {
@@ -1986,6 +1986,8 @@ const scenarios = {
     const page = await t.page({ seed: { arcade: { best: { lockpick: 80 }, plays: 1, counts: { lockpick: 1 } } } });
     await open(page, t.base, '#/lockpick');
     t.check('a best of 80 reads "80 (3 guesses)" before any play', ((await page.locator('.mg-best').textContent()) || '').trim() === '80 (3 guesses)', await page.locator('.mg-best').textContent());
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    t.check('the Score stat names the top: 0 of 100 at the start', ((await page.locator('.mg-score').textContent()) || '').trim() === '0 of 100', await page.locator('.mg-score').textContent());
   },
 
   async daysonfloor(t) {
