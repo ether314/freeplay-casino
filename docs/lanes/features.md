@@ -71,6 +71,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Decisions
 
+- XP pace left as it is (2026-11-24). A table round pays 1 XP, so at the 300-round cap a heavy day pays 300 XP from rounds
+  alone, and a heavy profile reaches level 10 in 4 days (`tools/playtest/xp-pacing.cjs`). The alternative: pay rounds at a
+  fraction of an XP, or cap the round XP a day. Not changed: the pace is the owner's call, and the numbers are on record.
 - `grantExtraCoins` is deleted, not kept behind a flag. CLAUDE.md leaves instant refills out, and nothing calls the function.
 - A damaged saved `nextRoundCap` means "no pending change", not 0. Rejected: clamping it to the 10-round minimum, which would
   cap a player at a limit they never set.
@@ -171,6 +174,11 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- XP pacing simulator (test-only, no game change): `tools/playtest/xp-pacing.cjs`. It plays one ordinary day through the store
+  (40 rounds, the bonus, the chest, the challenge, four arcade plays with the pick), and checks that the XP added equals the sum
+  of its sources (255 on the seeded day). It then prints days to levels 5, 10 and 20 for light, typical and heavy days: light
+  135 XP a day (level 10 in 15 days), typical 195 (11 days), heavy 645 (4 days). Proved on purpose: stopping the challenge reward
+  made the check fail (237 added against 267). The pace itself is left as it is (see Decisions).
 - Stats order and session XP check (test-only, no game change): `progress-check.cjs` (39 checks, all passing). Games list most
   played first (rounds, then wagered: keno, dice, slots in the seeded case), the chip ledger lists the newest entry first, and
   `sessionXp` counts only the XP earned since the store loaded (it is 0 after a fresh load). Proved on purpose: reversing the
@@ -299,6 +307,8 @@ Each item is one cycle and names the check that proves it.
 - Perfect drops in the header: Stack Tower's Time stat counts the perfect drops (`js/minigames/stack.js`). Checked by
   `features.cjs` (stackperfect) and the layout audit (clean, 263 game screens and the lobby). Full check: 456 checks pass.
   The High Striker scenario can still fail once under a parallel run (its swing timing); it passes alone and in the rerun.
+  Not reproduced on 2026-11-24: 38 more runs of the scenario, 12 with four at once, 24 with eight at once, and 2 with nine
+  scenarios at once, all passed. The flake stays on record; the timing is not changed without a failure to prove a fix.
 - Swing in the header: High Striker's Time stat reads "Swing N of 5" (`js/minigames/strike.js`). Checked by `features.cjs`
   (strike) and the layout audit (clean, 263 game screens and the lobby). Full check: 453 checks pass after this change.
 - Rounds in the header: Gem Echo and Quick Draw name the round in the Time stat (`js/minigames/echo.js`,
