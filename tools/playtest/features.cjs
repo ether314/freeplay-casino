@@ -996,6 +996,18 @@ const scenarios = {
     t.check('the lobby card says "12 days on the floor."', line === '12 days on the floor.', line);
   },
 
+  async weekheader(t) {
+    // The This week heading carries the week's total plays: seeded week plays of 3 and 1 read "This week (4)"; a fresh week reads "This week (0)".
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, xpClaimed: 0, games: ['whack', 'stack'], plays: { whack: 3, stack: 1 }, claimed: [] } } });
+    await open(page, t.base, '#/arcade');
+    const head = async () => ((await page.locator('th[data-sort="week"] button').textContent()) || '').trim();
+    t.check('the This week heading totals the week', (await head()) === 'This week (4)', await head());
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/arcade');
+    t.check('a fresh week reads "This week (0)"', ((await fresh.locator('th[data-sort="week"] button').textContent()) || '').trim() === 'This week (0)');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];

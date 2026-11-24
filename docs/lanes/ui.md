@@ -727,6 +727,34 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    of 263 name their game. return-text `--lobby`: 0 mismatches; the same 12 screens state no return for their tile. Check, as written (kept): `name-check.cjs`, `title-check.cjs` and `return-text.cjs --lobby` are run once;
    each count is written in the log. A mismatch on a new route is fixed in the game's file (copy only), named in the commit, or recorded for its lane.
 
+## Section 118 backlog (2026-11-24: how responsive the lobby is while it loads, now that it lists 263 games: the long main-thread tasks, the size of the page in DOM nodes, and when the first tile is on screen; all three done, the long tasks handed to the art lane)
+
+1. **DONE 2026-11-24, handed on: long tasks at load.** Lobby: 5 tasks over 50 ms, the longest 2,015 ms, 2,198 ms blocked in total; Dice: none; Gem Rush 3D:
+   8 tasks, longest 2,100 ms. A profile of the lobby load: 2,614 ms is native time (`(program)`: WebGL work for the 3D hero in this container, which draws in
+   software), against about 330 ms of JavaScript (the three.js first use, 176 ms, and the route, 156 ms). With WebGL turned off the lobby's longest task is
+   198 ms (148 ms blocked) and none is over 200 ms. So the cost is the 3D hero's rendering, not the tiles; a real GPU will be far less, not measured here.
+   The 3D hero is the art lane's (`js/hero3d.js`, `js/three-kit.js`); the UI lane makes no change. Check, as written (kept): a script at 390 by 844 px loads the lobby, Dice and Gem Rush, and counts the
+   `longtask` entries (over 50 ms) and their total blocked time. The counts are written here; any single task over 200 ms is printed with its start time,
+   and a fix is in the file that does the work (the UI lane's own first).
+2. **DONE 2026-11-24, no change: the size of the page.** The lobby has 5,047 DOM elements (269 tiles, 4,635 of them inside tiles, 196 images, 2
+   canvases), under the 10,000 limit; Dice 142 and Gem Rush 3D 141. Check, as written (kept): the number of DOM elements on the lobby and on one game screen after load is written here, with the number of
+   tile images. A count over 10,000 elements is noted with what makes it; the fix, if one is needed, is a lazy render of the tiles (UI lane, `js/lobby.js`).
+3. **DONE 2026-11-24, no change: when the first tile is on screen.** The first `.tile` is inserted into the page at 711, 572 and 608 ms (median 608 ms).
+   Check, as written (kept): the time from navigation to the first `.tile` in the viewport (three runs, median) is written here.
+
+## Section 119 backlog (2026-11-24: the review line in REVIEW.md brought up to the current route list, then two watch items on what the other lanes can change, each re-measured when they merge; take them in order)
+
+1. **DONE 2026-11-24: REVIEW.md's landscape line on the current list.** The line now gives 524 screens, 494 with the main action below the viewport, and the lobby's
+   first tile at 1129 px (844 by 390) and 1519 px (667 by 375). It stays an unchecked person check.
+2. **WATCH, reading 1 (2026-11-24, after main moved): the lobby's long tasks.** 4 tasks over 50 ms, the longest 2,315 ms, 2,493 ms blocked in total, against the
+   baseline of 5, 2,015 ms and 2,198 ms: the same order, within run-to-run noise. No change. Check, as written (kept): `probe-long` style, a script that loads the lobby at 390 by 844 px and
+   counts the `longtask` entries over 50 ms and the longest. The numbers from section 118 (5 tasks, the longest 2,015 ms, with WebGL) are the baseline; a rise
+   in the count or the longest task is written here with the merge that caused it.
+3. **WATCH, not yet read: the blackjack layout shift.** The baseline stands at 0.205 (section 115). It is read again when the games lane's table changes
+   merge. Check, as written (kept): the layout-shift total on a fresh load of `blackjack` at
+   390 by 844 px. The baseline is 0.205 (the table switches from flat to 3D, about 0.76 s); when the games lane reserves the 3D height, the total falls
+   below 0.1, and the drop is written here.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1258,7 +1286,15 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
    any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a measurement or
    recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from `firsttail`.** DONE 2026-11-24 (coinpattern, coinpatternboost, firsttailboost, walk, walkboost, wheel): clean. The printed cursor is `wheel`. Check, as written: the same bar at desktop width, with the same measures first.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). The last full run was clean on the merged tree.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). DONE 2026-11-24: ALL clean on the current tree (layout 265 screens, contrast 534, keyboard 266; DONE exit=0), run alone in the background.
+
+## Laps backlog 6 (2026-11-24: the laps continue from `wheel`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `wheel`.** Check: `shots --after wheel --count 6 --widths 390 --out <scratchpad>/lap62`; each first screen looked at;
+   any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a measurement or
+   recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). The last full run was clean on the current tree.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -1285,6 +1321,10 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 119 item 1 done; item 2 watch reading 1 (lobby long tasks: same order as the baseline). Item 3 waits for the games lane's table change, which this lane does not control. Every open item left is a re-measure that depends on other lanes' merges; no new UI-lane work is open.
+- 2026-11-24: Section 118 closed (shipped as e32ffa48). Section 119 written: REVIEW.md's landscape line brought up to date (524 screens, 494 below, lobby tile at 1129 px); two watch items (the lobby's long tasks after art merges; the blackjack shift after games merges).
+- 2026-11-24: Section 118 done: lobby long tasks 2.2 s blocked, almost all the 3D hero's WebGL in this software renderer (without WebGL, the longest task is 198 ms; handed to the art lane); DOM 5,047 elements; first tile at a median of 608 ms. Section 119 next.
+- 2026-11-24: Section 117 closed (shipped as 17c2872c). Section 118 written (long tasks at load, DOM size, time to the first tile). Starting item 1.
 - 2026-11-24: Section 117 done: full smoke over every route, no page or console errors (264); full audit clean (layout 263, contrast 530, keyboard 264); names 263 of 263, titles 263 of 263, lobby returns 0 mismatches. Section 118 next.
 - 2026-11-24: Section 117 item 1 done: the full smoke over the lobby and all 263 routes has no page or console errors. Item 2 (the full audit) is running in the background.
 - 2026-11-24: Section 116 closed (shipped as 33858183). Section 117 written (a full smoke over every route for page errors; the full audit; names and returns on the current list). Starting item 1 in the background.
@@ -1529,6 +1569,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
 - 2026-11-24: the laps block (formerly 'Section 109 backlog' here) is not numbered now: another session closed its own Section 109 (landmarks, toasts) and is at Section 112. The laps start from `dicethirteenboost`.
 - 2026-11-24: laps 4 items 1 and 2 done: the phone lap from doublesboost (six screens, clean; printed cursor topcardboost) and the desktop lap from topcardboost (six screens, clean; printed cursor nosixboost). Item 3 (a full audit alone) is due after the next pair of laps, which start from `nosixboost`.
+- 2026-11-24: full audit alone on the current tree: ALL clean (layout 265, contrast 534, keyboard 266; DONE exit=0). Laps backlog 6 written (from `wheel`).
 - 2026-11-24: laps 5 items 1 and 2 done: the phone lap from rps (six screens, clean; printed cursor firsttail) and the desktop lap from firsttail (six screens, clean; printed cursor wheel). The next pair starts from `wheel`.
 - 2026-11-24: full audit alone on the merged tree after the lobby fix: ALL clean (layout 263, contrast 530, keyboard 264; DONE exit=0). Laps backlog 5 written (from `rps`).
 - 2026-11-24: laps 4 continued: the phone lap from nosixboost (six screens, clean; printed cursor pickrank) and the desktop lap from pickrank (six screens, clean; printed cursor rps). The lobby audit (--quick) is clean on the merged tree after the incident. A full audit runs alone next, to confirm the whole tree.
