@@ -45,8 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Continue on the Arcade page.** The Arcade page links to the mini-game played last, with its best, as the lobby card
-      does. Check: a seeded `lastGame` of `dig` shows a link to `#/dig` reading "Continue: Gem Dig · best 90"; none shows nothing.
 - [ ] **Achievements on the Arcade page.** The Arcade page says how many achievements are unlocked, linking to the Progress
       page. Check: three seeded unlocks show "3 of 26 achievements"; the link goes to `#/progress`.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -104,6 +102,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Continue on the Arcade page: a line under "Try next" links to the last mini-game played, with its best
+  (`js/features/arcade.js`). Checked by `features.cjs` (arcadecontinue). Full check: 324 checks pass after this change.
 - Arcade week: a weekly challenge for five different mini-games (`js/features/weekly.js`, `games` in the store's week).
   Checked by `features.cjs` (arcadeweek; the weekly rotation checks expect seven). Full check: 322 checks pass after this
   change. Date-dependent first-play and session-recap checks now use games that are not today's pick.
