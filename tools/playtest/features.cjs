@@ -1474,6 +1474,25 @@ const scenarios = {
     t.check('the other groups show none, Floor out of 11', line.includes('Floor 0 of 11') && line.includes('Daily 0 of 5') && line.includes('Weekly 0 of 1'), line);
   },
 
+  async picktile(t) {
+    // Only today's pick tile carries the "Today's pick" pill, on its picture, and the pill sits inside the picture.
+    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const pick = pickModule.dailyPickId(today);
+    const page = await t.page();
+    await open(page, t.base, '#/');
+    const tagged = await page.locator('a.tile .tile-pick').evaluateAll((els) => els.map((e) => e.closest('a.tile').getAttribute('href')));
+    t.check('only today\'s pick tile carries the pill', JSON.stringify(tagged) === JSON.stringify([`#/${pick}`]), JSON.stringify(tagged));
+    const inside = await page.evaluate((id) => {
+      const tile = document.querySelector(`a.tile[href="#/${id}"]`);
+      const pill = tile.querySelector('.tile-pick').getBoundingClientRect();
+      const frame = tile.querySelector('.tile-frame').getBoundingClientRect();
+      return pill.left >= frame.left && pill.right <= frame.right && pill.top >= frame.top && pill.bottom <= frame.bottom;
+    }, pick);
+    t.check('the pill sits inside the picture', inside);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');

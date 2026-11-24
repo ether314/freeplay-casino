@@ -213,6 +213,7 @@ or with `python3 -m http.server 8082`. Then work through the list above and upda
 
 ## Gem Rush: sound and the machine (for a person to listen and look)
 
+- [ ] Gem Rush paytable at 390 x 844 (the ui lane's modal): the Close button overlaps the last line of the note under the table ("Any single session swings..."), so that line is cut off. Found by the art lane, 2026-11-24. The table itself is whole.
 - [ ] Gem Rush at 1280 x 800 after a win: the page scrolls to the cabinet and the app's sticky header covers the top symbol row (found by the art lane's glare QA, 2026-11-24). The fix belongs to the ui lane's header, not to the machine art.
 
 - [ ] Gem Rush (the first slot in the lobby) on a real speaker or headphones: the ratchet while the reels turn, a different knock as each reel stops, the gem ring and the win sting by size, the star's sparkle, the crown's fanfare. The three tunes (Gem Rush Anthem, Crown Rush, Jackpot Swing) each play on a fresh visit to Gem Rush. Nothing here was listened to by the agent that wrote it.

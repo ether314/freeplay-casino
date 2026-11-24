@@ -36,26 +36,14 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 16 backlog (each item names its check; take them in order)
+## Section 18 backlog (each item names its check; take them in order)
 
-1. **Keyboard at 1440 px.** Check: `node tools/ui/audit.cjs keyboard --widths 1440 --report FILE` is clean, or each finding is fixed.
-1. **Review lap 14 from `vaultrush`** DONE 2026-11-24: six screens at 390 px (blackjack, crash, roulette, Gem Rush Boost, Vault Rush
-   Boost 3D, dice). Found and fixed: the slot title plaques wrapped to two lines and sat left-aligned in their gold frames
-   (Cinzel is wider than the old face). `.plaque` is now `text-align: center` (`css/app.css`); both plaques checked at 390 px.
-2. **The hero coin on phones (the luxury backlog, item 2).** DONE 2026-11-24: with the 3D hero loaded (4 s), the coin is clear of
-   every word at 320, 360, 390 and 1280 px and sits inside the card, checked on screenshots. Measured: the canvas box overhangs the
-   card by up to 16 px and the card's `overflow: hidden` clips that empty part; the coin itself does not reach the edge. No change.
-3. **All audits at the default widths.** DONE 2026-11-24: `audit all` is clean (layout 228 screens, contrast 458, keyboard 229;
-   report ends `DONE exit=0`). The one earlier layout finding (Both Big at 390 px) did not come back: treated as a timing flake.
+1. **Review lap 19 from `craps`** (the same check as the standing item 2: `shots --after craps --count 6`).
+2. **Review lap 20 after lap 19** (the same check, from the cursor that lap 19 prints).
+3. **All audits at the default widths.** Check: `node tools/ui/audit.cjs all --report FILE` (about eight minutes, in the
+   background) is clean, or each finding is fixed.
 
-Review cursor: vaultboost
-1. **Review lap 16 from `gluttony`** (the same check as the standing item 2: `shots --after gluttony --count 6`).
-2. **Slot taglines on phones.** Check: at 390 px the tagline under the reels ("Match 3 or more on any of 10 lines.") does not
-   leave "lines." alone on its last line on the sin slots (`shots --ids envy,sloth --widths 390`). Fix with `text-wrap:
-   balance` on that element in `css/app.css`, found by its class in the slot's markup.
-3. **Contrast at 1440 px.** Check: `node tools/ui/audit.cjs contrast --widths 1440 --report FILE` is clean, or each line is fixed.
-
-Review cursor: chuckaluck
+Review cursor: craps
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -132,10 +120,21 @@ Review cursor: chuckaluck
    `measureTaps` takes an optional `selectors`, the old callers are unchanged). It found the progress card's "Today's pick" link at
    39 px (320 px) and 20 px (390 px): `.pg-card a.pg-pick` is now a 44 px flex row. Negative control: without the ENTER rule the check
    reports 235 buttons at 42 px at both widths. Full layout audit clean on 235 game screens and the lobby.
-2. **Tile info panels line up in a row at 320 px.** Check: in each row of tiles, the info panels have the same height and their ENTER
-   buttons share a top edge (measured on all rows at 320 and 1280 px).
-3. **Focus rings on the filter chips and the sound button at 1280 px.** Check: Tab to a filter chip and to the sound button; the
-   focus-visible outline is at least 2 px and contrasts with the brass chip and the dark top bar (measured and screenshotted).
+2. **Tile info panels line up in a row at 320 px.** DONE 2026-11-24: measured on every row at 1280 px (79 rows, 3 tiles each in most):
+   one info height and one ENTER offset per row. At 320 px each tile is its own row, so the check holds trivially. No change.
+3. **Focus rings on the filter chips and the sound button at 1280 px.** DONE 2026-11-24: the selected chip's ring was the same brass as
+   its border, so it did not read as focus. An older `.filter:focus-visible` rule (`css/app.css`, later in the file, same specificity)
+   overrode a first attempt. It is now a 2px white ring at a 3px offset. The sound button's 3px brass ring already reads clearly.
+
+## Section 18 backlog (2026-11-24: the copy and the small type on phones; take them in order)
+
+1. **Small caps on the lobby labels at 320 px.** Check: the Cinzel labels ("MEMBERS' SALON", "TODAY'S FEATURE", the filter chips) are at
+   least 11 px at 320 px (the phone rule for `.hero-eyebrow` is 10 px today; measured) and each fits on one line, or wraps to a
+   balanced pair without a lone word.
+2. **Balance and bet numbers in Cinzel.** Check: the ₿ amounts in the top bar and on the bet line render at a size that reads at a
+   glance at 320 px (at least 16 px) and do not clip (measured with scrollWidth against clientWidth).
+3. **The sound panel's text.** Check: the "Music" and "Sound effects" labels and the volume readout are at least 12 px at 320 px, and
+   the panel stays inside the screen at 320 px (measured).
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -152,6 +151,9 @@ Review cursor: chuckaluck
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 18 (baccarat, craps, horses, horsesboost, sicbo, threecard; 390 px): clean, except Sic Bo's bet labels: "Small 4–10" broke after the dash (`.sb-bet { white-space: nowrap }`, `css/app.css`). Cursor moved to `craps`. Keno (section 17 item 2, done): on phones the count has its own line and Quick pick and Clear share the line below (`.kn-top > :first-child`, phone rule). Your numbers at 320 px (section 17 item 3, done): fits, nothing clipped; the session figure kept "₿0.00 · 0 rounds" on one line with a non-breaking space in the shared `js/main.js` line (one character). Section 17 done; section 18 written.
+- 2026-11-24: Section 17 done: the info panels line up in every row at 1280 px; the filter chip's focus ring is now a white 2px ring at a 3px offset (an older rule later in `css/app.css` had overridden the first attempt). Layout audit clean on 236 game screens and the lobby. Section 18 written (small caps, balance numerals, the sound panel at 320 px).
+- 2026-11-23: Keyboard at 1440 px clean (237 screens; section 16 item 1, done). Section 16 done; section 17 written.
 - 2026-11-24: Section 17 item 1 done: the audit now checks the lobby's tap targets at 320 and 390 px (it had none). It found the Today's pick link at 20 to 39 px, now 44 px. Negative control confirmed. Layout audit clean on 235 game screens and the lobby.
 - 2026-11-23: Review lap 17 (chuckaluck, dragontiger, keno, mines, plinko, scratch; 390 px): clean. Cursor moved to `chuckaluck`. Lockpick's lock digits (section 16 item 2, done): the digit boxes showed above the intro card at 390 and 1024 px; `.mg-stage:has(> .mg-overlay:not([hidden])) .lp-digit { visibility: hidden }` hides them while the card is open. Quick audit and contrast clean on Lockpick at 320 and 390 px.
 - 2026-11-24: Section 16 done. The lede measured at 49 and 21 characters per line (no change). The COLLECT button is a full-width brass plate, 46 px, one line at 320 and 390 px (seeded claim). The tile ENTER buttons were 42 px at 320 px and are now 44 px on phones (`css/app.css`); the tap audit only measures at 390 px, which is why it missed them. Layout audit clean on 234 game screens and the lobby. Section 17 written (the tap audit at 320 px first).

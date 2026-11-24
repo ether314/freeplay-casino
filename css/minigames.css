@@ -808,6 +808,20 @@
   font-weight: 600;
 }
 /* A mini-game's best score, on the bottom-left of the tile's picture (the badge is top-left). */
+.tile-frame .tile-pick {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(7, 4, 26, 0.82);
+  color: #ffe28a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
 .tile-frame .tile-best {
   position: absolute;
   left: 10px;
