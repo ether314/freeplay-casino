@@ -825,6 +825,16 @@ const scenarios = {
     t.check('Whack-a-Gem still shows "Best 42"', ((await pill('whack')) || '').trim() === 'Best 42', await pill('whack'));
   },
 
+  async latestarcade(t) {
+    // The Arcade page names the newest unlocked arcade achievement; a new player has none to name.
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/arcade');
+    t.check('a new player has no latest arcade achievement', ((await fresh.locator('.arcade-latest').textContent()) || '').trim() === '');
+    const seeded = await t.page({ seed: { achievements: { 'whack-30': 1000 } } });
+    await open(seeded, t.base, '#/arcade');
+    t.check('the arcade unlock shows as Latest', ((await seeded.locator('.arcade-latest').textContent()) || '').trim() === 'Latest: Quick hands.', await seeded.locator('.arcade-latest').textContent());
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
