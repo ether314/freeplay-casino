@@ -74,9 +74,6 @@ Each item is one cycle and names the check that proves it.
       seeded week plays summing to 4 show that heading; a fresh week shows "This week (0)".
 - [ ] **Dash for no plays this week.** A row's This week cell reads "—" when the game has no plays this week, not "0". Check:
       an unplayed game's This week cell reads "—"; a game with three plays reads "3".
-- [ ] **The result overlay names the pick bonus.** When a game played today's pick pays its bonus, the result line adds
-      "Today's pick: +10 XP." Check: the Stack Tower result for a pick play that drops off target shows that line; a second play
-      of the same day does not.
 - [ ] **The pick note on Gem Pairs' and Quick Draw's results.** Their result lines add `pickNote(r)` from `js/minigames/frame.js`,
       as Stack Tower's does. Check: with the clock set to a day Gem Pairs is the pick, a perfect run's result reads "Today's
       pick: +10 XP."; the same for Quick Draw on its day.
@@ -131,6 +128,10 @@ Each item is one cycle and names the check that proves it.
 
 ## Blocked
 
+- Layout audit (`node tools/ui/audit.cjs`): refused permission by the auto-mode classifier in this session (2026-11-24),
+  so no change that alters a screen can be checked here. Every remaining backlog item except the recurring smoke run
+  changes a screen. Unblock: run the audit from a session where it is allowed (or grant the Bash permission), then ship
+  the pick notes (commit 4901aab, reverted on the lane branch) and the backlog items that need the audit.
 - The pick note on Gem Pairs' and Quick Draw's results (commit 4901aab, reverted on the lane branch so it does not reach
   `main` unaudited; re-apply once the layout audit can run; `pickNote` in `js/minigames/frame.js` stays on `main` with Stack Tower). The features check passes (476 checks, including `pickgames`). The layout audit
   could not be run in this session: the permission for it was refused. Not on `main` yet: it needs the audit and a smoke
@@ -167,6 +168,10 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- The result overlay names the pick bonus: "Today's pick: +10 XP." once after a pick play (`js/minigames/frame.js`, `takePickXp` in `js/store.js`). Checked by `features.cjs` (pickoverlay)
+- Lifetime counters in the progress file: the export carries `stats` and the import takes the larger value for each
+  counter (`js/store.js`). Checked by `features.cjs` (transfer). Full check: 473 checks pass after this change. No layout
+  change, so no audit was needed for this one.
 - The pick bonus on the result: Stack Tower's result names "Today's pick: +10 XP." on the day it is the pick
   (`pickNote` in `js/minigames/frame.js`, used in `js/minigames/stack.js`). The other games' results are not changed yet
   (a follow-up if wanted). Checked by `features.cjs` (stackpick) and the layout audit (clean, 273 screens and the lobby).

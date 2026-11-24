@@ -442,12 +442,13 @@ const scenarios = {
     await page.locator('.modal button', { hasText: 'Reset progress' }).click();
     await page.waitForTimeout(300);
     t.check('reset cleared the XP', (await state(page)).xp === 0);
-    const tampered = { ...exported, balance: 999999, roundCap: 2000, breakUntil: Date.now() + 1e9, realityMinutes: 0 };
+    const tampered = { ...exported, balance: 999999, roundCap: 2000, breakUntil: Date.now() + 1e9, realityMinutes: 0, stats: { ...exported.stats, days: 6, picks: 4, chests: 3, chestXp: 96 } };
     fs.writeFileSync(path.join(t.scratch, 'progress-tampered.json'), JSON.stringify(tampered));
     await page.locator('input[type=file]').setInputFiles(path.join(t.scratch, 'progress-tampered.json'));
     await page.waitForTimeout(400);
     const st = await state(page);
     t.check('import restores XP, achievements and bests', st.xp === xpBefore && !!st.achievements['first-round'] && st.arcade.best.whack === 42 && st.games.dice.rounds === 7, JSON.stringify({ xp: st.xp, want: xpBefore, a: Object.keys(st.achievements), best: st.arcade.best }));
+    t.check('the lifetime counters come back from the file: days on the floor, picks, chests', st.stats.days >= 6 && st.stats.picks >= 4 && st.stats.chests >= 3 && st.stats.chestXp >= 96, JSON.stringify({ days: st.stats.days, picks: st.stats.picks, chests: st.stats.chests, chestXp: st.stats.chestXp }));
     t.check('a file with a changed balance and limits changes none of them', st.balance === 4200 && st.roundCap === 150 && st.breakUntil === 0 && st.realityMinutes === 30, JSON.stringify({ b: st.balance, cap: st.roundCap, brk: st.breakUntil, rc: st.realityMinutes }));
 
     // A second import never lowers anything, and a non-progress file is refused.
@@ -1017,6 +1018,27 @@ const scenarios = {
     const cell = (id) => page.locator(`tr[data-id="${id}"] td.num`).nth(2).textContent();
     t.check('a game with three plays this week reads "3"', ((await cell('whack')) || '').trim() === '3', await cell('whack'));
     t.check('an unplayed game this week reads a dash', ((await cell('catch')) || '').trim() === '—', await cell('catch'));
+  },
+
+  async pickoverlay(t) {
+    // A result overlay names the pick bonus once: after a pick play it says "Today's pick: +10 XP.", and the next result does not repeat it.
+    const page = await t.page();
+    await open(page, t.base, '#/stack');
+    const out = await page.evaluate(async () => {
+      const f = await import('/js/minigames/frame.js');
+      const st = await import('/js/store.js');
+      const p = await import('/js/features/pick.js');
+      const fr = f.frame({ title: 'T', rules: 'r' });
+      document.body.append(fr.el);
+      st.recordArcade(p.dailyPickId(st.today()), 1, 10);
+      fr.show('Result', 'You scored 1.', []);
+      const first = fr.el.querySelector('.mg-pick')?.textContent || '';
+      fr.show('Again', 'You scored 1.', []);
+      const second = fr.el.querySelector('.mg-pick')?.textContent || '';
+      return { first, second };
+    });
+    t.check('a pick play names its bonus on the result', out.first === "Today's pick: +10 XP.", JSON.stringify(out));
+    t.check('the next result does not repeat it', out.second === '', JSON.stringify(out));
   },
 
   async variety(t) {
