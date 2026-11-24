@@ -5,9 +5,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 ## Art lane: the 3D game tables are sharp on 3x phones
 
-- On a 3x phone the 3D tables (Gem Rush 3D and HD, Vault Rush and its Boost) were drawn at 2x and scaled up, so they looked soft. They are drawn at 3x now: the stage limit is 700,000 device pixels, up from 300,000. The three 358 px tables (Roulette, its Boost and Blackjack) stay at 2x: at 3x they would cost about 2.25 times the pixels of the others, so that is a deliberate trade, and the limit is one number in `js/three-kit.js`.
-- Cost: the tables draw about 2.25 times as many pixels on a 3x phone. This was not measured on a phone; headless rendering cannot say. An old 3x phone is the thing to watch.
-- Checked: `check-sharpness.cjs --dpr=3` across all 260 routes: the four tables are no longer soft, and the three accepted ones are listed. The quick guard run passes all 10 guards. The 2x sweep is unchanged and clean.
+- On a 3x phone the 3D tables (Gem Rush 3D and HD, Vault Rush and its Boost, Roulette and its Boost, Blackjack) were drawn at 2x and scaled up, so they looked soft. They are drawn at 3x now, all seven tables: the stage limit is 1,200,000 device pixels, up from 300,000 (Roulette, its Boost and Blackjack are the 358 px ones). Blackjack's felt was visibly soft by eye at 3x, so it is included. A stage made before its container was laid out kept the 2x fallback for good: the ratio now follows the stage's size at each resize.
+- Cost: each table draws up to about 2.25 times as many pixels on a 3x phone. This was not measured on a phone; headless rendering cannot say. An old 3x phone is the thing to watch.
+- Checked: `check-sharpness.cjs --dpr=3` across all 260 routes: no soft canvas; the Blackjack crop reads crisp by eye. The quick guard run passes all 11 guards. The 2x sweep is unchanged and clean.
 
 ## Art lane: the Gem Rush lobby tile's velvet is sharper on 3x phones
 
@@ -203,6 +203,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `css/scene.css` (the `.art-bj .mini-card` edge and sheen, at the end of the file).
 - Checked: `node tools/ui/audit.cjs --ids blackjack --widths 320,390` is clean; the contrast audit is clean across 508 screens.
 
+## Art lane: the lobby's symbol tiles fit their art at phone and tablet widths
+
+- On the coin tiles (Coin Match Three, Coin Pattern, Majority Coins, Pick a Coin, Triple Heads, Exactly Two and Cherry Scatter's kin), the three symbols overhung the picture's box by up to 14 px between 481 and 849 px, and by 7 px at 320 px. Their pictures are now capped in the box's own units, so they fit at every width from 320 to 1280 px.
+- Change: `css/scene.css` (the narrow-container rule at the end of the file, the symbol cap in `cqi`).
+- Checked: `tools/playtest/tile-art.cjs` exits 0 at fourteen widths (320, 390, 481, 520, 560, 600, 640, 680, 720, 760, 800, 849, 1024 and 1280 px), 256 tiles each. The coin tile at 320 px reads with its three coins whole.
+
 ## Art lane: the Roulette tiles show a 3D wheel
 
 - The European Roulette and Roulette Boost tiles show a 3D wheel, rendered in Blender (`tools/assets/roulette-wheel.py`, `assets/machine/roulette-wheel.webp`): 37 pockets in the real order, a gold rim and a gold hub. It keeps the flat wheel's size and its hover spin.
@@ -290,6 +296,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - A winning Lucky Seven shows a warm gold halo behind it, the same mechanism as the crown's halo and the star's burst. Built with ImageMagick from the existing seven sprite (`tools/assets/gemrush-seven.sh`, `assets/symbols-3d/webp/seven-halo*.webp`). Only the winning sevens switch; a resting seven is unchanged.
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
+
+## UI lane: keyboard players can skip the header, and the filter tabs answer the arrow keys
+
+- A keyboard player used to press Tab fifteen times before reaching the first game. The first control on the page is now "Skip to games", which appears when it has focus; Enter moves to the first game (on a game screen, to the screen itself).
+- The lobby's filter buttons are tabs: Left and Right move between them and select the one reached, and Home and End go to the first and last.
+- **Change:** `index.html` (the skip button), `js/main.js` (its handler), `js/lobby.js` (the arrow keys), `css/app.css` (the skip button's style).
+- **Checked:** the keyboard audit is clean on 257 screens; the layout audit is clean on 256 game screens and the lobby.
 
 ## UI lane: the lobby's tile rays and hero stop turning with reduced motion
 
@@ -1238,6 +1251,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Marble Race loss:** when your marble finishes second or lower, the race plays a loss sound and the view glows as a loss.
 - **Gem Stack landing sound:** a block that lands plays a coin (the chime still rings every five levels), not the stop thud.
 - **Gem Stack landing:** each block that lands on the tower glows as a win.
+- **Big win banner:** the amount sits above the coin shower, so the coins no longer cross it.
 - **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.
 - **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
 - **Music balance:** Wheel Spin, Your Progress, Pattern Dice and Minefield were too quiet and are raised; Dice Hall, Dice Rally, Vault Heist, Hold and Win and the lobby were too loud and are lowered. Every loop now sits in the same range.
