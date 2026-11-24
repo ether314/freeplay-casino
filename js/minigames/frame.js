@@ -25,7 +25,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     overlay.replaceChildren(
       h('h3', { text: heading }),
       h('p', { text }),
-      pick ? h('p', { class: 'mg-pick muted small', text: `Today's pick: +${pick} XP.` }) : null,
+      ...(pick ? [h('p', { class: 'mg-pick muted small', text: `Today's pick: +${pick} XP.` })] : []),
       h(
         'div',
         { class: 'mg-actions' },
