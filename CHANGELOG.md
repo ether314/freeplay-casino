@@ -763,6 +763,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Coin and card music:** Exactly Two (three coins) plays Heads or Tails, and Face Cards, Odd Three and Rising Three (three cards) play Card Room, instead of Dice Hall.
 - **Hold & Win payout:** when the Hold & Win bonus ends, a coin rattle plays once as the payout lands.
 - **Arcade results:** a win, a loss or a bust now lights the game view, as the casino games do, in the arcade games that have no token payout.
+- **Gem Swap match:** a valid swap that pays glows as a win.
+- **Marble Race loss:** when your marble finishes second or lower, the race plays a loss sound and the view glows as a loss.
 - **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
 - **Music balance:** Wheel Spin, Your Progress, Pattern Dice and Minefield were too quiet and are raised; Dice Hall, Dice Rally, Vault Heist, Hold and Win and the lobby were too loud and are lowered. Every loop now sits in the same range.
 - **Total game music:** the over-or-under, lucky seven and high-total games play a new loop, Total Roll.
