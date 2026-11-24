@@ -496,6 +496,16 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
 
+## UI lane: Dice Race shows two progress lanes; Sum to Ten's total is centred
+
+- **Dice Race (and its boost):** the two lanes had no styles, so "You" and "House" stacked as plain text with their progress bars
+  invisible. Each lane is now a name, a visible track and a total: gold for You, violet for House, and the total on the right.
+- **Sum to Ten (and its boost):** the running total ("Total: 0") sat flush left under the tiles; it is centred now.
+- **Change:** `css/scene.css` (rules for the Dice Race lanes and one for the Sum to Ten total).
+- **Checked:** the race readout measures 340px wide and centred at 390 and 1280px, with each track filling in a scratch run; the Sum to Ten
+  total's text is centred at 195px (390) and 640px (1280); the layout audit is clean on the four routes at 320, 390 and 1280px; the
+  smoke test passes on the four routes and on Pick a Box and Five Card Deal.
+
 ## UI lane: the arcade stat tiles name what they show
 
 - **Fixed:** the middle stat tile of the arcade games was labelled **Time** on all nine games, but on eight of them it holds something

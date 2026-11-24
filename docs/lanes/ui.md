@@ -1318,11 +1318,11 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 7 (2026-11-24: the laps continue from `vaultrush`, the cursor the last desktop lap printed; take them in order)
 
-1. **Review lap at 390 px from `vaultrush`.** Check: `shots --after vaultrush --count 6 --widths 390 --out <scratchpad>/lap64`; each first screen
+1. **Review lap at 390 px from `vaultrush`.** DONE 2026-11-24 (blackjack, blackjackboost, diceclimb, diceclimbboost, sumtoten, sumtotenboost): clean. The Sum to Ten "Total" line sat flush left; it is one of the two faults the desktop lap below found, not this one. The printed cursor is `sumtotenboost`. Check, as written: `shots --after vaultrush --count 6 --widths 390 --out <scratchpad>/lap64`; each first screen
    looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a measurement or
    recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). The last full run was clean on the current tree.
+2. **Review lap at 1280 px from `sumtotenboost`.** DONE 2026-11-24 (dicerace, diceraceboost, newhigh, newhighboost, rollflip, rollflipboost): two faults, fixed in `css/scene.css`. The Dice Race lanes had no styles at all (the name, the track and the total stacked as plain text, and the progress bar had no height, so it was invisible); they are a grid row now, gold for You and violet for House. Sum to Ten's "Total" line sat flush left; it is centred. Measured: the race is centred at 340px, and the total's text is centred at 195px (390) and 640px (1280). The printed cursor is `rollflipboost`. Check, as written: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). This block's full run is next, after the Dice Race change ships.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -1599,6 +1599,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
 - 2026-11-24: the laps block (formerly 'Section 109 backlog' here) is not numbered now: another session closed its own Section 109 (landmarks, toasts) and is at Section 112. The laps start from `dicethirteenboost`.
 - 2026-11-24: laps 4 items 1 and 2 done: the phone lap from doublesboost (six screens, clean; printed cursor topcardboost) and the desktop lap from topcardboost (six screens, clean; printed cursor nosixboost). Item 3 (a full audit alone) is due after the next pair of laps, which start from `nosixboost`.
+- 2026-11-24: laps 7 items 1 and 2 done: the phone lap from vaultrush (six screens, clean; printed cursor sumtotenboost) and the desktop lap from sumtotenboost (six screens; two faults fixed: the Dice Race lanes had no CSS, and Sum to Ten's total sat flush left; printed cursor rollflipboost). The full audit runs next, after this ships.
 - 2026-11-24: full audit alone after the arcade label change: ALL clean (layout 271, contrast 546, keyboard 272; DONE exit=0). Laps backlog 7 written (from `vaultrush`).
 - 2026-11-24: laps 6 item 2 done: the desktop lap from strike (six screens, clean; printed cursor vaultrush). The full audit after the arcade label change runs alone next.
 - 2026-11-24: laps 6 item 1 done: the phone lap from wheel found the arcade stat tile labelled Time on eight games that show other things; fixed with a per-game timeLabel (features lane's folder, labels only, said in the commit). Playtest scenarios for the arcade HUD pass; layout clean on nine games at 320, 390, 1280. The printed cursor is `strike`.
