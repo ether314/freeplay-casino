@@ -36,15 +36,14 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 17 backlog (each item names its check; take them in order)
+## Section 18 backlog (each item names its check; take them in order)
 
-1. **Review lap 18 from `chuckaluck`** (the same check as the standing item 2: `shots --after chuckaluck --count 6`).
-2. **Keno's Clear button on phones.** Check: at 390 px (`shots --ids keno --widths 390`) the Clear button sits on the same row
-   as "0 of 10 picked" and "Quick pick", not alone below them. Fix with a phone rule in `css/app.css` for the keno controls row.
-3. **Your numbers at 320 px.** Check: the "This session" row (the figure and its "rounds" and time) fits its cell at 320 px
-   without a stray wrap, and the dialog stays inside the screen.
+1. **Review lap 19 from `craps`** (the same check as the standing item 2: `shots --after craps --count 6`).
+2. **Review lap 20 after lap 19** (the same check, from the cursor that lap 19 prints).
+3. **All audits at the default widths.** Check: `node tools/ui/audit.cjs all --report FILE` (about eight minutes, in the
+   background) is clean, or each finding is fixed.
 
-Review cursor: chuckaluck
+Review cursor: craps
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -141,6 +140,7 @@ Review cursor: chuckaluck
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 18 (baccarat, craps, horses, horsesboost, sicbo, threecard; 390 px): clean, except Sic Bo's bet labels: "Small 4–10" broke after the dash (`.sb-bet { white-space: nowrap }`, `css/app.css`). Cursor moved to `craps`. Keno (section 17 item 2, done): on phones the count has its own line and Quick pick and Clear share the line below (`.kn-top > :first-child`, phone rule). Your numbers at 320 px (section 17 item 3, done): fits, nothing clipped; the session figure kept "₿0.00 · 0 rounds" on one line with a non-breaking space in the shared `js/main.js` line (one character). Section 17 done; section 18 written.
 - 2026-11-23: Keyboard at 1440 px clean (237 screens; section 16 item 1, done). Section 16 done; section 17 written.
 - 2026-11-24: Section 17 item 1 done: the audit now checks the lobby's tap targets at 320 and 390 px (it had none). It found the Today's pick link at 20 to 39 px, now 44 px. Negative control confirmed. Layout audit clean on 235 game screens and the lobby.
 - 2026-11-23: Review lap 17 (chuckaluck, dragontiger, keno, mines, plinko, scratch; 390 px): clean. Cursor moved to `chuckaluck`. Lockpick's lock digits (section 16 item 2, done): the digit boxes showed above the intro card at 390 and 1024 px; `.mg-stage:has(> .mg-overlay:not([hidden])) .lp-digit { visibility: hidden }` hides them while the card is open. Quick audit and contrast clean on Lockpick at 320 and 390 px.
