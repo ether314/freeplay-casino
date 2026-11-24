@@ -19,7 +19,7 @@ the lane's memory: a new session carries on from them, not from an old conversat
 A scheduled run, or a "continue" from the owner, means "ship the next backlog item", not
 "report status". Every run ends with a real improvement to your lane's files, pushed and
 merged. If your lane looks finished, add backlog items and start the first one. Nothing
-waits on a date or a check-in: only the weekly usage limit at 98% pauses the work (see "Weekly usage limit: stop
+waits on a date or a check-in: only a usage limit (weekly or five-hour) at 98% pauses the work (see "Usage limits: stop
 at 98%" in `docs/lanes/README.md`). See "Every run ships
 work" in `docs/lanes/README.md`.
 

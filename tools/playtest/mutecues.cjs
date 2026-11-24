@@ -50,7 +50,9 @@ server.listen(0, '127.0.0.1', async () => {
       toast.remove();
       await wait(900);
       A.sfx('coins', 16);
-      const coins = await peak(800);
+      let coins = await peak(800);
+      // with sound on, one retry: the rattle is short and its peak has read as low as 0.018 on a busy run
+      if (on && coins < 0.05) { await wait(900); A.sfx('coins', 16); coins = await peak(800); }
       await wait(900);
       return { loop, chime, coins, logged: window.__sfxLog.map((c) => c.name) };
     }, sound);
