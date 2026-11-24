@@ -1,4 +1,4 @@
-// Dice Run Boost: the Dice Run rule with a player-favoured payout: a run pays 8.18:1, for a 102.00% return
+// Dice Run Boost: the Dice Run rule with a player-favored payout: a run pays 8.18:1, for a 102.00% return
 // (tools/simulate-dicerun.mjs).
 import { mountDiceRun } from './dicerun.js';
 import { BOOST_PAY } from './dicerun-math.js';

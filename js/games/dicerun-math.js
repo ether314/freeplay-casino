@@ -2,7 +2,7 @@
 // pays 7.64:1 (the stake back too). Anything else loses. The return is 24/216 × 8.64 = 96.00%, exact.
 // Pure functions only, so tools/simulate-dicerun.mjs can enumerate all 216 rolls.
 export const PAY = 7.64;
-// Player-favoured variant: a run pays 8.18:1, for a 102.00% return: 24/216 × 9.18.
+// Player-favored variant: a run pays 8.18:1, for a 102.00% return: 24/216 × 9.18.
 export const BOOST_PAY = 8.18;
 
 /** True when the three dice are three consecutive values, in any order. */

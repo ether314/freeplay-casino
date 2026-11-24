@@ -49,7 +49,7 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 174: the whole-lobby smoke run after the chip burst and the seal checks, recorded under Smoke runs.
+- Item 178: a loop of its own for Rock Paper Scissors, the one table game with no family.
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -57,7 +57,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and p
 
 ## Checks index (run from the repo root)
 
-One command runs the 37 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 38 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -69,6 +69,9 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `sealpitch.cjs` | `node tools/playtest/sealpitch.cjs` | each sin's seal chime rings its own note: the seven notes are the first seven of PENTA, all different | about 10 s |
 | `chipburst.cjs` | `node tools/playtest/chipburst.cjs` | a 3x round throws a burst of coins, 1.5x and 10x do not, reduced motion throws none, and the coins are gone after 2 s | about 20 s |
 | `sealforce.cjs` | `node tools/playtest/sealforce.cjs` | on each sin machine, a forced spin of three seals and no line rings one chime with that sin's own index, and no other win sound | about 40 s |
+| `repeatrolltrack.cjs` | `node tools/playtest/repeatrolltrack.cjs` | Repeat Roll and its boost start the Dice Hall loop, and it is audible | about 10 s |
+| `lobbybatch.cjs` | `node tools/playtest/lobbybatch.cjs 1 2`, then `2 2` | the whole lobby, in two batches of about 130 routes, each under ten minutes, with no errors (not in the runner: it takes two calls) | about 6 min each |
+| `routetracks.cjs` | `node tools/playtest/routetracks.cjs` | every lobby route starts a music loop, and each route on Velvet Table (the lounge loop) is one of the decided ones (not in the runner: about 3 min) | about 3 min |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -121,6 +124,11 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 - 2026-11-23, after the result pulse (40d7988): the whole lobby, 196 routes, in five foreground batches of 40 at 12 jobs with
   `SMOKE_STRICT=1`: no page or console errors. The fourth full run; the three before it are above and in the changelog.
 - 2026-11-23, after items 144 to 150 (tree at 0d47c22): the whole lobby, 196 routes, five batches at 12 jobs, `SMOKE_STRICT=1`: no errors.
+- 2026-11-24, after the chip burst and the seal checks (tree at f458453): the whole lobby now has 261 routes, not 196. One run of all 261
+  at 12 jobs passed the ten-minute limit (590 s, killed): 225 routes finished with no errors, and the 36 cut off were rerun in a second
+  foreground batch (`SMOKE_JOBS=6`, `SMOKE_STRICT=1`, 209 s, exit 0, 36 clean). Together: 261 routes, 261 clean.
+- 2026-11-24, after item 175 (tree at 75a3f141): the whole lobby, 263 routes, in two calls with `tools/playtest/lobbybatch.cjs`: batch 1
+  of 2, 132 routes clean in 382 s; batch 2 of 2, 131 routes clean in 329 s. Both under ten minutes.
 
 ## Glow pass (headless, about 10 rounds per route, 22 routes)
 
@@ -807,9 +815,31 @@ Open, in order:
     (gem stack, gem swap), so a burst there would be noise; the lottery and marbles wins happen once a round and cannot be forced yet
     (item 94).
 
-174. OPEN: the whole-lobby smoke, after the chip burst (item 172) and the seal checks (171, 173). Check: `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1
-    PROGRESS=<file> node tools/playtest/smoke.cjs` exits 0 with no page error, the result line goes under Smoke runs, and the time is written
-    beside it. Run in the foreground, under ten minutes; if it does not finish, the progress file keeps each route and the rest run in a second batch.
+174. DONE (2026-11-24): the whole-lobby smoke after the chip burst and the seal checks. The lobby has 261 routes now. The first
+    run (12 jobs, strict) was killed at the ten-minute limit with 225 routes clean and 36 cut off; the 36 were rerun in a second batch, exit 0,
+    36 clean. Result under Smoke runs. The one-run check cannot be met any more: item 175 splits the run.
+
+175. DONE (2026-11-24): the whole-lobby smoke in batches. `tools/playtest/lobbybatch.cjs <batch> <of>` reads the lobby's tiles,
+    runs one slice through `smoke.cjs` with `SMOKE_STRICT=1` and `SMOKE_JOBS=12`, and prints a clean count. The lobby is 263 routes: batch 1 of 2
+    (132 routes) passed in 382 s, batch 2 of 2 (131 routes) in 329 s, both exit 0. Each call stays under ten minutes.
+
+
+176. DONE (2026-11-24): Repeat Roll starts the Dice Hall loop. It rolls one six-sided die, so it belongs with the dice games, not with
+    the shared lounge loop it had (no music family matched its name). `js/audio.js`: `repeatroll` joins the Dice Hall family. Check:
+    `tools/playtest/repeatrolltrack.cjs` (both routes report Dice Hall and are audible).
+177. DONE (2026-11-24): every lobby route is decided. `tools/playtest/routetracks.cjs` reads the loop each of the 263 routes starts.
+    37 started Velvet Table (the lounge loop); each now has a family in `js/audio.js` (the FAMILIES rules, with boosts matched too), or a
+    recorded reason to stay: Card Room (Both High, Both Low, Pick a Color, Pick a Rank, and the Face Cards, Odd Three and Rising Three
+    boosts, which item 81's anchors had missed and which played Dice Hall), Poker Face (21 Plus Three, Three of a Color), Heads or Tails
+    (First Tail, Longest Run), Dice Hall (Sum to Ten, Top Die Boost), Pattern Dice (Double Pick, Triple Pick), Coin Rush, the arcade loop
+    (Bingo, Lucky Numbers, Lockpick, Gem Pairs), Lucky Draw (Pick Three of Ten, the keno loop), Vault Heist (Vault Key), Minefield (Mines
+    Boost), Red and Black (Roulette Boost), and Repeat Roll (item 176). Still on Velvet Table, decided: Random Walk and its boost (no family
+    fits a short walk on a ladder) and Rock Paper Scissors and its boost (item 178). The sweep fails on any other route left on Velvet Table.
+    Result: 263 routes, each with a track, no errors; Velvet Table 4 routes, all decided.
+
+178. OPEN: a loop of its own for Rock Paper Scissors (and its boost). It is the last table game on Velvet Table, a hand against the house.
+    Check: a new track in `TRACKS` (`js/audio.js`), the same shape as the others, with its title on `rps` and `rpsboost` through FAMILIES; the
+    `tools/playtest/tracks.cjs --all` band (0.2 to 0.35) passes for it; `tools/playtest/routetracks.cjs` reports it on both routes.
 
 ## Changes to goal
 

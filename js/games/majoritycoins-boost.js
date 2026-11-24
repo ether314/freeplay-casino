@@ -1,4 +1,4 @@
-// Majority Coins Boost: the Majority Coins rule with a player-favoured pay: 1.04:1 profit, for a 102.00% return, exact (tools/simulate-majoritycoins.mjs).
+// Majority Coins Boost: the Majority Coins rule with a player-favored pay: 1.04:1 profit, for a 102.00% return, exact (tools/simulate-majoritycoins.mjs).
 import { mountMajorityCoins } from './majoritycoins.js';
 import { BOOST_PAY } from './majoritycoins-math.js';
 

@@ -22,7 +22,7 @@ export function mount(root, ctx) {
   });
 }
 
-/** Shared by Any Pair (96%) and its player-favoured variant: same coins and rule, different pay and labels. */
+/** Shared by Any Pair (96%) and its player-favored variant: same coins and rule, different pay and labels. */
 export function mountAnyPair(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;

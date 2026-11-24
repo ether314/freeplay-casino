@@ -1,4 +1,4 @@
-// Four Faces Boost: the Four Faces rule with a player-favoured pay: 0.53:1 profit, for a 102.00% return, exact (tools/simulate-fourfaces.mjs).
+// Four Faces Boost: the Four Faces rule with a player-favored pay: 0.53:1 profit, for a 102.00% return, exact (tools/simulate-fourfaces.mjs).
 import { mountFourFaces } from './fourfaces.js';
 import { BOOST_PAY } from './fourfaces-math.js';
 

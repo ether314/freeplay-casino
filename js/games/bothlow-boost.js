@@ -1,4 +1,4 @@
-// Both Low Boost: the Both Low rule with a player-favoured pay: 6.12:1 profit, for a 102.00% return, exact (tools/simulate-bothlow.mjs).
+// Both Low Boost: the Both Low rule with a player-favored pay: 6.12:1 profit, for a 102.00% return, exact (tools/simulate-bothlow.mjs).
 import { mountBothLow } from './bothlow.js';
 import { BOOST_PAY } from './bothlow-math.js';
 

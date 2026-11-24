@@ -1,5 +1,5 @@
-// Same Colour Pair: two cards are dealt face up. Both red or both black pays 0.96:1; otherwise the stake is lost.
-// The colour rule and payout are in samecolor-math.js. tools/simulate-samecolor.mjs checks every pair: 96.0784%.
+// Same Color Pair: two cards are dealt face up. Both red or both black pays 0.96:1; otherwise the stake is lost.
+// The color rule and payout are in samecolor-math.js. tools/simulate-samecolor.mjs checks every pair: 96.0784%.
 import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
@@ -20,13 +20,13 @@ const ghost = () => h('div', { class: 'hl-slot', style: 'width:96px;height:140px
 export function mount(root, ctx) {
   return mountSameColour(root, ctx, {
     pay: PAY,
-    title: 'Same Colour Pair',
+    title: 'Same Color Pair',
     subtitle: 'Two cards · 96.08% return',
     note: 'Two cards. Win if both are red or both are black; a mixed pair loses. The return is 96.08% on average.',
   });
 }
 
-/** Shared by Same Colour Pair (96%) and its player-favored variant: same cards and rule, different pay and labels. */
+/** Shared by Same Color Pair (96%) and its player-favored variant: same cards and rule, different pay and labels. */
 export function mountSameColour(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
@@ -88,18 +88,18 @@ export function mountSameColour(root, ctx, { pay, title, subtitle, note }) {
     if (!won) {
       sfx('lose');
       message.className = 'dice-message lose';
-      message.textContent = 'Mixed colours. Not this time.';
+      message.textContent = 'Mixed colors. Not this time.';
     } else if (isQuietWin(ret, stake)) {
       sfx('click');
       message.className = 'dice-message';
-      message.textContent = `Same colour. ${quietLine(ret, stake)}.`;
+      message.textContent = `Same color. ${quietLine(ret, stake)}.`;
     } else {
       sfx('cashout');
       message.className = 'dice-message win';
-      message.textContent = `Same colour! You win ${fmt(ret - stake)}.`;
+      message.textContent = `Same color! You win ${fmt(ret - stake)}.`;
       if (isRed(c1) === isRed(c2) && ret >= stake * 1.9) {
         coinShower(50);
-        if (ret >= 10 * stake) winBanner('SAME COLOUR', ret - stake);
+        if (ret >= 10 * stake) winBanner('SAME COLOR', ret - stake);
       }
     }
     busy = false;

@@ -2,7 +2,7 @@
 // Of the 2,652 ordered pairs, 650 are both black, so the return is 650/2652 × 3.92 = 96.08%. Pure functions only, so
 // tools/simulate-bothblack.mjs can enumerate every ordered pair.
 export const BOOST_PAY = 3.16;
-// Player-favoured variant: 3.16 is the closest two-decimal pay to 102% (1.02 × 2652 ÷ 650 − 1 = 3.1616), so the return is 101.9608%.
+// Player-favored variant: 3.16 is the closest two-decimal pay to 102% (1.02 × 2652 ÷ 650 − 1 = 3.1616), so the return is 101.9608%.
 export const PAY = 2.92;
 
 /** True for a black card (spades or clubs). A card is 0..51, suit = floor(card / 13). */

@@ -2,7 +2,7 @@
 // loses. Half the coin results and half the faces qualify, so 3 of 12 combinations win: return 3/12 × 3.84 = 96%. Pure functions only, so
 // tools/simulate-tailseven.mjs can enumerate all twelve combinations.
 export const PAY = 2.84;
-// Player-favoured variant: 3.08:1 profit, for a 102.00% return, exact.
+// Player-favored variant: 3.08:1 profit, for a 102.00% return, exact.
 export const BOOST_PAY = 3.08;
 
 /** True for tails with an even face (tails encoded as false in the heads flag). */

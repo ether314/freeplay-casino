@@ -2,6 +2,7 @@
 //   node tools/check-lane.mjs            all checks, including the simulator check (about five minutes)
 //   node tools/check-lane.mjs --quick    the static checks only (blurbs, sound names, free-play balance, music tracks)
 //   node tools/check-lane.mjs --browser  the headless browser checks too (needs Playwright with Chromium; several minutes)
+//   node tools/check-lane.mjs --browser --only=Triple   only the checks whose label contains the text (a run that fits a tool call)
 // Exits 1 when any check fails.
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
@@ -35,8 +36,17 @@ if (browser) {
   checks.push(['Pick a Color and its boost play', playtest('pickcolor.cjs')]);
 }
 
+// --only=<text> runs the checks whose label contains the text, so a long browser run can be split into several calls.
+const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+const only = onlyArg ? onlyArg.slice('--only='.length).toLowerCase() : '';
+const selected = only ? checks.filter(([label]) => label.toLowerCase().includes(only)) : checks;
+if (only && selected.length === 0) {
+  console.log(`no check's label contains "${only}"`);
+  process.exit(2);
+}
+
 let failed = 0;
-for (const [label, file] of checks) {
+for (const [label, file] of selected) {
   try {
     const out = execFileSync(process.execPath, [join(here, file)], { encoding: 'utf8', timeout: 900000, stdio: ['ignore', 'pipe', 'pipe'] });
     // The browser checks print JSON and exit 0 even when a page reports an error, so read the errors lists too.

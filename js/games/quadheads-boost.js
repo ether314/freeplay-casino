@@ -1,4 +1,4 @@
-// Quad Heads Boost: the Quad Heads rule with a player-favoured pay: four heads pays 15.32:1 (16.32× back), for a 102.00% return,
+// Quad Heads Boost: the Quad Heads rule with a player-favored pay: four heads pays 15.32:1 (16.32× back), for a 102.00% return,
 // exact (tools/simulate-quadheads.mjs).
 import { mountQuadHeads } from './quadheads.js';
 import { BOOST_PAY } from './quadheads-math.js';

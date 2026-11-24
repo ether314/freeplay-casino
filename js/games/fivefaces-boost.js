@@ -1,4 +1,4 @@
-// Five Faces Boost: the Five Faces rule with a player-favoured pay: 0.22:1 profit, for a 102.00% return, exact (tools/simulate-fivefaces.mjs).
+// Five Faces Boost: the Five Faces rule with a player-favored pay: 0.22:1 profit, for a 102.00% return, exact (tools/simulate-fivefaces.mjs).
 import { mountFiveFaces } from './fivefaces.js';
 import { BOOST_PAY } from './fivefaces-math.js';
 

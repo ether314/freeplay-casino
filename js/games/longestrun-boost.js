@@ -1,4 +1,4 @@
-// Longest Run Boost: the Longest Run rule with player-favoured pays: two in a row 1.3×, three 3.2×, four 3.42× the stake,
+// Longest Run Boost: the Longest Run rule with player-favored pays: two in a row 1.3×, three 3.2×, four 3.42× the stake,
 // for a 102.00% return, exact (tools/simulate-longestrun.mjs).
 import { mountLongestRun } from './longestrun.js';
 import { BOOST_RETURN } from './longestrun-math.js';

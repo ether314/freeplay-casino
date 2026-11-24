@@ -352,6 +352,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `js/lobby.js` (the tile symbols are `loading="lazy"`).
 - **Checked:** the layout audit is clean on the lobby and the slot screen.
 
+## UI lane: the lobby shows its tiles again
+
+- For one merge the lobby showed no games at all: the Pick a Color entries used a renamed picture helper that the lobby did not export. The helper is exported under both names now, and the smoke test checks the lobby on every run.
+- **Change:** `js/lobby.js` (one export), `tools/playtest/smoke.cjs` (the lobby is always one of the routes it opens).
+- **Checked:** the lobby shows 263 tiles with no page errors; the Pick a Color screens pass the layout check.
+
 ## UI lane: the browser tab names the game
 
 - Every game's tab (and its bookmark or history entry) said only "Freeplay". It now says the game's name, for example "Dice Roll · Freeplay", and the pages say "Your numbers · Freeplay", "Arcade · Freeplay" or "Play money · Freeplay".
@@ -483,6 +489,29 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On phones, the top bar, the lobby and every game screen sit 16px from the edges (they sat 12px in). Wider screens grow the gutter with the width as before, and the desktop columns keep their 28px.
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
+
+## UI lane: the arcade stat tiles name what they show
+
+- **Fixed:** the middle stat tile of the arcade games was labelled **Time** on all nine games, but on eight of them it holds something
+  else: Gem Catch's lives, Gem Dig's digs left, Lockpick's guesses left, Gem Pairs' attempts, Stack Tower's perfect drops, and the
+  round or swing counts of Gem Echo, Quick Draw and High Striker. Each game now sets its own label (Lives, Digs, Guesses, Attempts,
+  Perfect), and the three round-style games say Progress. Whack-a-Gem keeps Time.
+- **Change:** `js/minigames/frame.js` (the frame takes a `timeLabel`, default Time) and one `timeLabel` line in each of eight games
+  (`js/minigames/catch.js`, `dig.js`, `echo.js`, `lockpick.js`, `memory.js`, `reaction.js`, `stack.js`, `strike.js`). The features lane owns
+  this folder; the change is labels only, and the values are unchanged.
+- **Checked:** every arcade route shows its new label at 390px with no page errors; the features playtest scenarios for the arcade games
+  and the HUD (lobby, whack, dig, lockpick, echo, reaction, stack, strike, catch, memory, hudtime, hudcounts, reactionlabel,
+  lockpicklabel, stackperfect, qdround, gpattempts) all pass; the layout audit is clean on the nine games at 320, 390 and 1280px.
+
+## UI lane: the lobby shows its games again
+
+- **Fixed on main:** the lobby showed no game tiles (`g.art is not a function` on load) after the games lane's American-spelling
+  rename of the Pick a Color art. `js/lobby.js` exports both spellings now, so the games and the lobby agree.
+- **Check added on main:** the smoke test always opens the lobby first (`582e55ac`), so a lobby that throws fails the run even when
+  only game routes are asked for.
+- **Checked on this branch:** the merged lobby renders all 263 tiles with no page errors; the smoke test passes on the lobby and on Pick
+  a Color, Pick a Color Boost and Same Color Pair.
+- **Not checked:** the layout audit of the lobby on the merged tree was not rerun after the fix.
 
 ## UI lane: the line under Pick a Box and Gem Swap has room
 
@@ -1289,6 +1318,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Gem Stack landing:** each block that lands on the tower glows as a win.
 - **Achievement chime:** it plays again for unlocks (it had stopped), and achievements that unlock in the same round chime once.
 - **Seven Sins seals:** each sin's seal rings its own chime, so the seven machines sound different on a seal win.
+- **Music families:** more routes play the loop of their family. The free-play games share the arcade loop, the boosts play their base game's loop (Mines Boost, Roulette Boost, Vault Key, Pick Three), Face Cards Boost, Odd Three Boost and Rising Three Boost play Card Room, and the card, coin and dice games join their families.
 - **Chip burst:** a win of three to ten times the stake throws a small burst of gold coins from the stage; off with reduced motion.
 - **Big win banner:** the amount sits above the coin shower, so the coins no longer cross it.
 - **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.
@@ -1577,6 +1607,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Vault Rush** and **Vault Rush Boost** (slots): the Hold & Win figures are exact now, not a simulation. The base returns 99.0499% (lines 67.5139%, Hold & Win 31.5361%) and the boost 102.0880% (lines 69.5617%, Hold & Win 32.5263%). The respin chain is solved exactly from the coins on the grid, and the line pays from the reel strips (`tools/simulate-holdwin.mjs`, which also runs a four-million-spin cross-check). The old figure of ±0.1 points was too tight: that run size has a standard error of about 0.5 points. The boost scale now lives in holdwin-math.js (`BOOST_SCALE`).
 - **Dice Climb** and **Dice Climb Boost** (table, dice): pick 1 to 5 safe rolls; a 1 or 2 busts the climb, and 3 to 6 are safe. The chance of k safe rolls is (2/3) to the power k, so the base pays exactly 96% on every pick (1.44 to 1 up to 7.29 to 1 with the stake back). The boost pays the closest two-decimal multiple to 102% for each pick: 101.9259% to 102.2222%. Exact over every sequence of rolls (`tools/simulate-diceclimb.mjs`). The art is the Dice Roll picture for now.
 - **Sum to Ten** and **Sum to Ten Boost** (table, dice): roll a die until the rolls add up to 10 or more, and predict how many rolls it takes (2, 3, 4, or 5 or more). The chances are 1/6, 11/24, 5/18 and 7/72. Each pick pays the closest two-decimal multiple to 96% (the boost, 102%), so the return differs a little by pick: 95.7917% to 96.1111% on the base and 101.9444% to 102.2083% on the boost. Exact (`tools/simulate-sumtoten.mjs`, which checks a dynamic programme against enumeration and a Monte Carlo run). The art is the Dice Roll picture for now.
+- **Dice Race** and **Dice Race Boost** (table, dice): you and the house take turns rolling a die, and the first total to reach 10 wins (you roll first, so there are no ties). Pick the winner. You win 66.0891% of races. The base pays 1.45 to 1 for you (95.8292%) and 2.83 to 1 for the house (95.9678%); the boost pays the closest two-decimal multiples to 102%, 101.7772% and 102.0718%. Exact: the chance is computed by recursion and cross-checked by forward propagation and a Monte Carlo run (`tools/simulate-dicerace.mjs`). The art is the Dice Roll picture for now.
+- **New High** and **New High Boost** (table, dice): three dice are shown, then a fourth; bet whether the fourth beats the high (more than the highest of the first three). The chance is 25 in 144, so each pick pays the closest two-decimal multiple to 96% (the boost, 102%): 96.0069% and 95.8611% on the base, 102.0833% and 101.6458% on the boost. Exact over all 1,296 rolls (`tools/simulate-newhigh.mjs`). The art is the Dice Roll picture for now.
+- **Roll and Flip** and **Roll and Flip Boost** (table, dice, coins): a die is rolled, and that many coins are flipped. Pick all heads, or at least one tail. The chance of all heads is 21 in 128. Each pick pays the closest two-decimal multiple to 96% (the boost, 102%): 95.9766% and 96.1328% on the base, 102.0469% and 101.9844% on the boost. Exact over all 126 die-and-coin patterns (`tools/simulate-rollflip.mjs`). The art is the Dice Roll picture for now.
+- **Two From the Bag** and **Two From the Bag Boost** (table, balls): a bag holds two red and four blue balls, and two are drawn without replacement. Pick no red, one red or both red; the chances are 6, 8 and 1 in 15. Every base pick is exact at 96% (2.4, 1.8 and 14.4 times the stake). On the boost, no red and both red are exact at 102%, and one red pays the closest two-decimal multiple, 101.8667%. Exact over all 30 ordered draws (`tools/simulate-twobag.mjs`). The art is the coin picture for now.
+- **Six Again** and **Six Again Boost** (table, dice): a die is rolled, and a six adds to the total and rolls again. Pick whether the total reaches 10, or stays under 10. The chance of reaching 10 is 1 in 12, so reaching 10 pays exactly 96% (11.52 times the stake) and 102% on the boost (12.24 times). Staying under 10 pays the closest two-decimal multiple, 1.05 times the stake (96.25%), and 1.11 times on the boost (101.75%). Exact by recursion, checked by full enumeration and a seeded Monte Carlo run (`tools/simulate-sixagain.mjs`). The art is the Dice Roll picture for now.
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
@@ -2263,6 +2298,11 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Quick Draw's start screen:** the hidden "Ready" label no longer sits behind the instructions; the pad is empty until a round starts. The no-timer games hide their empty Time stat, so Score and Best share the row. Checked by `features.cjs` (reactionlabel, hudtime) and `tools/playtest/text-overlap.cjs` (clean at 320 and 390 px for all nine mini-games), and the layout audit (clean across the lobby and 259 game screens).
 - **Digs and guesses left in the HUD:** Gem Dig's Time stat reads "11 digs left" and Lockpick's "9 guesses left", the same counts the status line gives. Checked by `features.cjs` (hudcounts) and the layout audit (clean across the lobby and 261 game screens).
 - **Gem Pairs attempts in the header:** the attempt count moves into the header's Time stat ("3 attempts"), so the board has no extra line. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt" in the Time stat, and there is no separate line).
+- **Rounds in the header:** Gem Echo and Quick Draw name the round in the Time stat ("Round 2 of 8", "Round 2 of 5"). Checked by `features.cjs` (the round checks in echo and qdround; the full run) and the layout audit (clean across the lobby and 261 game screens).
+- **Swing in the header:** High Striker's Time stat reads "Swing 2 of 5", the same count the status line gives. Checked by `features.cjs` (strike: swing 1 of 5 once the game starts) and the layout audit (clean across the lobby and 263 game screens).
+- **Perfect drops in the header:** Stack Tower's Time stat counts the perfect drops ("2 perfect"), and a new game reads "0 perfect". Checked by `features.cjs` (stackperfect: the count matches the perfect blocks the tower shows) and the layout audit (clean across the lobby and 263 game screens).
+- **Lives in Gem Catch's header:** the lives move from the box under the board into the header's Time stat ("2 lives"). Checked by `features.cjs` (catch: three lives in the Time stat; no separate box; hudtime) and the layout audit (clean across the lobby and 263 game screens).
+- **The target during play:** the Score stat names the perfect score while a game runs: Gem Echo "1 of 204", Gem Dig "0 of 90", High Striker "0 of 150". Checked by `features.cjs` (echo, dig, strike: the Score stat at the start and during the game) and the layout audit (clean across the lobby and 267 game screens).
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).

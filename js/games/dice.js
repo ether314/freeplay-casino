@@ -229,7 +229,7 @@ export function mount(root, ctx) {
         chipRow,
         h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, doubleBtn, maxBtn, clearBtn), rollBtn),
       ),
-      h('p', { class: 'hint', text: `Every roll is random from your browser\u2019s crypto RNG. The payout is ${Math.round(rtp * 100)} divided by the win chance, so the return is ${Math.round(rtp * 100)}% on average whatever you pick.${rtp > 1 ? ' This is a player-favoured game: over time the house pays back more than you stake.' : ' Short runs swing a lot. Long runs always return less than you staked.'}` }),
+      h('p', { class: 'hint', text: `Every roll is random from your browser\u2019s crypto RNG. The payout is ${Math.round(rtp * 100)} divided by the win chance, so the return is ${Math.round(rtp * 100)}% on average whatever you pick.${rtp > 1 ? ' This is a player-favored game: over time the house pays back more than you stake.' : ' Short runs swing a lot. Long runs always return less than you staked.'}` }),
     ),
   );
 

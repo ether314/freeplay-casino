@@ -1,4 +1,4 @@
-// Boost Dice: the same Dice Roll table, but it returns 102% on average. Player-favoured: the house loses money over time.
+// Boost Dice: the same Dice Roll table, but it returns 102% on average. Player-favored: the house loses money over time.
 import * as dice from './dice.js';
 
 export const BOOST_RTP = 1.02;

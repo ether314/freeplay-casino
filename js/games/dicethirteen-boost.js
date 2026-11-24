@@ -1,4 +1,4 @@
-// Dice Thirteen Boost: the Dice Thirteen rule with a player-favoured pay: 9.49:1 profit, for a 101.99% return
+// Dice Thirteen Boost: the Dice Thirteen rule with a player-favored pay: 9.49:1 profit, for a 101.99% return
 // (tools/simulate-dicethirteen.mjs).
 import { mountDiceThirteen } from './dicethirteen.js';
 import { BOOST_PAY } from './dicethirteen-math.js';

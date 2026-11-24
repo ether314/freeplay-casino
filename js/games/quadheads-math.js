@@ -2,7 +2,7 @@
 // back too). Anything else loses. The return is 1/16 × 15.36 = 96%. Pure functions only, so tools/simulate-quadheads.mjs can
 // enumerate all sixteen outcomes.
 export const PAY = 14.36;
-// Player-favoured variant: 15.32:1 profit (16.32× back), for 1/16 × 16.32 = 102.00% exactly.
+// Player-favored variant: 15.32:1 profit (16.32× back), for 1/16 × 16.32 = 102.00% exactly.
 export const BOOST_PAY = 15.32;
 
 /** True when all four coins land heads (heads encoded as true). */

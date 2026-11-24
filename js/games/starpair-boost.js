@@ -1,4 +1,4 @@
-// Star Pair Boost: the Star Pair rule with a player-favoured return: both stars return 6.9× the stake, one star 1.2×, for a
+// Star Pair Boost: the Star Pair rule with a player-favored return: both stars return 6.9× the stake, one star 1.2×, for a
 // 102.00% return, exact (tools/simulate-starpair.mjs).
 import { mountStarPair } from './starpair.js';
 import { BOOST_RETURN } from './starpair-math.js';
