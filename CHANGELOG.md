@@ -8,6 +8,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On a big win (ten times the bet or more) the WIN counter shows a small heap of gold coins with rubies on top, in its bottom-right corner, rendered in Blender (`tools/assets/gemrush-pile.py`, `assets/machine/coin-pile.webp`). It is kept clear of the amount.
 - Change: `tools/assets/gemrush-pile.py`, `assets/machine/coin-pile.png` and `.webp` (new), `css/scene.css` (the WIN cell's background on a big win), `tools/playtest/gem-rush-machine.cjs` (a check on a forced big win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 498 screens. A person should look (see `REVIEW.md`).
+## Art lane: Bell Bonus shows gold bells
+
+- The Bell Bonus tile and its reels showed emeralds for "three bells": the flat set's bell is the emerald the other games use. Bell Bonus now has a gold bell, on its tile and its reels.
+- Change: `assets/symbols/bell-gold.svg` (new), `artBellBonus` in `js/lobby.js`, and one line in `js/games/bellbonus.js` (the games lane's file, announced: a bell stop draws the gold bell). The other games' emerald bell is unchanged.
+- Checked: the tile and the reels at 390 px, the layout audit at 320 and 390 px (clean).
+
 ## Art lane: Sic Bo's tiles show their dice, and Top Die Boost shows three
 
 - The Sic Bo tile (and Sic Bo Boost) was blank in the lobby: its dice were styled only on the Craps route. It shows three dice now, on the machine's red velvet.
