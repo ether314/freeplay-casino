@@ -1579,6 +1579,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Log (one line per pass)
 
+- 2026-11-24: Laps backlog 30 item 1 done: the 390 px lap from `strike` (dig, gem3d, lockpick, memory, slots, vaultrush): clean; the Gem Pairs score "120 of 120" sits inside its box (the HUD check: no overflow on the current tree), though close to the edge; printed cursor `vaultrush`. Item 2 (the 1280 px lap from `vaultrush`) runs next.
 - 2026-11-24: Laps backlog 27 complete: item 3, a full `audit all` alone in the background: ALL clean (layout 278 screens, contrast 560, keyboard 279; DONE exit=0). Laps backlog 30 item 1 (the 390 px lap from `strike`) runs next.
 - 2026-11-24: full audit alone after laps 26: ALL clean (layout 278, contrast 560, keyboard 279; DONE exit=0). Laps backlog 27 is next, from `acehuntboost`.
 - 2026-11-24: Laps backlog 27 item 2 done: the 1280 px lap from `triplepick` (pickcolor, pickrank, pickrankboost, picksuit, picksuitboost, triplepickboost): clean, no change; printed cursor `pickcolor`. Item 3 (a full `audit all` alone) runs next, in the background.
