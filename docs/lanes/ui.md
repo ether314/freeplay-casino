@@ -746,10 +746,12 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 
 1. **DONE 2026-11-24: REVIEW.md's landscape line on the current list.** The line now gives 524 screens, 494 with the main action below the viewport, and the lobby's
    first tile at 1129 px (844 by 390) and 1519 px (667 by 375). It stays an unchecked person check.
-2. **Watch: the lobby's long tasks after the art lane's changes.** Check, as written: `probe-long` style, a script that loads the lobby at 390 by 844 px and
+2. **WATCH, reading 1 (2026-11-24, after main moved): the lobby's long tasks.** 4 tasks over 50 ms, the longest 2,315 ms, 2,493 ms blocked in total, against the
+   baseline of 5, 2,015 ms and 2,198 ms: the same order, within run-to-run noise. No change. Check, as written (kept): `probe-long` style, a script that loads the lobby at 390 by 844 px and
    counts the `longtask` entries over 50 ms and the longest. The numbers from section 118 (5 tasks, the longest 2,015 ms, with WebGL) are the baseline; a rise
    in the count or the longest task is written here with the merge that caused it.
-3. **Watch: the blackjack layout shift after the games lane's table changes.** Check, as written: the layout-shift total on a fresh load of `blackjack` at
+3. **WATCH, not yet read: the blackjack layout shift.** The baseline stands at 0.205 (section 115). It is read again when the games lane's table changes
+   merge. Check, as written (kept): the layout-shift total on a fresh load of `blackjack` at
    390 by 844 px. The baseline is 0.205 (the table switches from flat to 3D, about 0.76 s); when the games lane reserves the 3D height, the total falls
    below 0.1, and the drop is written here.
 
@@ -1311,6 +1313,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 119 item 1 done; item 2 watch reading 1 (lobby long tasks: same order as the baseline). Item 3 waits for the games lane's table change, which this lane does not control. Every open item left is a re-measure that depends on other lanes' merges; no new UI-lane work is open.
 - 2026-11-24: Section 118 closed (shipped as e32ffa48). Section 119 written: REVIEW.md's landscape line brought up to date (524 screens, 494 below, lobby tile at 1129 px); two watch items (the lobby's long tasks after art merges; the blackjack shift after games merges).
 - 2026-11-24: Section 118 done: lobby long tasks 2.2 s blocked, almost all the 3D hero's WebGL in this software renderer (without WebGL, the longest task is 198 ms; handed to the art lane); DOM 5,047 elements; first tile at a median of 608 ms. Section 119 next.
 - 2026-11-24: Section 117 closed (shipped as 17c2872c). Section 118 written (long tasks at load, DOM size, time to the first tile). Starting item 1.
