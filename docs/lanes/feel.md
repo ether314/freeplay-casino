@@ -72,6 +72,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `sfxlevels.cjs` | `node tools/playtest/sfxlevels.cjs` | each sound effect's peak level: none saturates (0.9 or more), none is silent (under 0.02) | about 40 s |
 | `controlsound.cjs` | `node tools/playtest/controlsound.cjs` | a bet amount press plays one click; the M key turns the sound off and on with one toast each | about 10 s |
 | `storerounds.cjs` | `node tools/playtest/storerounds.cjs` | two big wins 100 ms apart show one banner and one fanfare; a round adds bet and win to the chip ledger | about 10 s |
+| `showerclean.cjs` | `node tools/playtest/showerclean.cjs` | the coin shower's canvas is removed within six seconds; none is drawn under reduced motion | about 15 s |
 | `eqbars.cjs` | `node tools/playtest/eqbars.cjs` | the Sound button's bars move with the output level while sound is on, and hold still with it off | about 10 s |
 | `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
 | `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
@@ -677,11 +678,8 @@ Open, in order:
     true and "Sound on".
 144. OPEN: Turbo is about twice as fast, as the README says. Time one spin on a slot route with Turbo off, and one with Turbo on (the time from the
     Spin press to the last `stop` call). Check: the Turbo spin takes between 0.4 and 0.7 of the normal time.
-145. OPEN: the coin shower leaves no canvas behind. After a big win's coin shower and banner, the overlay canvases are gone within six seconds, and
-    the DOM returns to its count before the win. Check: a store round at 10x, then the count of canvases in the document after six seconds.
-146. DONE (2026-11-23): two big wins in quick succession show one banner. `tools/playtest/storerounds.cjs`: two 10x rounds 100 ms apart give one
-    BIG WIN banner and one `big` fanfare.
-147. DONE (2026-11-23): the chip history records each round. The same check: a round at 5.00 back on 7.50 adds `bet` 500, then `win` 750.
+145. DONE (2026-11-23): the coin shower leaves no canvas behind. `tools/playtest/showerclean.cjs`: a 10x round draws its shower (two canvases
+    during it), and none is left six seconds later; with reduced motion no shower canvas is drawn at all.
 
 ## Changes to goal
 
