@@ -69,6 +69,9 @@ const server = http.createServer((req, res) => {
       `<img src="${base}${file}" style="max-width:400px;max-height:400px;display:block"></body>`, { waitUntil: 'load' });
     await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(150);
+    // refuse a blank picture: the image must be on the page and decoded (a page without it was saved as a white square once)
+    const drawn = await page.evaluate(() => { const i = document.querySelector('img'); return !!i && i.complete && i.naturalWidth > 0; });
+    if (!drawn) { console.log(`NOT DRAWN, not written: ${name} <- ${file}`); missing.push(name); continue; }
     await page.screenshot({ path: out });
     made++;
     console.log(`asset-${name}.png  <- ${file}`);
