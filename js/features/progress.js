@@ -309,7 +309,7 @@ export function mount(root, ctx) {
       return h(
         'tr',
         {},
-        h('td', { text: ctx.games.find((x) => x.id === g.id)?.name ?? g.id }),
+        h('td', {}, h('a', { href: '#/' + g.id, text: ctx.games.find((x) => x.id === g.id)?.name ?? g.id })),
         h('td', { class: 'num', text: String(g.rounds) }),
         h('td', { class: 'num ' + (net > 0 ? 'up' : net < 0 ? 'down' : ''), text: fmtSigned(net) }),
         h('td', { class: 'num', text: fmt(g.biggest) }),
@@ -396,7 +396,7 @@ export function mount(root, ctx) {
             {},
             ARCADE_IDS.map((id) => {
               const best = st.arcade.best[id];
-              return h('tr', {}, h('td', { text: GAME_NAMES[id] }), h('td', { text: best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}${bestNote(id, best)}` }), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
+              return h('tr', {}, h('td', {}, h('a', { href: '#/' + id, text: GAME_NAMES[id] })), h('td', { text: best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}${bestNote(id, best)}` }), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
             }),
           ),
         ),

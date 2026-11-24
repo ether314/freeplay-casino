@@ -3,6 +3,17 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's WIN counter flares when the coins land
+
+- When the last coin of a win lands on the WIN counter, the counter flares once: a short lift and a brighter glow. Off under reduced motion.
+- Change: `js/games/slots.js` (the landed class, set when the last coin lands), `css/motion.css` (the flare and its reduced-motion guard), `tools/playtest/gem-rush-machine.cjs` (the check waits for the flare after a win; the picture checks accept PNG or WebP, since the pictures are now served as WebP).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 496 screens. A person should look (see `REVIEW.md`).
+## Art lane: the Mines tile shows the game's five-by-five board
+
+- The Mines lobby tile drew a three-column grid, but the Mines board is five by five. The tile now shows that board, with six gems and two mines. Mines Boost (new on main) uses the same tile.
+- Change: `artMines` in `js/lobby.js` (the shared lobby file; one function, minimal) and a scoped rule in `css/scene.css`. The lobby and Mines fingerprint baselines were refreshed. The lobby's extra height comes from main's two new boost tiles (Mines Boost and Keno Boost), not from this change.
+- Checked: the Mines and Mines Boost tiles at 390 px against the game's board, the Mines route at 390 px, the contrast audit (clean at 390 and 1280 px), and the layout audit on the lobby and both Mines routes. Not checked: a tablet width.
+
 ## Art lane: Gem Rush's crown win tints the bezel and the WIN counter too
 
 - On a crown wild line win the window bezel flashes violet and gold, and the WIN counter takes a violet glow, so the crown's win is seen across the whole machine. Off under reduced motion.
@@ -1085,6 +1096,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Plinko Boost** (table, pegs): the nine bins pay 6.43×, 2.12×, 1.15×, 1.07× and 0.43× (edges to centre) instead of 6.08×, 2.0×, 1.1×, 1.0× and 0.4×. Exact 102.0000% over the binomial bins (`tools/simulate-plinko.mjs`, which now prints both). The multipliers move to js/games/plinko-math.js.
 - **Keno Boost** (table, numbers): every prize raised so the return is 102%: 4 hits 1.07×, 5 hits 3.17×, 6 hits 15.92×, 7 hits 106.25×, 8 hits 1062.47×, 9 hits 10625.01× and all ten 1216414.26× (96% on the base). Exact over the hypergeometric odds (`tools/simulate-keno.mjs`, which now imports the tables and prints both). The tables move to js/games/keno-math.js.
 - **Mines Boost** (table, grid): the cash-out multiplier after k safe reveals is target × C(25,k) / C(25−M,k), with the target 102% on the boost (96% on the base). Exact at every cash-out point for 3, 5 and 10 mines (`tools/simulate-mines.mjs`, which now prints both). The formula moves to js/games/mines-math.js.
+- **Crash Boost** (table, climb): the crash points are drawn for a 102% return, so the chance of reaching x is 102% ÷ x. Every cash-out target from 1.02× up returns 102%, and no round busts, since every crash point is at least 1.02×. Exact over the game's 1,000,000,000 draws (`tools/simulate-crash.mjs`, which now prints both). The formula moves to js/games/crash-math.js, and Crash and Crash Boost share one screen (mountCrash). Crash's own figure is now exact at 96.0000% for every target; the old check was a Monte Carlo sample.
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
@@ -1755,6 +1767,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Today's pick pill:** the pill on today's pick tile says its XP ("Today's pick · +10 XP") until the day's bonus is in, then "Today's pick · claimed". Checked by `features.cjs` (pickpillstate: the states; at 390 px the pill does not cover the badge) and the layout audit (clean across the lobby and 243 game screens).
 - **Best notes on the Progress page:** the arcade bests on the Progress page carry the Arcade table's notes: Lockpick's guesses, Gem Dig's gems and Quick Draw's milliseconds. Checked by `features.cjs` (progressnotes: 80 Lockpick, 60 Gem Dig and 300 Quick Draw each show their note).
 - **Next in the arcade:** the Arcade page names the next arcade achievement with its fraction ("Next in the arcade: Arcade regular, 0 of 10 games."), moving on as each is earned. Checked by `features.cjs` (arcadenext: a new player is pointed at Arcade regular; ten plays move it to Quick hands).
+- **Latest arcade achievement:** the Arcade page names the newest arcade achievement ("Latest: Perfect memory."), and nothing before the first. Checked by `features.cjs` (latestarcade).
+- **Game names link:** the game names in the Progress page's "Your games" and arcade bests tables link to each game. Checked by `features.cjs` (tablelinks).
 - **Today's pick on the lobby tile:** the tile of today's pick carries a "Today's pick" pill on its picture, top right, so the daily bonus shows in the lobby. Only that tile has it. Checked by `features.cjs` (picktile: only today's pick tile has the pill, and it sits inside the picture) and the layout audit (clean across the lobby and 236 game screens).
 - **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
