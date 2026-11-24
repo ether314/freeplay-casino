@@ -181,8 +181,9 @@ const scenarios = {
     await page.waitForTimeout(150);
     t.check('starts with three lives', /♥ ♥ ♥/.test((await page.locator('.gc-lives').textContent()) || ''));
     const before = await page.locator('.gc-basket').evaluate((e) => e.style.transform);
+    // Hold the key until the basket has moved (frames can be throttled when many pages run at once), up to three seconds.
     await page.keyboard.down('ArrowLeft');
-    await page.waitForTimeout(300);
+    await page.waitForFunction((b) => document.querySelector('.gc-basket').style.transform !== b, before, { timeout: 3000 }).catch(() => {});
     await page.keyboard.up('ArrowLeft');
     t.check('arrow keys move the basket', before !== (await page.locator('.gc-basket').evaluate((e) => e.style.transform)));
     const box = await page.locator('.gc-field').boundingBox();
@@ -1401,20 +1402,17 @@ const scenarios = {
     t.check('only today\'s pick row carries the tag', JSON.stringify(tagged) === JSON.stringify([pickModule.dailyPickId(today)]), JSON.stringify(tagged));
   },
 
-  async blurbfit(t) {
-    // Every mini-game's lobby blurb fits the two lines its tile reserves, at desktop and phone width, so the tiles line up.
+  async blurbwrapdesktop(t) {
+    // At desktop width every mini-game's lobby blurb fits the two lines its tile reserves, so no tile grows a third line.
     const MINI = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
-    const measure = async (page) => page.evaluate((ids) => ids.map((id) => {
+    const page = await t.page();
+    await open(page, t.base, '#/');
+    const rows = await page.evaluate((ids) => ids.map((id) => {
       const e = document.querySelector(`a.tile[href="#/${id}"] .tile-blurb`);
       return { id, height: Math.round(e.getBoundingClientRect().height), line: parseFloat(getComputedStyle(e).lineHeight) };
     }), MINI);
-    for (const [label, opts] of [['desktop', {}], ['phone', { phone: true }]]) {
-      const page = await t.page(opts);
-      await open(page, t.base, '#/');
-      const rows = await measure(page);
-      const tall = rows.filter((r) => r.height > r.line * 2 + 1);
-      t.check(`every mini-game blurb fits two lines at ${label} width`, tall.length === 0, JSON.stringify(tall.length ? tall : rows.map((r) => r.height)));
-    }
+    const tall = rows.filter((r) => r.height > r.line * 2 + 1);
+    t.check('every mini-game blurb fits two lines at desktop width', tall.length === 0, JSON.stringify(tall.length ? tall : rows.map((r) => r.height)));
   },
 
   async dailybonus(t) {

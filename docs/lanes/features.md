@@ -107,6 +107,10 @@ Nothing is blocked.
 
 ## Shipped
 
+- Five more blurbs fit the lobby tile at desktop width: Gem Pairs, Gem Catch, Gem Echo, Lockpick and Gem Dig have shorter
+  blurbs, each keeping "points and XP only" (`js/main.js`, the mini-game entries). Checked by `features.cjs`
+  (blurbwrapdesktop; main's blurbfit covers phone width). The Gem Catch arrow-key check now holds the key until the basket
+  moves, because frames are throttled when six pages run at once. Full check: 344 checks pass. Layout audit clean (233).
 - Mini-games this week: the Progress page's weekly line says "3 mini-games played this week." from the week's distinct
   mini-game ids; a fresh week shows nothing (`js/features/progress.js`). Checked by `features.cjs` (weekgames)
 - Arcade bests total: "Bests add up to 342 points." under the totals line, summing the points-scoring bests (slabs left
