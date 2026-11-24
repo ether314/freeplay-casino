@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush cabinet's bulbs are lit bulbs, not a dotted line
+
+- The marquee around the Gem Rush cabinet is a ring of lit bulbs, drawn to follow the corners, instead of a dotted border. Narrow frames (under 600 px) use one ring and wider frames use another. The blink is as before, and reduced motion stops it.
+- Change: `assets/machine/bulb-ring.svg` and `bulb-ring-wide.svg` (new, written by `tools/assets/gemrush-ring.py`), `css/motion.css` (the ring's rule, the feel lane's file: one rule and one media query).
+- Checked: `gem-rush-machine.cjs` passes; the layout audit is clean; the quick guard passes 8 of 8.
+
 ## Art lane: the lobby's badges clear the pictures on narrow tiles
 
 - On narrow lobby tiles (phones and the tablet grid), the NEW and BOOSTED badges sat over the top-left card of a three-card game and the Lucky Wheel's rim. The picture moves down 10 px on those tiles, so the badge clears it. The wide tiles are unchanged.
