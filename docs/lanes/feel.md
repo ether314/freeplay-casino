@@ -59,6 +59,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `climbtick.cjs` | `node tools/playtest/climbtick.cjs` | the crash climb's ticks are rate-limited (at most about 13 in five seconds) | about 15 s |
 | `spinsound.cjs` | `node tools/playtest/spinsound.cjs` | one spin sound per press on the six slot machines | about 20 s |
 | `hovertick.cjs` | `node tools/playtest/hovertick.cjs` | the lobby's hover tick plays once per tile the mouse enters, not on each move | about 10 s |
+| `stopcount.cjs` | `node tools/playtest/stopcount.cjs` | one stop sound per reel after each spin, on the six slot machines | about 40 s |
 | `eqbars.cjs` | `node tools/playtest/eqbars.cjs` | the Sound button's bars move with the output level while sound is on, and hold still with it off | about 10 s |
 | `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
 | `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
@@ -623,9 +624,10 @@ Open, in order:
 126. DONE (2026-11-23): the loudness guard runs in two foreground halves. `TRACKS_PART=1 node tools/playtest/tracks.cjs --all` (14 loops, 4 min 11 s)
     and `TRACKS_PART=2` (14 loops): together the 28 loops, each once. Half 2 put Pattern Dice at 0.351, on the band's edge; its gain is now 1.25
     (0.311 on the next run). Both halves pass.
-129. OPEN: one stop sound per reel. A slot spin's reels each stop with a `stop` (or `reelstop`) sound. On each slot machine (the six in item
-    127), the number of stop calls in the sound log after one spin equals the number of reels on the screen (`.reel` elements). Check: the
-    counts match on all six machines.
+129. DONE (2026-11-23): one stop sound per reel. `tools/playtest/stopcount.cjs` spins each of the six slot machines once and counts the stop calls
+    after the spin settles: five on each, matching the five reels (the `.reel` elements on the two 2D machines; the slot kit's five on the four
+    machines that draw their reels on a canvas, recorded as `kit`).
+
 130. OPEN: the lobby's search box ticks once when it gets focus. The focus listener (`focusin` in `js/fx.js`) plays one tick per focus, not
     per key. Focus the search box, type three letters, and count the ticks. Check: one tick from the focus, none from the typing.
 131. OPEN: a stack drop makes one sound per press. Each Space press on `#/stack` drops a block (the thud) once; a held key or a repeat should
