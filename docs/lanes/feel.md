@@ -9,6 +9,16 @@ Prefer procedural Web Audio over sound files, since there's no build step. Any a
 Done when each major game has a sound and an animation for its win, loss and spin events, with a mute toggle
 and reduced-motion support.
 
+## Usage limits (the lane's rule, set by the owner on 2026-11-23)
+
+- Both the five-hour limit and the weekly limit stop this lane at 98%, as the shared rule "Usage limits: stop at 98%" in
+  `docs/lanes/README.md` says. Nothing new starts at 98%: the step in hand is finished, the lane notes are written, and
+  `.claude/USAGE-PAUSE` is created with `limit: five-hour` (or `limit: weekly`), the time stopped, and the reset time.
+- The restart is scheduled: at the reset time the lane asks for a scheduled message that reads the shared rule, and resumes from these
+  notes once the figure for the limit it names is below 98%. The file is deleted then, and the deletion is committed to `main`.
+- Usage figures this session: weekly figure: not visible; five-hour figure: not visible. The session's usage display is not in its
+  context, so it does not guess a figure, and it works as usual until a figure is visible.
+
 ## Owned files
 
 `js/audio.js`, `js/fx.js`, `css/motion.css`, `assets/audio/`. Shared-file edits (`index.html`) are kept to one line.
