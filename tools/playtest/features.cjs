@@ -1602,7 +1602,7 @@ const scenarios = {
     await open(page, t.base, '#/progress');
     const line = ((await page.locator('.pg-ach-groups').textContent()) || '').trim();
     t.check('three Arcade unlocks show "Arcade 3 of 15"', line.includes('Arcade 3 of 15'), line);
-    t.check('the other groups show none, Floor out of 11', line.includes('Floor 0 of 11') && line.includes('Daily 0 of 5') && line.includes('Weekly 0 of 1'), line);
+    t.check('the other groups show none, Floor out of 11', line.includes('Floor 0 of 11') && line.includes('Daily 0 of 6') && line.includes('Weekly 0 of 1') && !line.includes('Other'), line);
   },
 
   async picktile(t) {
@@ -1766,6 +1766,18 @@ const scenarios = {
     const fresh = await t.page({ seed: { week: { start: W.weekStart(new Date(Date.now() - 8 * 864e5)), rounds: 0, payouts: 0, wagered: 0, games: [], claimed: ['rounds25'] } } });
     await open(fresh, t.base, '#/');
     t.check('a new week shows +0 XP', (await line(fresh)) === 'This week: +0 XP from challenges.', await line(fresh));
+  },
+
+  async chestweek(t) {
+    // Chest week: five daily chests this week. Five unlock it; four show "4 of 5 chests" on the Progress page.
+    const W = await weekly();
+    const start = W.weekStart();
+    const five = await t.page({ seed: { week: { start, rounds: 0, payouts: 0, wagered: 0, games: [], claimed: [], chests: 5 } } });
+    await open(five, t.base, '#/');
+    t.check('five chests this week unlock Chest week', !!((await state(five)).achievements || {})['chest-week']);
+    const four = await t.page({ seed: { week: { start, rounds: 0, payouts: 0, wagered: 0, games: [], claimed: [], chests: 4 } } });
+    await open(four, t.base, '#/progress');
+    t.check('four chests do not, and the page shows 4 of 5 chests', !((await state(four)).achievements || {})['chest-week'] && ((await four.locator('.pg-achs').textContent()) || '').includes('4 of 5 chests'));
   },
 
   async dailybonus(t) {
