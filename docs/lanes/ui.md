@@ -1236,8 +1236,16 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
    screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a
    measurement or recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from `topcardboost`.** DONE 2026-11-24 (acehuntboost, bothhighboost, bothlowboost, fivefacesboost, hightotalboost, nosixboost): clean. The printed cursor is `nosixboost`. Check, as written: the same bar at desktop width, with the same measures first.
-3. **Every third lap, a full `audit all` alone in the foreground** (the check in Laps backlog 3, item 3). A run that overlaps another is not
+3. **Every third lap, a full `audit all` alone in the foreground** (the check in Laps backlog 3, item 3). DONE 2026-11-24 after the laps from `nosixboost` and `pickrank` and the lobby fix: ALL clean on the merged tree (layout 263 screens, contrast 530, keyboard 264; DONE exit=0), run alone in the background and read from its report file. A run that overlaps another is not
    counted, and the report name is new each time.
+
+## Laps backlog 5 (2026-11-24: the laps continue from `rps`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `rps`.** DONE 2026-11-24 (firsttail, plus3, plus3boost, rpsboost, threecolor, threecolorboost): clean. The printed cursor is `firsttail`. Check, as written: `shots --after rps --count 6 --widths 390 --out <scratchpad>/lap60`; each first screen looked at;
+   any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a measurement or
+   recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from `firsttail`.** DONE 2026-11-24 (coinpattern, coinpatternboost, firsttailboost, walk, walkboost, wheel): clean. The printed cursor is `wheel`. Check, as written: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). The last full run was clean on the merged tree.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -1505,6 +1513,9 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
 - 2026-11-24: the laps block (formerly 'Section 109 backlog' here) is not numbered now: another session closed its own Section 109 (landmarks, toasts) and is at Section 112. The laps start from `dicethirteenboost`.
 - 2026-11-24: laps 4 items 1 and 2 done: the phone lap from doublesboost (six screens, clean; printed cursor topcardboost) and the desktop lap from topcardboost (six screens, clean; printed cursor nosixboost). Item 3 (a full audit alone) is due after the next pair of laps, which start from `nosixboost`.
+- 2026-11-24: laps 5 items 1 and 2 done: the phone lap from rps (six screens, clean; printed cursor firsttail) and the desktop lap from firsttail (six screens, clean; printed cursor wheel). The next pair starts from `wheel`.
+- 2026-11-24: full audit alone on the merged tree after the lobby fix: ALL clean (layout 263, contrast 530, keyboard 264; DONE exit=0). Laps backlog 5 written (from `rps`).
+- 2026-11-24: laps 4 continued: the phone lap from nosixboost (six screens, clean; printed cursor pickrank) and the desktop lap from pickrank (six screens, clean; printed cursor rps). The lobby audit (--quick) is clean on the merged tree after the incident. A full audit runs alone next, to confirm the whole tree.
 - 2026-11-24: INCIDENT, fixed: `main` showed no lobby tiles (`g.art is not a function`). The games lane's American-spelling rename changed `lobby.artColorPair` in `js/main.js`, but the export in `js/lobby.js` kept `artColourPair`. main had already fixed the export (an alias in js/lobby.js), so this branch keeps main's file; this branch adds the check to `tools/playtest/smoke.cjs`, which loads the lobby on every run, so a broken lobby fails the push (the old run never opened `#/` when given a list of games). The 390 px lap from `nosixboost` is next, once the lobby audit is run on the merged tree.
 - 2026-11-24: Laps backlog 4 written (from `doublesboost`). The next session starts from it.
 - 2026-11-24: laps 3 item 3 done: the full audit alone in the foreground is clean on the settled tree (layout 261, contrast 526, keyboard 262; DONE exit=0).
