@@ -24,12 +24,21 @@ there are fewer, add concrete ones before starting work.
   Checked 2026-11-23: still blocked. `js/main.js` has 175 static game imports and no dynamic `import()` (it had 134 when the item was written), so the item waits on the ui and games lanes and is not the art lane's to take.
 - [ ] Newest-game tiles, as a standing check each run: list the game ids added on main since the last tile review (`git show <last review commit>:js/main.js` against `js/main.js`, the `{ id: '...'` lines), screenshot each new tile at 390 px, read each tile against its game's blurb (the dice count, the card count, the coin count), and fix any tile that does not match. Last review: 2026-11-24, second pass on `main` at `fb4fcab` (the 28 boost games of the first pass, then Mines Boost and Keno Boost; the Mines tile fixed to five by five; see the done log). Record the date and commit of each review here, so the next run starts from there.
 - [ ] (blocked, see the Blocked section below) Phone crystal tips: the crystals above the dark band are barely visible on a phone, so brighten the tips of the portrait picture (a re-render with a stronger emission on the tips, `tools/assets/gemrush-stage.py portrait`) without lifting the lower band. Check: a 390 px screenshot shows the crystal tips clearly, and the contrast audit stays clean.
-- [ ] Mines after a round (2026-11-24): a mine-hit screen and a cash-out screen were never looked at. Check: a Playwright run in `tools/playtest/mines-rounds.cjs` (committed, a couple of minutes) plays one round to a mine and one to a cash-out on `mines` and `minesboost` at 390 and 1280 px and saves both screens; the screens are read for the revealed mine and the gems, `node tools/ui/audit.cjs --ids mines,minesboost` is clean, and the contrast check on the same routes at 390 px passes.
 - [ ] Keno and Lucky Numbers draws (2026-11-24): the draw screens were never looked at. Check: a mid-draw screenshot of `keno` and `lottery` at 390 px shows the hit numbers clearly against the board (the pop-in green on `.kn-cell.drawn.hit`, the drawn balls on `.lt-*`), and `node tools/assets/check-contrast.cjs --width=390 keno lottery` passes.
 - [ ] Gem Rush machine at tablet widths (2026-11-24): the machine was checked at 390 and 1280 px only. Check: a 768 x 1024 and a 1024 x 768 screenshot of `slots` (the frame, plaque, velvet reels and crystal stage) read as the phone view does, `node tools/ui/audit.cjs --ids slots --widths 768,1024` is clean, and `node tools/assets/check-contrast.cjs --width=768 slots` passes.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
+## Blocked (2026-11-24)
+
+- Bulb sprite on the frame ring: a repeated bulb picture cannot follow the rounded corners of the 24 px gold ring without seams, and the earlier baked-bulb version showed the same problem. What would unblock it: a corner-aware ring of bulbs drawn as one picture, which needs the frame to be a fixed size. The dotted border in css/motion.css stays until then.
+- Phone crystal tips: on a 390 px phone the cabinet covers the upper half of the stage and the dark band covers the lower part, so brighter crystals do not show. A brighter render (emission 0.8) also pushed the tagline to 3.91:1 and was reverted (the audit is clean on the committed picture). What would unblock it: a phone layout where the stage shows the backdrop around the controls, a ui-lane decision.
+
+### Note for the next session (2026-11-24)
+
+- Main now serves the machine pictures as WebP (another lane converted them and rewrote the CSS url() to .webp). The machine check reads either format, matching the basename with a dot, and fetches gemrush-frame.webp.
+- A stray file may sit at the filesystem root, /machine-run10.log, from a shell redirect with an unset variable. Removing it was refused by the safety check, so a person should delete it.
+
 ## Asset index
 
 Every generator in `tools/assets/` and the files it writes. Regenerating is deterministic (seeded) for the plain-Python ones.
@@ -216,5 +225,7 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - Velvet grain at 2x (2026-11-24): the reel window reads as cloth at 2x; contrast clean
 - Newest-game tiles, second pass (2026-11-24): Mines Boost and Keno Boost checked; Keno's sample kept, Mines fixed
 - Mines tile (2026-11-24): five by five, like the board; layout and contrast audits clean
+- Mines after a round (2026-11-24): `tools/playtest/mines-rounds.cjs` plays a lost round and a cash-out on both Mines routes at 390 and 1280 px; 16 checks pass; the end screens read
+- Landing flare on the WIN counter (2026-11-24, from main): `flyCoins` adds `.landed`; `gr-land` in `css/motion.css`
 - Crown tint on the window bezel (2026-11-24, from main): `gr-bezel-crown` in `css/motion.css`, checked by `gem-rush-machine.cjs`
 - Crown tint on the WIN counter (2026-11-24, from main): a violet glow on `.hud-cell.win`; contrast clean across 492 screens

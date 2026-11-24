@@ -124,6 +124,7 @@
   .machine-gem-rush .cabinet.big-win .frame::after { animation: none !important; }
   .machine-gem-rush .cabinet.crown-win .plaque { animation: none !important; }
   .machine-gem-rush .cabinet.crown-win .frame::after { animation: none !important; }
+  .machine-gem-rush .hud-cell.landed { animation: none !important; }
 }
 
 /* the coins that fly from a win to the WIN counter (fixed to the viewport, so the reels' clipping does not cut them) */
@@ -151,6 +152,13 @@
 .machine-gem-rush .cabinet.crown-win .plaque { box-shadow: 0 0 0 3px #3a2200, 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 26px rgba(200, 150, 255, 0.4); animation: gr-halo-crown 0.8s ease-in-out 3; }
 /* the crown wild's win on the bezel and the WIN counter: the bezel takes the violet tint, the WIN cell a violet glow (.crown-win) */
 .machine-gem-rush .cabinet.crown-win .frame::after { animation: gr-bezel-crown 0.8s ease-in-out 3; }
+/* the WIN counter flares once when the last coin lands (.landed, set by flyCoins in slots.js) */
+.machine-gem-rush .hud-cell.landed { animation: gr-land 0.6s ease-out; }
+@keyframes gr-land {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.08); filter: brightness(1.3); }
+  100% { transform: scale(1); }
+}
 @keyframes gr-bezel-crown {
   0%, 100% { filter: none; }
   50% { filter: hue-rotate(200deg) saturate(1.4) brightness(1.3) drop-shadow(0 0 10px rgba(200, 150, 255, 0.9)); }
