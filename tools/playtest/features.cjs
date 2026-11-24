@@ -907,6 +907,17 @@ const scenarios = {
     t.check('once met, the button says Claim N XP', /^Claim \d+ XP$/.test(after), after);
   },
 
+  async namesort(t) {
+    // The Game heading sorts the rows by name: first click A to Z (Gem Catch first), second click Z to A (Whack-a-Gem first).
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    const first = () => page.locator('.pg-arcade tbody tr').first().getAttribute('data-id');
+    await page.locator('button.arcade-sort[data-key="name"]').click();
+    t.check('the first click sorts A to Z, so Gem Catch comes first', (await first()) === 'catch', String(await first()));
+    await page.locator('button.arcade-sort[data-key="name"]').click();
+    t.check('a second click reverses it, so Whack-a-Gem comes first', (await first()) === 'whack', String(await first()));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
