@@ -36,14 +36,14 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 29 backlog, 2026-11-23 (each item names its check)
+## Section 30 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 33 from `twinorsuitboost`** (the same check as the standing item 2: `shots --after twinorsuitboost --count 6`).
-2. **The lobby's middle widths, screenshot.** Check: `shots --ids lobby --widths 850,1040 --folds 2`: the tiles read as title, blurb,
-   then ENTER, the titles sit on one or two lines, and the ENTER buttons are level across each row.
-3. **Full audit at 1366 px.** Check: `node tools/ui/audit.cjs all --widths 1366 --report FILE` is clean.
+1. **Review lap 34 from `bothbig`** (the same check as the standing item 2: `shots --after bothbig --count 6`).
+2. **The filter chips at every width from 390 to 1280 px.** Check: `$scratchpad/chips.cjs` (rows, and chips on the last row) shows no
+   row with a single chip on the last row at any width in that range.
+3. **Full audit at 900 px.** Check: `node tools/ui/audit.cjs all --widths 900 --report FILE` is clean.
 
-Review cursor: twinorsuitboost
+Review cursor: bothbig
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -394,6 +394,7 @@ Review cursor: twinorsuitboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 33 (bigdie, bothbig... see the lap: bigdie, bothbig, doubleheads, majoritycoins, odddie, tripleheads; 390 px): clean. Cursor moved to `bothbig`. Section 29 done. Item 2 (lobby middle widths): the tiles read as title, blurb, ENTER from 850 to 1040 px and the ENTER buttons are level. Found: the filter chips at 760 to 850 px left "Free play · 18" alone on the second row (four on the first). Fixed: from 481 to 899 px the filters are the same two-column grid as the phones, with "All games" on its own line (`@media (min-width: 481px) and (max-width: 899px)`, `css/app.css`). Measured: from 390 to 899 px every row has two or three chips and the last row is never single; from 900 px all five share one row. Quick lobby audit clean at 320 to 1280 px. Section 30 written.
 - 2026-11-23: Review lap 32 (luckyseven, luckysevenboost, oddtotal, pairparityboost, twinorsuit, twinorsuitboost; 390 px): clean. Cursor moved to `twinorsuitboost`. Section 28 item 1 done. Item 2 (tile band edges): the 12 px padding band reached only 1180 px and the tiles below 850 px are three columns of about 256 to 268 px, so the titles ran to three or four lines at 899 px (69 titles) and 900 px (26). Fixed: the lobby tile's title takes the full width and ENTER goes under the blurb from 850 to 1040 px (`@media (min-width: 850px) and (max-width: 1040px)`), with each title given two lines (`min-height: 3em`) so rows stay level; the narrower side padding now applies from 900 px at every width (one title was three lines at 1281 px). Measured 850 to 1920 px: no title past two lines, ENTER level in every row. Full `all` at 1280 px clean (251 layout, 253 contrast, 252 keyboard). Section 29 written.
 - 2026-11-24: Section 40 done: the full audit all after the chip change is clean (layout 251, contrast 506, keyboard 252; DONE exit=0). Section 41 written (the phone lap from penalty, the desktop lap after it, the currency check).
 - 2026-11-23: Review lap 31 (lowdice, lowdiceboost, over14, over14boost, pairparity, topcard; 390 px): clean. Cursor moved to `pairparity`. Section 27 done. Item 2 (tile titles at 768 px): clean, no title past two lines and PLAY level in every row. At 1024 px seven titles (European Roulette Boost, Over or Under Seven Boost, Cherry Scatter Boost and others) ran to three lines, because the PLAY button and the tile's side padding left the title 159 px in a 309 px tile. Fixed: in the 900 to 1180 px band, the tile's side padding is 12 px and the PLAY padding 12 px (`css/app.css`); no title is past two lines at 768 or 1024 px, and PLAY stays level. Full `all` at 1024 px after the change: clean (249 layout, 251 contrast, 250 keyboard). Section 28 written.
