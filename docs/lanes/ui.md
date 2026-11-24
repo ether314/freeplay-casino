@@ -677,16 +677,35 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    focused element must be inside the dialog (`role="dialog"`). A Tab that leaves the dialog is printed; a fix is in `js/ui.js` (the dialog's focus loop),
    which the UI lane owns. The count is written here.
 
-## Section 115 backlog (2026-11-24: three measures of how the page arrives: how much the layout jumps while it loads (layout shift), how soon the lobby's main content shows (largest contentful paint), and whether the text shows in a fallback face first (font display); take them in order)
+## Section 115 backlog (2026-11-24: three measures of how the page arrives: how much the layout jumps while it loads (layout shift), how soon the lobby's main content shows (largest contentful paint), and whether the text shows in a fallback face first (font display); all three done, one jump handed on)
 
-1. **The layout does not jump while it loads.** Check, as written: a script at 390 by 844 px loads the lobby and eight game routes, and sums the layout
+1. **DONE 2026-11-24, one route handed on: the layout does not jump while it loads.** Layout shift on a fresh load (2.5 s): the lobby 0; Dice 0.002, Slots
+   0.001, Roulette 0.009, Wheel 0.001, Gem Rush 3D 0.001, Keno 0.002; Blackjack 0.205. The Blackjack jump is at about 0.76 s: the table starts flat and switches
+   to the 3D layout when its scene is ready (`js/games/blackjack.js`, `css/bj3d.css`), so the hand and the panels below it move up about 88 px. Reserving the
+   3D height in the flat state is a change to the games lane's table, handed on; the UI lane makes no change. Check, as written (kept): a script at 390 by 844 px loads the lobby and eight game routes, and sums the layout
    shift (`PerformanceObserver` on `layout-shift`, shifts without recent input). The total is written here for each route; a route over 0.1 is printed and
    its jump is named (the element that moved), and a fix goes into `css/app.css` or the file that builds the element, the UI lane's own first.
-2. **The lobby's main content shows soon.** Check, as written: the largest contentful paint of the lobby at 390 by 844 px is read from
+2. **DONE 2026-11-24, no change: the lobby's main content shows soon.** Largest contentful paint of the lobby at 390 by 844 px, three runs: 804, 800, 680 ms
+   (median 800 ms; under 2.5 s). The element is a hero gem picture. Check, as written (kept): the largest contentful paint of the lobby at 390 by 844 px is read from
    `PerformanceObserver` (`largest-contentful-paint`), three runs, the median written here. Over 2.5 seconds is printed with the element it is measured on.
    Measured only: a slow LCP in this container is recorded, not fixed by a change to the art.
-3. **The text does not flash in a fallback face.** Check, as written: each `@font-face` rule in `css/` and `index.html` is listed with its `font-display`
+3. **DONE 2026-11-24, no change: the text does not flash in a fallback face.** All five `@font-face` rules in `css/app.css` (Cinzel, EB Garamond and its
+   italic, and two more) set `font-display: swap`. Check, as written (kept): each `@font-face` rule in `css/` and `index.html` is listed with its `font-display`
    value; a face without `swap` or `optional` is printed. A fix sets `font-display: swap` on the UI lane's own `@font-face` rules; the count is written here.
+
+## Section 116 backlog (2026-11-24: two settings a player may have on that the page has not been checked under: the light colour scheme and the forced-colours (high contrast) mode; plus one watch item, the 12 px and return-figure counts, re-read after the other lanes act; take them in order)
+
+1. **The page is still dark, and readable, under a light system setting.** Check, as written: with `prefers-color-scheme: light` emulated, the lobby and two
+   game screens are checked for the body's background colour (it must stay the dark ground, not white), and for light text on a light background (the same
+   contrast test as the audit's, on the sampled pixels). A page that turns light is printed; a fix is an explicit `color-scheme: dark` on `:root` in
+   `css/app.css`, and the readings before and after are written here.
+2. **The controls are still visible under forced colours.** Check, as written: with `forcedColors: 'active'` emulated (Windows high contrast), the lobby and
+   two game screens are checked for the number of visible buttons and chips that have no border or outline left after the forced palette is applied. A
+   control with neither is printed; a fix is a `forced-colors: active` rule in `css/app.css` that gives the lane's controls a 1px border. The count before
+   and after is written here.
+3. **Watch: the counts the other lanes control.** Check, as written: `return-text.cjs --lobby` (the 12 screens whose tile states a return they do not show)
+   and `small-text.cjs --below 13` (the 43 elements, in the arcade, keno and blackjack stylesheets) are read again. A count that moved is written here with
+   the change that moved it.
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -1228,6 +1247,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 115 done: layout shift 0 to 0.009 on all but Blackjack (0.205, the 3D table's switch, handed on to the games lane); lobby LCP median 800 ms; five of five font faces use swap. Section 116 next.
 - 2026-11-24: Section 114 done: the main action is 8 Tab presses away at the median, one route (Dig) over 25; Tab stays inside all 276 dialogs. Section 115 written (layout shift on load, lobby LCP, font display). Starting item 1.
 - 2026-11-24: Section 113 closed (shipped as 425abda). Section 114 written (Tab presses to each game's main action; Tab staying inside an open dialog). Starting item 1.
 - 2026-11-24: Section 113 done: the sweep on 261 routes plus the lobby is clean in every check that has a zero target; the recorded limits are unchanged (lobby return figures 12, title widows, fold list 24). small-text fixed to measure SVG text at its drawn size: 43 elements under 13 px, all in other lanes' files. Section 114 next.
