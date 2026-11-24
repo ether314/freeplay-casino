@@ -352,6 +352,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `js/lobby.js` (the tile symbols are `loading="lazy"`).
 - **Checked:** the layout audit is clean on the lobby and the slot screen.
 
+## UI lane: the lobby opens faster on a slow device
+
+- The lobby used to draw the pictures of all 263 games before it showed anything, which took about 1.9 seconds on a phone-class processor (a game opened in 130 ms). A game's picture is now drawn as it nears the screen, so the lobby opens in about 350 ms there and the pictures fill in as you scroll.
+- **Change:** `js/lobby.js` (the pictures wait for their tile to near the screen), `css/app.css` (the placeholder keeps each picture's place).
+- **Checked:** the layout audit is clean on the lobby and every game screen; the lobby loads without page errors.
+
 ## UI lane: the lobby shows its tiles again
 
 - For one merge the lobby showed no games at all: the Pick a Color entries used a renamed picture helper that the lobby did not export. The helper is exported under both names now, and the smoke test checks the lobby on every run.
