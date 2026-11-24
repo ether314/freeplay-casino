@@ -1155,6 +1155,17 @@ own Section 109 (landmarks, toasts), so this block is not numbered. The lap curs
    one full run at a time, and a new `--report` name for each run. Check, as written: when two laps in a row find nothing to fix, say so in the log
    and run the full `audit all` on the settled tree, so the laps are not the only evidence. The check is clean on `DONE exit=0`.
 
+## Laps backlog 3 (2026-11-24: the laps continue from the cursor the last lap printed, `cherryscatterboost`; take them in order)
+
+Laps 3 are recorded in the log: the phone lap from `dicerun` and the desktop lap from `starpair` were both clean.
+
+1. **Review lap at 390 px from `cherryscatterboost`.** Check: `shots --after cherryscatterboost --count 6 --widths 390 --out <scratchpad>/lap52`;
+   each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a
+   measurement or recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
+3. **A full `audit all` after the laps, one run at a time.** Check: `node tools/ui/audit.cjs all --report <scratchpad>/allN.txt` with a new
+   report name and no other audit running (`ps` shows none). The check is clean on `DONE exit=0`.
+
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
 - None at present: every tap target the audit measures at 390px is 44px or more. Add a line here and an entry in `KNOWN_LIMITS` if a future game cannot meet it.
