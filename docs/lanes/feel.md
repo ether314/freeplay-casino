@@ -49,7 +49,7 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 178: a loop of its own for Rock Paper Scissors, the one table game with no family.
+- Item 179: a loop of its own for Random Walk, the last route on the lounge loop.
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -835,11 +835,17 @@ Open, in order:
     (Bingo, Lucky Numbers, Lockpick, Gem Pairs), Lucky Draw (Pick Three of Ten, the keno loop), Vault Heist (Vault Key), Minefield (Mines
     Boost), Red and Black (Roulette Boost), and Repeat Roll (item 176). Still on Velvet Table, decided: Random Walk and its boost (no family
     fits a short walk on a ladder) and Rock Paper Scissors and its boost (item 178). The sweep fails on any other route left on Velvet Table.
-    Result: 263 routes, each with a track, no errors; Velvet Table 4 routes, all decided.
+    Result: 263 routes, each with a track, no errors; Velvet Table 4 routes, all decided. Later the lobby grew to 267 (New High, New High
+    Boost, Roll and Flip, Roll and Flip Boost, from the games lane): the sweep failed on them as undecided, and they were given Dice Hall
+    (New High: three dice, as Top Die Boost) and Heads or Tails (Roll and Flip: the coins). The sweep now passes with 267 routes.
 
-178. OPEN: a loop of its own for Rock Paper Scissors (and its boost). It is the last table game on Velvet Table, a hand against the house.
-    Check: a new track in `TRACKS` (`js/audio.js`), the same shape as the others, with its title on `rps` and `rpsboost` through FAMILIES; the
-    `tools/playtest/tracks.cjs --all` band (0.2 to 0.35) passes for it; `tools/playtest/routetracks.cjs` reports it on both routes.
+178. DONE (2026-11-24): Rock Paper Scissors has its own loop, the Hand Game (`js/audio.js`, the `rps` track, 112 bpm, a bright G
+    major with a plucked comp and a bell). It reads 0.43 at full gain, above the 0.35 band, so its gain is 0.65: `tracks.cjs --all` (second
+    half) reads 0.288 and passes every track in that half. `rps` and `rpsboost` start Hand Game (`routetracks.cjs`).
+
+179. OPEN: a loop of its own for Random Walk (and its boost), the last route on the lounge loop. Three steps of plus or minus one, then a
+    prediction. Check: a new track in `TRACKS` with the same shape as `rps` (`js/audio.js`), its gain set from `tracks.cjs --all` (second half,
+    band 0.2 to 0.35), `walk` and `walkboost` start it (`routetracks.cjs` reports it, and Velvet Table is empty).
 
 ## Changes to goal
 

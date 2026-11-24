@@ -755,6 +755,47 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    390 by 844 px. The baseline is 0.205 (the table switches from flat to 3D, about 0.76 s); when the games lane reserves the 3D height, the total falls
    below 0.1, and the drop is written here.
 
+## Section 120 backlog (2026-11-24: the lobby on a phone-class CPU: a four-times CPU throttle shows 40 long tasks and 1.3 to 1.6 s blocked on the lobby, against 2 on Dice; the cause was building all 263 tiles at once, now fixed by lazy tile art; all three items done, the 3D hero's software WebGL start is the art lane's)
+
+1. **DONE 2026-11-24: the longest lobby task under the throttle.** Profile at four times throttle, WebGL off: 4,363 ms native (layout and style, the
+   `(program)` entry); the router's own time `route` 684 ms; the rest small (`fmt` 71, `h` 42, the frame loop 36). Timed on its own: a hash change to the lobby
+   takes 1,902 ms (1,194 ms the second time) against 129 to 180 ms for a game, so the cost is building all 263 tiles at once, and their layout. Check, as
+   written (kept): a CPU profile of the lobby load at four times throttle (`Profiler`), the functions by
+   self time. The top three are written here with their milliseconds, and the task that takes over 500 ms is named.
+2. **DONE 2026-11-24: the tiles' art is built when a tile nears the screen (not in chunks).** Chunking would have kept the same total work; building the
+   art of a tile only near the screen removes most of it. `js/lobby.js`: each tile's art is a placeholder (`.art-slot`, 188 px, the art's height,
+   `css/app.css`) that an IntersectionObserver (600 px margin) swaps for the art when it nears the viewport; a redrawn list forgets the art it drops, and a
+   browser without the observer builds the art at once, as before. Counts, throttled 4 times: a hash change to the lobby 1,902 to 351 ms (the second time
+   1,194 to 305 ms); Dice 129 to 36 ms; no page errors; the layout audit is clean on Dice and Pick a Color; the art appears as the page scrolls (4 more per
+   screen of scroll). Check, as written (kept): if item 1 shows the tile build (`renderTiles`, the art helpers) as the cost, the first screen's tiles are built
+   at once and the rest in chunks between frames (`js/lobby.js`, the UI lane's file), with the same tiles in the same order and no change to the layout.
+   Check: the throttled count of tasks over 200 ms falls, and the layout audit is clean on the lobby. Counts before and after are written here.
+3. **DONE 2026-11-24, re-measured under the throttle.** Lobby, WebGL off: 3 long tasks (was 40), 485 ms blocked (was 1,348), the longest 441 ms (was 791).
+   Lobby, WebGL on: 5 tasks, 3,087 ms blocked, the longest 2,452 ms, which is the 3D hero's software-rendered WebGL start (art lane; it runs in this container's
+   software GL, which a phone's GPU does not). Dice, WebGL on: 2 tasks, 206 ms (was 177). Check, as written (kept): the lobby's long tasks at four times throttle, with and without WebGL, are read again after item 2; the
+   numbers are written here beside the baseline (40 tasks, 1,641 ms blocked, longest 941 ms with WebGL; 40 tasks, 1,348 ms, longest 791 ms without).
+
+## Section 121 backlog (2026-11-24: the lazy tile art has two costs a player could feel, checked now: a blank picture frame after a fast scroll, and the time a filter or the search takes to redraw the list on a throttled CPU; both done, no change)
+
+1. **DONE 2026-11-24, no change: no blank picture after a fast scroll.** On the throttled lobby, three jumps (to 9,000, 30,000 and 60,000 px): 3 to 4 tiles
+   visible each time, and 0 of them without art at 100 ms. The observer's 600 px margin is enough. Check, as written (kept): a script at 390 by 844 px on the lobby, four times throttled, jumps to a scroll position
+   deep in the list and reads, 100 ms later (before the observer has had time to build the art), how many visible tiles have no `.art`. The count is
+   written here for three jumps. A count above 2 on any jump is fixed by widening the observer's margin in `js/lobby.js` (600 px now), and the count after.
+2. **DONE 2026-11-24, no change: the filter and the search redraw quickly.** Throttled 4 times, WebGL off: filters Slots 32 ms, All games 72 ms, Table
+   games 41 ms; search "d" 29 ms, "di" 24 ms, "dice" 9 ms (34 tiles left). All under 300 ms. Check, as written (kept): on the lobby, four times throttled, the time from a filter click (Slots) and from
+   typing "dice" in the search box to the list being redrawn (the tiles count changed) is written here, three runs each. Over 300 ms is noted with the
+   cost; the list is rebuilt in `renderTiles` (`js/lobby.js`).
+
+## Section 122 backlog (2026-11-24: the watch items that depend on other lanes' merges, and one that is the art lane's to decide; take them in order, each read when its lane's change lands)
+
+1. **Watch: the 3D hero's WebGL start on the lobby (the art lane's).** Check, as written: the lobby's longest task at four times throttle with WebGL on
+   (baseline 2,452 ms, the 3D hero's software-rendered start in this container) is read again when `js/hero3d.js` or `js/three-kit.js` changes. The art lane
+   decides whether the hero starts after first paint; the UI lane only records the number.
+2. **Watch: the blackjack layout shift (the games lane's table).** Check, as written: the layout-shift total on a fresh load of `blackjack` at 390 by 844 px
+   (baseline 0.205, section 115) is read again when the games lane's table changes. Below 0.1 is the target.
+3. **Watch: the scan suite after the next lobby or game change.** Check, as written: after the next merge that touches `js/lobby.js` or a game's file, the
+   scripts that read the lobby (`name-check`, `title-check`, `return-text --lobby`, `small-text`, `fold-check`) are run once, and each count is written in the log.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1293,6 +1334,14 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 1. **Review lap at 390 px from `wheel`.** DONE 2026-11-24 (catch, echo, reaction, stack, strike, whack): one fault family, fixed. The middle stat tile was labelled Time on the arcade games, but it holds lives, rounds, swings or perfect drops on eight of nine. Each game now sets its own label (`timeLabel` in `js/minigames/frame.js`, one line in each game; cross-lane, labels only). The printed cursor is `strike`. Check, as written: `shots --after wheel --count 6 --widths 390 --out <scratchpad>/lap62`; each first screen looked at;
    any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a measurement or
    recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from `strike`.** DONE 2026-11-24 (dig, gem3d, lockpick, memory, slots, vaultrush): clean. The printed cursor is `vaultrush`. The stat row shows what each game needs: Lockpick's empty middle tile hides, so Score and Best share the row. Some tiles repeat a word ("Digs: 12 digs left", "Attempts: 0 attempts"); kept, since the playtest asserts those values and the label names the stat. Check, as written: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). DONE 2026-11-24 after the arcade label change: ALL clean on the current tree (layout 271 screens, contrast 546, keyboard 272; DONE exit=0), run alone in the background.
+
+## Laps backlog 7 (2026-11-24: the laps continue from `vaultrush`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `vaultrush`.** Check: `shots --after vaultrush --count 6 --widths 390 --out <scratchpad>/lap64`; each first screen
+   looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a measurement or
+   recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
 3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). The last full run was clean on the current tree.
 
@@ -1321,6 +1370,10 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 121 done: no blank tile picture after fast jumps (0 of 3 jumps); the filter and search redraw in 9 to 72 ms throttled. Section 122 written: three watch items that wait for other lanes' merges (the 3D hero's WebGL start: art lane; the blackjack shift: games lane; a scan run after the next lobby change).
+- 2026-11-24: Section 120 closed (shipped as 14b34fab). Section 121 written (blank tile pictures after a fast scroll; the filter and search redraw under the throttle). Starting item 1.
+- 2026-11-24: Section 120 done: the lobby's 263 tiles were built at once (a hash change to the lobby 1.9 s under a 4x throttle); their art is now built as each tile nears the screen (351 ms); without WebGL the throttled lobby has 3 long tasks (was 40), longest 441 ms (was 791). The 3D hero's software WebGL start (2.4 s here) is the art lane's. Full audit running.
+- 2026-11-24: Section 119 watch reading 1 recorded (shipped as c4cbff86). Section 120 written: the lobby under a four-times CPU throttle (a phone stand-in) shows 40 long tasks and 1.6 s blocked; without WebGL, still 40 tasks and 1.3 s, so the cost is the lobby's own build of 263 tiles. Starting item 1.
 - 2026-11-24: Section 119 item 1 done; item 2 watch reading 1 (lobby long tasks: same order as the baseline). Item 3 waits for the games lane's table change, which this lane does not control. Every open item left is a re-measure that depends on other lanes' merges; no new UI-lane work is open.
 - 2026-11-24: Section 118 closed (shipped as e32ffa48). Section 119 written: REVIEW.md's landscape line brought up to date (524 screens, 494 below, lobby tile at 1129 px); two watch items (the lobby's long tasks after art merges; the blackjack shift after games merges).
 - 2026-11-24: Section 118 done: lobby long tasks 2.2 s blocked, almost all the 3D hero's WebGL in this software renderer (without WebGL, the longest task is 198 ms; handed to the art lane); DOM 5,047 elements; first tile at a median of 608 ms. Section 119 next.
@@ -1569,6 +1622,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
 - 2026-11-24: the laps block (formerly 'Section 109 backlog' here) is not numbered now: another session closed its own Section 109 (landmarks, toasts) and is at Section 112. The laps start from `dicethirteenboost`.
 - 2026-11-24: laps 4 items 1 and 2 done: the phone lap from doublesboost (six screens, clean; printed cursor topcardboost) and the desktop lap from topcardboost (six screens, clean; printed cursor nosixboost). Item 3 (a full audit alone) is due after the next pair of laps, which start from `nosixboost`.
+- 2026-11-24: full audit alone after the arcade label change: ALL clean (layout 271, contrast 546, keyboard 272; DONE exit=0). Laps backlog 7 written (from `vaultrush`).
+- 2026-11-24: laps 6 item 2 done: the desktop lap from strike (six screens, clean; printed cursor vaultrush). The full audit after the arcade label change runs alone next.
 - 2026-11-24: laps 6 item 1 done: the phone lap from wheel found the arcade stat tile labelled Time on eight games that show other things; fixed with a per-game timeLabel (features lane's folder, labels only, said in the commit). Playtest scenarios for the arcade HUD pass; layout clean on nine games at 320, 390, 1280. The printed cursor is `strike`.
 - 2026-11-24: full audit alone on the current tree: ALL clean (layout 265, contrast 534, keyboard 266; DONE exit=0). Laps backlog 6 written (from `wheel`).
 - 2026-11-24: laps 5 items 1 and 2 done: the phone lap from rps (six screens, clean; printed cursor firsttail) and the desktop lap from firsttail (six screens, clean; printed cursor wheel). The next pair starts from `wheel`.
