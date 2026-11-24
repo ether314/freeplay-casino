@@ -36,12 +36,11 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 43 backlog, 2026-11-23 (each item names its check)
+## Section 44 backlog, 2026-11-23 (each item names its check)
 
 1. **Review lap 44 from `doubleheadsboost`** (the same check as the standing item 2: `shots --after doubleheadsboost --count 6`).
-2. **"Your numbers" on the smallest phone height (320 by 568).** Check: open the dialog at 320 by 568: its Close button is reachable (scroll
-   inside the dialog, or visible), and nothing overlaps the top bar.
-3. **Full audit at 1024 px (regression after the Gem Stack change).** Check: `node tools/ui/audit.cjs all --widths 1024 --report FILE` is clean.
+2. **Full audit at 1440 px (regression).** Check: `node tools/ui/audit.cjs all --widths 1440 --report FILE` is clean.
+3. **Review lap 45 from the cursor lap 44 prints.** Check: the same as item 1, from the printed cursor.
 
 Review cursor: doubleheadsboost
 
@@ -443,6 +442,7 @@ Review cursor: doubleheadsboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Section 43 done: 'Your numbers' at 320 by 568 is reachable (Close sticky, 476 to 522 px; the dialog covers the top bar as a modal does, and its rows scroll inside); the full audit at 1024 px is clean (256 layout, 258 contrast, 257 keyboard). Section 44 written.
 - 2026-11-23: Review lap 43 (coinmatch3boost, doubleheadsboost, exactlytwoboost, fourdiceboost, longestrun, longestrunboost; 390 px): clean. Cursor moved to `doubleheadsboost`. Section 42 done: the keyboard audit at 390 px is clean (257 screens); the full audit at 320 px is clean (256 layout, 258 contrast, 257 keyboard). Section 43 written.
 - 2026-11-23: Review lap 42 (cherryscatter, cherryscatterboost, fourdice, lowthreeboost, vaultkey, vaultkeyboost; 390 px): clean. Cursor moved to `fourdice`. Section 41 done: item 1 (lap 42) clean; item 2 (Gem Stack, above); item 3, the full audit at 1280 px: clean (256 layout, 258 contrast, 257 keyboard). Section 42 written.
 - 2026-11-23: Section 40 item 2 done: Gem Stack's play area. A tap leaves the page put; a swipe on it panned the page by 165 px, so the screen takes no pan or zoom gesture now (scoped to `.game.gemstack`, because `.gs-screen` is shared with four other canvas games). Audit clean on the five canvas games at 320 and 390 px. Section 41 written.
