@@ -1486,11 +1486,17 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 1280 px from `luckyseven`'s next, `doubleheads`.** DONE 2026-11-24 (bigdie, bothbig, eitherbig, justonebig, mixedcoins, odddie): clean. The printed cursor is `mixedcoins`. Check, as written: the same bar at desktop width, with the same measures first.
 3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). DONE 2026-11-24 after laps 19: ALL clean on the settled tree (layout 278 screens, contrast 560, keyboard 279; DONE exit=0), run alone in the background with one wait for its exit.
 
+## Laps backlog 31 (2026-11-24: the laps continue from `sumtotenboost`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `sumtotenboost`.** Check: `shots --after sumtotenboost --count 6 --widths 390 --out <scratchpad>/lap112`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, value past its tile, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap`, and a Range measure of stat values are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 33.
+
 ## Laps backlog 30 (2026-11-24: the laps continue from `strike`, the cursor the last desktop lap printed; take them in order)
 
 1. **Review lap at 390 px from `strike`.** DONE 2026-11-24 (dig, gem3d, lockpick, memory, slots, vaultrush): one fault, fixed. Gem Pairs' Score value "120 of 120" ran 8 to 13px past its tile at 320 and 390px (measured with a Range; the element box hid it). The phone stat value is 4.1vw now and the tile's side padding 2px (`css/app.css`); no arcade stat value runs past its tile at 320, 360, 390 or 480px, and the layout audit is clean on the nine arcade routes. The printed cursor is `vaultrush`. Check, as written: `shots --after strike --count 6 --widths 390 --out <scratchpad>/lap110`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the printed cursor.
-2. **Review lap at 1280 px from `vaultrush`.** Check: the same bar at desktop width, with the same measures first.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 30.
+2. **Review lap at 1280 px from `vaultrush`.** DONE 2026-11-24 (blackjack, blackjackboost, diceclimb, diceclimbboost, sumtoten, sumtotenboost): clean. The printed cursor is `sumtotenboost`. Check, as written: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 30 (a shared stylesheet changed in it: `css/app.css`); run now.
 
 ## Laps backlog 29 (2026-11-24: the laps continue from `walk`, the cursor the last desktop lap printed; take them in order)
 
