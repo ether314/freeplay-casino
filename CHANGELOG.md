@@ -162,6 +162,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: the odds rows on phones have no lone pill
+
+- Games with three or more odds pills under the picture (First Tail, 21 Plus Three, Red Dog, Star Double, Bell Bonus and about thirty more, boosts included) left one pill alone on the last row at 390px. They are two columns now, and an odd last pill sits centred across both.
+- **Change:** `css/app.css` (one rule at 480px and below, for `.ck-pays` with three or more pills).
+- **Checked:** every odds row at 390px keeps its pills inside the 16px gutter; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the flagged rows read as balanced pairs in screenshots.
+
 ## UI lane: the phone gutter is 16px, the figure in the goal (was 12px)
 
 - On phones, the top bar, the lobby and every game screen sit 16px from the edges (they sat 12px in). Wider screens grow the gutter with the width as before, and the desktop columns keep their 28px.
