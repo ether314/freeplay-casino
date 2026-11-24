@@ -735,7 +735,7 @@ Review cursor: hightotalboost (moved by section 89 item 2; the section 45 cursor
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
-- 2026-11-24: 1024 px pass lap from anypairboost (topcardboost, fivefacesboost, bothlowboost, bothhighboost, acehuntboost, hightotalboost). Clean. Note for the games lane: Ace Hunt Boost body text says 'The return is 96.15%' while its header says 102% and 4/52 x 13.26 is about 102%; not a layout fault, not fixed here. Review cursor is `hightotalboost`.
+- 2026-11-24: 1024 px pass lap from anypairboost (topcardboost, fivefacesboost, bothlowboost, bothhighboost, acehuntboost, hightotalboost). Clean. Ace Hunt Boost body text said 'The return is 96.15%' against its header's 102%; the exact return at 12.26:1 is 4/52 x 13.26 = 102.00%, so the one-line copy fix is in `js/games/acehunt-boost.js` (games-lane file, minimal change, named in the commit). Review cursor is `hightotalboost`.
 - 2026-11-24: 1024 px pass lap from headshighboost (doublesboost, suithuntboost x2, aceorkingboost, headsredboost, justonebigboost, anypairboost). Clean. Suit Hunt shows two screens (pick row and drawn card). Review cursor is `anypairboost`.
 - 2026-11-24: 1024 px pass lap from sevenorelevenboost (samehalfboost, fourfacesboost, tailsevenboost, oddtotalboost, mixedcoinsboost, headshighboost). Clean. Review cursor is `headshighboost`.
 - 2026-11-24: 1024 px pass lap from odddieboost (allsameboost, bothbigboost, sevenorelevenboost, smalldoublesboost, threefacesboost, twofacesboost). Clean. Review cursor is `sevenorelevenboost`.
