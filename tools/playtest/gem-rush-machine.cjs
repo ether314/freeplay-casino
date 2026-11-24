@@ -110,6 +110,14 @@ server.listen(0, '127.0.0.1', async () => {
     let spins = 0;
     let heard = false;
     let coinsInFlight = 0;
+    // the sound loop starts with a forced win (three sevens across the middle line), so a win sound is always proven; the loop still goes on until one plays
+    await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      const s = [0, 1, 2].map((r) => { for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === 'seven') return k; return 0; });
+      const queue = [...s, 0, 0];
+      const orig = crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+    });
     while (spins < 30 && !heard) {
       await page.click('.machine-gem-rush .btn-spin');
       await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
@@ -171,6 +179,12 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
     const haloed = await page.$$eval('.machine-gem-rush .strip img[data-sym="crown"]', (imgs) => imgs.filter((i) => (i.getAttribute('src') || '').includes('crown-halo')).length);
     check(haloed > 0, `a winning crown shows the haloed picture (${haloed} cells)`);
+    const crownTint = await page.evaluate(() => ({ cls: document.querySelector('.machine-gem-rush .cabinet')?.classList.contains('crown-win') ?? false, anim: getComputedStyle(document.querySelector('.machine-gem-rush .cabinet .plaque')).animationName }));
+    check(crownTint.cls && crownTint.anim === 'gr-halo-crown', `a crown line win tints the plaque halo (animation: ${crownTint.anim})`);
+    const crownRest = await page.evaluate(() => ({ bezel: getComputedStyle(document.querySelector('.machine-gem-rush .frame'), '::after').animationName, win: getComputedStyle(document.querySelector('.machine-gem-rush .hud-cell.win')).boxShadow }));
+    check(crownRest.bezel === 'gr-bezel-crown', `a crown line win tints the window bezel (animation: ${crownRest.bezel})`);
+    check(crownRest.win.includes('200, 150, 255'), 'a crown line win gives the WIN counter a violet glow');
+
     // 2f. the star scatter: three stars across the first three drums on the middle line pay anywhere, and the winning stars show the burst
     const starStops = await page.evaluate(async () => {
       const m = await import('/js/games/slots-math.js');

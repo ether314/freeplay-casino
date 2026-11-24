@@ -234,6 +234,54 @@ Review cursor: sixcountboost
 3. **The Paytable dialog traps focus and returns it.** DONE 2026-11-24: on Slots, 0 of 40 Tab presses leave the dialog; Escape closes
    it and focus returns to the "Paytable" link.
 
+## Section 28 backlog (2026-11-24: keyboard on the current tree; done, see the log)
+
+1. **Keyboard audit after the dialog change.** DONE 2026-11-24: `audit keyboard` clean on 244 screens (report ends `DONE exit=0`).
+2. **The brand link's focus ring at 1280 px.** DONE 2026-11-24 (measured, no change): a 3px brass outline, 3px offset, on the dark bar.
+3. **The game's "Lobby" back link's focus ring.** DONE 2026-11-24 (measured, no change): the same 3px brass outline and offset.
+
+## Section 29 backlog (2026-11-24: small type and labels on the game screens; done, see the log)
+
+1. **Every game's note is at least 12 px at 320 px.** DONE 2026-11-24: 13 px on dice, blackjack, roulette, crash and Gem Rush Boost; last lines have 2 to 8 words. No change. Check: on five games (dice, blackjack, roulette, crash, Gem Rush Boost) the
+   `p.hint` note is at least 12 px at 320 px (measured), and its last line has two or more words.
+2. **The HUD labels at 320 px.** DONE 2026-11-24: 12 px on one line each (BALANCE, WIN, TOTAL BET, WIN CHANCE, MULTIPLIER, PAYOUT ON WIN,
+   PROFIT ON WIN, BET). No change.
+3. **The chip labels on the table games at 320 px.** DONE 2026-11-24: ₿1, ₿5, ₿10 and ₿50 are 16 px and unclipped on roulette and
+   blackjack. No change.
+
+## Section 30 backlog (2026-11-24: a visual review lap at 1280 px, then the phone lobby; take them in order)
+
+1. **Review lap at 1280 px from `vaultboost`.** DONE 2026-11-24, first screens only: envy, gluttony, greed, pride, sloth and wrath
+   (the Seven Sins machines). Each plaque is centred in its frame, the Cinzel titles and brass frames match, and nothing is clipped. The
+   screens below the fold (`-2` files) were not looked at; Section 31 item 1 does that. The printed cursor is `gluttony`.
+2. **The NEW and BOOSTED tile frames at 1280 px.** DONE 2026-11-24 (screenshots from Section 14): the BOOSTED frame is green with a thin
+   brass edge, the same brass language as the others; the NEW badge reads on its tile art. No change.
+3. **The phone lobby after every change.** DONE 2026-11-24: viewed at 390 px. The strip, the marquee ring, the eyebrow, the heading, the
+   lede, the daily card and the featured line all sit where they should. No change.
+
+## Section 31 backlog (2026-11-24: the rest of the review lap; take them in order)
+
+1. **The screens below the fold, 1280 px.** DONE 2026-11-24: the six sins' `-2` screens (envy, gluttony, greed, pride, sloth, wrath)
+   are clean: the spin panel, the hint, the footer with the play-money link. No change.
+2. **The review lap at 390 px from `gluttony`.** DONE 2026-11-24 (six screens: boost dice, coin flip, Gem Rush 3D HD, pretty girls,
+   high-low, lust). Two faults fixed: (a) the Gem Rush 3D HD plaque broke as "GEM RUSH 3D / HD" (a lone "HD"): `.logo` is
+   `text-wrap: balance` now, giving "GEM RUSH / 3D HD"; (b) on High-Low the Deal button sat on the left of the table while the call
+   buttons are hidden: `.hl-calls > .btn-primary { grid-column: 2 }` in `css/scene.css`, measured centred at 390 and 1280 px. The
+   printed cursor is `hilo`.
+3. **"Level 1 · Newcomer" in the progress card.** DONE 2026-11-24: decided Cinzel, like the other lobby headings (`.view .pg-card
+   .pg-level` in `css/app.css`). One line at 320, 390 and 1280 px, no overflow.
+
+## Section 32 backlog (2026-11-24: the review lap continues from `hilo`; take them in order)
+
+1. **Review lap at 390 px from `hilo`.** DONE 2026-11-24 (six screens: high-low boost, mines, plinko, plinko boost, scratch card, scratch
+   card boost). Two faults fixed: (a) Mines' three mine counts sat on a two-column grid, leaving "10 mines" alone on its row: a row of
+   three choices is three columns now (`css/scene.css`, `:has`); each label is one line at 320 and 390 px; (b) the High-Low Deal row
+   touched the table: 12px above it now. The rest is clean. The printed cursor was `mines`; the screens ran to `scratchboost`, so the
+   review cursor is `scratchboost`.
+2. **Review lap at 1280 px from `scratchboost`.** Check: `shots --after scratchboost --count 6 --widths 1280`; the same bar as item 1.
+3. **The lobby's tile blurbs at 768 and 1024 px.** Check: no blurb ends on one word (the Range measure, as in Section 20 item 1) at
+   either width, and no tile's ENTER button leaves its tile (measured).
+
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
 - None at present: every tap target the audit measures at 390px is 44px or more. Add a line here and an entry in `KNOWN_LIMITS` if a future game cannot meet it.
@@ -250,6 +298,11 @@ Review cursor: sixcountboost
 ## Log (one line per pass)
 
 - 2026-11-23: Section 20 done. Review lap 24 (lucky5boost, overunderboost, samecolor, samecolorboost, sixcount, sixcountboost; 390 px): clean. Full `all` at the default widths: clean (244 layout, 492 contrast, 245 keyboard). Measured at 1024 by 900 px: the primary action of dice, coin flip, over or under, mines and dragon tiger is above the fold; blackjack's Deal was 49 px below it. Fixed: the blackjack 3D table's width is also limited by the height left for the header and bet panel (`body .felt.is3d` in `css/app.css`, 4:3 kept). Deal is at 874 px on a 900 px screen, 694 on 720 px; phones are unchanged (the table stays at full width there). Audit clean on blackjack and roulette at 320, 390 and 1024 px. Section 21 written.
+- 2026-11-24: Section 32 item 1 done: the 390 px lap from hilo (six screens). Fixed: Mines' three mine counts on three columns (no lone "10 mines"), and a 12px gap above the High-Low Deal row. Layout audit clean on 246 game screens and the lobby. Review cursor is scratchboost.
+- 2026-11-24: Section 31 done: the below-the-fold screens of the six sins are clean; the 390 px lap from gluttony (six screens) found two faults, both fixed: the Gem Rush 3D HD plaque's lone "HD" (now balanced) and High-Low's Deal button on the left of the table (now centred, measured). The progress card's level is in Cinzel (decided). Layout audit clean on 244 game screens and the lobby. Section 32 written (the lap continues from hilo).
+- 2026-11-24: Section 30 done: a review lap of the six Seven Sins machines at 1280 px (first screens; plaques centred, nothing clipped); the tile frames and the phone lobby checked by eye. Section 31 written (the rest of the lap at 1280 and 390 px, and one decision about the progress card's heading).
+- 2026-11-24: Section 29 done with no change: game notes 13 px and 2+ words on five games at 320 px; HUD labels 12 px on one line; chip values 16 px and unclipped. Section 30 written (a review lap at 1280 px from vaultboost, the tile frames, the phone lobby).
+- 2026-11-24: Section 28 done: keyboard audit clean on 244 screens after the dialog change; the brand link and the game's Lobby link show a 3px brass focus ring. Section 29 written (note and HUD label sizes at 320 px, the bet chip values).
 - 2026-11-23: Review lap 23 (ladder, ladderboost, overunder, sixsymbols, sixsymbolsboost, twodiceboost; 390 px): clean. Section 19 done. Mode buttons under the game picture sat flush on it (gap 0) in five games (overunder, coinflip, mines, dragontiger, dice); `body .ck-screen, .cf-screen, .mn-screen, .dt-felt, .dice-felt { margin-bottom: 10px }` in `css/app.css`. Layout audit clean on the six games at 320 and 390 px. Suit Hunt already had 12 px and is unchanged. Section 20 written.
 - 2026-11-24: Section 27 done: `modal()` traps focus (Tab left "Your numbers" 33 times in 40 presses; now 0), and Escape returns focus to the opener in every dialog. The sound panel and the Paytable already returned focus correctly. Layout audit clean on 241 game screens and the lobby.
 - 2026-11-23: Full `all` at 320 px: four contrast findings, all the slot taglines (`.win-lines`, 4.12 to 4.36:1 on the brass stages at 320 px: slots, slotsboost, vaultboost, vaultrush). Fixed in `css/app.css`: the tagline colour is `#fff6d6` (was the gold token), on every slot, which keeps the Envy override. Recheck clean on those routes at 320 px; the tagline reads at 390 px. The full run is repeated to confirm (section 19 item 2).

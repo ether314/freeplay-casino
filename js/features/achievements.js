@@ -100,6 +100,11 @@ const GROUPS = {
   Weekly: ['weekly-3'],
 };
 
+/** The first locked achievement of a group, in list order, or null when the group is done. Pure given the saved unlocks. */
+export function nextInGroup(unlocked, group, defs = ACHIEVEMENTS) {
+  return defs.find((a) => !unlocked[a.id] && (GROUPS[group] || []).includes(a.id)) ?? null;
+}
+
 /** How many achievements of each group are unlocked, in display order: [{ name, got, total }]. Pure given the saved unlocks. */
 export function groupCounts(unlocked, defs = ACHIEVEMENTS) {
   const groupOf = (id) => Object.keys(GROUPS).find((g) => GROUPS[g].includes(id)) ?? 'Other';

@@ -1645,6 +1645,29 @@ const scenarios = {
     t.check('after the bonus the pill says claimed', ((await played.evaluate((id) => document.querySelector(`a.tile[href="#/${id}"] .tile-pick`).textContent, pick)) || '') === "Today's pick · claimed");
   },
 
+  async progressnotes(t) {
+    // The Progress page's bests use the Arcade table's notes: Lockpick's guesses, Gem Dig's gems, Quick Draw's milliseconds.
+    const page = await t.page({ seed: { arcade: { best: { lockpick: 80, dig: 60, reaction: 300 }, plays: 3, counts: { lockpick: 1, dig: 1, reaction: 1 } } } });
+    await open(page, t.base, '#/progress');
+    const texts = await page.locator('.pg-bests tr').evaluateAll((rows) => rows.map((r) => r.textContent.replace(/\s+/g, ' ').trim()));
+    const has = (s) => texts.some((r) => r.includes(s));
+    t.check('Lockpick 80 shows its guesses on the Progress page', has('80 points (3 guesses)'), JSON.stringify(texts));
+    t.check('Gem Dig 60 shows its gems on the Progress page', has('60 points (2 of 3 gems)'), JSON.stringify(texts));
+    t.check('Quick Draw 300 shows its milliseconds on the Progress page', has('300 points (about 300 ms)'), JSON.stringify(texts));
+  },
+
+  async arcadenext(t) {
+    // The Arcade page names the next arcade achievement with its fraction. A new player's is Arcade regular (0 of 10 games);
+    // with ten plays that one is done, so the next is Quick hands (0 of 30 points).
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/arcade');
+    const line = async (p) => ((await p.locator('.arcade-next-ach').textContent()) || '').trim();
+    t.check('a new player is pointed at Arcade regular, 0 of 10 games', (await line(fresh)) === 'Next in the arcade: Arcade regular, 0 of 10 games.', await line(fresh));
+    const played = await t.page({ seed: { arcade: { best: {}, plays: 10, counts: {} } } });
+    await open(played, t.base, '#/arcade');
+    t.check('ten plays move it on to Quick hands, 0 of 30 points', (await line(played)) === 'Next in the arcade: Quick hands, 0 of 30 points.', await line(played));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');

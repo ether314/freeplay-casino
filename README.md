@@ -43,7 +43,9 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Coin Flip (player-favoured) | Call heads or tails; a right call pays 2.04×. Calls are right half the time | 102% (exact) |
 | Lucky Wheel (player-favoured) | One spin, five segments: 0×, 1.25×, 2.2×, 4.5× and 12×, with a 102% return | 102% (exact, all 100 draws) |
 | Keno | Pick 10 of 80; 20 are drawn. Pay depends on how many of your picks come up. The top prize is about one round in nine million | 96% (exact, `node tools/simulate-keno.mjs`) |
+| Keno Boost (player-favored) | Keno with every prize raised: 4 hits 1.07×, 5 hits 3.17×, 6 hits 15.92×, 7 hits 106.25×, 8 hits 1062.47×, 9 hits 10625.01×, all 10 hit 1216414.26× | 102.0000% exact (`node tools/simulate-keno.mjs`) |
 | Mines | 5×5 grid with 3, 5 or 10 mines. Reveal safe cells to raise the multiplier, then cash out or hit a mine | 96% at every cash-out point (exact, `node tools/simulate-mines.mjs`) |
+| Mines Boost (player-favored) | Mines with the cash-out multiplier set for 102% at every cash-out point | 102.0000% at every cash-out point, exact (`node tools/simulate-mines.mjs`) |
 | Plinko | Drop a ball through eight rows of pegs into nine bins; the bin follows a binomial distribution. Edge bins pay 6.08×, centre 0.4× | 96% (exact, `node tools/simulate-plinko.mjs`) |
 | Plinko Boost (player-favored) | The same nine bins with the multipliers raised: edges 6.43×, centre 0.43× | 102.0000% exact (`node tools/simulate-plinko.mjs`) |
 | Scratch Card | Scratch a 3×3 grid; three of a kind wins 1.5×, 3×, 10× or 50×. The prize is set when you buy | 96% (exact, `node tools/simulate-scratch.mjs`) |
@@ -333,10 +335,11 @@ All original, synthesized live in the browser with the Web Audio API (`js/audio.
   button in the top bar turns both off and on; press **M** from anywhere (except a text field) to do the same. The small
   ⋯ button beside it opens Music, Sound effects and a volume slider. Your choice is remembered, and sound quiets itself
   during reality-check, break and limit dialogs.
-- **Five tracks:** *Lobby Groove* (jazzy funk), *Gem Rush Anthem* (driving arcade electro), *Vault Heist* (funk,
-  brass stabs), *Velvet Table* (lounge swing for blackjack and roulette) and *Coin Rush* (a bright 138 bpm pulse for the
-  free-play games). The track changes with the screen.
-- **Effects:** reel spin and stop, win jingles, a big-win fanfare, coin showers, chips, cards, roulette ball ticks.
+- **A loop for each game family:** *Lobby Groove* (jazzy funk) on the lobby, and its own loop for the dice rolls, the coin
+  games, the card games, roulette, baccarat, the vault bonus, the sins and more. The track changes with the screen, and a
+  big win briefly steps the music back so its fanfare reads over it.
+- **Effects:** reel spin and stop, win jingles, a big-win fanfare, coin showers, chips, cards, roulette ball ticks. A win, a
+  loss or a bust also lights the game view; a slot win that pays no more than the bet stays quiet (see Turbo and Auto spins).
 - The equalizer bars on the Sound button follow the real output level. Browsers allow no sound before a visitor's first
   interaction with the page, so the music starts at that first press rather than at page load.
 

@@ -281,28 +281,28 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .machine-gem-rush .reel + .reel { border-left: 0; box-shadow: inset 2px 0 0 rgba(0, 0, 0, 0.6), inset 3px 0 0 rgba(255, 226, 138, 0.16); }
 /* the gold frame is a 3D ring rendered in Blender (tools/assets/gemrush-frame.py): a 9-slice image, so it stretches to any width
    and keeps its rounded corners and its bulbs. The slice (46 px) is the ring's thickness in the render. */
-.machine-gem-rush .frame { padding: 0; background: none; border: 24px solid transparent; border-image: url('../assets/machine/gemrush-frame.png') 46 / 24px stretch; }
+.machine-gem-rush .frame { padding: 0; background: none; border: 24px solid transparent; border-image: url('../assets/machine/gemrush-frame.webp') 46 / 24px stretch; }
 /* the title plaque: the Blender-rendered gold plate with four gem bezels (tools/assets/gemrush-plaque.py), also a 9-slice. The dark
    well fills the padding box, inside the ring, so no gradient shows through over the frame. */
-.machine-gem-rush .plaque { padding: 0 26px; background: none; border: 18px solid transparent; border-image: url('../assets/machine/gemrush-plaque.png') 57 / 18px stretch; }
+.machine-gem-rush .plaque { padding: 0 26px; background: none; border: 18px solid transparent; border-image: url('../assets/machine/gemrush-plaque.webp') 57 / 18px stretch; }
 .machine-gem-rush .plaque::before { inset: 0; border-radius: 0; }
 /* the title: "GEM RUSH" as Blender-rendered beveled gold (tools/assets/gemrush-logo.py) is the logo's background; the text stays in the page
    for screen readers and is transparent, so the picture is what shows */
-.machine-gem-rush .logo { width: 5.6em; max-width: 100%; height: auto; aspect-ratio: 1024 / 256; background: url('../assets/machine/logo-gem-rush.png') center / contain no-repeat; -webkit-background-clip: border-box; background-clip: border-box; color: transparent; -webkit-text-stroke: 0; line-height: 0; overflow: visible; filter: drop-shadow(0 4px 0 rgba(60, 30, 0, 0.8)) drop-shadow(0 0 14px rgba(247, 201, 72, 0.5)); }
+.machine-gem-rush .logo { width: 5.6em; max-width: 100%; height: auto; aspect-ratio: 1024 / 256; background: url('../assets/machine/logo-gem-rush.webp') center / contain no-repeat; -webkit-background-clip: border-box; background-clip: border-box; color: transparent; -webkit-text-stroke: 0; line-height: 0; overflow: visible; filter: drop-shadow(0 4px 0 rgba(60, 30, 0, 0.8)) drop-shadow(0 0 14px rgba(247, 201, 72, 0.5)); }
 /* the reel window: a Blender-rendered violet velvet (tools/assets/gemrush-velvet.py) behind the symbols */
-.machine-gem-rush .reels { background: url('../assets/machine/reel-velvet.png') center / cover, #170c42; }
+.machine-gem-rush .reels { background: url('../assets/machine/reel-velvet.webp') center / cover, #170c42; }
 /* the spin button: a Blender-rendered gold pill (tools/assets/gemrush-spin.py) as its background; the label stays in CSS */
-.machine-gem-rush .btn-spin { background: url('../assets/machine/spin-gem.png') center / 100% 100% no-repeat; border: 0; }
+.machine-gem-rush .btn-spin { background: url('../assets/machine/spin-gem.webp') center / 100% 100% no-repeat; border: 0; }
 /* the reel glass: a GIMP-painted overlay of faint glare and scratches (tools/assets/gimp/glass.sh) over the reels, under the glare above */
-.machine-gem-rush .reels-wrap::before { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: url('../assets/machine/reel-glass.png') center / 100% 100% no-repeat; }
+.machine-gem-rush .reels-wrap::before { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: url('../assets/machine/reel-glass.webp') center / 100% 100% no-repeat; }
 /* the window bezel: a thin Blender-rendered gold ring framing the reel window (tools/assets/gemrush-bezel.py), on the frame's ::after, which the frame's padding box (the window) bounds */
-.machine-gem-rush .frame::after { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; border: 9px solid transparent; border-image: url('../assets/machine/window-bezel.png') 35 / 9px stretch; }
+.machine-gem-rush .frame::after { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; border: 9px solid transparent; border-image: url('../assets/machine/window-bezel.webp') 35 / 9px stretch; }
 /* the WIN counter glow: a soft gold halo behind the win amount (tools/assets/gemrush-glow.py), centred and fading out at its edges */
-.machine-gem-rush .hud-cell.win { background: url('../assets/machine/glow-ring.png') center / 100% 100% no-repeat; }
+.machine-gem-rush .hud-cell.win { background: url('../assets/machine/glow-ring.webp') center / 100% 100% no-repeat; }
 /* the stage: a Blender-rendered crystal backdrop (tools/assets/gemrush-stage.py) in place of the gradient, with the centre left dark for the cabinet */
-.stage.machine-gem-rush { background: url('../assets/machine/stage-gem.png') center / cover no-repeat, #120a38; }
+.stage.machine-gem-rush { background: url('../assets/machine/stage-gem.webp') center / cover no-repeat, #120a38; }
 /* phone widths: the tall crystal backdrop (tools/assets/gemrush-stage.py, portrait) so the crystals still frame the cabinet */
-@media (max-width: 600px) { .stage.machine-gem-rush { background: linear-gradient(180deg, rgba(18, 10, 56, 0) 34%, rgba(18, 10, 56, 0.97) 64%), url('../assets/machine/stage-gem-portrait.png') center / cover no-repeat, #120a38; } }
+@media (max-width: 600px) { .stage.machine-gem-rush { background: linear-gradient(180deg, rgba(18, 10, 56, 0) 34%, rgba(18, 10, 56, 0.97) 64%), url('../assets/machine/stage-gem-portrait.webp') center / cover no-repeat, #120a38; } }
 
 /* Card spots on the bare page (art lane, the board audit of 2026-11-23): twenty card games draw their empty card spots (`.hl-slot`) on the page. Each spot gets the card family's felt (bg-table.svg, the one behind the Five Card tiles) in a gold frame, and its empty card a gold dash, as the games fixed on the same day do.
    A spot inside a `.felt` table (High-Low's) keeps the table's own picture, which the `:not` leaves alone. Specificity is that of `.game .hl-slot:not(...)`, above the game sheets, which set no background on these spots. */
@@ -330,3 +330,20 @@ button.mb-pick { color: #0b0614; }
 .art-rl .rps-hand { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; line-height: 1; background: radial-gradient(circle at 35% 30%, #fff6c8, #f0b43a 70%); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.18); }
 /* Gem Echo's pads are dim (55%) in the game, which over the gold tile read as out of focus: on the tile they are full strength, with a crisp rim and a shadow. */
 .art.art-echo .ge-pad { opacity: 1; border-color: rgba(255, 255, 255, 0.55); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35); }
+
+/* The base Gem Rush tile is the machine's own look (art lane, 2026-11-24, against the Gem Rush machine): a deeper violet cabinet with the machine's gold frame as an inset ring. CSS only, so the tile adds no bytes to the lobby (the machine's pictures are 0.2 to 1.4 MB, too heavy for a tile). Gem Rush 3D has the same classes with `art-3d`, so it keeps its own tile. */
+.art.art-slots:not(.art-3d) { background: radial-gradient(circle at 50% 42%, #7a3fd0, #3a1880 60%, #170a40 100%); box-shadow: inset 0 0 0 4px #e8c46a, inset 0 0 0 10px rgba(30, 12, 66, 0.7); }
+
+/* Tiles that matched their game's shape (art lane, 2026-11-24): Six Count shows four dice in a row (the tile had two), Coin Streak five coins for five flips. */
+.art.art-dice.art-four .die-row { position: relative; z-index: 2; display: flex; gap: 8px; }
+.art.art-dice.art-four .die-row .die { width: 62px; height: 62px; transform: none; }
+.art.art-vault .streak5 { position: relative; z-index: 2; display: flex; gap: 6px; align-items: center; }
+.art.art-vault .streak5 .sym { width: 46px; height: 46px; }
+
+/* High-Low: while idle the two call buttons are hidden, and the Deal button (the middle cell of the grid) fell into the first, flexible column, on the left. It stays in the middle column. */
+.hl-calls > .btn-primary { grid-column: 2; }
+
+/* a row of three choices (Mines' 3, 5 and 10 mines) on three columns: on the two-column grid the third choice was left alone on its own row */
+.dice-modes:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
+/* High-Low: the Deal row sat against the bottom of the table */
+html .hl-calls { margin-top: 12px; }

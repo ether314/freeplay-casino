@@ -38,7 +38,7 @@ function flyCoins(rl, wins, target) {
     const cellH = r.height / 3;
     const x0 = r.left + r.width / 2 - 20;
     const y0 = r.top + cellH * row + cellH / 2 - 20;
-    const coin = h('img', { class: 'gr-coin', src: 'assets/machine/coin-gold.png', alt: '', 'aria-hidden': 'true' }); // the Blender-rendered gold coin (tools/assets/gemrush-coin.py)
+    const coin = h('img', { class: 'gr-coin', src: 'assets/machine/coin-gold.webp', alt: '', 'aria-hidden': 'true' }); // the Blender-rendered gold coin (tools/assets/gemrush-coin.py)
     coin.style.left = `${x0}px`;
     coin.style.top = `${y0}px`;
     document.body.append(coin);
@@ -130,6 +130,7 @@ export function mount(root, ctx) {
     controls.busy(true);
     spinning(kit.cabinet, true);
     clearWins(kit, rl);
+    kit.cabinet.classList.remove('crown-win');
     kit.winLines.textContent = 'Spinning…';
     countUp(winEl, 0, 200);
 
@@ -170,6 +171,8 @@ export function mount(root, ctx) {
         }
       }
       // a big win (ten times the bet or more) makes the whole cabinet rumble (css/motion.css, .big-win)
+      // a crown wild line tints the plaque's halo gold and violet, so the wild stands apart (css/motion.css, .crown-win)
+      if (gemRush && result.wins.some((w) => w.type === 'line' && w.symbol === 'crown')) kit.cabinet.classList.add('crown-win');
       if (gemRush && result.total >= bet * 10) {
         kit.cabinet.classList.remove('big-win');
         void kit.cabinet.offsetWidth; // restart the rumble if one is already running
