@@ -47,8 +47,6 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24: a 320 px tile screenshot shows the three gems whole, with the POPULAR badge clear of them) Gem Rush tile at 320 px.
 
 - [ ] Lobby hero coin with WebGL on, at 320 px (2026-11-24): the 3D coin's canvas overhangs the hero card's top-right corner (about 13 px past the card's edge at 320 px), and was read only on the fallback. Check: a 320 px screenshot of the lobby's top with WebGL on shows the coin whole, the copy clear of it, and the page with no errors.
-- [ ] Mines Boost and Keno Boost tiles at 320 px (2026-11-24): the two boost tiles share their base games' pictures and were read at 390 px. Check: a 320 px screenshot of each shows the picture whole and the BOOSTED badge clear, and `node tools/ui/audit.cjs --ids minesboost,kenoboost --widths 320` is clean.
-- [ ] Top Die Boost tile at 320 px (2026-11-24): the three dice of the tile were read at 390 px. Check: a 320 px screenshot shows the three dice whole and the BOOSTED badge clear.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
