@@ -1370,6 +1370,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Restart scheduled: a one-day wake-up (trigger trig_0197mKjh3DxFeVYouyfYPJrs, fires 2026-11-25 17:06 UTC) reads the Section 122 watch items again. The lane's open work is those watch items, each waiting on another lane's merge; nothing else is open in the UI lane.
 - 2026-11-24: Section 121 done: no blank tile picture after fast jumps (0 of 3 jumps); the filter and search redraw in 9 to 72 ms throttled. Section 122 written: three watch items that wait for other lanes' merges (the 3D hero's WebGL start: art lane; the blackjack shift: games lane; a scan run after the next lobby change).
 - 2026-11-24: Section 120 closed (shipped as 14b34fab). Section 121 written (blank tile pictures after a fast scroll; the filter and search redraw under the throttle). Starting item 1.
 - 2026-11-24: Section 120 done: the lobby's 263 tiles were built at once (a hash change to the lobby 1.9 s under a 4x throttle); their art is now built as each tile nears the screen (351 ms); without WebGL the throttled lobby has 3 long tasks (was 40), longest 441 ms (was 791). The 3D hero's software WebGL start (2.4 s here) is the art lane's. Full audit running.
