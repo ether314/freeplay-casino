@@ -21,11 +21,13 @@ globalThis.window = { addEventListener() {} }; // store.js saves on pagehide
 
 let loads = 0;
 // Each import is a fresh copy of store.js, which reads the save when it loads, as a page load does.
-async function load(raw) {
+async function loadModule(raw) {
   if (raw === undefined) mem.delete(KEY);
   else mem.set(KEY, raw);
-  const mod = await import(`${STORE}?load=${++loads}`);
-  return mod.getState();
+  return import(`${STORE}?load=${++loads}`);
+}
+async function load(raw) {
+  return (await loadModule(raw)).getState();
 }
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -205,6 +207,398 @@ async function main() {
   }
   check('every day has a pick from the pick list, the same for everyone', badPick.length === 0, badPick.slice(0, 3).join(', '));
   check('the picks come round every pick game in 400 days', seen.size === PICK_IDS.length, `${seen.size} of ${PICK_IDS.length}`);
+
+  // 11. An import that is not a progress export changes nothing.
+  const mine = await loadModule(JSON.stringify({ ...base, balance: 5000, xp: 50 }));
+  const refused = [
+    { format: 'something-else', version: 1, xp: 9999 },
+    { format: mine.PROGRESS_FORMAT, version: 2, xp: 9999 },
+    null,
+    'text',
+  ].map((raw) => mine.importProgress(raw));
+  const kept = mine.getState();
+  check(
+    'an import that is not a progress export changes nothing',
+    refused.every((r) => r && r.ok === false) && kept.xp === 50 && kept.balance === 5000,
+    JSON.stringify({ ok: refused.map((r) => r && r.ok), xp: kept.xp, balance: kept.balance }),
+  );
+
+  // 12. A valid export takes the larger lifetime counters, never lowers one, and never carries the balance.
+  const merge = await loadModule(
+    JSON.stringify({
+      ...base,
+      balance: 5000,
+      xp: 300,
+      stats: { ...base.stats, rounds: 40, days: 9 },
+      arcade: { ...base.arcade, plays: 12 },
+      games: { whack: { rounds: 5, wagered: 500, won: 400, biggest: 200 } },
+    }),
+  );
+  const result = merge.importProgress({
+    format: merge.PROGRESS_FORMAT,
+    version: 1,
+    balance: 99999,
+    xp: 800,
+    stats: { rounds: 10, days: 30 },
+    arcade: { best: {}, plays: 3, counts: {}, recent: {}, xp: 0, lastPlayed: {} },
+    games: { whack: { rounds: 2, wagered: 900, won: 100, biggest: 50 }, dice: { rounds: 7, wagered: 0, won: 0, biggest: 0 } },
+    achievements: {},
+    history: [],
+    week: {},
+  });
+  const merged = merge.getState();
+  check(
+    'an import takes the larger counters, never lowers one, and never carries the balance',
+    result.ok === true &&
+      merged.xp === 800 &&
+      merged.stats.rounds === 40 &&
+      merged.stats.days === 30 &&
+      merged.arcade.plays === 12 &&
+      merged.games.whack.rounds === 5 &&
+      merged.games.whack.wagered === 900 &&
+      merged.games.whack.biggest === 200 &&
+      merged.games.dice.rounds === 7 &&
+      merged.balance === 5000,
+    JSON.stringify({ ok: result.ok, xp: merged.xp, stats: merged.stats, plays: merged.arcade.plays, games: merged.games, balance: merged.balance }),
+  );
+
+  // 13. A reset starts the floor again, and keeps the balance, the lifetime tallies and the achievements.
+  const reset = await loadModule(
+    JSON.stringify({
+      ...base,
+      balance: 5000,
+      xp: 300,
+      achievements: { 'first-win': 123 },
+      stats: { ...base.stats, rounds: 40 },
+      games: { whack: { rounds: 5, wagered: 500, won: 400, biggest: 200 } },
+      arcade: { ...base.arcade, plays: 12, best: { whack: 300 }, xp: 77 },
+      history: [{ t: 1, k: 'bet', g: 'whack', a: 100, b: 4900 }],
+      dailyBonusDay: TODAY,
+      chestDay: TODAY,
+    }),
+  );
+  reset.resetProgress();
+  const after = reset.getState();
+  check(
+    'a reset starts the floor again and keeps the balance, lifetime tallies and achievements',
+    after.xp === 0 &&
+      after.history.length === 0 &&
+      Object.keys(after.arcade.best).length === 0 &&
+      after.dailyBonusDay === null &&
+      after.chestDay === null &&
+      after.balance === 5000 &&
+      after.stats.rounds === 40 &&
+      after.games.whack.rounds === 5 &&
+      after.arcade.xp === 77 &&
+      after.achievements['first-win'] === 123,
+    JSON.stringify({ xp: after.xp, history: after.history.length, best: after.arcade.best, balance: after.balance }),
+  );
+
+  // 14. The level curve: each level starts where xpForLevel says, and one XP less is the level before.
+  const curve = await loadModule(undefined);
+  const badLevels = [];
+  for (let L = 2; L <= 60; L++) {
+    if (curve.levelFor(curve.xpForLevel(L)) !== L || curve.levelFor(curve.xpForLevel(L) - 1) !== L - 1) badLevels.push(L);
+  }
+  check('each level starts where xpForLevel says, and one XP less is the level before', badLevels.length === 0, `levels ${badLevels.slice(0, 5).join(', ')}`);
+
+  // 15. Daily rewards: the XP bonus and the chest pay once a day, and the pick bonus pays on the first play of its day.
+  const pickModule = await import(pathToFileURL(path.join(JS, 'features', 'pick.js')).href);
+  const daily = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  const bonus1 = daily.claimDailyBonus();
+  const bonus2 = daily.claimDailyBonus();
+  const chest1 = daily.openChest();
+  const chest2 = daily.openChest();
+  const pickId = pickModule.dailyPickId(TODAY);
+  const play1 = daily.recordArcade(pickId, 10, 5);
+  const pick1 = daily.takePickXp();
+  const play2 = daily.recordArcade(pickId, 10, 5);
+  const pick2 = daily.takePickXp();
+  const got = daily.getState();
+  const expectedXp = bonus1 + chest1 + (5 + play1.bonus + play1.pick) + (5 + play2.bonus + play2.pick);
+  const dailyOk =
+    bonus1 === daily.DAILY_BONUS_XP &&
+    bonus2 === 0 &&
+    chest1 >= daily.CHEST_MIN_XP &&
+    chest1 <= daily.CHEST_MAX_XP &&
+    chest2 === 0 &&
+    play1.pick === pickModule.PICK_XP &&
+    pick1 === pickModule.PICK_XP &&
+    play2.pick === 0 &&
+    pick2 === 0 &&
+    got.xp === expectedXp &&
+    got.stats.chests === 1 &&
+    got.stats.picks === 1;
+  check(
+    'daily rewards pay once a day: the bonus, the chest and the pick',
+    dailyOk,
+    JSON.stringify({ bonus1, bonus2, chest1, chest2, pick1, pick2, play1, play2, xp: got.xp, expectedXp }),
+  );
+
+  // 16. A weekly challenge pays its XP once, and only when it is done.
+  const rounds25 = WEEKLY_POOL.find((c) => c.id === 'rounds25');
+  const thisWeek = (rounds) => ({ start: weekStart(), rounds, payouts: 0, wagered: 0, chests: 0, xpClaimed: 0, games: [], plays: {}, claimed: [] });
+  const short = await loadModule(JSON.stringify({ ...base, xp: 0, week: thisWeek(10) }));
+  const unfinished = short.claimWeekly(rounds25);
+  const finished = await loadModule(JSON.stringify({ ...base, xp: 0, week: thisWeek(25) }));
+  const paid = finished.claimWeekly(rounds25);
+  const again = finished.claimWeekly(rounds25);
+  const won = finished.getState();
+  const weeklyOk =
+    unfinished === 0 &&
+    short.getState().xp === 0 &&
+    paid === rounds25.xp &&
+    again === 0 &&
+    won.xp === rounds25.xp &&
+    won.week.xpClaimed === rounds25.xp &&
+    won.week.claimed.includes(rounds25.id);
+  check(
+    'a weekly challenge pays its XP once, and only when it is done',
+    weeklyOk,
+    JSON.stringify({ unfinished, paid, again, xp: won.xp, xpClaimed: won.week.xpClaimed, claimed: won.week.claimed }),
+  );
+
+  // 17. Chip history keeps the newest HISTORY_MAX entries, oldest first. Each bet is paid back out, so the balance holds.
+  const ledger = await loadModule(JSON.stringify({ ...base, history: [] }));
+  let placed = 0;
+  for (let i = 0; i < 125; i++) {
+    if (ledger.placeBet(100)) placed++;
+    ledger.payout(100);
+  }
+  const entries = ledger.getState().history;
+  const inOrder = entries.every((e, i) => i === 0 || entries[i - 1].t <= e.t);
+  const historyOk =
+    placed === 125 &&
+    entries.length === ledger.HISTORY_MAX &&
+    entries[0].k === 'bet' &&
+    entries[entries.length - 1].k === 'win' &&
+    entries.every((e) => e.a === 100) &&
+    inOrder &&
+    ledger.getState().balance === 10000;
+  check(
+    'chip history keeps the newest entries, oldest first',
+    historyOk,
+    JSON.stringify({ placed, length: entries.length, max: ledger.HISTORY_MAX, first: entries[0] && entries[0].k, last: entries[entries.length - 1] && entries[entries.length - 1].k }),
+  );
+
+  // 18. A save the game wrote loads back unchanged, after the actions a player takes.
+  // The paths where two states differ, so a failing check names the field.
+  function differences(a, b, at = '') {
+    if (a === b) return [];
+    if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null || Array.isArray(a) !== Array.isArray(b)) {
+      return [`${at || 'state'}: ${JSON.stringify(a)} vs ${JSON.stringify(b)}`];
+    }
+    return [...new Set([...Object.keys(a), ...Object.keys(b)])].flatMap((k) => differences(a[k], b[k], at ? `${at}.${k}` : k));
+  }
+  const trip = await loadModule(JSON.stringify({ ...base, xp: 0, week: thisWeek(25) }));
+  trip.placeBet(100);
+  trip.payout(250);
+  trip.recordArcade(pickModule.dailyPickId(TODAY), 40, 12);
+  trip.claimDailyBonus();
+  trip.openChest();
+  trip.claimWeekly(rounds25);
+  const reloaded = (await loadModule(mem.get(KEY))).getState();
+  const diffs = differences(trip.getState(), reloaded);
+  check('a save the game wrote loads back unchanged', diffs.length === 0, diffs.slice(0, 4).join('\n        '));
+
+  // 19. An achievement unlocks once: a repeat unlock returns false, pays nothing and keeps the first unlock time.
+  const ach = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  const first = ach.unlockAchievement('first-win', 25);
+  const firstTime = ach.getState().achievements['first-win'];
+  const repeatUnlock = ach.unlockAchievement('first-win', 99);
+  const afterRepeat = ach.getState();
+  const earlier = await loadModule(JSON.stringify({ ...base, xp: 0, achievements: { 'first-win': 1000 } }));
+  const earlierAgain = earlier.unlockAchievement('first-win', 25);
+  const earlierState = earlier.getState();
+  const achOk =
+    first === true &&
+    typeof firstTime === 'number' &&
+    firstTime > 0 &&
+    repeatUnlock === false &&
+    afterRepeat.xp === 25 &&
+    afterRepeat.achievements['first-win'] === firstTime &&
+    earlierAgain === false &&
+    earlierState.xp === 0 &&
+    earlierState.achievements['first-win'] === 1000;
+  check(
+    'an achievement unlocks once and keeps its first unlock time',
+    achOk,
+    JSON.stringify({ first, repeatUnlock, xp: afterRepeat.xp, time: afterRepeat.achievements['first-win'], earlierAgain, earlierXp: earlierState.xp }),
+  );
+
+  // 20. Arcade records: a game keeps its best, its play count and its last five scores, oldest first.
+  const arcade = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  for (const score of [5, 9, 3, 12, 7, 1, 4]) arcade.recordArcade('whack', score, 0);
+  const records = arcade.getState().arcade;
+  const recordOk =
+    records.best.whack === 12 &&
+    records.counts.whack === 7 &&
+    records.plays === 7 &&
+    JSON.stringify(records.recent.whack) === JSON.stringify([3, 12, 7, 1, 4]);
+  check(
+    'an arcade game keeps its best, its play count and its last five scores',
+    recordOk,
+    JSON.stringify({ best: records.best.whack, counts: records.counts.whack, plays: records.plays, recent: records.recent.whack }),
+  );
+
+  // 21. Clearing recent scores empties every game's last five, and keeps the bests, play counts and lifetime XP.
+  const cleared = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  cleared.recordArcade('whack', 40, 6);
+  cleared.recordArcade('stack', 9, 3);
+  const beforeClear = JSON.parse(JSON.stringify(cleared.getState().arcade)); // a copy: clearing edits the live object
+  cleared.clearRecentScores();
+  const afterClear = cleared.getState().arcade;
+  const clearOk =
+    JSON.stringify(beforeClear.recent.whack) === '[40]' &&
+    JSON.stringify(afterClear.recent) === '{}' &&
+    afterClear.best.whack === 40 &&
+    afterClear.best.stack === 9 &&
+    afterClear.counts.whack === 1 &&
+    afterClear.plays === 2 &&
+    afterClear.xp === beforeClear.xp &&
+    afterClear.xp > 0;
+  check(
+    'clearing recent scores keeps the bests, play counts and lifetime XP',
+    clearOk,
+    JSON.stringify({ recentBefore: beforeClear.recent, recentAfter: afterClear.recent, best: afterClear.best, xp: afterClear.xp }),
+  );
+
+  // 23. Self-limits: a lower round limit applies at once, a raised one waits until tomorrow, and the limit stays within 10 to 2,000.
+  const lowerCap = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  const lowered = lowerCap.setRoundCap(100);
+  const raiseCap = await loadModule(JSON.stringify({ ...base, xp: 0, roundCap: 100 }));
+  const raised = raiseCap.setRoundCap(250);
+  const tomorrowCap = await loadModule(JSON.stringify({ ...base, xp: 0, day: YESTERDAY, roundCap: 100, nextRoundCap: 250 }));
+  const clampCap = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  const clampLow = clampCap.setRoundCap(3);
+  const clampHigh = clampCap.setRoundCap(99999);
+  const capOk =
+    lowered.applied === true &&
+    lowerCap.getState().roundCap === 100 &&
+    lowerCap.getState().nextRoundCap === null &&
+    raised.applied === false &&
+    raised.next === 250 &&
+    raiseCap.getState().roundCap === 100 &&
+    raiseCap.getState().nextRoundCap === 250 &&
+    tomorrowCap.getState().roundCap === 250 &&
+    tomorrowCap.getState().nextRoundCap === null &&
+    clampLow.cap === 10 &&
+    clampHigh.applied === false &&
+    clampHigh.next === 2000;
+  check(
+    'a lower round limit applies at once, a raised one waits until tomorrow, and the limit stays in range',
+    capOk,
+    JSON.stringify({ lowered, raised, tomorrow: tomorrowCap.getState().roundCap, clampLow, clampHigh }),
+  );
+
+  // 24. Lifetime counters add up: wagered and won sum the bets and payouts, and biggestWin is the largest payout.
+  const lifeTotals = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  lifeTotals.placeBet(100);
+  lifeTotals.placeBet(300);
+  lifeTotals.payout(1000);
+  lifeTotals.payout(250);
+  const lifetime = lifeTotals.getState().stats;
+  check(
+    'lifetime counters add up: wagered, won and the biggest win',
+    lifetime.wagered === 400 && lifetime.won === 1250 && lifetime.biggestWin === 1000,
+    JSON.stringify({ wagered: lifetime.wagered, won: lifetime.won, biggestWin: lifetime.biggestWin }),
+  );
+
+  // 25. No instant refill: the store exports no function that adds coins on request (CLAUDE.md leaves refills out).
+  const exported = Object.keys(await loadModule(undefined));
+  const refills = exported.filter((name) => /extra|refill|grant/i.test(name));
+  check('the store exports no instant refill', refills.length === 0, refills.join(', '));
+
+  // 26. A break closes the tables until it ends.
+  const onBreak = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  onBreak.startBreak(5);
+  const betDuring = onBreak.placeBet(100);
+  const reasonDuring = onBreak.lockReason();
+  const breakOver = await loadModule(JSON.stringify({ ...base, xp: 0, breakUntil: Date.now() - 1000 }));
+  const betAfter = breakOver.placeBet(100);
+  check(
+    'a break closes the tables until it ends',
+    betDuring === false &&
+      reasonDuring !== null &&
+      reasonDuring.kind === 'break' &&
+      betAfter === true &&
+      breakOver.getState().balance === 9900,
+    JSON.stringify({ betDuring, kind: reasonDuring && reasonDuring.kind, betAfter, balance: breakOver.getState().balance }),
+  );
+
+  // 27. The daily coins top the balance up to DAILY_COINS once a day, and never take a larger balance down.
+  const coins = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 2000, claimedDay: YESTERDAY }));
+  const topUp = coins.claimDaily();
+  const topUpAgain = coins.claimDaily();
+  const rich = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 12000, claimedDay: YESTERDAY }));
+  const richClaim = rich.claimDaily();
+  const coinsOk =
+    topUp === coins.DAILY_COINS - 2000 &&
+    topUpAgain === 0 &&
+    coins.getState().balance === coins.DAILY_COINS &&
+    coins.getState().stats.dailyClaims === 1 &&
+    richClaim === 0 &&
+    rich.getState().balance === 12000;
+  check(
+    'the daily coins top the balance up to the daily amount once a day, and never take it down',
+    coinsOk,
+    JSON.stringify({ topUp, topUpAgain, balance: coins.getState().balance, richClaim, richBalance: rich.getState().balance }),
+  );
+
+  // 28. The Turbo and Auto switch: turning it off works at once and turns Turbo off; turning it back on waits until tomorrow.
+  const quick = await loadModule(JSON.stringify({ ...base, xp: 0, turbo: true }));
+  const offResult = quick.setQuickAllowed(false);
+  const afterOff = quick.getState();
+  const onResult = quick.setQuickAllowed(true);
+  const afterOn = quick.getState();
+  const tomorrowQuick = await loadModule(JSON.stringify({ ...base, xp: 0, day: YESTERDAY, quickAllowed: false, nextQuickAllowed: true }));
+  const quickOk =
+    offResult.allowed === false &&
+    afterOff.quickAllowed === false &&
+    afterOff.turbo === false &&
+    onResult.pending === true &&
+    afterOn.quickAllowed === false &&
+    afterOn.nextQuickAllowed === true &&
+    tomorrowQuick.getState().quickAllowed === true &&
+    tomorrowQuick.getState().nextQuickAllowed === null;
+  check(
+    'turning Turbo and Auto off works at once, and turning them back on waits until tomorrow',
+    quickOk,
+    JSON.stringify({ offResult, onResult, afterOff: { quickAllowed: afterOff.quickAllowed, turbo: afterOff.turbo }, tomorrow: tomorrowQuick.getState().quickAllowed }),
+  );
+
+  // 29. A new day adds one to stats.days, clears roundsToday, and keeps the lifetime counters.
+  const newDay = await loadModule(
+    JSON.stringify({ ...base, xp: 0, day: YESTERDAY, roundsToday: 40, stats: { ...base.stats, days: 4, rounds: 90 } }),
+  );
+  const dayState = newDay.getState();
+  check(
+    'a new day adds one to stats.days, clears roundsToday, and keeps the lifetime counters',
+    dayState.stats.days === 5 && dayState.roundsToday === 0 && dayState.stats.rounds === 90 && dayState.day === TODAY,
+    JSON.stringify({ days: dayState.stats.days, roundsToday: dayState.roundsToday, rounds: dayState.stats.rounds, day: dayState.day }),
+  );
+
+  // 30. A new week clears this week's counters and claimed challenges, and keeps the lifetime stats and the arcade bests.
+  const newWeek = await loadModule(
+    JSON.stringify({
+      ...base,
+      xp: 0,
+      week: { start: '2000-01-03', rounds: 25, payouts: 2, wagered: 500, chests: 1, xpClaimed: 40, games: ['whack'], plays: { whack: 3 }, claimed: ['rounds25'] },
+      stats: { ...base.stats, rounds: 90 },
+      arcade: { ...base.arcade, best: { whack: 300 }, plays: 3 },
+    }),
+  );
+  const weekState = newWeek.getState();
+  check(
+    'a new week clears this week and keeps the lifetime stats and arcade bests',
+    weekState.week.start === weekStart() &&
+      weekState.week.rounds === 0 &&
+      weekState.week.claimed.length === 0 &&
+      weekState.week.xpClaimed === 0 &&
+      weekState.stats.rounds === 90 &&
+      weekState.arcade.best.whack === 300,
+    JSON.stringify({ start: weekState.week.start, rounds: weekState.week.rounds, claimed: weekState.week.claimed, lifetimeRounds: weekState.stats.rounds, best: weekState.arcade.best }),
+  );
 
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
