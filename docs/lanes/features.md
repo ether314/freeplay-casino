@@ -45,6 +45,13 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Latest achievement on the Arcade page.** The Arcade page names the newest arcade achievement unlocked ("Latest: Lucky
+      day"), or says none. Check: seeded `achievements` with `lucky-day` at a time shows "Latest: Lucky day"; none shows nothing.
+- [ ] **Next arcade achievement on the Arcade page.** The Arcade page gives the first locked arcade achievement with its
+      fraction: "Next in the arcade: Arcade regular, 0 of 10 games". Check: a new player sees that line; a seeded 10 plays
+      moves it on to the next one.
+- [ ] **Best notes on the Progress page.** The Progress page's bests table uses the same notes as the Arcade table: Lockpick's
+      guesses, Gem Dig's gems and Quick Draw's milliseconds. Check: seeded lockpick 80 shows "(3 guesses)" on `#/progress`.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
