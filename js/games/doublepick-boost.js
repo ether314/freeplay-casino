@@ -1,4 +1,4 @@
-// Double Pick Boost: the Double Pick rule with a player-favoured pay: 35.72:1, for a 102.00% return, exact
+// Double Pick Boost: the Double Pick rule with a player-favored pay: 35.72:1, for a 102.00% return, exact
 // (tools/simulate-doublepick.mjs).
 import { mountDoublePick } from './doublepick.js';
 import { BOOST_PAY } from './doublepick-math.js';

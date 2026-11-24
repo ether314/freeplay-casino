@@ -1,4 +1,4 @@
-// Tails and Even Boost: the Tails and Even rule with a player-favoured pay: 3.08:1 profit, for a 102.00% return, exact (tools/simulate-tailseven.mjs).
+// Tails and Even Boost: the Tails and Even rule with a player-favored pay: 3.08:1 profit, for a 102.00% return, exact (tools/simulate-tailseven.mjs).
 import { mountTailsandEven } from './tailseven.js';
 import { BOOST_PAY } from './tailseven-math.js';
 

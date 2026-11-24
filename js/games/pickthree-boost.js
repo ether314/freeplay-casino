@@ -1,4 +1,4 @@
-// Pick Three of Ten Boost: the Pick Three rule with player-favoured pays: two of yours among the drawn pay 4.25:1, all three 11.15:1,
+// Pick Three of Ten Boost: the Pick Three rule with player-favored pays: two of yours among the drawn pay 4.25:1, all three 11.15:1,
 // for a 102.00% return, exact (tools/simulate-pickthree.mjs).
 import { mountPickThree } from './pickthree.js';
 import { BOOST_PAY } from './pickthree-math.js';

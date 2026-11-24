@@ -1,4 +1,4 @@
-// Same Half Boost: the Same Half rule with a player-favoured pay: 1.04:1 profit, for a 102.00% return, exact (tools/simulate-samehalf.mjs).
+// Same Half Boost: the Same Half rule with a player-favored pay: 1.04:1 profit, for a 102.00% return, exact (tools/simulate-samehalf.mjs).
 import { mountSameHalf } from './samehalf.js';
 import { BOOST_PAY } from './samehalf-math.js';
 

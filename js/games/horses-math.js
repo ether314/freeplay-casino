@@ -1,5 +1,5 @@
 // Horse Race: back one of six horses. Each horse has a one-in-six chance to win; a win pays 5.76 times the stake, so the return
-// is (1/6) × 5.76 = 96.0000%, exact. Player-favoured variant: 6.12 times the stake back (5.12 of it profit), for (1/6) × 6.12 = 102.0000%, exact. Pure functions only,
+// is (1/6) × 5.76 = 96.0000%, exact. Player-favored variant: 6.12 times the stake back (5.12 of it profit), for (1/6) × 6.12 = 102.0000%, exact. Pure functions only,
 // so tools/simulate-horses.mjs can check every horse.
 export const HORSES = 6;
 export const MULTIPLE = 5.76;

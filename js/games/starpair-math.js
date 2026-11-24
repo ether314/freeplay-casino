@@ -4,7 +4,7 @@
 export const TILES = 10;
 export const STARS = 3;
 export const RETURN = [0, 1.2, 6]; // returned multiple by stars among the two picks: 0, 1 or 2
-// Player-favoured variant: both stars return 6.9×, for (3 × 6.9 + 21 × 1.2) / 45 = 102.00% exactly.
+// Player-favored variant: both stars return 6.9×, for (3 × 6.9 + 21 × 1.2) / 45 = 102.00% exactly.
 export const BOOST_RETURN = [0, 1.2, 6.9];
 
 /** Stars among the two picked tiles. */

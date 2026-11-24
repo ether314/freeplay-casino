@@ -1,4 +1,4 @@
-// Pick a Rank Boost: the Pick a Rank rule with a player-favoured pay: 224.42:1, for a 102.00% return, exact
+// Pick a Rank Boost: the Pick a Rank rule with a player-favored pay: 224.42:1, for a 102.00% return, exact
 // (tools/simulate-pickrank.mjs).
 import { mountPickRank } from './pickrank.js';
 import { BOOST_PAY } from './pickrank-math.js';

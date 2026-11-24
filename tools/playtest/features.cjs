@@ -179,7 +179,8 @@ const scenarios = {
     await open(page, t.base, '#/catch');
     await start(page);
     await page.waitForTimeout(150);
-    t.check('starts with three lives', /♥ ♥ ♥/.test((await page.locator('.gc-lives').textContent()) || ''));
+    t.check('starts with three lives in the Time stat', ((await page.locator('.mg-time').textContent()) || '').trim() === '3 lives', await page.locator('.mg-time').textContent());
+    t.check('the board has no separate lives box', (await page.locator('.gc-lives-box').count()) === 0);
     const before = await page.locator('.gc-basket').evaluate((e) => e.style.transform);
     // Hold the key until the basket has moved (frames can be throttled when many pages run at once), up to three seconds.
     await page.keyboard.down('ArrowLeft');
@@ -197,6 +198,15 @@ const scenarios = {
       await page.waitForTimeout(60);
     }
     await page.mouse.move(box.x, box.y + box.height - 40); // park the basket; the lives drain and the round ends
+    // Sample the Time stat while the lives drain: a missed gem steps it down through "2 lives" to "1 life".
+    const seen = new Set();
+    for (let k = 0; k < 400; k++) {
+      seen.add(((await page.locator('.mg-time').textContent().catch(() => '')) || '').trim());
+      if ((await page.locator('.mg-overlay:not([hidden]) h3').count()) > 0) break;
+      await page.waitForTimeout(150);
+    }
+    // Sampling can skip a frame, so any step down from three lives (to two or one) is enough.
+    t.check('the Time stat counts the lives down from three', seen.has('3 lives') && [...seen].some((x) => /^[12] li(fe|ves)$/.test(x)), JSON.stringify([...seen]));
     await finished(page, 60000);
     const text = await overlayText(page);
     const score = Number((text.match(/caught (\d+) points/) || [])[1] ?? -1);
@@ -986,6 +996,18 @@ const scenarios = {
     t.check('the lobby card says "12 days on the floor."', line === '12 days on the floor.', line);
   },
 
+  async weekheader(t) {
+    // The This week heading carries the week's total plays: seeded week plays of 3 and 1 read "This week (4)"; a fresh week reads "This week (0)".
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, xpClaimed: 0, games: ['whack', 'stack'], plays: { whack: 3, stack: 1 }, claimed: [] } } });
+    await open(page, t.base, '#/arcade');
+    const head = async () => ((await page.locator('th[data-sort="week"] button').textContent()) || '').trim();
+    t.check('the This week heading totals the week', (await head()) === 'This week (4)', await head());
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/arcade');
+    t.check('a fresh week reads "This week (0)"', ((await fresh.locator('th[data-sort="week"] button').textContent()) || '').trim() === 'This week (0)');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1034,6 +1056,7 @@ const scenarios = {
     let from = 0; // the first gem lights as soon as Start is clicked, so round 1 counts from zero
     for (let round = 1; round <= 8 && perfect; round++) {
       const shown = await watchRound(page, from, round);
+      if (round === 2) t.check('the Time stat names round 2 of 8 while it is watched', ((await page.locator('.mg-time').textContent()) || '').trim() === 'Round 2 of 8', await page.locator('.mg-time').textContent());
       const prefixOk = JSON.stringify(shown.slice(0, round - 1)) === JSON.stringify(sequence);
       t.check(`round ${round} shows ${round} gems in order`, shown.length === round && prefixOk, JSON.stringify(shown));
       if (shown.length !== round || !prefixOk) { perfect = false; break; }
@@ -1084,6 +1107,7 @@ const scenarios = {
     // 2. A real game: five swings, each tapped at a different moment. The gauge records where each one stopped, and the
     //    points must match the scoring function at that position, swing by swing.
     await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    t.check('the Time stat names swing 1 of 5 once the game starts', ((await page.locator('.mg-time').textContent()) || '').trim() === 'Swing 1 of 5', await page.locator('.mg-time').textContent());
     let total = 0;
     const stops = [];
     let prev = null;
@@ -1923,6 +1947,7 @@ const scenarios = {
     await page.waitForFunction(() => /ms/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 3000 }).catch(() => {});
     await page.waitForTimeout(1200);
     t.check('after one timed tap the next round is named', /^Round 2 of 5\. Wait for green/.test((await label()) || ''), await label());
+    t.check('the Time stat names round 2 of 5', ((await page.locator('.mg-time').textContent()) || '').trim() === 'Round 2 of 5', await page.locator('.mg-time').textContent());
   },
 
   async stackbest(t) {
@@ -1988,10 +2013,12 @@ const scenarios = {
   },
 
   async hudtime(t) {
-    // A game with no timer hides its empty Time stat, so Score and Best share the row. Whack-a-Gem keeps all three.
-    const stack = await t.page();
-    await open(stack, t.base, '#/stack');
-    t.check('a game with no timer or count hides the empty Time stat', !(await stack.locator('.mg-time').locator('xpath=..').isVisible()));
+    // A Time stat with no text hides, so Score and Best share the row (every game now shows a count; this guards a future one).
+    // Whack-a-Gem keeps all three stats while its timer runs.
+    const page = await t.page();
+    await open(page, t.base, '#/memory');
+    await page.evaluate(() => { document.querySelector('.mg-time').textContent = ''; });
+    t.check('an empty Time stat hides', !(await page.locator('.mg-time').locator('xpath=..').isVisible()));
     const whack = await t.page();
     await open(whack, t.base, '#/whack');
     t.check('Whack-a-Gem keeps its Time stat', await whack.locator('.mg-time').locator('xpath=..').isVisible());
@@ -2012,6 +2039,22 @@ const scenarios = {
     await lock.locator('.lp-try').click();
     await lock.waitForTimeout(150);
     t.check('after one guess the Time stat reads 9 guesses left', ((await lock.locator('.mg-time').textContent()) || '').trim() === '9 guesses left', await lock.locator('.mg-time').textContent());
+  },
+
+  async stackperfect(t) {
+    // The Time stat counts the perfect drops: it matches the blocks the game marks as perfect, and a new game reads "0 perfect".
+    const page = await t.page();
+    await open(page, t.base, '#/stack');
+    t.check('a new game reads 0 perfect', ((await page.locator('.mg-time').textContent()) || '').trim() === '0 perfect', await page.locator('.mg-time').textContent());
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    for (let i = 0; i < 6; i++) {
+      await page.locator('.mg-stage').click({ position: { x: 150, y: 200 }, force: true });
+      await page.waitForTimeout(350);
+    }
+    await page.waitForTimeout(800);
+    const stat = ((await page.locator('.mg-time').textContent()) || '').trim();
+    const marked = await page.locator('.st-block.st-perfect').count();
+    t.check('the Time stat counts the perfect drops the tower shows', stat === `${marked} perfect`, JSON.stringify({ stat, marked }));
   },
 
   async dailybonus(t) {

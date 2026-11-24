@@ -1,4 +1,4 @@
-// Top Card Boost: the Top Card rule with a player-favoured pay: 2.32:1 profit, for a 102.00% return, exact (tools/simulate-topcard.mjs).
+// Top Card Boost: the Top Card rule with a player-favored pay: 2.32:1 profit, for a 102.00% return, exact (tools/simulate-topcard.mjs).
 import { mountTopCard } from './topcard.js';
 import { BOOST_PAY } from './topcard-math.js';
 

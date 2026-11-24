@@ -1,4 +1,4 @@
-// Star Double Boost: the Star Double rule with player-favoured pays (seven 190, bar 36, bell 18, cherry 9.5, three stars 355),
+// Star Double Boost: the Star Double rule with player-favored pays (seven 190, bar 36, bell 18, cherry 9.5, three stars 355),
 // for a 102.00% return, exact (tools/simulate-stardouble.mjs).
 import { mountStarDouble } from './stardouble.js';
 import { BOOST_PAY } from './stardouble-math.js';

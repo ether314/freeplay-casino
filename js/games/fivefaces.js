@@ -22,7 +22,7 @@ export function mount(root, ctx) {
   });
 }
 
-/** Shared by Five Faces (96%) and its player-favoured variant: same coins and rule, different pay and labels. */
+/** Shared by Five Faces (96%) and its player-favored variant: same coins and rule, different pay and labels. */
 export function mountFiveFaces(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;

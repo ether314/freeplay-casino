@@ -5,7 +5,7 @@
 export const CARDS = 4;
 export const DOORS = 3;
 export const PRIZES = [1.92, 3.84, 5.76]; // returned multiples behind the vault doors (stake included)
-// Player-favoured variant: 2.04×, 4.08× and 6.12×, which average 4.08×, so the return is 0.25 × 4.08 = 102.00% exactly.
+// Player-favored variant: 2.04×, 4.08× and 6.12×, which average 4.08×, so the return is 0.25 × 4.08 = 102.00% exactly.
 export const BOOST_PRIZES = [2.04, 4.08, 6.12];
 
 /** Returned multiple for a key position, the card picked, how the prizes sit behind the doors and the door picked. */

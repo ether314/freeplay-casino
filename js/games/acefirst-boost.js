@@ -1,4 +1,4 @@
-// Ace First Boost: the Ace First rule with player-favoured payouts: 3.25:1, 3.25:1 and 4.66:1, a return of about 101.98%
+// Ace First Boost: the Ace First rule with player-favored payouts: 3.25:1, 3.25:1 and 4.66:1, a return of about 101.98%
 // (tools/simulate-acefirst.mjs).
 import { mountAceFirst } from './acefirst.js';
 import { BOOST_PAY } from './acefirst-math.js';

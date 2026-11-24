@@ -29,11 +29,12 @@ export function mount(root, ctx) {
   // The best in slabs, as the Arcade table names it: "10 slabs".
   const slabs = (n) => `${n} ${n === 1 ? 'slab' : 'slabs'}`;
   fr.best.textContent = slabs(store.getState().arcade.best[ID] ?? 0);
-  fr.time.textContent = '';
+  fr.time.textContent = '0 perfect';
 
   let blocks = [];
   let mover = null;
   let score = 0;
+  let perfects = 0; // perfect drops this game, shown in the Time stat
   let running = false;
   let raf = 0;
   let last = 0;
@@ -115,7 +116,11 @@ export function mount(root, ctx) {
     if (perfect) mover.el.classList.add('st-perfect');
     place(mover.el, left, width, blocks.length);
     blocks.push({ el: mover.el, left, width });
-    if (perfect) cue.hit();
+    if (perfect) {
+      cue.hit();
+      perfects += 1;
+      fr.time.textContent = `${perfects} perfect`;
+    }
     else cue.tap();
     score = blocks.length - 1;
     fr.score.textContent = String(score);
@@ -154,6 +159,8 @@ export function mount(root, ctx) {
     place(base, (STAGE_W - BASE_W) / 2, BASE_W, 0);
     blocks.push({ el: base, left: (STAGE_W - BASE_W) / 2, width: BASE_W });
     score = 0;
+    perfects = 0;
+    fr.time.textContent = '0 perfect';
     fr.score.textContent = '0';
     fr.hide();
     newMover();

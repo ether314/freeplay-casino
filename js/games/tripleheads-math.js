@@ -2,7 +2,7 @@
 // equally likely outcomes wins, so the return is 1/8 × 7.68 = 96%. Pure functions only, so tools/simulate-tripleheads.mjs can
 // enumerate all eight outcomes.
 export const PAY = 6.68;
-// Player-favoured variant: 7.16:1 profit, for a 102.00% return, exact.
+// Player-favored variant: 7.16:1 profit, for a 102.00% return, exact.
 export const BOOST_PAY = 7.16;
 
 /** True when all three coins land heads (encoded as true). */

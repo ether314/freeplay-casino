@@ -23,7 +23,7 @@ export function mount(root, ctx) {
   });
 }
 
-/** Shared by Four Dice Hands (96%) and any player-favoured variant: same dice and hands, different returns and labels. */
+/** Shared by Four Dice Hands (96%) and any player-favored variant: same dice and hands, different returns and labels. */
 export function mountFourDice(root, ctx, { table, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;

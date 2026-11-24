@@ -3,7 +3,7 @@
 // cards before the ace lose. The return is 96.0014% exact (tools/simulate-acefirst.mjs enumerates all C(52,4) ace positions).
 // Cards are numbered 0..51: rank = card % 13 (0 = two … 12 = ace), suit = floor(card / 13). Pure functions only.
 export const PAY = [3, 3, 4.33]; // profit multiple by cards before the first ace: 0, 1, 2
-// Player-favoured variant: 3.25, 3.25 and 4.66, for a return of about 101.98%.
+// Player-favored variant: 3.25, 3.25 and 4.66, for a return of about 101.98%.
 export const BOOST_PAY = [3.25, 3.25, 4.66];
 
 export const rankOf = (card) => card % 13;

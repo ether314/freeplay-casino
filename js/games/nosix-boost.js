@@ -1,4 +1,4 @@
-// No Six Boost: the No Six rule with a player-favoured pay: 0.76:1 profit, for a 102.00% return, exact (tools/simulate-nosix.mjs).
+// No Six Boost: the No Six rule with a player-favored pay: 0.76:1 profit, for a 102.00% return, exact (tools/simulate-nosix.mjs).
 import { mountNoSix } from './nosix.js';
 import { BOOST_PAY } from './nosix-math.js';
 

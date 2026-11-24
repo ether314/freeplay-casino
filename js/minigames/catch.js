@@ -29,10 +29,8 @@ export function mount(root, ctx) {
 
   const field = h('div', { class: 'gc-field', tabindex: '0', role: 'application', 'aria-label': 'Basket: slide with the mouse, a touch drag or the left and right arrow keys' });
   const basket = h('div', { class: 'gc-basket', 'aria-hidden': 'true' });
-  const livesEl = h('span', { class: 'gc-lives', text: '' });
-  const livesBox = h('div', { class: 'gc-lives-box' }, livesEl);
   field.append(basket);
-  fr.board.append(field, livesBox);
+  fr.board.append(field);
 
   let items = []; // { el, x, y, kind, speed }
   let basketX = (W - BASKET_W) / 2;
@@ -45,8 +43,9 @@ export function mount(root, ctx) {
   let spawnTimer = 0;
   let elapsed = 0;
 
+  // Lives are shown in the HUD's Time stat ("2 lives"), so the board has no separate lives box.
   const drawLives = () => {
-    livesEl.textContent = '♥ '.repeat(lives).trim() || '—';
+    fr.time.textContent = `${Math.max(0, lives)} ${lives === 1 ? 'life' : 'lives'}`;
   };
   const placeBasket = () => {
     basket.style.transform = `translate(${basketX}px, ${BASKET_Y}px)`;
@@ -73,7 +72,6 @@ export function mount(root, ctx) {
 
   function hud() {
     fr.score.textContent = String(score);
-    fr.time.textContent = '';
     drawLives();
   }
 

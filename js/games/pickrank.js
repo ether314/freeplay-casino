@@ -25,7 +25,7 @@ export function mount(root, ctx) {
   });
 }
 
-/** Shared by Pick a Rank (96%) and its player-favoured variant: same cards and rule, different pay and labels. */
+/** Shared by Pick a Rank (96%) and its player-favored variant: same cards and rule, different pay and labels. */
 export function mountPickRank(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;

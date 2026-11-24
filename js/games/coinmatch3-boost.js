@@ -1,4 +1,4 @@
-// Coin Match Three Boost: the Coin Match Three rule with a player-favoured pay: all three the same pays 3.08:1 (4.08× back), for
+// Coin Match Three Boost: the Coin Match Three rule with a player-favored pay: all three the same pays 3.08:1 (4.08× back), for
 // a 102.00% return, exact (tools/simulate-coinmatch3.mjs).
 import { mountCoinMatchThree } from './coinmatch3.js';
 import { BOOST_PAY } from './coinmatch3-math.js';
