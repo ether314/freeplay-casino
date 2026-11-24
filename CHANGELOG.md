@@ -8,6 +8,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Six lobby tiles showed the wrong number of pieces for their game, base and boost alike: All Different showed two dice (it rolls three), Six Count two (four), Odd Three, Flush Three and Face Cards two cards (three), and Coin Streak three coins (five flips). They now show three dice, four dice, three cards and five coins. The games are unchanged.
 - Change: tile functions in `js/lobby.js` (one new, the others changed in place) and four one-line tile bindings in `js/main.js` (shared, announced); a few rules at the end of `css/scene.css`.
 - Checked: each changed tile at 390 px, base and boost; lobby contrast at 390 px; the lobby's layout fingerprint.
+## Art lane: Gem Rush's plaque takes a violet tint on a crown win
+
+- A crown wild line win tints the title plaque's halo violet and gold, three times over 0.8 seconds, so the wild stands apart from the other wins. Off under reduced motion.
+- Change: `js/games/slots.js` (the `crown-win` class, set on a crown line win and cleared at the start of each spin; base Gem Rush only), `css/motion.css` (the tint and its reduced-motion guard), `tools/playtest/gem-rush-machine.cjs` (a check after the forced crown win; the sound loop now starts with a forced win, so its win sound is always proven).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean.
 
 ## Art lane: the Gem Rush tile wears the machine's gold ring
 
@@ -1734,6 +1739,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Fraction on the Next line:** the lobby card's "Next:" line gives the fraction for a count-based achievement, so a new player sees "First round. Play your first round. 0 of 1 round." Checked by `features.cjs` (nextfraction) and the layout audit (clean across the lobby and 240 game screens).
 - **Gem Dig's best as gems:** the Arcade table reads a Gem Dig best as its gems: "60 points (2 of 3 gems)", "90 points (3 of 3 gems)". A Gem Dig score is 30 a gem. Checked by `features.cjs` (digtable: 60 and 90 read as gems; unplayed still says Not played).
 - **Today's pick pill:** the pill on today's pick tile says its XP ("Today's pick · +10 XP") until the day's bonus is in, then "Today's pick · claimed". Checked by `features.cjs` (pickpillstate: the states; at 390 px the pill does not cover the badge) and the layout audit (clean across the lobby and 243 game screens).
+- **Best notes on the Progress page:** the arcade bests on the Progress page carry the Arcade table's notes: Lockpick's guesses, Gem Dig's gems and Quick Draw's milliseconds. Checked by `features.cjs` (progressnotes: 80 Lockpick, 60 Gem Dig and 300 Quick Draw each show their note).
 - **Today's pick on the lobby tile:** the tile of today's pick carries a "Today's pick" pill on its picture, top right, so the daily bonus shows in the lobby. Only that tile has it. Checked by `features.cjs` (picktile: only today's pick tile has the pill, and it sits inside the picture) and the layout audit (clean across the lobby and 236 game screens).
 - **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
