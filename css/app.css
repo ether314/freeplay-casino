@@ -734,7 +734,10 @@ body .mn-grid { width: min(380px, 92vw, calc(100vh - 470px)); }
    wrapped to two lines at 390 px, so that tile was twice as tall as the others. At 480 px and below the value stays on one line
    and scales with the width (16px at 320 px, about 19px at 390 px). */
 @media (max-width: 480px) {
-  body .mg-stat strong { white-space: nowrap; font-size: clamp(1rem, 5vw, 1.5rem); }
+  body .mg-stat strong { white-space: nowrap; font-size: clamp(0.8rem, 4.1vw, 1.5rem); }
+  /* "120 of 120" (Gem Pairs' score) ran 8px to 13px past its tile at 320 and 390 px with 5vw and 6px side padding: the value is 4.1vw now
+     and the tile's side padding is 2px, so the longest value fits its tile at every phone width (measured with a Range). */
+  body .mg-stat { padding-left: 2px; padding-right: 2px; }
 }
 /* The arcade frame leaves the Time value empty for a game without a timer (Gem Catch, Lockpick and others), so the Time tile looked
    broken beside Score and Best (0). An empty value shows a dash, which reads as "no timer". A timed game (Whack-a-Gem) sets its own time. */
