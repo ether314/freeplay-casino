@@ -46,7 +46,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and p
 
 ## Checks index (run from the repo root)
 
-One command runs the 23 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 28 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -74,6 +74,8 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `storerounds.cjs` | `node tools/playtest/storerounds.cjs` | two big wins 100 ms apart show one banner and one fanfare; a round adds bet and win to the chip ledger | about 10 s |
 | `showerclean.cjs` | `node tools/playtest/showerclean.cjs` | the coin shower's canvas is removed within six seconds; none is drawn under reduced motion | about 15 s |
 | `turbospeed.cjs` | `node tools/playtest/turbospeed.cjs` | a Turbo spin takes about 0.44 of a normal one (the README says about half) | about 20 s |
+| `loopfade.cjs` | `node tools/playtest/loopfade.cjs` | a new loop fades in from silence over about 0.7 s, and the old loop fades out when the route changes and is removed | about 10 s |
+| `gemtunes.cjs` | `node tools/playtest/gemtunes.cjs` | Gem Rush plays a different tune on different opens (ten opens, at least two titles) | about 40 s |
 | `eqbars.cjs` | `node tools/playtest/eqbars.cjs` | the Sound button's bars move with the output level while sound is on, and hold still with it off | about 10 s |
 | `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
 | `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
@@ -638,6 +640,13 @@ Open, in order:
 126. DONE (2026-11-23): the loudness guard runs in two foreground halves. `TRACKS_PART=1 node tools/playtest/tracks.cjs --all` (14 loops, 4 min 11 s)
     and `TRACKS_PART=2` (14 loops): together the 28 loops, each once. Half 2 put Pattern Dice at 0.351, on the band's edge; its gain is now 1.25
     (0.311 on the next run). Both halves pass.
+127. DONE (2026-11-23): one spin sound per spin on the slot machines. `tools/playtest/spinsound.cjs` presses Spin once on each of six machines
+    (slots, slotsboost, vaultrush, vaultboost, gem3d, gemhd) and counts the `spin` calls in the sound log 300 ms later: one each. It does not
+    count a spin on a stopped reel; the stop sound is `stop`, separate.
+
+128. DONE (2026-11-23): the lobby's hover tick fires once per tile entered. `tools/playtest/hovertick.cjs` moves the mouse across three tiles (three
+    ticks) and then within the last one (none). The tiles sit below the first screen, so the check scrolls each into view first.
+
 129. DONE (2026-11-23): one stop sound per reel. `tools/playtest/stopcount.cjs` spins each of the six slot machines once and counts the stop calls
     after the spin settles: five on each, matching the five reels (the `.reel` elements on the two 2D machines; the slot kit's five on the four
     machines that draw their reels on a canvas, recorded as `kit`).
@@ -682,12 +691,27 @@ Open, in order:
 
 145. DONE (2026-11-23): the coin shower leaves no canvas behind. `tools/playtest/showerclean.cjs`: a 10x round draws its shower (two canvases
     during it), and none is left six seconds later; with reduced motion no shower canvas is drawn at all.
-148. OPEN: a new loop fades in, it is not cut in. `startTrack` ramps the bus up over 0.7 s. Check: `musicGain()` right after `setTrack` is under
-    40% of the loop's gain, and reaches the gain within one second.
-149. OPEN: a route change fades the old loop out. Start the lobby loop, then switch to a game route; the lobby's bus gain falls below half within
-    0.6 s and reaches zero within 2 s. Check: the readings from a headless run.
-150. OPEN: Gem Rush picks a tune at random on each open. Open the Gem Rush machine ten times in fresh pages and record the track titles. Check: at
-    least two different titles (the `trackFor` pick is working, and the machines do not always play the same tune).
+146. DONE (2026-11-23): two big wins in quick succession show one banner. `tools/playtest/storerounds.cjs`: two 10x rounds in the same tick give one
+    BIG WIN banner and one `big` fanfare, because the watcher merges them. (A pair of rounds spaced by a timer was not reliable: on a busy
+    page the 100 ms wait took about 400 ms, and a second big win more than 300 ms after the first is allowed to announce, as designed.)
+
+147. DONE (2026-11-23): the chip history records each round. The same check: a round at 5.00 back on 7.50 adds `bet` 500, then `win` 750.
+
+148. DONE (2026-11-23): a new loop fades in, not cut in. `tools/playtest/loopfade.cjs` measures the level: 0.035 in the first 300 ms after a loop
+    starts, 0.21 at 1 second. (The bus gain reads its scheduled target at once, so the fades are measured from the level; `trackState()` in
+    `js/audio.js` lists the loops still playing, for the test.)
+149. DONE (2026-11-23): a route change fades the old loop out. The same check: the lobby loop's level is 0.29 before the stop, 0.18 in its first
+    300 ms, and 0.02 at 1.1 seconds; the loop is removed afterwards.
+150. DONE (2026-11-23): Gem Rush picks a tune at random on each open. `tools/playtest/gemtunes.cjs`: ten fresh opens gave four titles (Star Scatter
+    Stomp, Jackpot Swing, Velvet Crown, Crown Rush).
+
+151. OPEN: refresh the full-lobby coverage record after items 144 to 150. Run `feelcover.cjs` over the 196 lobby routes in five batches (40, 40, 40,
+    40, 36 ids, from the `id:` entries in `js/main.js`). Write the counts and the exempt list into item 111's record. Check: no new gaps against
+    item 111 (none), or each new one is named and fixed or listed under Blocked.
+152. OPEN: the whole lobby through the smoke test after this section. `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1` in five batches (the same ids as
+    151). Check: no page or console error on any route; the count is written into "Smoke runs".
+153. OPEN: both halves of the loudness guard after the gain changes (Pattern Dice, Lobby Groove). Run `TRACKS_PART=1` and `TRACKS_PART=2` with
+    `tools/playtest/tracks.cjs --all`. Check: both exit 0, and the 28 loops are each in the band (0.2 to 0.35, the lobby reported only).
 
 ## Changes to goal
 

@@ -121,6 +121,12 @@ export function mount(root) {
     return tr;
   });
   const tbody = h('tbody', {}, rows);
+  // "9 mini-games", or "7 of 9 mini-games" while the unplayed filter is on.
+  const rowCount = h('p', { class: 'arcade-count muted small', text: `${rows.length} mini-games` });
+  function updateRowCount(filterOn) {
+    const shown = rows.filter((r) => !r.hidden).length;
+    rowCount.textContent = filterOn ? `${shown} of ${rows.length} mini-games` : `${rows.length} mini-games`;
+  }
   // Clearing the recent scores empties only the Last five column: bests, plays and the sort stay as they are.
   const clear = h('button', {
     class: 'btn btn-ghost arcade-clear',
@@ -185,9 +191,13 @@ export function mount(root) {
       h('input', {
         type: 'checkbox',
         class: 'arcade-unplayed',
-        onchange: (e) => rows.forEach((r) => (r.hidden = e.target.checked && (counts[r.dataset.id] || 0) > 0)),
+        onchange: (e) => {
+          rows.forEach((r) => (r.hidden = e.target.checked && (counts[r.dataset.id] || 0) > 0));
+          updateRowCount(e.target.checked);
+        },
       }),
       ' Only games I have not played yet'),
+    rowCount,
     h('ol', { class: 'arcade-top' }, topBests(st.arcade.best).map((t) => h('li', {}, h('strong', { text: t.name }), h('span', { class: 'muted small', text: ` · ${t.best} ${t.unit}` })))),
     h('p', { class: 'arcade-pick' }, `Today's pick: ${ARCADE_GAMES.find((g) => g.id === dailyPickId(store.today())).name}. ${st.pickDay === store.today() ? 'Bonus claimed today.' : `Play it today for +${PICK_XP} XP, once.`}`),
     h('a', { class: 'btn btn-ghost arcade-play-pick', href: '#/' + dailyPickId(store.today()), text: "Play today's pick" }),
