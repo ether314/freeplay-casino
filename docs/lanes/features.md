@@ -63,8 +63,6 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Level curve check.** `levelFor` and `xpForLevel` agree: from level 2 to 60, `levelFor(xpForLevel(L))` is L and one XP
-      less is L − 1. Check: `tools/playtest/progress-check.cjs` loops over those levels. No screen change.
 - [ ] **Daily rewards check.** Each daily reward pays once a day and not again the same day: the XP daily bonus (25 XP), the
       chest (10 to 50 XP) and the arcade pick (`PICK_XP`). Check: `progress-check.cjs` claims each twice on one day, and reads
       the XP after each claim. No screen change.
@@ -170,6 +168,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Level curve check (no game change): `levelFor` and `xpForLevel` agree from level 2 to 60, so each level starts where
+  `xpForLevel` says and one XP less is the level before. `tools/playtest/progress-check.cjs` (15 checks, all passing). Proved by
+  changing the level divisor from 25 to 26 on purpose: the check failed at levels 2 to 6, and `js/store.js` was restored from git.
 - Import and reset checks (no game change): `tools/playtest/progress-check.cjs` now covers `importProgress` and `resetProgress`
   (the script now runs 14 checks, all passing). A wrong-format import is refused and changes nothing. A valid export takes the larger
   counters, never lowers one, and never carries the balance. A reset clears the floor and keeps the balance, the lifetime

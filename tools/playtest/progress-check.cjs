@@ -294,6 +294,14 @@ async function main() {
     JSON.stringify({ xp: after.xp, history: after.history.length, best: after.arcade.best, balance: after.balance }),
   );
 
+  // 14. The level curve: each level starts where xpForLevel says, and one XP less is the level before.
+  const curve = await loadModule(undefined);
+  const badLevels = [];
+  for (let L = 2; L <= 60; L++) {
+    if (curve.levelFor(curve.xpForLevel(L)) !== L || curve.levelFor(curve.xpForLevel(L) - 1) !== L - 1) badLevels.push(L);
+  }
+  check('each level starts where xpForLevel says, and one XP less is the level before', badLevels.length === 0, `levels ${badLevels.slice(0, 5).join(', ')}`);
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }
