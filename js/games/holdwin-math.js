@@ -11,7 +11,9 @@ export const TRIGGER = 6; // coins on screen that start Hold & Win
 export const CELLS = 15; // 5 reels x 3 rows
 export const START_RESPINS = 3;
 export const RESPIN_PER_10000 = 900; // chance a still-empty cell lands a coin on each respin
-export const GRAND = 257; // x total bet for filling all 15 cells (before a variant's scale)
+export const GRAND = 257;
+/** The boost multiplies every coin and the grand prize by this (js/games/vault3d.js uses it for the boosted machine). */
+export const BOOST_SCALE = 1.0314; // x total bet for filling all 15 cells (before a variant's scale)
 
 // Coin values as a multiple of the TOTAL bet (round amounts, so a ₿5 bet shows ₿2.50, ₿5, ₿10 ...); w = weight.
 export const COIN_TABLE = [

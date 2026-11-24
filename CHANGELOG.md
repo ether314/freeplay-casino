@@ -297,6 +297,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: screen readers announce toasts and the result lines
+
+- A screen reader did not announce the toasts ("+10 XP for ...") or a game's result line ("You win ₿10"). They are announced politely now, without moving focus.
+- **Change:** `js/ui.js` (one live region for the toasts; the shared element helper marks any message or result line as live), `css/app.css` (the region takes no space).
+- **Checked:** the layout audit is clean on Dice, Blackjack, Roulette and the lobby; the lobby loads without page errors.
+
 ## UI lane: keyboard players can skip the header, and the filter tabs answer the arrow keys
 
 - A keyboard player used to press Tab fifteen times before reaching the first game. The first control on the page is now "Skip to games", which appears when it has focus; Enter moves to the first game (on a game screen, to the screen itself).
@@ -1535,6 +1541,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Top Die** and **Top Die Boost** (table, dice): roll three dice and predict the highest face (1 to 6). The chances are 1/216 up to 91/216. Each pick pays the closest two-decimal multiple to 96% (the boost, 102%), so the return differs a little by pick: 95.9259% to 96.0556% on the base and 101.9213% to 102.0370% on the boost. Exact over all 216 rolls (`tools/simulate-topdie.mjs`). Both share one screen (`mountTopDie`), and the pays are in js/games/topdie-math.js. The art is the Dice Roll picture for now.
 - **Blackjack** (table, cards): each hand is now dealt from a fresh six-deck shoe, instead of one shoe that is reshuffled when it runs low. The old shoe made the return depend on the cards left, so no exact figure existed. The return under the suggested chart (basic strategy without splits) is 99.0993%, exact (`tools/simulate-blackjack.mjs`, which also has a Monte Carlo cross-check). The README said "about 99%". The rules and the chart are in js/games/blackjack-rules.js.
 - **Blackjack Boost** (table, cards): naturals pay 2.2 to 1 instead of 3 to 2, for 101.9892% under the same chart (the closest two-decimal pay to 102%). The table is shared (`mountBlackjack`).
+- **Vault Rush** and **Vault Rush Boost** (slots): the Hold & Win figures are exact now, not a simulation. The base returns 99.0499% (lines 67.5139%, Hold & Win 31.5361%) and the boost 102.0880% (lines 69.5617%, Hold & Win 32.5263%). The respin chain is solved exactly from the coins on the grid, and the line pays from the reel strips (`tools/simulate-holdwin.mjs`, which also runs a four-million-spin cross-check). The old figure of ±0.1 points was too tight: that run size has a standard error of about 0.5 points. The boost scale now lives in holdwin-math.js (`BOOST_SCALE`).
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).

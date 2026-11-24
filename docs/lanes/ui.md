@@ -572,6 +572,24 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    is more than 8, a "Skip to games" link is added as the first focusable control in `js/lobby.js`: visible only when it has focus, and it moves focus to the first
    tile. The count before and after is written here.
 
+## Section 109 backlog (2026-11-24: three things a screen-reader user depends on, checked on the lobby and a game screen: the page's landmarks, the toast messages being announced, and the game's result message being a live region; all three done)
+
+1. **DONE 2026-11-24, no change: the page has its landmarks.** The lobby has a banner, a `main` and a content info footer, and a named region ("Your progress");
+   a game screen has a banner, a `main` and a content info footer. Check, as written (kept): a script on the lobby and one game screen at 390 px lists the landmark roles present (`banner`,
+   `main`, `contentinfo`, `navigation`, and `region` with a name), and the `main` element is the screen's content. A missing landmark is added in
+   `js/main.js` or `index.html` (a minimal change, named in the commit); the list before and after is written here.
+2. **DONE 2026-11-24: toast messages are announced.** Before: the toast was a bare `div` added to the body, with no live region. After: `js/ui.js` keeps one
+   `role="status"` region with `aria-live="polite"` in the page from the start (display `contents`, so the toasts lay out as before), and each toast is put in it.
+   Page errors on the lobby: 0. Check, as written (kept): the toast container (`.toast`, from `js/ui.js`) is checked for `aria-live` (or `role="status"` or
+   `role="alert"`). A toast that appears is found, its live attribute is read, and a container without one is given `role="status"` in `js/ui.js`; the
+   check is run again and written here.
+3. **DONE 2026-11-24: the game's result is a live region.** Before: `dice-message`, `bj-message` and `rl-result` had no live attribute (the same is true of the other
+   game files' message lines: 123 class names in `js/`). After: the shared helper `h()` in `js/ui.js` gives any element whose class is a message or result line
+   `aria-live="polite"`, unless it already has one. The three checked now read polite; the layout audit is clean on Dice, Blackjack, Roulette and the lobby.
+   The games lane can still set the attribute itself where a line needs assertive. Check, as written (kept): on a game screen, the result message (`.dice-message` or the screen's message line, whichever
+   the screen uses) is found and its live attribute read. A result line that is not announced is given `aria-live="polite"` in its own file, or in
+   `css/app.css` if it is a class; the count before and after is written here.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1089,6 +1107,8 @@ already walked.
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 109 done: landmarks present (no change); toasts in one polite status region (js/ui.js); result and message lines polite through the shared helper h() (three checked, 123 class names covered). Layout audit clean on the three games and the lobby. Section 110 next.
+- 2026-11-24: Section 108 closed (shipped as 5be0bbd): the filter tabs answer the arrow keys; the skip link is the first stop (44 px). Section 109 written (landmarks, toasts, the game result as a live region). Starting item 1.
 - 2026-11-24: Section 108 items 1 and 2 done: the filter tabs answer the arrow keys (ArrowRight selects Slots); a Skip to games button is the first control (Enter moves focus to the first tile, or to the screen on a game). The full audit is running after the index.html change.
 - 2026-11-24: Section 107 closed (shipped as aa990da). Section 108 written (filter chips and the arrow keys; a skip link to the games). Starting item 1.
 - 2026-11-24: Section 107 done: filter chips report the on-state (aria-selected, one true); the sound toggle flips aria-pressed and its label; reduced motion stops the lobby's tile rays, hero card and floating symbols (262 running animations to 3, the 3D canvases handed on). Section 108 next.
