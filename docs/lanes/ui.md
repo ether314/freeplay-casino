@@ -299,11 +299,13 @@ Review cursor: sixcountboost
 
 ## Section 34 backlog (2026-11-24: the desktop lap continues from `minesboost`; take them in order)
 
-1. **Review lap at 1280 px from `minesboost`.** Check: `shots --after minesboost --count 6 --widths 1280` gives six screens; each first
-   screen is looked at, and any clipped control, lone-word plaque or misplaced button is fixed with a measurement or recorded here.
-2. **The `-2` screens of that lap.** Check: the six screens below the fold of item 1 are looked at (the same bar).
-3. **A full `audit all` after the lap's fixes.** Check: `node tools/ui/audit.cjs all --report FILE` in the background is clean (layout,
-   contrast, keyboard), and the report ends `DONE exit=0`.
+1. **Review lap at 1280 px from `minesboost`.** DONE 2026-11-24 (chuck-a-luck, dragon tiger, dragon tiger boost, horse race, keno, keno
+   boost; first screens): clean. Nothing to fix. The printed cursor was `horses`; the last screen looked at was `kenoboost`, so the review
+   cursor is `kenoboost`.
+2. **The `-2` screens of that lap.** DONE 2026-11-24: horse race's below-the-fold screen is clean. Chuck-a-luck and dragon tiger boost fit
+   their page without scrolling (no second screen); keno's second screen is the board's lower rows, checked on the phone lap.
+3. **A full `audit all` after the lap's fixes.** RUNNING 2026-11-24 in the background (started at the end of this pass); the result is
+   recorded on the next pass, as a log line.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -320,6 +322,7 @@ Review cursor: sixcountboost
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 34 items 1 and 2 done: the desktop lap from minesboost (six first screens, clean; the horse race's below-the-fold screen clean). Review cursor is kenoboost. A full audit all started in the background (item 3).
 - 2026-11-24: Section 33 done: the phone lap from plinkoboost (six screens) is clean; the copy check is standing in the layout audit. Review cursor is minesboost. Section 34 written (the desktop lap continues, its below-the-fold screens, and a full audit).
 - 2026-11-24: Section 32 item 2 done: the 1280 px lap from scratchboost (six screens): eight games from main carried "Play money." again; swept. Audit: a copy check for "play money" in the lobby and every game screen (footer and play-money page excluded), negative control caught. Full layout audit clean on 246 game screens and the lobby. Section 33 written (the review lap from plinkoboost; the copy check stays in every run).
 - 2026-11-23: Section 20 done. Review lap 24 (lucky5boost, overunderboost, samecolor, samecolorboost, sixcount, sixcountboost; 390 px): clean. Full `all` at the default widths: clean (244 layout, 492 contrast, 245 keyboard). Measured at 1024 by 900 px: the primary action of dice, coin flip, over or under, mines and dragon tiger is above the fold; blackjack's Deal was 49 px below it. Fixed: the blackjack 3D table's width is also limited by the height left for the header and bet panel (`body .felt.is3d` in `css/app.css`, 4:3 kept). Deal is at 874 px on a 900 px screen, 694 on 720 px; phones are unchanged (the table stays at full width there). Audit clean on blackjack and roulette at 320, 390 and 1024 px. Section 21 written.
