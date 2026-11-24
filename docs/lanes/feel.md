@@ -46,7 +46,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and p
 
 ## Checks index (run from the repo root)
 
-One command runs the 28 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 31 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -76,6 +76,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `showertaps.cjs` | `node tools/playtest/showertaps.cjs` | the coin shower's canvas passes taps through (pointer-events none), so a tap reaches the control beneath | about 10 s |
 | `choicestick.cjs` | `node tools/playtest/choicestick.cjs` | the music and sound-effect choices survive a reload | about 10 s |
 | `duckdialog.cjs` | `node tools/playtest/duckdialog.cjs` | the sound is ducked while the break or limit dialog is open, and returns when it closes | about 10 s |
+| `bannerduck.cjs` | `node tools/playtest/bannerduck.cjs` | the music steps back to 30% under a big-win banner and returns | about 10 s |
 | `turbospeed.cjs` | `node tools/playtest/turbospeed.cjs` | a Turbo spin takes about 0.44 of a normal one (the README says about half) | about 20 s |
 | `loopfade.cjs` | `node tools/playtest/loopfade.cjs` | a new loop fades in from silence over about 0.7 s, and the old loop fades out when the route changes and is removed | about 10 s |
 | `gemtunes.cjs` | `node tools/playtest/gemtunes.cjs` | Gem Rush plays a different tune on different opens (ten opens, at least two titles) | about 40 s |
@@ -748,6 +749,10 @@ Open, in order:
 
 162. DONE (2026-11-23): the sound quiets during a dialog. `tools/playtest/duckdialog.cjs` seeds a break, loads the lobby, and reads `isDucked()` (a
     read-only helper added to `js/audio.js`): true with the lock dialog open, false after "Back to lobby". The reality-check dialog uses the same duck.
+163. DONE (2026-11-23): the one-command runner has every quick check in the index. `tools/playtest/feelall.sh` now runs 31 scripts, the same 31 as the
+    quick rows of the Checks index (choicestick, duckdialog and showertaps were missing; bannerduck was in the runner but not the index).
+164. OPEN: the runner's measured time goes in the Checks index. `bash tools/playtest/feelall.sh` on the tree, timed. Check: the time is written in the
+    index's note, and every one of the 31 prints PASS.
 
 ## Changes to goal
 
