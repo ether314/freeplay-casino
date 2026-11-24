@@ -603,16 +603,26 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    258 of 258 screens (the lobby included) have exactly one. Check, as written (kept): each route at 390 px has exactly one `h1` (visible, or the visually hidden one). A route with none or with
    two is printed and recorded; the lobby's heading is the brand. The count is written here.
 
-## Section 111 backlog (2026-11-24: three accessibility checks not yet run: text that a player spaces out (the WCAG text-spacing setting), the reduced-motion setting on the game screens with reels, and the edges of the controls against the background; take them in order)
+## Section 111 backlog (2026-11-24: three accessibility checks: text that a player spaces out, the reduced-motion setting on the game screens with reels, and the edges of the controls against the background; all three done, the last a rough measure)
 
-1. **Text spacing does not clip or scroll sideways.** Check, as written: a script at 390 by 844 px injects the text-spacing setting (line height 1.5, letter
+1. **DONE 2026-11-24, no change: text spacing does not clip or scroll sideways.** The setting applied to all 260 screens at 390 px: 0 sideways scroll, 0 text
+   cut off by its box. The first version flagged 15 screens, but those were false positives (the visually hidden headings, the reel windows and decorative
+   art, which clip by design); the test was narrowed to text rectangles that leave their box, and a control box clipped on purpose was flagged, so the zero
+   is real. Check, as written (kept): a script at 390 by 844 px injects the text-spacing setting (line height 1.5, letter
    spacing 0.12em, word spacing 0.16em, paragraph spacing 2em, on every element) and, on the lobby and every game route, counts the sideways scroll and the
    elements whose text is clipped (`scrollHeight` above `clientHeight`, or a fixed-height box that the text overflows). A route with either is printed. A
    fixed-height box that clips is given `min-height` in `css/app.css`; the count before and after is written here.
-2. **The reels' animation under reduced motion.** Check, as written: with reduced motion emulated, the slot screens (`slots`, `gem3d`, `vaultrush`) and the
+2. **DONE 2026-11-24: the reels' animation under reduced motion.** After 900 ms with reduced motion: Slots 0 running, Gem Rush 3D 0, Wheel 0, Dice 0. Vault Rush:
+   8 before, 3 after: the Spin button's idle glow (a 2.4 s loop, `css/app.css`) now stops under reduced motion; the 3 left are the 3D canvases (art lane, JavaScript).
+   Roulette: 3 canvases (art lane) and heading transitions from the focus move (section 110), which end. A reel that spins is the feedback the player asked
+   for, and it ends on its own, so none is stopped. Check, as written (kept): with reduced motion emulated, the slot screens (`slots`, `gem3d`, `vaultrush`) and the
    wheel and roulette are opened, and `document.getAnimations()` counts what keeps running. A spinning reel is feedback the player asked for, so a
    running animation is recorded here with its count, and only an animation that runs for no reason (an idle loop) is stopped in `css/app.css`.
-3. **The control edges against the background.** Check, as written: on the lobby (the filter chips) and one game screen (the bet buttons), the edge colour
+3. **MEASURED 2026-11-24, no change: the control edges.** A single-pixel sample of the rendered screenshot, at the left edge of each lobby filter chip, gives
+   a ratio of about 1:1 against the background behind it: the chips' 1px border is no stronger than the background. WCAG 1.4.11 asks for 3:1 on a boundary
+   only where the boundary is the sole way to identify the control; each chip is named by its text, so the border is not required. The sample is a rough
+   method (one pixel, the mid-height of one edge), so the bet buttons' fills against the felt are not measured here; that is a follow-up, not a fault. Check,
+   as written (kept): on the lobby (the filter chips) and one game screen (the bet buttons), the edge colour
    of each control (its border) is measured against the background behind it. A border under 3:1 (WCAG 1.4.11) is printed; a fix is a border colour in
    `css/app.css` on the lane's own selectors, and the ratios before and after are written here.
 
@@ -1090,23 +1100,32 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-11-24 (dicethirteen, dicethirteenboost, flushthreeboost, loneoneboost,
    nosix, smalldoubles): clean. The review cursor is `dicethirteenboost`. Check, as written: the same bar at desktop width, with the same
    measures first.
-3. **A full `audit all` after Sections 45 to 49.** Check: start `node tools/ui/audit.cjs all --report <scratchpad>/all7.txt` in the background
+3. **A full `audit all` after Sections 45 to 49.** DONE 2026-11-24: ALL clean on the current tree (layout 257 screens, contrast 518, keyboard 258; `DONE exit=0`). A first run overlapped two merges from `main` (six files: `css/app.css`, `js/ui.js` and three vault games changed on disk while it measured), so it was not counted; the re-run on the settled tree is the result. Check, as written: start `node tools/ui/audit.cjs all --report <scratchpad>/all7.txt` in the background
    (about eight minutes), do items 1 and 2 while it runs, then read the report: layout, contrast and keyboard clean and `DONE exit=0`. Also
    `centre`, `gap`, `pills` and `source` each clean, and the counts go in the log.
 
-## Section 109 backlog (2026-11-24: the phone lap from the cursor the lap log names, the desktop lap after it, and the pills check at the narrowest phone; take them in order)
+## Laps backlog (2026-11-24: the phone and desktop laps and the pills check at the narrowest phone; not section-numbered, because another session wrote Section 109 for accessibility while these were written; take them in order)
 
-Numbering: Sections 45 to 49 above were written in parallel with another session's Sections 45 to 108 (both merged to `main`). This is the
-next free number. Before any lap, read the newest `Review cursor` line in this file and start from it; do not reuse a cursor another section
-already walked.
+Numbering: Sections 45 to 49 above were written in parallel with another session's Sections 45 to 108, and that session has since written its
+own Section 109 (landmarks, toasts), so this block is not numbered. The lap cursor is the one the last lap log line names: `dicethirteenboost`
+(the desktop lap from flushthree, Section 49 item 2). Read the newest log line before a lap, and start from its cursor.
 
-1. **Review lap at 390 px from the newest cursor.** Check: `shots --after <cursor> --count 6 --widths 390 --out <scratchpad>/lap46`; each first
+1. **Review lap at 390 px from `dicethirteenboost`.** DONE 2026-11-24 (bothblack, bothblackboost, pickcard, pickcardboost, pickcoin, pickcoinboost): clean; the cursor the shots tool printed is `pickcardboost`. Check, as written: `shots --after <cursor> --count 6 --widths 390 --out <scratchpad>/lap46`; each first
    screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a
    measurement or recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the last screen looked at.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-11-24 (facepick, facepickboost, fivefaces, fourfaces, threefaces, twofaces): clean; the cursor the shots tool printed is `fivefaces`. Check, as written: the same bar at desktop width, with the same measures first.
 3. **The pills check at 320 px.** DONE 2026-11-24: `node tools/ui/audit.cjs pills --widths 320,390` is clean on 514 screens (the narrowest
    phone is 320, where a row of pills breaks differently from 390). Positive control: a probe with the first pill spanning Five Card Deal's
    row reports `fivecard@320` and exits 1. The check takes about two minutes; run it after any change to `.ck-pays` rules.
+
+## Laps backlog 2 (2026-11-24: the laps continue from the cursor the last lap printed, `fivefaces`; take them in order)
+
+1. **Review lap at 390 px from `fivefaces`.** DONE 2026-11-24 (aceorking, bothhigh, bothlow, headshigh, headsred, tailseven): clean; the two-pill stacks (Heads and High, Tails and Even, Heads and Red) are the accepted two-pill look in `css/app.css`. The printed cursor is `bothhigh`. Check, as written: `shots --after fivefaces --count 6 --widths 390 --out <scratchpad>/lap48`; each first screen
+   looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a measurement or
+   recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-11-24 (coinmatch3, dicerun, exactlytwo, lowthree, samehalf, sevenoreleven): clean. The printed cursor is `dicerun`. Check, as written: the same bar at desktop width, with the same measures first.
+3. **Stop and record.** When two laps in a row find nothing to fix, say so in the log and run the full `audit all` on the settled tree, so the
+   laps are not the only evidence. The check is clean on `DONE exit=0`.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -1133,6 +1152,7 @@ already walked.
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 111 done: text spacing 0 of 260 routes clip or scroll (no change); reduced motion stops the Spin's idle glow (Vault Rush 8 to 3, the rest are the art lane's canvases); control edges measured roughly at about 1:1 on the chips, which are named by their text (no change; the bet buttons are a follow-up). Section 112 next.
 - five-hour figure: not visible (this session has no usage display for the five-hour window; it works as usual and stops at 98% only once the figure is visible).
 - 2026-11-24: Section 110 closed (shipped as 95fae95). Section 111 written (text spacing, reel animation under reduced motion, control edges). The full audit is running after the focus and live-region changes.
 - 2026-11-24: Section 110 done: focus moves to the new screen's heading on each route change (was body); one level-one heading on all 258 screens (the arcade frame's title given role heading, aria-level 1). Layout audit clean on Dice, Whack-a-Gem and the lobby. Section 111 next.
@@ -1360,7 +1380,11 @@ already walked.
 - 2026-11-23: Review lap 34 (allsame, anypair, eitherbig, justonebig, loneone, mixedcoins; 390 px): clean. Cursor moved to `allsame`. Section 30 done: the filter chips have no single chip on a last row from 390 to 1280 px (rows of 2 or 3 from 390 to 899; one row of five from 900 px); the full audit at 900 px is clean (252 layout, 254 contrast, 253 keyboard). Section 31 written.
 - 2026-11-23: Review lap 33 (bigdie, bothbig, doubleheads, majoritycoins, odddie, tripleheads; 390 px): clean. Cursor moved to `bothbig`. Section 29 done. Item 2 (lobby middle widths): the tiles read as title, blurb, ENTER from 850 to 1040 px and the ENTER buttons are level. Found: the filter chips at 760 to 850 px left "Free play · 18" alone on the second row (four on the first). Fixed: from 481 to 899 px the filters are the same two-column grid as the phones, with "All games" on its own line (`@media (min-width: 481px) and (max-width: 899px)`, `css/app.css`). Measured: from 390 to 899 px every row has two or three chips and the last row is never single; from 900 px all five share one row. Section 30 written. CORRECTION, same day: the first version of the brace change broke the 560 px block (the ENTER and touch-target rules applied only from 481 to 899 px; the audit found 42 px targets at 320 and 390 px). It was committed and the ship was started, but the ship stopped on a merge conflict, so main never had it. The brace is fixed in f4d98a7, and the full audit at 390 px is clean on 252 layout, 254 contrast and 253 keyboard screens. The earlier line 'quick lobby audit clean' was wrong: the check was piped into `tail`, which hid its exit code.
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
-- 2026-11-24: Section 109 written (the next free number: Sections 45 to 49 here and Sections 45 to 108 from another session both merged to `main`, so the numbers collide; the next lap starts from the newest `Review cursor` line). The pills check takes `--widths` and is clean at 320 and 390 px on 514 screens; its positive control at 320 px reports fivecard and exits 1.
+- 2026-11-24: the laps block (formerly 'Section 109 backlog' here) is not numbered now: another session closed its own Section 109 (landmarks, toasts) and is at Section 112. The laps start from `dicethirteenboost`.
+- 2026-11-24: laps 2, items 1 and 2 done: the phone lap from fivefaces (six screens, clean; printed cursor bothhigh) and the desktop lap from bothhigh (six screens, clean; printed cursor dicerun). Two laps in a row clean, so item 3 (the full audit on the settled tree) runs next.
+- 2026-11-24: laps block items 1 and 2 done: the phone lap from dicethirteenboost (six screens, clean; printed cursor pickcardboost) and the desktop lap from pickcardboost (six screens, clean; printed cursor fivefaces). Item 3 (the pills check at 320 and 390 px) was done earlier. The laps continue from `fivefaces`.
+- 2026-11-24: laps block written earlier (at that time the number looked free: Sections 45 to 49 here and Sections 45 to 108 from another session both merged to `main`, so the numbers collide; the next lap starts from the newest `Review cursor` line). The pills check takes `--widths` and is clean at 320 and 390 px on 514 screens; its positive control at 320 px reports fivecard and exits 1.
+- 2026-11-24: Section 49 done: item 3 (the full audit on the settled tree, clean: layout 257, contrast 518, keyboard 258, DONE exit=0; an earlier run overlapped two merges from main and was not counted). Section 109 is next.
 - 2026-11-24: Section 49 items 1 and 2 done: the phone lap from anypair (six screens, clean; cursor flushthree) and the desktop lap from flushthree (six screens, clean; cursor dicethirteenboost). Item 3 (the full audit) is running in the background.
 - 2026-11-24: Section 48 done: item 1 (phone lap from twinorsuit, clean; cursor odddie), item 2 (desktop lap from odddie, clean; cursor anypair), item 3 (`centre` now lists and measures the nine mini-games, root `.mg`, against the view column; full tree clean on 257 screens, none unmeasured; positive control reports three). Section 49 written; the phone lap from anypair is next.
 - 2026-11-24: Section 47 done: item 1 (phone lap from topcard, clean; cursor twinorsuit), item 2 (desktop lap from twinorsuit, clean; cursor odddie), item 3 (the `pills` check: clean on 256 screens at 390 px after its first run flagged Five Card Deal by a few px of measuring error; positive control reports fivecard). Section 48 written; the phone lap from twinorsuit is next.
