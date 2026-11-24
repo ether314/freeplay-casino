@@ -437,3 +437,7 @@ html .hl-calls { margin-top: 12px; }
   .art.art-dice.art-four .die-row { gap: 2cqw; }
   .art.art-dice.art-four .die-row .die { width: 22cqw; height: 22cqw; }
 }
+
+/* Four coins in a row (Quad Heads, Longest Run): each coin 64 px with a 4 px gap, so the row fits the 282 px picture at 320 px (art lane, 2026-11-24). */
+.art.art-bonus.art-coins4 { gap: 2px; }
+.art.art-bonus.art-coins4 .sym { width: min(64px, 22cqw); }
