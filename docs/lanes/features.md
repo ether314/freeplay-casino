@@ -64,6 +64,9 @@ specifics:
 Each item is one cycle and names the check that proves it.
 
 
+- [ ] **Soak with a reload after every action.** The 60-day soak reloads the save once a day. Check: `progress-check.cjs`
+      reloads the saved text after every action of the same soak (the same random play, seeded), and compares each with the
+      live state. A field that an action changes without saving fails here. No screen change.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -171,6 +174,11 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Soak check (test-only, no game change): `progress-check.cjs` (38 checks, all passing, about one second). Sixty simulated days of
+  random play through the store's own calls, with the clock replaced for the run and restored after. Each day the saved state
+  loads back unchanged, the fields stay usable, the history stays at most 200, and the lifetime counters never fall. The run must
+  reach the history cap, the arcade, the balance top-up and the chests, or the check fails. Proved on purpose: removing the
+  history cap failed the soak from day 12 (history 202, then 220).
 - Pick bonus checks for Gem Pairs and Quick Draw (test-only, no game code or screen changed): `features.cjs` now has `gppick`
   (a finished Gem Pairs board on its pick day) and `qdpick` (five Quick Draw rounds on its pick day). Both assert the bonus is
   named once in the whole result overlay, and `stackpick` checks the same across the overlay. All pass, and the whole features
