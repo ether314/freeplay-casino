@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Six Count Boost',
     subtitle: 'Four dice · 102% return',
-    note: 'Four dice. Each six pays on the count: one six 0.28 to 1, two 1.77 to 1, three 9.61 to 1 and four 53.22 to 1, and no six loses. The return is 102% on average. Play money.',
+    note: 'Four dice. Each six pays on the count: one six 0.28 to 1, two 1.77 to 1, three 9.61 to 1 and four 53.22 to 1, and no six loses. The return is 102% on average.',
   });
 }
