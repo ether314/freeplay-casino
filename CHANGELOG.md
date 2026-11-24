@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the blackjack table has no hard edge at its top
+
+- A faint line ran across the top of the blackjack table at phone widths. The warm glow sprites behind the table sat too high and were cut off by the top of the 3D view.
+- Change: `js/bj3d.js`, the glow sprites sit lower, around the dealer and the rim of the table.
+- Checked: the 390 px table at 2x has no edge (`check-sharpness --dpr=3` and `check-3d-flat` pass on the blackjack route), and the 1280 px view is clean.
+
 ## Art lane: the Dice Climb tiles show one die
 
 - The Dice Climb and Dice Climb Boost tiles drew two dice, but the game rolls one six-sided die. Both tiles draw one die now.
@@ -1566,6 +1572,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Vault Rush** and **Vault Rush Boost** (slots): the Hold & Win figures are exact now, not a simulation. The base returns 99.0499% (lines 67.5139%, Hold & Win 31.5361%) and the boost 102.0880% (lines 69.5617%, Hold & Win 32.5263%). The respin chain is solved exactly from the coins on the grid, and the line pays from the reel strips (`tools/simulate-holdwin.mjs`, which also runs a four-million-spin cross-check). The old figure of ±0.1 points was too tight: that run size has a standard error of about 0.5 points. The boost scale now lives in holdwin-math.js (`BOOST_SCALE`).
 - **Dice Climb** and **Dice Climb Boost** (table, dice): pick 1 to 5 safe rolls; a 1 or 2 busts the climb, and 3 to 6 are safe. The chance of k safe rolls is (2/3) to the power k, so the base pays exactly 96% on every pick (1.44 to 1 up to 7.29 to 1 with the stake back). The boost pays the closest two-decimal multiple to 102% for each pick: 101.9259% to 102.2222%. Exact over every sequence of rolls (`tools/simulate-diceclimb.mjs`). The art is the Dice Roll picture for now.
 - **Sum to Ten** and **Sum to Ten Boost** (table, dice): roll a die until the rolls add up to 10 or more, and predict how many rolls it takes (2, 3, 4, or 5 or more). The chances are 1/6, 11/24, 5/18 and 7/72. Each pick pays the closest two-decimal multiple to 96% (the boost, 102%), so the return differs a little by pick: 95.7917% to 96.1111% on the base and 101.9444% to 102.2083% on the boost. Exact (`tools/simulate-sumtoten.mjs`, which checks a dynamic programme against enumeration and a Monte Carlo run). The art is the Dice Roll picture for now.
+- **Dice Race** and **Dice Race Boost** (table, dice): you and the house take turns rolling a die, and the first total to reach 10 wins (you roll first, so there are no ties). Pick the winner. You win 66.0891% of races. The base pays 1.45 to 1 for you (95.8292%) and 2.83 to 1 for the house (95.9678%); the boost pays the closest two-decimal multiples to 102%, 101.7772% and 102.0718%. Exact: the chance is computed by recursion and cross-checked by forward propagation and a Monte Carlo run (`tools/simulate-dicerace.mjs`). The art is the Dice Roll picture for now.
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
