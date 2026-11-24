@@ -626,12 +626,12 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    of each control (its border) is measured against the background behind it. A border under 3:1 (WCAG 1.4.11) is printed; a fix is a border colour in
    `css/app.css` on the lane's own selectors, and the ratios before and after are written here.
 
-## Section 112 backlog (2026-11-24: three checks the lane has not run: the bet buttons' edges against the felt (the follow-up from section 111), the reflow at 200% zoom (a 640 px wide page), and whether a focused control can sit under the sticky top bar; item 3 done, items 1 and 2 open)
+## Section 112 backlog (2026-11-24: three checks the lane has not run: the bet buttons' edges against the felt (the follow-up from section 111), the reflow at 200% zoom (a 640 px wide page), and whether a focused control can sit under the sticky top bar; items 2 and 3 done, item 1 open)
 
 1. **The bet and action buttons have a visible edge against the felt.** Check, as written: on Dice and Blackjack at 390 px, the rendered pixels around each
    visible button are sampled at several points along its edge (not one), and the lowest ratio between the button's fill at the edge and the background just
    outside it is recorded. Under 3:1 (WCAG 1.4.11) is printed; a fix is a border colour on the lane's own selectors in `css/app.css`.
-2. **Reflow at 200% zoom.** Check, as written: a 640 px wide page (what a 320 px phone shows at 200% zoom) on every route has no sideways scroll; each route
+2. **DONE 2026-11-24, no change: reflow at 200% zoom.** At 640 px wide, 0 of 262 screens (the lobby and every game route) scroll sideways. Check, as written (kept): a 640 px wide page (what a 320 px phone shows at 200% zoom) on every route has no sideways scroll; each route
    that does is printed and recorded here, and the fix goes into `css/app.css` if it is a few pixels.
 3. **DONE 2026-11-24: a focused control is not hidden under the sticky top bar.** 3,464 controls on the lobby and 256 routes at 390 px: 2 were
    under the bar (the roulette and Roulette Boost \"1st 12\" buttons, which sit in a scrolling table wrapper; a backward Tab brings them to the top
@@ -639,6 +639,17 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    layout audit is clean on Dice, Roulette and the lobby. Check, as written (kept): on every route at 390 by 844 px, the controls are tabbed through in
    order, and for each one that is scrolled into view (`scrollIntoView({ block: 'center' })`) its top edge must sit below the sticky top bar's bottom edge.
    A control hidden under the bar is printed; a fix is a `scroll-margin-top` on the lane's own selectors, or a tighter bar, and the count is written here.
+
+## Section 113 backlog (2026-11-24: a regression sweep after other lanes' changes (the route list is now 262, not 256), and two watch items on the games lane's answers; take them in order)
+
+1. **The scan suite on all 262 routes.** Check, as written: `return-text.cjs` (default, `--paytable`, `--lobby`), `name-check.cjs`, `title-check.cjs`,
+   `text-widows.cjs`, `dialog-widows.cjs`, `focus-return.cjs`, `title-sizes.cjs`, `fold-check.cjs`, `picture-gap.cjs --min 10`, `small-text.cjs --below 13`,
+   and `landscape-check.cjs` are each run once; each count is written in the log as one line. A new mismatch is fixed or recorded.
+2. **The return figures of the new games.** Check, as written: `return-text.cjs --lobby` reports the screens whose tile states a return their own screen
+   does not (the 12 recorded in section 94, item 2, plus any new). A count that rose is recorded with the games it names, for the games lane.
+3. **The 12 px text the games lane and the features lane still have.** Check, as written: `small-text.cjs --below 13` is run again; the remaining elements
+   (the 33 arcade stat labels in `css/minigames.css`, the 14 keno pay pills in `css/keno.css`, and the blackjack 3D hand labels in `css/bj3d.css`) are
+   counted, and the count is written here. It falls when those lanes act; the UI lane does not change their files.
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -1166,6 +1177,7 @@ own Section 109 (landmarks, toasts), so this block is not numbered. The lap curs
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 112 item 2 done (0 of 262 screens scroll sideways at 640 px). Item 1 (bet-button edges) stays open. Section 113 written (a regression sweep on all 262 routes; the games' return figures; the 12 px text the other lanes still have).
 - 2026-11-24: Section 112 item 3 done: focused controls under the sticky bar 2 to 0 (scroll-padding-top 140 px on html; roulette's 1st 12 buttons). Items 1 (bet-button edges) and 2 (reflow at 640 px) are open.
 - 2026-11-24: Section 111 closed (shipped as a12ccc1). Section 112 written (bet-button edges, reflow at 640 px, focus not hidden under the sticky top bar). Starting item 3.
 - 2026-11-24: Section 111 done: text spacing 0 of 260 routes clip or scroll (no change); reduced motion stops the Spin's idle glow (Vault Rush 8 to 3, the rest are the art lane's canvases); control edges measured roughly at about 1:1 on the chips, which are named by their text (no change; the bet buttons are a follow-up). Section 112 next.
