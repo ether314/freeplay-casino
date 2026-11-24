@@ -955,6 +955,37 @@ const scenarios = {
     t.check('the Arcade page says daily chests pay 10 to 50 XP', line === 'Daily chests pay 10 to 50 XP.', line);
   },
 
+  async recentlink(t) {
+    // A played game's Last five cell links to the game's own screen; an unplayed game's cell is plain text.
+    const page = await t.page({ seed: { arcade: { best: { whack: 9 }, plays: 1, counts: { whack: 1 }, recent: { whack: [9, 4] }, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    const link = page.locator('tr[data-id="whack"] td.pg-recent a');
+    t.check('the played game\'s scores link to its screen', (await link.count()) === 1 && (await link.getAttribute('href')) === '#/whack', String(await link.count()));
+    t.check('an unplayed game\'s cell has no link', (await page.locator('tr[data-id="catch"] td.pg-recent a').count()) === 0);
+  },
+
+  async gamestoday(t) {
+    // The Arcade header counts the games played today, from each game's last play day.
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 3, counts: { whack: 1, stack: 1, memory: 1 }, recent: {}, xp: 0, lastPlayed: { whack: today, stack: today, memory: '2026-11-20' } } } });
+    await open(page, t.base, '#/arcade');
+    const line = ((await page.locator('.arcade-today').textContent()) || '').trim();
+    t.check('two games on today\'s date show "2 games played today."', line === '2 games played today.', line);
+    const none = await t.page({});
+    await open(none, t.base, '#/arcade');
+    t.check('none today shows nothing', ((await none.locator('.arcade-today').textContent()) || '').trim() === '');
+  },
+
+  async floorcard(t) {
+    // The lobby card's progress block says how many days the floor has been opened: seeded 12 shows "12 days on the floor."
+    const page = await t.page({ seed: { stats: { days: 12 } } });
+    await open(page, t.base, '#/');
+    const line = ((await page.locator('.pg-floor').first().textContent()) || '').trim();
+    t.check('the lobby card says "12 days on the floor."', line === '12 days on the floor.', line);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1881,6 +1912,7 @@ const scenarios = {
     // Quick Draw names the round on its pad: "Round 1 of 5. Wait for green…", then "Round 2 of 5" after the first timed tap.
     const page = await t.page();
     await open(page, t.base, '#/reaction');
+    t.check('the start screen has no label behind its text', ((await page.locator('.qd-label').textContent()) || '') === '');
     await start(page);
     await page.waitForTimeout(150);
     const label = () => page.locator('.qd-label').textContent();
@@ -1952,6 +1984,33 @@ const scenarios = {
     const thirty = await t.page({ seed: { stats: { days: 30 } } });
     await open(thirty, t.base, '#/');
     t.check('thirty days unlock Month on the floor', !!((await state(thirty)).achievements || {})['days-30']);
+  },
+
+  async hudtime(t) {
+    // A game with no timer hides its empty Time stat, so Score and Best share the row. Whack-a-Gem keeps all three.
+    const memory = await t.page();
+    await open(memory, t.base, '#/memory');
+    t.check('a game with no timer hides the empty Time stat', !(await memory.locator('.mg-time').locator('xpath=..').isVisible()));
+    const whack = await t.page();
+    await open(whack, t.base, '#/whack');
+    t.check('Whack-a-Gem keeps its Time stat', await whack.locator('.mg-time').locator('xpath=..').isVisible());
+  },
+
+  async hudcounts(t) {
+    // Dig's and Lockpick's Time stat names what is left: after one dig, "11 digs left"; after one guess, "9 guesses left".
+    const dig = await t.page();
+    await open(dig, t.base, '#/dig');
+    t.check('the dig game starts with 12 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '12 digs left', await dig.locator('.mg-time').textContent());
+    await dig.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await dig.locator('.gd-cell:not([disabled])').first().click();
+    await dig.waitForTimeout(150);
+    t.check('after one dig the Time stat reads 11 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '11 digs left', await dig.locator('.mg-time').textContent());
+    const lock = await t.page();
+    await open(lock, t.base, '#/lockpick');
+    await lock.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await lock.locator('.lp-try').click();
+    await lock.waitForTimeout(150);
+    t.check('after one guess the Time stat reads 9 guesses left', ((await lock.locator('.mg-time').textContent()) || '').trim() === '9 guesses left', await lock.locator('.mg-time').textContent());
   },
 
   async dailybonus(t) {

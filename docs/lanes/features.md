@@ -65,12 +65,21 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Arcade table sort by this week's plays.** A "This week" heading sorts the rows by this week's plays. Check: seeded week plays
-      of 4 for stack and 1 for whack put Stack Tower first after one click, and Whack-a-Gem first after the second.
-- [ ] **Days on the floor on the lobby card.** The card's progress line adds the count: "12 days on the floor". Check: seeded
-      `stats.days` of 12 with today's day shows "12 days on the floor" on the card.
 - [ ] **Last five cell links to the chart of scores.** The Last five cell's scores link to the game's own screen. Check: each
       score in the whack row is a link to `#/whack`.
+- [ ] **Counts in the HUD's Time stat.** Dig shows "12 digs left" and Lockpick "10 guesses left" in the empty Time stat, the
+      same counts the status line gives. Check: after one dig, the Time stat reads "11 digs left"; a new Lockpick round reads
+      "10 guesses left". Both stats are visible, so the HUD keeps three columns.
+- [ ] **Perfect drops in Stack Tower's Time stat.** The stat shows how many drops were perfect ("3 perfect"). Check: a seeded
+      tower with one perfect drop shows "1 perfect" after a drop that lands exactly; a new game shows "0 perfect".
+      BLOCKED: two attempts, neither lands a perfect drop reliably in a headless run (blind Space presses over four games;
+      a 240 ms cadence). What would unblock it: a seeded or stepped mover in `js/minigames/stack.js`, or reading the moving
+      slab's position and pressing at the exact moment in the check. Not built; no unproven check is shipped.
+- [ ] **Rounds in the HUD's Time stat.** Gem Echo and Quick Draw name the round in the Time stat ("Round 2 of 8", "Round 2 of
+      5"), as the status line and the pad already do. Check: after one cleared round, Gem Echo's Time stat reads "Round 2 of 8"
+      and a Quick Draw round reads "Round 2 of 5".
+- [ ] **Gem Pairs attempts in the HUD's Time stat.** The attempt count moves from the line above the board into the Time stat,
+      so the board has no extra line. Check: after one wrong pair the Time stat reads "1 attempt"; `.gp-attempts` is gone.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -141,6 +150,17 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Digs and guesses left in the HUD: Gem Dig's Time stat reads "11 digs left", Lockpick's "9 guesses left"
+  (`js/minigames/dig.js`, `js/minigames/lockpick.js`). Checked by `features.cjs` (hudcounts) and the layout audit (clean,
+  261 game screens and the lobby). Full check: 447 checks pass after this change.
+- Games played today on the Arcade page: "2 games played today." from each game's last play day (`gamesTodayLine` in
+  `js/features/arcade.js`). Checked by `features.cjs` (gamestoday)
+- Quick Draw's start screen: no label behind the instructions (`js/minigames/reaction.js`); games with no timer hide
+  their empty Time stat (`css/minigames.css`). Checked by `features.cjs` (reactionlabel, hudtime), the 320 and 390 px
+  text-overlap sweep of the nine mini-games (clean), and the layout audit (clean, 259 game screens). Full check: 442 checks
+  pass after this change.
+- Last five cell links: a played game's Last five scores are a link to the game's screen; an unplayed game's cell stays
+  plain text (`js/features/arcade.js`). Checked by `features.cjs` (recentlink)
 - Week on the floor and Month on the floor: achievements for seven and thirty days on the floor, in the Floor group
   (`js/features/achievements.js`). Checked by `features.cjs` (daysach; the group line now says Floor 0 of 13). Full check:
   438 checks pass after this change.

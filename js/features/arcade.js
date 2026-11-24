@@ -37,6 +37,12 @@ export function levelLine(xp) {
   return `Level ${level} · ${levelTitle(level)}`;
 }
 
+/** "2 games played today." from each game's last play day, or '' when none were played today. Pure. */
+export function gamesTodayLine(lastPlayed, day) {
+  const n = Object.values(lastPlayed || {}).filter((d) => d === day).length;
+  return n ? `${n} ${n === 1 ? 'game' : 'games'} played today.` : '';
+}
+
 /** "Last played Nov 20" for a YYYY-MM-DD day, or '' when never played. Pure. */
 export function lastPlayedLabel(day) {
   if (!day) return '';
@@ -124,7 +130,9 @@ export function mount(root) {
       h('td', { class: 'num' }, h('span', { text: best == null ? 'Not played' : `${best} ${g.unit}${bestNote(g.id, best)}` }), PERFECT_SCORE[g.id] ? h('div', { class: 'muted small arcade-perfect', text: `Perfect score ${PERFECT_SCORE[g.id]}` }) : null),
       h('td', { class: 'num' }, h('span', { text: String(counts[g.id] || 0) }), !(counts[g.id] > 0) ? h('div', { class: 'muted small arcade-first', text: `First play: +${store.FIRST_PLAY_XP} XP` }) : null, st.arcade.lastPlayed?.[g.id] ? h('div', { class: 'muted small arcade-last', text: lastPlayedLabel(st.arcade.lastPlayed[g.id]) }) : null, (st.week?.plays?.[g.id] || 0) > 0 ? h('div', { class: 'muted small arcade-week', text: `${st.week.plays[g.id]} this week` }) : null),
       h('td', { class: 'num', text: String(st.week?.plays?.[g.id] || 0) }),
-      h('td', { class: 'num pg-recent', text: recentText(st.arcade.recent?.[g.id] || []) }));
+      h('td', { class: 'num pg-recent' }, (st.arcade.recent?.[g.id] || []).length
+        ? h('a', { href: '#/' + g.id, text: recentText(st.arcade.recent[g.id]) }) // the scores link to the game's own screen
+        : recentText([])));
     byId[g.id] = tr;
     return tr;
   });
@@ -212,6 +220,7 @@ export function mount(root) {
     h('p', { class: 'arcade-picks muted small', text: `${(st.stats.picks || 0)} ${(st.stats.picks || 0) === 1 ? 'pick' : 'picks'} claimed.` }),
     h('p', { class: 'arcade-level muted small' }, h('a', { href: '#/progress', text: levelLine(st.xp) })),
     h('p', { class: 'arcade-chest muted small', text: `Daily chests pay ${store.CHEST_MIN_XP} to ${store.CHEST_MAX_XP} XP.` }),
+    h('p', { class: 'arcade-today muted small', text: gamesTodayLine(st.arcade.lastPlayed, store.today()) }),
     h('p', { class: 'arcade-totals', text: totalsText }),
     h('p', { class: 'arcade-bests muted small', text: bestsText }),
     clear,
