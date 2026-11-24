@@ -1639,6 +1639,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Log (one line per pass)
 
+- 2026-11-24: Laps backlog 39 item 3: the full `audit all` after laps 39 exited 1 with one finding: contrast, lobby at 1280 px, the ENTER label of the first lobby tile, the lobby's first ENTER button read as dark behind its text (rgb 17,9,13 against #2b1700, 1.12:1). A probe found the button scrolled into view with its brass gradient painted and nothing on top of it, and a contrast-only rerun is clean on all 560 screens. Recorded as a watch item, not changed: if the lobby's ENTER finding repeats on the next full run, look at what is painted behind the first tile's button at 1280 px. The full run's layout, keyboard and arcade HUD steps were clean (278, 279, 9 routes).
 - 2026-11-24: Laps backlog 39 item 2 done: the 1280 px lap from `wildtripleboost` (bellbonus, bellbonusboost, rising, risingboost, stardouble, stardoubleboost): clean, no change; printed cursor `risingboost`. Item 3 (a full `audit all` alone) runs next, in the background.
 - 2026-11-24: Laps backlog 39 item 1 done: the 390 px lap from `pickthree` (acehunt, doubles, pickthreeboost, suithunt, wildtriple, wildtripleboost): clean, no change; printed cursor `wildtripleboost`. Item 2 (the 1280 px lap from `wildtripleboost`) runs next.
 - 2026-11-24: Laps backlog 38 item 2 done: the 1280 px lap from `sixcount` (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, sixcountboost): clean, no change; printed cursor `pickthree`.
