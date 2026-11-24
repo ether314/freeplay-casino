@@ -24,16 +24,15 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 9 backlog (each item names its check; take them in order)
+## Section 10 backlog (each item names its check; take them in order)
 
-1. **Review lap 10 from `rps`** (the same check as the standing item 2: `shots --after rps --count 6`).
-2. **Sound panel at 1024 px.** Check: open the sound panel (the options button) at 1024 px: it opens under the top bar, does
-   not cover "Your numbers", and Escape closes it with focus back on the options button. Screenshot with the panel open.
-3. **"Your numbers" dialog at 390 and 1280 px.** Check: `shots` cannot open the dialog, so open it by hand in a headless
-   browser (the button is `.numbers-btn`), screenshot it at both widths: the rows and figures fit, nothing is cut off, and
-   the close control is at least 44 px.
+1. **Review lap 11 from `firsttail`** (the same check as the standing item 2: `shots --after firsttail --count 6`).
+2. **Your numbers at 390 px, scrolled to the limits.** Check: scroll the dialog to "Your limits" and screenshot: the field, the
+   Save and Close buttons sit inside the dialog, and neither overlaps the text above them.
+3. **All audits at 1024 px.** Check: `node tools/ui/audit.cjs all --widths 1024 --report FILE` (about eight minutes, in the
+   background) is clean, or each finding is fixed.
 
-Review cursor: rps
+Review cursor: firsttail
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -50,6 +49,7 @@ Review cursor: rps
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 10 (firsttail, plus3, plus3boost, rpsboost, threecolor, threecolorboost; 390 px): clean. Cursor moved to `firsttail`. Sound panel at 1024 px (section 9 item 2, done): opens under the top bar (63 px; "Your numbers" ends at 50 px), Escape closes it and focus returns to the options button. "Your numbers" dialog at 390 and 1280 px (item 3, done): fits, nothing clipped, Close is 80 by 48 px. The dialog scrolls inside itself (the note and the limits sit below the fold). One fix: the session figure read "₿0.00· 0 rounds" (a missing space in the shared `js/main.js`; minimal change, one space). Section 9 done; section 10 written.
 - 2026-11-23: `all` at 1440 px clean (layout 217 screens, contrast 218, keyboard 218). Section 8 done. Section 9 written.
 - 2026-11-23: Review lap 9 (pickcolor, pickcolorboost, pickrankboost, picksuit, picksuitboost, rps; 390 px): clean. Cursor moved to `rps`. Progress card at 320 px (section 8 item 2, done): the two buttons stack with their gap and nothing passes the card edge; "Today's pick" ended in a lone word ("once"), so the pick link has `text-wrap: pretty` (`css/app.css`).
 - 2026-11-23: The widest desktop lobby (section 7 item 1, done): at 1440 px the content stays in its 1,000 px column, and the hero, the progress card and the games row share its edges; no stretched band. The two buttons under the progress card touched at 1440 px (inline elements, no gap); `.pg-card a.pg-open { margin: 0 10px 8px 0 }` in `css/app.css`. Section 7 done; section 8 written.
