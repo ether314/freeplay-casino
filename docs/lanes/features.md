@@ -50,6 +50,11 @@ Each item is one cycle and names the check that proves it.
       `#/strike` reads "120 of 150" in `.mg-best`; the existing best-survives checks change to the new text.
 - [ ] **New-best margin on the game overlay.** A new best names the margin over the old one ("New best, +12"). Needs
       `recordArcade` to return the previous best. Check: a seeded best of 40 and a play of 52 shows "New best, +12".
+- [ ] **Default order on the Arcade table.** A "Default order" button clears the Best or Plays sort and puts the rows back in
+      list order. Check: after two clicks on Best, "Default order" restores the first row to Whack-a-Gem and clears aria-sort.
+- [ ] **Achievement XP this week.** The achievements line says how much XP the achievements unlocked this week paid ("20 XP
+      from achievements this week"). Check: seeded unlocks now (10 XP each, first-round and first-win) show that line; a
+      30-day-old unlock adds nothing.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -109,9 +114,9 @@ Nothing is blocked.
 
 ## Shipped
 
-- Latest arcade achievement: "Latest: Perfect memory." on the Arcade page, nothing before any (`arcadeLatestText` and
-  `latestInGroup` in `js/features/arcade.js` and `js/features/achievements.js`; main's version kept). Checked by `features.cjs`
-  (latestarcade).
+- Latest arcade achievement: "Latest: Quick hands." under the Arcade page's next-arcade line, from `latestInGroup`
+  (`js/features/achievements.js`, `js/features/arcade.js`). Checked by `features.cjs` (latestarcade: none for a new player;
+  a Quick hands unlock shows as Latest)
 - Game names link: the Progress page's "Your games" and arcade bests tables link each game (`js/features/progress.js`).
   Checked by `features.cjs` (tablelinks). Also steadied the whack score check: it waits briefly for the score, since the
   score can trail the last tap when many pages run at once. Full check: 396 checks pass after these changes.
