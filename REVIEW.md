@@ -209,6 +209,8 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 - [ ] The Blackjack tile's cards (2026-11-24, art lane): the two cards are a rendered card body (`assets/machine/blackjack-card.webp`, `tools/assets/blackjack-cards.py`) with a soft shadow and the rank and suit as text on top. The tilt is small (9 degrees), so the depth comes mostly from the shadow and the rounded edge. The art lane checked the tile at 390 px and that the cards sit inside their margins; whether they read as 3D cards to a person on a phone is for a person to judge.
 
+- [ ] The big-win banner covers the Gem Rush WIN cell while it plays (2026-11-24, found by the art lane's timing check on a forced five-sevens win): the cabinet's big-win state and the banner start together at about 3 s; the big-win state ends at about 5.6 s and the banner at about 7.7 s, so the WIN amount and its coin pile (the art lane's big-win background) are only ever seen through the banner's translucent rays. Feel lane's to decide: a shorter banner, or leave the WIN cell clear of it. Not changed by the art lane.
+
 ## Pull requests
 
 - [ ] The 14 commits after PR #1 (since `80927a8`) are on `claude/pensive-hamilton-uj2vv2` with no open PR.
