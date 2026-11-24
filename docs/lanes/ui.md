@@ -125,13 +125,32 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 18 backlog (2026-11-24: the copy and the small type on phones; take them in order)
 
-1. **Small caps on the lobby labels at 320 px.** Check: the Cinzel labels ("MEMBERS' SALON", "TODAY'S FEATURE", the filter chips) are at
-   least 11 px at 320 px (the phone rule for `.hero-eyebrow` is 10 px today; measured) and each fits on one line, or wraps to a
-   balanced pair without a lone word.
-2. **Balance and bet numbers in Cinzel.** Check: the ₿ amounts in the top bar and on the bet line render at a size that reads at a
-   glance at 320 px (at least 16 px) and do not clip (measured with scrollWidth against clientWidth).
-3. **The sound panel's text.** Check: the "Music" and "Sound effects" labels and the volume readout are at least 12 px at 320 px, and
-   the panel stays inside the screen at 320 px (measured).
+1. **Small caps on the lobby labels at 320 px.** DONE 2026-11-24: the eyebrow was 10 px at 390 px (a later phone rule), now 11 px on
+   one line at 390 px and two balanced lines at 320 px. "The Gaming Floor" was left with "Floor" alone at 320 px; it is 22 px and
+   one line at 360 px and below. The labels are 12 px; the filter chips are one line each (44 px). `css/app.css`.
+2. **Balance and bet numbers in Cinzel.** DONE 2026-11-24: at 320 px the top-bar balance is 16 px and the bet is 24 px; neither clips
+   (scrollWidth against clientWidth). No change.
+3. **The sound panel's text.** DONE 2026-11-24: the panel (opened from "...") is inside the 320 px screen (12 to 308 px); its labels
+   are 14 px and its note 13 px. No change.
+
+## Section 19 backlog (2026-11-24: tablet, the progress card and the game stages; take them in order)
+
+1. **The hero at 768 px.** DONE 2026-11-24: the hero text is 326 px wide; the lede sets 45 and 25 characters per line; with a claim
+   due, COLLECT is 46 px tall in a 310 px card; no overflow. No change.
+2. **The progress card's buttons at 320 px.** DONE 2026-11-24: at 390 px "Achievements, chip history and settings" left "settings" alone;
+   `.pg-card .btn { text-wrap: balance }` fixes it. Both buttons now end on 3 and 5 words at 320 and 390 px and are 70 px tall.
+3. **The game stage plaques at 320 px.** DONE 2026-11-24, on screenshots: the plaque sits on the cabinet's top frame (the designed
+   overlap) and the first row of symbols starts below it on Gem Rush; Vault Rush Boost 3D has no symbol under its plaque. A box test
+   counted five symbol boxes touching the Gem Rush plaque's bounding box; the picture shows they are below it. No change.
+
+## Section 20 backlog (2026-11-24: the rest of the lobby's prose and the tiles' small print; take them in order)
+
+1. **Tile blurbs on phones.** Check: at 320 and 390 px no tile blurb ends its last line with one word (the Range measure over every
+   `.tile-blurb`), and the blurbs stay at 12 px or more.
+2. **The featured-today blurb.** Check: the "Today's feature" blurb under the daily card ends with at least two words at 320, 360 and
+   390 px (measured), and its name in Cinzel fits on one line at 320 px.
+3. **The game note under the controls.** Check: the note under the controls on five games (dice, blackjack, crash, roulette, Gem Rush
+   Boost) ends its last line with at least two words at 390 px (the Range measure), and is at least 12 px.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -150,6 +169,8 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 - 2026-11-23: Full `all` at the default widths: one contrast finding, the Envy tagline (4.46:1, pale gold on the green stage). Fixed: `html .stage.sin-envy .win-lines { color: #fff6d6 }` in `css/scene.css`, the sin's own stage rule. Rechecked: contrast clean on Envy, Wrath, Sloth, Pride and Greed; layout clean on those five at 320 and 390 px. The full run is to be repeated (section 18 item 2).
 - 2026-11-23: Review lap 19 (bingo, gembreaker, gemstack, lottery, marbles, penalty; 390 px): clean. Review lap 20 (coinpusher, fivecard, gemswap, pachinko, pickbox, triple; 390 px): clean. Cursor moved to `pickbox`. Section 18 items 1 and 2 done (laps 19 and 20, both clean); section 18 item 3 running (the full default-width audit).
+- 2026-11-24: Section 19 done: the hero at 768 px (text 326 px, COLLECT 46 px); the progress card's buttons balanced at 390 px ("settings" was alone); the stage plaques checked on screenshots at 320 px. Layout audit clean on 239 game screens and the lobby. Section 20 written (tile blurbs, the featured blurb, the game notes).
+- 2026-11-24: Section 18 done: the hero eyebrow is 11 px at 390 px (was 10); "The Gaming Floor" is one line at 360 px and below ("Floor" was alone at 320 px); balance and bet numerals and the sound panel measured clean at 320 px. Layout audit clean on 237 game screens and the lobby. Section 19 written (tablet hero, the progress card's buttons, the game stage plaques).
 - 2026-11-23: Review lap 18 (baccarat, craps, horses, horsesboost, sicbo, threecard; 390 px): clean, except Sic Bo's bet labels: "Small 4–10" broke after the dash (`.sb-bet { white-space: nowrap }`, `css/app.css`). Cursor moved to `craps`. Keno (section 17 item 2, done): on phones the count has its own line and Quick pick and Clear share the line below (`.kn-top > :first-child`, phone rule). Your numbers at 320 px (section 17 item 3, done): fits, nothing clipped; the session figure kept "₿0.00 · 0 rounds" on one line with a non-breaking space in the shared `js/main.js` line (one character). Section 17 done; section 18 written.
 - 2026-11-24: Section 17 done: the info panels line up in every row at 1280 px; the filter chip's focus ring is now a white 2px ring at a 3px offset (an older rule later in `css/app.css` had overridden the first attempt). Layout audit clean on 236 game screens and the lobby. Section 18 written (small caps, balance numerals, the sound panel at 320 px).
 - 2026-11-23: Keyboard at 1440 px clean (237 screens; section 16 item 1, done). Section 16 done; section 17 written.

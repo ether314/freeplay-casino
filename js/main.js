@@ -61,6 +61,7 @@ import * as threecard from './games/threecard.js';
 import * as pachinko from './games/pachinko.js';
 import * as sicbo from './games/sicbo.js';
 import * as fivecard from './games/fivecard.js';
+import * as fivecardBoost from './games/fivecard-boost.js';
 import * as pickbox from './games/pickbox.js';
 import * as triple from './games/triple.js';
 import * as pickboxBoost from './games/pickbox-boost.js';
@@ -167,8 +168,10 @@ import * as allDifferent from './games/alldiff.js';
 import * as allDifferentBoost from './games/alldiff-boost.js';
 import * as redFive from './games/redfive.js';
 import * as faceCards from './games/faces.js';
+import * as faceCardsBoost from './games/faces-boost.js';
 import * as redFiveBoost from './games/redfive-boost.js';
 import * as aces5 from './games/aces5.js';
+import * as aces5Boost from './games/aces5-boost.js';
 import * as thirteen from './games/thirteen.js';
 import * as thirteenBoost from './games/thirteen-boost.js';
 import * as highTotal from './games/hightotal.js';
@@ -279,6 +282,7 @@ const GAMES = [
   { id: 'pachinko', name: 'Pachinko', cat: 'arcade', blurb: 'Free play · drop the balls · watch the bins fill', mod: pachinko, art: lobby.artPachinko },
   { id: 'coinpusher', name: 'Coin Pusher', cat: 'arcade', blurb: 'Free play · no tokens · push the coins off', mod: coinpusher, art: lobby.artCoinPusher },
   { id: 'fivecard', name: 'Five Card Deal', cat: 'table', blurb: 'Five cards · best hand pays · 96.18% return', mod: fivecard, art: lobby.artFiveCard },
+  { id: 'fivecardboost', name: 'Five Card Deal Boost', cat: 'bonus', blurb: 'Player-favored · five cards · best hand pays · 102% return', mod: fivecardBoost, art: lobby.artFiveCard },
   { id: 'triple', name: 'Triple Seven', cat: 'slots', blurb: 'Three reels · one line · 96.11% return', mod: triple, art: lobby.artTriple },
   { id: 'pickbox', name: 'Pick a Box', cat: 'table', blurb: 'Instant win · six boxes · 96% return', mod: pickbox, art: lobby.artPickBox },
   { id: 'pickboxboost', name: 'Pick a Box Boost', cat: 'bonus', blurb: 'Player-favoured · six boxes · 102% return', mod: pickboxBoost, art: lobby.artPickBox },
@@ -324,8 +328,10 @@ const GAMES = [
   { id: 'alldiffboost', name: 'All Different Boost', cat: 'bonus', blurb: 'Player-favored · three dice · three different faces pay 0.84× · 102% return', mod: allDifferentBoost, art: lobby.artAllDiff },
   { id: 'redfive', name: 'Red Five', cat: 'table', blurb: 'Five cards · four or five reds pay · 96% return', mod: redFive, art: lobby.artRedFive },
   { id: 'faces', name: 'Face Cards', cat: 'table', blurb: 'Three cards · two or three faces pay · 96% return', mod: faceCards, art: lobby.artFaces },
+  { id: 'facesboost', name: 'Face Cards Boost', cat: 'bonus', blurb: 'Player-favored · three cards · two or three faces pay · 102% return', mod: faceCardsBoost, art: lobby.artFaces },
   { id: 'redfiveboost', name: 'Red Five Boost', cat: 'bonus', blurb: 'Player-favoured · five cards · about 102% return', mod: redFiveBoost, art: lobby.artRedFive },
   { id: 'aces5', name: 'Five Card Aces', cat: 'table', blurb: 'Five cards · two or more aces pay · 96% return', mod: aces5, art: lobby.artAces5 },
+  { id: 'aces5boost', name: 'Five Card Aces Boost', cat: 'bonus', blurb: 'Player-favored · five cards · two, three or four aces pay · 102% return', mod: aces5Boost, art: lobby.artAces5 },
   { id: 'thirteen', name: 'Thirteen', cat: 'table', blurb: 'Two cards · values add to 13 · 12.26× · 96% return', mod: thirteen, art: lobby.artThirteen },
   { id: 'thirteenboost', name: 'Thirteen Boost', cat: 'bonus', blurb: 'Player-favored · two cards · values add to 13 · 13.09× · 102% return', mod: thirteenBoost, art: lobby.artThirteen },
   { id: 'hightotal', name: 'High Total', cat: 'table', blurb: 'Three dice · a total of 15 or more pays 9.37× · 96% return', mod: highTotal, art: lobby.artHighTotal },
@@ -502,6 +508,7 @@ TRACK_FOR.lottery = 'lounge';
 TRACK_FOR.marbles = 'vault';
 TRACK_FOR.bingo = 'lounge';
 TRACK_FOR.fivecard = 'lounge';
+TRACK_FOR.fivecardboost = 'lounge';
 TRACK_FOR.pickbox = 'vault';
 TRACK_FOR.triple = 'gem';
 TRACK_FOR.pickboxboost = 'vault';
@@ -582,8 +589,10 @@ TRACK_FOR.alldiff = 'lounge';
 TRACK_FOR.alldiffboost = 'lounge';
 TRACK_FOR.redfive = 'lounge';
 TRACK_FOR.faces = 'lounge';
+TRACK_FOR.facesboost = 'lounge';
 TRACK_FOR.redfiveboost = 'lounge';
 TRACK_FOR.aces5 = 'lounge';
+TRACK_FOR.aces5boost = 'lounge';
 TRACK_FOR.thirteen = 'lounge';
 TRACK_FOR.thirteenboost = 'lounge';
 TRACK_FOR.hightotal = 'lounge';
