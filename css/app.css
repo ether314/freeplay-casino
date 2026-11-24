@@ -202,6 +202,7 @@ html { scroll-padding-top: 140px; }
 .badge { position: absolute; left: 10px; top: 10px; z-index: 3; font-size: 10px; letter-spacing: 0.14em; font-weight: 900; color: #f8df9c; padding: 4px 11px; border-radius: 99px; border: 1px solid #d9a441; background: linear-gradient(180deg, #641426, #2e0810); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
 .shine { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.38) 50%, transparent 62%); transform: translateX(-120%); }
 .tile:hover .shine { transform: translateX(120%); transition: transform 0.9s ease; }
+.art-slot { height: 188px; } /* the place of a tile's art until it nears the screen (js/lobby.js, section 120) */
 .art { position: relative; height: 188px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .art::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 110%, rgba(0, 0, 0, 0.4), transparent 60%); pointer-events: none; }
 .art-rays { position: absolute; width: 520px; height: 520px; left: 50%; top: 50%; margin: -260px 0 0 -260px; background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.2) 0 7deg, transparent 7deg 20deg); -webkit-mask-image: radial-gradient(circle, #000 0 10%, transparent 62%); mask-image: radial-gradient(circle, #000 0 10%, transparent 62%); animation: spin 50s linear infinite; }
