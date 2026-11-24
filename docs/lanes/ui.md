@@ -46,6 +46,7 @@ Review cursor: pickrank
 
 ## Log (one line per pass)
 
+- 2026-11-23: Owner's rule, applied to every lane through the shared rules: at 98% of the weekly usage limit, stop, write the notes, create `.claude/USAGE-PAUSE`, merge to `main` and end the turn; do no work until the weekly limit resets, then delete the file and resume (`docs/lanes/README.md`, "Weekly usage limit: stop at 98%"; `CLAUDE.md`; `tools/lane-keepalive.sh` lets the turn end while the file exists).
 - 2026-11-23: Review lap 8 (doublepick, doublepickboost, eitherbigboost, pickrank, triplepick, triplepickboost; 390 px): clean. Cursor moved to `pickrank`. Text floor (section 7 item 2, done): no visible text under 11 px at 390 px (216 routes) or 1280 px (216 routes) after two fixes: the top-bar "PLAY MONEY ONLY" tag was 10 px on every route (now 11 px, `.brand-tag`), and horse numbers were 10 px at desktop widths (now 12 px at every width). At 768 px the 12 px floor was already clean.
 - 2026-11-23: Full `all` at the default widths: clean (layout 216 screens, contrast 434, keyboard 217). Section 6 done. Section 7 written.
 - 2026-11-23: Progress card at 768 and 1280 px (section 6 item 1, done): clean; at 768 the two buttons wrap onto separate lines because the card is full width and they are wide, which is fine. The full progress page (`#/progress`) at 390 and 1024 px (item 2, done): clean; 390 is one column, 1024 is a two-by-two grid. Running now: the full `all` at the default widths (item 1).
