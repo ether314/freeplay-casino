@@ -174,6 +174,9 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 390 px: the score, swing and best cards and the Start card read clearly, with the gauge behind. The title "High Striker" is the same sans-serif as the other mini-game titles, so it joins the features lane's font note. Decision: keep the picture.)
 - [x] (done 2026-11-24, by eye at 390 px: a 3 x 3 grid of dug cells with one green gem revealed, which fits dig-for-three-gems, and the tile check is clean. Decision: keep the Dig tile.)
 - [x] (done 2026-11-24, by eye at 390 px: a face-up gem card between two face-down cards, which fits a pairs game, and the tile check is clean. Decision: keep the Gem Pairs tile.)
+- [ ] Gem Rush 3D HD cabinet, by eye at 390 px: the plaque, the bulb ring and the reels (`tools/ui/audit.cjs shots --ids gemhd --widths 390 --count 1`). Read the plaque against the bulb ring, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [ ] Gem Rush 3D cabinet, by eye at 390 px: the 3D reels and the frame (`tools/ui/audit.cjs shots --ids gem3d --widths 390 --count 1`). Read the reels and the frame, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [ ] Girls lobby tile, by eye at 390 px: the tile's picture against the girls' reel (`tools/playtest/tile-art.cjs --width=390 girls`). Write a decision line here. Check: the tile is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
