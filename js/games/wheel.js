@@ -1,5 +1,5 @@
 // Lucky Wheel: one spin, five segments. The segment chances and multipliers are fixed below and add up to a 102% return.
-// Player-favoured: over time the house pays back more than it takes. Stakes are whole tokens so payouts are exact cents.
+// Player-favored: over time the house pays back more than it takes. Stakes are whole tokens so payouts are exact cents.
 import { h, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
@@ -133,11 +133,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game wheel-game' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Lucky Wheel' }), h('span', { class: 'muted small', text: '102% return · player-favoured' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Lucky Wheel' }), h('span', { class: 'muted small', text: '102% return · player-favored' })),
       h('div', { class: 'wheel-screen' }, h('div', { class: 'wheel-stage' }, spinBox, pointer), message),
       h('div', { class: 'dice-panel' }, payTable),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), spinBtn)),
-      h('p', { class: 'hint', text: 'Player-favoured: the segments are weighted so the wheel returns 102% on average. Each spin is random from your browser’s crypto RNG. Limits still apply.' }),
+      h('p', { class: 'hint', text: 'Player-favored: the segments are weighted so the wheel returns 102% on average. Each spin is random from your browser’s crypto RNG. Limits still apply.' }),
     ),
   );
   return {

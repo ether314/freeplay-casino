@@ -1,4 +1,4 @@
-// Pick a Suit Boost: the Pick a Suit rule with a player-favoured pay: 16.34:1, for a 102.00% return, exact
+// Pick a Suit Boost: the Pick a Suit rule with a player-favored pay: 16.34:1, for a 102.00% return, exact
 // (tools/simulate-picksuit.mjs).
 import { mountPickSuit } from './picksuit.js';
 import { BOOST_PAY } from './picksuit-math.js';

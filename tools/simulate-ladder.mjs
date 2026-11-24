@@ -14,7 +14,7 @@ for (let k = 1; k <= RUNGS; k++) {
 }
 console.log(`Ladder return per cash-out point: ${(worst * 100).toFixed(4)}% to ${(best * 100).toFixed(4)}% (target 96%, cents rounded to nearest)`);
 
-// Player-favoured variant: the same climb with a 102% target.
+// Player-favored variant: the same climb with a 102% target.
 const boostRtp = [];
 for (let k = 1; k <= RUNGS; k++) boostRtp.push((P_HOLD ** k * returnFor(STAKE, k, BOOST_TARGET)) / STAKE);
 console.log(`Ladder Boost return per cash-out point: ${(Math.min(...boostRtp) * 100).toFixed(4)}% to ${(Math.max(...boostRtp) * 100).toFixed(4)}%`);

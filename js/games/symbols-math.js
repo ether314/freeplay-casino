@@ -5,7 +5,7 @@
 
 export const SYMBOLS = ['cherry', 'lemon', 'grape', 'bell', 'seven', 'diamond'];
 export const PER_MATCH = 1.08; // profit per matching die, in multiples of the stake
-// Player-favoured: 1.2:1 per match, a 102.13% return (0.5 × 1.2 + 91/216).
+// Player-favored: 1.2:1 per match, a 102.13% return (0.5 × 1.2 + 91/216).
 export const BOOST_PER_MATCH = 1.2;
 
 /** Matching dice for a bet symbol and three faces (indices into SYMBOLS). */

@@ -1,4 +1,4 @@
-// Low Dice Boost: the Low Dice rule with a player-favoured pay: 5.12:1 profit (6.12× back), for a 102.00% return, exact
+// Low Dice Boost: the Low Dice rule with a player-favored pay: 5.12:1 profit (6.12× back), for a 102.00% return, exact
 // (tools/simulate-lowdice.mjs).
 import { mountLowDice } from './lowdice.js';
 import { BOOST_PAY } from './lowdice-math.js';

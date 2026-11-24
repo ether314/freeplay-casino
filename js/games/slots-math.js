@@ -34,7 +34,7 @@ export const PAYTABLE = {
   crown:   { 3: 25, 4: 871, 5: 25718 },
 };
 
-// Boosted variant: every payout scaled by 1.02 / 0.99, so the exact return is 102% (player-favoured).
+// Boosted variant: every payout scaled by 1.02 / 0.99, so the exact return is 102% (player-favored).
 // Crown five-of-a-kind is solved after rounding to the cent. See tools/simulate-slots-exact.mjs.
 export const BOOST_PAYTABLE = {
   cherry:  { 3: 0, 4: 20.61, 5: 89.64 },

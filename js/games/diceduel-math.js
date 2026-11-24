@@ -2,7 +2,7 @@
 // equal totals push (the stake comes back). Pure functions only, so tools/simulate-diceduel.mjs can enumerate all 1,296
 // pairs of rolls (36 × 36).
 export const BOOST_PAY = 1.05;
-// Player-favoured variant: 1.05 is the closest two-decimal pay to 102%. With 575 wins, 575 losses and 146 pushes in 1,296 pairs, the win pay that gives exactly 102% is (1.02 × 1296 − 146) ÷ 575 − 1 = 1.0451; 1.05 gives 102.2184%.
+// Player-favored variant: 1.05 is the closest two-decimal pay to 102%. With 575 wins, 575 losses and 146 pushes in 1,296 pairs, the win pay that gives exactly 102% is (1.02 × 1296 − 146) ÷ 575 − 1 = 1.0451; 1.05 gives 102.2184%.
 export const PAY = 0.91;
 
 /** Result of a duel between two totals: 'win', 'lose' or 'push'. */

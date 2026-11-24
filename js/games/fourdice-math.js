@@ -4,7 +4,7 @@
 // The return is (6 × 63.36 + 120 × 3 + 90 × 4 + 72 × 2) / 1,296 = 96.00%, exact.
 // Pure functions only, so tools/simulate-fourdice.mjs can enumerate all 1,296 rolls.
 export const RETURN = { quad: 63.36, twopair: 4, trips: 3, straight: 2, pair: 0, none: 0 };
-// Player-favoured variant: four of a kind returns 76.32×, the rest unchanged: (6 × 76.32 + 864) / 1,296 = 102.00% exactly.
+// Player-favored variant: four of a kind returns 76.32×, the rest unchanged: (6 × 76.32 + 864) / 1,296 = 102.00% exactly.
 export const BOOST_RETURN = { ...RETURN, quad: 76.32 };
 export const NAMES = { quad: 'Four of a kind', twopair: 'Two pair', trips: 'Three of a kind', straight: 'Straight', pair: 'One pair', none: 'No match' };
 

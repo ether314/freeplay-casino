@@ -1,4 +1,4 @@
-// Three Faces Boost: the Three Faces rule with a player-favoured pay: 1.04:1 profit, for a 102.00% return, exact (tools/simulate-threefaces.mjs).
+// Three Faces Boost: the Three Faces rule with a player-favored pay: 1.04:1 profit, for a 102.00% return, exact (tools/simulate-threefaces.mjs).
 import { mountThreeFaces } from './threefaces.js';
 import { BOOST_PAY } from './threefaces-math.js';
 

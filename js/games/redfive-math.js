@@ -2,7 +2,7 @@
 // too). Anything else loses. Red cards are hearts and diamonds (suits 1 and 2), 26 of the 52. Pure functions only, so
 // tools/simulate-redfive.mjs can enumerate all 2,598,960 five-card hands.
 export const PAY = { 4: 4, 5: 7.4 };
-// Player-favoured: four reds pay 4.4:1 (a 102% return, checked in tools/simulate-redfive.mjs).
+// Player-favored: four reds pay 4.4:1 (a 102% return, checked in tools/simulate-redfive.mjs).
 export const BOOST_PAY = { 4: 4.4, 5: 7.4 };
 
 /** Number of red cards (hearts or diamonds) in a hand of cards 0..51. */

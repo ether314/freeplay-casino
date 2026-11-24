@@ -1,4 +1,4 @@
-// Heads and Red Boost: the Heads and Red rule with a player-favoured pay: 3.08:1 profit, for a 102.00% return, exact (tools/simulate-headsred.mjs).
+// Heads and Red Boost: the Heads and Red rule with a player-favored pay: 3.08:1 profit, for a 102.00% return, exact (tools/simulate-headsred.mjs).
 import { mountHeadsandRed } from './headsred.js';
 import { BOOST_PAY } from './headsred-math.js';
 

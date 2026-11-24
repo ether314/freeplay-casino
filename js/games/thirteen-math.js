@@ -2,7 +2,7 @@
 // king 13) pays 12.26:1, the stake back too. Otherwise the stake is lost. 192 of the 2,652 ordered pairs sum to 13, so the return
 // is 192/2652 × 13.26 = 96.00%. Pure functions only, so tools/simulate-thirteen.mjs can enumerate every ordered pair.
 export const BOOST_PAY = 13.09;
-// Player-favoured variant: 13.09 is the closest two-decimal pay to 102% (1.02 × 2652 ÷ 192 − 1 = 13.0888), so the return is 102.0090%.
+// Player-favored variant: 13.09 is the closest two-decimal pay to 102% (1.02 × 2652 ÷ 192 − 1 = 13.0888), so the return is 102.0090%.
 export const PAY = 12.26;
 
 /** Value of a card 0..51: ace 1, two to king 2 to 13 (rank 0 = two, rank 12 = ace). */

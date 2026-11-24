@@ -2,7 +2,7 @@
 // (the stake comes back too). Anything else loses. Twelve of the 52 cards are face cards. Pure functions only, so
 // tools/simulate-faces.mjs can enumerate all 22,100 three-card hands.
 export const BOOST_PAY = { 2: 6.43, 3: 12.3 };
-// Player-favoured variant: each pay is close to one scale factor (1.0618 on each 1 + pay); 6.43 and 12.30 are the pair of two-decimal pays
+// Player-favored variant: each pay is close to one scale factor (1.0618 on each 1 + pay); 6.43 and 12.30 are the pair of two-decimal pays
 // closest to 102% within 0.03 of that scale: (2640 × 7.43 + 220 × 13.30) / 22,100 = 101.9964%.
 export const PAY = { 2: 6, 3: 11.5 };
 

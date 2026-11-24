@@ -245,7 +245,7 @@ export function mount(root, ctx) {
         ['all', 'All games'],
         ['slots', 'Slots'],
         ['table', 'Table games'],
-        ['bonus', 'Player-favoured'],
+        ['bonus', 'Player-favored'],
         ['arcade', 'Free play'],
       ].map(([id, label]) =>
         h('button', {

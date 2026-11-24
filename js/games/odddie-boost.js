@@ -1,4 +1,4 @@
-// Odd Die Boost: the Odd Die rule with a player-favoured pay: 1.04:1 profit, for a 102.00% return, exact (tools/simulate-odddie.mjs).
+// Odd Die Boost: the Odd Die rule with a player-favored pay: 1.04:1 profit, for a 102.00% return, exact (tools/simulate-odddie.mjs).
 import { mountOddDie } from './odddie.js';
 import { BOOST_PAY } from './odddie-math.js';
 

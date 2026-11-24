@@ -1,4 +1,4 @@
-// Low Three Boost: the Low Three rule with a player-favoured payout: a total of 7 or less pays 5.29:1, for a 101.92% return
+// Low Three Boost: the Low Three rule with a player-favored payout: a total of 7 or less pays 5.29:1, for a 101.92% return
 // (tools/simulate-lowthree.mjs).
 import { mountLowThree } from './lowthree.js';
 import { BOOST_PAY } from './lowthree-math.js';

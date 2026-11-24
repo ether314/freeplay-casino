@@ -1,4 +1,4 @@
-// Gem Rush Boost: the flat Gem Rush machine on a boosted paytable that returns 102% on average. Player-favoured.
+// Gem Rush Boost: the flat Gem Rush machine on a boosted paytable that returns 102% on average. Player-favored.
 import * as slots from './slots.js';
 import { BOOST_PAYTABLE, BOOST_SCATTER_PAY } from './slots-math.js';
 

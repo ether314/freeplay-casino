@@ -1,4 +1,4 @@
-// Suit Hunt Boost: the Suit Hunt rule with a player-favoured pay: 3.08:1 profit, for a 102.00% return, exact (tools/simulate-suithunt.mjs).
+// Suit Hunt Boost: the Suit Hunt rule with a player-favored pay: 3.08:1 profit, for a 102.00% return, exact (tools/simulate-suithunt.mjs).
 import { mountSuitHunt } from './suithunt.js';
 import { BOOST_PAY } from './suithunt-math.js';
 
