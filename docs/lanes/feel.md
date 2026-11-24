@@ -643,8 +643,14 @@ Open, in order:
 133. DONE (2026-11-23): the plinko cue plays once at five times the stake. `tools/playtest/plinkocoins.cjs` runs two store rounds on `#/plinko`: five
     times the stake gives one `coins` call, four times gives none.
 
-134. OPEN: the big-win banner plays its fanfare under reduced motion. The fanfare is sound, and the banner's text should still show: with
-    reduced motion emulated, a 10x round gives one `big` call and one BIG WIN banner, as it does without it.
+134. DONE (2026-11-23): the big-win banner and its fanfare under reduced motion. `tools/playtest/bigwin.cjs` with `REDUCED_MOTION=1`: BIG WIN and
+    MEGA WIN each show one banner and play one `big` fanfare, the same as with motion on.
+135. OPEN: a push shows nothing. A round that returns exactly its stake (a push) gives no glow on the view and no banner. Store round at
+    5.00 back on 5.00. Check: `#main` gets no `fx-win` or `fx-lose`, and no BIG WIN or MEGA WIN appears.
+136. OPEN: a loss glows the view once. A round that returns nothing gives one `fx-lose` on `#main` and no banner. Check: one loss glow in a
+    store round at 5.00 with nothing back.
+137. OPEN: a win under the big threshold glows and stays quiet. A round returning 1.5 times the stake gives one `fx-win` on `#main`, and no
+    BIG WIN banner. Check: one win glow, zero banners.
 
 ## Changes to goal
 

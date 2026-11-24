@@ -322,6 +322,16 @@ Review cursor: stardouble
    3px brass focus ring (focus-visible). DECIDED: the panel's control labels stay in the sans (14px, easier to read in a small control);
    the brass is the frame and the slider. No change.
 
+## Section 36 backlog (2026-11-24: the desktop lap from `horsesboost` and the tablet lobby; take them in order)
+
+1. **Review lap at 1280 px from `horsesboost`.** Check: `shots --after horsesboost --count 6 --widths 1280`; each first screen looked at;
+   any clipped control, lone-word plaque or misplaced button fixed with a measurement or recorded here. The review cursor moves to the
+   last screen looked at.
+2. **The lobby's tile blurbs and ENTER buttons at 768 and 1024 px.** Check: no blurb ends its last line on one word (the Range measure,
+   as in Section 20), and every ENTER button sits inside its tile (measured on all tiles at both widths).
+3. **The play-money page at 768 and 1024 px.** Check: the page's card is centred, its lede and list stay under 75 characters a line
+   (measured), and the back button is not wider than its card.
+
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
 - None at present: every tap target the audit measures at 390px is 44px or more. Add a line here and an entry in `KNOWN_LIMITS` if a future game cannot meet it.
@@ -337,6 +347,7 @@ Review cursor: stardouble
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 35 done (see the log line above). Section 36 written (the desktop lap from horsesboost; the tablet lobby's blurbs and ENTER buttons; the play-money page at tablet widths).
 - 2026-11-24: Section 35 done: the phone lap from kenoboost (number pickers on one row; scoped after the audit caught Two Dice); the Jump back in heading is in Cinzel; the sound panel is inside the 1280 px screen with a brass slider focus ring (its labels stay sans, decided). Layout audit clean on 247 game screens and the lobby.
 - 2026-11-24: Section 35 item 1 done: the phone lap from kenoboost (six screens): the six number pickers share one row at phone width (scoped to rows of exactly six after the audit caught Two Dice and Pick Three). Layout audit clean on 247 game screens and the lobby. Review cursor is horsesboost.
 - 2026-11-23: Section 23 done. Dice Roll's Roll above the fold at 1366 by 768: it was 77 px below; the Roll button's bottom is now 757 px. On screens 820 px tall or less and 900 px wide or more, the roll number is 56 px and the felt and screen gaps are tighter (`@media (min-width: 900px) and (max-height: 820px)` in `css/app.css`); taller screens keep the game's sizes, and 390 px is unchanged. Picture still reads. Roulette: decided, not changed (section 24 item 2). Layout audit clean on dice and roulette at 320, 390, 1280 and 1366 px. Section 24 written.
