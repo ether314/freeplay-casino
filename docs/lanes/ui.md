@@ -354,6 +354,20 @@ Review cursor: samesuitboost
    item measured the wrapper's scrollWidth, which counts that deliberate overflow as a scroll. Several experiments to shrink the table
    were reverted; the stylesheet is back to its committed state.
 
+## Section 39 backlog (2026-11-24: the changelog and a layout run; done, see the log)
+
+1. **A changelog entry for the review-lap fixes.** DONE 2026-11-24: "UI lane: follow-up fixes from the review laps" in `CHANGELOG.md`.
+2. **A layout audit on the current tree.** DONE 2026-11-24: clean on 249 game screens and the lobby.
+
+## Section 40 backlog (2026-11-24: the next phone lap from `sicbo`, and the desktop lap from `marbles`; take them in order)
+
+1. **Review lap at 390 px from `sicbo`.** Check: `shots --after sicbo --count 6 --widths 390`; each first screen looked at; any clipped
+   control, lone-word plaque or misplaced button fixed with a measurement or recorded here. The review cursor moves to the last screen
+   looked at.
+2. **Review lap at 1280 px from `marbles`.** Check: `shots --after marbles --count 6 --widths 1280`; the same bar as item 1.
+3. **A full `audit all` after the two laps.** Check: in the background, clean (layout, contrast, keyboard), and the report ends
+   `DONE exit=0`.
+
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
 - None at present: every tap target the audit measures at 390px is 44px or more. Add a line here and an entry in `KNOWN_LIMITS` if a future game cannot meet it.
@@ -369,6 +383,7 @@ Review cursor: samesuitboost
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 38 items done (see above). Section 39 done: a changelog entry for the review-lap fixes, and a layout audit clean on 249 game screens and the lobby. Section 40 written (the phone lap from sicbo, the desktop lap from marbles, a full audit).
 - 2026-11-24: Section 38 done: the desktop lap from sicbo (clean); the Your numbers paragraph is fully visible when scrolled; the Paytable table sits inside its dialog at 320 and 360 px (its 12px overflow into the padding is deliberate; a scrollWidth check mistook it for a scroll; reverted the experiments). Review cursor is marbles.
 - 2026-11-23: Review lap 30 (hightotal, oddthree, oddthreeboost, samesuit, samesuitboost, thirteenboost; 390 px): clean. Cursor moved to `samesuitboost`. Section 26 done: the Paytable and "Your numbers" at 768 by 1024 and 1024 by 900 px fit their screens (dialog inside, nothing clipped, Close 95 by 46 px). Section 27 written.
 - 2026-11-23: Review lap 29 (aces5, aces5boost, faces, facesboost, redfiveboost, thirteen; 390 px): clean. Cursor moved to `thirteen`. Full `all` at 768 px (section 25 item 2, done): clean (248 layout, 250 contrast, 249 keyboard). The lobby's first screen (section 25 item 3, DECIDED): the first row of game tiles starts at 954 px at 1366 by 768, 1280 by 800 and 1440 by 900, because the hero, the daily card, the progress card and the filters come first. Decision: keep that order. The hero copy and the daily allowance are the lobby's identity, and the games are one scroll away; the alternatives (a compact progress card, which is the features lane's markup, or a "browse the games" link) would change the lobby's first impression, which the owner has set. Section 26 written.
