@@ -11,7 +11,7 @@ in `tools/assets/`. How to add art for a game, with the mistakes already made: `
 - Each asset has a screenshot under `screenshots/` (named `asset-<name>.png`).
 - Every model's source script is in `tools/assets/`.
 
-Status (2026-11-22): the "Done when" floor is met: the HD symbols, the lobby coin, the backdrops, the girls and the GIMP
+Status (2026-11-24): all three "Done when" rules are checked: new assets are referenced by the games; every lane asset has a screenshot named `asset-<name>.png` (`tools/playtest/asset-shots.cjs` made the 35 missing ones); every model's source script is in `tools/assets/`. Status (2026-11-22): the "Done when" floor was met: the HD symbols, the lobby coin, the backdrops, the girls and the GIMP
 pass. That is a floor, not a finish line. The lane keeps going from the standing queue below (see `CLAUDE.md`).
 
 ## Open queue (the standing queue)
