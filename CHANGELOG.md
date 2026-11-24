@@ -347,6 +347,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `js/lobby.js` (the tile symbols are `loading="lazy"`).
 - **Checked:** the layout audit is clean on the lobby and the slot screen.
 
+## UI lane: the lobby shows its tiles again
+
+- For one merge the lobby showed no games at all: the Pick a Color entries used a renamed picture helper that the lobby did not export. The helper is exported under both names now, and the smoke test checks the lobby on every run.
+- **Change:** `js/lobby.js` (one export), `tools/playtest/smoke.cjs` (the lobby is always one of the routes it opens).
+- **Checked:** the lobby shows 263 tiles with no page errors; the Pick a Color screens pass the layout check.
+
 ## UI lane: the browser tab names the game
 
 - Every game's tab (and its bookmark or history entry) said only "Freeplay". It now says the game's name, for example "Dice Roll · Freeplay", and the pages say "Your numbers · Freeplay", "Arcade · Freeplay" or "Play money · Freeplay".
@@ -478,6 +484,16 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On phones, the top bar, the lobby and every game screen sit 16px from the edges (they sat 12px in). Wider screens grow the gutter with the width as before, and the desktop columns keep their 28px.
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
+
+## UI lane: the lobby shows its games again
+
+- **Fixed on main:** the lobby showed no game tiles (`g.art is not a function` on load) after the games lane's American-spelling
+  rename of the Pick a Color art. `js/lobby.js` exports both spellings now, so the games and the lobby agree.
+- **Check added on main:** the smoke test always opens the lobby first (`582e55ac`), so a lobby that throws fails the run even when
+  only game routes are asked for.
+- **Checked on this branch:** the merged lobby renders all 263 tiles with no page errors; the smoke test passes on the lobby and on Pick
+  a Color, Pick a Color Boost and Same Color Pair.
+- **Not checked:** the layout audit of the lobby on the merged tree was not rerun after the fix.
 
 ## UI lane: the line under Pick a Box and Gem Swap has room
 
@@ -2261,6 +2277,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Gem Pairs attempts in the header:** the attempt count moves into the header's Time stat ("3 attempts"), so the board has no extra line. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt" in the Time stat, and there is no separate line).
 - **Rounds in the header:** Gem Echo and Quick Draw name the round in the Time stat ("Round 2 of 8", "Round 2 of 5"). Checked by `features.cjs` (the round checks in echo and qdround; the full run) and the layout audit (clean across the lobby and 261 game screens).
 - **Swing in the header:** High Striker's Time stat reads "Swing 2 of 5", the same count the status line gives. Checked by `features.cjs` (strike: swing 1 of 5 once the game starts) and the layout audit (clean across the lobby and 263 game screens).
+- **Perfect drops in the header:** Stack Tower's Time stat counts the perfect drops ("2 perfect"), and a new game reads "0 perfect". Checked by `features.cjs` (stackperfect: the count matches the perfect blocks the tower shows) and the layout audit (clean across the lobby and 263 game screens).
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).
