@@ -47,6 +47,10 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Achievements on the Arcade page.** The Arcade page says how many achievements are unlocked, linking to the Progress
       page. Check: three seeded unlocks show "3 of 26 achievements"; the link goes to `#/progress`.
+- [ ] **Clear recent scores.** A button on the Arcade page clears the "Last five" scores of every game and leaves the bests and
+      play counts alone. Check: seeded recent scores clear, and the best and plays columns are unchanged after a reload.
+- [ ] **Last five, empty.** A game with no recent scores shows "No scores yet" in its Last five cell, not a dash. Check:
+      an unplayed game's cell reads "No scores yet"; a played game shows its scores.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
