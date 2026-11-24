@@ -12,9 +12,11 @@ export function webglAvailable() {
   }
 }
 
-// The pixel ratio for a stage: 2 at most (the 3D game tables are large, and drawing them at 3x costs fill rate on a phone), but 3 for a small canvas
-// (the lobby hero, a few hundred device pixels across), so its gems stay sharp on a 3x phone instead of being drawn at 2x and scaled up (art lane, 2026-11-24).
-const SMALL_STAGE_DEVICE_PX = 300000;
+// The pixel ratio for a stage: 3 for a canvas up to SMALL_STAGE_DEVICE_PX device pixels (the lobby hero, and the 3D game tables on a 390 px phone), 2 above it.
+// The limit was 300,000 when the tables were drawn at 2x: a table is 333 x 228 CSS px, about 683,000 device pixels at 3x, so it was capped at 2x and read soft
+// on a 3x phone (0.67 backing pixels per screen pixel: tools/assets/check-sharpness.cjs --dpr=3, art lane, 2026-11-24). The limit is 700,000 now. This costs the
+// tables about 2.25 times the fill rate on a 3x phone, which headless rendering cannot measure: an old 3x phone is the thing to watch.
+const SMALL_STAGE_DEVICE_PX = 700000;
 export function pixelRatioFor(container) {
   const dpr = window.devicePixelRatio || 1;
   const r = container.getBoundingClientRect();

@@ -40,6 +40,8 @@ const steps = [
   { name: 'sharpness', script: 'check-sharpness.cjs', args: quick ? ['-'] : [] }, // about 2 minutes for every route
   ...(quick ? [] : [{ name: 'boards', script: 'check-boards.cjs', args: ['--strict'], soft: true }]), // about 5 minutes; bare boards are listed as a note, and do not fail the run
   { name: 'weight', script: 'weight.cjs', args: ['--wait=3500', WEIGHT_BUDGET, ...WEIGHT_ROUTES] },
+  // the lobby on a 3x phone loads the 3x copies (the sprites at 384 px, the velvet at 1024 px for 2.5x and up): 1,849 KB on 2026-11-24, so the limit is about 10% above that (art lane)
+  { name: 'weight-3x', script: 'weight.cjs', args: ['--dpr=3', '--wait=3500', '--budget=-:2040', '-'] },
   { name: 'contrast', script: 'check-contrast.cjs', args: quick ? CONTRAST_ROUTES : ['--all'] }, // the full run measures every route, about 7 minutes
   ...(quick ? [] : [{ name: 'contrast-320', script: 'check-contrast.cjs', args: ['--width=320'] }]), // the narrowest supported width
   ...(quick ? [] : [{ name: 'contrast-768', script: 'check-contrast.cjs', args: ['--width=768', ...SCENE_ROUTES] }]), // a tablet
