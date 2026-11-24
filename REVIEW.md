@@ -54,6 +54,7 @@ open for anyone to check later, but they no longer block work.
       totals update as each card lands, and the winning hand glows.
 
 ## Mini-games (features lane)
+- [ ] Chuck-a-luck Boost (`#/chuckaluckboost`, 320 px): the title breaks at its hyphen ("Chuck-a-" and "luck Boost"), and the "2 matches · 2.88:1" pill wraps unevenly under its neighbours. Found by the art lane on 2026-11-24. Games lane: keep the title's words together, and give the pays pills one height.
 - [ ] Bell Bonus Boost (`#/bellbonusboost`, 390 px): the pays pills are uneven: "Cherry on the first reel · 3.57:1" wraps to two lines and is taller than the others, and "Three bells · free spin" sits alone on its row. Found by the art lane on 2026-11-24. Games lane: give the pills one height and wrap them in a tidy grid.
 - [ ] Edge Walk (`#/edgewalk`, 390 px): the walk's track wraps, so the +2 edge sits alone on a second row under -4 to +1, and the track does not read as one line. Found by the art lane on 2026-11-24. At 320 px it wraps as five steps and then +1 and +2 on a second row. Games lane: fit the six steps and the two edges on one row at 390 px and 320 px (smaller cells, or a scroll inside the track).
 - [ ] Two From the Bag (`#/twobag`, 390 px): the two draw slots are plain circles with "?" until the draw, while the tile shows balls. Suggestion from the art lane (2026-11-24): show a red or blue ball in each slot once it is drawn (the balls are in `js/games/twobag-math.js`'s draw). Games lane's decision.
