@@ -38,11 +38,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 16 backlog (each item names its check; take them in order)
 
-1. **Review lap 17 from `hilo`** (the same check as the standing item 2: `shots --after hilo --count 6`).
-2. **Lockpick's lock digits above the intro card.** Check: `shots --ids lockpick --widths 1024 --folds 1` and at 390 px: no
-   lock digit shows outside the card's frame. If one does, hide the stage's decorative digits while the intro is open, with
-   the same `:has` rule the status line uses (`css/app.css`).
-3. **Keyboard at 1440 px.** Check: `node tools/ui/audit.cjs keyboard --widths 1440 --report FILE` is clean, or each finding is fixed.
+1. **Keyboard at 1440 px.** Check: `node tools/ui/audit.cjs keyboard --widths 1440 --report FILE` is clean, or each finding is fixed.
 1. **Review lap 14 from `vaultrush`** DONE 2026-11-24: six screens at 390 px (blackjack, crash, roulette, Gem Rush Boost, Vault Rush
    Boost 3D, dice). Found and fixed: the slot title plaques wrapped to two lines and sat left-aligned in their gold frames
    (Cinzel is wider than the old face). `.plaque` is now `text-align: center` (`css/app.css`); both plaques checked at 390 px.
@@ -59,7 +55,7 @@ Review cursor: vaultboost
    balance` on that element in `css/app.css`, found by its class in the slot's markup.
 3. **Contrast at 1440 px.** Check: `node tools/ui/audit.cjs contrast --widths 1440 --report FILE` is clean, or each line is fixed.
 
-Review cursor: hilo
+Review cursor: chuckaluck
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -157,6 +153,7 @@ Review cursor: hilo
 ## Log (one line per pass)
 
 - 2026-11-24: Section 17 item 1 done: the audit now checks the lobby's tap targets at 320 and 390 px (it had none). It found the Today's pick link at 20 to 39 px, now 44 px. Negative control confirmed. Layout audit clean on 235 game screens and the lobby.
+- 2026-11-23: Review lap 17 (chuckaluck, dragontiger, keno, mines, plinko, scratch; 390 px): clean. Cursor moved to `chuckaluck`. Lockpick's lock digits (section 16 item 2, done): the digit boxes showed above the intro card at 390 and 1024 px; `.mg-stage:has(> .mg-overlay:not([hidden])) .lp-digit { visibility: hidden }` hides them while the card is open. Quick audit and contrast clean on Lockpick at 320 and 390 px.
 - 2026-11-24: Section 16 done. The lede measured at 49 and 21 characters per line (no change). The COLLECT button is a full-width brass plate, 46 px, one line at 320 and 390 px (seeded claim). The tile ENTER buttons were 42 px at 320 px and are now 44 px on phones (`css/app.css`); the tap audit only measures at 390 px, which is why it missed them. Layout audit clean on 234 game screens and the lobby. Section 17 written (the tap audit at 320 px first).
 - 2026-11-23: Review lap 16 (boostdice, coinflip, gemhd, girls, hilo, lust; 390 px): clean. Cursor moved to `hilo`. Slot taglines (section 15 item 2, done): the tagline under the reels (`.win-lines`, built in `js/games/slotkit.js`) left a single word on its last line on 9 of 14 slot screens; `.win-lines { text-wrap: balance }` in `css/app.css` leaves none. Quick audit of the slot routes at 320 and 390 px clean. Contrast at 1440 px (section 15 item 3, done): clean on 234 screens. Section 15 done; section 16 written.
 - 2026-11-24: Section 15 done: orphans fixed with `text-wrap: pretty` (the hero lede ended on "hurry." alone at 320 px), the play-money back button balanced, the lobby heading row measured clean at 768, 1024 and 1280 px. Layout audit clean on 233 game screens and the lobby. Section 16 written.
