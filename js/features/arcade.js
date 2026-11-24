@@ -57,6 +57,7 @@ export function topBests(best, games = ARCADE_GAMES, n = 3) {
 /** Row ids in the order a sort gives. `entries` are { id, best, plays }; an unplayed game has no best and counts as -1.
  *  Ties keep the list order (the sort is stable). Pure. */
 export function sortOrder(entries, key, dir) {
+  if (key === 'name') return [...entries].sort((a, b) => (dir === 'asc' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name))).map((e) => e.id);
   const value = (e) => (key === 'plays' ? e.plays : (e.best ?? -1));
   return [...entries].sort((a, b) => (dir === 'asc' ? value(a) - value(b) : value(b) - value(a))).map((e) => e.id);
 }
@@ -134,7 +135,7 @@ export function mount(root) {
     },
   });
   const headCell = (key, label, cls) => h('th', { class: cls, 'data-sort': key }, h('button', { class: 'arcade-sort', 'data-key': key, text: label, onclick: () => applySort(key) }));
-  const thead = h('thead', {}, h('tr', {}, h('th', { text: 'Game' }), headCell('best', 'Best', 'num'), headCell('plays', 'Plays', 'num'), h('th', { class: 'num', text: 'Last five' })));
+  const thead = h('thead', {}, h('tr', {}, headCell('name', 'Game', ''), headCell('best', 'Best', 'num'), headCell('plays', 'Plays', 'num'), h('th', { class: 'num', text: 'Last five' })));
 
   // Sorting: the chosen column and direction are kept in the store, so they survive a reload.
   // Clicking the same column again reverses it; a new column starts from the highest first.
@@ -142,12 +143,12 @@ export function mount(root) {
     const sort = store.getState().arcadeSort;
     if (!sort) return;
     const st2 = store.getState();
-    const entries = ARCADE_GAMES.map((g) => ({ id: g.id, best: st2.arcade.best[g.id] ?? null, plays: st2.arcade.counts?.[g.id] || 0 }));
+    const entries = ARCADE_GAMES.map((g) => ({ id: g.id, name: g.name, best: st2.arcade.best[g.id] ?? null, plays: st2.arcade.counts?.[g.id] || 0 }));
     tbody.replaceChildren(...sortOrder(entries, sort.key, sort.dir).map((id) => byId[id]));
     thead.querySelectorAll('th[data-sort]').forEach((th) => {
       const on = th.dataset.sort === sort.key;
       th.setAttribute('aria-sort', on ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none');
-      const label = th.dataset.sort === 'best' ? 'Best' : 'Plays';
+      const label = { name: 'Game', best: 'Best', plays: 'Plays' }[th.dataset.sort];
       th.querySelector('button').textContent = on ? `${label} ${sort.dir === 'asc' ? '▲' : '▼'}` : label;
     });
   }
@@ -157,12 +158,14 @@ export function mount(root) {
     tbody.replaceChildren(...ARCADE_GAMES.map((g) => byId[g.id]));
     thead.querySelectorAll('th[data-sort]').forEach((th) => {
       th.setAttribute('aria-sort', 'none');
-      th.querySelector('button').textContent = th.dataset.sort === 'best' ? 'Best' : 'Plays';
+      th.querySelector('button').textContent = { name: 'Game', best: 'Best', plays: 'Plays' }[th.dataset.sort];
     });
   }
   function applySort(key) {
+    // A new column starts from its natural first order (names A to Z, scores highest first); a second click reverses it.
     const cur = store.getState().arcadeSort;
-    const dir = cur && cur.key === key && cur.dir === 'desc' ? 'asc' : 'desc';
+    const first = key === 'name' ? 'asc' : 'desc';
+    const dir = cur && cur.key === key && cur.dir === first ? (first === 'asc' ? 'desc' : 'asc') : first;
     store.setArcadeSort({ key, dir });
     renderSort();
   }

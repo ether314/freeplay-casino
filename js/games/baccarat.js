@@ -13,11 +13,13 @@ const SUITS = ['♠', '♥', '♦', '♣'];
 const DEAL_MS = 620; // between cards
 const ROAD_LEN = 30;
 const ZONES = [
-  { id: 'player', label: 'Player', odds: 'pays 1 to 1' },
-  { id: 'tie', label: 'Tie', odds: 'pays 8 to 1' },
-  { id: 'banker', label: 'Banker', odds: 'pays 0.95 to 1' },
+  { id: 'player', label: 'Player' },
+  { id: 'tie', label: 'Tie' },
+  { id: 'banker', label: 'Banker' },
 ];
 const WORD = { player: 'Player', banker: 'Banker', tie: 'Tie' };
+/** The odds label for a bet, from its total return (stake included): 2 is 1 to 1, 1.95 is 0.95 to 1, 9 is 8 to 1. */
+const payText = (id, returns) => `pays ${Number((returns[id] - 1).toFixed(2))} to 1`;
 
 function cardEl(rank, suit) {
   const red = suit === '♥' || suit === '♦';
@@ -31,7 +33,14 @@ function handBox(name) {
   return { box, cards, total: sum };
 }
 
+const BASE_NOTE = 'Two cards each, closest to nine wins. Tens and faces count as zero. A tie pays 8 to 1 but returns only 85.9% on average, so Player or Banker is the better bet. The Banker pays 0.95 to 1 after a 5% commission.';
+
 export function mount(root, ctx) {
+  return mountBaccarat(root, ctx, { returns: RETURN, title: 'Baccarat', subtitle: 'Player or Banker · 98.9% best bet', note: BASE_NOTE });
+}
+
+/** The table for Baccarat (returns: RETURN) and Baccarat Boost (returns: BOOST_RETURN). */
+export function mountBaccarat(root, ctx, { returns, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let zone = 'player';
@@ -45,7 +54,7 @@ export function mount(root, ctx) {
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
 
   const zoneBtns = ZONES.map((z) =>
-    h('button', { class: 'bac-zone bac-' + z.id, type: 'button', 'aria-pressed': String(z.id === zone), onclick: () => setZone(z.id) }, h('span', { class: 'bac-zone-name', text: z.label }), h('span', { class: 'bac-zone-odds', text: z.odds })),
+    h('button', { class: 'bac-zone bac-' + z.id, type: 'button', 'aria-pressed': String(z.id === zone), onclick: () => setZone(z.id) }, h('span', { class: 'bac-zone-name', text: z.label }), h('span', { class: 'bac-zone-odds', text: payText(z.id, returns) })),
   );
   const zoneBtnFor = Object.fromEntries(ZONES.map((z, i) => [z.id, zoneBtns[i]]));
   const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
@@ -131,9 +140,9 @@ export function mount(root, ctx) {
     let kind;
     let text;
     if (winner === picked) {
-      ret = Math.round(stake * RETURN[picked]);
+      ret = Math.round(stake * returns[picked]);
       kind = 'win';
-      text = picked === 'tie' ? `A tie pays 8 to 1. You win ${fmt(ret - stake)}.` : `${WORD[winner]} wins! You win ${fmt(ret - stake)}.`;
+      text = picked === 'tie' ? `A tie ${payText('tie', returns)}. You win ${fmt(ret - stake)}.` : `${WORD[winner]} wins! You win ${fmt(ret - stake)}.`;
     } else if (winner === 'tie') {
       ret = Math.round(stake * PUSH_RETURN);
       kind = 'push';
@@ -182,12 +191,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game baccarat' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Baccarat' }), h('span', { class: 'muted small', text: 'Player or Banker · 98.9% best bet' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'felt bac-felt' }, h('div', { class: 'bac-row' }, hands.player.box, hands.banker.box), message),
       h('div', { class: 'bac-road-row' }, h('span', { class: 'label', text: 'ROAD' }), roadEl),
       h('div', { class: 'bac-zones' }, zoneBtns),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Two cards each, closest to nine wins. Tens and faces count as zero. A tie pays 8 to 1 but returns only 85.9% on average, so Player or Banker is the better bet. The Banker pays 0.95 to 1 after a 5% commission.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
