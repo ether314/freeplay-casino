@@ -6,7 +6,7 @@
 //
 // The frames show only the canvas: the card's text and dotted border are hidden while they are sampled, so the touches counted are model pixels.
 //
-// Usage: node tools/assets/check-hero-orbit.cjs [width ...]      (default: 1280 800 390)
+// Usage: node tools/assets/check-hero-orbit.cjs [width ...]      (default: 1280 800 390 320)
 // Exit code 1 if any frame touches an edge. Needs Playwright with Chromium (npm i -g playwright). Software WebGL makes this take about 15 s per width.
 const http = require('http');
 const fs = require('fs');
@@ -53,7 +53,7 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch();
   const widths = process.argv.slice(2).map(Number).filter(Boolean);
   let bad = 0;
-  for (const width of widths.length ? widths : [1280, 800, 390]) {
+  for (const width of widths.length ? widths : [1280, 800, 390, 320]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
     await page.goto(base, { waitUntil: 'load' });
     await page.waitForTimeout(3500);
