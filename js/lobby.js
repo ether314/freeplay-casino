@@ -4,6 +4,7 @@ import { DAILY_COINS } from './store.js';
 import { webglAvailable, canAffordHero3D, whenIdle } from './three-kit.js';
 import { progressCard } from './features/progress.js';
 import { dailyPickId } from './features/pick.js';
+import { bestNote } from './features/arcade.js';
 
 const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbols/${n}.svg`, alt: '', draggable: 'false' });
 // The rendered 3D symbols (assets/symbols-3d/): used on the tiles and the hero, where they should look like the reels.
@@ -203,7 +204,10 @@ export function mount(root, ctx) {
   // A mini-game's best score is a small pill on the artwork, so the text under the picture keeps its height. Table games have no best.
   const bestPill = (g) => {
     const best = store.getState().arcade?.best?.[g.id];
-    return best == null ? null : h('span', { class: 'tile-best', text: `Best ${best.toLocaleString('en-US')}` });
+    if (best == null) return null;
+    // Lockpick's pill names the guesses behind the best ("Best 80 · 3 guesses"); the other games show the score alone.
+    const guesses = g.id === 'lockpick' ? bestNote(g.id, best).replace(/^ \(|\)$/g, '') : '';
+    return h('span', { class: 'tile-best', text: `Best ${best.toLocaleString('en-US')}${guesses ? ` · ${guesses}` : ''}` });
   };
   const tile = (g) =>
     h(
