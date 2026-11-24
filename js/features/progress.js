@@ -75,6 +75,12 @@ export function chestsWeekLine(n) {
   return `${n} ${n === 1 ? 'chest' : 'chests'} this week.`;
 }
 
+/** "All games: 9 plays." across every mini-game, or "All games: 0 plays." when none has been played. Pure. */
+export function arcadeAllPlaysLine(counts) {
+  const total = Object.values(counts || {}).reduce((sum, n) => sum + (n || 0), 0);
+  return `All games: ${total} ${total === 1 ? 'play' : 'plays'}.`;
+}
+
 function chestsLine(n) {
   return n === 1 ? '1 chest opened so far.' : `${n} chests opened so far.`;
 }
@@ -433,6 +439,7 @@ export function mount(root, ctx) {
           ),
         ),
       ),
+      h('p', { class: 'muted small pg-bests-total', text: arcadeAllPlaysLine(st.arcade.counts) }),
       h('h3', { class: 'pg-h3', text: 'Chip history' }),
       h('p', { class: 'muted small', text: `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser, newest first. Shows up to 40.` }),
       dayTable(days),
