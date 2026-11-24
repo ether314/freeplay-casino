@@ -72,7 +72,6 @@ Each item is one cycle and names the check that proves it.
       `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
       `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
       notes as "Cross-lane, for the owners". No screen change without a finding.
-- [ ] **Gem Dig result names the digs used.** The result line says how many digs the round took: "You found 3 of 3 gems in 7 digs." Check: a scripted round that clears in seven digs names seven; the per-round digs reach the score only through the same count.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -196,6 +195,7 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Gem Dig result names the digs used: "You found 3 of 3 gems in 7 digs: 90 points and 42 XP." (`js/minigames/dig.js`). Checked by `features.cjs` (dig: the named count equals the cells dug)
 - Try next line names the first-play bonus: "· first play +15 XP" while the suggested game is unplayed (`js/features/arcade.js`). Checked by `features.cjs` (trynextbonus)
 - Gem Echo's pill names its rounds: "Best 30 · 4 rounds" (`js/features/arcade.js`, `js/lobby.js`). Checked by `features.cjs` (echopill)
 - High Striker's intro no longer ends on a single word at 1280 px (CSS only: `text-wrap: pretty` on `.hs-status` in
