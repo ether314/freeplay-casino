@@ -77,6 +77,14 @@ export function bestNote(id, best) {
     return ` (${n} ${n === 1 ? 'guess' : 'guesses'})`;
   }
   if (id === 'reaction') return ` (about ${600 - best} ms)`;
+  // Gem Echo: round r is worth r squared, so a best is the rounds whose running total reaches it (30 is four rounds).
+  if (id === 'echo') {
+    let total = 0;
+    for (let r = 1; r <= 8; r++) {
+      total += r * r;
+      if (total === best) return ` (${r} ${r === 1 ? 'round' : 'rounds'})`;
+    }
+  }
   // Gem Pairs: 8 attempts score 120; each extra attempt costs 4 points.
   if (id === 'memory' && best <= 120) return ` (${8 + (120 - best) / 4} attempts)`;
   if (id === 'dig' && best % 30 === 0) return ` (${best / 30} of 3 gems)`; // Gem Dig scores 30 a gem
@@ -200,7 +208,7 @@ export function mount(root) {
   root.append(h('section', { class: 'pg-page arcade-page' },
     h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }),
     h('header', { class: 'pg-head' }, h('h2', { text: 'Arcade' }), h('p', { class: 'muted', text: `Points and XP only. Nothing here touches your balance. The first time you play each game pays ${store.FIRST_PLAY_XP} XP.` })),
-    h('p', { class: 'arcade-next' }, 'Try next: ', h('a', { href: '#/' + pick.id, text: pick.name }), ` (played ${counts[pick.id] || 0} times)`),
+    h('p', { class: 'arcade-next' }, 'Try next: ', h('a', { href: '#/' + pick.id, text: pick.name }), ` (played ${counts[pick.id] || 0} times)`, !(counts[pick.id] > 0) ? ` · first play +${store.FIRST_PLAY_XP} XP` : ''),
     st.lastGame
       ? h('p', { class: 'arcade-continue' }, h('a', { href: '#/' + st.lastGame, text: `Continue: ${ARCADE_GAMES.find((g) => g.id === st.lastGame)?.name ?? st.lastGame} · best ${st.arcade.best[st.lastGame] ?? 0}` }))
       : null,

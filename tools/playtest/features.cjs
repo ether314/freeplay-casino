@@ -1083,6 +1083,22 @@ const scenarios = {
     t.check('a game with no best shows no share', (await page.locator('tr[data-id="catch"] .arcade-share').count()) === 0);
   },
 
+  async trynextbonus(t) {
+    // The Try next line names the first-play bonus while the suggested game is unplayed; a played one drops it.
+    const page = await t.page();
+    await open(page, t.base, '#/arcade');
+    const line = ((await page.locator('.arcade-next').textContent()) || '').trim();
+    t.check('a new player\'s Try next line names the 15 XP first play', line.endsWith('· first play +15 XP'), line);
+  },
+
+  async echopill(t) {
+    // Gem Echo's pill names its rounds: a best of 30 is four rounds (1 + 4 + 9 + 16); the perfect 204 is all eight.
+    const page = await t.page({ seed: { arcade: { best: { echo: 30 }, plays: 1, counts: { echo: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/');
+    const pill = ((await page.locator('a.tile[href="#/echo"] .tile-best').textContent()) || '').trim();
+    t.check('a 30 best on Gem Echo names four rounds', pill === 'Best 30 · 4 rounds', pill);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
