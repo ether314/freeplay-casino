@@ -1,16 +1,15 @@
 // Keno check: reads the pay table from js/games/keno.js and confirms it gives a 96% return, using exact hypergeometric odds.
 // Then a Monte Carlo draw of 2,000,000 rounds confirms the match frequencies.
-import { readFileSync } from 'node:fs';
-const src = readFileSync(new URL('../js/games/keno.js', import.meta.url), 'utf8');
-const pay = {};
-for (const m of src.matchAll(/(\d+): ([\d.]+)/g)) if (Number(m[1]) <= 9 && src.includes('export const PAY')) pay[Number(m[1])] = Number(m[2]);
-const JACKPOT = Number(src.match(/export const JACKPOT = ([\d.]+)/)[1]);
+import { PAY, JACKPOT, BOOST_PAY, BOOST_JACKPOT } from '../js/games/keno-math.js';
+const pay = PAY;
 
 const choose = (n, k) => { if (k < 0 || k > n) return 0; let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return r; };
 const P = (m) => (choose(10, m) * choose(70, 20 - m)) / choose(80, 20);
 const mult = (m) => (m === 10 ? JACKPOT : pay[m] ?? 0);
 const exact = Array.from({ length: 11 }, (_, m) => P(m) * mult(m)).reduce((a, b) => a + b, 0);
 console.log(`exact return with the game's pay table: ${(exact * 100).toFixed(4)}%`);
+const boostExact = Array.from({ length: 11 }, (_, m) => P(m) * (m === 10 ? BOOST_JACKPOT : BOOST_PAY[m] ?? 0)).reduce((a, b) => a + b, 0);
+console.log(`Keno Boost exact return: ${(boostExact * 100).toFixed(4)}%`);
 
 // Monte Carlo: how often each number of matches comes up, against the exact chance.
 const N = 2_000_000;
