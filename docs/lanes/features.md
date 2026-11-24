@@ -158,6 +158,12 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- The pick bonus on the result: Stack Tower's result names "Today's pick: +10 XP." on the day it is the pick
+  (`pickNote` in `js/minigames/frame.js`, used in `js/minigames/stack.js`). The other games' results are not changed yet
+  (a follow-up if wanted). Checked by `features.cjs` (stackpick) and the layout audit (clean, 273 screens and the lobby).
+  Full check: 472 checks pass.
+- Arcade week header total: the This week heading reads "This week (4)" (`features.cjs`: weekheader).
+- Dash for no plays this week: a row's This week cell reads "—" until the game has a play (`features.cjs`: weekdash).
 - Newest achievement on the lobby card: "Latest: Lucky day." in the progress block (`latestLine` in
   `js/features/progress.js`). Checked by `features.cjs` (cardlatest) and the layout audit (clean, 271 screens and the
   lobby). Full check: 468 checks pass.
