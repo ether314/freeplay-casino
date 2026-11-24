@@ -138,13 +138,22 @@ Review cursor: craps
 
 ## Section 19 backlog (2026-11-24: tablet, the progress card and the game stages; take them in order)
 
-1. **The hero at 768 px.** The hero is two columns (`grid-template-columns: 1fr 310px`) down to the container breakpoint. Check: at
-   768 px the hero text column is at least 300 px wide and its lede keeps 45 to 75 characters per line (measured), and the daily card
-   beside it does not squeeze its button below 44 px.
-2. **The progress card's buttons at 320 px.** Check: "Achievements, chip history and settings" and "Arcade: every mini-game and what
-   to try next" end their last lines with at least two words (the Range measure), and each is at least 44 px tall.
-3. **The game stage plaques at 320 px.** Check: on Gem Rush and Vault Rush Boost 3D, the title plaque does not cover the top row of
-   symbols (boxes measured: the plaque's bottom edge is above the reels' top edge, or the overlap is the designed overlap of the frame).
+1. **The hero at 768 px.** DONE 2026-11-24: the hero text is 326 px wide; the lede sets 45 and 25 characters per line; with a claim
+   due, COLLECT is 46 px tall in a 310 px card; no overflow. No change.
+2. **The progress card's buttons at 320 px.** DONE 2026-11-24: at 390 px "Achievements, chip history and settings" left "settings" alone;
+   `.pg-card .btn { text-wrap: balance }` fixes it. Both buttons now end on 3 and 5 words at 320 and 390 px and are 70 px tall.
+3. **The game stage plaques at 320 px.** DONE 2026-11-24, on screenshots: the plaque sits on the cabinet's top frame (the designed
+   overlap) and the first row of symbols starts below it on Gem Rush; Vault Rush Boost 3D has no symbol under its plaque. A box test
+   counted five symbol boxes touching the Gem Rush plaque's bounding box; the picture shows they are below it. No change.
+
+## Section 20 backlog (2026-11-24: the rest of the lobby's prose and the tiles' small print; take them in order)
+
+1. **Tile blurbs on phones.** Check: at 320 and 390 px no tile blurb ends its last line with one word (the Range measure over every
+   `.tile-blurb`), and the blurbs stay at 12 px or more.
+2. **The featured-today blurb.** Check: the "Today's feature" blurb under the daily card ends with at least two words at 320, 360 and
+   390 px (measured), and its name in Cinzel fits on one line at 320 px.
+3. **The game note under the controls.** Check: the note under the controls on five games (dice, blackjack, crash, roulette, Gem Rush
+   Boost) ends its last line with at least two words at 390 px (the Range measure), and is at least 12 px.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -161,6 +170,7 @@ Review cursor: craps
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 19 done: the hero at 768 px (text 326 px, COLLECT 46 px); the progress card's buttons balanced at 390 px ("settings" was alone); the stage plaques checked on screenshots at 320 px. Layout audit clean on 239 game screens and the lobby. Section 20 written (tile blurbs, the featured blurb, the game notes).
 - 2026-11-24: Section 18 done: the hero eyebrow is 11 px at 390 px (was 10); "The Gaming Floor" is one line at 360 px and below ("Floor" was alone at 320 px); balance and bet numerals and the sound panel measured clean at 320 px. Layout audit clean on 237 game screens and the lobby. Section 19 written (tablet hero, the progress card's buttons, the game stage plaques).
 - 2026-11-23: Review lap 18 (baccarat, craps, horses, horsesboost, sicbo, threecard; 390 px): clean, except Sic Bo's bet labels: "Small 4–10" broke after the dash (`.sb-bet { white-space: nowrap }`, `css/app.css`). Cursor moved to `craps`. Keno (section 17 item 2, done): on phones the count has its own line and Quick pick and Clear share the line below (`.kn-top > :first-child`, phone rule). Your numbers at 320 px (section 17 item 3, done): fits, nothing clipped; the session figure kept "₿0.00 · 0 rounds" on one line with a non-breaking space in the shared `js/main.js` line (one character). Section 17 done; section 18 written.
 - 2026-11-24: Section 17 done: the info panels line up in every row at 1280 px; the filter chip's focus ring is now a white 2px ring at a 3px offset (an older rule later in `css/app.css` had overridden the first attempt). Layout audit clean on 236 game screens and the lobby. Section 18 written (small caps, balance numerals, the sound panel at 320 px).

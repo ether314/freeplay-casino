@@ -61,6 +61,7 @@ import * as threecard from './games/threecard.js';
 import * as pachinko from './games/pachinko.js';
 import * as sicbo from './games/sicbo.js';
 import * as fivecard from './games/fivecard.js';
+import * as fivecardBoost from './games/fivecard-boost.js';
 import * as pickbox from './games/pickbox.js';
 import * as triple from './games/triple.js';
 import * as pickboxBoost from './games/pickbox-boost.js';
@@ -281,6 +282,7 @@ const GAMES = [
   { id: 'pachinko', name: 'Pachinko', cat: 'arcade', blurb: 'Free play · drop the balls · watch the bins fill', mod: pachinko, art: lobby.artPachinko },
   { id: 'coinpusher', name: 'Coin Pusher', cat: 'arcade', blurb: 'Free play · no tokens · push the coins off', mod: coinpusher, art: lobby.artCoinPusher },
   { id: 'fivecard', name: 'Five Card Deal', cat: 'table', blurb: 'Five cards · best hand pays · 96.18% return', mod: fivecard, art: lobby.artFiveCard },
+  { id: 'fivecardboost', name: 'Five Card Deal Boost', cat: 'bonus', blurb: 'Player-favored · five cards · best hand pays · 102% return', mod: fivecardBoost, art: lobby.artFiveCard },
   { id: 'triple', name: 'Triple Seven', cat: 'slots', blurb: 'Three reels · one line · 96.11% return', mod: triple, art: lobby.artTriple },
   { id: 'pickbox', name: 'Pick a Box', cat: 'table', blurb: 'Instant win · six boxes · 96% return', mod: pickbox, art: lobby.artPickBox },
   { id: 'pickboxboost', name: 'Pick a Box Boost', cat: 'bonus', blurb: 'Player-favoured · six boxes · 102% return', mod: pickboxBoost, art: lobby.artPickBox },
@@ -506,6 +508,7 @@ TRACK_FOR.lottery = 'lounge';
 TRACK_FOR.marbles = 'vault';
 TRACK_FOR.bingo = 'lounge';
 TRACK_FOR.fivecard = 'lounge';
+TRACK_FOR.fivecardboost = 'lounge';
 TRACK_FOR.pickbox = 'vault';
 TRACK_FOR.triple = 'gem';
 TRACK_FOR.pickboxboost = 'vault';

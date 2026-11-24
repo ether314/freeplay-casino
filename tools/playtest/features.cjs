@@ -782,6 +782,22 @@ const scenarios = {
     t.check('a play sets its game to today', (await page.locator('tr[data-id="catch"] .arcade-last').textContent()).trim() === want, `${want} (${today})`);
   },
 
+  async weekplays(t) {
+    // The Arcade table counts each game's plays this week; a play adds one, and a new week shows none.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, games: ['whack'], plays: { whack: 3 }, claimed: [] } } });
+    await open(page, t.base, '#/arcade');
+    t.check('three plays this week show "3 this week"', (await page.locator('tr[data-id="whack"] .arcade-week').textContent()).trim() === '3 this week', await page.locator('tr[data-id="whack"] .arcade-week').textContent());
+    t.check('a game not played this week shows nothing', (await page.locator('tr[data-id="catch"] .arcade-week').count()) === 0);
+    await page.evaluate(async () => { const m = await import('/js/store.js'); m.recordArcade('whack', 1, 10); });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    t.check('another play makes it 4', (await page.locator('tr[data-id="whack"] .arcade-week').textContent()).trim() === '4 this week', await page.locator('tr[data-id="whack"] .arcade-week').textContent());
+    const fresh = await t.page({});
+    await open(fresh, t.base, '#/arcade');
+    t.check('a new week shows no weekly counts', (await fresh.locator('.arcade-week').count()) === 0);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1528,6 +1544,32 @@ const scenarios = {
     await open(page, t.base, '#/progress');
     const text = ((await page.locator('.pg-weekly-row[data-id="arcade5"] .pg-week-played').textContent()) || '').trim();
     t.check('the Arcade week row names the four games played', text === 'Played: Whack-a-Gem, Stack Tower, Gem Pairs, Quick Draw', text);
+  },
+
+  async arcadepicks(t) {
+    // The Arcade page gives the lifetime count of daily picks claimed, as the Progress page does.
+    const page = await t.page({ seed: { stats: { picks: 6 } } });
+    await open(page, t.base, '#/arcade');
+    const text = ((await page.locator('.arcade-picks').textContent()) || '').trim();
+    t.check('six picks claimed shows "6 picks claimed."', text === '6 picks claimed.', text);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/arcade');
+    t.check('with none the line says 0 picks claimed.', ((await fresh.locator('.arcade-picks').textContent()) || '').trim() === '0 picks claimed.');
+  },
+
+  async pickplay(t) {
+    // A "Play today's pick" button on the Arcade page goes to today's pick.
+    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const page = await t.page();
+    await open(page, t.base, '#/arcade');
+    const link = page.locator('.arcade-pick-play a');
+    t.check('the button names today\'s pick', ((await link.textContent()) || '').trim() === "Play today's pick", await link.textContent());
+    t.check('the button goes to today\'s pick', (await link.getAttribute('href')) === '#/' + pickModule.dailyPickId(today), await link.getAttribute('href'));
+    await link.click();
+    await page.waitForTimeout(300);
+    t.check('following it opens the game', (await page.locator('.mg-overlay button', { hasText: 'Start' }).count()) === 1);
   },
 
   async dailybonus(t) {
