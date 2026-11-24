@@ -185,7 +185,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 1280 px: the welcome text reads clearly, and the gold coin, the white diamond and the red ruby sit on the right, inside the dotted border. Decision: keep the desktop hero.)
 - [x] (done 2026-11-24, by eye at 320 px: the GEM RUSH 3D HD plaque still fits on one line, the bulb ring stays round the frame, and the reels show their gems, a 7 and a crown clearly. Decision: keep the cabinet at 320 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the portraits in the reel window read clearly, and the Spin button sits below. The PRETTY GIRLS plaque wraps to two lines and still fits its frame, which is acceptable at this width. Decision: keep the girls at 320 px.)
-- [ ] Keno board at 1280 px, by eye: the 80 numbers and the lit bulbs at desktop width (`tools/ui/audit.cjs shots --ids keno --widths 1280 --count 1`). Read the grid and the bulbs, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 1280 px: the 1 to 80 grid sits inside a complete bulb rim, so the cut bulb only shows at phone width (REVIEW.md). The pays row wraps to two lines, which is fine at desktop width. Decision: keep the Keno board at 1280 px.)
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
