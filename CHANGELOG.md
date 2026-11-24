@@ -189,8 +189,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 ## UI lane: the lobby's tile titles no longer leave one word alone
 
-- A long game title in the lobby ("Scratch Card Boost", "Five Card Deal Boost") wrapped with its last word alone on the second line: 48 of the 52 wrapping titles at 390px, and 71 of the 80 at 1280px. Titles are balanced now, so the two lines are even. The few that are still three words with one on the last line are the best split at this size.
-- **Change:** `css/app.css` (the lobby tile title gets balanced wrapping).
+- A long game title in the lobby ("Scratch Card Boost", "Five Card Deal Boost") wrapped with its last word alone on the second line: 48 of the 52 wrapping titles at 390px, and 71 of the 80 at 1280px. Titles are balanced now, and at 390px they are 17px, so the wrapping titles drop from 52 to 24 and only three leave one word alone.
+- **Change:** `css/app.css` (the lobby tile title gets balanced wrapping; at 480px and below the title is 17px, so the longest three-word titles fit their lines).
 - **Checked:** the PLAY buttons stay level in every lobby row at 1024, 1280 and 1440px (spread 0); the layout audit is clean at 320 and 390px (256 game screens and the lobby).
 
 ## UI lane: long game titles no longer leave one word alone
