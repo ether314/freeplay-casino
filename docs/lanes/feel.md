@@ -584,6 +584,17 @@ Open, in order:
 
 116. DONE (2026-11-23): the cheap checks re-run on the tree at aecddec, all exit 0: `tracks.cjs`, `mutecues.cjs`, `bonusend.cjs`,
     `pulsemotion.cjs`, `gesture.cjs`, `sfxnames.cjs`. The results are recorded here; the Checks index names each command.
+117. DONE (2026-11-23): the music steps back under a big win. `duckMusicFor(2000)` (new in `js/audio.js`) lowers the music bus to 30% when the
+    big-win banner opens, and returns it over about a second; the sound effects are not ducked, so the fanfare plays at full level.
+    `tools/playtest/bannerduck.cjs` reads the bus gain: 0.72 before, 0.22 during, 0.66 about 2.6 seconds in.
+
+118. DONE (2026-11-23): the README's music and sound section matches the game. The "Five tracks" bullet described the start of the lane; it now
+    says a loop per game family, and the big-win duck. The effects bullet says a win, loss or bust lights the view, and that slot wins that
+    pay no more than the bet stay quiet (the slot kit's `quiet` path, which the pulse never sees). `README.md` is a shared file: the
+    change is these two bullets only.
+
+119. DONE (2026-11-23): the progress page plays its own loop. `routeloop.cjs` on `#/progress` prints "Your Progress", with no error.
+
 
 ## Changes to goal
 

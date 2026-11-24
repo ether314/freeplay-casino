@@ -628,6 +628,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .pg-card a.pg-open { margin: 0 10px 8px 0; }
 /* the slot tagline under the reels wraps onto two or three lines: balanced, so no single word is left on the last line */
 .win-lines { text-wrap: balance; }
+/* the picture above a game's mode buttons (Over or Under, Coin Flip, Mines, Dragon Tiger, Dice Roll) sat flush on them; a 10px gap */
+body .ck-screen, body .cf-screen, body .mn-screen, body .dt-felt, body .dice-felt { margin-bottom: 10px; }
 /* the Sic Bo bet labels ("Small 4–10") broke after the dash, leaving "10" alone: each label stays on one line in its cell */
 .sb-bet { white-space: nowrap; }
 /* keno's top row on phones: the count has a line of its own, and Clear and Quick pick share the line below (Clear used to wrap alone) */
