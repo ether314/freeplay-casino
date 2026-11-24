@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## UI lane: Gem Pairs' score fits its stat box at 320 and 390 px; a check now measures the arcade HUD
+
+- Gem Pairs' score "120 of 120" ran 8px out of its box at 390 px and 13px at 320 px, into the Attempts box. The value is now 4.5vw at phone widths (was 5vw), and under 360px the Score column is wider (1.3 parts of the three). Every arcade game's stat row changes by a few pixels at 320 px; the labels and values do not change.
+- **Change:** `css/app.css` (the value size and the three-column grid under 360px). New: `tools/ui/arcade-hud.cjs`, which measures each stat label and value by its text extent at 320, 344, 359, 360, 390, 430 and 480 px, and flags the "null" start card. Its `--control` mode makes one value too wide on purpose and passes only if the check reports it.
+- **Checked:** the new check is clean on all nine arcade routes at every width listed; its positive control is reported; the layout audit is clean on the nine routes at 320 and 390 px. The full audit alone ran clean the same session (278 screens, 560 contrast, 279 keyboard).
+
 ## UI lane: the arcade stat boxes hold their values at phone width
 
 - Four arcade games printed a HUD value too long for its box, and it ran into the Best box: Gem Dig's "12 digs left", Gem Echo's "Round 1 of 8", Gem Pairs' "0 attempts" and High Striker's "Swing 1 of 5". Each label now names the unit ("Digs left", "Round", "Attempts", "Swing") and the value is the bare count, as Quick Draw already was.

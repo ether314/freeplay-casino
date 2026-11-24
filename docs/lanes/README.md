@@ -189,6 +189,9 @@ of a few minutes.
 - `node tools/ui/dialog-widows.cjs` counts the paragraphs in "Your numbers" and each game's Paytable at 390 px whose last line holds one word. It exits 1 on any.
 - `node tools/ui/picture-gap.cjs [--min 10]` measures the gap above and below each game's picture at 390 px on every route
   that has one, and exits 1 when any is closer than `--min` px. It is a measurement, not part of `all`; it takes about a minute.
+- `node tools/ui/arcade-hud.cjs [--widths 320,390] [--control]` checks the nine arcade mini-games' stat boxes: each label and value
+  must sit inside its box (measured by text extent, so a value that runs out of its box is seen), and the start card must not print
+  "null". It exits 1 on any. `--control` makes one value too wide on purpose and passes only if the check reports it.
 
 ### What still needs a person
 
