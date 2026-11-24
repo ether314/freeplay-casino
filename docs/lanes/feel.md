@@ -62,6 +62,8 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `stopcount.cjs` | `node tools/playtest/stopcount.cjs` | one stop sound per reel after each spin, on the six slot machines | about 40 s |
 | `searchtick.cjs` | `node tools/playtest/searchtick.cjs` | the lobby search box ticks once on focus, not for each letter | about 10 s |
 | `stackdrop.cjs` | `node tools/playtest/stackdrop.cjs` | each Space press on the stack route drops one block with one sound; a held key adds none | about 10 s |
+| `bigwin.cjs` | `node tools/playtest/bigwin.cjs` | a 10x round shows BIG WIN and a 30x round MEGA WIN, each once, with one fanfare | about 15 s |
+| `plinkocoins.cjs` | `node tools/playtest/plinkocoins.cjs` | on the plinko route a five-times round plays one coin cue and a four-times round none | about 10 s |
 | `eqbars.cjs` | `node tools/playtest/eqbars.cjs` | the Sound button's bars move with the output level while sound is on, and hold still with it off | about 10 s |
 | `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
 | `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
@@ -635,6 +637,14 @@ Open, in order:
 
 131. DONE (2026-11-23): a stack drop makes one sound per press. `tools/playtest/stackdrop.cjs`: three Space presses give three drops; a held
     key gives one (its first press), and its auto-repeats none.
+132. DONE (2026-11-23): a big win is announced once. `tools/playtest/bigwin.cjs` runs a round through the store (`placeBet`, `payout`,
+    `finishRound`; amounts are in cents, so a bet of 500 is 5.00): a 10x return shows BIG WIN, a 30x return shows MEGA WIN, and each plays one
+    `big` fanfare and shows one banner.
+133. DONE (2026-11-23): the plinko cue plays once at five times the stake. `tools/playtest/plinkocoins.cjs` runs two store rounds on `#/plinko`: five
+    times the stake gives one `coins` call, four times gives none.
+
+134. OPEN: the big-win banner plays its fanfare under reduced motion. The fanfare is sound, and the banner's text should still show: with
+    reduced motion emulated, a 10x round gives one `big` call and one BIG WIN banner, as it does without it.
 
 ## Changes to goal
 
