@@ -75,6 +75,30 @@ server.listen(0, '127.0.0.1', async () => {
       if (report.outside.length || report.errors.length) process.exitCode = 1;
       return;
     }
+    // the same measure as --all: a fresh page, a seeded random source, and the mean over one full loop of that route's track
+    const freshLoopMean = async (route) => {
+      const fresh = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      await fresh.addInitScript(() => {
+        let seed = 12345;
+        Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      });
+      await fresh.goto(base + '#/' + route, { waitUntil: 'load' });
+      await fresh.waitForTimeout(800);
+      const mean = await fresh.evaluate(async () => {
+        const A = await import('/js/audio.js');
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        A.setMusic(true);
+        await wait(300);
+        const title = A.getState().track;
+        const def = Object.values(A.TRACK_DEFS).find((d) => d.title === title);
+        const loopMs = Math.min(14000, (def.bars * 16 * 60000) / def.bpm / 4);
+        let sum = 0; let n = 0; const t0 = performance.now();
+        while (performance.now() - t0 < loopMs) { sum += A.getLevel(); n++; await wait(25); }
+        return +(sum / n).toFixed(3);
+      });
+      await fresh.close();
+      return mean;
+    };
     for (const id of Object.keys(EXPECT)) {
       await page.evaluate((hash) => { location.hash = hash; }, '#/' + id);
       await page.waitForTimeout(1500);
@@ -88,11 +112,10 @@ server.listen(0, '127.0.0.1', async () => {
           mean = +(sum / n).toFixed(3);
         }
         return { title, mean };
-      }, id === 'twodice' || id === 'dice');
+      }, false); // the loudness below is measured fresh, not in this page
       report.routes[id] = { track: row.title, expected: EXPECT[id], ok: row.title === EXPECT[id] };
-      if (id === 'twodice') report.loudness['Dice Rally'] = row.mean;
-      if (id === 'dice') report.loudness['Dice Hall'] = row.mean;
     }
+    report.loudness = { 'Dice Rally': await freshLoopMean('twodice'), 'Dice Hall': await freshLoopMean('dice') };
     report.failed = Object.entries(report.routes).filter(([, r]) => !r.ok).map(([id]) => id);
     console.log(JSON.stringify(report, null, 1));
     if (report.failed.length || report.errors.length) process.exitCode = 1;

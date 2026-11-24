@@ -590,7 +590,7 @@ const scenarios = {
     // The lobby card names the mini-game played most often; with no plays the line is hidden.
     const page = await t.page({ seed: { arcade: { best: {}, plays: 11, counts: { whack: 9, stack: 2 }, recent: {} } } });
     await open(page, t.base, '#/');
-    t.check('whack with 9 plays shows "Most played: Whack-a-Gem"', (await page.locator('.pg-most').textContent()).trim() === 'Most played: Whack-a-Gem', await page.locator('.pg-most').textContent());
+    t.check('whack with 9 plays shows "Most played: Whack-a-Gem · 9 plays"', (await page.locator('.pg-most').textContent()).trim() === 'Most played: Whack-a-Gem · 9 plays', await page.locator('.pg-most').textContent());
     const none = await t.page({});
     await open(none, t.base, '#/');
     t.check('with no plays the line is hidden', !(await none.locator('.pg-most').isVisible()));
@@ -715,6 +715,17 @@ const scenarios = {
     const base = heights.whack;
     const off = Object.entries(heights).filter(([, h]) => h !== base);
     t.check('every arcade tile text block is the same height as Whack-a-Gem at 390 px', off.length === 0, JSON.stringify({ base, off }));
+  },
+
+  async bestsadd(t) {
+    // The Arcade page adds up the points-scoring bests; Stack Tower's slabs are left out; no bests show nothing.
+    const page = await t.page({ seed: { arcade: { best: { memory: 300, whack: 42, stack: 99 }, plays: 3, counts: { memory: 1, whack: 1, stack: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    const line = (await page.locator('.arcade-bests').textContent()).trim();
+    t.check('the points bests add up, and the slabs are left out', line === 'Bests add up to 342 points.', line);
+    const none = await t.page({});
+    await open(none, t.base, '#/arcade');
+    t.check('with no bests the line is empty', (await none.locator('.arcade-bests').textContent()).trim() === '');
   },
 
   async variety(t) {
