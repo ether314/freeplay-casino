@@ -36,17 +36,16 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 22 backlog, 2026-11-23 (each item names its check)
+## Section 24 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 26 from `pickthreeboost`** (the same check as the standing item 2: `shots --after pickthreeboost --count 6`).
-2. **The primary action above the fold at 1366 by 768 (a common laptop).** Check: `fold.cjs`-style measurement of the Deal, Roll,
-   Flip, Start, Spin and Draw buttons of the table games. Known and recorded, not fixed: Dice Roll's Roll button (77 px below; its
-   picture is 780 by 310 px, so it needs the stats moved beside the picture, a layout change) and European Roulette's Spin (232 px
-   below: the wheel and the table are taller than the screen, so the bets need scrolling; a games-lane decision). At 720 px tall
-   more games scroll; 720 is below a usable laptop height and is not a check.
-3. **Full audit at the default widths.** Check: `node tools/ui/audit.cjs all --report FILE` is clean, or each finding is fixed.
+1. **Review lap 27 from `stardouble`** (the same check as the standing item 2: `shots --after stardouble --count 6`).
+2. **Roulette's bets on a 768 px laptop: keep the decision, check it again if the layout changes.** DECIDED 2026-11-23: European
+   Roulette keeps its wheel (350 px) and its table (302 px); the Spin button is at 940 to 1000 px on a 768 px screen, so the page
+   scrolls once. The alternatives were a 200 px wheel, or the bet table zoomed to 80% (its spots would drop under 44 px); both make the
+   game harder to use than one scroll. Revisit only if the games lane moves the chips and Spin beside the table.
+3. **Full audit at the default widths after the Dice Roll change.** Check: `node tools/ui/audit.cjs all --report FILE` is clean.
 
-Review cursor: pickthreeboost
+Review cursor: stardouble
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -337,6 +336,8 @@ Review cursor: pickthreeboost
 ## Log (one line per pass)
 
 - 2026-11-24: Section 35 item 1 done: the phone lap from kenoboost (six screens): the six number pickers share one row at phone width (scoped to rows of exactly six after the audit caught Two Dice and Pick Three). Layout audit clean on 247 game screens and the lobby. Review cursor is horsesboost.
+- 2026-11-23: Section 23 done. Dice Roll's Roll above the fold at 1366 by 768: it was 77 px below; the Roll button's bottom is now 757 px. On screens 820 px tall or less and 900 px wide or more, the roll number is 56 px and the felt and screen gaps are tighter (`@media (min-width: 900px) and (max-height: 820px)` in `css/app.css`); taller screens keep the game's sizes, and 390 px is unchanged. Picture still reads. Roulette: decided, not changed (section 24 item 2). Layout audit clean on dice and roulette at 320, 390, 1280 and 1366 px. Section 24 written.
+- 2026-11-23: Review lap 26 (acehunt, bellbonus, doubles, stardouble, suithunt, wildtriple; 390 px): clean. Cursor moved to `stardouble`. Full `all` at the default widths: clean (246 layout, 496 contrast, 247 keyboard). Section 22 done (item 2 recorded as decisions, the two known limits above). Section 23 written.
 - 2026-11-24: Section 34 done: the full audit all is clean (layout 246, contrast 496, keyboard 247; DONE exit=0). Section 35 written (the next phone lap from kenoboost, the Jump back in strip at 320 px, the sound panel on desktop).
 - 2026-11-24: Section 34 items 1 and 2 done: the desktop lap from minesboost (six first screens, clean; the horse race's below-the-fold screen clean). Review cursor is kenoboost. A full audit all started in the background (item 3).
 - 2026-11-23: Review lap 25 (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, pickthreeboost; 390 px): clean. Cursor moved to `pickthreeboost`. The ladder's rung list sat flush on the message below it (gap 0 in coinstreak, coinstreakboost and ladder): `body .lad-rung { margin-bottom: 10px }`. Primary action at 1280 by 720 (section 21 item 2): dice, mines, roulette, dice duel and three card below the fold; at 1366 by 768: dice (77 px), roulette (232 px) and mines (68 px). Fixed: Mines, by limiting the grid width by the height left (`body .mn-grid`), so Start is at 754 px on a 768 px screen; 390 px unchanged. Recorded, not fixed (section 22 item 2): Dice Roll and European Roulette. Layout audit clean on mines, the ladder games and dice at 320, 390 and 1280 px.

@@ -365,3 +365,5 @@ html .hl-calls { margin-top: 12px; }
   .ck-picks:has(> :nth-child(7)):not(:has(> :nth-child(8))),
   .hr-picks:has(> :nth-child(7)):not(:has(> :nth-child(8))) { gap: 4px; }
 }
+/* Keno's hit numbers: white digits on the green gradient measured 2.7:1 at the middle of the cell (needs 4.5:1), so they take a dark green ink, the same as the green balls below the board (which measure 10:1). Found by tools/playtest/draws-check.cjs. */
+.kn-screen .kn-cell.drawn.hit { color: #06240f; text-shadow: none; }

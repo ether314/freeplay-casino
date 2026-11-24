@@ -84,6 +84,11 @@ export function resetText(day) {
   return `New challenges ${new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}.`;
 }
 
+function achievementsWeekXpLine(unlocked) {
+  const xp = achievementXpSince(unlocked, weekStart());
+  return xp ? `${xp} XP from achievements this week.` : '';
+}
+
 function achievementsWeekLine(unlocked) {
   const n = achievementsSince(unlocked, weekStart());
   return n ? `${n} unlocked this week.` : '';
@@ -151,6 +156,13 @@ function dailyLine() {
 }
 
 /** XP the unlocked achievements pay, from their definitions. Pure. */
+/** XP the achievements unlocked on or after the YYYY-MM-DD `start` paid. Pure. */
+export function achievementXpSince(unlocked, start, defs = ACHIEVEMENTS) {
+  const [y, m, d] = start.split('-').map(Number);
+  const from = new Date(y, m - 1, d).getTime();
+  return defs.filter((a) => (unlocked || {})[a.id] >= from).reduce((sum, a) => sum + a.xp, 0);
+}
+
 /** How many achievements were unlocked on or after the YYYY-MM-DD `start` (local midnight). Pure. */
 export function achievementsSince(unlocked, start) {
   const [y, m, d] = start.split('-').map(Number);
@@ -368,6 +380,7 @@ export function mount(root, ctx) {
       h('p', { class: 'muted small pg-ach-groups', text: groupCounts(st.achievements).map((g) => `${g.name} ${g.got} of ${g.total}`).join(' · ') }),
       h('p', { class: 'muted small pg-ach-xp', text: `${achievementXp(st.achievements)} XP from achievements` }),
       h('p', { class: 'muted small pg-ach-week', text: achievementsWeekLine(st.achievements) }),
+      h('p', { class: 'muted small pg-ach-week-xp', text: achievementsWeekXpLine(st.achievements) }),
       h(
         'div',
         { class: 'pg-recent' },

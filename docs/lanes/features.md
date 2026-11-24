@@ -50,9 +50,10 @@ Each item is one cycle and names the check that proves it.
       `#/strike` reads "120 of 150" in `.mg-best`; the existing best-survives checks change to the new text.
 - [ ] **New-best margin on the game overlay.** A new best names the margin over the old one ("New best, +12"). Needs
       `recordArcade` to return the previous best. Check: a seeded best of 40 and a play of 52 shows "New best, +12".
-- [ ] **Achievement XP this week.** The achievements line says how much XP the achievements unlocked this week paid ("20 XP
-      from achievements this week"). Check: seeded unlocks now (10 XP each, first-round and first-win) show that line; a
-      30-day-old unlock adds nothing.
+- [ ] **Weekly XP on the lobby card.** The lobby card's progress line says how much XP this week has paid in total ("This week:
+      +85 XP"). Check: seeded week counters for two claims (25 and 60 XP) show "This week: +85 XP"; a new week shows "+0 XP".
+- [ ] **Chests this week.** The daily chest block says how many chests were opened this week ("3 chests this week"). Check: seeded
+      chest days in this week count three; a chest from last week does not.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -112,6 +113,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Achievement XP this week: "20 XP from achievements this week." under the weekly achievement count (`achievementXpSince`
+  in `js/features/progress.js`). Checked by `features.cjs` (achweekxp: two this week show 20; an old unlock adds nothing)
 - Default order: a button on the Arcade table clears the Best or Plays sort and restores list order (`clearSort` in
   `js/features/arcade.js`). Checked by `features.cjs` (defaultorder: the first row is Whack-a-Gem; the heading is unsorted)
 - Latest arcade achievement: "Latest: Quick hands." under the Arcade page's next-arcade line, from `latestInGroup`
