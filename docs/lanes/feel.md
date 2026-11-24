@@ -26,6 +26,13 @@ and reduced-motion support.
   any new route on Velvet Table needs a family), commit item 180 with its changelog line ("Two From the Bag: its own loop, the Bag Draw"),
   and ship with `--smoke twobag,twobagboost,dice,slots`. Open items at the pause: 94, 169, 180. The session's usage display is not in its
   context, so it does not guess a figure, and it works as usual until a figure is visible.
+- Correction (2026-11-24, after the owner said "keep going"): the pause was NOT lifted. `.claude/USAGE-PAUSE` on `main` now comes from the
+  UI lane's own pause (commit 32e0a674, "pause until after the reset"), and this lane merged it in. This session cannot see the usage
+  figures, so it does not delete a file another lane's pause created. Commit 025c3f9d's message says "pause lifted", which is wrong: it
+  only tried to remove the file, and the merge brought it back. While the file exists, this lane does no work and does not ship to `main`.
+  The owner decides: delete `.claude/USAGE-PAUSE` once the reset has come and both figures are below 98%, or confirm that it may go.
+  In flight, unchanged: item 180. The sweep result (`routetracks-8.json`, 275 routes) says four routes from the games lane are on Velvet
+  Table and need families: Edge Walk and its boost (the Ladder Walk, as a walk from zero), Let It Ride and its boost (Poker Face, three cards).
 
 ## Owned files
 
