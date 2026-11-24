@@ -42,7 +42,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 2. **Full audit at 390 px after the face-tab gap.** DONE 2026-11-24: `all --widths 390` is clean (layout 256 screens, contrast 258, keyboard 257; exit 0).
 3. **Picture spacing across the dice and coin games.** DONE 2026-11-24: `node tools/ui/picture-gap.cjs` (committed with this section) measures the gap above and below the picture on every route that has one: 100 pictures at 390 px, none closer than 10 px to a neighbour. Above a picture: 10 px under the face-tab row (facepick, fivefaces, fourfaces, threefaces, twofaces and their boosts), 12 px under the game header (84 routes), 14 px under the dp-faces and rps-hands rows (doublepick, triplepick, rps and their boosts). Below: 10 px in most games; 18 px where a picture sits above a picks row (chuckaluck, sixsymbols, twodice and their boosts). Decision: the check is a minimum of 10 px, and the extra 2 to 8 px are the header and row spacing that the other screens share, so no CSS changed. Rejected: forcing exactly 10 px above every picture, which would move 79 screens for 2 px. A positive control (`--min 11`) fails with 95 pictures and exits 1.
 
-Review cursor: headshighboost (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
+Review cursor: anypairboost (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
 
 ## Section 46 backlog (2026-11-24: the phone lap from `suithuntboost`, the desktop lap after it, and the picture-gap check in the docs; take them in order)
 
@@ -314,6 +314,12 @@ Review cursor: headshighboost (moved by section 89 item 2; the section 45 cursor
 1. **Second pass, 390 px, from `rouletteboost`.** Check, as written: `shots --after rouletteboost --count 6 --widths 390 --out <scratchpad>/pass2b`; each first screen read by eye (any clipped control, lone item, or title that leaves one word alone); the printed next cursor is recorded here.
 2. **Second pass, 1280 px, from the cursor item 1 leaves.** Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --out <scratchpad>/pass2d`), any stage that looks off-centre measured before a rule is written; the printed next cursor is recorded here.
 3. **The second pass continues until its cursor reaches `justonebigboost`,** then the third pass starts again from `slots`. Each lap's six routes, and the cursor after them, go in the log. No lap is skipped.
+
+## Section 91 backlog (2026-11-24: the second pass is complete; the next pass reads the game screens at 600 px, the width the laps have not covered; take them in order)
+
+1. **600 px pass, from the list's first game.** Check, as written: `shots --ids slots,gem3d,vaultrush,blackjack,roulette,rouletteboost --widths 600 --out <scratchpad>/pass3-600` read by eye (any clipped control, lone item in a row, lone word in a title, or a pick or pay row with a single item alone); any finding is measured and fixed in `css/app.css`, or recorded here.
+2. **600 px pass, the rest of the list, six per lap.** Each lap runs `shots --after <cursor> --count 6 --widths 600 --out <scratchpad>/pass3-600-<n>` and reads the six screens by eye; the printed next cursor is recorded in the log. The pass ends at the list's last game.
+3. **A stop for the pass.** If a whole lap at 600 px is clean and finds nothing, the next lap still runs; a pass is only ended by its cursor reaching the list's last game, never by a clean lap.
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -722,6 +728,7 @@ Review cursor: headshighboost (moved by section 89 item 2; the section 45 cursor
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Second pass laps from headshighboost at 390 px and 1280 px (aceorkingboost, anypairboost, doublesboost, headsredboost, justonebigboost, suithuntboost); the second pass is complete through list entry 216. Both clean, no fix. The second pass ends here; the next lap starts the 600 px band. Review cursor is `anypairboost`.
 - 2026-11-24: Second pass laps from sevenorelevenboost at 390 px and 1280 px (samehalfboost, fourfacesboost, tailsevenboost, oddtotalboost). Both clean, no fix. Review cursor is `headshighboost`.
 - 2026-11-24: Second pass laps from odddieboost at 390 px and 1280 px (bothbigboost, smalldoublesboost, twofacesboost, allsameboost, threefacesboost). Both clean, no fix. Review cursor is `sevenorelevenboost`.
 - 2026-11-24: Second pass laps from exactlytwoboost at 390 px and 1280 px (coinmatch3boost, doubleheadsboost, majoritycoinsboost, tripleheadsboost, bigdieboost, oddieboost). Both clean, no fix. Review cursor is `odddieboost`.
