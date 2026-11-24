@@ -14,6 +14,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - The Two From the Bag tiles showed a coin. The game draws two balls from a bag, so the tiles show three balls (red, blue and red) on the gold tray now.
 - Change: `js/lobby.js` (one new tile function, `artBalls`), `js/main.js` (the two tile bindings), and `tools/playtest/tile-art.cjs` (the check waits for a tile's art to be drawn after the scroll, so a late tile is not reported as NO ART).
 
+## Art lane: the Roll and Flip tiles show a die and a coin
+
+- Roll and Flip rolls one die and flips that many coins. Its tiles showed two dice and no coin; they show a die beside a coin now.
+- Change: `js/lobby.js` (one new tile function, `artDieCoin`) and `js/main.js` (the two tile bindings).
+
 ## Art lane: the Six Again and Roll and Flip tiles show one die
 
 - Six Again and Roll and Flip roll one die, but their tiles drew two. Both pairs of tiles draw one die now.
