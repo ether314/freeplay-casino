@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush has a phone stage
+
+- At phone widths (600 px and below) the crystal backdrop is a tall picture (`tools/assets/gemrush-stage.py portrait`, `assets/machine/stage-gem-portrait.png`), so the crystals still frame the cabinet. The lower part of the stage has a darker band, so the tagline keeps its contrast.
+- The crystals are quieter on a phone than on the desktop: that is the trade for readability.
+- Change: `tools/assets/gemrush-stage.py` (a portrait option), `assets/machine/stage-gem-portrait.png` (new), `css/scene.css` (the phone stage), `tools/playtest/gem-rush-machine.cjs` (a check at 390 px).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 474 screens. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's title is 3D gold lettering
 
 - The title on the plaque is "GEM RUSH" as beveled gold lettering, rendered in Blender (`tools/assets/gemrush-logo.py`, `assets/machine/logo-gem-rush.png`). The text stays in the page, hidden from assistive tech, and the screen-reader heading names the game.
