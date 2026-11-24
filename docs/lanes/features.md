@@ -49,8 +49,6 @@ Each item is one cycle and names the check that proves it.
       `recordArcade` to return the previous best. Check: a seeded best of 40 and a play of 52 shows "New best, +12".
 - [ ] **Weekly XP on the lobby card.** The lobby card's progress line says how much XP this week has paid in total ("This week:
       +85 XP"). Check: seeded week counters for two claims (25 and 60 XP) show "This week: +85 XP"; a new week shows "+0 XP".
-- [ ] **Chests this week.** The daily chest block says how many chests were opened this week ("3 chests this week"). Check: seeded
-      chest days in this week count three; a chest from last week does not.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -110,6 +108,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Chests this week: "N chests this week." in the daily chest block, from a weekly chest count (`week.chests`, added to in
+  `openChest`) (`chestsWeekLine` in `js/features/progress.js`). Checked by `features.cjs` (chestweek: a seeded three shows;
+  a new week shows nothing; opening a chest counts one)
 - Perfect score in the best label: the overlay header's best reads "120 of 150" (High Striker), "204 of 204" (Gem Echo),
   "60 of 90" (Gem Dig) and "120 of 120" (Gem Pairs), from `bestLabel` in `js/minigames/frame.js`. Checked by `features.cjs`
   (the best-survives checks of those four games) and the layout audit (clean, 247 game screens and the lobby). Full check:
