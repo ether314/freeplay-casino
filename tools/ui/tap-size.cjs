@@ -1,0 +1,65 @@
+// Counts the tap targets under 44 px on every route at 390 px. A target is an element with the pointer cursor (a control
+// the page marks as clickable); for each small one, the element a tap at its centre would land on is checked, and the
+// innermost pointer element there is the target. A child that merely inherits the pointer cursor from a larger parent
+// can be counted here too (the roulette spans in the first run): read the list with that in mind.
+// Usage: node tools/ui/tap-size.cjs [route ids...]    (no ids: every route)
+// Measures only; it exits 0. The lane's own controls are fixed in css/app.css; other files are handed to their lane.
+const { chromium } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path');
+const { execFileSync } = require('child_process');
+const ROOT = '/home/user/freeplay-casino';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
+const srv = http.createServer((q, r) => {
+  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
+  if (p.endsWith('/')) p += 'index.html';
+  fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); r.end(d); });
+});
+const ids = process.argv.slice(2).length ? process.argv.slice(2).join(',').split(',').filter(Boolean) : [''].concat(execFileSync(process.execPath, ['/home/user/freeplay-casino/tools/ui/audit.cjs', 'list'], { cwd: ROOT, encoding: 'utf8' }).split('\n').map((s) => s.trim()).filter(Boolean));
+(async () => {
+  await new Promise((ok) => srv.listen(0, ok));
+  const port = srv.address().port;
+  const b = await chromium.launch();
+  const rows = [];
+  let next = 0; let checked = 0;
+  async function worker() {
+    const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
+    while (next < ids.length) {
+      const id = ids[next++];
+      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.waitForTimeout(900); // the boards fade and scale in; measure them settled
+      const r = await pg.evaluate(() => {
+        const out = []; let n = 0;
+        const innerPointer = (el) => { for (let a = el; a && a !== document.body; a = a.parentElement) { if (getComputedStyle(a).cursor === 'pointer') return a; } return null; };
+        for (const e of document.querySelectorAll('body *')) {
+          if (e.closest('[aria-hidden="true"], .topbar, .skip-link')) continue;
+          if (getComputedStyle(e).cursor !== 'pointer') continue;
+          const rc = e.getBoundingClientRect();
+          if (rc.width === 0 || rc.height === 0) continue;
+          if (rc.bottom < 0 || rc.top > window.innerHeight * 6) continue;
+          if (rc.width >= 44 && rc.height >= 44) { n++; continue; }
+          // what a tap at the centre of this element would land on: the innermost pointer element there
+          const cx = rc.left + rc.width / 2, cy = rc.top + rc.height / 2;
+          if (cx < 0 || cy < 0 || cx > window.innerWidth || cy > window.innerHeight) { n++; continue; }
+          const hit = document.elementFromPoint(cx, cy);
+          // a link or button at the point is the target (its text is part of it); otherwise the innermost pointer element
+          const target = (hit && hit.closest('a[href], button, [role="button"]')) || innerPointer(hit) || e;
+          const tr = target.getBoundingClientRect();
+          n++;
+          if (tr.width < 44 || tr.height < 44) out.push(`${target.tagName.toLowerCase()}.${String(target.getAttribute('class') || '').split(' ')[0].slice(0, 18)} ${Math.round(tr.width)}x${Math.round(tr.height)} "${(target.textContent || '').trim().slice(0, 10)}"`);
+        }
+        return { n, small: [...new Set(out)] };
+      });
+      checked += r.n;
+      for (const s of r.small) rows.push(`${id || 'lobby'} ${s}`);
+    }
+    await pg.close();
+  }
+  await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
+  await b.close(); srv.close();
+  const byRoute = {}; for (const r of rows) { const id = r.split(' ')[0]; byRoute[id] = (byRoute[id] || 0) + 1; }
+  const byKind = {}; for (const r of rows) { const k = r.split(' ').slice(1).join(' ').replace(/"[^"]*"/, '').trim(); byKind[k] = (byKind[k] || 0) + 1; }
+  console.log(`pointer targets checked ${checked}; a tap lands on a target under 44 px: ${rows.length}`);
+  console.log('by size and kind: ' + Object.entries(byKind).sort((a, c) => c[1] - a[1]).slice(0, 12).map(([k, v]) => `${v} x ${k}`).join('; '));
+  console.log('by route: ' + Object.entries(byRoute).sort((a, c) => c[1] - a[1]).slice(0, 30).map(([k, v]) => `${k} ${v}`).join(', '));
+  process.exit(0);
+})();
