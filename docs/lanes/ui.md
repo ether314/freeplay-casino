@@ -223,6 +223,16 @@ Review cursor: overunder
    still on the page). Before: focus on the body. After: "Your numbers". Every dialog that uses `modal()` gets this (the Paytable, the
    limit lock screen is not dismissible and is unchanged). Quick audit clean.
 
+## Section 27 backlog (2026-11-24: focus in dialogs; done, see the log)
+
+1. **Tab stays inside an open dialog.** DONE 2026-11-24, with a fix: "Your numbers" let focus leave the dialog (33 of 40 Tab presses
+   landed on the page behind it, though it is `aria-modal`). `modal()` in `js/ui.js` is now a focus trap: Tab and Shift+Tab wrap
+   between the dialog's first and last control. After: 0 of 40 Tab presses and 0 of 20 Shift+Tab presses leave it.
+2. **The sound panel closes on Escape and returns focus.** DONE 2026-11-24 (measured, no change): Escape closes `.snd-panel` and focus
+   returns to the "..." button.
+3. **The Paytable dialog traps focus and returns it.** DONE 2026-11-24: on Slots, 0 of 40 Tab presses leave the dialog; Escape closes
+   it and focus returns to the "Paytable" link.
+
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
 - None at present: every tap target the audit measures at 390px is 44px or more. Add a line here and an entry in `KNOWN_LIMITS` if a future game cannot meet it.
@@ -239,6 +249,7 @@ Review cursor: overunder
 ## Log (one line per pass)
 
 - 2026-11-23: Review lap 23 (ladder, ladderboost, overunder, sixsymbols, sixsymbolsboost, twodiceboost; 390 px): clean. Section 19 done. Mode buttons under the game picture sat flush on it (gap 0) in five games (overunder, coinflip, mines, dragontiger, dice); `body .ck-screen, .cf-screen, .mn-screen, .dt-felt, .dice-felt { margin-bottom: 10px }` in `css/app.css`. Layout audit clean on the six games at 320 and 390 px. Suit Hunt already had 12 px and is unchanged. Section 20 written.
+- 2026-11-24: Section 27 done: `modal()` traps focus (Tab left "Your numbers" 33 times in 40 presses; now 0), and Escape returns focus to the opener in every dialog. The sound panel and the Paytable already returned focus correctly. Layout audit clean on 241 game screens and the lobby.
 - 2026-11-23: Full `all` at 320 px: four contrast findings, all the slot taglines (`.win-lines`, 4.12 to 4.36:1 on the brass stages at 320 px: slots, slotsboost, vaultboost, vaultrush). Fixed in `css/app.css`: the tagline colour is `#fff6d6` (was the gold token), on every slot, which keeps the Envy override. Recheck clean on those routes at 320 px; the tagline reads at 390 px. The full run is repeated to confirm (section 19 item 2).
 - 2026-11-24: Section 26 done: the play-money page is in the contrast audit (clean; a grey negative control is reported); Tab reaches its back button after 5 presses with a brass ring, and Enter returns to the lobby; Escape closes "Your numbers" and focus now returns to it (`js/ui.js`: `modal()` restores the opener's focus; before, focus fell to the body).
 - 2026-11-24: Section 25 done: `audit all` clean on the current tree (layout 242, contrast 486, keyboard 243); the desktop lobby at 1440 px shares one 1060 px column; the daily title breaks as the best three-word break at 320 px (decided). Section 26 written: the play-money page is not in the contrast audit yet.
