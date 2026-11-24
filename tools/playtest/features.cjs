@@ -935,6 +935,18 @@ const scenarios = {
     t.check('no plays shows "All games: 0 plays."', ((await none.locator('.pg-bests-total').textContent()) || '').trim() === 'All games: 0 plays.');
   },
 
+  async weeksort(t) {
+    // The This week heading sorts by this week's plays: Stack Tower (4) first, then the zero-play games in list order (Gem Pairs).
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, xpClaimed: 0, games: ['whack', 'stack'], plays: { whack: 1, stack: 4 }, claimed: [] } } });
+    await open(page, t.base, '#/arcade');
+    const first = () => page.locator('.pg-arcade tbody tr').first().getAttribute('data-id');
+    await page.locator('button.arcade-sort[data-key="week"]').click();
+    t.check('the first click puts this week\'s most played game first', (await first()) === 'stack', String(await first()));
+    await page.locator('button.arcade-sort[data-key="week"]').click();
+    t.check('a second click reverses it: the first game with no plays this week comes first', (await first()) === 'memory', String(await first()));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1894,6 +1906,20 @@ const scenarios = {
     const page = await t.page({ seed: { arcade: { best: { lockpick: 80 }, plays: 1, counts: { lockpick: 1 } } } });
     await open(page, t.base, '#/lockpick');
     t.check('a best of 80 reads "80 (3 guesses)" before any play', ((await page.locator('.mg-best').textContent()) || '').trim() === '80 (3 guesses)', await page.locator('.mg-best').textContent());
+  },
+
+  async daysonfloor(t) {
+    // Each new local day the floor is opened adds one day on the floor. Seeded five with today's day shows five; seeded five with an
+    // older day shows six once the floor opens.
+    const pad = (n) => String(n).padStart(2, '0');
+    const d = new Date();
+    const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const same = await t.page({ seed: { day: today, stats: { days: 5 } } });
+    await open(same, t.base, '#/progress');
+    t.check('the same day adds nothing: 5 days on the floor', ((await same.locator('.pg-days').textContent()) || '').trim() === '5 days on the floor.', await same.locator('.pg-days').textContent());
+    const older = await t.page({ seed: { day: '2020-01-01', stats: { days: 5 } } });
+    await open(older, t.base, '#/progress');
+    t.check('a new day adds one: 6 days on the floor', ((await older.locator('.pg-days').textContent()) || '').trim() === '6 days on the floor.', await older.locator('.pg-days').textContent());
   },
 
   async dailybonus(t) {

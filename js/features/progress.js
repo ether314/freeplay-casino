@@ -81,6 +81,11 @@ export function arcadeAllPlaysLine(counts) {
   return `All games: ${total} ${total === 1 ? 'play' : 'plays'}.`;
 }
 
+/** How many days the floor has been opened: "5 days on the floor." */
+function daysLine(n) {
+  return `${n} ${n === 1 ? 'day' : 'days'} on the floor.`;
+}
+
 /** "Chests have paid 96 XP, 32 a chest." once there are chests; "Chests have paid 240 XP." before the first one averages. */
 function chestXpText(xp, chests) {
   return chests > 0 ? `Chests have paid ${xp} XP, ${Math.round(xp / chests)} a chest.` : `Chests have paid ${xp} XP.`;
@@ -401,6 +406,7 @@ export function mount(root, ctx) {
           h('p', { class: 'muted small pg-chests-week', text: chestsWeekLine(st.week.chests || 0) }),
           h('p', { class: 'muted small pg-chest-last', text: lastChestLine(st.chestDay) }),
           h('p', { class: 'muted small pg-chest-xp', text: chestXpText(st.stats.chestXp || 0, st.stats.chests || 0) }),
+          h('p', { class: 'muted small pg-days', text: daysLine(st.stats.days || 0) }),
         ),
         h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your balance still tops up once a day, as before.' }), h('p', { class: 'muted small pg-pick-line', text: pickLine(st) }), h('p', { class: 'muted small pg-picks-claimed', text: picksLine(st.stats.picks || 0) })),
       ),
