@@ -268,6 +268,13 @@ server.listen(0, '127.0.0.1', async () => {
     check(prideWin.length > 0 && prideWin.every((c) => c.anim.includes('winpop')), `Pride's winning sevens carry the shared win glow (${prideWin.length} cells)`);
     check(prideWin.length > 0 && prideWin.every((c) => c.src.includes('sins/win/pride-win')), 'Pride\'s winning sevens show the sin\'s own win glow (sins/win/pride-win)');
 
+    // 5. the phone stage: at 390 px the tall crystal backdrop (stage-gem-portrait) replaces the landscape one
+    await page.goto(base + '#/slots', { waitUntil: 'load' });
+    await page.waitForSelector('.machine-gem-rush .strip img', { timeout: 15000 });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(400);
+    const phoneStage = await page.$eval('.stage.machine-gem-rush', (x) => getComputedStyle(x).backgroundImage);
+    check(phoneStage.includes('stage-gem-portrait.png'), 'at 390 px the stage is the tall crystal backdrop');
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
