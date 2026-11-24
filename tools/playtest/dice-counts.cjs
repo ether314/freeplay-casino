@@ -14,6 +14,7 @@ const root = process.cwd();
 const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, both: 2 };
 const KNOWN = {
   chuckaluck: 'three dice drawn as text glyphs (.ck-mini), not .die elements',
+  chuckaluckboost: 'three dice drawn as text glyphs (.ck-mini), not .die elements (its Boost shares the base art, artChuck)',
   sixsymbols: 'three symbol faces (the game is "six symbols"), not dice',
   sixsymbolsboost: 'three symbol faces (the game is "six symbols"), not dice',
   firsttail: 'the blurb says "up to six coins", a maximum the player picks, so the picture shows one coin',

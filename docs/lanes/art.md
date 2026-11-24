@@ -112,6 +112,14 @@ there are fewer, add concrete ones before starting work.
 - Tile checks fixed (2026-11-24, shared tooling): the lobby now builds a tile's art when the tile nears the screen (the ui lane's section 120), so `tile-art.cjs` read no art on 265 tiles and reported `NO ART` (exit 1), and `dice-counts.cjs` counted 0 of 0 tiles and still exited 0. Both now scroll each tile in and wait for its art (3 s), and `dice-counts.cjs` fails when fewer than 200 tiles have art. The dice count also reads `a die` blurbs through its `GAME_DICE` list, which is how the two-dice Roll and Flip tile had passed: with the old wiring it now reports four mismatches (exit 1), and with the fix it passes (73 of 273 counted).
 - Results after the fix (2026-11-24): `tile-art.cjs` exits 0 at 320 and 390 px (0 findings on 273 tiles), `badge-overlap.cjs` exits 0, `dice-counts.cjs` exits 0, and the contrast audit is clean across 550 screens; the layout audit is clean for the six changed routes at 320 and 390 px.
 - [x] (done 2026-11-24, `js/lobby.js` `artTwoBag` on both Two From the Bag tiles: six balls, two red, the game's bag. This was main's open item, closed by the tile review above) Two From the Bag tile (`lobby.artCoinFlip`, which showed a coin).
+- [x] (done 2026-11-24, `tools/playtest/dice-counts.cjs`: `chuckaluckboost` added to the known list with its reason; its Boost tile shares the base Chuck-a-Luck art, `artChuck`, whose three dice are text glyphs) The dice count on the merged tree: 0 mismatches.
+
+## Paused (2026-11-24, by the owner: pause until after reset)
+
+- Shipped this session: the tile fixes (Roll and Flip, Six Again: one die; Two From the Bag: six balls, two red), the lazy-art waits in `tile-art.cjs` and `dice-counts.cjs`, the Chuck-a-Luck Boost known entry, and the merged-tree checks: `tile-art.cjs` exit 0 at 320 and 390 px (0 findings on 276 tiles), `dice-counts.cjs` exit 0, the contrast audit clean across 556 screens.
+- Next, when the pause ends: (1) the lazy-loading item if the ui or games lane has applied `lazy-games.py`; (2) the standing newest-game tile review from the last pass (`11562fd`, then the current `main`); (3) the person checks in `REVIEW.md`; (4) the blocked phone crystal tips, waiting on a ui-lane decision.
+- In flight: nothing. The merge with `main` is committed; the ship step had not yet run.
+
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
