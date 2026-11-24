@@ -38,6 +38,8 @@ const ball = (colour) => s('svg', { viewBox: '0 0 100 100', width: 64, height: 6
 export const artBalls = () => h('div', { class: 'art art-bonus art-balls' }, h('div', { class: 'art-rays' }),
   h('div', { style: 'position:relative;z-index:2;display:flex;gap:8px;align-items:center;' }, [ball('#c4281c'), ball('#1d4fb8'), ball('#c4281c')]));
 // a die and a coin, for Roll and Flip (art lane, 2026-11-24): the game rolls one die and flips that many coins; the tile had two dice and no coin
+// a six-sided die showing a six, for Six Again (art lane, 2026-11-24): the game's face to watch is the six, which rolls again
+export const artSixDie = () => h('div', { class: 'art art-dice art-one' }, h('div', { class: 'art-rays' }), die('c', 6));
 export const artDieCoin = () => h('div', { class: 'art art-bonus art-diecoin' }, h('div', { class: 'art-rays' }),
   h('div', { style: 'position:relative;z-index:2;display:flex;gap:8px;align-items:center;' }, [die('c', 4), sym('coin', 'c')]));
 // the newest games (art lane, 2026-11-23): each tile shows its own game, not the card fan the older card games share
