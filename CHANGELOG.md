@@ -297,6 +297,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: screen readers announce toasts and the result lines
+
+- A screen reader did not announce the toasts ("+10 XP for ...") or a game's result line ("You win ₿10"). They are announced politely now, without moving focus.
+- **Change:** `js/ui.js` (one live region for the toasts; the shared element helper marks any message or result line as live), `css/app.css` (the region takes no space).
+- **Checked:** the layout audit is clean on Dice, Blackjack, Roulette and the lobby; the lobby loads without page errors.
+
 ## UI lane: keyboard players can skip the header, and the filter tabs answer the arrow keys
 
 - A keyboard player used to press Tab fifteen times before reaching the first game. The first control on the page is now "Skip to games", which appears when it has focus; Enter moves to the first game (on a game screen, to the screen itself).

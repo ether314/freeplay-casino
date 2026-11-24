@@ -28,6 +28,8 @@ export function h(tag, props = {}, ...kids) {
     if (kid == null || kid === false) continue;
     el.append(kid.nodeType ? kid : document.createTextNode(kid));
   }
+  // a result line ('dice-message', 'rl-result', 'message') is announced when its text changes (section 109)
+  if (!el.hasAttribute('aria-live') && /(^|\s|-)(message|result)(\s|$)/.test(el.className || '')) el.setAttribute('aria-live', 'polite');
   return el;
 }
 
@@ -89,9 +91,14 @@ export function modal({ title, body, actions = [{ label: 'OK', value: true, prim
   });
 }
 
+// One polite live region, in the page from the start, so a screen reader announces each toast (section 109).
+// Its display is 'contents' (css/app.css), so the toasts are laid out as before.
+const liveRegion = h('div', { class: 'live-region', role: 'status', 'aria-live': 'polite' });
+document.body.append(liveRegion);
+
 export function toast(msg) {
   const t = h('div', { class: 'toast', text: msg });
-  document.body.append(t);
+  liveRegion.append(t);
   setTimeout(() => t.classList.add('out'), 2200);
   setTimeout(() => t.remove(), 2700);
 }

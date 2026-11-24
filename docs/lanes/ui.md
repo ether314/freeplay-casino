@@ -572,6 +572,24 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    is more than 8, a "Skip to games" link is added as the first focusable control in `js/lobby.js`: visible only when it has focus, and it moves focus to the first
    tile. The count before and after is written here.
 
+## Section 109 backlog (2026-11-24: three things a screen-reader user depends on, checked on the lobby and a game screen: the page's landmarks, the toast messages being announced, and the game's result message being a live region; all three done)
+
+1. **DONE 2026-11-24, no change: the page has its landmarks.** The lobby has a banner, a `main` and a content info footer, and a named region ("Your progress");
+   a game screen has a banner, a `main` and a content info footer. Check, as written (kept): a script on the lobby and one game screen at 390 px lists the landmark roles present (`banner`,
+   `main`, `contentinfo`, `navigation`, and `region` with a name), and the `main` element is the screen's content. A missing landmark is added in
+   `js/main.js` or `index.html` (a minimal change, named in the commit); the list before and after is written here.
+2. **DONE 2026-11-24: toast messages are announced.** Before: the toast was a bare `div` added to the body, with no live region. After: `js/ui.js` keeps one
+   `role="status"` region with `aria-live="polite"` in the page from the start (display `contents`, so the toasts lay out as before), and each toast is put in it.
+   Page errors on the lobby: 0. Check, as written (kept): the toast container (`.toast`, from `js/ui.js`) is checked for `aria-live` (or `role="status"` or
+   `role="alert"`). A toast that appears is found, its live attribute is read, and a container without one is given `role="status"` in `js/ui.js`; the
+   check is run again and written here.
+3. **DONE 2026-11-24: the game's result is a live region.** Before: `dice-message`, `bj-message` and `rl-result` had no live attribute (the same is true of the other
+   game files' message lines: 123 class names in `js/`). After: the shared helper `h()` in `js/ui.js` gives any element whose class is a message or result line
+   `aria-live="polite"`, unless it already has one. The three checked now read polite; the layout audit is clean on Dice, Blackjack, Roulette and the lobby.
+   The games lane can still set the attribute itself where a line needs assertive. Check, as written (kept): on a game screen, the result message (`.dice-message` or the screen's message line, whichever
+   the screen uses) is found and its live attribute read. A result line that is not announced is given `aria-live="polite"` in its own file, or in
+   `css/app.css` if it is a class; the count before and after is written here.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1050,6 +1068,20 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    (about eight minutes), do items 1 and 2 while it runs, then read the report: layout, contrast and keyboard clean and `DONE exit=0`. Also
    `centre`, `gap`, `pills` and `source` each clean, and the counts go in the log.
 
+## Section 109 backlog (2026-11-24: the phone lap from the cursor the lap log names, the desktop lap after it, and the pills check at the narrowest phone; take them in order)
+
+Numbering: Sections 45 to 49 above were written in parallel with another session's Sections 45 to 108 (both merged to `main`). This is the
+next free number. Before any lap, read the newest `Review cursor` line in this file and start from it; do not reuse a cursor another section
+already walked.
+
+1. **Review lap at 390 px from the newest cursor.** Check: `shots --after <cursor> --count 6 --widths 390 --out <scratchpad>/lap46`; each first
+   screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a
+   measurement or recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the last screen looked at.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
+3. **The pills check at 320 px.** DONE 2026-11-24: `node tools/ui/audit.cjs pills --widths 320,390` is clean on 514 screens (the narrowest
+   phone is 320, where a row of pills breaks differently from 390). Positive control: a probe with the first pill spanning Five Card Deal's
+   row reports `fivecard@320` and exits 1. The check takes about two minutes; run it after any change to `.ck-pays` rules.
+
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
 - None at present: every tap target the audit measures at 390px is 44px or more. Add a line here and an entry in `KNOWN_LIMITS` if a future game cannot meet it.
@@ -1075,6 +1107,8 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 109 done: landmarks present (no change); toasts in one polite status region (js/ui.js); result and message lines polite through the shared helper h() (three checked, 123 class names covered). Layout audit clean on the three games and the lobby. Section 110 next.
+- 2026-11-24: Section 108 closed (shipped as 5be0bbd): the filter tabs answer the arrow keys; the skip link is the first stop (44 px). Section 109 written (landmarks, toasts, the game result as a live region). Starting item 1.
 - 2026-11-24: Section 108 items 1 and 2 done: the filter tabs answer the arrow keys (ArrowRight selects Slots); a Skip to games button is the first control (Enter moves focus to the first tile, or to the screen on a game). The full audit is running after the index.html change.
 - 2026-11-24: Section 107 closed (shipped as aa990da). Section 108 written (filter chips and the arrow keys; a skip link to the games). Starting item 1.
 - 2026-11-24: Section 107 done: filter chips report the on-state (aria-selected, one true); the sound toggle flips aria-pressed and its label; reduced motion stops the lobby's tile rays, hero card and floating symbols (262 running animations to 3, the 3D canvases handed on). Section 108 next.
@@ -1295,6 +1329,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 - 2026-11-23: Review lap 34 (allsame, anypair, eitherbig, justonebig, loneone, mixedcoins; 390 px): clean. Cursor moved to `allsame`. Section 30 done: the filter chips have no single chip on a last row from 390 to 1280 px (rows of 2 or 3 from 390 to 899; one row of five from 900 px); the full audit at 900 px is clean (252 layout, 254 contrast, 253 keyboard). Section 31 written.
 - 2026-11-23: Review lap 33 (bigdie, bothbig, doubleheads, majoritycoins, odddie, tripleheads; 390 px): clean. Cursor moved to `bothbig`. Section 29 done. Item 2 (lobby middle widths): the tiles read as title, blurb, ENTER from 850 to 1040 px and the ENTER buttons are level. Found: the filter chips at 760 to 850 px left "Free play · 18" alone on the second row (four on the first). Fixed: from 481 to 899 px the filters are the same two-column grid as the phones, with "All games" on its own line (`@media (min-width: 481px) and (max-width: 899px)`, `css/app.css`). Measured: from 390 to 899 px every row has two or three chips and the last row is never single; from 900 px all five share one row. Section 30 written. CORRECTION, same day: the first version of the brace change broke the 560 px block (the ENTER and touch-target rules applied only from 481 to 899 px; the audit found 42 px targets at 320 and 390 px). It was committed and the ship was started, but the ship stopped on a merge conflict, so main never had it. The brace is fixed in f4d98a7, and the full audit at 390 px is clean on 252 layout, 254 contrast and 253 keyboard screens. The earlier line 'quick lobby audit clean' was wrong: the check was piped into `tail`, which hid its exit code.
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 109 written (the next free number: Sections 45 to 49 here and Sections 45 to 108 from another session both merged to `main`, so the numbers collide; the next lap starts from the newest `Review cursor` line). The pills check takes `--widths` and is clean at 320 and 390 px on 514 screens; its positive control at 320 px reports fivecard and exits 1.
 - 2026-11-24: Section 49 items 1 and 2 done: the phone lap from anypair (six screens, clean; cursor flushthree) and the desktop lap from flushthree (six screens, clean; cursor dicethirteenboost). Item 3 (the full audit) is running in the background.
 - 2026-11-24: Section 48 done: item 1 (phone lap from twinorsuit, clean; cursor odddie), item 2 (desktop lap from odddie, clean; cursor anypair), item 3 (`centre` now lists and measures the nine mini-games, root `.mg`, against the view column; full tree clean on 257 screens, none unmeasured; positive control reports three). Section 49 written; the phone lap from anypair is next.
 - 2026-11-24: Section 47 done: item 1 (phone lap from topcard, clean; cursor twinorsuit), item 2 (desktop lap from twinorsuit, clean; cursor odddie), item 3 (the `pills` check: clean on 256 screens at 390 px after its first run flagged Five Card Deal by a few px of measuring error; positive control reports fivecard). Section 48 written; the phone lap from twinorsuit is next.
