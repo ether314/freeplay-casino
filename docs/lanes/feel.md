@@ -596,9 +596,11 @@ Open, in order:
     change is these two bullets only.
 
 119. DONE (2026-11-23): the progress page plays its own loop. `routeloop.cjs` on `#/progress` prints "Your Progress", with no error.
-120. OPEN: a win pulse at phone width, looked at. Screenshot the lottery and the memory match at 390 px with the win pulse showing (the glow
-    class is on the game view), save the PNGs in the scratchpad, and read them. Check: the glow fills the view without clipping and without
-    sideways scroll (`node tools/ui/audit.cjs` covers the layout; this checks the glow).
+120. DONE (2026-11-23): a win pulse at phone width, looked at. Two screenshots at 390 px, deviceScaleFactor 2, kept in the scratchpad: memory's
+    matched diamonds carry a clear gold glow, which stays inside each card and fits the board; the lottery miss (one match) shows the loss
+    pulse as a subtle view glow, with nothing clipped and no sideways scroll. The lottery now waits for Draw (it no longer draws by itself
+    at six picks); the coverage driver presses Draw.
+
 121. DONE (2026-11-23): the result pulse runs with the sound off. `tools/playtest/pulsesound.cjs` turns the sound off and fires a win and a loss:
     `fx-win` and `fx-lose` show on the game view each time. The mute silences the sound only.
 
