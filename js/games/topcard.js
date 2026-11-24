@@ -20,7 +20,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Top Card',
     subtitle: 'One card · 96% return',
-    note: 'One card from a full deck. Ace is 1, two to ten are face value, jack 11, queen 12, king 13. Ten or higher (16 of 52 cards) pays 2.12 to 1 on your stake, with the stake back. The return is 96% on average. Play money.',
+    note: 'One card from a full deck. Ace is 1, two to ten are face value, jack 11, queen 12, king 13. Ten or higher (16 of 52 cards) pays 2.12 to 1 on your stake, with the stake back. The return is 96% on average.',
   });
 }
 

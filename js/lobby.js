@@ -13,7 +13,7 @@ const sym3 = (n, cls = '', sizes = '130px') =>
   h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', draggable: 'false' });
 // the cards in the hero art are decoration: hidden from screen readers, and exempt from the contrast audit like any art
 const miniCard = (r, suit, red) => h('div', { class: 'mini-card' + (red ? ' red' : ''), 'aria-hidden': 'true' }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
-const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW', horses: 'NEW', baccarat: 'NEW', gemstack: 'FREE PLAY', coinpusher: 'FREE PLAY', gembreaker: 'FREE PLAY', pachinko: 'FREE PLAY', gemswap: 'FREE PLAY', penalty: 'FREE PLAY', lottery: 'FREE PLAY', marbles: 'FREE PLAY', bingo: 'FREE PLAY', craps: 'NEW', threecard: 'NEW', pride: 'SIN', greed: 'SIN', wrath: 'SIN', envy: 'SIN', sloth: 'SIN', gluttony: 'SIN', lust: 'SIN', gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW', boostdice: 'BOOSTED', slotsboost: 'BOOSTED', vaultboost: 'BOOSTED', coinflip: 'BOOSTED', wheel: 'BOOSTED', hilo: 'CLASSIC', scratch: 'NEW', plinko: 'NEW', mines: 'NEW', keno: 'NEW', fivecard: 'NEW', pickbox: 'NEW', triple: 'NEW', pickboxboost: 'BOOSTED', twodice: 'NEW', lucky5: 'NEW', tripleboost: 'BOOSTED', reddog: 'NEW', reddogboost: 'BOOSTED', sixsymbols: 'NEW', sixsymbolsboost: 'BOOSTED', twodiceboost: 'BOOSTED', ladder: 'NEW', ladderboost: 'BOOSTED', overunder: 'NEW', overunderboost: 'BOOSTED', lucky5boost: 'BOOSTED', samecolor: 'NEW', sixcount: 'NEW', coinstreak: 'NEW', diceduel: 'NEW', pickthree: 'NEW', doubles: 'NEW', acehunt: 'NEW', suithunt: 'NEW', wildtriple: 'NEW', bellbonus: 'NEW', stardouble: 'NEW', rising: 'NEW', twin: 'NEW', tworeel: 'NEW', tworeelboost: 'BOOSTED', neighbour: 'NEW', alldiff: 'NEW', redfive: 'NEW', faces: 'NEW', redfiveboost: 'BOOSTED', whack: 'FREE PLAY', stack: 'FREE PLAY', memory: 'FREE PLAY', reaction: 'FREE PLAY', aces5: 'NEW', thirteen: 'NEW', hightotal: 'NEW', oddthree: 'NEW', samesuit: 'NEW', over14: 'NEW', lowdice: 'NEW', topcard: 'NEW', pairparity: 'NEW', oddtotal: 'NEW', luckyseven: 'NEW', twinorsuit: 'NEW', tripleheads: 'NEW', majoritycoins: 'NEW', doubleheads: 'NEW', bigdie: 'NEW', odddie: 'NEW', bothbig: 'NEW', eitherbig: 'NEW', justonebig: 'NEW', mixedcoins: 'NEW', loneone: 'NEW', anypair: 'NEW', allsame: 'NEW', doubleace: 'NEW', quadheads: 'NEW', flushthree: 'NEW', loneoneboost: 'BOOSTED', smalldoubles: 'NEW', nosix: 'NEW', dicethirteen: 'NEW', bothblack: 'NEW', pickcoin: 'NEW', pickcard: 'NEW', facepick: 'NEW', twofaces: 'NEW', threefaces: 'NEW', fourfaces: 'NEW', facepickboost: 'BOOSTED', fivefaces: 'NEW', headshigh: 'NEW', headsred: 'NEW', tailseven: 'NEW', aceorking: 'NEW', bothlow: 'NEW', bothhigh: 'NEW', sevenoreleven: 'NEW', samehalf: 'NEW', coinmatch3: 'NEW', exactlytwo: 'NEW', lowthree: 'NEW', dicerun: 'NEW', cardrun: 'NEW', acefirst: 'NEW', starpair: 'NEW', vaultkey: 'NEW', cherryscatter: 'NEW', fourdice: 'NEW', dicerunboost: 'BOOSTED', cardrunboost: 'BOOSTED', acefirstboost: 'BOOSTED', starpairboost: 'BOOSTED', lowthreeboost: 'BOOSTED', vaultkeyboost: 'BOOSTED', cherryscatterboost: 'BOOSTED', fourdiceboost: 'BOOSTED', longestrun: 'NEW', longestrunboost: 'BOOSTED', quadheadsboost: 'BOOSTED', exactlytwoboost: 'BOOSTED', coinmatch3boost: 'BOOSTED', doubleheadsboost: 'BOOSTED', tripleheadsboost: 'BOOSTED', majoritycoinsboost: 'BOOSTED', bigdieboost: 'BOOSTED', odddieboost: 'BOOSTED', bothbigboost: 'BOOSTED', smalldoublesboost: 'BOOSTED', twofacesboost: 'BOOSTED', allsameboost: 'BOOSTED', threefacesboost: 'BOOSTED', sevenorelevenboost: 'BOOSTED', samehalfboost: 'BOOSTED', fourfacesboost: 'BOOSTED', tailsevenboost: 'BOOSTED', oddtotalboost: 'BOOSTED', mixedcoinsboost: 'BOOSTED', headshighboost: 'BOOSTED' , doublesboost: 'BOOSTED', suithuntboost: 'BOOSTED', aceorkingboost: 'BOOSTED', lowdiceboost: 'BOOSTED', headsredboost: 'BOOSTED', justonebigboost: 'BOOSTED', anypairboost: 'BOOSTED', topcardboost: 'BOOSTED', fivefacesboost: 'BOOSTED', bothlowboost: 'BOOSTED', bothhighboost: 'BOOSTED', acehuntboost: 'BOOSTED', hightotalboost: 'BOOSTED', dicethirteenboost: 'BOOSTED', pickthreeboost: 'BOOSTED', nosixboost: 'BOOSTED', eitherbigboost: 'BOOSTED', stardoubleboost: 'BOOSTED', doublepick: 'NEW', doublepickboost: 'BOOSTED', triplepick: 'NEW', triplepickboost: 'BOOSTED', pickrank: 'NEW', pickrankboost: 'BOOSTED', picksuit: 'NEW', picksuitboost: 'BOOSTED', pickcolor: 'NEW', pickcolorboost: 'BOOSTED', rps: 'NEW', rpsboost: 'BOOSTED', plus3: 'NEW', plus3boost: 'BOOSTED', threecolor: 'NEW', threecolorboost: 'BOOSTED', firsttail: 'NEW', firsttailboost: 'BOOSTED', coinpattern: 'NEW', coinpatternboost: 'BOOSTED', walk: 'NEW', walkboost: 'BOOSTED', coinstreakboost: 'BOOSTED', pickcoinboost: 'BOOSTED', pickcardboost: 'BOOSTED', horsesboost: 'BOOSTED', neighbourboost: 'BOOSTED' };
+const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW', horses: 'NEW', baccarat: 'NEW', gemstack: 'FREE PLAY', coinpusher: 'FREE PLAY', gembreaker: 'FREE PLAY', pachinko: 'FREE PLAY', gemswap: 'FREE PLAY', penalty: 'FREE PLAY', lottery: 'FREE PLAY', marbles: 'FREE PLAY', bingo: 'FREE PLAY', craps: 'NEW', threecard: 'NEW', pride: 'SIN', greed: 'SIN', wrath: 'SIN', envy: 'SIN', sloth: 'SIN', gluttony: 'SIN', lust: 'SIN', gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW', boostdice: 'BOOSTED', slotsboost: 'BOOSTED', vaultboost: 'BOOSTED', coinflip: 'BOOSTED', wheel: 'BOOSTED', hilo: 'CLASSIC', scratch: 'NEW', plinko: 'NEW', mines: 'NEW', keno: 'NEW', fivecard: 'NEW', pickbox: 'NEW', triple: 'NEW', pickboxboost: 'BOOSTED', twodice: 'NEW', lucky5: 'NEW', tripleboost: 'BOOSTED', reddog: 'NEW', reddogboost: 'BOOSTED', sixsymbols: 'NEW', sixsymbolsboost: 'BOOSTED', twodiceboost: 'BOOSTED', ladder: 'NEW', ladderboost: 'BOOSTED', overunder: 'NEW', overunderboost: 'BOOSTED', lucky5boost: 'BOOSTED', samecolor: 'NEW', sixcount: 'NEW', coinstreak: 'NEW', diceduel: 'NEW', pickthree: 'NEW', doubles: 'NEW', acehunt: 'NEW', suithunt: 'NEW', wildtriple: 'NEW', bellbonus: 'NEW', stardouble: 'NEW', rising: 'NEW', twin: 'NEW', tworeel: 'NEW', tworeelboost: 'BOOSTED', neighbour: 'NEW', alldiff: 'NEW', redfive: 'NEW', faces: 'NEW', redfiveboost: 'BOOSTED', whack: 'FREE PLAY', stack: 'FREE PLAY', memory: 'FREE PLAY', reaction: 'FREE PLAY', aces5: 'NEW', thirteen: 'NEW', hightotal: 'NEW', oddthree: 'NEW', samesuit: 'NEW', over14: 'NEW', lowdice: 'NEW', topcard: 'NEW', pairparity: 'NEW', oddtotal: 'NEW', luckyseven: 'NEW', twinorsuit: 'NEW', tripleheads: 'NEW', majoritycoins: 'NEW', doubleheads: 'NEW', bigdie: 'NEW', odddie: 'NEW', bothbig: 'NEW', eitherbig: 'NEW', justonebig: 'NEW', mixedcoins: 'NEW', loneone: 'NEW', anypair: 'NEW', allsame: 'NEW', doubleace: 'NEW', quadheads: 'NEW', flushthree: 'NEW', loneoneboost: 'BOOSTED', smalldoubles: 'NEW', nosix: 'NEW', dicethirteen: 'NEW', bothblack: 'NEW', pickcoin: 'NEW', pickcard: 'NEW', facepick: 'NEW', twofaces: 'NEW', threefaces: 'NEW', fourfaces: 'NEW', facepickboost: 'BOOSTED', fivefaces: 'NEW', headshigh: 'NEW', headsred: 'NEW', tailseven: 'NEW', aceorking: 'NEW', bothlow: 'NEW', bothhigh: 'NEW', sevenoreleven: 'NEW', samehalf: 'NEW', coinmatch3: 'NEW', exactlytwo: 'NEW', lowthree: 'NEW', dicerun: 'NEW', cardrun: 'NEW', acefirst: 'NEW', starpair: 'NEW', vaultkey: 'NEW', cherryscatter: 'NEW', fourdice: 'NEW', dicerunboost: 'BOOSTED', cardrunboost: 'BOOSTED', acefirstboost: 'BOOSTED', starpairboost: 'BOOSTED', lowthreeboost: 'BOOSTED', vaultkeyboost: 'BOOSTED', cherryscatterboost: 'BOOSTED', fourdiceboost: 'BOOSTED', longestrun: 'NEW', longestrunboost: 'BOOSTED', quadheadsboost: 'BOOSTED', exactlytwoboost: 'BOOSTED', coinmatch3boost: 'BOOSTED', doubleheadsboost: 'BOOSTED', tripleheadsboost: 'BOOSTED', majoritycoinsboost: 'BOOSTED', bigdieboost: 'BOOSTED', odddieboost: 'BOOSTED', bothbigboost: 'BOOSTED', smalldoublesboost: 'BOOSTED', twofacesboost: 'BOOSTED', allsameboost: 'BOOSTED', threefacesboost: 'BOOSTED', sevenorelevenboost: 'BOOSTED', samehalfboost: 'BOOSTED', fourfacesboost: 'BOOSTED', tailsevenboost: 'BOOSTED', oddtotalboost: 'BOOSTED', mixedcoinsboost: 'BOOSTED', headshighboost: 'BOOSTED' , doublesboost: 'BOOSTED', suithuntboost: 'BOOSTED', aceorkingboost: 'BOOSTED', lowdiceboost: 'BOOSTED', headsredboost: 'BOOSTED', justonebigboost: 'BOOSTED', anypairboost: 'BOOSTED', topcardboost: 'BOOSTED', fivefacesboost: 'BOOSTED', bothlowboost: 'BOOSTED', bothhighboost: 'BOOSTED', acehuntboost: 'BOOSTED', hightotalboost: 'BOOSTED', dicethirteenboost: 'BOOSTED', pickthreeboost: 'BOOSTED', nosixboost: 'BOOSTED', eitherbigboost: 'BOOSTED', stardoubleboost: 'BOOSTED', doublepick: 'NEW', doublepickboost: 'BOOSTED', triplepick: 'NEW', triplepickboost: 'BOOSTED', pickrank: 'NEW', pickrankboost: 'BOOSTED', picksuit: 'NEW', picksuitboost: 'BOOSTED', pickcolor: 'NEW', pickcolorboost: 'BOOSTED', rps: 'NEW', rpsboost: 'BOOSTED', plus3: 'NEW', plus3boost: 'BOOSTED', threecolor: 'NEW', threecolorboost: 'BOOSTED', firsttail: 'NEW', firsttailboost: 'BOOSTED', coinpattern: 'NEW', coinpatternboost: 'BOOSTED', walk: 'NEW', walkboost: 'BOOSTED', coinstreakboost: 'BOOSTED', pickcoinboost: 'BOOSTED', pickcardboost: 'BOOSTED', horsesboost: 'BOOSTED', neighbourboost: 'BOOSTED', doubleaceboost: 'BOOSTED', twinboost: 'BOOSTED', samesuitboost: 'BOOSTED' };
 
 export const artSlots = () => h('div', { class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym3('ruby', 'l'), sym3('diamond', 'c'), sym3('emerald', 'r'));
 export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('crown', 'l'), sym3('diamond', 'c'), sym3('seven', 'r'));
@@ -207,7 +207,7 @@ export function mount(root, ctx) {
       'a',
       { class: 'tile', href: '#/' + g.id, 'data-cat': g.cat },
       h('div', { class: 'tile-frame' }, g.art(), h('span', { class: 'badge', text: g.badge || BADGE[g.id] || 'PLAY' }), bestPill(g), h('span', { class: 'shine' })),
-      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title', text: g.name }), h('div', { class: 'tile-blurb', text: g.blurb }), h('span', { class: 'tile-play', text: 'PLAY' })),
+      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title', text: g.name }), h('div', { class: 'tile-blurb', text: g.blurb }), h('span', { class: 'tile-play', text: 'ENTER' })),
     );
 
   function renderTiles() {
@@ -243,14 +243,14 @@ export function mount(root, ctx) {
   // A featured game for the day: the same pick all day, a different one tomorrow. It is only a shortcut to a game.
   const featured = () => {
     const f = games[Math.floor(Date.now() / 86400000) % games.length];
-    return h('a', { class: 'featured', href: '#/' + f.id }, h('span', { class: 'label', text: 'FEATURED TODAY' }), h('span', { class: 'featured-name', text: f.name }), h('span', { class: 'featured-blurb', text: f.blurb }));
+    return h('a', { class: 'featured', href: '#/' + f.id }, h('span', { class: 'label', text: 'TODAY’S FEATURE' }), h('span', { class: 'featured-name', text: f.name }), h('span', { class: 'featured-blurb', text: f.blurb }));
   };
 
   function renderClaim() {
     if (store.canClaimDaily()) {
       claim.replaceChildren(
         h('div', { class: 'claim-title', text: 'Daily tokens' }),
-        h('p', { class: 'muted', text: `Tops your balance up to ${fmt(DAILY_COINS)}. Once a day, no streaks, no pressure.` }),
+        h('p', { class: 'muted', text: `Your purse is topped up to ${fmt(DAILY_COINS)}, once a day. No streaks, no pressure.` }),
         h('button', {
           class: 'btn btn-primary',
           text: 'COLLECT',
@@ -265,7 +265,7 @@ export function mount(root, ctx) {
     } else {
       claim.replaceChildren(
         h('div', { class: 'claim-title', text: 'Daily tokens collected' }),
-        h('p', { class: 'muted', text: 'The next top-up is tomorrow. There is no way to get more today, and that is the point.' }),
+        h('p', { class: 'muted', text: 'Today’s allowance is in your purse. The next arrives tomorrow: there is no way to draw more tonight, and that is by design.' }),
         featured(),
       );
     }
@@ -301,13 +301,13 @@ export function mount(root, ctx) {
           h('div', { class: 'hero-rays' }),
           h('div', { class: 'hero-gems' }, sym3('diamond', 'g1'), sym3('crown', 'g2'), sym3('coin', 'g3'), sym3('seven', 'g4')),
           h('div', { class: 'hero-3d' }),
-          h('div', { class: 'hero-text' }, h('span', { class: 'hero-eyebrow', text: 'CRYPTO TOKENS · PLAY MONEY ONLY' }), h('h1', { text: 'Your private casino floor' }), h('p', { text: 'Everything here is play money. There is no store, no cash-out and no instant refill, so the worst thing that can happen is you run out of crypto tokens. They have no cash value.' })),
+          h('div', { class: 'hero-text' }, h('span', { class: 'hero-eyebrow', text: 'MEMBERS’ SALON' }), h('h1', { text: 'Welcome to the House' }), h('p', { text: 'The tables are open, the lights are low, and the house is in no hurry.' })),
         ),
         claim,
       ),
       jump,
       progress.el,
-      h('div', { class: 'section-head' }, h('h2', { class: 'section-title', text: 'Games' }), filterBar),
+      h('div', { class: 'section-head' }, h('h2', { class: 'section-title', text: 'The Gaming Floor' }), filterBar),
       h('div', { class: 'search-row' }, search),
       noMatch,
       tiles,
@@ -342,3 +342,28 @@ export function mount(root, ctx) {
     },
   };
 }
+
+// The play-money page: the one place the salon says what its tokens are. Every screen links to it from the footer.
+export const playMoney = {
+  mount(root) {
+    root.replaceChildren(
+      h(
+        'section',
+        { class: 'pm-page' },
+        h('h1', { class: 'pm-title', text: 'Play money' }),
+        h('p', { class: 'pm-lede', text: 'The crypto tokens in this salon are play money. They have no cash value.' }),
+        h(
+          'ul',
+          { class: 'pm-list' },
+          h('li', { text: 'No store, no way to buy tokens, no cash‑out and no prizes.' }),
+          h('li', { text: 'The daily allowance tops your purse up once a day. There is no other top‑up.' }),
+          h('li', { text: 'Free play games hold no tokens and pay nothing.' }),
+          h('li', { text: 'Balances and history stay in this browser. Nothing leaves your machine.' }),
+          h('li', { text: 'For adults (18+).' }),
+        ),
+        h('a', { class: 'btn btn-primary pm-back', href: '#/', text: 'Back to the gaming floor' }),
+      ),
+    );
+    return null;
+  },
+};

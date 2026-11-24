@@ -146,6 +146,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(tensionPlayed, 'the riser (tension) plays with it');
     const middle = await page.$$eval('.machine-gem-rush .strip', (strips) => strips.slice(0, 3).map((st) => st.children[2]?.alt || ''));
     check(middle.every((alt) => alt === 'Lucky 7'), `the three sevens land on the middle line (${middle.join(' | ')})`);
+    const sevenHalo = await page.$$eval('.machine-gem-rush .strip img[data-sym="seven"]', (imgs) => imgs.filter((i) => (i.getAttribute('src') || '').includes('seven-halo')).length);
+    check(sevenHalo > 0, `the winning sevens show the Lucky Seven halo (${sevenHalo} cells)`);
     check((await page.$('.machine-gem-rush .cabinet.anticipate')) === null, 'the anticipation cue clears when the spin ends');
 
     // 2e. the crown wild: three crowns across the first three drums on the middle line pay, and the winning crowns show the haloed picture
@@ -165,6 +167,23 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
     const haloed = await page.$$eval('.machine-gem-rush .strip img[data-sym="crown"]', (imgs) => imgs.filter((i) => (i.getAttribute('src') || '').includes('crown-halo')).length);
     check(haloed > 0, `a winning crown shows the haloed picture (${haloed} cells)`);
+    // 2f. the star scatter: three stars across the first three drums on the middle line pay anywhere, and the winning stars show the burst
+    const starStops = await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      const s = [0, 1, 2].map((r) => {
+        for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === 'star') return k;
+        return -1;
+      });
+      const queue = [...s, 0, 0];
+      const orig = crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+      return s;
+    });
+    check(starStops.every((k) => k >= 0), `three stars can be lined up on the middle line (stops ${starStops.join(', ')})`);
+    await page.click('.machine-gem-rush .btn-spin');
+    await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
+    const burst = await page.$$eval('.machine-gem-rush .strip img[data-sym="star"]', (imgs) => imgs.filter((i) => (i.getAttribute('src') || '').includes('star-burst')).length);
+    check(burst > 0, `a winning star shows the burst (${burst} cells)`);
     // 2c. music: Gem Rush picks one of its five tunes each time it opens; other games keep theirs
     const tunes = await page.evaluate(async () => {
       const a = await import('/js/audio.js');

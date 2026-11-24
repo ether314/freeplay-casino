@@ -3,6 +3,27 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's winning Lucky Sevens have a warm halo
+
+- A winning Lucky Seven shows a warm gold halo behind it, the same mechanism as the crown's halo and the star's burst. Built with ImageMagick from the existing seven sprite (`tools/assets/gemrush-seven.sh`, `assets/symbols-3d/webp/seven-halo*.webp`). Only the winning sevens switch; a resting seven is unchanged.
+- Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
+
+## UI lane: the casino look, and play money on its own page
+
+- **Type:** Cinzel (600 and 700) replaces Lilita One for titles, buttons, the brand and the balance plaque. EB Garamond sets the lobby's prose, the lede in italic. Lilita One stays only for the canvas lettering in blackjack, pachinko and marbles.
+- **Palette:** ink and oxblood with brass, a green felt glow and a faint diamond carpet pattern. Violet and pink are gone from the shared chrome: the top bar, the hero, the filters, the dialogs and the toasts. The tile artwork is unchanged (art lane).
+- **Lobby:** the hero reads "Welcome to the House" on a velvet card with a spotlight and a dotted marquee ring. The daily card is brass-framed, the section is "The Gaming Floor", the tiles say ENTER, and the filter chips and buttons are brass plates.
+- **Play money:** the top-bar tag, the hero, the coin tooltip and every game's rules note no longer say play money. The disclosure is on its own page, `#/play-money`, linked from the footer at the bottom of every screen.
+- **Removed:** the 1-800-GAMBLER helpline line, from the footer, the limit lock screen and "Your numbers", at the owner's request.
+- **Checked:** the layout audit is clean on the lobby and all 216 game screens at 320 and 390 px. Contrast: see the lane notes. The play-money page was screenshotted at 390 and 1280 px.
+- **Not checked:** a real phone; the README and this changelog still describe the play money (they are documentation, not the UI). The tile artwork is still violet, which is the art lane's to change.
+## Art lane: Gem Rush's winning star scatter has a sparkle burst
+
+- A winning star scatter shows a gold glow with four sparkle rays behind it. The burst is built from the existing star sprite with ImageMagick (`tools/assets/gemrush-burst.sh`, `assets/symbols-3d/webp/star-burst*.webp`). Only the winning star cells switch to it; a resting star is unchanged. The crown's halo uses the same mechanism.
+- Change: `tools/assets/gemrush-burst.sh` and the two WebP pictures (new), `js/games/slots.js` (the winning picture for each symbol, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check that forces three stars to pay), `docs/lanes/art.md`.
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes, including four burst cells on a forced star win and the crown halo. The layout is unchanged. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's crown wild has a halo when it wins
 
 - A winning crown wild shows a soft gold halo behind it. The halo is built from the existing crown sprite with ImageMagick (`tools/assets/gemrush-crown.sh`, `assets/symbols-3d/webp/crown-halo*.webp`), and only the winning crown cells switch to it. A resting crown is unchanged.
@@ -967,6 +988,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Pick a Coin Boost** (2.06:1) and **Pick a Card Boost** (3.08:1): the Pick a Coin and Pick a Card rules at a 102% return. Each choice is equally likely, so the return is exact: 1/3 × 3.06 and 1/4 × 4.08 (`tools/simulate-pickcoin.mjs`, `tools/simulate-pickcard.mjs`).
 - **Horse Race Boost** (table): back one of six horses; a win returns 6.12 times the stake for a 102% return. Exact: (1/6) × 6.12 = 102.0000% (`tools/simulate-horses.mjs`, which now prints both returns). Horse Race and its boost share one screen.
 - **Neighbour Dice Boost** (table, dice): faces one apart pay 2.67:1 for the boost. 102% is not reachable with a two-decimal pay here, so 2.67 is the closest pay: 101.9444%, exact over all 36 rolls (`tools/simulate-neighbour.mjs`, which now prints both returns). Neighbour Dice and its boost share one screen.
+- **Double Ace Boost** (both aces pay 224.42:1) and **Twin Cards Boost** (a matching rank pays 16.34:1): the Double Ace and Twin Cards rules at a 102% return. Exact: 12/2652 × 225.42 and 156/2652 × 17.34 = 102.0000% (`tools/simulate-doubleace.mjs`, `tools/simulate-twin.mjs`).
+- **Same Suit Boost** (table, cards): a matching suit pays 3.34:1 for the boost. 102% is not reachable with a two-decimal pay here, so 3.34 is the closest pay (a tie with 3.33; the higher one is taken): 102.1176%, exact over all 2,652 ordered pairs (`tools/simulate-samesuit.mjs`).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).

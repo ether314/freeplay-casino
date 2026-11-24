@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Cherry Scatter Boost',
     subtitle: 'Two rows · 101.99% return',
-    note: 'Three reels show two rows each, six cells in all. Cherries pay anywhere in the window: three return 1.6 times the stake, four 3.2 times, five 12.8 times and all six 68.6 times. Fewer than three lose. The return is 101.99% on average. Play money.',
+    note: 'Three reels show two rows each, six cells in all. Cherries pay anywhere in the window: three return 1.6 times the stake, four 3.2 times, five 12.8 times and all six 68.6 times. Fewer than three lose. The return is 101.99% on average.',
   });
 }

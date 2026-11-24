@@ -19,7 +19,7 @@ export function mount(root, ctx) {
     table: RETURN,
     title: 'Four Dice Hands',
     subtitle: 'Four dice · 96% return',
-    note: 'Four dice make a hand. Four of a kind returns 63.36 times the stake, two pair 4 times, three of a kind 3 times and a straight (four in a row, any order) 2 times. A single pair or no match loses. The return is 96.00% on average. Play money.',
+    note: 'Four dice make a hand. Four of a kind returns 63.36 times the stake, two pair 4 times, three of a kind 3 times and a straight (four in a row, any order) 2 times. A single pair or no match loses. The return is 96.00% on average.',
   });
 }
 

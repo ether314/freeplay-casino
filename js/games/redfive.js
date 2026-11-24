@@ -119,6 +119,6 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Red Five',
     subtitle: 'Five cards · 96% return',
-    note: 'Five cards from a full deck. Four red cards pay 4 to 1 and five red cards pay 7.4 to 1, with the stake back. Anything else loses. The return is 96.04% on average. Play money.',
+    note: 'Five cards from a full deck. Four red cards pay 4 to 1 and five red cards pay 7.4 to 1, with the stake back. Anything else loses. The return is 96.04% on average.',
   });
 }

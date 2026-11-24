@@ -128,6 +128,6 @@ export function mount(root, ctx) {
     perMatch: PER_MATCH,
     title: 'Six Symbols',
     subtitle: 'Three dice · 96.13% return',
-    note: 'Three dice, six symbols. Each die showing your symbol pays 1.08 to 1 on your stake, and the stake comes back. The return is 96.13% on average. Play money.',
+    note: 'Three dice, six symbols. Each die showing your symbol pays 1.08 to 1 on your stake, and the stake comes back. The return is 96.13% on average.',
   });
 }

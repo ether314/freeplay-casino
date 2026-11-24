@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Card Run Boost',
     subtitle: 'Three cards · 102% return',
-    note: 'Three different cards, ace high, no wrap. Three consecutive ranks in any suits (704 of 22,100 hands) pays 31.02 to 1 on your stake, with the stake back. The return is 102% on average. Play money.',
+    note: 'Three different cards, ace high, no wrap. Three consecutive ranks in any suits (704 of 22,100 hands) pays 31.02 to 1 on your stake, with the stake back. The return is 102% on average.',
   });
 }

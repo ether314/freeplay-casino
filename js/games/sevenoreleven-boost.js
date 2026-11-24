@@ -7,6 +7,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Seven or Eleven Boost',
     subtitle: 'Two dice · 102% return',
-    note: 'Two dice. A total of 7 or 11 (8 of 36 rolls) pays 3.59 to 1 on your stake, with the stake back. Any other total loses. The return is 102% on average. Play money.',
+    note: 'Two dice. A total of 7 or 11 (8 of 36 rolls) pays 3.59 to 1 on your stake, with the stake back. Any other total loses. The return is 102% on average.',
   });
 }

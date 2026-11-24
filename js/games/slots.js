@@ -142,14 +142,17 @@ export function mount(root, ctx) {
       store.payout(result.total);
       const quiet = isQuietWin(result.total, bet);
       showWins(kit, rl, result.wins, { quiet, sound: gemRush ? (w) => gemWinSound(w, result.total / bet) : null });
-      // a winning crown wild shows its haloed picture (tools/assets/gemrush-crown.sh); srcset is dropped so the new src is used
+      // a winning crown wild shows its halo (tools/assets/gemrush-crown.sh) and a winning star scatter its burst (tools/assets/gemrush-burst.sh);
+      // srcset is dropped so the new src is used
       if (gemRush) {
+        const WIN_PICTURE = { crown: 'crown-halo', star: 'star-burst', seven: 'seven-halo' };
         for (const w of result.wins) {
           for (const [reel, row] of w.cells) {
             const cell = rl.cell(reel, row);
-            if (cell?.dataset.sym === 'crown') {
+            const picture = WIN_PICTURE[cell?.dataset.sym];
+            if (picture) {
               cell.removeAttribute('srcset');
-              cell.src = 'assets/symbols-3d/webp/crown-halo-288.webp';
+              cell.src = `assets/symbols-3d/webp/${picture}-288.webp`;
             }
           }
         }
@@ -219,7 +222,7 @@ export function mount(root, ctx) {
       { class: 'game slots' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: heading }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       kit.stage,
-      h('p', { class: 'hint', text: 'Space to spin · Turbo and Auto spins are optional and come with limits · Crypto tokens are play money' }),
+      h('p', { class: 'hint', text: 'Space to spin · Turbo and Auto spins are optional and come with limits' }),
     ),
   );
 

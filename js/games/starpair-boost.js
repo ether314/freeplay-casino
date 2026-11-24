@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     table: BOOST_RETURN,
     title: 'Star Pair Boost',
     subtitle: 'Two picks · 102% return',
-    note: 'Ten tiles hide three stars. Pick two. Two stars return 6.9 times the stake, one star returns 1.2 times, and none loses. The return is 102.00% on average. Play money.',
+    note: 'Ten tiles hide three stars. Pick two. Two stars return 6.9 times the stake, one star returns 1.2 times, and none loses. The return is 102.00% on average.',
   });
 }

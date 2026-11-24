@@ -14,6 +14,18 @@ empty, run the audit and the screenshot review loop and add what they find.
 - Art is approved going forward. No person, review item, time or clock is a gate. Merging to main needs no approval.
 - Open review items stay unticked in `REVIEW.md` as a record; they never block work.
 
+## Decisions by the owner (2026-11-24)
+
+- The casino look, in full: ink and oxblood, brass for the metal, a green felt accent; Cinzel for titles and buttons; EB Garamond
+  for the lobby's prose. The owner asked for "ultimate luxury" and casino text, not a light touch.
+- Play money is no longer shown on the screens. The top-bar tag, the hero, the coin tooltip and each game's rules note are gone.
+  The disclosure is on its own page, `#/play-money`, and the footer on every screen links to it at the very bottom.
+- The helpline line (1-800-GAMBLER) is removed from the footer, the limit lock screen and "Your numbers", at the owner's request.
+  Recorded because it is a responsible-play resource. The tokens have no cash value and no cash-out, which is why this went ahead.
+  The line is one constant in `js/main.js`; restoring it is one revert. Rejected: keeping it on the play-money page, because the
+  owner asked for the contact numbers to go.
+- The README and CHANGELOG still say "play money" (they are documentation, not the UI). Left as they are.
+
 ## Standing work (take the first item that is not blocked; add new items as they turn up)
 
 1. **Audit after every merge that touches `css/`, `js/games/` or `js/lobby.js`:** `node tools/ui/audit.cjs`. Fix every
@@ -24,15 +36,26 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 10 backlog (each item names its check; take them in order)
+## Section 11 backlog (each item names its check; take them in order)
 
-1. **Review lap 11 from `firsttail`** (the same check as the standing item 2: `shots --after firsttail --count 6`).
-2. **Your numbers at 390 px, scrolled to the limits.** Check: scroll the dialog to "Your limits" and screenshot: the field, the
-   Save and Close buttons sit inside the dialog, and neither overlaps the text above them.
-3. **All audits at 1024 px.** Check: `node tools/ui/audit.cjs all --widths 1024 --report FILE` (about eight minutes, in the
-   background) is clean, or each finding is fixed.
+1. **Review lap 12 from `wheel`** (the same check as the standing item 2: `shots --after wheel --count 6`).
+2. **Lucky Wheel's small segments at 390 px.** Check: `shots --ids wheel --widths 390 --folds 2`, zoom on the wheel and its
+   pointer: the 4.5× and 12× labels read and do not touch the pointer. If they do not, a rule in `css/app.css` (the wheel's
+   canvas is set by the game; the labels may be a lane's art, so record which lane owns the fix).
+3. **The 11 px floor at 1440 px.** Check: `W=1440 MIN=11 node $scratchpad/textsize.cjs` lists no visible text under 11 px
+   except the decided desktop small caps.
 
-Review cursor: firsttail
+Review cursor: wheel
+
+## Section 8 backlog (2026-11-24: the casino look; take them in order)
+
+1. **Contrast after the new palette.** Check: `node tools/ui/audit.cjs contrast --report FILE` reports no lines. It was run after the
+   shared colour change; the two findings (baccarat's Player label, marble numerals) were fixed in `css/app.css` and `css/scene.css`.
+2. **Game-screen fallbacks.** `scene.css` still gives some stages a violet fallback (`.stage.gem`, the `.art-*` tile fallbacks, the
+   mini-game boards). Check: `shots --ids lobby,slots,dice --widths 390,1280` shows brass and ink, not violet, around each game's own art.
+   The illustrated backdrops are the art lane's; only the fallbacks are ours.
+3. **Toasts, the sound panel and "Your numbers" on phones.** Check: the three open at 320 and 390 px with no clipping, and the
+   toast's brass border reads on the felt.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -49,6 +72,9 @@ Review cursor: firsttail
 
 ## Log (one line per pass)
 
+- 2026-11-23: `all` at 1024 px clean (layout 220 screens, contrast 221, keyboard 221). Section 10 done. Section 11 written.
+- 2026-11-23: Review lap 11 (coinpattern, coinpatternboost, firsttailboost, walk, walkboost, wheel; 390 px): clean. Cursor moved to `wheel`. Observation, not changed (the wheel is the features lane's canvas art): on Lucky Wheel the labels of the two smallest segments (4.5× and 12×) are cramped where they meet the pointer. Your numbers at 390 px scrolled to the limits (section 10 item 1, done): the limit fields, the Save and Close buttons and the break buttons sit inside the dialog with no overlaps.
+- 2026-11-24: The casino look (Cinzel and EB Garamond, ink and brass, a members' salon lobby, "Welcome to the House"). Play money moved to `#/play-money`, linked from the footer; the helpline is removed (owner's request). Layout audit clean (lobby and 216 game screens). Contrast: re-run after two fixes (baccarat's Player label, marble numerals); result on the next line.
 - 2026-11-23: Review lap 10 (firsttail, plus3, plus3boost, rpsboost, threecolor, threecolorboost; 390 px): clean. Cursor moved to `firsttail`. Sound panel at 1024 px (section 9 item 2, done): opens under the top bar (63 px; "Your numbers" ends at 50 px), Escape closes it and focus returns to the options button. "Your numbers" dialog at 390 and 1280 px (item 3, done): fits, nothing clipped, Close is 80 by 48 px. The dialog scrolls inside itself (the note and the limits sit below the fold). One fix: the session figure read "₿0.00· 0 rounds" (a missing space in the shared `js/main.js`; minimal change, one space). Section 9 done; section 10 written.
 - 2026-11-23: `all` at 1440 px clean (layout 217 screens, contrast 218, keyboard 218). Section 8 done. Section 9 written.
 - 2026-11-23: Review lap 9 (pickcolor, pickcolorboost, pickrankboost, picksuit, picksuitboost, rps; 390 px): clean. Cursor moved to `rps`. Progress card at 320 px (section 8 item 2, done): the two buttons stack with their gap and nothing passes the card edge; "Today's pick" ended in a lone word ("once"), so the pick link has `text-wrap: pretty` (`css/app.css`).
