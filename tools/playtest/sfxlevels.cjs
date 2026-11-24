@@ -1,0 +1,59 @@
+// Measures each sound effect's peak level with the music off: each effect in the SFX table is fired once, and the peak of the level
+// meter (getLevel) is kept for 800 ms after it. An effect that saturates the meter (peak 0.9 or more) is too loud; one that barely
+// registers (under 0.02) is too quiet to hear. Serves the repo on a free port for the run only. Usage: node tools/playtest/sfxlevels.cjs
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
+const audio = fs.readFileSync(path.join(ROOT, 'js', 'audio.js'), 'utf8');
+const start = audio.indexOf('const SFX = {');
+const end = audio.indexOf('\n};', start);
+const NAMES = [...audio.slice(start, end).matchAll(/^  ([a-zA-Z_]+)\(/gm)].map((m) => m[1]);
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+  const report = { peaks: {}, tooLoud: [], tooQuiet: [], errors: [] };
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    page.on('pageerror', (e) => report.errors.push(e.message));
+    await page.goto(base + '#/lobby', { waitUntil: 'load' });
+    await page.waitForTimeout(800);
+    report.peaks = await page.evaluate(async (names) => {
+      const A = await import('/js/audio.js');
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      A.setMusic(false);
+      A.setSoundOn(true);
+      await wait(400);
+      const out = {};
+      for (const name of names) {
+        await wait(600); // silence between effects
+        A.sfx(name);
+        let peak = 0; const t0 = performance.now();
+        while (performance.now() - t0 < 800) { peak = Math.max(peak, A.getLevel()); await wait(15); }
+        out[name] = +peak.toFixed(3);
+      }
+      return out;
+    }, NAMES);
+    for (const [name, peak] of Object.entries(report.peaks)) {
+      if (peak >= 0.9) report.tooLoud.push(`${name} ${peak}`);
+      if (peak < 0.02) report.tooQuiet.push(`${name} ${peak}`);
+    }
+    report.ok = report.tooLoud.length === 0 && report.tooQuiet.length === 0 && report.errors.length === 0;
+    console.log(JSON.stringify(report, null, 1));
+    if (!report.ok) process.exitCode = 1;
+  } catch (e) {
+    console.log(JSON.stringify({ fatal: e.message }));
+    process.exitCode = 1;
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});

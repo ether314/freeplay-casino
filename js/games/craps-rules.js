@@ -29,3 +29,5 @@ export function playRound(rollPair) {
 }
 
 export const PASS_LINE_RETURN = 2; // a win returns the stake plus the same again
+/** The boost: a win pays 1.07 to 1, so the return is 2.07 × 244/495 = 102.0364%, the closest two-decimal pay to 102%. */
+export const BOOST_PASS_LINE_RETURN = 2.07;

@@ -111,7 +111,7 @@ function weeklySection() {
     const p = store.weeklyProgress(c);
     const button = h('button', {
       class: 'btn btn-primary pg-weekly-claim',
-      text: p.claimed ? 'Claimed' : `Claim ${c.xp} XP`,
+      text: p.claimed ? 'Claimed' : p.done ? `Claim ${c.xp} XP` : `Claim ${c.xp} XP when met`,
       disabled: !p.done || p.claimed,
       onclick: () => {
         const xp = store.claimWeekly(c);
