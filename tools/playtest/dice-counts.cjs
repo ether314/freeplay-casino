@@ -14,6 +14,7 @@ const root = process.cwd();
 const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, both: 2 };
 const KNOWN = {
   chuckaluck: 'three dice drawn as text glyphs (.ck-mini), not .die elements',
+  chuckaluckboost: 'three dice drawn as text glyphs (.ck-mini), not .die elements (its Boost shares the base art, artChuck)',
   sixsymbols: 'three symbol faces (the game is "six symbols"), not dice',
   sixsymbolsboost: 'three symbol faces (the game is "six symbols"), not dice',
   firsttail: 'the blurb says "up to six coins", a maximum the player picks, so the picture shows one coin',
@@ -30,6 +31,12 @@ server.listen(0, '127.0.0.1', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.goto(base, { waitUntil: 'load' });
   await page.waitForTimeout(1500);
+  // the lobby builds a tile's art when the tile nears the screen (ui lane, section 120): scroll each tile in, then wait for its art
+  const allIds = await page.evaluate(() => [...new Set([...document.querySelectorAll('a.tile[href^="#/"]')].map((x) => x.getAttribute('href').slice(2)))]);
+  for (const id of allIds) {
+    await page.evaluate((id) => { const x = document.querySelector(`a.tile[href="#/${id}"]`); if (x) x.scrollIntoView({ block: 'center' }); }, id);
+    await page.waitForFunction((id) => { const x = document.querySelector(`a.tile[href="#/${id}"]`); return !x || !!x.querySelector('.art'); }, id, { timeout: 3000 }).catch(() => {});
+  }
   const rows = await page.evaluate(() => {
     const seen = new Set(); const out = [];
     for (const t of document.querySelectorAll('a.tile[href^="#/"]')) {
@@ -43,6 +50,8 @@ server.listen(0, '127.0.0.1', async () => {
     }
     return out;
   });
+  // a silent pass with no tiles counted is a failure: the lobby must have built the art on most tiles
+  if (rows.length < 200) { console.log(`only ${rows.length} tiles have art on the lobby; the count did not run`); process.exitCode = 1; }
   const rx = /\b(one|two|three|four|five|six)\s+(dice|die)\b/i;
   let checked = 0, skipped = 0; const bad = [];
   for (const r of rows) {
