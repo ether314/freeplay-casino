@@ -8,6 +8,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On a big win (ten times the bet or more) the WIN counter shows a small heap of gold coins with rubies on top, in its bottom-right corner, rendered in Blender (`tools/assets/gemrush-pile.py`, `assets/machine/coin-pile.webp`). It is kept clear of the amount.
 - Change: `tools/assets/gemrush-pile.py`, `assets/machine/coin-pile.png` and `.webp` (new), `css/scene.css` (the WIN cell's background on a big win), `tools/playtest/gem-rush-machine.cjs` (a check on a forced big win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 498 screens. A person should look (see `REVIEW.md`).
+## Art lane: Gem Rush's WIN amount reads on a dark plate
+
+- The WIN amount's gold digits sat on the bronze glow, and their darker part was close to it: 2.3:1 for the worst glyph pixels (3:1 is the large-text line). A soft dark plate now sits under the digits, so the same win reads 5.0:1 at its worst and 7.1:1 at the median.
+- Change: the WIN cell's first background layer in `css/scene.css` (`.machine-gem-rush .hud-cell.win`). The machine's own pictures are unchanged.
+- Checked: `tools/playtest/machine-readouts.cjs` (new) at 390 and 1280 px after a forced win, and the layout audit of the machine at 320 and 390 px (clean). Not checked: the big-win state, which has its own WIN background, and a tablet width.
+
 ## Art lane: the Blackjack tile's cards are rendered
 
 - The two cards on the Blackjack tile were flat boxes. Each is now a rendered card body with a soft shadow in its margin (`assets/machine/blackjack-card.webp`), with the rank and suit on top as before.
