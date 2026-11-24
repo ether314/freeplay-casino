@@ -18,7 +18,7 @@ OUT = os.path.abspath(argv[0] if argv else 'assets/machine/blackjack-card.png')
 PX = 4                      # render pixels per css px
 W, H = 110, 146             # the picture, in css px (the card 74 x 106 inside it)
 # the outline is a little smaller than the card drawn on the picture: the bevel and the smoothing grow the silhouette by about 3 px (measured on the render: 78 x 109.5 for 74 x 106)
-CARD_W, CARD_H, RADIUS = 70.2, 102.6, 8.5
+CARD_W, CARD_H, RADIUS = 70.2, 105.1, 8.5
 THICK = 2.6                 # half the slab's thickness: the rounded edge's radius
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -86,7 +86,7 @@ pbsdf.inputs['Specular IOR Level'].default_value = 0.5 if 'Specular IOR Level' i
 card.data.materials.append(mat)
 
 # tilted back about its x axis, so the slab's edge reads and the card stands a little away from the viewer
-card.rotation_euler = (math.radians(-9), 0.0, 0.0)  # a small tilt: the edge reads, and the card's height on the picture stays 106 css px
+card.rotation_euler = (math.radians(-16), 0.0, 0.0)  # a tilt of 16 degrees: the edge reads; the outline's height is set so the drawn card stays 106 css px tall (the tilt shortens it)
 card.location = (0.0, 2.0, 0.0)  # the card's centre sits 2 px above the picture's middle (the shadow margin is below it)
 
 # the shadow catcher: a floor behind the card, so only the shadow shows on the transparent backdrop
