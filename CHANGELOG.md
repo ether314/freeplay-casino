@@ -1420,6 +1420,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Marble Race:** a win by the marble you backed throws a burst of coins, a celebration only.
 - **Gem Pairs:** clearing the board throws a burst of coins, a celebration only.
 - **Bingo:** a completed line glows and throws a burst of coins, a celebration only.
+- **Lockpick:** a cracked code glows and throws a burst of coins, a celebration only (points only, as before).
 - **Chip burst:** a win of three to ten times the stake throws a small burst of gold coins from the stage; off with reduced motion.
 - **Big win banner:** the amount sits above the coin shower, so the coins no longer cross it.
 - **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.
