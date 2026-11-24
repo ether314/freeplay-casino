@@ -21,7 +21,7 @@
 //   overflow  the page scrolls sideways (lobby at six widths, each game screen at 320 and 390 px)
 //   tap       a button or link smaller than 44 px on a 390 px phone
 //   gutter    the game column or the lobby's hero sits less than 16 px from a viewport edge, at phone widths up to 533 px
-//   widow     an odds row (.ck-pays, three or more pills) leaves one pill alone on its last row, at phone widths up to 480 px
+//   widow     an odds row (.ck-pays, three or more pills) leaves one pill alone on its last row, at widths up to 768 px
 //   stat      an arcade stat value (.mg-stat strong: Score, Time, Best) wraps onto a second line or is wider than its tile, at phone widths up to 480 px
 //   dialog    "Your numbers" or a Paytable that runs past the screen or clips a cell
 //   error     a page error while a screen loads
@@ -40,7 +40,7 @@ const TAP_WIDTH = 390;
 const MIN_TAP = 44;
 const GUTTER = 16; // the phone side gutter in the goal; the page's side padding is clamp(16px, 3vw, 28px) (css/app.css)
 const GUTTER_MAX_WIDTH = 533; // at 533 px and below, 3vw is under 16px, so the gutter is 16px
-const WIDOW_MAX_WIDTH = 480; // the two-column odds rule (css/app.css) applies at 480 px and below
+const WIDOW_MAX_WIDTH = 768; // the two-column odds rule (css/app.css) applies at 768 px and below
 const STAT_MAX_WIDTH = 480; // the one-line stat value rule (css/app.css) applies at 480 px and below
 const WORKERS = 8;
 const KNOWN_LIMITS = [
