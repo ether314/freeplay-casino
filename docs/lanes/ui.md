@@ -693,7 +693,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    italic, and two more) set `font-display: swap`. Check, as written (kept): each `@font-face` rule in `css/` and `index.html` is listed with its `font-display`
    value; a face without `swap` or `optional` is printed. A fix sets `font-display: swap` on the UI lane's own `@font-face` rules; the count is written here.
 
-## Section 116 backlog (2026-11-24: two settings a player may have on that the page has not been checked under: the light colour scheme and the forced-colours (high contrast) mode; plus one watch item, the 12 px and return-figure counts, re-read after the other lanes act; items 1 and 2 done, item 3 is the watch)
+## Section 116 backlog (2026-11-24: two settings a player may have on that the page has not been checked under: the light colour scheme and the forced-colours (high contrast) mode; plus one watch item, the 12 px and return-figure counts, re-read after the other lanes act; all three done)
 
 1. **DONE 2026-11-24, no change: the page is still dark under a light system setting.** The root already declares `color-scheme: dark`, and the sampled
    background pixels are identical under the light and dark settings (the corner is 36, 15, 21 in both). Check, as written (kept): with `prefers-color-scheme: light` emulated, the lobby and two
@@ -708,7 +708,9 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    two game screens are checked for the number of visible buttons and chips that have no border or outline left after the forced palette is applied. A
    control with neither is printed; a fix is a `forced-colors: active` rule in `css/app.css` that gives the lane's controls a 1px border. The count before
    and after is written here.
-3. **Watch: the counts the other lanes control.** Check, as written: `return-text.cjs --lobby` (the 12 screens whose tile states a return they do not show)
+3. **DONE 2026-11-24, watch read: the counts the other lanes control.** `return-text.cjs --lobby`: 263 tiles, 237 state a return, 0 mismatches, and the
+   same 12 screens state none for their tile (unchanged). `small-text.cjs --below 13`: 48 elements across 15 routes: 30 arcade stat labels (up from 25, from new
+   arcade games; features lane), 14 keno pay pills, 4 blackjack hand labels (games lane). Check, as written (kept): `return-text.cjs --lobby` (the 12 screens whose tile states a return they do not show)
    and `small-text.cjs --below 13` (the 43 elements, in the arcade, keno and blackjack stylesheets) are read again. A count that moved is written here with
    the change that moved it.
 
@@ -1262,6 +1264,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 116 done (light scheme: no change; forced colours: borders added; watch: lobby returns 0 mismatches, 12 unchanged; 12 px text 48 across 15 routes, all in other lanes' files). Section 117 next.
 - 2026-11-24: LOBBY WAS BROKEN ON MAIN for one merge: the games lane's spelling commit (760b4eee) made main.js reference lobby.artColorPair, which lobby.js did not export; every tile failed ('g.art is not a function'). Fixed by a one-line export in js/lobby.js (5105594b). The smoke test (tools/playtest/smoke.cjs) now always opens the lobby, so this would have failed the ship. Games lane: please keep the lobby exports in step with the entries.
 - 2026-11-24: Section 116 items 1 and 2 done: the page stays dark under a light system setting (no change); under forced colours the bare controls went from 266 of 278 on the lobby to 3 (text links), with a border rule in app.css. Item 3 (watch) remains.
 - 2026-11-24: Section 115 done: layout shift 0 to 0.009 on all but Blackjack (0.205, the 3D table's switch, handed on to the games lane); lobby LCP median 800 ms; five of five font faces use swap. Section 116 next.
