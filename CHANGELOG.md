@@ -3,6 +3,11 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the newest games' lobby tiles show their own game
+
+- Triple Pick shows three dice, Pick a Suit two hearts, Pick a Colour two black cards, and Rock Paper Scissors three hands, instead of the two-dice or card-fan pictures they shared. Gem Echo's tile is a clean square of gems, no longer cut off and blurred. Pick a Rank keeps its card fan.
+- Change: four tile functions in `js/lobby.js` and eight one-line tile bindings in `js/main.js` (both shared, announced); a few rules at the end of `css/scene.css`. No game file changed.
+- Checked: lobby contrast at 1280, 390 and 320 px, a screenshot of each new tile, smoke on eight routes, and the layout fingerprints (the lobby and the games that moved on main were refreshed; each was looked at).
 ## Art lane: Gem Rush's stage is graded, and the bezel is checked at phone width
 
 - The crystal stage backdrop has a GIMP grade (`tools/assets/gimp/stage-grade.sh`, applied in place to `assets/machine/stage-gem.png`): a saturation lift so the crystals keep their colour, and a gamma of 0.96 so the centre stays dark. There is no vignette in this pass.
