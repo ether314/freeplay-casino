@@ -5,9 +5,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 ## Art lane: the 3D game tables are sharp on 3x phones
 
-- On a 3x phone the 3D tables (Gem Rush 3D and HD, Vault Rush and its Boost) were drawn at 2x and scaled up, so they looked soft. They are drawn at 3x now: the stage limit is 700,000 device pixels, up from 300,000. The three 358 px tables (Roulette, its Boost and Blackjack) stay at 2x: at 3x they would cost about 2.25 times the pixels of the others, so that is a deliberate trade, and the limit is one number in `js/three-kit.js`.
-- Cost: the tables draw about 2.25 times as many pixels on a 3x phone. This was not measured on a phone; headless rendering cannot say. An old 3x phone is the thing to watch.
-- Checked: `check-sharpness.cjs --dpr=3` across all 260 routes: the four tables are no longer soft, and the three accepted ones are listed. The quick guard run passes all 10 guards. The 2x sweep is unchanged and clean.
+- On a 3x phone the 3D tables (Gem Rush 3D and HD, Vault Rush and its Boost, Roulette and its Boost, Blackjack) were drawn at 2x and scaled up, so they looked soft. They are drawn at 3x now, all seven tables: the stage limit is 1,200,000 device pixels, up from 300,000 (Roulette, its Boost and Blackjack are the 358 px ones). Blackjack's felt was visibly soft by eye at 3x, so it is included. A stage made before its container was laid out kept the 2x fallback for good: the ratio now follows the stage's size at each resize.
+- Cost: each table draws up to about 2.25 times as many pixels on a 3x phone. This was not measured on a phone; headless rendering cannot say. An old 3x phone is the thing to watch.
+- Checked: `check-sharpness.cjs --dpr=3` across all 260 routes: no soft canvas; the Blackjack crop reads crisp by eye. The quick guard run passes all 11 guards. The 2x sweep is unchanged and clean.
 
 ## Art lane: the Gem Rush lobby tile's velvet is sharper on 3x phones
 
@@ -296,6 +296,19 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - A winning Lucky Seven shows a warm gold halo behind it, the same mechanism as the crown's halo and the star's burst. Built with ImageMagick from the existing seven sprite (`tools/assets/gemrush-seven.sh`, `assets/symbols-3d/webp/seven-halo*.webp`). Only the winning sevens switch; a resting seven is unchanged.
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
+
+## UI lane: screen readers announce toasts and the result lines
+
+- A screen reader did not announce the toasts ("+10 XP for ...") or a game's result line ("You win ₿10"). They are announced politely now, without moving focus.
+- **Change:** `js/ui.js` (one live region for the toasts; the shared element helper marks any message or result line as live), `css/app.css` (the region takes no space).
+- **Checked:** the layout audit is clean on Dice, Blackjack, Roulette and the lobby; the lobby loads without page errors.
+
+## UI lane: keyboard players can skip the header, and the filter tabs answer the arrow keys
+
+- A keyboard player used to press Tab fifteen times before reaching the first game. The first control on the page is now "Skip to games", which appears when it has focus; Enter moves to the first game (on a game screen, to the screen itself).
+- The lobby's filter buttons are tabs: Left and Right move between them and select the one reached, and Home and End go to the first and last.
+- **Change:** `index.html` (the skip button), `js/main.js` (its handler), `js/lobby.js` (the arrow keys), `css/app.css` (the skip button's style).
+- **Checked:** the keyboard audit is clean on 257 screens; the layout audit is clean on 256 game screens and the lobby.
 
 ## UI lane: the lobby's tile rays and hero stop turning with reduced motion
 
@@ -1528,6 +1541,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Top Die** and **Top Die Boost** (table, dice): roll three dice and predict the highest face (1 to 6). The chances are 1/216 up to 91/216. Each pick pays the closest two-decimal multiple to 96% (the boost, 102%), so the return differs a little by pick: 95.9259% to 96.0556% on the base and 101.9213% to 102.0370% on the boost. Exact over all 216 rolls (`tools/simulate-topdie.mjs`). Both share one screen (`mountTopDie`), and the pays are in js/games/topdie-math.js. The art is the Dice Roll picture for now.
 - **Blackjack** (table, cards): each hand is now dealt from a fresh six-deck shoe, instead of one shoe that is reshuffled when it runs low. The old shoe made the return depend on the cards left, so no exact figure existed. The return under the suggested chart (basic strategy without splits) is 99.0993%, exact (`tools/simulate-blackjack.mjs`, which also has a Monte Carlo cross-check). The README said "about 99%". The rules and the chart are in js/games/blackjack-rules.js.
 - **Blackjack Boost** (table, cards): naturals pay 2.2 to 1 instead of 3 to 2, for 101.9892% under the same chart (the closest two-decimal pay to 102%). The table is shared (`mountBlackjack`).
+- **Vault Rush** and **Vault Rush Boost** (slots): the Hold & Win figures are exact now, not a simulation. The base returns 99.0499% (lines 67.5139%, Hold & Win 31.5361%) and the boost 102.0880% (lines 69.5617%, Hold & Win 32.5263%). The respin chain is solved exactly from the coins on the grid, and the line pays from the reel strips (`tools/simulate-holdwin.mjs`, which also runs a four-million-spin cross-check). The old figure of ±0.1 points was too tight: that run size has a standard error of about 0.5 points. The boost scale now lives in holdwin-math.js (`BOOST_SCALE`).
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).

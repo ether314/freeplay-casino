@@ -101,6 +101,11 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .link { background: none; border: 0; color: var(--gold2); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- top bar ---------- */
+/* the toasts' live region: no box of its own, so the toasts lay out as they did (section 109) */
+.live-region { display: contents; }
+/* the skip link is the first control on the page: off screen until a keyboard player reaches it (section 108) */
+.skip-link { position: absolute; left: 8px; top: -60px; z-index: 100; min-height: 44px; display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 10px; background: #f6d46a; color: #1a0f08; font: 800 15px/1.2 var(--display, sans-serif); text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,0.5); }
+.skip-link:focus { top: 8px; outline: 3px solid #fff; outline-offset: 2px; }
 .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; padding: 10px clamp(16px, 3vw, 28px); background: linear-gradient(180deg, rgba(38, 18, 24, 0.96), rgba(12, 6, 9, 0.94)); backdrop-filter: blur(12px); border-bottom: 1px solid transparent; border-image: linear-gradient(90deg, transparent, #8c5b14 15%, #f4d686 50%, #8c5b14 85%, transparent) 1; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
 .brand { display: flex; align-items: center; gap: 10px; }
 .crown-ico { width: 34px; height: 34px; color: var(--gold); filter: drop-shadow(0 0 8px rgba(247, 201, 72, 0.7)); }
