@@ -38,7 +38,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 45 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 46 from `fourfacesboost`'s printed successor** (the same check as the standing item 2: `shots --after smalldoublesboost --count 6` is done; take the next lap from the cursor below).
+1. **Review lap 46 after the cursor** (the same check as the standing item 2: `shots --after fourfacesboost --count 6`; the cursor is the last game covered).
 2. **Full audit at 390 px after the face-tab gap.** Check: `node tools/ui/audit.cjs all --widths 390 --report FILE` is clean.
 3. **Picture spacing across the dice and coin games.** Check: `tabgap.cjs`-style measurement (`$scratchpad`) shows a 10 px gap above and below each picture in the six mode games and the four face games.
 
