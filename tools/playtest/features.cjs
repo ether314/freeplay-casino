@@ -1288,6 +1288,19 @@ const scenarios = {
     t.check('before any play there is no Continue line', (await fresh.locator('.arcade-continue').count()) === 0);
   },
 
+  async arcadeachs(t) {
+    // The Arcade page says how many achievements are unlocked, and the line links to the Progress page.
+    const page = await t.page({ seed: { achievements: { 'first-round': 1700000000000, 'first-win': 1700000000000, 'big-hit': 1700000000000 } } });
+    await open(page, t.base, '#/arcade');
+    const link = page.locator('.arcade-achs a');
+    const text = ((await link.textContent()) || '').trim();
+    t.check('three unlocks show as "3 of N achievements"', /^3 of \d+ achievements$/.test(text) && Number(text.match(/of (\d+)/)[1]) >= 26, text);
+    t.check('the line links to the Progress page', (await link.getAttribute('href')) === '#/progress');
+    await link.click();
+    await page.waitForTimeout(300);
+    t.check('following it opens the Progress page', (await page.locator('.pg-achs').count()) === 1);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
