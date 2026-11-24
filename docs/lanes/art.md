@@ -193,7 +193,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 320 px: the five picks wrap onto two rows, and the track and finish line read clearly. The track is empty before the race, the games-lane note already in REVIEW.md. Decision: keep the Marble Race at 320 px.)
 - [x] (done 2026-11-24, by eye at 1280 px: the 1.00x scene sits above the controls, and the auto cash-out row fits on one line, so the wrap in REVIEW.md is a phone-width matter only. Decision: keep the Crash screen at 1280 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the stat cards and the Start card read, but "0 perfect" fills its box so tightly that it touches the right edge. The same stat box is in the features lane's REVIEW.md note (Gem Pairs), with this case added. Decision: keep the picture; the fix is theirs.)
-- [ ] Quick Draw at 320 px, by eye: the start card and the stat cards at the narrowest width (`tools/ui/audit.cjs shots --ids reaction --widths 320 --count 1`). Read the stat values and the card, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 320 px: the three stat cards fit, and the Start card and its rules read clearly. Decision: keep Quick Draw at 320 px.)
 - [ ] Bingo at 320 px, by eye: the B I N G O card and the called-ball area at the narrowest width (`tools/ui/audit.cjs shots --ids bingo --widths 320 --count 1`). Read the card's numbers and the ball, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
