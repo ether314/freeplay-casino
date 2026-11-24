@@ -347,6 +347,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `js/lobby.js` (the tile symbols are `loading="lazy"`).
 - **Checked:** the layout audit is clean on the lobby and the slot screen.
 
+## UI lane: the lobby shows its tiles again
+
+- For one merge the lobby showed no games at all: the Pick a Color entries used a renamed picture helper that the lobby did not export. The helper is exported under both names now, and the smoke test checks the lobby on every run.
+- **Change:** `js/lobby.js` (one export), `tools/playtest/smoke.cjs` (the lobby is always one of the routes it opens).
+- **Checked:** the lobby shows 263 tiles with no page errors; the Pick a Color screens pass the layout check.
+
 ## UI lane: the browser tab names the game
 
 - Every game's tab (and its bookmark or history entry) said only "Freeplay". It now says the game's name, for example "Dice Roll · Freeplay", and the pages say "Your numbers · Freeplay", "Arcade · Freeplay" or "Play money · Freeplay".
