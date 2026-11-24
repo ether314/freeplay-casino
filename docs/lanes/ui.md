@@ -1496,7 +1496,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 1. **Review lap at 390 px from `strike`.** DONE 2026-11-24 (dig, gem3d, lockpick, memory, slots, vaultrush): one fault, fixed. Gem Pairs' Score value "120 of 120" ran 8 to 13px past its tile at 320 and 390px (measured with a Range; the element box hid it). The phone stat value is 4.1vw now and the tile's side padding 2px (`css/app.css`); no arcade stat value runs past its tile at 320, 360, 390 or 480px, and the layout audit is clean on the nine arcade routes. The printed cursor is `vaultrush`. Check, as written: `shots --after strike --count 6 --widths 390 --out <scratchpad>/lap110`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from `vaultrush`.** DONE 2026-11-24 (blackjack, blackjackboost, diceclimb, diceclimbboost, sumtoten, sumtotenboost): clean. The printed cursor is `sumtotenboost`. Check, as written: the same bar at desktop width, with the same measures first.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 30 (a shared stylesheet changed in it: `css/app.css`); run now.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). DONE 2026-11-24 after laps 30 (with the Gem Pairs stat fix in `css/app.css`): ALL clean on the settled tree (layout 278 screens, contrast 560, keyboard 279; DONE exit=0), run alone with one wait for its exit.
 
 ## Laps backlog 29 (2026-11-24: the laps continue from `walk`, the cursor the last desktop lap printed; take them in order)
 
@@ -1585,6 +1585,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Log (one line per pass)
 
+- 2026-11-24: full audit alone after laps 30 and the Gem Pairs stat fix: ALL clean (layout 278, contrast 560, keyboard 279; DONE exit=0). Laps backlog 31 is next, from `sumtotenboost`.
 - 2026-11-24: laps 30 item 1 done: the phone lap from strike (six screens; one fault: Gem Pairs' Score "120 of 120" ran past its tile at phone widths, measured with a Range; fixed in css/app.css, the stat value is 4.1vw and the tile padding 2px; printed cursor vaultrush). Item 2 (the desktop lap from vaultrush) is next.
 - 2026-11-24: full audit alone after laps 29: ALL clean (layout 278, contrast 560, keyboard 279; DONE exit=0). Laps backlog 30 is next, from `strike`.
 - 2026-11-24: Laps backlog 30 item 2 done: the 1280 px lap from `vaultrush` (blackjack, blackjackboost, diceclimb, diceclimbboost, sumtoten, sumtotenboost): clean, no change; printed cursor `sumtotenboost`. Item 3 (a full `audit all` alone) runs next, in the background.
