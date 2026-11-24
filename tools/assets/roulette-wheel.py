@@ -119,8 +119,8 @@ scene.cycles.samples = 128
 scene.cycles.use_denoising = False
 # Standard, not AgX: AgX would bleach the reds toward pink
 scene.view_settings.view_transform = 'Standard'
-scene.render.resolution_x = 384
-scene.render.resolution_y = 384
+scene.render.resolution_x = 576  # 180 css px at 3x is 540 device px: 576 keeps the render at or above the device size
+scene.render.resolution_y = 576
 scene.render.resolution_percentage = 100
 scene.render.film_transparent = True
 scene.render.image_settings.file_format = 'PNG'
