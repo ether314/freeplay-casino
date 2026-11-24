@@ -65,7 +65,7 @@ export const artGirls = () => {
 };
 export const artDragonTiger = () => h('div', { class: 'art art-dragontiger' }, h('div', { class: 'art-rays' }), h('div', { class: 'dt-tile' }, h('div', { class: 'dt-mini red tilt-l', text: 'Q' }), h('div', { class: 'dt-mini tilt-r', text: 'K' })));
 export const artChuck = () => h('div', { class: 'art art-chuck' }, h('div', { class: 'art-rays' }), h('div', { class: 'ck-tile' }, h('div', { class: 'ck-mini tilt-l', text: '⚄' }), h('div', { class: 'ck-mini', text: '⚂' }), h('div', { class: 'ck-mini tilt-r', text: '⚅' })));
-export const artHorses = () => h('div', { class: 'art art-horses' }, h('div', { class: 'art-rays' }), h('div', { class: 'hr-tile' }, ['#ff5d6c', '#ffd24a', '#22d283', '#7be8ff'].map((c) => h('span', { style: `background:${c};margin-left:${Math.floor(Math.random() * 40)}px` }))));
+export const artHorses = () => h('div', { class: 'art art-horses' }, h('div', { class: 'art-rays' }), h('div', { class: 'hr-tile' }, ['#ff5d6c', '#ffd24a', '#22d283', '#7be8ff', '#b07aff', '#ff9ac8'].map((c) => h('span', { style: `background:${c};margin-left:${Math.floor(Math.random() * 40)}px` }))));
 export const artBaccarat = () => h('div', { class: 'art art-baccarat' }, h('div', { class: 'art-rays' }), h('div', { class: 'bac-tile' }, h('div', { class: 'bac-mini tilt-l', text: '9' }), h('div', { class: 'bac-mini red tilt-r', text: '8' })));
 export const artGemStack = () => h('div', { class: 'art art-gemstack' }, h('div', { class: 'art-rays' }), h('div', { class: 'gs-mini' }, h('span'), h('span'), h('span')));
 export const artCoinPusher = () => h('div', { class: 'art art-coinpusher' }, h('div', { class: 'art-rays' }), h('div', { class: 'cp-shelf' }, h('span'), h('span'), h('span'), h('i')));

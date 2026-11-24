@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Horse Race tile shows its six horses
+
+- The Horse Race tile showed four runners while its blurb says six. The tile shows all six now, each in its own colour.
+- Change: `js/lobby.js` (the lobby tile's runner list, one line, announced), `css/scene.css` (the tile's six runner rules).
+- Checked: the tile sweep is clean at 320, 390, 849 and 1280 px; the layout audit of both Horse Race routes is clean at 320 and 390 px.
+
 ## Art lane: the lobby's symbols and dice stay whole between 481 and 849 px
 
 - On a lobby tile at about 849 px wide, the Gem Rush tile's outer gems and the Six Count tile's outer dice were cut at the picture's edges. The symbols and dice now scale to the picture when it is narrow, and the picture is whole.
