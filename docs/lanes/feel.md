@@ -719,8 +719,10 @@ Open, in order:
     every five levels; the `stop` thud is gone from the landing (`js/games/gemstack.js`, one line, games lane). Three `feelcover.cjs` runs: coin and
     chime-free win glows (8 to 10 each), no gaps. The sound is for the listening review.
 
-155. OPEN: fourfacesboost is driven reliably. It flagged once (no sound, no glow) in a full run and passed on a rerun. Read its controls, add the
-    step it needs, and run it three times. Check: three passing runs of `feelcover.cjs` on fourfacesboost.
+155. DONE (2026-11-23): fourfacesboost is driven reliably. Its controls are the die faces (⚀ to ⚅) and a Roll button: the driver now picks one face
+    per round, cycling through all six, before the roll. Three runs pass, with a win or a loss each time (a random roll: four wins and four
+    losses in one run, eight glows each).
+
 156. OPEN: the feel notes name what is still open. Keep the State section's "Open" list in line with the backlog: items 83, 94 and any added after
     them. Check: every OPEN item in the Backlog appears in the State section, and no finished item does.
 
