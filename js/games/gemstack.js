@@ -4,6 +4,7 @@
 // Physics: Matter.js 0.20.0 (MIT), self-hosted in assets/vendor/matter/ and loaded the first time this screen opens.
 import { h, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
+import { resultGlow } from '../fx.js';
 import { loadMatter } from '../physics.js';
 import { paintBackdrop } from '../backdrop.js';
 
@@ -167,6 +168,7 @@ export function mount(root) {
     scoreEl.textContent = String(score);
     spark(b.position.x, b.position.y, c, 14);
     sfx(score % 5 === 0 ? 'chime' : 'stop');
+    resultGlow(root, 2, 1); // a block that lands raises the tower a level: a win glow (one line, games lane)
     if (perfect) {
       popups.push({ text: 'Perfect!', x: b.position.x, y: b.position.y - BLOCK_H, life: 1 });
       sfx('coin');
