@@ -272,10 +272,12 @@ Review cursor: overunder
 
 ## Section 32 backlog (2026-11-24: the review lap continues from `hilo`; take them in order)
 
-1. **Review lap at 390 px from `hilo`.** Check: `shots --after hilo --count 6 --widths 390` gives six screens; each first screen is
-   looked at, and any clipped control, lone-word plaque or misplaced button is fixed (with a measurement) or recorded here.
-2. **Review lap at 1280 px from the printed cursor of item 1.** Check: the same six, at desktop width, first screens and the `-2`
-   screens below the fold; the same bar as item 1.
+1. **Review lap at 390 px from `hilo`.** DONE 2026-11-24 (six screens: high-low boost, mines, plinko, plinko boost, scratch card, scratch
+   card boost). Two faults fixed: (a) Mines' three mine counts sat on a two-column grid, leaving "10 mines" alone on its row: a row of
+   three choices is three columns now (`css/scene.css`, `:has`); each label is one line at 320 and 390 px; (b) the High-Low Deal row
+   touched the table: 12px above it now. The rest is clean. The printed cursor was `mines`; the screens ran to `scratchboost`, so the
+   review cursor is `scratchboost`.
+2. **Review lap at 1280 px from `scratchboost`.** Check: `shots --after scratchboost --count 6 --widths 1280`; the same bar as item 1.
 3. **The lobby's tile blurbs at 768 and 1024 px.** Check: no blurb ends on one word (the Range measure, as in Section 20 item 1) at
    either width, and no tile's ENTER button leaves its tile (measured).
 
@@ -294,6 +296,7 @@ Review cursor: overunder
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 32 item 1 done: the 390 px lap from hilo (six screens). Fixed: Mines' three mine counts on three columns (no lone "10 mines"), and a 12px gap above the High-Low Deal row. Layout audit clean on 246 game screens and the lobby. Review cursor is scratchboost.
 - 2026-11-24: Section 31 done: the below-the-fold screens of the six sins are clean; the 390 px lap from gluttony (six screens) found two faults, both fixed: the Gem Rush 3D HD plaque's lone "HD" (now balanced) and High-Low's Deal button on the left of the table (now centred, measured). The progress card's level is in Cinzel (decided). Layout audit clean on 244 game screens and the lobby. Section 32 written (the lap continues from hilo).
 - 2026-11-24: Section 30 done: a review lap of the six Seven Sins machines at 1280 px (first screens; plaques centred, nothing clipped); the tile frames and the phone lobby checked by eye. Section 31 written (the rest of the lap at 1280 and 390 px, and one decision about the progress card's heading).
 - 2026-11-24: Section 29 done with no change: game notes 13 px and 2+ words on five games at 320 px; HUD labels 12 px on one line; chip values 16 px and unclipped. Section 30 written (a review lap at 1280 px from vaultboost, the tile frames, the phone lobby).
