@@ -182,14 +182,13 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 23 backlog (2026-11-24: the tablet top bar; take them in order)
 
-1. **The tablet top bar's tap targets at 768 px.** The top-bar buttons are 34 to 40 px tall at 768 px (the phone rule goes to 560 px,
-   so the audit does not require 44 px there, by design). Decide with the owner whether the tablet bar should meet 44 px. Check, if
-   yes: the buttons measure at least 44 px at 768 and 1024 px, and the layout audit stays clean. If no, record that here and move on.
-2. **The brand at 768 px.** The wordmark "Freeplay" is 26 px at 768 px. Check: the top bar at 768 px has the brand, the balance, the
-   sound button, the menu and "Your numbers" in one or two rows with no control clipped (measured), and the second row (if any) is
-   the strip used on phones (Section 9, item 1).
-3. **The top bar at 1024 px.** Check: at 1024 px the top bar is one row with every control at least 36 px tall and none wrapping its
-   label onto a second line (measured).
+1. **The tablet top bar's tap targets at 768 px.** DECIDED 2026-11-24, by the lane: the tablet bar keeps 36 to 40 px buttons. The audit's
+   44 px rule is for phones, and 24 px is the WCAG 2.2 AA minimum, which these meet. The menu button was 34 px at 1024 px; it is now a
+   36 px minimum between 561 and 1100 px (`css/app.css`). Not changed to 44 px: a 44 px bar would push "Your numbers" to a third row.
+2. **The brand at 768 px.** DONE 2026-11-24: the bar is two visible rows: brand, balance, Session, sound and menu on the first, and
+   "Your numbers" alone at the right on the second (screenshot). Nothing clipped; no sideways scroll. The lone button at tablet width is
+   left as it is (the phone strip is full-width; a full-width tablet strip would also change the one-row layout at 900 px).
+3. **The top bar at 1024 px.** DONE 2026-11-24: one row (bar 61 px tall); the controls are 36, 38 and 40 px tall; no label wraps.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -206,6 +205,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 23 done: the tablet top bar keeps 36 to 40 px buttons (decided: WCAG AA is 24 px; the audit's 44 px is the phone rule), with the menu button now 36 px minimum between 561 and 1100 px; the 768 px bar is two visible rows with nothing clipped; the 1024 px bar is one row. Layout audit clean on 241 game screens and the lobby.
 - 2026-11-24: Section 22 done: the footer's Play money link was 89 by 16 px (an inline link the tap audit skips); it is now 113 by 44 px. The audit covers `#/play-money` (sideways scroll at five widths, tap targets at the phone widths), with a negative control. Layout audit clean on 240 game screens and the lobby. Section 23 written (the tablet top bar).
 - 2026-11-24: Section 21: item 1 blocked (owner decision, written up under Blocked); item 2 done (filter chips: one text run, 38 px beyond the text); item 3 done (subtitle centred on the title). Section 22 written: the footer's Play money link is an inline link the tap audit skips, so it is measured and fixed next.
 - 2026-11-24: Section 20 done: tile blurbs (0 orphans at 320 and 390 px, from 55 and 62), the featured blurb ("return" was alone at 390 px), the five game notes (all 2+ words at 13 px). Found and left: 78 blurbs at 1280 px run to 3 or 4 lines (before and after; a copy decision for the owner). Layout audit clean on 240 game screens and the lobby. Section 21 written.

@@ -712,3 +712,6 @@ body .hr-track .hr-lane .hr-horse { font-size: 12px; }
 
 /* "The Gaming Floor" fits one line at 320 and 360 px at 22px; at 26px "Floor" was left alone on a second line at 320 px */
 @media (max-width: 360px) { .section-title { font-size: 22px; letter-spacing: 0.08em; } }
+
+/* tablets and small laptops: the top bar's buttons are at least 36px tall (they were 34px for the menu button at 1024 px) */
+@media (min-width: 561px) and (max-width: 1100px) { .topbar .icon-btn { min-height: 36px; } }
