@@ -247,6 +247,9 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 1280 px: the step track fits on one row with its two edges, and the picks, the stakes and the Walk button read clearly. The wrap in REVIEW.md is phone-width only. Decision: keep Edge Walk at 1280 px.)
 - [x] (done 2026-11-24, by eye at 1280 px: the five picks, the gold-railed track and the finish line read clearly. The track is empty before the race, the games-lane note already in REVIEW.md. Decision: keep the Marble Race at 1280 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the three stat cards, the Start card and the rules read clearly, with the gauge behind. Decision: keep High Striker at 320 px.)
+- [x] (done 2026-11-24, by eye at 320 px: the three stat cards fit (including "0 of 204"), and the Start card and rules read clearly. Decision: keep Gem Echo at 320 px.)
+- [x] (done 2026-11-24, by eye at 1280 px: the goal, the keeper, the ball on the spot and the pitch read clearly, and the text sits below. Decision: keep the Penalty Shootout at 1280 px.)
+- [x] (done 2026-11-24, by eye at 1280 px: the three stat cards, the Start card and the rules read clearly and sit centred. Decision: keep Gem Dig at 1280 px.)
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
