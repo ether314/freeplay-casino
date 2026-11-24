@@ -64,6 +64,7 @@ import * as baccarat from './games/baccarat.js';
 import * as gemstack from './games/gemstack.js';
 import * as coinpusher from './games/coinpusher.js';
 import * as craps from './games/craps.js';
+import * as crapsBoost from './games/craps-boost.js';
 import * as gembreaker from './games/gembreaker.js';
 import * as threecard from './games/threecard.js';
 import * as pachinko from './games/pachinko.js';
@@ -288,6 +289,7 @@ const GAMES = [
   { id: 'threecard', name: 'Three Card Poker', cat: 'table', blurb: 'Ante, then play or fold · ante bonus · 98% return', mod: threecard, art: lobby.artThreeCard },
   { id: 'sicbo', name: 'Sic Bo', cat: 'table', blurb: 'Three dice · small, big or a single number · 97% return', mod: sicbo, art: lobby.artSicBo },
   { id: 'craps', name: 'Craps', cat: 'table', blurb: 'Pass line · come-out and point · 98.6% return', mod: craps, art: lobby.artCraps },
+  { id: 'crapsboost', name: 'Craps Boost', cat: 'bonus', blurb: 'Player-favored · pass line · 102% return', mod: crapsBoost, art: lobby.artCraps },
   { id: 'gemstack', name: 'Gem Stack', cat: 'arcade', blurb: 'Free play · no tokens · stack the gems', mod: gemstack, art: lobby.artGemStack },
   { id: 'gembreaker', name: 'Gem Breaker', cat: 'arcade', blurb: 'Free play · breakout · break the gems', mod: gembreaker, art: lobby.artGemBreaker },
   { id: 'bingo', name: 'Bingo', cat: 'arcade', blurb: 'Free play · call the balls · complete a line', mod: bingo, art: lobby.artBingo },
@@ -517,6 +519,7 @@ TRACK_FOR.baccarat = 'banker';
 TRACK_FOR.gemstack = 'arcade';
 TRACK_FOR.coinpusher = 'arcade';
 TRACK_FOR.craps = 'lounge';
+TRACK_FOR.crapsboost = 'lounge';
 TRACK_FOR.gembreaker = 'arcade';
 TRACK_FOR.threecard = 'lounge';
 TRACK_FOR.pachinko = 'gem';
