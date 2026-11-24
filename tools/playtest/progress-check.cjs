@@ -17,7 +17,15 @@ globalThis.localStorage = {
   setItem: (k, v) => void mem.set(k, String(v)),
   removeItem: (k) => void mem.delete(k),
 };
-globalThis.window = { addEventListener() {} }; // store.js saves on pagehide
+globalThis.window = { addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }) }; // store.js saves on pagehide
+// achievements.js imports ui.js, which reads the DOM when it loads. This stub lets it load; nothing here draws.
+const domStub = new Proxy(function () {}, {
+  get: (t, p) => (p === Symbol.toPrimitive ? () => '' : p === 'then' ? undefined : domStub),
+  apply: () => domStub,
+  construct: () => domStub,
+  set: () => true,
+});
+globalThis.document = domStub;
 
 let loads = 0;
 // Each import is a fresh copy of store.js, which reads the save when it loads, as a page load does.
@@ -682,6 +690,56 @@ async function main() {
     'the Arcade sort and settings survive a reload; an invalid value is dropped on load',
     prefsOk,
     JSON.stringify({ sort: reloadedPrefs.arcadeSort, settings: reloadedPrefs.settings, invalid: { sort: invalid.arcadeSort, settings: invalid.settings } }),
+  );
+
+  // 34. The achievement table: unique ids, whole XP of zero or more, a test that returns a boolean on a fresh save,
+  // and a group for every achievement (groupOf is never 'Other').
+  const achievements = await import(pathToFileURL(path.join(JS, 'features', 'achievements.js')).href);
+  const table = achievements.ACHIEVEMENTS;
+  const ids = table.map((a) => a.id);
+  const tableProblems = [];
+  if (new Set(ids).size !== ids.length) tableProblems.push('duplicate ids');
+  for (const a of table) {
+    if (!Number.isInteger(a.xp) || a.xp < 0) tableProblems.push(`${a.id}: xp ${a.xp}`);
+    let testOk = false;
+    try {
+      testOk = typeof a.test === 'function' && typeof a.test(fresh) === 'boolean';
+    } catch {
+      testOk = false;
+    }
+    if (!testOk) tableProblems.push(`${a.id}: test`);
+    if (achievements.groupOf(a.id) === 'Other') tableProblems.push(`${a.id}: no group`);
+  }
+  check(
+    'the achievement table is complete: unique ids, whole XP, a boolean test, and a group for each',
+    tableProblems.length === 0,
+    tableProblems.slice(0, 5).join('; '),
+  );
+
+  // 35. Level titles: every level from 1 to 60 has a title, and the title thresholds rise from level 1.
+  const levels = await import(pathToFileURL(path.join(JS, 'features', 'levels.js')).href);
+  const untitled = [];
+  for (let L = 1; L <= 60; L++) {
+    const title = levels.levelTitle(L);
+    if (typeof title !== 'string' || title.trim() === '') untitled.push(L);
+  }
+  const thresholds = levels.LEVEL_TITLES.map(([level]) => level);
+  const risingFromOne = thresholds[0] === 1 && thresholds.every((v, i) => i === 0 || v > thresholds[i - 1]);
+  check(
+    'every level from 1 to 60 has a title, and the thresholds rise from level 1',
+    untitled.length === 0 && risingFromOne,
+    `untitled: ${untitled.slice(0, 5).join(', ')}; thresholds: ${thresholds.join(', ')}`,
+  );
+
+  // 36. Every pick game is an arcade game with a name and a blurb, so the pick line can name it.
+  const arcadeMod = await import(pathToFileURL(path.join(JS, 'features', 'arcade.js')).href);
+  const arcadeIds = new Set(arcadeMod.ARCADE_GAMES.map((g) => g.id));
+  const notArcade = pickModule.PICK_IDS.filter((id) => !arcadeIds.has(id));
+  const unnamed = arcadeMod.ARCADE_GAMES.filter((g) => !g.name || !g.blurb).map((g) => g.id);
+  check(
+    'every pick game is an arcade game with a name and a blurb',
+    notArcade.length === 0 && unnamed.length === 0,
+    `not arcade: ${notArcade.join(', ')}; unnamed: ${unnamed.join(', ')}`,
   );
 
   console.log(`\n${count - failed} of ${count} checks passed.`);

@@ -63,10 +63,9 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Achievement table check.** Every achievement has a unique id, a non-negative XP, a `test` that returns a boolean on a
-      fresh state, and belongs to exactly one group in `GROUPS`. Check: `progress-check.cjs` reads `ACHIEVEMENTS` and `GROUPS`
-      from `js/features/achievements.js` (if that module loads in Node; if not, the check says so and the item moves to Blocked).
-      No screen change.
+- [ ] **Week calendar check.** `weekStart` is the Monday for every day of 2026, `daysLeftInWeek` counts 7 on a Monday and 1 on a
+      Sunday, and `nextWeekStart` is seven days after `weekStart`. Check: `progress-check.cjs` loops over the year's days in
+      `js/features/weekly.js`. No screen change.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
@@ -171,6 +170,15 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Level title and pick list checks (no game change, shipped with the week item's commit): `progress-check.cjs` (36 checks, all
+  passing). Every level from 1 to 60 has a title, and the thresholds rise from level 1. Every pick game is an arcade game with a
+  name and a blurb. Proved on purpose: a title threshold moved from 1 to 2 failed the level check; a pick game renamed out of the
+  arcade list failed the pick check (35 of 36 each). The files were restored from git.
+- Achievement table check (no game change): `progress-check.cjs` (34 checks, all passing). Every achievement has a unique id, a
+  whole XP of zero or more, a `test` that returns a boolean on a fresh save, and a group (`groupOf` is never `Other`).
+  `achievements.js` imports `ui.js`, which reads the DOM when it loads, so the check gives Node a minimal `document` stub; nothing
+  draws. Proved on purpose: sending every achievement to `Other` failed the check (33 of 34). `achievements.js` was restored
+  from git.
 - Daily challenge and settings checks (no game change): `progress-check.cjs` (33 checks, all passing). The daily challenge is
   ready at ten rounds in one day and pays its XP once a day. The Arcade sort and the mini-game settings survive a reload, and an
   invalid value is dropped on load. Proved on purpose: a challenge with no round count failed (32 of 33), and a settings value
