@@ -26,6 +26,7 @@ export function scoreFor(attempts) {
 export function mount(root, ctx) {
   const fr = frame({
     title: 'Gem Pairs',
+    timeLabel: 'Attempts',
     rules: 'Find the eight matching pairs. Each attempt costs a little, so fewer attempts score more. The top score is 120. With the keyboard, Tab to a card and press Enter.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
