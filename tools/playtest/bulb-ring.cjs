@@ -6,7 +6,7 @@
 // Usage: node tools/playtest/bulb-ring.cjs [--shots DIR]   (run from the repo root; --shots also writes each screenshot to DIR)
 // Exit 0 when every check passes at every width, 1 with the failed checks listed otherwise.
 //
-// Checks, at 390, 410, 420, 430, 480, 520, 560, 599, 600, 768 and 1280 px:
+// Checks, at 320, 390, 410, 420, 430, 480, 520, 560, 599, 600, 768, 1024, 1280, 1440 and 1920 px:
 //   1. the ring uses the picture for its width (narrow below WIDE_FROM px, wide from WIDE_FROM px, as in css/motion.css)
 //   2. the ring's box and the picture's box differ in aspect by at most 10 % (the picture is stretched to the ring; see STRETCH_LIMIT)
 //   3. the straight-edge bulbs' centres lie at least 2 px outside the gold frame's outer edge, so at most 1 px of a bulb's
@@ -31,7 +31,8 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 });
 
-const WIDTHS = [390, 410, 420, 430, 480, 520, 560, 599, 600, 768, 1280];
+// 320 px is the narrowest width the lobby supports; 1024 to 1920 px are the desktop widths (the cabinet's own size is capped, so the ring must hold there too)
+const WIDTHS = [320, 390, 410, 420, 430, 480, 520, 560, 599, 600, 768, 1024, 1280, 1440, 1920];
 // the viewport width from which the wide picture is drawn: must match the min-width in css/motion.css. Chosen where the narrow
 // picture's bulbs stop sitting 2 px outside the frame (measured: 3.0 px at 390, 1.6 px at 430)
 const WIDE_FROM = 410;
