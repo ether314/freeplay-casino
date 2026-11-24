@@ -164,6 +164,8 @@ of a few minutes.
   finding. It takes about eight minutes, so run it in the background, then read the report file.
 - `node tools/ui/audit.cjs keyboard --report FILE` presses Tab through every screen at 1280 px and reports any visible
   control that Tab never reaches, and any focused control with no outline (about two minutes; run it in the background).
+- `node tools/ui/picture-gap.cjs [--min 10]` measures the gap above and below each game's picture at 390 px on every route
+  that has one, and exits 1 when any is closer than `--min` px. It is a measurement, not part of `all`; it takes about a minute.
 
 ### What still needs a person
 
