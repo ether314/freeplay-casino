@@ -146,6 +146,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(tensionPlayed, 'the riser (tension) plays with it');
     const middle = await page.$$eval('.machine-gem-rush .strip', (strips) => strips.slice(0, 3).map((st) => st.children[2]?.alt || ''));
     check(middle.every((alt) => alt === 'Lucky 7'), `the three sevens land on the middle line (${middle.join(' | ')})`);
+    const sevenHalo = await page.$$eval('.machine-gem-rush .strip img[data-sym="seven"]', (imgs) => imgs.filter((i) => (i.getAttribute('src') || '').includes('seven-halo')).length);
+    check(sevenHalo > 0, `the winning sevens show the Lucky Seven halo (${sevenHalo} cells)`);
     check((await page.$('.machine-gem-rush .cabinet.anticipate')) === null, 'the anticipation cue clears when the spin ends');
 
     // 2e. the crown wild: three crowns across the first three drums on the middle line pay, and the winning crowns show the haloed picture

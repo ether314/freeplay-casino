@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's winning Lucky Sevens have a warm halo
+
+- A winning Lucky Seven shows a warm gold halo behind it, the same mechanism as the crown's halo and the star's burst. Built with ImageMagick from the existing seven sprite (`tools/assets/gemrush-seven.sh`, `assets/symbols-3d/webp/seven-halo*.webp`). Only the winning sevens switch; a resting seven is unchanged.
+- Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
+
 ## UI lane: the casino look, and play money on its own page
 
 - **Type:** Cinzel (600 and 700) replaces Lilita One for titles, buttons, the brand and the balance plaque. EB Garamond sets the lobby's prose, the lede in italic. Lilita One stays only for the canvas lettering in blackjack, pachinko and marbles.
@@ -1637,6 +1643,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Continue on the Arcade page:** a line under "Try next" links to the mini-game you played last, with its best ("Continue: Gem Dig · best 90"), as the lobby card does. Checked by `features.cjs` (arcadecontinue: the line names the game and its best and links to it; none before any play).
 - **Achievement count on the Arcade page:** the Arcade page says how many achievements are unlocked ("3 of 26 achievements") and links to the Progress page. Checked by `features.cjs` (arcadeachs: three seeded unlocks show; the link opens the Progress page).
 - **Lockpick guesses on the Arcade table:** a Lockpick best shows the guesses behind it ("80 points (3 guesses)"). A score is (11 − guesses) × 10, so the count is read back from the score. Checked by `features.cjs` (lockpickguesses: 80 shows three guesses; other games and unplayed rows are unchanged).
+- **Quick Draw on the Arcade table:** the best reads as its average too: "515 points (about 85 ms)". Quick Draw's score is 600 minus the average in milliseconds. Checked by `features.cjs` (reactionms).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.

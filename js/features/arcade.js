@@ -1,7 +1,7 @@
 // The Arcade page (#/arcade): every mini-game with its best score, its play count and a link to play it.
 // It suggests the least-played one, so there is always a next game to try. Points and XP only; nothing here touches tokens.
 import * as store from '../store.js';
-import { h } from '../ui.js';
+import { h, toast } from '../ui.js';
 import { dailyPickId, PICK_XP } from './pick.js';
 import { ACHIEVEMENTS, achievementCount } from './achievements.js';
 import { PERFECT as STRIKE_PERFECT } from '../minigames/strike.js';
@@ -46,6 +46,18 @@ export function sortOrder(entries, key, dir) {
   return [...entries].sort((a, b) => (dir === 'asc' ? value(a) - value(b) : value(b) - value(a))).map((e) => e.id);
 }
 
+/** What a best score means in plain words, after its unit: Lockpick's guesses and Quick Draw's average. Empty for the rest.
+ *  Quick Draw's score is 600 minus the average in milliseconds (reaction.js), so 515 is about 85 ms. */
+export function bestNote(id, best) {
+  if (!(best > 0)) return '';
+  if (id === 'lockpick' && best % 10 === 0) {
+    const n = 11 - best / 10;
+    return ` (${n} ${n === 1 ? 'guess' : 'guesses'})`;
+  }
+  if (id === 'reaction') return ` (about ${600 - best} ms)`;
+  return '';
+}
+
 export function mount(root) {
   const st = store.getState();
   const counts = st.arcade.counts || {};
@@ -62,13 +74,26 @@ export function mount(root) {
     const best = st.arcade.best[g.id];
     const tr = h('tr', { 'data-id': g.id, class: g.id === pick.id ? 'arcade-suggested' : null },
       h('td', {}, h('a', { href: '#/' + g.id, text: g.name }), h('div', { class: 'muted small', text: g.blurb })),
-      h('td', { class: 'num' }, h('span', { text: best == null ? 'Not played' : `${best} ${g.unit}${g.id === 'lockpick' && best > 0 && best % 10 === 0 ? ` (${11 - best / 10} ${11 - best / 10 === 1 ? 'guess' : 'guesses'})` : ''}` }), PERFECT_SCORE[g.id] ? h('div', { class: 'muted small arcade-perfect', text: `Perfect score ${PERFECT_SCORE[g.id]}` }) : null),
+      h('td', { class: 'num' }, h('span', { text: best == null ? 'Not played' : `${best} ${g.unit}${bestNote(g.id, best)}` }), PERFECT_SCORE[g.id] ? h('div', { class: 'muted small arcade-perfect', text: `Perfect score ${PERFECT_SCORE[g.id]}` }) : null),
       h('td', { class: 'num', text: String(counts[g.id] || 0) }),
-      h('td', { class: 'num pg-recent', text: (st.arcade.recent?.[g.id] || []).join(' · ') || '—' }));
+      h('td', { class: 'num pg-recent', text: (st.arcade.recent?.[g.id] || []).join(' · ') || 'No scores yet' }));
     byId[g.id] = tr;
     return tr;
   });
   const tbody = h('tbody', {}, rows);
+  // Clearing the recent scores empties only the Last five column: bests, plays and the sort stay as they are.
+  const clear = h('button', {
+    class: 'btn btn-ghost arcade-clear',
+    text: 'Clear recent scores',
+    onclick: () => {
+      store.clearRecentScores();
+      rows.forEach((tr) => {
+        const cell = tr.querySelector('td.pg-recent');
+        if (cell) cell.textContent = 'No scores yet';
+      });
+      toast('Recent scores cleared');
+    },
+  });
   const headCell = (key, label, cls) => h('th', { class: cls, 'data-sort': key }, h('button', { class: 'arcade-sort', 'data-key': key, text: label, onclick: () => applySort(key) }));
   const thead = h('thead', {}, h('tr', {}, h('th', { text: 'Game' }), headCell('best', 'Best', 'num'), headCell('plays', 'Plays', 'num'), h('th', { class: 'num', text: 'Last five' })));
 
@@ -112,6 +137,7 @@ export function mount(root) {
     h('ol', { class: 'arcade-top' }, topBests(st.arcade.best).map((t) => h('li', {}, h('strong', { text: t.name }), h('span', { class: 'muted small', text: ` · ${t.best} ${t.unit}` })))),
     h('p', { class: 'arcade-pick' }, `Today's pick: ${ARCADE_GAMES.find((g) => g.id === dailyPickId(store.today())).name}. ${st.pickDay === store.today() ? 'Bonus claimed today.' : `Play it today for +${PICK_XP} XP, once.`}`),
     h('p', { class: 'arcade-totals', text: totalsText }),
+    clear,
     h('p', { class: 'arcade-firsts muted small', text: firstsText }),
     h('div', { class: 'pg-table-wrap pg-arcade' }, h('table', { class: 'pg-table' }, thead, tbody))));
   renderSort();

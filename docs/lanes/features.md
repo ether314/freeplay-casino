@@ -45,15 +45,13 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Quick Draw average on the table.** The Arcade table shows Quick Draw's best as its average: the score is 600 minus the
-      average in milliseconds, so 515 is "about 85 ms". Check: seeded `arcade.best.reaction` of 515 shows "about 85 ms".
 - [ ] **Mini-game XP total.** The Arcade page says how much XP the mini-games have paid in all. It needs a lifetime
       `arcade.xp` in the store, added to in `recordArcade`. Check: seeded `arcade.xp` of 420 shows "Mini-games have paid
       420 XP."
-- [ ] **Clear recent scores.** A button on the Arcade page clears the "Last five" scores of every game and leaves the bests and
-      play counts alone. Check: seeded recent scores clear, and the best and plays columns are unchanged after a reload.
-- [ ] **Last five, empty.** A game with no recent scores shows "No scores yet" in its Last five cell, not a dash. Check:
-      an unplayed game's cell reads "No scores yet"; a played game shows its scores.
+- [ ] **Mini-game blurbs fit two lines.** On the lobby, the Whack-a-Gem and Gem Dig blurbs wrap to three lines, which makes
+      their tiles about 49 px taller than Stack Tower's (measured 146.75 px against 97.5 px for the text under the picture).
+      The blurbs reserve two lines. Check: `ONLY=tilebest` plus a new check that every mini-game's text block is the same
+      height at 390 px; shorten the blurbs in `js/main.js` (the mini-game entries) until they fit.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -109,6 +107,14 @@ Nothing is blocked.
 
 ## Shipped
 
+- Clear recent scores: a button on the Arcade page empties every game's Last five column (`clearRecentScores` in the
+  store); bests, play counts and the sort stay (`js/features/arcade.js`). Checked by `features.cjs` (clearrecent: the cell
+  clears; after a reload the best and plays are unchanged)
+- Last five, empty: a game with no recent scores says "No scores yet" in that cell, not a dash. Checked by `features.cjs`
+  (lastfiveempty: an unplayed game says so; a played game lists its score)
+- Quick Draw on the Arcade table: the best reads "515 points (about 85 ms)" (`bestNote` in `js/features/arcade.js`).
+  Checked by `features.cjs` (reactionms). Also fixed the tile check (tilebest): it compared whack with stack, whose blurbs
+  differ; it now compares whack with and without its best. Full check: 332 checks pass after this change.
 - Lockpick guesses on the Arcade table: a best shows its guess count, read back from the score (`js/features/arcade.js`).
   Checked by `features.cjs` (lockpickguesses). Full check: 330 checks pass after this change.
 - Achievement count on the Arcade page: "3 of 26 achievements", linking to the Progress page (`js/features/arcade.js`).
