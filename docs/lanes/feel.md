@@ -38,6 +38,23 @@ Not done or not verifiable here: a person listening to the sound and judging the
 the rest of the dice games that share Dice Hall (item 56). The cross-lane items that needed a games or features file have
 been done from `js/fx.js` instead (items 26, 48, 49), with no change to those files.
 
+## Checks index (run from the repo root)
+
+Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
+
+| Script | Command | What it proves | Time |
+|---|---|---|---|
+| `tracks.cjs` | `node tools/playtest/tracks.cjs` | each dice and card route starts its own loop, and the two loudness lines | about 30 s |
+| `tracks.cjs --all` | `node tools/playtest/tracks.cjs --all` | every loop's mean over one full loop, fresh page, seeded; exits 1 outside 0.2 to 0.35 (the lobby is reported only) | about 8 min, foreground |
+| `mutecues.cjs` | `node tools/playtest/mutecues.cjs` | the loop, the chime and the coin rattle are heard with sound on, silent with it off, and logged | about 25 s |
+| `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat | about 10 s |
+| `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
+| `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
+| `sfxnames.cjs` | `node tools/playtest/sfxnames.cjs` | every sound name called exists in the SFX table; none unused (no browser) | under 1 s |
+| `gesture.cjs` | `node tools/playtest/gesture.cjs` | no music before the first click, the lobby loop after it, without the autoplay exemption | about 10 s |
+| `routeloop.cjs` | `GAMES=all node tools/playtest/routeloop.cjs` (batches) | no game route plays the lobby loop by mistake | about 2 min a batch |
+
+
 ## Backlog
 
 - [x] Result glow and loss dim on a game's stage (`resultGlow` in `js/fx.js`, `css/motion.css`).
@@ -490,6 +507,13 @@ Open, in order:
     drops a round) pushed one coin at a time. Its animation is the plate flash and the coin burst on the tray, drawn on a canvas,
     which the class count cannot see. `feelcover.cjs` lists it as exempt with that reason, as it does pachinko. The three-coin pulse
     is still not driven: the physics decides it.
+96. DONE (2026-11-23): Dice Hall's high first window. It is not a start transient and not a doubled track. From silence, at full
+    gain, a fresh page reads 0.23 to 0.27 in four scenarios; switching music off and on reads 0.24 to 0.30, so no second copy plays.
+    The high readings were short windows that caught a hit (one 1.2 second window read 0.57), or sampled one section of an eight-bar
+    loop. The fix is the full-loop mean in item 85, which reads 0.31 at gain 0.75.
+97. DONE (2026-11-23): reduced motion for the result pulse. `tools/playtest/pulsemotion.cjs` plays a loss sound on `echo` in two contexts:
+    normal motion gives `fx-lose` as the computed animation; reduced motion adds the class, and the computed animation is `none`.
+    The pulse still marks the view for the class-based check; only the motion is off.
 98. DONE (2026-11-23): names that are never defined. `tools/playtest/sfxnames.cjs` reads every `sfx(...)` call under `js/` against the
     SFX table (27 names). Checked: no call uses a missing name, and no table name is unused. Its own check was proven with a planted
     typo (`sfx('clik')`), which it caught with exit 1; the probe file was removed. It skips comments and compared words such as
@@ -500,21 +524,26 @@ Open, in order:
     2.5 seconds a round, as the slot games do; blackjack then passed on two runs. Memory stays a driver limit (it needs a matched
     pair, item 104). Gemstack, gemswap, marbles and pickthree pass on some runs and not on others: their sounds depend on a timer
     inside the six rounds, so a flag from one run is rerun before it counts as a gap (item 105).
-104. OPEN: drive memory to a matched pair. Read the card faces after each flip (the `button.gp-card` labels or classes), flip the
-    two cards of one pair, and move on. Check: memory passes the coverage check with a result sound and an animation.
-105. OPEN: make gemswap and marbles repeatable. Find their tap targets (the gem cells and the marble lanes), press them in a fixed
-    order, and let each round finish before the next. Check: two runs of `feelcover.cjs` on gemswap and marbles agree.
 100. DONE (2026-11-23): the lobby's music waits for the first gesture. `tools/playtest/gesture.cjs` runs without the autoplay
     exemption (the policy a player's browser applies): on load no track plays (`getState().track` is null), and one click
     starts the lobby loop ("Lobby Groove"). No page errors.
-
 101. DONE (2026-11-23): the mute and the sound log agree. `tools/playtest/mutecues.cjs` now also reads `window.__sfxLog` during the
     sound-off phase: the chime and the coin rattle are logged, and the level stays under 0.03 (0.02 and 0, with the rally loop at 0.02).
 102. DONE (2026-11-23): the route check's loudness matches the loop check. `tools/playtest/tracks.cjs` (without `--all`) now measures
     Dice Rally and Dice Hall in fresh pages, seeded, over a full loop, as `--all` does. Route check: Dice Rally 0.22, Dice Hall 0.27;
     the last `--all` run read 0.22 and 0.31. Within 0.04, as the check requires.
-
-
+103. DONE (2026-11-23): no game route plays the lobby loop by mistake. `tools/playtest/routeloop.cjs` opens each of the 196 lobby
+    routes in a fresh page, makes one click, and reads the track. None plays "Lobby Groove" by mistake and none errors. The routes
+    spread across 20 loops (Pattern Dice 34, Card Room 22, Velvet Table 22, Heads or Tails 23, Gem Rush Anthem 25, Poker Face 17,
+    Total Roll 17, Dice Hall 7, Dice Rally 8, Vault Heist 8, and single routes for the rest).
+104. DONE (2026-11-23): memory drives to a matched pair. The driver reads each card's face (the picture in its front), flips two
+    face-down cards that match, and the match pulses both cards. A match lights the matched card (`fx-win`, 900 ms, in the match
+    watcher of `js/fx.js`). Checked three runs: the chime and 12 win pulses each time, no gaps.
+105. OPEN: make gemswap and marbles repeatable. Find their tap targets (the gem cells and the marble lanes), press them in a fixed
+    order, and let each round finish before the next. Check: two runs of `feelcover.cjs` on gemswap and marbles agree.
+106. DONE (2026-11-23): an index of the checks, in the State section (above "Backlog"): one row per script in `tools/playtest/` with
+    its command, what it proves, and its time. The quick commands were run to confirm they still work; the long ones ran in batches
+    in this section (items 99 and 103).
 
 
 

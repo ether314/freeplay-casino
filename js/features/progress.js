@@ -109,6 +109,7 @@ function weeklySection() {
     return h('li', { class: 'pg-weekly-row' + (p.claimed ? ' on' : ''), 'data-id': c.id },
       h('strong', { text: c.text }),
       h('span', { class: 'muted small', text: `${fmtValue(c, Math.min(p.value, p.goal))} of ${fmtValue(c, p.goal)} this week · ${c.xp} XP` }),
+      c.key === 'games' ? h('span', { class: 'muted small pg-week-played', text: `Played: ${(store.getState().week.games || []).map((id) => GAME_NAMES[id] || id).join(', ') || 'none yet'}` }) : null,
       button);
   });
   const w = store.getState().week;

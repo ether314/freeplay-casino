@@ -1526,6 +1526,26 @@ const scenarios = {
     t.check('the pill sits inside the picture', inside);
   },
 
+  async weekplayed(t) {
+    // The Arcade week row names the mini-games played this week. The row only shows in weeks when Arcade week is one of the three,
+    // so the clock is set to the first week in the next twelve that has it.
+    const W = await weekly();
+    let when = null;
+    for (let i = 0; i < 12 && !when; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() + 7 * i);
+      if (W.challengesFor(W.weekStart(d)).some((c) => c.id === 'arcade5')) when = d;
+    }
+    t.check('a week in the next twelve has Arcade week to test with', !!when);
+    if (!when) return;
+    const start = W.weekStart(when);
+    const page = await t.page({ seed: { week: { start, rounds: 0, payouts: 0, wagered: 0, games: ['whack', 'stack', 'memory', 'reaction'], claimed: [] } } });
+    await page.clock.setFixedTime(when);
+    await open(page, t.base, '#/progress');
+    const text = ((await page.locator('.pg-weekly-row[data-id="arcade5"] .pg-week-played').textContent()) || '').trim();
+    t.check('the Arcade week row names the four games played', text === 'Played: Whack-a-Gem, Stack Tower, Gem Pairs, Quick Draw', text);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
