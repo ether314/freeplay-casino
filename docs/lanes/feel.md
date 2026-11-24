@@ -9,6 +9,16 @@ Prefer procedural Web Audio over sound files, since there's no build step. Any a
 Done when each major game has a sound and an animation for its win, loss and spin events, with a mute toggle
 and reduced-motion support.
 
+## Usage limits (the lane's rule, set by the owner on 2026-11-23)
+
+- Both the five-hour limit and the weekly limit stop this lane at 98%, as the shared rule "Usage limits: stop at 98%" in
+  `docs/lanes/README.md` says. Nothing new starts at 98%: the step in hand is finished, the lane notes are written, and
+  `.claude/USAGE-PAUSE` is created with `limit: five-hour` (or `limit: weekly`), the time stopped, and the reset time.
+- The restart is scheduled: at the reset time the lane asks for a scheduled message that reads the shared rule, and resumes from these
+  notes once the figure for the limit it names is below 98%. The file is deleted then, and the deletion is committed to `main`.
+- Usage figures this session: weekly figure: not visible; five-hour figure: not visible. The session's usage display is not in its
+  context, so it does not guess a figure, and it works as usual until a figure is visible.
+
 ## Owned files
 
 `js/audio.js`, `js/fx.js`, `css/motion.css`, `assets/audio/`. Shared-file edits (`index.html`) are kept to one line.
@@ -46,7 +56,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and p
 
 ## Checks index (run from the repo root)
 
-One command runs the 31 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 33 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -76,6 +86,8 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `showertaps.cjs` | `node tools/playtest/showertaps.cjs` | the coin shower's canvas passes taps through (pointer-events none), so a tap reaches the control beneath | about 10 s |
 | `choicestick.cjs` | `node tools/playtest/choicestick.cjs` | the music and sound-effect choices survive a reload | about 10 s |
 | `duckdialog.cjs` | `node tools/playtest/duckdialog.cjs` | the sound is ducked while the break or limit dialog is open, and returns when it closes | about 10 s |
+| `levelchime.cjs` | `node tools/playtest/levelchime.cjs` | a round that raises the level and unlocks an achievement plays the fanfare and the chime once each | about 10 s |
+| `idlequiet.cjs` | `node tools/playtest/idlequiet.cjs` | the lobby plays no sound for ten seconds with no input | about 15 s |
 | `bannerduck.cjs` | `node tools/playtest/bannerduck.cjs` | the music steps back to 30% under a big-win banner and returns | about 10 s |
 | `turbospeed.cjs` | `node tools/playtest/turbospeed.cjs` | a Turbo spin takes about 0.44 of a normal one (the README says about half) | about 20 s |
 | `loopfade.cjs` | `node tools/playtest/loopfade.cjs` | a new loop fades in from silence over about 0.7 s, and the old loop fades out when the route changes and is removed | about 10 s |
@@ -758,6 +770,15 @@ Open, in order:
     chime twice. The watcher now plays the chime once per 800 ms and still sparkles each toast (`js/fx.js`). Finding: the chime had stopped playing on
     `main`, because toasts moved into the page's live region and the watcher observed only the body's direct children. It now watches the whole
     body (filtered to toasts). `tools/playtest/quietchime.cjs`: quiet toasts off gives 1 chime for 2 toasts; on gives none.
+166. DONE (2026-11-23): a round that raises the level and unlocks an achievement plays each cue once. `tools/playtest/levelchime.cjs`: from 24 XP
+    (one short of level 2), one round gives the level-up fanfare (`win`, once) and the achievement chime (`chime`, once).
+167. DONE (2026-11-23): the lobby makes no sound while idle. `tools/playtest/idlequiet.cjs`: ten seconds with no input gives no sound call at all, so
+    the watchers and the ambient animations play nothing on their own.
+168. OPEN: split the runner into two halves. `tools/playtest/feelall.sh` now runs 33 checks in about eight minutes, close to the ten-minute foreground
+    limit. Give it `FEELALL_PART=1` and `FEELALL_PART=2` (the first and second half of the list), each about four minutes. Check: the two halves
+    together run the 33 checks once each, and the full run still works without `FEELALL_PART`.
+169. OPEN: each session records the usage figures before it starts a section. The Usage limits section of these notes says what to write. Check: the
+    section's figure line holds a real reading (or "not visible") from the start of the session that reads it, and is updated then.
 
 ## Changes to goal
 

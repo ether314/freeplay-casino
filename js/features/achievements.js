@@ -41,6 +41,8 @@ export const ACHIEVEMENTS = [
   { id: 'memory-120', name: 'Flawless pairs', text: 'Score 120 in Gem Pairs (eight attempts, no misses).', xp: 50, test: (st) => (st.arcade.best.memory ?? 0) >= 120 },
   { id: 'lucky-day', name: 'Lucky day', text: "Open today's chest and claim today's pick on the same day.", xp: 25, test: (st) => !!st.pickDay && st.pickDay === st.chestDay },
   { id: 'chest-week', name: 'Chest week', text: 'Open five daily chests in one week.', xp: 30, test: (st) => (st.week?.chests || 0) >= 5 },
+  { id: 'days-7', name: 'Week on the floor', text: 'Open the floor on seven different days.', xp: 25, test: (st) => (st.stats.days || 0) >= 7 },
+  { id: 'days-30', name: 'Month on the floor', text: 'Open the floor on thirty different days.', xp: 75, test: (st) => (st.stats.days || 0) >= 30 },
   { id: 'pick-7', name: 'Pick regular', text: 'Claim the daily pick bonus on seven days.', xp: 50, test: (st) => (st.stats.picks || 0) >= 7 },
   { id: 'lockpick-80', name: 'Safecracker', text: 'Score 80 or more in Lockpick (three guesses or fewer).', xp: 40, test: (st) => (st.arcade.best.lockpick ?? 0) >= 80 },
 ];
@@ -69,6 +71,8 @@ const PROGRESS = {
   'strike-150': { goal: 150, value: (st) => st.arcade.best.strike ?? 0, unit: 'points' },
   'lockpick-80': { goal: 80, value: (st) => st.arcade.best.lockpick ?? 0, unit: 'points' },
   'pick-7': { goal: 7, value: (st) => st.stats.picks || 0, unit: 'days' },
+  'days-7': { goal: 7, value: (st) => st.stats.days || 0, unit: 'days' },
+  'days-30': { goal: 30, value: (st) => st.stats.days || 0, unit: 'days' },
   'chest-week': { goal: 5, value: (st) => st.week?.chests || 0, unit: 'chests' },
   'weekly-3': { goal: 3, value: (st) => (st.week?.claimed || []).length, unit: 'challenges' },
   'memory-120': { goal: 120, value: (st) => st.arcade.best.memory ?? 0, unit: 'points' },
@@ -96,7 +100,7 @@ export const achievementCount = () => ACHIEVEMENTS.filter((a) => store.hasAchiev
 
 // The groups the Progress page counts by. Every achievement is in one group; anything not listed falls into Other.
 const GROUPS = {
-  Floor: ['first-round', 'first-win', 'big-hit', 'high-roller', 'rounds-100', 'rounds-1000', 'time-1h', 'time-10h', 'level-5', 'level-10', 'variety-10'],
+  Floor: ['first-round', 'first-win', 'big-hit', 'high-roller', 'rounds-100', 'rounds-1000', 'time-1h', 'time-10h', 'level-5', 'level-10', 'variety-10', 'days-7', 'days-30'],
   Arcade: ['arcade-10', 'whack-30', 'whack-100', 'stack-10', 'stack-25', 'match-100', 'memory-120', 'reaction-500', 'sampler', 'catch-150', 'quick-study', 'strike-150', 'echo-204', 'dig-90', 'lockpick-80'],
   Daily: ['daily-3', 'daily-30', 'chests-10', 'chest-week', 'lucky-day', 'pick-7'],
   Weekly: ['weekly-3'],
