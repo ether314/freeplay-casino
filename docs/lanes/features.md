@@ -74,6 +74,12 @@ Each item is one cycle and names the check that proves it.
       seeded week plays summing to 4 show that heading; a fresh week shows "This week (0)".
 - [ ] **Dash for no plays this week.** A row's This week cell reads "—" when the game has no plays this week, not "0". Check:
       an unplayed game's This week cell reads "—"; a game with three plays reads "3".
+- [ ] **Gem Pairs' Score names its top.** The Score stat reads "120 of 120" at the start and "116 of 120" after nine attempts,
+      as the other games name their targets. Check: a new game reads "120 of 120"; a seeded 9-attempt game reads "116 of 120".
+- [ ] **Lockpick's Score names its top.** The Score stat reads "0 of 100" at the start, the most one guess can score. Check: a
+      new game reads "0 of 100"; the result still shows the points.
+- [ ] **Quick Draw's Score names its ceiling.** The Score stat reads "N of 600" (600 is the most a zero-millisecond average
+      would score). Check: a new game reads "0 of 600" and a finished game reads its score "of 600".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
