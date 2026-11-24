@@ -1,5 +1,6 @@
 // Checks the crash game's climb ticks are rate-limited: while the multiplier climbs, the game plays tick at most every 400 ms, so
-// five seconds give at most about 13 ticks, and at least one. Bets, then counts the tick calls in the sound log.
+// a three-second climb gives at most about nine ticks, and at least one. Bets (up to four rounds, as a round can crash before a tick), then
+// counts the tick calls in the sound log.
 // Serves the repo on a free port for the run only. Usage: node tools/playtest/climbtick.cjs   (about 15 seconds)
 const http = require('http');
 const fs = require('fs');
@@ -23,15 +24,21 @@ server.listen(0, '127.0.0.1', async () => {
     await page.addInitScript(() => { window.__sfxLog = []; });
     await page.goto(base + '#/crash', { waitUntil: 'load' });
     await page.waitForTimeout(900);
-    await page.locator('#main button', { hasText: /^₿5$/ }).first().click({ timeout: 800 }).catch(() => {});
-    await page.locator('#main button', { hasText: /^Bet$/ }).first().click({ timeout: 800 }).catch(() => {});
-    // wait for the climb to start, then count the ticks for five seconds
-    await page.waitForFunction(() => window.__sfxLog.some((c) => c.name === 'tick'), null, { timeout: 8000, polling: 50 }).catch(() => {});
-    const t0 = await page.evaluate(() => window.__sfxLog.filter((c) => c.name === 'tick').length);
-    await page.waitForTimeout(5000);
-    const ticks = await page.evaluate(() => window.__sfxLog.filter((c) => c.name === 'tick').length) - t0;
-    report.ticksInFiveSeconds = ticks;
-    report.ok = ticks >= 1 && ticks <= 13 && report.errors.length === 0;
+    // the crash point is random: a round can end before its first tick, so try up to four rounds
+    let ticks = 0; let attempts = 0;
+    for (attempts = 1; attempts <= 4 && ticks === 0; attempts++) {
+      await page.locator('#main button', { hasText: /^₿5$/ }).first().click({ timeout: 800 }).catch(() => {});
+      await page.locator('#main button', { hasText: /^Bet$/ }).first().click({ timeout: 800 }).catch(() => {});
+      const first = await page.waitForFunction(() => window.__sfxLog.some((c) => c.name === 'tick'), null, { timeout: 4000, polling: 20 }).then(() => true, () => false);
+      if (!first) { await page.waitForTimeout(2500); continue; }
+      // count the ticks over the next three seconds of the climb
+      const t0 = await page.evaluate(() => window.__sfxLog.filter((c) => c.name === 'tick').length);
+      await page.waitForTimeout(3000);
+      ticks = (await page.evaluate(() => window.__sfxLog.filter((c) => c.name === 'tick').length)) - t0 + 1; // the first tick is counted too
+    }
+    report.attempts = attempts - 1;
+    report.ticksInClimbWindow = ticks;
+    report.ok = ticks >= 1 && ticks <= 9 && report.errors.length === 0;
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
   } catch (e) {
