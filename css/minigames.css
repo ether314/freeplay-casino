@@ -965,6 +965,7 @@
   min-height: 1.4em;
   margin: 0 0 12px;
   text-align: center;
+  text-wrap: pretty; /* no single word alone on the last line (text-widows) */
   font-weight: 700;
   color: #ffe28a;
 }
