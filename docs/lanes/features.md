@@ -176,6 +176,7 @@ Each item is one cycle and names the check that proves it.
   (`js/store.js`, `sanitize`). Before, `Math.floor(null)` made it 0, so the next day's rounds were capped at zero. Checked by
   `tools/playtest/progress-check.cjs`: the damaged-cap checks reproduced the bug before the fix, and all 11 checks pass after
   it, including 400 seeded damaged saves. No layout change, so no audit was needed.
+- The result overlay names the pick bonus: "Today's pick: +10 XP." once after a pick play (`js/minigames/frame.js`, `takePickXp` in `js/store.js`). Checked by `features.cjs` (pickoverlay)
 - Lifetime counters in the progress file: the export carries `stats` and the import takes the larger value for each
   counter (`js/store.js`). Checked by `features.cjs` (transfer). Full check: 473 checks pass after this change. No layout
   change, so no audit was needed for this one.
