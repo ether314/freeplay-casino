@@ -45,6 +45,8 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Most played count on the lobby card.** The card's "Most played" line gives the play count: "Most played: Whack-a-Gem
+      · 9 plays". Check: seeded whack with 9 plays shows that line; no plays hides it.
 - [ ] **Arcade bests total.** The Arcade page says the points-scoring bests add up to a total ("Bests add up to 512 points").
       Check: seeded bests of 300 (memory) and 42 (whack) show "Bests add up to 342 points"; stack's slabs are left out; no
       bests show nothing.
@@ -107,6 +109,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Today's pick in the Arcade table: the pick's row carries a "Today's pick" tag (`js/features/arcade.js`,
+  `.arcade-pick-tag` in `css/minigames.css`). Checked by `features.cjs` (pickrow). Full check: 340 checks pass.
 - Mini-game blurbs fit two lines: High Striker's blurb is shortened ("...five swings"), so at 390 px every arcade tile's
   text block is the same height as Whack-a-Gem's (93 px; it was 109 px for High Striker). Checked by `features.cjs`
   (blurbfit: a phone-width check of all nine arcade tiles)
