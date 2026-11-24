@@ -45,9 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Achievement groups on the Progress page.** Each achievement is grouped (Floor, Arcade, Daily, Weekly), and the
-      heading gives each group's count: "Arcade 3 of 9". Check: three seeded arcade unlocks show "Arcade 3 of 9"; the other
-      groups show their own counts.
 - [ ] **Today's pick tag on the lobby tile.** The tile of today's pick carries a "Today's pick" pill, top right, so the
       daily bonus is visible from the lobby. Check: `ONLY=lobby`-style check: only the pick's tile has the pill, and the
       tile text blocks keep their height.
@@ -110,6 +107,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Achievement groups: a line above the Progress page's achievements counts each group ("Floor 0 of 11 · Arcade 3 of 15 ·
+  Daily 0 of 5 · Weekly 0 of 1"), from `groupCounts` in `js/features/achievements.js`. Checked by `features.cjs`
+  (achgroups). Full check: 358 checks pass after this change.
 - Three more achievements: Weekly sweep (three weekly claims in one week), Flawless pairs (Gem Pairs 120) and Lucky day
   (chest and pick on the same day), in `js/features/achievements.js`. Checked by `features.cjs` (achievements3). Full
   check: 357 checks pass after this change.

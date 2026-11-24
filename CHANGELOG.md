@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's title is 3D gold lettering
+
+- The title on the plaque is "GEM RUSH" as beveled gold lettering, rendered in Blender (`tools/assets/gemrush-logo.py`, `assets/machine/logo-gem-rush.png`). The text stays in the page, hidden from assistive tech, and the screen-reader heading names the game.
+- Change: `tools/assets/gemrush-logo.py` and `assets/machine/logo-gem-rush.png` (new), `css/scene.css` (the logo), `js/games/slots.js` (the title is aria-hidden on the base Gem Rush and its Boost), `tools/playtest/gem-rush-machine.cjs` (a check on the logo picture).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 468 screens. A person should look (see `REVIEW.md`).
+
 ## Art lane: the Seven Sins show their own glow on a win
 
 - Each of the seven sin symbols shows a glow in its sin's colour when it wins: sloth green, gluttony orange, envy teal, greed gold, wrath red, pride violet, lust rose. The glow is rendered from each sin's own SVG in Chromium and composited with ImageMagick (`tools/assets/sins-halos.sh`, `assets/sins/win/`).
@@ -1679,6 +1685,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Today's pick in the Arcade table:** the pick's row carries a "Today's pick" tag next to its name. Checked by `features.cjs` (pickrow: only today's pick row has the tag).
 - **Play count on Most played:** the lobby card's line gives the count: "Most played: Whack-a-Gem · 9 plays". Checked by `features.cjs` (mostplayed: whack with 9 plays shows the count; no plays hides the line).
 - **Three more achievements:** Weekly sweep (50 XP) for claiming all three weekly challenges in one week, with its count on the Progress page ("2 of 3 challenges"); Flawless pairs (50 XP) for a perfect Gem Pairs, 120 points, with its fraction ("116 of 120 points"); Lucky day (25 XP) for a daily chest and the daily pick on the same day. Checked by `features.cjs` (achievements3: each unlocks at its goal and not one short).
+- **Achievement groups:** a line above the Progress page's achievements counts each group: "Floor 0 of 11 · Arcade 3 of 15 · Daily 0 of 5 · Weekly 0 of 1". Checked by `features.cjs` (achgroups: three seeded Arcade unlocks show "Arcade 3 of 15"; the other groups show their own counts).
 - **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.

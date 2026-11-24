@@ -2,7 +2,7 @@
 // chip history and settings. Everything here is local and play money: XP and points never become tokens.
 import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
-import { ACHIEVEMENTS, achievementCount, achievementProgress } from './achievements.js';
+import { ACHIEVEMENTS, achievementCount, achievementProgress, groupCounts } from './achievements.js';
 import { challengesFor, daysLeftInWeek, nextWeekStart, weekStart, weekValue } from './weekly.js';
 import { levelTitle } from './levels.js';
 import { dailyPickId, PICK_XP } from './pick.js';
@@ -356,6 +356,7 @@ export function mount(root, ctx) {
       weeklySection(),
       nextHint(st),
       h('h3', { class: 'pg-h3', text: `Achievements · ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
+      h('p', { class: 'muted small pg-ach-groups', text: groupCounts(st.achievements).map((g) => `${g.name} ${g.got} of ${g.total}`).join(' · ') }),
       h('p', { class: 'muted small pg-ach-xp', text: `${achievementXp(st.achievements)} XP from achievements` }),
       h('p', { class: 'muted small pg-ach-week', text: achievementsWeekLine(st.achievements) }),
       h(
