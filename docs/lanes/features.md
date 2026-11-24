@@ -45,9 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Arcade bests total.** The Arcade page says the points-scoring bests add up to a total ("Bests add up to 512 points").
-      Check: seeded bests of 300 (memory) and 42 (whack) show "Bests add up to 342 points"; stack's slabs are left out; no
-      bests show nothing.
 - [ ] **Mini-games this week.** The Progress page says how many different mini-games were played this week ("3 mini-games
       played this week"). Check: a seeded week with three distinct mini-games shows that line; a new week shows none.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -107,6 +104,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Arcade bests total: "Bests add up to 342 points." under the totals line, summing the points-scoring bests (slabs left
+  out; nothing with no bests) (`js/features/arcade.js`). Checked by `features.cjs` (bestsadd)
 - Mini-game blurbs fit two lines: High Striker's blurb is shortened ("...five swings"), so at 390 px every arcade tile's
   text block is the same height as Whack-a-Gem's (93 px; it was 109 px for High Striker). Checked by `features.cjs`
   (blurbfit: a phone-width check of all nine arcade tiles)
