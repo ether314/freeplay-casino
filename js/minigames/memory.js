@@ -33,10 +33,11 @@ export function mount(root, ctx) {
   fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, top);
   fr.time.textContent = '';
 
+  // The attempts so far, beside the score: each extra attempt costs a little, so the count is what the score is made of.
+  const attemptsText = (n) => `${n} ${n === 1 ? 'attempt' : 'attempts'}`;
+  const attemptsEl = h('p', { class: 'gp-attempts muted small', text: attemptsText(0) });
   const grid = h('div', { class: 'gp-grid' });
-  // The attempts so far, beside the score, so the cost of each extra attempt shows.
-  const attemptsLine = h('p', { class: 'gp-attempts muted small', 'aria-live': 'polite', text: '' });
-  fr.board.append(attemptsLine, grid);
+  fr.board.append(attemptsEl, grid);
 
   let cards = [];
   let open = [];
@@ -56,7 +57,7 @@ export function mount(root, ctx) {
     if (open.length < 2) return;
     attempts += 1;
     fr.score.textContent = String(scoreFor(attempts));
-    attemptsLine.textContent = `${attempts} ${attempts === 1 ? 'attempt' : 'attempts'}`;
+    attemptsEl.textContent = attemptsText(attempts);
     busy = true;
     const [a, b] = open;
     if (a.sym === b.sym) {
@@ -96,6 +97,7 @@ export function mount(root, ctx) {
     open = [];
     matched = 0;
     attempts = 0;
+    attemptsEl.textContent = attemptsText(0);
     busy = false;
   }
 
@@ -104,8 +106,6 @@ export function mount(root, ctx) {
     deal();
     fr.hide();
     fr.score.textContent = String(scoreFor(0));
-    attempts = 0;
-    attemptsLine.textContent = '';
     running = true;
   }
 
