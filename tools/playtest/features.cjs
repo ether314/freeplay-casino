@@ -955,6 +955,15 @@ const scenarios = {
     t.check('the Arcade page says daily chests pay 10 to 50 XP', line === 'Daily chests pay 10 to 50 XP.', line);
   },
 
+  async recentlink(t) {
+    // A played game's Last five cell links to the game's own screen; an unplayed game's cell is plain text.
+    const page = await t.page({ seed: { arcade: { best: { whack: 9 }, plays: 1, counts: { whack: 1 }, recent: { whack: [9, 4] }, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    const link = page.locator('tr[data-id="whack"] td.pg-recent a');
+    t.check('the played game\'s scores link to its screen', (await link.count()) === 1 && (await link.getAttribute('href')) === '#/whack', String(await link.count()));
+    t.check('an unplayed game\'s cell has no link', (await page.locator('tr[data-id="catch"] td.pg-recent a').count()) === 0);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
