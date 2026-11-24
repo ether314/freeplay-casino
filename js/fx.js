@@ -478,12 +478,14 @@ new MutationObserver((records) => {
 // ---- catch: losing a life (a missed gem or a bomb) plays a buzz; the hearts drop from the lives line ----
 let heartsShown = null;
 new MutationObserver(() => {
-  const el = document.querySelector('.gc-lives');
-  if (!el) {
+  // Gem Catch shows its lives in the HUD's Time stat ("2 lives"); a drop in that count plays the bust sound.
+  const el = document.querySelector('.mg-time');
+  const m = el && el.textContent.trim().match(/^(\d+) li(?:fe|ves)$/);
+  if (!m) {
     heartsShown = null;
     return;
   }
-  const n = (el.textContent.match(/♥/g) || []).length;
+  const n = Number(m[1]);
   if (heartsShown !== null && n < heartsShown) sfx('bust');
   heartsShown = n;
 }).observe(document.body, { subtree: true, childList: true, characterData: true });
