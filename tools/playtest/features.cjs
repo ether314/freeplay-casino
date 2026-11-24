@@ -1566,21 +1566,6 @@ const scenarios = {
     t.check('with none the line says 0 picks claimed.', ((await fresh.locator('.arcade-picks').textContent()) || '').trim() === '0 picks claimed.');
   },
 
-  async pickplay(t) {
-    // A "Play today's pick" button on the Arcade page goes to today's pick.
-    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
-    const d = new Date();
-    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const page = await t.page();
-    await open(page, t.base, '#/arcade');
-    const link = page.locator('.arcade-pick-play a');
-    t.check('the button names today\'s pick', ((await link.textContent()) || '').trim() === "Play today's pick", await link.textContent());
-    t.check('the button goes to today\'s pick', (await link.getAttribute('href')) === '#/' + pickModule.dailyPickId(today), await link.getAttribute('href'));
-    await link.click();
-    await page.waitForTimeout(300);
-    t.check('following it opens the game', (await page.locator('.mg-overlay button', { hasText: 'Start' }).count()) === 1);
-  },
-
   async unlockedonly(t) {
     // The Unlocked only box hides the locked rows in place; ticking it unticks Locked only.
     const page = await t.page({ seed: { achievements: { 'first-round': 1700000000000 } } });

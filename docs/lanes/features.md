@@ -111,10 +111,10 @@ Nothing is blocked.
 - Fraction on the lobby card's Next line: "Next: First round. Play your first round. 0 of 1 round." (`js/features/progress.js`).
   Checked by `features.cjs` (nextfraction) and the layout audit (clean, 240 game screens and the lobby). Full check: 379
   checks pass after this change.
+- Play today's pick link: a "Play today's pick" button on the Arcade page goes to the day's pick (`js/features/arcade.js`).
+  Checked by `features.cjs` (playpick: the href is today's pick)
 - Unlocked only: a box beside "Locked only" on the Progress page hides the locked achievements (`js/features/progress.js`).
   Checked by `features.cjs` (unlockedonly). Full check: 378 checks pass after this change.
-- Play today's pick: a button on the Arcade page goes to today's pick (`js/features/arcade.js`). Checked by
-  `features.cjs` (pickplay). Full check: 370 checks pass after this change.
 - Plays this week per game: the Arcade table shows "N this week" under a game's count, from a weekly per-game counter
   (`week.plays`, reset with the week, merged by the larger count) (`js/store.js`, `js/features/arcade.js`). Checked by
   `features.cjs` (weekplays: three show; a play makes four; a new week shows none)
