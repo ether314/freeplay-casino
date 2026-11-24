@@ -45,8 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Latest achievement on the Arcade page.** The Arcade page names the newest arcade achievement unlocked ("Latest: Lucky
-      day"), or says none. Check: seeded `achievements` with `lucky-day` at a time shows "Latest: Lucky day"; none shows nothing.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -106,6 +104,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Latest arcade achievement: "Latest: Quick hands." under the Arcade page's next-arcade line, from `latestInGroup`
+  (`js/features/achievements.js`, `js/features/arcade.js`). Checked by `features.cjs` (latestarcade: none for a new player;
+  a Quick hands unlock shows as Latest)
 - Next in the arcade: the Arcade page names the next arcade achievement with its fraction (`nextInGroup` in
   `js/features/achievements.js`, `arcadeNextText` in `js/features/arcade.js`). Checked by `features.cjs` (arcadenext).
   Full check: 392 checks pass after this change.
