@@ -77,6 +77,8 @@ import * as repeatRollBoost from './games/repeatroll-boost.js';
 import * as topDie from './games/topdie.js';
 import * as topDieBoost from './games/topdie-boost.js';
 import * as blackjackBoost from './games/blackjack-boost.js';
+import * as diceClimb from './games/diceclimb.js';
+import * as diceClimbBoost from './games/diceclimb-boost.js';
 import * as fivecard from './games/fivecard.js';
 import * as fivecardBoost from './games/fivecard-boost.js';
 import * as pickbox from './games/pickbox.js';
@@ -267,6 +269,8 @@ const GAMES = [
   { id: 'vaultrush', name: 'Vault Rush', cat: 'slots', blurb: 'Hold & Win respins · 4 jackpots', mod: vault3d, art: lobby.artVault },
   { id: 'blackjack', name: 'Blackjack', cat: 'table', blurb: '6 decks · pays 3:2 · double down', mod: blackjack, art: lobby.artBlackjack },
   { id: 'blackjackboost', name: 'Blackjack Boost', cat: 'bonus', blurb: 'Player-favored · 6 decks · naturals pay 2.2:1 · 102% return', mod: blackjackBoost, art: lobby.artBlackjack },
+  { id: 'diceclimb', name: 'Dice Climb', cat: 'table', blurb: 'Pick safe rolls · a 1 or 2 busts · 96% return', mod: diceClimb, art: lobby.artDice },
+  { id: 'diceclimbboost', name: 'Dice Climb Boost', cat: 'bonus', blurb: 'Player-favored · pick safe rolls · 102% return', mod: diceClimbBoost, art: lobby.artDice },
   { id: 'roulette', name: 'European Roulette', cat: 'table', blurb: 'Single zero · all the classic bets', mod: roulette, art: lobby.artRoulette },
   { id: 'rouletteboost', name: 'European Roulette Boost', cat: 'bonus', blurb: 'Player-favored · single zero · 102% return', mod: rouletteBoost, art: lobby.artRoulette },
   { id: 'dice', name: 'Dice Roll', cat: 'table', blurb: 'Pick your odds · 1 to 100 · 96% return', mod: dice, art: lobby.artDice },
@@ -548,6 +552,8 @@ TRACK_FOR.repeatrollboost = 'lounge';
 TRACK_FOR.topdie = 'lounge';
 TRACK_FOR.topdieboost = 'lounge';
 TRACK_FOR.blackjackboost = 'lounge';
+TRACK_FOR.diceclimb = 'lounge';
+TRACK_FOR.diceclimbboost = 'lounge';
 TRACK_FOR.gemswap = 'gem';
 TRACK_FOR.penalty = 'vault';
 TRACK_FOR.lottery = 'lounge';
@@ -989,6 +995,10 @@ function route() {
   store.setCurrentGame(game ? game.id : null);
   setTrack(trackFor(game ? game.id : '', TRACK_FOR[game ? game.id : page ? (page === arcadePage || page === lobby.playMoney ? 'lobby' : 'progress') : 'lobby']));
   window.scrollTo(0, 0);
+  // a change of screen leaves no focused control: focus moves to the new screen's heading, or to the screen (section 110)
+  const target = view.querySelector('h1') || view;
+  if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+  target.focus({ preventScroll: true });
 }
 window.addEventListener('hashchange', route);
 // the first control on the page: a keyboard player can skip the header and reach the first game tile (or the screen)
