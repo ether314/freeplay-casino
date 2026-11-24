@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby hero's gems are drawn at full density on 3x phones
+
+- The lobby hero's 3D gems were drawn at two-thirds of a 3x phone's density and scaled up, so their edges looked soft. The hero is drawn at full density now. The 3D game tables keep their 2x cap, as they are larger.
+- Change: `js/three-kit.js` (the shared renderer's pixel ratio, one function).
+- Checked: the hero's canvas on a 3x phone is three device pixels per css pixel; the 3D stages stay at two; the quick guard passes 8 of 8.
+
 ## Art lane: the Gem Rush reel window is sharp on a wide screen
 
 - The velvet behind the Gem Rush reels was a 512 px picture stretched to about three times its size on a desktop. From 600 px wide the cabinet uses a 1024 px copy, so the weave reads finer. Phones keep the smaller picture.

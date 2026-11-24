@@ -12,11 +12,21 @@ export function webglAvailable() {
   }
 }
 
+// The pixel ratio for a stage: 2 at most (the 3D game tables are large, and drawing them at 3x costs fill rate on a phone), but 3 for a small canvas
+// (the lobby hero, a few hundred device pixels across), so its gems stay sharp on a 3x phone instead of being drawn at 2x and scaled up (art lane, 2026-11-24).
+const SMALL_STAGE_DEVICE_PX = 300000;
+export function pixelRatioFor(container) {
+  const dpr = window.devicePixelRatio || 1;
+  const r = container.getBoundingClientRect();
+  const area = r.width * r.height * dpr * dpr;
+  return area > 0 && area <= SMALL_STAGE_DEVICE_PX ? Math.min(dpr, 3) : Math.min(dpr, 2);
+}
+
 /** A renderer appended to `container`. Returns { THREE, renderer }. */
 export async function createStageRenderer(container, { alpha = true } = {}) {
   const THREE = await loadThree();
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(pixelRatioFor(container));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
