@@ -339,3 +339,6 @@ button.mb-pick { color: #0b0614; }
 .art.art-dice.art-four .die-row .die { width: 62px; height: 62px; transform: none; }
 .art.art-vault .streak5 { position: relative; z-index: 2; display: flex; gap: 6px; align-items: center; }
 .art.art-vault .streak5 .sym { width: 46px; height: 46px; }
+
+/* High-Low: while idle the two call buttons are hidden, and the Deal button (the middle cell of the grid) fell into the first, flexible column, on the left. It stays in the middle column. */
+.hl-calls > .btn-primary { grid-column: 2; }
