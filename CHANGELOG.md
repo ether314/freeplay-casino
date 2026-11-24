@@ -3,6 +3,15 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush bulb ring sits round the outside of the cabinet
+
+- The cabinet's marquee bulbs were drawn about 20 px inside the gold frame. The ring is placed from the frame's padding box, which sits 24 px inside the border, and its inset ignored that border. The ring is 15 px outside the frame now, and the bulbs run round its outside at every width checked.
+- The bulb picture fills its box now (`preserveAspectRatio="none"`). The default kept its shape and centred it, which put the bulbs well inside the frame at some widths.
+- The narrow picture is used below 410 px and the wide one from 410 px (it was 600 px). The narrow picture's bulbs slip inside the frame as the cabinet widens: 3.0 px outside at 390 px, 1.6 px at 430 px, and 3.5 px inside at 599 px.
+- Change: `css/motion.css` (the ring's inset and its breakpoint, one rule: a minimal change to the feel lane's file), `tools/assets/gemrush-ring.py` and both `assets/machine/bulb-ring*.svg` (regenerated), and the new `tools/playtest/bulb-ring.cjs`.
+- Checked: `node tools/playtest/bulb-ring.cjs` passes at 390, 410, 420, 430, 480, 520, 560, 599, 600, 768 and 1280 px. Every straight-edge bulb sits 2 px or more outside the frame, and 96 to 99 % of the bulbs in view read as lit in a screenshot. `gem-rush-machine.cjs` and `motion-reduce.cjs` pass.
+- Not checked: a real phone, and the winning and big-win states with the ring.
+
 ## Art lane: the lobby hero's gems are drawn at full density on 3x phones
 
 - The lobby hero's 3D gems were drawn at two-thirds of a 3x phone's density and scaled up, so their edges looked soft. The hero is drawn at full density now. The 3D game tables keep their 2x cap, as they are larger.

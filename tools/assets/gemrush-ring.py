@@ -64,7 +64,9 @@ def ring_svg(w, h):
     pts = rounded_path(w, h, INSET, CORNER)
     bulbs, count = bulbs_on(pts, SPACING)
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}" width="{w:g}" height="{h:g}">',
+        # preserveAspectRatio="none": the picture fills the box it is drawn in (css/motion.css). The default ("meet") keeps the
+        # aspect and centres the picture, so at a width whose frame differs in shape the bulbs sat far inside the frame (art lane, 2026-11-24)
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}" width="{w:g}" height="{h:g}" preserveAspectRatio="none">',
         '<defs><radialGradient id="glow">'
         '<stop offset="0" stop-color="#fff6c8" stop-opacity="0.95"/>'
         '<stop offset="0.45" stop-color="#ffe59a" stop-opacity="0.5"/>'
