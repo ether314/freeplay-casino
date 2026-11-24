@@ -134,6 +134,7 @@ import * as lucky5Boost from './games/lucky5-boost.js';
 import * as sameColour from './games/samecolor.js';
 import * as sixCount from './games/sixcount.js';
 import * as coinStreak from './games/coinstreak.js';
+import * as coinStreakBoost from './games/coinstreak-boost.js';
 import * as diceDuel from './games/diceduel.js';
 import * as pickThree from './games/pickthree.js';
 import * as pickThreeBoost from './games/pickthree-boost.js';
@@ -276,6 +277,7 @@ const GAMES = [
   { id: 'samecolor', name: 'Same Colour Pair', cat: 'table', blurb: 'Two cards · both red or both black · 96.08% return', mod: sameColour, art: lobby.artSameColour },
   { id: 'sixcount', name: 'Six Count', cat: 'table', blurb: 'Four dice · count the sixes · 95.99% return', mod: sixCount, art: lobby.artSixCount },
   { id: 'coinstreak', name: 'Coin Streak', cat: 'table', blurb: 'Five coin flips · cash out any time · 96% return', mod: coinStreak, art: lobby.artCoinStreak },
+  { id: 'coinstreakboost', name: 'Coin Streak Boost', cat: 'bonus', blurb: 'Player-favoured · five coin flips · cash out any time · 102% return', mod: coinStreakBoost, art: lobby.artCoinStreak },
   { id: 'diceduel', name: 'Dice Duel', cat: 'table', blurb: 'You vs the house · two dice each · push on a tie · 96% return', mod: diceDuel, art: lobby.artDiceDuel },
   { id: 'pickthree', name: 'Pick Three of Ten', cat: 'table', blurb: 'Pick three of ten · two or three matches pay · 96% return', mod: pickThree, art: lobby.artPickThree },
   { id: 'pickthreeboost', name: 'Pick Three of Ten Boost', cat: 'bonus', blurb: 'Pick three of ten · two match pays 4.25× · 102% return', mod: pickThreeBoost, art: lobby.artPickThree },
@@ -401,16 +403,16 @@ const GAMES = [
   { id: 'eitherbigboost', name: 'Either Big Boost', cat: 'bonus', blurb: 'Two dice · 102.22% return · 0.84× profit', mod: eitherBigBoost, art: lobby.artEitherBig },
   { id: 'doublepick', name: 'Double Pick', cat: 'table', blurb: 'Choose a face · both dice show it pays 33.56× · 96% return', mod: doublePick, art: lobby.artDice },
   { id: 'doublepickboost', name: 'Double Pick Boost', cat: 'bonus', blurb: 'Choose a face · both dice show it pays 35.72× · 102% return', mod: doublePickBoost, art: lobby.artDice },
-  { id: 'triplepick', name: 'Triple Pick', cat: 'table', blurb: 'Choose a face · all three dice show it pays 206.36× · 96% return', mod: triplePick, art: lobby.artDice },
-  { id: 'triplepickboost', name: 'Triple Pick Boost', cat: 'bonus', blurb: 'Choose a face · all three dice show it pays 219.32× · 102% return', mod: triplePickBoost, art: lobby.artDice },
+  { id: 'triplepick', name: 'Triple Pick', cat: 'table', blurb: 'Choose a face · all three dice show it pays 206.36× · 96% return', mod: triplePick, art: lobby.artThreeDice },
+  { id: 'triplepickboost', name: 'Triple Pick Boost', cat: 'bonus', blurb: 'Choose a face · all three dice show it pays 219.32× · 102% return', mod: triplePickBoost, art: lobby.artThreeDice },
   { id: 'pickrank', name: 'Pick a Rank', cat: 'table', blurb: 'Choose a rank · both cards match it pays 211.16× · 96% return', mod: pickRank, art: lobby.artFiveCard },
   { id: 'pickrankboost', name: 'Pick a Rank Boost', cat: 'bonus', blurb: 'Choose a rank · both cards match it pays 224.42× · 102% return', mod: pickRankBoost, art: lobby.artFiveCard },
-  { id: 'picksuit', name: 'Pick a Suit', cat: 'table', blurb: 'Choose a suit · both cards match it pays 15.32× · 96% return', mod: pickSuit, art: lobby.artFiveCard },
-  { id: 'picksuitboost', name: 'Pick a Suit Boost', cat: 'bonus', blurb: 'Choose a suit · both cards match it pays 16.34× · 102% return', mod: pickSuitBoost, art: lobby.artFiveCard },
-  { id: 'pickcolor', name: 'Pick a Color', cat: 'table', blurb: 'Choose a color · both cards match it pays 2.92× · 96% return', mod: pickColor, art: lobby.artFiveCard },
-  { id: 'pickcolorboost', name: 'Pick a Color Boost', cat: 'bonus', blurb: 'Choose a color · both cards match it pays 3.16× · 102% return', mod: pickColorBoost, art: lobby.artFiveCard },
-  { id: 'rps', name: 'Rock Paper Scissors', cat: 'table', blurb: 'Pick a hand · against the house · a tie returns your stake · 96% return', mod: rps, art: lobby.artFiveCard },
-  { id: 'rpsboost', name: 'Rock Paper Scissors Boost', cat: 'bonus', blurb: 'Player-favored · pick a hand against the house · 102% return', mod: rpsBoost, art: lobby.artFiveCard },
+  { id: 'picksuit', name: 'Pick a Suit', cat: 'table', blurb: 'Choose a suit · both cards match it pays 15.32× · 96% return', mod: pickSuit, art: lobby.artSuitPair },
+  { id: 'picksuitboost', name: 'Pick a Suit Boost', cat: 'bonus', blurb: 'Choose a suit · both cards match it pays 16.34× · 102% return', mod: pickSuitBoost, art: lobby.artSuitPair },
+  { id: 'pickcolor', name: 'Pick a Color', cat: 'table', blurb: 'Choose a color · both cards match it pays 2.92× · 96% return', mod: pickColor, art: lobby.artColourPair },
+  { id: 'pickcolorboost', name: 'Pick a Color Boost', cat: 'bonus', blurb: 'Choose a color · both cards match it pays 3.16× · 102% return', mod: pickColorBoost, art: lobby.artColourPair },
+  { id: 'rps', name: 'Rock Paper Scissors', cat: 'table', blurb: 'Pick a hand · against the house · a tie returns your stake · 96% return', mod: rps, art: lobby.artRPS },
+  { id: 'rpsboost', name: 'Rock Paper Scissors Boost', cat: 'bonus', blurb: 'Player-favored · pick a hand against the house · 102% return', mod: rpsBoost, art: lobby.artRPS },
   { id: 'plus3', name: '21 Plus Three', cat: 'table', blurb: 'Your two cards and the dealer\'s up card · a straight pays 9.16× · 96% return', mod: plus3, art: lobby.artFiveCard },
   { id: 'plus3boost', name: '21 Plus Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · a straight pays 11× · 102% return', mod: plus3Boost, art: lobby.artFiveCard },
   { id: 'threecolor', name: 'Three of a Color', cat: 'table', blurb: 'Three cards · all one color pays 3.08× · 96% return', mod: threeColor, art: lobby.artFiveCard },
@@ -479,6 +481,7 @@ TRACK_FOR.lucky5boost = 'gem';
 TRACK_FOR.samecolor = 'lounge';
 TRACK_FOR.sixcount = 'lounge';
 TRACK_FOR.coinstreak = 'lounge';
+TRACK_FOR.coinstreakboost = 'lounge';
 TRACK_FOR.diceduel = 'lounge';
 TRACK_FOR.pickthree = 'lounge';
 TRACK_FOR.pickthreeboost = 'lounge';

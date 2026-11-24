@@ -116,6 +116,9 @@ server.listen(0, '127.0.0.1', async () => {
     check(names.filter((n) => n === 'ratchet').length === spins, `the drum ratchets once a spin (${spins} spins; balance ${diag.bal}, modal ${diag.modal}, last: ${diag.last})`);
     check(names.filter((n) => n === 'reelstop').length === spins * 5, 'each reel knocks as it stops (five a spin)');
     check(coinsInFlight > 0, `a win sends coins to the WIN counter (${coinsInFlight} in flight as it lands)`);
+    const coinSrc = await page.$$eval('.gr-coin', (els) => els.map((e) => e.getAttribute('src')));
+    check(coinSrc.length > 0 && coinSrc.every((s) => s.includes('coin-gold.png')), 'the flying coins are the Blender-rendered gold coin');
+
     check(heard, `a win rings or sings within ${spins} spins (gemring, tier, shimmer or royal)`);
 
     // 2d. anticipation: force three sevens across the first three drums on the middle line (the random source is queued,
