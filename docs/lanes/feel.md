@@ -58,6 +58,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
 | `climbtick.cjs` | `node tools/playtest/climbtick.cjs` | the crash climb's ticks are rate-limited (at most about 13 in five seconds) | about 15 s |
 | `spinsound.cjs` | `node tools/playtest/spinsound.cjs` | one spin sound per press on the six slot machines | about 20 s |
+| `hovertick.cjs` | `node tools/playtest/hovertick.cjs` | the lobby's hover tick plays once per tile the mouse enters, not on each move | about 10 s |
 | `eqbars.cjs` | `node tools/playtest/eqbars.cjs` | the Sound button's bars move with the output level while sound is on, and hold still with it off | about 10 s |
 | `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
 | `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
@@ -626,8 +627,8 @@ Open, in order:
     (slots, slotsboost, vaultrush, vaultboost, gem3d, gemhd) and counts the `spin` calls in the sound log 300 ms later: one each. It does not
     count a spin on a stopped reel; the stop sound is `stop`, separate.
 
-128. OPEN: the lobby's hover tick fires once per tile entered. The tick is on `pointerenter` for a mouse, not on each move. Move the mouse across
-    three lobby tiles and count the `tick` calls in the sound log. Check: three ticks for three tiles, and none while the mouse stays on one.
+128. DONE (2026-11-23): the lobby's hover tick fires once per tile entered. `tools/playtest/hovertick.cjs` moves the mouse across three tiles (three
+    ticks) and then within the last one (none). The tiles sit below the first screen, so the check scrolls each into view first.
 
 ## Changes to goal
 
