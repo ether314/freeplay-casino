@@ -488,15 +488,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 ## UI lane: the lobby shows its games again
 
 - **Fixed on main:** the lobby showed no game tiles (`g.art is not a function` on load) after the games lane's American-spelling
-  rename. `js/lobby.js` now exports the new name as an alias of the old one, so both `artColourPair` and `artColorPair` work. This
-  branch took main's version of that fix.
-- **Check added:** `tools/playtest/smoke.cjs` now loads the lobby on every run, and a page error or an empty lobby fails it. Before, a
-  run with a list of games never opened the lobby, so the broken lobby passed. A positive control with the old name only fails the new
-  check (the lobby error is reported, exit 1).
-- **Checked:** the merged lobby renders all 263 tiles with no page errors; the smoke test passes on the lobby and on Pick a Color, Pick a
-  Color Boost and Same Color Pair.
-- **Not checked:** the lobby audit's lobby pass after this merge (the lobby itself loads; the layout pass was run earlier on the broken
-  build, so it needs a rerun).
+  rename of the Pick a Color art. `js/lobby.js` exports both spellings now, so the games and the lobby agree.
+- **Check added on main:** the smoke test always opens the lobby first (`582e55ac`), so a lobby that throws fails the run even when
+  only game routes are asked for.
+- **Checked on this branch:** the merged lobby renders all 263 tiles with no page errors; the smoke test passes on the lobby and on Pick
+  a Color, Pick a Color Boost and Same Color Pair.
+- **Not checked:** the layout audit of the lobby on the merged tree was not rerun after the fix.
 
 ## UI lane: the line under Pick a Box and Gem Swap has room
 
