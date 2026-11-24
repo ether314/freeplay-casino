@@ -51,6 +51,7 @@ import * as gemHd from './games/gem-hd.js';
 import * as dragonTiger from './games/dragontiger.js';
 import * as chuckaluck from './games/chuckaluck.js';
 import * as horses from './games/horses.js';
+import * as horsesBoost from './games/horses-boost.js';
 import * as baccarat from './games/baccarat.js';
 import * as gemstack from './games/gemstack.js';
 import * as coinpusher from './games/coinpusher.js';
@@ -76,7 +77,9 @@ import * as diceThirteen from './games/dicethirteen.js';
 import * as diceThirteenBoost from './games/dicethirteen-boost.js';
 import * as bothBlack from './games/bothblack.js';
 import * as pickCoin from './games/pickcoin.js';
+import * as pickCoinBoost from './games/pickcoin-boost.js';
 import * as pickCard from './games/pickcard.js';
+import * as pickCardBoost from './games/pickcard-boost.js';
 import * as facePick from './games/facepick.js';
 import * as twoFaces from './games/twofaces.js';
 import * as twoFacesBoost from './games/twofaces-boost.js';
@@ -134,6 +137,7 @@ import * as lucky5Boost from './games/lucky5-boost.js';
 import * as sameColour from './games/samecolor.js';
 import * as sixCount from './games/sixcount.js';
 import * as coinStreak from './games/coinstreak.js';
+import * as coinStreakBoost from './games/coinstreak-boost.js';
 import * as diceDuel from './games/diceduel.js';
 import * as pickThree from './games/pickthree.js';
 import * as pickThreeBoost from './games/pickthree-boost.js';
@@ -152,6 +156,7 @@ import * as twin from './games/twin.js';
 import * as twoReel from './games/tworeel.js';
 import * as twoReelBoost from './games/tworeel-boost.js';
 import * as neighbour from './games/neighbour.js';
+import * as neighbourBoost from './games/neighbour-boost.js';
 import * as allDifferent from './games/alldiff.js';
 import * as redFive from './games/redfive.js';
 import * as faceCards from './games/faces.js';
@@ -243,6 +248,7 @@ const GAMES = [
   { id: 'dragontiger', name: 'Dragon Tiger', cat: 'table', blurb: 'Higher card wins · ties return half · 96% return', mod: dragonTiger, art: lobby.artDragonTiger },
   { id: 'chuckaluck', name: 'Chuck-a-luck', cat: 'table', blurb: 'Three dice · pick your number · 96% return', mod: chuckaluck, art: lobby.artChuck },
   { id: 'horses', name: 'Horse Race', cat: 'table', blurb: 'Six horses · one in six · 96% return', mod: horses, art: lobby.artHorses },
+  { id: 'horsesboost', name: 'Horse Race Boost', cat: 'bonus', blurb: 'Player-favored · six horses · one in six · 102% return', mod: horsesBoost, art: lobby.artHorses },
   { id: 'baccarat', name: 'Baccarat', cat: 'table', blurb: 'Player, Banker or Tie · 98.9% best bet', mod: baccarat, art: lobby.artBaccarat },
   { id: 'threecard', name: 'Three Card Poker', cat: 'table', blurb: 'Ante, then play or fold · ante bonus · 98% return', mod: threecard, art: lobby.artThreeCard },
   { id: 'sicbo', name: 'Sic Bo', cat: 'table', blurb: 'Three dice · small, big or a single number · 97% return', mod: sicbo, art: lobby.artSicBo },
@@ -276,6 +282,7 @@ const GAMES = [
   { id: 'samecolor', name: 'Same Colour Pair', cat: 'table', blurb: 'Two cards · both red or both black · 96.08% return', mod: sameColour, art: lobby.artSameColour },
   { id: 'sixcount', name: 'Six Count', cat: 'table', blurb: 'Four dice · count the sixes · 95.99% return', mod: sixCount, art: lobby.artSixCount },
   { id: 'coinstreak', name: 'Coin Streak', cat: 'table', blurb: 'Five coin flips · cash out any time · 96% return', mod: coinStreak, art: lobby.artCoinStreak },
+  { id: 'coinstreakboost', name: 'Coin Streak Boost', cat: 'bonus', blurb: 'Player-favoured · five coin flips · cash out any time · 102% return', mod: coinStreakBoost, art: lobby.artCoinStreak },
   { id: 'diceduel', name: 'Dice Duel', cat: 'table', blurb: 'You vs the house · two dice each · push on a tie · 96% return', mod: diceDuel, art: lobby.artDiceDuel },
   { id: 'pickthree', name: 'Pick Three of Ten', cat: 'table', blurb: 'Pick three of ten · two or three matches pay · 96% return', mod: pickThree, art: lobby.artPickThree },
   { id: 'pickthreeboost', name: 'Pick Three of Ten Boost', cat: 'bonus', blurb: 'Pick three of ten · two match pays 4.25× · 102% return', mod: pickThreeBoost, art: lobby.artPickThree },
@@ -291,6 +298,7 @@ const GAMES = [
   { id: 'tworeel', name: 'Twin Reels', cat: 'slots', blurb: 'Two reels · one line · matching pair wins · 96% return', mod: twoReel, art: lobby.artTwoReel },
   { id: 'tworeelboost', name: 'Twin Reels Boost', cat: 'bonus', blurb: 'Player-favoured · two reels · 102% return', mod: twoReelBoost, art: lobby.artTwoReel },
   { id: 'neighbour', name: 'Neighbour Dice', cat: 'table', blurb: 'Two dice · faces one apart win 2.46× · 96% return', mod: neighbour, art: lobby.artNeighbour },
+  { id: 'neighbourboost', name: 'Neighbour Dice Boost', cat: 'bonus', blurb: 'Player-favored · two dice · faces one apart · 102% return', mod: neighbourBoost, art: lobby.artNeighbour },
   { id: 'alldiff', name: 'All Different', cat: 'table', blurb: 'Three dice · three different faces win 0.73× · 96% return', mod: allDifferent, art: lobby.artAllDiff },
   { id: 'redfive', name: 'Red Five', cat: 'table', blurb: 'Five cards · four or five reds pay · 96% return', mod: redFive, art: lobby.artRedFive },
   { id: 'faces', name: 'Face Cards', cat: 'table', blurb: 'Three cards · two or three faces pay · 96% return', mod: faceCards, art: lobby.artFaces },
@@ -331,7 +339,9 @@ const GAMES = [
   { id: 'dicethirteenboost', name: 'Dice Thirteen Boost', cat: 'bonus', blurb: 'Three dice · a total of exactly 13 pays 9.49× · 101.99% return', mod: diceThirteenBoost, art: lobby.artDiceThirteen },
   { id: 'bothblack', name: 'Both Black', cat: 'table', blurb: 'Two cards · both black pays 2.92× · 96% return', mod: bothBlack, art: lobby.artBothBlack },
   { id: 'pickcoin', name: 'Pick a Coin', cat: 'table', blurb: 'Three coins · pick the one that hides the win · 96% return', mod: pickCoin, art: lobby.artPickCoin },
+  { id: 'pickcoinboost', name: 'Pick a Coin Boost', cat: 'bonus', blurb: 'Player-favored · pick the hidden coin pays 2.06× · 102% return', mod: pickCoinBoost, art: lobby.artPickCoin },
   { id: 'pickcard', name: 'Pick a Card', cat: 'table', blurb: 'Four cards · pick the one that hides the win · 96% return', mod: pickCard, art: lobby.artPickCard },
+  { id: 'pickcardboost', name: 'Pick a Card Boost', cat: 'bonus', blurb: 'Player-favored · pick the hidden card pays 3.08× · 102% return', mod: pickCardBoost, art: lobby.artPickCard },
   { id: 'facepick', name: 'Face Pick', cat: 'table', blurb: 'One die · your face comes up pays 4.76× · 96% return', mod: facePick, art: lobby.artFacePick },
   { id: 'twofaces', name: 'Two Faces', cat: 'table', blurb: 'One die · either of two faces pays 1.88× · 96% return', mod: twoFaces, art: lobby.artTwoFaces },
   { id: 'threefaces', name: 'Three Faces', cat: 'table', blurb: 'One die · one of three faces pays 0.92× · 96% return', mod: threeFaces, art: lobby.artThreeFaces },
@@ -401,16 +411,16 @@ const GAMES = [
   { id: 'eitherbigboost', name: 'Either Big Boost', cat: 'bonus', blurb: 'Two dice · 102.22% return · 0.84× profit', mod: eitherBigBoost, art: lobby.artEitherBig },
   { id: 'doublepick', name: 'Double Pick', cat: 'table', blurb: 'Choose a face · both dice show it pays 33.56× · 96% return', mod: doublePick, art: lobby.artDice },
   { id: 'doublepickboost', name: 'Double Pick Boost', cat: 'bonus', blurb: 'Choose a face · both dice show it pays 35.72× · 102% return', mod: doublePickBoost, art: lobby.artDice },
-  { id: 'triplepick', name: 'Triple Pick', cat: 'table', blurb: 'Choose a face · all three dice show it pays 206.36× · 96% return', mod: triplePick, art: lobby.artDice },
-  { id: 'triplepickboost', name: 'Triple Pick Boost', cat: 'bonus', blurb: 'Choose a face · all three dice show it pays 219.32× · 102% return', mod: triplePickBoost, art: lobby.artDice },
+  { id: 'triplepick', name: 'Triple Pick', cat: 'table', blurb: 'Choose a face · all three dice show it pays 206.36× · 96% return', mod: triplePick, art: lobby.artThreeDice },
+  { id: 'triplepickboost', name: 'Triple Pick Boost', cat: 'bonus', blurb: 'Choose a face · all three dice show it pays 219.32× · 102% return', mod: triplePickBoost, art: lobby.artThreeDice },
   { id: 'pickrank', name: 'Pick a Rank', cat: 'table', blurb: 'Choose a rank · both cards match it pays 211.16× · 96% return', mod: pickRank, art: lobby.artFiveCard },
   { id: 'pickrankboost', name: 'Pick a Rank Boost', cat: 'bonus', blurb: 'Choose a rank · both cards match it pays 224.42× · 102% return', mod: pickRankBoost, art: lobby.artFiveCard },
-  { id: 'picksuit', name: 'Pick a Suit', cat: 'table', blurb: 'Choose a suit · both cards match it pays 15.32× · 96% return', mod: pickSuit, art: lobby.artFiveCard },
-  { id: 'picksuitboost', name: 'Pick a Suit Boost', cat: 'bonus', blurb: 'Choose a suit · both cards match it pays 16.34× · 102% return', mod: pickSuitBoost, art: lobby.artFiveCard },
-  { id: 'pickcolor', name: 'Pick a Color', cat: 'table', blurb: 'Choose a color · both cards match it pays 2.92× · 96% return', mod: pickColor, art: lobby.artFiveCard },
-  { id: 'pickcolorboost', name: 'Pick a Color Boost', cat: 'bonus', blurb: 'Choose a color · both cards match it pays 3.16× · 102% return', mod: pickColorBoost, art: lobby.artFiveCard },
-  { id: 'rps', name: 'Rock Paper Scissors', cat: 'table', blurb: 'Pick a hand · against the house · a tie returns your stake · 96% return', mod: rps, art: lobby.artFiveCard },
-  { id: 'rpsboost', name: 'Rock Paper Scissors Boost', cat: 'bonus', blurb: 'Player-favored · pick a hand against the house · 102% return', mod: rpsBoost, art: lobby.artFiveCard },
+  { id: 'picksuit', name: 'Pick a Suit', cat: 'table', blurb: 'Choose a suit · both cards match it pays 15.32× · 96% return', mod: pickSuit, art: lobby.artSuitPair },
+  { id: 'picksuitboost', name: 'Pick a Suit Boost', cat: 'bonus', blurb: 'Choose a suit · both cards match it pays 16.34× · 102% return', mod: pickSuitBoost, art: lobby.artSuitPair },
+  { id: 'pickcolor', name: 'Pick a Color', cat: 'table', blurb: 'Choose a color · both cards match it pays 2.92× · 96% return', mod: pickColor, art: lobby.artColourPair },
+  { id: 'pickcolorboost', name: 'Pick a Color Boost', cat: 'bonus', blurb: 'Choose a color · both cards match it pays 3.16× · 102% return', mod: pickColorBoost, art: lobby.artColourPair },
+  { id: 'rps', name: 'Rock Paper Scissors', cat: 'table', blurb: 'Pick a hand · against the house · a tie returns your stake · 96% return', mod: rps, art: lobby.artRPS },
+  { id: 'rpsboost', name: 'Rock Paper Scissors Boost', cat: 'bonus', blurb: 'Player-favored · pick a hand against the house · 102% return', mod: rpsBoost, art: lobby.artRPS },
   { id: 'plus3', name: '21 Plus Three', cat: 'table', blurb: 'Your two cards and the dealer\'s up card · a straight pays 9.16× · 96% return', mod: plus3, art: lobby.artFiveCard },
   { id: 'plus3boost', name: '21 Plus Three Boost', cat: 'bonus', blurb: 'Player-favored · three cards · a straight pays 11× · 102% return', mod: plus3Boost, art: lobby.artFiveCard },
   { id: 'threecolor', name: 'Three of a Color', cat: 'table', blurb: 'Three cards · all one color pays 3.08× · 96% return', mod: threeColor, art: lobby.artFiveCard },
@@ -479,6 +489,7 @@ TRACK_FOR.lucky5boost = 'gem';
 TRACK_FOR.samecolor = 'lounge';
 TRACK_FOR.sixcount = 'lounge';
 TRACK_FOR.coinstreak = 'lounge';
+TRACK_FOR.coinstreakboost = 'lounge';
 TRACK_FOR.diceduel = 'lounge';
 TRACK_FOR.pickthree = 'lounge';
 TRACK_FOR.pickthreeboost = 'lounge';
@@ -529,6 +540,7 @@ TRACK_FOR.twin = 'lounge';
 TRACK_FOR.tworeel = 'gem';
 TRACK_FOR.tworeelboost = 'gem';
 TRACK_FOR.neighbour = 'lounge';
+TRACK_FOR.neighbourboost = 'lounge';
 TRACK_FOR.alldiff = 'lounge';
 TRACK_FOR.redfive = 'lounge';
 TRACK_FOR.faces = 'lounge';
@@ -587,7 +599,10 @@ TRACK_FOR.dicethirteen = 'lounge';
 TRACK_FOR.dicethirteenboost = 'lounge';
 TRACK_FOR.bothblack = 'lounge';
 TRACK_FOR.pickcoin = 'lounge';
+TRACK_FOR.pickcoinboost = 'lounge';
 TRACK_FOR.pickcard = 'lounge';
+TRACK_FOR.pickcardboost = 'lounge';
+TRACK_FOR.horsesboost = 'paddock';
 TRACK_FOR.facepick = 'lounge';
 TRACK_FOR.twofaces = 'lounge';
 TRACK_FOR.twofacesboost = 'lounge';
@@ -714,7 +729,7 @@ function openNumbers() {
   const body = h(
     'div',
     { class: 'numbers' },
-    h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)}· ${se.rounds} rounds · ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} of ${st.roundCap} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per ₿1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
+    h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)} · ${se.rounds} rounds · ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} of ${st.roundCap} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per ₿1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
     h('p', { class: 'honest', text: 'Most games here pay back less than you put in, on average (slots about 99%, roulette 97.3%, blackjack about 99% at best). Short runs can look very different. Long runs do not. The three Player-favoured games (Boost Dice, Coin Flip, Lucky Wheel) pay back 102% on average, so over time the house loses money on them. They are here for fun, and their numbers show up in your totals like any other game.' }),
     h('h3', { text: 'Your limits' }),
     h('div', { class: 'setting' }, h('label', {}, 'Rounds per day ', capInput), h('button', { class: 'btn btn-ghost', text: 'Save', onclick: () => {

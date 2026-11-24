@@ -3,6 +3,7 @@
 import * as store from '../store.js';
 import { h } from '../ui.js';
 import { dailyPickId, PICK_XP } from './pick.js';
+import { ACHIEVEMENTS, achievementCount } from './achievements.js';
 import { PERFECT as STRIKE_PERFECT } from '../minigames/strike.js';
 import { PERFECT as ECHO_PERFECT } from '../minigames/echo.js';
 import { PERFECT as DIG_PERFECT } from '../minigames/dig.js';
@@ -97,6 +98,10 @@ export function mount(root) {
     h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }),
     h('header', { class: 'pg-head' }, h('h2', { text: 'Arcade' }), h('p', { class: 'muted', text: `Points and XP only. Nothing here uses dollar tokens. The first time you play each game pays ${store.FIRST_PLAY_XP} XP.` })),
     h('p', { class: 'arcade-next' }, 'Try next: ', h('a', { href: '#/' + pick.id, text: pick.name }), ` (played ${counts[pick.id] || 0} times)`),
+    st.lastGame
+      ? h('p', { class: 'arcade-continue' }, h('a', { href: '#/' + st.lastGame, text: `Continue: ${ARCADE_GAMES.find((g) => g.id === st.lastGame)?.name ?? st.lastGame} · best ${st.arcade.best[st.lastGame] ?? 0}` }))
+      : null,
+    h('p', { class: 'arcade-achs' }, h('a', { href: '#/progress', text: `${achievementCount()} of ${ACHIEVEMENTS.length} achievements` })),
     h('label', { class: 'arcade-filter' },
       h('input', {
         type: 'checkbox',

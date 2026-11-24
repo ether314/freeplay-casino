@@ -292,6 +292,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .machine-gem-rush .reels-wrap::before { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: url('../assets/machine/reel-glass.png') center / 100% 100% no-repeat; }
 /* the window bezel: a thin Blender-rendered gold ring framing the reel window (tools/assets/gemrush-bezel.py), on the frame's ::after, which the frame's padding box (the window) bounds */
 .machine-gem-rush .frame::after { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; border: 9px solid transparent; border-image: url('../assets/machine/window-bezel.png') 35 / 9px stretch; }
+/* the WIN counter glow: a soft gold halo behind the win amount (tools/assets/gemrush-glow.py), centred and fading out at its edges */
+.machine-gem-rush .hud-cell.win { background: url('../assets/machine/glow-ring.png') center / 100% 100% no-repeat; }
 /* the stage: a Blender-rendered crystal backdrop (tools/assets/gemrush-stage.py) in place of the gradient, with the centre left dark for the cabinet */
 .stage.machine-gem-rush { background: url('../assets/machine/stage-gem.png') center / cover no-repeat, #120a38; }
 
@@ -313,3 +315,11 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 
 /* Marble Race's picker numbers sit on pastel marbles (the audit measured 4.49:1 on the palest one, just under 4.5:1 after the new display face). A darker ink clears it. button.mb-pick outranks marbles.css. */
 button.mb-pick { color: #0b0614; }
+/* The newest games' lobby tiles (art lane, 2026-11-23; the bindings are in js/main.js): Triple Pick shows three dice (the middle one sits higher), Pick a Suit two hearts, Pick a Colour two black cards, Rock Paper Scissors the three hands
+   on gold tokens. Gem Echo's tile is a square of pads, centred: its grid was inset from the tile's edges and ran past the bottom, so its pads were cut and blurred. */
+.art-dice .die.c { transform: translateY(-14px) rotate(2deg); z-index: 3; }
+.art.art-echo .ge-tile { inset: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 132px; height: 132px; }
+.art-rl .rps-row { position: relative; z-index: 2; display: flex; gap: 12px; }
+.art-rl .rps-hand { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; line-height: 1; background: radial-gradient(circle at 35% 30%, #fff6c8, #f0b43a 70%); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.18); }
+/* Gem Echo's pads are dim (55%) in the game, which over the gold tile read as out of focus: on the tile they are full strength, with a crisp rim and a shadow. */
+.art.art-echo .ge-pad { opacity: 1; border-color: rgba(255, 255, 255, 0.55); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35); }

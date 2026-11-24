@@ -10,7 +10,18 @@ import { PAY, CARDS, returnFor } from './pickcard-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 
+/** The base game: the winning card pays 2.84 to 1, a 96% return. */
 export function mount(root, ctx) {
+  return mountPickCard(root, ctx, {
+    pay: PAY,
+    title: 'Pick a Card',
+    subtitle: 'One in four · 96% return',
+    note: 'Four cards. One hides the win, placed at random when you play. Picking it pays 2.84 to 1 on your stake, with the stake back. One in 4 wins, so the return is 96% on average.',
+  });
+}
+
+/** Shared by Pick a Card (96%) and its player-favored variant: same cards and rule, different pay and labels. */
+export function mountPickCard(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let pick = 0;
@@ -74,7 +85,7 @@ export function mount(root, ctx) {
     }
     cardBtns.forEach((b, i) => (b.textContent = i === winner ? '★' : '·'));
     const won = chosen === winner;
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (!won) {
@@ -102,12 +113,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game pickcard' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Pick a Card' }), h('span', { class: 'muted small', text: 'One in four · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-picks', style: 'justify-content:center;gap:10px;margin:18px 0' }, cardBtns),
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Winning card · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Blank card · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Winning card · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Blank card · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), playBtn)),
-      h('p', { class: 'hint', text: 'Four cards. One hides the win, placed at random when you play. Picking it pays 2.84 to 1 on your stake, with the stake back. One in four wins, so the return is 96% on average.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

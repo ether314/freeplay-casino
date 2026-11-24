@@ -10,7 +10,18 @@ import { PAY, COINS, returnFor } from './pickcoin-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 
+/** The base game: the winning coin pays 1.88 to 1, a 96% return. */
 export function mount(root, ctx) {
+  return mountPickCoin(root, ctx, {
+    pay: PAY,
+    title: 'Pick a Coin',
+    subtitle: 'One in three · 96% return',
+    note: 'Three coins. One hides the win, placed at random when you play. Picking it pays 1.88 to 1 on your stake, with the stake back. One in 3 wins, so the return is 96% on average.',
+  });
+}
+
+/** Shared by Pick a Coin (96%) and its player-favored variant: same coins and rule, different pay and labels. */
+export function mountPickCoin(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let pick = 0;
@@ -74,7 +85,7 @@ export function mount(root, ctx) {
     }
     coinBtns.forEach((b, i) => (b.textContent = i === winner ? '★' : '·'));
     const won = chosen === winner;
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (!won) {
@@ -102,12 +113,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game pickcoin' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Pick a Coin' }), h('span', { class: 'muted small', text: 'One in three · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-picks', style: 'justify-content:center;gap:16px;margin:18px 0' }, coinBtns),
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Right coin · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Empty coin · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Right coin · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Empty coin · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), playBtn)),
-      h('p', { class: 'hint', text: 'Three coins. One hides the win, placed at random when you play. Picking it pays 1.88 to 1 on your stake, with the stake back. One in three wins, so the return is 96% on average.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

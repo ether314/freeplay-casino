@@ -59,6 +59,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(bezel.includes('window-bezel.png'), 'the window bezel is the Blender-rendered gold ring');
     const stage = await page.$eval('.stage.machine-gem-rush', (x) => getComputedStyle(x).backgroundImage);
     check(stage.includes('stage-gem.png'), 'the stage is the Blender-rendered crystal backdrop');
+    const winGlow = await page.$eval('.machine-gem-rush .hud-cell.win', (x) => getComputedStyle(x).backgroundImage);
+    check(winGlow.includes('glow-ring.png'), 'the WIN counter has the Blender-rendered gold glow');
 
     // 2. spins land and show a result, with every picture still loaded
     const bad = [];
@@ -116,6 +118,9 @@ server.listen(0, '127.0.0.1', async () => {
     check(names.filter((n) => n === 'ratchet').length === spins, `the drum ratchets once a spin (${spins} spins; balance ${diag.bal}, modal ${diag.modal}, last: ${diag.last})`);
     check(names.filter((n) => n === 'reelstop').length === spins * 5, 'each reel knocks as it stops (five a spin)');
     check(coinsInFlight > 0, `a win sends coins to the WIN counter (${coinsInFlight} in flight as it lands)`);
+    const coinSrc = await page.$$eval('.gr-coin', (els) => els.map((e) => e.getAttribute('src')));
+    check(coinSrc.length > 0 && coinSrc.every((s) => s.includes('coin-gold.png')), 'the flying coins are the Blender-rendered gold coin');
+
     check(heard, `a win rings or sings within ${spins} spins (gemring, tier, shimmer or royal)`);
 
     // 2d. anticipation: force three sevens across the first three drums on the middle line (the random source is queued,
@@ -143,6 +148,23 @@ server.listen(0, '127.0.0.1', async () => {
     check(middle.every((alt) => alt === 'Lucky 7'), `the three sevens land on the middle line (${middle.join(' | ')})`);
     check((await page.$('.machine-gem-rush .cabinet.anticipate')) === null, 'the anticipation cue clears when the spin ends');
 
+    // 2e. the crown wild: three crowns across the first three drums on the middle line pay, and the winning crowns show the haloed picture
+    const crownStops = await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      const s = [0, 1, 2].map((r) => {
+        for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === 'crown') return k;
+        return -1;
+      });
+      const queue = [...s, 0, 0];
+      const orig = crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+      return s;
+    });
+    check(crownStops.every((k) => k >= 0), `three crowns can be lined up on the middle line (stops ${crownStops.join(', ')})`);
+    await page.click('.machine-gem-rush .btn-spin');
+    await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
+    const haloed = await page.$$eval('.machine-gem-rush .strip img[data-sym="crown"]', (imgs) => imgs.filter((i) => (i.getAttribute('src') || '').includes('crown-halo')).length);
+    check(haloed > 0, `a winning crown shows the haloed picture (${haloed} cells)`);
     // 2c. music: Gem Rush picks one of its five tunes each time it opens; other games keep theirs
     const tunes = await page.evaluate(async () => {
       const a = await import('/js/audio.js');

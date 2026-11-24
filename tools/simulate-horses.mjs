@@ -1,7 +1,16 @@
-// Exact check of Horse Race: six horses, each equally likely to win (1/6). A win returns 5.76x the stake.
-// Return = 6 horses × (1/6) × 5.76 = 5.76 / 6 ... per horse backed: (1/6) × 5.76 = 0.96.
-const horses = 6;
-const multiple = 5.76;
-const back = (1 / horses) * multiple;
-console.log(`Horse Race return: ${(back * 100).toFixed(4)}% (any single horse, every bet)`);
-console.log(`stake 100 pays ${Math.round(100 * multiple)} units on a win, all whole cents`);
+// Exact check of Horse Race and Horse Race Boost: each of the six horses is equally likely to win (1/6), so for every horse you
+// could back the return is the chance times the multiple returned on a win. The rule and multiples come from js/games/horses-math.js.
+// Run: node tools/simulate-horses.mjs
+import { HORSES, MULTIPLE, BOOST_MULTIPLE, returnFor } from '../js/games/horses-math.js';
+
+const STAKE = 100; // units, so payouts are whole cents
+let base = 0;
+let boost = 0;
+for (let pick = 0; pick < HORSES; pick++)
+  for (let winner = 0; winner < HORSES; winner++) {
+    base += returnFor(STAKE, MULTIPLE) * (pick === winner ? 1 : 0);
+    boost += returnFor(STAKE, BOOST_MULTIPLE) * (pick === winner ? 1 : 0);
+  }
+const bets = HORSES * HORSES;
+console.log(`Horse Race return: ${((base / bets / STAKE) * 100).toFixed(4)}%  (exact: 1/${HORSES} × ${MULTIPLE.toFixed(2)})`);
+console.log(`Horse Race Boost return: ${((boost / bets / STAKE) * 100).toFixed(4)}%  (exact: 1/${HORSES} × ${BOOST_MULTIPLE.toFixed(2)})`);

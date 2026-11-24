@@ -45,13 +45,27 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Arcade week.** A weekly challenge: play five different mini-games this week, 40 XP. Check: seeded week counters
-      with four different mini-games do not complete it, and five do; the weekly section shows "4 of 5". Needs a pool
-      entry in `js/features/weekly.js` and a per-week count of distinct mini-games in the store.
+- [ ] **Lockpick guesses on the table.** The Arcade table shows the guesses behind a Lockpick best: 80 points is three
+      guesses, since a score is (11 − guesses) × 10. Check: seeded `arcade.best.lockpick` of 80 shows "80 points (3 guesses)";
+      no best shows "Not played".
+- [ ] **Quick Draw average on the table.** The Arcade table shows Quick Draw's best as its average: the score is 600 minus the
+      average in milliseconds, so 515 is "about 85 ms". Check: seeded `arcade.best.reaction` of 515 shows "about 85 ms".
+- [ ] **Mini-game XP total.** The Arcade page says how much XP the mini-games have paid in all. It needs a lifetime
+      `arcade.xp` in the store, added to in `recordArcade`. Check: seeded `arcade.xp` of 420 shows "Mini-games have paid
+      420 XP."
+- [ ] **Clear recent scores.** A button on the Arcade page clears the "Last five" scores of every game and leaves the bests and
+      play counts alone. Check: seeded recent scores clear, and the best and plays columns are unchanged after a reload.
+- [ ] **Last five, empty.** A game with no recent scores shows "No scores yet" in its Last five cell, not a dash. Check:
+      an unplayed game's cell reads "No scores yet"; a played game shows its scores.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
+- Checks that read XP totals must not depend on today's date. The daily pick changes every day and pays 10 XP, so a check
+  that plays a fixed game broke on 2026-11-24, when that game became the pick. The scenarios now use `plainGames()`, the
+  games that are not today's pick; a check that fails only on some dates is a bug in the check.
+- Arcade week is a seventh weekly challenge. The three weekly challenges still come from offsets 0, 2 and 4, which are
+  distinct for any pool of at least five, so this does not change how a week's three are chosen, only which pool they come from.
 
 - Hard field stays open rather than being built now: Gem Dig on `main` came from another features session, and the
   bigger field would change its file. Build it on top of `main`'s version once that session is done with the file.
@@ -98,6 +112,13 @@ Nothing is blocked.
 
 ## Shipped
 
+- Achievement count on the Arcade page: "3 of 26 achievements", linking to the Progress page (`js/features/arcade.js`).
+  Checked by `features.cjs` (arcadeachs). Full check: 328 checks pass after this change.
+- Continue on the Arcade page: a line under "Try next" links to the last mini-game played, with its best
+  (`js/features/arcade.js`). Checked by `features.cjs` (arcadecontinue). Full check: 324 checks pass after this change.
+- Arcade week: a weekly challenge for five different mini-games (`js/features/weekly.js`, `games` in the store's week).
+  Checked by `features.cjs` (arcadeweek; the weekly rotation checks expect seven). Full check: 322 checks pass after this
+  change. Date-dependent first-play and session-recap checks now use games that are not today's pick.
 - Two perfect-score achievements: Perfect memory (Gem Echo 204) and Gem finder (Gem Dig 90), 40 XP each, with fractions
   on the Progress page (`js/features/achievements.js`). Checked by `features.cjs` (perfectach). Full check: 319 checks
   pass after this change.
