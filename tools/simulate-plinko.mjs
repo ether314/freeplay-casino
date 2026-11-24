@@ -1,10 +1,10 @@
 // Exact check of Plinko: binomial bin probabilities times the multipliers, plus a sample check of the bin draw.
 // Uses the same multipliers and bin rule as js/games/plinko.js.
-const ROWS = 8;
-const MULTS = [6.08, 2.0, 1.1, 1.0, 0.4, 1.0, 1.1, 2.0, 6.08];
-const binom = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return r; };
-const exact = MULTS.reduce((a, m, k) => a + (binom(ROWS, k) / 2 ** ROWS) * m, 0);
-console.log(`exact return: ${(exact * 100).toFixed(3)}%`);
+import { ROWS, MULTS, BOOST_MULTS, binom, rtpOf } from '../js/games/plinko-math.js';
+
+const exact = rtpOf(MULTS);
+console.log(`exact return: ${(exact * 100).toFixed(4)}%`);
+console.log(`Plinko Boost exact return: ${(rtpOf(BOOST_MULTS) * 100).toFixed(4)}%  (2×6.43 + 16×2.12 + 56×1.15 + 112×1.07 + 70×0.43 over 256)`);
 
 // Every stake that is a whole number of tokens gives whole-cent payouts, so no rounding is lost.
 const stakes = [100, 500, 1000, 5000];
