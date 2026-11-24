@@ -49,9 +49,6 @@ Each item is one cycle and names the check that proves it.
       of 4 for stack and 1 for whack put Stack Tower first after one click, and Whack-a-Gem first after the second.
 - [ ] **Days on the floor on the lobby card.** The card's progress line adds the count: "12 days on the floor". Check: seeded
       `stats.days` of 12 with today's day shows "12 days on the floor" on the card.
-- [ ] **Days achievements.** Week on the floor (seven days, 25 XP) and Month on the floor (30 days, 75 XP), counted by
-      `stats.days`, with fractions on the Progress page ("4 of 7 days"). Check: seeded `stats.days` of 7 unlocks the first, 6
-      shows "6 of 7 days"; 30 unlocks the second.
 - [ ] **Last five cell links to the chart of scores.** The Last five cell's scores link to the game's own screen. Check: each
       score in the whack row is a link to `#/whack`.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -120,6 +117,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Week on the floor and Month on the floor: achievements for seven and thirty days on the floor, in the Floor group
+  (`js/features/achievements.js`). Checked by `features.cjs` (daysach; the group line now says Floor 0 of 13). Full check:
+  438 checks pass after this change.
 - Chest range on the Arcade page: "Daily chests pay 10 to 50 XP." in the Arcade header, read from the store's limits
   (`js/features/arcade.js`). Checked by `features.cjs` (arcadechest)
 - Days on the lobby card: "12 days on the floor." in the progress block (`floorLine` in `js/features/progress.js`).
