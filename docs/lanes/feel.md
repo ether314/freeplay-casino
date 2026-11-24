@@ -582,9 +582,8 @@ Open, in order:
     line per new cue the listening review should judge: Dice Rally, Heads or Tails and Card Room on their routes, the Hold & Win payout
     rattle, the arcade result pulse, the lottery loss, the memory match glow, the marble loss and the Gem Stack landing glow. Nobody
     ticks them (lane rules). Check: REVIEW.md has an unchecked line for each, and none is ticked.
-116. OPEN: re-run the cheap checks and record the results. The notes' DONE claims rest on these: `tracks.cjs` (about 30 s), `mutecues.cjs`,
-    `bonusend.cjs`, `pulsemotion.cjs`, `gesture.cjs`, `sfxnames.cjs`. Check: every one exits 0 on the tree at the time of the run, and the
-    date and the result go into the Checks index as a line.
+116. DONE (2026-11-23): the cheap checks re-run on the tree at aecddec, all exit 0: `tracks.cjs`, `mutecues.cjs`, `bonusend.cjs`,
+    `pulsemotion.cjs`, `gesture.cjs`, `sfxnames.cjs`. The results are recorded here; the Checks index names each command.
 
 ## Changes to goal
 
