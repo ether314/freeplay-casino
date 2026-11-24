@@ -3,7 +3,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame } from './frame.js';
+import { frame, bestLabel } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'dig';
@@ -32,7 +32,7 @@ export function mount(root, ctx) {
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
-  fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
+  fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, PERFECT);
   fr.time.textContent = '';
 
   const status = h('p', { class: 'gd-status', 'aria-live': 'polite', text: '' });
@@ -71,7 +71,7 @@ export function mount(root, ctx) {
     const points = digScore(found);
     const xp = 10 + Math.min(40, Math.floor(points / 10));
     const r = store.recordArcade(ID, points, xp);
-    fr.best.textContent = String(r.best);
+    fr.best.textContent = bestLabel(r.best, PERFECT);
     fr.score.textContent = String(points);
     status.textContent = found === GEMS ? 'All three gems found.' : `${found} of ${GEMS} found. The rest are shown.`;
     cue.finish(points > 0);

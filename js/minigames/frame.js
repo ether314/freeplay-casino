@@ -36,3 +36,6 @@ export function frame({ title, rules }) {
   };
   return { el, board, stage, score, time, best, show, hide };
 }
+
+/** The best label in a game's header: "120" when there is no known perfect, "120 of 150" when there is. */
+export const bestLabel = (best, perfect) => (perfect ? `${best} of ${perfect}` : String(best));

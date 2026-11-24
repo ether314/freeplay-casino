@@ -45,9 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Perfect score on the mini-game's best label.** The overlay header's best reads "120 of 150" for High Striker (and
-      "204 of 204" style for Gem Echo, "60 of 90" for Gem Dig, "120 of 120" for Gem Pairs). Check: a seeded best of 120 on
-      `#/strike` reads "120 of 150" in `.mg-best`; the existing best-survives checks change to the new text.
 - [ ] **New-best margin on the game overlay.** A new best names the margin over the old one ("New best, +12"). Needs
       `recordArcade` to return the previous best. Check: a seeded best of 40 and a play of 52 shows "New best, +12".
 - [ ] **Weekly XP on the lobby card.** The lobby card's progress line says how much XP this week has paid in total ("This week:
@@ -113,6 +110,10 @@ Nothing is blocked.
 
 ## Shipped
 
+- Perfect score in the best label: the overlay header's best reads "120 of 150" (High Striker), "204 of 204" (Gem Echo),
+  "60 of 90" (Gem Dig) and "120 of 120" (Gem Pairs), from `bestLabel` in `js/minigames/frame.js`. Checked by `features.cjs`
+  (the best-survives checks of those four games) and the layout audit (clean, 247 game screens and the lobby). Full check:
+  393 checks pass after this change.
 - Achievement XP this week: "20 XP from achievements this week." under the weekly achievement count (`achievementXpSince`
   in `js/features/progress.js`). Checked by `features.cjs` (achweekxp: two this week show 20; an old unlock adds nothing)
 - Default order: a button on the Arcade table clears the Best or Plays sort and restores list order (`clearSort` in

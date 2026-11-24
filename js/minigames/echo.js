@@ -3,7 +3,7 @@
 // A wrong tap ends the game. Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame } from './frame.js';
+import { frame, bestLabel } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'echo';
@@ -23,7 +23,7 @@ export function mount(root, ctx) {
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
-  fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
+  fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, PERFECT);
   fr.time.textContent = '';
 
   const status = h('p', { class: 'ge-status', 'aria-live': 'polite', text: '' });
@@ -95,7 +95,7 @@ export function mount(root, ctx) {
     const r = store.recordArcade(ID, score, xp);
     cue.finish(won);
     if (r.newBest && score > 0) cue.best();
-    fr.best.textContent = String(r.best);
+    fr.best.textContent = bestLabel(r.best, PERFECT);
     status.textContent = won ? 'All eight rounds cleared.' : `Wrong gem in round ${round}.`;
     const heading = won ? (score === PERFECT ? 'Perfect echo' : 'All eight rounds') : r.newBest && score > 0 ? 'New best!' : 'Game over';
     const text = won ? `You finished all ${ROUNDS} rounds: ${score} points and ${xp} XP.` : `You reached round ${round} of ${ROUNDS}: ${score} points and ${xp} XP.`;
