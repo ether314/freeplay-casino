@@ -1609,6 +1609,20 @@ const scenarios = {
     t.check('the Next line gives the fraction: "First round ... 0 of 1 round."', text.includes('Next: First round.') && text.includes('0 of 1 round.'), text);
   },
 
+  async digtable(t) {
+    // Gem Dig scores 30 a gem, so the table says how many: 60 is two of three gems, 90 is all three.
+    const cell = async (page) => ((await page.locator('.arcade-page tr[data-id="dig"] td.num > span').first().textContent()) || '').trim();
+    const two = await t.page({ seed: { arcade: { best: { dig: 60 }, plays: 1, counts: { dig: 1 } } } });
+    await open(two, t.base, '#/arcade');
+    t.check('a Gem Dig best of 60 reads as two of three gems', (await cell(two)) === '60 points (2 of 3 gems)', await cell(two));
+    const three = await t.page({ seed: { arcade: { best: { dig: 90 }, plays: 1, counts: { dig: 1 } } } });
+    await open(three, t.base, '#/arcade');
+    t.check('a Gem Dig best of 90 reads as three of three gems', (await cell(three)) === '90 points (3 of 3 gems)', await cell(three));
+    const none = await t.page();
+    await open(none, t.base, '#/arcade');
+    t.check('an unplayed Gem Dig still says Not played', (await cell(none)) === 'Not played', await cell(none));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');

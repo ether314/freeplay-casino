@@ -45,8 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Gem Dig's best as gems on the Arcade table.** A Gem Dig score is 30 per gem, so the table can say how many: "60 points
-      (2 of 3 gems)". Check: seeded `arcade.best.dig` of 60 shows "60 points (2 of 3 gems)"; 90 shows "(3 of 3 gems)"; none shows "Not played".
 - [ ] **XP on the lobby pick pill.** The pill on today's pick tile reads "Today's pick · +10 XP" until the bonus is in. Check:
       the pick tile's pill text includes "+10 XP" for a fresh day.
 - [ ] **Claimed state on the lobby pick pill.** After today's pick is played, the pill reads "Today's pick · claimed". Check:
@@ -110,6 +108,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Gem Dig's best as gems: "60 points (2 of 3 gems)" on the Arcade table, from `bestNote` in `js/features/arcade.js`
+  (30 a gem). Checked by `features.cjs` (digtable). Full check: 384 checks pass after this change.
 - Fraction on the lobby card's Next line: "Next: First round. Play your first round. 0 of 1 round." (`js/features/progress.js`).
   Checked by `features.cjs` (nextfraction) and the layout audit (clean, 240 game screens and the lobby). Full check: 379
   checks pass after this change.
