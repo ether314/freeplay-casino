@@ -305,7 +305,7 @@ const TRACKS = {
   // jazzy funk groove, C major
   lobby: {
     title: 'Lobby Groove',
-    gain: 0.85, // three windows read about 0.34 at full gain, above the game loops (0.23 to 0.30); item 89 of the lane notes
+    gain: 0.65, // lane notes item 89: a full-loop mean reads about 0.36 at 0.85, so this brings the lobby to about 0.28
     bpm: 106,
     swing: 0.17,
     bars: 8,
@@ -380,6 +380,7 @@ const TRACKS = {
   // a bouncy dice-and-coins tune: C major, marimba lead, plucked comping
   tumble: {
     title: 'Dice Hall',
+    gain: 0.75, // a full-loop mean reads about 0.37 at full gain, above the other loops (0.25 to 0.31)
     bpm: 112,
     swing: 0.14,
     bars: 8,
@@ -417,7 +418,7 @@ const TRACKS = {
   // a brisk loop for the rolls of two, three and six dice: D major, 120 bpm, vibes over a driving beat
   rally: {
     title: 'Dice Rally',
-    gain: 0.6, // the vibes and the driving beat read about 1.7 times Dice Hall at full gain
+    gain: 0.42, // a fresh page reads about 0.36 at 0.6 (Dice Hall reads about 0.26 there)
     bpm: 120,
     swing: 0.1,
     bars: 8,
@@ -567,7 +568,7 @@ const TRACKS = {
   // a tense, low loop for Mines: D minor, a sparse pulse and a low bell, so a reveal feels like a step on a floor
   minefield: {
     title: 'Minefield',
-    gain: 0.85, // three windows read about 0.44 at 1.5; this brings the mean to about 0.25
+    gain: 2, // a fresh page reads about 0.10 at 0.85 (the in-sequence readings were inflated by the previous loop's tails)
     bpm: 84,
     swing: 0.0,
     bars: 8,
@@ -642,7 +643,7 @@ const TRACKS = {
   // a ticking carousel loop for the wheel: F major, 100 bpm, a marimba lead over a plucked tick
   wheelspin: {
     title: 'Wheel Spin',
-    gain: 2.5, // three windows read about 0.12 at full gain and 0.19 at 2 (the compressor flattens the rise)
+    gain: 1.9, // a full-loop mean reads about 0.36 at 2.5, so this brings it to about 0.27
     bpm: 100,
     swing: 0.08,
     bars: 8,
@@ -1050,6 +1051,7 @@ const TRACKS = {
   // Gem Rush's other tunes (art lane, 2026-11-23): a bright G-major march and a shuffle. Gem Rush picks one at random when it opens (trackFor).
   gemcrown: {
     title: 'Crown Rush',
+    gain: 0.7, // set by the feel lane (a minimal change to the art lane's tune): a full-loop mean reads about 0.39 at full gain
     bpm: 132,
     swing: 0.04,
     bars: 8,
@@ -1084,6 +1086,7 @@ const TRACKS = {
   // Gem Rush's shuffle (art lane, 2026-11-23): seventh chords, a vibes lead and a swung ride
   gemjackpot: {
     title: 'Jackpot Swing',
+    gain: 0.55, // set by the feel lane (a minimal change to the art lane's tune): a fresh page reads about 0.48 at full gain
     bpm: 112,
     swing: 0.2,
     bars: 8,
@@ -1219,7 +1222,7 @@ const TRACKS = {
   // heist funk, D minor
   vault: {
     title: 'Vault Heist',
-    gain: 0.55, // three windows read about 0.47 at full gain
+    gain: 0.75, // a fresh page reads about 0.19 at 0.55
     bpm: 112,
     swing: 0.12,
     bars: 8,
@@ -1257,7 +1260,7 @@ const TRACKS = {
   // Vault Heist at a faster pace, for the Hold & Win bonus (the same pattern, 140 bpm)
   vaultbonus: {
     title: 'Hold and Win',
-    gain: 0.5, // three windows read about 0.52 at full gain
+    gain: 0.65, // a fresh page reads about 0.19 at 0.5
     bpm: 140,
     swing: 0.12,
     bars: 8,

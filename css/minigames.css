@@ -848,6 +848,18 @@
 .pg-arcade tr.arcade-suggested td {
   background: rgba(255, 226, 138, 0.08);
 }
+.arcade-pick-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: rgba(255, 226, 138, 0.16);
+  color: #ffe28a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  vertical-align: middle;
+}
 .arcade-totals {
   margin: 0 0 10px;
   color: var(--muted);
