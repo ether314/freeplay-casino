@@ -91,6 +91,8 @@ import * as twoBag from './games/twobag.js';
 import * as twoBagBoost from './games/twobag-boost.js';
 import * as sixAgain from './games/sixagain.js';
 import * as sixAgainBoost from './games/sixagain-boost.js';
+import * as letItRide from './games/letitride.js';
+import * as letItRideBoost from './games/letitride-boost.js';
 import * as fivecard from './games/fivecard.js';
 import * as fivecardBoost from './games/fivecard-boost.js';
 import * as pickbox from './games/pickbox.js';
@@ -295,6 +297,8 @@ const GAMES = [
   { id: 'twobagboost', name: 'Two From the Bag Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six balls, two red · 102% return', mod: twoBagBoost, art: lobby.artCoinFlip },
   { id: 'sixagain', name: 'Six Again', cat: 'table', blurb: 'A six rolls again · reach 10 or stay under · 96% return', mod: sixAgain, art: lobby.artDice },
   { id: 'sixagainboost', name: 'Six Again Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a six rolls again · reach 10 · 102% return', mod: sixAgainBoost, art: lobby.artDice },
+  { id: 'letitride', name: 'Let It Ride', cat: 'table', blurb: 'Three bets · ride or withdraw · 97% return', mod: letItRide, art: lobby.artFiveCard },
+  { id: 'letitrideboost', name: 'Let It Ride Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three bets · pair of tens 1.5 to 1 · 102% return', mod: letItRideBoost, art: lobby.artFiveCard },
   { id: 'roulette', name: 'European Roulette', cat: 'table', blurb: 'Single zero · all the classic bets', mod: roulette, art: lobby.artRoulette },
   { id: 'rouletteboost', name: 'European Roulette Boost', cat: 'bonus', blurb: 'Player-favored · single zero · 102% return', mod: rouletteBoost, art: lobby.artRoulette },
   { id: 'dice', name: 'Dice Roll', cat: 'table', blurb: 'Pick your odds · 1 to 100 · 96% return', mod: dice, art: lobby.artDice },
@@ -590,6 +594,8 @@ TRACK_FOR.twobag = 'lounge';
 TRACK_FOR.twobagboost = 'lounge';
 TRACK_FOR.sixagain = 'lounge';
 TRACK_FOR.sixagainboost = 'lounge';
+TRACK_FOR.letitride = 'lounge';
+TRACK_FOR.letitrideboost = 'lounge';
 TRACK_FOR.gemswap = 'gem';
 TRACK_FOR.penalty = 'vault';
 TRACK_FOR.lottery = 'lounge';
