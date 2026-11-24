@@ -1400,6 +1400,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Hand Game:** Rock Paper Scissors has its own music loop, a quick bright tune, instead of the shared lounge loop.
 - **Ladder Walk:** Random Walk has its own music loop, a stepping tune in D minor, instead of the shared lounge loop.
 - **Bag Draw:** Two From the Bag has its own music loop. Edge Walk plays the Ladder Walk, and Let It Ride plays the Poker Face loop.
+- **Lucky Numbers:** a Lucky 3 or better throws a burst of coins, a celebration only (the game pays no money).
 - **Chip burst:** a win of three to ten times the stake throws a small burst of gold coins from the stage; off with reduced motion.
 - **Big win banner:** the amount sits above the coin shower, so the coins no longer cross it.
 - **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.

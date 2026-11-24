@@ -65,7 +65,7 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 182: a chip burst for the lottery and marble wins, the two arcade results that pay once a round.
+- Item 183: a chip burst for the marble race's win (the picked marble first), with a check that forces or finds a win.
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -73,7 +73,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and p
 
 ## Checks index (run from the repo root)
 
-One command runs the 39 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 40 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -88,6 +88,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `repeatrolltrack.cjs` | `node tools/playtest/repeatrolltrack.cjs` | Repeat Roll and its boost start the Dice Hall loop, and it is audible | about 10 s |
 | `lobbybatch.cjs` | `node tools/playtest/lobbybatch.cjs 1 2`, then `2 2` | the whole lobby, in two batches of about 130 routes, each under ten minutes, with no errors (not in the runner: it takes two calls) | about 6 min each |
 | `routetracks.cjs` | `node tools/playtest/routetracks.cjs` | every lobby route starts a music loop, and none starts Velvet Table (the lounge loop) unless it is in the decided list (in the runner: about one minute) | about 1 min |
+| `arcadeburst.cjs` | `node tools/playtest/arcadeburst.cjs` | Lucky Numbers throws a burst of coins on a draw of three or more matches, not on a loss, and not with reduced motion (the draw is forced) | about 30 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -876,11 +877,16 @@ Open, in order:
     One page per worker, and each route is opened by changing the hash, so the page is not loaded again. The result matches the last full run:
     278 routes, none on Velvet Table, no errors.
 
-182. OPEN: a chip burst for the two arcade results that pay once a round: the lottery (Lucky Numbers, a draw of six numbers, a win at
-    three matches or more) and the marble race (the picked marble wins). Both are free play, so the burst is a win celebration only, with no
-    money. Decision: not the 3x to 10x tiers of the store, since these games pay 2x a stake of one unit. Check: a forced winning round throws
-    ten coins (the burst's count), and a losing round throws none. The forcing uses the test queue from `sealforce.cjs` (feed the `randInt`
-    stops); the check is `tools/playtest/arcadeburst.cjs`.
+182. DONE (2026-11-24): Lucky Numbers throws a burst of coins on a win (three or more matches), a celebration only, since the game pays no
+    money. `js/games/lottery.js`: `chipBurst(root)` on `k >= 3`, beside the glow. `tools/playtest/arcadeburst.cjs` forces the draw: the page
+    finds a sequence of six draws with the game's own `drawBalls` and `matchCount`, and the test queue feeds them to `randInt`. Checked: a
+    three-match draw throws ten coins, a loss throws none, and reduced motion throws none. The marble race stays open as item 183: its
+    winner comes from the physics, so it cannot be forced the same way.
+
+183. OPEN: a chip burst for the marble race's win, when the picked marble finishes first (`js/games/marbles.js`, `finish`, where the
+    result glow is set). The race is physics, so a forced win is not simple: either find where the race takes its randomness (the
+    `randInt` calls, if any, for the start), or run races until the picked marble wins, within a two-minute check. Check: a race that the
+    picked marble wins throws the burst, and a race it loses does not.
 
 ## Changes to goal
 

@@ -66,11 +66,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **The pick note on Gem Pairs' and Quick Draw's results.** Their result lines add `pickNote(r)` from `js/minigames/frame.js`,
-      as Stack Tower's does. Check: with the clock set to a day Gem Pairs is the pick, a perfect run's result reads "Today's
-      pick: +10 XP."; the same for Quick Draw on its day.
-- [ ] **The pick note on the remaining results.** Whack-a-Gem, Gem Catch, Gem Echo, Gem Dig, High Striker and Lockpick add
-      `pickNote(r)` to their result lines. Check: Gem Echo's result on its pick day names the bonus (a perfect game is quick to play).
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -147,6 +142,11 @@ Each item is one cycle and names the check that proves it.
 
 ## Whole-lobby runs
 
+- 2026-11-24 about 20:00 UTC (features lane, on `main` at a93b425, after the store changes in this session): 279 routes,
+  no page errors, exit 0 under `SMOKE_STRICT=1`, 12 routes at once, run in the background with `PROGRESS` in the scratchpad.
+  58 routes registered no clicks (the smoke script finds no action button on them). The `GAMES=all` run reads every tile, so
+  the count includes the lobby root. Recorded under the recurring item; the item stays open.
+
 - 2026-11-24: text-overlap sweep of the lobby and all 267 routes at 320 px (`tools/playtest/text-overlap.cjs`): 0 overlapping
   pairs, 15,861 text boxes measured. No fix was needed.
 
@@ -171,6 +171,8 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Gem Pairs attempts on the pill: a 120 best reads "Best 120 · 8 attempts" on the lobby and "120 points (8 attempts)" on the table (`bestNote` in `js/features/arcade.js`). Checked by `features.cjs` (memorypill)
+- The pick bonus on every result, once: the shared frame's line (`js/minigames/frame.js`); Stack Tower's duplicate note is removed. Checked by `features.cjs` (pickoverlay, and the Stack Tower pick check reads the bonus paragraph once)
 - Week calendar check (no game change): `progress-check.cjs` (37 checks, all passing). For every day of 2026, `weekStart` is a
   Monday, `daysLeftInWeek` counts 7 on a Monday down to 1 on a Sunday, and `nextWeekStart` is seven days after `weekStart`.
   Proved on purpose: starting weeks on Sunday failed the check (36 of 37). `weekly.js` was restored from git.
