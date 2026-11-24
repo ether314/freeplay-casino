@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's title is 3D gold lettering
+
+- The title on the plaque is "GEM RUSH" as beveled gold lettering, rendered in Blender (`tools/assets/gemrush-logo.py`, `assets/machine/logo-gem-rush.png`). The text stays in the page, hidden from assistive tech, and the screen-reader heading names the game.
+- Change: `tools/assets/gemrush-logo.py` and `assets/machine/logo-gem-rush.png` (new), `css/scene.css` (the logo), `js/games/slots.js` (the title is aria-hidden on the base Gem Rush and its Boost), `tools/playtest/gem-rush-machine.cjs` (a check on the logo picture).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 468 screens. A person should look (see `REVIEW.md`).
+
 ## Art lane: the Seven Sins show their own glow on a win
 
 - Each of the seven sin symbols shows a glow in its sin's colour when it wins: sloth green, gluttony orange, envy teal, greed gold, wrath red, pride violet, lust rose. The glow is rendered from each sin's own SVG in Chromium and composited with ImageMagick (`tools/assets/sins-halos.sh`, `assets/sins/win/`).

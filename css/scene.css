@@ -284,6 +284,9 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
    well fills the padding box, inside the ring, so no gradient shows through over the frame. */
 .machine-gem-rush .plaque { padding: 0 26px; background: none; border: 18px solid transparent; border-image: url('../assets/machine/gemrush-plaque.png') 57 / 18px stretch; }
 .machine-gem-rush .plaque::before { inset: 0; border-radius: 0; }
+/* the title: "GEM RUSH" as Blender-rendered beveled gold (tools/assets/gemrush-logo.py) is the logo's background; the text stays in the page
+   for screen readers and is transparent, so the picture is what shows */
+.machine-gem-rush .logo { width: 5.6em; max-width: 100%; height: auto; aspect-ratio: 1024 / 256; background: url('../assets/machine/logo-gem-rush.png') center / contain no-repeat; -webkit-background-clip: border-box; background-clip: border-box; color: transparent; -webkit-text-stroke: 0; line-height: 0; overflow: visible; filter: drop-shadow(0 4px 0 rgba(60, 30, 0, 0.8)) drop-shadow(0 0 14px rgba(247, 201, 72, 0.5)); }
 /* the reel window: a Blender-rendered violet velvet (tools/assets/gemrush-velvet.py) behind the symbols */
 .machine-gem-rush .reels { background: url('../assets/machine/reel-velvet.png') center / cover, #170c42; }
 /* the spin button: a Blender-rendered gold pill (tools/assets/gemrush-spin.py) as its background; the label stays in CSS */

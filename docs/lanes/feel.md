@@ -494,16 +494,16 @@ Open, in order:
     SFX table (27 names). Checked: no call uses a missing name, and no table name is unused. Its own check was proven with a planted
     typo (`sfx('clik')`), which it caught with exit 1; the probe file was removed. It skips comments and compared words such as
     `w.type === 'scatter'`, which are data, not sound names.
-99. OPEN: refresh the whole-lobby coverage record after this section. Run `feelcover.cjs` over all 196 routes in five batches (the
-    ids are the `id:` entries in `js/main.js`; rebuild the batch files, they are not kept). Write the counts and the exempt list here.
-    Check: the run has no more gaps than the last full run (items 90 to 92), and the counts are in these notes.
-96. DONE (2026-11-23): Dice Hall's high first window. It is not a start transient and not a doubled track. From silence, at full
-    gain, a fresh page reads 0.23 to 0.27 in four scenarios; switching music off and on reads 0.24 to 0.30, so no second copy plays.
-    The high readings were short windows that caught a hit (one 1.2 second window read 0.57), or sampled one section of an eight-bar
-    loop. The fix is the full-loop mean in item 85, which reads 0.31 at gain 0.75.
-97. DONE (2026-11-23): reduced motion for the result pulse. `tools/playtest/pulsemotion.cjs` plays a loss sound on `echo` in two contexts:
-    normal motion gives `fx-lose` as the computed animation; reduced motion adds the class, and the computed animation is `none`.
-    The pulse still marks the view for the class-based check; only the motion is off.
+99. DONE (2026-11-23): the whole-lobby coverage record, refreshed. `feelcover.cjs` over all 196 routes in five batches (40, 40, 40,
+    40, 36; 12 jobs). Flagged: 6 (blackjack, gemstack, gemswap, marbles, memory, pickthree), against 17 in the last full run (item
+    90). Exempt, with reasons: bingo, coin pusher, pachinko. In this section the driver gained Hit and Stand, and blackjack now waits
+    2.5 seconds a round, as the slot games do; blackjack then passed on two runs. Memory stays a driver limit (it needs a matched
+    pair, item 104). Gemstack, gemswap, marbles and pickthree pass on some runs and not on others: their sounds depend on a timer
+    inside the six rounds, so a flag from one run is rerun before it counts as a gap (item 105).
+104. OPEN: drive memory to a matched pair. Read the card faces after each flip (the `button.gp-card` labels or classes), flip the
+    two cards of one pair, and move on. Check: memory passes the coverage check with a result sound and an animation.
+105. OPEN: make gemswap and marbles repeatable. Find their tap targets (the gem cells and the marble lanes), press them in a fixed
+    order, and let each round finish before the next. Check: two runs of `feelcover.cjs` on gemswap and marbles agree.
 100. DONE (2026-11-23): the lobby's music waits for the first gesture. `tools/playtest/gesture.cjs` runs without the autoplay
     exemption (the policy a player's browser applies): on load no track plays (`getState().track` is null), and one click
     starts the lobby loop ("Lobby Groove"). No page errors.
