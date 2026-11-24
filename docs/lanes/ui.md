@@ -38,6 +38,16 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 15 backlog (each item names its check; take them in order)
 
+1. **Review lap 14 from `vaultrush`** DONE 2026-11-24: six screens at 390 px (blackjack, crash, roulette, Gem Rush Boost, Vault Rush
+   Boost 3D, dice). Found and fixed: the slot title plaques wrapped to two lines and sat left-aligned in their gold frames
+   (Cinzel is wider than the old face). `.plaque` is now `text-align: center` (`css/app.css`); both plaques checked at 390 px.
+2. **The hero coin on phones (the luxury backlog, item 2).** DONE 2026-11-24: with the 3D hero loaded (4 s), the coin is clear of
+   every word at 320, 360, 390 and 1280 px and sits inside the card, checked on screenshots. Measured: the canvas box overhangs the
+   card by up to 16 px and the card's `overflow: hidden` clips that empty part; the coin itself does not reach the edge. No change.
+3. **All audits at the default widths.** DONE 2026-11-24: `audit all` is clean (layout 228 screens, contrast 458, keyboard 229;
+   report ends `DONE exit=0`). The one earlier layout finding (Both Big at 390 px) did not come back: treated as a timing flake.
+
+Review cursor: vaultboost
 1. **Review lap 16 from `gluttony`** (the same check as the standing item 2: `shots --after gluttony --count 6`).
 2. **Slot taglines on phones.** Check: at 390 px the tagline under the reels ("Match 3 or more on any of 10 lines.") does not
    leave "lines." alone on its last line on the sin slots (`shots --ids envy,sloth --widths 390`). Fix with `text-wrap:
@@ -84,6 +94,15 @@ Review cursor: gluttony
    at 320 px. Under 560 px it is now its own full-width line under the title (`css/app.css`, the 560 px block). Checked at 320 px on
    roulette, dice, blackjack and keno (no sideways scroll); layout audit clean on 225 game screens and the lobby.
 
+## Section 14 backlog (2026-11-24: focus, chips and headers at the edges; take them in order)
+
+1. **Focus rings on the NEW and BOOSTED tiles.** Check: Tab to a NEW tile and a BOOSTED tile at 1280 px; the 3px white focus ring
+   with its dark halo is visible on both frames (screenshot), the way it is on Gem Rush.
+2. **Filter chips at 320 px.** Check: the brass "on" chip keeps 4.5:1 text (the contrast audit passes), and the wrap into rows reads
+   as deliberate: no chip splits its label across two lines (screenshot at 320 px, every filter selected in turn).
+3. **Long game titles on desktop.** Check: at 1280 px "Triple Pick Boost" and "European Roulette" keep their back link, title and
+   subtitle on one row without collision (screenshot), and the layout audit is clean.
+
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
 - None at present: every tap target the audit measures at 390px is 44px or more. Add a line here and an entry in `KNOWN_LIMITS` if a future game cannot meet it.
@@ -99,6 +118,8 @@ Review cursor: gluttony
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 13 item 3 done: `audit all` clean (layout 228 screens, contrast 458, keyboard 229). Section 14 written (focus rings on NEW and BOOSTED tiles, filter chips at 320 px, long titles on desktop).
+- 2026-11-24: Section 13 items 1 and 2 done. Review lap 14 (blackjack, crash, roulette, Gem Rush Boost, Vault Rush Boost 3D, dice; 390 px): the slot title plaques were left-aligned after the font change, now centred (`.plaque`). Hero coin measured at 320 to 1280 px: clear of the words, inside the card. Cursor moved to `vaultboost`.
 - 2026-11-23: Review lap 15 (envy, gluttony, greed, pride, sloth, wrath; 390 px): clean; each sin slot has its own backdrop colour, no violet fallback. Observation: the taglines leave "lines." alone on some sin slots (section 15 item 2). Cursor moved to `gluttony`. Roulette's 4px overflow (section 14 item 2): it is a transient during the 3D wheel's mount. The page is 390 px wide once settled, and the first sample after load is 394 px with no element box past 390 px. The audit now measures a third time after 3 seconds (`tools/ui/audit.cjs`, `overflowOf`), so a slow mount under load is measured settled, while a real overflow still persists and fails. Layout audit clean on 228 screens and the lobby. Intro cards at 1024 px (section 14 item 3, done): centred, legible, no board text through the card.
 - 2026-11-23: `all` at the default widths: layout 1 finding, roulette at 390 px, 4px overflow. The same check run alone on roulette twice: clean both times. Recorded as the known mount flake (the 3D wheel mounts after the first paint, under load); item 2 of section 14 looks for its cause. Contrast and keyboard clean. Section 13 done; section 14 written.
 - 2026-11-23: Review lap 14 (blackjack, crash, dice, roulette, slotsboost, vaultboost; 390 px): clean in the new look; the phone top bar's full-width "Your numbers" strip sits well. Cursor moved to `vaultboost`. The hero coin on phones (section 13 item 2, done): at 320 and 390 px it sits small in the top-right corner, above and clear of the eyebrow and the heading, inside the card.
