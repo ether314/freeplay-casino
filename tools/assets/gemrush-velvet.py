@@ -2,11 +2,15 @@
 # edge light that velvet has, a fine noise bump gives the weave, and a spotlight from above gives the centre glow and a dark edge.
 #
 # Run from the repo root:   blender -b --python tools/assets/gemrush-velvet.py -- assets/machine/reel-velvet.png
+#   (the 1024 px copy for wide screens: VELVET_RES=1024 blender -b --python ... -- assets/machine/reel-velvet-1024.png, then the same GIMP grain pass)
 # Blender 4.0 (apt: blender). Deterministic: no random numbers, so a re-run gives the same picture.
 import os
 import sys
 
 import bpy
+
+# the size in pixels: 512 for the phone (the default), 1024 for the cabinet on wider screens (VELVET_RES=1024; art lane, 2026-11-24)
+RES = int(os.environ.get('VELVET_RES', '512'))
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 OUT = os.path.abspath(argv[0] if argv else 'assets/machine/reel-velvet.png')
@@ -75,8 +79,8 @@ scene.cycles.samples = 96
 scene.cycles.use_denoising = False
 # Standard, not AgX: AgX would wash the violet toward grey
 scene.view_settings.view_transform = 'Standard'
-scene.render.resolution_x = 512
-scene.render.resolution_y = 512
+scene.render.resolution_x = RES
+scene.render.resolution_y = RES
 scene.render.resolution_percentage = 100
 scene.render.film_transparent = False
 scene.render.image_settings.file_format = 'PNG'

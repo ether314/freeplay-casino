@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush reel window is sharp on a wide screen
+
+- The velvet behind the Gem Rush reels was a 512 px picture stretched to about three times its size on a desktop. From 600 px wide the cabinet uses a 1024 px copy, so the weave reads finer. Phones keep the smaller picture.
+- Change: `assets/machine/reel-velvet-1024.webp` and `.png` (new), `css/scene.css` (one media rule), `tools/assets/gemrush-velvet.py` (the size is a setting, `VELVET_RES`), `tools/playtest/gem-rush-machine.cjs` (its two velvet checks accept either file).
+- Checked: `gem-rush-machine.cjs` passes; the slots route's weight is 1263 KB (budget 1360); the quick guard passes 8 of 8; the layout audit is clean.
+
 ## Art lane: the Gem Rush cabinet's bulbs are lit bulbs, not a dotted line
 
 - The marquee around the Gem Rush cabinet is a ring of lit bulbs, drawn to follow the corners, instead of a dotted border. Narrow frames (under 600 px) use one ring and wider frames use another. The blink is as before, and reduced motion stops it.
