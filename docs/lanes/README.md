@@ -149,7 +149,7 @@ of a few minutes.
 
 - `node tools/ui/audit.cjs` checks the lobby at six widths and every game screen at 320 and 390 px for sideways
   scroll, undersized tap targets, clipped dialogs, page errors, a 16px side gutter (the game column or the lobby hero,
-  at phone widths up to 533 px), a lone pill on the last row of an odds row (`.ck-pays`, at widths up to 768 px) and an
+  at phone widths up to 533 px), a lone pill on the last row of an odds row (`.ck-pays`) or a pick row (`.lt-picks`, `.mb-picks`), at widths up to 768 px and an
   arcade stat value that wraps (`.mg-stat strong`, at phone widths up to 480 px), and exits 1 on a finding. It takes about 100 seconds,
   so run it in the foreground with a time limit of three minutes or more. `--report FILE` also writes the findings to a
   file, which ends in `DONE` when the run is complete.

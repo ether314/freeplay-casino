@@ -21,7 +21,7 @@
 //   overflow  the page scrolls sideways (lobby at six widths, each game screen at 320 and 390 px)
 //   tap       a button or link smaller than 44 px on a 390 px phone
 //   gutter    the game column or the lobby's hero sits less than 16 px from a viewport edge, at phone widths up to 533 px
-//   widow     an odds row (.ck-pays, three or more pills) leaves one pill alone on its last row, at widths up to 768 px
+//   widow     an odds row (.ck-pays) or a pick row (.lt-picks, .mb-picks) with three or more picks leaves one alone on its last row, at widths up to 768 px
 //   stat      an arcade stat value (.mg-stat strong: Score, Time, Best) wraps onto a second line or is wider than its tile, at phone widths up to 480 px
 //   dialog    "Your numbers" or a Paytable that runs past the screen or clips a cell
 //   error     a page error while a screen loads
@@ -189,14 +189,15 @@ async function gutterOf(page) {
   });
 }
 
-// the odds rows (.ck-pays with three or more pills): a last row of one pill under rows of two or more. Pills are grouped into rows by
+// the odds rows (.ck-pays) and the pick rows (.lt-picks, .mb-picks), with three or more items: a last row of one item under rows of two or more. Items are grouped into rows by
 // vertical overlap, not by their top edge (pills of different heights in one row are centred, so their tops differ). The odd last pill
 // of a two-column box spans both columns on purpose, so it is not a widow.
 async function widowsOf(page) {
   return page.evaluate(() => {
     const out = [];
-    for (const box of document.querySelectorAll('.ck-pays')) {
-      const items = [...box.querySelectorAll(':scope > .ck-pay')].filter((e) => e.getBoundingClientRect().height > 0);
+    const sets = [['.ck-pays', ':scope > .ck-pay'], ['.lt-picks', ':scope > .lt-pick'], ['.mb-picks', ':scope > .mb-pick']];
+    for (const [boxSel, itemSel] of sets) for (const box of document.querySelectorAll(boxSel)) {
+      const items = [...box.querySelectorAll(itemSel)].filter((e) => e.getBoundingClientRect().height > 0);
       if (items.length < 3) continue;
       const rows = [];
       for (const it of items) {
@@ -210,7 +211,7 @@ async function widowsOf(page) {
       const widow = rows.length > 1 && last.n === 1 && Math.max(...rows.slice(0, -1).map((r) => r.n)) >= 2;
       const cols = getComputedStyle(box).gridTemplateColumns;
       const spanned = cols !== 'none' && cols.trim().split(/\s+/).length === 2 && items.length % 2 === 1;
-      if (widow && !spanned) out.push(`${items.length} pills in rows ${rows.map((r) => r.n).join(',')}`);
+      if (widow && !spanned) out.push(`${boxSel} ${items.length} items in rows ${rows.map((r) => r.n).join(',')}`);
     }
     return out;
   });
