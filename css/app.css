@@ -685,8 +685,8 @@ body .mn-grid { width: min(380px, 92vw, calc(100vh - 470px)); }
 @media (max-width: 480px) {
   body .mg-stat strong { white-space: nowrap; font-size: clamp(1rem, 5vw, 1.5rem); }
 }
-/* Before a game starts, the arcade frame leaves the Time value empty, so the Time tile looked broken beside Score and Best (0).
-   An empty value shows a dash. Once play starts the frame sets a time, and the dash goes. */
+/* The arcade frame leaves the Time value empty for a game without a timer (Gem Catch, Lockpick and others), so the Time tile looked
+   broken beside Score and Best (0). An empty value shows a dash, which reads as "no timer". A timed game (Whack-a-Gem) sets its own time. */
 body .mg-stat strong.mg-time:empty::before { content: '\2013'; }
 /* Dice Roll's readout (.dice-readout) has three tiles and two columns at 560 px and below, so Profit on win sat alone on the last row.
    The odd tile spans both columns. */

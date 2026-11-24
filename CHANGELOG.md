@@ -195,7 +195,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 ## UI lane: an empty Time tile shows a dash in the arcade games
 
-- Before a game starts, the Time tile in the arcade games was blank beside Score and Best. It shows a dash now; once play starts, the time shows as before.
+- The Time tile in the arcade games was blank beside Score and Best when a game has no timer (Gem Catch, Lockpick and others). It shows a dash now. A timed game (Whack-a-Gem) shows its time as before.
 - **Change:** `css/app.css` (one rule for an empty `.mg-time`).
 - **Checked:** Gem Catch, Quick Draw and Lockpick: the three tiles are the same height at 320, 390 and 1280px; the layout audit is clean at 320 and 390px.
 
