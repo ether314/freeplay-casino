@@ -4,7 +4,7 @@
 import { valueOf } from './thirteen-math.js';
 
 export const PAY = 5.7;
-// Player-favoured variant: 6.12:1 profit, for a 102.00% return, exact.
+// Player-favored variant: 6.12:1 profit, for a 102.00% return, exact.
 export const BOOST_PAY = 6.12;
 
 /** True for a value of 5 or less. */

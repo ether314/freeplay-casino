@@ -2,7 +2,7 @@
 // equally likely outcomes wins, so the return is 1/4 × 3.84 = 96%. Pure functions only, so tools/simulate-doubleheads.mjs can
 // enumerate all four outcomes.
 export const PAY = 2.84;
-// Player-favoured variant: 3.08:1 profit, for a 102.00% return, exact.
+// Player-favored variant: 3.08:1 profit, for a 102.00% return, exact.
 export const BOOST_PAY = 3.08;
 
 /** True when both coins land heads (heads encoded as true). */

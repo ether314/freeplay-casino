@@ -1,4 +1,4 @@
-// All Same Boost: the All Same rule with a player-favoured pay: 35.72:1 profit, for a 102.00% return, exact (tools/simulate-allsame.mjs).
+// All Same Boost: the All Same rule with a player-favored pay: 35.72:1 profit, for a 102.00% return, exact (tools/simulate-allsame.mjs).
 import { mountAllSame } from './allsame.js';
 import { BOOST_PAY } from './allsame-math.js';
 

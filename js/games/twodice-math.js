@@ -14,5 +14,5 @@ export const ways = (total) => 6 - Math.abs(total - 7);
  */
 export const returnFor = (stake, total, num = 3456) => Math.floor((stake * num) / (100 * ways(total)));
 
-// Player-favoured: 102% before rounding (3672 = 3456 × 1.02 / 0.96). Rounding down to cents gives a little under 102%.
+// Player-favored: 102% before rounding (3672 = 3456 × 1.02 / 0.96). Rounding down to cents gives a little under 102%.
 export const BOOST_NUM = 3672;

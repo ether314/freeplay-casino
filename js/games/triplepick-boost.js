@@ -1,4 +1,4 @@
-// Triple Pick Boost: the Triple Pick rule with a player-favoured pay: 219.32:1, for a 102.00% return, exact
+// Triple Pick Boost: the Triple Pick rule with a player-favored pay: 219.32:1, for a 102.00% return, exact
 // (tools/simulate-triplepick.mjs).
 import { mountTriplePick } from './triplepick.js';
 import { BOOST_PAY } from './triplepick-math.js';

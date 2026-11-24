@@ -1,4 +1,4 @@
-// Exactly Two Boost: the Exactly Two rule with a player-favoured pay: exactly two heads pays 1.72:1 (2.72× back), for a 102.00%
+// Exactly Two Boost: the Exactly Two rule with a player-favored pay: exactly two heads pays 1.72:1 (2.72× back), for a 102.00%
 // return, exact (tools/simulate-exactlytwo.mjs).
 import { mountExactlyTwo } from './exactlytwo.js';
 import { BOOST_PAY } from './exactlytwo-math.js';

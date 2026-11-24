@@ -1,6 +1,6 @@
 // Mines: a 5×5 grid hides a set number of mines. After k safe reveals with M mines among N cells, the multiplier is
 // target ÷ P(k safe picks) = target × C(N,k) / C(N−M,k), so cashing out at any point returns the target on average. The base
-// target is 96% and the player-favoured one is 102%: both exact at every cash-out point (tools/simulate-mines.mjs). Pure functions only.
+// target is 96% and the player-favored one is 102%: both exact at every cash-out point (tools/simulate-mines.mjs). Pure functions only.
 export const RTP = 0.96;
 export const BOOST_RTP = 1.02;
 export const CELLS = 25;

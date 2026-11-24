@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     multiple: BOOST_MULTIPLE,
     title: 'Horse Race Boost',
     subtitle: 'Six horses · 102% return',
-    note: 'Player-favoured: each horse has a one-in-six chance, and a winning bet returns 6.12 times the stake, so the return is 102% on average.',
+    note: 'Player-favored: each horse has a one-in-six chance, and a winning bet returns 6.12 times the stake, so the return is 102% on average.',
   });
 }

@@ -1,4 +1,4 @@
-// Vault Key Boost: the Vault Key rule with player-favoured doors: 2.04x, 4.08x and 6.12x the stake, for a 102.00% return, exact
+// Vault Key Boost: the Vault Key rule with player-favored doors: 2.04x, 4.08x and 6.12x the stake, for a 102.00% return, exact
 // (tools/simulate-vaultkey.mjs).
 import { mountVaultKey } from './vaultkey.js';
 import { BOOST_PRIZES } from './vaultkey-math.js';

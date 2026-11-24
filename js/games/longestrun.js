@@ -26,7 +26,7 @@ export function mount(root, ctx) {
   });
 }
 
-/** Shared by Longest Run (96%) and any player-favoured variant: same coins and rule, different pays and labels. */
+/** Shared by Longest Run (96%) and any player-favored variant: same coins and rule, different pays and labels. */
 export function mountLongestRun(root, ctx, { table, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
