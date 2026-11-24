@@ -203,6 +203,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `css/scene.css` (the `.art-bj .mini-card` edge and sheen, at the end of the file).
 - Checked: `node tools/ui/audit.cjs --ids blackjack --widths 320,390` is clean; the contrast audit is clean across 508 screens.
 
+## Art lane: the lobby's symbol tiles fit their art at phone and tablet widths
+
+- On the coin tiles (Coin Match Three, Coin Pattern, Majority Coins, Pick a Coin, Triple Heads, Exactly Two and Cherry Scatter's kin), the three symbols overhung the picture's box by up to 14 px between 481 and 849 px, and by 7 px at 320 px. Their pictures are now capped in the box's own units, so they fit at every width from 320 to 1280 px.
+- Change: `css/scene.css` (the narrow-container rule at the end of the file, the symbol cap in `cqi`).
+- Checked: `tools/playtest/tile-art.cjs` exits 0 at fourteen widths (320, 390, 481, 520, 560, 600, 640, 680, 720, 760, 800, 849, 1024 and 1280 px), 256 tiles each. The coin tile at 320 px reads with its three coins whole.
+
 ## Art lane: the Roulette tiles show a 3D wheel
 
 - The European Roulette and Roulette Boost tiles show a 3D wheel, rendered in Blender (`tools/assets/roulette-wheel.py`, `assets/machine/roulette-wheel.webp`): 37 pockets in the real order, a gold rim and a gold hub. It keeps the flat wheel's size and its hover spin.
@@ -290,6 +296,18 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - A winning Lucky Seven shows a warm gold halo behind it, the same mechanism as the crown's halo and the star's burst. Built with ImageMagick from the existing seven sprite (`tools/assets/gemrush-seven.sh`, `assets/symbols-3d/webp/seven-halo*.webp`). Only the winning sevens switch; a resting seven is unchanged.
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
+
+## UI lane: the lobby's tile rays and hero stop turning with reduced motion
+
+- With "reduce motion" on in the system settings, the lobby's tile rays (a 50-second spin behind every tile), the hero card's bulb border and its floating gems kept moving. They are still now. The 3D hero's own animation is unchanged.
+- **Change:** `css/app.css` (a reduced-motion rule for those four selectors).
+- **Checked:** with reduced motion emulated, the lobby runs 3 animations (the 3D hero canvases), down from 262; the layout audit is clean on the lobby and the slot screen.
+
+## UI lane: the lobby's tile pictures load as the player scrolls
+
+- The lobby's 189 tile pictures all loaded when the page opened, most of them far below the first screen. The tile pictures now wait until they are near the screen (about 653 KB of pictures at load, down from 661 KB; the rest is background art, which is not yet deferred).
+- **Change:** `js/lobby.js` (the tile symbols are `loading="lazy"`).
+- **Checked:** the layout audit is clean on the lobby and the slot screen.
 
 ## UI lane: the browser tab names the game
 
@@ -422,6 +440,23 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On phones, the top bar, the lobby and every game screen sit 16px from the edges (they sat 12px in). Wider screens grow the gutter with the width as before, and the desktop columns keep their 28px.
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
+
+## UI lane: the line under Pick a Box and Gem Swap has room
+
+- The line under the Pick a Box grid (and its boost) and under the Gem Swap board sat about 6 to 8px from the stage. It has 14px now,
+  the same as the card games.
+- **Change:** `css/scene.css` (one rule for those two games' message).
+- **Checked:** the layout audit is clean on Pick a Box, Pick a Box Boost, Gem Swap and Hi-Lo at 320, 390 and 1280px; the gap check on all
+  256 game screens passes.
+
+## UI lane: the card games' prompt sits clear of the cards
+
+- In about 48 card games (Five Card Aces, Red Dog, Same Suit, Thirteen, Twin Cards, Acehunt, Rising Three and the others) the line under
+  the cards ("Set your stake, then deal ...") touched the cards' bottom edge. It has the same 14px gap as the other games now, at phone
+  and desktop widths. Hi-Lo and Heads Red keep their own spacing.
+- **Change:** `css/scene.css` (one rule for a card row followed by the prompt, leaving out Hi-Lo and Heads Red).
+- **Checked:** measured on all 256 game screens at 390 and 1280px: each card game's prompt is 12 to 18px below its cards; the layout audit
+  is clean on a sample of twelve card games at 320, 390 and 1280px.
 
 ## UI lane: the Suit Hunt card no longer touches its suit buttons
 
@@ -1207,7 +1242,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Arcade results:** a win, a loss or a bust now lights the game view, as the casino games do, in the arcade games that have no token payout.
 - **Gem Swap match:** a valid swap that pays glows as a win.
 - **Marble Race loss:** when your marble finishes second or lower, the race plays a loss sound and the view glows as a loss.
+- **Gem Stack landing sound:** a block that lands plays a coin (the chime still rings every five levels), not the stop thud.
 - **Gem Stack landing:** each block that lands on the tower glows as a win.
+- **Big win banner:** the amount sits above the coin shower, so the coins no longer cross it.
 - **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.
 - **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
 - **Music balance:** Wheel Spin, Your Progress, Pattern Dice and Minefield were too quiet and are raised; Dice Hall, Dice Rally, Vault Heist, Hold and Win and the lobby were too loud and are lowered. Every loop now sits in the same range.
@@ -1489,6 +1526,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Three Card Poker Boost** (table, cards): a win pays 1.10 to 1 on the play bet and the ante, and the ante pays 1.10 to 1 when the dealer does not qualify. The return is 102.0958% with the suggested play and the ante bonus, the closest two-decimal pay to 102% (the base is 97.9853%). Exact over all 407 million deals (`tools/simulate-tcp.mjs`, which now prints both and checks the pay). The screen is shared (`mountThreeCard`), and the pay is `BOOST_PAY` in js/games/tcp-rules.js.
 - **Repeat Roll** and **Repeat Roll Boost** (table, dice): roll a die until a face comes up a second time, and pick how many rolls it takes (2 to 7). The chances are 1/6, 5/18, 5/18, 5/27, 25/324 and 5/324. Each pick pays the closest two-decimal multiple to 96% (the boost, 102%), so the return differs a little by pick: 95.9259% to 96.1111% on the base and 101.9444% to 102.0370% on the boost. Exact over all 6^7 sequences of rolls (`tools/simulate-repeatroll.mjs`). Both share one screen (`mountRepeatRoll`), and the pays are in js/games/repeatroll-math.js. The art is the Dice Roll picture for now; the art lane owns the new pictures.
 - **Top Die** and **Top Die Boost** (table, dice): roll three dice and predict the highest face (1 to 6). The chances are 1/216 up to 91/216. Each pick pays the closest two-decimal multiple to 96% (the boost, 102%), so the return differs a little by pick: 95.9259% to 96.0556% on the base and 101.9213% to 102.0370% on the boost. Exact over all 216 rolls (`tools/simulate-topdie.mjs`). Both share one screen (`mountTopDie`), and the pays are in js/games/topdie-math.js. The art is the Dice Roll picture for now.
+- **Blackjack** (table, cards): each hand is now dealt from a fresh six-deck shoe, instead of one shoe that is reshuffled when it runs low. The old shoe made the return depend on the cards left, so no exact figure existed. The return under the suggested chart (basic strategy without splits) is 99.0993%, exact (`tools/simulate-blackjack.mjs`, which also has a Monte Carlo cross-check). The README said "about 99%". The rules and the chart are in js/games/blackjack-rules.js.
+- **Blackjack Boost** (table, cards): naturals pay 2.2 to 1 instead of 3 to 2, for 101.9892% under the same chart (the closest two-decimal pay to 102%). The table is shared (`mountBlackjack`).
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
@@ -2167,6 +2206,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Chest week:** an achievement (30 XP) for opening five daily chests in one week, with its count on the Progress page ("4 of 5 chests"). Checked by `features.cjs` (chestweek: five unlock it; four do not and show the fraction).
 - **Arcade group count:** the Arcade page gives the arcade achievements' count ("Arcade 3 of 15 achievements."), the same count as the Progress page's groups line. Checked by `features.cjs` (arcadegroup: three arcade unlocks show it).
 - **Chests this week on the card:** the lobby card's chest line adds this week's count ("Chest waiting: 10 to 50 XP · 3 this week"), and nothing when there are none. Checked by `features.cjs` (chestcardweek) and the layout audit (clean across the lobby and 249 game screens).
+- **Next level in the level-up toast:** the toast says how much XP the next level needs ("Level 2 · Newcomer. 75 XP to level 3."). Checked by `features.cjs` (leveltoast: the toast names the XP to level 3; a reload does not repeat it) and the layout audit (clean across the lobby and 256 game screens).
+- **Average per chest:** the Progress page's chest line gives the average once there are chests ("Chests have paid 96 XP, 32 a chest."). Checked by `features.cjs` (chestxp: three chests that paid 96 show 32 a chest; a seeded total with no chests shows as before).
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).
