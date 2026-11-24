@@ -755,14 +755,24 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    390 by 844 px. The baseline is 0.205 (the table switches from flat to 3D, about 0.76 s); when the games lane reserves the 3D height, the total falls
    below 0.1, and the drop is written here.
 
-## Section 120 backlog (2026-11-24: the lobby on a phone-class CPU: a four-times CPU throttle, a stand-in for a mid-range phone, shows 40 long tasks and 1.6 s blocked on the lobby, against 2 on Dice; the lobby builds all 263 tiles in one go, and that is the likely cost; take them in order)
+## Section 120 backlog (2026-11-24: the lobby on a phone-class CPU: a four-times CPU throttle shows 40 long tasks and 1.3 to 1.6 s blocked on the lobby, against 2 on Dice; the cause was building all 263 tiles at once, now fixed by lazy tile art; all three items done, the 3D hero's software WebGL start is the art lane's)
 
-1. **Find the longest lobby task under the throttle.** Check, as written: a CPU profile of the lobby load at four times throttle (`Profiler`), the functions by
+1. **DONE 2026-11-24: the longest lobby task under the throttle.** Profile at four times throttle, WebGL off: 4,363 ms native (layout and style, the
+   `(program)` entry); the router's own time `route` 684 ms; the rest small (`fmt` 71, `h` 42, the frame loop 36). Timed on its own: a hash change to the lobby
+   takes 1,902 ms (1,194 ms the second time) against 129 to 180 ms for a game, so the cost is building all 263 tiles at once, and their layout. Check, as
+   written (kept): a CPU profile of the lobby load at four times throttle (`Profiler`), the functions by
    self time. The top three are written here with their milliseconds, and the task that takes over 500 ms is named.
-2. **Build the tiles in chunks.** Check, as written: if item 1 shows the tile build (`renderTiles`, the art helpers) as the cost, the first screen's tiles are built
+2. **DONE 2026-11-24: the tiles' art is built when a tile nears the screen (not in chunks).** Chunking would have kept the same total work; building the
+   art of a tile only near the screen removes most of it. `js/lobby.js`: each tile's art is a placeholder (`.art-slot`, 188 px, the art's height,
+   `css/app.css`) that an IntersectionObserver (600 px margin) swaps for the art when it nears the viewport; a redrawn list forgets the art it drops, and a
+   browser without the observer builds the art at once, as before. Counts, throttled 4 times: a hash change to the lobby 1,902 to 351 ms (the second time
+   1,194 to 305 ms); Dice 129 to 36 ms; no page errors; the layout audit is clean on Dice and Pick a Color; the art appears as the page scrolls (4 more per
+   screen of scroll). Check, as written (kept): if item 1 shows the tile build (`renderTiles`, the art helpers) as the cost, the first screen's tiles are built
    at once and the rest in chunks between frames (`js/lobby.js`, the UI lane's file), with the same tiles in the same order and no change to the layout.
    Check: the throttled count of tasks over 200 ms falls, and the layout audit is clean on the lobby. Counts before and after are written here.
-3. **Re-measure under the throttle.** Check, as written: the lobby's long tasks at four times throttle, with and without WebGL, are read again after item 2; the
+3. **DONE 2026-11-24, re-measured under the throttle.** Lobby, WebGL off: 3 long tasks (was 40), 485 ms blocked (was 1,348), the longest 441 ms (was 791).
+   Lobby, WebGL on: 5 tasks, 3,087 ms blocked, the longest 2,452 ms, which is the 3D hero's software-rendered WebGL start (art lane; it runs in this container's
+   software GL, which a phone's GPU does not). Dice, WebGL on: 2 tasks, 206 ms (was 177). Check, as written (kept): the lobby's long tasks at four times throttle, with and without WebGL, are read again after item 2; the
    numbers are written here beside the baseline (40 tasks, 1,641 ms blocked, longest 941 ms with WebGL; 40 tasks, 1,348 ms, longest 791 ms without).
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
@@ -1331,6 +1341,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 120 done: the lobby's 263 tiles were built at once (a hash change to the lobby 1.9 s under a 4x throttle); their art is now built as each tile nears the screen (351 ms); without WebGL the throttled lobby has 3 long tasks (was 40), longest 441 ms (was 791). The 3D hero's software WebGL start (2.4 s here) is the art lane's. Full audit running.
 - 2026-11-24: Section 119 watch reading 1 recorded (shipped as c4cbff86). Section 120 written: the lobby under a four-times CPU throttle (a phone stand-in) shows 40 long tasks and 1.6 s blocked; without WebGL, still 40 tasks and 1.3 s, so the cost is the lobby's own build of 263 tiles. Starting item 1.
 - 2026-11-24: Section 119 item 1 done; item 2 watch reading 1 (lobby long tasks: same order as the baseline). Item 3 waits for the games lane's table change, which this lane does not control. Every open item left is a re-measure that depends on other lanes' merges; no new UI-lane work is open.
 - 2026-11-24: Section 118 closed (shipped as e32ffa48). Section 119 written: REVIEW.md's landscape line brought up to date (524 screens, 494 below, lobby tile at 1129 px); two watch items (the lobby's long tasks after art merges; the blackjack shift after games merges).

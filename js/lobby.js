@@ -227,15 +227,31 @@ export function mount(root, ctx) {
     const guesses = g.id === 'lockpick' ? bestNote(g.id, best).replace(/^ \(|\)$/g, '') : '';
     return h('span', { class: 'tile-best', text: `Best ${best.toLocaleString('en-US')}${guesses ? ` · ${guesses}` : ''}` });
   };
-  const tile = (g) =>
-    h(
+  // A tile's art (its pictures are a few dozen elements) is built when the tile nears the screen, not all 263 at once (section 120).
+  // The placeholder is the art's height (.art-slot in css/app.css), so the tiles lay out as before.
+  const artWaiting = new Map();
+  const artIO = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    for (const en of entries) {
+      if (!en.isIntersecting) continue;
+      const make = artWaiting.get(en.target);
+      artIO.unobserve(en.target);
+      artWaiting.delete(en.target);
+      if (make) en.target.replaceWith(make());
+    }
+  }, { rootMargin: '600px 0px' }) : null;
+  const tile = (g) => {
+    const artSlot = h('div', { class: 'art-slot' });
+    if (artIO) { artWaiting.set(artSlot, g.art); artIO.observe(artSlot); }
+    return h(
       'a',
       { class: 'tile', href: '#/' + g.id, 'data-cat': g.cat },
-      h('div', { class: 'tile-frame' }, g.art(), h('span', { class: 'badge', text: g.badge || BADGE[g.id] || 'PLAY' }), bestPill(g), pickPill(g), h('span', { class: 'shine' })),
+      h('div', { class: 'tile-frame' }, artIO ? artSlot : g.art(), h('span', { class: 'badge', text: g.badge || BADGE[g.id] || 'PLAY' }), bestPill(g), pickPill(g), h('span', { class: 'shine' })),
       h('div', { class: 'tile-info' }, h('div', { class: 'tile-title', text: g.name }), h('div', { class: 'tile-blurb', text: g.blurb.replace(/ (\S+)$/, '\u00a0$1') }), h('span', { class: 'tile-play', text: 'ENTER' })),
     );
+  };
 
   function renderTiles() {
+    for (const el of tiles.querySelectorAll('.art-slot')) { artIO?.unobserve(el); artWaiting.delete(el); }
     const shown = games.filter((g) => (filter === 'all' || g.cat === filter) && (!query || `${g.name} ${g.blurb}`.toLowerCase().includes(query)));
     tiles.replaceChildren(...shown.map(tile));
     noMatch.hidden = shown.length > 0;
