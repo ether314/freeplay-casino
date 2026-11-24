@@ -39,6 +39,7 @@ export function mount(root, ctx) {
   const grid = h('div', { class: 'gp-grid' });
   fr.board.append(grid);
   fr.time.textContent = attemptsText(0);
+  fr.score.textContent = `${scoreFor(0)} of ${top}`;
 
   let cards = [];
   let open = [];
@@ -57,7 +58,7 @@ export function mount(root, ctx) {
     open.push(c);
     if (open.length < 2) return;
     attempts += 1;
-    fr.score.textContent = String(scoreFor(attempts));
+    fr.score.textContent = `${scoreFor(attempts)} of ${top}`;
     fr.time.textContent = attemptsText(attempts);
     busy = true;
     const [a, b] = open;
@@ -106,7 +107,7 @@ export function mount(root, ctx) {
     if (!ctx.ensurePlayable()) return;
     deal();
     fr.hide();
-    fr.score.textContent = String(scoreFor(0));
+    fr.score.textContent = `${scoreFor(0)} of ${top}`;
     running = true;
   }
 
