@@ -798,6 +798,15 @@ const scenarios = {
     t.check('a new week shows no weekly counts', (await fresh.locator('.arcade-week').count()) === 0);
   },
 
+  async playpick(t) {
+    // The Arcade page has a "Play today's pick" link to the game the pick names, on any day.
+    const page = await t.page();
+    await open(page, t.base, '#/arcade');
+    const href = await page.locator('a.arcade-play-pick').getAttribute('href');
+    const want = await page.evaluate(async () => { const p = await import('/js/features/pick.js'); const st = await import('/js/store.js'); return '#/' + p.dailyPickId(st.today()); });
+    t.check("the link goes to today's pick", href === want, `${href} vs ${want}`);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];

@@ -18,34 +18,41 @@ const server = http.createServer((req, res) => {
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-  const report = { errors: [] };
+  const report = { errors: [], routes: {} };
   try {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    page.on('pageerror', (e) => report.errors.push('pageerror: ' + e.message));
-    await page.goto(base + '#/vaultrush', { waitUntil: 'load' });
-    await page.waitForTimeout(1500);
-    const result = await page.evaluate(async () => {
-      const btn = document.querySelector('.btn-spin');
-      if (!btn) return { missingButton: true };
-      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-      const coinsLogged = () => window.__sfxLog.filter((c) => c.name === 'coins').length;
-      window.__sfxLog = [];
-      btn.textContent = 'BONUS';
-      await wait(200);
-      const onEntry = coinsLogged();
-      window.__sfxLog = [];
-      btn.textContent = 'Spin';
-      await wait(200);
-      const onEnd = coinsLogged();
-      window.__sfxLog = [];
-      btn.textContent = 'Spin';
-      await wait(200);
-      const onRepeat = coinsLogged();
-      return { onEntry, onEnd, onRepeat };
-    }).catch((e) => ({ fatal: e.message }));
-    report.result = result;
-    report.expected = { onEntry: 0, onEnd: 1, onRepeat: 0 };
-    report.ok = !result.fatal && !result.missingButton && result.onEntry === 0 && result.onEnd === 1 && result.onRepeat === 0;
+    for (const route of ['vaultrush', 'vaultboost']) {
+      const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+      page.on('pageerror', (e) => report.errors.push(route + ': ' + e.message));
+      await page.goto(base + '#/' + route, { waitUntil: 'load' });
+      await page.waitForTimeout(1500);
+      report.routes[route] = await page.evaluate(async () => {
+        const btn = document.querySelector('.btn-spin');
+        if (!btn) return { missingButton: true };
+        const A = await import('/js/audio.js');
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        A.setMusic(true); // the bonus music only starts with music on
+        await wait(300);
+        const coinsLogged = () => window.__sfxLog.filter((c) => c.name === 'coins').length;
+        window.__sfxLog = [];
+        btn.textContent = 'BONUS';
+        await wait(300);
+        const onEntry = coinsLogged();
+        const trackDuringBonus = A.getState().track;
+        window.__sfxLog = [];
+        btn.textContent = 'Spin';
+        await wait(200);
+        const onEnd = coinsLogged();
+        window.__sfxLog = [];
+        btn.textContent = 'Spin';
+        await wait(200);
+        const onRepeat = coinsLogged();
+        return { onEntry, onEnd, onRepeat, trackDuringBonus };
+      });
+      await page.close();
+    }
+    const ok = (r) => !r.missingButton && r.onEntry === 0 && r.onEnd === 1 && r.onRepeat === 0 && r.trackDuringBonus === 'Hold and Win';
+    report.ok = Object.values(report.routes).every(ok);
+    report.expected = { onEntry: 0, onEnd: 1, onRepeat: 0, trackDuringBonus: 'Hold and Win' };
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok || report.errors.length) process.exitCode = 1;
   } catch (e) {
