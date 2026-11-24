@@ -825,6 +825,22 @@ const scenarios = {
     t.check('Whack-a-Gem still shows "Best 42"', ((await pill('whack')) || '').trim() === 'Best 42', await pill('whack'));
   },
 
+  async arcadelines(t) {
+    // The Arcade page names the first locked arcade achievement with its fraction, and the newest unlocked one.
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/arcade');
+    const next = () => fresh.locator('.arcade-next-ach').textContent();
+    t.check('a new player is pointed at Arcade regular with its fraction', ((await next()) || '').trim() === 'Next in the arcade: Arcade regular, 0 of 10 games', await next());
+    t.check('a new player has no latest arcade achievement', ((await fresh.locator('.arcade-latest').textContent()) || '').trim() === '');
+    const latest = await t.page({ seed: { achievements: { 'whack-30': 1000 } } });
+    await open(latest, t.base, '#/arcade');
+    t.check('the newest arcade unlock shows as Latest', ((await latest.locator('.arcade-latest').textContent()) || '').trim() === 'Latest: Quick hands', await latest.locator('.arcade-latest').textContent());
+    const moved = await t.page({ seed: { achievements: { 'arcade-10': 1000 } } });
+    await open(moved, t.base, '#/arcade');
+    const after = ((await moved.locator('.arcade-next-ach').textContent()) || '').trim();
+    t.check('ten games unlocks Arcade regular and the line moves on', after.startsWith('Next in the arcade: Quick hands'), after);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];

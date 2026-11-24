@@ -4,7 +4,7 @@ import * as store from '../store.js';
 import { levelTitle } from './levels.js';
 import { h, toast } from '../ui.js';
 import { dailyPickId, PICK_XP } from './pick.js';
-import { ACHIEVEMENTS, achievementCount } from './achievements.js';
+import { ACHIEVEMENTS, ARCADE_ACHIEVEMENTS, achievementCount, achievementProgress } from './achievements.js';
 import { PERFECT as STRIKE_PERFECT } from '../minigames/strike.js';
 import { PERFECT as ECHO_PERFECT } from '../minigames/echo.js';
 import { PERFECT as DIG_PERFECT } from '../minigames/dig.js';
@@ -35,6 +35,20 @@ export function leastPlayed(counts) {
 export function levelLine(xp) {
   const level = store.levelFor(xp);
   return `Level ${level} · ${levelTitle(level)}`;
+}
+
+/** The newest unlocked arcade achievement ("Latest: Quick hands") or '' when none; and the first locked one with its
+ *  fraction ("Next in the arcade: Arcade regular, 0 of 10 games"). Pure given the unlock times and the state. */
+export function arcadeAchievementLines(st) {
+  const defs = ARCADE_ACHIEVEMENTS.map((id) => ACHIEVEMENTS.find((a) => a.id === id)).filter(Boolean);
+  const unlocked = st.achievements || {};
+  const latest = defs.filter((a) => unlocked[a.id]).sort((a, b) => unlocked[b.id] - unlocked[a.id])[0];
+  const next = defs.find((a) => !unlocked[a.id]);
+  const progress = next ? achievementProgress(next.id, st) : null;
+  return {
+    latest: latest ? `Latest: ${latest.name}` : '',
+    next: next ? `Next in the arcade: ${next.name}${progress ? `, ${progress.text}` : ''}` : 'Every arcade achievement is unlocked.',
+  };
 }
 
 /** "Last played Nov 20" for a YYYY-MM-DD day, or '' when never played. Pure. */
@@ -158,6 +172,8 @@ export function mount(root) {
     h('a', { class: 'btn btn-ghost arcade-play-pick', href: '#/' + dailyPickId(store.today()), text: "Play today's pick" }),
     h('p', { class: 'arcade-picks muted small', text: `${(st.stats.picks || 0)} ${(st.stats.picks || 0) === 1 ? 'pick' : 'picks'} claimed.` }),
     h('p', { class: 'arcade-level muted small' }, h('a', { href: '#/progress', text: levelLine(st.xp) })),
+    h('p', { class: 'arcade-latest muted small', text: arcadeAchievementLines(st).latest }),
+    h('p', { class: 'arcade-next-ach muted small', text: arcadeAchievementLines(st).next }),
     h('p', { class: 'arcade-totals', text: totalsText }),
     h('p', { class: 'arcade-bests muted small', text: bestsText }),
     clear,
