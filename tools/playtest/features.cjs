@@ -1623,6 +1623,28 @@ const scenarios = {
     t.check('an unplayed Gem Dig still says Not played', (await cell(none)) === 'Not played', await cell(none));
   },
 
+  async pickpillstate(t) {
+    // The pick pill says its XP until the day's bonus is in, then "claimed"; at phone width it does not cover the badge.
+    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const pick = pickModule.dailyPickId(today);
+    const fresh = await t.page({ phone: true });
+    await open(fresh, t.base, '#/');
+    const pill = () => fresh.evaluate((id) => document.querySelector(`a.tile[href="#/${id}"] .tile-pick`).textContent, pick);
+    t.check('the pill says its XP before the bonus is in', ((await pill()) || '') === "Today's pick · +10 XP", await pill());
+    const overlap = await fresh.evaluate((id) => {
+      const tile = document.querySelector(`a.tile[href="#/${id}"]`);
+      const b = tile.querySelector('.badge').getBoundingClientRect();
+      const p = tile.querySelector('.tile-pick').getBoundingClientRect();
+      return p.left < b.right && b.left < p.right && p.top < b.bottom && b.top < p.bottom;
+    }, pick);
+    t.check('at phone width the pill does not cover the badge', !overlap);
+    const played = await t.page({ seed: { pickDay: today } });
+    await open(played, t.base, '#/');
+    t.check('after the bonus the pill says claimed', ((await played.evaluate((id) => document.querySelector(`a.tile[href="#/${id}"] .tile-pick`).textContent, pick)) || '') === "Today's pick · claimed");
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');

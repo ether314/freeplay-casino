@@ -45,10 +45,13 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **XP on the lobby pick pill.** The pill on today's pick tile reads "Today's pick · +10 XP" until the bonus is in. Check:
-      the pick tile's pill text includes "+10 XP" for a fresh day.
-- [ ] **Claimed state on the lobby pick pill.** After today's pick is played, the pill reads "Today's pick · claimed". Check:
-      seeded `pickDay` of today makes the pill say "claimed"; other tiles still have no pill.
+- [ ] **Latest achievement on the Arcade page.** The Arcade page names the newest arcade achievement unlocked ("Latest: Lucky
+      day"), or says none. Check: seeded `achievements` with `lucky-day` at a time shows "Latest: Lucky day"; none shows nothing.
+- [ ] **Next arcade achievement on the Arcade page.** The Arcade page gives the first locked arcade achievement with its
+      fraction: "Next in the arcade: Arcade regular, 0 of 10 games". Check: a new player sees that line; a seeded 10 plays
+      moves it on to the next one.
+- [ ] **Best notes on the Progress page.** The Progress page's bests table uses the same notes as the Arcade table: Lockpick's
+      guesses, Gem Dig's gems and Quick Draw's milliseconds. Check: seeded lockpick 80 shows "(3 guesses)" on `#/progress`.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -108,8 +111,9 @@ Nothing is blocked.
 
 ## Shipped
 
-- Next achievement fraction: the card's "Next:" line adds the goal's fraction ("· 300 of 500 points") from
-  `achievementProgress` (`js/features/progress.js`). Checked by `features.cjs` (nextfraction)
+- Today's pick pill: "Today's pick · +10 XP", then "Today's pick · claimed" once the bonus is in (`pickPill` in
+  `js/lobby.js`). Checked by `features.cjs` (pickpillstate) and the layout audit (clean, 243 game screens and the lobby).
+  Full check: 387 checks pass after this change.
 - Gem Dig's best as gems: "60 points (2 of 3 gems)" on the Arcade table, from `bestNote` in `js/features/arcade.js`
   (30 a gem). Checked by `features.cjs` (digtable). Full check: 384 checks pass after this change.
 - Fraction on the lobby card's Next line: "Next: First round. Play your first round. 0 of 1 round." (`js/features/progress.js`).

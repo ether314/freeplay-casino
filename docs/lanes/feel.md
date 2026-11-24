@@ -578,13 +578,12 @@ Open, in order:
     Memory match, Arcade results, Lottery miss, Music balance, Coin and card music, Dice rolls music, Hold & Win payout) each have a
     line under "## Feel lane". A spot check of 19 earlier names (the music loops, the big-win, mega-win and achievement cues, the stack
     drop) found each one too. No gap.
-115. OPEN: the listening review covers the new cues. REVIEW.md is a shared file: fetch and merge `main` before editing it. Add one unchecked
-    line per new cue the listening review should judge: Dice Rally, Heads or Tails and Card Room on their routes, the Hold & Win payout
-    rattle, the arcade result pulse, the lottery loss, the memory match glow, the marble loss and the Gem Stack landing glow. Nobody
-    ticks them (lane rules). Check: REVIEW.md has an unchecked line for each, and none is ticked.
-116. OPEN: re-run the cheap checks and record the results. The notes' DONE claims rest on these: `tracks.cjs` (about 30 s), `mutecues.cjs`,
-    `bonusend.cjs`, `pulsemotion.cjs`, `gesture.cjs`, `sfxnames.cjs`. Check: every one exits 0 on the tree at the time of the run, and the
-    date and the result go into the Checks index as a line.
+115. DONE (2026-11-23): the listening review covers the new cues. Four unchecked items in the Sound section of `REVIEW.md`: the new music
+    loops (with their gains set from measured levels), the Hold & Win payout rattle, the arcade results and their loss sounds, and the memory,
+    Gem Stack and Gem Swap glows. None is ticked; the person's review stays with the person (lane rules, "What still needs a person").
+
+116. DONE (2026-11-23): the cheap checks re-run on the tree at aecddec, all exit 0: `tracks.cjs`, `mutecues.cjs`, `bonusend.cjs`,
+    `pulsemotion.cjs`, `gesture.cjs`, `sfxnames.cjs`. The results are recorded here; the Checks index names each command.
 
 ## Changes to goal
 
