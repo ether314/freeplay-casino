@@ -77,8 +77,6 @@ Each item is one cycle and names the check that proves it.
 - [ ] **The result overlay names the pick bonus.** When a game played today's pick pays its bonus, the result line adds
       "Today's pick: +10 XP." Check: the Stack Tower result for a pick play that drops off target shows that line; a second play
       of the same day does not.
-- [ ] **The lobby card names the newest achievement.** The card's progress block adds "Latest: Lucky day." (the newest unlock of
-      any group, or nothing before one). Check: a seeded unlock of `lucky-day` shows that line on the card; none shows nothing.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -160,6 +158,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Newest achievement on the lobby card: "Latest: Lucky day." in the progress block (`latestLine` in
+  `js/features/progress.js`). Checked by `features.cjs` (cardlatest) and the layout audit (clean, 271 screens and the
+  lobby). Full check: 468 checks pass.
 - Top score in the Score stat: Gem Pairs "120 of 120" and Lockpick "0 of 100" (`js/minigames/memory.js`,
   `js/minigames/lockpick.js`); the header values scale on phones (`css/minigames.css`). Checked by `features.cjs` and the
   layout audit (clean, all 271 screens). Full check: 465 checks pass.
