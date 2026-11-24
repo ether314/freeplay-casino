@@ -52,8 +52,8 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Keno Boost (player-favored) | Keno with every prize raised: 4 hits 1.07×, 5 hits 3.17×, 6 hits 15.92×, 7 hits 106.25×, 8 hits 1062.47×, 9 hits 10625.01×, all 10 hit 1216414.26× | 102.0000% exact (`node tools/simulate-keno.mjs`) |
 | Mines | 5×5 grid with 3, 5 or 10 mines. Reveal safe cells to raise the multiplier, then cash out or hit a mine | 96% at every cash-out point (exact, `node tools/simulate-mines.mjs`) |
 | Mines Boost (player-favored) | Mines with the cash-out multiplier set for 102% at every cash-out point | 102.0000% at every cash-out point, exact (`node tools/simulate-mines.mjs`) |
-| Plinko | Drop a ball through eight rows of pegs into nine bins; the bin follows a binomial distribution. Edge bins pay 6.08×, centre 0.4× | 96% (exact, `node tools/simulate-plinko.mjs`) |
-| Plinko Boost (player-favored) | The same nine bins with the multipliers raised: edges 6.43×, centre 0.43× | 102.0000% exact (`node tools/simulate-plinko.mjs`) |
+| Plinko | Drop a ball through eight rows of pegs into nine bins; the bin follows a binomial distribution. Edge bins pay 6.08×, center 0.4× | 96% (exact, `node tools/simulate-plinko.mjs`) |
+| Plinko Boost (player-favored) | The same nine bins with the multipliers raised: edges 6.43×, center 0.43× | 102.0000% exact (`node tools/simulate-plinko.mjs`) |
 | Scratch Card | Scratch a 3×3 grid; three of a kind wins 1.5×, 3×, 10× or 50×. The prize is set when you buy | 96% (exact, `node tools/simulate-scratch.mjs`) |
 | Scratch Card Boost (player-favored) | The same grid with the prize table raised to 102%: three of a kind pays 1.58×, 3.21×, 10.65× or 53.1× | 102.0000% exact (`node tools/simulate-scratch.mjs`) |
 | High-Low | Call higher or lower than a card; equal ranks push. The payout is set from the exact odds, ties counted in | 96% for every call (exact, `node tools/simulate-hilo.mjs`) |
@@ -123,8 +123,8 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Twin Cards Boost (player-favored) | Twin Cards at 102%: a matching rank pays 16.34:1 (stake back too) | 102.0000% exact (`node tools/simulate-twin.mjs`, enumerates all 2,652 ordered pairs) |
 | Twin Reels | Two reels, one payline. Two matching symbols win: sevens 36:1, bars 16:1, bells 5:1, cherries 1:1 | 96.0000% exact (`node tools/simulate-tworeel.mjs`, enumerates all 100 stops) |
 | Twin Reels Boost (player-favored) | Twin Reels on a boosted paytable: sevens 38:1, bars 18:1, bells 5.5:1, cherries 1:1 | 102.0000% exact (`node tools/simulate-tworeel.mjs`, enumerates all 100 stops) |
-| Neighbour Dice | Roll two dice; faces that differ by exactly one (10 of 36 rolls) pay 2.46:1 (stake back too); otherwise lose | 96.1111% exact (`node tools/simulate-neighbour.mjs`, enumerates all 36 rolls) |
-| Neighbour Dice Boost (player-favored) | Neighbour Dice at the closest two-decimal pay to 102%: faces one apart pay 2.67:1 (stake back too) | 101.9444% (`node tools/simulate-neighbour.mjs`, enumerates all 36 rolls; 2.67 is the closest pay to 102%) |
+| Neighbor Dice | Roll two dice; faces that differ by exactly one (10 of 36 rolls) pay 2.46:1 (stake back too); otherwise lose | 96.1111% exact (`node tools/simulate-neighbour.mjs`, enumerates all 36 rolls) |
+| Neighbor Dice Boost (player-favored) | Neighbor Dice at the closest two-decimal pay to 102%: faces one apart pay 2.67:1 (stake back too) | 101.9444% (`node tools/simulate-neighbour.mjs`, enumerates all 36 rolls; 2.67 is the closest pay to 102%) |
 | All Different | Roll three dice; three different faces (120 of 216 rolls) pay 0.73:1 (stake back too); any match loses | 96.1111% exact (`node tools/simulate-alldiff.mjs`, enumerates all 216 rolls) |
 | All Different Boost (player-favored) | All Different at the closest two-decimal pay to 102%: three different faces pay 0.84:1 (stake back too) | 102.2222% (`node tools/simulate-alldiff.mjs`, enumerates all 216 rolls) |
 | Red Five | Five cards; four red cards pay 4:1, five red cards pay 7.4:1 (stake back too); anything else loses | 96.0404% exact (`node tools/simulate-redfive.mjs`, enumerates all 2,598,960 hands) |
