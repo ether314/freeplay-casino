@@ -1,0 +1,69 @@
+// Plays Sic Bo and Sic Bo Boost: each round clears the stake, puts a 1 chip on the next bet (Small, Big, then a single 3),
+// rolls, and waits for the result. 12 rounds each (four of each bet). Clicks go through the DOM. A round counts only when the
+// message went to "Rolling…" and then to a result, so a message left over from the last round is never counted.
+// Usage: node tools/playtest/sicbo-boost.cjs   (needs Playwright with Chromium)
+const http = require('http'), fs = require('fs'), path = require('path');
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch({ args: ['--no-sandbox'] });
+  const out = {};
+  try {
+    for (const id of ['sicbo', 'sicboboost']) {
+      const errors = [];
+      const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      const page = await context.newPage();
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+      await page.goto(base + '#/' + id, { waitUntil: 'load' });
+      await page.waitForSelector('.sb-bet[data-bet="small"]', { timeout: 15000 });
+      // Clicks the first matching button or element whose text matches, when given. Returns false if nothing was clicked.
+      const domClick = (selector, text = null) => page.evaluate(([sel, t]) => {
+        const el = [...document.querySelectorAll(sel)].find((b) => t === null || b.textContent.trim() === t);
+        if (!el || el.disabled) return false;
+        el.click();
+        return true;
+      }, [selector, text]);
+      const bets = ['small', 'big', '3'];
+      const rounds = [];
+      let fresh = 0;
+      for (let i = 0; i < 12; i++) {
+        const bet = bets[i % 3];
+        await domClick('button', 'Clear');
+        await domClick('.chip.c100');
+        await domClick(`.sb-bet[data-bet="${bet}"]`);
+        await domClick('button', 'Roll');
+        const started = await page.waitForFunction(() => document.querySelector('.dice-message')?.textContent === 'Rolling…', null, { timeout: 3000 })
+          .then(() => true, () => false);
+        await page.waitForFunction(() => {
+          const t = document.querySelector('.dice-message')?.textContent || '';
+          return t !== 'Rolling…' && t.length > 0;
+        }, null, { timeout: 20000 }).catch(() => {});
+        const el = page.locator('.dice-message').first();
+        const text = ((await el.textContent().catch(() => '')) || '').slice(0, 90);
+        const cls = (await el.getAttribute('class').catch(() => '')) || '';
+        if (started && text.length > 0) fresh++;
+        rounds.push({ bet, text, win: /\bwin\b/.test(cls) });
+      }
+      out[id] = {
+        rounds: rounds.length,
+        fresh,
+        wins: rounds.filter((r) => r.win).length,
+        byBet: Object.fromEntries(bets.map((b) => [b, rounds.filter((r) => r.bet === b).length])),
+        tail: rounds.slice(-2).map((r) => `${r.bet}: ${r.text}`),
+        errors,
+      };
+      await context.close();
+    }
+  } finally { await browser.close(); server.close(); }
+  console.log(JSON.stringify(out, null, 1));
+  process.exit(0);
+});
