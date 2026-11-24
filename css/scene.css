@@ -292,6 +292,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .machine-gem-rush .reels-wrap::before { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: url('../assets/machine/reel-glass.png') center / 100% 100% no-repeat; }
 /* the window bezel: a thin Blender-rendered gold ring framing the reel window (tools/assets/gemrush-bezel.py), on the frame's ::after, which the frame's padding box (the window) bounds */
 .machine-gem-rush .frame::after { content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; border: 9px solid transparent; border-image: url('../assets/machine/window-bezel.png') 35 / 9px stretch; }
+/* the WIN counter glow: a soft gold halo behind the win amount (tools/assets/gemrush-glow.py), centred and fading out at its edges */
+.machine-gem-rush .hud-cell.win { background: url('../assets/machine/glow-ring.png') center / 100% 100% no-repeat; }
 /* the stage: a Blender-rendered crystal backdrop (tools/assets/gemrush-stage.py) in place of the gradient, with the centre left dark for the cabinet */
 .stage.machine-gem-rush { background: url('../assets/machine/stage-gem.png') center / cover no-repeat, #120a38; }
 

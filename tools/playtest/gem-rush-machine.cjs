@@ -59,6 +59,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(bezel.includes('window-bezel.png'), 'the window bezel is the Blender-rendered gold ring');
     const stage = await page.$eval('.stage.machine-gem-rush', (x) => getComputedStyle(x).backgroundImage);
     check(stage.includes('stage-gem.png'), 'the stage is the Blender-rendered crystal backdrop');
+    const winGlow = await page.$eval('.machine-gem-rush .hud-cell.win', (x) => getComputedStyle(x).backgroundImage);
+    check(winGlow.includes('glow-ring.png'), 'the WIN counter has the Blender-rendered gold glow');
 
     // 2. spins land and show a result, with every picture still loaded
     const bad = [];
