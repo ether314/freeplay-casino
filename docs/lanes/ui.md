@@ -1561,6 +1561,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Log (one line per pass)
 
+- 2026-11-24: Laps backlog 21 item 3 done: full `audit all` alone, in the background: ALL clean (layout 278 screens, contrast 560, keyboard 279; DONE exit=0). Laps backlog 21 is complete. Laps backlog 27 item 1 (the 390 px lap from `acehuntboost`) runs next.
 - 2026-11-24: Laps backlog 21 item 2 done: the 1280 px lap from `pickcoinboost` (facepick, fourfaces, pickcard, pickcardboost, threefaces, twofaces): clean, no change; printed cursor `fourfaces`. Item 3 (a full `audit all` alone) runs next, in the background.
 - 2026-11-24: Laps backlog 21 item 1 done: the 390 px lap from `nosix` (bothblack, bothblackboost, dicethirteen, dicethirteenboost, pickcoin, pickcoinboost): clean, no change; printed cursor `pickcoinboost`. Item 2 (the 1280 px lap from `pickcoinboost`) is next.
 - 2026-11-24: 390 and 1280 px laps from `reddog` on the lane branch (Ladder, Ladder Boost, Red Dog Boost, Six Symbols, Six Symbols Boost, Two Dice Total Boost): clean, no change. The lane branch's own Laps backlog 15 was superseded by the laps on main (15 to 21), so main's notes are kept.
