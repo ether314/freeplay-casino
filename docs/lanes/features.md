@@ -108,6 +108,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Next achievement fraction: the card's "Next:" line adds the goal's fraction ("· 300 of 500 points") from
+  `achievementProgress` (`js/features/progress.js`). Checked by `features.cjs` (nextfraction)
 - Gem Dig's best as gems: "60 points (2 of 3 gems)" on the Arcade table, from `bestNote` in `js/features/arcade.js`
   (30 a gem). Checked by `features.cjs` (digtable). Full check: 384 checks pass after this change.
 - Fraction on the lobby card's Next line: "Next: First round. Play your first round. 0 of 1 round." (`js/features/progress.js`).
