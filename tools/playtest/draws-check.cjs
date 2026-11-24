@@ -1,4 +1,4 @@
-// Plays one Keno round and one Lucky Numbers draw at a phone width, takes a screen in the middle of each draw and one at its end, and measures the text on the drawn numbers.
+// Plays one Keno round, one Lucky Numbers draw and one Mines round each way (a mine, and a cash-out) at a phone width, takes screens, and measures the text on the drawn numbers and the result lines.
 // The text is measured against the pixels behind it: the element's own text is made transparent, its middle is screenshotted, and the average colour there is the background. A drawn number is
 // reported with its contrast ratio (WCAG: 4.5:1 for text under 24 px, 3:1 for larger or bold 18.66 px and up). It fails a number under its threshold.
 //
@@ -41,10 +41,11 @@ server.listen(0, '127.0.0.1', async () => {
 
   // the background behind an element's text: its text is made transparent and the middle of the box is averaged
   async function background(el, tmp) {
-    await el.evaluate((e) => { e.dataset.prevColor = e.style.color; e.style.color = 'transparent'; });
+    // every element in the box: a child glyph (the mines' ✸) has its own colour and would pull the average
+    await el.evaluate((e) => { for (const x of [e, ...e.querySelectorAll('*')]) { x.dataset.prevColor = x.style.color; x.style.color = 'transparent'; } });
     const file = path.join(tmp, `bg-${Math.random().toString(36).slice(2)}.png`);
     await el.screenshot({ path: file });
-    await el.evaluate((e) => { e.style.color = e.dataset.prevColor; });
+    await el.evaluate((e) => { for (const x of [e, ...e.querySelectorAll('*')]) x.style.color = x.dataset.prevColor; });
     const txt = execFileSync('convert', [file, '-gravity', 'center', '-crop', '50%x50%+0+0', '+repage', '-resize', '1x1', 'txt:-'], { encoding: 'utf8' });
     const m = txt.match(/\(([\d.]+),([\d.]+),([\d.]+)/); // ImageMagick writes the average with decimals
     fs.unlinkSync(file);
@@ -55,8 +56,12 @@ server.listen(0, '127.0.0.1', async () => {
   async function measure(page, sel, tmp) {
     const rows = [];
     const els = await page.locator(sel).elementHandles();
+    let covered = 0;
     for (const el of els) {
       if (!(await el.isVisible())) continue;
+      // a box that another element covers at its middle (a toast, an overlay) is not measured: its background is the cover
+      const hidden = await el.evaluate((e) => { const r = e.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !(top && (top === e || e.contains(top))); });
+      if (hidden) { covered++; continue; }
       const info = await el.evaluate((e) => { const s = getComputedStyle(e); return { text: s.color, size: parseFloat(s.fontSize), weight: +s.fontWeight, label: (e.textContent || '').trim() + ' ' + e.className }; });
       const fg = parseCss(info.text);
       const bg = await background(el, tmp);
@@ -64,6 +69,7 @@ server.listen(0, '127.0.0.1', async () => {
       const large = info.size >= 24 || (info.weight >= 700 && info.size >= 18.66);
       rows.push({ label: info.label.trim().slice(0, 60), ratio: ratio(fg.rgb, bg), need: large ? 3 : 4.5, fg: fg.rgb, bg, size: info.size });
     }
+    if (covered) console.log(`     ${sel}: ${covered} covered by another element, not measured`);
     return rows;
   }
 
@@ -76,7 +82,7 @@ server.listen(0, '127.0.0.1', async () => {
   await page.getByRole('button', { name: 'Quick pick', exact: true }).click();
   await page.waitForTimeout(150);
   await page.getByRole('button', { name: 'Play', exact: true }).click();
-  await page.waitForTimeout(900);
+  await page.waitForTimeout(400); // 20 balls take about 2.2 s
   await page.locator('.kn-screen').screenshot({ path: path.join(out, `keno-${width}-mid.png`) });
   const midBalls = await page.locator('.kn-ball').count();
   await page.waitForFunction(() => document.querySelectorAll('.kn-ball').length >= 20, null, { timeout: 15000 }).catch(() => {});
@@ -84,7 +90,7 @@ server.listen(0, '127.0.0.1', async () => {
   const drawn = await page.locator('.kn-cell.drawn').count();
   const hits = await page.locator('.kn-cell.drawn.hit').count();
   const balls = await page.locator('.kn-ball').count();
-  check(midBalls < balls, `keno: the screen was taken mid-draw (${midBalls} of ${balls} balls at 900 ms)`);
+  check(midBalls < balls, `keno: the screen was taken mid-draw (${midBalls} of ${balls} balls at 400 ms)`);
   check(drawn === 20 && balls === 20, `keno: 20 numbers drawn (${drawn} drawn cells, ${balls} balls)`);
   check(hits === (await page.locator('.kn-ball.hit').count()), `keno: ${hits} hit cells match the hit balls`);
   await page.locator('.kn-screen').screenshot({ path: path.join(out, `keno-${width}-end.png`) });
@@ -108,11 +114,54 @@ server.listen(0, '127.0.0.1', async () => {
   await page.locator('.lt-draw-wrap').screenshot({ path: path.join(out, `lottery-${width}-end.png`) });
   const ltBalls = await page.locator('.lt-ball').count();
   check(ltBalls >= 6, `lottery: ${ltBalls} draw balls on the screen after the draw`);
+  await page.evaluate(() => window.scrollTo(0, 0)); // the picks sit under the sticky header once the page has scrolled to the draw
+  await page.waitForTimeout(200);
   for (const sel of ['.lt-ball', '.lt-pick.set']) {
     const rows = await measure(page, sel, tmp);
     if (!rows.length) { console.log(`     ${sel}: none on the screen`); continue; }
     const worst = rows.reduce((a, b) => (b.ratio < a.ratio ? b : a));
     check(worst.ratio >= worst.need, `lottery ${sel}: ${rows.length} measured, lowest ${worst.ratio.toFixed(2)}:1 (needs ${worst.need}:1; ${worst.fg} on ${worst.bg}, text ${worst.size}px)`);
+  }
+
+  // Mines: a round that hits a mine and a round cashed out, measured on the result line and the revealed cells
+  async function mineRound(mode) {
+    for (let t = 0; t < 10; t++) {
+      const p = await ctx.newPage();
+      await p.goto(base + '#/mines', { waitUntil: 'load' });
+      await p.waitForSelector('.mn-cell');
+      await p.getByRole('button', { name: 'Start', exact: true }).click();
+      await p.waitForTimeout(200);
+      for (let i = 0; i < 25; i++) {
+        if (await p.locator('.mn-cell').nth(i).isDisabled()) break;
+        await p.locator('.mn-cell').nth(i).click();
+        await p.waitForTimeout(160);
+        const cls = await p.evaluate(() => document.querySelector('.dice-message')?.className || '');
+        if (cls.includes('lose')) break;
+        if (mode === 'cash' && (await p.locator('.mn-cell.safe').count()) >= 1) break;
+      }
+      await p.waitForTimeout(1500); // the reveal animates for about a second: measure the settled screen
+      const cls = await p.evaluate(() => document.querySelector('.dice-message')?.className || '');
+      if (mode === 'lose' && cls.includes('lose')) return p;
+      if (mode === 'cash' && !cls.includes('lose') && (await p.locator('.mn-cell.safe').count()) >= 1) {
+        await p.getByRole('button', { name: 'Cash out', exact: true }).click();
+        await p.waitForTimeout(400);
+        return p;
+      }
+      await p.close();
+    }
+    return null;
+  }
+  for (const [mode, sels] of [['lose', ['.dice-message', '.mn-bomb']], ['cash', ['.dice-message', '.mn-cell.safe', '.mn-cell:not(.safe):not(.mine)']]]) {
+    const p = await mineRound(mode);
+    if (!p) { check(false, `mines ${mode}: no round of that kind in 10 tries`); continue; }
+    await p.locator('.mn-screen').screenshot({ path: path.join(out, `mines-${width}-${mode}.png`) });
+    for (const sel of sels) {
+      const rows = await measure(p, sel, tmp);
+      if (!rows.length) { console.log(`     mines ${mode} ${sel}: none on the screen`); continue; }
+      const worst = rows.reduce((a, b) => (b.ratio < a.ratio ? b : a));
+      check(worst.ratio >= worst.need, `mines ${mode} ${sel}: ${rows.length} measured, lowest ${worst.ratio.toFixed(2)}:1 (needs ${worst.need}:1; ${worst.fg} on ${worst.bg}, text ${worst.size}px)`);
+    }
+    await p.close();
   }
 
   await browser.close();

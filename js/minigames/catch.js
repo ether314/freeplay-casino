@@ -3,7 +3,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame } from './frame.js';
+import { frame, newBestHeading } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'catch';
@@ -156,7 +156,7 @@ export function mount(root, ctx) {
     fr.best.textContent = String(r.best);
     lives = 0;
     drawLives();
-    const heading = r.newBest && s > 0 ? 'New best!' : 'Out of lives';
+    const heading = r.newBest && s > 0 ? newBestHeading(r, s) : 'Out of lives';
     fr.show(heading, `You caught ${s} points and earned ${xp} XP.`, [
       { label: 'Play again', primary: true, onClick: start },
       { label: 'Lobby', onClick: () => (location.hash = '#/') },
