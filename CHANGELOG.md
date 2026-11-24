@@ -168,6 +168,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: Dice Roll's third readout tile spans the phone width
+
+- On phones (560px and below) Dice Roll's readout is two columns, and Profit on win sat alone on the last row. The tile spans both columns now.
+- **Change:** `css/app.css` (one rule at 560px and below, for `.dice-readout` with an odd last tile).
+- **Checked:** the three tiles sit in two rows at 320, 390 and 560px, with the third at the full width inside the 16px gutter; the layout audit is clean at 320 and 390px (256 game screens and the lobby).
+
 ## UI lane: the Best score stays on one line on phones
 
 - Gem Echo, Gem Pairs and High Striker showed their best as "0 of 204" on two lines at 390px, so that tile was twice as tall as its neighbours. On phones (480px and below) the Score, Time and Best values stay on one line and scale with the width: 19.5px at 390px, 16px at 320px.
