@@ -124,7 +124,9 @@ export function mount(root) {
       h('td', { class: 'num' }, h('span', { text: best == null ? 'Not played' : `${best} ${g.unit}${bestNote(g.id, best)}` }), PERFECT_SCORE[g.id] ? h('div', { class: 'muted small arcade-perfect', text: `Perfect score ${PERFECT_SCORE[g.id]}` }) : null),
       h('td', { class: 'num' }, h('span', { text: String(counts[g.id] || 0) }), !(counts[g.id] > 0) ? h('div', { class: 'muted small arcade-first', text: `First play: +${store.FIRST_PLAY_XP} XP` }) : null, st.arcade.lastPlayed?.[g.id] ? h('div', { class: 'muted small arcade-last', text: lastPlayedLabel(st.arcade.lastPlayed[g.id]) }) : null, (st.week?.plays?.[g.id] || 0) > 0 ? h('div', { class: 'muted small arcade-week', text: `${st.week.plays[g.id]} this week` }) : null),
       h('td', { class: 'num', text: String(st.week?.plays?.[g.id] || 0) }),
-      h('td', { class: 'num pg-recent', text: recentText(st.arcade.recent?.[g.id] || []) }));
+      h('td', { class: 'num pg-recent' }, (st.arcade.recent?.[g.id] || []).length
+        ? h('a', { href: '#/' + g.id, text: recentText(st.arcade.recent[g.id]) }) // the scores link to the game's own screen
+        : recentText([])));
     byId[g.id] = tr;
     return tr;
   });
