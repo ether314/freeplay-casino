@@ -497,7 +497,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    rules text under the title) takes three lines or more, and lists the routes. A note over three lines at 320 px is recorded, not changed, unless it
    pushes the main action below the fold of the 320 by 568 px screen, which is then fixed in `css/app.css` if the fix is a few pixels.
 
-## Section 105 backlog (2026-11-24: three things a player meets that no check has covered: the browser tab title on each route, the order in which Tab visits the controls against where they sit on the screen, and the image weight the lobby loads before its first tile; take them in order)
+## Section 105 backlog (2026-11-24: three things a player meets that no check has covered: the browser tab title on each route, the order in which Tab visits the controls against where they sit on the screen, and the image weight the lobby loads before its first tile; all three done, two handed on)
 
 1. **DONE 2026-11-24: the browser tab title names the game on every route.** Measured first: every route's title was "Freeplay". The router in `js/main.js`
    (`route()`) now sets `document.title` to "<game name> · Freeplay" (or the page's name for Your numbers, Arcade and Play money). `title-check.cjs`:
@@ -505,13 +505,57 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    `document.title`; each must contain the lobby tile's name (the same test as `name-check.cjs`, ignoring case and punctuation). The lobby's own title
    is printed too. A route whose title names something else is printed and fixed where the title is set (the router in `js/main.js`, a minimal change,
    named in the commit). The count is written here.
-2. **Tab order follows the layout on every game screen at 390 px.** Check, as written: a script at 390 by 844 px takes the visible focusable controls in
+2. **DONE 2026-11-24, handed on: Tab order against the layout at 390 px.** 13 of 256 routes have a control that Tab reaches before another that sits more
+   than 40 px higher. Ten are the slot cabinets (slots, slotsboost, envy, greed, gluttony, lust, pride, sloth, wrath, girls): Tab reaches the bet's "+" before
+   SPIN, which sits 98 px higher. Two are roulette and rouletteboost: the outside bets come in column order, the "2:1" column before "1st 12" (600 px up).
+   One is Dig: the Start button sits 69 px above the cells but comes after them. All are markup order (the DOM), which CSS cannot change without moving the
+   visual order too, so none is changed here. Handed on: the slot bet bar and the roulette table to the games lane (`js/games/slots.js`, `slotkit.js`,
+   `roulette.js`); Dig's Start to the features lane (`js/minigames/`). Check, as written (kept for the record): a script at 390 by 844 px takes the visible focusable controls in
    Tab order and reports each place where a control comes after another that sits more than 40 px lower on the screen (a reading-order break). Routes with
    a break are printed. A break caused by CSS (`order`, a grid placement, or an absolute position) is fixed in `css/app.css`; one in a game's markup is
    recorded here as a handoff to the games lane.
-3. **The lobby's image weight before the first tile.** Check, as written: a script loads the lobby at 390 by 844 px and totals the bytes of images
+3. **DONE 2026-11-24, target not met, partly handed on: the lobby's image weight.** Measured from the responses at 390 by 844 px: 56 image requests, 661 KB
+   at load (SVG 378 KB in 47 files, WebP 283 KB in 9). Before the change the 189 tile images were all eager; `js/lobby.js` now gives the tile symbols
+   `loading: 'lazy'`, and the total is 652 KB in 51 requests. The rest is not the tile images: 206 KB of 3D symbol sprites (`assets/symbols-3d`), 77 KB of
+   machine art, and per-game background SVGs (`bg-dice.svg` 49 KB, `bg-stadium.svg` 48 KB, and about 40 more). Chrome also loads images within roughly a
+   screen and a half of the viewport eagerly, and the first tile is 1481 px down, so lazy loading moves little. The 300 KB target is not reached: the
+   background art is the art lane's (`assets/bg-*.svg`), handed on. Check, as written (kept for the record): a script loads the lobby at 390 by 844 px and totals the bytes of images
    requested before the first tile is on screen (`performance` entries for `img` and CSS backgrounds). The total is written here. If it is over 300 KB,
    the lobby's tile images get `loading="lazy"` in `js/lobby.js` (a shared file: fetch and merge `origin/main` first), and the total is written again.
+
+## Section 106 backlog (2026-11-24: the accessibility basics no check had counted: every visible control has a name, every field has a label, and the page declares its language and viewport; all three done, with no change needed)
+
+1. **DONE 2026-11-24: every visible control has a name.** Measured on the lobby and all 256 routes at 390 px: 0 unnamed controls. The probe was tested
+   first: on Dice it counted 17 controls, and with an unnamed button and a placeholder-only input added to the page it flagged both. Check, as written (kept): a script at 390 by 844 px visits the lobby and every game route and lists each visible
+   `button`, `a[href]` and `input` whose accessible name is empty (no text, no `aria-label`, no `title`, no label). It exits 0 with no rows, or each
+   row is named in the file that builds it (the UI lane's own files first; a minimal change to another lane's file, named in the commit), and the count
+   is written here before and after.
+2. **DONE 2026-11-24: every field has a label.** The same pass found no input without a name; the lobby search box has one (`aria-label` or a label), so its
+   placeholder is not the only name. Check, as written (kept): the same script lists each visible `input`, `select` and `textarea` with no `label`, `aria-label`,
+   or `aria-labelledby`, and each placeholder used as the only name. The lobby search box is the known field; any other is named and recorded.
+3. **DONE 2026-11-24: the page declares its language and its viewport.** `index.html`: `<html lang="en">`, `width=device-width, initial-scale=1`, and no zoom
+   lock. Check, as written (kept): `index.html` has `<html lang="en">` (American English, the organisation's
+   instruction), a `<meta name="viewport">` with `width=device-width, initial-scale=1`, and no zoom lock (`user-scalable=no` or `maximum-scale=1`).
+   Any that is missing or locks zoom is fixed in `index.html` and the check is written here.
+
+## Section 107 backlog (2026-11-24: three states that a player relies on are checked for what a screen reader and a reduced-motion setting see; all three done (the reduced-motion count is 262 to 3, the 3 being the art lane's canvases); take them in order)
+
+1. **DONE 2026-11-24, no change: the filter chips report the one that is on.** The chips are a `tablist` of `tab` buttons with `aria-selected`: exactly one
+   is `true` (All), and its class `on` agrees. Check, as written (kept): a script at 390 px reads each lobby filter chip (`.filter`) and its state: `aria-pressed`
+   or `aria-current` must be `true` on the one that is on and absent or `false` on the others. A mismatch is fixed in `js/lobby.js` (the UI lane's file), and the
+   count is written here before and after.
+2. **DONE 2026-11-24, no change: the sound toggle reports its state.** Clicked once: `aria-pressed` goes from `true` to `false` and its text from \"Sound on\"
+   to \"Sound off\". Check, as written (kept): the sound control in the top bar has an accessible name that changes with its state (or
+   `aria-pressed` that matches it). The script toggles it once and reads it again; a control that reports the same state after the change is fixed in
+   `js/main.js` (a minimal change, named in the commit).
+3. **DONE 2026-11-24 for the UI lane's CSS: animations under reduced motion.** The lobby ran 262 animations with reduced motion on: 256 of them the tile
+   rays (`.art-rays`, a 50-second spin that the global 0.01 ms rule did not stop, because `getAnimations()` still listed it), plus the hero card's bulb border,
+   the floating hero gems and the scene's floating symbol. A reduced-motion rule in `css/app.css` sets `animation: none` on those four selectors: 262 to 3.
+   The 3 left are the 3D hero's canvases, which the art lane drives from JavaScript (`js/hero3d.js`): handed on. Dice runs 0 both before and after. Check,
+   as written (kept): with `prefers-reduced-motion: reduce` emulated, a script opens the
+   lobby and one game screen and counts the running CSS animations (`document.getAnimations()`) that belong to the lane's own selectors
+   (`css/app.css`, `css/scene.css`, `css/play.css`). Each animation still running is listed, and a `prefers-reduced-motion` rule in `css/app.css` stops
+   it. The count before and after is written here. The feel lane's `css/motion.css` is not changed.
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -898,15 +942,62 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 
 ## Section 45 backlog (2026-11-24: the phone lap from `alldiffboost`, the desktop lap after it, and the centring check for the 32 screens it skips; take them in order)
 
-1. **Review lap at 390 px from `alldiffboost`.** Check: `shots --after alldiffboost --count 6 --widths 390 --out <scratchpad>/lap35`; each
+1. **Review lap at 390 px from `alldiffboost`.** DONE 2026-11-24 (aces5, aces5boost, faces, facesboost, redfive, redfiveboost): clean.
+   The two-pill rows (Face Cards, Red Five: two pills, then "Otherwise · lose" alone and centred) are the wrap the lane has accepted for
+   pills before. The review cursor is `aces5boost`. Check, as written: `shots --after alldiffboost --count 6 --widths 390 --out <scratchpad>/lap35`; each
    first screen looked at; any clipped control, misplaced button, lone item in a row, lone-word plaque or currency wording fixed with a
    measurement or recorded here. The review cursor moves to the last screen looked at.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width; any stage that looks off-centre is measured
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-11-24 (hightotal, oddthree, oddthreeboost, samesuit, thirteen,
+   thirteenboost): clean on the screens; one systematic fault found by measuring every game (not only these six): in about 48 card games the
+   line under the cards sat 2px into their bottom edge (the message and the cards touched), against 14px elsewhere. Fixed in `css/scene.css`
+   (a 16px top margin on the message after a card row, leaving out Hi-Lo and Heads Red, which already have 14px and 12px). Measured after the
+   fix at 390 and 1280px: every card game 12 to 18px. Recorded, not fixed yet: 12 stages put their line at 0px under the stage (Gem
+   Breaker, Gem Swap, Pachinko, Coin Pusher, Pick a Box and its boost, Ladder and its boost, Coin Streak and its boost, Walk and its
+   boost); each needs its own look before a rule. The review cursor is `samesuit`, the last screen of this lap (the shots tool
+   printed the same). Check, as written: the same bar at desktop width; any stage that looks off-centre is measured
    before a rule is written, scoped to that game.
-3. **The centring check for the screens it skips.** Check: `node tools/ui/audit.cjs centre` reports on the 32 screens without a `.bj-panel`
-   (they are listed in the mode's output once it counts them), measuring each stage against the centre of the game's own column
-   (`.game` box). Clean, or each off-centre stage is fixed with a rule scoped to its game, and the count is recorded here. A positive control
-   (a probe copy with one stage moved left) must report it and exit 1.
+3. **The centring check for the screens it skips.** DONE 2026-11-24: `centre` now measures a screen without a `.bj-panel` against its game
+   column (the section's own box). Full tree: clean; 224 screens measured against their controls, 23 against their column, and 9 have no
+   stage in the selector list (so they are not measured; their stage is a card row or another layout). Positive control: a probe copy with
+   the arcade stage's centring removed reports `coinpusher`, `gembreaker` and `gemstack` and exits 1; Pick a Box still passes.
+   Check, as written: `node tools/ui/audit.cjs centre` reports on the screens without a `.bj-panel`, measuring each stage against the centre
+   of the game's own column (`.game` box). A positive control (a probe copy with one stage moved left) must report it and exit 1.
+
+## Section 46 backlog (2026-11-24: the phone lap from `aces5boost`, the desktop lap after it, and the stages whose line touches them; take them in order)
+
+1. **Review lap at 390 px from `aces5boost`.** DONE 2026-11-24 (hightotal, oddthree, oddthreeboost, samesuit, thirteen, thirteenboost): clean;
+   the prompt now sits clear of the cards. The review cursor is `samesuit`. Check, as written: `shots --after aces5boost --count 6 --widths 390 --out <scratchpad>/lap37`; each first
+   screen looked at; any clipped control, misplaced button, lone item in a row, lone-word plaque or currency wording fixed with a
+   measurement or recorded here. Pills that wrap two and one, centred, are the accepted wrap (see the log). The review cursor moves to the
+   last screen looked at.
+2. **Review lap at 1280 px from `samesuit`.** DONE 2026-11-24 (lowdice, lowdiceboost, over14, over14boost, samesuitboost, topcard): clean. The
+   review cursor is `topcard`. Check, as written: `shots --after samesuit --count 6 --widths 1280 --out <scratchpad>/lap38`; the same bar,
+   and a stage measured before any rule is written (`centre` is the first measure).
+3. **The twelve stages whose line sits 0px under the stage.** DONE 2026-11-24. Read on 1280px screenshots: Pick a Box and its boost (about
+   6px) and Gem Swap (about 8px) were tight, so their lines get 14px (`css/scene.css`); the other nine are clear (10 to 18px, read by eye,
+   and the stage's own box is what touches the line), so they are in `GAP_EXEMPT` with the reasons. Pachinko's line sits below its count
+   boxes. The gap check is clean on all 256 game screens. Positive control: with the rule removed, `gap` reports Gem Swap, Pick a Box and
+   Pick a Box Boost and exits 1. The original check text follows. Check: at 1280 px, screenshot the first screen of each group (Gem Breaker, Gem
+   Swap, Pachinko, Coin Pusher, Pick a Box and its boost, Ladder and its boost, Coin Streak and its boost, Walk and its boost) and look at the
+   gap between the stage and its line. Where the line touches the stage, a rule scoped to the game adds room (14px, as the card games now
+   have); where it does not (a visible gap that the measure reads as 0), record it and leave it. The count of fixed and left games goes here.
+   DONE for the mode: `node tools/ui/audit.cjs gap` is committed (it measures the lowest visible part of the stage above each `.dice-message`
+   at 1280 px and reports any under 8px; GAP_EXEMPT is empty). On the full tree it reports 12 games: Coin Pusher, Coin Streak and its boost,
+   Gem Breaker, Gem Swap, Ladder and its boost, Pachinko, Pick a Box and its boost, and Walk and its boost. The decisions are next.
+   The gap mode is what the first step measured (it measures the lowest visible part of the stage above each `.dice-message`). The check after each fix: `gap` at 390 and
+   1280 px, and the layout audit on each game's route at 320, 390 and 1280 px.
+
+## Section 47 backlog (2026-11-24: the phone lap from `topcard`, the desktop lap after it, and the rows of pills that leave one pill alone; take them in order)
+
+1. **Review lap at 390 px from `topcard`.** Check: `shots --after topcard --count 6 --widths 390 --out <scratchpad>/lap40`; each first screen
+   looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a measurement
+   or recorded here. The review cursor moves to the last screen looked at.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width; a stage that looks off-centre is measured
+   with `centre`, and a line that looks cramped with `gap`, before a rule is written.
+3. **Rows of pills with one pill alone.** Check: at 390 px, count the rows of `.ck-pays` or `.dice-pays` pills (the rules under a stage) that
+   hold exactly one pill, across the game screens (a scratch count first; the count and the list go in the log). Each row is either fixed
+   with a rule scoped to its games (for example, the pills share the row at phone width), or recorded here as the accepted wrap, with the
+   reason. A positive control: a probe copy with the rule removed reports the rows again.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -933,6 +1024,10 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 107 done: filter chips report the on-state (aria-selected, one true); the sound toggle flips aria-pressed and its label; reduced motion stops the lobby's tile rays, hero card and floating symbols (262 running animations to 3, the 3D canvases handed on). Section 108 next.
+- 2026-11-24: Section 106 done: no visible control without a name (0 of 257 screens; probe checked with a positive control); every field named; the page declares lang=en and a viewport that does not lock zoom. Section 107 written (filter chips, sound toggle, reduced motion). Starting item 1.
+- 2026-11-24: Section 105 closed (shipped as 87b7897). Section 106 written (accessible names, field labels, page language and viewport). Starting item 1.
+- 2026-11-24: Section 105 done: tab titles named the game on every route (256 of 256; the router in js/main.js); Tab order breaks on 13 routes (markup in the games and features lanes, handed on); lobby image weight 661 KB at load, 652 KB after lazy tile symbols (target 300 KB not met; the background art handed to the art lane). Section 106 next.
 - 2026-11-24: Section 105 item 1 done: the tab title was "Freeplay" on every route; the router now names the game (256 of 256, `title-check.cjs`). Shared file js/main.js, a one-line change.
 - 2026-11-24: Section 104 closed (shipped as e644d68). Section 105 written (tab titles, tab order against the layout, lobby image weight before the first tile). Starting item 1.
 - 2026-11-24: Section 104: paragraph widows 16 to 1 (text-wrap balance on the short notes and overlays, pretty on the hints); lobby title widows 86 (three-word titles, the owner's call, recorded); notes at 320 px: 245 of 256 screens with three lines or more (game copy, recorded). Full audit running after the text-wrap change.
@@ -1147,6 +1242,9 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 - 2026-11-23: Review lap 34 (allsame, anypair, eitherbig, justonebig, loneone, mixedcoins; 390 px): clean. Cursor moved to `allsame`. Section 30 done: the filter chips have no single chip on a last row from 390 to 1280 px (rows of 2 or 3 from 390 to 899; one row of five from 900 px); the full audit at 900 px is clean (252 layout, 254 contrast, 253 keyboard). Section 31 written.
 - 2026-11-23: Review lap 33 (bigdie, bothbig, doubleheads, majoritycoins, odddie, tripleheads; 390 px): clean. Cursor moved to `bothbig`. Section 29 done. Item 2 (lobby middle widths): the tiles read as title, blurb, ENTER from 850 to 1040 px and the ENTER buttons are level. Found: the filter chips at 760 to 850 px left "Free play · 18" alone on the second row (four on the first). Fixed: from 481 to 899 px the filters are the same two-column grid as the phones, with "All games" on its own line (`@media (min-width: 481px) and (max-width: 899px)`, `css/app.css`). Measured: from 390 to 899 px every row has two or three chips and the last row is never single; from 900 px all five share one row. Section 30 written. CORRECTION, same day: the first version of the brace change broke the 560 px block (the ENTER and touch-target rules applied only from 481 to 899 px; the audit found 42 px targets at 320 and 390 px). It was committed and the ship was started, but the ship stopped on a merge conflict, so main never had it. The brace is fixed in f4d98a7, and the full audit at 390 px is clean on 252 layout, 254 contrast and 253 keyboard screens. The earlier line 'quick lobby audit clean' was wrong: the check was piped into `tail`, which hid its exit code.
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 46 done: item 3 (the gap check: Pick a Box and its boost and Gem Swap get 14px; nine games are clear by eye and listed in `GAP_EXEMPT`; full tree clean on 256 screens; positive control reports three), items 1 and 2 (phone lap from aces5boost, clean, cursor samesuit; desktop lap from samesuit, clean, cursor topcard). Section 47 written; the phone lap from topcard is next.
+- 2026-11-24: Section 45 done: item 3 (the centre mode now measures screens without a controls block against their column; full tree clean, 224 + 23 measured, 9 with no stage in the selector list; positive control reports three arcade stages). Section 46 written; the phone lap from aces5boost is next.
+- 2026-11-24: Section 45 items 1 and 2 done: the phone lap from alldiffboost (six screens, clean; cursor aces5boost) and the desktop lap from aces5boost (six screens, clean; cursor samesuit). Measuring every game found the card games' prompt touching their cards (about 48 games, 2px in); now 14px, `css/scene.css`. Twelve stages with the prompt at 0px are recorded for their own look. Item 3 (the 32 screens without a controls block) is next.
 - 2026-11-24: Section 43 item 3 done: the full `audit all` on the tree after the Section 42 and 43 changes is clean (layout 252, contrast 508, keyboard 257; DONE exit=0). Section 44 done (its item 3 clean on 256 screens; 32 screens still unchecked by the centre mode). Section 45 written; the phone lap from alldiffboost is next.
 - 2026-11-24: Section 44 items 1 and 2 done: the phone lap from bellbonus (six screens, clean; cursor twinboost) and the desktop lap from twinboost (six screens, clean; cursor alldiffboost).
 - 2026-11-24: Section 44 item 3 built: `node tools/ui/audit.cjs centre` (a new mode) measures each game's stage at 1280 px against the centre of its controls. Positive control: a probe without the Pick a Box rule reports `pickbox` and `pickboxboost`, exit 1. Section 43 item 3 (the full audit) is still running in the background at the time of writing.

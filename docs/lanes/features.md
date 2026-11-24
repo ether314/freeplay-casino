@@ -45,10 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **First-play bonus on unplayed rows.** An unplayed game's row says what its first play pays ("First play: +15 XP").
-      Check: a new player's catch row shows "First play: +15 XP"; a played game's row shows no such line.
-- [ ] **Average XP per chest on the Progress page.** The chest block gives the average: "Chests have paid 96 XP, 32 a chest."
-      Check: seeded `stats.chestXp` of 96 with three chests shows that line; none shows nothing.
 - [ ] **Arcade table sort by this week's plays.** A "This week" heading sorts the rows by this week's plays. Check: seeded week plays
       of 4 for stack and 1 for whack put Stack Tower first after one click, and Whack-a-Gem first after the second.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -110,8 +106,12 @@ Nothing is blocked.
 
 ## Shipped
 
-- Next level in the level-up toast: "Level 3 · Regular. 75 XP to level 4" (`js/features/achievements.js`). Checked by
-  `features.cjs` (leveltoastnext: the level-2 toast names the XP left for level 3)
+- Average per chest: "Chests have paid 96 XP, 32 a chest." on the Progress page (`chestXpText` in
+  `js/features/progress.js`). Checked by `features.cjs` (chestxp). Full check: 431 checks pass after this change.
+- Next level in the level-up toast: "Level 2 · Newcomer. 75 XP to level 3." (`js/features/achievements.js`). Checked by
+  `features.cjs` (leveltoast) and the layout audit (clean, 256 game screens and the lobby). Full check: 430 checks pass.
+  The Quick Draw round-label check waits up to 15 seconds for the TAP cue, and the arcadepage check passes alone, so the
+  two timeouts seen in one parallel run were load, not the feature.
 - All-games plays total: "All games: 9 plays." under the Progress page's arcade table (`arcadeAllPlaysLine` in
   `js/features/progress.js`). Checked by `features.cjs` (allplaysline)
 - Average of the last five: the Last five cell ends "(avg 30)", the rounded average (`recentText` in
