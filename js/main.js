@@ -35,6 +35,7 @@ import * as blackjack from './games/blackjack.js';
 import * as roulette from './games/roulette.js';
 import * as dice from './games/dice.js';
 import * as crash from './games/crash.js';
+import * as crashBoost from './games/crash-boost.js';
 import * as boostDice from './games/boost-dice.js';
 import * as coinflip from './games/coinflip.js';
 import * as wheel from './games/wheel.js';
@@ -258,6 +259,7 @@ const GAMES = [
   { id: 'roulette', name: 'European Roulette', cat: 'table', blurb: 'Single zero · all the classic bets', mod: roulette, art: lobby.artRoulette },
   { id: 'dice', name: 'Dice Roll', cat: 'table', blurb: 'Pick your odds · 1 to 100 · 96% return', mod: dice, art: lobby.artDice },
   { id: 'crash', name: 'Crash', cat: 'table', blurb: 'Cash out before it crashes · auto cash out', mod: crash, art: lobby.artCrash },
+  { id: 'crashboost', name: 'Crash Boost', cat: 'bonus', blurb: 'Player-favored · cash out before it crashes · 102% return', mod: crashBoost, art: lobby.artCrash },
   { id: 'slotsboost', name: 'Gem Rush Boost', cat: 'bonus', blurb: 'Player-favoured slots · 102% return · high volatility', mod: slotsBoost, art: lobby.artSlots },
   { id: 'vaultboost', name: 'Vault Rush Boost', cat: 'bonus', blurb: 'Player-favoured Hold & Win · about 102% return', mod: vaultBoost, art: lobby.artVault },
   ...SINS.map((sin) => ({ id: sin.id, name: `${sin.name}`, cat: 'slots', blurb: `Seven Sins · ${sin.name.toLowerCase()} machine · 99% return`, mod: sinMounts[sin.id], art: lobby.artSin(sin.id) })),
@@ -493,7 +495,7 @@ const GAMES = [
   { id: 'memory', name: 'Gem Pairs', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · find the pairs · points and XP only', mod: memory, art: memory.art },
 ];
 
-const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', dice: 'lounge', crash: 'gem', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault', hilo: 'lounge', scratch: 'vault', plinko: 'gem', plinkoboost: 'gem', mines: 'lounge', minesboost: 'lounge', keno: 'gem', kenoboost: 'gem', slotsboost: 'gem', vaultboost: 'vault' };
+const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', dice: 'lounge', crash: 'gem', crashboost: 'gem', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault', hilo: 'lounge', scratch: 'vault', plinko: 'gem', plinkoboost: 'gem', mines: 'lounge', minesboost: 'lounge', keno: 'gem', kenoboost: 'gem', slotsboost: 'gem', vaultboost: 'vault' };
 TRACK_FOR.hiloboost = 'lounge';
 for (const sin of SINS) TRACK_FOR[sin.id] = 'sins';
 TRACK_FOR.girls = 'gem';

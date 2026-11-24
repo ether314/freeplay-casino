@@ -7,6 +7,6 @@ export function mount(root, ctx) {
     mults: BOOST_MULTS,
     title: 'Plinko Boost',
     subtitle: '9 bins · 102% return',
-    note: 'Each peg sends the ball left or right at random, so the middle bins are the most likely. The edge bins pay 6.43× and the centre pays 0.43×. The return is 102% on average. Play money.',
+    note: 'Each peg sends the ball left or right at random, so the middle bins are the most likely. The edge bins pay 6.43× and the centre pays 0.43×. The return is 102% on average.',
   });
 }

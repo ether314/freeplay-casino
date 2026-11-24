@@ -7,6 +7,6 @@ export function mount(root, ctx) {
     rtp: BOOST_RTP,
     title: 'Mines Boost',
     subtitle: 'Reveal safe cells · 102% return',
-    note: 'Every safe cell raises the multiplier, and every mine ends the round. Cash out whenever you like. Each cash-out point returns 102% of the stake on average. Player-favoured. Play money.',
+    note: 'Every safe cell raises the multiplier, and every mine ends the round. Cash out whenever you like. Each cash-out point returns 102% of the stake on average. Player-favoured.',
   });
 }

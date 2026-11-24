@@ -30,6 +30,15 @@ const TOP_SYMBOLS = ['seven', 'diamond', 'bar'];
 function flyCoins(rl, wins, target) {
   if (reducedMotion()) return;
   const cells = [...new Map(wins.flatMap((w) => w.cells).map(([reel, row]) => [reel * 3 + row, [reel, row]])).values()].slice(0, 8);
+  // when the last coin lands, the WIN cell flares once (css/motion.css, .landed)
+  const cell = target.closest('.hud-cell');
+  if (cell) {
+    const lastLanding = 820 + (cells.length - 1) * 70;
+    setTimeout(() => {
+      cell.classList.add('landed');
+      setTimeout(() => cell.classList.remove('landed'), 800);
+    }, lastLanding);
+  }
   const to = target.getBoundingClientRect();
   const tx = to.left + to.width / 2 - 20;
   const ty = to.top + to.height / 2 - 20;

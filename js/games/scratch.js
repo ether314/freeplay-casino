@@ -40,7 +40,7 @@ export function mount(root, ctx) {
     tiers: TIERS,
     title: 'Scratch Card',
     subtitle: 'Three of a kind wins · 96% return',
-    note: 'Drag across the foil to scratch. The prize is set when you buy, so scratching only reveals it. Three of a kind pays 1.5×, 3×, 10× or 50×. The return is 96% on average. Play money.',
+    note: 'Drag across the foil to scratch. The prize is set when you buy, so scratching only reveals it. Three of a kind pays 1.5×, 3×, 10× or 50×. The return is 96% on average.',
   });
 }
 

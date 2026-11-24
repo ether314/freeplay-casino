@@ -825,6 +825,29 @@ const scenarios = {
     t.check('Whack-a-Gem still shows "Best 42"', ((await pill('whack')) || '').trim() === 'Best 42', await pill('whack'));
   },
 
+  async latestarcade(t) {
+    // The Arcade page names the newest unlocked arcade achievement; a new player has none to name.
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/arcade');
+    t.check('a new player has no latest arcade achievement', ((await fresh.locator('.arcade-latest').textContent()) || '').trim() === '');
+    const seeded = await t.page({ seed: { achievements: { 'whack-30': 1000 } } });
+    await open(seeded, t.base, '#/arcade');
+    t.check('the arcade unlock shows as Latest', ((await seeded.locator('.arcade-latest').textContent()) || '').trim() === 'Latest: Quick hands.', await seeded.locator('.arcade-latest').textContent());
+  },
+
+  async defaultorder(t) {
+    // Two clicks on Best sort it; Default order puts the rows back in list order and clears the headings' aria-sort.
+    const page = await t.page({ seed: { arcade: { best: { memory: 300, whack: 42 }, plays: 2, counts: { memory: 1, whack: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    await page.locator('button.arcade-sort[data-key="best"]').click();
+    await page.locator('button.arcade-sort[data-key="best"]').click();
+    await page.locator('button.arcade-default').click();
+    await page.waitForTimeout(200);
+    const first = await page.locator('.pg-arcade tbody tr').first().getAttribute('data-id');
+    t.check('Default order puts Whack-a-Gem back first', first === 'whack', String(first));
+    t.check('the Best heading no longer says it is sorted', (await page.locator('th[data-sort="best"]').getAttribute('aria-sort')) === 'none');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1668,6 +1691,16 @@ const scenarios = {
     t.check('ten plays move it on to Quick hands, 0 of 30 points', (await line(played)) === 'Next in the arcade: Quick hands, 0 of 30 points.', await line(played));
   },
 
+  async tablelinks(t) {
+    // The Progress page's tables name each game with a link to it: Your games (table games) and the arcade bests.
+    const page = await t.page({ seed: { games: { dice: { rounds: 5, wagered: 1000, won: 500, biggest: 300 } }, arcade: { best: { whack: 42 }, plays: 1, counts: { whack: 1 } } } });
+    await open(page, t.base, '#/progress');
+    const diceHref = await page.locator('.pg-games tbody a').first().getAttribute('href');
+    t.check('the Your games row for dice links to it', diceHref === '#/dice', String(diceHref));
+    const whackHref = await page.locator('.pg-bests tbody a', { hasText: 'Whack-a-Gem' }).first().getAttribute('href');
+    t.check('the arcade bests row for Whack-a-Gem links to it', whackHref === '#/whack', String(whackHref));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
@@ -1769,6 +1802,8 @@ const scenarios = {
       for (let i = 0, n = await up.count(); i < n; i++) await up.nth(i).tap({ timeout: 300, force: true }).then(() => taps++).catch(() => {});
       await page.waitForTimeout(60);
     }
+    // The score can trail the last tap by a frame when many pages run at once, so wait briefly for it.
+    await page.waitForFunction(() => Number(document.querySelector('.mg-score')?.textContent) > 0, null, { timeout: 3000 }).catch(() => {});
     t.check('whack: taps score', taps > 0 && Number(await page.locator('.mg-score').textContent()) !== 0, `taps=${taps}`);
 
     await open(page, t.base, '#/stack');
