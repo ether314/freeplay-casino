@@ -2013,11 +2013,12 @@ const scenarios = {
   },
 
   async hudtime(t) {
-    // A game with no timer hides its empty Time stat, so Score and Best share the row. Whack-a-Gem keeps all three.
-    // Many games now count in the Time stat; a table game with no counter is the one that hides it.
-    const tableGame = await t.page();
-    await open(tableGame, t.base, '#/dice');
-    t.check('a game with no timer or count hides the empty Time stat', !(await tableGame.locator('.mg-time').locator('xpath=..').isVisible()));
+    // A Time stat with no text hides, so Score and Best share the row (every game now shows a count; this guards a future one).
+    // Whack-a-Gem keeps all three stats while its timer runs.
+    const page = await t.page();
+    await open(page, t.base, '#/memory');
+    await page.evaluate(() => { document.querySelector('.mg-time').textContent = ''; });
+    t.check('an empty Time stat hides', !(await page.locator('.mg-time').locator('xpath=..').isVisible()));
     const whack = await t.page();
     await open(whack, t.base, '#/whack');
     t.check('Whack-a-Gem keeps its Time stat', await whack.locator('.mg-time').locator('xpath=..').isVisible());
