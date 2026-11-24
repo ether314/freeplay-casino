@@ -13,6 +13,8 @@ from mathutils import Vector
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 OUT = os.path.abspath(argv[0] if argv else 'assets/machine/stage-gem.png')
+# a second argument, portrait, renders the phone stage: a tall picture with the camera pulled back, so the crystals still frame the cabinet
+PORTRAIT = len(argv) > 1 and argv[1] == 'portrait'
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -73,8 +75,10 @@ CLUSTERS = [
     (6.5, 0.4, 0.0, -0.30, 5.4, 1.0, emerald), (5.4, -0.2, -0.05, -0.42, 3.7, 0.8, ruby), (7.8, -0.6, 0.06, 0.32, 4.0, 0.85, amethyst),
     (6.2, -1.0, 0.18, -0.12, 2.5, 0.6, topaz), (7.2, 1.6, -0.12, 0.2, 2.9, 0.7, ruby), (5.0, 1.2, 0.1, -0.5, 2.0, 0.5, emerald),
 ]
+# the portrait stage brings the clusters in, so the cover-crop of a phone still shows them
+KX = 0.42 if PORTRAIT else 1.0
 for i, (x, y, tx, tz, h, r, mat) in enumerate(CLUSTERS):
-    crystal("Shard%d" % i, (x, y, h / 2 - 2.2), h, r, (tx, 0.0, tz), mat)
+    crystal("Shard%d" % i, (x * KX, y, h / 2 - 2.2), h, r, (tx, 0.0, tz), mat)
 
 # a violet back wall, lit from within, so the shards are silhouetted against it
 bpy.ops.mesh.primitive_plane_add(size=90, location=(0.0, 9.0, 4.0), rotation=(math.radians(90), 0.0, 0.0))
@@ -126,7 +130,7 @@ point('Haze', (0.0, 4.0, 3.0), 120, (1.0, 0.8, 0.5))
 cam_data = bpy.data.cameras.new('Camera')
 cam_data.lens = 50
 cam = bpy.data.objects.new('Camera', cam_data)
-cam.location = (0.0, -19.0, 1.6)
+cam.location = (0.0, -28.0, 1.6) if PORTRAIT else (0.0, -19.0, 1.6)
 cam.rotation_euler = (math.radians(84), 0.0, 0.0)
 bpy.context.collection.objects.link(cam)
 scene.camera = cam
@@ -138,8 +142,8 @@ scene.cycles.use_denoising = False
 scene.cycles.max_bounces = 6
 # Standard, not AgX: AgX would wash the saturated gems toward white
 scene.view_settings.view_transform = 'Standard'
-scene.render.resolution_x = 1280
-scene.render.resolution_y = 800
+scene.render.resolution_x = 780 if PORTRAIT else 1280
+scene.render.resolution_y = 1200 if PORTRAIT else 800
 scene.render.resolution_percentage = 100
 scene.render.film_transparent = False
 scene.render.image_settings.file_format = 'PNG'
