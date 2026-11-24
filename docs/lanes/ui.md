@@ -148,12 +148,26 @@ Review cursor: craps
 
 ## Section 20 backlog (2026-11-24: the rest of the lobby's prose and the tiles' small print; take them in order)
 
-1. **Tile blurbs on phones.** Check: at 320 and 390 px no tile blurb ends its last line with one word (the Range measure over every
-   `.tile-blurb`), and the blurbs stay at 12 px or more.
-2. **The featured-today blurb.** Check: the "Today's feature" blurb under the daily card ends with at least two words at 320, 360 and
-   390 px (measured), and its name in Cinzel fits on one line at 320 px.
-3. **The game note under the controls.** Check: the note under the controls on five games (dice, blackjack, crash, roulette, Gem Rush
-   Boost) ends its last line with at least two words at 390 px (the Range measure), and is at least 12 px.
+1. **Tile blurbs on phones.** DONE 2026-11-24: 55 of 240 blurbs at 320 px and 62 at 390 px ended on one word. `text-wrap: pretty` on
+   `.tile-blurb` fixed most; the last two words of each blurb are now joined by a non-breaking space in `js/lobby.js`. Now 0 orphans at
+   320 and 390 px; all blurbs 12.5 px. Found on the way, not fixed (the same before and after): 78 blurbs at 1280 px run to three or four
+   lines (the mini-game blurbs are two lines, which is what `tools/playtest/features.cjs` checks). Decision: leave the copy; the
+   rows stay aligned (see Section 17, item 2).
+2. **The featured-today blurb.** DONE 2026-11-24: at 390 px it ended on "return" alone; the last two words are now joined (`js/lobby.js`).
+   Now 4, 2 and 2 words on the last line at 320, 360 and 390 px; the name is one line at all three.
+3. **The game note under the controls.** DONE 2026-11-24: dice (8 words), blackjack (6), crash (2), roulette (3) and gem3d (2) all end
+   on two or more words at 390 px, at 13 px. No change.
+
+## Section 21 backlog (2026-11-24: the copy's small type at 1280 px; take them in order)
+
+1. **Blurbs on desktop at three or more lines.** The 78 blurbs at 1280 px that run to three or four lines (see Section 20, item 1).
+   Decision needed from the owner before a change: shorten the copy (games lane's blurbs in `js/main.js`) or widen the tiles at
+   1280 px. Check, once decided: no blurb is over two lines at 1280 px, the features check still passes, and the layout audit is clean.
+   Until then this item is blocked on that decision, and the next two items are taken instead.
+2. **The lobby filters' counts at 1280 px.** Check: each filter chip's count ("· 236") is on the same baseline as its name (measured
+   by the box of the number against the name) and no chip is wider than its label plus 36 px.
+3. **The game header subtitle at 1280 px.** Check: the subtitle on a long game (Triple Pick Boost) is the same size as the other header
+   text of its game and sits on the title's baseline row (measured), on 1280 px.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -170,6 +184,7 @@ Review cursor: craps
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 20 done: tile blurbs (0 orphans at 320 and 390 px, from 55 and 62), the featured blurb ("return" was alone at 390 px), the five game notes (all 2+ words at 13 px). Found and left: 78 blurbs at 1280 px run to 3 or 4 lines (before and after; a copy decision for the owner). Layout audit clean on 240 game screens and the lobby. Section 21 written.
 - 2026-11-24: Section 19 done: the hero at 768 px (text 326 px, COLLECT 46 px); the progress card's buttons balanced at 390 px ("settings" was alone); the stage plaques checked on screenshots at 320 px. Layout audit clean on 239 game screens and the lobby. Section 20 written (tile blurbs, the featured blurb, the game notes).
 - 2026-11-24: Section 18 done: the hero eyebrow is 11 px at 390 px (was 10); "The Gaming Floor" is one line at 360 px and below ("Floor" was alone at 320 px); balance and bet numerals and the sound panel measured clean at 320 px. Layout audit clean on 237 game screens and the lobby. Section 19 written (tablet hero, the progress card's buttons, the game stage plaques).
 - 2026-11-23: Review lap 18 (baccarat, craps, horses, horsesboost, sicbo, threecard; 390 px): clean, except Sic Bo's bet labels: "Small 4–10" broke after the dash (`.sb-bet { white-space: nowrap }`, `css/app.css`). Cursor moved to `craps`. Keno (section 17 item 2, done): on phones the count has its own line and Quick pick and Clear share the line below (`.kn-top > :first-child`, phone rule). Your numbers at 320 px (section 17 item 3, done): fits, nothing clipped; the session figure kept "₿0.00 · 0 rounds" on one line with a non-breaking space in the shared `js/main.js` line (one character). Section 17 done; section 18 written.
