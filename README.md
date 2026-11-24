@@ -115,6 +115,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | All Different Boost (player-favored) | All Different at the closest two-decimal pay to 102%: three different faces pay 0.84:1 (stake back too) | 102.2222% (`node tools/simulate-alldiff.mjs`, enumerates all 216 rolls) |
 | Red Five | Five cards; four red cards pay 4:1, five red cards pay 7.4:1 (stake back too); anything else loses | 96.0404% exact (`node tools/simulate-redfive.mjs`, enumerates all 2,598,960 hands) |
 | Face Cards | Three cards; two jacks, queens or kings pay 6:1, three pay 11.5:1 (stake back too); anything else loses | 96.0633% exact (`node tools/simulate-faces.mjs`, enumerates all 22,100 hands) |
+| Face Cards Boost (player-favored) | Face Cards at the closest two-decimal pays to 102%: two faces pay 6.43:1, three pay 12.3:1 (stake back too) | 101.9964% (`node tools/simulate-faces.mjs`, enumerates all 22,100 hands) |
 | Red Five Boost (player-favoured) | Red Five with four reds paying 4.4:1 (five reds 7.4:1) | 102.0228% exact (`node tools/simulate-redfive.mjs`) |
 | Five Card Aces | Five cards; two aces pay 18:1, three pay 100:1, four pay 1,500:1 (stake back too); anything else loses | 96.1732% exact (`node tools/simulate-aces5.mjs`, enumerates all 2,598,960 hands) |
 | Thirteen | Two cards; ace is 1, king 13. If the values add to 13 (192 of 2,652 ordered pairs) the bet pays 12.26:1 (stake back too); otherwise it loses | 96.0000% exact (`node tools/simulate-thirteen.mjs`, enumerates all 2,652 ordered pairs) |

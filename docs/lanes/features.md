@@ -47,14 +47,12 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Arcade week lists the games.** The Arcade week row on the Progress page names the mini-games played this week
       ("Played: Whack-a-Gem, Stack Tower, Gem Pairs, Quick Draw"). Check: a seeded week with four games shows those names.
-- [ ] **Last played on the Arcade table.** Each row says when the game was last played ("Last played Nov 20"), from a
-      `lastPlayed` day kept in the store. Check: a seeded day shows that line; an unplayed game shows nothing.
 - [ ] **Plays this week per game.** The Arcade table counts each game's plays this week ("3 this week"), from a weekly
       per-game counter that resets with the week. Check: seeded week plays of 3 for whack show "3 this week"; a new week shows none.
 - [ ] **Picks claimed on the Arcade page.** The Arcade page's pick line gives the lifetime total: "6 picks claimed." Check:
       seeded `stats.picks` of 6 shows that line on `#/arcade`; none shows "0 picks claimed."
 - [ ] **Play today's pick from the Arcade page.** A "Play today's pick" link sits next to the pick line, going to the pick's
-      game. Check: the link's href is `#/<pick id>` for today's `dailyPickId`, and it is absent in no case.
+      game. Check: the link's href is `#/<pick id>` for today's `dailyPickId`, and the link is there on every day.
 - [ ] **Unlocked only on the Progress page.** A box next to "Locked only" shows only the unlocked achievements. Check: one
       unlock with the box on leaves one row; with it off, all rows show.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -119,6 +117,9 @@ Nothing is blocked.
 - Arcade week names the games: the Arcade week row lists the mini-games played this week (`js/features/progress.js`).
   Checked by `features.cjs` (weekplayed: the clock is set to a week that has Arcade week, so the row is tested, not
   skipped). Full check: 362 checks pass after this change.
+- Last played on the Arcade table: each row's Plays cell says "Last played Nov 20" under the count, from `arcade.lastPlayed`
+  (`lastPlayedLabel` in `js/features/arcade.js`). Checked by `features.cjs` (lastplayed: a seeded day shows; an unplayed game
+  shows nothing; a play sets today)
 - Today's pick on the lobby tile: a "Today's pick" pill on the picture, top right (`pickPill` in `js/lobby.js`, the
   `.tile-pick` rule in `css/minigames.css`). A small shared-file change: one import and one helper in `js/lobby.js`.
   Checked by `features.cjs` (picktile) and the layout audit (clean, 236 game screens and the lobby). Full check: 361 checks
