@@ -523,6 +523,18 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    requested before the first tile is on screen (`performance` entries for `img` and CSS backgrounds). The total is written here. If it is over 300 KB,
    the lobby's tile images get `loading="lazy"` in `js/lobby.js` (a shared file: fetch and merge `origin/main` first), and the total is written again.
 
+## Section 106 backlog (2026-11-24: the accessibility basics no check has counted yet: every visible control has a name, every field has a label, and the page declares its language and viewport; take them in order)
+
+1. **Every visible control has a name.** Check, as written: a script at 390 by 844 px visits the lobby and every game route and lists each visible
+   `button`, `a[href]` and `input` whose accessible name is empty (no text, no `aria-label`, no `title`, no label). It exits 0 with no rows, or each
+   row is named in the file that builds it (the UI lane's own files first; a minimal change to another lane's file, named in the commit), and the count
+   is written here before and after.
+2. **Every field has a label.** Check, as written: the same script lists each visible `input`, `select` and `textarea` with no `label`, `aria-label`,
+   or `aria-labelledby`, and each placeholder used as the only name. The lobby search box is the known field; any other is named and recorded.
+3. **The page declares its language and its viewport.** Check, as written: `index.html` has `<html lang="en">` (American English, the organisation's
+   instruction), a `<meta name="viewport">` with `width=device-width, initial-scale=1`, and no zoom lock (`user-scalable=no` or `maximum-scale=1`).
+   Any that is missing or locks zoom is fixed in `index.html` and the check is written here.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -943,6 +955,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 105 closed (shipped as 87b7897). Section 106 written (accessible names, field labels, page language and viewport). Starting item 1.
 - 2026-11-24: Section 105 done: tab titles named the game on every route (256 of 256; the router in js/main.js); Tab order breaks on 13 routes (markup in the games and features lanes, handed on); lobby image weight 661 KB at load, 652 KB after lazy tile symbols (target 300 KB not met; the background art handed to the art lane). Section 106 next.
 - 2026-11-24: Section 105 item 1 done: the tab title was "Freeplay" on every route; the router now names the game (256 of 256, `title-check.cjs`). Shared file js/main.js, a one-line change.
 - 2026-11-24: Section 104 closed (shipped as e644d68). Section 105 written (tab titles, tab order against the layout, lobby image weight before the first tile). Starting item 1.
