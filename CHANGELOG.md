@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## UI lane: the arcade stat boxes hold their values at phone width
+
+- Four arcade games printed a HUD value too long for its box, and it ran into the Best box: Gem Dig's "12 digs left", Gem Echo's "Round 1 of 8", Gem Pairs' "0 attempts" and High Striker's "Swing 1 of 5". Each label now names the unit ("Digs left", "Round", "Attempts", "Swing") and the value is the bare count, as Quick Draw already was.
+- The numbers and the status lines are unchanged; only the header's label and value changed.
+- **Change:** `js/minigames/dig.js`, `js/minigames/echo.js`, `js/minigames/memory.js`, `js/minigames/strike.js` (features lane, one to three strings each, nothing else).
+- **Checked:** at 390 px every arcade HUD (Gem Catch, Gem Dig, Gem Echo, Lockpick, Gem Pairs, Quick Draw, Stack Tower, High Striker, Whack-a-Gem) keeps its values and labels inside their boxes. The layout audit is clean on the changed routes.
+
 ## UI lane: the arcade start cards no longer print "null", and Quick Draw's round counter fits its box
 
 - Every arcade game's start card showed the word "null" under its description when the player had no daily-pick bonus to show. It is gone.

@@ -463,6 +463,143 @@ async function main() {
     JSON.stringify({ recentBefore: beforeClear.recent, recentAfter: afterClear.recent, best: afterClear.best, xp: afterClear.xp }),
   );
 
+  // 23. Self-limits: a lower round limit applies at once, a raised one waits until tomorrow, and the limit stays within 10 to 2,000.
+  const lowerCap = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  const lowered = lowerCap.setRoundCap(100);
+  const raiseCap = await loadModule(JSON.stringify({ ...base, xp: 0, roundCap: 100 }));
+  const raised = raiseCap.setRoundCap(250);
+  const tomorrowCap = await loadModule(JSON.stringify({ ...base, xp: 0, day: YESTERDAY, roundCap: 100, nextRoundCap: 250 }));
+  const clampCap = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  const clampLow = clampCap.setRoundCap(3);
+  const clampHigh = clampCap.setRoundCap(99999);
+  const capOk =
+    lowered.applied === true &&
+    lowerCap.getState().roundCap === 100 &&
+    lowerCap.getState().nextRoundCap === null &&
+    raised.applied === false &&
+    raised.next === 250 &&
+    raiseCap.getState().roundCap === 100 &&
+    raiseCap.getState().nextRoundCap === 250 &&
+    tomorrowCap.getState().roundCap === 250 &&
+    tomorrowCap.getState().nextRoundCap === null &&
+    clampLow.cap === 10 &&
+    clampHigh.applied === false &&
+    clampHigh.next === 2000;
+  check(
+    'a lower round limit applies at once, a raised one waits until tomorrow, and the limit stays in range',
+    capOk,
+    JSON.stringify({ lowered, raised, tomorrow: tomorrowCap.getState().roundCap, clampLow, clampHigh }),
+  );
+
+  // 24. Lifetime counters add up: wagered and won sum the bets and payouts, and biggestWin is the largest payout.
+  const lifeTotals = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  lifeTotals.placeBet(100);
+  lifeTotals.placeBet(300);
+  lifeTotals.payout(1000);
+  lifeTotals.payout(250);
+  const lifetime = lifeTotals.getState().stats;
+  check(
+    'lifetime counters add up: wagered, won and the biggest win',
+    lifetime.wagered === 400 && lifetime.won === 1250 && lifetime.biggestWin === 1000,
+    JSON.stringify({ wagered: lifetime.wagered, won: lifetime.won, biggestWin: lifetime.biggestWin }),
+  );
+
+  // 25. No instant refill: the store exports no function that adds coins on request (CLAUDE.md leaves refills out).
+  const exported = Object.keys(await loadModule(undefined));
+  const refills = exported.filter((name) => /extra|refill|grant/i.test(name));
+  check('the store exports no instant refill', refills.length === 0, refills.join(', '));
+
+  // 26. A break closes the tables until it ends.
+  const onBreak = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  onBreak.startBreak(5);
+  const betDuring = onBreak.placeBet(100);
+  const reasonDuring = onBreak.lockReason();
+  const breakOver = await loadModule(JSON.stringify({ ...base, xp: 0, breakUntil: Date.now() - 1000 }));
+  const betAfter = breakOver.placeBet(100);
+  check(
+    'a break closes the tables until it ends',
+    betDuring === false &&
+      reasonDuring !== null &&
+      reasonDuring.kind === 'break' &&
+      betAfter === true &&
+      breakOver.getState().balance === 9900,
+    JSON.stringify({ betDuring, kind: reasonDuring && reasonDuring.kind, betAfter, balance: breakOver.getState().balance }),
+  );
+
+  // 27. The daily coins top the balance up to DAILY_COINS once a day, and never take a larger balance down.
+  const coins = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 2000, claimedDay: YESTERDAY }));
+  const topUp = coins.claimDaily();
+  const topUpAgain = coins.claimDaily();
+  const rich = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 12000, claimedDay: YESTERDAY }));
+  const richClaim = rich.claimDaily();
+  const coinsOk =
+    topUp === coins.DAILY_COINS - 2000 &&
+    topUpAgain === 0 &&
+    coins.getState().balance === coins.DAILY_COINS &&
+    coins.getState().stats.dailyClaims === 1 &&
+    richClaim === 0 &&
+    rich.getState().balance === 12000;
+  check(
+    'the daily coins top the balance up to the daily amount once a day, and never take it down',
+    coinsOk,
+    JSON.stringify({ topUp, topUpAgain, balance: coins.getState().balance, richClaim, richBalance: rich.getState().balance }),
+  );
+
+  // 28. The Turbo and Auto switch: turning it off works at once and turns Turbo off; turning it back on waits until tomorrow.
+  const quick = await loadModule(JSON.stringify({ ...base, xp: 0, turbo: true }));
+  const offResult = quick.setQuickAllowed(false);
+  const afterOff = quick.getState();
+  const onResult = quick.setQuickAllowed(true);
+  const afterOn = quick.getState();
+  const tomorrowQuick = await loadModule(JSON.stringify({ ...base, xp: 0, day: YESTERDAY, quickAllowed: false, nextQuickAllowed: true }));
+  const quickOk =
+    offResult.allowed === false &&
+    afterOff.quickAllowed === false &&
+    afterOff.turbo === false &&
+    onResult.pending === true &&
+    afterOn.quickAllowed === false &&
+    afterOn.nextQuickAllowed === true &&
+    tomorrowQuick.getState().quickAllowed === true &&
+    tomorrowQuick.getState().nextQuickAllowed === null;
+  check(
+    'turning Turbo and Auto off works at once, and turning them back on waits until tomorrow',
+    quickOk,
+    JSON.stringify({ offResult, onResult, afterOff: { quickAllowed: afterOff.quickAllowed, turbo: afterOff.turbo }, tomorrow: tomorrowQuick.getState().quickAllowed }),
+  );
+
+  // 29. A new day adds one to stats.days, clears roundsToday, and keeps the lifetime counters.
+  const newDay = await loadModule(
+    JSON.stringify({ ...base, xp: 0, day: YESTERDAY, roundsToday: 40, stats: { ...base.stats, days: 4, rounds: 90 } }),
+  );
+  const dayState = newDay.getState();
+  check(
+    'a new day adds one to stats.days, clears roundsToday, and keeps the lifetime counters',
+    dayState.stats.days === 5 && dayState.roundsToday === 0 && dayState.stats.rounds === 90 && dayState.day === TODAY,
+    JSON.stringify({ days: dayState.stats.days, roundsToday: dayState.roundsToday, rounds: dayState.stats.rounds, day: dayState.day }),
+  );
+
+  // 30. A new week clears this week's counters and claimed challenges, and keeps the lifetime stats and the arcade bests.
+  const newWeek = await loadModule(
+    JSON.stringify({
+      ...base,
+      xp: 0,
+      week: { start: '2000-01-03', rounds: 25, payouts: 2, wagered: 500, chests: 1, xpClaimed: 40, games: ['whack'], plays: { whack: 3 }, claimed: ['rounds25'] },
+      stats: { ...base.stats, rounds: 90 },
+      arcade: { ...base.arcade, best: { whack: 300 }, plays: 3 },
+    }),
+  );
+  const weekState = newWeek.getState();
+  check(
+    'a new week clears this week and keeps the lifetime stats and arcade bests',
+    weekState.week.start === weekStart() &&
+      weekState.week.rounds === 0 &&
+      weekState.week.claimed.length === 0 &&
+      weekState.week.xpClaimed === 0 &&
+      weekState.stats.rounds === 90 &&
+      weekState.arcade.best.whack === 300,
+    JSON.stringify({ start: weekState.week.start, rounds: weekState.week.rounds, claimed: weekState.week.claimed, lifetimeRounds: weekState.stats.rounds, best: weekState.arcade.best }),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }

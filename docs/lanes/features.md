@@ -63,12 +63,9 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Self-limit check.** The round limit (`setRoundCap`) applies at once when it is lowered, waits until tomorrow when it is
-      raised, and is clamped to 10 to 2,000 rounds. Check: `progress-check.cjs` lowers the cap (it applies), raises it (it
-      waits, `nextRoundCap` set), and loads a day-old save to see the raised cap apply. No screen change.
-- [ ] **Stats check.** The lifetime counters add up: `stats.wagered` and `stats.won` sum the bets and payouts, and
-      `stats.biggestWin` is the largest payout. Check: `progress-check.cjs` places two bets and pays two wins, then reads the
-      three counters. No screen change.
+- [ ] **Import week check.** An import from the same week takes the larger weekly counters and the union of the claimed
+      challenges and mini-games. A file from another week leaves this week alone. Check: `progress-check.cjs` imports a
+      same-week file and a last-week file, and reads `week` after each. No screen change.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **The pick note on Gem Pairs' and Quick Draw's results.** Their result lines add `pickNote(r)` from `js/minigames/frame.js`,
@@ -81,6 +78,7 @@ Each item is one cycle and names the check that proves it.
 
 ## Decisions
 
+- `grantExtraCoins` is deleted, not kept behind a flag. CLAUDE.md leaves instant refills out, and nothing calls the function.
 - A damaged saved `nextRoundCap` means "no pending change", not 0. Rejected: clamping it to the 10-round minimum, which would
   cap a player at a limit they never set.
 - Save, reset and table checks are Node checks in `tools/playtest/progress-check.cjs` (about a second, no browser). A new
@@ -171,6 +169,27 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Day and week rollover checks (no game change): `progress-check.cjs` (30 checks, all passing). A new local day adds one to
+  `stats.days`, clears `roundsToday`, and keeps the lifetime counters. A new week clears this week's counters and claimed
+  challenges, and keeps the lifetime stats and arcade bests. Proved on purpose: not clearing `roundsToday` failed the day check
+  (29 of 30), and not resetting the week failed the week check (29 of 30).
+- Daily coins check and Turbo switch check (no game change, shipped together in one commit): `progress-check.cjs` now runs 28
+  checks, all passing. Daily coins top the balance up to the daily amount once a day (2,000 gains 8,000; a second claim gains 0),
+  and never take a larger balance down. Turbo and Auto off works at once and turns Turbo off; turning them back on waits until
+  tomorrow. Proved on purpose: a claim that ignores the balance gave −2,000 and failed; pending Turbo switches that never apply
+  failed (27 of 28).
+- Break check (no game change): `progress-check.cjs` (26 checks, all passing). A five-minute break refuses a bet with the
+  `break` reason; a save whose break has ended takes the same bet. Proved by ignoring breaks in `lockReason` on purpose: the bet
+  during the break was placed and the check failed (25 of 26).
+- Extra coins function removed (no game change): `grantExtraCoins` and `EXTRA_COINS` are deleted from `js/store.js`. Nothing
+  called them. The ui lane removed the lobby's "GET ₿500.00 MORE" button on 2026-11-23 (an instant refill, which CLAUDE.md leaves
+  out) and asked this lane to delete the store function. `progress-check.cjs` check 25 asserts the store exports no refill;
+  re-adding one on purpose failed it (24 of 25).
+- Self-limit check (no game change): `progress-check.cjs` (25 checks, all passing). A lower round limit applies at once, a raised
+  one waits until tomorrow (`nextRoundCap`), and the limit stays within 10 to 2,000. Proved by making raises apply at once on
+  purpose: the check failed (`applied` true for a raise).
+- Stats check (no game change): two bets (100, 300) and two wins (1,000, then 250) leave `wagered` 400, `won` 1,250 and
+  `biggestWin` 1,000. Proved by making `biggestWin` the last payout on purpose: the check read 250 and failed.
 - Arcade record and recent scores checks (no game change): `tools/playtest/progress-check.cjs` (22 checks, all passing). A game
   keeps its best, its play count and its last five scores in play order. Clearing recent scores empties the five and keeps the
   bests, the play counts and the lifetime XP. Proved by keeping four recent scores and by keeping recent scores on clear, on
