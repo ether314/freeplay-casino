@@ -2073,6 +2073,16 @@ const scenarios = {
     t.check('the Time stat counts the perfect drops the tower shows', stat === `${marked} perfect`, JSON.stringify({ stat, marked }));
   },
 
+  async cardlatest(t) {
+    // The lobby card names the newest unlock of any group: "Latest: Lucky day."; nothing before the first unlock.
+    const page = await t.page({ seed: { achievements: { 'whack-30': 1600000000000, 'lucky-day': 1700000000000 } } });
+    await open(page, t.base, '#/');
+    t.check('the card names the newest unlock', ((await page.locator('.pg-latest').textContent()) || '').trim() === 'Latest: Lucky day.', await page.locator('.pg-latest').textContent());
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/');
+    t.check('before any unlock the card says nothing', ((await fresh.locator('.pg-latest').textContent()) || '').trim() === '');
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
