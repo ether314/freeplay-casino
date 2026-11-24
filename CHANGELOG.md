@@ -180,6 +180,18 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (one rule at 560px and below, for `.dice-readout` with an odd last tile).
 - **Checked:** the three tiles sit in two rows at 320, 390 and 560px, with the third at the full width inside the 16px gutter; the layout audit is clean at 320 and 390px (256 game screens and the lobby).
 
+## UI lane: Lucky Numbers' and Marble Race's pick rows are balanced on phones
+
+- Lucky Numbers' six number slots sat five and one at 390px; they are two rows of three now. Marble Race's five marbles sat four and one; they are one row of five at 360 to 480px, and three and two below 360px. The marbles keep their 44px size.
+- **Change:** `css/app.css` (the pick rows as grids at 480px and below, and the marbles at 359px and below).
+- **Checked:** measured at 320, 359, 360, 390, 600 and 1280px; the layout audit is clean at 320 and 390px (256 game screens and the lobby).
+
+## UI lane: an empty Time tile shows a dash in the arcade games
+
+- Before a game starts, the Time tile in the arcade games was blank beside Score and Best. It shows a dash now; once play starts, the time shows as before.
+- **Change:** `css/app.css` (one rule for an empty `.mg-time`).
+- **Checked:** Gem Catch, Quick Draw and Lockpick: the three tiles are the same height at 320, 390 and 1280px; the layout audit is clean at 320 and 390px.
+
 ## UI lane: the odds rows stay balanced up to 768px
 
 - The two-column odds rows (the rule from the lone-pill fix) now apply up to 768px, not only on phones: at 600px, Five Card Deal, Twin Reels Boost, Cherry Scatter Boost and Longest Run each left one pill alone on the last row.
