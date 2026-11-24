@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Just One Big',
     subtitle: 'Two dice · 96% return',
-    note: 'Two dice. Exactly one showing a 5 or 6 (16 of 36 rolls) pays 1.16 to 1 on your stake, with the stake back. Neither or both loses. The return is 96% on average. Play money.',
+    note: 'Two dice. Exactly one showing a 5 or 6 (16 of 36 rolls) pays 1.16 to 1 on your stake, with the stake back. Neither or both loses. The return is 96% on average.',
   });
 }
 

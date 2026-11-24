@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'High Total',
     subtitle: 'Three dice · 96% return',
-    note: 'Three dice. A total of 15 or more pays 9.37 to 1 on your stake, with the stake back. Under 15 loses. 20 of the 216 rolls win. The return is 96.02% on average. Play money.',
+    note: 'Three dice. A total of 15 or more pays 9.37 to 1 on your stake, with the stake back. Under 15 loses. 20 of the 216 rolls win. The return is 96.02% on average.',
   });
 }
 

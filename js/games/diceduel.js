@@ -117,7 +117,7 @@ export function mount(root, ctx) {
         message),
       h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Higher total · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Equal · push' }), h('span', { class: 'ck-pay', text: 'Lower · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'You and the house each roll two dice. A higher total wins 0.91 to 1; a lower total loses; equal totals push and your stake comes back. The return is 96.01% on average. Play money.' }),
+      h('p', { class: 'hint', text: 'You and the house each roll two dice. A higher total wins 0.91 to 1; a lower total loses; equal totals push and your stake comes back. The return is 96.01% on average.' }),
     ),
   );
   return {

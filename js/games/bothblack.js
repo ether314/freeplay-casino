@@ -16,7 +16,18 @@ const SIZE = 'width:96px;height:140px;padding:8px 10px;';
 const cardEl = (c) => h('div', { class: 'hl-card flip-in' + (isBlack(c) ? '' : ' red'), style: SIZE, 'aria-label': `${RANK[c % 13]} of ${['spades', 'hearts', 'diamonds', 'clubs'][Math.floor(c / 13)]}` }, h('span', { class: 'hl-r', style: 'font-size:30px', text: RANK[c % 13] }), h('span', { class: 'hl-s', style: 'font-size:26px', text: SYMS[Math.floor(c / 13)] }));
 const ghost = () => h('div', { class: 'hl-slot', style: 'width:96px;height:140px' }, h('div', { class: 'hl-card ghost', style: SIZE }));
 
+/** The base game: both black pays 2.92 to 1, a 96% return. */
 export function mount(root, ctx) {
+  return mountBothBlack(root, ctx, {
+    pay: PAY,
+    title: 'Both Black',
+    subtitle: 'Two cards · 96% return',
+    note: 'Two cards. Both black (spades or clubs; 650 of 2,652 ordered pairs) pays 2.92 to 1 on your stake, with the stake back. Any red card loses. The return is 96.08% on average.',
+  });
+}
+
+/** Shared by Both Black (96%) and its player-favored variant: same cards and rule, different pay and labels. */
+export function mountBothBlack(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -70,7 +81,7 @@ export function mount(root, ctx) {
     sfx('card');
     await sleep(reducedMotion() ? 0 : 320);
     const won = bothBlack(c1, c2);
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (!won) {
@@ -98,12 +109,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game bothblack' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Both Black' }), h('span', { class: 'muted small', text: 'Two cards · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       rowEl,
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Both black · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Any red · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Both black · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Any red · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Two cards. Both black (spades or clubs; 650 of 2,652 ordered pairs) pays 2.92 to 1 on your stake, with the stake back. Any red card loses. The return is 96.08% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

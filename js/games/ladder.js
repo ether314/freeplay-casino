@@ -151,6 +151,6 @@ export function mount(root, ctx) {
     target: TARGET,
     title: 'Ladder',
     subtitle: 'Climb 5 rungs · 96% return',
-    note: 'Each rung holds 4 times in 5. Cash out after any rung to keep its multiplier; a failed rung loses the stake. Cashing out at any rung returns about 96% on average. Play money.',
+    note: 'Each rung holds 4 times in 5. Cash out after any rung to keep its multiplier; a failed rung loses the stake. Cashing out at any rung returns about 96% on average.',
   });
 }

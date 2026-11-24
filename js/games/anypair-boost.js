@@ -7,6 +7,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Any Pair Boost',
     subtitle: 'Three dice · 102.22% return',
-    note: 'Three dice. If at least two faces match (96 of 216 rolls) it pays 1.3 to 1 on your stake, with the stake back. All three different loses. The return is 102.22% on average. Play money.',
+    note: 'Three dice. If at least two faces match (96 of 216 rolls) it pays 1.3 to 1 on your stake, with the stake back. All three different loses. The return is 102.22% on average.',
   });
 }

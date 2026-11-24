@@ -137,7 +137,7 @@ export function mount(root, ctx) {
       h('div', { class: 'wheel-screen' }, h('div', { class: 'wheel-stage' }, spinBox, pointer), message),
       h('div', { class: 'dice-panel' }, payTable),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), spinBtn)),
-      h('p', { class: 'hint', text: 'Player-favoured: the segments are weighted so the wheel returns 102% on average. Each spin is random from your browser’s crypto RNG. Play money, limits still apply.' }),
+      h('p', { class: 'hint', text: 'Player-favoured: the segments are weighted so the wheel returns 102% on average. Each spin is random from your browser’s crypto RNG. Limits still apply.' }),
     ),
   );
   return {

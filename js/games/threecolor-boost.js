@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Three of a Color Boost',
     subtitle: 'Three cards · 102% return',
-    note: 'Three cards are dealt from a fresh deck. If all three are the same color (red: hearts or diamonds; black: spades or clubs) it pays 3.34 to 1 on your stake, with the stake back. Anything else loses. The return is 102.12% on average. Play money.',
+    note: 'Three cards are dealt from a fresh deck. If all three are the same color (red: hearts or diamonds; black: spades or clubs) it pays 3.34 to 1 on your stake, with the stake back. Anything else loses. The return is 102.12% on average.',
   });
 }

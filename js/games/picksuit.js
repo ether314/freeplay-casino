@@ -22,7 +22,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Pick a Suit',
     subtitle: 'Two cards · 96% return',
-    note: 'Choose one suit. Two cards are drawn from a fresh deck: if both are your suit (78 of the 1,326 pairs, 1 in 17) it pays 15.32 to 1 on your stake, with the stake back. Anything else loses. The return is 96.00% on average. Play money.',
+    note: 'Choose one suit. Two cards are drawn from a fresh deck: if both are your suit (78 of the 1,326 pairs, 1 in 17) it pays 15.32 to 1 on your stake, with the stake back. Anything else loses. The return is 96.00% on average.',
   });
 }
 

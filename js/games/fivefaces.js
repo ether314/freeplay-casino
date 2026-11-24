@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Five Faces',
     subtitle: 'One die · 95.83% return',
-    note: 'Choose five faces of one die, then roll. If one of your five comes up (5 in 6) it pays 0.15 to 1 on your stake, with the stake back. The face you left out loses. The return is 95.83% on average. Play money.',
+    note: 'Choose five faces of one die, then roll. If one of your five comes up (5 in 6) it pays 0.15 to 1 on your stake, with the stake back. The face you left out loses. The return is 95.83% on average.',
   });
 }
 

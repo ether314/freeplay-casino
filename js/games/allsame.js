@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'All Same',
     subtitle: 'Three dice · 96% return',
-    note: 'Three dice. Three matching faces (6 of 216 rolls) pay 33.56 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average. Play money.',
+    note: 'Three dice. Three matching faces (6 of 216 rolls) pay 33.56 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average.',
   });
 }
 

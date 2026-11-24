@@ -32,7 +32,7 @@ export function mount(root, ctx) {
     prizes: PRIZES,
     title: 'Vault Key',
     subtitle: 'Two steps · 96% return',
-    note: 'Step one: pick one of four cards. One hides the key; the other three are locks and lose. Step two: the key opens a vault with three doors that return 1.92, 3.84 or 5.76 times the stake, in a random order. The return is 96.00% on average. Play money.',
+    note: 'Step one: pick one of four cards. One hides the key; the other three are locks and lose. Step two: the key opens a vault with three doors that return 1.92, 3.84 or 5.76 times the stake, in a random order. The return is 96.00% on average.',
   });
 }
 

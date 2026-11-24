@@ -7,6 +7,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Five Faces Boost',
     subtitle: 'One die · 101.67% return',
-    note: 'Choose five faces of one die, then roll. If one of your five comes up (5 in 6) it pays 0.22 to 1 on your stake, with the stake back. The face you left out loses. The return is 101.67% on average. Play money.',
+    note: 'Choose five faces of one die, then roll. If one of your five comes up (5 in 6) it pays 0.22 to 1 on your stake, with the stake back. The face you left out loses. The return is 101.67% on average.',
   });
 }

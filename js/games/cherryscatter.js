@@ -21,7 +21,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Cherry Scatter',
     subtitle: 'Two rows · 96% return',
-    note: 'Three reels show two rows each, six cells in all. Cherries pay anywhere in the window: three return 1.5 times the stake, four 3 times, five 12 times and all six 65.5 times. Fewer than three lose. The return is 96.02% on average. Play money.',
+    note: 'Three reels show two rows each, six cells in all. Cherries pay anywhere in the window: three return 1.5 times the stake, four 3 times, five 12 times and all six 65.5 times. Fewer than three lose. The return is 96.02% on average.',
   });
 }
 

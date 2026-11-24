@@ -25,10 +25,10 @@ export const nextMidnight = () => {
 export const levelFor = (xp) => Math.floor(Math.sqrt(Math.max(0, xp) / 25)) + 1;
 export const xpForLevel = (level) => 25 * (level - 1) ** 2;
 
-import { weekStart } from './features/weekly.js';
+import { weekStart, weekValue } from './features/weekly.js';
 import { dailyPickId, PICK_XP } from './features/pick.js';
 
-const freshWeek = () => ({ start: weekStart(), rounds: 0, payouts: 0, wagered: 0, claimed: [] });
+const freshWeek = () => ({ start: weekStart(), rounds: 0, payouts: 0, wagered: 0, games: [], claimed: [] });
 
 const fresh = () => ({
   balance: DAILY_COINS,
@@ -46,7 +46,7 @@ const fresh = () => ({
   xp: 0,
   achievements: {}, // id -> unlock time; achievements are never removed
   history: [], // chip ledger, oldest first: { t, k: 'bet' | 'win' | 'claim', g: game id, a: amount, b: balance after }
-  arcade: { best: {}, plays: 0, counts: {}, recent: {} }, // best score, play count and the last five scores per mini-game id
+  arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 0 }, // best score, play count, the last five scores per mini-game id, and lifetime mini-game XP
   arcadeSort: null, // the Arcade table's sort: { key: 'best' | 'plays', dir: 'asc' | 'desc' }, or null for the list order
   dailyBonusDay: null, // the day the XP daily bonus was last claimed
   challengeDay: null, // the day today's challenge was claimed
@@ -104,7 +104,8 @@ function sanitize(raw, base) {
   out.pickDay = raw.pickDay == null ? null : day(raw.pickDay, null);
   out.stats = { ...base.stats };
   if (isObj(raw.stats)) for (const k of Object.keys(base.stats)) out.stats[k] = num(raw.stats[k], base.stats[k], 0);
-  out.arcade = { best: {}, plays: 0, counts: {}, recent: {} };
+  out.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: 0 };
+  if (isObj(raw.arcade)) out.arcade.xp = Math.floor(num(raw.arcade.xp, 0, 0, 1e9));
   if (isObj(raw.arcade)) {
     out.arcade.plays = Math.floor(num(raw.arcade.plays, 0, 0));
     if (isObj(raw.arcade.best)) for (const [id, v] of Object.entries(raw.arcade.best)) out.arcade.best[id] = num(v, 0, 0);
@@ -122,7 +123,7 @@ function sanitize(raw, base) {
   const ledger = Array.isArray(raw.history) ? raw.history.filter((e) => isObj(e) && num(e.t, null, 0) !== null && KINDS.has(e.k) && num(e.a, null, 0) !== null) : [];
   out.history = ledger.slice(-HISTORY_MAX).map((e) => ({ t: e.t, k: e.k, g: typeof e.g === 'string' ? e.g : null, a: e.a, b: num(e.b, 0, 0) }));
   const w = isObj(raw.week) ? raw.week : {};
-  out.week = { start: day(w.start, null), rounds: Math.floor(num(w.rounds, 0, 0, 1e7)), payouts: Math.floor(num(w.payouts, 0, 0, 1e7)), wagered: Math.floor(num(w.wagered, 0, 0, 1e12)), claimed: Array.isArray(w.claimed) ? w.claimed.filter((x) => typeof x === 'string').slice(0, 20) : [] };
+  out.week = { start: day(w.start, null), rounds: Math.floor(num(w.rounds, 0, 0, 1e7)), payouts: Math.floor(num(w.payouts, 0, 0, 1e7)), wagered: Math.floor(num(w.wagered, 0, 0, 1e12)), games: Array.isArray(w.games) ? w.games.filter((x) => typeof x === 'string' && x.length < 40).slice(0, 20) : [], claimed: Array.isArray(w.claimed) ? w.claimed.filter((x) => typeof x === 'string').slice(0, 20) : [] };
   out.games = {};
   if (isObj(raw.games)) {
     for (const [id, g] of Object.entries(raw.games)) {
@@ -379,6 +380,9 @@ export function claimDailyBonus() {
 export const FIRST_PLAY_XP = 15;
 
 export function recordArcade(gameId, score, xp) {
+  rollover(state);
+  // Distinct mini-games this week: the Arcade week challenge counts them, and a repeat play does not.
+  if (!(state.week.games || []).includes(gameId)) state.week.games = [...(state.week.games || []), gameId];
   const prev = state.arcade.best[gameId] ?? 0;
   const first = !((state.arcade.counts || {})[gameId] > 0);
   state.lastGame = gameId;
@@ -394,9 +398,17 @@ export function recordArcade(gameId, score, xp) {
   state.arcade.counts = { ...(state.arcade.counts || {}), [gameId]: ((state.arcade.counts || {})[gameId] || 0) + 1 };
   state.arcade.recent = { ...(state.arcade.recent || {}), [gameId]: [...((state.arcade.recent || {})[gameId] || []), score].slice(-5) };
   state.xp += xp + bonus + pickBonus;
+  state.arcade.xp = (state.arcade.xp || 0) + xp + bonus + pickBonus; // lifetime XP from the mini-games
   save();
   emit();
   return { newBest, best: state.arcade.best[gameId], first, bonus, pick: pickBonus };
+}
+
+/** Empties the Last five scores of every mini-game. Bests, play counts and the sort are kept. */
+export function clearRecentScores() {
+  state.arcade.recent = {};
+  save();
+  emit();
 }
 
 /** Remembers the Arcade table's sort (see arcadeSort above). */
@@ -418,7 +430,7 @@ export function resetProgress() {
   sessionStartXp = 0;
   state.xp = 0;
   state.history = [];
-  state.arcade = { best: {}, plays: 0, counts: {}, recent: {} };
+  state.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: state.arcade.xp || 0 }; // the lifetime XP total survives a reset
   state.lastGame = null;
   state.pickDay = null;
   state.dailyBonusDay = null;
@@ -464,7 +476,7 @@ export const getHistory = () => [...state.history].reverse();
 /** Progress this week toward one challenge, and whether it is claimable. */
 export function weeklyProgress(challenge) {
   const w = rollover(state).week;
-  const value = w[challenge.key] || 0;
+  const value = weekValue(w, challenge);
   return { value, goal: challenge.goal, done: value >= challenge.goal, claimed: w.claimed.includes(challenge.id) };
 }
 
@@ -530,6 +542,7 @@ export function importProgress(raw) {
   if (clean.week.start && clean.week.start === state.week.start) {
     for (const k of ['rounds', 'payouts', 'wagered']) state.week[k] = Math.max(state.week[k], clean.week[k]);
     state.week.claimed = [...new Set([...state.week.claimed, ...clean.week.claimed])];
+    state.week.games = [...new Set([...(state.week.games || []), ...(clean.week.games || [])])];
   }
   save();
   emit();

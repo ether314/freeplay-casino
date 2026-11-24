@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Odd Total',
     subtitle: 'Two dice · 96% return',
-    note: 'Two dice. An odd total (18 of 36 rolls) pays 0.92 to 1 on your stake, with the stake back. An even total loses. The return is 96% on average. Play money.',
+    note: 'Two dice. An odd total (18 of 36 rolls) pays 0.92 to 1 on your stake, with the stake back. An even total loses. The return is 96% on average.',
   });
 }
 

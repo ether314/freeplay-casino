@@ -31,6 +31,14 @@ const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.g
 
 // ---- helpers ------------------------------------------------------------------------------------
 const weekly = () => import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'weekly.js')).href);
+// Mini-games that are not today's pick. Today's pick pays 10 XP once a day on top, so a check that reads XP totals uses these.
+async function plainGames(n) {
+  const m = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const pick = m.dailyPickId(today);
+  return m.PICK_IDS.filter((id) => id !== pick).slice(0, n);
+}
 const state = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), KEY);
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const start = (page) => page.locator('.mg-overlay button', { hasText: 'Start' }).click();
@@ -331,7 +339,8 @@ const scenarios = {
     t.check('the same week always gives the same three', sel.weeks.every((w) => JSON.stringify(w.a) === JSON.stringify(w.b)));
     t.check('three different challenges every week, for 60 weeks', sel.weeks.every((w) => new Set(w.a).size === 3));
     const seen = new Set(sel.weeks.flatMap((w) => w.a));
-    t.check('every challenge in the pool comes up within 60 weeks', seen.size === 6, `${seen.size} of 6`);
+    const poolSize = (await weekly()).WEEKLY_POOL.length;
+    t.check('every challenge in the pool comes up within 60 weeks', seen.size === poolSize, `${seen.size} of ${poolSize}`);
 
     // 2. Reaching a goal lets you claim once: the XP is added once, the button stays claimed, and it survives a reload.
     const W = await weekly();
@@ -361,6 +370,29 @@ const scenarios = {
     const values = rows.map((r) => { const m = r.match(/([\d.,]+) of /); return m ? parseFloat(m[1].replace(/,/g, '')) : NaN; });
     t.check('a new week shows zero progress on every challenge', rows.length === 3 && values.every((v) => v === 0), JSON.stringify(values));
     t.check('a new week leaves nothing claimable or claimed', (await page.locator('.pg-weekly-claim:not([disabled])').count()) === 0 && (await page.locator('.pg-weekly-row.on').count()) === 0);
+  },
+
+  async arcadeweek(t) {
+    // Arcade week: five different mini-games this week. A repeat play of a game does not count again.
+    const W = await weekly();
+    const start = W.weekStart();
+    const challenge = { id: 'arcade5', key: 'games', goal: 5, xp: 40 };
+    const page = await t.page({ seed: { week: { start, rounds: 0, payouts: 0, wagered: 0, games: ['whack', 'stack', 'memory', 'reaction'], claimed: [] } } });
+    await open(page, t.base, '#/');
+    const progress = () => page.evaluate(async (c) => { const m = await import('/js/store.js'); return m.weeklyProgress(c); }, challenge);
+    const four = await progress();
+    t.check('four different mini-games this week: 4 of 5, not done', four.value === 4 && !four.done, JSON.stringify(four));
+    await page.evaluate(async () => { const m = await import('/js/store.js'); m.recordArcade('whack', 5, 10); });
+    const again = await progress();
+    t.check('a repeat play of a game this week does not count again', again.value === 4, JSON.stringify(again));
+    await page.evaluate(async () => { const m = await import('/js/store.js'); m.recordArcade('catch', 5, 10); });
+    const five = await progress();
+    t.check('the fifth different mini-game completes it', five.value === 5 && five.done, JSON.stringify(five));
+    if (W.challengesFor(start).some((c) => c.id === 'arcade5')) {
+      await open(page, t.base, '#/progress');
+      const text = (await page.locator('.pg-weekly-row[data-id="arcade5"]').textContent()) || '';
+      t.check('this week the Progress page shows Arcade week at 5 of 5', text.includes('5 of 5 this week'), text);
+    }
   },
 
   async arcadepage(t) {
@@ -623,13 +655,55 @@ const scenarios = {
     // The lobby card says whether today's chest is still waiting or already opened.
     const page = await t.page();
     await open(page, t.base, '#/');
-    t.check('with no chest opened today the card says "Chest waiting"', (await page.locator('.pg-chest-card').textContent()).trim() === 'Chest waiting', await page.locator('.pg-chest-card').textContent());
+    t.check('with no chest opened today the card says "Chest waiting" and the range', (await page.locator('.pg-chest-card').textContent()).trim() === 'Chest waiting: 10 to 50 XP', await page.locator('.pg-chest-card').textContent());
     const d = new Date();
     const pad = (n) => String(n).padStart(2, '0');
     const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
     const opened = await t.page({ seed: { chestDay: today } });
     await open(opened, t.base, '#/');
-    t.check('a chest opened today shows "Chest opened today"', (await opened.locator('.pg-chest-card').textContent()).trim() === 'Chest opened today', await opened.locator('.pg-chest-card').textContent());
+    t.check('a chest opened today shows "Chest opened today" and the range', (await opened.locator('.pg-chest-card').textContent()).trim() === 'Chest opened today (10 to 50 XP)', await opened.locator('.pg-chest-card').textContent());
+  },
+
+  async suggestedrow(t) {
+    // Only the row of the "Try next" game is marked; with no plays that is the first game in the list.
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 2, counts: { whack: 2 }, recent: {} } } });
+    await open(page, t.base, '#/arcade');
+    const marked = await page.locator('.pg-arcade tbody tr.arcade-suggested').evaluateAll((rows) => rows.map((r) => r.dataset.id));
+    const pick = await page.locator('.arcade-next a').getAttribute('href');
+    t.check('exactly one row is marked, and it is the Try next game', marked.length === 1 && pick === '#/' + marked[0], JSON.stringify({ marked, pick }));
+  },
+
+  async lastfiveempty(t) {
+    // A game with no recent scores says so in its Last five cell; a played game lists its scores.
+    const page = await t.page({ seed: { arcade: { best: { whack: 9 }, plays: 1, counts: { whack: 1 }, recent: { whack: [9] } } } });
+    await open(page, t.base, '#/arcade');
+    const cell = (id) => page.locator(`tr[data-id="${id}"] td.pg-recent`).textContent();
+    t.check('an unplayed game says "No scores yet"', ((await cell('catch')) || '').trim() === 'No scores yet', await cell('catch'));
+    t.check('a played game lists its scores', ((await cell('whack')) || '').trim() === '9', await cell('whack'));
+  },
+
+  async clearrecent(t) {
+    // Clearing recent scores empties the Last five column only; bests and play counts stay, also after a reload.
+    const page = await t.page({ seed: { arcade: { best: { whack: 9 }, plays: 2, counts: { whack: 2 }, recent: { whack: [9, 4] } } } });
+    await open(page, t.base, '#/arcade');
+    await page.locator('button.arcade-clear').click();
+    t.check('the Last five cell is cleared', ((await page.locator('tr[data-id="whack"] td.pg-recent').textContent()) || '').trim() === 'No scores yet');
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    const row = await page.locator('tr[data-id="whack"]').evaluate((tr) => [...tr.children].map((td) => td.textContent.trim()));
+    t.check('after a reload the best and plays are unchanged', row[1] === '9 points' && row[2] === '2', JSON.stringify(row));
+  },
+
+  async arcadexp(t) {
+    // The Arcade page says how much XP the mini-games have paid in all: a seeded total shows, and a play adds what it paid.
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 420 } } });
+    await open(page, t.base, '#/arcade');
+    t.check('a seeded total of 420 shows "Mini-games have paid 420 XP."', (await page.locator('.arcade-xp').textContent()).trim() === 'Mini-games have paid 420 XP.', await page.locator('.arcade-xp').textContent());
+    const [g] = await plainGames(1);
+    const paid = await page.evaluate(async (id) => { const m = await import('/js/store.js'); const r = m.recordArcade(id, 1, 10); return 10 + r.bonus + r.pick; }, g);
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    t.check('a first play adds what it paid to the total', (await page.locator('.arcade-xp').textContent()).trim() === `Mini-games have paid ${420 + paid} XP.`, `paid ${paid}: ${await page.locator('.arcade-xp').textContent()}`);
   },
 
   async variety(t) {
@@ -938,11 +1012,13 @@ const scenarios = {
     // The first play of each mini-game adds 15 XP, once per game. A second play of the same game adds only its own XP.
     const page = await t.page({ seed: { xp: 0 } });
     await open(page, t.base, '#/');
-    const first = await page.evaluate(async () => { const m = await import('/js/store.js'); return m.recordArcade('whack', 10, 10); });
+    // Stack Tower at 10 would unlock Steady hand (25 XP), so it is left out of these two plays.
+    const [a, b] = (await plainGames(3)).filter((id) => id !== 'stack').slice(0, 2);
+    const first = await page.evaluate(async (id) => { const m = await import('/js/store.js'); return m.recordArcade(id, 10, 10); }, a);
     t.check('a first play adds its XP plus 15', first.first === true && first.bonus === 15 && (await state(page)).xp === 25, JSON.stringify({ first: first.first, bonus: first.bonus, xp: (await state(page)).xp }));
-    const again = await page.evaluate(async () => { const m = await import('/js/store.js'); return m.recordArcade('whack', 5, 10); });
+    const again = await page.evaluate(async (id) => { const m = await import('/js/store.js'); return m.recordArcade(id, 5, 10); }, a);
     t.check('a second play of the same game gets no bonus', again.first === false && again.bonus === 0 && (await state(page)).xp === 35, JSON.stringify({ again: again.first, xp: (await state(page)).xp }));
-    const other = await page.evaluate(async () => { const m = await import('/js/store.js'); return m.recordArcade('catch', 5, 10); });
+    const other = await page.evaluate(async (id) => { const m = await import('/js/store.js'); return m.recordArcade(id, 5, 10); }, b);
     t.check('another game gets its own first-play bonus', other.first === true && other.bonus === 15 && (await state(page)).xp === 60, JSON.stringify({ xp: (await state(page)).xp }));
   },
 
@@ -1036,7 +1112,8 @@ const scenarios = {
     await open(page, t.base, '#/');
     const recap = () => page.locator('.pg-recap').textContent();
     t.check('a fresh visit starts at +0 XP', /This visit: \+0 XP, 0 rounds/.test((await recap()) || ''), await recap());
-    await page.evaluate(async () => { const m = await import('/js/store.js'); m.recordArcade('whack', 5, 20); });
+    const [plain] = await plainGames(1);
+    await page.evaluate(async (id) => { const m = await import('/js/store.js'); m.recordArcade(id, 5, 20); }, plain);
     await page.waitForTimeout(150);
     // 20 XP from the play, plus the 15 first-play bonus, since this is the first play of that game.
     t.check('XP earned during the visit shows on the card (20 plus the first-play 15)', /This visit: \+35 XP/.test((await recap()) || ''), await recap());
@@ -1098,6 +1175,9 @@ const scenarios = {
     await open(page, t.base, '#/arcade');
     const arcadeLine = (await page.locator('.arcade-pick').textContent()) || '';
     t.check('the Arcade page says the bonus is claimed too', arcadeLine.includes('Bonus claimed today.'), arcadeLine);
+    await open(page, t.base, '#/progress');
+    const progLine = (await page.locator('.pg-pick-line').textContent()) || '';
+    t.check('the Progress page daily block says the bonus is claimed', progLine.includes('Today\'s pick:') && progLine.includes('Bonus claimed today.'), progLine);
     await open(page, t.base, '#/');
     const claimed = (await page.locator('a.pg-pick').textContent()) || '';
     t.check('the lobby card says the bonus is claimed once played', claimed.includes('bonus claimed'), claimed);
@@ -1115,17 +1195,21 @@ const scenarios = {
     t.check('the whack tile shows its best on the tile', (await line.count()) === 1 && (await line.textContent()) === 'Best 42', (await line.count()) ? await line.textContent() : 'no line');
     t.check('a mini-game with no best shows no line', (await page.locator('a.tile[href="#/stack"] .tile-best').count()) === 0);
     t.check('a table game shows no line', (await page.locator('a.tile[href="#/dice"] .tile-best').count()) === 0);
-    // The best sits on the picture: the text under it is the same height as a tile with no best, and the pill is inside the picture.
-    const boxes = await page.evaluate(() => {
+    // The best sits on the picture and must not change the text under it. Same game, same blurb, with and without a best.
+    const infoHeight = async (p) => p.evaluate(() => document.querySelector('a.tile[href="#/whack"] .tile-info').getBoundingClientRect().height);
+    const plain = await t.page();
+    await open(plain, t.base, '#/');
+    const withBest = await infoHeight(page);
+    const without = await infoHeight(plain);
+    t.check('the text under a tile with a best is the same height as the same tile with none', Math.abs(withBest - without) < 1, JSON.stringify({ withBest, without }));
+    const inside = await page.evaluate(() => {
       const r = (el) => el.getBoundingClientRect();
       const w = document.querySelector('a.tile[href="#/whack"]');
-      const st = document.querySelector('a.tile[href="#/stack"]');
       const pill = r(w.querySelector('.tile-best'));
       const frame = r(w.querySelector('.tile-frame'));
-      return { info: [r(w.querySelector('.tile-info')).height, r(st.querySelector('.tile-info')).height], inside: pill.left >= frame.left && pill.right <= frame.right && pill.top >= frame.top && pill.bottom <= frame.bottom };
+      return pill.left >= frame.left && pill.right <= frame.right && pill.top >= frame.top && pill.bottom <= frame.bottom;
     });
-    t.check('the text under a tile with a best is the same height as one without', Math.abs(boxes.info[0] - boxes.info[1]) < 1, JSON.stringify(boxes.info));
-    t.check('the best pill sits inside the picture', boxes.inside);
+    t.check('the best pill sits inside the picture', inside);
   },
 
   async arcadetotals(t) {
@@ -1138,6 +1222,10 @@ const scenarios = {
     await open(fresh, t.base, '#/arcade');
     const none = (await fresh.locator('.arcade-totals').textContent()) || '';
     t.check('with no plays the totals say so', none === 'No plays yet.', none);
+    const firstsSeeded = (await page.locator('.arcade-firsts').textContent()) || '';
+    t.check('the first plays left: seven untried games, 15 XP each', firstsSeeded === '7 first plays left: 15 XP each.', firstsSeeded);
+    const firstsNone = (await fresh.locator('.arcade-firsts').textContent()) || '';
+    t.check('a new player has nine first plays left', firstsNone === '9 first plays left: 15 XP each.', firstsNone);
   },
 
   async arcadeach(t) {
@@ -1162,6 +1250,8 @@ const scenarios = {
     await open(page, t.base, '#/progress');
     const st = await state(page);
     t.check('six pick days do not unlock Pick regular, and the page shows the fraction', !(st.achievements || {})['pick-7'] && ((await page.locator('.pg-achs').textContent()) || '').includes('6 of 7 days'));
+    const claimedText = (await page.locator('.pg-picks-claimed').textContent()) || '';
+    t.check('the Progress page says how many picks were claimed', claimedText === '6 picks claimed.', claimedText);
     const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
     const d = new Date();
     const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1169,6 +1259,101 @@ const scenarios = {
     await page.evaluate(async (id) => { const m = await import('/js/store.js'); m.recordArcade(id, 5, 10); }, pick);
     const after = await state(page);
     t.check('the seventh pick day unlocks it', after.stats.picks === 7 && !!(after.achievements || {})['pick-7'], JSON.stringify({ picks: after.stats.picks, ach: Object.keys(after.achievements || {}) }));
+  },
+
+  async chestrange(t) {
+    // The lobby card says what today's chest can pay, from the store's own limits, and whether it is still waiting.
+    const page = await t.page();
+    await open(page, t.base, '#/');
+    const waiting = (await page.locator('.pg-chest-card').textContent()) || '';
+    t.check('a waiting chest shows its range on the card', waiting === 'Chest waiting: 10 to 50 XP', waiting);
+    const now = new Date();
+    const localToday = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const done = await t.page({ seed: { chestDay: localToday } });
+    await open(done, t.base, '#/');
+    const opened = (await done.locator('.pg-chest-card').textContent()) || '';
+    t.check('an opened chest still shows the range', opened === 'Chest opened today (10 to 50 XP)', opened);
+  },
+
+  async suggestedrow(t) {
+    // The row for the "Try next" game is marked; no other row is. Seeded whack played twice, so the least played is Stack Tower.
+    const page = await t.page({ seed: { arcade: { best: { whack: 42 }, plays: 2, counts: { whack: 2 } } } });
+    await open(page, t.base, '#/arcade');
+    const marked = await page.locator('.arcade-page tr.arcade-suggested').evaluateAll((rows) => rows.map((r) => r.dataset.id));
+    t.check('only the try-next game row is marked', JSON.stringify(marked) === JSON.stringify(['stack']), JSON.stringify(marked));
+    const next = (await page.locator('.arcade-next a').textContent()) || '';
+    t.check('the marked row is the game the page suggests', next === 'Stack Tower', next);
+  },
+
+  async lockedonly(t) {
+    // The Progress page's "Locked only" box hides the unlocked achievements in place. One unlocked: all but one row shows with it on.
+    const page = await t.page({ seed: { achievements: { 'first-round': 1700000000000 } } });
+    await open(page, t.base, '#/progress');
+    const all = await page.locator('.pg-achs li.pg-ach').count();
+    const shown = () => page.locator('.pg-achs li.pg-ach:not([hidden])').count();
+    t.check('with the box off every achievement shows', (await shown()) === all, `${await shown()} of ${all}`);
+    await page.locator('.pg-locked-box').check();
+    t.check('with the box on, one unlocked leaves the others', (await shown()) === all - 1, `${await shown()} of ${all}`);
+    await page.locator('.pg-locked-box').uncheck();
+    t.check('unticking brings every row back', (await shown()) === all, `${await shown()} of ${all}`);
+  },
+
+  async perfectach(t) {
+    // Perfect Gem Echo (204) and perfect Gem Dig (90) each unlock; one point short of either does not.
+    const at = await t.page({ seed: { arcade: { best: { echo: 204, dig: 90 }, plays: 2, counts: { echo: 1, dig: 1 } } } });
+    await open(at, t.base, '#/');
+    const got = (await state(at)).achievements || {};
+    t.check('a perfect Gem Echo unlocks Perfect memory', !!got['echo-204'], JSON.stringify(Object.keys(got)));
+    t.check('a perfect Gem Dig unlocks Gem finder', !!got['dig-90'], JSON.stringify(Object.keys(got)));
+    const short = await t.page({ seed: { arcade: { best: { echo: 200, dig: 60 }, plays: 2, counts: { echo: 1, dig: 1 } } } });
+    await open(short, t.base, '#/progress');
+    const not = (await state(short)).achievements || {};
+    t.check('short of perfect, neither unlocks', !not['echo-204'] && !not['dig-90'], JSON.stringify(Object.keys(not)));
+    const text = (await short.locator('.pg-achs').textContent()) || '';
+    t.check('the Progress page shows the fractions', text.includes('200 of 204 points') && text.includes('60 of 90 points'), text.slice(0, 200));
+  },
+
+  async arcadecontinue(t) {
+    // The Arcade page links to the mini-game played last, with its best, the same as the lobby card does.
+    const page = await t.page({ seed: { lastGame: 'dig', arcade: { best: { dig: 90 }, plays: 1, counts: { dig: 1 } } } });
+    await open(page, t.base, '#/arcade');
+    const link = page.locator('.arcade-continue a');
+    t.check('the Arcade page names the last game and its best', ((await link.textContent()) || '').trim() === 'Continue: Gem Dig · best 90', await link.textContent());
+    t.check('the link goes to that game', (await link.getAttribute('href')) === '#/dig');
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/arcade');
+    t.check('before any play there is no Continue line', (await fresh.locator('.arcade-continue').count()) === 0);
+  },
+
+  async arcadeachs(t) {
+    // The Arcade page says how many achievements are unlocked, and the line links to the Progress page.
+    const page = await t.page({ seed: { achievements: { 'first-round': 1700000000000, 'first-win': 1700000000000, 'big-hit': 1700000000000 } } });
+    await open(page, t.base, '#/arcade');
+    const link = page.locator('.arcade-achs a');
+    const text = ((await link.textContent()) || '').trim();
+    t.check('three unlocks show as "3 of N achievements"', /^3 of \d+ achievements$/.test(text) && Number(text.match(/of (\d+)/)[1]) >= 26, text);
+    t.check('the line links to the Progress page', (await link.getAttribute('href')) === '#/progress');
+    await link.click();
+    await page.waitForTimeout(300);
+    t.check('following it opens the Progress page', (await page.locator('.pg-achs').count()) === 1);
+  },
+
+  async lockpickguesses(t) {
+    // A Lockpick best shows the guesses behind it: a score is (11 - guesses) x 10, so 80 is three guesses.
+    const page = await t.page({ seed: { arcade: { best: { lockpick: 80, whack: 42 }, plays: 2, counts: { lockpick: 1, whack: 1 } } } });
+    await open(page, t.base, '#/arcade');
+    const cell = (id) => page.locator(`.arcade-page tr[data-id="${id}"] td.num > span`).first().textContent();
+    t.check('the Lockpick best shows its guesses', ((await cell('lockpick')) || '').trim() === '80 points (3 guesses)', await cell('lockpick'));
+    t.check('other games keep the plain best', ((await cell('whack')) || '').trim() === '42 points', await cell('whack'));
+    t.check('an unplayed game still says so', ((await cell('dig')) || '').trim() === 'Not played', await cell('dig'));
+  },
+
+  async reactionms(t) {
+    // Quick Draw's score is 600 minus the average in milliseconds, so the table reads a best as its average: 515 is about 85 ms.
+    const page = await t.page({ seed: { arcade: { best: { reaction: 515 }, plays: 1, counts: { reaction: 1 } } } });
+    await open(page, t.base, '#/arcade');
+    const cell = ((await page.locator('.arcade-page tr[data-id="reaction"] td.num > span').first().textContent()) || '').trim();
+    t.check('the Quick Draw best reads as points and about its average', cell === '515 points (about 85 ms)', cell);
   },
 
   async dailybonus(t) {

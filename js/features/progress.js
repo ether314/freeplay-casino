@@ -3,7 +3,7 @@
 import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
 import { ACHIEVEMENTS, achievementCount, achievementProgress } from './achievements.js';
-import { challengesFor, daysLeftInWeek, weekStart } from './weekly.js';
+import { challengesFor, daysLeftInWeek, weekStart, weekValue } from './weekly.js';
 import { levelTitle } from './levels.js';
 import { dailyPickId, PICK_XP } from './pick.js';
 
@@ -23,6 +23,12 @@ const levelBar = (xp) => {
 
 /** Totals per local day from the chip ledger: bets, wins, net (wins minus bets) and daily top-ups. Newest day first.
  *  Top-ups are not part of net: they are play money added by the daily tokens, not something won at a table. */
+/** Today's arcade pick and whether its bonus is in, for the daily bonus block. */
+function pickLine(st) {
+  const day = store.today();
+  return `Today's pick: ${GAME_NAMES[dailyPickId(day)]}. ${st.pickDay === day ? 'Bonus claimed today.' : `Play it for +${PICK_XP} XP, once.`}`;
+}
+
 /** The newest unlocked achievements, newest first: [{ def, when }]. Pure: takes the saved unlock times. */
 export function recentAchievements(unlocked, defs = ACHIEVEMENTS, n = 3) {
   return defs
@@ -64,6 +70,11 @@ export function lastChestLine(day) {
 
 function chestsLine(n) {
   return n === 1 ? '1 chest opened so far.' : `${n} chests opened so far.`;
+}
+
+/** How many daily picks have been claimed in total. */
+function picksLine(n) {
+  return n === 1 ? '1 pick claimed.' : `${n} picks claimed.`;
 }
 
 function daysLeftLabel(n) {
@@ -135,7 +146,7 @@ export function mostPlayed(counts) {
 /** How many of this week's challenges are met and not yet claimed. Pure given the saved week. */
 export function readyWeekly(week) {
   const start = week.start || weekStart();
-  return challengesFor(start).filter((c) => (week[c.key] || 0) >= c.goal && !(week.claimed || []).includes(c.id)).length;
+  return challengesFor(start).filter((c) => weekValue(week, c) >= c.goal && !(week.claimed || []).includes(c.id)).length;
 }
 
 /** XP still needed to reach the next level. Pure given the store's level table. */
@@ -168,7 +179,8 @@ export function progressCard() {
     const top = mostPlayed(st.arcade.counts);
     mostLine.textContent = top ? `Most played: ${GAME_NAMES[top] || top}` : '';
     mostLine.hidden = !top;
-    chestLine.textContent = store.canOpenChest() ? 'Chest waiting' : 'Chest opened today';
+    const range = `${store.CHEST_MIN_XP} to ${store.CHEST_MAX_XP} XP`;
+    chestLine.textContent = store.canOpenChest() ? `Chest waiting: ${range}` : `Chest opened today (${range})`;
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
     recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;
@@ -229,6 +241,8 @@ export function mount(root, ctx) {
       },
     });
 
+    // The list is built once per render; the checkbox above hides the unlocked rows in place.
+    const achs = h('ul', { class: 'pg-achs' });
     const badges = ACHIEVEMENTS.map((a) => {
       const when = st.achievements[a.id];
       return h(
@@ -239,6 +253,7 @@ export function mount(root, ctx) {
         h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${new Date(when).toLocaleDateString()} · +${a.xp} XP` : (() => { const pr = achievementProgress(a.id, st); return pr ? `Locked · ${pr.text} · ${a.xp} XP` : `Locked · ${a.xp} XP`; })() }),
       );
     });
+    achs.append(...badges);
 
     const rows = history.map((e) => {
       const game = e.g ? (ctx.games.find((g) => g.id === e.g)?.name ?? GAME_NAMES[e.g] ?? e.g) : 'Lobby';
@@ -273,7 +288,7 @@ export function mount(root, ctx) {
 
     page.replaceChildren(
       h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }),
-      h('header', { class: 'pg-head' }, h('h2', { text: 'Your progress' }), h('p', { class: 'muted', text: 'Play money only. XP, level and achievements never add dollar tokens and never cash out.' })),
+      h('header', { class: 'pg-head' }, h('h2', { text: 'Your progress' }), h('p', { class: 'muted', text: 'XP, level and achievements never add tokens and never cash out.' })),
       h(
         'div',
         { class: 'pg-top' },
@@ -313,7 +328,7 @@ export function mount(root, ctx) {
           h('p', { class: 'muted small pg-chest-last', text: lastChestLine(st.chestDay) }),
           h('p', { class: 'muted small pg-chest-xp', text: `Chests have paid ${st.stats.chestXp || 0} XP.` }),
         ),
-        h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' })),
+        h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your dollar tokens still top up once a day, as before.' }), h('p', { class: 'muted small pg-pick-line', text: pickLine(st) }), h('p', { class: 'muted small pg-picks-claimed', text: picksLine(st.stats.picks || 0) })),
       ),
       weeklySection(),
       nextHint(st),
@@ -327,7 +342,8 @@ export function mount(root, ctx) {
           ? h('ul', { class: 'pg-recent-list' }, recentAchievements(st.achievements).map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: ` · ${new Date(when).toLocaleDateString()}` }))))
           : h('p', { class: 'muted small', text: 'No achievements yet. Play a round to get your first.' }),
       ),
-      h('ul', { class: 'pg-achs' }, badges),
+      h('label', { class: 'pg-locked-only' }, h('input', { type: 'checkbox', class: 'pg-locked-box', onchange: (e) => achs.querySelectorAll('.pg-ach').forEach((li) => (li.hidden = e.target.checked && li.classList.contains('on'))) }), h('span', { text: ' Locked only' })),
+      achs,
       h('h3', { class: 'pg-h3', text: 'Your games' }),
       gameRows.length
         ? h('div', { class: 'pg-table-wrap pg-games' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'Game' }), h('th', { class: 'num', text: 'Rounds' }), h('th', { class: 'num', text: 'Net' }), h('th', { class: 'num', text: 'Biggest win' }))), h('tbody', {}, gameRows)))

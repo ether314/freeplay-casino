@@ -3,6 +3,81 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's winning gems have a tinted halo
+
+- A winning cherry, lemon, grape, bell, bar or diamond shows a glow tinted to its own stone behind the sprite, the same mechanism as the crown, star and seven. One recipe builds them all (`tools/assets/gemrush-halos.sh`, `assets/symbols-3d/webp/<gem>-halo*.webp`). A resting symbol is unchanged.
+- Change: `tools/assets/gemrush-halos.sh` and the halo pictures (new), `js/games/slots.js` (the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (checks on a forced four-cherry and a forced three-diamond win).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes, including the ruby halo on four winning cherries and the diamond halo on three. The layout is unchanged. A person should look (see `REVIEW.md`).
+
+## Art lane: Gem Rush's winning Lucky Sevens have a warm halo
+
+- A winning Lucky Seven shows a warm gold halo behind it, the same mechanism as the crown's halo and the star's burst. Built with ImageMagick from the existing seven sprite (`tools/assets/gemrush-seven.sh`, `assets/symbols-3d/webp/seven-halo*.webp`). Only the winning sevens switch; a resting seven is unchanged.
+- Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
+
+## UI lane: the casino look, and play money on its own page
+
+- **Type:** Cinzel (600 and 700) replaces Lilita One for titles, buttons, the brand and the balance plaque. EB Garamond sets the lobby's prose, the lede in italic. Lilita One stays only for the canvas lettering in blackjack, pachinko and marbles.
+- **Palette:** ink and oxblood with brass, a green felt glow and a faint diamond carpet pattern. Violet and pink are gone from the shared chrome: the top bar, the hero, the filters, the dialogs and the toasts. The tile artwork is unchanged (art lane).
+- **Lobby:** the hero reads "Welcome to the House" on a velvet card with a spotlight and a dotted marquee ring. The daily card is brass-framed, the section is "The Gaming Floor", the tiles say ENTER, and the filter chips and buttons are brass plates.
+- **Play money:** the top-bar tag, the hero, the coin tooltip and every game's rules note no longer say play money. The disclosure is on its own page, `#/play-money`, linked from the footer at the bottom of every screen.
+- **Removed:** the 1-800-GAMBLER helpline line, from the footer, the limit lock screen and "Your numbers", at the owner's request.
+- **Checked:** the layout audit is clean on the lobby and all 216 game screens at 320 and 390 px. Contrast: see the lane notes. The play-money page was screenshotted at 390 and 1280 px.
+- **Not checked:** a real phone; the README and this changelog still describe the play money (they are documentation, not the UI). The tile artwork is still violet, which is the art lane's to change.
+## Art lane: Gem Rush's winning star scatter has a sparkle burst
+
+- A winning star scatter shows a gold glow with four sparkle rays behind it. The burst is built from the existing star sprite with ImageMagick (`tools/assets/gemrush-burst.sh`, `assets/symbols-3d/webp/star-burst*.webp`). Only the winning star cells switch to it; a resting star is unchanged. The crown's halo uses the same mechanism.
+- Change: `tools/assets/gemrush-burst.sh` and the two WebP pictures (new), `js/games/slots.js` (the winning picture for each symbol, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check that forces three stars to pay), `docs/lanes/art.md`.
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes, including four burst cells on a forced star win and the crown halo. The layout is unchanged. A person should look (see `REVIEW.md`).
+
+## Art lane: Gem Rush's crown wild has a halo when it wins
+
+- A winning crown wild shows a soft gold halo behind it. The halo is built from the existing crown sprite with ImageMagick (`tools/assets/gemrush-crown.sh`, `assets/symbols-3d/webp/crown-halo*.webp`), and only the winning crown cells switch to it. A resting crown is unchanged.
+- Change: `tools/assets/gemrush-crown.sh` and the two WebP pictures (new), `js/games/slots.js` (the winning crown's source, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check that forces three crowns to pay).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes, including three haloed crown cells on a forced crown win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
+
+## Art lane: Gem Rush's WIN counter has a gold glow
+
+- The WIN counter sits on a soft gold halo, brightest behind the amount and fading to nothing at its edges, rendered in Blender (`tools/assets/gemrush-glow.py`, `assets/machine/glow-ring.png`). The amount stays readable at phone width.
+- Change: `tools/assets/gemrush-glow.py` and `assets/machine/glow-ring.png` (new), `css/scene.css` (the WIN cell's background), `tools/playtest/gem-rush-machine.cjs` (a check on the glow). Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots` is clean; the contrast audit is clean across 436 screens. A person should look (see `REVIEW.md`).
+
+## Art lane: Gem Rush's win coin is a rendered gold coin with a ruby
+
+- The coins that fly from a win to the WIN counter are now a gold coin with a bevelled rim and a ruby in its face, rendered in Blender (`tools/assets/gemrush-coin.py`, `assets/machine/coin-gold.png`). They replace the flat lobby coin.
+- Change: `tools/assets/gemrush-coin.py` and `assets/machine/coin-gold.png` (new), `js/games/slots.js` (the coin's source, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the coin's picture).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes (the flying coins use the rendered coin; no page errors). The coin is only seen during a win; a person should look (see `REVIEW.md`).
+
+## Art lane: the newest games' lobby tiles show their own game
+
+- Triple Pick shows three dice, Pick a Suit two hearts, Pick a Colour two black cards, and Rock Paper Scissors three hands, instead of the two-dice or card-fan pictures they shared. Gem Echo's tile is a clean square of gems, no longer cut off and blurred. Pick a Rank keeps its card fan.
+- Change: four tile functions in `js/lobby.js` and eight one-line tile bindings in `js/main.js` (both shared, announced); a few rules at the end of `css/scene.css`. No game file changed.
+- Checked: lobby contrast at 1280, 390 and 320 px, a screenshot of each new tile, smoke on eight routes, and the layout fingerprints (the lobby and the games that moved on main were refreshed; each was looked at).
+## Art lane: Gem Rush's stage is graded, and the bezel is checked at phone width
+
+- The crystal stage backdrop has a GIMP grade (`tools/assets/gimp/stage-grade.sh`, applied in place to `assets/machine/stage-gem.png`): a saturation lift so the crystals keep their colour, and a gamma of 0.96 so the centre stays dark. There is no vignette in this pass.
+- The window bezel was checked for clearance: the layout audit is clean at 320 and 390 px, and at 320 px every outer symbol is whole.
+- Change: `tools/assets/gimp/stage-grade.scm` and `.sh` (new), `assets/machine/stage-gem.png` (updated), `docs/lanes/art.md`.
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs contrast` is clean across 434 screens.
+
+## Art lane: Gem Rush's title plaque has a halo that flares on a big win
+
+- The title plaque has a soft warm halo. It is faint at rest, and on a big win (ten times the bet or more, the same trigger as the rumble) it flares four times over half a second. Off under reduced motion.
+- Change: `css/motion.css` (the halo and its reduced-motion guard), `tools/playtest/gem-rush-machine.cjs` (the check).
+- Checked: `tools/playtest/gem-rush-machine.cjs` reads the halo's animation on a big win; `node tools/ui/audit.cjs --ids slots` is clean.
+
+## Art lane: Gem Rush's velvet has a cloth grain, painted in GIMP
+
+- The reel window's velvet has a fine cloth grain and a small saturation lift, applied in GIMP (`tools/assets/gimp/velvet-grain.sh`) to `assets/machine/reel-velvet.png`. At 2x the pile reads as cloth; the symbols are unchanged.
+- Change: `tools/assets/gimp/velvet-grain.scm` and `.sh` (new), `assets/machine/reel-velvet.png` (updated). The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots` is clean.
+
+## Art lane: Gem Rush's stage is a crystal cave
+
+- The stage behind the base Gem Rush cabinet is a dark crystal cave: faceted glass quartz prisms stand at the left and right edges, and the centre stays dark for the reels and the HUD. It is rendered in Blender (`tools/assets/gemrush-stage.py`, `assets/machine/stage-gem.png`). A first try with plain cones read as party hats, so it was dropped before shipping.
+- Change: `tools/assets/gemrush-stage.py` and `assets/machine/stage-gem.png` (new), `css/scene.css` (the stage background, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (the check). Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` (the backdrop is the stage background; no page errors); `node tools/ui/audit.cjs --ids slots` is clean at 320 and 390 px; the contrast audit is clean across 434 screens. Not checked: the sampling grain on the glass (an open item); a person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's window has a gold bezel, and its check no longer runs out of tokens
 
 - The reel window has a thin gold bezel, rendered in Blender (`tools/assets/gemrush-bezel.py`, `assets/machine/window-bezel.png`), framing the reels the way a real cabinet does.
@@ -915,6 +990,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **First Tail** and **First Tail Boost** (table, coins): pick the flip on which the first tail of up to six coins lands. A pick of flip n pays 0.96 × 2^n − 1 (the boost 1.02 × 2^n − 1), so every pick returns 96.0000% (102.0000%), exact (`tools/simulate-firsttail.mjs`).
 - **Coin Pattern** and **Coin Pattern Boost** (table, coins): pick one of the eight ways three coins can fall in order. If the flips match your pattern exactly, the pay is 6.68:1 (the boost 7.16:1). Return 96.0000% and 102.0000%, exact over all eight patterns (`tools/simulate-coinpattern.mjs`).
 - **Random Walk** and **Random Walk Boost** (table, steps): three fair steps of +1 or -1; predict where the walk ends. An end at -1 or +1 pays 1.56:1, at -3 or +3 pays 6.68:1 (the boost 1.72:1 and 7.16:1). Every pick returns 96.0000% (102.0000%), exact over all eight walks (`tools/simulate-walk.mjs`).
+- **Coin Streak Boost** (table, cards): the Coin Streak climb at a 102% return. Cash out after any of five flips for 1.02 ÷ 0.5^k times the stake (2.04× after one, 32.64× after five). Return 102.0000% at every cash-out point, exact (`tools/simulate-coinstreak.mjs`).
+- **Pick a Coin Boost** (2.06:1) and **Pick a Card Boost** (3.08:1): the Pick a Coin and Pick a Card rules at a 102% return. Each choice is equally likely, so the return is exact: 1/3 × 3.06 and 1/4 × 4.08 (`tools/simulate-pickcoin.mjs`, `tools/simulate-pickcard.mjs`).
+- **Horse Race Boost** (table): back one of six horses; a win returns 6.12 times the stake for a 102% return. Exact: (1/6) × 6.12 = 102.0000% (`tools/simulate-horses.mjs`, which now prints both returns). Horse Race and its boost share one screen.
+- **Neighbour Dice Boost** (table, dice): faces one apart pay 2.67:1 for the boost. 102% is not reachable with a two-decimal pay here, so 2.67 is the closest pay: 101.9444%, exact over all 36 rolls (`tools/simulate-neighbour.mjs`, which now prints both returns). Neighbour Dice and its boost share one screen.
+- **Double Ace Boost** (both aces pay 224.42:1) and **Twin Cards Boost** (a matching rank pays 16.34:1): the Double Ace and Twin Cards rules at a 102% return. Exact: 12/2652 × 225.42 and 156/2652 × 17.34 = 102.0000% (`tools/simulate-doubleace.mjs`, `tools/simulate-twin.mjs`).
+- **Same Suit Boost** (table, cards): a matching suit pays 3.34:1 for the boost. 102% is not reachable with a two-decimal pay here, so 3.34 is the closest pay (a tie with 3.33; the higher one is taken): 102.1176%, exact over all 2,652 ordered pairs (`tools/simulate-samesuit.mjs`).
+- **Both Black Boost** (table, cards): both black pays 3.16:1 for the boost, the closest two-decimal pay to 102% (2.92:1 on the base, 96.08%). The return is 101.9608%, exact over all 2,652 ordered pairs (`tools/simulate-bothblack.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).
@@ -1557,6 +1639,19 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Two mini-game achievements:** Dead centre (40 XP) for a perfect High Striker, 150 points; Safecracker (40 XP) for cracking Lockpick in three guesses or fewer, 80 points or more. Each shows its fraction on the Progress page until it unlocks. Checked by `features.cjs` (arcadeach: the goal unlocks each; one point short unlocks neither, and the Progress page shows "149 of 150 points").
 - **Pick regular:** an achievement for claiming the daily pick bonus on seven days (50 XP). The Progress page shows the days so far ("6 of 7 days"). Checked by `features.cjs` (pickregular: six days do not unlock it and show the fraction; the seventh day unlocks it).
 - **Pick on the Arcade page:** the pick line says "Bonus claimed today." once today's bonus is in, instead of asking you to play it. Checked by `features.cjs` (dailypick: the Arcade page's line changes after the play).
+- **Pick on the Progress page:** the daily bonus block names today's pick, and says "Bonus claimed today." once the bonus is in. Checked by `features.cjs` (dailypick: the Progress page line says the bonus is claimed after the play).
+- **Picks claimed:** the daily bonus block on the Progress page says how many daily picks you have claimed in total ("6 picks claimed."). Checked by `features.cjs` (pickregular: a seeded six shows "6 picks claimed.").
+- **Chest range on the card:** the lobby card says what today's chest can pay: "Chest waiting: 10 to 50 XP", or "Chest opened today (10 to 50 XP)" once it is opened. The range comes from the store's limits. Checked by `features.cjs` (chestrange, and the chest wording checks, updated to the new text).
+- **First plays left:** the Arcade page says how many mini-games you have not tried yet, and that each first play pays 15 XP ("7 first plays left: 15 XP each."); once every game is tried it says so. Checked by `features.cjs` (arcadetotals: seven untried games with two played; nine for a new player).
+- **Suggested row:** on the Arcade page, the row of the "Try next" game is shaded, so the suggestion is easy to find in the table. Checked by `features.cjs` (suggestedrow: only the least-played game's row is marked, and it is the game the page suggests).
+- **Locked only:** a box above the Progress page's achievements hides the unlocked ones, so you see what is left. Checked by `features.cjs` (lockedonly: with the box on, one unlocked achievement leaves the rest; unticking brings all back).
+- **Two perfect-score achievements:** Perfect memory (40 XP) for a perfect Gem Echo, 204 points; Gem finder (40 XP) for a perfect Gem Dig, 90 points (all three gems). Each shows its fraction on the Progress page until it unlocks. Checked by `features.cjs` (perfectach: the perfect scores unlock each; one point short does not, and the Progress page shows "200 of 204 points" and "60 of 90 points").
+- **Arcade week:** a weekly challenge: play five different mini-games this week, 40 XP. A repeat play of a game does not count again. It is one of the seven weekly challenges, so it comes up in some weeks. Checked by `features.cjs` (arcadeweek: four games show 4 of 5; a repeat does not count; the fifth completes it), and the weekly rotation checks now expect seven challenges.
+- **Continue on the Arcade page:** a line under "Try next" links to the mini-game you played last, with its best ("Continue: Gem Dig · best 90"), as the lobby card does. Checked by `features.cjs` (arcadecontinue: the line names the game and its best and links to it; none before any play).
+- **Achievement count on the Arcade page:** the Arcade page says how many achievements are unlocked ("3 of 26 achievements") and links to the Progress page. Checked by `features.cjs` (arcadeachs: three seeded unlocks show; the link opens the Progress page).
+- **Lockpick guesses on the Arcade table:** a Lockpick best shows the guesses behind it ("80 points (3 guesses)"). A score is (11 − guesses) × 10, so the count is read back from the score. Checked by `features.cjs` (lockpickguesses: 80 shows three guesses; other games and unplayed rows are unchanged).
+- **Quick Draw on the Arcade table:** the best reads as its average too: "515 points (about 85 ms)". Quick Draw's score is 600 minus the average in milliseconds. Checked by `features.cjs` (reactionms).
+- **Last five, empty:** a mini-game with no recent scores says "No scores yet" in its Last five cell, instead of a dash. Checked by `features.cjs` (lastfiveempty: an unplayed game says so; a played one shows its score).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.

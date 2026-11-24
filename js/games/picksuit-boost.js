@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Pick a Suit Boost',
     subtitle: 'Two cards · 102% return',
-    note: 'Choose one suit. Two cards are drawn from a fresh deck: if both are your suit (78 of the 1,326 pairs, 1 in 17) it pays 16.34 to 1 on your stake, with the stake back. Anything else loses. The return is 102% on average. Play money.',
+    note: 'Choose one suit. Two cards are drawn from a fresh deck: if both are your suit (78 of the 1,326 pairs, 1 in 17) it pays 16.34 to 1 on your stake, with the stake back. Anything else loses. The return is 102% on average.',
   });
 }

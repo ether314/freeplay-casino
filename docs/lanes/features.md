@@ -45,19 +45,21 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Picks claimed.** The Progress page says how many daily picks have been claimed in total. Check: a seeded `stats.picks`
-      of 6 shows "6 picks claimed".
-- [ ] **Chest range on the card.** The card says what today's chest can pay ("Chest: 10 to 50 XP"). Check: the line reads
-      the range from the store's constants, and it shows whether or not the chest is open.
-- [ ] **Chest waiting on the lobby card.** The card says a chest is waiting while today's chest is unopened. Check: with no
-      chest opened today the card shows "Chest waiting"; after opening one it shows "Chest opened today".
-- [ ] **Pick on the Progress page.** The Progress page's daily bonus block names today's pick and says "bonus claimed" the
-      same way the lobby card does. Check: `ONLY=dailypick` extended: the `.pg-daily` text includes "Today's pick:" and
-      changes after the play.
+- [ ] **Mini-game blurbs fit two lines.** On the lobby, the Whack-a-Gem and Gem Dig blurbs wrap to three lines, which makes
+      their tiles about 49 px taller than Stack Tower's (measured 146.75 px against 97.5 px for the text under the picture).
+      The blurbs reserve two lines. Check: `ONLY=tilebest` plus a new check that every mini-game's text block is the same
+      height at 390 px; shorten the blurbs in `js/main.js` (the mini-game entries) until they fit.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
+- Last five, empty and clear recent scores: `main` shipped both while this lane had "No scores yet" in progress. The
+  cell text is the same on both sides, and there is one `lastfiveempty` scenario (main's), so the duplicate check is gone.
+- Checks that read XP totals must not depend on today's date. The daily pick changes every day and pays 10 XP, so a check
+  that plays a fixed game broke on 2026-11-24, when that game became the pick. The scenarios now use `plainGames()`, the
+  games that are not today's pick; a check that fails only on some dates is a bug in the check.
+- Arcade week is a seventh weekly challenge. The three weekly challenges still come from offsets 0, 2 and 4, which are
+  distinct for any pool of at least five, so this does not change how a week's three are chosen, only which pool they come from.
 
 - Hard field stays open rather than being built now: Gem Dig on `main` came from another features session, and the
   bigger field would change its file. Build it on top of `main`'s version once that session is done with the file.
@@ -104,6 +106,44 @@ Nothing is blocked.
 
 ## Shipped
 
+- Mini-game XP total: "Mini-games have paid N XP." on the Arcade page, from a lifetime `arcade.xp` added to in
+  `recordArcade` (pick and first-play bonuses included) and kept across a progress reset (`js/store.js`,
+  `js/features/arcade.js`). Checked by `features.cjs` (arcadexp: a seeded 420 shows; a first play adds what it paid)
+- Clear recent scores: a button on the Arcade page empties every game's Last five column (`clearRecentScores` in the
+  store); bests, play counts and the sort stay (`js/features/arcade.js`). Checked by `features.cjs` (clearrecent: the cell
+  clears; after a reload the best and plays are unchanged)
+- Last five, empty: a game with no recent scores says "No scores yet" in that cell, not a dash. Checked by `features.cjs`
+  (lastfiveempty: an unplayed game says so; a played game lists its score)
+- Quick Draw on the Arcade table: the best reads "515 points (about 85 ms)" (`bestNote` in `js/features/arcade.js`).
+  Checked by `features.cjs` (reactionms). Also fixed the tile check (tilebest): it compared whack with stack, whose blurbs
+  differ; it now compares whack with and without its best. Full check: 332 checks pass after this change.
+- Lockpick guesses on the Arcade table: a best shows its guess count, read back from the score (`js/features/arcade.js`).
+  Checked by `features.cjs` (lockpickguesses). Full check: 330 checks pass after this change.
+- Achievement count on the Arcade page: "3 of 26 achievements", linking to the Progress page (`js/features/arcade.js`).
+  Checked by `features.cjs` (arcadeachs). Full check: 328 checks pass after this change.
+- Continue on the Arcade page: a line under "Try next" links to the last mini-game played, with its best
+  (`js/features/arcade.js`). Checked by `features.cjs` (arcadecontinue). Full check: 324 checks pass after this change.
+- Arcade week: a weekly challenge for five different mini-games (`js/features/weekly.js`, `games` in the store's week).
+  Checked by `features.cjs` (arcadeweek; the weekly rotation checks expect seven). Full check: 322 checks pass after this
+  change. Date-dependent first-play and session-recap checks now use games that are not today's pick.
+- Two perfect-score achievements: Perfect memory (Gem Echo 204) and Gem finder (Gem Dig 90), 40 XP each, with fractions
+  on the Progress page (`js/features/achievements.js`). Checked by `features.cjs` (perfectach). Full check: 319 checks
+  pass after this change.
+- Locked only: a box above the Progress page's achievements hides the unlocked ones (`js/features/progress.js`). Checked
+  by `features.cjs` (lockedonly). Full check: 315 checks pass after this change. The box has its own class, not
+  `pg-setting`, because the settings check takes the first `pg-setting` checkbox on the page.
+- Suggested row: the Arcade table shades the row of the "Try next" game (`arcade-suggested` in `js/features/arcade.js`,
+  `css/minigames.css`). Checked by `features.cjs` (suggestedrow). Full check: 312 checks pass after this change.
+- First plays left: the Arcade page says how many mini-games are still untried, and that each first play pays 15 XP
+  (`js/features/arcade.js`). Checked by `features.cjs` (arcadetotals). Full check: 310 checks pass after this change.
+- Chest range on the card: "Chest waiting: 10 to 50 XP", or "Chest opened today (10 to 50 XP)", from the store's limits
+  (`js/features/progress.js`). Checked by `features.cjs` (chestrange; the two older chest wording checks were updated to
+  the new text). Full check: 308 checks pass after this change.
+- Picks claimed: the daily bonus block says how many daily picks are claimed in total (`picksLine` in
+  `js/features/progress.js`). Checked by `features.cjs` (pickregular: a seeded six shows "6 picks claimed."). Full check:
+  306 checks pass after this change.
+- Pick on the Progress page: the daily bonus block names today's pick and says "Bonus claimed today." once it is in
+  (`pickLine` in `js/features/progress.js`). Checked by `features.cjs` (dailypick). Full check: 303 checks pass after this change.
 - Chest status on the lobby card: "Chest waiting" until today's chest is opened, then "Chest opened today" (`chestLine`
   in `js/features/progress.js`). Checked by `features.cjs` (chestwaiting: no chest today shows waiting; a chest opened
   today shows opened)
