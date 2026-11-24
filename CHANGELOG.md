@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush machine loads a third of what it did
+
+- The base Gem Rush page loaded 3.9 MB before it could play; the machine's pictures were PNG. They are WebP now, so the same page loads about 1.2 MB. The machine looks the same.
+- Change: WebP copies of the machine's pictures in `assets/machine/` (`tools/assets/machine-webp.py`, new; the PNGs stay as the sources), the references in `css/scene.css`, and the coin's file name in `js/games/slots.js` (the games lane's file, one line). The weight budget now covers the slots route.
+- Checked: the machine at 390 and 1280 px, contrast on the three machine routes at 1280 and 390 px, and the slots route's weight against its budget.
+
 ## Art lane: the tiles show the right number of dice and cards
 
 - Six lobby tiles showed the wrong number of pieces for their game, base and boost alike: All Different showed two dice (it rolls three), Six Count two (four), Odd Three, Flush Three and Face Cards two cards (three), and Coin Streak three coins (five flips). They now show three dice, four dice, three cards and five coins. The games are unchanged.
