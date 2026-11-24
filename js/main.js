@@ -83,6 +83,8 @@ import * as sumToTen from './games/sumtoten.js';
 import * as sumToTenBoost from './games/sumtoten-boost.js';
 import * as diceRace from './games/dicerace.js';
 import * as diceRaceBoost from './games/dicerace-boost.js';
+import * as newHigh from './games/newhigh.js';
+import * as newHighBoost from './games/newhigh-boost.js';
 import * as fivecard from './games/fivecard.js';
 import * as fivecardBoost from './games/fivecard-boost.js';
 import * as pickbox from './games/pickbox.js';
@@ -279,6 +281,8 @@ const GAMES = [
   { id: 'sumtotenboost', name: 'Sum to Ten Boost', cat: 'bonus', blurb: 'Player-favored · roll until 10 · 102% return', mod: sumToTenBoost, art: lobby.artDice },
   { id: 'dicerace', name: 'Dice Race', cat: 'table', blurb: 'You vs the house · first to 10 · 96% return', mod: diceRace, art: lobby.artDice },
   { id: 'diceraceboost', name: 'Dice Race Boost', cat: 'bonus', blurb: 'Player-favored · you vs the house · first to 10 · 102% return', mod: diceRaceBoost, art: lobby.artDice },
+  { id: 'newhigh', name: 'New High', cat: 'table', blurb: 'Three dice, then a fourth · beat the high · 96% return', mod: newHigh, art: lobby.artDice },
+  { id: 'newhighboost', name: 'New High Boost', cat: 'bonus', blurb: 'Player-favored · three dice, then a fourth · 102% return', mod: newHighBoost, art: lobby.artDice },
   { id: 'roulette', name: 'European Roulette', cat: 'table', blurb: 'Single zero · all the classic bets', mod: roulette, art: lobby.artRoulette },
   { id: 'rouletteboost', name: 'European Roulette Boost', cat: 'bonus', blurb: 'Player-favored · single zero · 102% return', mod: rouletteBoost, art: lobby.artRoulette },
   { id: 'dice', name: 'Dice Roll', cat: 'table', blurb: 'Pick your odds · 1 to 100 · 96% return', mod: dice, art: lobby.artDice },
@@ -566,6 +570,8 @@ TRACK_FOR.sumtoten = 'lounge';
 TRACK_FOR.sumtotenboost = 'lounge';
 TRACK_FOR.dicerace = 'lounge';
 TRACK_FOR.diceraceboost = 'lounge';
+TRACK_FOR.newhigh = 'lounge';
+TRACK_FOR.newhighboost = 'lounge';
 TRACK_FOR.gemswap = 'gem';
 TRACK_FOR.penalty = 'vault';
 TRACK_FOR.lottery = 'lounge';
