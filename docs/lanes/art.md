@@ -224,6 +224,9 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 320 px: the 1.00x scene reads, and the chips and Bet button are clear. The auto cash-out values wrap into two uneven rows beside their label; that is the games lane's, now in the Crash note in REVIEW.md. Decision: keep the picture.)
 - [x] (done 2026-11-24, by eye at 320 px: the player and banker boxes read clearly, and the three bet buttons with their pays fit in a row. Decision: keep the Baccarat table at 320 px.)
 - [x] (done 2026-11-24, by eye at 1280 px: the six lanes with their horses and numbers, the six picks, the chips and the Race button read clearly, and the rules text is centred. Decision: keep the Horse Race at 1280 px.)
+- [x] (done 2026-11-24, by eye at 320 px: the goal and net, the keeper on the line, the ball on the spot and the pitch read clearly, and the text sits below. Decision: keep the Penalty Shootout at 320 px.)
+- [ ] Keno at 320 px, by eye: the 80-number grid and the pick count at the narrowest width (`tools/ui/audit.cjs shots --ids keno --widths 320 --count 1`). Read the grid and its bulbs, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [ ] Stack Tower at 1280 px, by eye: the tower and the stat cards at desktop width (`tools/ui/audit.cjs shots --ids stack --widths 1280 --count 1`). Read the tower and the stat values, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
