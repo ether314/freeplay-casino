@@ -47,8 +47,6 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Attempts on the Gem Pairs board.** The board shows the attempts so far beside the score ("3 attempts"), so the
       cost of each extra attempt is visible. Check: after one wrong pair is turned over, `.gp-attempts` reads "1 attempt".
-- [ ] **Quick Draw's best label with milliseconds.** The header's best reads "515 (about 85 ms)", as the Arcade table does.
-      Check: seeded `arcade.best.reaction` of 515 reads that in `.mg-best`; the reaction best-survives check expects it.
 - [ ] **Lockpick's best label with guesses.** The header's best reads "80 (3 guesses)". Check: seeded `arcade.best.lockpick`
       of 80 reads that in `.mg-best`; the lockpick best-survives check expects it.
 - [ ] **Arcade table row count.** The Arcade table's heading line says how many games are listed ("9 mini-games"), and
@@ -115,6 +113,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Quick Draw's best with its average: "515 (about 85 ms)" in the header (`js/minigames/reaction.js`). Checked by
+  `features.cjs` (reactionlabel) and the layout audit (clean, 252 game screens and the lobby). Full check: 424 checks pass.
 - Last five, newest first: the Arcade table's Last five cell lists the newest score first (`js/features/arcade.js`). Checked
   by `features.cjs` (lastfivenewest; arcadehistory now expects that order)
 - Stack Tower's best in slabs: "10 slabs" (and "1 slab") in the header (`js/minigames/stack.js`). Checked by
