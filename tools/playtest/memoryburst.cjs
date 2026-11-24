@@ -3,7 +3,8 @@
 // the board pair by pair: it reads each hidden card's face from the page and turns over two cards that show the same picture, the
 // way tools/playtest/feelcover.cjs does. Halfway (four pairs) no coin may have flown; at the end the burst must throw at least eight
 // coins, and the page must say "All pairs found". Serves the repo on a free port for the run only.
-// Usage: node tools/playtest/memoryburst.cjs   (about 25 seconds)
+// REDUCED_MOTION=1 runs the same board with the reduce preference: the board must still clear and show its result, with no coins.
+// Usage: node tools/playtest/memoryburst.cjs   (about 15 seconds; REDUCED_MOTION=1 for the reduced-motion case)
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -23,7 +24,8 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const report = { errors: [] };
   try {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });
+    const reduce = process.env.REDUCED_MOTION === '1';
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: reduce ? 'reduce' : 'no-preference' });
     const page = await context.newPage();
     page.on('pageerror', (e) => report.errors.push(e.message));
     await page.goto(base + '#/memory', { waitUntil: 'load' });
@@ -62,7 +64,8 @@ server.listen(0, '127.0.0.1', async () => {
     report.chipsAtEnd = await page.evaluate(() => window.__maxChips);
     report.finishText = await page.evaluate(() => [...document.querySelectorAll('h1, h2, h3, .mg-title, .mg-result, [role="dialog"] *')].map((e) => e.textContent.trim()).filter((t) => t && t.length < 80).slice(0, 8));
     report.allPairsFound = report.finishText.some((t) => /All pairs found|best|Best/.test(t));
-    report.ok = report.pairsCleared === 8 && report.chipsAtHalf === 0 && report.chipsAtEnd >= MIN_CHIPS && report.allPairsFound && report.errors.length === 0;
+    report.reducedMotion = reduce;
+    report.ok = report.pairsCleared === 8 && report.chipsAtHalf === 0 && (reduce ? report.chipsAtEnd === 0 : report.chipsAtEnd >= MIN_CHIPS) && report.allPairsFound && report.errors.length === 0;
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
     await context.close();

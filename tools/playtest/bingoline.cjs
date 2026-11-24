@@ -3,7 +3,8 @@
 // the caller run until a line completes (about 40 calls, one every 1.1 seconds; at most 75). Before the win no coin may fly (a card
 // with no line throws none); at the win the coin burst must throw at least eight coins, and the view must glow (fx-win). The game's
 // own draw is used, so nothing is forced. Serves the repo on a free port for the run only.
-// Usage: node tools/playtest/bingoline.cjs   (about 45 to 90 seconds)
+// REDUCED_MOTION=1 runs the same game with the reduce preference: the line must still complete and glow, with no coins.
+// Usage: node tools/playtest/bingoline.cjs   (about 45 to 90 seconds; REDUCED_MOTION=1 for the reduced-motion case)
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -23,7 +24,8 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const report = { errors: [] };
   try {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });
+    const reduce = process.env.REDUCED_MOTION === '1';
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: reduce ? 'reduce' : 'no-preference' });
     const page = await context.newPage();
     page.on('pageerror', (e) => report.errors.push(e.message));
     await page.goto(base + '#/bingo', { waitUntil: 'load' });
@@ -59,7 +61,8 @@ server.listen(0, '127.0.0.1', async () => {
       return { won, calls, chipsBeforeWin, chipsAfterWin, glow };
     });
     Object.assign(report, result);
-    report.ok = !result.error && result.won && result.chipsBeforeWin === 0 && result.chipsAfterWin >= MIN_CHIPS && result.glow && report.errors.length === 0;
+    report.reducedMotion = reduce;
+    report.ok = !result.error && result.won && result.chipsBeforeWin === 0 && (reduce ? result.chipsAfterWin === 0 : result.chipsAfterWin >= MIN_CHIPS) && result.glow && report.errors.length === 0;
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
     await context.close();
