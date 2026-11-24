@@ -32,7 +32,7 @@ const SIN_IDS = ['pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust']
 const FLAT = [
   // base Gem Rush draws the Blender sprites since the Gem Rush machine work (js/games/slots.js GEM_SPRITES, the 288 px copies from the srcset): keep this map in step with GEM_SPRITES
   { route: 'slots', dir: 'assets/symbols-3d/webp', ext: '-288.webp', files: () => ({ cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven', diamond: 'diamond', star: 'star', crown: 'crown' }), boost: false },
-  { route: 'slotsboost', dir: 'assets/symbols', files: () => ({}), boost: true },
+  { route: 'slotsboost', dir: 'assets/symbols-3d/webp', ext: '-288.webp', files: () => ({ cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven', diamond: 'diamond', star: 'star', crown: 'crown' }), boost: true },
   { route: 'girls', dir: 'assets/girls', files: async () => (await import('/js/games/girls.js')).GIRL_FILES, boost: false },
   // files() is sent to the page as source text, so it cannot use variables from here: the route id is passed to it instead
   ...SIN_IDS.map((id) => ({ route: id, dir: 'assets/sins', files: async (route) => ({ ...(await import('/js/games/sins.js')).SIN_FILES, star: route + '-seal', crown: route + '-halo' }), boost: false })),
@@ -170,7 +170,12 @@ server.listen(0, '127.0.0.1', async () => {
       const spinningRest = await page.evaluate(() => document.querySelectorAll('.reel.spinning').length);
       const after = await readBalance();
       const wrong = [];
-      landed.forEach((col, r) => col.forEach((src, row) => { if (src !== exp.srcs[r][row]) wrong.push(`reel ${r + 1} row ${row + 1}: showed ${src}, expected ${exp.srcs[r][row]}`); }));
+      // a winning cell shows its symbol's glow: Seven Sins' `<dir>/win/<name>-win[-288].webp`, and Gem Rush's `<name>-halo-288.webp`. A glow is the same symbol,
+      // so it matches its base file
+      const baseOf = (src) => src
+        .replace(/\/win\/([a-z]+)-win(?:-288)?\.webp$/, (_, name) => `/${name}${m.ext || '.svg'}`)
+        .replace(/-halo-288\.webp$/, '-288.webp');
+      landed.forEach((col, r) => col.forEach((src, row) => { if (baseOf(src) !== exp.srcs[r][row]) wrong.push(`reel ${r + 1} row ${row + 1}: showed ${src}, expected ${exp.srcs[r][row]}`); }));
       const delta = after - before;
       const wantDelta = Math.round(exp.total) - bet; // the boosted paytable gives fractional cents; the game pays whole cents
       console.log(`${m.route.padEnd(10)} spin ${k}: ${landed.flat().length - wrong.length}/15 cells match; balance ${(before / 100).toFixed(2)} -> ${(after / 100).toFixed(2)} (expected ${(wantDelta / 100).toFixed(2)} change from a ${(bet / 100).toFixed(2)} bet and a ${(exp.total / 100).toFixed(2)} win, raw ${exp.total}); reels spinning mid-spin ${spinningMid}, at rest ${spinningRest}`);
