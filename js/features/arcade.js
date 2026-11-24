@@ -37,6 +37,12 @@ export function levelLine(xp) {
   return `Level ${level} · ${levelTitle(level)}`;
 }
 
+/** "2 games played today." from each game's last play day, or '' when none were played today. Pure. */
+export function gamesTodayLine(lastPlayed, day) {
+  const n = Object.values(lastPlayed || {}).filter((d) => d === day).length;
+  return n ? `${n} ${n === 1 ? 'game' : 'games'} played today.` : '';
+}
+
 /** "Last played Nov 20" for a YYYY-MM-DD day, or '' when never played. Pure. */
 export function lastPlayedLabel(day) {
   if (!day) return '';
@@ -214,6 +220,7 @@ export function mount(root) {
     h('p', { class: 'arcade-picks muted small', text: `${(st.stats.picks || 0)} ${(st.stats.picks || 0) === 1 ? 'pick' : 'picks'} claimed.` }),
     h('p', { class: 'arcade-level muted small' }, h('a', { href: '#/progress', text: levelLine(st.xp) })),
     h('p', { class: 'arcade-chest muted small', text: `Daily chests pay ${store.CHEST_MIN_XP} to ${store.CHEST_MAX_XP} XP.` }),
+    h('p', { class: 'arcade-today muted small', text: gamesTodayLine(st.arcade.lastPlayed, store.today()) }),
     h('p', { class: 'arcade-totals', text: totalsText }),
     h('p', { class: 'arcade-bests muted small', text: bestsText }),
     clear,

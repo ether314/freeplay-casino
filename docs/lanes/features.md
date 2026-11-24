@@ -69,10 +69,9 @@ Each item is one cycle and names the check that proves it.
       of 4 for stack and 1 for whack put Stack Tower first after one click, and Whack-a-Gem first after the second.
 - [ ] **Days on the floor on the lobby card.** The card's progress line adds the count: "12 days on the floor". Check: seeded
       `stats.days` of 12 with today's day shows "12 days on the floor" on the card.
-- [ ] **Plays today on the Arcade page.** The Arcade header says how many mini-game plays happened today ("3 plays today").
-      Check: seeded `lastPlayed` days of today for two games with two plays shows "2 plays today"; none shows nothing.
-- [ ] **Pick tag on the Arcade row.** The pick's row carries a "Today's pick" tag (already present); the Arcade header's pick line
-      links to that row. Check: the "Play today's pick" link's href matches the tagged row's name link.
+- [ ] **Games played today on the Arcade page.** The Arcade header says how many different games were played today ("2 games
+      played today."). The store keeps each game's last play day, so this counts games, not plays. Check: seeded `lastPlayed`
+      with two games on today's date shows "2 games played today."; none shows nothing.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
