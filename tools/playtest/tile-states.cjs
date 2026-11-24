@@ -4,7 +4,7 @@
 //          wider than the wheel drawn, so the screenshot is read as well as the box)
 //   tile   the Gem Rush 3D tile at a given width (default 320 px): the picture and the copy in the tile
 //
-// Usage: node tools/playtest/tile-states.cjs [--out=DIR] [--check=row,hover,tile] [--tile-width=320] [--route=roulette] [--hover-width=390]    (the screens go to --out, default the system temp folder)
+// Usage: node tools/playtest/tile-states.cjs [--out=DIR] [--check=row,hover,tile] [--row-width=1280] [--tile-width=320] [--route=roulette] [--hover-width=390]    (the screens go to --out, default the system temp folder)
 // Run it from the repo root. Needs Playwright with Chromium. About a minute.
 const http = require('http');
 const fs = require('fs');
@@ -19,6 +19,7 @@ const checks = flag('check', 'row,hover,tile').split(',');
 const tileWidth = +flag('tile-width', 320);
 const hoverRoute = flag('route', 'roulette');
 const hoverWidth = +flag('hover-width', 390);
+const rowWidth = +flag('row-width', 1280);
 fs.mkdirSync(out, { recursive: true });
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
@@ -45,7 +46,7 @@ server.listen(0, '127.0.0.1', async () => {
   };
 
   if (checks.includes('row')) {
-    const { ctx, page } = await open(1280, 900, 1);
+    const { ctx, page } = await open(rowWidth, rowWidth < 900 ? 1024 : 900, 1);
     const row = await page.evaluate(() => {
       const boxes = [...document.querySelectorAll('a.tile[href^="#/"]')].map((t) => { const r = t.getBoundingClientRect(); return { id: t.getAttribute('href').slice(2), x: r.left, y: r.top, w: r.width, h: r.height }; });
       const rl = boxes.find((b) => b.id === 'roulette');
@@ -54,11 +55,11 @@ server.listen(0, '127.0.0.1', async () => {
     if (!row) check(false, 'row: the Roulette tile is not on the lobby');
     else {
       const sizes = new Set(row.map((b) => `${b.w}x${b.h}`));
-      check(sizes.size === 1, `row: the Roulette tile beside its neighbours: ${row.map((b) => `${b.id} ${b.w}x${b.h}`).join(', ')}`);
+      check(sizes.size === 1, `row at ${rowWidth} px: the Roulette tile beside its neighbours: ${row.map((b) => `${b.id} ${b.w}x${b.h}`).join(', ')}`);
       const tile = page.locator('a.tile[href="#/roulette"]').first();
       await tile.scrollIntoViewIfNeeded();
       await page.waitForTimeout(300);
-      await tile.screenshot({ path: path.join(out, 'row-roulette-1280.png') });
+      await tile.screenshot({ path: path.join(out, `row-roulette-${rowWidth}.png`) });
     }
     await ctx.close();
   }
