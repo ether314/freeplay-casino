@@ -260,14 +260,24 @@ Review cursor: overunder
 
 ## Section 31 backlog (2026-11-24: the rest of the review lap; take them in order)
 
-1. **The screens below the fold, 1280 px.** Check: `shots --after gluttony` is not what is needed; open each of the six sins'
-   `-2` files from `shots --ids envy,gluttony,greed,pride,sloth,wrath --widths 1280` and look at it: the paytable line, the hint and the
-   controls are clean, nothing overlaps, and any fault is fixed or recorded here.
-2. **The review lap at 390 px from `gluttony`.** Check: `shots --after gluttony --count 6 --widths 390`, each first screen looked at;
-   the phone plaques (centred, one or two lines) and the spin row fit.
-3. **"Level 1 · Newcomer" in the progress card.** Check: decide whether the progress card's heading (features lane's card, set in the
-   sans face) should use Cinzel like the other headings. Decision recorded either way; if Cinzel, the heading fits one line at 320 px
-   (measured).
+1. **The screens below the fold, 1280 px.** DONE 2026-11-24: the six sins' `-2` screens (envy, gluttony, greed, pride, sloth, wrath)
+   are clean: the spin panel, the hint, the footer with the play-money link. No change.
+2. **The review lap at 390 px from `gluttony`.** DONE 2026-11-24 (six screens: boost dice, coin flip, Gem Rush 3D HD, pretty girls,
+   high-low, lust). Two faults fixed: (a) the Gem Rush 3D HD plaque broke as "GEM RUSH 3D / HD" (a lone "HD"): `.logo` is
+   `text-wrap: balance` now, giving "GEM RUSH / 3D HD"; (b) on High-Low the Deal button sat on the left of the table while the call
+   buttons are hidden: `.hl-calls > .btn-primary { grid-column: 2 }` in `css/scene.css`, measured centred at 390 and 1280 px. The
+   printed cursor is `hilo`.
+3. **"Level 1 · Newcomer" in the progress card.** DONE 2026-11-24: decided Cinzel, like the other lobby headings (`.view .pg-card
+   .pg-level` in `css/app.css`). One line at 320, 390 and 1280 px, no overflow.
+
+## Section 32 backlog (2026-11-24: the review lap continues from `hilo`; take them in order)
+
+1. **Review lap at 390 px from `hilo`.** Check: `shots --after hilo --count 6 --widths 390` gives six screens; each first screen is
+   looked at, and any clipped control, lone-word plaque or misplaced button is fixed (with a measurement) or recorded here.
+2. **Review lap at 1280 px from the printed cursor of item 1.** Check: the same six, at desktop width, first screens and the `-2`
+   screens below the fold; the same bar as item 1.
+3. **The lobby's tile blurbs at 768 and 1024 px.** Check: no blurb ends on one word (the Range measure, as in Section 20 item 1) at
+   either width, and no tile's ENTER button leaves its tile (measured).
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -284,6 +294,7 @@ Review cursor: overunder
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 31 done: the below-the-fold screens of the six sins are clean; the 390 px lap from gluttony (six screens) found two faults, both fixed: the Gem Rush 3D HD plaque's lone "HD" (now balanced) and High-Low's Deal button on the left of the table (now centred, measured). The progress card's level is in Cinzel (decided). Layout audit clean on 244 game screens and the lobby. Section 32 written (the lap continues from hilo).
 - 2026-11-24: Section 30 done: a review lap of the six Seven Sins machines at 1280 px (first screens; plaques centred, nothing clipped); the tile frames and the phone lobby checked by eye. Section 31 written (the rest of the lap at 1280 and 390 px, and one decision about the progress card's heading).
 - 2026-11-24: Section 29 done with no change: game notes 13 px and 2+ words on five games at 320 px; HUD labels 12 px on one line; chip values 16 px and unclipped. Section 30 written (a review lap at 1280 px from vaultboost, the tile frames, the phone lobby).
 - 2026-11-24: Section 28 done: keyboard audit clean on 244 screens after the dialog change; the brand link and the game's Lobby link show a 3px brass focus ring. Section 29 written (note and HUD label sizes at 320 px, the bet chip values).
