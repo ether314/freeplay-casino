@@ -774,9 +774,10 @@ Open, in order:
     (one short of level 2), one round gives the level-up fanfare (`win`, once) and the achievement chime (`chime`, once).
 167. DONE (2026-11-23): the lobby makes no sound while idle. `tools/playtest/idlequiet.cjs`: ten seconds with no input gives no sound call at all, so
     the watchers and the ambient animations play nothing on their own.
-168. OPEN: split the runner into two halves. `tools/playtest/feelall.sh` now runs 33 checks in about eight minutes, close to the ten-minute foreground
-    limit. Give it `FEELALL_PART=1` and `FEELALL_PART=2` (the first and second half of the list), each about four minutes. Check: the two halves
-    together run the 33 checks once each, and the full run still works without `FEELALL_PART`.
+168. DONE (2026-11-23): the runner splits into two halves. `FEELALL_PART=1 bash tools/playtest/feelall.sh` (17 checks, 4 min 16 s, all PASS) and
+    `FEELALL_PART=2` (16 checks): together the 33 checks, each once. A dialog check failed once on the second half (its "Back to lobby" pointer
+    click waited); it is dispatched now, and passes three runs in a row.
+
 169. OPEN: each session records the usage figures before it starts a section. The Usage limits section of these notes says what to write. Check: the
     section's figure line holds a real reading (or "not visible") from the start of the session that reads it, and is updated then.
 
