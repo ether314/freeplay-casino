@@ -484,7 +484,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 }
 /* the tile rays turn for 50 seconds; with motion reduced they stay still (section 107: 256 were still running) */
 @media (prefers-reduced-motion: reduce) {
-  .art-rays, .hero-card::before, .hero-gems .sym, body .art-3d .sym.c { animation: none; }
+  .art-rays, .hero-card::before, .hero-gems .sym, body .art-3d .sym.c, .btn-spin { animation: none; } /* .btn-spin: the idle glow (section 111) */
 }
 /* the lobby tiles do not lift on hover or sweep their shine when motion is reduced: the gold frame and glow still show the hover */
 @media (prefers-reduced-motion: reduce) {
