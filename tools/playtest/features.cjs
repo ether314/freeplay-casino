@@ -1823,6 +1823,18 @@ const scenarios = {
     t.check('three arcade unlocks show "Arcade 3 of 15 achievements."', text === 'Arcade 3 of 15 achievements.', text);
   },
 
+  async chestcardweek(t) {
+    // The lobby card's chest line adds this week's count once there is one: "Chest waiting: 10 to 50 XP · 3 this week".
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, games: [], claimed: [], chests: 3 } } });
+    await open(page, t.base, '#/');
+    const line = ((await page.locator('.pg-chest-card').textContent()) || '').trim();
+    t.check('three chests this week show on the card', line === 'Chest waiting: 10 to 50 XP · 3 this week', line);
+    const none = await t.page();
+    await open(none, t.base, '#/');
+    t.check('no chests this week adds no count', ((await none.locator('.pg-chest-card').textContent()) || '').trim() === 'Chest waiting: 10 to 50 XP');
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
