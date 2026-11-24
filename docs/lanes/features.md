@@ -53,8 +53,6 @@ Each item is one cycle and names the check that proves it.
       seeded `week.chests` of 3 shows "3 this week" on the card; none shows no count.
 - [ ] **Chests this week.** The daily chest block says how many chests were opened this week ("3 chests this week"). Check: seeded
       chest days in this week count three; a chest from last week does not.
-- [ ] **Weekly reward preview.** Each weekly challenge row says what its claim pays before it is met ("Claim 40 XP when
-      met"). Check: a row's button text names its XP both before and after the goal is met.
 - [ ] **Name heading on the Arcade table.** A "Game" heading sorts the rows by name, A to Z and back. Check: after one click
       the first row is Gem Catch (alphabetically first), and a second click puts Whack-a-Gem first.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -116,6 +114,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Weekly reward preview: an unmet weekly row's button reads "Claim 40 XP when met"; once met it reads "Claim 40 XP"
+  (`js/features/progress.js`). Checked by `features.cjs` (rewardpreview)
 - Chest week: an achievement (30 XP) for five daily chests in one week (`js/features/achievements.js`), in the Daily
   group. Checked by `features.cjs` (chestweek) and the group line (achgroups, Daily 0 of 6). Full check: 408 checks pass
   after this change.
