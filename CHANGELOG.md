@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the dice tiles show the dice their games roll
+
+- Ten three-dice games (High Total, Lone One, Any Pair, All Same, No Six, Dice Thirteen, Low Three, Dice Run, and their boosts) drew two dice on their lobby tiles. They draw three now, with faces that match the rule. Four Dice Hands and its Boost drew two dice; they draw four.
+- Change: `js/lobby.js` (the eight picture functions, one line each), `js/main.js` (three tile bindings), `tools/playtest/dice-counts.cjs` (new check: each tile's dice against its blurb).
+- Checked: the dice count check passes (54 tiles counted, 3 listed with reasons); the tile sweep is clean at 320, 390, 849 and 1280 px.
+
 ## Art lane: the Horse Race tile shows its six horses
 
 - The Horse Race tile showed four runners while its blurb says six. The tile shows all six now, each in its own colour.
