@@ -15,5 +15,7 @@ for f in "$src"/*.png; do
   convert "$f" -strip -define webp:lossless=true -define webp:method=6 -define webp:alpha-quality=100 "$out/$name.webp"
   # a 288 px copy for screens that need no more: the lobby draws the sprites at up to 130 CSS px, so a 2x screen needs 260 px and gets this; a 3x phone needs 390 and keeps the 384 px file (js/lobby.js, srcset)
   convert "$f" -strip -filter Lanczos -resize 288x288 -define webp:lossless=true -define webp:method=6 -define webp:alpha-quality=100 "$out/$name-288.webp"
-  printf '%-10s %7d -> %6d bytes (384 px), %6d bytes (288 px)\n' "$name" "$(stat -c%s "$f")" "$(stat -c%s "$out/$name.webp")" "$(stat -c%s "$out/$name-288.webp")"
+  # a 192 px copy for the Gem Rush reels on a 3x phone (a 57 CSS px symbol needs 171 device px; 288 would be 1.69 sprite pixels per device pixel). A 2x reduction of the 384 px file, so no resize softens it.
+  convert "$f" -strip -filter Lanczos -resize 192x192 -define webp:lossless=true -define webp:method=6 -define webp:alpha-quality=100 "$out/$name-192.webp"
+  printf '%-10s %7d -> %6d bytes (384 px), %6d bytes (288 px), %6d bytes (192 px)\n' "$name" "$(stat -c%s "$f")" "$(stat -c%s "$out/$name.webp")" "$(stat -c%s "$out/$name-288.webp")" "$(stat -c%s "$out/$name-192.webp")"
 done

@@ -203,6 +203,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `css/scene.css` (the `.art-bj .mini-card` edge and sheen, at the end of the file).
 - Checked: `node tools/ui/audit.cjs --ids blackjack --widths 320,390` is clean; the contrast audit is clean across 508 screens.
 
+## Art lane: the Gem Rush reels send phones a lighter symbol copy
+
+- On a 3x phone the reel symbols now load a 192 px copy (about 13 to 26 KB each) instead of the 288 px one, which carried 1.7 times the pixels the screen can show. The 2x desktop and the 384 px file are unchanged.
+- Change: `tools/assets/tile-sprites.sh` (writes the 192 px copies), `assets/symbols-3d/webp/*-192.webp` (new), `js/games/slots.js` (the reel cell's srcset and sizes).
+- Checked: `tools/assets/check-sharpness.cjs` at 3x on a 390 px phone (192 px at 1.12) and at 2x on a 1280 px desktop (384 px at 1.31); nothing is soft.
+
 ## Art lane: the lobby's symbol tiles fit their art at phone and tablet widths
 
 - On the coin tiles (Coin Match Three, Coin Pattern, Majority Coins, Pick a Coin, Triple Heads, Exactly Two and Cherry Scatter's kin), the three symbols overhung the picture's box by up to 14 px between 481 and 849 px, and by 7 px at 320 px. Their pictures are now capped in the box's own units, so they fit at every width from 320 to 1280 px.

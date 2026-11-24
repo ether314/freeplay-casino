@@ -69,7 +69,8 @@ function flyCoins(rl, wins, target) {
 // data-sym names the symbol, so the motion for the star and the crown can target them (css/motion.css)
 const spriteImg = (file, alt, sym) => {
   const base = `assets/symbols-3d/webp/${file}`;
-  return h('img', { src: `${base}-288.webp`, srcset: `${base}-288.webp 288w, ${base}.webp 384w`, sizes: '(max-width: 600px) 20vw, 160px', alt, draggable: 'false', 'data-sym': sym });
+  // the reel cell is drawn at about 57 CSS px on a phone and 146 px on a 1280 px desktop (the sizes say 160, so a 2x desktop takes the 384 px file): the sizes say so, so a 3x phone takes the 192 px copy and a 2x desktop the 288 px one
+  return h('img', { src: `${base}-288.webp`, srcset: `${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`, sizes: '(max-width: 600px) 57px, 160px', alt, draggable: 'false', 'data-sym': sym });
 };
 
 export function mount(root, ctx) {
