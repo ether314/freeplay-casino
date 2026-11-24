@@ -150,8 +150,11 @@ scene.cycles.samples = 96
 scene.cycles.use_denoising = False
 # Standard, not the 4.0 default AgX: AgX washes saturated colour toward white
 scene.view_settings.view_transform = 'Standard'
-scene.render.resolution_x = 480
-scene.render.resolution_y = 480
+# 624 px (art lane, 2026-11-24; it was 480): the frame is drawn 24 CSS px wide, which is 72 device px on a 3x phone, and the slice
+# (the ring's thickness in this picture, 46 px at 480) grows with the size to 60. 72 / 60 = 1.2 device px per image px, under the
+# 1.25 limit of tools/playtest/machine-pixels.cjs (at 480 px it was 72 / 46 = 1.57). The composition is set by the camera, so only the size changes
+scene.render.resolution_x = 624
+scene.render.resolution_y = 624
 scene.render.resolution_percentage = 100
 scene.render.film_transparent = True
 scene.render.image_settings.file_format = 'PNG'

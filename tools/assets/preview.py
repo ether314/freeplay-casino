@@ -30,7 +30,13 @@ scene = bpy.context.scene
 scene.render.engine = "CYCLES"
 scene.cycles.device = "CPU"
 scene.cycles.samples = 128
-scene.cycles.use_denoising = True
+# OpenImageDenoise is not in every Blender build (the apt build of 4.0 lacks it): without it the render keeps its samples and skips the denoiser
+# (the same fallback as studio.py; a missing denoiser was a failed preview, 2026-11-24)
+try:
+    scene.cycles.use_denoising = True
+    scene.cycles.denoiser = "OPENIMAGEDENOISE"
+except TypeError:
+    scene.cycles.use_denoising = False
 scene.render.resolution_x = 480
 scene.render.resolution_y = 480
 scene.render.film_transparent = False

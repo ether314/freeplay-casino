@@ -23,8 +23,12 @@ def reset():
     c = scene.cycles
     c.device = "CPU"
     c.samples = SAMPLES
-    c.use_denoising = True
-    c.denoiser = "OPENIMAGEDENOISE"
+    # OpenImageDenoise is not in every Blender build (the apt build of 4.0 lacks it): without it the render keeps its samples and skips the denoiser
+    try:
+        c.use_denoising = True
+        c.denoiser = "OPENIMAGEDENOISE"
+    except TypeError:
+        c.use_denoising = False
     c.max_bounces = 32
     c.diffuse_bounces = 8
     c.glossy_bounces = 24

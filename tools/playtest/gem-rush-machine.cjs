@@ -50,7 +50,7 @@ server.listen(0, '127.0.0.1', async () => {
     const plaque = await page.$eval('.machine-gem-rush .plaque', (p) => getComputedStyle(p).borderImageSource);
     check(plaque.includes('gemrush-plaque.'), 'the title plaque is the Blender-rendered gold plate (border-image)');
     const velvet = await page.$eval('.machine-gem-rush .reels', (r) => getComputedStyle(r).backgroundImage);
-    check(velvet.includes('reel-velvet.'), 'the reel window is the Blender-rendered velvet');
+    check(/reel-velvet(-1024)?\./.test(velvet), 'the reel window is the Blender-rendered velvet (512 px on a phone, 1024 px on a wide screen)');
     const spin = await page.$eval('.machine-gem-rush .btn-spin', (x) => getComputedStyle(x).backgroundImage);
     check(spin.includes('spin-gem.'), 'the spin button is the Blender-rendered gold pill');
     const glass = await page.$eval('.machine-gem-rush .reels-wrap', (x) => getComputedStyle(x, '::before').backgroundImage);
@@ -262,7 +262,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.machine-gem-rush .strip img', { timeout: 15000 });
     await page.waitForTimeout(600);
     const boostReels = await page.$eval('.machine-gem-rush .reels', (r) => getComputedStyle(r).backgroundImage);
-    check(boostReels.includes('reel-velvet.'), 'Gem Rush Boost has the velvet reel window');
+    check(/reel-velvet(-1024)?\./.test(boostReels), 'Gem Rush Boost has the velvet reel window');
     const boostTitle = await page.$eval('.machine-gem-rush .logo', (l) => l.textContent.trim());
     check(/GEM RUSH BOOST/i.test(boostTitle), `Gem Rush Boost keeps its own title ("${boostTitle}")`);
     const boostSprites = await page.$$eval('.machine-gem-rush .strip img', (imgs) => imgs.length > 0 && imgs.every((i) => (i.getAttribute('src') || '').includes('symbols-3d/webp/')));

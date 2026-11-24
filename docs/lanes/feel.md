@@ -99,6 +99,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
   route (use `pride`), so neither result hook was exercised. Pushed before the run finished, on the owner's instruction.
 - 2026-11-23, after the result pulse (40d7988): the whole lobby, 196 routes, in five foreground batches of 40 at 12 jobs with
   `SMOKE_STRICT=1`: no page or console errors. The fourth full run; the three before it are above and in the changelog.
+- 2026-11-23, after items 144 to 150 (tree at 0d47c22): the whole lobby, 196 routes, five batches at 12 jobs, `SMOKE_STRICT=1`: no errors.
 
 ## Glow pass (headless, about 10 rounds per route, 22 routes)
 
@@ -705,11 +706,13 @@ Open, in order:
 150. DONE (2026-11-23): Gem Rush picks a tune at random on each open. `tools/playtest/gemtunes.cjs`: ten fresh opens gave four titles (Star Scatter
     Stomp, Jackpot Swing, Velvet Crown, Crown Rush).
 
-151. OPEN: refresh the full-lobby coverage record after items 144 to 150. Run `feelcover.cjs` over the 196 lobby routes in five batches (40, 40, 40,
-    40, 36 ids, from the `id:` entries in `js/main.js`). Write the counts and the exempt list into item 111's record. Check: no new gaps against
-    item 111 (none), or each new one is named and fixed or listed under Blocked.
-152. OPEN: the whole lobby through the smoke test after this section. `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1` in five batches (the same ids as
-    151). Check: no page or console error on any route; the count is written into "Smoke runs".
+151. DONE (2026-11-23): the lobby coverage record refreshed after items 144 to 150. `feelcover.cjs` over all 196 routes in five batches (40, 40, 40,
+    40, 36): no undriven route, no gap that repeats. Batch 01 flagged fourfacesboost and gemstack once each; both passed on a rerun (their sounds
+    and glows depend on a timer or a bust inside the six rounds). Exempt, with reasons: bingo, coin pusher, pachinko.
+
+152. DONE (2026-11-23): the whole lobby through the smoke test after items 144 to 150. `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1` in five batches (40, 40,
+    40, 40, 36): 196 routes, no page or console error.
+
 153. DONE (2026-11-23): both halves of the loudness guard after the gain changes. `TRACKS_PART=1` (14 loops) and `TRACKS_PART=2` (14 loops) both exit 0:
     every loop is in the band (0.216 for Velvet Table to 0.333 for Wheel Spin; the lobby 0.291, reported only).
 
