@@ -51,7 +51,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | Script | Command | What it proves | Time |
 |---|---|---|---|
 | `tracks.cjs` | `node tools/playtest/tracks.cjs` | each dice and card route starts its own loop, and the two loudness lines | about 30 s |
-| `tracks.cjs --all` | `node tools/playtest/tracks.cjs --all` | every loop's mean over one full loop, fresh page, seeded; exits 1 outside 0.2 to 0.35 (the lobby is reported only) | about 8 min, foreground |
+| `tracks.cjs --all` | `TRACKS_PART=1 node tools/playtest/tracks.cjs --all`, then `TRACKS_PART=2` (or without `TRACKS_PART` for all 28) | every loop's mean over one full loop, fresh page, seeded; exits 1 outside 0.2 to 0.35 (the lobby is reported only) | about 4 min a half, foreground |
 | `mutecues.cjs` | `node tools/playtest/mutecues.cjs` | the loop, the chime and the coin rattle are heard with sound on, silent with it off, and logged | about 25 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
@@ -620,15 +620,9 @@ Open, in order:
 125. DONE (2026-11-23): the crash climb's ticks are rate-limited. `tools/playtest/climbtick.cjs` bets on the crash route and counts `tick` for
     five seconds: 2 ticks. The check proves the cap (at most 13 in five seconds); a round that crashes early would also give few ticks, so
     it does not prove a steady climb.
-126. OPEN: split the loudness guard so each half runs in the foreground. `tools/playtest/tracks.cjs --all` takes about eight minutes for 28
-    loops, close to the ten-minute limit. Add `TRACKS_PART=1` and `TRACKS_PART=2` (the first and second half of `TRACK_DEFS`), so each takes
-    about four minutes. Check: the two halves together list all 28 loops once each, and the full `--all` still works.
-127. DONE (2026-11-23): one spin sound per spin on the slot machines. `tools/playtest/spinsound.cjs` presses Spin once on each of six machines
-    (slots, slotsboost, vaultrush, vaultboost, gem3d, gemhd) and counts the `spin` calls in the sound log 300 ms later: one each. It does not
-    count a spin on a stopped reel; the stop sound is `stop`, separate.
-
-128. DONE (2026-11-23): the lobby's hover tick fires once per tile entered. `tools/playtest/hovertick.cjs` moves the mouse across three tiles (three
-    ticks) and then within the last one (none). The tiles sit below the first screen, so the check scrolls each into view first.
+126. DONE (2026-11-23): the loudness guard runs in two foreground halves. `TRACKS_PART=1 node tools/playtest/tracks.cjs --all` (14 loops, 4 min 11 s)
+    and `TRACKS_PART=2` (14 loops): together the 28 loops, each once. Half 2 put Pattern Dice at 0.351, on the band's edge; its gain is now 1.25
+    (0.311 on the next run). Both halves pass.
 
 ## Changes to goal
 

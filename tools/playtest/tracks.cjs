@@ -1,7 +1,7 @@
 // Checks which music loop each dice route starts. The two-dice, three-dice and six-symbol rolls play Dice Rally; the other dice
 // games keep Dice Hall. It also prints the mean loudness of the two loops, for balancing (the lane aims for about 0.24 to 0.27).
 // Serves the repo on a free port for the run only. Usage: node tools/playtest/tracks.cjs   (about 30 seconds)
-//   --all   plays every track in TRACKS for two seconds each and fails a track whose mean level is outside 0.2 to 0.35
+//   --all   plays every track in TRACKS (TRACKS_PART=1 or 2 runs one half of them) for two seconds each and fails a track whose mean level is outside 0.2 to 0.35
 //           (about three minutes; each track is measured in three windows and the mean is their average)
 const http = require('http');
 const fs = require('fs');
@@ -42,7 +42,11 @@ server.listen(0, '127.0.0.1', async () => {
       // every track in TRACKS, one mean level each over a full loop, measured in a fresh page: a loop switched in a long-running page
       // reads high for reasons that are not the loop (the previous loop's tails, timing), so each loop starts clean.
       // A loop outside 0.2 to 0.35 fails the run. The lobby is reported, not judged (lane notes item 89).
-      const names = await page.evaluate(async () => Object.keys((await import('/js/audio.js')).TRACK_DEFS));
+      let names = await page.evaluate(async () => Object.keys((await import('/js/audio.js')).TRACK_DEFS));
+      // TRACKS_PART=1 or 2 runs half the loops, so each half fits the foreground limit (about four minutes)
+      const half = Math.ceil(names.length / 2);
+      if (process.env.TRACKS_PART === '1') names = names.slice(0, half);
+      if (process.env.TRACKS_PART === '2') names = names.slice(half);
       report.tracks = {};
       for (const name of names) {
         const fresh = await browser.newPage({ viewport: { width: 390, height: 844 } });

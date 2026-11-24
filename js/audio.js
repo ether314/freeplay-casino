@@ -868,7 +868,7 @@ const TRACKS = {
   // a crisp, patterned loop for the dice games that match faces: A major, 100 bpm, a pluck and a marimba lead
   patterns: {
     title: 'Pattern Dice',
-    gain: 1.35, // three windows read about 0.17 at 0.9; this brings the mean to about 0.25
+    gain: 1.25, // a full-loop mean reads about 0.35 at 1.35, on the edge of the band; this brings it to about 0.32
     bpm: 100,
     swing: 0.07,
     bars: 8,
