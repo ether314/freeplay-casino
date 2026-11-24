@@ -226,6 +226,7 @@ export function progressCard() {
   const levelEl = h('strong', { class: 'pg-level' });
   const bar = h('i');
   const line = h('p', { class: 'muted small' });
+  const floorLine = h('p', { class: 'muted small pg-floor' });
   const recap = h('p', { class: 'pg-recap small' });
   const nextLine = h('p', { class: 'pg-next small' });
   const xpLine = h('p', { class: 'muted small' });
@@ -253,6 +254,7 @@ export function progressCard() {
     chestLine.textContent = (store.canOpenChest() ? `Chest waiting: ${range}` : `Chest opened today (${range})`) + (chestsWeek ? ` · ${chestsWeek} this week` : '');
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
+    floorLine.textContent = daysLine(st.stats.days || 0);
     recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;
     const nextFraction = next ? achievementProgress(next.id, st) : null;
     nextLine.textContent = next ? `Next: ${next.name}. ${next.text}${nextFraction ? ` ${nextFraction.text}.` : ''}` : 'Every achievement is unlocked.';
@@ -279,6 +281,7 @@ export function progressCard() {
     mostLine,
     chestLine,
     line,
+    floorLine,
     recap,
     nextLine,
     pickLink,

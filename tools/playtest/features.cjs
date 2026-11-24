@@ -1930,6 +1930,16 @@ const scenarios = {
     t.check('a new day adds one: 6 days on the floor', ((await older.locator('.pg-days').textContent()) || '').trim() === '6 days on the floor.', await older.locator('.pg-days').textContent());
   },
 
+  async floorcard(t) {
+    // The lobby card names the days on the floor, the same count the Progress page gives.
+    const pad = (n) => String(n).padStart(2, '0');
+    const d = new Date();
+    const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const page = await t.page({ seed: { day: today, stats: { days: 12 } } });
+    await open(page, t.base, '#/');
+    t.check('the lobby card says 12 days on the floor', ((await page.locator('.pg-floor').textContent()) || '').trim() === '12 days on the floor.', await page.locator('.pg-floor').textContent());
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
