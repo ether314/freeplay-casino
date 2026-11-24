@@ -75,13 +75,14 @@ Each item is one cycle and names the check that proves it.
       BLOCKED: two attempts, neither lands a perfect drop reliably in a headless run (blind Space presses over four games;
       a 240 ms cadence). What would unblock it: a seeded or stepped mover in `js/minigames/stack.js`, or reading the moving
       slab's position and pressing at the exact moment in the check. Not built; no unproven check is shipped.
-- [ ] **Lives in Gem Catch's header.** The lives move from the box under the board into the Time stat ("2 lives"), so the
-      board has no separate lives box. Check: after one missed gem the Time stat reads "2 lives" and `.gc-lives-box` is gone.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
 
+- Shipped with two failing checks (7e15c0a2, reached main): the Gem Catch lives change broke a lives-sampling check and the
+  hidden-stat check. The fix (c7890cb2) relaxed the sampler to any step down from three, and moved the hidden-stat check to
+  Dice. Lesson: run the full features suite before the ship, not after; the ship script runs only the smoke test.
 - The lane stops at 98% of the five-hour limit as well as the weekly one, and restarts when that five-hour window resets
   (requested by the owner, 2026-11-24). The restart is a scheduled message to the session, so a stop does not depend on a
   person. A figure this session cannot see is never guessed at, so the lane keeps working until the figure is visible.
@@ -149,6 +150,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Gem Catch lives in the HUD's Time stat: "3 lives", "2 lives", "1 life" replace the box under the board (`js/minigames/catch.js`).
+  The feel layer's life-lost sound reads the Time stat now (`js/fx.js`, a one-reader change outside this lane). Checked by
+  `features.cjs` (catch: start count, no separate box, the count steps down)
 - Perfect drops in the header: Stack Tower's Time stat counts the perfect drops (`js/minigames/stack.js`). Checked by
   `features.cjs` (stackperfect) and the layout audit (clean, 263 game screens and the lobby). Full check: 456 checks pass.
   The High Striker scenario can still fail once under a parallel run (its swing timing); it passes alone and in the rerun.
