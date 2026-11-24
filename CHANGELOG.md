@@ -107,6 +107,23 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: follow-up fixes from the review laps (the casino look, continued)
+
+- **Dialogs:** Tab and Shift+Tab stay inside an open dialog ("Your numbers", the Paytables; it let focus reach the page behind it), and
+  closing a dialog returns focus to the control that opened it (it fell to the page).
+- **Lobby:** the "Your numbers" strip is full width on phones; the ENTER buttons and the "Today's pick" link are 44px tap targets; the
+  blurbs no longer end on a lone word; "Jump back in" and the level are in the display face. The play-money link in the footer is a
+  44px target, and the play-money page is in the audit.
+- **Games:** Gem Breaker, Gem Stack and the other canvas games are centred on desktop; the Seven Deadly Sins and Gem Rush title plaques
+  are centred and balanced; Mines' three mine counts share a row; the High-Low Deal button is centred; Chuck-a-luck's and Horse Race's six
+  numbers share a row on phones; the Paytable title balances its lines.
+- **Copy:** the eight games that arrived on main with "Play money." in their rules notes were swept, and the audit now reports that
+  wording on any screen, so it cannot come back unnoticed.
+- **Checked:** the layout audit is clean on 249 game screens and the lobby; `audit all` was clean at 247, 498 and 248 screens (layout,
+  contrast, keyboard) on the last full run.
+- **Not checked:** a real phone; the tablet top bar's buttons are 34 to 40px (WCAG AA's 24px minimum; the audit's 44px rule is for
+  phones, so this is a decision, recorded in the lane notes).
+
 ## UI lane: the casino look, and play money on its own page
 
 - **Type:** Cinzel (600 and 700) replaces Lilita One for titles, buttons, the brand and the balance plaque. EB Garamond sets the lobby's prose, the lede in italic. Lilita One stays only for the canvas lettering in blackjack, pachinko and marbles.
