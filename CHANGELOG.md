@@ -1644,6 +1644,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Achievement count on the Arcade page:** the Arcade page says how many achievements are unlocked ("3 of 26 achievements") and links to the Progress page. Checked by `features.cjs` (arcadeachs: three seeded unlocks show; the link opens the Progress page).
 - **Lockpick guesses on the Arcade table:** a Lockpick best shows the guesses behind it ("80 points (3 guesses)"). A score is (11 − guesses) × 10, so the count is read back from the score. Checked by `features.cjs` (lockpickguesses: 80 shows three guesses; other games and unplayed rows are unchanged).
 - **Quick Draw on the Arcade table:** the best reads as its average too: "515 points (about 85 ms)". Quick Draw's score is 600 minus the average in milliseconds. Checked by `features.cjs` (reactionms).
+- **Last five, empty:** a mini-game with no recent scores says "No scores yet" in its Last five cell, instead of a dash. Checked by `features.cjs` (lastfiveempty: an unplayed game says so; a played one shows its score).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.

@@ -76,7 +76,7 @@ export function mount(root) {
       h('td', {}, h('a', { href: '#/' + g.id, text: g.name }), h('div', { class: 'muted small', text: g.blurb })),
       h('td', { class: 'num' }, h('span', { text: best == null ? 'Not played' : `${best} ${g.unit}${bestNote(g.id, best)}` }), PERFECT_SCORE[g.id] ? h('div', { class: 'muted small arcade-perfect', text: `Perfect score ${PERFECT_SCORE[g.id]}` }) : null),
       h('td', { class: 'num', text: String(counts[g.id] || 0) }),
-      h('td', { class: 'num pg-recent', text: (st.arcade.recent?.[g.id] || []).join(' · ') || '—' }));
+      h('td', { class: 'num pg-recent', text: (st.arcade.recent?.[g.id] || []).join(' · ') || 'No scores yet' }));
     byId[g.id] = tr;
     return tr;
   });

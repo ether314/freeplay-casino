@@ -1323,6 +1323,15 @@ const scenarios = {
     t.check('the Quick Draw best reads as points and about its average', cell === '515 points (about 85 ms)', cell);
   },
 
+  async lastfiveempty(t) {
+    // A game with no recent scores says so in its Last five cell; a played game shows its scores.
+    const page = await t.page({ seed: { arcade: { best: { whack: 42 }, plays: 1, counts: { whack: 1 }, recent: { whack: [42] } } } });
+    await open(page, t.base, '#/arcade');
+    const cell = (id) => page.locator(`.arcade-page tr[data-id="${id}"] td.pg-recent`).textContent();
+    t.check('an unplayed game says no scores yet', ((await cell('dig')) || '').trim() === 'No scores yet', await cell('dig'));
+    t.check('a played game shows its scores', ((await cell('whack')) || '').trim() === '42', await cell('whack'));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
