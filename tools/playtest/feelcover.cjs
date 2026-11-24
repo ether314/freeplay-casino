@@ -18,7 +18,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
 const ACTIONS = ['Spin', 'Roll', 'Race', 'Flip', 'Deal', 'Drop', 'Buy card', 'Play', 'Start', 'Bet', 'Quick pick', 'Reveal all', 'Draw',
-  'Try this code', 'Start race', 'Call', 'Drop a coin', 'Hit', 'Stand'];
+  'Try this code', 'Start race', 'Call', 'Drop a coin', 'Hit', 'Stand', 'Walk'];
 // controls the extra presses leave alone: navigation, settings, help and the way out
 const DENY = /back|home|menu|sound|turbo|auto|limit|break|reset|help|close|cancel|exit|rules|how|info|quit|buy/i;
 // routes that pass with a stated reason: no win or loss by design, or an animation drawn on a canvas, which the class count
@@ -81,8 +81,10 @@ async function playOne(browser, base, id) {
     const amount = page.locator('#main button:not([disabled])', { hasText: /^\s*[₿$]\d+\s*$/ }).first();
     if (await amount.isVisible({ timeout: 200 }).catch(() => false)) await amount.click({ timeout: 800 }).catch(() => {});
     if (id === 'keno') await page.locator('button', { hasText: 'Quick pick' }).first().click({ timeout: 1500 }).catch(() => {});
-    // die games need a face picked before the roll: cycle through the six faces, one per round
-    if (id === 'fourfacesboost' || id === 'fourfaces') await page.locator('#main button', { hasText: ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'][round % 6] }).first().click({ timeout: 800 }).catch(() => {});
+    // Four Faces needs four faces picked before the roll (item 194: it had one, so the roll never ran); the four faces are the same each round
+    if (id === 'fourfacesboost' || id === 'fourfaces') {
+      for (const face of ['⚀', '⚁', '⚂', '⚃']) await page.locator('#main button', { hasText: face }).first().click({ timeout: 800 }).catch(() => {});
+    }
     for (const label of ACTIONS) {
       const btn = page.locator('button', { hasText: new RegExp('^\\s*' + label + '\\s*$', 'i') }).filter({ hasNot: page.locator('[disabled]') }).first();
       const enabled = await btn.isEnabled({ timeout: 300 }).catch(() => false);
@@ -100,6 +102,11 @@ async function playOne(browser, base, id) {
       await page.locator('.mg-board').first().click({ timeout: 800 }).catch(() => {});
     }
     // coin pusher pays only when the plate pushes three coins at once, so drop several a round
+    // Edge Walk needs an edge picked before its Walk button is enabled (item 194: the driver had no step for it)
+    if (id === 'edgewalk' || id === 'edgewalkboost') {
+      await page.locator('#main button.ew-pick').first().click({ timeout: 800 }).catch(() => {});
+      await page.waitForTimeout(150);
+    }
     if (id === 'coinpusher') for (let c = 0; c < 8; c++) await page.locator('#main button', { hasText: 'Drop a coin' }).first().click({ timeout: 300 }).catch(() => {});
     if (id === 'memory') {
       // flip a pair: the face of each card is the img in its front; take two face-down cards that show the same picture,
