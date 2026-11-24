@@ -3,6 +3,11 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the tiles show the right number of dice and cards
+
+- Six lobby tiles showed the wrong number of pieces for their game, base and boost alike: All Different showed two dice (it rolls three), Six Count two (four), Odd Three, Flush Three and Face Cards two cards (three), and Coin Streak three coins (five flips). They now show three dice, four dice, three cards and five coins. The games are unchanged.
+- Change: tile functions in `js/lobby.js` (one new, the others changed in place) and four one-line tile bindings in `js/main.js` (shared, announced); a few rules at the end of `css/scene.css`.
+- Checked: each changed tile at 390 px, base and boost; lobby contrast at 390 px; the lobby's layout fingerprint.
 ## Art lane: Gem Rush's plaque takes a violet tint on a crown win
 
 - A crown wild line win tints the title plaque's halo violet and gold, three times over 0.8 seconds, so the wild stands apart from the other wins. Off under reduced motion.

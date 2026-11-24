@@ -27,6 +27,8 @@ const die = (cls, face) => {
 };
 export const artDice = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 5), die('r', 3));
 // the newest games (art lane, 2026-11-23): each tile shows its own game, not the card fan the older card games share
+// four dice, for Six Count (art lane, 2026-11-24): the tile had two dice for a four-dice game
+export const artFourDice = () => h('div', { class: 'art art-dice art-four' }, h('div', { class: 'art-rays' }), h('div', { class: 'die-row' }, [[1, 6], [2, 6], [3, 6], [4, 6]].map(([n, f]) => die('x' + n, f))));
 export const artThreeDice = () => h('div', { class: 'art art-dice art-three' }, h('div', { class: 'art-rays' }), die('l', 2), die('c', 5), die('r', 4));
 export const artSuitPair = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('K', '♥', true), miniCard('2', '♥', true));
 export const artColourPair = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('K', '♠', false), miniCard('2', '♣', false));
@@ -91,7 +93,7 @@ export const artLadder = () => h('div', { class: 'art art-vault' }, h('div', { c
 export const artOverUnder = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 3), die('r', 4));
 export const artSameColour = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('7', '♥', true), miniCard('9', '♠', false));
 export const artSixCount = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 6), die('r', 6));
-export const artCoinStreak = () => h('div', { class: 'art art-vault' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), sym('coin', 'c'), h('span', { class: 'bubble b1', text: '30.72×' }));
+export const artCoinStreak = () => h('div', { class: 'art art-vault' }, h('div', { class: 'art-rays' }), h('div', { class: 'streak5' }, [0, 1, 2, 3, 4].map((i) => sym('coin', 'k' + i))), h('span', { class: 'bubble b1', text: '30.72×' })); // five flips
 export const artDiceDuel = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 5), die('r', 2));
 export const artPickThree = () => h('div', { class: 'art art-keno' }, h('div', { class: 'art-rays' }), h('div', { class: 'kn-tile' }, [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => h('span', { class: 'kn-t' + (n === 3 || n === 7 || n === 9 ? ' on' : '') }))));
 export const artDoubles = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 6), die('r', 6));
@@ -106,11 +108,11 @@ export const artTwoReel = () => h('div', { class: 'art art-slots' }, h('div', { 
 export const artNeighbour = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 2), die('r', 3));
 export const artAllDiff = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 1), die('r', 5));
 export const artRedFive = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('5', '♥', true), miniCard('J', '♦', true));
-export const artFaces = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('J', '♣', false), miniCard('K', '♥', true));
+export const artFaces = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('J', '♣', false), miniCard('K', '♥', true), miniCard('Q', '♠', false)); // three cards, faces
 export const artAces5 = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false), miniCard('A', '♦', true));
 export const artThirteen = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('6', '♣', false), miniCard('7', '♥', true));
 export const artHighTotal = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 6), die('r', 6));
-export const artOddThree = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('3', '♦', true), miniCard('5', '♠', false));
+export const artOddThree = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('3', '♦', true), miniCard('5', '♠', false), miniCard('K', '♥', true)); // three cards (art lane, 2026-11-24)
 export const artSameSuit = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('9', '♣', false), miniCard('4', '♣', false));
 export const artOver14 = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('K', '♦', true), miniCard('A', '♠', false));
 export const artLowDice = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 1), die('r', 1));
@@ -133,7 +135,7 @@ export const artAnyPair = () => h('div', { class: 'art art-dice' }, h('div', { c
 export const artAllSame = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 6), die('r', 6));
 export const artDoubleAce = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false), miniCard('A', '♣', false));
 export const artQuadHeads = () => h('div', { class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'c'));
-export const artFlushThree = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('5', '♥', true), miniCard('9', '♥', true));
+export const artFlushThree = () => h('div', { class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('5', '♥', true), miniCard('9', '♥', true), miniCard('2', '♥', true)); // three cards of one suit
 export const artSmallDoubles = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 1), die('r', 1));
 export const artNoSix = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 2), die('r', 3));
 export const artDiceThirteen = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 4), die('c', 5));
