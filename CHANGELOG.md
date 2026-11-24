@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush lobby tile's velvet is sharper on 3x phones
+
+- The Gem Rush lobby tile sits on its 512 px velvet, which was drawn 352 CSS px wide on a 390 px 3x phone: 2.06 device pixels per picture pixel. On a 3x phone the 1024 px copy is used now (1.03). 2x and 1x phones keep the 512 px file, so they are unchanged (2x reads 1.38, the weight trade-off the 512 px choice always made).
+- Weight: a 3x phone's lobby first load grows by 90 KB (1,759 KB to 1,849 KB). The 1x lobby is 1,656 KB, within its 1,680 KB limit, unchanged. The 3x lobby was already over that 1x limit before this change; its own 3x budget is a separate decision.
+- Change: `css/scene.css` (one `min-resolution` rule, its comment), with `tools/playtest/machine-pixels.cjs --route=-` as the check.
+
 ## Art lane: the Gem Rush reel velvet and spin button are sharper on 3x phones
 
 - The spin button on a 3x phone was enlarged 1.61 times across (its 560 px copy is drawn 301 CSS px wide). A 784 px copy, `spin-gem-784.webp` (75 KB), is used from 2.5 device pixels per CSS pixel: 1.15 at 3x. 1x and 2x screens keep the 560 px file (2x reads 1.07, unchanged). The slots first load at 3x is 1,327 KB, budget 1,360 KB.

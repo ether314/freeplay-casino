@@ -411,6 +411,9 @@ html .hl-calls { margin-top: 12px; }
 /* the Gem Rush lobby tile (and Boost's, the same machine) sits on the machine's velvet reel window (art lane, 2026-11-24). It must beat the
    .art.art-slots:not(.art-3d) rule above, hence the extra class. */
 .art.art-slots.art-machine { background: url('../assets/machine/reel-velvet.webp') center / cover, #170c42; }
+/* on a 3x phone the tile is 352 CSS px wide, so the 512 px copy would be enlarged 2.06 times: from 2.5 device pixels per CSS pixel the 1024 px copy is used
+   (art lane, 2026-11-24; tools/playtest/machine-pixels.cjs --route=-: about 1.03 at 3x). A 2x phone keeps the 512 px file (1.38, the weight trade-off) */
+@media (min-resolution: 2.5dppx) { .art.art-slots.art-machine { background-image: url('../assets/machine/reel-velvet-1024.webp'); } }
 
 /* the Roulette tiles' wheel is a Blender render (tools/assets/roulette-wheel.py) in place of the flat CSS wheel: the same size and hover
    spin, with the picture's own hub and a soft drop shadow (art lane, 2026-11-24) */
