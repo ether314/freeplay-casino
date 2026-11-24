@@ -65,7 +65,7 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 188: time the runner's two halves now that it has 42 checks, and split them again if one passes eight minutes.
+- Item 194: re-run the whole-lobby coverage (`feelcover.cjs`) after the new bursts, in batches, and record the result.
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -73,7 +73,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Pachinko ha
 
 ## Checks index (run from the repo root)
 
-One command runs the 42 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 47 quick checks below: `bash tools/playtest/feelall.sh` (exits 1 on any failure). Timed on 2026-11-24: `FEELALL_PART=1` took 6 min 54 s and `FEELALL_PART=2` took 4 min 8 s (21 checks each, all PASS).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -89,10 +89,12 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `lobbybatch.cjs` | `node tools/playtest/lobbybatch.cjs 1 2`, then `2 2` | the whole lobby, in two batches of about 130 routes, each under ten minutes, with no errors (not in the runner: it takes two calls) | about 6 min each |
 | `routetracks.cjs` | `node tools/playtest/routetracks.cjs` | every lobby route starts a music loop, and none starts Velvet Table (the lounge loop) unless it is in the decided list (in the runner: about one minute) | about 1 min |
 | `arcadeburst.cjs` | `node tools/playtest/arcadeburst.cjs` | Lucky Numbers throws a burst of coins on a draw of three or more matches, not on a loss, and not with reduced motion (the draw is forced) | about 30 s |
-| `marbleburst.cjs` | `node tools/playtest/marbleburst.cjs` | the marble race throws a burst of coins when the backed marble (Blue) wins, and a race it loses throws none; races run until one of each (about 20 to 400 s, not in the runner) | 20 to 400 s |
-| `memoryburst.cjs` | `node tools/playtest/memoryburst.cjs` | clearing Gem Pairs throws one burst of coins at the end, none part-way, and the board ends on its result | about 15 s |
-| `bingoline.cjs` | `node tools/playtest/bingoline.cjs` | Bingo's completed line glows and throws a burst of coins, with none before it (the caller runs until a line completes) | about 50 s |
+| `marbleburst.cjs` | `node tools/playtest/marbleburst.cjs` | the marble race throws a burst of coins when the backed marble (Blue) wins, and a race it loses throws none; races run until one of each (three runs: 78 s, 35 s, 46 s; by hand, not in the runner, as its time varies) | 35 to 80 s in the runs so far; up to about 6 min |
+| `memoryburst.cjs` | `node tools/playtest/memoryburst.cjs` (and `REDUCED_MOTION=1`) | clearing Gem Pairs throws one burst of coins at the end, none part-way, and the board ends on its result; reduced motion throws none | about 15 s each |
+| `bingoline.cjs` | `node tools/playtest/bingoline.cjs` (and `REDUCED_MOTION=1`) | Bingo's completed line glows and throws a burst of coins, with none before it (the caller runs until a line completes); reduced motion throws none | about 50 s each |
 | `coinpusherpush.cjs` | `node tools/playtest/coinpusherpush.cjs` | a push of three coins pulses the view (the one coin-pusher cue; not in the runner, see item 187: about one push in a thousand drops) | 1 to 3 min |
+| `lockpickburst.cjs` | `node tools/playtest/lockpickburst.cjs` (and `REDUCED_MOTION=1`) | a Lockpick crack glows and throws ten coins, a wrong guess throws none, and reduced motion throws none (the code is seeded) | about 15 s each |
+| `rapidburst.cjs` | `node tools/playtest/rapidburst.cjs` | ten 3x rounds 200 ms apart throw ten bursts (one each) and leave no coin layer or coin behind after 3.5 s | about 10 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -918,9 +920,37 @@ Open, in order:
     test seam in `js/games/coinpusher.js` (the games lane's file) that lands three coins together, or a plate that pushes more often in a
     test build. The check stays in `tools/playtest/` for a person or a later session; it is not in the runner.
 
-188. OPEN: time the runner's two halves now that it has 42 checks (`FEELALL_PART=1 bash tools/playtest/feelall.sh` and `FEELALL_PART=2`).
-    Check: each half is timed and written in the Checks index. If one passes eight minutes, split the runner again, so each half stays
-    well inside the ten-minute limit of one foreground call.
+188. DONE (2026-11-24): the runner's halves are timed. `FEELALL_PART=1` took 6 min 54 s (21 checks, all PASS) and `FEELALL_PART=2` took
+    4 min 8 s (21 checks, all PASS): 42 in all. Part 1 is under the eight-minute split line, so the runner is not split. The timing is in the
+    Checks index.
+
+189. DONE (2026-11-24): reduced motion throws no coin burst for Gem Pairs or Bingo. `memoryburst.cjs` and `bingoline.cjs` take
+    `REDUCED_MOTION=1`: the board clears (8 pairs) or the line completes, the result shows, and no coins fly (0). Both are in the runner
+    as `memoryreduce` and `bingoreduce`. The normal runs still pass (the Gem Pairs run: ten coins at the end, none at four pairs).
+
+190. DONE (2026-11-24): Lockpick's crack glows and throws the coin burst (free play; points only). `js/minigames/lockpick.js` (the
+    features lane's file, two lines named in the commit): `resultGlow(root, 2, 1)` and `chipBurst(root)` in `end(true)`. The code comes from
+    `Math.random` at Start, so `tools/playtest/lockpickburst.cjs` seeds it (3, 1, 4): a wrong guess first throws none, the right code
+    throws ten coins and glows. Reduced motion: the crack still glows, with no coins (`REDUCED_MOTION=1`). Both in the runner (`lockpick`,
+    `lockpickreduce`).
+
+191. BLOCKED (2026-11-24): a Gem Breaker level clear glows and throws the coin burst. The level clear already plays a chime and the
+    win message (`js/games/gembreaker.js`, `nextLevel`). A check cannot see the ball or the bricks: both are drawn on a canvas and kept in
+    closure variables (`bricks`, the ball's position). Not attempted beyond reading the code. Unblock: a test seam in
+    `js/games/gembreaker.js` (the games lane's file) that reports the bricks left and the ball's position, or a level that starts with
+    one brick. Until then the feel lane leaves Gem Breaker's clear with its chime and message.
+
+192. DONE (2026-11-24): ten 3x store rounds 200 ms apart throw ten bursts, one each (`layersCreated` 10), at most seven layers on the page at
+    once (a burst lasts about 1.6 s), and none left after 3.5 s. `tools/playtest/rapidburst.cjs`; in the runner (47 checks).
+
+193. DONE (2026-11-24): `marbleburst.cjs` ran three times, all PASS, in 78 s (5 races), 35 s (2 races) and 46 s (3 races). The average
+    is about a minute, but the number of races is chance, and the worst case is 25 races (about 6 minutes). The runner's second half already
+    takes about five minutes, so the check stays by hand. The Checks index has its times.
+
+194. OPEN: re-run the whole-lobby coverage (`tools/playtest/feelcover.cjs`, in batches as item 175 does for the smoke test) after the
+    bursts and glows of items 172 to 190. Check: every route the driver plays reports its glow or cue counts, the routes on the EXEMPT
+    list are the same (bingo, coin pusher and pachinko, with their reasons, and Gem Breaker's clear, blocked under item 191), and the
+    result is written under the Smoke runs or the Glow pass section with its date.
 
 ## Changes to goal
 
