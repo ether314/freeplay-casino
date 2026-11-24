@@ -381,6 +381,26 @@ async function main() {
     JSON.stringify({ placed, length: entries.length, max: ledger.HISTORY_MAX, first: entries[0] && entries[0].k, last: entries[entries.length - 1] && entries[entries.length - 1].k }),
   );
 
+  // 18. A save the game wrote loads back unchanged, after the actions a player takes.
+  // The paths where two states differ, so a failing check names the field.
+  function differences(a, b, at = '') {
+    if (a === b) return [];
+    if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null || Array.isArray(a) !== Array.isArray(b)) {
+      return [`${at || 'state'}: ${JSON.stringify(a)} vs ${JSON.stringify(b)}`];
+    }
+    return [...new Set([...Object.keys(a), ...Object.keys(b)])].flatMap((k) => differences(a[k], b[k], at ? `${at}.${k}` : k));
+  }
+  const trip = await loadModule(JSON.stringify({ ...base, xp: 0, week: thisWeek(25) }));
+  trip.placeBet(100);
+  trip.payout(250);
+  trip.recordArcade(pickModule.dailyPickId(TODAY), 40, 12);
+  trip.claimDailyBonus();
+  trip.openChest();
+  trip.claimWeekly(rounds25);
+  const reloaded = (await loadModule(mem.get(KEY))).getState();
+  const diffs = differences(trip.getState(), reloaded);
+  check('a save the game wrote loads back unchanged', diffs.length === 0, diffs.slice(0, 4).join('\n        '));
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }
