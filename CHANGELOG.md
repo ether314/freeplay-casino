@@ -20,6 +20,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - The Two From the Bag tiles showed a coin. The game draws two balls from a bag, so the tiles show three balls (red, blue and red) on the gold tray now.
 - Change: `js/lobby.js` (one new tile function, `artBalls`), `js/main.js` (the two tile bindings), and `tools/playtest/tile-art.cjs` (the check waits for a tile's art to be drawn after the scroll, so a late tile is not reported as NO ART).
 
+## Art lane: the Roll and Flip tiles show a die and a coin
+
+- Roll and Flip rolls one die and flips that many coins. Its tiles showed two dice and no coin; they show a die beside a coin now.
+- Change: `js/lobby.js` (one new tile function, `artDieCoin`) and `js/main.js` (the two tile bindings).
+
 ## Art lane: the Six Again and Roll and Flip tiles show one die
 
 - Six Again and Roll and Flip roll one die, but their tiles drew two. Both pairs of tiles draw one die now.
@@ -2356,6 +2361,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **The target during play:** the Score stat names the perfect score while a game runs: Gem Echo "1 of 204", Gem Dig "0 of 90", High Striker "0 of 150". Checked by `features.cjs` (echo, dig, strike: the Score stat at the start and during the game) and the layout audit (clean across the lobby and 267 game screens).
 - **Top score in the Score stat:** Gem Pairs reads "120 of 120" at the start and "116 of 120" after nine attempts, and Lockpick reads "0 of 100" at the start. The header values scale down on phones so they fit their boxes. Checked by `features.cjs` (memory, lockpick, lockpicklabel, catch: the lives count down) and the layout audit (clean across all 271 screens).
 - **Newest achievement on the lobby card:** the card's progress block names the newest unlock ("Latest: Lucky day."), and nothing before the first unlock. Checked by `features.cjs` (cardlatest) and the layout audit (clean across the lobby and 271 screens).
+- **Lifetime counters in the progress file:** a progress export now carries the lifetime stats (days on the floor, picks claimed, chests and chest XP, rounds and the rest), and an import takes the larger value for each, as it does for XP. Before, these were lost when a file was imported into a new browser. Checked by `features.cjs` (transfer: the counters come back from the file; the export test keeps its exact XP).
 - **The pick bonus on the result:** on a day when Stack Tower is the daily pick, its result says "Today's pick: +10 XP." once; a second game that day does not. Checked by `features.cjs` (stackpick, with the clock set to a pick day) and the layout audit (clean across the lobby and 273 screens).
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).

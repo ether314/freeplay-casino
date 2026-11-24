@@ -167,6 +167,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Lifetime counters in the progress file: the export carries `stats` and the import takes the larger value for each
+  counter (`js/store.js`). Checked by `features.cjs` (transfer). Full check: 473 checks pass after this change. No layout
+  change, so no audit was needed for this one.
 - The pick bonus on the result: Stack Tower's result names "Today's pick: +10 XP." on the day it is the pick
   (`pickNote` in `js/minigames/frame.js`, used in `js/minigames/stack.js`). The other games' results are not changed yet
   (a follow-up if wanted). Checked by `features.cjs` (stackpick) and the layout audit (clean, 273 screens and the lobby).

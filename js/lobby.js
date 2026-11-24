@@ -37,6 +37,9 @@ const ball = (colour) => s('svg', { viewBox: '0 0 100 100', width: 64, height: 6
   s('circle', { cx: 36, cy: 32, r: 11, fill: '#ffffff', opacity: 0.35 }));
 export const artBalls = () => h('div', { class: 'art art-bonus art-balls' }, h('div', { class: 'art-rays' }),
   h('div', { style: 'position:relative;z-index:2;display:flex;gap:8px;align-items:center;' }, [ball('#c4281c'), ball('#1d4fb8'), ball('#c4281c')]));
+// a die and a coin, for Roll and Flip (art lane, 2026-11-24): the game rolls one die and flips that many coins; the tile had two dice and no coin
+export const artDieCoin = () => h('div', { class: 'art art-bonus art-diecoin' }, h('div', { class: 'art-rays' }),
+  h('div', { style: 'position:relative;z-index:2;display:flex;gap:8px;align-items:center;' }, [die('c', 4), sym('coin', 'c')]));
 // the newest games (art lane, 2026-11-23): each tile shows its own game, not the card fan the older card games share
 // four dice, for Six Count (art lane, 2026-11-24): the tile had two dice for a four-dice game
 export const artFourDice = () => h('div', { class: 'art art-dice art-four' }, h('div', { class: 'art-rays' }), h('div', { class: 'die-row' }, [[1, 6], [2, 6], [3, 6], [4, 6]].map(([n, f]) => die('x' + n, f))));
