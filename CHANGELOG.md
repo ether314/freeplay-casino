@@ -3,6 +3,34 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's big win puts a heap of coins on the WIN counter
+
+- On a big win (ten times the bet or more) the WIN counter shows a small heap of gold coins with rubies on top, in its bottom-right corner, rendered in Blender (`tools/assets/gemrush-pile.py`, `assets/machine/coin-pile.webp`). It is kept clear of the amount.
+- Change: `tools/assets/gemrush-pile.py`, `assets/machine/coin-pile.png` and `.webp` (new), `css/scene.css` (the WIN cell's background on a big win), `tools/playtest/gem-rush-machine.cjs` (a check on a forced big win).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 498 screens. A person should look (see `REVIEW.md`).
+## Art lane: the mine that goes off is readable
+
+- On a lost Mines round the mine that went off showed a pink mark on a red-yellow burst, at 2.4:1 (needs 4.5:1). The burst keeps full brightness and its mark takes dark ink, so the mine that ended the round reads at 6.7:1 or more. The other mines still dim with the rest of the finished round.
+- Change: two rules at the end of `css/scene.css` (`.mn-screen .mn-cell.boom`). The result lines were already above 9:1.
+- Checked: `tools/playtest/draws-check.cjs` (new, with the Keno and Lucky Numbers checks): a lost round and a cash-out on Mines at 390 px, with the result lines and the mine marks measured. Not checked: a tablet width.
+
+## Art lane: Keno's hit numbers are readable
+
+- The numbers Keno draws as hits were white on green, at 2.7:1 in the middle of the cell (needs 4.5:1). They take a dark green ink now, the same as the green balls under the board (10:1). The hit cells keep their green.
+- Change: one rule at the end of `css/scene.css` (`.kn-screen .kn-cell.drawn.hit`). Lucky Numbers was measured as well and passes.
+- Checked: `tools/playtest/draws-check.cjs` (new): a Keno round and a Lucky Numbers draw at 390 px, with each drawn number measured against the pixels behind it; contrast on Keno and Lucky Numbers at 390 px passes; the layout audit on both routes is clean. Not checked: a tablet width.
+
+## Art lane: Gem Rush's WIN counter flares when the coins land
+
+- When the last coin of a win lands on the WIN counter, the counter flares once: a short lift and a brighter glow. Off under reduced motion.
+- Change: `js/games/slots.js` (the landed class, set when the last coin lands), `css/motion.css` (the flare and its reduced-motion guard), `tools/playtest/gem-rush-machine.cjs` (the check waits for the flare after a win; the picture checks accept PNG or WebP, since the pictures are now served as WebP).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 496 screens. A person should look (see `REVIEW.md`).
+## Art lane: the Mines tile shows the game's five-by-five board
+
+- The Mines lobby tile drew a three-column grid, but the Mines board is five by five. The tile now shows that board, with six gems and two mines. Mines Boost (new on main) uses the same tile.
+- Change: `artMines` in `js/lobby.js` (the shared lobby file; one function, minimal) and a scoped rule in `css/scene.css`. The lobby and Mines fingerprint baselines were refreshed. The lobby's extra height comes from main's two new boost tiles (Mines Boost and Keno Boost), not from this change.
+- Checked: the Mines and Mines Boost tiles at 390 px against the game's board, the Mines route at 390 px, the contrast audit (clean at 390 and 1280 px), and the layout audit on the lobby and both Mines routes. Not checked: a tablet width.
+
 ## Art lane: Gem Rush's crown win tints the bezel and the WIN counter too
 
 - On a crown wild line win the window bezel flashes violet and gold, and the WIN counter takes a violet glow, so the crown's win is seen across the whole machine. Off under reduced motion.
@@ -1757,6 +1785,11 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Today's pick pill:** the pill on today's pick tile says its XP ("Today's pick · +10 XP") until the day's bonus is in, then "Today's pick · claimed". Checked by `features.cjs` (pickpillstate: the states; at 390 px the pill does not cover the badge) and the layout audit (clean across the lobby and 243 game screens).
 - **Best notes on the Progress page:** the arcade bests on the Progress page carry the Arcade table's notes: Lockpick's guesses, Gem Dig's gems and Quick Draw's milliseconds. Checked by `features.cjs` (progressnotes: 80 Lockpick, 60 Gem Dig and 300 Quick Draw each show their note).
 - **Next in the arcade:** the Arcade page names the next arcade achievement with its fraction ("Next in the arcade: Arcade regular, 0 of 10 games."), moving on as each is earned. Checked by `features.cjs` (arcadenext: a new player is pointed at Arcade regular; ten plays move it to Quick hands).
+- **Latest arcade achievement:** the Arcade page names the newest arcade achievement ("Latest: Perfect memory."), and nothing before the first. Checked by `features.cjs` (latestarcade).
+- **Game names link:** the game names in the Progress page's "Your games" and arcade bests tables link to each game. Checked by `features.cjs` (tablelinks).
+- **Perfect score in the best label:** the overlay header's best reads "120 of 150" for High Striker, "204 of 204" for Gem Echo, "60 of 90" for Gem Dig and "120 of 120" for Gem Pairs, so the goal is in view. Checked by `features.cjs` (the best-survives checks for those four games now expect the label) and the layout audit (clean across the lobby and 247 game screens).
+- **New-best margin:** a new best's heading names the margin over the old one ("New best, +12") in the seven mini-games that have a new-best heading. Checked by `features.cjs` (newbestmargin: recordArcade returns the old best, and the heading gives +12) and the layout audit (clean across the lobby and 247 game screens).
+- **Weekly XP on the lobby card:** the card says how much XP this week's claimed challenges have paid ("This week: +80 XP from challenges."), and +0 in a new week. Checked by `features.cjs` (weekxpcard: two claims of 40 show +80; a new week shows +0) and the layout audit (clean across the lobby and 247 game screens).
 - **Today's pick on the lobby tile:** the tile of today's pick carries a "Today's pick" pill on its picture, top right, so the daily bonus shows in the lobby. Only that tile has it. Checked by `features.cjs` (picktile: only today's pick tile has the pill, and it sits inside the picture) and the layout audit (clean across the lobby and 236 game screens).
 - **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.

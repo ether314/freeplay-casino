@@ -45,11 +45,12 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Default order on the Arcade table.** A "Default order" button clears the Best or Plays sort and puts the rows back in
-      list order. Check: after two clicks on Best, "Default order" restores the first row to Whack-a-Gem and clears aria-sort.
-- [ ] **Achievement XP this week.** The achievements line says how much XP the achievements unlocked this week paid ("20 XP
-      from achievements this week"). Check: seeded unlocks now (10 XP each, first-round and first-win) show that line; a
-      30-day-old unlock adds nothing.
+- [ ] **Chests this week.** The daily chest block says how many chests were opened this week ("3 chests this week"). Check: seeded
+      chest days in this week count three; a chest from last week does not.
+- [ ] **Weekly reward preview.** Each weekly challenge row says what its claim pays before it is met ("Claim 40 XP when
+      met"). Check: a row's button text names its XP both before and after the goal is met.
+- [ ] **Name heading on the Arcade table.** A "Game" heading sorts the rows by name, A to Z and back. Check: after one click
+      the first row is Gem Catch (alphabetically first), and a second click puts Whack-a-Gem first.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -109,9 +110,32 @@ Nothing is blocked.
 
 ## Shipped
 
+- Weekly XP this week: "N XP claimed from weekly challenges this week." in the weekly section, not the lobby card (the card
+  is already full; the weekly section is where the claims are made). From `week.xpClaimed`, added to in `claimWeekly`
+  (`js/store.js`, `js/features/progress.js`). Checked by `features.cjs` (weekxp: a seeded 80 shows; a new week says nothing;
+  a claimed challenge adds its XP)
+- Weekly XP on the lobby card: "This week: +80 XP from challenges." from the claimed challenges' fixed XP
+  (`weekClaimedXp` in `js/features/progress.js`). Checked by `features.cjs` (weekxpcard) and the layout audit (clean,
+  247 game screens and the lobby). Full check: 405 checks pass after this change.
+- Chests this week: "N chests this week." in the daily chest block, from a weekly chest count (`week.chests`, added to in
+  `openChest`) (`chestsWeekLine` in `js/features/progress.js`). Checked by `features.cjs` (chestweek)
+- New-best margin: the new-best heading names the margin ("New best, +12") in seven mini-games. `recordArcade` returns the
+  old best as `previous`; `newBestHeading` in `js/minigames/frame.js`. Checked by `features.cjs` (newbestmargin) and the
+  layout audit (clean, 247 game screens and the lobby). Full check: 401 checks pass after this change.
+- Perfect score in the best label: the overlay header's best reads "120 of 150" (High Striker), "204 of 204" (Gem Echo),
+  "60 of 90" (Gem Dig) and "120 of 120" (Gem Pairs), from `bestLabel` in `js/minigames/frame.js`. Checked by `features.cjs`
+  (the best-survives checks of those four games) and the layout audit (clean, 247 game screens and the lobby). Full check:
+  393 checks pass after this change.
+- Achievement XP this week: "20 XP from achievements this week." under the weekly achievement count (`achievementXpSince`
+  in `js/features/progress.js`). Checked by `features.cjs` (achweekxp: two this week show 20; an old unlock adds nothing)
+- Default order: a button on the Arcade table clears the Best or Plays sort and restores list order (`clearSort` in
+  `js/features/arcade.js`). Checked by `features.cjs` (defaultorder: the first row is Whack-a-Gem; the heading is unsorted)
 - Latest arcade achievement: "Latest: Quick hands." under the Arcade page's next-arcade line, from `latestInGroup`
   (`js/features/achievements.js`, `js/features/arcade.js`). Checked by `features.cjs` (latestarcade: none for a new player;
   a Quick hands unlock shows as Latest)
+- Game names link: the Progress page's "Your games" and arcade bests tables link each game (`js/features/progress.js`).
+  Checked by `features.cjs` (tablelinks). Also steadied the whack score check: it waits briefly for the score, since the
+  score can trail the last tap when many pages run at once. Full check: 396 checks pass after these changes.
 - Next in the arcade: the Arcade page names the next arcade achievement with its fraction (`nextInGroup` in
   `js/features/achievements.js`, `arcadeNextText` in `js/features/arcade.js`). Checked by `features.cjs` (arcadenext).
   Full check: 392 checks pass after this change.

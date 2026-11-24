@@ -51,7 +51,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | Script | Command | What it proves | Time |
 |---|---|---|---|
 | `tracks.cjs` | `node tools/playtest/tracks.cjs` | each dice and card route starts its own loop, and the two loudness lines | about 30 s |
-| `tracks.cjs --all` | `node tools/playtest/tracks.cjs --all` | every loop's mean over one full loop, fresh page, seeded; exits 1 outside 0.2 to 0.35 (the lobby is reported only) | about 8 min, foreground |
+| `tracks.cjs --all` | `TRACKS_PART=1 node tools/playtest/tracks.cjs --all`, then `TRACKS_PART=2` (or without `TRACKS_PART` for all 28) | every loop's mean over one full loop, fresh page, seeded; exits 1 outside 0.2 to 0.35 (the lobby is reported only) | about 4 min a half, foreground |
 | `mutecues.cjs` | `node tools/playtest/mutecues.cjs` | the loop, the chime and the coin rattle are heard with sound on, silent with it off, and logged | about 25 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
@@ -59,6 +59,14 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `climbtick.cjs` | `node tools/playtest/climbtick.cjs` | the crash climb's ticks are rate-limited (at most about 13 in five seconds) | about 15 s |
 | `spinsound.cjs` | `node tools/playtest/spinsound.cjs` | one spin sound per press on the six slot machines | about 20 s |
 | `hovertick.cjs` | `node tools/playtest/hovertick.cjs` | the lobby's hover tick plays once per tile the mouse enters, not on each move | about 10 s |
+| `stopcount.cjs` | `node tools/playtest/stopcount.cjs` | one stop sound per reel after each spin, on the six slot machines | about 40 s |
+| `searchtick.cjs` | `node tools/playtest/searchtick.cjs` | the lobby search box ticks once on focus, not for each letter | about 10 s |
+| `stackdrop.cjs` | `node tools/playtest/stackdrop.cjs` | each Space press on the stack route drops one block with one sound; a held key adds none | about 10 s |
+| `bigwin.cjs` | `node tools/playtest/bigwin.cjs` | a 10x round shows BIG WIN and a 30x round MEGA WIN, each once, with one fanfare | about 15 s |
+| `plinkocoins.cjs` | `node tools/playtest/plinkocoins.cjs` | on the plinko route a five-times round plays one coin cue and a four-times round none | about 10 s |
+| `roundglow.cjs` | `node tools/playtest/roundglow.cjs` | a push shows no glow or banner; a loss glows the view once; a small win glows once and no banner | about 15 s |
+| `dailycoins.cjs` | `node tools/playtest/dailycoins.cjs` | the daily tokens COLLECT plays one coin shower and the button goes | about 10 s |
+| `quietchime.cjs` | `node tools/playtest/quietchime.cjs` | with quiet toasts on, an achievement unlock plays no chime and shows no toast; with them off, one each | about 15 s |
 | `eqbars.cjs` | `node tools/playtest/eqbars.cjs` | the Sound button's bars move with the output level while sound is on, and hold still with it off | about 10 s |
 | `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
 | `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
@@ -620,15 +628,37 @@ Open, in order:
 125. DONE (2026-11-23): the crash climb's ticks are rate-limited. `tools/playtest/climbtick.cjs` bets on the crash route and counts `tick` for
     five seconds: 2 ticks. The check proves the cap (at most 13 in five seconds); a round that crashes early would also give few ticks, so
     it does not prove a steady climb.
-126. OPEN: split the loudness guard so each half runs in the foreground. `tools/playtest/tracks.cjs --all` takes about eight minutes for 28
-    loops, close to the ten-minute limit. Add `TRACKS_PART=1` and `TRACKS_PART=2` (the first and second half of `TRACK_DEFS`), so each takes
-    about four minutes. Check: the two halves together list all 28 loops once each, and the full `--all` still works.
-127. DONE (2026-11-23): one spin sound per spin on the slot machines. `tools/playtest/spinsound.cjs` presses Spin once on each of six machines
-    (slots, slotsboost, vaultrush, vaultboost, gem3d, gemhd) and counts the `spin` calls in the sound log 300 ms later: one each. It does not
-    count a spin on a stopped reel; the stop sound is `stop`, separate.
+126. DONE (2026-11-23): the loudness guard runs in two foreground halves. `TRACKS_PART=1 node tools/playtest/tracks.cjs --all` (14 loops, 4 min 11 s)
+    and `TRACKS_PART=2` (14 loops): together the 28 loops, each once. Half 2 put Pattern Dice at 0.351, on the band's edge; its gain is now 1.25
+    (0.311 on the next run). Both halves pass.
+129. DONE (2026-11-23): one stop sound per reel. `tools/playtest/stopcount.cjs` spins each of the six slot machines once and counts the stop calls
+    after the spin settles: five on each, matching the five reels (the `.reel` elements on the two 2D machines; the slot kit's five on the four
+    machines that draw their reels on a canvas, recorded as `kit`).
 
-128. DONE (2026-11-23): the lobby's hover tick fires once per tile entered. `tools/playtest/hovertick.cjs` moves the mouse across three tiles (three
-    ticks) and then within the last one (none). The tiles sit below the first screen, so the check scrolls each into view first.
+130. DONE (2026-11-23): the search box ticks once on focus. `tools/playtest/searchtick.cjs` focuses `.game-search` (one tick) and types three
+    letters (none more).
+
+131. DONE (2026-11-23): a stack drop makes one sound per press. `tools/playtest/stackdrop.cjs`: three Space presses give three drops; a held
+    key gives one (its first press), and its auto-repeats none.
+132. DONE (2026-11-23): a big win is announced once. `tools/playtest/bigwin.cjs` runs a round through the store (`placeBet`, `payout`,
+    `finishRound`; amounts are in cents, so a bet of 500 is 5.00): a 10x return shows BIG WIN, a 30x return shows MEGA WIN, and each plays one
+    `big` fanfare and shows one banner.
+133. DONE (2026-11-23): the plinko cue plays once at five times the stake. `tools/playtest/plinkocoins.cjs` runs two store rounds on `#/plinko`: five
+    times the stake gives one `coins` call, four times gives none.
+
+134. DONE (2026-11-23): the big-win banner and its fanfare under reduced motion. `tools/playtest/bigwin.cjs` with `REDUCED_MOTION=1`: BIG WIN and
+    MEGA WIN each show one banner and play one `big` fanfare, the same as with motion on.
+135. DONE (2026-11-23): a push shows nothing. `tools/playtest/roundglow.cjs`: a store round back at its stake gives no glow and no banner.
+136. DONE (2026-11-23): a loss glows the view once. The same check: nothing back gives one `fx-lose` and no banner.
+137. DONE (2026-11-23): a small win glows once and stays quiet. The same check: 1.5 times the stake gives one `fx-win`, no banner. The first
+    version counted the view's mutation records and read two glows for one add; the check now counts the real `add` calls to the view's class list.
+138. DONE (2026-11-23): quiet toasts silence the achievement chime. `tools/playtest/quietchime.cjs`: a first round unlocks two achievements; with
+    quiet toasts off that gives two toasts and two chimes, with them on none of either.
+
+139. DONE (2026-11-23): the daily claim plays one coin shower. `tools/playtest/dailycoins.cjs` seeds an old claim date and an empty purse (a fresh
+    profile has already collected today), clicks COLLECT once, and counts one `coins` call; the button is gone afterwards. The click is
+    dispatched from the page: a pointer click timed out in Playwright's stability wait, while the element is on top at its centre (checked),
+    so this is the test's wait, not a covered button.
 
 ## Changes to goal
 

@@ -105,7 +105,7 @@ const scenarios = {
       const up = page.locator('.wg-hole.up');
       for (let i = 0, n = await up.count(); i < n; i++) await up.nth(i).click({ timeout: 300, force: true }).catch(() => {});
       await page.waitForTimeout(80);
-      if (await page.locator('.mg-overlay:not([hidden]) h3', { hasText: /Time!|New best!/ }).count()) break;
+      if (await page.locator('.mg-overlay:not([hidden]) h3', { hasText: /Time!|New best/ }).count()) break;
     }
     const text = await overlayText(page);
     const score = Number((text.match(/scored (\d+)/) || [])[1] ?? -1);
@@ -152,7 +152,7 @@ const scenarios = {
     t.check('Sharp eyes unlocked', !!st.achievements['match-100']);
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(400);
-    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === '120');
+    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === '120 of 120');
   },
 
   async reaction(t) {
@@ -835,6 +835,64 @@ const scenarios = {
     t.check('the arcade unlock shows as Latest', ((await seeded.locator('.arcade-latest').textContent()) || '').trim() === 'Latest: Quick hands.', await seeded.locator('.arcade-latest').textContent());
   },
 
+  async defaultorder(t) {
+    // Two clicks on Best sort it; Default order puts the rows back in list order and clears the headings' aria-sort.
+    const page = await t.page({ seed: { arcade: { best: { memory: 300, whack: 42 }, plays: 2, counts: { memory: 1, whack: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    await page.locator('button.arcade-sort[data-key="best"]').click();
+    await page.locator('button.arcade-sort[data-key="best"]').click();
+    await page.locator('button.arcade-default').click();
+    await page.waitForTimeout(200);
+    const first = await page.locator('.pg-arcade tbody tr').first().getAttribute('data-id');
+    t.check('Default order puts Whack-a-Gem back first', first === 'whack', String(first));
+    t.check('the Best heading no longer says it is sorted', (await page.locator('th[data-sort="best"]').getAttribute('aria-sort')) === 'none');
+  },
+
+  async achweekxp(t) {
+    // Achievement XP this week: two unlocked now (10 XP each) show "20 XP from achievements this week."; an old unlock adds nothing.
+    const page = await t.page({ seed: { achievements: { 'first-round': Date.now(), 'first-win': Date.now(), 'big-hit': Date.now() - 30 * 86400000 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-ach-week-xp').textContent()) || '').trim();
+    t.check('two this week at 10 XP each, and an old unlock adds nothing', line === '20 XP from achievements this week.', line);
+  },
+
+  async chestweek(t) {
+    // Chests opened this week are counted on their own: three show "3 chests this week."; a new week shows nothing.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, chests: 3, games: [], plays: {}, claimed: [] } } });
+    await open(page, t.base, '#/progress');
+    t.check('three chests this week show "3 chests this week."', ((await page.locator('.pg-chests-week').textContent()) || '').trim() === '3 chests this week.', await page.locator('.pg-chests-week').textContent());
+    const fresh = await t.page({});
+    await open(fresh, t.base, '#/progress');
+    t.check('a new week shows nothing', ((await fresh.locator('.pg-chests-week').textContent()) || '').trim() === '');
+    await fresh.locator('.pg-chest-open').click();
+    await fresh.waitForTimeout(200);
+    t.check('opening a chest counts it this week', ((await fresh.locator('.pg-chests-week').textContent()) || '').trim() === '1 chest this week.', await fresh.locator('.pg-chests-week').textContent());
+  },
+
+  async weekxp(t) {
+    // The weekly section says how much XP the weekly challenges have paid this week; a new week says nothing.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, xpClaimed: 80, games: [], plays: {}, claimed: [] } } });
+    await open(page, t.base, '#/progress');
+    t.check('80 XP claimed this week shows on the weekly section', ((await page.locator('.pg-week-xp').textContent()) || '').trim() === '80 XP claimed from weekly challenges this week.', await page.locator('.pg-week-xp').textContent());
+    const fresh = await t.page({});
+    await open(fresh, t.base, '#/progress');
+    t.check('a new week says nothing', ((await fresh.locator('.pg-week-xp').textContent()) || '').trim() === '');
+    // Claiming a met weekly challenge adds its XP to this week's total.
+    const met = await t.page({ seed: { week: { start: W.weekStart(), rounds: 1000, payouts: 0, wagered: 0, xpClaimed: 0, games: [], plays: {}, claimed: [] } } });
+    await open(met, t.base, '#/progress');
+    const paid = await met.evaluate(async () => {
+      const w = await import('/js/features/weekly.js');
+      const st = await import('/js/store.js');
+      const c = w.challengesFor(st.getState().week.start).find((x) => x.key === 'rounds');
+      return st.claimWeekly(c);
+    });
+    await met.reload({ waitUntil: 'load' });
+    await met.waitForTimeout(300);
+    t.check('claiming a met challenge adds its XP to the week', ((await met.locator('.pg-week-xp').textContent()) || '').trim() === `${paid} XP claimed from weekly challenges this week.` && paid > 0, `${paid}: ${await met.locator('.pg-week-xp').textContent()}`);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -901,7 +959,7 @@ const scenarios = {
       t.check('best saved, XP and no token change', st.arcade.best.echo === 204 && st.xp > 0 && st.balance === 10000, JSON.stringify({ best: st.arcade.best.echo, xp: st.xp, balance: st.balance }));
       await page.reload({ waitUntil: 'load' });
       await page.waitForTimeout(400);
-      t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === '204');
+      t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === '204 of 204');
     }
 
     // 2. A wrong tap ends the game at once, and the points so far are kept.
@@ -959,7 +1017,7 @@ const scenarios = {
     t.check('best saved, XP and no token change', st.arcade.best.strike === total && st.xp > 0 && st.balance === 10000, JSON.stringify({ best: st.arcade.best.strike, total, xp: st.xp, balance: st.balance }));
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(400);
-    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String(total));
+    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === `${total} of 150`);
   },
 
   async lockpick(t) {
@@ -1279,7 +1337,7 @@ const scenarios = {
     t.check('best saved, XP and no token change', st.arcade.best.dig === found * 30 && st.xp > 0 && st.balance === 10000, JSON.stringify({ best: st.arcade.best.dig, found, xp: st.xp, balance: st.balance }));
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(400);
-    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String(found * 30));
+    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === `${found * 30} of 90`);
   },
 
   async dailypick(t) {
@@ -1678,6 +1736,38 @@ const scenarios = {
     t.check('ten plays move it on to Quick hands, 0 of 30 points', (await line(played)) === 'Next in the arcade: Quick hands, 0 of 30 points.', await line(played));
   },
 
+  async tablelinks(t) {
+    // The Progress page's tables name each game with a link to it: Your games (table games) and the arcade bests.
+    const page = await t.page({ seed: { games: { dice: { rounds: 5, wagered: 1000, won: 500, biggest: 300 } }, arcade: { best: { whack: 42 }, plays: 1, counts: { whack: 1 } } } });
+    await open(page, t.base, '#/progress');
+    const diceHref = await page.locator('.pg-games tbody a').first().getAttribute('href');
+    t.check('the Your games row for dice links to it', diceHref === '#/dice', String(diceHref));
+    const whackHref = await page.locator('.pg-bests tbody a', { hasText: 'Whack-a-Gem' }).first().getAttribute('href');
+    t.check('the arcade bests row for Whack-a-Gem links to it', whackHref === '#/whack', String(whackHref));
+  },
+
+  async newbestmargin(t) {
+    // A new best names the margin over the old one. recordArcade returns the old best; the heading helper adds the difference.
+    const page = await t.page({ seed: { arcade: { best: { whack: 40 }, plays: 1, counts: { whack: 1 } } } });
+    await open(page, t.base, '#/');
+    const r = await page.evaluate(async () => { const m = await import('/js/store.js'); return m.recordArcade('whack', 52, 10); });
+    t.check('recordArcade returns the old best', r.previous === 40 && r.newBest === true, JSON.stringify({ previous: r.previous, newBest: r.newBest }));
+    const heading = await page.evaluate(async (res) => { const f = await import('/js/minigames/frame.js'); return f.newBestHeading(res, 52); }, r);
+    t.check('the heading names the margin: "New best, +12"', heading === 'New best, +12', heading);
+  },
+
+  async weekxpcard(t) {
+    // The lobby card says how much XP this week's claimed challenges have paid: two claims of 40 and 40 make +80; a new week +0.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, games: [], claimed: ['rounds25', 'payouts5'] } } });
+    await open(page, t.base, '#/');
+    const line = async (p) => ((await p.locator('.pg-week-xp').textContent()) || '').trim();
+    t.check('two claims this week show +80 XP on the card', (await line(page)) === 'This week: +80 XP from challenges.', await line(page));
+    const fresh = await t.page({ seed: { week: { start: W.weekStart(new Date(Date.now() - 8 * 864e5)), rounds: 0, payouts: 0, wagered: 0, games: [], claimed: ['rounds25'] } } });
+    await open(fresh, t.base, '#/');
+    t.check('a new week shows +0 XP', (await line(fresh)) === 'This week: +0 XP from challenges.', await line(fresh));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
@@ -1779,6 +1869,8 @@ const scenarios = {
       for (let i = 0, n = await up.count(); i < n; i++) await up.nth(i).tap({ timeout: 300, force: true }).then(() => taps++).catch(() => {});
       await page.waitForTimeout(60);
     }
+    // The score can trail the last tap by a frame when many pages run at once, so wait briefly for it.
+    await page.waitForFunction(() => Number(document.querySelector('.mg-score')?.textContent) > 0, null, { timeout: 3000 }).catch(() => {});
     t.check('whack: taps score', taps > 0 && Number(await page.locator('.mg-score').textContent()) !== 0, `taps=${taps}`);
 
     await open(page, t.base, '#/stack');

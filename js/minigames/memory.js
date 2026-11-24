@@ -2,7 +2,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame } from './frame.js';
+import { frame, bestLabel, newBestHeading } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'memory';
@@ -30,7 +30,7 @@ export function mount(root, ctx) {
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
-  fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
+  fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, top);
   fr.time.textContent = '';
 
   const grid = h('div', { class: 'gp-grid' });
@@ -111,8 +111,8 @@ export function mount(root, ctx) {
     const r = store.recordArcade(ID, score, xp);
     cue.finish(true);
     if (r.newBest) cue.best();
-    fr.best.textContent = String(r.best);
-    const heading = r.newBest && score > 0 ? 'New best!' : 'All pairs found';
+    fr.best.textContent = bestLabel(r.best, top);
+    const heading = r.newBest && score > 0 ? newBestHeading(r, score) : 'All pairs found';
     later(() => {
       fr.show(heading, `You found every pair in ${attempts} attempts: ${score} points and ${xp} XP.`, [
         { label: 'Play again', primary: true, onClick: start },

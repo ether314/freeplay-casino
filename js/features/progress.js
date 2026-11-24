@@ -3,7 +3,7 @@
 import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
 import { ACHIEVEMENTS, achievementCount, achievementProgress, groupCounts } from './achievements.js';
-import { challengesFor, daysLeftInWeek, nextWeekStart, weekStart, weekValue } from './weekly.js';
+import { WEEKLY_POOL, challengesFor, daysLeftInWeek, nextWeekStart, weekStart, weekValue } from './weekly.js';
 import { levelTitle } from './levels.js';
 import { dailyPickId, PICK_XP } from './pick.js';
 import { bestNote } from './arcade.js';
@@ -69,6 +69,12 @@ export function lastChestLine(day) {
   return `Last opened ${months[m - 1]} ${d}.`;
 }
 
+/** "3 chests this week." or '' when none were opened this week. Pure. */
+export function chestsWeekLine(n) {
+  if (!n) return '';
+  return `${n} ${n === 1 ? 'chest' : 'chests'} this week.`;
+}
+
 function chestsLine(n) {
   return n === 1 ? '1 chest opened so far.' : `${n} chests opened so far.`;
 }
@@ -82,6 +88,11 @@ function picksLine(n) {
 export function resetText(day) {
   const [y, m, d] = day.split('-').map(Number);
   return `New challenges ${new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}.`;
+}
+
+function achievementsWeekXpLine(unlocked) {
+  const xp = achievementXpSince(unlocked, weekStart());
+  return xp ? `${xp} XP from achievements this week.` : '';
 }
 
 function achievementsWeekLine(unlocked) {
@@ -115,11 +126,14 @@ function weeklySection() {
   });
   const w = store.getState().week;
   const resetLine = h('p', { class: 'pg-week-reset small', text: resetText(nextWeekStart()) });
+  const weekXp = w.xpClaimed || 0;
+  const weekXpLine = h('p', { class: 'pg-week-xp small', text: weekXp ? `${weekXp} XP claimed from weekly challenges this week.` : '' });
   const glance = h('p', { class: 'pg-week-line small', text: `This week so far: ${w.rounds} table rounds, ${fmt(w.wagered)} wagered, ${w.payouts} payouts.` });
   const weekGames = (w.games || []).length;
   const weekGamesLine = h('p', { class: 'pg-week-games small', text: weekGames ? `${weekGames} ${weekGames === 1 ? 'mini-game' : 'mini-games'} played this week.` : '' });
   return h('section', { class: 'pg-weekly', 'aria-label': "This week's challenges" },
     glance,
+    weekXpLine,
     resetLine,
     weekGamesLine,
     h('h3', { class: 'pg-h3', text: "This week's challenges" }),
@@ -151,6 +165,13 @@ function dailyLine() {
 }
 
 /** XP the unlocked achievements pay, from their definitions. Pure. */
+/** XP the achievements unlocked on or after the YYYY-MM-DD `start` paid. Pure. */
+export function achievementXpSince(unlocked, start, defs = ACHIEVEMENTS) {
+  const [y, m, d] = start.split('-').map(Number);
+  const from = new Date(y, m - 1, d).getTime();
+  return defs.filter((a) => (unlocked || {})[a.id] >= from).reduce((sum, a) => sum + a.xp, 0);
+}
+
 /** How many achievements were unlocked on or after the YYYY-MM-DD `start` (local midnight). Pure. */
 export function achievementsSince(unlocked, start) {
   const [y, m, d] = start.split('-').map(Number);
@@ -166,6 +187,11 @@ export function achievementXp(unlocked, defs = ACHIEVEMENTS) {
 export function mostPlayed(counts) {
   const ids = Object.keys(counts || {}).filter((id) => counts[id] > 0);
   return ids.sort((a, b) => counts[b] - counts[a])[0] ?? null;
+}
+
+/** XP this week's claimed challenges have paid: each claim pays its challenge's fixed XP. Pure given the saved week. */
+export function weekClaimedXp(week) {
+  return WEEKLY_POOL.filter((c) => (week.claimed || []).includes(c.id)).reduce((sum, c) => sum + c.xp, 0);
 }
 
 /** How many of this week's challenges are met and not yet claimed. Pure given the saved week. */
@@ -188,6 +214,7 @@ export function progressCard() {
   const nextLine = h('p', { class: 'pg-next small' });
   const xpLine = h('p', { class: 'muted small' });
   const readyLine = h('p', { class: 'pg-ready small' });
+  const weekXpLine = h('p', { class: 'muted small pg-week-xp' });
   const mostLine = h('p', { class: 'pg-most small' });
   const chestLine = h('p', { class: 'pg-chest-card small' });
   const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
@@ -201,6 +228,7 @@ export function progressCard() {
     const ready = readyWeekly(st.week);
     readyLine.textContent = ready ? `${ready} weekly challenge${ready > 1 ? 's' : ''} ready to claim` : '';
     readyLine.hidden = !ready;
+    weekXpLine.textContent = `This week: +${weekClaimedXp(st.week)} XP from challenges.`;
     const top = mostPlayed(st.arcade.counts);
     mostLine.textContent = top ? `Most played: ${GAME_NAMES[top] || top} · ${st.arcade.counts[top]} ${st.arcade.counts[top] === 1 ? 'play' : 'plays'}` : '';
     mostLine.hidden = !top;
@@ -230,6 +258,7 @@ export function progressCard() {
     h('div', { class: 'pg-bar', role: 'presentation' }, bar),
     xpLine,
     readyLine,
+    weekXpLine,
     mostLine,
     chestLine,
     line,
@@ -309,7 +338,7 @@ export function mount(root, ctx) {
       return h(
         'tr',
         {},
-        h('td', { text: ctx.games.find((x) => x.id === g.id)?.name ?? g.id }),
+        h('td', {}, h('a', { href: '#/' + g.id, text: ctx.games.find((x) => x.id === g.id)?.name ?? g.id })),
         h('td', { class: 'num', text: String(g.rounds) }),
         h('td', { class: 'num ' + (net > 0 ? 'up' : net < 0 ? 'down' : ''), text: fmtSigned(net) }),
         h('td', { class: 'num', text: fmt(g.biggest) }),
@@ -357,6 +386,7 @@ export function mount(root, ctx) {
           }),
           h('p', { class: 'muted small', text: 'XP only, once a day. It never adds dollar tokens.' }),
           h('p', { class: 'muted small pg-chests-opened', text: chestsLine(st.stats.chests || 0) }),
+          h('p', { class: 'muted small pg-chests-week', text: chestsWeekLine(st.week.chests || 0) }),
           h('p', { class: 'muted small pg-chest-last', text: lastChestLine(st.chestDay) }),
           h('p', { class: 'muted small pg-chest-xp', text: `Chests have paid ${st.stats.chestXp || 0} XP.` }),
         ),
@@ -368,6 +398,7 @@ export function mount(root, ctx) {
       h('p', { class: 'muted small pg-ach-groups', text: groupCounts(st.achievements).map((g) => `${g.name} ${g.got} of ${g.total}`).join(' · ') }),
       h('p', { class: 'muted small pg-ach-xp', text: `${achievementXp(st.achievements)} XP from achievements` }),
       h('p', { class: 'muted small pg-ach-week', text: achievementsWeekLine(st.achievements) }),
+      h('p', { class: 'muted small pg-ach-week-xp', text: achievementsWeekXpLine(st.achievements) }),
       h(
         'div',
         { class: 'pg-recent' },
@@ -396,7 +427,7 @@ export function mount(root, ctx) {
             {},
             ARCADE_IDS.map((id) => {
               const best = st.arcade.best[id];
-              return h('tr', {}, h('td', { text: GAME_NAMES[id] }), h('td', { text: best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}${bestNote(id, best)}` }), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
+              return h('tr', {}, h('td', {}, h('a', { href: '#/' + id, text: GAME_NAMES[id] })), h('td', { text: best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}${bestNote(id, best)}` }), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
             }),
           ),
         ),
