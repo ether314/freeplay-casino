@@ -8,6 +8,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On a big win (ten times the bet or more) the WIN counter shows a small heap of gold coins with rubies on top, in its bottom-right corner, rendered in Blender (`tools/assets/gemrush-pile.py`, `assets/machine/coin-pile.webp`). It is kept clear of the amount.
 - Change: `tools/assets/gemrush-pile.py`, `assets/machine/coin-pile.png` and `.webp` (new), `css/scene.css` (the WIN cell's background on a big win), `tools/playtest/gem-rush-machine.cjs` (a check on a forced big win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 498 screens. A person should look (see `REVIEW.md`).
+## Art lane: a finished round keeps its results bright
+
+- The disabled fade (half opacity) dimmed the results of a finished round: the lost mines and the safe gems on Mines, and the drawn numbers on Lucky Numbers, at 2.0 to 2.9:1. Those cells now keep full brightness, and the Mines safe gem takes the dark green ink the Keno hits use (5.9:1 at 390 px). The unrevealed and open cells stay dimmed as inactive, which WCAG exempts.
+- Change: three rules at the end of `css/scene.css` (`.mn-screen .mn-cell.mine, .mn-screen .mn-cell.safe`, `.lt-panel .lt-num.drawn:not(.on)`, `.mn-screen .mn-cell.safe .mn-gem`).
+- Checked: `tools/playtest/draws-check.cjs` (new measurement, which blends faded text with the panel behind it) at 390 and 1280 px, on Mines, Mines Boost, Keno and Lucky Numbers. Not checked: a tablet width.
+
 ## Art lane: the mine that goes off is readable
 
 - On a lost Mines round the mine that went off showed a pink mark on a red-yellow burst, at 2.4:1 (needs 4.5:1). The burst keeps full brightness and its mark takes dark ink, so the mine that ended the round reads at 6.7:1 or more. The other mines still dim with the rest of the finished round.
@@ -1825,6 +1831,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Chest week:** an achievement (30 XP) for opening five daily chests in one week, with its count on the Progress page ("4 of 5 chests"). Checked by `features.cjs` (chestweek: five unlock it; four do not and show the fraction).
 - **Arcade group count:** the Arcade page gives the arcade achievements' count ("Arcade 3 of 15 achievements."), the same count as the Progress page's groups line. Checked by `features.cjs` (arcadegroup: three arcade unlocks show it).
 - **Chests this week on the card:** the lobby card's chest line adds this week's count ("Chest waiting: 10 to 50 XP · 3 this week"), and nothing when there are none. Checked by `features.cjs` (chestcardweek) and the layout audit (clean across the lobby and 249 game screens).
+- **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Today's pick on the lobby tile:** the tile of today's pick carries a "Today's pick" pill on its picture, top right, so the daily bonus shows in the lobby. Only that tile has it. Checked by `features.cjs` (picktile: only today's pick tile has the pill, and it sits inside the picture) and the layout audit (clean across the lobby and 236 game screens).
 - **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
