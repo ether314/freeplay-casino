@@ -181,6 +181,9 @@ server.listen(0, '127.0.0.1', async () => {
     check(haloed > 0, `a winning crown shows the haloed picture (${haloed} cells)`);
     const crownTint = await page.evaluate(() => ({ cls: document.querySelector('.machine-gem-rush .cabinet')?.classList.contains('crown-win') ?? false, anim: getComputedStyle(document.querySelector('.machine-gem-rush .cabinet .plaque')).animationName }));
     check(crownTint.cls && crownTint.anim === 'gr-halo-crown', `a crown line win tints the plaque halo (animation: ${crownTint.anim})`);
+    const crownRest = await page.evaluate(() => ({ bezel: getComputedStyle(document.querySelector('.machine-gem-rush .frame'), '::after').animationName, win: getComputedStyle(document.querySelector('.machine-gem-rush .hud-cell.win')).boxShadow }));
+    check(crownRest.bezel === 'gr-bezel-crown', `a crown line win tints the window bezel (animation: ${crownRest.bezel})`);
+    check(crownRest.win.includes('200, 150, 255'), 'a crown line win gives the WIN counter a violet glow');
 
     // 2f. the star scatter: three stars across the first three drums on the middle line pay anywhere, and the winning stars show the burst
     const starStops = await page.evaluate(async () => {
