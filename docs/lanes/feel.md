@@ -65,7 +65,7 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 191: a Gem Breaker level clear glows and throws the coin burst (the chime and the win message already play).
+- Item 193: measure `marbleburst.cjs` over three runs (its time and pass rate), then decide whether it joins the runner.
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -73,7 +73,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Pachinko ha
 
 ## Checks index (run from the repo root)
 
-One command runs the 46 quick checks below: `bash tools/playtest/feelall.sh` (exits 1 on any failure). Timed on 2026-11-24: `FEELALL_PART=1` took 6 min 54 s and `FEELALL_PART=2` took 4 min 8 s (21 checks each, all PASS).
+One command runs the 47 quick checks below: `bash tools/playtest/feelall.sh` (exits 1 on any failure). Timed on 2026-11-24: `FEELALL_PART=1` took 6 min 54 s and `FEELALL_PART=2` took 4 min 8 s (21 checks each, all PASS).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -94,6 +94,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `bingoline.cjs` | `node tools/playtest/bingoline.cjs` (and `REDUCED_MOTION=1`) | Bingo's completed line glows and throws a burst of coins, with none before it (the caller runs until a line completes); reduced motion throws none | about 50 s each |
 | `coinpusherpush.cjs` | `node tools/playtest/coinpusherpush.cjs` | a push of three coins pulses the view (the one coin-pusher cue; not in the runner, see item 187: about one push in a thousand drops) | 1 to 3 min |
 | `lockpickburst.cjs` | `node tools/playtest/lockpickburst.cjs` (and `REDUCED_MOTION=1`) | a Lockpick crack glows and throws ten coins, a wrong guess throws none, and reduced motion throws none (the code is seeded) | about 15 s each |
+| `rapidburst.cjs` | `node tools/playtest/rapidburst.cjs` | ten 3x rounds 200 ms apart throw ten bursts (one each) and leave no coin layer or coin behind after 3.5 s | about 10 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -933,10 +934,18 @@ Open, in order:
     throws ten coins and glows. Reduced motion: the crack still glows, with no coins (`REDUCED_MOTION=1`). Both in the runner (`lockpick`,
     `lockpickreduce`).
 
-191. OPEN: a Gem Breaker level clear glows and throws the coin burst. The level clear already plays a chime and the win message
-    (`js/games/gembreaker.js`, `nextLevel`); nothing glows and nothing throws. Check: a new `tools/playtest/gembreakerclear.cjs` plays until
-    a level clears (the paddle follows the ball with the arrow keys; up to two minutes), and the burst (ten coins) and the glow appear once
-    per clear, with none before it. Reduced motion throws none.
+191. BLOCKED (2026-11-24): a Gem Breaker level clear glows and throws the coin burst. The level clear already plays a chime and the
+    win message (`js/games/gembreaker.js`, `nextLevel`). A check cannot see the ball or the bricks: both are drawn on a canvas and kept in
+    closure variables (`bricks`, the ball's position). Not attempted beyond reading the code. Unblock: a test seam in
+    `js/games/gembreaker.js` (the games lane's file) that reports the bricks left and the ball's position, or a level that starts with
+    one brick. Until then the feel lane leaves Gem Breaker's clear with its chime and message.
+
+192. DONE (2026-11-24): ten 3x store rounds 200 ms apart throw ten bursts, one each (`layersCreated` 10), at most seven layers on the page at
+    once (a burst lasts about 1.6 s), and none left after 3.5 s. `tools/playtest/rapidburst.cjs`; in the runner (47 checks).
+
+193. OPEN: measure `tools/playtest/marbleburst.cjs` over three runs: its time (a race is about 15 seconds, and the check stops at one win
+    and one loss, so 20 to 400 seconds) and its pass rate. The check is slow and depends on chance, so the result decides whether it joins
+    the runner (only if it is reliable and under a minute on average) or stays by hand, with the time in the Checks index.
 
 ## Changes to goal
 
