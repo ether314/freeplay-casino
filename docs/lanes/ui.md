@@ -626,6 +626,17 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    of each control (its border) is measured against the background behind it. A border under 3:1 (WCAG 1.4.11) is printed; a fix is a border colour in
    `css/app.css` on the lane's own selectors, and the ratios before and after are written here.
 
+## Section 112 backlog (2026-11-24: three checks the lane has not run: the bet buttons' edges against the felt (the follow-up from section 111), the reflow at 200% zoom (a 640 px wide page), and whether a focused control can sit under the sticky top bar; take them in order)
+
+1. **The bet and action buttons have a visible edge against the felt.** Check, as written: on Dice and Blackjack at 390 px, the rendered pixels around each
+   visible button are sampled at several points along its edge (not one), and the lowest ratio between the button's fill at the edge and the background just
+   outside it is recorded. Under 3:1 (WCAG 1.4.11) is printed; a fix is a border colour on the lane's own selectors in `css/app.css`.
+2. **Reflow at 200% zoom.** Check, as written: a 640 px wide page (what a 320 px phone shows at 200% zoom) on every route has no sideways scroll; each route
+   that does is printed and recorded here, and the fix goes into `css/app.css` if it is a few pixels.
+3. **A focused control is not hidden under the sticky top bar.** Check, as written: on every route at 390 by 844 px, the controls are tabbed through in
+   order, and for each one that is scrolled into view (`scrollIntoView({ block: 'center' })`) its top edge must sit below the sticky top bar's bottom edge.
+   A control hidden under the bar is printed; a fix is a `scroll-margin-top` on the lane's own selectors, or a tighter bar, and the count is written here.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1143,6 +1154,7 @@ already walked.
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 111 closed (shipped as a12ccc1). Section 112 written (bet-button edges, reflow at 640 px, focus not hidden under the sticky top bar). Starting item 3.
 - 2026-11-24: Section 111 done: text spacing 0 of 260 routes clip or scroll (no change); reduced motion stops the Spin's idle glow (Vault Rush 8 to 3, the rest are the art lane's canvases); control edges measured roughly at about 1:1 on the chips, which are named by their text (no change; the bet buttons are a follow-up). Section 112 next.
 - five-hour figure: not visible (this session has no usage display for the five-hour window; it works as usual and stops at 98% only once the figure is visible).
 - 2026-11-24: Section 110 closed (shipped as 95fae95). Section 111 written (text spacing, reel animation under reduced motion, control edges). The full audit is running after the focus and live-region changes.
