@@ -16,6 +16,8 @@ const args = process.argv.slice(2);
 const flag = (n, d) => (args.find((a) => a.startsWith(`--${n}=`)) || `--${n}=${d}`).slice(n.length + 3);
 const out = path.resolve(flag('out', path.join(os.tmpdir(), 'freeplay-draws')));
 const width = +flag('width', 390);
+// the unrevealed or open cells of a finished round or draw are inactive (disabled): WCAG 1.4.3 exempts text in an inactive component, so they are reported and not failed
+const INACTIVE = new Set(['.lt-num:not(.on):not(.drawn)', '.mn-cell:not(.safe):not(.mine)']);
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
 const server = http.createServer((req, res) => {
@@ -40,18 +42,22 @@ server.listen(0, '127.0.0.1', async () => {
   let failures = 0;
   const check = (ok, what) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`); if (!ok) failures++; };
 
-  // the background behind an element's text: its text is made transparent and the middle of the box is averaged
-  async function background(el, tmp) {
+  // the average colour of the middle of a box, from a screenshot of the box as it is
+  async function middle(el, tmp, mode) {
     // every element in the box: a child glyph (the mines' ✸) has its own colour and would pull the average
     await el.evaluate((e) => { for (const x of [e, ...e.querySelectorAll('*')]) { x.dataset.prevColor = x.style.color; x.style.color = 'transparent'; } });
     const file = path.join(tmp, `bg-${Math.random().toString(36).slice(2)}.png`);
+    if (mode === 'hidden') await el.evaluate((e) => { e.dataset.prevOpacity = e.style.opacity; e.style.opacity = '0'; });
     await el.screenshot({ path: file });
+    if (mode === 'hidden') await el.evaluate((e) => { e.style.opacity = e.dataset.prevOpacity; });
     await el.evaluate((e) => { for (const x of [e, ...e.querySelectorAll('*')]) x.style.color = x.dataset.prevColor; });
     const txt = execFileSync('convert', [file, '-gravity', 'center', '-crop', '50%x50%+0+0', '+repage', '-resize', '1x1', 'txt:-'], { encoding: 'utf8' });
     const m = txt.match(/\(([\d.]+),([\d.]+),([\d.]+)/); // ImageMagick writes the average with decimals
     fs.unlinkSync(file);
     return m ? [+m[1], +m[2], +m[3]] : null;
   }
+  // the background behind an element's text: its text is made transparent and the middle of the box is averaged
+  const background = (el, tmp) => middle(el, tmp, 'text-hidden');
 
   // every element matching `sel` on the page, measured: { label, text colour, background, ratio }
   async function measure(page, sel, tmp) {
@@ -64,13 +70,20 @@ server.listen(0, '127.0.0.1', async () => {
       const hidden = await el.evaluate((e) => { const r = e.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !(top && (top === e || e.contains(top))); });
       if (hidden) { covered++; continue; }
       const info = await el.evaluate((e) => { const s = getComputedStyle(e); return { text: s.color, size: parseFloat(s.fontSize), weight: +s.fontWeight, glyphs: (e.textContent || '').trim(), label: (e.textContent || '').trim() + ' ' + e.className }; });
-      const fg = parseCss(info.text);
+      const fg0 = parseCss(info.text);
       const bg = await background(el, tmp);
-      if (!fg || !bg) continue;
+      if (!fg0 || !bg) continue;
+      // a faded element (a disabled button is half transparent) shows its text and its background over the panel behind it
+      const alpha = await el.evaluate((e) => { let a = 1; for (let x = e; x && x !== document.body; x = x.parentElement) a *= parseFloat(getComputedStyle(x).opacity); return a; });
+      let fg = fg0.rgb;
+      if (alpha < 0.999) {
+        const under = await middle(el, tmp, 'hidden');
+        if (under) fg = fg0.rgb.map((c, i) => alpha * c + (1 - alpha) * under[i]);
+      }
       const large = info.size >= 24 || (info.weight >= 700 && info.size >= 18.66);
       const letters = /[A-Za-z0-9]/.test(info.glyphs); // the element's own text (digits are text), not its class names
       const need = large || !letters ? 3 : 4.5; // a mark with no letters is a graphic: 3:1
-      rows.push({ label: info.label.trim().slice(0, 60), ratio: ratio(fg.rgb, bg), need, fg: fg.rgb, bg, size: info.size });
+      rows.push({ label: info.label.trim().slice(0, 60), ratio: ratio(fg, bg), need, fg: fg.map(Math.round), bg, size: info.size, alpha: +alpha.toFixed(2) });
     }
     if (covered) console.log(`     ${sel}: ${covered} covered by another element, not measured`);
     return rows;
@@ -85,24 +98,24 @@ server.listen(0, '127.0.0.1', async () => {
   await page.getByRole('button', { name: 'Quick pick', exact: true }).click();
   await page.waitForTimeout(150);
   await page.getByRole('button', { name: 'Play', exact: true }).click();
-  await page.waitForTimeout(400); // 20 balls take about 2.2 s
-  await page.locator('.kn-screen').screenshot({ path: path.join(out, `keno-${width}-mid.png`) });
+  await page.waitForFunction(() => document.querySelectorAll('.kn-ball').length >= 3, null, { timeout: 15000 }).catch(() => {}); // a few balls in: the draw is still running
   const midBalls = await page.locator('.kn-ball').count();
+  await page.locator('.kn-screen').screenshot({ path: path.join(out, `keno-${width}-mid.png`) });
   await page.waitForFunction(() => document.querySelectorAll('.kn-ball').length >= 20, null, { timeout: 15000 }).catch(() => {});
   await page.waitForTimeout(500);
   const drawn = await page.locator('.kn-cell.drawn').count();
   const hits = await page.locator('.kn-cell.drawn.hit').count();
   const balls = await page.locator('.kn-ball').count();
-  check(midBalls < balls, `keno: the screen was taken mid-draw (${midBalls} of ${balls} balls at 400 ms)`);
+  check(midBalls < balls, `keno: the screen was taken mid-draw (${midBalls} of ${balls} balls)`);
   check(drawn === 20 && balls === 20, `keno: 20 numbers drawn (${drawn} drawn cells, ${balls} balls)`);
   check(hits === (await page.locator('.kn-ball.hit').count()), `keno: ${hits} hit cells match the hit balls`);
   await page.locator('.kn-screen').screenshot({ path: path.join(out, `keno-${width}-end.png`) });
-  for (const sel of ['.kn-cell.drawn.hit', '.kn-cell.drawn.miss', '.kn-cell.pick', '.kn-ball.hit', '.kn-ball:not(.hit)']) {
+  for (const sel of ['.kn-cell.drawn.hit', '.kn-cell.drawn.miss', '.kn-cell.pick', '.kn-cell:not(.pick):not(.drawn)', '.kn-ball.hit', '.kn-ball:not(.hit)']) {
     const rows = await measure(page, sel, tmp);
     if (!rows.length) { console.log(`     ${sel}: none on the screen`); continue; }
     const worst = rows.reduce((a, b) => (b.ratio < a.ratio ? b : a));
     const ok = worst.ratio >= worst.need;
-    check(ok, `keno ${sel}: ${rows.length} measured, lowest ${worst.ratio.toFixed(2)}:1 (needs ${worst.need}:1; ${worst.fg} on ${worst.bg}, text ${worst.size}px)`);
+    check(ok, `keno ${sel}: ${rows.length} measured, lowest ${worst.ratio.toFixed(2)}:1 (needs ${worst.need}:1; ${worst.fg} on ${worst.bg}, text ${worst.size}px${worst.alpha < 1 ? `, faded to ${worst.alpha}` : ''})`);
   }
 
   // Lucky Numbers: quick pick, then the draw; the screen mid-draw and at the end
@@ -125,7 +138,7 @@ server.listen(0, '127.0.0.1', async () => {
     const rows = await measure(page, sel, tmp);
     if (!rows.length) { console.log(`     ${sel}: none on the screen`); continue; }
     const worst = rows.reduce((a, b) => (b.ratio < a.ratio ? b : a));
-    check(worst.ratio >= worst.need, `lottery ${sel}: ${rows.length} measured, lowest ${worst.ratio.toFixed(2)}:1 (needs ${worst.need}:1; ${worst.fg} on ${worst.bg}, text ${worst.size}px)`);
+    check(worst.ratio >= worst.need || INACTIVE.has(sel), `lottery ${sel}: ${rows.length} measured, lowest ${worst.ratio.toFixed(2)}:1 (needs ${worst.need}:1; ${worst.fg} on ${worst.bg}, text ${worst.size}px${worst.alpha < 1 ? `, faded to ${worst.alpha}` : ''})`);
   }
 
   // Mines: a round that hits a mine and a round cashed out, measured on the result line and the revealed cells
@@ -149,14 +162,14 @@ server.listen(0, '127.0.0.1', async () => {
       if (mode === 'lose' && cls.includes('lose')) return p;
       if (mode === 'cash' && !cls.includes('lose') && (await p.locator('.mn-cell.safe').count()) >= 1) {
         await p.getByRole('button', { name: 'Cash out', exact: true }).click();
-        await p.waitForTimeout(400);
+        await p.waitForTimeout(1500); // the result glow fades over about a second: measure the settled screen
         return p;
       }
       await p.close();
     }
     return null;
   }
-  for (const route of ['mines', 'minesboost']) for (const [mode, sels] of [['lose', ['.dice-message', '.mn-bomb']], ['cash', ['.dice-message', '.mn-cell.safe', '.mn-cell:not(.safe):not(.mine)']]]) {
+  for (const route of ['mines', 'minesboost']) for (const [mode, sels] of [['lose', ['.dice-message', '.mn-bomb']], ['cash', ['.dice-message', '.mn-gem', '.mn-cell:not(.safe):not(.mine)']]]) {
     const p = await mineRound(route, mode);
     if (!p) { check(false, `${route} ${mode}: no round of that kind in 10 tries`); continue; }
     await p.locator('.mn-screen').screenshot({ path: path.join(out, `${route}-${width}-${mode}.png`) });
@@ -164,7 +177,7 @@ server.listen(0, '127.0.0.1', async () => {
       const rows = await measure(p, sel, tmp);
       if (!rows.length) { console.log(`     ${route} ${mode} ${sel}: none on the screen`); continue; }
       const worst = rows.reduce((a, b) => (b.ratio < a.ratio ? b : a));
-      check(worst.ratio >= worst.need, `${route} ${mode} ${sel}: ${rows.length} measured, lowest ${worst.ratio.toFixed(2)}:1 (needs ${worst.need}:1; ${worst.fg} on ${worst.bg}, text ${worst.size}px)`);
+      check(worst.ratio >= worst.need || INACTIVE.has(sel), `${route} ${mode} ${sel}: ${rows.length} measured, lowest ${worst.ratio.toFixed(2)}:1 (needs ${worst.need}:1; ${worst.fg} on ${worst.bg}, text ${worst.size}px${worst.alpha < 1 ? `, faded to ${worst.alpha}` : ''})`);
     }
     await p.close();
   }
