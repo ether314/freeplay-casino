@@ -717,6 +717,29 @@ const scenarios = {
     t.check('every arcade tile text block is the same height as Whack-a-Gem at 390 px', off.length === 0, JSON.stringify({ base, off }));
   },
 
+  async bestsadd(t) {
+    // The Arcade page adds up the points-scoring bests; Stack Tower's slabs are left out; no bests show nothing.
+    const page = await t.page({ seed: { arcade: { best: { memory: 300, whack: 42, stack: 99 }, plays: 3, counts: { memory: 1, whack: 1, stack: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    const line = (await page.locator('.arcade-bests').textContent()).trim();
+    t.check('the points bests add up, and the slabs are left out', line === 'Bests add up to 342 points.', line);
+    const none = await t.page({});
+    await open(none, t.base, '#/arcade');
+    t.check('with no bests the line is empty', (await none.locator('.arcade-bests').textContent()).trim() === '');
+  },
+
+  async weekgames(t) {
+    // The Progress page says how many different mini-games were played this week; a fresh week says nothing.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, games: ['whack', 'stack', 'memory'], claimed: [] } } });
+    await open(page, t.base, '#/progress');
+    const line = (await page.locator('.pg-week-games').textContent()).trim();
+    t.check('three mini-games this week show "3 mini-games played this week."', line === '3 mini-games played this week.', line);
+    const fresh = await t.page({});
+    await open(fresh, t.base, '#/progress');
+    t.check('a fresh week says nothing', (await fresh.locator('.pg-week-games').textContent()).trim() === '');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];

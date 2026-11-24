@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Seven Sins show their own glow on a win
+
+- Each of the seven sin symbols shows a glow in its sin's colour when it wins: sloth green, gluttony orange, envy teal, greed gold, wrath red, pride violet, lust rose. The glow is rendered from each sin's own SVG in Chromium and composited with ImageMagick (`tools/assets/sins-halos.sh`, `assets/sins/win/`).
+- Change: `tools/assets/sins-halos.sh` and the sin win pictures (new), `js/games/sins.js` (the map handed to each sin machine), `js/games/slots.js` (the win pictures come from the machine's context, with the gem map as the default; the plain symbols now carry their symbol name for it), `tools/playtest/gem-rush-machine.cjs` (a Pride check on a forced win).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes, with Pride's winning sevens showing the sin's own glow; `node tools/ui/audit.cjs --ids pride,sloth --widths 320,390` is clean. The sins' symbols, labels and paytable are unchanged. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush Boost wears the same machine
 
 - Gem Rush Boost, the player-favoured variant of the first machine, now has the same look: the velvet reel window, the gold bezel, the frame, the crystal stage and the HD gem sprites. It keeps its own title and its boosted paytable.
@@ -1006,6 +1012,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Over Fourteen Boost** (table, cards): a total of 15 or more pays 1.21:1 for the boost (1.08:1 on the base). The return is exactly 102.0000% over all 2,652 ordered pairs (`tools/simulate-over14.mjs`, which now prints both).
 - **Lucky Seven Cards Boost** (table, cards): values totalling 7 pay 27.18:1 for the boost, the closest two-decimal pay to 102% (25.52:1 on the base). The return is 102.0090%, exact over all 2,652 ordered pairs (`tools/simulate-luckyseven.mjs`).
 - **Thirteen Boost** (table, cards): values adding to 13 pay 13.09:1 for the boost, the closest two-decimal pay to 102% (12.26:1 on the base). The return is 102.0090%, exact over all 2,652 ordered pairs (`tools/simulate-thirteen.mjs`).
+- **Pair Parity Boost** (table, cards): both values odd or both even pay 1.07:1 for the boost, the closest two-decimal pay to 102% (0.95:1 on the base). The return is 102.0950%, exact over all 2,652 ordered pairs (`tools/simulate-pairparity.mjs`, which now prints both).
+- **Twin or Suit Boost** (table, cards): a matching rank or suit pays 2.47:1 for the boost, the closest two-decimal pay to 102% (2.26:1 on the base). The return is 102.0588%, exact over all 2,652 ordered pairs (`tools/simulate-twinorsuit.mjs`).
+- **Same Colour Pair Boost** (table, cards): both red or both black pay 1.08:1 for the boost, the closest two-decimal pay to 102% (0.96:1 on the base). The return is 101.9608%, exact over all 2,652 ordered pairs (`tools/simulate-samecolor.mjs`).
+- **Odd Three Boost** (table, cards): an odd total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.93:1 on the base). The return is 102.0733%, exact over all 22,100 hands (`tools/simulate-oddthree.mjs`, which now prints both).
+- **Flush Three Boost** (table, cards): all one suit pays 18.70:1 for the boost, the closest two-decimal pay to 102% (17.55:1 on the base). The return is 101.9765%, exact over all 22,100 hands (`tools/simulate-flushthree.mjs`).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).

@@ -510,13 +510,10 @@ Open, in order:
 
 101. DONE (2026-11-23): the mute and the sound log agree. `tools/playtest/mutecues.cjs` now also reads `window.__sfxLog` during the
     sound-off phase: the chime and the coin rattle are logged, and the level stays under 0.03 (0.02 and 0, with the rally loop at 0.02).
-102. OPEN: the route check's loudness line matches the loop check. `tools/playtest/tracks.cjs` without `--all` still reports the
-    loudness of Dice Rally and Dice Hall from one three-second window, which reads high or low by a fifth. Use the full-loop mean from
-    `--all` for those two routes. Check: the route check's loudness lines agree with `--all` within 0.04.
-103. DONE (2026-11-23): no game route plays the lobby loop by mistake. `tools/playtest/routeloop.cjs` opens each of the 196 lobby
-    routes in a fresh page, makes one click, and reads the track. None plays "Lobby Groove" by mistake and none errors. The routes
-    spread across 20 loops (Pattern Dice 34, Card Room 22, Velvet Table 22, Heads or Tails 23, Gem Rush Anthem 25, Poker Face 17,
-    Total Roll 17, Dice Hall 7, Dice Rally 8, Vault Heist 8, and single routes for the rest).
+102. DONE (2026-11-23): the route check's loudness matches the loop check. `tools/playtest/tracks.cjs` (without `--all`) now measures
+    Dice Rally and Dice Hall in fresh pages, seeded, over a full loop, as `--all` does. Route check: Dice Rally 0.22, Dice Hall 0.27;
+    the last `--all` run read 0.22 and 0.31. Within 0.04, as the check requires.
+
 
 
 
