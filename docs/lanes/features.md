@@ -47,8 +47,6 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Next achievement on the lobby card, with its fraction.** The card's "Next:" line gives the fraction too: "Next:
       Lightning. Get a Quick Draw score of 500 (300 of 500 points)". Check: seeded `arcade.best.reaction` of 300 shows "300 of 500 points" in the card's next line.
-- [ ] **Lockpick guesses on the lobby pill.** The lobby tile's best pill names the guesses for Lockpick: "Best 80 · 3 guesses".
-      Check: seeded `arcade.best.lockpick` of 80 shows that text on the Lockpick tile; Whack-a-Gem still shows "Best 42".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -108,6 +106,9 @@ Nothing is blocked.
 
 ## Shipped
 
+- Lockpick guesses on the lobby pill: the Lockpick tile's pill reads "Best 80 · 3 guesses" (`bestPill` in `js/lobby.js`,
+  `bestNote` from `js/features/arcade.js`). Checked by `features.cjs` (lockpillguess: Lockpick names the guesses; Whack-a-Gem
+  still shows "Best 42")
 - Level on the Arcade page: the header line reads "Level 3 · Regular" and links to Progress (`levelLine` in
   `js/features/arcade.js`). Checked by `features.cjs` (arcadelevel: 100 XP shows it; the link goes to `#/progress`)
 - Play today's pick link: a "Play today's pick" button on the Arcade page goes to the day's pick (`js/features/arcade.js`).
