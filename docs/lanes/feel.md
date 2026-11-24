@@ -623,6 +623,14 @@ Open, in order:
 126. DONE (2026-11-23): the loudness guard runs in two foreground halves. `TRACKS_PART=1 node tools/playtest/tracks.cjs --all` (14 loops, 4 min 11 s)
     and `TRACKS_PART=2` (14 loops): together the 28 loops, each once. Half 2 put Pattern Dice at 0.351, on the band's edge; its gain is now 1.25
     (0.311 on the next run). Both halves pass.
+129. OPEN: one stop sound per reel. A slot spin's reels each stop with a `stop` (or `reelstop`) sound. On each slot machine (the six in item
+    127), the number of stop calls in the sound log after one spin equals the number of reels on the screen (`.reel` elements). Check: the
+    counts match on all six machines.
+130. OPEN: the lobby's search box ticks once when it gets focus. The focus listener (`focusin` in `js/fx.js`) plays one tick per focus, not
+    per key. Focus the search box, type three letters, and count the ticks. Check: one tick from the focus, none from the typing.
+131. OPEN: a stack drop makes one sound per press. Each Space press on `#/stack` drops a block (the thud) once; a held key or a repeat should
+    not drop or sound again. Press Space three times, and count the drop calls in the sound log. Check: three drops for three presses, and
+    none for a held key.
 
 ## Changes to goal
 
