@@ -47,8 +47,9 @@ Now in place:
 - **Checks:** see the Checks index below. Smoke: the full lobby, 196 routes, no errors, after the last sound change (the fourth full run).
 
 Open:
-- Item 83: a separate sound for each sin's seal (needs a small games-lane change in the slot kit).
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
+- Item 169: each session records its usage figures before it starts a section.
+- Item 174: the whole-lobby smoke run after the chip burst and the seal checks, recorded under Smoke runs.
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -56,7 +57,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and p
 
 ## Checks index (run from the repo root)
 
-One command runs the 34 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 37 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -65,6 +66,9 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `tracks.cjs` | `node tools/playtest/tracks.cjs` | each dice and card route starts its own loop, and the two loudness lines | about 30 s |
 | `tracks.cjs --all` | `TRACKS_PART=1 node tools/playtest/tracks.cjs --all`, then `TRACKS_PART=2` (or without `TRACKS_PART` for all 28) | every loop's mean over one full loop, fresh page, seeded; exits 1 outside 0.2 to 0.35 (the lobby is reported only) | about 4 min a half, foreground |
 | `mutecues.cjs` | `node tools/playtest/mutecues.cjs` | the loop, the chime and the coin rattle are heard with sound on, silent with it off, and logged | about 25 s |
+| `sealpitch.cjs` | `node tools/playtest/sealpitch.cjs` | each sin's seal chime rings its own note: the seven notes are the first seven of PENTA, all different | about 10 s |
+| `chipburst.cjs` | `node tools/playtest/chipburst.cjs` | a 3x round throws a burst of coins, 1.5x and 10x do not, reduced motion throws none, and the coins are gone after 2 s | about 20 s |
+| `sealforce.cjs` | `node tools/playtest/sealforce.cjs` | on each sin machine, a forced spin of three seals and no line rings one chime with that sin's own index, and no other win sound | about 40 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -485,11 +489,10 @@ Open, in order:
     dice, fourdice, fourdiceboost, sicbo. No new track. Check: `node tools/playtest/tracks.cjs`, 20 routes, none failed; Dice Hall 0.242, Dice Rally 0.259.
 82. DONE (2026-11-23), a duplicate of item 12: the achievement chime and sparkles already live in `js/fx.js` (the toast watcher).
     Nothing changed. Dropped from the open list.
-83. PARTLY (2026-11-23): each sin's seal rings its own chime. Done: each sin machine passes its index (`sinIndex` in `js/games/sins.js`), and
-    `js/games/slots.js` plays a seal (an all-scatter win) as `chime` with that index; other wins sound as the kit does. Checked: one spin sound per
-    press on pride and lust (`spinsound.cjs`), and the seven sin routes pass the smoke test with no errors. Not yet: a forced seal win on each
-    sin, to hear that each argument differs and each sin's note is its own (no two sins share an argument; the pentatonic has five notes, so two
-    pairs share a pitch). The forced seal win is part of item 94.
+83. DONE (2026-11-24): each sin's seal rings its own chime. Each sin machine passes its index (`sinIndex` in `js/games/sins.js`), and
+    `js/games/slots.js` plays a seal (an all-scatter win) as `chime` with that index; other wins sound as the kit does. The seven notes are
+    distinct (item 171), and a forced seal win on each machine rings one chime with its own index (item 173). Correction (2026-11-24): an
+    earlier note said the chime table had five notes, so two sins shared a pitch. It has eight.
 84. DONE (2026-11-23): the Hold & Win bonus ends with a payout rattle. When the spin button's text leaves BONUS, `js/fx.js` plays
     one `coins` (16), once. The entry keeps the game's own `bonus` fanfare, so nothing doubles there. The first version planned a
     second `bonus`; dropped, because the start already plays one. Check: `node tools/playtest/bonusend.cjs` (entry 0, end 1, repeat 0).
@@ -785,6 +788,28 @@ Open, in order:
     section's figure line holds a real reading (or "not visible") from the start of the session that reads it, and is updated then.
 170. DONE (2026-11-23): reduced motion removes the achievement sparkles. `tools/playtest/reducedsparks.cjs`: a first round adds sparkle layers with normal
     motion (three) and none with the reduce preference (`winSparkles` returns early), with the sound still due.
+
+171. DONE (2026-11-24): each sin's seal chime rings its own note. `tools/playtest/sealpitch.cjs` calls `sfx('chime', i)` for the sin
+    indices 0 to 6 and reads the frequency each bell's fundamental is given: the seven match the first seven entries of PENTA in
+    `js/audio.js` (523 to 1175 Hz) and all differ. It proves the note for each index, not the seal win itself (item 94).
+172. DONE (2026-11-24): a chip burst for a mid-size win. A round that returns three times the stake or more, under ten times (where the
+    coin shower takes over), throws ten gold coins from the middle of the stage: `chipBurst` in `js/fx.js`, beside `winSparkles`, from the
+    store watcher, with the coin art and a rise and fall in `css/motion.css`. Off under reduced motion, and removed after about 1.6 s.
+    Check: `tools/playtest/chipburst.cjs` (1.5x: none; 3x: ten; 3x with reduced motion: none; 10x: none; nothing left after 2 s). A
+    frame at 390 px (2x) shows the coins scattered over the stage, not over the banner or the controls.
+
+173. DONE (2026-11-24): each sin's seal, forced. `tools/playtest/sealforce.cjs` finds reel stops in the page, from the real strips and
+    paytable, that land three or more seals and no line win; a test-only queue feeds those stops to `randInt` (through
+    `crypto.getRandomValues`), and every achievement is unlocked first so an achievement chime (the same `chime` as a seal) cannot be
+    mistaken for one. All seven sins pass: one `chime` each, with arguments 0 to 6, and no other win sound. The first run failed on pride
+    for that reason only (an achievement chime, argument 4, in the same window).
+    Dropped, not blocked: the arcade chip burst that this item named first. `resultGlow` fires once per gem landing and per match
+    (gem stack, gem swap), so a burst there would be noise; the lottery and marbles wins happen once a round and cannot be forced yet
+    (item 94).
+
+174. OPEN: the whole-lobby smoke, after the chip burst (item 172) and the seal checks (171, 173). Check: `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1
+    PROGRESS=<file> node tools/playtest/smoke.cjs` exits 0 with no page error, the result line goes under Smoke runs, and the time is written
+    beside it. Run in the foreground, under ten minutes; if it does not finish, the progress file keeps each route and the rest run in a second batch.
 
 ## Changes to goal
 

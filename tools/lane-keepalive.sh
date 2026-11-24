@@ -11,6 +11,10 @@ cat > /dev/null # the hook input is not needed
 root="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
 [ -e "$root/.claude/STOP" ] && exit 0
 [ -e "$root/.claude/USAGE-PAUSE" ] && exit 0
+# A background check the lane is waiting for: while the pid written to .git/lane-waiting is alive, let the turn end (its completion notice wakes the
+# session). Once the pid has exited, keep the lane working so it reads the result and deletes the file. The file lives in .git/, never committed.
+waitfile="$(git -C "$root" rev-parse --absolute-git-dir 2>/dev/null)/lane-waiting"
+if [ -s "$waitfile" ] && kill -0 "$(cat "$waitfile")" 2>/dev/null; then exit 0; fi
 # One line, with no double quotes or backslashes, so it can be printed as JSON without a JSON tool.
 reason='Keep working. This repo runs unattended: nobody is watching and no person will answer, so do not end your turn, do not ask questions and do not wait for a reply or a clock. Read the Working unattended section of docs/lanes/README.md and your lane notes in docs/lanes, then do the next item of your lane goal: build it, verify it (simulator or smoke test), commit, merge origin/main, push your lane branch and fast-forward main. When a section of the backlog is done, merge it to main at once and start the next section in the same turn. If an item is blocked, do another one. The usage limit (weekly or five-hour) at 98% is the other stop: then write the pause file .claude/USAGE-PAUSE (see Weekly usage limit in docs/lanes/README.md). To stop on purpose, create the file .claude/STOP.'
 printf '{"decision":"block","reason":"%s"}\n' "$reason"

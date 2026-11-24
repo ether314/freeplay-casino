@@ -978,6 +978,14 @@ const scenarios = {
     t.check('none today shows nothing', ((await none.locator('.arcade-today').textContent()) || '').trim() === '');
   },
 
+  async floorcard(t) {
+    // The lobby card's progress block says how many days the floor has been opened: seeded 12 shows "12 days on the floor."
+    const page = await t.page({ seed: { stats: { days: 12 } } });
+    await open(page, t.base, '#/');
+    const line = ((await page.locator('.pg-floor').first().textContent()) || '').trim();
+    t.check('the lobby card says "12 days on the floor."', line === '12 days on the floor.', line);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1897,7 +1905,8 @@ const scenarios = {
     await cards.nth(0).click();
     await cards.nth(other).click();
     await page.waitForTimeout(1200);
-    t.check('one wrong pair shows "1 attempt"', ((await page.locator('.gp-attempts').textContent()) || '').trim() === '1 attempt', await page.locator('.gp-attempts').textContent());
+    t.check('one wrong pair shows "1 attempt" in the Time stat', ((await page.locator('.mg-time').textContent()) || '').trim() === '1 attempt', await page.locator('.mg-time').textContent());
+    t.check('the board has no extra attempts line', (await page.locator('.gp-attempts').count()) === 0);
   },
 
   async qdround(t) {
@@ -1980,12 +1989,29 @@ const scenarios = {
 
   async hudtime(t) {
     // A game with no timer hides its empty Time stat, so Score and Best share the row. Whack-a-Gem keeps all three.
-    const memory = await t.page();
-    await open(memory, t.base, '#/memory');
-    t.check('a game with no timer hides the empty Time stat', !(await memory.locator('.mg-time').locator('xpath=..').isVisible()));
+    const stack = await t.page();
+    await open(stack, t.base, '#/stack');
+    t.check('a game with no timer or count hides the empty Time stat', !(await stack.locator('.mg-time').locator('xpath=..').isVisible()));
     const whack = await t.page();
     await open(whack, t.base, '#/whack');
     t.check('Whack-a-Gem keeps its Time stat', await whack.locator('.mg-time').locator('xpath=..').isVisible());
+  },
+
+  async hudcounts(t) {
+    // Dig's and Lockpick's Time stat names what is left: after one dig, "11 digs left"; after one guess, "9 guesses left".
+    const dig = await t.page();
+    await open(dig, t.base, '#/dig');
+    t.check('the dig game starts with 12 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '12 digs left', await dig.locator('.mg-time').textContent());
+    await dig.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await dig.locator('.gd-cell:not([disabled])').first().click();
+    await dig.waitForTimeout(150);
+    t.check('after one dig the Time stat reads 11 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '11 digs left', await dig.locator('.mg-time').textContent());
+    const lock = await t.page();
+    await open(lock, t.base, '#/lockpick');
+    await lock.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await lock.locator('.lp-try').click();
+    await lock.waitForTimeout(150);
+    t.check('after one guess the Time stat reads 9 guesses left', ((await lock.locator('.mg-time').textContent()) || '').trim() === '9 guesses left', await lock.locator('.mg-time').textContent());
   },
 
   async dailybonus(t) {

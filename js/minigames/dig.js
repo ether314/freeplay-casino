@@ -42,6 +42,8 @@ export function mount(root, ctx) {
 
   let gems = new Set();
   let digs = 0;
+  // The HUD's Time stat names the digs left, the same count the status line gives.
+  const digsLeft = () => `${DIGS - digs} ${DIGS - digs === 1 ? 'dig' : 'digs'} left`;
   let found = 0;
   let live = false;
 
@@ -59,6 +61,7 @@ export function mount(root, ctx) {
     }
     fr.score.textContent = String(digScore(found));
     status.textContent = `${DIGS - digs} ${DIGS - digs === 1 ? 'dig' : 'digs'} left. ${GEMS - found} ${GEMS - found === 1 ? 'gem' : 'gems'} to find.`;
+    fr.time.textContent = digsLeft();
     if (found === GEMS || digs === DIGS) end();
   }
 
@@ -95,9 +98,11 @@ export function mount(root, ctx) {
     fr.hide();
     fr.score.textContent = '0';
     status.textContent = `${DIGS} digs. ${GEMS} gems to find.`;
+    fr.time.textContent = digsLeft();
   }
 
   status.textContent = `${DIGS} digs. ${GEMS} gems hidden in the field.`;
+  fr.time.textContent = digsLeft();
   fr.show('Gem Dig', 'Dig the field for three hidden gems. You have twelve digs. Empty cells cost nothing but a dig.', [{ label: 'Start', primary: true, onClick: start }]);
 
   return {
