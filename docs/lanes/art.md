@@ -63,6 +63,7 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 - Still blocked: the phone crystal tips (a ui-lane decision on the phone stage, unchanged on `21fd3a9`) and the bulb ring's visual check by a person.
 - Not the art lane's to take: lazy loading and per-game stylesheets (ui and games lanes), minifying three.js (the permission system refused it; leave it refused), and the REVIEW.md items for the features and feel lanes.
 - If the next pass finds nothing triggered, it records the standing pass and the pointer, and does not invent work.
+- Fidelity surfaces checked at 2x and 3x (2026-11-24, later passes): lobby tile `<img>` pictures (`tile-sharp.cjs`), lobby tile backgrounds (`tile-bg.cjs`; the velvet tile is 0.73 on purpose), the Gem Rush reel symbols (`reel-sharp.cjs`), the cabinet's nine-slice borders, the cabinet's reel velvet (1024 px from 600 px), the bulb ring (two sizes, switch at 600 px), the lobby hero canvas (3x on a 3x phone, `pixelRatioFor` in `js/three-kit.js`), and the 2D backdrops (rasterised at full device density, no cap). Nothing else on these surfaces is known to be soft.
 
 - Main now serves the machine pictures as WebP (another lane converted them and rewrote the CSS url() to .webp). The machine check reads either format, matching the basename with a dot, and fetches gemrush-frame.webp.
 - A stray file may sit at the filesystem root, /machine-run10.log, from a shell redirect with an unset variable. Removing it was refused by the safety check, so a person should delete it.
