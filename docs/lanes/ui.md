@@ -1537,6 +1537,8 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Log (one line per pass)
 
+- 2026-11-24: Laps backlog 21 item 1 done: the 390 px lap from `nosix` (bothblack, bothblackboost, dicethirteen, dicethirteenboost, pickcoin, pickcoinboost): clean, no change; printed cursor `pickcoinboost`. Item 2 (the 1280 px lap from `pickcoinboost`) is next.
+- 2026-11-24: 390 and 1280 px laps from `reddog` on the lane branch (Ladder, Ladder Boost, Red Dog Boost, Six Symbols, Six Symbols Boost, Two Dice Total Boost): clean, no change. The lane branch's own Laps backlog 15 was superseded by the laps on main (15 to 21), so main's notes are kept.
 - 2026-11-24: full audit alone after laps 19: ALL clean (layout 278, contrast 560, keyboard 279; DONE exit=0). The laps 19 notes sat unpushed on the lane branch while the audit ran; the stop hook caught it. Next: laps backlog 20, from `mixedcoins`.
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
 - 2026-11-24: full layout audit after the arcade and game merges (`node tools/ui/audit.cjs`): clean on 278 game screens and the lobby (exit 0; output in the scratchpad, audit-full-1.log). Review cursor is `chuckaluckboost`; the next lap starts from there.
