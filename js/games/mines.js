@@ -7,20 +7,9 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { RTP, CELLS, MINE_CHOICES, multAfter } from './mines-math.js';
 
-export const RTP = 0.96;
-export const CELLS = 25;
-export const MINE_CHOICES = [3, 5, 10];
 const CHIPS = [100, 500, 1000, 5000];
-
-const choose = (n, k) => {
-  if (k < 0 || k > n) return 0;
-  let r = 1;
-  for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i;
-  return r;
-};
-/** Multiplier after k safe reveals with `mines` mines on the board. */
-export const multAfter = (k, mines) => (k === 0 ? 1 : (RTP * choose(CELLS, k)) / choose(CELLS - mines, k));
 
 /** Places `mines` mines at random: returns a Set of cell indices. */
 export function placeMines(mines) {
@@ -32,7 +21,18 @@ export function placeMines(mines) {
   return new Set(cells.slice(0, mines));
 }
 
+/** The base game: every cash-out point returns 96%. */
 export function mount(root, ctx) {
+  return mountMines(root, ctx, {
+    rtp: RTP,
+    title: 'Mines',
+    subtitle: 'Reveal safe cells · cash out any time',
+    note: 'Every safe cell raises the multiplier, and every mine ends the round. Cash out whenever you like. Each cash-out point returns 96% of the stake on average.',
+  });
+}
+
+/** Shared by Mines (96%) and its player-favored variant: same grid and rule, different return target and labels. */
+export function mountMines(root, ctx, { rtp, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let mines = 3;
@@ -88,7 +88,7 @@ export function mount(root, ctx) {
     mineBtns.forEach((b) => (b.disabled = live));
     grid.classList.toggle('live', live);
     const k = game ? game.picked.size : 0;
-    const m = game ? multAfter(k, mines) : 1;
+    const m = game ? multAfter(k, mines, rtp) : 1;
     multEl.textContent = m.toFixed(2) + '×';
     profitEl.textContent = '+' + fmt(Math.round((game ? game.stake : bet) * m) - (game ? game.stake : bet));
     tiles.forEach((t, i) => {
@@ -151,7 +151,7 @@ export function mount(root, ctx) {
     if (!game || game.over || game.picked.size === 0) return;
     game.over = true;
     const k = game.picked.size;
-    const m = multAfter(k, game.mineCount);
+    const m = multAfter(k, game.mineCount, rtp);
     const ret = Math.round(game.stake * m);
     store.payout(ret);
     store.finishRound();
@@ -180,11 +180,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game mines' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Mines' }), h('span', { class: 'muted small', text: 'Reveal safe cells · cash out any time' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'mn-screen' }, h('div', { class: 'mn-readout' }, h('div', { class: 'dice-stat' }, h('span', { class: 'label', text: 'MULTIPLIER' }), multEl), h('div', { class: 'dice-stat' }, h('span', { class: 'label', text: 'PROFIT' }), profitEl)), grid, message),
       h('div', { class: 'dice-modes' }, mineBtns),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), startBtn, cashBtn)),
-      h('p', { class: 'hint', text: 'Every safe cell raises the multiplier, and every mine ends the round. Cash out whenever you like. Each cash-out point returns 96% of the stake on average.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
