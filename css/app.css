@@ -639,9 +639,16 @@ body .felt.is3d { width: min(900px, 100%, calc((100vh - 300px) * 4 / 3)); margin
 body .lad-rung { margin-bottom: 10px; }
 /* the lobby tiles at 900 to 1180 px are about 300 px wide: the PLAY button and the side padding leave the title 159 px, so seven titles
    ran to three lines ("European Roulette Boost"); a little less padding gives the title room for two */
-@media (min-width: 900px) and (max-width: 1180px) {
+@media (min-width: 900px) {
   .tile-info { padding-left: 12px; padding-right: 12px; }
   .tile-play { padding: 8px 12px; }
+}
+/* the lobby has three columns from 850 px, so the tiles are about 256 to 268 px there: the title gets the full width and PLAY goes under the
+   blurb, and each title keeps room for two lines so the blurbs and the PLAY buttons stay level in a row */
+@media (min-width: 850px) and (max-width: 1040px) {
+  .tile-info { grid-template-columns: 1fr; }
+  .tile-title { min-height: 3em; }
+  .tile-play { grid-row: 3; grid-column: 1; justify-self: start; }
 }
 /* the Mines grid is square and 380 px wide at most: on a screen shorter than about 900 px it is also limited by the height left for the
    controls below it (its Start button was 68 px below a 768 px screen) */

@@ -125,6 +125,20 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: the Pick a Box and dice stages sit in the middle, and the balance toast says ₿
+
+- **Desktop:** at 1280px the Pick a Box grid and the pays panel of Two Dice, Dice, Coin Flip, Over or Under, Suit Hunt and Wheel sat
+  on the left of the page while the controls under them were centred. They are centred now. Phone widths are unchanged.
+- **Copy:** the "Not enough dollar tokens for that bet." message in 94 games now reads "Not enough ₿ for that bet.", the same currency
+  as the balance and the chips. The Arcade and Progress pages say "your balance" where they said "dollar tokens".
+- **Change:** `css/scene.css` (the centring), `js/games/*.js` (one message string each), `js/features/arcade.js` and
+  `js/features/progress.js` (three lines of copy).
+- **Checked:** the layout audit is clean at 320, 390 and 1280px on the eight routes whose layout changed and two others (Ace First,
+  Big Die). Six 1280px screens were read by eye before the fix (Lucky Five, Pick a Box, Pick a Box Boost, Red Dog, Triple Seven
+  Boost, Two Dice).
+- **Not checked:** the low-balance message itself, which shows only on a bet the balance cannot cover, was not seen on screen. A person
+  should read the Arcade and Progress lines on a phone.
+
 ## UI lane: follow-up fixes from the review laps (the casino look, continued)
 
 - **Dialogs:** Tab and Shift+Tab stay inside an open dialog ("Your numbers", the Paytables; it let focus reach the page behind it), and
@@ -1833,6 +1847,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Arcade group count:** the Arcade page gives the arcade achievements' count ("Arcade 3 of 15 achievements."), the same count as the Progress page's groups line. Checked by `features.cjs` (arcadegroup: three arcade unlocks show it).
 - **Chests this week on the card:** the lobby card's chest line adds this week's count ("Chest waiting: 10 to 50 XP · 3 this week"), and nothing when there are none. Checked by `features.cjs` (chestcardweek) and the layout audit (clean across the lobby and 249 game screens).
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
+- **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
+- **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).
 - **Today's pick on the lobby tile:** the tile of today's pick carries a "Today's pick" pill on its picture, top right, so the daily bonus shows in the lobby. Only that tile has it. Checked by `features.cjs` (picktile: only today's pick tile has the pill, and it sits inside the picture) and the layout audit (clean across the lobby and 236 game screens).
 - **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.

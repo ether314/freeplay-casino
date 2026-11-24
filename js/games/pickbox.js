@@ -51,7 +51,7 @@ export function mountBox(root, ctx, { prizes: prizeList, title, subtitle, pays, 
     if (busy || prizes) return;
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
-    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(bet)) return toast('Not enough ₿ for that bet.');
     stakeOut = bet;
     prizes = shuffle([...prizeList]);
     boxes.forEach((b) => {
