@@ -4,7 +4,7 @@ import * as store from '../store.js';
 import { levelTitle } from './levels.js';
 import { h, toast } from '../ui.js';
 import { dailyPickId, PICK_XP } from './pick.js';
-import { ACHIEVEMENTS, achievementCount, achievementProgress, nextInGroup } from './achievements.js';
+import { ACHIEVEMENTS, achievementCount, achievementProgress, nextInGroup, latestInGroup } from './achievements.js';
 import { PERFECT as STRIKE_PERFECT } from '../minigames/strike.js';
 import { PERFECT as ECHO_PERFECT } from '../minigames/echo.js';
 import { PERFECT as DIG_PERFECT } from '../minigames/dig.js';
@@ -72,6 +72,12 @@ export function bestNote(id, best) {
   if (id === 'reaction') return ` (about ${600 - best} ms)`;
   if (id === 'dig' && best % 30 === 0) return ` (${best / 30} of 3 gems)`; // Gem Dig scores 30 a gem
   return '';
+}
+
+/** The newest unlocked arcade achievement: "Latest: Quick hands." Empty when none is unlocked. */
+function arcadeLatestText(st) {
+  const latest = latestInGroup(st.achievements || {}, 'Arcade');
+  return latest ? `Latest: ${latest.name}.` : '';
 }
 
 /** The next arcade achievement, with its fraction when it counts something: "Next in the arcade: Quick hands, 0 of 30 points." */
@@ -155,6 +161,7 @@ export function mount(root) {
       : null,
     h('p', { class: 'arcade-achs' }, h('a', { href: '#/progress', text: `${achievementCount()} of ${ACHIEVEMENTS.length} achievements` })),
     h('p', { class: 'arcade-next-ach muted small', text: arcadeNextText(st) }),
+    h('p', { class: 'arcade-latest muted small', text: arcadeLatestText(st) }),
     h('label', { class: 'arcade-filter' },
       h('input', {
         type: 'checkbox',

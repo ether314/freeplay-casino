@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Dragon Tiger Boost',
     subtitle: 'Higher card wins · 102% return',
-    note: 'One card to each side; the higher card wins 1.13 to 1 on your stake, with the stake back. Equal ranks are a tie: half your stake comes back. The return is 102.15% on average. Play money.',
+    note: 'One card to each side; the higher card wins 1.13 to 1 on your stake, with the stake back. Equal ranks are a tie: half your stake comes back. The return is 102.15% on average.',
   });
 }

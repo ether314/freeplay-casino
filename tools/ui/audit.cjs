@@ -87,6 +87,12 @@ const measureTaps = ({ min, known, selectors }) => {
   }
   return { small, accepted };
 };
+// the play-money wording belongs on the play-money page and in the footer's link only (the owner asked for it there)
+const measureCopy = () => {
+  const clone = document.body.cloneNode(true);
+  clone.querySelectorAll('footer, script, style').forEach((e) => e.remove());
+  return /play money/i.test(clone.textContent) ? 'play money in the copy' : '';
+};
 const measureDialog = () => {
   const m = document.querySelector('.modal');
   if (!m) return { missing: true };
@@ -141,6 +147,8 @@ async function check(browser, base) {
     await page.waitForTimeout(500);
     const o = await overflowOf(page);
     if (o.over > 0) add('overflow', `lobby@${w}`, `${o.over}px ${o.worst.join(' | ')}`);
+    const lobbyCopy = await page.evaluate(measureCopy);
+    if (lobbyCopy) add('copy', `lobby@${w}`, lobbyCopy);
     // the lobby's tap targets at the two narrow phone widths; .tile-play is the ENTER label (a span, so the generic selector misses it)
     if (w === 320 || w === TAP_WIDTH) {
       const t = await page.evaluate(measureTaps, { min: MIN_TAP, known: KNOWN_LIMITS.map((k) => k.sel), selectors: 'button, a, [role="button"], .tile-play' });
@@ -197,6 +205,8 @@ async function check(browser, base) {
       await page.waitForTimeout(500);
       const o = await overflowOf(page);
       if (o.over > 0) add('overflow', `${id}@${w}`, `${o.over}px ${o.worst.join(' | ')}`);
+      const gameCopy = await page.evaluate(measureCopy);
+      if (gameCopy) add('copy', `${id}@${w}`, gameCopy);
       if (w === TAP_WIDTH) {
         const t = await page.evaluate(measureTaps, { min: MIN_TAP, known: KNOWN_LIMITS.map((k) => k.sel) });
         const small = Object.entries(t.small);

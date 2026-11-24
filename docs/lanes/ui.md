@@ -280,9 +280,23 @@ Review cursor: pickthreeboost
    three choices is three columns now (`css/scene.css`, `:has`); each label is one line at 320 and 390 px; (b) the High-Low Deal row
    touched the table: 12px above it now. The rest is clean. The printed cursor was `mines`; the screens ran to `scratchboost`, so the
    review cursor is `scratchboost`.
-2. **Review lap at 1280 px from `scratchboost`.** Check: `shots --after scratchboost --count 6 --widths 1280`; the same bar as item 1.
+2. **Review lap at 1280 px from `scratchboost`.** DONE 2026-11-24 (keno, keno boost, mines, mines boost, plinko, plinko boost; first
+   screens). Clean, except that Plinko Boost's note still ended "Play money.": eight games that arrived on `main` after the last sweep
+   carried the sentence again (hilo boost, mines boost, plinko boost and five more). Swept (one sentence each, `js/games/`). The printed
+   cursor is `kenoboost`; the screens ran to `plinkoboost`, so the review cursor is `plinkoboost`.
 3. **The lobby's tile blurbs at 768 and 1024 px.** Check: no blurb ends on one word (the Range measure, as in Section 20 item 1) at
    either width, and no tile's ENTER button leaves its tile (measured).
+
+## Section 33 backlog (2026-11-24: the play-money copy is now checked by the audit; take them in order)
+
+1. **The copy check is in every layout run.** DONE 2026-11-24: `tools/ui/audit.cjs` reports "play money" wording in the copy of the
+   lobby and of every game screen (the footer and the play-money page are excluded). Full layout run clean on 246 screens, and a
+   negative control (the sentence put back in one note) is reported. Check: the standing layout run keeps it (nothing to do).
+2. **Review lap at 390 px from `plinkoboost`.** Check: `shots --after plinkoboost --count 6 --widths 390`; each first screen looked at;
+   clipped controls, lone-word plaques and misplaced buttons fixed with a measurement or recorded here.
+3. **Keep the copy clean as new games arrive.** Check: at each merge of `main`, the audit's copy check is clean (it runs in the
+   layout audit). A new game that adds "Play money." fails the audit; the fix is the one-sentence removal in its note, as in the
+   sweep above. Recorded here so the games lane sees the rule when it adds games.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -300,6 +314,7 @@ Review cursor: pickthreeboost
 ## Log (one line per pass)
 
 - 2026-11-23: Review lap 25 (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, pickthreeboost; 390 px): clean. Cursor moved to `pickthreeboost`. The ladder's rung list sat flush on the message below it (gap 0 in coinstreak, coinstreakboost and ladder): `body .lad-rung { margin-bottom: 10px }`. Primary action at 1280 by 720 (section 21 item 2): dice, mines, roulette, dice duel and three card below the fold; at 1366 by 768: dice (77 px), roulette (232 px) and mines (68 px). Fixed: Mines, by limiting the grid width by the height left (`body .mn-grid`), so Start is at 754 px on a 768 px screen; 390 px unchanged. Recorded, not fixed (section 22 item 2): Dice Roll and European Roulette. Layout audit clean on mines, the ladder games and dice at 320, 390 and 1280 px.
+- 2026-11-24: Section 32 item 2 done: the 1280 px lap from scratchboost (six screens): eight games from main carried "Play money." again; swept. Audit: a copy check for "play money" in the lobby and every game screen (footer and play-money page excluded), negative control caught. Full layout audit clean on 246 game screens and the lobby. Section 33 written (the review lap from plinkoboost; the copy check stays in every run).
 - 2026-11-23: Section 20 done. Review lap 24 (lucky5boost, overunderboost, samecolor, samecolorboost, sixcount, sixcountboost; 390 px): clean. Full `all` at the default widths: clean (244 layout, 492 contrast, 245 keyboard). Measured at 1024 by 900 px: the primary action of dice, coin flip, over or under, mines and dragon tiger is above the fold; blackjack's Deal was 49 px below it. Fixed: the blackjack 3D table's width is also limited by the height left for the header and bet panel (`body .felt.is3d` in `css/app.css`, 4:3 kept). Deal is at 874 px on a 900 px screen, 694 on 720 px; phones are unchanged (the table stays at full width there). Audit clean on blackjack and roulette at 320, 390 and 1024 px. Section 21 written.
 - 2026-11-24: Section 32 item 1 done: the 390 px lap from hilo (six screens). Fixed: Mines' three mine counts on three columns (no lone "10 mines"), and a 12px gap above the High-Low Deal row. Layout audit clean on 246 game screens and the lobby. Review cursor is scratchboost.
 - 2026-11-24: Section 31 done: the below-the-fold screens of the six sins are clean; the 390 px lap from gluttony (six screens) found two faults, both fixed: the Gem Rush 3D HD plaque's lone "HD" (now balanced) and High-Low's Deal button on the left of the table (now centred, measured). The progress card's level is in Cinzel (decided). Layout audit clean on 244 game screens and the lobby. Section 32 written (the lap continues from hilo).

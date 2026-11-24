@@ -105,6 +105,11 @@ export function nextInGroup(unlocked, group, defs = ACHIEVEMENTS) {
   return defs.find((a) => !unlocked[a.id] && (GROUPS[group] || []).includes(a.id)) ?? null;
 }
 
+/** The newest unlocked achievement in a group, or null when none is unlocked there. Pure given the unlock times. */
+export function latestInGroup(unlocked, group, defs = ACHIEVEMENTS) {
+  return defs.filter((a) => unlocked[a.id] && (GROUPS[group] || []).includes(a.id)).sort((a, b) => unlocked[b.id] - unlocked[a.id])[0] ?? null;
+}
+
 /** How many achievements of each group are unlocked, in display order: [{ name, got, total }]. Pure given the saved unlocks. */
 export function groupCounts(unlocked, defs = ACHIEVEMENTS) {
   const groupOf = (id) => Object.keys(GROUPS).find((g) => GROUPS[g].includes(id)) ?? 'Other';
