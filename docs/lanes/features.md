@@ -72,6 +72,9 @@ Each item is one cycle and names the check that proves it.
       "10 guesses left". Both stats are visible, so the HUD keeps three columns.
 - [ ] **Perfect drops in Stack Tower's Time stat.** The stat shows how many drops were perfect ("3 perfect"). Check: a seeded
       tower with one perfect drop shows "1 perfect" after a drop that lands exactly; a new game shows "0 perfect".
+      BLOCKED: two attempts, neither lands a perfect drop reliably in a headless run (blind Space presses over four games;
+      a 240 ms cadence). What would unblock it: a seeded or stepped mover in `js/minigames/stack.js`, or reading the moving
+      slab's position and pressing at the exact moment in the check. Not built; no unproven check is shipped.
 - [ ] **Rounds in the HUD's Time stat.** Gem Echo and Quick Draw name the round in the Time stat ("Round 2 of 8", "Round 2 of
       5"), as the status line and the pad already do. Check: after one cleared round, Gem Echo's Time stat reads "Round 2 of 8"
       and a Quick Draw round reads "Round 2 of 5".
