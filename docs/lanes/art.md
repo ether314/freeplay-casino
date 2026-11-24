@@ -182,7 +182,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 390 px: the dealer and player panels with their three card slots, the ante prompt and the chips and ante row read clearly. Decision: keep the Three Card Poker screen.)
 - [x] (done 2026-11-24, by eye at 390 px: the 3D table, the chips, the bet row with Deal, and the rules text read clearly, and the glows along the top have no edge. Decision: keep the Blackjack table.)
 - [x] (done 2026-11-24, by eye at 1280 px: the filter pills fit on one row, the section head sits above them, and the tiles sit in a clean three-column grid with their pictures and titles. Decision: keep the desktop lobby; the pill wraps are phone widths only and are in REVIEW.md.)
-- [ ] Lobby hero at 1280 px, by eye: the hero card's 3D picture and its text at desktop width (`tools/ui/audit.cjs shots --ids lobby --widths 1280 --count 1`). Read the hero against its card, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 1280 px: the welcome text reads clearly, and the gold coin, the white diamond and the red ruby sit on the right, inside the dotted border. Decision: keep the desktop hero.)
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
