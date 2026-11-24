@@ -250,13 +250,24 @@ Review cursor: overunder
 
 ## Section 30 backlog (2026-11-24: a visual review lap at 1280 px, then the phone lobby; take them in order)
 
-1. **Review lap at 1280 px from `vaultboost`.** Check: `shots --after vaultboost --count 6 --widths 1280` produces six screens; each is
-   looked at, and a clipped control, a mismatched button or a stray colour is fixed or recorded here. The cursor moves to the last
-   screen printed.
-2. **The NEW and BOOSTED tile frames at 1280 px.** Check: the boosted tiles' green frame reads as part of the brass set (screenshot),
-   and the NEW badge is legible on its tile art (contrast audit clean, so measured by eye on the screenshot).
-3. **The phone lobby after every change.** Check: one screenshot at 390 px of the hero, the daily card and the first tiles, looked at
-   once: the marquee ring, the eyebrow, the lede, the card and the ENTER buttons all sit where they should.
+1. **Review lap at 1280 px from `vaultboost`.** DONE 2026-11-24, first screens only: envy, gluttony, greed, pride, sloth and wrath
+   (the Seven Sins machines). Each plaque is centred in its frame, the Cinzel titles and brass frames match, and nothing is clipped. The
+   screens below the fold (`-2` files) were not looked at; Section 31 item 1 does that. The printed cursor is `gluttony`.
+2. **The NEW and BOOSTED tile frames at 1280 px.** DONE 2026-11-24 (screenshots from Section 14): the BOOSTED frame is green with a thin
+   brass edge, the same brass language as the others; the NEW badge reads on its tile art. No change.
+3. **The phone lobby after every change.** DONE 2026-11-24: viewed at 390 px. The strip, the marquee ring, the eyebrow, the heading, the
+   lede, the daily card and the featured line all sit where they should. No change.
+
+## Section 31 backlog (2026-11-24: the rest of the review lap; take them in order)
+
+1. **The screens below the fold, 1280 px.** Check: `shots --after gluttony` is not what is needed; open each of the six sins'
+   `-2` files from `shots --ids envy,gluttony,greed,pride,sloth,wrath --widths 1280` and look at it: the paytable line, the hint and the
+   controls are clean, nothing overlaps, and any fault is fixed or recorded here.
+2. **The review lap at 390 px from `gluttony`.** Check: `shots --after gluttony --count 6 --widths 390`, each first screen looked at;
+   the phone plaques (centred, one or two lines) and the spin row fit.
+3. **"Level 1 · Newcomer" in the progress card.** Check: decide whether the progress card's heading (features lane's card, set in the
+   sans face) should use Cinzel like the other headings. Decision recorded either way; if Cinzel, the heading fits one line at 320 px
+   (measured).
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -273,6 +284,7 @@ Review cursor: overunder
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 30 done: a review lap of the six Seven Sins machines at 1280 px (first screens; plaques centred, nothing clipped); the tile frames and the phone lobby checked by eye. Section 31 written (the rest of the lap at 1280 and 390 px, and one decision about the progress card's heading).
 - 2026-11-24: Section 29 done with no change: game notes 13 px and 2+ words on five games at 320 px; HUD labels 12 px on one line; chip values 16 px and unclipped. Section 30 written (a review lap at 1280 px from vaultboost, the tile frames, the phone lobby).
 - 2026-11-24: Section 28 done: keyboard audit clean on 244 screens after the dialog change; the brand link and the game's Lobby link show a 3px brass focus ring. Section 29 written (note and HUD label sizes at 320 px, the bet chip values).
 - 2026-11-23: Review lap 23 (ladder, ladderboost, overunder, sixsymbols, sixsymbolsboost, twodiceboost; 390 px): clean. Section 19 done. Mode buttons under the game picture sat flush on it (gap 0) in five games (overunder, coinflip, mines, dragontiger, dice); `body .ck-screen, .cf-screen, .mn-screen, .dt-felt, .dice-felt { margin-bottom: 10px }` in `css/app.css`. Layout audit clean on the six games at 320 and 390 px. Suit Hunt already had 12 px and is unchanged. Section 20 written.
