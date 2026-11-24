@@ -135,7 +135,7 @@ const scenarios = {
     t.check('best score saved', st.arcade.best.stack === score, JSON.stringify(st.arcade.best));
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(400);
-    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String(st.arcade.best.stack));
+    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === `${st.arcade.best.stack} ${st.arcade.best.stack === 1 ? 'slab' : 'slabs'}`);
   },
 
   async memory(t) {
@@ -1848,6 +1848,16 @@ const scenarios = {
     await page.waitForFunction(() => /ms/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 3000 }).catch(() => {});
     await page.waitForTimeout(1200);
     t.check('after one timed tap the next round is named', /^Round 2 of 5\. Wait for green/.test((await label()) || ''), await label());
+  },
+
+  async stackbest(t) {
+    // Stack Tower's header names its best in slabs, the way the Arcade table does: "10 slabs" (and "1 slab" for one).
+    const page = await t.page({ seed: { arcade: { best: { stack: 10 }, plays: 1, counts: { stack: 1 } } } });
+    await open(page, t.base, '#/stack');
+    t.check('a best of 10 reads "10 slabs" before any play', ((await page.locator('.mg-best').textContent()) || '').trim() === '10 slabs', await page.locator('.mg-best').textContent());
+    const one = await t.page({ seed: { arcade: { best: { stack: 1 }, plays: 1, counts: { stack: 1 } } } });
+    await open(one, t.base, '#/stack');
+    t.check('a best of 1 reads "1 slab"', ((await one.locator('.mg-best').textContent()) || '').trim() === '1 slab', await one.locator('.mg-best').textContent());
   },
 
   async dailybonus(t) {
