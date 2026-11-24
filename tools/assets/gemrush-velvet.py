@@ -3,6 +3,7 @@
 #
 # Run from the repo root:   blender -b --python tools/assets/gemrush-velvet.py -- assets/machine/reel-velvet.png
 #   (the 1024 px copy for wide screens: VELVET_RES=1024 blender -b --python ... -- assets/machine/reel-velvet-1024.png, then the same GIMP grain pass)
+#   (the 768 px copy for a 3x phone, which the cabinet draws 285 CSS px wide: VELVET_RES=768 blender -b --python ... -- assets/machine/reel-velvet-768.png, then the same GIMP grain pass; art lane, 2026-11-24)
 # Blender 4.0 (apt: blender). Deterministic: no random numbers, so a re-run gives the same picture.
 import os
 import sys

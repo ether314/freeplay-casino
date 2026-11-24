@@ -33,21 +33,28 @@ const MAX = arg('max', null) === null ? null : Number(arg('max', null));
 // runs in the page: each picture of the cabinet, with the box it is drawn in (CSS px) and its source
 function pictures() {
   const out = [];
-  const url = (s) => { const m = /url\("?([^")]+)"?\)/.exec(s || ''); return m ? m[1] : null; };
+  // every url in a value, with its density when it is an image-set() candidate (a plain url is 1x)
+  const cands = (s) => {
+    const list = [];
+    const re = /url\("?([^")]+)"?\)(?:\s*(\d+(?:\.\d+)?)x)?/g;
+    let m;
+    while ((m = re.exec(s || ''))) list.push({ src: m[1], x: m[2] ? Number(m[2]) : 1 });
+    return list;
+  };
   const border = (name, el, pseudo) => {
     if (!el) return;
     const cs = getComputedStyle(el, pseudo || null);
-    const src = url(cs.borderImageSource);
-    if (!src) return;
-    out.push({ name, src, kind: 'border', css: parseFloat(cs.borderLeftWidth), slice: parseFloat(cs.borderImageSlice) });
+    const list = cands(cs.borderImageSource);
+    if (!list.length) return;
+    out.push({ name, cands: list, kind: 'border', css: parseFloat(cs.borderLeftWidth), slice: parseFloat(cs.borderImageSlice) });
   };
   const bg = (name, el, size) => {
     if (!el) return;
     const cs = getComputedStyle(el);
-    const src = url(cs.backgroundImage);
-    if (!src) return;
+    const list = cands(cs.backgroundImage);
+    if (!list.length) return;
     const r = el.getBoundingClientRect();
-    out.push({ name, src, kind: 'bg', box: [r.width, r.height], size: size || cs.backgroundSize });
+    out.push({ name, cands: list, kind: 'bg', box: [r.width, r.height], size: size || cs.backgroundSize });
   };
   const frame = document.querySelector('.machine-gem-rush .frame');
   border('cabinet frame', frame);
@@ -60,6 +67,12 @@ function pictures() {
   bg('stage', document.querySelector('.stage.machine-gem-rush'));
   return out;
 }
+
+// the candidate the browser draws at this device pixel ratio: the smallest density that covers it, else the largest
+const pick = (list, dpr) => {
+  const s = [...list].sort((a, b) => a.x - b.x);
+  return (s.find((c) => c.x >= dpr) || s[s.length - 1]).src;
+};
 
 async function sizes(page, srcs) {
   return page.evaluate(async (list) => {
@@ -84,7 +97,8 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.machine-gem-rush .frame', { timeout: 15000 });
     await page.waitForLoadState('networkidle');
     const items = await page.evaluate(pictures);
-    const dims = await sizes(page, [...new Set(items.map((i) => i.src))].map((s) => new URL(s, base).href));
+    for (const it of items) it.src = pick(it.cands, DPR);
+    const dims = await sizes(page, [...new Set(items.flatMap((i) => i.cands.map((c) => c.src)))].map((s) => new URL(s, base).href));
     console.log(`Gem Rush cabinet at ${WIDTH} px, device pixel ratio ${DPR}: device pixels per image pixel (1.00 = sharp)`);
     console.log(`${'picture'.padEnd(16)} ${'image'.padEnd(30)} ${'image px'.padEnd(12)} ${'drawn at (CSS px)'.padEnd(20)} ratio`);
     for (const it of items) {
