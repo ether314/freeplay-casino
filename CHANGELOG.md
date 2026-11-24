@@ -187,6 +187,18 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: the lobby's tile titles no longer leave one word alone
+
+- A long game title in the lobby ("Scratch Card Boost", "Five Card Deal Boost") wrapped with its last word alone on the second line: 48 of the 52 wrapping titles at 390px, and 71 of the 80 at 1280px. Titles are balanced now, and at 390px they are 17px, so the wrapping titles drop from 52 to 24 and only three leave one word alone.
+- **Change:** `css/app.css` (the lobby tile title gets balanced wrapping; at 480px and below the title is 17px, so the longest three-word titles fit their lines).
+- **Checked:** the PLAY buttons stay level in every lobby row at 1024, 1280 and 1440px (spread 0); the layout audit is clean at 320 and 390px (256 game screens and the lobby).
+
+## UI lane: long game titles no longer leave one word alone
+
+- On phones, four long game titles wrapped to two lines with one word alone on the second line: European Roulette Boost, Over or Under Seven Boost, Lucky Seven Cards Boost and Rock Paper Scissors Boost. Their two lines are balanced now ("European / Roulette Boost").
+- **Change:** `css/app.css` (`.game-head h1` gets balanced wrapping).
+- **Checked:** a scan of every game title at 390px: no title leaves a single word on its last line (before: four); the layout audit is clean at 320 and 390px (256 game screens and the lobby).
+
 ## UI lane: Dice Roll's third readout tile spans the phone width
 
 - On phones (560px and below) Dice Roll's readout is two columns, and Profit on win sat alone on the last row. The tile spans both columns now.
