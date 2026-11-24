@@ -1490,7 +1490,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 1. **Review lap at 390 px from `risingboost`.** Check: `shots --after risingboost --count 6 --widths 390 --out <scratchpad>/lap130`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, value past its tile, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap`, and a Range measure of stat values are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due now, after laps 40: the full run is the next item to take.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). DONE 2026-11-24 after laps 39: ALL clean on the settled tree (layout 278 screens, contrast 560, keyboard 279, arcade HUD on 9 routes; DONE exit=0), run alone with one wait for its exit.
 
 ## Laps backlog 39 (2026-11-24: the laps continue from `pickthree`, the cursor the last desktop lap printed; take them in order)
 
@@ -1639,6 +1639,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Log (one line per pass)
 
+- 2026-11-24: full audit alone after laps 39: ALL clean (layout 278, contrast 560, keyboard 279, arcade HUD 9 routes; DONE exit=0). Laps backlog 40 is next, from `risingboost`.
 - 2026-11-24: Laps backlog 39 item 2 done: the 1280 px lap from `wildtripleboost` (bellbonus, bellbonusboost, rising, risingboost, stardouble, stardoubleboost): clean, no change; printed cursor `risingboost`. Item 3 (a full `audit all` alone) runs next, in the background.
 - 2026-11-24: Laps backlog 39 item 1 done: the 390 px lap from `pickthree` (acehunt, doubles, pickthreeboost, suithunt, wildtriple, wildtripleboost): clean, no change; printed cursor `wildtripleboost`. Item 2 (the 1280 px lap from `wildtripleboost`) runs next.
 - 2026-11-24: Laps backlog 38 item 2 done: the 1280 px lap from `sixcount` (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, sixcountboost): clean, no change; printed cursor `pickthree`.
