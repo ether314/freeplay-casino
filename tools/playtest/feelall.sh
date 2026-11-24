@@ -54,4 +54,5 @@ run duckdialog node tools/playtest/duckdialog.cjs
 run showertaps node tools/playtest/showertaps.cjs
 run levelchime node tools/playtest/levelchime.cjs
 run idlequiet  node tools/playtest/idlequiet.cjs
+run reducedsparks node tools/playtest/reducedsparks.cjs
 exit $fail
