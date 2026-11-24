@@ -65,8 +65,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Last five cell links to the chart of scores.** The Last five cell's scores link to the game's own screen. Check: each
-      score in the whack row is a link to `#/whack`.
 - [ ] **Perfect drops in Stack Tower's Time stat.** The stat shows how many drops were perfect ("3 perfect"). Check: a seeded
       tower with one perfect drop shows "1 perfect" after a drop that lands exactly; a new game shows "0 perfect".
       BLOCKED: two attempts, neither lands a perfect drop reliably in a headless run (blind Space presses over four games;
@@ -125,6 +123,8 @@ Each item is one cycle and names the check that proves it.
 
 ## Whole-lobby runs
 
+- 2026-11-24 15:57 (local, features lane, before the Gem Pairs HUD change): 261 routes, no page errors, 0 errors reported under
+  strict mode. 45 routes registered no clicks.
 - 2026-11-24: 249 games, no page errors, in two foreground halves (125 and 124 games, 12 at a time): 337 s and 306 s, every
   route ok. The lobby has grown since the last run (142 then); the run is split so each half finishes within ten minutes.
 
