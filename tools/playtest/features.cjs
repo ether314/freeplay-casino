@@ -825,6 +825,18 @@ const scenarios = {
     t.check('Whack-a-Gem still shows "Best 42"', ((await pill('whack')) || '').trim() === 'Best 42', await pill('whack'));
   },
 
+  async nextfraction(t) {
+    // The card's "Next:" line gives the fraction for a count or score goal: Lightning with a best of 300 reads "300 of 500 points".
+    const fs = require('fs');
+    const src = fs.readFileSync(path.join(ROOT, 'js', 'features', 'achievements.js'), 'utf8');
+    const ids = [...src.matchAll(/id: '([a-z0-9-]+)'/g)].map((m) => m[1]);
+    const before = ids.slice(0, ids.indexOf('reaction-500'));
+    const page = await t.page({ seed: { arcade: { best: { reaction: 300 }, plays: 1, counts: { reaction: 1 }, recent: {}, xp: 0 }, achievements: Object.fromEntries(before.map((id) => [id, 1])) } });
+    await open(page, t.base, '#/');
+    const line = ((await page.locator('.pg-next').first().textContent()) || '').trim();
+    t.check('the next line names Lightning with its fraction', line.startsWith('Next: Lightning.') && line.endsWith('300 of 500 points'), line);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
