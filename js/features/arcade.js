@@ -4,7 +4,7 @@ import * as store from '../store.js';
 import { levelTitle } from './levels.js';
 import { h, toast } from '../ui.js';
 import { dailyPickId, PICK_XP } from './pick.js';
-import { ACHIEVEMENTS, achievementCount, achievementProgress, nextInGroup } from './achievements.js';
+import { ACHIEVEMENTS, achievementCount, achievementProgress, nextInGroup, latestInGroup } from './achievements.js';
 import { PERFECT as STRIKE_PERFECT } from '../minigames/strike.js';
 import { PERFECT as ECHO_PERFECT } from '../minigames/echo.js';
 import { PERFECT as DIG_PERFECT } from '../minigames/dig.js';
@@ -74,6 +74,12 @@ export function bestNote(id, best) {
   return '';
 }
 
+/** The newest unlocked arcade achievement: "Latest: Quick hands." Empty when none is unlocked. */
+function arcadeLatestText(st) {
+  const latest = latestInGroup(st.achievements || {}, 'Arcade');
+  return latest ? `Latest: ${latest.name}.` : '';
+}
+
 /** The next arcade achievement, with its fraction when it counts something: "Next in the arcade: Quick hands, 0 of 30 points." */
 function arcadeNextText(st) {
   const next = nextInGroup(st.achievements || {}, 'Arcade');
@@ -139,6 +145,15 @@ export function mount(root) {
       th.querySelector('button').textContent = on ? `${label} ${sort.dir === 'asc' ? '▲' : '▼'}` : label;
     });
   }
+  // Default order: clears the sort and puts the rows back in list order.
+  function clearSort() {
+    store.setArcadeSort(null);
+    tbody.replaceChildren(...ARCADE_GAMES.map((g) => byId[g.id]));
+    thead.querySelectorAll('th[data-sort]').forEach((th) => {
+      th.setAttribute('aria-sort', 'none');
+      th.querySelector('button').textContent = th.dataset.sort === 'best' ? 'Best' : 'Plays';
+    });
+  }
   function applySort(key) {
     const cur = store.getState().arcadeSort;
     const dir = cur && cur.key === key && cur.dir === 'desc' ? 'asc' : 'desc';
@@ -155,6 +170,7 @@ export function mount(root) {
       : null,
     h('p', { class: 'arcade-achs' }, h('a', { href: '#/progress', text: `${achievementCount()} of ${ACHIEVEMENTS.length} achievements` })),
     h('p', { class: 'arcade-next-ach muted small', text: arcadeNextText(st) }),
+    h('p', { class: 'arcade-latest muted small', text: arcadeLatestText(st) }),
     h('label', { class: 'arcade-filter' },
       h('input', {
         type: 'checkbox',
@@ -170,6 +186,7 @@ export function mount(root) {
     h('p', { class: 'arcade-totals', text: totalsText }),
     h('p', { class: 'arcade-bests muted small', text: bestsText }),
     clear,
+    h('button', { class: 'btn btn-ghost arcade-default', text: 'Default order', onclick: clearSort }),
     h('p', { class: 'arcade-xp muted small', text: `Mini-games have paid ${st.arcade.xp || 0} XP.` }),
     h('p', { class: 'arcade-firsts muted small', text: firstsText }),
     h('div', { class: 'pg-table-wrap pg-arcade' }, h('table', { class: 'pg-table' }, thead, tbody))));

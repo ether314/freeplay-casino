@@ -10,18 +10,13 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { RTP, drawCrashPoint } from './crash-math.js';
 
-export const RTP = 0.96;
 const CHIPS = [100, 500, 1000, 5000];
 const AUTO_CHOICES = [0, 1.5, 2, 5, 10];
 const GROWTH = 0.3; // multiplier = e^(GROWTH × seconds): 2× in about 2.3 s, 100× in about 15 s
 const MAX_SECONDS = 60;
 
-/** Crash point in hundredths. P(point >= x) = RTP / x for x >= 1, and 0 means an instant bust. */
-export const drawCrashPoint = (u = randInt(1e9) / 1e9) => {
-  const raw = RTP / (1 - u);
-  return Math.floor(raw * 100) / 100 < 1 ? 0 : Math.floor(raw * 100) / 100;
-};
 /** Multiplier after t seconds of climb (not yet capped). */
 export const multiplierAt = (t) => Math.floor(Math.exp(GROWTH * t) * 100) / 100;
 /** Seconds until the climb reaches m. */
@@ -38,7 +33,14 @@ function buildGraph() {
   return { svg, area, line };
 }
 
+const BASE_NOTE = 'Each crash point is drawn before the climb starts, so timing cannot change it. The chance of reaching x is 96% divided by x, so the return is 96% on average however you cash out.';
+
 export function mount(root, ctx) {
+  return mountCrash(root, ctx, { rtp: RTP, title: 'Crash', subtitle: 'Cash out before it crashes · 96% return', note: BASE_NOTE });
+}
+
+/** The climb, the bet and the cash out, shared by Crash (96%) and Crash Boost (102%). The crash points are drawn for rtp. */
+export function mountCrash(root, ctx, { rtp, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let auto = 0; // 0 = manual
@@ -143,7 +145,7 @@ export function mount(root, ctx) {
     if (bet < MIN_BET) return toast('Pick a bet first.');
     if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
 
-    const crash = drawCrashPoint();
+    const crash = drawCrashPoint(randInt(1e9) / 1e9, rtp);
     round = { stake: bet, crash, startedAt: performance.now(), cashedAt: null, cashMult: 0, raf: 0 };
     multEl.classList.remove('crashed', 'won');
     multEl.textContent = '1.00×';
@@ -246,7 +248,7 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game crash' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Crash' }), h('span', { class: 'muted small', text: 'Cash out before it crashes · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h(
         'div',
         { class: 'crash-screen' },
@@ -261,7 +263,7 @@ export function mount(root, ctx) {
         chipRow,
         h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), h('span', { class: 'crash-live' }, 'Profit ', profitEl), startBtn, cashBtn),
       ),
-      h('p', { class: 'hint', text: 'Each crash point is drawn before the climb starts, so timing cannot change it. The chance of reaching x is 96% divided by x, so the return is 96% on average however you cash out.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
 
