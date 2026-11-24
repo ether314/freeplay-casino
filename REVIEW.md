@@ -54,6 +54,7 @@ open for anyone to check later, but they no longer block work.
       totals update as each card lands, and the winning hand glows.
 
 ## Mini-games (features lane)
+- [ ] Gem Pairs (`#/memory`) and the other mini-game stat boxes: the score value "120 of 120" is wider than its box at phone widths. Measured by the art lane on 2026-11-24 (`.mg-stat`, `css/minigames.css`, after d66a1335): the text is 106 px in a 105 px box at 390 px, and 87 px in an 81 px box at 320 px, so it runs over the box's right edge by about 15 to 20 px. The screenshot shows it over the border. Features lane: keep the value inside its box at 320 and 390 px (a smaller floor for the clamp, or a second line inside the box), then re-check the box with the measurement in the art lane's queue item for Gem Pairs.
 
 Merge gate: the automated checks (smoke on every game, the headless touch run, the storage-blocked run and the 390px width check). Items marked [ ] below are non-blocking follow-ups for a person, not part of the gate, and none of them is claimed as done.
 
