@@ -3,6 +3,7 @@
 // are checked in tools/check-bingo.mjs.
 import { h, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
+import { resultGlow, chipBurst } from '../fx.js';
 import { randInt } from '../rng.js';
 import { makeCard, drawOrder, completedLines, LETTERS, LINES, FREE, ballName } from './bingo-rules.js';
 
@@ -99,6 +100,8 @@ export function mount(root) {
         writeBest(best);
       }
       sfx('big');
+      resultGlow(root, 2, 1); // a completed line glows as a win, and the coins fly (item 185; free play, no money)
+      chipBurst(root);
       message.className = 'dice-message win';
       message.textContent = `BINGO after ${calls} ${calls === 1 ? 'ball' : 'balls'}!`;
       winsEl.textContent = `Bingos ${wins}`;

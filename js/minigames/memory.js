@@ -4,6 +4,7 @@ import * as store from '../store.js';
 import { h } from '../ui.js';
 import { frame, bestLabel, newBestHeading } from './frame.js';
 import * as cue from './cue.js';
+import { chipBurst } from '../fx.js';
 
 const ID = 'memory';
 const SYMBOLS = ['diamond', 'cherry', 'bell', 'coin', 'crown', 'seven', 'star', 'bar'];
@@ -35,7 +36,7 @@ export function mount(root, ctx) {
   fr.time.textContent = '';
 
   // The attempts so far sit in the HUD's Time stat: each extra attempt costs a little, so the count is what the score is made of.
-  const attemptsText = (n) => `${n} ${n === 1 ? 'attempt' : 'attempts'}`;
+  const attemptsText = (n) => String(n);
   const grid = h('div', { class: 'gp-grid' });
   fr.board.append(grid);
   fr.time.textContent = attemptsText(0);
@@ -117,6 +118,7 @@ export function mount(root, ctx) {
     const xp = 10 + Math.min(40, Math.floor(score / 5));
     const r = store.recordArcade(ID, score, xp);
     cue.finish(true);
+    chipBurst(root); // the board is cleared: the coins fly (item 184; a celebration, no money)
     if (r.newBest) cue.best();
     fr.best.textContent = bestLabel(r.best, top);
     const heading = r.newBest && score > 0 ? newBestHeading(r, score) : 'All pairs found';

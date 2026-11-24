@@ -30,8 +30,18 @@ const die = (cls, face) => {
 export const artDice = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 5), die('r', 3));
 // one die, for Dice Climb: the game rolls one six-sided die each time (art lane, 2026-11-24; the two-die tile was the wrong picture)
 export const artOneDie = () => h('div', { class: 'art art-dice art-one' }, h('div', { class: 'art-rays' }), die('c', 4));
-// Two From the Bag (art lane, 2026-11-24): six balls, two red, the rest white, as the game draws them from its bag
-export const artTwoBag = () => h('div', { class: 'art art-bag' }, h('div', { class: 'art-rays' }), h('div', { class: 'bag-row' }, ['red', 'white', 'white', 'red', 'white', 'white'].map((c) => h('i', { class: 'bag-' + c }))));
+// balls from a bag, for Two From the Bag (art lane, 2026-11-24): the game draws two balls from six, two red and four blue; the tile shows two red and one blue
+const ball = (colour) => s('svg', { viewBox: '0 0 100 100', width: 64, height: 64, 'aria-hidden': 'true', style: 'filter: drop-shadow(0 8px 8px rgba(0,0,0,0.45));' },
+  s('circle', { cx: 50, cy: 50, r: 44, fill: colour, stroke: '#2a1a00', 'stroke-width': 3 }),
+  s('circle', { cx: 50, cy: 50, r: 19, fill: '#fff6c8' }),
+  s('circle', { cx: 36, cy: 32, r: 11, fill: '#ffffff', opacity: 0.35 }));
+export const artBalls = () => h('div', { class: 'art art-bonus art-balls' }, h('div', { class: 'art-rays' }),
+  h('div', { style: 'position:relative;z-index:2;display:flex;gap:8px;align-items:center;' }, [ball('#c4281c'), ball('#1d4fb8'), ball('#c4281c')]));
+// a die and a coin, for Roll and Flip (art lane, 2026-11-24): the game rolls one die and flips that many coins; the tile had two dice and no coin
+// a six-sided die showing a six, for Six Again (art lane, 2026-11-24): the game's face to watch is the six, which rolls again
+export const artSixDie = () => h('div', { class: 'art art-dice art-one' }, h('div', { class: 'art-rays' }), die('c', 6));
+export const artDieCoin = () => h('div', { class: 'art art-bonus art-diecoin' }, h('div', { class: 'art-rays' }),
+  h('div', { style: 'position:relative;z-index:2;display:flex;gap:8px;align-items:center;' }, [die('c', 4), sym('coin', 'c')]));
 // the newest games (art lane, 2026-11-23): each tile shows its own game, not the card fan the older card games share
 // four dice, for Six Count (art lane, 2026-11-24): the tile had two dice for a four-dice game
 export const artFourDice = () => h('div', { class: 'art art-dice art-four' }, h('div', { class: 'art-rays' }), h('div', { class: 'die-row' }, [[1, 6], [2, 6], [3, 6], [4, 6]].map(([n, f]) => die('x' + n, f))));
@@ -226,8 +236,10 @@ export function mount(root, ctx) {
     const best = store.getState().arcade?.best?.[g.id];
     if (best == null) return null;
     // Lockpick's pill names the guesses behind the best ("Best 80 · 3 guesses"); the other games show the score alone.
-    const guesses = g.id === 'lockpick' ? bestNote(g.id, best).replace(/^ \(|\)$/g, '') : '';
-    return h('span', { class: 'tile-best', text: `Best ${best.toLocaleString('en-US')}${guesses ? ` · ${guesses}` : ''}` });
+    const guesses = ['lockpick', 'memory', 'reaction'].includes(g.id) ? bestNote(g.id, best).replace(/^ \(|\)$/g, '') : '';
+    // Stack Tower's pill names its unit ("Best 12 slabs"); the points games keep the bare score.
+    const unit = g.id === 'stack' ? ' slabs' : '';
+    return h('span', { class: 'tile-best', text: `Best ${best.toLocaleString('en-US')}${unit}${guesses ? ` · ${guesses}` : ''}` });
   };
   // A tile's art (its pictures are a few dozen elements) is built when the tile nears the screen, not all 263 at once (section 120).
   // The placeholder is the art's height (.art-slot in css/app.css), so the tiles lay out as before.

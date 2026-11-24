@@ -115,7 +115,9 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Ace Hunt Boost (player-favored) | One card from a fresh deck; an ace pays 12.26:1 (stake back too), a 102% return | 102.0000% exact (`node tools/simulate-acehunt.mjs`, enumerates all 52 cards) |
 | Suit Hunt | Pick a suit; one card is drawn from a fresh deck. Your suit (13 of 52) pays 2.84:1 (stake back too); any other card loses | 96.0000% exact (`node tools/simulate-suithunt.mjs`, every card for every suit) |
 | Crown Wild Triple | Three reels, one payline. The crown is wild and stands in for any symbol; three of a kind pays by symbol (sevens 270:1, bars 54:1, bells 27:1, cherries 14:1); three crowns pay 720:1 | 95.9000% exact (`node tools/simulate-wildtriple.mjs`, enumerates all 8,000 stops) |
+| Crown Wild Triple Boost (player-favored) | Crown Wild Triple with three cherries paying 17.94:1 instead of 14:1 (the closest two-decimal pay to 102%); the reels, the wild rule and the other pays are unchanged | 102.0070% exact (`node tools/simulate-wildtriple.mjs`, enumerates all 8,000 stops) |
 | Bell Bonus | Three reels, one payline. Sevens 200:1, bars 25:1, cherries 10:1, a lone first-reel cherry 3.26:1. Three bells give one free spin on the same reels | 96.0275% exact (`node tools/simulate-bellbonus.mjs`, enumerates all 8,000 stops; the free spin is added exactly) |
+| Bell Bonus Boost (player-favored) | Bell Bonus with a lone first-reel cherry paying 3.57:1 instead of 3.26:1 (the closest two-decimal pay to 102%); the reels and the free spin are unchanged | 101.9996% with the free spin (exact, `node tools/simulate-bellbonus.mjs`, enumerates all 8,000 reel stops) |
 | Star Double | Three reels, one payline. Stars are wild and double any win on their line. Sevens 173:1, bars 35:1, bells 17:1, cherries 9:1, three stars 345:1 | 96.1750% exact (`node tools/simulate-stardouble.mjs`, enumerates all 8,000 stops) |
 | Star Double Boost (player-favored) | Star Double at 102%: seven 190:1, bar 36:1, bell 18:1, cherry 9.5:1, three stars 355:1 (a winning line with a star pays double, as in Star Double) | 102.0000% exact (`node tools/simulate-stardouble.mjs`, enumerates all 8,000 reel stops) |
 | Rising Three | Three cards dealt one at a time; each must rank higher than the one before (13.80% of draws). A rising run pays 5.95:1 (stake back too) | 95.9373% exact (`node tools/simulate-rising.mjs`, enumerates all 132,600 ordered draws) |
@@ -277,9 +279,13 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Coin Pusher | Free play: coins dropped onto a sliding plate; the count is for fun | No return: free play |
 | Gem Breaker | Free play: a breakout game; no tokens are staked | No return: free play |
 | Gem Catch | Free play: a catch game for points and XP | No return: free play |
+| Gem Dig | Free play: three gems hidden in a 5 × 5 field; twelve digs, and a gem scores 30 points | No return: free play |
+| Gem Echo | Free play: repeat a sequence of lit gems; each round adds one, and points are scored per gem | No return: free play |
 | Gem Pairs | Free play: a memory game for points and XP | No return: free play |
 | Gem Stack | Free play: drop gem blocks onto a tower; no tokens are staked | No return: free play |
 | Gem Swap | Free play: a match-three puzzle for points; no tokens are staked | No return: free play. The rules are checked by `node tools/check-swap.mjs` |
+| High Striker | Free play: five swings of a marker; stop it near the middle of the gauge, points only | No return: free play |
+| Lockpick | Free play: crack a three-digit code in at most ten guesses, points only | No return: free play |
 | Lucky Numbers | Free play: pick six numbers from 49; the odds are shown, no prize money | No return: free play. The odds are checked by `node tools/check-lottery.mjs` |
 | Marble Race | Free play: back a marble; the physics decides the order | No return: free play |
 | Pachinko | Free play: drop balls through the pins into seven bins | No return: free play |

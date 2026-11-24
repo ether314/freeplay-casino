@@ -91,7 +91,9 @@ function sanitize(raw, base) {
   out.claimedDay = day(raw.claimedDay, base.claimedDay);
   out.roundsToday = Math.floor(num(raw.roundsToday, 0, 0, 1e6));
   out.roundCap = Math.floor(num(raw.roundCap, base.roundCap, 10, 2000));
-  out.nextRoundCap = raw.nextRoundCap == null ? null : Math.floor(num(raw.nextRoundCap, null, 10, 2000));
+  // A damaged value is "no pending change" (null), never 0: Math.floor(null) is 0, and a 0 cap locks the next day's floor.
+  const nextCap = num(raw.nextRoundCap, null, 10, 2000);
+  out.nextRoundCap = nextCap === null ? null : Math.floor(nextCap);
   out.realityMinutes = Math.floor(num(raw.realityMinutes, base.realityMinutes, 0, 1440));
   out.breakUntil = num(raw.breakUntil, 0, 0);
   out.quickAllowed = flag(raw.quickAllowed, base.quickAllowed);
@@ -208,14 +210,6 @@ export function claimDaily() {
   return gained;
 }
 
-/** Extra coins on request: no daily limit, no cooldown, added on top of the balance. */
-export const EXTRA_COINS = 50000;
-export function grantExtraCoins(amount = EXTRA_COINS) {
-  state.balance += amount;
-  save();
-  emit();
-  return amount;
-}
 
 export function lockReason() {
   rollover(state);
@@ -381,6 +375,15 @@ export function claimDailyBonus() {
 /** XP for the first time each mini-game is played. Once per game, ever; reset progress does not give it again. */
 export const FIRST_PLAY_XP = 15;
 
+// The pick bonus of the last play, handed once to the result overlay that follows it (see takePickXp).
+let pendingPickXp = 0;
+/** Returns the pick bonus of the last mini-game play once, then 0. The result overlay shows it as "Today's pick: +10 XP." */
+export function takePickXp() {
+  const v = pendingPickXp;
+  pendingPickXp = 0;
+  return v;
+}
+
 export function recordArcade(gameId, score, xp) {
   rollover(state);
   // Distinct mini-games this week: the Arcade week challenge counts them, and a repeat play does not.
@@ -400,6 +403,7 @@ export function recordArcade(gameId, score, xp) {
   state.arcade.plays += 1;
   state.arcade.counts = { ...(state.arcade.counts || {}), [gameId]: ((state.arcade.counts || {})[gameId] || 0) + 1 };
   state.arcade.recent = { ...(state.arcade.recent || {}), [gameId]: [...((state.arcade.recent || {})[gameId] || []), score].slice(-5) };
+  pendingPickXp = pickBonus;
   state.xp += xp + bonus + pickBonus;
   state.arcade.xp = (state.arcade.xp || 0) + xp + bonus + pickBonus; // lifetime XP from the mini-games
   state.arcade.lastPlayed = { ...(state.arcade.lastPlayed || {}), [gameId]: today() };
@@ -518,6 +522,7 @@ export function exportProgress() {
     challengeDay: s.challengeDay,
     chestDay: s.chestDay,
     week: s.week,
+    stats: s.stats, // lifetime counters: rounds, days on the floor, picks, chests (a file never lowers them)
   };
 }
 
@@ -545,6 +550,7 @@ export function importProgress(raw) {
   state.dailyBonusDay = [state.dailyBonusDay, clean.dailyBonusDay].filter(Boolean).sort().pop() || null;
   state.challengeDay = [state.challengeDay, clean.challengeDay].filter(Boolean).sort().pop() || null;
   state.chestDay = [state.chestDay, clean.chestDay].filter(Boolean).sort().pop() || null;
+  for (const k of Object.keys(state.stats)) state.stats[k] = Math.max(state.stats[k] || 0, (clean.stats && clean.stats[k]) || 0);
   if (clean.week.start && clean.week.start === state.week.start) {
     for (const k of ['rounds', 'payouts', 'wagered']) state.week[k] = Math.max(state.week[k], clean.week[k]);
     state.week.claimed = [...new Set([...state.week.claimed, ...clean.week.claimed])];

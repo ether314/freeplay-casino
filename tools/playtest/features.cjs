@@ -442,12 +442,13 @@ const scenarios = {
     await page.locator('.modal button', { hasText: 'Reset progress' }).click();
     await page.waitForTimeout(300);
     t.check('reset cleared the XP', (await state(page)).xp === 0);
-    const tampered = { ...exported, balance: 999999, roundCap: 2000, breakUntil: Date.now() + 1e9, realityMinutes: 0 };
+    const tampered = { ...exported, balance: 999999, roundCap: 2000, breakUntil: Date.now() + 1e9, realityMinutes: 0, stats: { ...exported.stats, days: 6, picks: 4, chests: 3, chestXp: 96 } };
     fs.writeFileSync(path.join(t.scratch, 'progress-tampered.json'), JSON.stringify(tampered));
     await page.locator('input[type=file]').setInputFiles(path.join(t.scratch, 'progress-tampered.json'));
     await page.waitForTimeout(400);
     const st = await state(page);
     t.check('import restores XP, achievements and bests', st.xp === xpBefore && !!st.achievements['first-round'] && st.arcade.best.whack === 42 && st.games.dice.rounds === 7, JSON.stringify({ xp: st.xp, want: xpBefore, a: Object.keys(st.achievements), best: st.arcade.best }));
+    t.check('the lifetime counters come back from the file: days on the floor, picks, chests', st.stats.days >= 6 && st.stats.picks >= 4 && st.stats.chests >= 3 && st.stats.chestXp >= 96, JSON.stringify({ days: st.stats.days, picks: st.stats.picks, chests: st.stats.chests, chestXp: st.stats.chestXp }));
     t.check('a file with a changed balance and limits changes none of them', st.balance === 4200 && st.roundCap === 150 && st.breakUntil === 0 && st.realityMinutes === 30, JSON.stringify({ b: st.balance, cap: st.roundCap, brk: st.breakUntil, rc: st.realityMinutes }));
 
     // A second import never lowers anything, and a non-progress file is refused.
@@ -1019,6 +1020,60 @@ const scenarios = {
     t.check('an unplayed game this week reads a dash', ((await cell('catch')) || '').trim() === '—', await cell('catch'));
   },
 
+  async pickoverlay(t) {
+    // A result overlay names the pick bonus once: after a pick play it says "Today's pick: +10 XP.", and the next result does not repeat it.
+    const page = await t.page();
+    await open(page, t.base, '#/stack');
+    const out = await page.evaluate(async () => {
+      const f = await import('/js/minigames/frame.js');
+      const st = await import('/js/store.js');
+      const p = await import('/js/features/pick.js');
+      const fr = f.frame({ title: 'T', rules: 'r' });
+      document.body.append(fr.el);
+      st.recordArcade(p.dailyPickId(st.today()), 1, 10);
+      fr.show('Result', 'You scored 1.', []);
+      const first = fr.el.querySelector('.mg-pick')?.textContent || '';
+      fr.show('Again', 'You scored 1.', []);
+      const second = fr.el.querySelector('.mg-pick')?.textContent || '';
+      return { first, second };
+    });
+    t.check('a pick play names its bonus on the result', out.first === "Today's pick: +10 XP.", JSON.stringify(out));
+    t.check('the next result does not repeat it', out.second === '', JSON.stringify(out));
+  },
+
+  async memorypill(t) {
+    // Gem Pairs' pill names its attempts: a best of 120 is 8 attempts; a best of 100 is 13.
+    const page = await t.page({ seed: { arcade: { best: { memory: 120 }, plays: 1, counts: { memory: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/');
+    const pill = ((await page.locator('a.tile[href="#/memory"] .tile-best').textContent()) || '').trim();
+    t.check('a 120 best on Gem Pairs names 8 attempts', pill === 'Best 120 · 8 attempts', pill);
+  },
+
+  async stackpill(t) {
+    // Stack Tower's best pill names its unit: a best of 12 reads "Best 12 slabs"; Whack-a-Gem keeps "Best 42".
+    const page = await t.page({ seed: { arcade: { best: { stack: 12, whack: 42 }, plays: 2, counts: { stack: 1, whack: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/');
+    const pill = async (id) => ((await page.locator(`a.tile[href="#/${id}"] .tile-best`).textContent()) || '').trim();
+    t.check('Stack Tower\'s pill names its slabs', (await pill('stack')) === 'Best 12 slabs', await pill('stack'));
+    t.check('Whack-a-Gem still shows "Best 42"', (await pill('whack')) === 'Best 42', await pill('whack'));
+  },
+
+  async reactionpill(t) {
+    // Quick Draw's pill names its average: a best of 515 is about 85 ms.
+    const page = await t.page({ seed: { arcade: { best: { reaction: 515 }, plays: 1, counts: { reaction: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/');
+    const pill = ((await page.locator('a.tile[href="#/reaction"] .tile-best').textContent()) || '').trim();
+    t.check('a 515 best on Quick Draw names about 85 ms', pill === 'Best 515 · about 85 ms', pill);
+  },
+
+  async triedcount(t) {
+    // The progress card says how many of the nine mini-games have a first play: three played reads "3 of 9 mini-games tried".
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 3, counts: { whack: 1, stack: 1, memory: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/');
+    const line = ((await page.locator('.pg-tried').first().textContent()) || '').trim();
+    t.check('three games tried reads "3 of 9 mini-games tried"', line === '3 of 9 mini-games tried', line);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1067,7 +1122,7 @@ const scenarios = {
     let from = 0; // the first gem lights as soon as Start is clicked, so round 1 counts from zero
     for (let round = 1; round <= 8 && perfect; round++) {
       const shown = await watchRound(page, from, round);
-      if (round === 2) t.check('the Time stat names round 2 of 8 while it is watched', ((await page.locator('.mg-time').textContent()) || '').trim() === 'Round 2 of 8', await page.locator('.mg-time').textContent());
+      if (round === 2) t.check('the Time stat names round 2 of 8 while it is watched', ((await page.locator('.mg-time').textContent()) || '').trim() === '2 of 8', await page.locator('.mg-time').textContent());
       if (round === 2) t.check('the Score stat names the target: 1 of 204 after one round', ((await page.locator('.mg-score').textContent()) || '').trim() === '1 of 204', await page.locator('.mg-score').textContent());
       const prefixOk = JSON.stringify(shown.slice(0, round - 1)) === JSON.stringify(sequence);
       t.check(`round ${round} shows ${round} gems in order`, shown.length === round && prefixOk, JSON.stringify(shown));
@@ -1119,7 +1174,7 @@ const scenarios = {
     // 2. A real game: five swings, each tapped at a different moment. The gauge records where each one stopped, and the
     //    points must match the scoring function at that position, swing by swing.
     await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
-    t.check('the Time stat names swing 1 of 5 once the game starts', ((await page.locator('.mg-time').textContent()) || '').trim() === 'Swing 1 of 5', await page.locator('.mg-time').textContent());
+    t.check('the Time stat names swing 1 of 5 once the game starts', ((await page.locator('.mg-time').textContent()) || '').trim() === '1 of 5', await page.locator('.mg-time').textContent());
     t.check('the Score stat names the target: 0 of 150', ((await page.locator('.mg-score').textContent()) || '').trim() === '0 of 150', await page.locator('.mg-score').textContent());
     let total = 0;
     const stops = [];
@@ -1942,9 +1997,85 @@ const scenarios = {
     await cards.nth(0).click();
     await cards.nth(other).click();
     await page.waitForTimeout(1200);
-    t.check('one wrong pair shows "1 attempt" in the Time stat', ((await page.locator('.mg-time').textContent()) || '').trim() === '1 attempt', await page.locator('.mg-time').textContent());
+    t.check('one wrong pair shows "1 attempt" in the Time stat', ((await page.locator('.mg-time').textContent()) || '').trim() === '1', await page.locator('.mg-time').textContent());
     t.check('the board has no extra attempts line', (await page.locator('.gp-attempts').count()) === 0);
     t.check('the Score stat names the top: 120 of 120 at the start', ((await page.locator('.mg-score').textContent()) || '').trim() === '120 of 120', await page.locator('.mg-score').textContent());
+  },
+
+  async gppick(t) {
+    // On a day when Gem Pairs is the daily pick, a finished board names the bonus once in its result overlay.
+    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
+    const pad = (n) => String(n).padStart(2, '0');
+    let when = null;
+    for (let i = 0; i < 12 && !when; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() + i);
+      const day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      if (pickModule.dailyPickId(day) === 'memory') when = d;
+    }
+    t.check('a day in the next twelve has Gem Pairs as the pick', !!when);
+    if (!when) return;
+    const page = await t.page();
+    await page.clock.setFixedTime(when);
+    await open(page, t.base, '#/memory');
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await solvePairs(page, false);
+    await page.waitForFunction(
+      () => {
+        const o = document.querySelector('.mg-overlay');
+        return !!o && !o.hidden && !!o.querySelector('h3');
+      },
+      null,
+      { timeout: 30000 },
+    );
+    await page.waitForTimeout(300);
+    const overlayAll = await page.locator('.mg-overlay').innerText();
+    const named = overlayAll.match(/Today's pick/g) || [];
+    t.check(
+      'a finished Gem Pairs board on its pick day names the bonus once in the result',
+      named.length === 1 && /Today's pick: \+10 XP\./.test(overlayAll),
+      JSON.stringify({ named: named.length, overlayAll: overlayAll.slice(0, 240) }),
+    );
+  },
+
+  async qdpick(t) {
+    // On a day when Quick Draw is the daily pick, a finished five-round game names the bonus once in its result overlay.
+    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
+    const pad = (n) => String(n).padStart(2, '0');
+    let when = null;
+    for (let i = 0; i < 12 && !when; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() + i);
+      const day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      if (pickModule.dailyPickId(day) === 'reaction') when = d;
+    }
+    t.check('a day in the next twelve has Quick Draw as the pick', !!when);
+    if (!when) return;
+    const page = await t.page();
+    await page.clock.setFixedTime(when);
+    await open(page, t.base, '#/reaction');
+    await start(page);
+    for (let round = 0; round < 5; round++) {
+      await page.waitForFunction(() => /TAP/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 20000 });
+      await page.locator('.qd-pad').click({ force: true });
+      await page.waitForTimeout(250);
+    }
+    await page.waitForFunction(
+      () => {
+        const o = document.querySelector('.mg-overlay');
+        return !!o && !o.hidden && !!o.querySelector('h3');
+      },
+      null,
+      { timeout: 30000 },
+    );
+    await page.waitForTimeout(300);
+    const overlayAll = await page.locator('.mg-overlay').innerText();
+    const named = overlayAll.match(/Today's pick/g) || [];
+    t.check(
+      'a finished Quick Draw game on its pick day names the bonus once in the result',
+      named.length === 1 && /Today's pick: \+10 XP\./.test(overlayAll),
+      JSON.stringify({ named: named.length, overlayAll: overlayAll.slice(0, 240) }),
+    );
   },
 
   async qdround(t) {
@@ -1961,7 +2092,8 @@ const scenarios = {
     await page.waitForFunction(() => /ms/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 3000 }).catch(() => {});
     await page.waitForTimeout(1200);
     t.check('after one timed tap the next round is named', /^Round 2 of 5\. Wait for green/.test((await label()) || ''), await label());
-    t.check('the Time stat names round 2 of 5', ((await page.locator('.mg-time').textContent()) || '').trim() === 'Round 2 of 5', await page.locator('.mg-time').textContent());
+    // The stat's label now says "Round" (the UI lane's timeLabel), so the value reads "2 of 5".
+    t.check('the Time stat names round 2 of 5', ((await page.locator('.mg-time').textContent()) || '').trim() === '2 of 5', await page.locator('.mg-time').textContent());
   },
 
   async stackbest(t) {
@@ -2044,12 +2176,12 @@ const scenarios = {
     // Dig's and Lockpick's Time stat names what is left: after one dig, "11 digs left"; after one guess, "9 guesses left".
     const dig = await t.page();
     await open(dig, t.base, '#/dig');
-    t.check('the dig game starts with 12 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '12 digs left', await dig.locator('.mg-time').textContent());
+    t.check('the dig game starts with 12 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '12', await dig.locator('.mg-time').textContent());
     await dig.locator('.mg-overlay button', { hasText: 'Start' }).click();
     t.check('the Score stat names the target: 0 of 90', ((await dig.locator('.mg-score').textContent()) || '').trim() === '0 of 90', await dig.locator('.mg-score').textContent());
     await dig.locator('.gd-cell:not([disabled])').first().click();
     await dig.waitForTimeout(150);
-    t.check('after one dig the Time stat reads 11 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '11 digs left', await dig.locator('.mg-time').textContent());
+    t.check('after one dig the Time stat reads 11 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '11', await dig.locator('.mg-time').textContent());
     const lock = await t.page();
     await open(lock, t.base, '#/lockpick');
     await lock.locator('.mg-overlay button', { hasText: 'Start' }).click();
@@ -2082,6 +2214,46 @@ const scenarios = {
     const fresh = await t.page();
     await open(fresh, t.base, '#/');
     t.check('before any unlock the card says nothing', ((await fresh.locator('.pg-latest').textContent()) || '').trim() === '');
+  },
+
+  async stackpick(t) {
+    // On a day when Stack Tower is the daily pick, its result names the bonus; a second game that day does not.
+    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
+    const pad = (n) => String(n).padStart(2, '0');
+    let when = null;
+    for (let i = 0; i < 12 && !when; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() + i);
+      const day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      if (pickModule.dailyPickId(day) === 'stack') when = d;
+    }
+    t.check('a day in the next twelve has Stack Tower as the pick', !!when);
+    if (!when) return;
+    const page = await t.page();
+    await page.clock.setFixedTime(when);
+    await open(page, t.base, '#/stack');
+    await start(page);
+    const playToEnd = async () => {
+      for (let i = 0; i < 150; i++) {
+        await page.keyboard.press('Space');
+        await page.waitForTimeout(240);
+        if ((await page.locator('.mg-overlay:not([hidden]) h3').count()) > 0) break;
+      }
+      await page.waitForTimeout(900);
+      return overlayText(page);
+    };
+    const first = await playToEnd();
+    // The shared result overlay names the bonus once: the bonus line is its own paragraph, so read it directly.
+    const picks = await page.locator('.mg-overlay .mg-pick').allTextContents();
+    t.check('the pick play names its bonus on the result, once', picks.length === 1 && picks[0].trim() === "Today's pick: +10 XP.", JSON.stringify({ picks, first: first.slice(0, 80) }));
+    // Every line of the result overlay, as a player reads it, names the bonus once.
+    const overlayAll = await page.locator('.mg-overlay').innerText();
+    const named = (overlayAll.match(/Today's pick/g) || []).length;
+    t.check('the pick bonus is named once in the whole result overlay', named === 1, JSON.stringify({ named, overlayAll: overlayAll.slice(0, 240) }));
+    await page.locator('.mg-overlay button', { hasText: /Try again/ }).click();
+    await page.waitForTimeout(300);
+    const second = await playToEnd();
+    t.check('a second game that day does not name the bonus again', !second.includes("Today's pick"), second.slice(0, 200));
   },
 
   async dailybonus(t) {
