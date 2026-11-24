@@ -175,7 +175,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 390 px: a 3 x 3 grid of dug cells with one green gem revealed, which fits dig-for-three-gems, and the tile check is clean. Decision: keep the Dig tile.)
 - [x] (done 2026-11-24, by eye at 390 px: a face-up gem card between two face-down cards, which fits a pairs game, and the tile check is clean. Decision: keep the Gem Pairs tile.)
 - [x] (done 2026-11-24, by eye at 390 px: the GEM RUSH 3D HD plaque fits on one line, the bulb ring sits round the frame, and the reels show their gems and gold bars clearly. Decision: keep the Gem Rush 3D HD cabinet.)
-- [ ] Gem Rush 3D cabinet, by eye at 390 px: the 3D reels and the frame (`tools/ui/audit.cjs shots --ids gem3d --widths 390 --count 1`). Read the reels and the frame, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 390 px: the GEM RUSH 3D plaque, the bulb-ring frame and the reels (emeralds, gold coins, gold bars, the crown and the drops) read clearly, and the Spin button sits below. Decision: keep the Gem Rush 3D cabinet.)
 - [ ] Girls lobby tile, by eye at 390 px: the tile's picture against the girls' reel (`tools/playtest/tile-art.cjs --width=390 girls`). Write a decision line here. Check: the tile is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
