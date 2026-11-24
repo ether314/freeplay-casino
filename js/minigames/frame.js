@@ -25,7 +25,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     overlay.replaceChildren(
       h('h3', { text: heading }),
       h('p', { text }),
-      pick ? h('p', { class: 'mg-pick muted small', text: `Today's pick: +${pick} XP.` }) : null,
+      ...(pick ? [h('p', { class: 'mg-pick muted small', text: `Today's pick: +${pick} XP.` })] : []),
       h(
         'div',
         { class: 'mg-actions' },
@@ -47,4 +47,3 @@ export const bestLabel = (best, perfect) => (perfect ? `${best} of ${perfect}` :
 export const newBestHeading = (r, score) => `New best, +${score - r.previous}`;
 
 /** The line that names the daily pick's bonus on a result: " Today's pick: +10 XP." when this play paid it, else nothing. `r` is recordArcade's result. */
-export const pickNote = (r) => (r && r.pick ? ` Today's pick: +${r.pick} XP.` : '');

@@ -63,12 +63,11 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Save round-trip check.** A save the game wrote loads back unchanged. Check: `progress-check.cjs` makes a bet, a payout,
-      a mini-game result, a daily bonus, a chest and a weekly claim, then loads the saved text in a fresh copy of the store and
-      compares the two states field by field. No screen change.
-- [ ] **Achievement unlock check.** `unlockAchievement` returns true only on the first unlock, grants its XP once, and never
-      replaces the first unlock time. Check: `progress-check.cjs` unlocks one achievement twice and reads the XP, the time and
-      the return values. No screen change.
+- [ ] **Achievement table check.** Every achievement has a unique id, a non-negative XP, a `test` that returns a boolean on a
+      fresh state, and belongs to exactly one group in `GROUPS`. Check: `progress-check.cjs` reads `ACHIEVEMENTS` and `GROUPS`
+      from `js/features/achievements.js` (if that module loads in Node; if not, the check says so and the item moves to Blocked).
+      No screen change.
+
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **The pick note on Gem Pairs' and Quick Draw's results.** Their result lines add `pickNote(r)` from `js/minigames/frame.js`,
@@ -81,6 +80,7 @@ Each item is one cycle and names the check that proves it.
 
 ## Decisions
 
+- `grantExtraCoins` is deleted, not kept behind a flag. CLAUDE.md leaves instant refills out, and nothing calls the function.
 - A damaged saved `nextRoundCap` means "no pending change", not 0. Rejected: clamping it to the 10-round minimum, which would
   cap a player at a limit they never set.
 - Save, reset and table checks are Node checks in `tools/playtest/progress-check.cjs` (about a second, no browser). A new
@@ -171,6 +171,47 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Daily challenge and settings checks (no game change): `progress-check.cjs` (33 checks, all passing). The daily challenge is
+  ready at ten rounds in one day and pays its XP once a day. The Arcade sort and the mini-game settings survive a reload, and an
+  invalid value is dropped on load. Proved on purpose: a challenge with no round count failed (32 of 33), and a settings value
+  kept as given failed (`reducedEffects: "yes"` kept; 32 of 33).
+- Import week check (no game change): `progress-check.cjs` (31 checks, all passing). An import from this week takes the larger
+  weekly counters (rounds, payouts, wagered, chests, weekly XP) and the union of claimed challenges and mini-games; a file from
+  another week leaves this week alone. Proved on purpose: merging other weeks' files failed the check (30 of 31).
+- Day and week rollover checks (no game change): `progress-check.cjs` (30 checks, all passing). A new local day adds one to
+  `stats.days`, clears `roundsToday`, and keeps the lifetime counters. A new week clears this week's counters and claimed
+  challenges, and keeps the lifetime stats and arcade bests. Proved on purpose: not clearing `roundsToday` failed the day check
+  (29 of 30), and not resetting the week failed the week check (29 of 30).
+- Daily coins check and Turbo switch check (no game change, shipped together in one commit): `progress-check.cjs` now runs 28
+  checks, all passing. Daily coins top the balance up to the daily amount once a day (2,000 gains 8,000; a second claim gains 0),
+  and never take a larger balance down. Turbo and Auto off works at once and turns Turbo off; turning them back on waits until
+  tomorrow. Proved on purpose: a claim that ignores the balance gave −2,000 and failed; pending Turbo switches that never apply
+  failed (27 of 28).
+- Break check (no game change): `progress-check.cjs` (26 checks, all passing). A five-minute break refuses a bet with the
+  `break` reason; a save whose break has ended takes the same bet. Proved by ignoring breaks in `lockReason` on purpose: the bet
+  during the break was placed and the check failed (25 of 26).
+- Extra coins function removed (no game change): `grantExtraCoins` and `EXTRA_COINS` are deleted from `js/store.js`. Nothing
+  called them. The ui lane removed the lobby's "GET ₿500.00 MORE" button on 2026-11-23 (an instant refill, which CLAUDE.md leaves
+  out) and asked this lane to delete the store function. `progress-check.cjs` check 25 asserts the store exports no refill;
+  re-adding one on purpose failed it (24 of 25).
+- Self-limit check (no game change): `progress-check.cjs` (25 checks, all passing). A lower round limit applies at once, a raised
+  one waits until tomorrow (`nextRoundCap`), and the limit stays within 10 to 2,000. Proved by making raises apply at once on
+  purpose: the check failed (`applied` true for a raise).
+- Stats check (no game change): two bets (100, 300) and two wins (1,000, then 250) leave `wagered` 400, `won` 1,250 and
+  `biggestWin` 1,000. Proved by making `biggestWin` the last payout on purpose: the check read 250 and failed.
+- Arcade record and recent scores checks (no game change): `tools/playtest/progress-check.cjs` (22 checks, all passing). A game
+  keeps its best, its play count and its last five scores in play order. Clearing recent scores empties the five and keeps the
+  bests, the play counts and the lifetime XP. Proved by keeping four recent scores and by keeping recent scores on clear, on
+  purpose: each check failed. `js/store.js` was restored from git. The first version of the clear check read a live object
+  after the clear, which emptied the "before" value too; the snapshot is now a copy.
+- Achievement unlock check (no game change): `tools/playtest/progress-check.cjs` (20 checks, all passing). An achievement
+  unlocks once: a repeat unlock returns false, pays nothing and keeps the first unlock time, and a time stored in an earlier save
+  is never replaced. Proved by letting repeat unlocks through on purpose: the check failed (the XP rose to 124 and the time
+  changed). `js/store.js` was restored from git.
+- Save round-trip check (no game change): `tools/playtest/progress-check.cjs` (19 checks, all passing). After a bet, a payout,
+  a mini-game result, a daily bonus, a chest and a weekly claim, the saved text loads back in a fresh copy of the store with
+  the same state, field by field. Proved by making `sanitize` drop `lastGame` on purpose: the check failed with
+  `lastGame: "whack" vs null`. `js/store.js` was restored from git.
 - History cap check (no game change): `tools/playtest/progress-check.cjs` (18 checks, all passing). 125 bets, each paid back out,
   leave the newest 200 of the 250 ledger entries, oldest first, and the balance unchanged. Proved by disabling the cap in
   `log` on purpose: 250 entries were kept and the check failed. `js/store.js` was restored from git.

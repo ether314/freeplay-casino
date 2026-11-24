@@ -28,7 +28,7 @@ export function placeGems(rand = Math.random) {
 export function mount(root, ctx) {
   const fr = frame({
     title: 'Gem Dig',
-    timeLabel: 'Digs',
+    timeLabel: 'Digs left',
     rules: 'Three gems are hidden in a 5 × 5 field. Dig a cell: a gem scores 30 points, and an empty cell costs nothing but one of your twelve digs. With the keyboard, Tab to a cell and press Enter.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
@@ -43,8 +43,8 @@ export function mount(root, ctx) {
 
   let gems = new Set();
   let digs = 0;
-  // The HUD's Time stat names the digs left, the same count the status line gives.
-  const digsLeft = () => `${DIGS - digs} ${DIGS - digs === 1 ? 'dig' : 'digs'} left`;
+  // The HUD's Time stat is the digs left, as a bare count under its label; the status line gives the same count in words.
+  const digsLeft = () => String(DIGS - digs);
   let found = 0;
   let live = false;
 
