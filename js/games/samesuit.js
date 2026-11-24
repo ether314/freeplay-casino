@@ -16,7 +16,18 @@ const SIZE = 'width:96px;height:140px;padding:8px 10px;';
 const cardEl = (c) => h('div', { class: 'hl-card flip-in' + (suitOf(c) === 1 || suitOf(c) === 2 ? ' red' : ''), style: SIZE, 'aria-label': `${RANK[c % 13]} of ${['spades', 'hearts', 'diamonds', 'clubs'][suitOf(c)]}` }, h('span', { class: 'hl-r', style: 'font-size:30px', text: RANK[c % 13] }), h('span', { class: 'hl-s', style: 'font-size:26px', text: SYMS[suitOf(c)] }));
 const ghost = () => h('div', { class: 'hl-slot', style: 'width:96px;height:140px' }, h('div', { class: 'hl-card ghost', style: SIZE }));
 
+/** The base game: a matching suit pays 3.08 to 1, a 96% return. */
 export function mount(root, ctx) {
+  return mountSameSuit(root, ctx, {
+    pay: PAY,
+    title: 'Same Suit',
+    subtitle: 'Two cards · 96% return',
+    note: 'Two cards. A matching suit pays 3.08 to 1 on your stake, with the stake back. Different suits lose. The return is 96% on average. Play money.',
+  });
+}
+
+/** Shared by Same Suit (96%) and its player-favored variant: same cards and rule, different pay and labels. */
+export function mountSameSuit(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -70,7 +81,7 @@ export function mount(root, ctx) {
     sfx('card');
     await sleep(reducedMotion() ? 0 : 320);
     const won = sameSuit(c1, c2);
-    const ret = returnFor(stake, won);
+    const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (!won) {
@@ -98,12 +109,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game samesuit' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Same Suit' }), h('span', { class: 'muted small', text: 'Two cards · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       rowEl,
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Same suit · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Different suits · lose' })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Same suit · ${pay}:1` }), h('span', { class: 'ck-pay', text: 'Different suits · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Two cards. A matching suit pays 3.08 to 1 on your stake, with the stake back. Different suits lose. The return is 96% on average. Play money.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
