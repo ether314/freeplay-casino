@@ -36,14 +36,14 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 27 backlog, 2026-11-23 (each item names its check)
+## Section 28 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 31 from `samesuitboost`** (the same check as the standing item 2: `shots --after samesuitboost --count 6`).
-2. **Lobby tile titles at 768 px.** Check: `shots --ids lobby --widths 768 --folds 2`: no tile title wraps to a third line, and each
-   tile's PLAY button sits level with the rest of its row (`.tile-play { align-self: start }`).
-3. **Full audit at 1024 px after the dialog checks.** Check: `node tools/ui/audit.cjs all --widths 1024 --report FILE` is clean.
+1. **Review lap 32 from `pairparity`** (the same check as the standing item 2: `shots --after pairparity --count 6`).
+2. **The tile title band at its edges.** Check: at 899, 900, 1180 and 1181 px no tile title runs to three lines and every row's PLAY
+   buttons are level (the measurement in `$scratchpad/titles.cjs`, widths changed). The band is `(min-width: 900px) and (max-width: 1180px)`.
+3. **Full audit at 1280 px.** Check: `node tools/ui/audit.cjs all --widths 1280 --report FILE` is clean.
 
-Review cursor: samesuitboost
+Review cursor: pairparity
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -386,6 +386,7 @@ Review cursor: samesuitboost
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 31 (lowdice, lowdiceboost, over14, over14boost, pairparity, topcard; 390 px): clean. Cursor moved to `pairparity`. Section 27 done. Item 2 (tile titles at 768 px): clean, no title past two lines and PLAY level in every row. At 1024 px seven titles (European Roulette Boost, Over or Under Seven Boost, Cherry Scatter Boost and others) ran to three lines, because the PLAY button and the tile's side padding left the title 159 px in a 309 px tile. Fixed: in the 900 to 1180 px band, the tile's side padding is 12 px and the PLAY padding 12 px (`css/app.css`); no title is past two lines at 768 or 1024 px, and PLAY stays level. Full `all` at 1024 px after the change: clean (249 layout, 251 contrast, 250 keyboard). Section 28 written.
 - 2026-11-24: Section 40 items 1 and 2 done: the phone lap from sicbo (clean) and the desktop lap from marbles. Found: dollar signs on the chips of 94 games (and one label in Two Dice); now ₿, and the audit's copy check reports dollar amounts too. Layout audit clean on 250 game screens and the lobby. Review cursor is penalty.
 - 2026-11-24: Section 38 items done (see above). Section 39 done: a changelog entry for the review-lap fixes, and a layout audit clean on 249 game screens and the lobby. Section 40 written (the phone lap from sicbo, the desktop lap from marbles, a full audit).
 - 2026-11-24: Section 38 done: the desktop lap from sicbo (clean); the Your numbers paragraph is fully visible when scrolled; the Paytable table sits inside its dialog at 320 and 360 px (its 12px overflow into the padding is deliberate; a scrollWidth check mistook it for a scroll; reverted the experiments). Review cursor is marbles.
