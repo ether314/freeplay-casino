@@ -147,6 +147,11 @@ Each item is one cycle and names the check that proves it.
 
 ## Whole-lobby runs
 
+- 2026-11-24 about 20:00 UTC (features lane, on `main` at a93b425, after the store changes in this session): 279 routes,
+  no page errors, exit 0 under `SMOKE_STRICT=1`, 12 routes at once, run in the background with `PROGRESS` in the scratchpad.
+  58 routes registered no clicks (the smoke script finds no action button on them). The `GAMES=all` run reads every tile, so
+  the count includes the lobby root. Recorded under the recurring item; the item stays open.
+
 - 2026-11-24: text-overlap sweep of the lobby and all 267 routes at 320 px (`tools/playtest/text-overlap.cjs`): 0 overlapping
   pairs, 15,861 text boxes measured. No fix was needed.
 
