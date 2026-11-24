@@ -392,7 +392,8 @@ async function contrastOf(page, where) {
 async function contrast(browser, base) {
   const widths = opt.widths ? list(opt.widths).map(Number) : [390, 1280];
   const probe = await browser.newPage();
-  const ids = opt.ids ? list(opt.ids).map((x) => (x === 'lobby' ? '' : x)) : [''].concat(await gameIds(probe, base));
+  // the lobby, every game, and the play-money page (linked from the footer on every screen)
+  const ids = opt.ids ? list(opt.ids).map((x) => (x === 'lobby' ? '' : x)) : [''].concat(await gameIds(probe, base), ['play-money']);
   await probe.close();
   const findings = [];
   let screens = 0;
