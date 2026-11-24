@@ -61,6 +61,9 @@ stops or idles.
 - The weekly usage limit is the one thing, besides the off switch, that stops a lane. Read the weekly usage figure at the
   start of every session and before each new section.
 - Below 98%: work as usual.
+- The figure comes from the session's usage display. If a session cannot see the figure, it does not guess one and does
+  not stop on a guess: it works as usual, writes "weekly figure: not visible" at the top of its lane notes' log, and
+  stops at 98% only once the figure is visible.
 - At 98%, start nothing new. Finish the step in hand, or stop at a point where nothing is half-committed, then:
   1. Write your lane notes: what shipped, what is next (the backlog as it stands) and what was in flight.
   2. Create the file `.claude/USAGE-PAUSE`, with the time you stopped and the reset time if the usage display gives it
