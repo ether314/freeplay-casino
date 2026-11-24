@@ -47,7 +47,7 @@ export function mount(root) {
   const scoreEl = h('span', { class: 'gs-score', text: '0' });
   const bestEl = h('span', { class: 'gs-best', text: 'Best ' + best });
   const movesEl = h('span', { class: 'gs-best', text: 'Swaps 0' });
-  const message = h('div', { class: 'dice-message', text: 'Tap a gem, then tap a neighbour to swap them.' });
+  const message = h('div', { class: 'dice-message', text: 'Tap a gem, then tap a neighbor to swap them.' });
   const hintBtn = h('button', { class: 'btn btn-ghost', type: 'button', text: 'Hint', onclick: () => hint() });
   const newBtn = h('button', { class: 'btn btn-ghost', type: 'button', text: 'New board', onclick: () => newBoard() });
 
@@ -168,7 +168,7 @@ export function mount(root) {
     scoreEl.textContent = '0';
     movesEl.textContent = 'Swaps 0';
     message.className = 'dice-message';
-    message.textContent = 'A fresh board. Tap a gem, then a neighbour.';
+    message.textContent = 'A fresh board. Tap a gem, then a neighbor.';
     paint();
   }
 
@@ -181,7 +181,7 @@ export function mount(root) {
       h('div', { class: 'gw-board' }, grid),
       message,
       h('div', { class: 'gs-actions' }, hintBtn, newBtn),
-      h('p', { class: 'hint', text: 'Tap a gem, then a neighbour to swap them. Three or more in a line clear, the gems fall, and a new line of matches scores more. Nothing here uses tokens or pays out.' }),
+      h('p', { class: 'hint', text: 'Tap a gem, then a neighbor to swap them. Three or more in a line clear, the gems fall, and a new line of matches scores more. Nothing here uses tokens or pays out.' }),
     ),
   );
   paint();

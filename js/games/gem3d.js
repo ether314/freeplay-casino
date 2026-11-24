@@ -497,7 +497,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
       h('tr', {}, h('td', {}, paytableIcon(n, cfg.sprites)), h('td', { text: LABEL[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + PAYTABLE[n][k] }))),
     );
-    // The Star pays anywhere on the reels, so its row shows the scatter pays, labelled as such.
+    // The Star pays anywhere on the reels, so its row shows the scatter pays, labeled as such.
     rows.push(h('tr', {}, h('td', {}, paytableIcon('star', cfg.sprites)), h('td', { text: 'Star (anywhere)' }), ...[3, 4, 5].map((k) => h('td', { text: '×' + SCATTER_PAY[k] }))));
     modal({
       title: `${cfg.paytableName ?? 'Gem Rush 3D'} paytable`,

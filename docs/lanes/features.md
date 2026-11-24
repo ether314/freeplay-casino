@@ -70,6 +70,11 @@ Each item is one cycle and names the check that proves it.
 - [ ] **Counts in the HUD's Time stat.** Dig shows "12 digs left" and Lockpick "10 guesses left" in the empty Time stat, the
       same counts the status line gives. Check: after one dig, the Time stat reads "11 digs left"; a new Lockpick round reads
       "10 guesses left". Both stats are visible, so the HUD keeps three columns.
+- [ ] **Perfect drops in Stack Tower's Time stat.** The stat shows how many drops were perfect ("3 perfect"). Check: a seeded
+      tower with one perfect drop shows "1 perfect" after a drop that lands exactly; a new game shows "0 perfect".
+      BLOCKED: two attempts, neither lands a perfect drop reliably in a headless run (blind Space presses over four games;
+      a 240 ms cadence). What would unblock it: a seeded or stepped mover in `js/minigames/stack.js`, or reading the moving
+      slab's position and pressing at the exact moment in the check. Not built; no unproven check is shipped.
 - [ ] **Lives in Gem Catch's header.** The lives move from the box under the board into the Time stat ("2 lives"), so the
       board has no separate lives box. Check: after one missed gem the Time stat reads "2 lives" and `.gc-lives-box` is gone.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -123,6 +128,8 @@ Each item is one cycle and names the check that proves it.
 
 ## Whole-lobby runs
 
+- 2026-11-24 15:57 (local, features lane, before the Gem Pairs HUD change): 261 routes, no page errors, 0 errors reported under
+  strict mode. 45 routes registered no clicks.
 - 2026-11-24: 249 games, no page errors, in two foreground halves (125 and 124 games, 12 at a time): 337 s and 306 s, every
   route ok. The lobby has grown since the last run (142 then); the run is split so each half finishes within ten minutes.
 
