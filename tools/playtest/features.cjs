@@ -907,6 +907,27 @@ const scenarios = {
     t.check('once met, the button says Claim N XP', /^Claim \d+ XP$/.test(after), after);
   },
 
+  async namesort(t) {
+    // The Game heading sorts the rows by name: first click A to Z (Gem Catch first), second click Z to A (Whack-a-Gem first).
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    const first = () => page.locator('.pg-arcade tbody tr').first().getAttribute('data-id');
+    await page.locator('button.arcade-sort[data-key="name"]').click();
+    t.check('the first click sorts A to Z, so Gem Catch comes first', (await first()) === 'catch', String(await first()));
+    await page.locator('button.arcade-sort[data-key="name"]').click();
+    t.check('a second click reverses it, so Whack-a-Gem comes first', (await first()) === 'whack', String(await first()));
+  },
+
+  async rowcount(t) {
+    // The Arcade table's line says how many games it lists; with the unplayed filter on it says how many are shown.
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 2, counts: { whack: 1, stack: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    const line = () => page.locator('.arcade-count').textContent();
+    t.check('with no filter the line says "9 mini-games"', ((await line()) || '').trim() === '9 mini-games', await line());
+    await page.locator('.arcade-unplayed').check();
+    t.check('with the unplayed filter on it says "7 of 9 mini-games"', ((await line()) || '').trim() === '7 of 9 mini-games', await line());
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1800,6 +1821,33 @@ const scenarios = {
     await open(page, t.base, '#/arcade');
     const text = ((await page.locator('.arcade-group').textContent()) || '').trim();
     t.check('three arcade unlocks show "Arcade 3 of 15 achievements."', text === 'Arcade 3 of 15 achievements.', text);
+  },
+
+  async chestcardweek(t) {
+    // The lobby card's chest line adds this week's count once there is one: "Chest waiting: 10 to 50 XP · 3 this week".
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, games: [], claimed: [], chests: 3 } } });
+    await open(page, t.base, '#/');
+    const line = ((await page.locator('.pg-chest-card').textContent()) || '').trim();
+    t.check('three chests this week show on the card', line === 'Chest waiting: 10 to 50 XP · 3 this week', line);
+    const none = await t.page();
+    await open(none, t.base, '#/');
+    t.check('no chests this week adds no count', ((await none.locator('.pg-chest-card').textContent()) || '').trim() === 'Chest waiting: 10 to 50 XP');
+  },
+
+  async gpattempts(t) {
+    // The Gem Pairs board shows the attempts so far: one wrong pair turned over is "1 attempt".
+    const page = await t.page();
+    await open(page, t.base, '#/memory');
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    const srcs = await page.locator('.gp-card .gp-front img').evaluateAll((imgs) => imgs.map((i) => i.getAttribute('src')));
+    const other = srcs.findIndex((s) => s !== srcs[0]);
+    t.check('the board has a card that differs from the first', other > 0, JSON.stringify(srcs.slice(0, 4)));
+    const cards = page.locator('.gp-card');
+    await cards.nth(0).click();
+    await cards.nth(other).click();
+    await page.waitForTimeout(1200);
+    t.check('one wrong pair shows "1 attempt"', ((await page.locator('.gp-attempts').textContent()) || '').trim() === '1 attempt', await page.locator('.gp-attempts').textContent());
   },
 
   async dailybonus(t) {

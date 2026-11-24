@@ -46,7 +46,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and p
 
 ## Checks index (run from the repo root)
 
-One command runs the 22 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 28 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -70,6 +70,12 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `dailycoins.cjs` | `node tools/playtest/dailycoins.cjs` | the daily tokens COLLECT plays one coin shower and the button goes | about 10 s |
 | `quietchime.cjs` | `node tools/playtest/quietchime.cjs` | with quiet toasts on, an achievement unlock plays no chime and shows no toast; with them off, one each | about 15 s |
 | `sfxlevels.cjs` | `node tools/playtest/sfxlevels.cjs` | each sound effect's peak level: none saturates (0.9 or more), none is silent (under 0.02) | about 40 s |
+| `controlsound.cjs` | `node tools/playtest/controlsound.cjs` | a bet amount press plays one click; the M key turns the sound off and on with one toast each | about 10 s |
+| `storerounds.cjs` | `node tools/playtest/storerounds.cjs` | two big wins 100 ms apart show one banner and one fanfare; a round adds bet and win to the chip ledger | about 10 s |
+| `showerclean.cjs` | `node tools/playtest/showerclean.cjs` | the coin shower's canvas is removed within six seconds; none is drawn under reduced motion | about 15 s |
+| `turbospeed.cjs` | `node tools/playtest/turbospeed.cjs` | a Turbo spin takes about 0.44 of a normal one (the README says about half) | about 20 s |
+| `loopfade.cjs` | `node tools/playtest/loopfade.cjs` | a new loop fades in from silence over about 0.7 s, and the old loop fades out when the route changes and is removed | about 10 s |
+| `gemtunes.cjs` | `node tools/playtest/gemtunes.cjs` | Gem Rush plays a different tune on different opens (ten opens, at least two titles) | about 40 s |
 | `eqbars.cjs` | `node tools/playtest/eqbars.cjs` | the Sound button's bars move with the output level while sound is on, and hold still with it off | about 10 s |
 | `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
 | `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
@@ -670,10 +676,21 @@ Open, in order:
 141. DONE (2026-11-23): one command for the quick feel checks. `bash tools/playtest/feelall.sh` runs 21 checks (the Checks index's quick rows),
     prints PASS or FAIL for each, and exits 1 on any failure. On the current tree: all 21 pass, in 4 minutes 19 seconds. The long checks
     (`tracks.cjs --all` in its two halves, the batched coverage and loop sweeps) are listed in the script's header.
-142. OPEN: a bet amount button makes one click. On a table route (blackjack), pressing a bet amount (₿5) plays one `click` or `chip` call, and
-    no more. Check: one sound per press, counted in the sound log.
-143. OPEN: the M key turns the sound off and on, with one toast each time. Check: from the lobby, pressing M turns `soundOn()` off and shows the
-    "Sound off" toast; pressing it again turns it on and shows "Sound on".
+142. DONE (2026-11-23): a bet amount button makes one click. `tools/playtest/controlsound.cjs`: pressing ₿5 on blackjack plays one `click` or `chip`.
+143. DONE (2026-11-23): the M key turns the sound off and on, one toast each. The same check: M gives `soundOn()` false and "Sound off"; M again gives
+    true and "Sound on".
+144. DONE (2026-11-23): Turbo is about twice as fast. `tools/playtest/turbospeed.cjs`: a normal spin takes 2109 ms from the press to the fifth
+    reel stop, a Turbo spin 932 ms: a ratio of 0.44 (the pacing predicts 0.42). The slot machines stop reels with `reelstop`, so the check counts both names.
+
+145. DONE (2026-11-23): the coin shower leaves no canvas behind. `tools/playtest/showerclean.cjs`: a 10x round draws its shower (two canvases
+    during it), and none is left six seconds later; with reduced motion no shower canvas is drawn at all.
+148. DONE (2026-11-23): a new loop fades in, not cut in. `tools/playtest/loopfade.cjs` measures the level: 0.035 in the first 300 ms after a loop
+    starts, 0.21 at 1 second. (The bus gain reads its scheduled target at once, so the fades are measured from the level; `trackState()` in
+    `js/audio.js` lists the loops still playing, for the test.)
+149. DONE (2026-11-23): a route change fades the old loop out. The same check: the lobby loop's level is 0.29 before the stop, 0.18 in its first
+    300 ms, and 0.02 at 1.1 seconds; the loop is removed afterwards.
+150. DONE (2026-11-23): Gem Rush picks a tune at random on each open. `tools/playtest/gemtunes.cjs`: ten fresh opens gave four titles (Star Scatter
+    Stomp, Jackpot Swing, Velvet Crown, Crown Rush).
 
 ## Changes to goal
 

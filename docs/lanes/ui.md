@@ -36,14 +36,14 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 26 backlog, 2026-11-23 (each item names its check)
+## Section 28 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 30 from `thirteen`** (the same check as the standing item 2: `shots --after thirteen --count 6`).
-2. **The Paytable dialog at 768 and 1024 px.** Check: open a Paytable (a slot's "Paytable" link) at 768 and 1024 px: the dialog fits the
-   screen, no row clips, and its Close button is at least 44 px tall. The audit checks the Paytable at 390 px only.
-3. **"Your numbers" at 768 and 1024 px.** Check: open it at both widths: the dialog fits, nothing clips, and Close is at least 44 px tall.
+1. **Review lap 32 from `pairparity`** (the same check as the standing item 2: `shots --after pairparity --count 6`).
+2. **The tile title band at its edges.** Check: at 899, 900, 1180 and 1181 px no tile title runs to three lines and every row's PLAY
+   buttons are level (the measurement in `$scratchpad/titles.cjs`, widths changed). The band is `(min-width: 900px) and (max-width: 1180px)`.
+3. **Full audit at 1280 px.** Check: `node tools/ui/audit.cjs all --widths 1280 --report FILE` is clean.
 
-Review cursor: thirteen
+Review cursor: pairparity
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -342,13 +342,34 @@ Review cursor: thirteen
 
 ## Section 38 backlog (2026-11-24: the next desktop lap from `sicbo`, and the honest paragraph in "Your numbers"; take them in order)
 
-1. **Review lap at 1280 px from `sicbo`.** Check: `shots --after sicbo --count 6 --widths 1280`; each first screen looked at; any
-   clipped control, lone-word plaque or misplaced button fixed with a measurement or recorded here. The review cursor moves to the last
-   screen looked at.
-2. **The "Your numbers" paragraph at 390 px.** Check: scrolled to the bottom of the dialog, the last line of the honest paragraph (the
-   return note under the stats) is fully visible and not behind the sticky Close button (measured by boxes after scrolling).
-3. **The Paytable's first row at 320 px.** Check: the paytable's first row of odds is readable without sideways scroll inside the dialog
-   (scrollWidth against clientWidth of its table wrapper), at 320 px.
+1. **Review lap at 1280 px from `sicbo`.** DONE 2026-11-24 (bingo, craps, gem breaker, gem stack, lucky numbers, marble race). The
+   arcade screens (gem breaker, gem stack) are centred now (fixed earlier in this lap of notes). Bingo, lucky numbers and marble race
+   are centred and clean. Nothing new to fix. The printed cursor was `lottery`; the last screen looked at was `marbles`, so the review
+   cursor is `marbles`.
+2. **The "Your numbers" paragraph at 390 px.** DONE 2026-11-24: scrolled to its end (the `.modal` is the scroller, not `.modal-body`),
+   the honest paragraph sits 610 px above the sticky Close row and is fully visible. No change.
+3. **The Paytable's first row at 320 px.** DONE 2026-11-24, no change. The table is 276px in a 264px wrapper because an older phone rule
+   gives it `width: calc(100% + 12px)` with a −6px margin, on purpose, into the dialog's 12px padding. Nothing is clipped: at 320 and
+   360 px the table sits inside the dialog's edges (28 to 292 px inside 16 to 304 px) and the page does not scroll. The first draft of this
+   item measured the wrapper's scrollWidth, which counts that deliberate overflow as a scroll. Several experiments to shrink the table
+   were reverted; the stylesheet is back to its committed state.
+
+## Section 39 backlog (2026-11-24: the changelog and a layout run; done, see the log)
+
+1. **A changelog entry for the review-lap fixes.** DONE 2026-11-24: "UI lane: follow-up fixes from the review laps" in `CHANGELOG.md`.
+2. **A layout audit on the current tree.** DONE 2026-11-24: clean on 249 game screens and the lobby.
+
+## Section 40 backlog (2026-11-24: the next phone lap from `sicbo`, and the desktop lap from `marbles`; take them in order)
+
+1. **Review lap at 390 px from `sicbo`.** DONE 2026-11-24 (bingo, craps, craps boost, gem breaker, gem stack, marble race): clean.
+   The review cursor was printed as `marbles`; the last screen looked at was `marbles`.
+2. **Review lap at 1280 px from `marbles`.** DONE 2026-11-24 (coin pusher, five card deal, gem swap, lucky numbers, pachinko, penalty):
+   one fault: the five card deal's bet chips read **$1, $5, $10, $50**. Dollar signs on a play-money product, and 94 games' chips had the
+   same. The chip label is ₿ now in all 94 (`js/games/`, one token each: cross-lane, minimal, noted in the commit); Two Dice's "FOR A $1
+   STAKE" label too. The audit's copy check now reports a dollar amount on any screen as well as "play money" (it caught Two Dice
+   before the fix). Layout audit clean on 250 game screens and the lobby. The printed cursor is `fivecard`; the review cursor is `penalty`.
+3. **A full `audit all` after the two laps.** TODO: run in the background after the chip change (the layout audit is clean; contrast and
+   keyboard are not yet run on this change).
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -365,6 +386,11 @@ Review cursor: thirteen
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 31 (lowdice, lowdiceboost, over14, over14boost, pairparity, topcard; 390 px): clean. Cursor moved to `pairparity`. Section 27 done. Item 2 (tile titles at 768 px): clean, no title past two lines and PLAY level in every row. At 1024 px seven titles (European Roulette Boost, Over or Under Seven Boost, Cherry Scatter Boost and others) ran to three lines, because the PLAY button and the tile's side padding left the title 159 px in a 309 px tile. Fixed: in the 900 to 1180 px band, the tile's side padding is 12 px and the PLAY padding 12 px (`css/app.css`); no title is past two lines at 768 or 1024 px, and PLAY stays level. Full `all` at 1024 px after the change: clean (249 layout, 251 contrast, 250 keyboard). Section 28 written.
+- 2026-11-24: Section 40 items 1 and 2 done: the phone lap from sicbo (clean) and the desktop lap from marbles. Found: dollar signs on the chips of 94 games (and one label in Two Dice); now ₿, and the audit's copy check reports dollar amounts too. Layout audit clean on 250 game screens and the lobby. Review cursor is penalty.
+- 2026-11-24: Section 38 items done (see above). Section 39 done: a changelog entry for the review-lap fixes, and a layout audit clean on 249 game screens and the lobby. Section 40 written (the phone lap from sicbo, the desktop lap from marbles, a full audit).
+- 2026-11-24: Section 38 done: the desktop lap from sicbo (clean); the Your numbers paragraph is fully visible when scrolled; the Paytable table sits inside its dialog at 320 and 360 px (its 12px overflow into the padding is deliberate; a scrollWidth check mistook it for a scroll; reverted the experiments). Review cursor is marbles.
+- 2026-11-23: Review lap 30 (hightotal, oddthree, oddthreeboost, samesuit, samesuitboost, thirteenboost; 390 px): clean. Cursor moved to `samesuitboost`. Section 26 done: the Paytable and "Your numbers" at 768 by 1024 and 1024 by 900 px fit their screens (dialog inside, nothing clipped, Close 95 by 46 px). Section 27 written.
 - 2026-11-23: Review lap 29 (aces5, aces5boost, faces, facesboost, redfiveboost, thirteen; 390 px): clean. Cursor moved to `thirteen`. Full `all` at 768 px (section 25 item 2, done): clean (248 layout, 250 contrast, 249 keyboard). The lobby's first screen (section 25 item 3, DECIDED): the first row of game tiles starts at 954 px at 1366 by 768, 1280 by 800 and 1440 by 900, because the hero, the daily card, the progress card and the filters come first. Decision: keep that order. The hero copy and the daily allowance are the lobby's identity, and the games are one scroll away; the alternatives (a compact progress card, which is the features lane's markup, or a "browse the games" link) would change the lobby's first impression, which the owner has set. Section 26 written.
 - 2026-11-24: Section 37 done: the phone lap from threecard (six screens, clean); both dialogs at 768 px (640 px wide by design, titles on one line, Close 46 px); full audit all clean (layout 247, contrast 498, keyboard 248; DONE exit=0). Review cursor is sicbo. Section 38 written.
 - 2026-11-23: Review lap 28 (alldiff, alldiffboost, neighbour, neighbourboost, redfive, tworeelboost; 390 px): clean, the prompts now break in balanced lines. Cursor moved to `redfive`. Section 24 done (item 1 lap 28, item 2 roulette decided, item 3 full audit clean). Section 25 written.

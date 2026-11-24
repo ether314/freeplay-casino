@@ -57,6 +57,7 @@ export function topBests(best, games = ARCADE_GAMES, n = 3) {
 /** Row ids in the order a sort gives. `entries` are { id, best, plays }; an unplayed game has no best and counts as -1.
  *  Ties keep the list order (the sort is stable). Pure. */
 export function sortOrder(entries, key, dir) {
+  if (key === 'name') return [...entries].sort((a, b) => (dir === 'asc' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name))).map((e) => e.id);
   const value = (e) => (key === 'plays' ? e.plays : (e.best ?? -1));
   return [...entries].sort((a, b) => (dir === 'asc' ? value(a) - value(b) : value(b) - value(a))).map((e) => e.id);
 }
@@ -120,6 +121,12 @@ export function mount(root) {
     return tr;
   });
   const tbody = h('tbody', {}, rows);
+  // "9 mini-games", or "7 of 9 mini-games" while the unplayed filter is on.
+  const rowCount = h('p', { class: 'arcade-count muted small', text: `${rows.length} mini-games` });
+  function updateRowCount(filterOn) {
+    const shown = rows.filter((r) => !r.hidden).length;
+    rowCount.textContent = filterOn ? `${shown} of ${rows.length} mini-games` : `${rows.length} mini-games`;
+  }
   // Clearing the recent scores empties only the Last five column: bests, plays and the sort stay as they are.
   const clear = h('button', {
     class: 'btn btn-ghost arcade-clear',
@@ -134,7 +141,7 @@ export function mount(root) {
     },
   });
   const headCell = (key, label, cls) => h('th', { class: cls, 'data-sort': key }, h('button', { class: 'arcade-sort', 'data-key': key, text: label, onclick: () => applySort(key) }));
-  const thead = h('thead', {}, h('tr', {}, h('th', { text: 'Game' }), headCell('best', 'Best', 'num'), headCell('plays', 'Plays', 'num'), h('th', { class: 'num', text: 'Last five' })));
+  const thead = h('thead', {}, h('tr', {}, headCell('name', 'Game', ''), headCell('best', 'Best', 'num'), headCell('plays', 'Plays', 'num'), h('th', { class: 'num', text: 'Last five' })));
 
   // Sorting: the chosen column and direction are kept in the store, so they survive a reload.
   // Clicking the same column again reverses it; a new column starts from the highest first.
@@ -142,12 +149,12 @@ export function mount(root) {
     const sort = store.getState().arcadeSort;
     if (!sort) return;
     const st2 = store.getState();
-    const entries = ARCADE_GAMES.map((g) => ({ id: g.id, best: st2.arcade.best[g.id] ?? null, plays: st2.arcade.counts?.[g.id] || 0 }));
+    const entries = ARCADE_GAMES.map((g) => ({ id: g.id, name: g.name, best: st2.arcade.best[g.id] ?? null, plays: st2.arcade.counts?.[g.id] || 0 }));
     tbody.replaceChildren(...sortOrder(entries, sort.key, sort.dir).map((id) => byId[id]));
     thead.querySelectorAll('th[data-sort]').forEach((th) => {
       const on = th.dataset.sort === sort.key;
       th.setAttribute('aria-sort', on ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none');
-      const label = th.dataset.sort === 'best' ? 'Best' : 'Plays';
+      const label = { name: 'Game', best: 'Best', plays: 'Plays' }[th.dataset.sort];
       th.querySelector('button').textContent = on ? `${label} ${sort.dir === 'asc' ? '▲' : '▼'}` : label;
     });
   }
@@ -157,12 +164,14 @@ export function mount(root) {
     tbody.replaceChildren(...ARCADE_GAMES.map((g) => byId[g.id]));
     thead.querySelectorAll('th[data-sort]').forEach((th) => {
       th.setAttribute('aria-sort', 'none');
-      th.querySelector('button').textContent = th.dataset.sort === 'best' ? 'Best' : 'Plays';
+      th.querySelector('button').textContent = { name: 'Game', best: 'Best', plays: 'Plays' }[th.dataset.sort];
     });
   }
   function applySort(key) {
+    // A new column starts from its natural first order (names A to Z, scores highest first); a second click reverses it.
     const cur = store.getState().arcadeSort;
-    const dir = cur && cur.key === key && cur.dir === 'desc' ? 'asc' : 'desc';
+    const first = key === 'name' ? 'asc' : 'desc';
+    const dir = cur && cur.key === key && cur.dir === first ? (first === 'asc' ? 'desc' : 'asc') : first;
     store.setArcadeSort({ key, dir });
     renderSort();
   }
@@ -182,9 +191,13 @@ export function mount(root) {
       h('input', {
         type: 'checkbox',
         class: 'arcade-unplayed',
-        onchange: (e) => rows.forEach((r) => (r.hidden = e.target.checked && (counts[r.dataset.id] || 0) > 0)),
+        onchange: (e) => {
+          rows.forEach((r) => (r.hidden = e.target.checked && (counts[r.dataset.id] || 0) > 0));
+          updateRowCount(e.target.checked);
+        },
       }),
       ' Only games I have not played yet'),
+    rowCount,
     h('ol', { class: 'arcade-top' }, topBests(st.arcade.best).map((t) => h('li', {}, h('strong', { text: t.name }), h('span', { class: 'muted small', text: ` · ${t.best} ${t.unit}` })))),
     h('p', { class: 'arcade-pick' }, `Today's pick: ${ARCADE_GAMES.find((g) => g.id === dailyPickId(store.today())).name}. ${st.pickDay === store.today() ? 'Bonus claimed today.' : `Play it today for +${PICK_XP} XP, once.`}`),
     h('a', { class: 'btn btn-ghost arcade-play-pick', href: '#/' + dailyPickId(store.today()), text: "Play today's pick" }),

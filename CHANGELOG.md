@@ -37,6 +37,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `artMines` in `js/lobby.js` (the shared lobby file; one function, minimal) and a scoped rule in `css/scene.css`. The lobby and Mines fingerprint baselines were refreshed. The lobby's extra height comes from main's two new boost tiles (Mines Boost and Keno Boost), not from this change.
 - Checked: the Mines and Mines Boost tiles at 390 px against the game's board, the Mines route at 390 px, the contrast audit (clean at 390 and 1280 px), and the layout audit on the lobby and both Mines routes. Not checked: a tablet width.
 
+## Art lane: the Gem Rush lobby tile sits on the machine's velvet
+
+- The Gem Rush tile in the lobby (and Gem Rush Boost's, the same machine) has the machine's violet velvet behind its three gems, not the old flat rays.
+- Change: `js/lobby.js` (an `art-machine` class on `artSlots`, one line, announced), `css/scene.css` (the tile background, at the end of the file with a higher specificity so it beats the general slot tile rule).
+- Checked: `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 504 screens; the tile at 320 px keeps the three gems whole. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's crown win tints the bezel and the WIN counter too
 
 - On a crown wild line win the window bezel flashes violet and gold, and the WIN counter takes a violet glow, so the crown's win is seen across the whole machine. Off under reduced motion.
@@ -112,6 +118,23 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - A winning Lucky Seven shows a warm gold halo behind it, the same mechanism as the crown's halo and the star's burst. Built with ImageMagick from the existing seven sprite (`tools/assets/gemrush-seven.sh`, `assets/symbols-3d/webp/seven-halo*.webp`). Only the winning sevens switch; a resting seven is unchanged.
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
+
+## UI lane: follow-up fixes from the review laps (the casino look, continued)
+
+- **Dialogs:** Tab and Shift+Tab stay inside an open dialog ("Your numbers", the Paytables; it let focus reach the page behind it), and
+  closing a dialog returns focus to the control that opened it (it fell to the page).
+- **Lobby:** the "Your numbers" strip is full width on phones; the ENTER buttons and the "Today's pick" link are 44px tap targets; the
+  blurbs no longer end on a lone word; "Jump back in" and the level are in the display face. The play-money link in the footer is a
+  44px target, and the play-money page is in the audit.
+- **Games:** Gem Breaker, Gem Stack and the other canvas games are centred on desktop; the Seven Deadly Sins and Gem Rush title plaques
+  are centred and balanced; Mines' three mine counts share a row; the High-Low Deal button is centred; Chuck-a-luck's and Horse Race's six
+  numbers share a row on phones; the Paytable title balances its lines.
+- **Copy:** the eight games that arrived on main with "Play money." in their rules notes were swept, and the audit now reports that
+  wording on any screen, so it cannot come back unnoticed.
+- **Checked:** the layout audit is clean on 249 game screens and the lobby; `audit all` was clean at 247, 498 and 248 screens (layout,
+  contrast, keyboard) on the last full run.
+- **Not checked:** a real phone; the tablet top bar's buttons are 34 to 40px (WCAG AA's 24px minimum; the audit's 44px rule is for
+  phones, so this is a decision, recorded in the lane notes).
 
 ## UI lane: the casino look, and play money on its own page
 
@@ -1122,6 +1145,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Crash Boost** (table, climb): the crash points are drawn for a 102% return, so the chance of reaching x is 102% ÷ x. Every cash-out target from 1.02× up returns 102%, and no round busts, since every crash point is at least 1.02×. Exact over the game's 1,000,000,000 draws (`tools/simulate-crash.mjs`, which now prints both). The formula moves to js/games/crash-math.js, and Crash and Crash Boost share one screen (mountCrash). Crash's own figure is now exact at 96.0000% for every target; the old check was a Monte Carlo sample.
 - **European Roulette Boost** (table, wheel): straight-up pays 36.74:1 (exact 102.0000%); even money pays 1.10:1 and dozens and columns pay 2.15:1 (102.1622% each, the closest two-decimal pays). The base is exact at 97.2973% on every bet, where the README said 97.3%. Both share one screen (`mountRoulette`), and the pays move to js/games/roulette-math.js. `tools/simulate-roulette.mjs` prints both.
 - **Craps Boost** (table, dice): the pass line pays 1.07 to 1 for the boost, the closest two-decimal pay to 102% (1 to 1 on the base). The return is 102.0364%, exact over the 244/495 chance of winning (`tools/simulate-craps.mjs`, which now prints both). The screen is shared (`mountCraps`), and the pay is in js/games/craps-rules.js.
+- **Baccarat Boost** (table, cards): the closest two-decimal pay to 102% on each bet: Player 1.07 to 1 (101.8949%), Banker 1.02 to 1 with no commission (102.1450%) and Tie 9.69 to 1 (102.0099%). Exact over the endless-deck hands (`tools/simulate-baccarat.mjs`, which now prints both). The base is unchanged. The screen is shared (`mountBaccarat`), and the bet odds labels now come from the return table. The pays are `BOOST_RETURN` in js/games/baccarat-rules.js.
+- **Sic Bo Boost** (table, dice): Small and Big pay 1.10 to 1 (102.0833%), and a single number pays 1.20 to 1 for each die that shows it (102.1296%). The base is unchanged at 97.2222% and 92.1296%. Exact over the 216 outcomes (`tools/simulate-sicbo.mjs`, which now prints both). The screen is shared (`mountSicBo`), and the pays are `BASE_PAYS` and `BOOST_PAYS` in js/games/sicbo-rules.js.
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
@@ -1799,6 +1824,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Weekly XP on the lobby card:** the card says how much XP this week's claimed challenges have paid ("This week: +80 XP from challenges."), and +0 in a new week. Checked by `features.cjs` (weekxpcard: two claims of 40 show +80; a new week shows +0) and the layout audit (clean across the lobby and 247 game screens).
 - **Chest week:** an achievement (30 XP) for opening five daily chests in one week, with its count on the Progress page ("4 of 5 chests"). Checked by `features.cjs` (chestweek: five unlock it; four do not and show the fraction).
 - **Arcade group count:** the Arcade page gives the arcade achievements' count ("Arcade 3 of 15 achievements."), the same count as the Progress page's groups line. Checked by `features.cjs` (arcadegroup: three arcade unlocks show it).
+- **Chests this week on the card:** the lobby card's chest line adds this week's count ("Chest waiting: 10 to 50 XP · 3 this week"), and nothing when there are none. Checked by `features.cjs` (chestcardweek) and the layout audit (clean across the lobby and 249 game screens).
+- **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Today's pick on the lobby tile:** the tile of today's pick carries a "Today's pick" pill on its picture, top right, so the daily bonus shows in the lobby. Only that tile has it. Checked by `features.cjs` (picktile: only today's pick tile has the pill, and it sits inside the picture) and the layout audit (clean across the lobby and 236 game screens).
 - **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.

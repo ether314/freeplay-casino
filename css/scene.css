@@ -382,3 +382,7 @@ html .hl-calls { margin-top: 12px; }
 .lt-panel .lt-num.drawn:not(.on) { opacity: 1; }
 /* Mines' safe gem (◆) on the green safe cell: the gold measured 2.8:1 at full brightness, so it takes the dark green ink the Keno hits use. */
 .mn-screen .mn-cell.safe .mn-gem { color: #06240f; }
+
+/* the Gem Rush lobby tile (and Boost's, the same machine) sits on the machine's velvet reel window (art lane, 2026-11-24). It must beat the
+   .art.art-slots:not(.art-3d) rule above, hence the extra class. */
+.art.art-slots.art-machine { background: url('../assets/machine/reel-velvet.webp') center / cover, #170c42; }
