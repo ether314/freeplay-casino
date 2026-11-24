@@ -1228,6 +1228,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Arcade results:** a win, a loss or a bust now lights the game view, as the casino games do, in the arcade games that have no token payout.
 - **Gem Swap match:** a valid swap that pays glows as a win.
 - **Marble Race loss:** when your marble finishes second or lower, the race plays a loss sound and the view glows as a loss.
+- **Gem Stack landing sound:** a block that lands plays a coin (the chime still rings every five levels), not the stop thud.
 - **Gem Stack landing:** each block that lands on the tower glows as a win.
 - **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.
 - **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
