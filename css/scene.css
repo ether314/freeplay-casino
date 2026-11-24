@@ -301,6 +301,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .machine-gem-rush .hud-cell.win { background: url('../assets/machine/glow-ring.png') center / 100% 100% no-repeat; }
 /* the stage: a Blender-rendered crystal backdrop (tools/assets/gemrush-stage.py) in place of the gradient, with the centre left dark for the cabinet */
 .stage.machine-gem-rush { background: url('../assets/machine/stage-gem.png') center / cover no-repeat, #120a38; }
+/* phone widths: the tall crystal backdrop (tools/assets/gemrush-stage.py, portrait) so the crystals still frame the cabinet */
+@media (max-width: 600px) { .stage.machine-gem-rush { background: linear-gradient(180deg, rgba(18, 10, 56, 0) 34%, rgba(18, 10, 56, 0.97) 64%), url('../assets/machine/stage-gem-portrait.png') center / cover no-repeat, #120a38; } }
 
 /* Card spots on the bare page (art lane, the board audit of 2026-11-23): twenty card games draw their empty card spots (`.hl-slot`) on the page. Each spot gets the card family's felt (bg-table.svg, the one behind the Five Card tiles) in a gold frame, and its empty card a gold dash, as the games fixed on the same day do.
    A spot inside a `.felt` table (High-Low's) keeps the table's own picture, which the `:not` leaves alone. Specificity is that of `.game .hl-slot:not(...)`, above the game sheets, which set no background on these spots. */
