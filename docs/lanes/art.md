@@ -146,7 +146,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 390 px: the safe-roll buttons wrap onto three rows, the five step boxes read clearly, and the rules line matches the buttons. Decision: keep the Dice Climb screen as it is.)
 - [ ] Roulette Boost table, by eye at 390 px: the wheel and bet table (`tools/ui/audit.cjs shots --ids rouletteboost --widths 390 --count 1`). Read the table against the Boost's pays, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Slots, by eye at 390 px: the reel window and the symbols (`tools/ui/audit.cjs shots --ids slots --widths 390 --count 1`). Read the symbols against the pays row, and write a decision line here. Check: the screenshot is read and the decision is here.
-- [ ] Vault Rush, by eye at 390 px: the vault reels and the respin counter (`tools/ui/audit.cjs shots --ids vaultrush --widths 390 --count 1`). Read the reels against their jackpot labels, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 390 px: the five 3D drum reels show their gems, crowns and 7s inside the gold frame, the VAULT RUSH 3D plaque is clean, and the Spin button and balance sit below. Decision: keep the Vault Rush picture.)
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
