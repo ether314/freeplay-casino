@@ -64,13 +64,12 @@ specifics:
 Each item is one cycle and names the check that proves it.
 
 
+- [ ] **Stats order and session XP check.** `getGameStats` lists games most played first (rounds, then wagered), `getHistory`
+      lists the chip ledger newest first, and `sessionXp` counts only the XP earned since the store loaded. Check:
+      `progress-check.cjs` seeds three games with different rounds and reads the order; reads the ledger order after a bet
+      and a payout; and reads `sessionXp` after a mini-game, then after a fresh load. No screen change.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **The pick note on Gem Pairs' and Quick Draw's results.** Their result lines add `pickNote(r)` from `js/minigames/frame.js`,
-      as Stack Tower's does. Check: with the clock set to a day Gem Pairs is the pick, a perfect run's result reads "Today's
-      pick: +10 XP."; the same for Quick Draw on its day.
-- [ ] **The pick note on the remaining results.** Whack-a-Gem, Gem Catch, Gem Echo, Gem Dig, High Striker and Lockpick add
-      `pickNote(r)` to their result lines. Check: Gem Echo's result on its pick day names the bonus (a perfect game is quick to play).
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -82,7 +81,8 @@ Each item is one cycle and names the check that proves it.
 - Save, reset and table checks are Node checks in `tools/playtest/progress-check.cjs` (about a second, no browser). A new
   check of that kind goes there, not in `features.cjs`, so it runs in seconds.
 - The "Perfect drops", "Arcade week header total", "Dash for no plays" and "result overlay names the pick bonus" backlog items
-  were removed on 2026-11-24: each is on `main` and listed under Shipped. The per-game pick notes stay open below.
+  were removed on 2026-11-24: each is on `main` and listed under Shipped. The per-game pick notes are done through the shared
+  result overlay (see Shipped), so they were removed from the backlog too.
 - Quick Draw's Score has no target to name. It reads 600 when a round starts (the average is zero before the first tap),
   so "of 600" would describe a value that is not a target. Left as it is.
 
@@ -129,16 +129,15 @@ Each item is one cycle and names the check that proves it.
 
 - 2026-11-24, state of the backlog: no open item can be built without a screen change. The pure-logic checks in
   `tools/playtest/progress-check.cjs` (37 checks) cover the save, the rewards, the self-limits, the weekly and pick tables,
-  and the achievement and level tables. Every item left (Hard field, the two pick notes, the remaining pick notes) changes a
-  game screen and waits on the layout audit below. The next step is the audit, from a session where it is allowed.
+  and the achievement and level tables. The one item left that changes a screen is Hard field, which waits on the layout
+  audit below and on the Gem Dig file (see Decisions). The next step is the audit, from a session where it is allowed.
 - Layout audit (`node tools/ui/audit.cjs`): refused permission by the auto-mode classifier in this session (2026-11-24),
   so no change that alters a screen can be checked here. Every remaining backlog item except the recurring smoke run
-  changes a screen. Unblock: run the audit from a session where it is allowed (or grant the Bash permission), then ship
-  the pick notes (commit 4901aab, reverted on the lane branch) and the backlog items that need the audit.
-- The pick note on Gem Pairs' and Quick Draw's results (commit 4901aab, reverted on the lane branch so it does not reach
-  `main` unaudited; re-apply once the layout audit can run; `pickNote` in `js/minigames/frame.js` stays on `main` with Stack Tower). The features check passes (476 checks, including `pickgames`). The layout audit
-  could not be run in this session: the permission for it was refused. Not on `main` yet: it needs the audit and a smoke
-  run before it ships. The code is committed on the lane branch only.
+  changes a screen. Unblock: run the audit from a session where it is allowed (or grant the Bash permission), then build
+  Hard field, and the backlog items that need the audit.
+- The pick notes on the results (commit 4901aab, reverted on the lane branch) are superseded and must not be re-applied. The
+  result overlay in `js/minigames/frame.js` already names the bonus once for all nine mini-games (`takePickXp`); re-applying
+  `pickNote` would name it twice. Checked by `features.cjs` (pickoverlay, stackpick, gppick, qdpick) on 2026-11-24.
 - Arcade table sort by this week's plays. Needs its own "This week" column: the table has no room for a fifth column at 320 px
   without a design pass, and the "N this week" line in the Plays cell is already tested by main (`.arcade-week` checks). Its
   check also needs fixing: ascending order puts unplayed games first, so the second click lands on an unplayed game, not
@@ -146,6 +145,11 @@ Each item is one cycle and names the check that proves it.
   (b) keep the inline line and drop the sort.
 
 ## Whole-lobby runs
+
+- 2026-11-24 about 20:00 UTC (features lane, on `main` at a93b425, after the store changes in this session): 279 routes,
+  no page errors, exit 0 under `SMOKE_STRICT=1`, 12 routes at once, run in the background with `PROGRESS` in the scratchpad.
+  58 routes registered no clicks (the smoke script finds no action button on them). The `GAMES=all` run reads every tile, so
+  the count includes the lobby root. Recorded under the recurring item; the item stays open.
 
 - 2026-11-24: text-overlap sweep of the lobby and all 267 routes at 320 px (`tools/playtest/text-overlap.cjs`): 0 overlapping
   pairs, 15,861 text boxes measured. No fix was needed.
@@ -171,6 +175,27 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Soak with transfers and resets (test-only, no game change): every ten days the progress is exported and imported into a fresh
+  save, and every twenty days it is reset. The receiver keeps at least the sender's XP, stats, arcade plays, per-game rounds and
+  achievements; a reset clears XP and history and keeps the balance, stats, games and achievements. The soak's coverage check now
+  reads what the run reached on any day, since the last reset clears the end state (`progress-check.cjs`, 38 checks, about six
+  seconds). Proved on purpose: stopping imports from raising XP failed it (xp 0 < 1793 on day 29); removing the history cap also
+  failed it.
+- Per-action soak reload (test-only, no game change): the 60-day soak now reloads the saved text after every action and compares
+  it with the live state (`progress-check.cjs`, 38 checks, about six seconds). Proved on purpose: deleting the save from
+  `setRoundCap` failed it at once ("roundCap: 106 vs 193").
+- Soak check (test-only, no game change): `progress-check.cjs` (38 checks, all passing, about one second). Sixty simulated days of
+  random play through the store's own calls, with the clock replaced for the run and restored after. Each day the saved state
+  loads back unchanged, the fields stay usable, the history stays at most 200, and the lifetime counters never fall. The run must
+  reach the history cap, the arcade, the balance top-up and the chests, or the check fails. Proved on purpose: removing the
+  history cap failed the soak from day 12 (history 202, then 220).
+- Pick bonus checks for Gem Pairs and Quick Draw (test-only, no game code or screen changed): `features.cjs` now has `gppick`
+  (a finished Gem Pairs board on its pick day) and `qdpick` (five Quick Draw rounds on its pick day). Both assert the bonus is
+  named once in the whole result overlay, and `stackpick` checks the same across the overlay. All pass, and the whole features
+  run is ALL PASSED. The reverted pick-note commit 4901aab is not re-applied: the shared frame line already covers these games,
+  so re-applying would name the bonus twice.
+- Gem Pairs attempts on the pill: a 120 best reads "Best 120 · 8 attempts" on the lobby and "120 points (8 attempts)" on the table (`bestNote` in `js/features/arcade.js`). Checked by `features.cjs` (memorypill)
+- The pick bonus on every result, once: the shared frame's line (`js/minigames/frame.js`); Stack Tower's duplicate note is removed. Checked by `features.cjs` (pickoverlay, and the Stack Tower pick check reads the bonus paragraph once)
 - Week calendar check (no game change): `progress-check.cjs` (37 checks, all passing). For every day of 2026, `weekStart` is a
   Monday, `daysLeftInWeek` counts 7 on a Monday down to 1 on a Sunday, and `nextWeekStart` is seven days after `weekStart`.
   Proved on purpose: starting weeks on Sunday failed the check (36 of 37). `weekly.js` was restored from git.
