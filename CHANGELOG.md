@@ -3,6 +3,23 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the tiles show the right number of dice and cards
+
+- Six lobby tiles showed the wrong number of pieces for their game, base and boost alike: All Different showed two dice (it rolls three), Six Count two (four), Odd Three, Flush Three and Face Cards two cards (three), and Coin Streak three coins (five flips). They now show three dice, four dice, three cards and five coins. The games are unchanged.
+- Change: tile functions in `js/lobby.js` (one new, the others changed in place) and four one-line tile bindings in `js/main.js` (shared, announced); a few rules at the end of `css/scene.css`.
+- Checked: each changed tile at 390 px, base and boost; lobby contrast at 390 px; the lobby's layout fingerprint.
+## Art lane: Gem Rush's plaque takes a violet tint on a crown win
+
+- A crown wild line win tints the title plaque's halo violet and gold, three times over 0.8 seconds, so the wild stands apart from the other wins. Off under reduced motion.
+- Change: `js/games/slots.js` (the `crown-win` class, set on a crown line win and cleared at the start of each spin; base Gem Rush only), `css/motion.css` (the tint and its reduced-motion guard), `tools/playtest/gem-rush-machine.cjs` (a check after the forced crown win; the sound loop now starts with a forced win, so its win sound is always proven).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean.
+
+## Art lane: the Gem Rush tile wears the machine's gold ring
+
+- The Gem Rush lobby tile is the machine's deeper violet with its gold frame as an inset ring, so it matches the cabinet a player opens. The gems are unchanged. Gem Rush 3D keeps its own tile.
+- Change: one rule at the end of `css/scene.css`; the tile adds no bytes to the lobby (the machine's pictures are too heavy for a tile, so the look is CSS).
+- Checked: the tile beside the machine at 390 px, lobby contrast at 390 px, the lobby's layout fingerprint, and smoke on the Gem Rush routes.
+
 ## Art lane: the art checks are back to green on the current main
 
 - Nothing changes for a player. The full guard run failed three checks on the current main: the reel check expected the old flat symbol pictures for base Gem Rush (the Gem Rush machine draws its sprites now); the 3D reel check could not see a spin on a slow page (the spin ends between two pictures); and the weight limits did not allow for the other lanes' JavaScript. Each is fixed in the checks. Contrast also found the question-mark tiles of Walk, First Tail and Coin Pattern at 2.6:1; they are lighter now.
@@ -783,6 +800,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Gem Swap match:** a valid swap that pays glows as a win.
 - **Marble Race loss:** when your marble finishes second or lower, the race plays a loss sound and the view glows as a loss.
 - **Gem Stack landing:** each block that lands on the tower glows as a win.
+- **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.
 - **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
 - **Music balance:** Wheel Spin, Your Progress, Pattern Dice and Minefield were too quiet and are raised; Dice Hall, Dice Rally, Vault Heist, Hold and Win and the lobby were too loud and are lowered. Every loop now sits in the same range.
 - **Total game music:** the over-or-under, lucky seven and high-total games play a new loop, Total Roll.
@@ -1722,6 +1740,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Fraction on the Next line:** the lobby card's "Next:" line gives the fraction for a count-based achievement, so a new player sees "First round. Play your first round. 0 of 1 round." Checked by `features.cjs` (nextfraction) and the layout audit (clean across the lobby and 240 game screens).
 - **Gem Dig's best as gems:** the Arcade table reads a Gem Dig best as its gems: "60 points (2 of 3 gems)", "90 points (3 of 3 gems)". A Gem Dig score is 30 a gem. Checked by `features.cjs` (digtable: 60 and 90 read as gems; unplayed still says Not played).
 - **Today's pick pill:** the pill on today's pick tile says its XP ("Today's pick · +10 XP") until the day's bonus is in, then "Today's pick · claimed". Checked by `features.cjs` (pickpillstate: the states; at 390 px the pill does not cover the badge) and the layout audit (clean across the lobby and 243 game screens).
+- **Best notes on the Progress page:** the arcade bests on the Progress page carry the Arcade table's notes: Lockpick's guesses, Gem Dig's gems and Quick Draw's milliseconds. Checked by `features.cjs` (progressnotes: 80 Lockpick, 60 Gem Dig and 300 Quick Draw each show their note).
 - **Today's pick on the lobby tile:** the tile of today's pick carries a "Today's pick" pill on its picture, top right, so the daily bonus shows in the lobby. Only that tile has it. Checked by `features.cjs` (picktile: only today's pick tile has the pill, and it sits inside the picture) and the layout audit (clean across the lobby and 236 game screens).
 - **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.

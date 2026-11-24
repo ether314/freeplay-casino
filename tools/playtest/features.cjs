@@ -1645,6 +1645,17 @@ const scenarios = {
     t.check('after the bonus the pill says claimed', ((await played.evaluate((id) => document.querySelector(`a.tile[href="#/${id}"] .tile-pick`).textContent, pick)) || '') === "Today's pick · claimed");
   },
 
+  async progressnotes(t) {
+    // The Progress page's bests use the Arcade table's notes: Lockpick's guesses, Gem Dig's gems, Quick Draw's milliseconds.
+    const page = await t.page({ seed: { arcade: { best: { lockpick: 80, dig: 60, reaction: 300 }, plays: 3, counts: { lockpick: 1, dig: 1, reaction: 1 } } } });
+    await open(page, t.base, '#/progress');
+    const texts = await page.locator('.pg-bests tr').evaluateAll((rows) => rows.map((r) => r.textContent.replace(/\s+/g, ' ').trim()));
+    const has = (s) => texts.some((r) => r.includes(s));
+    t.check('Lockpick 80 shows its guesses on the Progress page', has('80 points (3 guesses)'), JSON.stringify(texts));
+    t.check('Gem Dig 60 shows its gems on the Progress page', has('60 points (2 of 3 gems)'), JSON.stringify(texts));
+    t.check('Quick Draw 300 shows its milliseconds on the Progress page', has('300 points (about 300 ms)'), JSON.stringify(texts));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
