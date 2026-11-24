@@ -92,6 +92,27 @@ export function achievementProgress(id, st) {
 
 export const achievementCount = () => ACHIEVEMENTS.filter((a) => store.hasAchievement(a.id)).length;
 
+// The groups the Progress page counts by. Every achievement is in one group; anything not listed falls into Other.
+const GROUPS = {
+  Floor: ['first-round', 'first-win', 'big-hit', 'high-roller', 'rounds-100', 'rounds-1000', 'time-1h', 'time-10h', 'level-5', 'level-10', 'variety-10'],
+  Arcade: ['arcade-10', 'whack-30', 'whack-100', 'stack-10', 'stack-25', 'match-100', 'memory-120', 'reaction-500', 'sampler', 'catch-150', 'quick-study', 'strike-150', 'echo-204', 'dig-90', 'lockpick-80'],
+  Daily: ['daily-3', 'daily-30', 'chests-10', 'lucky-day', 'pick-7'],
+  Weekly: ['weekly-3'],
+};
+
+/** How many achievements of each group are unlocked, in display order: [{ name, got, total }]. Pure given the saved unlocks. */
+export function groupCounts(unlocked, defs = ACHIEVEMENTS) {
+  const groupOf = (id) => Object.keys(GROUPS).find((g) => GROUPS[g].includes(id)) ?? 'Other';
+  const out = {};
+  for (const a of defs) {
+    const g = groupOf(a.id);
+    out[g] ??= { name: g, got: 0, total: 0 };
+    out[g].total += 1;
+    if (unlocked[a.id]) out[g].got += 1;
+  }
+  return Object.values(out);
+}
+
 let ready = false;
 function sweep() {
   const st = store.getState();
