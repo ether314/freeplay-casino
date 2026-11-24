@@ -142,6 +142,18 @@ export function mount(root, ctx) {
       store.payout(result.total);
       const quiet = isQuietWin(result.total, bet);
       showWins(kit, rl, result.wins, { quiet, sound: gemRush ? (w) => gemWinSound(w, result.total / bet) : null });
+      // a winning crown wild shows its haloed picture (tools/assets/gemrush-crown.sh); srcset is dropped so the new src is used
+      if (gemRush) {
+        for (const w of result.wins) {
+          for (const [reel, row] of w.cells) {
+            const cell = rl.cell(reel, row);
+            if (cell?.dataset.sym === 'crown') {
+              cell.removeAttribute('srcset');
+              cell.src = 'assets/symbols-3d/webp/crown-halo-288.webp';
+            }
+          }
+        }
+      }
       // a big win (ten times the bet or more) makes the whole cabinet rumble (css/motion.css, .big-win)
       if (gemRush && result.total >= bet * 10) {
         kit.cabinet.classList.remove('big-win');
