@@ -13,30 +13,36 @@ and reduced-motion support.
 
 `js/audio.js`, `js/fx.js`, `css/motion.css`, `assets/audio/`. Shared-file edits (`index.html`) are kept to one line.
 
-## State (as of 2026-11-23)
+## State (as of 2026-11-23, after items 104 to 114 were opened)
 
 Before this lane started: a procedural audio engine, four music tracks, a Sound panel (music, effects, volume; muted by
 default), reel spin and stop sounds, win and loss sounds, coin showers, a big-win banner, and reduced-motion checks.
 
 Now in place:
-- **Music:** one loop per game family. Lobby, Gem Rush (plus its HD variant), Vault Heist, Velvet Table (lounge), Coin Rush
-  (arcade), Paddock Gallop (horses), Seven Chorale (sins), Lucky Draw (keno), Rocket Climb (crash), Minefield (mines),
-  Lucky Scratch (scratch), Wheel Spin (wheel), Red and Black (roulette), Banker Waltz (baccarat, dragon tiger), Heads or
-  Tails (coin games), Total Roll (total games), Pattern Dice (face-matching dice), Poker Face (poker-style cards), Card
-  Room (other cards), Dice Hall (other dice), Your Progress (progress page). Families are routed in `trackFor` and `TRACK_FOR`.
-- **Win, loss, spin:** every round game has a win and loss sound, a result glow, and a spin or deal cue. Big wins (10x and
-  30x) get the shower and banner, once. Slot scatter and crown-only wins have their own sounds.
-- **Mini-games:** a round start chip, score pops and penalty buzzes or neutral clicks, a new-best fanfare, a match chime, a
-  mismatch card sound, a stack drop thud, a reaction chime and buzz, and a catch-lives buzz.
-- **Navigation:** hover ticks and click sounds on tiles, filters, progress controls and achievement rows; a chime and
-  sparkles on achievement unlocks and level-ups; a coin on daily token and XP claims.
-- **Reduced motion:** every visual is off; the sounds still play.
-- **Checks:** smoke over every lobby route (177, clean), headless win and loss glows on every route, a sound-event log
-  (`window.__sfxLog`), and loudness readings for each track.
+- **Music:** 28 loops in `TRACKS`, one per game family or route group (the list is in `trackFor` and `TRACK_FOR`). Each loop's
+  gain is set from a full-loop mean in a fresh page (items 85 to 89). All 28 sit between 0.2 and 0.35; the lobby is 0.30 (reference).
+  The first click starts the lobby loop; no sound plays before it (item 100).
+- **Results:** every win, loss, bust, big win, coin rattle and cash-out pulses the game view, whether or not the game pays through the
+  store (`onSfx` in `js/audio.js`, the pulse in `js/fx.js`). A game with its own glow keeps it. Big wins (10x and 30x) get the shower and
+  banner, once.
+- **Coverage:** the full lobby, 196 routes, has a round sound, a result sound and an animation over six rounds (item 111). Exempt, with
+  reasons: bingo and pachinko (no win or loss by design), coin pusher (its animation is a canvas effect the class count cannot see).
+- **Mini-games and arcade:** a round start chip, score pops and penalty buzzes, a new-best fanfare, a memory match chime and glow, a stack
+  drop thud, a stacked block's glow, a reaction chime and buzz, a catch-lives buzz, a lottery miss sound, a marble loss, a gem swap's match glow.
+- **Mute:** the Sound toggle silences every cue, the new ones included; the sound log still records each call (items 18, 101).
+- **Navigation:** hover ticks and click sounds on tiles, filters, progress controls and achievement rows; a chime and sparkles on
+  achievement unlocks and level-ups; a coin on daily token and XP claims.
+- **Reduced motion:** every visual is off, the result pulse's animation included (item 97); the sounds still play.
+- **Vault bonus:** the entry keeps the game's fanfare, and the end plays one payout rattle; the bonus music plays while BONUS shows (item 107).
+- **Checks:** see the Checks index below. Smoke: the full lobby, 196 routes, no errors, after the last sound change (the fourth full run).
 
-Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`);
-the rest of the dice games that share Dice Hall (item 56). The cross-lane items that needed a games or features file have
-been done from `js/fx.js` instead (items 26, 48, 49), with no change to those files.
+Open:
+- Item 83: a separate sound for each sin's seal (needs a small games-lane change in the slot kit).
+- Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
+- Item 113 and 114: this section (done by the rewrite) and an audit of the changelog against the feel lane's commits.
+
+Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
+three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and pachinko have no result cue, by decision.
 
 ## Checks index (run from the repo root)
 
