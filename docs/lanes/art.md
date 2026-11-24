@@ -130,7 +130,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 390 px: the peg pyramid is even, the spotlight sits over it, and the nine bins with their pays read clearly, the dark 0.40x bin included. Decision: keep the board as it is.)
 - [x] (done 2026-11-24, by eye at 390 px, `tile-art.cjs` clean: the synthwave sunset with rows of gem bricks, a paddle and a ball reads as breakout, and the blurb says so. Decision: keep the tile.)
 - [x] (done 2026-11-24, by eye at 390 px: the 5 x 5 field of unrevealed cells reads clearly, with the wave lines and crystal shards drawn over it, and the pick buttons and stakes sit below. The shards are abstract rather than gems, which is fine for unrevealed cells. Decision: keep the Mines screen as it is.)
-- [ ] Gem Stack screen, by eye at 390 px: the stack of gems and the next-level row (`tools/ui/audit.cjs shots --ids gemstack --widths 390 --count 1`). Read the gems against their pays, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 390 px: the night scene with the moon, aurora and mountains reads clearly, the moving red gem block hangs from its dashed drop line, and the height and best scores sit above it. Decision: keep the Gem Stack screen as it is.)
 - [ ] Pachinko board, by eye at 390 px: the pins, the bins and the ball route (`tools/ui/audit.cjs shots --ids pachinko --widths 390 --count 1`). Read the board against its bin pays, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
