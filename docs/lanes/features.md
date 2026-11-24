@@ -150,6 +150,8 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Games played today on the Arcade page: "2 games played today." from each game's last play day (`gamesTodayLine` in
+  `js/features/arcade.js`). Checked by `features.cjs` (gamestoday)
 - Quick Draw's start screen: no label behind the instructions (`js/minigames/reaction.js`); games with no timer hide
   their empty Time stat (`css/minigames.css`). Checked by `features.cjs` (reactionlabel, hudtime), the 320 and 390 px
   text-overlap sweep of the nine mini-games (clean), and the layout audit (clean, 259 game screens). Full check: 442 checks

@@ -964,6 +964,20 @@ const scenarios = {
     t.check('an unplayed game\'s cell has no link', (await page.locator('tr[data-id="catch"] td.pg-recent a').count()) === 0);
   },
 
+  async gamestoday(t) {
+    // The Arcade header counts the games played today, from each game's last play day.
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 3, counts: { whack: 1, stack: 1, memory: 1 }, recent: {}, xp: 0, lastPlayed: { whack: today, stack: today, memory: '2026-11-20' } } } });
+    await open(page, t.base, '#/arcade');
+    const line = ((await page.locator('.arcade-today').textContent()) || '').trim();
+    t.check('two games on today\'s date show "2 games played today."', line === '2 games played today.', line);
+    const none = await t.page({});
+    await open(none, t.base, '#/arcade');
+    t.check('none today shows nothing', ((await none.locator('.arcade-today').textContent()) || '').trim() === '');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
