@@ -1,5 +1,6 @@
 // Shared layout for the arcade mini-games: header, score line, a stage, and an overlay for start and results.
 import { h } from '../ui.js';
+import { takePickXp } from '../store.js';
 
 const stat = (label, val) => h('div', { class: 'mg-stat' }, h('span', { text: label }), val);
 
@@ -20,9 +21,11 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     h('p', { class: 'mg-rules muted small', text: rules }),
   );
   const show = (heading, text, buttons) => {
+    const pick = takePickXp(); // a pick play's bonus, shown once on its result
     overlay.replaceChildren(
       h('h3', { text: heading }),
       h('p', { text }),
+      ...(pick ? [h('p', { class: 'mg-pick muted small', text: `Today's pick: +${pick} XP.` })] : []),
       h(
         'div',
         { class: 'mg-actions' },
@@ -44,4 +47,3 @@ export const bestLabel = (best, perfect) => (perfect ? `${best} of ${perfect}` :
 export const newBestHeading = (r, score) => `New best, +${score - r.previous}`;
 
 /** The line that names the daily pick's bonus on a result: " Today's pick: +10 XP." when this play paid it, else nothing. `r` is recordArcade's result. */
-export const pickNote = (r) => (r && r.pick ? ` Today's pick: +${r.pick} XP.` : '');

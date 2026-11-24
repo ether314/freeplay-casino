@@ -3,11 +3,46 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## UI lane: the arcade stat boxes hold their values at phone width
+
+- Four arcade games printed a HUD value too long for its box, and it ran into the Best box: Gem Dig's "12 digs left", Gem Echo's "Round 1 of 8", Gem Pairs' "0 attempts" and High Striker's "Swing 1 of 5". Each label now names the unit ("Digs left", "Round", "Attempts", "Swing") and the value is the bare count, as Quick Draw already was.
+- The numbers and the status lines are unchanged; only the header's label and value changed.
+- **Change:** `js/minigames/dig.js`, `js/minigames/echo.js`, `js/minigames/memory.js`, `js/minigames/strike.js` (features lane, one to three strings each, nothing else).
+- **Checked:** at 390 px every arcade HUD (Gem Catch, Gem Dig, Gem Echo, Lockpick, Gem Pairs, Quick Draw, Stack Tower, High Striker, Whack-a-Gem) keeps its values and labels inside their boxes. The layout audit is clean on the changed routes.
+
+## UI lane: the arcade start cards no longer print "null", and Quick Draw's round counter fits its box
+
+- Every arcade game's start card showed the word "null" under its description when the player had no daily-pick bonus to show. It is gone.
+- Quick Draw's header counter read "Round 1 of 5" and spilled out of its stat box into the Best box. It now reads "Round" over "1 of 5", and the pad still names the round in full.
+- **Change:** `js/minigames/frame.js` (one line: the daily-pick paragraph is spread in only when there is a bonus, so no `null` reaches the overlay), `js/minigames/reaction.js` (the HUD label and its three counter strings). Both files belong to the features lane; the changes are minimal and only touch what is described here.
+- **Checked:** at 390 px the overlays on Gem Catch, Quick Draw, Stack Tower and Whack-a-Gem have no "null" text, the Quick Draw counter sits 7 px inside its box, and the layout audit is clean on those four routes.
+
+## UI lane: the Baccarat road odds no longer leave a lone "1" on a line
+
+- On phones, a road cell's odds ("pays 0.95 to 1") wrapped the final "1" onto a line of its own, in Baccarat and Baccarat Boost. The two lines now balance, so the break falls between "pays 0.95" and "to 1".
+- **Change:** `css/app.css` (one rule: `text-wrap: balance` on `.bac-zone-odds`). The games lane's `css/baccarat.css` is unchanged.
+- **Checked:** at 390 px the odds now measure two lines (59 px and 33 px) where the second held only the "1". The phone review lap of six routes (Baccarat, Baccarat Boost, Horse Race Boost, Three Card Poker, Three Card Poker Boost, Sic Bo) found nothing else to change.
+
 ## Art lane: the blackjack table has no hard edge at its top
 
 - A faint line ran across the top of the blackjack table at phone widths. The warm glow sprites behind the table sat too high and were cut off by the top of the 3D view.
 - Change: `js/bj3d.js`, the glow sprites sit lower, around the dealer and the rim of the table.
 - Checked: the 390 px table at 2x has no edge (`check-sharpness --dpr=3` and `check-3d-flat` pass on the blackjack route), and the 1280 px view is clean.
+
+## Art lane: the Two From the Bag tiles show balls, not a coin
+
+- The Two From the Bag tiles showed a coin. The game draws two balls from a bag, so the tiles show three balls (red, blue and red) on the gold tray now.
+- Change: `js/lobby.js` (one new tile function, `artBalls`), `js/main.js` (the two tile bindings), and `tools/playtest/tile-art.cjs` (the check waits for a tile's art to be drawn after the scroll, so a late tile is not reported as NO ART).
+
+## Art lane: the Six Again tiles show a six
+
+- The Six Again tiles show a die with a six, the face that rolls again, instead of a four.
+- Change: `js/lobby.js` (one new tile function, `artSixDie`) and `js/main.js` (the two tile bindings).
+
+## Art lane: the Roll and Flip tiles show a die and a coin
+
+- Roll and Flip rolls one die and flips that many coins. Its tiles showed two dice and no coin; they show a die beside a coin now.
+- Change: `js/lobby.js` (one new tile function, `artDieCoin`) and `js/main.js` (the two tile bindings).
 
 ## Art lane: the Six Again and Roll and Flip tiles show one die
 
@@ -506,6 +541,22 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On phones, the top bar, the lobby and every game screen sit 16px from the edges (they sat 12px in). Wider screens grow the gutter with the width as before, and the desktop columns keep their 28px.
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
+
+## UI lane: Baccarat's bets and Pachinko's bins sit under their tables
+
+- **Baccarat (and its boost):** the ROAD line and the Player, Tie and Banker buttons were capped at 780px with no centring, so they sat
+  112px left of the felt above them. They are centred under the felt now.
+- **Pachinko:** the seven bin tallies sat at the left edge of the page, while the board above them is centred. They sit under the board now.
+- **Change:** `css/scene.css` (one rule, scoped to the three rows).
+- **Checked:** centre measurements match the felt and board at 390 and 1280px; the layout audit is clean on the Baccarat and Pachinko
+  screens at 320, 390 and 1280px; the smoke test runs on the routes below before the push.
+
+## UI lane: Six Again's total and Edge Walk's status line sit in the middle
+
+- **Six Again (and its boost):** the running "Total 0" line sat flush left, away from the centred tiles; it is centred now.
+- **Edge Walk (and its boost):** the status line under the track ("Start at 0", then "Heads: now at 1") sat flush left; it is centred now.
+- **Change:** `css/scene.css` (two rules, each scoped to its game).
+- **Checked:** the two lines' text is centred at 195px (390) and 640px (1280) in a measurement; the layout audit is clean on the four routes at 320, 390 and 1280px; the smoke test is run on the four routes and two others before the push.
 
 ## UI lane: Dice Race shows two progress lanes; Sum to Ten's total is centred
 
@@ -1645,6 +1696,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Edge Walk** and **Edge Walk Boost** (table, coins): a counter starts at 0 and moves on each fair flip, and the walk ends at the first edge it reaches, +2 or -4. Pick the edge it reaches first. The chances are 2 in 3 and 1 in 3, so both picks are exact: 96% on the base (1.44 and 2.88 times the stake) and 102% on the boost (1.53 and 3.06 times). Exact by a probability walk over every position (`tools/simulate-edgewalk.mjs`). The art is the coin picture for now.
 - **Chuck-a-luck Boost** (bonus, dice): the same three dice and number, with two matches paying 2.88:1 and three matches 11.12:1 (one match stays 1:1). Exact at 102% over all 216 rolls (`tools/simulate-chuck.mjs`, which now checks both returns). The pays now live in `js/games/chuck-rules.js`, shared by the screen and the simulator; the base game is unchanged at 96%.
 - **Bell Bonus Boost** (slots): the same three reels and free spin, with a lone first-reel cherry paying 3.57:1 instead of 3.26:1, the closest two-decimal pay to 102%. The return is 101.9996% with the free spin, exact over all 8,000 stops (`tools/simulate-bellbonus.mjs`, which now checks the base 96.0275% and the boost pay).
+- **Crown Wild Triple Boost** (bonus, slots): the same reels and wild rule, with three cherries paying 17.94:1 instead of 14:1, the closest two-decimal pay to 102%. The return is 102.0070%, exact over all 8,000 stops (`tools/simulate-wildtriple.mjs`, which now checks the base 95.9000% and finds the boost pay). Cherries are the most common win, so that is the pay a player sees most.
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
@@ -2264,6 +2316,10 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - The road and the zone glow have not been checked on a touch device.
 ## Features lane: mini-games and player progress
 
+### Fixed: a damaged save could lock the floor
+
+- **Damaged pending round cap:** a saved pending cap that was not a number in range (text, true or false, 5 or 2500) became a cap of 0, so the next day's floor was locked at zero rounds. A damaged value now means "no pending change", and a valid pending cap still applies the next day. Checked by `tools/playtest/progress-check.cjs`, which also covers 400 seeded damaged saves, older saves, and the weekly and pick tables.
+
 ### Added: progress details
 
 - **Your games:** the Progress page lists the ten most played table games with rounds, net and biggest win.
@@ -2338,6 +2394,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **The target during play:** the Score stat names the perfect score while a game runs: Gem Echo "1 of 204", Gem Dig "0 of 90", High Striker "0 of 150". Checked by `features.cjs` (echo, dig, strike: the Score stat at the start and during the game) and the layout audit (clean across the lobby and 267 game screens).
 - **Top score in the Score stat:** Gem Pairs reads "120 of 120" at the start and "116 of 120" after nine attempts, and Lockpick reads "0 of 100" at the start. The header values scale down on phones so they fit their boxes. Checked by `features.cjs` (memory, lockpick, lockpicklabel, catch: the lives count down) and the layout audit (clean across all 271 screens).
 - **Newest achievement on the lobby card:** the card's progress block names the newest unlock ("Latest: Lucky day."), and nothing before the first unlock. Checked by `features.cjs` (cardlatest) and the layout audit (clean across the lobby and 271 screens).
+- **Lifetime counters in the progress file:** a progress export now carries the lifetime stats (days on the floor, picks claimed, chests and chest XP, rounds and the rest), and an import takes the larger value for each, as it does for XP. Before, these were lost when a file was imported into a new browser. Checked by `features.cjs` (transfer: the counters come back from the file; the export test keeps its exact XP).
 - **The pick bonus on the result:** on a day when Stack Tower is the daily pick, its result says "Today's pick: +10 XP." once; a second game that day does not. Checked by `features.cjs` (stackpick, with the clock set to a pick day) and the layout audit (clean across the lobby and 273 screens).
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).

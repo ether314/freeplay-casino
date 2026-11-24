@@ -18,13 +18,13 @@ export const PERFECT = SWINGS * strikeScore(50);
 export function mount(root, ctx) {
   const fr = frame({
     title: 'High Striker',
-    timeLabel: 'Progress',
+    timeLabel: 'Swing',
     rules: 'The marker rises and falls up the gauge. Tap to stop it. The middle scores the most, and the score falls off quickly away from it. Five swings. With the keyboard, Tab to the gauge and press Enter or Space.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, PERFECT);
-  fr.time.textContent = `Swing 1 of ${SWINGS}`;
+  fr.time.textContent = `1 of ${SWINGS}`;
 
   const marker = h('div', { class: 'hs-marker', 'aria-hidden': 'true' });
   const gauge = h('button', { class: 'hs-gauge', 'aria-label': 'Stop the marker', 'data-live': '0', onclick: stop }, h('span', { class: 'hs-sweet', 'aria-hidden': 'true' }), marker);
@@ -63,7 +63,7 @@ export function mount(root, ctx) {
     live = true;
     gauge.dataset.live = '1';
     status.textContent = `Swing ${swing} of ${SWINGS}: tap to stop the marker.`;
-    fr.time.textContent = `Swing ${swing} of ${SWINGS}`;
+    fr.time.textContent = `${swing} of ${SWINGS}`;
     raf = requestAnimationFrame(tick);
   }
 

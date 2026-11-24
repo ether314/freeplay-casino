@@ -496,5 +496,12 @@ html .hl-calls { margin-top: 12px; }
 .dr-race .dr-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #b87a1a, #ffd24a); transition: width 0.4s ease; }
 .dr-race .dr-lane:last-child .dr-fill { background: linear-gradient(90deg, #5a2a8a, #b98cff); }
 .dr-race .dr-total { font-family: var(--display); font-size: 1.25rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
-/* Sum to Ten: the running total sits under the tiles, centred like the rest of the stage (it had been flush left) */
-.game .st-total { text-align: center; }
+/* The running totals under the tiles (Sum to Ten, Six Again): centred like the rest of the stage; they had been flush left */
+.game .st-total, .game .sa-total { text-align: center; }
+/* Edge Walk: the status line under the track ("Start at 0", then "Heads: now at 1") sat flush left in the section, away from the centred
+   track it describes. Centred now. Scoped to the section's own child, so the hint and the pick buttons are unchanged. */
+.game.edgewalk > div.muted.small { text-align: center; }
+/* Baccarat: the road line and the Player, Tie and Banker buttons are capped at 780px with no auto margins, so they sat 112px left of the
+   table they belong to (the felt is centred). Pachinko: the seven bin tallies are 380px with no auto margins, so they sat at the left
+   edge while the board above them is centred. Both are centred under their stage now (measured at 1280px). */
+.game .bac-road-row, .game .bac-zones, .game .pc-bins { margin-left: auto; margin-right: auto; }
