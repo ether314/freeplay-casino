@@ -27,9 +27,20 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24: a 2x screenshot of the reel window reads as cloth, a fine even weave behind the symbols, not noise) Velvet grain at 2x: a 2x screenshot of the reel window shows the grain as cloth rather than as noise behind the symbols. Check: the screenshot is reviewed, and `node tools/ui/audit.cjs contrast` stays clean.
 - [x] (done 2026-11-24, `css/motion.css`, `gr-bezel-crown`; the check reads it after a forced crown win) Crown tint on the window bezel: on a crown line win the bezel takes the violet tint too, the same trigger as the plaque tint. Check: `tools/playtest/gem-rush-machine.cjs` reads the bezel's animation after a forced crown win, and the layout audit is clean at 320 and 390 px.
 - [x] (done 2026-11-24, a violet glow on `.hud-cell.win`; the contrast audit is clean across 492 screens) Crown tint on the WIN counter: on a crown line win the WIN glow takes the same violet tint. Check: `tools/playtest/gem-rush-machine.cjs` reads the WIN cell's background after a forced crown win, and the contrast audit stays clean.
+- [x] (done 2026-11-24, `js/games/slots.js` flyCoins adds `.landed`; `css/motion.css` `gr-land`; the check waits for the flare after a win) Landing flare on the WIN counter.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
+## Blocked (2026-11-24)
+
+- Bulb sprite on the frame ring: a repeated bulb picture cannot follow the rounded corners of the 24 px gold ring without seams, and the earlier baked-bulb version showed the same problem. What would unblock it: a corner-aware ring of bulbs drawn as one picture, which needs the frame to be a fixed size. The dotted border in css/motion.css stays until then.
+- Phone crystal tips: on a 390 px phone the cabinet covers the upper half of the stage and the dark band covers the lower part, so brighter crystals do not show. A brighter render (emission 0.8) also pushed the tagline to 3.91:1 and was reverted (the audit is clean on the committed picture). What would unblock it: a phone layout where the stage shows the backdrop around the controls, a ui-lane decision.
+
+### Note for the next session (2026-11-24)
+
+- Main now serves the machine pictures as WebP (another lane converted them and rewrote the CSS url() to .webp). The machine check reads either format, matching the basename with a dot, and fetches gemrush-frame.webp.
+- A stray file may sit at the filesystem root, /machine-run10.log, from a shell redirect with an unset variable. Removing it was refused by the safety check, so a person should delete it.
+
 ## Asset index
 
 Every generator in `tools/assets/` and the files it writes. Regenerating is deterministic (seeded) for the plain-Python ones.
