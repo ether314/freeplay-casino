@@ -72,6 +72,8 @@ import * as threecardBoost from './games/threecard-boost.js';
 import * as pachinko from './games/pachinko.js';
 import * as sicbo from './games/sicbo.js';
 import * as sicboBoost from './games/sicbo-boost.js';
+import * as repeatRoll from './games/repeatroll.js';
+import * as repeatRollBoost from './games/repeatroll-boost.js';
 import * as fivecard from './games/fivecard.js';
 import * as fivecardBoost from './games/fivecard-boost.js';
 import * as pickbox from './games/pickbox.js';
@@ -294,6 +296,8 @@ const GAMES = [
   { id: 'threecardboost', name: 'Three Card Poker Boost', cat: 'bonus', blurb: 'Player-favored · ante, then play or fold · 102% return', mod: threecardBoost, art: lobby.artThreeCard },
   { id: 'sicbo', name: 'Sic Bo', cat: 'table', blurb: 'Three dice · small, big or a single number · 97% return', mod: sicbo, art: lobby.artSicBo },
   { id: 'sicboboost', name: 'Sic Bo Boost', cat: 'bonus', blurb: 'Player-favored · three dice · 102% return', mod: sicboBoost, art: lobby.artSicBo },
+  { id: 'repeatroll', name: 'Repeat Roll', cat: 'table', blurb: 'Roll until a face repeats · pick the count · 96% return', mod: repeatRoll, art: lobby.artDice },
+  { id: 'repeatrollboost', name: 'Repeat Roll Boost', cat: 'bonus', blurb: 'Player-favored · roll until a face repeats · 102% return', mod: repeatRollBoost, art: lobby.artDice },
   { id: 'craps', name: 'Craps', cat: 'table', blurb: 'Pass line · come-out and point · 98.6% return', mod: craps, art: lobby.artCraps },
   { id: 'crapsboost', name: 'Craps Boost', cat: 'bonus', blurb: 'Player-favored · pass line · 102% return', mod: crapsBoost, art: lobby.artCraps },
   { id: 'gemstack', name: 'Gem Stack', cat: 'arcade', blurb: 'Free play · no tokens · stack the gems', mod: gemstack, art: lobby.artGemStack },
@@ -533,6 +537,8 @@ TRACK_FOR.threecardboost = 'lounge';
 TRACK_FOR.pachinko = 'gem';
 TRACK_FOR.sicbo = 'lounge';
 TRACK_FOR.sicboboost = 'lounge';
+TRACK_FOR.repeatroll = 'lounge';
+TRACK_FOR.repeatrollboost = 'lounge';
 TRACK_FOR.gemswap = 'gem';
 TRACK_FOR.penalty = 'vault';
 TRACK_FOR.lottery = 'lounge';

@@ -367,6 +367,16 @@ html .hl-calls { margin-top: 12px; }
   .ck-picks:has(> :nth-child(7)):not(:has(> :nth-child(8))),
   .hr-picks:has(> :nth-child(7)):not(:has(> :nth-child(8))) { gap: 4px; }
 }
+/* Two Dice's eleven totals (a label and eleven numbers): on phones the label has its own line and the numbers come six to a row, five on
+   the second, centred. At 340px and narrower they come four to a row (4, 4, 3). Before this the rows were 4, 6 and a lone 12 at 390px. */
+@media (max-width: 480px) {
+  .ck-picks:has(> :nth-child(12)):not(:has(> :nth-child(13))) { width: 100%; }
+  .ck-picks:has(> :nth-child(12)):not(:has(> :nth-child(13))) > .label { flex: 0 0 100%; text-align: center; }
+  .ck-picks:has(> :nth-child(12)):not(:has(> :nth-child(13))) > :not(.label) { flex: 0 0 calc((100% - 48px) / 6); min-width: 0; max-width: 60px; }
+}
+@media (max-width: 340px) {
+  .ck-picks:has(> :nth-child(12)):not(:has(> :nth-child(13))) > :not(.label) { flex: 0 0 calc((100% - 32px) / 4); max-width: none; }
+}
 /* Keno's hit numbers: white digits on the green gradient measured 2.7:1 at the middle of the cell (needs 4.5:1), so they take a dark green ink, the same as the green balls below the board (which measure 10:1). Found by tools/playtest/draws-check.cjs. */
 .kn-screen .kn-cell.drawn.hit { color: #06240f; text-shadow: none; }
 
@@ -394,3 +404,8 @@ html .hl-calls { margin-top: 12px; }
    spin, with the picture's own hub and a soft drop shadow (art lane, 2026-11-24) */
 .mini-wheel.mini-wheel-3d { width: 180px; height: 180px; background: url('../assets/machine/roulette-wheel.webp') center / contain no-repeat; border: 0; box-shadow: none; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5)); }
 .mini-wheel.mini-wheel-3d::after { display: none; }
+
+/* the Blackjack tile's cards have depth (art lane, 2026-11-24): the card stays text, so its rank and suit stay crisp, and the edge
+   and the sheen come from CSS. A stacked edge of three thin layers under the face, and a soft light across its top. */
+.art-bj .mini-card { box-shadow: 0 1px 0 #d6d9e4, 0 2px 0 #c4c9d8, 0 3px 0 #b2b8ca, 0 10px 18px rgba(0, 0, 0, 0.45); }
+.art-bj .mini-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0.06) 100%); }

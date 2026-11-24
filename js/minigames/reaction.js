@@ -19,7 +19,9 @@ export function mount(root, ctx) {
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
-  fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
+  // The best with its average, as the Arcade table names it: "515 (about 85 ms)". The score is CEIL minus the average.
+  const bestText = (n) => (n > 0 ? `${n} (about ${CEIL - n} ms)` : String(n));
+  fr.best.textContent = bestText(store.getState().arcade.best[ID] ?? 0);
   fr.time.textContent = '';
 
   const pad = h('button', { class: 'qd-pad', 'aria-label': 'Reaction pad', onpointerdown: onTap, onclick: (e) => { if (e.detail === 0) onTap(e); } });
@@ -98,7 +100,7 @@ export function mount(root, ctx) {
     const r = store.recordArcade(ID, score, xp);
     cue.finish(score > 0);
     if (r.newBest && score > 0) cue.best();
-    fr.best.textContent = String(r.best);
+    fr.best.textContent = bestText(r.best);
     setPad('idle', 'Done');
     const heading = r.newBest && score > 0 ? newBestHeading(r, score) : 'Quick Draw';
     fr.show(heading, `Average ${Math.round(avg())} ms over ${ROUNDS} rounds: ${score} points and ${xp} XP.`, [
