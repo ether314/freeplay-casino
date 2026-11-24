@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Keno's hit numbers are readable
+
+- The numbers Keno draws as hits were white on green, at 2.7:1 in the middle of the cell (needs 4.5:1). They take a dark green ink now, the same as the green balls under the board (10:1). The hit cells keep their green.
+- Change: one rule at the end of `css/scene.css` (`.kn-screen .kn-cell.drawn.hit`). Lucky Numbers was measured as well and passes.
+- Checked: `tools/playtest/draws-check.cjs` (new): a Keno round and a Lucky Numbers draw at 390 px, with each drawn number measured against the pixels behind it; contrast on Keno and Lucky Numbers at 390 px passes; the layout audit on both routes is clean. Not checked: a tablet width.
+
 ## Art lane: Gem Rush's WIN counter flares when the coins land
 
 - When the last coin of a win lands on the WIN counter, the counter flares once: a short lift and a brighter glow. Off under reduced motion.
