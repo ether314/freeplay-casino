@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's winning Lucky Sevens have a warm halo
+
+- A winning Lucky Seven shows a warm gold halo behind it, the same mechanism as the crown's halo and the star's burst. Built with ImageMagick from the existing seven sprite (`tools/assets/gemrush-seven.sh`, `assets/symbols-3d/webp/seven-halo*.webp`). Only the winning sevens switch; a resting seven is unchanged.
+- Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's winning star scatter has a sparkle burst
 
 - A winning star scatter shows a gold glow with four sparkle rays behind it. The burst is built from the existing star sprite with ImageMagick (`tools/assets/gemrush-burst.sh`, `assets/symbols-3d/webp/star-burst*.webp`). Only the winning star cells switch to it; a resting star is unchanged. The crown's halo uses the same mechanism.
