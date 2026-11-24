@@ -801,6 +801,10 @@ async function main() {
         else if (r < 0.9) soak.claimWeekly(pick(WEEKLY_POOL));
         else if (r < 0.94) soak.unlockAchievement(pick(soakAchievements), Math.floor(roll() * 30));
         else soak.setRoundCap(10 + Math.floor(roll() * 400));
+        // After every action, the text the game last saved must load back to the live state.
+        const afterAction = (await loadModule(mem.get(KEY))).getState();
+        const actionDiffs = differences(soak.getState(), afterAction);
+        if (actionDiffs.length && soakProblems.length < 10) soakProblems.push(`day ${day}, action ${n}: save differs at ${actionDiffs[0]}`);
       }
       const now = soak.getState();
       const reloaded = (await loadModule(mem.get(KEY))).getState();
