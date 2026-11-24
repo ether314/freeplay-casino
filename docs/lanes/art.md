@@ -154,7 +154,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 390 px: the five rows of bricks use the gem colours of the tile (red, gold, green, blue and purple), and the paddle, ball and synthwave grid read clearly, with the lives and level above. Decision: keep the Gem Breaker screen.)
 - [x] (done 2026-11-24, by eye at 390 px: the five card slots, the Ride and Withdraw buttons, the chips and Deal read clearly, and the rules text matches the three bets and the pays. Decision: keep the Let It Ride table.)
 - [x] (done 2026-11-24, by eye at 390 px: the three picks and their returns read clearly, and the stake row and Draw button sit below. The two draw slots are plain "?" circles, while the tile shows balls; a suggestion for the games lane is in REVIEW.md. Decision: keep the screen.)
-- [ ] Roll and Flip screen, by eye at 390 px: the die, the coin stack and the picks (`tools/ui/audit.cjs shots --ids rollflip --widths 390 --count 1`). Read the die and coins against the picks, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 390 px: the die slot sits above six coin slots, the two picks and their returns read clearly, and the chips and Roll are below. Decision: keep the Roll and Flip screen.)
 - [ ] Six Again screen, by eye at 390 px: the die, the running total and the picks (`tools/ui/audit.cjs shots --ids sixagain --widths 390 --count 1`). Read the die and total against the picks, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
