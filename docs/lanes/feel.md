@@ -554,8 +554,15 @@ Open, in order:
 
 108. OPEN: the seven sins play their chorale. Run `routeloop.cjs` on the sin routes (pride, greed, wrath, envy, sloth, gluttony, lust) and
     expect "Seven Chorale" on each. Check: no sin route plays another loop by mistake.
-109. OPEN: refresh the coverage record for the routes changed in items 104 and 105 (memory, gemswap, marbles, blackjack). Check: `feelcover.cjs`
-    on those four plus their batch neighbours shows no new gap, and the counts are written here.
+109. DONE (2026-11-23): the coverage record for the changed routes. `feelcover.cjs` over the three batches that hold them: batch 00 (blackjack,
+    40 routes): no gaps, bingo and coin pusher exempt. Batch 01 (gemswap, marbles, 40 routes): gemstack flagged once (no animation), and
+    passes on a solo rerun: its animation comes from a bust in the six rounds, so it is timing-sensitive (item 110). Batch 02 (memory,
+    40 routes): no gaps, pachinko exempt. Totals: 120 routes, one flag that did not repeat.
+110. OPEN: gemstack has a steady result pulse. Its only animation is the bust pulse, which needs a bust in six rounds. Add a `resultGlow`
+    on a stacked gem (one line in `js/games/gemstack.js`, games lane) so a good drop glows as a win. Check: gemstack has win glows in three
+    runs of `feelcover.cjs`, with no "no animation" line.
+111. OPEN: close the lobby record after items 104 to 110. Run `feelcover.cjs` over the five batches and write the counts, and the exempt list,
+    into item 99's record (or a new item 111 record here). Check: the counts are in these notes, and the flags are no more than item 109's.
 
 ## Changes to goal
 
