@@ -29,6 +29,7 @@ export function sinMount(sin) {
     slots.mount(root, {
       ...ctx,
       winPictures: SIN_WIN_PICTURES,
+      sinIndex: SINS.indexOf(sin), // the seal's chime is this sin's own note (games lane, one option; item 83)
       theme: sin.theme,
       tagline: sin.tagline,
       title: sin.name.toUpperCase(),

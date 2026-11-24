@@ -73,6 +73,11 @@ const spriteImg = (file, alt, sym) => {
   return h('img', { src: `${base}-288.webp`, srcset: `${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`, sizes: '(max-width: 600px) 57px, 160px', alt, draggable: 'false', 'data-sym': sym });
 };
 
+// a sin machine's seal (its scatter) rings the chime of its own note, so each sin sounds different; other wins sound as the kit does
+const sinSound = (wins, idx) => {
+  if (wins.every((w) => w.type === 'scatter')) sfx('chime', idx);
+  else sfx(wins.some((w) => w.type === 'line' && w.symbol === 'crown') ? 'bonus' : 'win', wins.length);
+};
 export function mount(root, ctx) {
   const pay = ctx.pay ?? PAYTABLE; // the boosted variant passes its own paytable
   const scatterPay = ctx.scatterPay ?? SCATTER_PAY;
@@ -83,6 +88,7 @@ export function mount(root, ctx) {
   // The base Gem Rush and its Boost (the same machine, its own title and paytable) get the HD sprites and the machine dressing;
   // the sins keep their own symbols and look.
   const gemRush = title === 'GEM RUSH' || title === 'GEM RUSH BOOST';
+  const sinIndex = typeof ctx.sinIndex === 'number' ? ctx.sinIndex : null; // set by a sin's machine (js/games/sins.js)
   const img = gemRush
     ? (name) => spriteImg(GEM_SPRITES[name] ?? name, labels[name] || name, name)
     : (name) => h('img', { src: `${dir}/${files[name] ?? name}.svg`, alt: labels[name] || name, draggable: 'false', 'data-sym': name });
@@ -164,7 +170,7 @@ export function mount(root, ctx) {
     if (result.total > 0) {
       store.payout(result.total);
       const quiet = isQuietWin(result.total, bet);
-      showWins(kit, rl, result.wins, { quiet, sound: gemRush ? (w) => gemWinSound(w, result.total / bet) : null });
+      showWins(kit, rl, result.wins, { quiet, sound: gemRush ? (w) => gemWinSound(w, result.total / bet) : sinIndex !== null ? (w) => sinSound(w, sinIndex) : null });
       // a winning symbol shows its picture: the gems' halos and the crown, star and seven (gemrush-*.sh), or a sin machine's own glow
       // (ctx.winPictures, from sins.js); srcset is dropped so the new src is used
       const winPictures = ctx.winPictures ?? (gemRush ? GEM_WIN_PICTURES : null);
