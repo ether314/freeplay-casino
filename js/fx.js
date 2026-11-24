@@ -566,16 +566,20 @@ new MutationObserver((records) => {
 // ---- achievement unlocks: a chime and a few sparkles over the toast that announces one ----
 // The achievement watcher shows the toast; this only listens for it, so nothing in features/ changes. Quiet toasts
 // (the player's setting) produce no toast, so they make no sound either.
+let lastUnlockChimeAt = 0;
 new MutationObserver((records) => {
   for (const r of records) {
     for (const node of r.addedNodes) {
       if (node.nodeType !== 1 || !node.classList?.contains('toast')) continue;
       if (!/^Achievement unlocked/.test(node.textContent || '')) continue;
-      sfx('chime', 4);
+      // achievements that unlock together chime once: each toast still sparkles
+      if (performance.now() - lastUnlockChimeAt > 800) sfx('chime', 4);
+      lastUnlockChimeAt = performance.now();
       winSparkles(node, 14);
     }
   }
-}).observe(document.body, { childList: true });
+// toasts sit in the live region inside the page, so watch the whole body (the filter above keeps it to toasts)
+}).observe(document.body, { childList: true, subtree: true });
 
 // ---- navigation sounds on the lobby and the progress page: a soft tick on hover over a tile, a click on a tile or a page
 // control. Only these elements, so the game screens keep their own sounds and nothing is doubled. Mouse hover only:
