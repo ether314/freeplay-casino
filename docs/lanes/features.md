@@ -45,10 +45,12 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Chests this week.** The daily chest block says how many chests were opened this week ("3 chests this week"). Check: seeded
+      chest days in this week count three; a chest from last week does not.
 - [ ] **Weekly reward preview.** Each weekly challenge row says what its claim pays before it is met ("Claim 40 XP when
       met"). Check: a row's button text names its XP both before and after the goal is met.
-- [ ] **Arcade bests sort by name.** A "Name" heading on the Arcade table sorts the rows A to Z and back. Check: the first
-      row after one click is Arcade-game names in alphabetical order (Coin Pusher is not on the list, so Gem Catch first).
+- [ ] **Name heading on the Arcade table.** A "Game" heading sorts the rows by name, A to Z and back. Check: after one click
+      the first row is Gem Catch (alphabetically first), and a second click puts Whack-a-Gem first.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -112,6 +114,9 @@ Nothing is blocked.
   is already full; the weekly section is where the claims are made). From `week.xpClaimed`, added to in `claimWeekly`
   (`js/store.js`, `js/features/progress.js`). Checked by `features.cjs` (weekxp: a seeded 80 shows; a new week says nothing;
   a claimed challenge adds its XP)
+- Weekly XP on the lobby card: "This week: +80 XP from challenges." from the claimed challenges' fixed XP
+  (`weekClaimedXp` in `js/features/progress.js`). Checked by `features.cjs` (weekxpcard) and the layout audit (clean,
+  247 game screens and the lobby). Full check: 405 checks pass after this change.
 - Chests this week: "N chests this week." in the daily chest block, from a weekly chest count (`week.chests`, added to in
   `openChest`) (`chestsWeekLine` in `js/features/progress.js`). Checked by `features.cjs` (chestweek)
 - New-best margin: the new-best heading names the margin ("New best, +12") in seven mini-games. `recordArcade` returns the
