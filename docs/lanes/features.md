@@ -75,8 +75,9 @@ Each item is one cycle and names the check that proves it.
       BLOCKED: two attempts, neither lands a perfect drop reliably in a headless run (blind Space presses over four games;
       a 240 ms cadence). What would unblock it: a seeded or stepped mover in `js/minigames/stack.js`, or reading the moving
       slab's position and pressing at the exact moment in the check. Not built; no unproven check is shipped.
-- [ ] **Lives in Gem Catch's header.** The lives move from the box under the board into the Time stat ("2 lives"), so the
-      board has no separate lives box. Check: after one missed gem the Time stat reads "2 lives" and `.gc-lives-box` is gone.
+- [ ] **Perfect score as the target during play.** The Score stat names the target while a game runs: Gem Echo "14 of 204",
+      Gem Dig "30 of 90", High Striker "47 of 150". Check: after one cleared round the Gem Echo Score reads "N of 204" with N
+      equal to the points so far; a new game reads "0 of 204".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -128,6 +129,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Whole-lobby runs
 
+- 2026-11-24: text-overlap sweep of the lobby and all 267 routes at 320 px (`tools/playtest/text-overlap.cjs`): 0 overlapping
+  pairs, 15,861 text boxes measured. No fix was needed.
+
 - 2026-11-24 15:57 (local, features lane, before the Gem Pairs HUD change): 261 routes, no page errors, 0 errors reported under
   strict mode. 45 routes registered no clicks.
 - 2026-11-24: 249 games, no page errors, in two foreground halves (125 and 124 games, 12 at a time): 337 s and 306 s, every
@@ -149,6 +153,8 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Lives in Gem Catch's header: "3 lives" in the Time stat, the lives box removed (`js/minigames/catch.js`). Checked by
+  `features.cjs` (catch, hudtime) and the layout audit (clean, 263 game screens and the lobby). Full check: 457 checks pass.
 - Perfect drops in the header: Stack Tower's Time stat counts the perfect drops (`js/minigames/stack.js`). Checked by
   `features.cjs` (stackperfect) and the layout audit (clean, 263 game screens and the lobby). Full check: 456 checks pass.
   The High Striker scenario can still fail once under a parallel run (its swing timing); it passes alone and in the rerun.

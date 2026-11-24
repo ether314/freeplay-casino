@@ -179,7 +179,8 @@ const scenarios = {
     await open(page, t.base, '#/catch');
     await start(page);
     await page.waitForTimeout(150);
-    t.check('starts with three lives', /♥ ♥ ♥/.test((await page.locator('.gc-lives').textContent()) || ''));
+    t.check('starts with three lives in the Time stat', ((await page.locator('.mg-time').textContent()) || '').trim() === '3 lives', await page.locator('.mg-time').textContent());
+    t.check('the board has no separate lives box', (await page.locator('.gc-lives-box').count()) === 0);
     const before = await page.locator('.gc-basket').evaluate((e) => e.style.transform);
     // Hold the key until the basket has moved (frames can be throttled when many pages run at once), up to three seconds.
     await page.keyboard.down('ArrowLeft');
@@ -1991,10 +1992,12 @@ const scenarios = {
   },
 
   async hudtime(t) {
-    // A game with no timer hides its empty Time stat, so Score and Best share the row. Whack-a-Gem keeps all three.
-    const catchGame = await t.page();
-    await open(catchGame, t.base, '#/catch');
-    t.check('a game with no timer or count hides the empty Time stat', !(await catchGame.locator('.mg-time').locator('xpath=..').isVisible()));
+    // A Time stat with no text hides, so Score and Best share the row (every game now shows a count; this guards a future one).
+    // Whack-a-Gem keeps all three stats while its timer runs.
+    const page = await t.page();
+    await open(page, t.base, '#/memory');
+    await page.evaluate(() => { document.querySelector('.mg-time').textContent = ''; });
+    t.check('an empty Time stat hides', !(await page.locator('.mg-time').locator('xpath=..').isVisible()));
     const whack = await t.page();
     await open(whack, t.base, '#/whack');
     t.check('Whack-a-Gem keeps its Time stat', await whack.locator('.mg-time').locator('xpath=..').isVisible());
