@@ -81,6 +81,8 @@ async function playOne(browser, base, id) {
     const amount = page.locator('#main button:not([disabled])', { hasText: /^\s*[₿$]\d+\s*$/ }).first();
     if (await amount.isVisible({ timeout: 200 }).catch(() => false)) await amount.click({ timeout: 800 }).catch(() => {});
     if (id === 'keno') await page.locator('button', { hasText: 'Quick pick' }).first().click({ timeout: 1500 }).catch(() => {});
+    // die games need a face picked before the roll: cycle through the six faces, one per round
+    if (id === 'fourfacesboost' || id === 'fourfaces') await page.locator('#main button', { hasText: ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'][round % 6] }).first().click({ timeout: 800 }).catch(() => {});
     for (const label of ACTIONS) {
       const btn = page.locator('button', { hasText: new RegExp('^\\s*' + label + '\\s*$', 'i') }).filter({ hasNot: page.locator('[disabled]') }).first();
       const enabled = await btn.isEnabled({ timeout: 300 }).catch(() => false);

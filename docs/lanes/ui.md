@@ -965,18 +965,22 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 
 ## Section 46 backlog (2026-11-24: the phone lap from `aces5boost`, the desktop lap after it, and the stages whose line touches them; take them in order)
 
-1. **Review lap at 390 px from `aces5boost`.** Check: `shots --after aces5boost --count 6 --widths 390 --out <scratchpad>/lap37`; each first
+1. **Review lap at 390 px from `aces5boost`.** DONE 2026-11-24 (hightotal, oddthree, oddthreeboost, samesuit, thirteen, thirteenboost): clean;
+   the prompt now sits clear of the cards. The review cursor is `samesuit`. Check, as written: `shots --after aces5boost --count 6 --widths 390 --out <scratchpad>/lap37`; each first
    screen looked at; any clipped control, misplaced button, lone item in a row, lone-word plaque or currency wording fixed with a
    measurement or recorded here. Pills that wrap two and one, centred, are the accepted wrap (see the log). The review cursor moves to the
    last screen looked at.
-2. **Review lap at 1280 px from `samesuit`.** Check: `shots --after samesuit --count 6 --widths 1280 --out <scratchpad>/lap38`; the same bar,
+2. **Review lap at 1280 px from `samesuit`.** DONE 2026-11-24 (lowdice, lowdiceboost, over14, over14boost, samesuitboost, topcard): clean. The
+   review cursor is `topcard`. Check, as written: `shots --after samesuit --count 6 --widths 1280 --out <scratchpad>/lap38`; the same bar,
    and a stage measured before any rule is written (`centre` is the first measure).
 3. **The twelve stages whose line sits 0px under the stage.** Check: at 1280 px, screenshot the first screen of each group (Gem Breaker, Gem
    Swap, Pachinko, Coin Pusher, Pick a Box and its boost, Ladder and its boost, Coin Streak and its boost, Walk and its boost) and look at the
    gap between the stage and its line. Where the line touches the stage, a rule scoped to the game adds room (14px, as the card games now
    have); where it does not (a visible gap that the measure reads as 0), record it and leave it. The count of fixed and left games goes here.
-   First, commit the gap measure as a `gap` mode in `tools/ui/audit.cjs` (it measures the lowest card or control in each `.hl-row` or stage
-   against the `.dice-message` under it, the way the scratch script did for the card games). The check after each fix: `gap` at 390 and
+   DONE for the mode: `node tools/ui/audit.cjs gap` is committed (it measures the lowest visible part of the stage above each `.dice-message`
+   at 1280 px and reports any under 8px; GAP_EXEMPT is empty). On the full tree it reports 12 games: Coin Pusher, Coin Streak and its boost,
+   Gem Breaker, Gem Swap, Ladder and its boost, Pachinko, Pick a Box and its boost, and Walk and its boost. The decisions are next.
+   The gap mode is what the first step measured (it measures the lowest visible part of the stage above each `.dice-message`). The check after each fix: `gap` at 390 and
    1280 px, and the layout audit on each game's route at 320, 390 and 1280 px.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)

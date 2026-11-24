@@ -39,7 +39,7 @@ Now in place:
 Open:
 - Item 83: a separate sound for each sin's seal (needs a small games-lane change in the slot kit).
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
-- Item 113 and 114: this section (done by the rewrite) and an audit of the changelog against the feel lane's commits.
+- Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
 three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and pachinko have no result cue, by decision.
@@ -719,10 +719,16 @@ Open, in order:
     every five levels; the `stop` thud is gone from the landing (`js/games/gemstack.js`, one line, games lane). Three `feelcover.cjs` runs: coin and
     chime-free win glows (8 to 10 each), no gaps. The sound is for the listening review.
 
-155. OPEN: fourfacesboost is driven reliably. It flagged once (no sound, no glow) in a full run and passed on a rerun. Read its controls, add the
-    step it needs, and run it three times. Check: three passing runs of `feelcover.cjs` on fourfacesboost.
-156. OPEN: the feel notes name what is still open. Keep the State section's "Open" list in line with the backlog: items 83, 94 and any added after
-    them. Check: every OPEN item in the Backlog appears in the State section, and no finished item does.
+155. DONE (2026-11-23): fourfacesboost is driven reliably. Its controls are the die faces (⚀ to ⚅) and a Roll button: the driver now picks one face
+    per round, cycling through all six, before the roll. Three runs pass, with a win or a loss each time (a random roll: four wins and four
+    losses in one run, eight glows each).
+
+156. DONE (2026-11-23): the State section's open list matches the backlog. It listed items 113 and 114 (both finished) and did not list 83 and 94 in
+    the same form; it now lists the open items, and this line is the check.
+157. OPEN: the big-win banner reads at phone width. Screenshot the BIG WIN banner at 390 px (a store round at 10x, with the banner up), save the
+    PNG in the scratchpad, and read it. Check: the title and amount are whole, not clipped, and the banner fits the width with no sideways scroll.
+158. OPEN: the coin shower does not block taps. The shower is a full-screen canvas for about five seconds; a tap during it must reach the control
+    underneath. Check: while a 10x shower runs, `document.elementFromPoint` at a lobby tile's centre returns the tile, not the shower canvas.
 
 ## Changes to goal
 

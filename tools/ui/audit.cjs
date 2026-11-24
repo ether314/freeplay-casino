@@ -14,6 +14,7 @@
 //   node tools/ui/audit.cjs list                  every game route id, in lobby order
 //   node tools/ui/audit.cjs source --report FILE  money wording in the strings of js/ ("dollar" anywhere; "play money" only in the disclosure); no browser
 //   node tools/ui/audit.cjs centre --report FILE  each game's stage at 1280 px within 24 px of the centre of the controls under it (about a minute)
+//   node tools/ui/audit.cjs gap --report FILE     the line under each stage at least 8 px from it at 1280 px (about a minute)
 //   node tools/ui/audit.cjs shots --after keno --count 6 --out DIR     screenshots for the review loop
 //   node tools/ui/audit.cjs shots --ids lobby,slots --widths 390,1280 --out DIR
 //
@@ -675,6 +676,47 @@ async function centre(browser, base) {
   return { findings, screens, noRef, fallbacks };
 }
 
+// ---- `gap`: the line under a game's stage (its .dice-message) at 1280 px, against the lowest visible part of the stage above it. A line
+// under 8px from the stage reads as cramped; the card games had theirs 2px into the cards until Section 45 gave them 14px. GAP_EXEMPT names a
+// route that is meant to sit that close, with the reason; it is empty today.
+const GAP_MIN = 8;
+const GAP_EXEMPT = {};
+const gapOf = () => {
+  const msg = document.querySelector('.game .dice-message');
+  if (!msg) return null;
+  const prev = msg.previousElementSibling;
+  if (!prev) return null;
+  let bottom = prev.getBoundingClientRect().bottom;
+  for (const el of prev.querySelectorAll('*')) {
+    const b = el.getBoundingClientRect();
+    if (b.height > 0 && b.width > 0 && getComputedStyle(el).visibility !== 'hidden') bottom = Math.max(bottom, b.bottom);
+  }
+  return { gap: Math.round(msg.getBoundingClientRect().top - bottom), prev: (prev.getAttribute('class') || '').split(' ')[0] };
+};
+async function gap(browser, base) {
+  const findings = [];
+  let screens = 0;
+  let none = 0;
+  const probe = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  let ids = await gameIds(probe, base);
+  await probe.close();
+  if (opt.ids) ids = list(opt.ids);
+  await workers(ids, WORKERS, async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    return { page };
+  }, async (id, ctx) => {
+    const { page } = ctx;
+    await page.goto(base + '#/' + id, { waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    const r = await page.evaluate(gapOf);
+    screens++;
+    if (!r) { none++; return; }
+    if (GAP_EXEMPT[id] || r.gap >= GAP_MIN) return;
+    findings.push(`gap      ${id.padEnd(24)} the line is ${r.gap}px under its stage (${r.prev}); needs ${GAP_MIN}px`);
+  });
+  return { findings, screens, none };
+}
+
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   let code = 0;
@@ -705,6 +747,13 @@ server.listen(0, '127.0.0.1', async () => {
       lines.forEach((l) => console.log(l));
       code = findings.length ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
+    } else if (mode === 'gap') {
+      const { findings, screens, none } = await gap(browser, base);
+      const lines = [...findings].sort();
+      lines.push(findings.length ? `GAP: ${findings.length} line(s) under ${GAP_MIN}px from their stage on ${screens} screens` : `GAP: clean (${screens} screens at 1280 px; ${screens - none} with a line under a stage, ${none} with no line)`);
+      lines.forEach((l) => console.log(l));
+      code = findings.length ? 1 : 0;
+      if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else if (mode === 'centre') {
       const { findings, screens, noRef, fallbacks } = await centre(browser, base);
       const lines = [...findings].sort();
@@ -728,7 +777,7 @@ server.listen(0, '127.0.0.1', async () => {
       code = findings.length ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else {
-      throw new Error(`unknown mode "${mode}" (use check, list, shots, contrast, keyboard, centre, source or all)`);
+      throw new Error(`unknown mode "${mode}" (use check, list, shots, contrast, keyboard, centre, gap, source or all)`);
     }
   } catch (e) {
     console.error('AUDIT failed to run: ' + e.message);
