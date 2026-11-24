@@ -1278,6 +1278,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Gem Stack landing:** each block that lands on the tower glows as a win.
 - **Achievement chime:** it plays again for unlocks (it had stopped), and achievements that unlock in the same round chime once.
 - **Seven Sins seals:** each sin's seal rings its own chime, so the seven machines sound different on a seal win.
+- **Chip burst:** a win of three to ten times the stake throws a small burst of gold coins from the stage; off with reduced motion.
 - **Big win banner:** the amount sits above the coin shower, so the coins no longer cross it.
 - **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.
 - **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
@@ -2249,6 +2250,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Days on the lobby card:** the card's progress block names the days on the floor ("12 days on the floor."). Checked by `features.cjs` (floorcard) and the layout audit (clean across the lobby and 259 game screens).
 - **Week on the floor and Month on the floor:** achievements for opening the floor on seven days (25 XP) and thirty days (75 XP), with fractions on the Progress page ("6 of 7 days"). Checked by `features.cjs` (daysach: seven and thirty unlock; six shows its fraction and does not).
 - **Quick Draw's start screen:** the hidden "Ready" label no longer sits behind the instructions; the pad is empty until a round starts. The no-timer games hide their empty Time stat, so Score and Best share the row. Checked by `features.cjs` (reactionlabel, hudtime) and `tools/playtest/text-overlap.cjs` (clean at 320 and 390 px for all nine mini-games), and the layout audit (clean across the lobby and 259 game screens).
+- **Digs and guesses left in the HUD:** Gem Dig's Time stat reads "11 digs left" and Lockpick's "9 guesses left", the same counts the status line gives. Checked by `features.cjs` (hudcounts) and the layout audit (clean across the lobby and 261 game screens).
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).

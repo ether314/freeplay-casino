@@ -978,6 +978,14 @@ const scenarios = {
     t.check('none today shows nothing', ((await none.locator('.arcade-today').textContent()) || '').trim() === '');
   },
 
+  async floorcard(t) {
+    // The lobby card's progress block says how many days the floor has been opened: seeded 12 shows "12 days on the floor."
+    const page = await t.page({ seed: { stats: { days: 12 } } });
+    await open(page, t.base, '#/');
+    const line = ((await page.locator('.pg-floor').first().textContent()) || '').trim();
+    t.check('the lobby card says "12 days on the floor."', line === '12 days on the floor.', line);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1986,6 +1994,23 @@ const scenarios = {
     const whack = await t.page();
     await open(whack, t.base, '#/whack');
     t.check('Whack-a-Gem keeps its Time stat', await whack.locator('.mg-time').locator('xpath=..').isVisible());
+  },
+
+  async hudcounts(t) {
+    // Dig's and Lockpick's Time stat names what is left: after one dig, "11 digs left"; after one guess, "9 guesses left".
+    const dig = await t.page();
+    await open(dig, t.base, '#/dig');
+    t.check('the dig game starts with 12 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '12 digs left', await dig.locator('.mg-time').textContent());
+    await dig.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await dig.locator('.gd-cell:not([disabled])').first().click();
+    await dig.waitForTimeout(150);
+    t.check('after one dig the Time stat reads 11 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '11 digs left', await dig.locator('.mg-time').textContent());
+    const lock = await t.page();
+    await open(lock, t.base, '#/lockpick');
+    await lock.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await lock.locator('.lp-try').click();
+    await lock.waitForTimeout(150);
+    t.check('after one guess the Time stat reads 9 guesses left', ((await lock.locator('.mg-time').textContent()) || '').trim() === '9 guesses left', await lock.locator('.mg-time').textContent());
   },
 
   async dailybonus(t) {
