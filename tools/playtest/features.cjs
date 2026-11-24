@@ -947,6 +947,37 @@ const scenarios = {
     t.check('a second click reverses it: the first game with no plays this week comes first', (await first()) === 'memory', String(await first()));
   },
 
+  async arcadechest(t) {
+    // The Arcade page's header names what a daily chest pays, read from the store's limits.
+    const page = await t.page();
+    await open(page, t.base, '#/arcade');
+    const line = ((await page.locator('.arcade-chest').textContent()) || '').trim();
+    t.check('the Arcade page says daily chests pay 10 to 50 XP', line === 'Daily chests pay 10 to 50 XP.', line);
+  },
+
+  async recentlink(t) {
+    // A played game's Last five cell links to the game's own screen; an unplayed game's cell is plain text.
+    const page = await t.page({ seed: { arcade: { best: { whack: 9 }, plays: 1, counts: { whack: 1 }, recent: { whack: [9, 4] }, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    const link = page.locator('tr[data-id="whack"] td.pg-recent a');
+    t.check('the played game\'s scores link to its screen', (await link.count()) === 1 && (await link.getAttribute('href')) === '#/whack', String(await link.count()));
+    t.check('an unplayed game\'s cell has no link', (await page.locator('tr[data-id="catch"] td.pg-recent a').count()) === 0);
+  },
+
+  async gamestoday(t) {
+    // The Arcade header counts the games played today, from each game's last play day.
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 3, counts: { whack: 1, stack: 1, memory: 1 }, recent: {}, xp: 0, lastPlayed: { whack: today, stack: today, memory: '2026-11-20' } } } });
+    await open(page, t.base, '#/arcade');
+    const line = ((await page.locator('.arcade-today').textContent()) || '').trim();
+    t.check('two games on today\'s date show "2 games played today."', line === '2 games played today.', line);
+    const none = await t.page({});
+    await open(none, t.base, '#/arcade');
+    t.check('none today shows nothing', ((await none.locator('.arcade-today').textContent()) || '').trim() === '');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1656,7 +1687,7 @@ const scenarios = {
     await open(page, t.base, '#/progress');
     const line = ((await page.locator('.pg-ach-groups').textContent()) || '').trim();
     t.check('three Arcade unlocks show "Arcade 3 of 15"', line.includes('Arcade 3 of 15'), line);
-    t.check('the other groups show none, Floor out of 11', line.includes('Floor 0 of 11') && line.includes('Daily 0 of 6') && line.includes('Weekly 0 of 1') && !line.includes('Other'), line);
+    t.check('the other groups show none, Floor out of 13', line.includes('Floor 0 of 13') && line.includes('Daily 0 of 6') && line.includes('Weekly 0 of 1') && !line.includes('Other'), line);
   },
 
   async picktile(t) {
@@ -1873,6 +1904,7 @@ const scenarios = {
     // Quick Draw names the round on its pad: "Round 1 of 5. Wait for green…", then "Round 2 of 5" after the first timed tap.
     const page = await t.page();
     await open(page, t.base, '#/reaction');
+    t.check('the start screen has no label behind its text', ((await page.locator('.qd-label').textContent()) || '') === '');
     await start(page);
     await page.waitForTimeout(150);
     const label = () => page.locator('.qd-label').textContent();
@@ -1920,6 +1952,40 @@ const scenarios = {
     const older = await t.page({ seed: { day: '2020-01-01', stats: { days: 5 } } });
     await open(older, t.base, '#/progress');
     t.check('a new day adds one: 6 days on the floor', ((await older.locator('.pg-days').textContent()) || '').trim() === '6 days on the floor.', await older.locator('.pg-days').textContent());
+  },
+
+  async floorcard(t) {
+    // The lobby card names the days on the floor, the same count the Progress page gives.
+    const pad = (n) => String(n).padStart(2, '0');
+    const d = new Date();
+    const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const page = await t.page({ seed: { day: today, stats: { days: 12 } } });
+    await open(page, t.base, '#/');
+    t.check('the lobby card says 12 days on the floor', ((await page.locator('.pg-floor').textContent()) || '').trim() === '12 days on the floor.', await page.locator('.pg-floor').textContent());
+  },
+
+  async daysach(t) {
+    // Week on the floor (seven days) and Month on the floor (thirty days): six days shows "6 of 7 days" and does not unlock.
+    const seven = await t.page({ seed: { stats: { days: 7 } } });
+    await open(seven, t.base, '#/progress');
+    const got = (await state(seven)).achievements || {};
+    t.check('seven days unlock Week on the floor', !!got['days-7'] && !got['days-30'], JSON.stringify(Object.keys(got)));
+    const six = await t.page({ seed: { stats: { days: 6 } } });
+    await open(six, t.base, '#/progress');
+    t.check('six days do not, and the page shows 6 of 7 days', !((await state(six)).achievements || {})['days-7'] && ((await six.locator('.pg-achs').textContent()) || '').includes('6 of 7 days'));
+    const thirty = await t.page({ seed: { stats: { days: 30 } } });
+    await open(thirty, t.base, '#/');
+    t.check('thirty days unlock Month on the floor', !!((await state(thirty)).achievements || {})['days-30']);
+  },
+
+  async hudtime(t) {
+    // A game with no timer hides its empty Time stat, so Score and Best share the row. Whack-a-Gem keeps all three.
+    const memory = await t.page();
+    await open(memory, t.base, '#/memory');
+    t.check('a game with no timer hides the empty Time stat', !(await memory.locator('.mg-time').locator('xpath=..').isVisible()));
+    const whack = await t.page();
+    await open(whack, t.base, '#/whack');
+    t.check('Whack-a-Gem keeps its Time stat', await whack.locator('.mg-time').locator('xpath=..').isVisible());
   },
 
   async dailybonus(t) {

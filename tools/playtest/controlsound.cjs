@@ -26,7 +26,8 @@ server.listen(0, '127.0.0.1', async () => {
     await table.waitForTimeout(1000);
     await table.evaluate(async () => { (await import('/js/audio.js')).setSoundOn(true); });
     await table.evaluate(() => { window.__sfxLog = []; });
-    await table.locator('#main button', { hasText: /^₿5$/ }).first().click({ timeout: 2000 });
+    // a dispatched click on the ₿5 amount: the pointer click waited in Playwright's stability check on this busy page
+    await table.evaluate(() => [...document.querySelectorAll('#main button')].find((b) => b.textContent.trim() === '₿5').click());
     await table.waitForTimeout(300);
     report.soundsForOneBet = await table.evaluate(() => window.__sfxLog.filter((c) => c.name === 'click' || c.name === 'chip').length);
     await table.close();

@@ -5,8 +5,15 @@
 # Usage: bash tools/playtest/feelall.sh      (run from anywhere; it changes to the repo root)
 cd "$(dirname "$0")/../.." || exit 2
 fail=0
+TOTAL=$(grep -c '^run ' "$0")
+HALF=$(( (TOTAL + 1) / 2 ))
+N=0
 run() {
   local name="$1"; shift
+  # FEELALL_PART=1 runs the first half of the list, FEELALL_PART=2 the second; unset runs all of them
+  N=$((N + 1))
+  if [ "${FEELALL_PART:-}" = "1" ] && [ "$N" -gt "$HALF" ]; then return; fi
+  if [ "${FEELALL_PART:-}" = "2" ] && [ "$N" -le "$HALF" ]; then return; fi
   if "$@" > /tmp/feelall-"$name".log 2>&1; then
     echo "PASS  $name"
   else
@@ -45,4 +52,7 @@ run bannerduck node tools/playtest/bannerduck.cjs
 run choicestick node tools/playtest/choicestick.cjs
 run duckdialog node tools/playtest/duckdialog.cjs
 run showertaps node tools/playtest/showertaps.cjs
+run levelchime node tools/playtest/levelchime.cjs
+run idlequiet  node tools/playtest/idlequiet.cjs
+run reducedsparks node tools/playtest/reducedsparks.cjs
 exit $fail

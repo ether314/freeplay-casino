@@ -38,7 +38,8 @@ server.listen(0, '127.0.0.1', async () => {
       await page.close();
     }
     const off = report.cases.quietOff, on = report.cases.quietOn;
-    report.ok = off.achievementToasts >= 1 && off.chimes >= 1 && on.achievementToasts === 0 && on.chimes === 0 && report.errors.length === 0;
+    // two unlocks in one round share one chime (the watcher dedupes within 800 ms); quiet toasts give none
+    report.ok = off.achievementToasts >= 1 && off.chimes === 1 && on.achievementToasts === 0 && on.chimes === 0 && report.errors.length === 0;
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
   } catch (e) {

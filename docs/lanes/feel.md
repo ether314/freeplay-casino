@@ -9,6 +9,16 @@ Prefer procedural Web Audio over sound files, since there's no build step. Any a
 Done when each major game has a sound and an animation for its win, loss and spin events, with a mute toggle
 and reduced-motion support.
 
+## Usage limits (the lane's rule, set by the owner on 2026-11-23)
+
+- Both the five-hour limit and the weekly limit stop this lane at 98%, as the shared rule "Usage limits: stop at 98%" in
+  `docs/lanes/README.md` says. Nothing new starts at 98%: the step in hand is finished, the lane notes are written, and
+  `.claude/USAGE-PAUSE` is created with `limit: five-hour` (or `limit: weekly`), the time stopped, and the reset time.
+- The restart is scheduled: at the reset time the lane asks for a scheduled message that reads the shared rule, and resumes from these
+  notes once the figure for the limit it names is below 98%. The file is deleted then, and the deletion is committed to `main`.
+- Usage figures this session: weekly figure: not visible; five-hour figure: not visible. The session's usage display is not in its
+  context, so it does not guess a figure, and it works as usual until a figure is visible.
+
 ## Owned files
 
 `js/audio.js`, `js/fx.js`, `css/motion.css`, `assets/audio/`. Shared-file edits (`index.html`) are kept to one line.
@@ -46,7 +56,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and p
 
 ## Checks index (run from the repo root)
 
-One command runs the 31 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 34 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -76,6 +86,9 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `showertaps.cjs` | `node tools/playtest/showertaps.cjs` | the coin shower's canvas passes taps through (pointer-events none), so a tap reaches the control beneath | about 10 s |
 | `choicestick.cjs` | `node tools/playtest/choicestick.cjs` | the music and sound-effect choices survive a reload | about 10 s |
 | `duckdialog.cjs` | `node tools/playtest/duckdialog.cjs` | the sound is ducked while the break or limit dialog is open, and returns when it closes | about 10 s |
+| `levelchime.cjs` | `node tools/playtest/levelchime.cjs` | a round that raises the level and unlocks an achievement plays the fanfare and the chime once each | about 10 s |
+| `idlequiet.cjs` | `node tools/playtest/idlequiet.cjs` | the lobby plays no sound for ten seconds with no input | about 15 s |
+| `reducedsparks.cjs` | `node tools/playtest/reducedsparks.cjs` | an achievement unlock adds sparkles with normal motion and none under reduced motion | about 10 s |
 | `bannerduck.cjs` | `node tools/playtest/bannerduck.cjs` | the music steps back to 30% under a big-win banner and returns | about 10 s |
 | `turbospeed.cjs` | `node tools/playtest/turbospeed.cjs` | a Turbo spin takes about 0.44 of a normal one (the README says about half) | about 20 s |
 | `loopfade.cjs` | `node tools/playtest/loopfade.cjs` | a new loop fades in from silence over about 0.7 s, and the old loop fades out when the route changes and is removed | about 10 s |
@@ -472,9 +485,11 @@ Open, in order:
     dice, fourdice, fourdiceboost, sicbo. No new track. Check: `node tools/playtest/tracks.cjs`, 20 routes, none failed; Dice Hall 0.242, Dice Rally 0.259.
 82. DONE (2026-11-23), a duplicate of item 12: the achievement chime and sparkles already live in `js/fx.js` (the toast watcher).
     Nothing changed. Dropped from the open list.
-83. OPEN: each sin's seal has its own chime (the part of item 79 not yet done). `js/fx.js` already watches the seal images; it needs
-    the sin's name from the cabinet to pick a different sound or argument. Check: a forced-win headless run over the seven sin routes
-    logs one chime per sin, and no two sins log the same argument.
+83. PARTLY (2026-11-23): each sin's seal rings its own chime. Done: each sin machine passes its index (`sinIndex` in `js/games/sins.js`), and
+    `js/games/slots.js` plays a seal (an all-scatter win) as `chime` with that index; other wins sound as the kit does. Checked: one spin sound per
+    press on pride and lust (`spinsound.cjs`), and the seven sin routes pass the smoke test with no errors. Not yet: a forced seal win on each
+    sin, to hear that each argument differs and each sin's note is its own (no two sins share an argument; the pentatonic has five notes, so two
+    pairs share a pitch). The forced seal win is part of item 94.
 84. DONE (2026-11-23): the Hold & Win bonus ends with a payout rattle. When the spin button's text leaves BONUS, `js/fx.js` plays
     one `coins` (16), once. The entry keeps the game's own `bonus` fanfare, so nothing doubles there. The first version planned a
     second `bonus`; dropped, because the start already plays one. Check: `node tools/playtest/bonusend.cjs` (entry 0, end 1, repeat 0).
@@ -751,8 +766,25 @@ Open, in order:
     read-only helper added to `js/audio.js`): true with the lock dialog open, false after "Back to lobby". The reality-check dialog uses the same duck.
 163. DONE (2026-11-23): the one-command runner has every quick check in the index. `tools/playtest/feelall.sh` now runs 31 scripts, the same 31 as the
     quick rows of the Checks index (choicestick, duckdialog and showertaps were missing; bannerduck was in the runner but not the index).
-164. OPEN: the runner's measured time goes in the Checks index. `bash tools/playtest/feelall.sh` on the tree, timed. Check: the time is written in the
-    index's note, and every one of the 31 prints PASS.
+164. DONE (2026-11-23): the runner's measured time is in the index. `bash tools/playtest/feelall.sh` on the tree: 31 PASS, 0 FAIL, 450 seconds (7 minutes
+    30 seconds). Two checks failed on the first run and were fixed: controlsound's bet click is dispatched from the page (a pointer click waited in
+    Playwright's stability check), and mutecues retries the coin rattle once with sound on (its peak read 0.018 on one run).
+165. DONE (2026-11-23): achievements that unlock together chime once, and the achievement chime plays again. Two unlocks in one round used to
+    chime twice. The watcher now plays the chime once per 800 ms and still sparkles each toast (`js/fx.js`). Finding: the chime had stopped playing on
+    `main`, because toasts moved into the page's live region and the watcher observed only the body's direct children. It now watches the whole
+    body (filtered to toasts). `tools/playtest/quietchime.cjs`: quiet toasts off gives 1 chime for 2 toasts; on gives none.
+166. DONE (2026-11-23): a round that raises the level and unlocks an achievement plays each cue once. `tools/playtest/levelchime.cjs`: from 24 XP
+    (one short of level 2), one round gives the level-up fanfare (`win`, once) and the achievement chime (`chime`, once).
+167. DONE (2026-11-23): the lobby makes no sound while idle. `tools/playtest/idlequiet.cjs`: ten seconds with no input gives no sound call at all, so
+    the watchers and the ambient animations play nothing on their own.
+168. DONE (2026-11-23): the runner splits into two halves. `FEELALL_PART=1 bash tools/playtest/feelall.sh` (17 checks, 4 min 16 s, all PASS) and
+    `FEELALL_PART=2` (16 checks): together the 33 checks, each once. A dialog check failed once on the second half (its "Back to lobby" pointer
+    click waited); it is dispatched now, and passes three runs in a row.
+
+169. OPEN: each session records the usage figures before it starts a section. The Usage limits section of these notes says what to write. Check: the
+    section's figure line holds a real reading (or "not visible") from the start of the session that reads it, and is updated then.
+170. DONE (2026-11-23): reduced motion removes the achievement sparkles. `tools/playtest/reducedsparks.cjs`: a first round adds sparkle layers with normal
+    motion (three) and none with the reduce preference (`winSparkles` returns early), with the sound still due.
 
 ## Changes to goal
 

@@ -64,7 +64,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 - [x] Quick Draw and Gem Pairs: feel reviewed by the owner, 2026-11-22.
 - [ ] Gem Catch: the basket slides smoothly under a mouse, a touch drag and the arrow keys; the falling pace feels fair; a bomb and a missed gem both read as a lost life. Non-blocking follow-up; automated checks passed.
 
-- [ ] Quick Draw (Reaction): on the start screen a faint "Ready" label sits behind the instruction line "Five rounds. Wait for the green, then tap as fast as you can." (the art lane's text-under-text check, `tools/playtest/text-overlap.cjs`, found it at 320 and 390 px, 2026-11-24; the label is `js/minigames/reaction.js`, `.qd-label`). It shows as a dim ghost behind the text. Features lane's to decide: hide the label until the round starts, or give it its own line. Not changed by the art lane.
+- [ ] Quick Draw (Reaction): on the start screen a faint "Ready" label sits behind the instruction line "Five rounds. Wait for the green, then tap as fast as you can." (the art lane's text-under-text check, `tools/playtest/text-overlap.cjs`, found it at 320 and 390 px, 2026-11-24; the label is `js/minigames/reaction.js`, `.qd-label`). It shows as a dim ghost behind the text. Decided 2026-11-24 by the features lane: the label is hidden until the round starts (`js/minigames/reaction.js`), and the overlap check is clean at 320 and 390 px. Still open for a person: look at the start screen once on a phone.
 
 ## Visual polish (no full pass has been done)
 
