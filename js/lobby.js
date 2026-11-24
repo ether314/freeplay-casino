@@ -3,7 +3,7 @@ import { h, s, fmt, toast } from './ui.js';
 import { DAILY_COINS } from './store.js';
 import { webglAvailable, canAffordHero3D, whenIdle } from './three-kit.js';
 import { progressCard } from './features/progress.js';
-import { dailyPickId } from './features/pick.js';
+import { dailyPickId, PICK_XP } from './features/pick.js';
 import { bestNote } from './features/arcade.js';
 
 const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbols/${n}.svg`, alt: '', draggable: 'false' });
@@ -200,7 +200,11 @@ export function mount(root, ctx) {
   const noMatch = h('p', { class: 'muted no-match', text: 'No games match that search.', hidden: true });
 
   // Today's arcade pick: a small pill on the artwork, top right. Only the pick carries it.
-  const pickPill = (g) => (g.id === dailyPickId(store.today()) ? h('span', { class: 'tile-pick', text: "Today's pick" }) : null);
+  const pickPill = (g) => {
+    if (g.id !== dailyPickId(store.today())) return null;
+    const claimed = store.getState().pickDay === store.today();
+    return h('span', { class: 'tile-pick', text: claimed ? "Today's pick · claimed" : `Today's pick · +${PICK_XP} XP` });
+  };
   // A mini-game's best score is a small pill on the artwork, so the text under the picture keeps its height. Table games have no best.
   const bestPill = (g) => {
     const best = store.getState().arcade?.best?.[g.id];

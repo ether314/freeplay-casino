@@ -3,6 +3,10 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the art checks are back to green on the current main
+
+- Nothing changes for a player. The full guard run failed three checks on the current main: the reel check expected the old flat symbol pictures for base Gem Rush (the Gem Rush machine draws its sprites now); the 3D reel check could not see a spin on a slow page (the spin ends between two pictures); and the weight limits did not allow for the other lanes' JavaScript. Each is fixed in the checks. Contrast also found the question-mark tiles of Walk, First Tail and Coin Pattern at 2.6:1; they are lighter now.
+- Checked: the complete guard suite passes on the current main (14 of 14), and each fix was rerun on its own first. Not checked: a real phone.
 ## Art lane: Gem Rush's window flashes on a big win
 
 - On a big win (ten times the bet or more, the rumble's trigger) the gold window bezel brightens, four times over half a second. Off under reduced motion.
@@ -1714,6 +1718,9 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Picks claimed on the Arcade page:** the pick line has the lifetime total ("6 picks claimed."), as the Progress page does. Checked by `features.cjs` (arcadepicks: six shows; none shows "0 picks claimed.").
 - **Play today's pick:** the Arcade page has a "Play today's pick" button under the pick line, going straight to the game. Checked by `features.cjs` (pickplay: the button names the pick, goes to it, and opens the game).
 - **Unlocked only:** a box beside "Locked only" on the Progress page shows only the unlocked achievements. Ticking one unticks the other. Checked by `features.cjs` (unlockedonly: one unlock leaves one row; ticking Locked only unticks it; unticking both brings every row back).
+- **Fraction on the Next line:** the lobby card's "Next:" line gives the fraction for a count-based achievement, so a new player sees "First round. Play your first round. 0 of 1 round." Checked by `features.cjs` (nextfraction) and the layout audit (clean across the lobby and 240 game screens).
+- **Gem Dig's best as gems:** the Arcade table reads a Gem Dig best as its gems: "60 points (2 of 3 gems)", "90 points (3 of 3 gems)". A Gem Dig score is 30 a gem. Checked by `features.cjs` (digtable: 60 and 90 read as gems; unplayed still says Not played).
+- **Today's pick pill:** the pill on today's pick tile says its XP ("Today's pick · +10 XP") until the day's bonus is in, then "Today's pick · claimed". Checked by `features.cjs` (pickpillstate: the states; at 390 px the pill does not cover the badge) and the layout audit (clean across the lobby and 243 game screens).
 - **Today's pick on the lobby tile:** the tile of today's pick carries a "Today's pick" pill on its picture, top right, so the daily bonus shows in the lobby. Only that tile has it. Checked by `features.cjs` (picktile: only today's pick tile has the pill, and it sits inside the picture) and the layout audit (clean across the lobby and 236 game screens).
 - **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
