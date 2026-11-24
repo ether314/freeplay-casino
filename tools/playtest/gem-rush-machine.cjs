@@ -44,25 +44,25 @@ server.listen(0, '127.0.0.1', async () => {
     check(sprites.every((s) => s.w > 0), 'every HD sprite has loaded (no broken picture)');
     // the cabinet frame is the Blender-rendered ring (tools/assets/gemrush-frame.py), used as a 9-slice border
     const frame = await page.$eval('.machine-gem-rush .frame', (f) => getComputedStyle(f).borderImageSource);
-    check(frame.includes('gemrush-frame.png'), 'the cabinet frame is the Blender-rendered ring (border-image)');
-    const frameOk = await page.evaluate(async () => (await fetch('assets/machine/gemrush-frame.png')).ok);
+    check(frame.includes('gemrush-frame.'), 'the cabinet frame is the Blender-rendered ring (border-image)');
+    const frameOk = await page.evaluate(async () => (await fetch('assets/machine/gemrush-frame.webp')).ok);
     check(frameOk, 'the rendered frame file is served');
     const plaque = await page.$eval('.machine-gem-rush .plaque', (p) => getComputedStyle(p).borderImageSource);
-    check(plaque.includes('gemrush-plaque.png'), 'the title plaque is the Blender-rendered gold plate (border-image)');
+    check(plaque.includes('gemrush-plaque.'), 'the title plaque is the Blender-rendered gold plate (border-image)');
     const velvet = await page.$eval('.machine-gem-rush .reels', (r) => getComputedStyle(r).backgroundImage);
-    check(velvet.includes('reel-velvet.png'), 'the reel window is the Blender-rendered velvet');
+    check(velvet.includes('reel-velvet.'), 'the reel window is the Blender-rendered velvet');
     const spin = await page.$eval('.machine-gem-rush .btn-spin', (x) => getComputedStyle(x).backgroundImage);
-    check(spin.includes('spin-gem.png'), 'the spin button is the Blender-rendered gold pill');
+    check(spin.includes('spin-gem.'), 'the spin button is the Blender-rendered gold pill');
     const glass = await page.$eval('.machine-gem-rush .reels-wrap', (x) => getComputedStyle(x, '::before').backgroundImage);
-    check(glass.includes('reel-glass.png'), 'the reel glass is the GIMP-painted overlay');
+    check(glass.includes('reel-glass.'), 'the reel glass is the GIMP-painted overlay');
     const bezel = await page.$eval('.machine-gem-rush .frame', (x) => getComputedStyle(x, '::after').borderImageSource);
-    check(bezel.includes('window-bezel.png'), 'the window bezel is the Blender-rendered gold ring');
+    check(bezel.includes('window-bezel.'), 'the window bezel is the Blender-rendered gold ring');
     const logo = await page.$eval('.machine-gem-rush .logo', (x) => getComputedStyle(x).backgroundImage);
-    check(logo.includes('logo-gem-rush.png'), 'the title is the Blender-rendered 3D gold logo');
+    check(logo.includes('logo-gem-rush.'), 'the title is the Blender-rendered 3D gold logo');
     const stage = await page.$eval('.stage.machine-gem-rush', (x) => getComputedStyle(x).backgroundImage);
-    check(stage.includes('stage-gem.png'), 'the stage is the Blender-rendered crystal backdrop');
+    check(stage.includes('stage-gem.'), 'the stage is the Blender-rendered crystal backdrop');
     const winGlow = await page.$eval('.machine-gem-rush .hud-cell.win', (x) => getComputedStyle(x).backgroundImage);
-    check(winGlow.includes('glow-ring.png'), 'the WIN counter has the Blender-rendered gold glow');
+    check(winGlow.includes('glow-ring.'), 'the WIN counter has the Blender-rendered gold glow');
 
     // 2. spins land and show a result, with every picture still loaded
     const bad = [];
@@ -124,6 +124,10 @@ server.listen(0, '127.0.0.1', async () => {
       spins++;
       heard = (await sfxNames()).some((n) => WIN_SOUNDS.includes(n));
       if (heard) coinsInFlight = await page.$$eval('.gr-coin', (els) => els.length);
+      if (heard) {
+        const flared = await page.waitForFunction(() => document.querySelector('.machine-gem-rush .hud-cell.win')?.classList.contains('landed'), null, { timeout: 3000 }).then(() => true).catch(() => false);
+        check(flared, 'the WIN counter flares when the last coin lands');
+      }
     }
     const names = await sfxNames();
     const diag = await page.evaluate(() => ({ bal: document.querySelector('.machine-gem-rush .hud-val')?.textContent, modal: document.querySelector('.modal, dialog[open], .lock')?.className || null, last: document.querySelector('.machine-gem-rush .win-lines')?.textContent }));
@@ -131,7 +135,7 @@ server.listen(0, '127.0.0.1', async () => {
     check(names.filter((n) => n === 'reelstop').length === spins * 5, 'each reel knocks as it stops (five a spin)');
     check(coinsInFlight > 0, `a win sends coins to the WIN counter (${coinsInFlight} in flight as it lands)`);
     const coinSrc = await page.$$eval('.gr-coin', (els) => els.map((e) => e.getAttribute('src')));
-    check(coinSrc.length > 0 && coinSrc.every((s) => s.includes('coin-gold.png')), 'the flying coins are the Blender-rendered gold coin');
+    check(coinSrc.length > 0 && coinSrc.every((s) => s.includes('coin-gold.')), 'the flying coins are the Blender-rendered gold coin');
 
     check(heard, `a win rings or sings within ${spins} spins (gemring, tier, shimmer or royal)`);
 
@@ -256,7 +260,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.machine-gem-rush .strip img', { timeout: 15000 });
     await page.waitForTimeout(600);
     const boostReels = await page.$eval('.machine-gem-rush .reels', (r) => getComputedStyle(r).backgroundImage);
-    check(boostReels.includes('reel-velvet.png'), 'Gem Rush Boost has the velvet reel window');
+    check(boostReels.includes('reel-velvet.'), 'Gem Rush Boost has the velvet reel window');
     const boostTitle = await page.$eval('.machine-gem-rush .logo', (l) => l.textContent.trim());
     check(/GEM RUSH BOOST/i.test(boostTitle), `Gem Rush Boost keeps its own title ("${boostTitle}")`);
     const boostSprites = await page.$$eval('.machine-gem-rush .strip img', (imgs) => imgs.length > 0 && imgs.every((i) => (i.getAttribute('src') || '').includes('symbols-3d/webp/')));
@@ -290,7 +294,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForTimeout(400);
     const phoneStage = await page.$eval('.stage.machine-gem-rush', (x) => getComputedStyle(x).backgroundImage);
-    check(phoneStage.includes('stage-gem-portrait.png'), 'at 390 px the stage is the tall crystal backdrop');
+    check(phoneStage.includes('stage-gem-portrait.'), 'at 390 px the stage is the tall crystal backdrop');
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);

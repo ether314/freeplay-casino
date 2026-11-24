@@ -29,6 +29,16 @@ there are fewer, add concrete ones before starting work.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
+## Blocked (2026-11-24)
+
+- Bulb sprite on the frame ring: a repeated bulb picture cannot follow the rounded corners of the 24 px gold ring without seams, and the earlier baked-bulb version showed the same problem. What would unblock it: a corner-aware ring of bulbs drawn as one picture, which needs the frame to be a fixed size. The dotted border in css/motion.css stays until then.
+- Phone crystal tips: on a 390 px phone the cabinet covers the upper half of the stage and the dark band covers the lower part, so brighter crystals do not show. A brighter render (emission 0.8) also pushed the tagline to 3.91:1 and was reverted (the audit is clean on the committed picture). What would unblock it: a phone layout where the stage shows the backdrop around the controls, a ui-lane decision.
+
+### Note for the next session (2026-11-24)
+
+- Main now serves the machine pictures as WebP (another lane converted them and rewrote the CSS url() to .webp). The machine check reads either format, matching the basename with a dot, and fetches gemrush-frame.webp.
+- A stray file may sit at the filesystem root, /machine-run10.log, from a shell redirect with an unset variable. Removing it was refused by the safety check, so a person should delete it.
+
 ## Asset index
 
 Every generator in `tools/assets/` and the files it writes. Regenerating is deterministic (seeded) for the plain-Python ones.
@@ -216,5 +226,6 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - Newest-game tiles, second pass (2026-11-24): Mines Boost and Keno Boost checked; Keno's sample kept, Mines fixed
 - Mines tile (2026-11-24): five by five, like the board; layout and contrast audits clean
 - Mines after a round (2026-11-24): `tools/playtest/mines-rounds.cjs` plays a lost round and a cash-out on both Mines routes at 390 and 1280 px; 16 checks pass; the end screens read
+- Landing flare on the WIN counter (2026-11-24, from main): `flyCoins` adds `.landed`; `gr-land` in `css/motion.css`
 - Crown tint on the window bezel (2026-11-24, from main): `gr-bezel-crown` in `css/motion.css`, checked by `gem-rush-machine.cjs`
 - Crown tint on the WIN counter (2026-11-24, from main): a violet glow on `.hud-cell.win`; contrast clean across 492 screens

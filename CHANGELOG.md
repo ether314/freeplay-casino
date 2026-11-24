@@ -3,6 +3,11 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's WIN counter flares when the coins land
+
+- When the last coin of a win lands on the WIN counter, the counter flares once: a short lift and a brighter glow. Off under reduced motion.
+- Change: `js/games/slots.js` (the landed class, set when the last coin lands), `css/motion.css` (the flare and its reduced-motion guard), `tools/playtest/gem-rush-machine.cjs` (the check waits for the flare after a win; the picture checks accept PNG or WebP, since the pictures are now served as WebP).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 496 screens. A person should look (see `REVIEW.md`).
 ## Art lane: the Mines tile shows the game's five-by-five board
 
 - The Mines lobby tile drew a three-column grid, but the Mines board is five by five. The tile now shows that board, with six gems and two mines. Mines Boost (new on main) uses the same tile.
