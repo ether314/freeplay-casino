@@ -129,8 +129,9 @@ Each item is one cycle and names the check that proves it.
 ## Blocked
 
 - 2026-11-24, state of the backlog: no open item can be built without a screen change. The pure-logic checks in
-  `tools/playtest/progress-check.cjs` (39 checks, including two 60-day soaks through the store's own calls) cover the save,
-  the rewards, the self-limits, the weekly and pick tables, the achievement and level tables, and the session and sort rules. The one item left that changes a screen is Hard field, which waits on the layout
+  `tools/playtest/progress-check.cjs` (41 checks, including two 60-day soaks through the store's own calls) cover the save,
+  the rewards, the self-limits (round limit, breaks, reality check, Turbo switch, round cap), the weekly and pick tables, the
+  achievement and level tables, and the session and sort rules. `tools/playtest/xp-pacing.cjs` measures the XP pace. The one item left that changes a screen is Hard field, which waits on the layout
   audit below and on the Gem Dig file (see Decisions). The next step is the audit, from a session where it is allowed.
 - Layout audit (`node tools/ui/audit.cjs`): refused permission by the auto-mode classifier in this session (2026-11-24),
   so no change that alters a screen can be checked here. Every remaining backlog item except the recurring smoke run
@@ -176,6 +177,12 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Daily round limit check (test-only, no game change): `progress-check.cjs` (41 checks, all passing). At the daily round limit a
+  bet is refused with the `cap` reason, and a new day reopens bets. Proved on purpose: ignoring the limit in `lockReason` failed
+  the check (40 of 41). `js/store.js` was restored from git.
+- Reality check (test-only, no game change): `progress-check.cjs` (40 checks, all passing). The reality check comes due after
+  the set minutes of play (20 by default), is cleared by acknowledging it, and is never due at zero minutes. Proved on purpose:
+  an acknowledgement that does not clear the timer failed the check (39 of 40). `js/store.js` was restored from git.
 - XP pacing simulator (test-only, no game change): `tools/playtest/xp-pacing.cjs`. It plays one ordinary day through the store
   (40 rounds, the bonus, the chest, the challenge, four arcade plays with the pick), and checks that the XP added equals the sum
   of its sources (264 on the seeded day). Weekly challenges are included: three a week, averaged over seven weeks, about 24.5 XP
