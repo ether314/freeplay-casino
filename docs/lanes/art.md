@@ -47,7 +47,6 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24: a 320 px tile screenshot shows the three gems whole, with the POPULAR badge clear of them) Gem Rush tile at 320 px.
 
 - [ ] Gem Rush 3D HD tile picture (2026-11-24): the HD tile shows the same picture as Gem Rush 3D (the crown, the diamond, the seven), while its blurb says "3D drum reels with rendered gems". Check: the HD tile's picture shows the HD machine's rendered gems (from its own reel sprites, or a render of them), reads at 390 px as the HD machine, and the tile sweep (`tools/playtest/tile-art.cjs`) and the audit stay clean; or the decision to keep the shared picture is written here with the reason.
-- [ ] Keno and Lucky Numbers tiles at 320 px (2026-11-24): the two tiles are read at 390 px only. Check: a 320 px screenshot of each shows the board sample (Keno) and the clover field with its balls (Lucky Numbers) whole, the badges clear, and `node tools/ui/audit.cjs --ids keno,lottery --widths 320` is clean.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
