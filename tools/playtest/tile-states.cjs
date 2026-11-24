@@ -4,7 +4,7 @@
 //          wider than the wheel drawn, so the screenshot is read as well as the box)
 //   tile   the Gem Rush 3D tile at a given width (default 320 px): the picture and the copy in the tile
 //
-// Usage: node tools/playtest/tile-states.cjs [--out=DIR] [--check=row,hover,tile] [--tile-width=320]    (the screens go to --out, default the system temp folder)
+// Usage: node tools/playtest/tile-states.cjs [--out=DIR] [--check=row,hover,tile] [--tile-width=320] [--route=roulette] [--hover-width=390]    (the screens go to --out, default the system temp folder)
 // Run it from the repo root. Needs Playwright with Chromium. About a minute.
 const http = require('http');
 const fs = require('fs');
@@ -17,6 +17,8 @@ const flag = (n, d) => (args.find((a) => a.startsWith(`--${n}=`)) || `--${n}=${d
 const out = path.resolve(flag('out', path.join(os.tmpdir(), 'freeplay-tile-states')));
 const checks = flag('check', 'row,hover,tile').split(',');
 const tileWidth = +flag('tile-width', 320);
+const hoverRoute = flag('route', 'roulette');
+const hoverWidth = +flag('hover-width', 390);
 fs.mkdirSync(out, { recursive: true });
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
@@ -62,21 +64,21 @@ server.listen(0, '127.0.0.1', async () => {
   }
 
   if (checks.includes('hover')) {
-    const { ctx, page } = await open(390, 844, 2);
-    const tile = page.locator('a.tile[href="#/roulette"]').first();
+    const { ctx, page } = await open(hoverWidth, 844, 2);
+    const tile = page.locator(`a.tile[href="#/${hoverRoute}"]`).first();
     await tile.scrollIntoViewIfNeeded();
     await page.waitForTimeout(400);
-    const edges = () => page.evaluate(() => {
-      const t = document.querySelector('a.tile[href="#/roulette"]'); const w = t.querySelector('.mini-wheel');
+    const edges = () => page.evaluate((route) => {
+      const t = document.querySelector(`a.tile[href="#/${route}"]`); const w = t.querySelector('.mini-wheel');
       const tr = t.getBoundingClientRect(); const wr = w.getBoundingClientRect();
       return { tile: [tr.left, tr.top, tr.right, tr.bottom], wheel: [wr.left, wr.top, wr.right, wr.bottom], turn: getComputedStyle(w).transform };
-    });
+    }, hoverRoute);
     await tile.hover();
     await page.waitForTimeout(350); // a third of the way through the turn
     const mid = await edges();
     const drawnInside = mid.wheel[0] >= mid.tile[0] && mid.wheel[2] <= mid.tile[2];
-    check(drawnInside, `hover: the wheel mid-turn (${mid.turn === 'none' ? 'no turn' : 'turning'}) keeps inside the tile's left and right edges; its box top ${Math.round(mid.wheel[1])} against the tile's top ${Math.round(mid.tile[1])} (rotated box, read on the screenshot)`);
-    await tile.screenshot({ path: path.join(out, 'hover-roulette-390-mid.png') });
+    check(drawnInside, `hover ${hoverRoute} at ${hoverWidth} px: the wheel mid-turn (${mid.turn === 'none' ? 'no turn' : 'turning'}) keeps inside the tile's left and right edges; its box top ${Math.round(mid.wheel[1])} against the tile's top ${Math.round(mid.tile[1])} (rotated box, read on the screenshot)`);
+    await tile.screenshot({ path: path.join(out, `hover-${hoverRoute}-${hoverWidth}-mid.png`) });
     await ctx.close();
   }
 
