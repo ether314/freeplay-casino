@@ -138,7 +138,7 @@ server.listen(0, '127.0.0.1', async () => {
   check(ltBalls >= 6, `lottery: ${ltBalls} draw balls on the screen after the draw`);
   await page.waitForTimeout(4500); // the same toast may still be up
   await page.evaluate(() => window.scrollTo(0, 0)); // the picks sit under the sticky header once the page has scrolled to the draw
-  await page.waitForTimeout(200);
+  await page.waitForTimeout(1500); // the picks fade and pulse for a moment after the draw: measure once they have settled
   for (const sel of ['.lt-ball', '.lt-pick.set', '.lt-num.on', '.lt-num.drawn:not(.on)', '.lt-num:not(.on):not(.drawn)']) {
     const rows = await measure(page, sel, tmp);
     if (!rows.length) { console.log(`     ${sel}: none on the screen`); continue; }
@@ -185,6 +185,46 @@ server.listen(0, '127.0.0.1', async () => {
       check(worst.ratio >= worst.need || INACTIVE.has(sel), `${route} ${mode} ${sel}: ${rows.length} measured, lowest ${worst.ratio.toFixed(2)}:1 (needs ${worst.need}:1; ${worst.fg} on ${worst.bg}, text ${worst.size}px${worst.alpha < 1 ? `, faded to ${worst.alpha}` : ''})`);
     }
     await p.close();
+  }
+
+  // Gem Rush: a forced win (three sevens across the middle line), measured after the big-win celebration clears: the line text and the WIN amount
+  {
+    const gp = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: 2 });
+    await gp.goto(base + '#/slots', { waitUntil: 'load' });
+    await gp.waitForSelector('.machine-gem-rush .strip img', { timeout: 15000 });
+    await gp.waitForTimeout(600);
+    for (let k = 0; k < 2; k++) await gp.click('.machine-gem-rush button.step[aria-label="Lower bet"]');
+    await gp.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      const s = [0, 1, 2].map((r) => { for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === 'seven') return k; return 0; });
+      const queue = [...s, 0, 0];
+      const orig = crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+    });
+    await gp.click('.machine-gem-rush .btn-spin');
+    await gp.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
+    await gp.waitForTimeout(6000); // the big-win celebration (the banner and the coin shower) clears
+    await gp.evaluate(() => document.querySelector('.machine-gem-rush .win-lines').scrollIntoView({ block: 'center' }));
+    await gp.waitForTimeout(300);
+    await gp.locator('.machine-gem-rush .cabinet').screenshot({ path: path.join(out, `gemrush-win-${width}.png`) });
+    // the line text is a plain colour: measured as usual
+    const lineRows = await measure(gp, '.machine-gem-rush .win-lines', tmp);
+    if (!lineRows.length) console.log('     gem rush .win-lines: none measured');
+    else { const w = lineRows.reduce((a, b) => (b.ratio < a.ratio ? b : a)); check(w.ratio >= w.need, `gem rush .win-lines: ${lineRows.length} measured, lowest ${w.ratio.toFixed(2)}:1 (needs ${w.need}:1; ${w.fg} on ${w.bg}, text ${w.size}px)`); }
+    // the WIN amount is gradient-filled text (a transparent colour, clipped to the glyphs), which measure() reads as black. So its gold stops
+    // (the --gold-text gradient in css/app.css) are measured against the background behind it, which measure() samples
+    // the amount is hidden while its backdrop is sampled: its gradient fill is painted inside the glyphs and would be averaged in as gold
+    await gp.$eval('.machine-gem-rush .hud-cell.win .win-amount', (e) => { e.style.visibility = 'hidden'; });
+    const amountRows = await measure(gp, '.machine-gem-rush .hud-cell.win', tmp);
+    await gp.$eval('.machine-gem-rush .hud-cell.win .win-amount', (e) => { e.style.visibility = ''; });
+    if (!amountRows.length) console.log('     gem rush WIN amount: none measured');
+    else {
+      const bgc = amountRows[0].bg;
+      const stops = [[255, 248, 226], [246, 220, 142], [207, 154, 58], [244, 214, 134], [160, 109, 28]];
+      const low = Math.min(...stops.map((c) => ratio(c, bgc)));
+      check(low >= 4.5, `gem rush WIN amount: gold stops on ${bgc.map((v) => Math.round(v)).join(',')}, lowest ${low.toFixed(2)}:1 (needs 4.5:1)`);
+    }
+    await gp.close();
   }
 
   await browser.close();

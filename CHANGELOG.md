@@ -435,6 +435,15 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
 
+## UI lane: the card games' prompt sits clear of the cards
+
+- In about 48 card games (Five Card Aces, Red Dog, Same Suit, Thirteen, Twin Cards, Acehunt, Rising Three and the others) the line under
+  the cards ("Set your stake, then deal ...") touched the cards' bottom edge. It has the same 14px gap as the other games now, at phone
+  and desktop widths. Hi-Lo and Heads Red keep their own spacing.
+- **Change:** `css/scene.css` (one rule for a card row followed by the prompt, leaving out Hi-Lo and Heads Red).
+- **Checked:** measured on all 256 game screens at 390 and 1280px: each card game's prompt is 12 to 18px below its cards; the layout audit
+  is clean on a sample of twelve card games at 320, 390 and 1280px.
+
 ## UI lane: the Suit Hunt card no longer touches its suit buttons
 
 - Four, Three, Five and Two Faces: the face-tab row has a 10px gap above its picture (it sat flush on it).
