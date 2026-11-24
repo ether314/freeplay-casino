@@ -291,6 +291,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: lobby titles on the narrowest phones take two lines, not three
+
+- At 320px nine lobby tile titles ran to three lines. Under 360px the titles are 15px (they are 17px on wider phones), and only one title ("European Roulette Boost") still takes three lines.
+- **Change:** `css/app.css` (one rule, for widths of 359px and under).
+- **Checked:** the layout audit is clean on the lobby and every game screen at 320px and wider.
+
 ## UI lane: the phone text is 13px where it was 12px
 
 - The small caps labels (BET, BALANCE, TOTAL BET), the footer and its Play money link, the horse numbers, the baccarat odds, the Pick a Color label, the wheel's table headings and the "Jump back in" heading were 12px on phones. They are 13px now, which is easier to read at arm's length.
