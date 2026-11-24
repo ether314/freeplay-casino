@@ -108,6 +108,15 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 
 - Phone crystal tips: on a 390 px phone the cabinet covers the upper half of the stage and the dark band covers the lower part, so brighter crystals do not show. A brighter render (emission 0.8) also pushed the tagline to 3.91:1 and was reverted (the audit is clean on the committed picture). What would unblock it: a phone layout where the stage shows the backdrop around the controls, a ui-lane decision.
 
+### Pass 2026-11-24 (rules and art shipped to main at `8da8f50`)
+
+- Shipped: the usage-limit rule (both windows), the one-wait rule and the Stop hook's `.git/lane-waiting` check (`tools/lane-keepalive.sh`), and Dice Climb's one-die tile. Smoke passed on gemhd, vaultrush, gem3d, girls, blackjack, diceclimb, diceclimbboost, dice, keno, sumtoten and sumtotenboost.
+- Guard run on the art state before the merge (`885999f`): assets, 3d-flat, hero-orbit, reels, bulb-ring, sharpness and sharp-3x passed. Its background run stopped at its 30-minute limit after sharp-3x. The nine steps after it (boards, weight, weight-3x, contrast, contrast-320, contrast-768, lobby-1280, lobby-320, lobby-768) have not run on any tree. Run them on `8da8f50`: `node tools/assets/check-all.cjs` runs every guard from the start, so allow about 40 minutes and run it in the background with one wait.
+- Open decision: the fingerprint check reports 217 of 263 routes moved and 41 new (a soft note, not a failure). Look at which routes moved and why before running `node tools/assets/fingerprint.cjs --update`. Do not update it blind.
+- Check: the Sum to Ten tiles use `lobby.artDice` (three dice). Confirm those games roll two dice with `tools/playtest/dice-counts.cjs`, and fix the tile if not.
+- Next: the blackjack bokeh fix in `js/bj3d.js` line 423 (see the open item), then the checks above.
+- Usage: 5-hour figure not visible and weekly figure not visible from this session.
+
 ### Note for the next session (2026-11-24, the usage-rule and dice pass)
 
 - Start here, in order. (1) Read both usage figures; the 5-hour window and the weekly limit both stop the lane at 98% (see "Usage limits: stop at 98%" in docs/lanes/README.md). (2) Check whether the full guard run's verdict was recorded: it was started on `main` at `11562fd` and its output is in the session scratchpad, not the repo; if the verdict is lost, rerun `node tools/assets/check-all.cjs` in the background with output to a file. (3) Ship the local commits that are not on `main` yet: the Dice Climb one-die fix (`d1ac7f8`) and the usage rule (`d5647a7`) and the notes after them, with `node tools/lane/ship.cjs --smoke diceclimb,diceclimbboost,dice,keno`.
