@@ -65,7 +65,7 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 181: `routetracks.cjs` in the runner, under two minutes, so the lounge guard runs with the rest.
+- Item 182: a chip burst for the lottery and marble wins, the two arcade results that pay once a round.
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -73,7 +73,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and p
 
 ## Checks index (run from the repo root)
 
-One command runs the 38 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 39 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -87,7 +87,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `sealforce.cjs` | `node tools/playtest/sealforce.cjs` | on each sin machine, a forced spin of three seals and no line rings one chime with that sin's own index, and no other win sound | about 40 s |
 | `repeatrolltrack.cjs` | `node tools/playtest/repeatrolltrack.cjs` | Repeat Roll and its boost start the Dice Hall loop, and it is audible | about 10 s |
 | `lobbybatch.cjs` | `node tools/playtest/lobbybatch.cjs 1 2`, then `2 2` | the whole lobby, in two batches of about 130 routes, each under ten minutes, with no errors (not in the runner: it takes two calls) | about 6 min each |
-| `routetracks.cjs` | `node tools/playtest/routetracks.cjs` | every lobby route starts a music loop, and each route on Velvet Table (the lounge loop) is one of the decided ones (not in the runner: about 3 min) | about 3 min |
+| `routetracks.cjs` | `node tools/playtest/routetracks.cjs` | every lobby route starts a music loop, and none starts Velvet Table (the lounge loop) unless it is in the decided list (in the runner: about one minute) | about 1 min |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -872,10 +872,15 @@ Open, in order:
     from zero, as Random Walk), and Let It Ride and its boost join Poker Face (three cards). `routetracks.cjs`: 278 routes, each with a
     track, none on Velvet Table, no errors. The lounge exception list is empty.
 
-181. OPEN: `tools/playtest/routetracks.cjs` joins the one-command runner (`feelall.sh`, part 2), so the lounge guard runs with the other
-    checks. It takes about three minutes now, which is too long to add without a change. Check: it finishes in under two minutes (more
-    pages at once, or reading each track from the page the route opens, not a new one), the runner's part 2 still finishes under ten
-    minutes, and a route that lands on Velvet Table fails the runner.
+181. DONE (2026-11-24): `routetracks.cjs` is in the runner (`feelall.sh`, part 2, 39 checks now) and runs in about a minute, not three.
+    One page per worker, and each route is opened by changing the hash, so the page is not loaded again. The result matches the last full run:
+    278 routes, none on Velvet Table, no errors.
+
+182. OPEN: a chip burst for the two arcade results that pay once a round: the lottery (Lucky Numbers, a draw of six numbers, a win at
+    three matches or more) and the marble race (the picked marble wins). Both are free play, so the burst is a win celebration only, with no
+    money. Decision: not the 3x to 10x tiers of the store, since these games pay 2x a stake of one unit. Check: a forced winning round throws
+    ten coins (the burst's count), and a losing round throws none. The forcing uses the test queue from `sealforce.cjs` (feed the `randInt`
+    stops); the check is `tools/playtest/arcadeburst.cjs`.
 
 ## Changes to goal
 
