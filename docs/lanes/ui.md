@@ -42,7 +42,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 2. **Full audit at 390 px after the face-tab gap.** DONE 2026-11-24: `all --widths 390` is clean (layout 256 screens, contrast 258, keyboard 257; exit 0).
 3. **Picture spacing across the dice and coin games.** DONE 2026-11-24: `node tools/ui/picture-gap.cjs` (committed with this section) measures the gap above and below the picture on every route that has one: 100 pictures at 390 px, none closer than 10 px to a neighbour. Above a picture: 10 px under the face-tab row (facepick, fivefaces, fourfaces, threefaces, twofaces and their boosts), 12 px under the game header (84 routes), 14 px under the dp-faces and rps-hands rows (doublepick, triplepick, rps and their boosts). Below: 10 px in most games; 18 px where a picture sits above a picks row (chuckaluck, sixsymbols, twodice and their boosts). Decision: the check is a minimum of 10 px, and the extra 2 to 8 px are the header and row spacing that the other screens share, so no CSS changed. Rejected: forcing exactly 10 px above every picture, which would move 79 screens for 2 px. A positive control (`--min 11`) fails with 95 pictures and exits 1.
 
-Review cursor: triplepickboost (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
+Review cursor: pickcolorboost (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
 
 ## Section 46 backlog (2026-11-24: the phone lap from `suithuntboost`, the desktop lap after it, and the picture-gap check in the docs; take them in order)
 
@@ -735,6 +735,7 @@ Review cursor: triplepickboost (moved by section 89 item 2; the section 45 curso
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: 1024 px pass lap from triplepickboost (pickrank, pickrankboost, picksuit, picksuitboost, pickcolor, pickcolorboost). Clean. Return texts agree with headers, to rounding. Review cursor is `pickcolorboost`.
 - 2026-11-24: 1024 px pass lap from hightotalboost (nosixboost, eitherbigboost, doublepick, doublepickboost, triplepick, triplepickboost). Clean. Return texts in these six agree with their headers. Review cursor is `triplepickboost`.
 - 2026-11-24: 1024 px pass lap from anypairboost (topcardboost, fivefacesboost, bothlowboost, bothhighboost, acehuntboost, hightotalboost). Clean. Ace Hunt Boost body text said 'The return is 96.15%' against its header's 102%; the exact return at 12.26:1 is 4/52 x 13.26 = 102.00%, so the one-line copy fix is in `js/games/acehunt-boost.js` (games-lane file, minimal change, named in the commit). Review cursor is `hightotalboost`.
 - 2026-11-24: 1024 px pass lap from headshighboost (doublesboost, suithuntboost x2, aceorkingboost, headsredboost, justonebigboost, anypairboost). Clean. Suit Hunt shows two screens (pick row and drawn card). Review cursor is `anypairboost`.
