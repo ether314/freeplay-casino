@@ -1656,7 +1656,7 @@ const scenarios = {
     await open(page, t.base, '#/progress');
     const line = ((await page.locator('.pg-ach-groups').textContent()) || '').trim();
     t.check('three Arcade unlocks show "Arcade 3 of 15"', line.includes('Arcade 3 of 15'), line);
-    t.check('the other groups show none, Floor out of 11', line.includes('Floor 0 of 11') && line.includes('Daily 0 of 6') && line.includes('Weekly 0 of 1') && !line.includes('Other'), line);
+    t.check('the other groups show none, Floor out of 13', line.includes('Floor 0 of 13') && line.includes('Daily 0 of 6') && line.includes('Weekly 0 of 1') && !line.includes('Other'), line);
   },
 
   async picktile(t) {
@@ -1930,6 +1930,20 @@ const scenarios = {
     const page = await t.page({ seed: { day: today, stats: { days: 12 } } });
     await open(page, t.base, '#/');
     t.check('the lobby card says 12 days on the floor', ((await page.locator('.pg-floor').textContent()) || '').trim() === '12 days on the floor.', await page.locator('.pg-floor').textContent());
+  },
+
+  async daysach(t) {
+    // Week on the floor (seven days) and Month on the floor (thirty days): six days shows "6 of 7 days" and does not unlock.
+    const seven = await t.page({ seed: { stats: { days: 7 } } });
+    await open(seven, t.base, '#/progress');
+    const got = (await state(seven)).achievements || {};
+    t.check('seven days unlock Week on the floor', !!got['days-7'] && !got['days-30'], JSON.stringify(Object.keys(got)));
+    const six = await t.page({ seed: { stats: { days: 6 } } });
+    await open(six, t.base, '#/progress');
+    t.check('six days do not, and the page shows 6 of 7 days', !((await state(six)).achievements || {})['days-7'] && ((await six.locator('.pg-achs').textContent()) || '').includes('6 of 7 days'));
+    const thirty = await t.page({ seed: { stats: { days: 30 } } });
+    await open(thirty, t.base, '#/');
+    t.check('thirty days unlock Month on the floor', !!((await state(thirty)).achievements || {})['days-30']);
   },
 
   async dailybonus(t) {
