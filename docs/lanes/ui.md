@@ -38,13 +38,17 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 13 backlog (each item names its check; take them in order)
 
-1. **Review lap 14 from `vaultrush`** (the same check as the standing item 2: `shots --after vaultrush --count 6`).
-2. **The hero coin on phones (the luxury backlog, item 2).** Check: the lobby at 390 and 320 px: the coin sits beside or behind
-   the copy without covering a word of the eyebrow or the heading, and its edge stays inside the card.
-3. **All audits at the default widths.** Check: `node tools/ui/audit.cjs all --report FILE` (about eight minutes, in the
-   background) is clean, or each finding is fixed.
+1. **Review lap 14 from `vaultrush`** DONE 2026-11-24: six screens at 390 px (blackjack, crash, roulette, Gem Rush Boost, Vault Rush
+   Boost 3D, dice). Found and fixed: the slot title plaques wrapped to two lines and sat left-aligned in their gold frames
+   (Cinzel is wider than the old face). `.plaque` is now `text-align: center` (`css/app.css`); both plaques checked at 390 px.
+2. **The hero coin on phones (the luxury backlog, item 2).** DONE 2026-11-24: with the 3D hero loaded (4 s), the coin is clear of
+   every word at 320, 360, 390 and 1280 px and sits inside the card, checked on screenshots. Measured: the canvas box overhangs the
+   card by up to 16 px and the card's `overflow: hidden` clips that empty part; the coin itself does not reach the edge. No change.
+3. **All audits at the default widths.** IN PROGRESS: `audit all --report` started in the background 2026-11-24. One layout finding
+   (Both Big at 390 px, 44 px buttons) did not reproduce on its own (`--ids bothbig`: clean), so it is treated as a timing flake
+   until the full run says otherwise. Check: the report ends `DONE exit=0`, or each finding is fixed.
 
-Review cursor: vaultrush
+Review cursor: vaultboost
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -99,6 +103,7 @@ Review cursor: vaultrush
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 13 items 1 and 2 done. Review lap 14 (blackjack, crash, roulette, Gem Rush Boost, Vault Rush Boost 3D, dice; 390 px): the slot title plaques were left-aligned after the font change, now centred (`.plaque`). Hero coin measured at 320 to 1280 px: clear of the words, inside the card. Cursor moved to `vaultboost`.
 - 2026-11-24: Section 10 done: the play-money link is the last thing on the lobby, a game, the blackjack table and progress at 390 and 1280 px (gap 0); the tile focus ring shows on a brass frame; game subtitles at 320 px are a full-width line under the title, not a three-line column. Layout audit clean on 225 game screens and the lobby.
 - 2026-11-23: Section 12 done. Game-screen fallbacks (casino-look item 2, checked at 1280 px): Dice Roll shows the brass and ink frame on the felt; Gem Rush's purple around the reels is the game's own illustration (the art lane's), not a violet fallback. No change. Section 13 written.
 - 2026-11-23: Review lap 13 (dig, gem3d, lockpick, memory, slots, vaultrush; 390 px): clean, except the intro-card leak below. Cursor moved to `vaultrush`. The leak was in the casino look's scrim, not the intro card: `css/scene.css` gives the intro overlays of the grid games a radial scrim that falls to 50% at the edges, so the board text showed through the card's top edge (Gem Dig, High Striker). The scrim edges are now 96 to 97% (`css/scene.css`, the three gradient stops), and while an intro card is open the board's own status line is hidden (`.mg-stage:has(> .mg-overlay:not([hidden])) > .mg-board > p`, `css/app.css`). Checked: Gem Dig and High Striker show no text through the card; the layout and contrast audits are clean on the five minigame routes at 320 and 390 px.
