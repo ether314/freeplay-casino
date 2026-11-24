@@ -48,8 +48,6 @@ Each item is one cycle and names the check that proves it.
 - [ ] **Mini-game XP total.** The Arcade page says how much XP the mini-games have paid in all. It needs a lifetime
       `arcade.xp` in the store, added to in `recordArcade`. Check: seeded `arcade.xp` of 420 shows "Mini-games have paid
       420 XP."
-- [ ] **Clear recent scores.** A button on the Arcade page clears the "Last five" scores of every game and leaves the bests and
-      play counts alone. Check: seeded recent scores clear, and the best and plays columns are unchanged after a reload.
 - [ ] **Mini-game blurbs fit two lines.** On the lobby, the Whack-a-Gem and Gem Dig blurbs wrap to three lines, which makes
       their tiles about 49 px taller than Stack Tower's (measured 146.75 px against 97.5 px for the text under the picture).
       The blurbs reserve two lines. Check: `ONLY=tilebest` plus a new check that every mini-game's text block is the same
@@ -58,6 +56,8 @@ Each item is one cycle and names the check that proves it.
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
+- Last five, empty and clear recent scores: `main` shipped both while this lane had "No scores yet" in progress. The
+  cell text is the same on both sides, and there is one `lastfiveempty` scenario (main's), so the duplicate check is gone.
 - Checks that read XP totals must not depend on today's date. The daily pick changes every day and pays 10 XP, so a check
   that plays a fixed game broke on 2026-11-24, when that game became the pick. The scenarios now use `plainGames()`, the
   games that are not today's pick; a check that fails only on some dates is a bug in the check.
@@ -109,8 +109,11 @@ Nothing is blocked.
 
 ## Shipped
 
-- Last five, empty: "No scores yet" in a mini-game's Last five cell, instead of a dash (`js/features/arcade.js`).
-  Checked by `features.cjs` (lastfiveempty). Full check: 333 checks pass after this change.
+- Clear recent scores: a button on the Arcade page empties every game's Last five column (`clearRecentScores` in the
+  store); bests, play counts and the sort stay (`js/features/arcade.js`). Checked by `features.cjs` (clearrecent: the cell
+  clears; after a reload the best and plays are unchanged)
+- Last five, empty: a game with no recent scores says "No scores yet" in that cell, not a dash. Checked by `features.cjs`
+  (lastfiveempty: an unplayed game says so; a played game lists its score)
 - Quick Draw on the Arcade table: the best reads "515 points (about 85 ms)" (`bestNote` in `js/features/arcade.js`).
   Checked by `features.cjs` (reactionms). Also fixed the tile check (tilebest): it compared whack with stack, whose blurbs
   differ; it now compares whack with and without its best. Full check: 332 checks pass after this change.
