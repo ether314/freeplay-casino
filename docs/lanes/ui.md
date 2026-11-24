@@ -24,15 +24,16 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 8 backlog (each item names its check; take them in order)
+## Section 9 backlog (each item names its check; take them in order)
 
-1. **Review lap 9 from `pickrank`** (the same check as the standing item 2: `shots --after pickrank --count 6`).
-2. **Progress card buttons at 320 px.** Check: `shots --ids lobby --widths 320 --folds 2`: the two buttons under the progress
-   card stack with their 10 px gap, and nothing runs past the card edge (layout audit clean at 320 px).
-3. **All audits at 1440 px.** Check: `node tools/ui/audit.cjs all --widths 1440 --report FILE` (about eight minutes, in the
-   background) is clean, or each finding is fixed.
+1. **Review lap 10 from `rps`** (the same check as the standing item 2: `shots --after rps --count 6`).
+2. **Sound panel at 1024 px.** Check: open the sound panel (the options button) at 1024 px: it opens under the top bar, does
+   not cover "Your numbers", and Escape closes it with focus back on the options button. Screenshot with the panel open.
+3. **"Your numbers" dialog at 390 and 1280 px.** Check: `shots` cannot open the dialog, so open it by hand in a headless
+   browser (the button is `.numbers-btn`), screenshot it at both widths: the rows and figures fit, nothing is cut off, and
+   the close control is at least 44 px.
 
-Review cursor: pickrank
+Review cursor: rps
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -49,6 +50,8 @@ Review cursor: pickrank
 
 ## Log (one line per pass)
 
+- 2026-11-23: `all` at 1440 px clean (layout 217 screens, contrast 218, keyboard 218). Section 8 done. Section 9 written.
+- 2026-11-23: Review lap 9 (pickcolor, pickcolorboost, pickrankboost, picksuit, picksuitboost, rps; 390 px): clean. Cursor moved to `rps`. Progress card at 320 px (section 8 item 2, done): the two buttons stack with their gap and nothing passes the card edge; "Today's pick" ended in a lone word ("once"), so the pick link has `text-wrap: pretty` (`css/app.css`).
 - 2026-11-23: The widest desktop lobby (section 7 item 1, done): at 1440 px the content stays in its 1,000 px column, and the hero, the progress card and the games row share its edges; no stretched band. The two buttons under the progress card touched at 1440 px (inline elements, no gap); `.pg-card a.pg-open { margin: 0 10px 8px 0 }` in `css/app.css`. Section 7 done; section 8 written.
 - 2026-11-23: Owner's rule, applied to every lane through the shared rules: at 98% of the weekly usage limit, stop, write the notes, create `.claude/USAGE-PAUSE`, merge to `main` and end the turn; do no work until the weekly limit resets, then delete the file and resume (`docs/lanes/README.md`, "Weekly usage limit: stop at 98%"; `CLAUDE.md`; `tools/lane-keepalive.sh` lets the turn end while the file exists).
 - 2026-11-23: Review lap 8 (doublepick, doublepickboost, eitherbigboost, pickrank, triplepick, triplepickboost; 390 px): clean. Cursor moved to `pickrank`. Text floor (section 7 item 2, done): no visible text under 11 px at 390 px (216 routes) or 1280 px (216 routes) after two fixes: the top-bar "PLAY MONEY ONLY" tag was 10 px on every route (now 11 px, `.brand-tag`), and horse numbers were 10 px at desktop widths (now 12 px at every width). At 768 px the 12 px floor was already clean.
