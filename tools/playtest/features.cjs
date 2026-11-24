@@ -1091,6 +1091,14 @@ const scenarios = {
     t.check('a new player\'s Try next line names the 15 XP first play', line.endsWith('· first play +15 XP'), line);
   },
 
+  async echopill(t) {
+    // Gem Echo's pill names its rounds: a best of 30 is four rounds (1 + 4 + 9 + 16); the perfect 204 is all eight.
+    const page = await t.page({ seed: { arcade: { best: { echo: 30 }, plays: 1, counts: { echo: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/');
+    const pill = ((await page.locator('a.tile[href="#/echo"] .tile-best').textContent()) || '').trim();
+    t.check('a 30 best on Gem Echo names four rounds', pill === 'Best 30 · 4 rounds', pill);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];

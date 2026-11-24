@@ -77,6 +77,14 @@ export function bestNote(id, best) {
     return ` (${n} ${n === 1 ? 'guess' : 'guesses'})`;
   }
   if (id === 'reaction') return ` (about ${600 - best} ms)`;
+  // Gem Echo: round r is worth r squared, so a best is the rounds whose running total reaches it (30 is four rounds).
+  if (id === 'echo') {
+    let total = 0;
+    for (let r = 1; r <= 8; r++) {
+      total += r * r;
+      if (total === best) return ` (${r} ${r === 1 ? 'round' : 'rounds'})`;
+    }
+  }
   // Gem Pairs: 8 attempts score 120; each extra attempt costs 4 points.
   if (id === 'memory' && best <= 120) return ` (${8 + (120 - best) / 4} attempts)`;
   if (id === 'dig' && best % 30 === 0) return ` (${best / 30} of 3 gems)`; // Gem Dig scores 30 a gem
