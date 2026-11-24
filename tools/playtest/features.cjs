@@ -590,7 +590,7 @@ const scenarios = {
     // The lobby card names the mini-game played most often; with no plays the line is hidden.
     const page = await t.page({ seed: { arcade: { best: {}, plays: 11, counts: { whack: 9, stack: 2 }, recent: {} } } });
     await open(page, t.base, '#/');
-    t.check('whack with 9 plays shows "Most played: Whack-a-Gem"', (await page.locator('.pg-most').textContent()).trim() === 'Most played: Whack-a-Gem', await page.locator('.pg-most').textContent());
+    t.check('whack with 9 plays shows "Most played: Whack-a-Gem · 9 plays"', (await page.locator('.pg-most').textContent()).trim() === 'Most played: Whack-a-Gem · 9 plays', await page.locator('.pg-most').textContent());
     const none = await t.page({});
     await open(none, t.base, '#/');
     t.check('with no plays the line is hidden', !(await none.locator('.pg-most').isVisible()));
@@ -715,6 +715,29 @@ const scenarios = {
     const base = heights.whack;
     const off = Object.entries(heights).filter(([, h]) => h !== base);
     t.check('every arcade tile text block is the same height as Whack-a-Gem at 390 px', off.length === 0, JSON.stringify({ base, off }));
+  },
+
+  async bestsadd(t) {
+    // The Arcade page adds up the points-scoring bests; Stack Tower's slabs are left out; no bests show nothing.
+    const page = await t.page({ seed: { arcade: { best: { memory: 300, whack: 42, stack: 99 }, plays: 3, counts: { memory: 1, whack: 1, stack: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    const line = (await page.locator('.arcade-bests').textContent()).trim();
+    t.check('the points bests add up, and the slabs are left out', line === 'Bests add up to 342 points.', line);
+    const none = await t.page({});
+    await open(none, t.base, '#/arcade');
+    t.check('with no bests the line is empty', (await none.locator('.arcade-bests').textContent()).trim() === '');
+  },
+
+  async weekgames(t) {
+    // The Progress page says how many different mini-games were played this week; a fresh week says nothing.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, games: ['whack', 'stack', 'memory'], claimed: [] } } });
+    await open(page, t.base, '#/progress');
+    const line = (await page.locator('.pg-week-games').textContent()).trim();
+    t.check('three mini-games this week show "3 mini-games played this week."', line === '3 mini-games played this week.', line);
+    const fresh = await t.page({});
+    await open(fresh, t.base, '#/progress');
+    t.check('a fresh week says nothing', (await fresh.locator('.pg-week-games').textContent()).trim() === '');
   },
 
   async variety(t) {
@@ -1365,6 +1388,17 @@ const scenarios = {
     await open(page, t.base, '#/arcade');
     const cell = ((await page.locator('.arcade-page tr[data-id="reaction"] td.num > span').first().textContent()) || '').trim();
     t.check('the Quick Draw best reads as points and about its average', cell === '515 points (about 85 ms)', cell);
+  },
+
+  async pickrow(t) {
+    // The Arcade table tags today's pick with a "Today's pick" tag in its game cell; no other row has one.
+    const page = await t.page();
+    await open(page, t.base, '#/arcade');
+    const tagged = await page.locator('.arcade-page .arcade-pick-tag').evaluateAll((els) => els.map((e) => e.closest('tr').dataset.id));
+    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    t.check('only today\'s pick row carries the tag', JSON.stringify(tagged) === JSON.stringify([pickModule.dailyPickId(today)]), JSON.stringify(tagged));
   },
 
   async dailybonus(t) {

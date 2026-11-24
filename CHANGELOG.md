@@ -3,6 +3,18 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Seven Sins show their own glow on a win
+
+- Each of the seven sin symbols shows a glow in its sin's colour when it wins: sloth green, gluttony orange, envy teal, greed gold, wrath red, pride violet, lust rose. The glow is rendered from each sin's own SVG in Chromium and composited with ImageMagick (`tools/assets/sins-halos.sh`, `assets/sins/win/`).
+- Change: `tools/assets/sins-halos.sh` and the sin win pictures (new), `js/games/sins.js` (the map handed to each sin machine), `js/games/slots.js` (the win pictures come from the machine's context, with the gem map as the default; the plain symbols now carry their symbol name for it), `tools/playtest/gem-rush-machine.cjs` (a Pride check on a forced win).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes, with Pride's winning sevens showing the sin's own glow; `node tools/ui/audit.cjs --ids pride,sloth --widths 320,390` is clean. The sins' symbols, labels and paytable are unchanged. A person should look (see `REVIEW.md`).
+
+## Art lane: Gem Rush Boost wears the same machine
+
+- Gem Rush Boost, the player-favoured variant of the first machine, now has the same look: the velvet reel window, the gold bezel, the frame, the crystal stage and the HD gem sprites. It keeps its own title and its boosted paytable.
+- Change: `js/games/slots.js` (the look applies to the Boost as well as the base game; the sins are unchanged), `tools/playtest/gem-rush-machine.cjs` (checks on the Boost route).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes, including the Boost checks; `node tools/ui/audit.cjs --ids slotsboost --widths 320,390` is clean. The Boost is the same machine, so its sounds, tunes and halos follow the base game. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's winning gems have a tinted halo
 
 - A winning cherry, lemon, grape, bell, bar or diamond shows a glow tinted to its own stone behind the sprite, the same mechanism as the crown, star and seven. One recipe builds them all (`tools/assets/gemrush-halos.sh`, `assets/symbols-3d/webp/<gem>-halo*.webp`). A resting symbol is unchanged.
@@ -1000,6 +1012,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Over Fourteen Boost** (table, cards): a total of 15 or more pays 1.21:1 for the boost (1.08:1 on the base). The return is exactly 102.0000% over all 2,652 ordered pairs (`tools/simulate-over14.mjs`, which now prints both).
 - **Lucky Seven Cards Boost** (table, cards): values totalling 7 pay 27.18:1 for the boost, the closest two-decimal pay to 102% (25.52:1 on the base). The return is 102.0090%, exact over all 2,652 ordered pairs (`tools/simulate-luckyseven.mjs`).
 - **Thirteen Boost** (table, cards): values adding to 13 pay 13.09:1 for the boost, the closest two-decimal pay to 102% (12.26:1 on the base). The return is 102.0090%, exact over all 2,652 ordered pairs (`tools/simulate-thirteen.mjs`).
+- **Pair Parity Boost** (table, cards): both values odd or both even pay 1.07:1 for the boost, the closest two-decimal pay to 102% (0.95:1 on the base). The return is 102.0950%, exact over all 2,652 ordered pairs (`tools/simulate-pairparity.mjs`, which now prints both).
+- **Twin or Suit Boost** (table, cards): a matching rank or suit pays 2.47:1 for the boost, the closest two-decimal pay to 102% (2.26:1 on the base). The return is 102.0588%, exact over all 2,652 ordered pairs (`tools/simulate-twinorsuit.mjs`).
+- **Same Colour Pair Boost** (table, cards): both red or both black pay 1.08:1 for the boost, the closest two-decimal pay to 102% (0.96:1 on the base). The return is 101.9608%, exact over all 2,652 ordered pairs (`tools/simulate-samecolor.mjs`).
+- **Odd Three Boost** (table, cards): an odd total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.93:1 on the base). The return is 102.0733%, exact over all 22,100 hands (`tools/simulate-oddthree.mjs`, which now prints both).
+- **Flush Three Boost** (table, cards): all one suit pays 18.70:1 for the boost, the closest two-decimal pay to 102% (17.55:1 on the base). The return is 101.9765%, exact over all 22,100 hands (`tools/simulate-flushthree.mjs`).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
 - **No Six Boost** (0.76:1 profit, 101.8519%) and **Either Big Boost** (0.84:1 profit, 102.2222%): the closest two-decimal pays to 102% (`tools/simulate-nosix.mjs`, `tools/simulate-eitherbig.mjs`).
@@ -1656,6 +1673,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Quick Draw on the Arcade table:** the best reads as its average too: "515 points (about 85 ms)". Quick Draw's score is 600 minus the average in milliseconds. Checked by `features.cjs` (reactionms).
 - **Last five, empty:** a mini-game with no recent scores says "No scores yet" in its Last five cell, instead of a dash. Checked by `features.cjs` (lastfiveempty: an unplayed game says so; a played one shows its score).
 - **Mini-game XP total:** the Arcade page says what the mini-games have paid in all ("Mini-games have paid 445 XP."), counting each play's XP and its first-play and pick bonuses. The total is kept across a progress reset, and starts from this version. Checked by `features.cjs` (arcadexp).
+- **Today's pick in the Arcade table:** the pick's row carries a "Today's pick" tag next to its name. Checked by `features.cjs` (pickrow: only today's pick row has the tag).
+- **Play count on Most played:** the lobby card's line gives the count: "Most played: Whack-a-Gem · 9 plays". Checked by `features.cjs` (mostplayed: whack with 9 plays shows the count; no plays hides the line).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.
 - **This week so far:** the Progress page shows this week's table rounds, amount wagered and payouts.
 - **Chest keeper:** a new achievement for opening ten daily chests.

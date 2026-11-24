@@ -68,12 +68,15 @@ export function mount(root) {
   // First plays still to try: each mini-game's first play pays FIRST_PLAY_XP once.
   const untried = ARCADE_GAMES.filter((g) => !((counts[g.id] || 0) > 0)).length;
   const firstsText = untried === 0 ? 'You have tried every mini-game.' : `${untried} first ${untried === 1 ? 'play' : 'plays'} left: ${store.FIRST_PLAY_XP} XP each.`;
+  // Bests add up: the points-scoring bests summed (slabs are left out). Nothing when no such game has a best.
+  const bestSum = ARCADE_GAMES.filter((g) => g.unit === 'points' && st.arcade.best[g.id] != null).reduce((sum, g) => sum + st.arcade.best[g.id], 0);
+  const bestsText = bestSum > 0 ? `Bests add up to ${bestSum.toLocaleString('en-US')} points.` : '';
   const totalsText = totalPlays === 0 ? 'No plays yet.' : `${totalPlays} ${totalPlays === 1 ? 'play' : 'plays'}${topPoints > 0 ? ` · best ${topPoints.toLocaleString('en-US')} points` : ''}`;
   const byId = {};
   const rows = ARCADE_GAMES.map((g) => {
     const best = st.arcade.best[g.id];
     const tr = h('tr', { 'data-id': g.id, class: g.id === pick.id ? 'arcade-suggested' : null },
-      h('td', {}, h('a', { href: '#/' + g.id, text: g.name }), h('div', { class: 'muted small', text: g.blurb })),
+      h('td', {}, h('a', { href: '#/' + g.id, text: g.name }), g.id === dailyPickId(store.today()) ? h('span', { class: 'arcade-pick-tag', text: "Today's pick" }) : null, h('div', { class: 'muted small', text: g.blurb })),
       h('td', { class: 'num' }, h('span', { text: best == null ? 'Not played' : `${best} ${g.unit}${bestNote(g.id, best)}` }), PERFECT_SCORE[g.id] ? h('div', { class: 'muted small arcade-perfect', text: `Perfect score ${PERFECT_SCORE[g.id]}` }) : null),
       h('td', { class: 'num', text: String(counts[g.id] || 0) }),
       h('td', { class: 'num pg-recent', text: (st.arcade.recent?.[g.id] || []).join(' · ') || 'No scores yet' }));
@@ -137,6 +140,7 @@ export function mount(root) {
     h('ol', { class: 'arcade-top' }, topBests(st.arcade.best).map((t) => h('li', {}, h('strong', { text: t.name }), h('span', { class: 'muted small', text: ` · ${t.best} ${t.unit}` })))),
     h('p', { class: 'arcade-pick' }, `Today's pick: ${ARCADE_GAMES.find((g) => g.id === dailyPickId(store.today())).name}. ${st.pickDay === store.today() ? 'Bonus claimed today.' : `Play it today for +${PICK_XP} XP, once.`}`),
     h('p', { class: 'arcade-totals', text: totalsText }),
+    h('p', { class: 'arcade-bests muted small', text: bestsText }),
     clear,
     h('p', { class: 'arcade-xp muted small', text: `Mini-games have paid ${st.arcade.xp || 0} XP.` }),
     h('p', { class: 'arcade-firsts muted small', text: firstsText }),

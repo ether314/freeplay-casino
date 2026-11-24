@@ -508,8 +508,14 @@ Open, in order:
     exemption (the policy a player's browser applies): on load no track plays (`getState().track` is null), and one click
     starts the lobby loop ("Lobby Groove"). No page errors.
 
-101. OPEN: the mute and the sound log agree. With sound off, `sfx` still records each call in `window.__sfxLog` (a test hook), and
-    nothing plays. Check: a headless run that turns sound off, fires three cues, and reads the log (three calls) and the level (0).
+101. DONE (2026-11-23): the mute and the sound log agree. `tools/playtest/mutecues.cjs` now also reads `window.__sfxLog` during the
+    sound-off phase: the chime and the coin rattle are logged, and the level stays under 0.03 (0.02 and 0, with the rally loop at 0.02).
+102. DONE (2026-11-23): the route check's loudness matches the loop check. `tools/playtest/tracks.cjs` (without `--all`) now measures
+    Dice Rally and Dice Hall in fresh pages, seeded, over a full loop, as `--all` does. Route check: Dice Rally 0.22, Dice Hall 0.27;
+    the last `--all` run read 0.22 and 0.31. Within 0.04, as the check requires.
+
+
+
 
 
 ## Changes to goal

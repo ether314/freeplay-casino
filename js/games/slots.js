@@ -16,6 +16,13 @@ const rndSym = () => SYMBOLS[randInt(SYMBOLS.length)];
 
 // Gem Rush draws the Blender-rendered sprites (the same ones Gem Rush 3D HD uses), from tools/assets/tile-sprites.sh.
 const GEM_SPRITES = { cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven', diamond: 'diamond', star: 'star', crown: 'crown' };
+// The Gem Rush win pictures: each winning symbol's halo or burst, built by the tools/assets/gemrush-*.sh recipes
+const GEM_WIN_PICTURES = Object.fromEntries(
+  Object.entries({ crown: 'crown-halo', star: 'star-burst', seven: 'seven-halo', cherry: 'ruby-halo', lemon: 'topaz-halo', grape: 'amethyst-halo', bell: 'emerald-halo', bar: 'bars-halo', diamond: 'diamond-halo' }).map(
+    ([sym, name]) => [sym, `assets/symbols-3d/webp/${name}-288.webp`],
+  ),
+);
+
 // three of these on the middle line of the first three drums is the anticipation cue (see spin)
 const TOP_SYMBOLS = ['seven', 'diamond', 'bar'];
 
@@ -63,11 +70,12 @@ export function mount(root, ctx) {
   const labels = ctx.labels ?? LABEL;
   const files = ctx.files ?? {};
   const dir = ctx.assetDir ?? 'assets/symbols';
-  // Only the base Gem Rush (no title passed) gets the HD sprites and the machine dressing; the sins and Boost keep theirs.
-  const gemRush = title === 'GEM RUSH';
+  // The base Gem Rush and its Boost (the same machine, its own title and paytable) get the HD sprites and the machine dressing;
+  // the sins keep their own symbols and look.
+  const gemRush = title === 'GEM RUSH' || title === 'GEM RUSH BOOST';
   const img = gemRush
     ? (name) => spriteImg(GEM_SPRITES[name] ?? name, labels[name] || name, name)
-    : (name) => h('img', { src: `${dir}/${files[name] ?? name}.svg`, alt: labels[name] || name, draggable: 'false' });
+    : (name) => h('img', { src: `${dir}/${files[name] ?? name}.svg`, alt: labels[name] || name, draggable: 'false', 'data-sym': name });
   const heading = ctx.heading ?? (title === 'GEM RUSH' ? 'Gem Rush' : 'Gem Rush Boost');
   const { store } = ctx;
   let betIdx = 2;
@@ -142,17 +150,17 @@ export function mount(root, ctx) {
       store.payout(result.total);
       const quiet = isQuietWin(result.total, bet);
       showWins(kit, rl, result.wins, { quiet, sound: gemRush ? (w) => gemWinSound(w, result.total / bet) : null });
-      // a winning crown wild shows its halo (tools/assets/gemrush-crown.sh) and a winning star scatter its burst (tools/assets/gemrush-burst.sh);
-      // srcset is dropped so the new src is used
-      if (gemRush) {
-        const WIN_PICTURE = { crown: 'crown-halo', star: 'star-burst', seven: 'seven-halo', cherry: 'ruby-halo', lemon: 'topaz-halo', grape: 'amethyst-halo', bell: 'emerald-halo', bar: 'bars-halo', diamond: 'diamond-halo' };
+      // a winning symbol shows its picture: the gems' halos and the crown, star and seven (gemrush-*.sh), or a sin machine's own glow
+      // (ctx.winPictures, from sins.js); srcset is dropped so the new src is used
+      const winPictures = ctx.winPictures ?? (gemRush ? GEM_WIN_PICTURES : null);
+      if (winPictures) {
         for (const w of result.wins) {
           for (const [reel, row] of w.cells) {
             const cell = rl.cell(reel, row);
-            const picture = WIN_PICTURE[cell?.dataset.sym];
+            const picture = winPictures[cell?.dataset.sym];
             if (picture) {
               cell.removeAttribute('srcset');
-              cell.src = `assets/symbols-3d/webp/${picture}-288.webp`;
+              cell.src = picture;
             }
           }
         }

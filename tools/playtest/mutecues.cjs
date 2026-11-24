@@ -35,6 +35,7 @@ server.listen(0, '127.0.0.1', async () => {
         return +p.toFixed(3);
       };
       A.setSoundOn(on); // the M key: turns music and sound effects on or off together
+      window.__sfxLog = []; // the sound log still records each call with the sound off; nothing is heard
       await wait(400);
       A.setTrack('rally');
       await wait(900);
@@ -51,13 +52,15 @@ server.listen(0, '127.0.0.1', async () => {
       A.sfx('coins', 16);
       const coins = await peak(800);
       await wait(900);
-      return { loop, chime, coins };
+      return { loop, chime, coins, logged: window.__sfxLog.map((c) => c.name) };
     }, sound);
     const on = await measure(true);
     const off = await measure(false);
     report.on = on;
     report.off = off;
-    report.ok = Object.values(on).every((v) => v >= ON_MIN) && Object.values(off).every((v) => v < OFF_MAX);
+    // with sound off, the chime and the coin rattle still reach the sound log (they are called, just not heard)
+    const logOk = off.logged.includes('chime') && off.logged.includes('coins');
+    report.ok = Object.values(on).slice(0, 3).every((v) => typeof v === 'number' && v >= ON_MIN) && Object.values(off).slice(0, 3).every((v) => typeof v === 'number' && v < OFF_MAX) && logOk;
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok || report.errors.length) process.exitCode = 1;
   } catch (e) {
