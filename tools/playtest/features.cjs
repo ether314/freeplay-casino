@@ -978,6 +978,14 @@ const scenarios = {
     t.check('none today shows nothing', ((await none.locator('.arcade-today').textContent()) || '').trim() === '');
   },
 
+  async floorcard(t) {
+    // The lobby card's progress block says how many days the floor has been opened: seeded 12 shows "12 days on the floor."
+    const page = await t.page({ seed: { stats: { days: 12 } } });
+    await open(page, t.base, '#/');
+    const line = ((await page.locator('.pg-floor').first().textContent()) || '').trim();
+    t.check('the lobby card says "12 days on the floor."', line === '12 days on the floor.', line);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];

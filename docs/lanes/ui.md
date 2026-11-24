@@ -1149,8 +1149,22 @@ own Section 109 (landmarks, toasts), so this block is not numbered. The lap curs
    looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a measurement or
    recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-11-24 (coinmatch3, dicerun, exactlytwo, lowthree, samehalf, sevenoreleven): clean. The printed cursor is `dicerun`. Check, as written: the same bar at desktop width, with the same measures first.
-3. **Stop and record.** When two laps in a row find nothing to fix, say so in the log and run the full `audit all` on the settled tree, so the
-   laps are not the only evidence. The check is clean on `DONE exit=0`.
+3. **Stop and record.** DONE 2026-11-24: two laps in a row were clean, and one full `audit all` ran on the settled tree: ALL clean (layout 261 screens,
+   contrast 526, keyboard 262; `DONE exit=0`). Two earlier runs did not count. Two `audit all` processes were started at once, and both wrote the same
+   `--report` file, so the file held the other run's lines; the load reached 17 on four cores and a page load timed out. Rule for this lane:
+   one full run at a time, and a new `--report` name for each run. Check, as written: when two laps in a row find nothing to fix, say so in the log
+   and run the full `audit all` on the settled tree, so the laps are not the only evidence. The check is clean on `DONE exit=0`.
+
+## Laps backlog 3 (2026-11-24: the laps continue from the cursor the last lap printed, `cherryscatterboost`; take them in order)
+
+Laps 3 are recorded in the log: the phone lap from `dicerun` and the desktop lap from `starpair` were both clean.
+
+1. **Review lap at 390 px from `cherryscatterboost`.** DONE 2026-11-24 (coinmatch3boost, exactlytwoboost, fourdice, fourdiceboost, longestrun, longestrunboost): clean. The printed cursor is `coinmatch3boost`. Check, as written: Check: `shots --after cherryscatterboost --count 6 --widths 390 --out <scratchpad>/lap52`;
+   each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a
+   measurement or recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from `coinmatch3boost`.** DONE 2026-11-24 (bigdieboost, bothbigboost, doubleheadsboost, majoritycoinsboost, odddieboost, tripleheadsboost): clean. The printed cursor is `bothbigboost`. Check, as written: the same bar at desktop width, with the same measures first.
+3. **A full `audit all` after the laps, one run at a time.** Check: `node tools/ui/audit.cjs all --report <scratchpad>/allN.txt` with a new
+   report name and no other audit running (`ps` shows none). The check is clean on `DONE exit=0`.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -1409,6 +1423,9 @@ own Section 109 (landmarks, toasts), so this block is not numbered. The lap curs
 - 2026-11-23: Review lap 33 (bigdie, bothbig, doubleheads, majoritycoins, odddie, tripleheads; 390 px): clean. Cursor moved to `bothbig`. Section 29 done. Item 2 (lobby middle widths): the tiles read as title, blurb, ENTER from 850 to 1040 px and the ENTER buttons are level. Found: the filter chips at 760 to 850 px left "Free play · 18" alone on the second row (four on the first). Fixed: from 481 to 899 px the filters are the same two-column grid as the phones, with "All games" on its own line (`@media (min-width: 481px) and (max-width: 899px)`, `css/app.css`). Measured: from 390 to 899 px every row has two or three chips and the last row is never single; from 900 px all five share one row. Section 30 written. CORRECTION, same day: the first version of the brace change broke the 560 px block (the ENTER and touch-target rules applied only from 481 to 899 px; the audit found 42 px targets at 320 and 390 px). It was committed and the ship was started, but the ship stopped on a merge conflict, so main never had it. The brace is fixed in f4d98a7, and the full audit at 390 px is clean on 252 layout, 254 contrast and 253 keyboard screens. The earlier line 'quick lobby audit clean' was wrong: the check was piped into `tail`, which hid its exit code.
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
 - 2026-11-24: the laps block (formerly 'Section 109 backlog' here) is not numbered now: another session closed its own Section 109 (landmarks, toasts) and is at Section 112. The laps start from `dicethirteenboost`.
+- 2026-11-24: laps 3 items 1 and 2 done again: the phone lap from cherryscatterboost (six screens, clean; printed cursor coinmatch3boost) and the desktop lap from coinmatch3boost (six screens, clean; printed cursor bothbigboost). Laps continue from `bothbigboost`.
+- 2026-11-24: laps 3: the phone lap from dicerun (six screens, clean; printed cursor starpair) and the desktop lap from starpair (six screens, clean; printed cursor cherryscatterboost). The laps continue from `cherryscatterboost`.
+- 2026-11-24: laps 2 item 3 done: the full audit on the settled tree is clean (layout 261, contrast 526, keyboard 262; DONE exit=0). Two earlier runs overlapped (two `audit all` processes wrote one report file; load 17) and were not counted. Laps 2 are complete; the next lap starts from the printed cursor `dicerun` (phone and desktop).
 - 2026-11-24: laps 2, items 1 and 2 done: the phone lap from fivefaces (six screens, clean; printed cursor bothhigh) and the desktop lap from bothhigh (six screens, clean; printed cursor dicerun). Two laps in a row clean, so item 3 (the full audit on the settled tree) runs next.
 - 2026-11-24: laps block items 1 and 2 done: the phone lap from dicethirteenboost (six screens, clean; printed cursor pickcardboost) and the desktop lap from pickcardboost (six screens, clean; printed cursor fivefaces). Item 3 (the pills check at 320 and 390 px) was done earlier. The laps continue from `fivefaces`.
 - 2026-11-24: laps block written earlier (at that time the number looked free: Sections 45 to 49 here and Sections 45 to 108 from another session both merged to `main`, so the numbers collide; the next lap starts from the newest `Review cursor` line). The pills check takes `--widths` and is clean at 320 and 390 px on 514 screens; its positive control at 320 px reports fivecard and exits 1.
