@@ -55,7 +55,8 @@ const SHOTS = shotsIdx > -1 ? process.argv[shotsIdx + 1] : null;
 function readRing(file) {
   const text = fs.readFileSync(path.join(ROOT, 'assets/machine', file), 'utf8');
   const m = text.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
-  const bulbs = [...text.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="3" fill="#fffbe0"\/>/g)].map((b) => [Number(b[1]), Number(b[2])]);
+  // the bulbs are the <use href="#b"> placements (tools/assets/gemrush-ring.py), the last of the three layers
+  const bulbs = [...text.matchAll(/<use href="#b" x="([\d.]+)" y="([\d.]+)"\/>/g)].map((b) => [Number(b[1]), Number(b[2])]);
   return { w: Number(m[1]), h: Number(m[2]), bulbs };
 }
 const RINGS = { narrow: readRing('bulb-ring.svg'), wide: readRing('bulb-ring-wide.svg') };
