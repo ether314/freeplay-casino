@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Horse Race numbers sit on white discs
+
+- Each runner's number sits on a small white disc, so it reads on every width. At 768 px the dark parts of some horses made the numbers hard to read.
+- Change: `css/scene.css` (the six runner rules, `.hr-horse`).
+- Checked: the number contrast passes at 320, 390, 768, 1024 and 1280 px; the layout audit of the route at 320 and 390 px is clean. A person should look at the track on a phone (see `REVIEW.md`).
+
 ## Art lane: the lobby hero's diamond swings a little less
 
 - At 1024 px wide the diamond's tip reached the hero card's right edge on about one frame in ten. Its swing is now 0.8 (was 0.95) and its centre sits 0.05 further left. The orbit is otherwise as it was.
