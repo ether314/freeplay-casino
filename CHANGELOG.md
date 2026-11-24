@@ -193,6 +193,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: Six Symbols' picks are centred on wide screens
+
+- The "YOUR SYMBOL" label sat in the same row as the first four symbol picks, so that row was centred with the label and sat 55px right of the picks below it. The label has a line of its own now, and the picks centre beneath it. The same label rule applies to Chuck-a-Luck ("YOUR NUMBER") and Two Dice Total ("YOUR TOTAL"), which read as a centred heading over their picks.
+- **Change:** `css/app.css` (the label inside a pick row takes a full-width line).
+- **Checked:** the Six Symbols rows (four and two) are centred at 1024, 1280 and 1440px; the layout audit is clean at 320 and 390px (256 game screens and the lobby).
+
 ## UI lane: the lobby's tiles between 481 and 849px put PLAY under the blurb
 
 - Between 481 and 849px a lobby tile had its PLAY button beside its title, which left the title a narrow column: at 600px 108 of the 185 wrapping titles had one word alone on a third line ("European Roulette / Boost" in three lines). PLAY sits under the blurb now, as it already does from 850px, so each title has the whole tile. At 600px that leaves 3 such titles; at 768px none wraps to a lone word.
