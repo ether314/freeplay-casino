@@ -54,8 +54,6 @@ Each item is one cycle and names the check that proves it.
 - [ ] **Arcade table row count.** The Arcade table's heading line says how many games are listed ("9 mini-games"), and
       the bests-only filter count updates it ("3 of 9 played"). Check: with no filter the line says "9 mini-games"; with two
       games played and the unplayed filter on it says "7 of 9 mini-games".
-- [ ] **Last five, newest first.** The Last five cell lists the newest score first. Check: seeded recent scores [9, 4] (9 the
-      older) show "4 · 9" in the whack row.
 - [ ] **First-play bonus on unplayed rows.** An unplayed game's row says what its first play pays ("First play: +15 XP").
       Check: a new player's catch row shows "First play: +15 XP"; a played game's row shows no such line.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -117,6 +115,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Last five, newest first: the Arcade table's Last five cell lists the newest score first (`js/features/arcade.js`). Checked
+  by `features.cjs` (lastfivenewest; arcadehistory now expects that order)
 - Stack Tower's best in slabs: "10 slabs" (and "1 slab") in the header (`js/minigames/stack.js`). Checked by
   `features.cjs` (stackbest) and the layout audit (clean, 252 game screens and the lobby). Full check: 423 checks pass.
 - Round on the Quick Draw pad: "Round 2 of 5. Wait for green…" (`js/minigames/reaction.js`). Checked by `features.cjs`
