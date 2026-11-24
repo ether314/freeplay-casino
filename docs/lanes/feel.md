@@ -65,7 +65,7 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 188: time the runner's two halves now that it has 42 checks, and split them again if one passes eight minutes.
+- Item 189: reduced motion throws no coin burst for Gem Pairs or Bingo, checked as the lottery's is (`arcadeburst.cjs`).
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -73,7 +73,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Pachinko ha
 
 ## Checks index (run from the repo root)
 
-One command runs the 42 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 42 quick checks below: `bash tools/playtest/feelall.sh` (exits 1 on any failure). Timed on 2026-11-24: `FEELALL_PART=1` took 6 min 54 s and `FEELALL_PART=2` took 4 min 8 s (21 checks each, all PASS).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -918,9 +918,13 @@ Open, in order:
     test seam in `js/games/coinpusher.js` (the games lane's file) that lands three coins together, or a plate that pushes more often in a
     test build. The check stays in `tools/playtest/` for a person or a later session; it is not in the runner.
 
-188. OPEN: time the runner's two halves now that it has 42 checks (`FEELALL_PART=1 bash tools/playtest/feelall.sh` and `FEELALL_PART=2`).
-    Check: each half is timed and written in the Checks index. If one passes eight minutes, split the runner again, so each half stays
-    well inside the ten-minute limit of one foreground call.
+188. DONE (2026-11-24): the runner's halves are timed. `FEELALL_PART=1` took 6 min 54 s (21 checks, all PASS) and `FEELALL_PART=2` took
+    4 min 8 s (21 checks, all PASS): 42 in all. Part 1 is under the eight-minute split line, so the runner is not split. The timing is in the
+    Checks index.
+
+189. OPEN: reduced motion throws no coin burst for Gem Pairs (`memoryburst.cjs`) or Bingo (`bingoline.cjs`), as the lottery's check shows
+    (`arcadeburst.cjs`, the reduced-motion case). Check: each of the two checks gets a reduced-motion variant (`REDUCED_MOTION=1`, the
+    `reducedMotion: 'reduce'` context), and the board or line is still completed, with the game's result on the page, and zero coins.
 
 ## Changes to goal
 
