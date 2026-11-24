@@ -742,6 +742,17 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 3. **DONE 2026-11-24, no change: when the first tile is on screen.** The first `.tile` is inserted into the page at 711, 572 and 608 ms (median 608 ms).
    Check, as written (kept): the time from navigation to the first `.tile` in the viewport (three runs, median) is written here.
 
+## Section 119 backlog (2026-11-24: the review line in REVIEW.md brought up to the current route list, then two watch items on what the other lanes can change, each re-measured when they merge; take them in order)
+
+1. **DONE 2026-11-24: REVIEW.md's landscape line on the current list.** The line now gives 524 screens, 494 with the main action below the viewport, and the lobby's
+   first tile at 1129 px (844 by 390) and 1519 px (667 by 375). It stays an unchecked person check.
+2. **Watch: the lobby's long tasks after the art lane's changes.** Check, as written: `probe-long` style, a script that loads the lobby at 390 by 844 px and
+   counts the `longtask` entries over 50 ms and the longest. The numbers from section 118 (5 tasks, the longest 2,015 ms, with WebGL) are the baseline; a rise
+   in the count or the longest task is written here with the merge that caused it.
+3. **Watch: the blackjack layout shift after the games lane's table changes.** Check, as written: the layout-shift total on a fresh load of `blackjack` at
+   390 by 844 px. The baseline is 0.205 (the table switches from flat to 3D, about 0.76 s); when the games lane reserves the 3D height, the total falls
+   below 0.1, and the drop is written here.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1300,6 +1311,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 118 closed (shipped as e32ffa48). Section 119 written: REVIEW.md's landscape line brought up to date (524 screens, 494 below, lobby tile at 1129 px); two watch items (the lobby's long tasks after art merges; the blackjack shift after games merges).
 - 2026-11-24: Section 118 done: lobby long tasks 2.2 s blocked, almost all the 3D hero's WebGL in this software renderer (without WebGL, the longest task is 198 ms; handed to the art lane); DOM 5,047 elements; first tile at a median of 608 ms. Section 119 next.
 - 2026-11-24: Section 117 closed (shipped as 17c2872c). Section 118 written (long tasks at load, DOM size, time to the first tile). Starting item 1.
 - 2026-11-24: Section 117 done: full smoke over every route, no page or console errors (264); full audit clean (layout 263, contrast 530, keyboard 264); names 263 of 263, titles 263 of 263, lobby returns 0 mismatches. Section 118 next.

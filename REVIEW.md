@@ -70,16 +70,11 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 - [x] Phone width (390px): every game screen fits without sideways scrolling.
 - [ ] A phone held sideways (844 by 390 px, and a small phone at 667 by 375 px): play a game and open the lobby on a real phone.
-      Measured 2026-11-24 (UI lane, headless, `node tools/ui/landscape-check.cjs`): no sideways scroll on 514 screens. The main action
-      (Roll, Spin, Deal) is below the bottom edge on 484 of 512 game screens, because the phone is short and the stage is tall; a player
-      scrolls to reach it. In the lobby the first game tile starts 1104px down at 844 by 390 (1493px at 667 by 375), after the hero and
-      the filters. A person should say whether that is acceptable, or whether the hero should be shorter on a short screen.
-      UI lane, headless Chromium, `node tools/ui/audit.cjs all` on 2026-11-23: 256 layout screens clean at 320px and 390px (the lobby
-      and every game), and no finding at 1280px or 1440px. Not a real phone: see the open tap-feel line below.
-      - The lobby, top bar, sound panel, Your numbers and Paytable dialogs are clean at every width from 320px to 1440px.
-      - Keno cells are 45px or more at every phone width from 320px to 561px; lottery numbers are 44px or more from 320px to 480px.
-      - European Roulette's phone layout is a vertical table with 44px bets (320px to 560px).
-      - The phone-width check runs against the audit's own rules, which are listed in `docs/lanes/README.md` ("Layout audit").
+      Measured 2026-11-24 (UI lane, headless, `node tools/ui/landscape-check.cjs`, the route list of 263 games): no sideways scroll on 524 screens. The main
+      action (Roll, Spin, Deal) is below the bottom edge on 494 of 524 game screens, because the phone is short and the stage is tall; a player scrolls to
+      reach it. In the lobby the first game tile starts 1129px down at 844 by 390 (1519px at 667 by 375), after the hero and the filters. A person should say
+      whether that is acceptable, or whether the hero should be shorter on a short screen.
+
 - [ ] Phone tap feel (an open check, not a gate): a person on a real phone taps the game controls above and says whether they feel right.
 - [x] The 3D and flat symbol art on Gem Rush 3D HD looks deliberate: checked by the art lane in the game (`screenshots/gem-hd-polished.png`). The HD reels use the same gold and gem finish throughout.
 - [ ] The ₿ symbol renders on a real phone and on Windows and macOS (it showed correctly in headless Chromium on Linux, with a fallback font).
