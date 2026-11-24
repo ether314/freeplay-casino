@@ -710,6 +710,8 @@ body .hr-track .hr-lane .hr-horse { font-size: 12px; }
 .jump-chip:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 .jump-name { font-family: var(--display); font-size: 15px; letter-spacing: 0.02em; }
 .jump-cat { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+/* the strip's heading (JUMP BACK IN) in the display face, like the lobby's other small headings (TODAY'S FEATURE) */
+.jump > .label { font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: 0.2em; color: var(--gold2); }
 
 /* Lobby: search, the per-filter counts' spacing, and a visible keyboard focus on the game tiles. */
 .search-row { display: flex; margin: -4px 0 16px; }

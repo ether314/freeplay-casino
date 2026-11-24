@@ -4,7 +4,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame } from './frame.js';
+import { frame, bestLabel, newBestHeading } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'strike';
@@ -22,7 +22,7 @@ export function mount(root, ctx) {
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
-  fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
+  fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, PERFECT);
   fr.time.textContent = '';
 
   const marker = h('div', { class: 'hs-marker', 'aria-hidden': 'true' });
@@ -87,9 +87,9 @@ export function mount(root, ctx) {
     const r = store.recordArcade(ID, total, xp);
     cue.finish(total > 0);
     if (r.newBest && total > 0) cue.best();
-    fr.best.textContent = String(r.best);
+    fr.best.textContent = bestLabel(r.best, PERFECT);
     status.textContent = 'All five swings done.';
-    fr.show(r.newBest && total > 0 ? 'New best!' : 'Five swings done', `You scored ${total} points and earned ${xp} XP.`, [
+    fr.show(r.newBest && total > 0 ? newBestHeading(r, total) : 'Five swings done', `You scored ${total} points and earned ${xp} XP.`, [
       { label: 'Play again', primary: true, onClick: start },
       { label: 'Lobby', onClick: () => (location.hash = '#/') },
     ]);

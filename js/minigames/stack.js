@@ -2,7 +2,7 @@
 // A perfect drop keeps its full width. Miss the tower completely and it ends. Points and XP only.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame } from './frame.js';
+import { frame, newBestHeading } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'stack';
@@ -129,7 +129,7 @@ export function mount(root, ctx) {
     cue.finish(score > 0);
     if (r.newBest && score > 0) cue.best();
     fr.best.textContent = String(r.best);
-    const heading = r.newBest && score > 0 ? 'New best!' : 'The tower fell';
+    const heading = r.newBest && score > 0 ? newBestHeading(r, score) : 'The tower fell';
     timers.push(
       setTimeout(() => {
         fr.show(heading, `You stacked ${score} slab${score === 1 ? '' : 's'} and earned ${xp} XP.`, [

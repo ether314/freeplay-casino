@@ -60,6 +60,13 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `spinsound.cjs` | `node tools/playtest/spinsound.cjs` | one spin sound per press on the six slot machines | about 20 s |
 | `hovertick.cjs` | `node tools/playtest/hovertick.cjs` | the lobby's hover tick plays once per tile the mouse enters, not on each move | about 10 s |
 | `stopcount.cjs` | `node tools/playtest/stopcount.cjs` | one stop sound per reel after each spin, on the six slot machines | about 40 s |
+| `searchtick.cjs` | `node tools/playtest/searchtick.cjs` | the lobby search box ticks once on focus, not for each letter | about 10 s |
+| `stackdrop.cjs` | `node tools/playtest/stackdrop.cjs` | each Space press on the stack route drops one block with one sound; a held key adds none | about 10 s |
+| `bigwin.cjs` | `node tools/playtest/bigwin.cjs` | a 10x round shows BIG WIN and a 30x round MEGA WIN, each once, with one fanfare | about 15 s |
+| `plinkocoins.cjs` | `node tools/playtest/plinkocoins.cjs` | on the plinko route a five-times round plays one coin cue and a four-times round none | about 10 s |
+| `roundglow.cjs` | `node tools/playtest/roundglow.cjs` | a push shows no glow or banner; a loss glows the view once; a small win glows once and no banner | about 15 s |
+| `dailycoins.cjs` | `node tools/playtest/dailycoins.cjs` | the daily tokens COLLECT plays one coin shower and the button goes | about 10 s |
+| `quietchime.cjs` | `node tools/playtest/quietchime.cjs` | with quiet toasts on, an achievement unlock plays no chime and shows no toast; with them off, one each | about 15 s |
 | `eqbars.cjs` | `node tools/playtest/eqbars.cjs` | the Sound button's bars move with the output level while sound is on, and hold still with it off | about 10 s |
 | `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
 | `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
@@ -628,11 +635,30 @@ Open, in order:
     after the spin settles: five on each, matching the five reels (the `.reel` elements on the two 2D machines; the slot kit's five on the four
     machines that draw their reels on a canvas, recorded as `kit`).
 
-130. OPEN: the lobby's search box ticks once when it gets focus. The focus listener (`focusin` in `js/fx.js`) plays one tick per focus, not
-    per key. Focus the search box, type three letters, and count the ticks. Check: one tick from the focus, none from the typing.
-131. OPEN: a stack drop makes one sound per press. Each Space press on `#/stack` drops a block (the thud) once; a held key or a repeat should
-    not drop or sound again. Press Space three times, and count the drop calls in the sound log. Check: three drops for three presses, and
-    none for a held key.
+130. DONE (2026-11-23): the search box ticks once on focus. `tools/playtest/searchtick.cjs` focuses `.game-search` (one tick) and types three
+    letters (none more).
+
+131. DONE (2026-11-23): a stack drop makes one sound per press. `tools/playtest/stackdrop.cjs`: three Space presses give three drops; a held
+    key gives one (its first press), and its auto-repeats none.
+132. DONE (2026-11-23): a big win is announced once. `tools/playtest/bigwin.cjs` runs a round through the store (`placeBet`, `payout`,
+    `finishRound`; amounts are in cents, so a bet of 500 is 5.00): a 10x return shows BIG WIN, a 30x return shows MEGA WIN, and each plays one
+    `big` fanfare and shows one banner.
+133. DONE (2026-11-23): the plinko cue plays once at five times the stake. `tools/playtest/plinkocoins.cjs` runs two store rounds on `#/plinko`: five
+    times the stake gives one `coins` call, four times gives none.
+
+134. DONE (2026-11-23): the big-win banner and its fanfare under reduced motion. `tools/playtest/bigwin.cjs` with `REDUCED_MOTION=1`: BIG WIN and
+    MEGA WIN each show one banner and play one `big` fanfare, the same as with motion on.
+135. DONE (2026-11-23): a push shows nothing. `tools/playtest/roundglow.cjs`: a store round back at its stake gives no glow and no banner.
+136. DONE (2026-11-23): a loss glows the view once. The same check: nothing back gives one `fx-lose` and no banner.
+137. DONE (2026-11-23): a small win glows once and stays quiet. The same check: 1.5 times the stake gives one `fx-win`, no banner. The first
+    version counted the view's mutation records and read two glows for one add; the check now counts the real `add` calls to the view's class list.
+138. DONE (2026-11-23): quiet toasts silence the achievement chime. `tools/playtest/quietchime.cjs`: a first round unlocks two achievements; with
+    quiet toasts off that gives two toasts and two chimes, with them on none of either.
+
+139. DONE (2026-11-23): the daily claim plays one coin shower. `tools/playtest/dailycoins.cjs` seeds an old claim date and an empty purse (a fresh
+    profile has already collected today), clicks COLLECT once, and counts one `coins` call; the button is gone afterwards. The click is
+    dispatched from the page: a pointer click timed out in Playwright's stability wait, while the element is on top at its centre (checked),
+    so this is the test's wait, not a covered button.
 
 ## Changes to goal
 
