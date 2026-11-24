@@ -28,6 +28,14 @@ open for anyone to check later, but they no longer block work.
 - [ ] New synthesized effects in `js/audio.js`: `flip`, `tick`, `bust`, `cashout`, `scratch`. Check they are audible, not too loud,
       and not harsh. Sound is on by default now: the first tap starts the music, and M turns it off and on.
 - [ ] Music tracks on the new table games (Dragon Tiger, Chuck-a-luck, Horse Race use the lounge or gem track).
+- [ ] New music loops, one per game family: Dice Rally (two-, three- and six-dice rolls), Heads or Tails (coin games), Card Room (the
+      other card games), Hold and Win (the vault bonus), Seven Chorale (the sins). Check each suits its game and sits with the sound effects
+      without fighting them. The gains were set from measured levels, not by ear.
+- [ ] Hold & Win payout: one coin rattle plays when the bonus ends, and the bonus entry keeps the game's own fanfare (no doubled sound).
+- [ ] Results on the arcade games: a win, loss or bust lights the game view, and the lottery miss, the marble race loss and the bust
+      sounds are not harsh.
+- [ ] Memory match (the chime and the glow on a matched pair), Gem Stack (a block that lands glows as a win) and Gem Swap (a valid match
+      glows as a win): the glow is not too strong or too long on a phone.
 
 ## Motion (nobody has watched)
 
