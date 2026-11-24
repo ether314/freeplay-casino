@@ -89,6 +89,8 @@ import * as rollFlip from './games/rollflip.js';
 import * as rollFlipBoost from './games/rollflip-boost.js';
 import * as twoBag from './games/twobag.js';
 import * as twoBagBoost from './games/twobag-boost.js';
+import * as sixAgain from './games/sixagain.js';
+import * as sixAgainBoost from './games/sixagain-boost.js';
 import * as fivecard from './games/fivecard.js';
 import * as fivecardBoost from './games/fivecard-boost.js';
 import * as pickbox from './games/pickbox.js';
@@ -291,6 +293,8 @@ const GAMES = [
   { id: 'rollflipboost', name: 'Roll and Flip Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a die sets the coin count · 102% return', mod: rollFlipBoost, art: lobby.artDice },
   { id: 'twobag', name: 'Two From the Bag', cat: 'table', blurb: 'Six balls, two red · none, one or both red · 96% return', mod: twoBag, art: lobby.artCoinFlip },
   { id: 'twobagboost', name: 'Two From the Bag Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six balls, two red · 102% return', mod: twoBagBoost, art: lobby.artCoinFlip },
+  { id: 'sixagain', name: 'Six Again', cat: 'table', blurb: 'A six rolls again · reach 10 or stay under · 96% return', mod: sixAgain, art: lobby.artDice },
+  { id: 'sixagainboost', name: 'Six Again Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a six rolls again · reach 10 · 102% return', mod: sixAgainBoost, art: lobby.artDice },
   { id: 'roulette', name: 'European Roulette', cat: 'table', blurb: 'Single zero · all the classic bets', mod: roulette, art: lobby.artRoulette },
   { id: 'rouletteboost', name: 'European Roulette Boost', cat: 'bonus', blurb: 'Player-favored · single zero · 102% return', mod: rouletteBoost, art: lobby.artRoulette },
   { id: 'dice', name: 'Dice Roll', cat: 'table', blurb: 'Pick your odds · 1 to 100 · 96% return', mod: dice, art: lobby.artDice },
@@ -584,6 +588,8 @@ TRACK_FOR.rollflip = 'lounge';
 TRACK_FOR.rollflipboost = 'lounge';
 TRACK_FOR.twobag = 'lounge';
 TRACK_FOR.twobagboost = 'lounge';
+TRACK_FOR.sixagain = 'lounge';
+TRACK_FOR.sixagainboost = 'lounge';
 TRACK_FOR.gemswap = 'gem';
 TRACK_FOR.penalty = 'vault';
 TRACK_FOR.lottery = 'lounge';
