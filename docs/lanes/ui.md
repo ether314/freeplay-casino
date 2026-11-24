@@ -129,13 +129,23 @@ Review cursor: chuckaluck
 
 ## Section 18 backlog (2026-11-24: the copy and the small type on phones; take them in order)
 
-1. **Small caps on the lobby labels at 320 px.** Check: the Cinzel labels ("MEMBERS' SALON", "TODAY'S FEATURE", the filter chips) are at
-   least 11 px at 320 px (the phone rule for `.hero-eyebrow` is 10 px today; measured) and each fits on one line, or wraps to a
-   balanced pair without a lone word.
-2. **Balance and bet numbers in Cinzel.** Check: the ₿ amounts in the top bar and on the bet line render at a size that reads at a
-   glance at 320 px (at least 16 px) and do not clip (measured with scrollWidth against clientWidth).
-3. **The sound panel's text.** Check: the "Music" and "Sound effects" labels and the volume readout are at least 12 px at 320 px, and
-   the panel stays inside the screen at 320 px (measured).
+1. **Small caps on the lobby labels at 320 px.** DONE 2026-11-24: the eyebrow was 10 px at 390 px (a later phone rule), now 11 px on
+   one line at 390 px and two balanced lines at 320 px. "The Gaming Floor" was left with "Floor" alone at 320 px; it is 22 px and
+   one line at 360 px and below. The labels are 12 px; the filter chips are one line each (44 px). `css/app.css`.
+2. **Balance and bet numbers in Cinzel.** DONE 2026-11-24: at 320 px the top-bar balance is 16 px and the bet is 24 px; neither clips
+   (scrollWidth against clientWidth). No change.
+3. **The sound panel's text.** DONE 2026-11-24: the panel (opened from "...") is inside the 320 px screen (12 to 308 px); its labels
+   are 14 px and its note 13 px. No change.
+
+## Section 19 backlog (2026-11-24: tablet, the progress card and the game stages; take them in order)
+
+1. **The hero at 768 px.** The hero is two columns (`grid-template-columns: 1fr 310px`) down to the container breakpoint. Check: at
+   768 px the hero text column is at least 300 px wide and its lede keeps 45 to 75 characters per line (measured), and the daily card
+   beside it does not squeeze its button below 44 px.
+2. **The progress card's buttons at 320 px.** Check: "Achievements, chip history and settings" and "Arcade: every mini-game and what
+   to try next" end their last lines with at least two words (the Range measure), and each is at least 44 px tall.
+3. **The game stage plaques at 320 px.** Check: on Gem Rush and Vault Rush Boost 3D, the title plaque does not cover the top row of
+   symbols (boxes measured: the plaque's bottom edge is above the reels' top edge, or the overlap is the designed overlap of the frame).
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -152,6 +162,7 @@ Review cursor: chuckaluck
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 18 done: the hero eyebrow is 11 px at 390 px (was 10); "The Gaming Floor" is one line at 360 px and below ("Floor" was alone at 320 px); balance and bet numerals and the sound panel measured clean at 320 px. Layout audit clean on 237 game screens and the lobby. Section 19 written (tablet hero, the progress card's buttons, the game stage plaques).
 - 2026-11-24: Section 17 done: the info panels line up in every row at 1280 px; the filter chip's focus ring is now a white 2px ring at a 3px offset (an older rule later in `css/app.css` had overridden the first attempt). Layout audit clean on 236 game screens and the lobby. Section 18 written (small caps, balance numerals, the sound panel at 320 px).
 - 2026-11-23: Keyboard at 1440 px clean (237 screens; section 16 item 1, done). Section 16 done; section 17 written.
 - 2026-11-24: Section 17 item 1 done: the audit now checks the lobby's tap targets at 320 and 390 px (it had none). It found the Today's pick link at 20 to 39 px, now 44 px. Negative control confirmed. Layout audit clean on 235 game screens and the lobby.
