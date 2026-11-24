@@ -38,6 +38,9 @@ const steps = [
   { name: 'bulb-ring', script: '../playtest/bulb-ring.cjs', args: [] }, // the Gem Rush bulb ring (tools/playtest): about a minute, and it runs on the quick run too
   ...(quick ? [] : [{ name: 'fingerprint', script: 'fingerprint.cjs', args: ['--check'], soft: true }]), // takes about 3 minutes; moved routes are listed, and are a prompt to look, not a failure
   { name: 'sharpness', script: 'check-sharpness.cjs', args: quick ? ['-'] : [] }, // about 2 minutes for every route
+  // the 3D tables at a device pixel ratio of 3: four are sharp, and three (358 px, about 1.0 to 1.15 million device px at 3x) stay at 2x on purpose (js/three-kit.js),
+  // so this is a note that names them, never a failure (art lane)
+  { name: 'sharp-3x', script: 'check-sharpness.cjs', args: ['--dpr=3', '--width=390', 'roulette', 'blackjack', 'rouletteboost', 'gem3d'], soft: true },
   ...(quick ? [] : [{ name: 'boards', script: 'check-boards.cjs', args: ['--strict'], soft: true }]), // about 5 minutes; bare boards are listed as a note, and do not fail the run
   { name: 'weight', script: 'weight.cjs', args: ['--wait=3500', WEIGHT_BUDGET, ...WEIGHT_ROUTES] },
   // the lobby on a 3x phone loads the 3x copies (the sprites at 384 px, the velvet at 1024 px for 2.5x and up): 1,849 KB on 2026-11-24, so the limit is about 10% above that (art lane)
