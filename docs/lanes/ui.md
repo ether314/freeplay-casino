@@ -464,6 +464,18 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    rectangles) and whether it is clipped (`scrollHeight` above `clientHeight`). Any tile with three or more lines, or a clipped title, is printed; a
    fix is a rule in `css/app.css` if it is a few pixels. The counts are written here.
 
+## Section 103 backlog (2026-11-24: three checks the lane has not run: the lobby search placeholder and the filter chips at 320 px, and the dialogs on the smallest portrait phone, 320 by 568 px; take them in order)
+
+1. **The lobby search placeholder fits at 320 px.** Check, as written: at 320 px the search box's placeholder text is measured against the box's
+   content width (the text width from a canvas measure with the same font, against the input's `clientWidth` less its padding). A placeholder that
+   would be cut is printed; a fix is a rule in `css/app.css`, and the count is written here before and after.
+2. **The filter chips at 320 px.** Check, as written: a script at 320 px counts the lobby's filter chips whose text takes two lines or is clipped
+   (`scrollWidth` above `clientWidth`), and the chips whose right edge is past the row. Any clipped chip is fixed in `css/app.css`; a two-line chip is
+   recorded, not changed, unless it is clipped.
+3. **The dialogs on the smallest portrait phone, 320 by 568 px.** Check, as written: "Your numbers" and each Paytable are opened at 320 by 568 px, and
+   their Close button is checked for reach by scrolling the dialog into view (the same test as `landscape-check.cjs`). Any dialog whose Close cannot be
+   reached is printed and recorded; a fix is a few pixels in `css/app.css`.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -872,6 +884,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 102 closed (shipped as 3dd587f). Section 103 written (lobby search placeholder, filter chips, and dialogs at 320 by 568). Starting item 1.
 - 2026-11-24: Section 102 done: logo names (no change: the hidden headings carry them); PLAY spacing (no change: the PLAY line sits beside the blurb); lobby titles at 320 px: 9 three-line titles to 1 (a 15px title under 360 px). Full audit running after the title rule.
 - 2026-11-24: Section 101 closed. Section 102 written (logo alt text; the lobby tile PLAY spacing; lobby title lines at 320 px). Starting item 1.
 - 2026-11-24: Section 101: the compact top bar was measured first and not made (the Roll is 886 px down, so a 50 px bar saving cannot bring it in); the lobby at landscape sizes measured (first tile at 1104 px, no sideways scroll); the phone-held-sideways person check is an unchecked REVIEW.md line. No open landscape items remain in the lane; section 102 next.
