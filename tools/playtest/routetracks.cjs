@@ -10,12 +10,9 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
 const JOBS = Number(process.env.ROUTE_JOBS || 8);
 const LOUNGE = 'Velvet Table';
-// the routes that may stay on the lounge loop, each with its reason (item 177). A route that starts Velvet Table and is not here fails
-// the sweep, so a new route must get a family or be added here with its reason.
-const DECIDED_LOUNGE = {
-  twobag: 'Two From the Bag: a draw of six balls, not coins, dice or cards; no family fits a table draw',
-  twobagboost: 'the boost of Two From the Bag',
-};
+// the routes that may stay on the lounge loop, each with its reason (item 177). None now (items 177 to 180 gave every route a loop):
+// a route that starts Velvet Table fails the sweep, so a new route must get a family or be added here with its reason.
+const DECIDED_LOUNGE = {};
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
