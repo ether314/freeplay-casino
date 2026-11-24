@@ -74,9 +74,6 @@ Each item is one cycle and names the check that proves it.
       seeded week plays summing to 4 show that heading; a fresh week shows "This week (0)".
 - [ ] **Dash for no plays this week.** A row's This week cell reads "—" when the game has no plays this week, not "0". Check:
       an unplayed game's This week cell reads "—"; a game with three plays reads "3".
-- [ ] **The result overlay names the pick bonus.** When a game played today's pick pays its bonus, the result line adds
-      "Today's pick: +10 XP." Check: the Stack Tower result for a pick play that drops off target shows that line; a second play
-      of the same day does not.
 - [ ] **The pick note on Gem Pairs' and Quick Draw's results.** Their result lines add `pickNote(r)` from `js/minigames/frame.js`,
       as Stack Tower's does. Check: with the clock set to a day Gem Pairs is the pick, a perfect run's result reads "Today's
       pick: +10 XP."; the same for Quick Draw on its day.
@@ -167,6 +164,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Resumed after the owner's pause ("keep going"); usage figures not visible to this session, recorded here per the rule.
+
+- The result overlay names the pick bonus: "Today's pick: +10 XP." once after a pick play (`js/minigames/frame.js`, `takePickXp` in `js/store.js`). Checked by `features.cjs` (pickoverlay)
 - The pick bonus on the result: Stack Tower's result names "Today's pick: +10 XP." on the day it is the pick
   (`pickNote` in `js/minigames/frame.js`, used in `js/minigames/stack.js`). The other games' results are not changed yet
   (a follow-up if wanted). Checked by `features.cjs` (stackpick) and the layout audit (clean, 273 screens and the lobby).
