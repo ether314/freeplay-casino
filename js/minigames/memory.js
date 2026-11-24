@@ -34,7 +34,9 @@ export function mount(root, ctx) {
   fr.time.textContent = '';
 
   const grid = h('div', { class: 'gp-grid' });
-  fr.board.append(grid);
+  // The attempts so far, beside the score, so the cost of each extra attempt shows.
+  const attemptsLine = h('p', { class: 'gp-attempts muted small', 'aria-live': 'polite', text: '' });
+  fr.board.append(attemptsLine, grid);
 
   let cards = [];
   let open = [];
@@ -54,6 +56,7 @@ export function mount(root, ctx) {
     if (open.length < 2) return;
     attempts += 1;
     fr.score.textContent = String(scoreFor(attempts));
+    attemptsLine.textContent = `${attempts} ${attempts === 1 ? 'attempt' : 'attempts'}`;
     busy = true;
     const [a, b] = open;
     if (a.sym === b.sym) {
@@ -101,6 +104,8 @@ export function mount(root, ctx) {
     deal();
     fr.hide();
     fr.score.textContent = String(scoreFor(0));
+    attempts = 0;
+    attemptsLine.textContent = '';
     running = true;
   }
 

@@ -928,6 +928,22 @@ const scenarios = {
     t.check('with the unplayed filter on it says "7 of 9 mini-games"', ((await line()) || '').trim() === '7 of 9 mini-games', await line());
   },
 
+  async gpattempts(t) {
+    // The Gem Pairs board shows the attempts so far: one wrong pair turned over reads "1 attempt".
+    const page = await t.page();
+    await open(page, t.base, '#/memory');
+    await start(page);
+    await page.waitForTimeout(200);
+    const srcs = await page.locator('.gp-card .gp-front img').evaluateAll((els) => els.map((e) => e.getAttribute('src')));
+    const a = 0;
+    const b = srcs.findIndex((x) => x !== srcs[a]);
+    const cards = page.locator('.gp-card');
+    await cards.nth(a).click({ force: true });
+    await cards.nth(b).click({ force: true });
+    await page.waitForTimeout(700);
+    t.check('one wrong pair reads "1 attempt"', ((await page.locator('.gp-attempts').textContent()) || '').trim() === '1 attempt', await page.locator('.gp-attempts').textContent());
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
