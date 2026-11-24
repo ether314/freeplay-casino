@@ -43,6 +43,7 @@ import * as hiloBoost from './games/hilo-boost.js';
 import * as scratch from './games/scratch.js';
 import * as scratchBoost from './games/scratch-boost.js';
 import * as plinko from './games/plinko.js';
+import * as plinkoBoost from './games/plinko-boost.js';
 import * as mines from './games/mines.js';
 import * as keno from './games/keno.js';
 import * as slotsBoost from './games/slots-boost.js';
@@ -267,6 +268,7 @@ const GAMES = [
   { id: 'scratch', name: 'Scratch Card', cat: 'table', blurb: 'Scratch three of a kind · 96% return', mod: scratch, art: lobby.artScratch },
   { id: 'scratchboost', name: 'Scratch Card Boost', cat: 'bonus', blurb: 'Player-favored · scratch three of a kind · 102% return', mod: scratchBoost, art: lobby.artScratch },
   { id: 'plinko', name: 'Plinko', cat: 'table', blurb: 'Drop a ball · nine bins · 96% return', mod: plinko, art: lobby.artPlinko },
+  { id: 'plinkoboost', name: 'Plinko Boost', cat: 'bonus', blurb: 'Player-favored · drop a ball · nine bins · 102% return', mod: plinkoBoost, art: lobby.artPlinko },
   { id: 'mines', name: 'Mines', cat: 'table', blurb: 'Reveal safe cells · cash out any time · 96% return', mod: mines, art: lobby.artMines },
   { id: 'keno', name: 'Keno', cat: 'table', blurb: 'Pick 10 of 80 · 96% return', mod: keno, art: lobby.artKeno },
   { id: 'dragontiger', name: 'Dragon Tiger', cat: 'table', blurb: 'Higher card wins · ties return half · 96% return', mod: dragonTiger, art: lobby.artDragonTiger },
@@ -487,7 +489,7 @@ const GAMES = [
   { id: 'memory', name: 'Gem Pairs', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · find the pairs · points and XP only', mod: memory, art: memory.art },
 ];
 
-const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', dice: 'lounge', crash: 'gem', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault', hilo: 'lounge', scratch: 'vault', plinko: 'gem', mines: 'lounge', keno: 'gem', slotsboost: 'gem', vaultboost: 'vault' };
+const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', dice: 'lounge', crash: 'gem', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault', hilo: 'lounge', scratch: 'vault', plinko: 'gem', plinkoboost: 'gem', mines: 'lounge', keno: 'gem', slotsboost: 'gem', vaultboost: 'vault' };
 TRACK_FOR.hiloboost = 'lounge';
 for (const sin of SINS) TRACK_FOR[sin.id] = 'sins';
 TRACK_FOR.girls = 'gem';

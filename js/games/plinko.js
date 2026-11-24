@@ -8,18 +8,11 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { ROWS, MULTS } from './plinko-math.js';
 
-export const ROWS = 8;
-export const MULTS = [6.08, 2.0, 1.1, 1.0, 0.4, 1.0, 1.1, 2.0, 6.08];
-export const RTP = MULTS.reduce((a, m, k) => a + (binom(ROWS, k) / 2 ** ROWS) * m, 0);
 const CHIPS = [100, 500, 1000, 5000];
 const DROP_MS = 2600;
 
-function binom(n, k) {
-  let r = 1;
-  for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i;
-  return r;
-}
 
 /** The left/right decisions for one drop that lands in bin k (k of the 8 pegs send the ball right). */
 export function pathFor(k) {
@@ -42,7 +35,7 @@ export const binFor = (draw) => {
 
 const COLS = 9;
 const PEG_GAP = 40; // peg spacing equals bin width, so the ball's column matches its bin
-function buildBoard() {
+function buildBoard(mults) {
   const W = 360;
   const H = 300;
   const svg = s('svg', { class: 'pl-board', viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
@@ -56,7 +49,7 @@ function buildBoard() {
   }
   svg.append(...pegs);
   const binW = W / COLS;
-  const bins = MULTS.map((m, k) => {
+  const bins = mults.map((m, k) => {
     const hue = m >= 5 ? '#ff4fa3' : m >= 2 ? '#f0a516' : m >= 1 ? '#1fa874' : '#2a1648';
     const g = s('g', {});
     g.append(s('rect', { x: k * binW + 2, y: H - 34, width: binW - 4, height: 30, rx: 6, fill: hue, stroke: '#d9b25a', 'stroke-width': 1 }));
@@ -81,11 +74,22 @@ function buildBoard() {
   return { svg, ball, binW, bins, ballX, W, H };
 }
 
+/** The base game: the edge bins pay 6.08×, the centre 0.4×, a 96% return. */
 export function mount(root, ctx) {
+  return mountPlinko(root, ctx, {
+    mults: MULTS,
+    title: 'Plinko',
+    subtitle: '9 bins · 96% return',
+    note: 'Each peg sends the ball left or right at random, so the middle bins are the most likely. The edge bins pay 6.08× and the centre pays 0.4×. The return is 96% on average.',
+  });
+}
+
+/** Shared by Plinko (96%) and its player-favored variant: same pegs and bins, different multipliers and labels. */
+export function mountPlinko(root, ctx, { mults, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
-  const board = buildBoard();
+  const board = buildBoard(mults);
   const offSpace = onSpace(() => drop());
   const message = h('div', { class: 'dice-message', text: 'Pick a stake and drop a ball.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
@@ -145,7 +149,7 @@ export function mount(root, ctx) {
     ball.setAttribute('cy', H - 46);
     board.bins.forEach((g, k) => g.classList.toggle('hit', k === bin));
 
-    const m = MULTS[bin];
+    const m = mults[bin];
     const ret = Math.round(stake * m); // exact whole cents by design; round removes float noise
     if (ret > 0) store.payout(ret);
     store.finishRound();
@@ -181,10 +185,10 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game plinko' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Plinko' }), h('span', { class: 'muted small', text: '9 bins · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'pl-screen' }, board.svg, message, lastRow),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dropBtn)),
-      h('p', { class: 'hint', text: 'Each peg sends the ball left or right at random, so the middle bins are the most likely. The edge bins pay 6.08× and the centre pays 0.4×. The return is 96% on average.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
