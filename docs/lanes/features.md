@@ -54,8 +54,6 @@ Each item is one cycle and names the check that proves it.
       shows "6 of 7 days"; 30 unlocks the second.
 - [ ] **Last five cell links to the chart of scores.** The Last five cell's scores link to the game's own screen. Check: each
       score in the whack row is a link to `#/whack`.
-- [ ] **Chest range on the Arcade page.** The Arcade page's header names what a chest pays: "Daily chests pay 10 to 50 XP."
-      Check: the Arcade page line reads that range from the store's constants.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -122,6 +120,8 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Chest range on the Arcade page: "Daily chests pay 10 to 50 XP." in the Arcade header, read from the store's limits
+  (`js/features/arcade.js`). Checked by `features.cjs` (arcadechest)
 - Days on the lobby card: "12 days on the floor." in the progress block (`floorLine` in `js/features/progress.js`).
   Checked by `features.cjs` (floorcard) and the layout audit (clean, 259 game screens and the lobby). Full check: 434 checks pass.
 - Arcade table sort by this week's plays: a This week column, sorted by the week's plays (most first, then fewest)
