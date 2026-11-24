@@ -1,4 +1,4 @@
-// Cherry Scatter Boost: the Cherry Scatter rule with player-favoured pays: three cherries 1.6x, four 3.2x, five 12.8x and six
+// Cherry Scatter Boost: the Cherry Scatter rule with player-favored pays: three cherries 1.6x, four 3.2x, five 12.8x and six
 // 68.6x the stake, for a 101.99% return (tools/simulate-cherryscatter.mjs).
 import { mountCherryScatter } from './cherryscatter.js';
 import { BOOST_PAY } from './cherryscatter-math.js';

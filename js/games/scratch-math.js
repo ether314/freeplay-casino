@@ -1,6 +1,6 @@
 // Scratch Card: buy a card and scratch a 3×3 grid. The prize tier is drawn when you buy. Tier weights are out of 1000; each tier's
 // mult is the total returned per stake (0 = a losing card). The base prizes add up to 96%: 0.707×0 + 0.180×1.5 + 0.080×3 +
-// 0.030×10 + 0.003×50 = 0.96. Player-favoured variant: 1.58, 3.21, 10.65 and 53.1, which add up to exactly 102%
+// 0.030×10 + 0.003×50 = 0.96. Player-favored variant: 1.58, 3.21, 10.65 and 53.1, which add up to exactly 102%
 // (0.180×1.58 + 0.080×3.21 + 0.030×10.65 + 0.003×53.1 = 1.02). Pure functions only.
 export const TIERS = [
   { weight: 707, mult: 0, symbol: null },

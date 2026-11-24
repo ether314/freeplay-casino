@@ -2,7 +2,7 @@
 // Matching faces lose. Two of the four equally likely outcomes win, so the return is 2/4 × 1.92 = 96%. Pure functions only, so
 // tools/simulate-mixedcoins.mjs can enumerate all four outcomes.
 export const PAY = 0.92;
-// Player-favoured variant: 1.04:1 profit, for a 102.00% return, exact.
+// Player-favored variant: 1.04:1 profit, for a 102.00% return, exact.
 export const BOOST_PAY = 1.04;
 
 /** True when the two coins differ (heads encoded as true). */

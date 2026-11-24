@@ -2,7 +2,7 @@
 // comes back too). Anything else loses. Four of the 52 cards are aces. Pure functions only, so tools/simulate-aces5.mjs can
 // enumerate all 2,598,960 five-card hands.
 export const BOOST_PAY = { 2: 19.15, 3: 106.15, 4: 1590.91 };
-// Player-favoured variant: each pay is close to one scale factor (1.0606 on each 1 + pay). 19.15, 106.15 and 1590.91 are the
+// Player-favored variant: each pay is close to one scale factor (1.0606 on each 1 + pay). 19.15, 106.15 and 1590.91 are the
 // two-decimal pays closest to 102% within 0.03 of that scale: (103,776 × 20.15 + 4,512 × 107.15 + 48 × 1591.91) / 2,598,960 = 102.0008%.
 export const PAY = { 2: 18, 3: 100, 4: 1500 };
 

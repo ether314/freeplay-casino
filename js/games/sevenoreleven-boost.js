@@ -1,4 +1,4 @@
-// Seven or Eleven Boost: the Seven or Eleven rule with a player-favoured pay: 3.59:1 profit, for a 102.00% return, exact (tools/simulate-sevenoreleven.mjs).
+// Seven or Eleven Boost: the Seven or Eleven rule with a player-favored pay: 3.59:1 profit, for a 102.00% return, exact (tools/simulate-sevenoreleven.mjs).
 import { mountSevenorEleven } from './sevenoreleven.js';
 import { BOOST_PAY } from './sevenoreleven-math.js';
 

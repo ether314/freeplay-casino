@@ -2,7 +2,7 @@
 // cannot share both). Pays 2.26:1 (the stake back too); otherwise the stake is lost. Pure functions only, so
 // tools/simulate-twinorsuit.mjs can enumerate every ordered pair.
 export const BOOST_PAY = 2.47;
-// Player-favoured variant: 2.47 is the closest two-decimal pay to 102% (1.02 × 2652 ÷ 780 − 1 = 2.468), so the return is 102.0588%.
+// Player-favored variant: 2.47 is the closest two-decimal pay to 102% (1.02 × 2652 ÷ 780 − 1 = 2.468), so the return is 102.0588%.
 export const PAY = 2.26;
 
 /** True when the two cards share a rank or a suit. */

@@ -23,7 +23,7 @@ export function mount(root, ctx) {
   });
 }
 
-/** Shared by Ace Hunt (96%) and its player-favoured variant: same coins and rule, different pay and labels. */
+/** Shared by Ace Hunt (96%) and its player-favored variant: same coins and rule, different pay and labels. */
 export function mountAceHunt(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;

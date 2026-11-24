@@ -2,7 +2,7 @@
 // One of the six faces matches, so the return is 1/6 × 5.76 = 96%. Pure functions only, so tools/simulate-facepick.mjs can enumerate
 // every pick against every roll.
 export const PAY = 4.76;
-// Player-favoured: 5.12:1 returns 1/6 × 6.12 = 102%.
+// Player-favored: 5.12:1 returns 1/6 × 6.12 = 102%.
 export const BOOST_PAY = 5.12;
 
 /** True when the rolled face equals the picked face. */

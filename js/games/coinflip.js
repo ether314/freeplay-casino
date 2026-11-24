@@ -1,4 +1,4 @@
-// Coin Flip: call heads or tails. A right call pays 2.04× the stake, a 102% return (player-favoured).
+// Coin Flip: call heads or tails. A right call pays 2.04× the stake, a 102% return (player-favored).
 // Stakes are whole multiples of ₿1.00, so the payout stays a whole number of cents.
 import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
@@ -123,7 +123,7 @@ export function mount(root, ctx) {
         chipRow,
         h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), flipBtn),
       ),
-      h('p', { class: 'hint', text: 'Player-favoured: a right call returns 102% of the stake on average, so over time the house pays back more than it takes. Every flip is random from your browser’s crypto RNG. Limits still apply.' }),
+      h('p', { class: 'hint', text: 'Player-favored: a right call returns 102% of the stake on average, so over time the house pays back more than it takes. Every flip is random from your browser’s crypto RNG. Limits still apply.' }),
     ),
   );
   return {

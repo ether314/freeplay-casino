@@ -1,4 +1,4 @@
-// Small Doubles Boost: the Small Doubles rule with a player-favoured pay: 11.24:1 profit, for a 102.00% return, exact (tools/simulate-smalldoubles.mjs).
+// Small Doubles Boost: the Small Doubles rule with a player-favored pay: 11.24:1 profit, for a 102.00% return, exact (tools/simulate-smalldoubles.mjs).
 import { mountSmallDoubles } from './smalldoubles.js';
 import { BOOST_PAY } from './smalldoubles-math.js';
 

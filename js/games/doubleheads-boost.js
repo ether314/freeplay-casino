@@ -1,4 +1,4 @@
-// Double Heads Boost: the Double Heads rule with a player-favoured pay: 3.08:1 profit, for a 102.00% return, exact (tools/simulate-doubleheads.mjs).
+// Double Heads Boost: the Double Heads rule with a player-favored pay: 3.08:1 profit, for a 102.00% return, exact (tools/simulate-doubleheads.mjs).
 import { mountDoubleHeads } from './doubleheads.js';
 import { BOOST_PAY } from './doubleheads-math.js';
 

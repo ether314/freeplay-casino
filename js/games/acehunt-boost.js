@@ -1,4 +1,4 @@
-// Ace Hunt Boost: the Ace Hunt rule with a player-favoured pay: 12.26:1 profit, for a 102.00% return, exact (tools/simulate-acehunt.mjs).
+// Ace Hunt Boost: the Ace Hunt rule with a player-favored pay: 12.26:1 profit, for a 102.00% return, exact (tools/simulate-acehunt.mjs).
 import { mountAceHunt } from './acehunt.js';
 import { BOOST_PAY } from './acehunt-math.js';
 

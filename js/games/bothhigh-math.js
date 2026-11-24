@@ -4,7 +4,7 @@
 import { isTop } from './topcard-math.js';
 
 export const PAY = 9.6;
-// Player-favoured variant: 10.27:1 profit, for a 102.00% return, exact.
+// Player-favored variant: 10.27:1 profit, for a 102.00% return, exact.
 export const BOOST_PAY = 10.27;
 
 /** True when both cards have a value of 10 or more. */

@@ -1,4 +1,4 @@
-// Odd Total Boost: the Odd Total rule with a player-favoured pay: 1.04:1 profit, for a 102.00% return, exact (tools/simulate-oddtotal.mjs).
+// Odd Total Boost: the Odd Total rule with a player-favored pay: 1.04:1 profit, for a 102.00% return, exact (tools/simulate-oddtotal.mjs).
 import { mountOddTotal } from './oddtotal.js';
 import { BOOST_PAY } from './oddtotal-math.js';
 
