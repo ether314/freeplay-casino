@@ -632,8 +632,10 @@ async function keyboard(browser, base) {
 const CENTRE_EXEMPT = {};
 const CENTRE_SELECTORS = ['.dice-panel', '.pb-grid', '.sc-grid', '.ck-screen', '.gs-screen', '.gs-hud'];
 const centreOf = (selectors) => {
-  const ref = document.querySelector('.game .bj-panel');
-  if (!ref) return { ref: false, off: [] };
+  // the controls under the stage; a screen without them is measured against its game column (the section's own box, which holds the title row)
+  const ref = document.querySelector('.game .bj-panel') || document.querySelector('section.game');
+  if (!ref) return { ref: false, off: [], fallback: false };
+  const fallback = !document.querySelector('.game .bj-panel');
   const rb = ref.getBoundingClientRect();
   const rc = (rb.left + rb.right) / 2;
   const off = [];
@@ -645,12 +647,13 @@ const centreOf = (selectors) => {
     const cx = (b.left + b.right) / 2;
     if (Math.abs(cx - rc) > 24) off.push(`${s} centre ${Math.round(cx)}, controls ${Math.round(rc)}`);
   }
-  return { ref: true, off };
+  return { ref: true, off, fallback };
 };
 async function centre(browser, base) {
   const findings = [];
   let screens = 0;
   let noRef = 0;
+  let fallbacks = 0;
   const probe = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   let ids = await gameIds(probe, base);
   await probe.close();
@@ -665,10 +668,11 @@ async function centre(browser, base) {
     const r = await page.evaluate(centreOf, CENTRE_SELECTORS);
     screens++;
     if (!r.ref) { noRef++; return; }
+    if (r.fallback) fallbacks++;
     if (CENTRE_EXEMPT[id] || !r.off.length) return;
     findings.push(`centre   ${id.padEnd(24)} ${r.off.join('; ')}`);
   });
-  return { findings, screens, noRef };
+  return { findings, screens, noRef, fallbacks };
 }
 
 server.listen(0, '127.0.0.1', async () => {
@@ -702,9 +706,9 @@ server.listen(0, '127.0.0.1', async () => {
       code = findings.length ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else if (mode === 'centre') {
-      const { findings, screens, noRef } = await centre(browser, base);
+      const { findings, screens, noRef, fallbacks } = await centre(browser, base);
       const lines = [...findings].sort();
-      lines.push(findings.length ? `CENTRE: ${findings.length} stage(s) off-centre on ${screens} screens` : `CENTRE: clean (${screens} screens at 1280 px, ${noRef} without a controls block to measure against)`);
+      lines.push(findings.length ? `CENTRE: ${findings.length} stage(s) off-centre on ${screens} screens` : `CENTRE: clean (${screens} screens at 1280 px; ${screens - noRef - fallbacks} against their controls, ${fallbacks} against their game column, ${noRef} with no stage to measure)`);
       lines.forEach((l) => console.log(l));
       code = findings.length ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
