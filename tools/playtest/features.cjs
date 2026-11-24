@@ -893,6 +893,20 @@ const scenarios = {
     t.check('claiming a met challenge adds its XP to the week', ((await met.locator('.pg-week-xp').textContent()) || '').trim() === `${paid} XP claimed from weekly challenges this week.` && paid > 0, `${paid}: ${await met.locator('.pg-week-xp').textContent()}`);
   },
 
+  async rewardpreview(t) {
+    // A weekly row names its claim's XP before the goal is met ("Claim 40 XP when met") and drops "when met" once it is.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, xpClaimed: 0, games: [], plays: {}, claimed: [] } } });
+    await open(page, t.base, '#/progress');
+    const btn = page.locator('.pg-weekly-claim').first();
+    const before = ((await btn.textContent()) || '').trim();
+    t.check('before the goal, the button says it pays on being met', /^Claim \d+ XP when met$/.test(before), before);
+    const met = await t.page({ seed: { week: { start: W.weekStart(), rounds: 1000, payouts: 1000, wagered: 10000000, xpClaimed: 0, games: [], plays: {}, claimed: [] } } });
+    await open(met, t.base, '#/progress');
+    const after = ((await met.locator('.pg-weekly-claim').first().textContent()) || '').trim();
+    t.check('once met, the button says Claim N XP', /^Claim \d+ XP$/.test(after), after);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1778,6 +1792,14 @@ const scenarios = {
     const four = await t.page({ seed: { week: { start, rounds: 0, payouts: 0, wagered: 0, games: [], claimed: [], chests: 4 } } });
     await open(four, t.base, '#/progress');
     t.check('four chests do not, and the page shows 4 of 5 chests', !((await state(four)).achievements || {})['chest-week'] && ((await four.locator('.pg-achs').textContent()) || '').includes('4 of 5 chests'));
+  },
+
+  async arcadegroup(t) {
+    // The Arcade page gives the arcade achievements' count, the same count as the Progress page's Arcade group.
+    const page = await t.page({ seed: { achievements: { 'whack-30': 1700000000000, 'stack-10': 1700000000000, 'catch-150': 1700000000000 } } });
+    await open(page, t.base, '#/arcade');
+    const text = ((await page.locator('.arcade-group').textContent()) || '').trim();
+    t.check('three arcade unlocks show "Arcade 3 of 15 achievements."', text === 'Arcade 3 of 15 achievements.', text);
   },
 
   async dailybonus(t) {

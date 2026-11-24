@@ -46,6 +46,8 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and p
 
 ## Checks index (run from the repo root)
 
+One command runs the 23 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
 | Script | Command | What it proves | Time |
@@ -67,6 +69,8 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `roundglow.cjs` | `node tools/playtest/roundglow.cjs` | a push shows no glow or banner; a loss glows the view once; a small win glows once and no banner | about 15 s |
 | `dailycoins.cjs` | `node tools/playtest/dailycoins.cjs` | the daily tokens COLLECT plays one coin shower and the button goes | about 10 s |
 | `quietchime.cjs` | `node tools/playtest/quietchime.cjs` | with quiet toasts on, an achievement unlock plays no chime and shows no toast; with them off, one each | about 15 s |
+| `sfxlevels.cjs` | `node tools/playtest/sfxlevels.cjs` | each sound effect's peak level: none saturates (0.9 or more), none is silent (under 0.02) | about 40 s |
+| `controlsound.cjs` | `node tools/playtest/controlsound.cjs` | a bet amount press plays one click; the M key turns the sound off and on with one toast each | about 10 s |
 | `eqbars.cjs` | `node tools/playtest/eqbars.cjs` | the Sound button's bars move with the output level while sound is on, and hold still with it off | about 10 s |
 | `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
 | `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
@@ -659,6 +663,25 @@ Open, in order:
     profile has already collected today), clicks COLLECT once, and counts one `coins` call; the button is gone afterwards. The click is
     dispatched from the page: a pointer click timed out in Playwright's stability wait, while the element is on top at its centre (checked),
     so this is the test's wait, not a covered button.
+140. DONE (2026-11-23): no sound effect is too loud. `tools/playtest/sfxlevels.cjs` fires each of the 27 effects once with the music off and keeps the
+    peak of the level meter: all between 0.33 (`shimmer`) and 0.83 (`card`), none at 0.9 or more, none under 0.02. The loudest: card 0.83,
+    win 0.81, cashout 0.68, tension 0.67. (The meter saturates at 1, so 0.9 is a loud-but-not-clipping line; the listening review still
+    judges the sound.)
+
+141. DONE (2026-11-23): one command for the quick feel checks. `bash tools/playtest/feelall.sh` runs 21 checks (the Checks index's quick rows),
+    prints PASS or FAIL for each, and exits 1 on any failure. On the current tree: all 21 pass, in 4 minutes 19 seconds. The long checks
+    (`tracks.cjs --all` in its two halves, the batched coverage and loop sweeps) are listed in the script's header.
+142. DONE (2026-11-23): a bet amount button makes one click. `tools/playtest/controlsound.cjs`: pressing ₿5 on blackjack plays one `click` or `chip`.
+143. DONE (2026-11-23): the M key turns the sound off and on, one toast each. The same check: M gives `soundOn()` false and "Sound off"; M again gives
+    true and "Sound on".
+144. OPEN: Turbo is about twice as fast, as the README says. Time one spin on a slot route with Turbo off, and one with Turbo on (the time from the
+    Spin press to the last `stop` call). Check: the Turbo spin takes between 0.4 and 0.7 of the normal time.
+145. OPEN: the coin shower leaves no canvas behind. After a big win's coin shower and banner, the overlay canvases are gone within six seconds, and
+    the DOM returns to its count before the win. Check: a store round at 10x, then the count of canvases in the document after six seconds.
+146. OPEN: two big wins in quick succession show one banner. `winBanner` ignores a second big win within 300 ms (`lastBigAt`). Check: two store
+    rounds at 10x, 100 ms apart, give one banner and one `big` call.
+147. OPEN: the chip history records each round. A store round (bet, then win) adds a `bet` and a `win` entry to the chip ledger (`store.history`).
+    Check: after one round at 5.00 back on 7.50, the ledger's last two entries are `bet` 500 and `win` 750.
 
 ## Changes to goal
 
