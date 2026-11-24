@@ -331,7 +331,8 @@ const scenarios = {
     t.check('the same week always gives the same three', sel.weeks.every((w) => JSON.stringify(w.a) === JSON.stringify(w.b)));
     t.check('three different challenges every week, for 60 weeks', sel.weeks.every((w) => new Set(w.a).size === 3));
     const seen = new Set(sel.weeks.flatMap((w) => w.a));
-    t.check('every challenge in the pool comes up within 60 weeks', seen.size === 6, `${seen.size} of 6`);
+    const poolSize = await page.evaluate(async () => (await import('/js/features/weekly.js')).WEEKLY_POOL.length);
+    t.check('every challenge in the pool comes up within 60 weeks', seen.size === poolSize, `${seen.size} of ${poolSize}`);
 
     // 2. Reaching a goal lets you claim once: the XP is added once, the button stays claimed, and it survives a reload.
     const W = await weekly();
@@ -641,6 +642,28 @@ const scenarios = {
     t.check('exactly one row is marked, and it is the Try next game', marked.length === 1 && pick === '#/' + marked[0], JSON.stringify({ marked, pick }));
   },
 
+  async arcadeweek(t) {
+    // "Play 5 different mini-games" counts distinct games this week: a repeat adds nothing, a new game adds one, and
+    // the count survives a reload.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, minigames: ['whack', 'stack', 'memory', 'echo'], claimed: [] } } });
+    await open(page, t.base, '#/');
+    const prog = () => page.evaluate(async () => {
+      const st = await import('/js/store.js');
+      const c = { key: 'minigames', goal: 5 };
+      return st.weeklyProgress(c);
+    });
+    t.check('four different mini-games this week show 4 of 5', (await prog()).value === 4, JSON.stringify(await prog()));
+    await page.evaluate(async () => (await import('/js/store.js')).recordArcade('whack', 10, 1));
+    t.check('playing a game already played this week adds nothing', (await prog()).value === 4, JSON.stringify(await prog()));
+    await page.evaluate(async () => (await import('/js/store.js')).recordArcade('strike', 10, 1));
+    const done = await prog();
+    t.check('a fifth different mini-game completes the challenge', done.value === 5 && done.done === true, JSON.stringify(done));
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    t.check('the count survives a reload', (await prog()).value === 5, JSON.stringify(await prog()));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -945,13 +968,22 @@ const scenarios = {
 
   async firstplay(t) {
     // The first play of each mini-game adds 15 XP, once per game. A second play of the same game adds only its own XP.
+    // Today's pick pays its own 10 XP, so the games here avoid whichever one is today's pick: the check holds on any date.
+    // The score is 1, below every achievement threshold, so no unlock adds XP to the count.
     const page = await t.page({ seed: { xp: 0 } });
     await open(page, t.base, '#/');
-    const first = await page.evaluate(async () => { const m = await import('/js/store.js'); return m.recordArcade('whack', 10, 10); });
+    const ids = await page.evaluate(async () => {
+      const pick = await import('/js/features/pick.js');
+      const st = await import('/js/store.js');
+      const p = pick.dailyPickId(st.today());
+      const pickOther = (a, b) => (p === a ? b : a);
+      return { a: pickOther('whack', 'stack'), b: pickOther('catch', 'memory') };
+    });
+    const first = await page.evaluate(async (g) => { const m = await import('/js/store.js'); return m.recordArcade(g, 1, 10); }, ids.a);
     t.check('a first play adds its XP plus 15', first.first === true && first.bonus === 15 && (await state(page)).xp === 25, JSON.stringify({ first: first.first, bonus: first.bonus, xp: (await state(page)).xp }));
-    const again = await page.evaluate(async () => { const m = await import('/js/store.js'); return m.recordArcade('whack', 5, 10); });
+    const again = await page.evaluate(async (g) => { const m = await import('/js/store.js'); return m.recordArcade(g, 1, 10); }, ids.a);
     t.check('a second play of the same game gets no bonus', again.first === false && again.bonus === 0 && (await state(page)).xp === 35, JSON.stringify({ again: again.first, xp: (await state(page)).xp }));
-    const other = await page.evaluate(async () => { const m = await import('/js/store.js'); return m.recordArcade('catch', 5, 10); });
+    const other = await page.evaluate(async (g) => { const m = await import('/js/store.js'); return m.recordArcade(g, 1, 10); }, ids.b);
     t.check('another game gets its own first-play bonus', other.first === true && other.bonus === 15 && (await state(page)).xp === 60, JSON.stringify({ xp: (await state(page)).xp }));
   },
 
@@ -1045,9 +1077,14 @@ const scenarios = {
     await open(page, t.base, '#/');
     const recap = () => page.locator('.pg-recap').textContent();
     t.check('a fresh visit starts at +0 XP', /This visit: \+0 XP, 0 rounds/.test((await recap()) || ''), await recap());
-    await page.evaluate(async () => { const m = await import('/js/store.js'); m.recordArcade('whack', 5, 20); });
+    // A game that is not today's pick, so the daily pick bonus does not add to the count.
+    await page.evaluate(async () => {
+      const pick = await import('/js/features/pick.js');
+      const m = await import('/js/store.js');
+      m.recordArcade(pick.dailyPickId(m.today()) === 'catch' ? 'memory' : 'catch', 5, 20);
+    });
     await page.waitForTimeout(150);
-    // 20 XP from the play, plus the 15 first-play bonus, since this is the first play of that game.
+    // 20 XP from the play, plus the 15 first-play bonus, since this is the first play of that game (not today's pick).
     t.check('XP earned during the visit shows on the card (20 plus the first-play 15)', /This visit: \+35 XP/.test((await recap()) || ''), await recap());
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(400);

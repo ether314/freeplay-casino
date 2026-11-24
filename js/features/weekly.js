@@ -9,6 +9,7 @@ export const WEEKLY_POOL = [
   { id: 'payouts15', text: 'Collect 15 payouts', key: 'payouts', goal: 15, xp: 80 },
   { id: 'wager500', text: 'Wager $500.00 in total', key: 'wagered', goal: 50000, xp: 40 },
   { id: 'wager2000', text: 'Wager $2,000.00 in total', key: 'wagered', goal: 200000, xp: 80 },
+  { id: 'minigames5', text: 'Play 5 different mini-games', key: 'minigames', goal: 5, xp: 40 },
 ];
 
 const pad = (n) => String(n).padStart(2, '0');

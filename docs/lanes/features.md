@@ -45,9 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Arcade week.** A weekly challenge: play five different mini-games this week, 40 XP. Check: seeded week counters
-      with four different mini-games do not complete it, and five do; the weekly section shows "4 of 5". Needs a pool
-      entry in `js/features/weekly.js` and a per-week count of distinct mini-games in the store.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -98,6 +95,12 @@ Nothing is blocked.
 
 ## Shipped
 
+- Arcade week: a weekly challenge, "Play 5 different mini-games", 40 XP. The store keeps this week's distinct mini-game ids
+  (`week.minigames`, merged on load like the other counters). Pool entry in `js/features/weekly.js`. Checked by
+  `features.cjs` (arcadeweek: four show 4 of 5, a repeat adds nothing, a fifth completes it, the count survives a reload).
+  The 60-week coverage check now reads the pool size from the module.
+- Date-independent checks: firstplay and sessionrecap avoid today's arcade pick (whose 10 XP bonus depended on the
+  date) and use scores below the achievement thresholds. Full check passes on any day.
 - Two perfect-score achievements: Perfect memory (Gem Echo 204) and Gem finder (Gem Dig 90), 40 XP each, with fractions
   on the Progress page (`js/features/achievements.js`). Checked by `features.cjs` (perfectach). Full check: 319 checks
   pass after this change.

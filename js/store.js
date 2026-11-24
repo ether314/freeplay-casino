@@ -28,7 +28,7 @@ export const xpForLevel = (level) => 25 * (level - 1) ** 2;
 import { weekStart } from './features/weekly.js';
 import { dailyPickId, PICK_XP } from './features/pick.js';
 
-const freshWeek = () => ({ start: weekStart(), rounds: 0, payouts: 0, wagered: 0, claimed: [] });
+const freshWeek = () => ({ start: weekStart(), rounds: 0, payouts: 0, wagered: 0, minigames: [], claimed: [] });
 
 const fresh = () => ({
   balance: DAILY_COINS,
@@ -122,7 +122,7 @@ function sanitize(raw, base) {
   const ledger = Array.isArray(raw.history) ? raw.history.filter((e) => isObj(e) && num(e.t, null, 0) !== null && KINDS.has(e.k) && num(e.a, null, 0) !== null) : [];
   out.history = ledger.slice(-HISTORY_MAX).map((e) => ({ t: e.t, k: e.k, g: typeof e.g === 'string' ? e.g : null, a: e.a, b: num(e.b, 0, 0) }));
   const w = isObj(raw.week) ? raw.week : {};
-  out.week = { start: day(w.start, null), rounds: Math.floor(num(w.rounds, 0, 0, 1e7)), payouts: Math.floor(num(w.payouts, 0, 0, 1e7)), wagered: Math.floor(num(w.wagered, 0, 0, 1e12)), claimed: Array.isArray(w.claimed) ? w.claimed.filter((x) => typeof x === 'string').slice(0, 20) : [] };
+  out.week = { start: day(w.start, null), rounds: Math.floor(num(w.rounds, 0, 0, 1e7)), payouts: Math.floor(num(w.payouts, 0, 0, 1e7)), wagered: Math.floor(num(w.wagered, 0, 0, 1e12)), minigames: Array.isArray(w.minigames) ? w.minigames.filter((x) => typeof x === 'string' && x.length < 40).slice(0, 20) : [], claimed: Array.isArray(w.claimed) ? w.claimed.filter((x) => typeof x === 'string').slice(0, 20) : [] };
   out.games = {};
   if (isObj(raw.games)) {
     for (const [id, g] of Object.entries(raw.games)) {
@@ -388,6 +388,7 @@ export function recordArcade(gameId, score, xp) {
     state.stats.picks = (state.stats.picks || 0) + 1; // lifetime: days the pick bonus was claimed
   }
   const bonus = first ? FIRST_PLAY_XP : 0;
+  if (!state.week.minigames.includes(gameId)) state.week.minigames = [...state.week.minigames, gameId]; // distinct mini-games this week
   const newBest = score > prev;
   state.arcade.best[gameId] = Math.max(prev, score);
   state.arcade.plays += 1;
@@ -464,7 +465,7 @@ export const getHistory = () => [...state.history].reverse();
 /** Progress this week toward one challenge, and whether it is claimable. */
 export function weeklyProgress(challenge) {
   const w = rollover(state).week;
-  const value = w[challenge.key] || 0;
+  const value = challenge.key === 'minigames' ? w.minigames.length : w[challenge.key] || 0; // distinct mini-games, not a counter
   return { value, goal: challenge.goal, done: value >= challenge.goal, claimed: w.claimed.includes(challenge.id) };
 }
 
@@ -530,6 +531,7 @@ export function importProgress(raw) {
   if (clean.week.start && clean.week.start === state.week.start) {
     for (const k of ['rounds', 'payouts', 'wagered']) state.week[k] = Math.max(state.week[k], clean.week[k]);
     state.week.claimed = [...new Set([...state.week.claimed, ...clean.week.claimed])];
+    state.week.minigames = [...new Set([...state.week.minigames, ...clean.week.minigames])];
   }
   save();
   emit();
