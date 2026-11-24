@@ -1276,6 +1276,18 @@ const scenarios = {
     t.check('the Progress page shows the fractions', text.includes('200 of 204 points') && text.includes('60 of 90 points'), text.slice(0, 200));
   },
 
+  async arcadecontinue(t) {
+    // The Arcade page links to the mini-game played last, with its best, the same as the lobby card does.
+    const page = await t.page({ seed: { lastGame: 'dig', arcade: { best: { dig: 90 }, plays: 1, counts: { dig: 1 } } } });
+    await open(page, t.base, '#/arcade');
+    const link = page.locator('.arcade-continue a');
+    t.check('the Arcade page names the last game and its best', ((await link.textContent()) || '').trim() === 'Continue: Gem Dig · best 90', await link.textContent());
+    t.check('the link goes to that game', (await link.getAttribute('href')) === '#/dig');
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/arcade');
+    t.check('before any play there is no Continue line', (await fresh.locator('.arcade-continue').count()) === 0);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
