@@ -131,6 +131,10 @@ Each item is one cycle and names the check that proves it.
 
 ## Blocked
 
+- The pick note on Gem Pairs' and Quick Draw's results (commit 4901aab, reverted on the lane branch so it does not reach
+  `main` unaudited; re-apply once the layout audit can run; `pickNote` in `js/minigames/frame.js` stays on `main` with Stack Tower). The features check passes (476 checks, including `pickgames`). The layout audit
+  could not be run in this session: the permission for it was refused. Not on `main` yet: it needs the audit and a smoke
+  run before it ships. The code is committed on the lane branch only.
 - Arcade table sort by this week's plays. Needs its own "This week" column: the table has no room for a fifth column at 320 px
   without a design pass, and the "N this week" line in the Plays cell is already tested by main (`.arcade-week` checks). Its
   check also needs fixing: ascending order puts unplayed games first, so the second click lands on an unplayed game, not
