@@ -245,7 +245,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 320 px: the number track, the roll under and roll over choice, the win-chance slider and the cards read clearly. The PAYOUT ON WIN label wraps and drops its value out of line with the Multiplier card; that is the games lane's, now in REVIEW.md. Decision: keep the picture.)
 - [x] (done 2026-11-24, by eye at 1280 px: the four picks, the ten roll slots in one row, the total, the chips and the Roll button read clearly and sit centred. Decision: keep Sum to Ten at 1280 px.)
 - [ ] Edge Walk at 1280 px, by eye: the step track and the two edges at desktop width (`tools/ui/audit.cjs shots --ids edgewalk --widths 1280 --count 1`). Read the track against its status line, and write a decision line here. Check: the screenshot is read and the decision is here.
-- [ ] Marble Race at 1280 px, by eye: the picks and the track at desktop width (`tools/ui/audit.cjs shots --ids marbles --widths 1280 --count 1`). Read the picks against the track, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 1280 px: the five picks, the gold-railed track and the finish line read clearly. The track is empty before the race, the games-lane note already in REVIEW.md. Decision: keep the Marble Race at 1280 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the three stat cards, the Start card and the rules read clearly, with the gauge behind. Decision: keep High Striker at 320 px.)
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
