@@ -507,6 +507,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
 
+## UI lane: Six Again's total and Edge Walk's status line sit in the middle
+
+- **Six Again (and its boost):** the running "Total 0" line sat flush left, away from the centred tiles; it is centred now.
+- **Edge Walk (and its boost):** the status line under the track ("Start at 0", then "Heads: now at 1") sat flush left; it is centred now.
+- **Change:** `css/scene.css` (two rules, each scoped to its game).
+- **Checked:** the two lines' text is centred at 195px (390) and 640px (1280) in a measurement; the layout audit is clean on the four routes at 320, 390 and 1280px; the smoke test is run on the four routes and two others before the push.
+
 ## UI lane: Dice Race shows two progress lanes; Sum to Ten's total is centred
 
 - **Dice Race (and its boost):** the two lanes had no styles, so "You" and "House" stacked as plain text with their progress bars
