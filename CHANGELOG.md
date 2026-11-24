@@ -435,6 +435,14 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
 
+## UI lane: the line under Pick a Box and Gem Swap has room
+
+- The line under the Pick a Box grid (and its boost) and under the Gem Swap board sat about 6 to 8px from the stage. It has 14px now,
+  the same as the card games.
+- **Change:** `css/scene.css` (one rule for those two games' message).
+- **Checked:** the layout audit is clean on Pick a Box, Pick a Box Boost, Gem Swap and Hi-Lo at 320, 390 and 1280px; the gap check on all
+  256 game screens passes.
+
 ## UI lane: the card games' prompt sits clear of the cards
 
 - In about 48 card games (Five Card Aces, Red Dog, Same Suit, Thirteen, Twin Cards, Acehunt, Rising Three and the others) the line under

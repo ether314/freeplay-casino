@@ -726,11 +726,20 @@ Open, in order:
 
 156. DONE (2026-11-23): the State section's open list matches the backlog. It listed items 113 and 114 (both finished) and did not list 83 and 94 in
     the same form; it now lists the open items, and this line is the check.
-157. OPEN: the big-win banner reads at phone width. Screenshot the BIG WIN banner at 390 px (a store round at 10x, with the banner up), save the
-    PNG in the scratchpad, and read it. Check: the title and amount are whole, not clipped, and the banner fits the width with no sideways scroll.
+157. DONE (2026-11-23): the big-win banner reads at phone width. A screenshot at 390 px (scratchpad, `phone390-banner.png`): the title "BIG WIN" is
+    whole, the banner is the full width, and the page does not scroll sideways (scroll width 390, viewport 390). One observation, not changed: the
+    coin shower (z-index 75) draws over the banner for its first second or so, so coins cross the amount, which is still readable in the frame.
+    Moving the banner above the shower is a visual call for the ui lane's `css/app.css` (the `.bw` layer), so it is recorded here, not made.
+
 158. DONE (2026-11-23): the coin shower does not block taps. `tools/playtest/showertaps.cjs`: the shower's canvas has `pointer-events: none`, so a tap
     during a 10x shower reaches the control beneath. Reported, not judged: the big-win banner is a separate layer that closes on a tap (`js/fx.js`,
     `onclick: close`), so it covers the screen for its few seconds by design.
+159. OPEN: the big-win amount is not crossed by coins. Decide between the banner above the shower (a z-index in `css/motion.css`, the feel lane's
+    file, which sits after `app.css`) and the current order. Check: a screenshot at 390 px a second into a 10x shower shows the amount whole; the
+    decision is written here either way.
+160. DONE (2026-11-23): the listening-review items are complete. REVIEW.md's Sound section has an unchecked line for each new cue: the music loops, the
+    Hold & Win payout rattle, the arcade results, and the memory, Gem Stack and Gem Swap glows. The Gem Stack line now says the landing plays a coin
+    (item 154). None is ticked.
 
 ## Changes to goal
 

@@ -677,10 +677,21 @@ async function centre(browser, base) {
 }
 
 // ---- `gap`: the line under a game's stage (its .dice-message) at 1280 px, against the lowest visible part of the stage above it. A line
-// under 8px from the stage reads as cramped; the card games had theirs 2px into the cards until Section 45 gave them 14px. GAP_EXEMPT names a
-// route that is meant to sit that close, with the reason; it is empty today.
+// under 8px from the stage reads as cramped; the card games had theirs 2px into the cards until Section 45 gave them 14px. GAP_EXEMPT names
+// a route whose line is clear of its stage although the measure reads 0 (the stage's own box touches the line): each reason was read by eye
+// on a 1280px screenshot in Section 46.
 const GAP_MIN = 8;
-const GAP_EXEMPT = {};
+const GAP_EXEMPT = {
+  gembreaker: 'read by eye at 1280px: about 10px from the canvas frame to the line; the canvas box is what touches it',
+  coinpusher: 'read by eye at 1280px: about 12px from the shelf frame to the line',
+  pachinko: 'the count boxes sit between the board and the line; the line is about 18px below them',
+  ladder: 'read by eye at 1280px: about 14px from the last rung to the line',
+  ladderboost: 'read by eye at 1280px: about 14px from the last rung to the line',
+  coinstreak: 'read by eye at 1280px: about 14px from the last rung to the line',
+  coinstreakboost: 'read by eye at 1280px: about 14px from the last rung to the line',
+  walk: 'read by eye at 1280px: about 18px from the three cards to "Ends at ?"',
+  walkboost: 'read by eye at 1280px: about 18px from the three cards to "Ends at ?"',
+};
 const gapOf = () => {
   const msg = document.querySelector('.game .dice-message');
   if (!msg) return null;

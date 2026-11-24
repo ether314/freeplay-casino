@@ -34,7 +34,7 @@ open for anyone to check later, but they no longer block work.
 - [ ] Hold & Win payout: one coin rattle plays when the bonus ends, and the bonus entry keeps the game's own fanfare (no doubled sound).
 - [ ] Results on the arcade games: a win, loss or bust lights the game view, and the lottery miss, the marble race loss and the bust
       sounds are not harsh.
-- [ ] Memory match (the chime and the glow on a matched pair), Gem Stack (a block that lands glows as a win) and Gem Swap (a valid match
+- [ ] Memory match (the chime and the glow on a matched pair), Gem Stack (a landed block plays a coin, not the thud, and glows as a win) and Gem Swap (a valid match
       glows as a win): the glow is not too strong or too long on a phone.
 
 ## Motion (nobody has watched)
