@@ -542,6 +542,15 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
 
+## UI lane: Gem Pairs' score fits its tile on phones
+
+- **Fixed:** on phones the Score value "120 of 120" in Gem Pairs ran 8 to 13px past its tile (at 320 and 390px). The arcade stat values
+  are a little smaller on phones (about 13px at 320px, 16px at 390px, instead of 16px and 19.5px), and each tile has 2px of side padding
+  instead of 6px. The longest value now fits its tile at 320, 360, 390 and 480px.
+- **Checked:** a measurement of every arcade stat value at 320, 360, 390 and 480px finds none past its tile; the layout audit is clean on
+  the nine arcade routes at 320, 390 and 1280px.
+- **Change:** `css/app.css` (the phone rule for the arcade stat values).
+
 ## UI lane: Baccarat's bets and Pachinko's bins sit under their tables
 
 - **Baccarat (and its boost):** the ROAD line and the Player, Tie and Banker buttons were capped at 780px with no centring, so they sat
