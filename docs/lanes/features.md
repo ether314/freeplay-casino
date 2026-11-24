@@ -47,8 +47,6 @@ Each item is one cycle and names the check that proves it.
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Attempts on the Gem Pairs board.** The board shows the attempts so far beside the score ("3 attempts"), so the
       cost of each extra attempt is visible. Check: after one wrong pair is turned over, `.gp-attempts` reads "1 attempt".
-- [ ] **Stack Tower's best label in slabs.** The overlay header's best reads "10 slabs", as the Arcade table does. Check:
-      seeded `arcade.best.stack` of 10 reads "10 slabs" in `.mg-best`; the stack best-survives check expects it.
 - [ ] **Quick Draw's best label with milliseconds.** The header's best reads "515 (about 85 ms)", as the Arcade table does.
       Check: seeded `arcade.best.reaction` of 515 reads that in `.mg-best`; the reaction best-survives check expects it.
 - [ ] **Lockpick's best label with guesses.** The header's best reads "80 (3 guesses)". Check: seeded `arcade.best.lockpick`
@@ -119,6 +117,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Stack Tower's best in slabs: "10 slabs" (and "1 slab") in the header (`js/minigames/stack.js`). Checked by
+  `features.cjs` (stackbest) and the layout audit (clean, 252 game screens and the lobby). Full check: 423 checks pass.
 - Round on the Quick Draw pad: "Round 2 of 5. Wait for green…" (`js/minigames/reaction.js`). Checked by `features.cjs`
   (qdround) and the layout audit (clean, 251 game screens and the lobby). Full check: 421 checks pass after this change.
 - Attempts on the Gem Pairs board: "N attempts" above the cards (`js/minigames/memory.js`). Checked by `features.cjs`
