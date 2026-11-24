@@ -490,9 +490,10 @@ Open, in order:
     drops a round) pushed one coin at a time. Its animation is the plate flash and the coin burst on the tray, drawn on a canvas,
     which the class count cannot see. `feelcover.cjs` lists it as exempt with that reason, as it does pachinko. The three-coin pulse
     is still not driven: the physics decides it.
-98. OPEN: names that are never defined. `sfx(name)` does nothing for a name missing from the SFX table, so a typo is silent. Write a
-    check that lists every `sfx('...')` call under `js/` against the SFX table, reports each missing name, and lists table names no
-    call uses. Check: no missing name is left; any unused name is removed or wired, and the check runs clean.
+98. DONE (2026-11-23): names that are never defined. `tools/playtest/sfxnames.cjs` reads every `sfx(...)` call under `js/` against the
+    SFX table (27 names). Checked: no call uses a missing name, and no table name is unused. Its own check was proven with a planted
+    typo (`sfx('clik')`), which it caught with exit 1; the probe file was removed. It skips comments and compared words such as
+    `w.type === 'scatter'`, which are data, not sound names.
 99. OPEN: refresh the whole-lobby coverage record after this section. Run `feelcover.cjs` over all 196 routes in five batches (the
     ids are the `id:` entries in `js/main.js`; rebuild the batch files, they are not kept). Write the counts and the exempt list here.
     Check: the run has no more gaps than the last full run (items 90 to 92), and the counts are in these notes.
@@ -503,6 +504,11 @@ Open, in order:
 97. DONE (2026-11-23): reduced motion for the result pulse. `tools/playtest/pulsemotion.cjs` plays a loss sound on `echo` in two contexts:
     normal motion gives `fx-lose` as the computed animation; reduced motion adds the class, and the computed animation is `none`.
     The pulse still marks the view for the class-based check; only the motion is off.
+100. OPEN: the lobby's music waits for the first gesture. Browsers block sound until a click or key, and `listenForFirstGesture` in
+    `js/audio.js` is meant to start the current track on the first press. Check: a fresh page with the autoplay flag off plays no
+    music on load (`getState().track` is null), and one click starts the lobby loop (`getState().track` is its title).
+101. OPEN: the mute and the sound log agree. With sound off, `sfx` still records each call in `window.__sfxLog` (a test hook), and
+    nothing plays. Check: a headless run that turns sound off, fires three cues, and reads the log (three calls) and the level (0).
 
 
 ## Changes to goal
