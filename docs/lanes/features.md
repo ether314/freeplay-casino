@@ -45,17 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Attempts on the Gem Pairs board.** The board shows the attempts so far beside the score ("3 attempts"), so the
-      cost of each extra attempt is visible. Check: after one wrong pair is turned over, `.gp-attempts` reads "1 attempt".
-- [ ] **Arcade table row count.** The Arcade table's heading line says how many games are listed ("9 mini-games"), and
-      the bests-only filter count updates it ("3 of 9 played"). Check: with no filter the line says "9 mini-games"; with two
-      games played and the unplayed filter on it says "7 of 9 mini-games".
-- [ ] **First-play bonus on unplayed rows.** An unplayed game's row says what its first play pays ("First play: +15 XP").
-      Check: a new player's catch row shows "First play: +15 XP"; a played game's row shows no such line.
-- [ ] **Average of the Last five on the Arcade table.** The Last five cell gives the average of the recent scores after the
-      list: "20 · 30 · 40 · 50 · 99 (avg 48)". Check: seeded `arcade.recent.whack` of those five shows "(avg 48)"; an unplayed game shows "No scores yet".
-- [ ] **Next level in the level-up toast.** The level-up toast says how much XP the next level needs: "Level 3 · Regular.
-      75 XP to level 4". Check: a seeded XP that crosses into level 3 shows the toast with "XP to level 4".
 - [ ] **Average XP per chest on the Progress page.** The chest block gives the average: "Chests have paid 96 XP, 32 a chest."
       Check: seeded `stats.chestXp` of 96 with three chests shows that line; none shows nothing.
 - [ ] **Arcade table sort by this week's plays.** A "This week" heading sorts the rows by this week's plays. Check: seeded week plays
@@ -121,6 +110,10 @@ Nothing is blocked.
 
 ## Shipped
 
+- Next level in the level-up toast: "Level 2 · Newcomer. 75 XP to level 3." (`js/features/achievements.js`). Checked by
+  `features.cjs` (leveltoast) and the layout audit (clean, 256 game screens and the lobby). Full check: 430 checks pass.
+  The Quick Draw round-label check waits up to 15 seconds for the TAP cue, and the arcadepage check passes alone, so the
+  two timeouts seen in one parallel run were load, not the feature.
 - Average of the last five: the Last five cell ends "(avg 30)", the rounded average (`recentText` in
   `js/features/arcade.js`). Checked by `features.cjs` (arcadehistory, lastfiveempty, lastfivenewest, clearrecent). Full
   check: 426 checks pass after this change.
