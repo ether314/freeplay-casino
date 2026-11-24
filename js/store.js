@@ -42,7 +42,7 @@ const fresh = () => ({
   quickAllowed: true, // master switch for Turbo and Auto spins; switching it back ON only applies tomorrow
   nextQuickAllowed: null,
   turbo: false,
-  stats: { wagered: 0, won: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0, dailyClaims: 0, chests: 0, chestXp: 0, picks: 0 },
+  stats: { wagered: 0, won: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0, dailyClaims: 0, chests: 0, chestXp: 0, picks: 0, days: 0 },
   xp: 0,
   achievements: {}, // id -> unlock time; achievements are never removed
   history: [], // chip ledger, oldest first: { t, k: 'bet' | 'win' | 'claim', g: game id, a: amount, b: balance after }
@@ -63,6 +63,7 @@ function rollover(s) {
   if (s.day !== today()) {
     s.day = today();
     s.roundsToday = 0;
+    s.stats.days = (s.stats.days || 0) + 1; // days on the floor: each new local day the floor is opened
     if (s.nextRoundCap != null) {
       s.roundCap = s.nextRoundCap;
       s.nextRoundCap = null;
