@@ -119,7 +119,7 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .icon-btn:hover { filter: brightness(1.2); }
 
 .view { max-width: 1060px; margin: 0 auto; padding: 22px clamp(16px, 3vw, 28px) 30px; min-height: 70vh; }
-.footer { text-align: center; color: var(--muted); font-size: 12px; padding: 10px 16px 28px; }
+.footer { text-align: center; color: var(--muted); font-size: 13px; padding: 10px 16px 28px; }
 .footer p { margin: 4px 0; }
 
 /* ---------- lobby ---------- */
@@ -631,8 +631,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 @media (max-width: 344px) { body .kn-board { grid-template-columns: repeat(5, 1fr); } }
 /* keno numbers on phones: the cells are 44px and more, so the numbers can be 14px (the game's own clamp gives 10px at 390) */
 @media (max-width: 480px) { body .kn-cell { font-size: 14px; } }
-/* the small caps labels (BET, BALANCE, TOTAL BET) are 11px on desktop; on phones they go to 12px, the smallest size the lobby uses for body copy */
-@media (max-width: 768px) { .label { font-size: 12px; } }
+/* the small caps labels (BET, BALANCE, TOTAL BET) are 11px on desktop; on phones they go to 13px (section 99: 12px was the phone floor) */
+@media (max-width: 768px) { .label { font-size: 13px; } }
 /* the level in Cinzel, like the other lobby headings (minigames.css sets its sans face; this two-class rule wins) */
 .view .pg-card .pg-level { font-family: var(--display); font-weight: 700; letter-spacing: 0.05em; }
 /* the progress card's top row (YOUR PROGRESS and the level) squeezed onto two lines at 320 px: the row wraps when it must, and the level stays on one line */
@@ -754,12 +754,12 @@ body .ck-picks > .label { flex: 0 0 100%; text-align: center; }
 }
 /* the last small text on phones: horse numbers, baccarat odds, pachinko bin labels and the wheel's table headers are 12px
    (they were 10 and 11px); the game sets some of these in its own stylesheet, so these rules are a little more specific */
-/* horse numbers sit on the horse badges at every width: 12px */
-body .hr-track .hr-lane .hr-horse { font-size: 12px; }
+/* horse numbers sit on the horse badges at every width: 13px */
+body .hr-track .hr-lane .hr-horse { font-size: 13px; }
 @media (max-width: 768px) {
-  body .bac-zone-odds { font-size: 12px; }
-  body .pc-label { font-size: 12px; }
-  body .wheel-table th { font-size: 12px; }
+  body .bac-zone-odds { font-size: 13px; }
+  body .pc-label { font-size: 13px; }
+  body .wheel-table th { font-size: 13px; }
   body .dice-scale { font-size: 12px; }
 }
 /* the lobby tile badges (NEW, BOOSTED, FREE PLAY) are 10px on desktop; 11px on phones, still inside the tile frame */
@@ -807,7 +807,7 @@ body .hr-track .hr-lane .hr-horse { font-size: 12px; }
 .jump-name { font-family: var(--display); font-size: 15px; letter-spacing: 0.02em; }
 .jump-cat { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
 /* the strip's heading (JUMP BACK IN) in the display face, like the lobby's other small headings (TODAY'S FEATURE) */
-.jump > .label { font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: 0.2em; color: var(--gold2); }
+.jump > .label { font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: var(--gold2); }
 /* the Jump back in chips on phones: a two-column grid, and a lone chip (one or three recent games) spans the row, so no chip is left
    alone on the last row (the flex wrap left 'Keno' alone at 320 and 390 px; REVIEW.md, Jump back in) */
 @media (max-width: 480px) {

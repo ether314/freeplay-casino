@@ -1,0 +1,84 @@
+// Checks every route at two phones held sideways (844 by 390 px and 667 by 375 px), for three things:
+//   SIDEWAYS  the page scrolls sideways (scrollWidth above the viewport width);
+//   BELOW     the main action button (Roll, Spin, Deal, ...) ends below the viewport's bottom edge;
+//   CLOSE     the Close button of "Your numbers" or a Paytable cannot be brought into view by scrolling
+//             the dialog (checked after scrollIntoView, so a dialog that scrolls passes).
+// Usage: node tools/ui/landscape-check.cjs
+// Exits 1 when any row is printed. The BELOW rows of table games are recorded as limits in the lane notes,
+// not fixed by changing the game's layout.
+const http = require('http'), fs = require('fs'), path = require('path');
+const { execFileSync } = require('child_process');
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '../..');
+const VIEWPORTS = [{ width: 844, height: 390 }, { width: 667, height: 375 }];
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
+const srv = http.createServer((q, r) => {
+  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
+  if (p.endsWith('/')) p += 'index.html';
+  fs.readFile(p, (e, d) => {
+    if (e) { r.writeHead(404); r.end(); return; }
+    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
+    r.end(d);
+  });
+});
+const ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
+  .split('\n').map((s) => s.trim()).filter(Boolean);
+
+const FIND = (label) => `[...document.querySelectorAll('button, a')].find((e) => e.offsetParent !== null && e.textContent.trim().toLowerCase() === '${label}')`;
+const ACTIONS = `['roll','spin','deal','draw','flip','play','walk','pick','start','bet']`;
+
+(async () => {
+  await new Promise((ok) => srv.listen(0, ok));
+  const port = srv.address().port;
+  const b = await chromium.launch();
+  const rows = [];
+  const counts = { sideways: 0, below: 0, close: 0, dialogs: 0, screens: 0 };
+  const jobs = [];
+  for (const vp of VIEWPORTS) for (const id of ids) jobs.push({ vp, id });
+  let next = 0;
+  async function worker() {
+    const pg = await b.newPage({ viewport: { width: 390, height: 390 } });
+    while (next < jobs.length) {
+      const { vp, id } = jobs[next++];
+      await pg.setViewportSize({ width: vp.width, height: vp.height });
+      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.waitForTimeout(400);
+      const tag = `${id} ${vp.width}x${vp.height}`;
+      counts.screens++;
+      const side = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      if (side > 1) { counts.sideways++; rows.push(`SIDEWAYS ${tag} scrolls ${side} px sideways`); }
+      const below = await pg.evaluate(`(() => { const acts = ${ACTIONS}; const b = [...document.querySelectorAll('button')].find((e) => e.offsetParent !== null && acts.includes(e.textContent.trim().toLowerCase())); if (!b) return null; const r = b.getBoundingClientRect(); return { label: b.textContent.trim(), bottom: Math.round(r.bottom) }; })()`);
+      if (below && below.bottom > vp.height) { counts.below++; rows.push(`BELOW    ${tag} ${below.label} bottom ${below.bottom} px (viewport ${vp.height})`); }
+      for (const label of ['your numbers', 'paytable']) {
+        const has = await pg.evaluate(`!!(${FIND(label)})`);
+        if (!has) continue;
+        await pg.evaluate(`${FIND(label)}.click()`);
+        await pg.waitForTimeout(300);
+        const hasDialog = await pg.evaluate(() => !!document.querySelector('[role="dialog"]'));
+        if (!hasDialog) continue;
+        counts.dialogs++;
+        const reach = await pg.evaluate(() => {
+          const d = document.querySelector('[role="dialog"]');
+          const close = [...d.querySelectorAll('button')].find((e) => e.textContent.trim().toLowerCase() === 'close');
+          if (!close) return { found: false };
+          close.scrollIntoView({ block: 'end' });
+          const r = close.getBoundingClientRect();
+          return { found: true, bottom: Math.round(r.bottom), top: Math.round(r.top), vh: window.innerHeight };
+        });
+        if (reach.found && (reach.bottom > reach.vh || reach.top < 0)) { counts.close++; rows.push(`CLOSE    ${tag} ${label} Close out of reach (top ${reach.top}, bottom ${reach.bottom}, viewport ${reach.vh})`); }
+        await pg.keyboard.press('Escape');
+        await pg.waitForTimeout(200);
+      }
+    }
+    await pg.close();
+  }
+  await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
+  await b.close();
+  srv.close();
+
+  rows.sort();
+  for (const r of rows) console.log(r);
+  console.log(`screens ${counts.screens} (${VIEWPORTS.length} phone sizes); sideways ${counts.sideways}; main action below the viewport ${counts.below}; dialogs opened ${counts.dialogs}, Close out of reach ${counts.close}`);
+  process.exit(rows.length ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(2); });

@@ -404,15 +404,42 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 
 ## Section 99 backlog (2026-11-24: the 12 px text on phone screens raised to 13 px on the shared classes, then the audit and the scans run again; take them in order)
 
-1. **Raise the 12 px phone text to 13 px.** Check, as written: `node tools/ui/small-text.cjs --below 13` reports 902 elements at 12 px before the
+1. **DONE 2026-11-24 (in app.css; three handoffs left): raise the 12 px phone text to 13 px.** `small-text.cjs --below 13`: 902 elements at 12 px before; 49 after, in 14 routes. Changed in `css/app.css`: `.label` on phones (the BET, BALANCE and TOTAL BET labels), the footer and its paragraph and Play money link, the horse numbers, the baccarat odds, the Pick a Color label, the wheel's table headings and the "Jump back in" heading. The remaining 49 are in other lanes' files, so they are not changed here: 33 arcade stat labels (`.mg-stat span`, `css/minigames.css`, features lane: 0.75rem), 14 keno pay pills (`.kn-pay`, `css/keno.css`, games lane), and 2 three-dimensional blackjack hand labels (`.felt.is3d .hand-label`, `css/bj3d.css`, games lane). They are handed on in the log. The comment at the `.label` rule that called 12 px "the smallest size the lobby uses for body copy" is updated to match. Check, as written (kept for the record): `node tools/ui/small-text.cjs --below 13` reports 902 elements at 12 px before the
    change. After it, the count is written here with the classes it still lists. The change is made on the shared classes in `css/app.css`
    (`.label`, the footer paragraph and the Play money link, `.kn-pay`, `.hr-horse`, `.pc-label`, `.bac-zone-odds`, `.hand-label`, and the `th` of the
    paytables), and nothing else. A class that wraps a label at 320 px is measured and left at 12 px, with its reason written here.
-2. **The full audit after item 1.** Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all-audit4.txt` run in the background
+2. **DONE 2026-11-24: the full audit after item 1.** `ALL: clean (layout 256 screens, contrast 516 screens, keyboard 257 screens)`, exit 0. Check, as written (kept for the record): `node tools/ui/audit.cjs all --report <scratchpad>/all-audit4.txt` run in the background
    as a direct background command, reporting `ALL: clean` with its counts, recorded here.
-3. **The scans again after the change.** Check, as written: `return-text.cjs`, `return-text.cjs --paytable`, `return-text.cjs --lobby`,
+3. **DONE 2026-11-24: the scans again after the change.** return-text 0 mismatches (default, 203 notes; `--paytable`, 10 figures; `--lobby`, 215 compared);
+   name-check 256 headings, 0 mismatches; dialog-widows 0 one-word last lines in 810 paragraphs; focus-return 270 of 270; title-sizes two sizes per width;
+   picture-gap 0 of 100 under 10 px. fold-check: 24 folds (23 before). Two changes, both from the larger labels: `gem3d`'s Spin now ends at 845 px
+   (1 px under the fold, it was above it), and four table games sit lower by 2 to 21 px (baccarat and its boost, the wheel, dice, three card). All were
+   already below the fold. Accepted: the 13 px text is the readability decision, and no game's layout is broken. Check, as written (kept for the record): `return-text.cjs`, `return-text.cjs --paytable`, `return-text.cjs --lobby`,
    `name-check.cjs`, `dialog-widows.cjs`, `focus-return.cjs`, `title-sizes.cjs`, `fold-check.cjs` and `picture-gap.cjs --min 10` are each run
    once, and each count is written in the log as one line. Any count that changed is explained or fixed.
+
+## Section 100 backlog (2026-11-24: the audit tests only portrait widths, so phones held sideways get a check of their own: no sideways scroll, the main action reachable, and the dialogs' Close buttons in reach; items 1 and 3 done, item 2 measured as a limit)
+
+1. **DONE 2026-11-24: landscape phones, no sideways scroll.** `node tools/ui/landscape-check.cjs`: 512 screens (256 routes at 844 by 390 and at 667 by 375): 0 sideways. Check, as written (kept for the record): `node tools/ui/landscape-check.cjs` opens every route at 844 by 390 px
+   and 667 by 375 px (a phone held sideways), and prints each route whose page scrolls sideways (`scrollWidth` above the viewport width). It
+   exits 0 with no rows, or each row is fixed in `css/app.css`, and the count is written here before and after.
+2. **MEASURED 2026-11-24, a limit: landscape phones, the main action reachable.** The same script: the main action sits below the viewport's bottom edge on 484 of the 512 landscape screens. A 375 to 390 px height leaves little after the top bar and the stage, so a player scrolls to reach the action on nearly every screen. That is the height of the phone, not a fault in one game. The fix is a compact top bar for short viewports, which is a layout decision for section 101, item 1. Check, as written (kept for the record): the same script measures the main action button (the one `fold-check.cjs`
+   finds) at 844 by 390 px. Each route where the button's top edge is below the viewport is printed as a row; the count is recorded here. The rule
+   of section 95 applies: a table game that needs a scroll is recorded as a limit, and no game is changed for a landscape view without a cause.
+3. **DONE 2026-11-24: landscape phones, the dialogs' Close buttons in reach.** 540 dialogs ("Your numbers" and each Paytable at both sizes): 0 Close buttons out of reach after scrolling the dialog into view. Check, as written (kept for the record): the "Your numbers" dialog and each Paytable at 844 by 390 px
+   are opened, and their Close button (or the dialog's last control) is checked to be inside the viewport or inside a dialog that scrolls. Each
+   route that fails is printed and recorded here, and fixed in `css/app.css` if the fix is a few pixels.
+
+## Section 101 backlog (2026-11-24: a compact top bar on short phones, so the main action comes into view on more landscape screens; the audit and the landscape check run after it; take them in order)
+
+1. **A compact top bar for short viewports.** Baseline: `landscape-check.cjs` lists 484 routes whose main action is below the viewport at 844 by
+   390 or 667 by 375 px. Change: at `max-height: 500px` the top bar drops its "Session" pill and tightens its padding and the balance pill, in
+   `css/app.css` only, so the header takes less height on a phone held sideways. Check, as written: the count after the change is written here
+   with the before count; the portrait layout is not changed (the rule sits in a `max-height` query, and the portrait audit is run in item 2).
+2. **The full audit after item 1.** Check, as written: `node tools/ui/audit.cjs all --report <scratchpad>/all-audit5.txt` run as a direct background
+   command, reporting `ALL: clean` with its counts, recorded here.
+3. **The landscape check after item 1.** Check, as written: `node tools/ui/landscape-check.cjs` run again: sideways stays at 0, the Close count stays at
+   0, and the main-action count is written here against the baseline of 484. A rise in any count is explained or fixed.
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -822,6 +849,10 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 100 done: landscape phones at 844 by 390 and 667 by 375 px over 256 routes: sideways 0; Close out of reach 0 of 540 dialogs; main action below the viewport on 484 of 512 screens (a limit of the phone's height, recorded). Section 101 written: a compact top bar for short viewports, then the audit and the landscape check again.
+- 2026-11-24: Section 99 closed (items 1 to 3, shipped as f232050). Section 100 written (landscape phones: sideways scroll, the main action, the dialogs' Close buttons). Starting item 1.
+- 2026-11-24: Section 99 done: items 1 to 3. Scans after the 13 px change: all clean; the fold list gained `gem3d` by 1 px and moved four table games down by 2 to 21 px (accepted, recorded in item 3). Full audit clean.
+- 2026-11-24: Section 99 item 1 done: small text 12 px to 13 px on the lane's classes in app.css (902 to 49 elements under 13 px). Handed on: 33 arcade stat labels (minigames.css, features lane), 14 keno pay pills (keno.css) and 2 blackjack 3D hand labels (bj3d.css), both games lane. Full audit running (item 2).
 - 2026-11-24: Section 98 done: plaque on one line (item 1); the full audit clean (item 2); small text counted: 0 under 11 px, the smallest phone text is 12 px (902 elements; item 3). Section 99 written: raise the 12 px text to 13 px on the shared classes, then the audit and the scans again. Starting item 1.
 - 2026-11-24: Section 98 items 1 and 2 done: the Vault Rush Boost 3D plaque is one line (37 px, Spin at 808 px at 390 px; off the fold list); the full audit is clean after the change. Item 3 (small text on phones) is next.
 - 2026-11-24: Section 97 closed. Section 98 written; starting item 1 (the Vault Rush Boost plaque).
