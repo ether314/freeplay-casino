@@ -68,7 +68,8 @@ server.listen(0, '127.0.0.1', async () => {
       const bg = await background(el, tmp);
       if (!fg || !bg) continue;
       const large = info.size >= 24 || (info.weight >= 700 && info.size >= 18.66);
-      const letters = /[A-Za-z]/.test(info.glyphs); // the element's own text, not its class names
+      // digits are text (the Keno and Lucky Numbers balls and cells); only a mark with no letters or digits is a graphic
+      const letters = /[A-Za-z0-9]/.test(info.glyphs); // the element's own text, not its class names
       const need = large || !letters ? 3 : 4.5; // a mark with no letters is a graphic: 3:1
       rows.push({ label: info.label.trim().slice(0, 60), ratio: ratio(fg.rgb, bg), need, fg: fg.rgb, bg, size: info.size });
     }
@@ -119,7 +120,8 @@ server.listen(0, '127.0.0.1', async () => {
   check(ltBalls >= 6, `lottery: ${ltBalls} draw balls on the screen after the draw`);
   await page.evaluate(() => window.scrollTo(0, 0)); // the picks sit under the sticky header once the page has scrolled to the draw
   await page.waitForTimeout(200);
-  for (const sel of ['.lt-ball', '.lt-pick.set']) {
+  // the board: a matched number (picked and drawn), a drawn number the player did not pick, and a picked number not drawn
+  for (const sel of ['.lt-ball', '.lt-pick.set', '.lt-num.on.hit', '.lt-num.drawn:not(.on)', '.lt-num.on:not(.hit)']) {
     const rows = await measure(page, sel, tmp);
     if (!rows.length) { console.log(`     ${sel}: none on the screen`); continue; }
     const worst = rows.reduce((a, b) => (b.ratio < a.ratio ? b : a));
