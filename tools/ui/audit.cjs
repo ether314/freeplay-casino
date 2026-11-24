@@ -71,10 +71,10 @@ const measureOverflow = () => {
     .map((el) => `${el.tagName.toLowerCase()}.${String(el.className.baseVal === undefined ? el.className : el.className.baseVal).split(' ')[0]} right=${Math.round(el.getBoundingClientRect().right)}`);
   return { over, worst };
 };
-const measureTaps = ({ min, known }) => {
+const measureTaps = ({ min, known, selectors }) => {
   const small = {};
   const accepted = {};
-  for (const el of document.querySelectorAll('button, a, [role="button"]')) {
+  for (const el of document.querySelectorAll(selectors || 'button, a, [role="button"]')) {
     const cs = getComputedStyle(el);
     const r = el.getBoundingClientRect();
     if (r.width === 0 || r.height === 0 || cs.visibility === 'hidden' || cs.display === 'none') continue;
@@ -141,6 +141,12 @@ async function check(browser, base) {
     await page.waitForTimeout(500);
     const o = await overflowOf(page);
     if (o.over > 0) add('overflow', `lobby@${w}`, `${o.over}px ${o.worst.join(' | ')}`);
+    // the lobby's tap targets at the two narrow phone widths; .tile-play is the ENTER label (a span, so the generic selector misses it)
+    if (w === 320 || w === TAP_WIDTH) {
+      const t = await page.evaluate(measureTaps, { min: MIN_TAP, known: KNOWN_LIMITS.map((k) => k.sel), selectors: 'button, a, [role="button"], .tile-play' });
+      const small = Object.entries(t.small);
+      if (small.length) add('tap', `lobby@${w}`, small.map(([k, n]) => `${k} x${n}`).join(', '));
+    }
     if (w <= 390) {
       const btn = page.locator('button', { hasText: /^\s*Your numbers\s*$/ }).first();
       if (await btn.isVisible().catch(() => false)) {
