@@ -15,6 +15,7 @@ const PERFECT_PX = 2.5;
 export function mount(root, ctx) {
   const fr = frame({
     title: 'Stack Tower',
+    timeLabel: 'Perfect',
     rules: 'Tap, click or press Space to drop each slab onto the one below. The overhang falls away. A perfect drop keeps its full width. Miss the tower completely and it ends.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);

@@ -128,6 +128,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Whole-lobby runs
 
+- 2026-11-24: text-overlap sweep of the lobby and all 267 routes at 320 px (`tools/playtest/text-overlap.cjs`): 0 overlapping
+  pairs, 15,861 text boxes measured. No fix was needed.
+
 - 2026-11-24 15:57 (local, features lane, before the Gem Pairs HUD change): 261 routes, no page errors, 0 errors reported under
   strict mode. 45 routes registered no clicks.
 - 2026-11-24: 249 games, no page errors, in two foreground halves (125 and 124 games, 12 at a time): 337 s and 306 s, every
@@ -149,6 +152,11 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- The target during play: the Score stat reads "N of P" in Gem Echo, Gem Dig and High Striker (`js/minigames/echo.js`,
+  `dig.js`, `strike.js`). Checked by `features.cjs` (echo, dig, strike) and the layout audit (clean, 267 game screens and
+  the lobby). Full check: 460 checks pass after this change.
+- Lives in Gem Catch's header: "3 lives" in the Time stat, the lives box removed (`js/minigames/catch.js`). Checked by
+  `features.cjs` (catch, hudtime) and the layout audit (clean, 263 game screens and the lobby). Full check: 457 checks pass.
 - Gem Catch lives in the HUD's Time stat: "3 lives", "2 lives", "1 life" replace the box under the board (`js/minigames/catch.js`).
   The feel layer's life-lost sound reads the Time stat now (`js/fx.js`, a one-reader change outside this lane). Checked by
   `features.cjs` (catch: start count, no separate box, the count steps down)
