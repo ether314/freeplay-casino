@@ -3,7 +3,7 @@
 import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
 import { ACHIEVEMENTS, achievementCount, achievementProgress, groupCounts } from './achievements.js';
-import { challengesFor, daysLeftInWeek, nextWeekStart, weekStart, weekValue } from './weekly.js';
+import { WEEKLY_POOL, challengesFor, daysLeftInWeek, nextWeekStart, weekStart, weekValue } from './weekly.js';
 import { levelTitle } from './levels.js';
 import { dailyPickId, PICK_XP } from './pick.js';
 import { bestNote } from './arcade.js';
@@ -189,6 +189,11 @@ export function mostPlayed(counts) {
   return ids.sort((a, b) => counts[b] - counts[a])[0] ?? null;
 }
 
+/** XP this week's claimed challenges have paid: each claim pays its challenge's fixed XP. Pure given the saved week. */
+export function weekClaimedXp(week) {
+  return WEEKLY_POOL.filter((c) => (week.claimed || []).includes(c.id)).reduce((sum, c) => sum + c.xp, 0);
+}
+
 /** How many of this week's challenges are met and not yet claimed. Pure given the saved week. */
 export function readyWeekly(week) {
   const start = week.start || weekStart();
@@ -209,6 +214,7 @@ export function progressCard() {
   const nextLine = h('p', { class: 'pg-next small' });
   const xpLine = h('p', { class: 'muted small' });
   const readyLine = h('p', { class: 'pg-ready small' });
+  const weekXpLine = h('p', { class: 'muted small pg-week-xp' });
   const mostLine = h('p', { class: 'pg-most small' });
   const chestLine = h('p', { class: 'pg-chest-card small' });
   const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
@@ -222,6 +228,7 @@ export function progressCard() {
     const ready = readyWeekly(st.week);
     readyLine.textContent = ready ? `${ready} weekly challenge${ready > 1 ? 's' : ''} ready to claim` : '';
     readyLine.hidden = !ready;
+    weekXpLine.textContent = `This week: +${weekClaimedXp(st.week)} XP from challenges.`;
     const top = mostPlayed(st.arcade.counts);
     mostLine.textContent = top ? `Most played: ${GAME_NAMES[top] || top} · ${st.arcade.counts[top]} ${st.arcade.counts[top] === 1 ? 'play' : 'plays'}` : '';
     mostLine.hidden = !top;
@@ -251,6 +258,7 @@ export function progressCard() {
     h('div', { class: 'pg-bar', role: 'presentation' }, bar),
     xpLine,
     readyLine,
+    weekXpLine,
     mostLine,
     chestLine,
     line,
