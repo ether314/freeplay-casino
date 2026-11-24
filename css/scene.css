@@ -389,3 +389,8 @@ html .hl-calls { margin-top: 12px; }
 /* the Gem Rush lobby tile (and Boost's, the same machine) sits on the machine's velvet reel window (art lane, 2026-11-24). It must beat the
    .art.art-slots:not(.art-3d) rule above, hence the extra class. */
 .art.art-slots.art-machine { background: url('../assets/machine/reel-velvet.webp') center / cover, #170c42; }
+
+/* the Roulette tiles' wheel is a Blender render (tools/assets/roulette-wheel.py) in place of the flat CSS wheel: the same size and hover
+   spin, with the picture's own hub and a soft drop shadow (art lane, 2026-11-24) */
+.mini-wheel.mini-wheel-3d { width: 180px; height: 180px; background: url('../assets/machine/roulette-wheel.webp') center / contain no-repeat; border: 0; box-shadow: none; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5)); }
+.mini-wheel.mini-wheel-3d::after { display: none; }
