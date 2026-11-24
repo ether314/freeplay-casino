@@ -21,7 +21,7 @@
 //   overflow  the page scrolls sideways (lobby at six widths, each game screen at 320 and 390 px)
 //   tap       a button or link smaller than 44 px on a 390 px phone
 //   gutter    the game column or the lobby's hero sits less than 16 px from a viewport edge, at phone widths up to 533 px
-//   widow     an odds row (.ck-pays) or a pick row (.lt-picks, .mb-picks) with three or more picks leaves one alone on its last row, at widths up to 768 px
+//   widow     an odds row (.ck-pays, .kn-pays) or a pick row (.lt-picks, .mb-picks) with three or more picks leaves one alone on its last row, at widths up to 768 px
 //   stat      an arcade stat value (.mg-stat strong: Score, Time, Best) wraps onto a second line or is wider than its tile, at phone widths up to 480 px
 //   dialog    "Your numbers" or a Paytable that runs past the screen or clips a cell
 //   error     a page error while a screen loads
@@ -195,7 +195,7 @@ async function gutterOf(page) {
 async function widowsOf(page) {
   return page.evaluate(() => {
     const out = [];
-    const sets = [['.ck-pays', ':scope > .ck-pay'], ['.lt-picks', ':scope > .lt-pick'], ['.mb-picks', ':scope > .mb-pick']];
+    const sets = [['.ck-pays', ':scope > .ck-pay'], ['.kn-pays', ':scope > .kn-pay'], ['.lt-picks', ':scope > .lt-pick'], ['.mb-picks', ':scope > .mb-pick']];
     for (const [boxSel, itemSel] of sets) for (const box of document.querySelectorAll(boxSel)) {
       const items = [...box.querySelectorAll(itemSel)].filter((e) => e.getBoundingClientRect().height > 0);
       if (items.length < 3) continue;
