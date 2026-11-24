@@ -37,6 +37,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `artMines` in `js/lobby.js` (the shared lobby file; one function, minimal) and a scoped rule in `css/scene.css`. The lobby and Mines fingerprint baselines were refreshed. The lobby's extra height comes from main's two new boost tiles (Mines Boost and Keno Boost), not from this change.
 - Checked: the Mines and Mines Boost tiles at 390 px against the game's board, the Mines route at 390 px, the contrast audit (clean at 390 and 1280 px), and the layout audit on the lobby and both Mines routes. Not checked: a tablet width.
 
+## Art lane: the Blackjack tile's cards have depth
+
+- The two cards on the Blackjack tile have a stacked edge and a light sheen, so they read as cards rather than flat boards. The rank and the suit stay as text, crisp at any size.
+- Change: `css/scene.css` (the `.art-bj .mini-card` edge and sheen, at the end of the file).
+- Checked: `node tools/ui/audit.cjs --ids blackjack --widths 320,390` is clean; the contrast audit is clean across 508 screens.
+
 ## Art lane: the Roulette tiles show a 3D wheel
 
 - The European Roulette and Roulette Boost tiles show a 3D wheel, rendered in Blender (`tools/assets/roulette-wheel.py`, `assets/machine/roulette-wheel.webp`): 37 pockets in the real order, a gold rim and a gold hub. It keeps the flat wheel's size and its hover spin.

@@ -394,3 +394,8 @@ html .hl-calls { margin-top: 12px; }
    spin, with the picture's own hub and a soft drop shadow (art lane, 2026-11-24) */
 .mini-wheel.mini-wheel-3d { width: 180px; height: 180px; background: url('../assets/machine/roulette-wheel.webp') center / contain no-repeat; border: 0; box-shadow: none; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5)); }
 .mini-wheel.mini-wheel-3d::after { display: none; }
+
+/* the Blackjack tile's cards have depth (art lane, 2026-11-24): the card stays text, so its rank and suit stay crisp, and the edge
+   and the sheen come from CSS. A stacked edge of three thin layers under the face, and a soft light across its top. */
+.art-bj .mini-card { box-shadow: 0 1px 0 #d6d9e4, 0 2px 0 #c4c9d8, 0 3px 0 #b2b8ca, 0 10px 18px rgba(0, 0, 0, 0.45); }
+.art-bj .mini-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0.06) 100%); }
