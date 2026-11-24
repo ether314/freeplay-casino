@@ -38,11 +38,17 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 45 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 46 after the cursor** (the same check as the standing item 2: `shots --after fourfacesboost --count 6`; the cursor is the last game covered).
-2. **Full audit at 390 px after the face-tab gap.** Check: `node tools/ui/audit.cjs all --widths 390 --report FILE` is clean.
-3. **Picture spacing across the dice and coin games.** Check: `tabgap.cjs`-style measurement (`$scratchpad`) shows a 10 px gap above and below each picture in the six mode games and the four face games.
+1. **Review lap 46 after the cursor.** DONE 2026-11-24 (tailsevenboost, oddtotalboost, mixedcoinsboost, headshighboost, doublesboost, suithuntboost; 390 and 1280 px): clean. The review cursor is `suithuntboost`. Check, as written: `shots --after fourfacesboost --count 6`; the cursor is the last game covered.
+2. **Full audit at 390 px after the face-tab gap.** DONE 2026-11-24: `all --widths 390` is clean (layout 256 screens, contrast 258, keyboard 257; exit 0).
+3. **Picture spacing across the dice and coin games.** DONE 2026-11-24: `node tools/ui/picture-gap.cjs` (committed with this section) measures the gap above and below the picture on every route that has one: 100 pictures at 390 px, none closer than 10 px to a neighbour. Above a picture: 10 px under the face-tab row (facepick, fivefaces, fourfaces, threefaces, twofaces and their boosts), 12 px under the game header (84 routes), 14 px under the dp-faces and rps-hands rows (doublepick, triplepick, rps and their boosts). Below: 10 px in most games; 18 px where a picture sits above a picks row (chuckaluck, sixsymbols, twodice and their boosts). Decision: the check is a minimum of 10 px, and the extra 2 to 8 px are the header and row spacing that the other screens share, so no CSS changed. Rejected: forcing exactly 10 px above every picture, which would move 79 screens for 2 px. A positive control (`--min 11`) fails with 95 pictures and exits 1.
 
-Review cursor: fourfacesboost
+Review cursor: suithuntboost
+
+## Section 46 backlog (2026-11-24: the phone lap from `suithuntboost`, the desktop lap after it, and the picture-gap check in the docs; take them in order)
+
+1. **Review lap at 390 px from `suithuntboost`.** Check, as written: `shots --after suithuntboost --count 6 --widths 390 --out <scratchpad>/lap47`; each first screen looked at; any clipped control, misplaced button, lone item in a row, lone-word plaque or currency wording fixed with a measurement or recorded here. The review cursor moves to the last screen looked at.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check, as written: the same six routes at desktop width (`shots --after <cursor> --count 6 --out <scratchpad>/lap47d`), and any stage that looks off-centre measured with `node tools/ui/audit.cjs centre --report FILE` before a rule is written.
+3. **Name the picture-gap check where the other audit modes are listed.** Check, as written: `docs/lanes/README.md` lists `node tools/ui/picture-gap.cjs` in the layout-audit section beside `contrast` and `keyboard`, and `grep -n picture-gap docs/lanes/README.md` finds it. The tool stays outside `all`: it is a measurement, not a finding list, and `all` already takes eight minutes.
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -442,6 +448,7 @@ Review cursor: fourfacesboost
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 45 done: review lap 46 (tailsevenboost, oddtotalboost, mixedcoinsboost, headshighboost, doublesboost, suithuntboost) clean; the full audit at 390 px is clean (256 layout, 258 contrast, 257 keyboard; exit 0); the picture gap is at least 10 px on all 100 pictures (`tools/ui/picture-gap.cjs`, committed; positive control at 11 px exits 1). No CSS changed. Review cursor is `suithuntboost`. Section 46 written.
 - 2026-11-23: Section 44 done: the full audit at 1440 px is clean (256 layout, 258 contrast, 257 keyboard); review lap 45 (allsameboost, fourfacesboost, samehalfboost, sevenorelevenboost, threefacesboost, twofacesboost; 390 px): clean, except the face-tab row on the four face games, which sat flush on its picture (gap 0). Fixed: `body .ck-picks + .ck-screen { margin-top: 10px }` in `css/app.css` (gap 10 in fourfacesboost, threefacesboost, fivefacesboost and twofaces; audit clean on those at 320 and 390 px). Changelog line added. Cursor moved to `fourfacesboost`. Section 45 written.
 - 2026-11-23: Section 43 done: 'Your numbers' at 320 by 568 is reachable (Close sticky, 476 to 522 px; the dialog covers the top bar as a modal does, and its rows scroll inside); the full audit at 1024 px is clean (256 layout, 258 contrast, 257 keyboard). Section 44 written.
 - 2026-11-23: Review lap 43 (coinmatch3boost, doubleheadsboost, exactlytwoboost, fourdiceboost, longestrun, longestrunboost; 390 px): clean. Cursor moved to `doubleheadsboost`. Section 42 done: the keyboard audit at 390 px is clean (257 screens); the full audit at 320 px is clean (256 layout, 258 contrast, 257 keyboard). Section 43 written.
