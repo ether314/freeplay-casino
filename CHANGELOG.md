@@ -267,6 +267,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/tile-sprites.sh` (writes the 192 px copies), `assets/symbols-3d/webp/*-192.webp` (new), `js/games/slots.js` (the reel cell's srcset and sizes).
 - Checked: `tools/assets/check-sharpness.cjs` at 3x on a 390 px phone (192 px at 1.12) and at 2x on a 1280 px desktop (384 px at 1.31); nothing is soft.
 
+## Art lane: Roll and Flip and Six Again show one die, and Two From the Bag shows its balls
+
+- Roll and Flip, Roll and Flip Boost, Six Again and Six Again Boost showed two dice on their tiles; their games roll one, so the tiles now show one die.
+- Two From the Bag and its Boost showed a gold coin; the game draws six balls, two red. The tiles now show six balls, two red, on a blue backdrop.
+- Change: `js/main.js` (the art field of those six tiles, announced), `js/lobby.js` (a `artTwoBag` tile picture), `css/scene.css` (the balls and backdrop, at the end of the file), `tools/playtest/tile-art.cjs` and `tools/playtest/dice-counts.cjs` (both wait for the lobby to build a tile's art; `dice-counts` now reads `a die` and fails on too few tiles).
+- Checked: `tile-art.cjs` exits 0 at 320 and 390 px; `dice-counts.cjs` exits 0 and fails on the old wiring; the contrast audit is clean across 550 screens; the layout audit is clean for the six routes at 320 and 390 px. A person should look at the bag (see `REVIEW.md`).
+
 ## Art lane: the lobby's symbol tiles fit their art at phone and tablet widths
 
 - On the coin tiles (Coin Match Three, Coin Pattern, Majority Coins, Pick a Coin, Triple Heads, Exactly Two and Cherry Scatter's kin), the three symbols overhung the picture's box by up to 14 px between 481 and 849 px, and by 7 px at 320 px. Their pictures are now capped in the box's own units, so they fit at every width from 320 to 1280 px.
@@ -541,6 +548,15 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On phones, the top bar, the lobby and every game screen sit 16px from the edges (they sat 12px in). Wider screens grow the gutter with the width as before, and the desktop columns keep their 28px.
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
+
+## UI lane: Gem Pairs' score fits its tile on phones
+
+- **Fixed:** on phones the Score value "120 of 120" in Gem Pairs ran 8 to 13px past its tile (at 320 and 390px). The arcade stat values
+  are a little smaller on phones (about 13px at 320px, 16px at 390px, instead of 16px and 19.5px), and each tile has 2px of side padding
+  instead of 6px. The longest value now fits its tile at 320, 360, 390 and 480px.
+- **Checked:** a measurement of every arcade stat value at 320, 360, 390 and 480px finds none past its tile; the layout audit is clean on
+  the nine arcade routes at 320, 390 and 1280px.
+- **Change:** `css/app.css` (the phone rule for the arcade stat values).
 
 ## UI lane: Baccarat's bets and Pachinko's bins sit under their tables
 
