@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Keno's hit numbers are readable
+
+- The numbers Keno draws as hits were white on green, at 2.7:1 in the middle of the cell (needs 4.5:1). They take a dark green ink now, the same as the green balls under the board (10:1). The hit cells keep their green.
+- Change: one rule at the end of `css/scene.css` (`.kn-screen .kn-cell.drawn.hit`). Lucky Numbers was measured as well and passes.
+- Checked: `tools/playtest/draws-check.cjs` (new): a Keno round and a Lucky Numbers draw at 390 px, with each drawn number measured against the pixels behind it; contrast on Keno and Lucky Numbers at 390 px passes; the layout audit on both routes is clean. Not checked: a tablet width.
+
 ## Art lane: Gem Rush's WIN counter flares when the coins land
 
 - When the last coin of a win lands on the WIN counter, the counter flares once: a short lift and a brighter glow. Off under reduced motion.
@@ -1769,6 +1775,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Next in the arcade:** the Arcade page names the next arcade achievement with its fraction ("Next in the arcade: Arcade regular, 0 of 10 games."), moving on as each is earned. Checked by `features.cjs` (arcadenext: a new player is pointed at Arcade regular; ten plays move it to Quick hands).
 - **Latest arcade achievement:** the Arcade page names the newest arcade achievement ("Latest: Perfect memory."), and nothing before the first. Checked by `features.cjs` (latestarcade).
 - **Game names link:** the game names in the Progress page's "Your games" and arcade bests tables link to each game. Checked by `features.cjs` (tablelinks).
+- **Perfect score in the best label:** the overlay header's best reads "120 of 150" for High Striker, "204 of 204" for Gem Echo, "60 of 90" for Gem Dig and "120 of 120" for Gem Pairs, so the goal is in view. Checked by `features.cjs` (the best-survives checks for those four games now expect the label) and the layout audit (clean across the lobby and 247 game screens).
 - **Today's pick on the lobby tile:** the tile of today's pick carries a "Today's pick" pill on its picture, top right, so the daily bonus shows in the lobby. Only that tile has it. Checked by `features.cjs` (picktile: only today's pick tile has the pill, and it sits inside the picture) and the layout audit (clean across the lobby and 236 game screens).
 - **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.

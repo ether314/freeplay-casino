@@ -152,7 +152,7 @@ const scenarios = {
     t.check('Sharp eyes unlocked', !!st.achievements['match-100']);
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(400);
-    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === '120');
+    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === '120 of 120');
   },
 
   async reaction(t) {
@@ -936,7 +936,7 @@ const scenarios = {
       t.check('best saved, XP and no token change', st.arcade.best.echo === 204 && st.xp > 0 && st.balance === 10000, JSON.stringify({ best: st.arcade.best.echo, xp: st.xp, balance: st.balance }));
       await page.reload({ waitUntil: 'load' });
       await page.waitForTimeout(400);
-      t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === '204');
+      t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === '204 of 204');
     }
 
     // 2. A wrong tap ends the game at once, and the points so far are kept.
@@ -994,7 +994,7 @@ const scenarios = {
     t.check('best saved, XP and no token change', st.arcade.best.strike === total && st.xp > 0 && st.balance === 10000, JSON.stringify({ best: st.arcade.best.strike, total, xp: st.xp, balance: st.balance }));
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(400);
-    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String(total));
+    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === `${total} of 150`);
   },
 
   async lockpick(t) {
@@ -1314,7 +1314,7 @@ const scenarios = {
     t.check('best saved, XP and no token change', st.arcade.best.dig === found * 30 && st.xp > 0 && st.balance === 10000, JSON.stringify({ best: st.arcade.best.dig, found, xp: st.xp, balance: st.balance }));
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(400);
-    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === String(found * 30));
+    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === `${found * 30} of 90`);
   },
 
   async dailypick(t) {

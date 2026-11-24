@@ -351,3 +351,19 @@ button.mb-pick { color: #0b0614; }
 .dice-modes:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
 /* High-Low: the Deal row sat against the bottom of the table */
 html .hl-calls { margin-top: 12px; }
+
+/* the six-number pickers (Chuck-a-luck's YOUR NUMBER, Horse Race's YOUR HORSE): at phone width the label has its own line and the six
+   numbers share one row, not four and then two. Only rows of exactly six (a label and six numbers): Two Dice and Pick Three use the same
+   row class for eleven or ten numbers, and they must keep their own sizing. */
+@media (max-width: 480px) {
+  .ck-picks:has(> :nth-child(7)):not(:has(> :nth-child(8))) > .label,
+  .hr-picks:has(> :nth-child(7)):not(:has(> :nth-child(8))) > .label { flex: 0 0 100%; text-align: center; }
+  .ck-picks:has(> :nth-child(7)):not(:has(> :nth-child(8))) > :not(.label),
+  .hr-picks:has(> :nth-child(7)):not(:has(> :nth-child(8))) > :not(.label) { flex: 1 1 0; min-width: 0; max-width: 60px; }
+}
+@media (max-width: 360px) {
+  .ck-picks:has(> :nth-child(7)):not(:has(> :nth-child(8))),
+  .hr-picks:has(> :nth-child(7)):not(:has(> :nth-child(8))) { gap: 4px; }
+}
+/* Keno's hit numbers: white digits on the green gradient measured 2.7:1 at the middle of the cell (needs 4.5:1), so they take a dark green ink, the same as the green balls below the board (which measure 10:1). Found by tools/playtest/draws-check.cjs. */
+.kn-screen .kn-cell.drawn.hit { color: #06240f; text-shadow: none; }

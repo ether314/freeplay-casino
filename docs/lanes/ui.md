@@ -310,9 +310,11 @@ Review cursor: stardouble
 
 ## Section 35 backlog (2026-11-24: the next phone lap and the lobby's small lists; take them in order)
 
-1. **Review lap at 390 px from `kenoboost`.** Check: `shots --after kenoboost --count 6 --widths 390`; each first screen looked at;
-   any clipped control, lone-word plaque or misplaced button fixed with a measurement or recorded here. The review cursor moves to
-   the last screen looked at.
+1. **Review lap at 390 px from `kenoboost`.** DONE 2026-11-24 (baccarat, chuck-a-luck, dragon tiger, dragon tiger boost, horse race,
+   horse race boost). Two faults fixed: the six number pickers (Chuck-a-luck's YOUR NUMBER, Horse Race's YOUR HORSE) wrapped four and
+   then two; at phone width the label has its own line and the six numbers share one row (`css/scene.css`, scoped to rows of exactly
+   six: Two Dice and Pick Three use the same row class for ten or eleven numbers, and an unscoped rule squeezed them to 26 px, which the
+   audit caught). Measured at 320 px: one row, narrowest 46 px; at 390 px, 54 px. Review cursor: `horsesboost`.
 2. **The "Jump back in" strip at 320 px.** Check: with three recent games seeded (the app keeps the last four opened in this browser),
    the strip's chips are one line each and no chip's label ends on one word; its heading is in Cinzel (measured).
 3. **The sound panel on desktop.** Check: at 1280 px the panel (opened from "...") uses the brass and the Cinzel labels, sits inside the
@@ -333,6 +335,7 @@ Review cursor: stardouble
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 35 item 1 done: the phone lap from kenoboost (six screens): the six number pickers share one row at phone width (scoped to rows of exactly six after the audit caught Two Dice and Pick Three). Layout audit clean on 247 game screens and the lobby. Review cursor is horsesboost.
 - 2026-11-23: Section 23 done. Dice Roll's Roll above the fold at 1366 by 768: it was 77 px below; the Roll button's bottom is now 757 px. On screens 820 px tall or less and 900 px wide or more, the roll number is 56 px and the felt and screen gaps are tighter (`@media (min-width: 900px) and (max-height: 820px)` in `css/app.css`); taller screens keep the game's sizes, and 390 px is unchanged. Picture still reads. Roulette: decided, not changed (section 24 item 2). Layout audit clean on dice and roulette at 320, 390, 1280 and 1366 px. Section 24 written.
 - 2026-11-23: Review lap 26 (acehunt, bellbonus, doubles, stardouble, suithunt, wildtriple; 390 px): clean. Cursor moved to `stardouble`. Full `all` at the default widths: clean (246 layout, 496 contrast, 247 keyboard). Section 22 done (item 2 recorded as decisions, the two known limits above). Section 23 written.
 - 2026-11-24: Section 34 done: the full audit all is clean (layout 246, contrast 496, keyboard 247; DONE exit=0). Section 35 written (the next phone lap from kenoboost, the Jump back in strip at 320 px, the sound panel on desktop).
