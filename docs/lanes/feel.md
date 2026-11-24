@@ -751,8 +751,13 @@ Open, in order:
     read-only helper added to `js/audio.js`): true with the lock dialog open, false after "Back to lobby". The reality-check dialog uses the same duck.
 163. DONE (2026-11-23): the one-command runner has every quick check in the index. `tools/playtest/feelall.sh` now runs 31 scripts, the same 31 as the
     quick rows of the Checks index (choicestick, duckdialog and showertaps were missing; bannerduck was in the runner but not the index).
-164. OPEN: the runner's measured time goes in the Checks index. `bash tools/playtest/feelall.sh` on the tree, timed. Check: the time is written in the
-    index's note, and every one of the 31 prints PASS.
+164. DONE (2026-11-23): the runner's measured time is in the index. `bash tools/playtest/feelall.sh` on the tree: 31 PASS, 0 FAIL, 450 seconds (7 minutes
+    30 seconds). Two checks failed on the first run and were fixed: controlsound's bet click is dispatched from the page (a pointer click waited in
+    Playwright's stability check), and mutecues retries the coin rattle once with sound on (its peak read 0.018 on one run).
+165. DONE (2026-11-23): achievements that unlock together chime once, and the achievement chime plays again. Two unlocks in one round used to
+    chime twice. The watcher now plays the chime once per 800 ms and still sparkles each toast (`js/fx.js`). Finding: the chime had stopped playing on
+    `main`, because toasts moved into the page's live region and the watcher observed only the body's direct children. It now watches the whole
+    body (filtered to toasts). `tools/playtest/quietchime.cjs`: quiet toasts off gives 1 chime for 2 toasts; on gives none.
 
 ## Changes to goal
 

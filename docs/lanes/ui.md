@@ -603,6 +603,19 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    258 of 258 screens (the lobby included) have exactly one. Check, as written (kept): each route at 390 px has exactly one `h1` (visible, or the visually hidden one). A route with none or with
    two is printed and recorded; the lobby's heading is the brand. The count is written here.
 
+## Section 111 backlog (2026-11-24: three accessibility checks not yet run: text that a player spaces out (the WCAG text-spacing setting), the reduced-motion setting on the game screens with reels, and the edges of the controls against the background; take them in order)
+
+1. **Text spacing does not clip or scroll sideways.** Check, as written: a script at 390 by 844 px injects the text-spacing setting (line height 1.5, letter
+   spacing 0.12em, word spacing 0.16em, paragraph spacing 2em, on every element) and, on the lobby and every game route, counts the sideways scroll and the
+   elements whose text is clipped (`scrollHeight` above `clientHeight`, or a fixed-height box that the text overflows). A route with either is printed. A
+   fixed-height box that clips is given `min-height` in `css/app.css`; the count before and after is written here.
+2. **The reels' animation under reduced motion.** Check, as written: with reduced motion emulated, the slot screens (`slots`, `gem3d`, `vaultrush`) and the
+   wheel and roulette are opened, and `document.getAnimations()` counts what keeps running. A spinning reel is feedback the player asked for, so a
+   running animation is recorded here with its count, and only an animation that runs for no reason (an idle loop) is stopped in `css/app.css`.
+3. **The control edges against the background.** Check, as written: on the lobby (the filter chips) and one game screen (the bet buttons), the edge colour
+   of each control (its border) is measured against the background behind it. A border under 3:1 (WCAG 1.4.11) is printed; a fix is a border colour in
+   `css/app.css` on the lane's own selectors, and the ratios before and after are written here.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1120,7 +1133,10 @@ already walked.
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- five-hour figure: not visible (this session has no usage display for the five-hour window; it works as usual and stops at 98% only once the figure is visible).
+- 2026-11-24: Section 110 closed (shipped as 95fae95). Section 111 written (text spacing, reel animation under reduced motion, control edges). The full audit is running after the focus and live-region changes.
 - 2026-11-24: Section 110 done: focus moves to the new screen's heading on each route change (was body); one level-one heading on all 258 screens (the arcade frame's title given role heading, aria-level 1). Layout audit clean on Dice, Whack-a-Gem and the lobby. Section 111 next.
+- 2026-11-24: Full audit clean after section 110: layout 257, contrast 518, keyboard 258. Owner's instruction: the usage rule now covers the five-hour limit as well as the weekly one, at 98%; the pause file names the limit, and the session schedules its restart at the reset time (docs/lanes/README.md, "Usage limits: stop at 98%"; CLAUDE.md and the Stop hook's text follow it). Section 111 is next (text spacing, reels under reduced motion, control edges).
 - 2026-11-24: Section 109 closed (shipped as 66de515). Section 110 written (focus after moving between screens; one heading per screen). Starting item 1.
 - 2026-11-24: Section 109 done: landmarks present (no change); toasts in one polite status region (js/ui.js); result and message lines polite through the shared helper h() (three checked, 123 class names covered). Layout audit clean on the three games and the lobby. Section 110 next.
 - 2026-11-24: Section 108 closed (shipped as 5be0bbd): the filter tabs answer the arrow keys; the skip link is the first stop (44 px). Section 109 written (landmarks, toasts, the game result as a live region). Starting item 1.

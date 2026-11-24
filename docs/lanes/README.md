@@ -41,7 +41,7 @@ stops or idles.
   `node tools/lane/ship.cjs --smoke <routes>`, then start the next section in the same turn. Do not wait to batch
   several sections into one merge, and do not stop between sections to report or to ask what comes next.
 - Keep moving forward. Each turn ends when the work is merged and the next section is written down, when a section is
-  blocked and its "Blocked" note is written, or when the weekly usage limit reaches 98% (see "Weekly usage limit: stop
+  blocked and its "Blocked" note is written, or when a usage limit (weekly or five-hour) reaches 98% (see "Usage limits: stop
   at 98%"). Stopping to summarise is not an ending.
 
 ### Keep moving: merge at every section
@@ -56,43 +56,31 @@ stops or idles.
 - Ending a turn is safe only when the work is merged and the next section is written down. The Stop hook then
   starts the next section; you do not need to wait for anyone.
 
-### Weekly usage limit: stop at 98%
+### Usage limits: stop at 98%
 
-- The weekly usage limit is the one thing, besides the off switch, that stops a lane. Read the weekly usage figure at the
-  start of every session and before each new section.
-- Below 98%: work as usual.
-- The figure comes from the session's usage display. If a session cannot see the figure, it does not guess one and does
-  not stop on a guess: it works as usual, writes "weekly figure: not visible" at the top of its lane notes' log, and
-  stops at 98% only once the figure is visible.
-- At 98%, start nothing new. Finish the step in hand, or stop at a point where nothing is half-committed, then:
+- Two usage limits stop a lane, besides the off switch: the weekly limit and the five-hour limit (the session's usage window). Read both
+  usage figures at the start of every session and before each new section, and again before each push.
+- Below 98% on both: work as usual.
+- The figures come from the session's usage display. If a session cannot see a figure, it does not guess one and does not stop on a
+  guess: it works as usual, writes "weekly figure: not visible" (or "five-hour figure: not visible") at the top of its lane notes' log,
+  and stops at 98% only once that figure is visible.
+- At 98% of either limit, start nothing new. Finish the step in hand, or stop at a point where nothing is half-committed, then:
   1. Write your lane notes: what shipped, what is next (the backlog as it stands) and what was in flight.
-  2. Create the file `.claude/USAGE-PAUSE`, with the time you stopped and the reset time if the usage display gives it
-     (write `reset: unknown` if it does not).
-  3. Commit the notes and the pause file and merge them to `main` with `node tools/lane/ship.cjs`. Nothing that runs has
-     changed, so no `--smoke` is needed.
-  4. End the turn. The Stop hook lets a turn end while the file exists, so the lane waits.
+  2. Create the file `.claude/USAGE-PAUSE`. Its first line names the limit that stopped the lane (`limit: five-hour` or
+     `limit: weekly`), then the time you stopped, then the reset time if the usage display gives it (`reset: unknown` if it does not).
+  3. Commit the notes and the pause file and merge them to `main` with `node tools/lane/ship.cjs`. Nothing that runs has changed,
+     so no `--smoke` is needed.
+  4. Schedule the restart: a session that has stopped asks for its own wake-up at the reset time (the `reset:` line; if the display gives
+     no reset time, five hours after the time stopped) with a scheduled message that reads this section. If no wake-up can be scheduled,
+     the lane's next scheduled run restarts it.
+  5. End the turn. The Stop hook lets a turn end while the file exists, so the lane waits.
 - While `.claude/USAGE-PAUSE` exists, do no work: no checks, no backlog items, no polling. Wait for the reset.
-- When the weekly limit has reset (the figure is below 98%), delete `.claude/USAGE-PAUSE`, commit the deletion to `main`
-  and continue from the lane notes. A session that starts with the file present reads the weekly figure first, and
-  deletes the file only when the figure is below 98%.
+- When the limit named in the file has reset (its figure is below 98%), delete `.claude/USAGE-PAUSE`, commit the deletion to `main` and
+  continue from the lane notes. A session that starts with the file present reads the figure for the limit the file names first, and
+  deletes the file only when that figure is below 98%. A five-hour pause that ends with the weekly figure still at 98% stays in place.
 - Every lane follows this rule. It is in the shared rules that every lane reads (and `CLAUDE.md` imports them), and in
   `tools/lane-keepalive.sh`. The pause reaches the other lanes through `main`: a lane that merges `main` while paused
   stops too, and whichever lane resumes first removes the file for everyone.
-
-### 5-hour usage window: stop at 98%, restart when it resets
-
-- The usage display also shows the 5-hour window. Read its figure with the weekly figure, at the start of every session and
-  before each new section.
-- Below 98%: work as usual. If the figure is not visible, work as usual and write "5-hour figure: not visible" at the top of
-  the lane notes' log, as for the weekly figure. The stop below applies only once the figure is visible.
-- At 98% of the 5-hour window: finish the step in hand, or stop where nothing is half-committed. Write the lane notes (what
-  shipped, what is next, what was in flight). Create `.claude/USAGE-PAUSE` with `window: 5h`, the time stopped, and the reset
-  time if the display gives it (`reset: unknown` if not). Commit and merge both to `main` with `node tools/lane/ship.cjs`.
-- Restart: before the turn ends, schedule a wake-up with `send_later` for the reset time (or 300 minutes after the stop when the
-  reset is unknown). Its message: "5-hour window reset: read the usage figure. Below 98%: delete .claude/USAGE-PAUSE, commit the
-  deletion to main, and continue from the lane notes. Still at 98%: schedule the wake-up again." The Stop hook lets the turn
-  end while the pause file exists, and the wake-up is what restarts the lane. There is no clock in the hook.
-- If the weekly figure is also at 98%, the weekly rule governs: keep the pause until the weekly figure is below 98%.
 
 ### Never sit waiting on a test
 
@@ -220,8 +208,8 @@ of a few minutes.
 - Every finished section is merged to `main` before the next one starts (see "Keep moving: merge at every section").
 - Nothing stops or pauses on a date, a waiting window or a count of check-ins. A
   scheduled run restarts a lane that has stopped; it is not the pace of the work. While
-  the backlog has open items, keep working in the same turn. The one pause is the weekly usage limit at 98%
-  (see "Weekly usage limit: stop at 98%").
+  the backlog has open items, keep working in the same turn. The one pause is a usage limit (weekly or five-hour) at 98%
+  (see "Usage limits: stop at 98%").
 - A session can end at any time, and the next one starts from the files, not from the
   conversation. Bring your lane notes up to date at the end of every cycle: what shipped, what is
   next, what is blocked. Read them at the start of every session.
@@ -234,8 +222,8 @@ of a few minutes.
 - If an item is blocked, note what is stuck in your lane notes and take the next one. Do not stop.
 - Off switch: `touch .claude/STOP` (delete the file to run again). Each session has its own checkout, so commit the file
   to stop every lane.
-- The weekly usage limit at 98% is the other stop. The hook checks for the pause file `.claude/USAGE-PAUSE` after the off
-  switch, and lets the turn end while it exists (see "Weekly usage limit: stop at 98%").
+- A usage limit at 98% (weekly or five-hour) is the other stop. The hook checks for the pause file `.claude/USAGE-PAUSE` after the off
+  switch, and lets the turn end while it exists (see "Usage limits: stop at 98%").
 - A session reads hooks when it starts, so one that began before this hook existed needs a restart to pick it up.
 
 ## Lanes

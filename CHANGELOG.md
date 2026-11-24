@@ -1269,6 +1269,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Marble Race loss:** when your marble finishes second or lower, the race plays a loss sound and the view glows as a loss.
 - **Gem Stack landing sound:** a block that lands plays a coin (the chime still rings every five levels), not the stop thud.
 - **Gem Stack landing:** each block that lands on the tower glows as a win.
+- **Achievement chime:** it plays again for unlocks (it had stopped), and achievements that unlock in the same round chime once.
 - **Big win banner:** the amount sits above the coin shower, so the coins no longer cross it.
 - **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.
 - **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
@@ -2235,6 +2236,8 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Chests this week on the card:** the lobby card's chest line adds this week's count ("Chest waiting: 10 to 50 XP · 3 this week"), and nothing when there are none. Checked by `features.cjs` (chestcardweek) and the layout audit (clean across the lobby and 249 game screens).
 - **Next level in the level-up toast:** the toast says how much XP the next level needs ("Level 2 · Newcomer. 75 XP to level 3."). Checked by `features.cjs` (leveltoast: the toast names the XP to level 3; a reload does not repeat it) and the layout audit (clean across the lobby and 256 game screens).
 - **Average per chest:** the Progress page's chest line gives the average once there are chests ("Chests have paid 96 XP, 32 a chest."). Checked by `features.cjs` (chestxp: three chests that paid 96 show 32 a chest; a seeded total with no chests shows as before).
+- **Days on the floor:** the Progress page counts the days you have opened the floor ("5 days on the floor."), one for each new local day. Checked by `features.cjs` (daysonfloor: the same day adds nothing; a new day adds one).
+- **Days on the lobby card:** the card's progress block names the days on the floor ("12 days on the floor."). Checked by `features.cjs` (floorcard) and the layout audit (clean across the lobby and 259 game screens).
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).
