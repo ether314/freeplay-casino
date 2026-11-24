@@ -922,6 +922,16 @@ const scenarios = {
     t.check('a played game says nothing about a first play', (await first('whack').count()) === 0);
   },
 
+  async allplaysline(t) {
+    // The Progress page's arcade table ends with a total of plays across every mini-game.
+    const page = await t.page({ seed: { arcade: { best: { whack: 42 }, plays: 9, counts: { whack: 4, stack: 3, memory: 2 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/progress');
+    t.check('nine plays across the games show "All games: 9 plays."', ((await page.locator('.pg-bests-total').textContent()) || '').trim() === 'All games: 9 plays.', await page.locator('.pg-bests-total').textContent());
+    const none = await t.page({});
+    await open(none, t.base, '#/progress');
+    t.check('no plays shows "All games: 0 plays."', ((await none.locator('.pg-bests-total').textContent()) || '').trim() === 'All games: 0 plays.');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
