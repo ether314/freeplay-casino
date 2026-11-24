@@ -42,7 +42,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 2. **Full audit at 390 px after the face-tab gap.** DONE 2026-11-24: `all --widths 390` is clean (layout 256 screens, contrast 258, keyboard 257; exit 0).
 3. **Picture spacing across the dice and coin games.** DONE 2026-11-24: `node tools/ui/picture-gap.cjs` (committed with this section) measures the gap above and below the picture on every route that has one: 100 pictures at 390 px, none closer than 10 px to a neighbour. Above a picture: 10 px under the face-tab row (facepick, fivefaces, fourfaces, threefaces, twofaces and their boosts), 12 px under the game header (84 routes), 14 px under the dp-faces and rps-hands rows (doublepick, triplepick, rps and their boosts). Below: 10 px in most games; 18 px where a picture sits above a picks row (chuckaluck, sixsymbols, twodice and their boosts). Decision: the check is a minimum of 10 px, and the extra 2 to 8 px are the header and row spacing that the other screens share, so no CSS changed. Rejected: forcing exactly 10 px above every picture, which would move 79 screens for 2 px. A positive control (`--min 11`) fails with 95 pictures and exits 1.
 
-Review cursor: mixedcoinsboost (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
+Review cursor: justonebigboost (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
 
 ## Section 46 backlog (2026-11-24: the phone lap from `suithuntboost`, the desktop lap after it, and the picture-gap check in the docs; take them in order)
 
@@ -1421,6 +1421,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: 390 px review lap after mixedcoinsboost (aceorkingboost, doublesboost, headshighboost, headsredboost, justonebigboost, suithuntboost; the printed next cursor is justonebigboost). Clean. The suit picker's 2×2 grid, Heads and High Boost's pills and Lucky Doubles Boost's pills read at phone width. No change. Review cursor is `justonebigboost`.
 - 2026-11-24: 390 px review lap after threefacesboost (fourfacesboost, mixedcoinsboost, oddtotalboost, samehalfboost, sevenorelevenboost, tailsevenboost; the printed next cursor is mixedcoinsboost). Clean. Seven or Eleven Boost and Tails and Even Boost wrap under the back link and are complete; the pick and pill rows read at phone width. No change. Review cursor is `mixedcoinsboost`.
 - 2026-11-24: 390 px review lap after bigdieboost (allsameboost, bothbigboost, odddieboost, smalldoublesboost, twofacesboost, threefacesboost; the printed next cursor is threefacesboost). Clean. The die-face pickers in Two Faces Boost and Three Faces Boost fit their row; the Boost titles sit complete. No change. Review cursor is `threefacesboost`.
 - 2026-11-24: 390 px review lap after longestrunboost (exactlytwoboost, coinmatch3boost, doubleheadsboost, tripleheadsboost, majoritycoinsboost, bigdieboost; the printed next cursor is bigdieboost). Clean. The Coin Match Three Boost and Majority Coins Boost titles sit complete under the back link; the coin pills read at phone width. No change. Review cursor is `bigdieboost`.
