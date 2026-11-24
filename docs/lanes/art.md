@@ -207,6 +207,9 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 390 px: Gem Rush 3D tile: a crown, a diamond and a 7 on the purple backdrop, matching the 3D drum reels; the tile check is clean. Decision: keep.)
 - [x] (done 2026-11-24, by eye at 390 px: Vault Rush tile: coins and a crown with a MINI badge, matching the Hold and Win respins; the tile check is clean. Decision: keep.)
 - [x] (done 2026-11-24, by eye at 390 px: Gem Rush 3D HD tile: the same crown, diamond and 7 with the HD badge, which fits the rendered-gems blurb; the tile check is clean. Decision: keep.)
+- [x] (done 2026-11-24, by eye at 320 px: the VAULT RUSH 3D plaque wraps to two lines and fits its frame, and the reels, the bonus line and the Spin button read clearly. Decision: keep the Vault Rush screen at 320 px.)
+- [ ] Sum to Ten at 320 px, by eye: the ten roll slots and the four picks at the narrowest width (`tools/ui/audit.cjs shots --ids sumtoten --widths 320 --count 1`). Read the slots and the picks, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [ ] Keno Boost at 320 px, by eye: the 80-number grid at the narrowest width (`tools/ui/audit.cjs shots --ids kenoboost --widths 320 --count 1`). Read the grid's numbers and the pick count, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
