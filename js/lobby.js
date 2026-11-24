@@ -78,7 +78,8 @@ export const artGemBreaker = () => h('div', { class: 'art art-breaker' }, h('div
 export const artThreeCard = () => h('div', { class: 'art art-threecard' }, h('div', { class: 'art-rays' }), h('div', { class: 'tc-tile' }, h('div', { class: 'tc-mini back tilt-l', text: '♣' }), h('div', { class: 'tc-mini red', text: 'Q' }), h('div', { class: 'tc-mini tilt-r', text: 'K' })));
 const pkRow = (n) => h('div', { class: 'pk-row' }, Array.from({ length: n }, () => h('span')));
 export const artPachinko = () => h('div', { class: 'art art-pachinko' }, h('div', { class: 'art-rays' }), h('div', { class: 'pk-board' }, pkRow(4), pkRow(3), pkRow(4)), h('i', { class: 'pk-ball' }));
-export const artSicBo = () => h('div', { class: 'art art-sicbo' }, h('div', { class: 'art-rays' }), h('div', { class: 'cr-dice' }, crapsDie('l', 6), crapsDie('r', 2)));
+// Sic Bo: three dice, drawn with the lobby's die helper (the craps dice below were styled only on the Craps route, so this tile was blank)
+export const artSicBo = () => h('div', { class: 'art art-sicbo art-dice art-three' }, h('div', { class: 'art-rays' }), die('l', 2), die('c', 5), die('r', 4));
 export const artGemSwap = () => h('div', { class: 'art art-gemswap' }, h('div', { class: 'art-rays' }), h('div', { class: 'gw-mini' }, ['cherry', 'diamond', 'bell', 'lemon', 'diamond', 'grape', 'bell', 'cherry', 'lemon'].map((g, i) => h('img', { src: `assets/symbols/${g}.svg`, alt: '', class: i % 4 === 3 ? 'dim' : '' }))));
 export const artPenalty = () => h('div', { class: 'art art-penalty' }, h('div', { class: 'art-rays' }), h('div', { class: 'pn-goal' }), h('i', { class: 'pn-ball' }));
 export const artLottery = () => h('div', { class: 'art art-lottery' }, h('div', { class: 'art-rays' }), h('div', { class: 'lt-tile' }, [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => h('span', { class: [2, 5, 8].includes(n) ? 'on' : '' }))), h('div', { class: 'lt-balls' }, h('i'), h('i'), h('i')));
