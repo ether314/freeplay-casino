@@ -299,7 +299,8 @@ async function check(browser, base) {
   if (opt.ids) ids = list(opt.ids);
 
   const sizes = opt.widths ? list(opt.widths).map((w) => [Number(w), Number(w) < 700 ? Math.round(Number(w) * 2.16) : 900]) : GAME_SIZES;
-  await Promise.all(sizes.map(async ([w, h]) => {
+  // two widths at a time: four at once (32 pages) overloaded the machine and timed out the page loads
+  for (let i = 0; i < sizes.length; i += 2) await Promise.all(sizes.slice(i, i + 2).map(async ([w, h]) => {
     await workers(ids, WORKERS, async () => {
       const page = await browser.newPage({ viewport: { width: w, height: h } });
       const ctx = { page, id: 'lobby' };

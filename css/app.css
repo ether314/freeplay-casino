@@ -222,6 +222,8 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .game-head h1:not(.sr) { text-wrap: balance; }
 .game-head .sr + .link, .game-head .sr ~ .link { margin-left: auto; }
 .game-head a.back { color: var(--gold2); font-weight: 800; }
+/* "← Lobby" kept to one line: at 600px a long title ("European Roulette Boost") squeezed the link to a 68px column, so "Lobby" sat alone under the arrow in 22 games. The title wraps instead. */
+.game-head a.back { white-space: nowrap; flex: 0 0 auto; }
 .game-head a.back:hover { text-decoration: underline; }
 /* the subtitle wraps onto a narrow phone header: keep a second word on the last line ("Single zero ·" / "35:1" was the common case) */
 .game-head > .small { text-wrap: balance; }
