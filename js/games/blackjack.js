@@ -7,6 +7,7 @@ import { createBlackjackScene } from '../bj3d.js';
 import { webglAvailable } from '../three-kit.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { BASE_NATURAL_PAY } from './blackjack-rules.js';
 
 const SUITS = ['♠', '♥', '♦', '♣'];
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -45,8 +46,16 @@ function cardEl(card, faceDown) {
   );
 }
 
+const BASE_NOTE = 'Dealer stands on all 17s · Double on any two cards · No split yet · Each hand is dealt from a fresh six-deck shoe. Played to the suggested chart, the return is 99.10% on average.';
+
 export function mount(root, ctx) {
+  return mountBlackjack(root, ctx, { natural: BASE_NATURAL_PAY, title: 'Blackjack', subtitle: '6 decks · pays 3:2', note: BASE_NOTE });
+}
+
+/** The table for Blackjack (naturals pay 3 to 2) and Blackjack Boost (naturals pay more). Each hand is dealt from a fresh shoe. */
+export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
   const { store } = ctx;
+  const naturalText = natural === BASE_NATURAL_PAY ? '3 to 2' : `${natural.toFixed(2)} to 1`;
   let shoe = newShoe();
   let player = [];
   let dealer = [];
@@ -158,10 +167,7 @@ export function mount(root, ctx) {
     dealerCards.replaceChildren();
     say('Dealing…');
     showControls();
-    if (shoe.length < 80) {
-      shoe = newShoe();
-      toast('Fresh shoe shuffled');
-    }
+    shoe = newShoe(); // a fresh six-deck shoe for every hand, so the return does not depend on the cards left
     await addCard(player, playerCards);
     await addCard(dealer, dealerCards);
     await addCard(player, playerCards);
@@ -225,7 +231,7 @@ export function mount(root, ctx) {
     let text;
     let kind;
     if (p > 21) [text, kind] = ['Bust. Dealer wins.', 'lose'];
-    else if (pbj && !dbj) [ret, text, kind] = [wager * 2.5, 'Blackjack! Pays 3 to 2.', 'win'];
+    else if (pbj && !dbj) [ret, text, kind] = [wager * (1 + natural), `Blackjack! Pays ${naturalText}.`, 'win'];
     else if (dbj && !pbj) [text, kind] = ['Dealer has blackjack.', 'lose'];
     else if (pbj && dbj) [ret, text, kind] = [wager, 'Two blackjacks. Push.', 'push'];
     else if (d > 21) [ret, text, kind] = [wager * 2, 'Dealer busts. You win!', 'win'];
@@ -278,11 +284,11 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game blackjack' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Blackjack' }), h('span', { class: 'muted small', text: '6 decks · pays 3:2' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       table,
       betPanel,
       playPanel,
-      h('p', { class: 'hint', text: 'Dealer stands on all 17s · Double on any two cards · No split yet · The house edge is about 1% with perfect basic strategy, and more for everyone else.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   showControls();
