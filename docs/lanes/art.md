@@ -234,6 +234,9 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 1280 px: the three picks, the draw circles, the bet row and the Draw button are clear and centred, with the rules below. The draw slots are the games lane's, already in REVIEW.md. Decision: keep Two From the Bag at 1280 px.)
 - [x] (done 2026-11-24, by eye at 1280 px: the score, lives and best cards, the Start card and its rules read clearly, and the layout is centred. Decision: keep Gem Catch at 1280 px.)
 - [x] (done 2026-11-24, by eye at 1280 px: the 7 x 7 grid, the six pick circles, the draw area and the Draw button read clearly and sit centred. Decision: keep Lucky Numbers at 1280 px.)
+- [ ] Slots at 320 px, by eye: the reel window, the symbols and the pays at the narrowest width (`tools/ui/audit.cjs shots --ids slots --widths 320 --count 1`). Read the symbols against the pays row, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [ ] Girls at 1280 px, by eye: the reel of heroines and the plaque at desktop width (`tools/ui/audit.cjs shots --ids girls --widths 1280 --count 1`). Read the faces and the plaque, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 1280 px: the plaque sits on one line, the bulb ring runs round the gold frame, and the reels show their gems, bars and 7s clearly. Decision: keep the Gem Rush 3D HD cabinet at 1280 px.)
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
