@@ -935,6 +935,18 @@ const scenarios = {
     t.check('no plays shows "All games: 0 plays."', ((await none.locator('.pg-bests-total').textContent()) || '').trim() === 'All games: 0 plays.');
   },
 
+  async weeksort(t) {
+    // The This week heading sorts by this week's plays: Stack Tower (4) first, then the zero-play games in list order (Gem Pairs).
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, xpClaimed: 0, games: ['whack', 'stack'], plays: { whack: 1, stack: 4 }, claimed: [] } } });
+    await open(page, t.base, '#/arcade');
+    const first = () => page.locator('.pg-arcade tbody tr').first().getAttribute('data-id');
+    await page.locator('button.arcade-sort[data-key="week"]').click();
+    t.check('the first click puts this week\'s most played game first', (await first()) === 'stack', String(await first()));
+    await page.locator('button.arcade-sort[data-key="week"]').click();
+    t.check('a second click reverses it: the first game with no plays this week comes first', (await first()) === 'memory', String(await first()));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
