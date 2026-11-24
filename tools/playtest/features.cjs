@@ -848,6 +848,14 @@ const scenarios = {
     t.check('the Best heading no longer says it is sorted', (await page.locator('th[data-sort="best"]').getAttribute('aria-sort')) === 'none');
   },
 
+  async achweekxp(t) {
+    // Achievement XP this week: two unlocked now (10 XP each) show "20 XP from achievements this week."; an old unlock adds nothing.
+    const page = await t.page({ seed: { achievements: { 'first-round': Date.now(), 'first-win': Date.now(), 'big-hit': Date.now() - 30 * 86400000 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-ach-week-xp').textContent()) || '').trim();
+    t.check('two this week at 10 XP each, and an old unlock adds nothing', line === '20 XP from achievements this week.', line);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
