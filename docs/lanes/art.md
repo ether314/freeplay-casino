@@ -108,6 +108,14 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 
 - Phone crystal tips: on a 390 px phone the cabinet covers the upper half of the stage and the dark band covers the lower part, so brighter crystals do not show. A brighter render (emission 0.8) also pushed the tagline to 3.91:1 and was reverted (the audit is clean on the committed picture). What would unblock it: a phone layout where the stage shows the backdrop around the controls, a ui-lane decision.
 
+### Note for the next session (2026-11-24, the usage-rule and dice pass)
+
+- Start here, in order. (1) Read both usage figures; the 5-hour window and the weekly limit both stop the lane at 98% (see "Usage limits: stop at 98%" in docs/lanes/README.md). (2) Check whether the full guard run's verdict was recorded: it was started on `main` at `11562fd` and its output is in the session scratchpad, not the repo; if the verdict is lost, rerun `node tools/assets/check-all.cjs` in the background with output to a file. (3) Ship the local commits that are not on `main` yet: the Dice Climb one-die fix (`d1ac7f8`) and the usage rule (`d5647a7`) and the notes after them, with `node tools/lane/ship.cjs --smoke diceclimb,diceclimbboost,dice,keno`.
+- The blackjack edge is fixed in the notes, not yet in the code: apply the one-line change in `js/bj3d.js` line 423 (the bokeh's height, see the open item), then re-read the blackjack strip at 390 px and 2x, and run `check-3d-flat` and `check-sharpness --dpr=3`.
+- Open by-eye and weight items are in the queue above. The tile sweep, the newest-game review (`blackjackboost`, `diceclimb`, `diceclimbboost`) and the dice screens are done.
+- Still blocked or for a person: the phone crystal tips (a ui-lane decision), lazy loading (ui and games lanes), and "Listen and look" (REVIEW.md).
+- The lane's own hard limits: no push or merge to `main` without the smoke test; no polling a check that runs longer than a few minutes; a background run's output goes to the scratchpad and is read when the run exits.
+
 ### Note for the next session (2026-11-24, ninth and later passes)
 
 - Shipped this stretch: the Gem Rush bulb ring (two pictures, `tools/assets/gemrush-ring.py`, unblocked from Blocked), the badge check, the dice, coin and card counts, the unused-asset check, and the game screens read at 390, 768 and 1280 px.
