@@ -76,6 +76,7 @@ import * as noSixBoost from './games/nosix-boost.js';
 import * as diceThirteen from './games/dicethirteen.js';
 import * as diceThirteenBoost from './games/dicethirteen-boost.js';
 import * as bothBlack from './games/bothblack.js';
+import * as bothBlackBoost from './games/bothblack-boost.js';
 import * as pickCoin from './games/pickcoin.js';
 import * as pickCoinBoost from './games/pickcoin-boost.js';
 import * as pickCard from './games/pickcard.js';
@@ -344,6 +345,7 @@ const GAMES = [
   { id: 'dicethirteen', name: 'Dice Thirteen', cat: 'table', blurb: 'Three dice · a total of exactly 13 pays 8.9× · 96% return', mod: diceThirteen, art: lobby.artDiceThirteen },
   { id: 'dicethirteenboost', name: 'Dice Thirteen Boost', cat: 'bonus', blurb: 'Three dice · a total of exactly 13 pays 9.49× · 101.99% return', mod: diceThirteenBoost, art: lobby.artDiceThirteen },
   { id: 'bothblack', name: 'Both Black', cat: 'table', blurb: 'Two cards · both black pays 2.92× · 96% return', mod: bothBlack, art: lobby.artBothBlack },
+  { id: 'bothblackboost', name: 'Both Black Boost', cat: 'bonus', blurb: 'Player-favored · two cards · both black pays 3.16× · 102% return', mod: bothBlackBoost, art: lobby.artBothBlack },
   { id: 'pickcoin', name: 'Pick a Coin', cat: 'table', blurb: 'Three coins · pick the one that hides the win · 96% return', mod: pickCoin, art: lobby.artPickCoin },
   { id: 'pickcoinboost', name: 'Pick a Coin Boost', cat: 'bonus', blurb: 'Player-favored · pick the hidden coin pays 2.06× · 102% return', mod: pickCoinBoost, art: lobby.artPickCoin },
   { id: 'pickcard', name: 'Pick a Card', cat: 'table', blurb: 'Four cards · pick the one that hides the win · 96% return', mod: pickCard, art: lobby.artPickCard },
@@ -607,6 +609,7 @@ TRACK_FOR.nosixboost = 'lounge';
 TRACK_FOR.dicethirteen = 'lounge';
 TRACK_FOR.dicethirteenboost = 'lounge';
 TRACK_FOR.bothblack = 'lounge';
+TRACK_FOR.bothblackboost = 'lounge';
 TRACK_FOR.pickcoin = 'lounge';
 TRACK_FOR.pickcoinboost = 'lounge';
 TRACK_FOR.pickcard = 'lounge';
