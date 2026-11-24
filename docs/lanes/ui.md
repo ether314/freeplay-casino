@@ -1133,8 +1133,10 @@ already walked.
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- five-hour figure: not visible (this session has no usage display for the five-hour window; it works as usual and stops at 98% only once the figure is visible).
 - 2026-11-24: Section 110 closed (shipped as 95fae95). Section 111 written (text spacing, reel animation under reduced motion, control edges). The full audit is running after the focus and live-region changes.
 - 2026-11-24: Section 110 done: focus moves to the new screen's heading on each route change (was body); one level-one heading on all 258 screens (the arcade frame's title given role heading, aria-level 1). Layout audit clean on Dice, Whack-a-Gem and the lobby. Section 111 next.
+- 2026-11-24: Full audit clean after section 110: layout 257, contrast 518, keyboard 258. Owner's instruction: the usage rule now covers the five-hour limit as well as the weekly one, at 98%; the pause file names the limit, and the session schedules its restart at the reset time (docs/lanes/README.md, "Usage limits: stop at 98%"; CLAUDE.md and the Stop hook's text follow it). Section 111 is next (text spacing, reels under reduced motion, control edges).
 - 2026-11-24: Section 109 closed (shipped as 66de515). Section 110 written (focus after moving between screens; one heading per screen). Starting item 1.
 - 2026-11-24: Section 109 done: landmarks present (no change); toasts in one polite status region (js/ui.js); result and message lines polite through the shared helper h() (three checked, 123 class names covered). Layout audit clean on the three games and the lobby. Section 110 next.
 - 2026-11-24: Section 108 closed (shipped as 5be0bbd): the filter tabs answer the arrow keys; the skip link is the first stop (44 px). Section 109 written (landmarks, toasts, the game result as a live region). Starting item 1.
