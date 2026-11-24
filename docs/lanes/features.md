@@ -45,8 +45,14 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Achievements on the Arcade page.** The Arcade page says how many achievements are unlocked, linking to the Progress
-      page. Check: three seeded unlocks show "3 of 26 achievements"; the link goes to `#/progress`.
+- [ ] **Lockpick guesses on the table.** The Arcade table shows the guesses behind a Lockpick best: 80 points is three
+      guesses, since a score is (11 − guesses) × 10. Check: seeded `arcade.best.lockpick` of 80 shows "80 points (3 guesses)";
+      no best shows "Not played".
+- [ ] **Quick Draw average on the table.** The Arcade table shows Quick Draw's best as its average: the score is 600 minus the
+      average in milliseconds, so 515 is "about 85 ms". Check: seeded `arcade.best.reaction` of 515 shows "about 85 ms".
+- [ ] **Mini-game XP total.** The Arcade page says how much XP the mini-games have paid in all. It needs a lifetime
+      `arcade.xp` in the store, added to in `recordArcade`. Check: seeded `arcade.xp` of 420 shows "Mini-games have paid
+      420 XP."
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -102,6 +108,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Achievement count on the Arcade page: "3 of 26 achievements", linking to the Progress page (`js/features/arcade.js`).
+  Checked by `features.cjs` (arcadeachs). Full check: 328 checks pass after this change.
 - Continue on the Arcade page: a line under "Try next" links to the last mini-game played, with its best
   (`js/features/arcade.js`). Checked by `features.cjs` (arcadecontinue). Full check: 324 checks pass after this change.
 - Arcade week: a weekly challenge for five different mini-games (`js/features/weekly.js`, `games` in the store's week).
