@@ -64,10 +64,6 @@ specifics:
 Each item is one cycle and names the check that proves it.
 
 
-- [ ] **Stats order and session XP check.** `getGameStats` lists games most played first (rounds, then wagered), `getHistory`
-      lists the chip ledger newest first, and `sessionXp` counts only the XP earned since the store loaded. Check:
-      `progress-check.cjs` seeds three games with different rounds and reads the order; reads the ledger order after a bet
-      and a payout; and reads `sessionXp` after a mini-game, then after a fresh load. No screen change.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -175,6 +171,10 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Stats order and session XP check (test-only, no game change): `progress-check.cjs` (39 checks, all passing). Games list most
+  played first (rounds, then wagered: keno, dice, slots in the seeded case), the chip ledger lists the newest entry first, and
+  `sessionXp` counts only the XP earned since the store loaded (it is 0 after a fresh load). Proved on purpose: reversing the
+  game sort failed the check (38 of 39), and counting all XP as session XP failed it (38 of 39).
 - Soak with transfers and resets (test-only, no game change): every ten days the progress is exported and imported into a fresh
   save, and every twenty days it is reset. The receiver keeps at least the sender's XP, stats, arcade plays, per-game rounds and
   achievements; a reset clears XP and history and keeps the balance, stats, games and achievements. The soak's coverage check now
