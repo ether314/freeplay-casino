@@ -441,3 +441,18 @@ html .hl-calls { margin-top: 12px; }
 /* Four coins in a row (Quad Heads, Longest Run): each coin 64 px with a 4 px gap, so the row fits the 282 px picture at 320 px (art lane, 2026-11-24). */
 .art.art-bonus.art-coins4 { gap: 2px; }
 .art.art-bonus.art-coins4 .sym { width: min(64px, 22cqw); }
+
+/* A fan of four or five cards (art lane, 2026-11-24): each card 52 by 76 px, overlapping and fanned out, so five fit a 282 px picture. The rays are the first
+   div, so the first card is nth-of-type(2). The fan's count is its class (art-fan4, art-fan5, set in js/lobby.js). */
+.art.art-fan .mini-card { width: 52px; height: 76px; font-size: 22px; transform-origin: 50% 100%; transition: none; }
+.art.art-fan .mini-card .ms { font-size: 18px; }
+.art.art-fan .mini-card:nth-of-type(n+3) { margin-left: -14px; }
+.art.art-fan5 .mini-card:nth-of-type(2) { transform: rotate(-12deg); }
+.art.art-fan5 .mini-card:nth-of-type(3) { transform: rotate(-6deg); }
+.art.art-fan5 .mini-card:nth-of-type(4) { transform: rotate(0deg); }
+.art.art-fan5 .mini-card:nth-of-type(5) { transform: rotate(6deg); }
+.art.art-fan5 .mini-card:nth-of-type(6) { transform: rotate(12deg); }
+.art.art-fan4 .mini-card:nth-of-type(2) { transform: rotate(-9deg); }
+.art.art-fan4 .mini-card:nth-of-type(3) { transform: rotate(-3deg); }
+.art.art-fan4 .mini-card:nth-of-type(4) { transform: rotate(3deg); }
+.art.art-fan4 .mini-card:nth-of-type(5) { transform: rotate(9deg); }
