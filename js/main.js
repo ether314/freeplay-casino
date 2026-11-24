@@ -39,6 +39,7 @@ import * as boostDice from './games/boost-dice.js';
 import * as coinflip from './games/coinflip.js';
 import * as wheel from './games/wheel.js';
 import * as hilo from './games/hilo.js';
+import * as hiloBoost from './games/hilo-boost.js';
 import * as scratch from './games/scratch.js';
 import * as plinko from './games/plinko.js';
 import * as mines from './games/mines.js';
@@ -261,6 +262,7 @@ const GAMES = [
   { id: 'boostdice', name: 'Boost Dice', cat: 'bonus', blurb: 'Player-favoured · 102% return', mod: boostDice, art: lobby.artBoostDice },
   { id: 'coinflip', name: 'Coin Flip', cat: 'bonus', blurb: 'Player-favoured · right call pays 2.04×', mod: coinflip, art: lobby.artCoinFlip },
   { id: 'hilo', name: 'High-Low', cat: 'table', blurb: 'Higher or lower · ties push · 96% return', mod: hilo, art: lobby.artHilo },
+  { id: 'hiloboost', name: 'High-Low Boost', cat: 'bonus', blurb: 'Player-favored · higher or lower · ties push · 102% return', mod: hiloBoost, art: lobby.artHilo },
   { id: 'scratch', name: 'Scratch Card', cat: 'table', blurb: 'Scratch three of a kind · 96% return', mod: scratch, art: lobby.artScratch },
   { id: 'plinko', name: 'Plinko', cat: 'table', blurb: 'Drop a ball · nine bins · 96% return', mod: plinko, art: lobby.artPlinko },
   { id: 'mines', name: 'Mines', cat: 'table', blurb: 'Reveal safe cells · cash out any time · 96% return', mod: mines, art: lobby.artMines },
@@ -484,6 +486,7 @@ const GAMES = [
 ];
 
 const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', dice: 'lounge', crash: 'gem', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault', hilo: 'lounge', scratch: 'vault', plinko: 'gem', mines: 'lounge', keno: 'gem', slotsboost: 'gem', vaultboost: 'vault' };
+TRACK_FOR.hiloboost = 'lounge';
 for (const sin of SINS) TRACK_FOR[sin.id] = 'sins';
 TRACK_FOR.girls = 'gem';
 TRACK_FOR.gemhd = 'gemhd';
