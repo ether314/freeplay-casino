@@ -560,6 +560,11 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .hero-eyebrow { font-size: 11px; letter-spacing: 0.06em; padding: 3px 10px; }
   .filters { gap: 6px; }
   .filter { font-size: 13px; padding: 6px 13px; min-height: 44px; display: inline-flex; align-items: center; }
+  /* the filter chips wrap into a two-column grid with "All games" on a line of its own, so the four others fill two rows and no
+     chip is left alone on the last row (the flex wrap left "Free play" alone at 390 px) */
+  .filters { display: grid; grid-template-columns: 1fr 1fr; }
+  .filters > .filter:first-child { grid-column: 1 / -1; }
+  .filter { text-wrap: balance; }
   /* the lobby's ENTER buttons: 42px at 320 px (the audit measures tap targets at 390 px only), so 44px on every phone */
   .tile-play { min-height: 44px; display: flex; align-items: center; justify-content: center; }
   /* touch targets: at least 44px tall on phones (brand, back and Paytable links, buttons) */

@@ -334,3 +334,4 @@ in the lobby and its simulator matches the README.
 - [x] Five Card Deal Boost: browser check 12 rounds on each route, no page errors (wins 3 and 1); 320 px: no sideways overflow.
 - [x] Dragon Tiger Boost: browser check 12 rounds on each route, no page errors (wins 5 and 6). The first run threw 'PAY is not defined' on the base route, because the shared screen used PAY without importing it; the check caught it and the import is added. 320 px: no sideways overflow.
 - [x] High-Low Boost: browser check 12 rounds on each route, no page errors (the Deal, then a call, flow in `tools/playtest/hilo.cjs`). 320 px: no sideways overflow.
+- [x] Sweep after High-Low Boost (`node tools/simulate-all.mjs`): 113 simulators, 104 pass, 0 fail, 9 with no exact figure, 0 error. `node tools/check-lane.mjs --quick`: all checks passed.
