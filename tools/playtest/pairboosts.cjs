@@ -1,5 +1,5 @@
-// Plays Double Ace, Twin Cards and their boosts: each round sets a stake and deals. 12 rounds per route, reports messages and errors.
-// Usage: node tools/playtest/pairboosts.cjs   (needs Playwright with Chromium)
+// Plays Double Ace, Twin Cards, Same Suit and their boosts: each round sets a stake and deals. 12 rounds per route, reports messages and errors.
+// Usage: node tools/playtest/pairboosts.cjs, or IDS=samesuit,samesuitboost node tools/playtest/pairboosts.cjs   (needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -15,7 +15,7 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch({ args: ['--no-sandbox'] });
   const out = {};
   try {
-    for (const id of ['doubleace', 'doubleaceboost', 'twin', 'twinboost']) {
+    for (const id of (process.env.IDS || 'doubleace,doubleaceboost,twin,twinboost').split(',')) {
       const errors = [];
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
       page.on('pageerror', (e) => errors.push(e.message));

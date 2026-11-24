@@ -168,6 +168,7 @@ import * as highTotal from './games/hightotal.js';
 import * as highTotalBoost from './games/hightotal-boost.js';
 import * as oddThree from './games/oddthree.js';
 import * as sameSuit from './games/samesuit.js';
+import * as sameSuitBoost from './games/samesuit-boost.js';
 import * as over14 from './games/over14.js';
 import * as lowDice from './games/lowdice.js';
 import * as lowDiceBoost from './games/lowdice-boost.js';
@@ -311,6 +312,7 @@ const GAMES = [
   { id: 'hightotal', name: 'High Total', cat: 'table', blurb: 'Three dice · a total of 15 or more pays 9.37× · 96% return', mod: highTotal, art: lobby.artHighTotal },
   { id: 'oddthree', name: 'Odd Three', cat: 'table', blurb: 'Three cards · odd total pays 0.93× · 96% return', mod: oddThree, art: lobby.artOddThree },
   { id: 'samesuit', name: 'Same Suit', cat: 'table', blurb: 'Two cards · matching suit pays 3.08× · 96% return', mod: sameSuit, art: lobby.artSameSuit },
+  { id: 'samesuitboost', name: 'Same Suit Boost', cat: 'bonus', blurb: 'Player-favored · two cards · matching suit pays 3.34× · 102% return', mod: sameSuitBoost, art: lobby.artSameSuit },
   { id: 'over14', name: 'Over Fourteen', cat: 'table', blurb: 'Two cards · values total 15 or more pays 1.08× · 96% return', mod: over14, art: lobby.artOver14 },
   { id: 'lowdice', name: 'Low Dice', cat: 'table', blurb: 'Two dice · a total of 4 or less pays 4.76× · 96% return', mod: lowDice, art: lobby.artLowDice },
   { id: 'lowdiceboost', name: 'Low Dice Boost', cat: 'bonus', blurb: 'Two dice · a total of 4 or less pays 5.12× · 102% return', mod: lowDiceBoost, art: lobby.artLowDice },
@@ -556,6 +558,7 @@ TRACK_FOR.hightotal = 'lounge';
 TRACK_FOR.hightotalboost = 'lounge';
 TRACK_FOR.oddthree = 'lounge';
 TRACK_FOR.samesuit = 'lounge';
+TRACK_FOR.samesuitboost = 'lounge';
 TRACK_FOR.over14 = 'lounge';
 TRACK_FOR.lowdice = 'lounge';
 TRACK_FOR.lowdiceboost = 'lounge';

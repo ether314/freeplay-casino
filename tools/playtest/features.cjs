@@ -1162,17 +1162,21 @@ const scenarios = {
     t.check('the whack tile shows its best on the tile', (await line.count()) === 1 && (await line.textContent()) === 'Best 42', (await line.count()) ? await line.textContent() : 'no line');
     t.check('a mini-game with no best shows no line', (await page.locator('a.tile[href="#/stack"] .tile-best').count()) === 0);
     t.check('a table game shows no line', (await page.locator('a.tile[href="#/dice"] .tile-best').count()) === 0);
-    // The best sits on the picture: the text under it is the same height as a tile with no best, and the pill is inside the picture.
-    const boxes = await page.evaluate(() => {
+    // The best sits on the picture and must not change the text under it. Same game, same blurb, with and without a best.
+    const infoHeight = async (p) => p.evaluate(() => document.querySelector('a.tile[href="#/whack"] .tile-info').getBoundingClientRect().height);
+    const plain = await t.page();
+    await open(plain, t.base, '#/');
+    const withBest = await infoHeight(page);
+    const without = await infoHeight(plain);
+    t.check('the text under a tile with a best is the same height as the same tile with none', Math.abs(withBest - without) < 1, JSON.stringify({ withBest, without }));
+    const inside = await page.evaluate(() => {
       const r = (el) => el.getBoundingClientRect();
       const w = document.querySelector('a.tile[href="#/whack"]');
-      const st = document.querySelector('a.tile[href="#/stack"]');
       const pill = r(w.querySelector('.tile-best'));
       const frame = r(w.querySelector('.tile-frame'));
-      return { info: [r(w.querySelector('.tile-info')).height, r(st.querySelector('.tile-info')).height], inside: pill.left >= frame.left && pill.right <= frame.right && pill.top >= frame.top && pill.bottom <= frame.bottom };
+      return pill.left >= frame.left && pill.right <= frame.right && pill.top >= frame.top && pill.bottom <= frame.bottom;
     });
-    t.check('the text under a tile with a best is the same height as one without', Math.abs(boxes.info[0] - boxes.info[1]) < 1, JSON.stringify(boxes.info));
-    t.check('the best pill sits inside the picture', boxes.inside);
+    t.check('the best pill sits inside the picture', inside);
   },
 
   async arcadetotals(t) {
@@ -1309,6 +1313,14 @@ const scenarios = {
     t.check('the Lockpick best shows its guesses', ((await cell('lockpick')) || '').trim() === '80 points (3 guesses)', await cell('lockpick'));
     t.check('other games keep the plain best', ((await cell('whack')) || '').trim() === '42 points', await cell('whack'));
     t.check('an unplayed game still says so', ((await cell('dig')) || '').trim() === 'Not played', await cell('dig'));
+  },
+
+  async reactionms(t) {
+    // Quick Draw's score is 600 minus the average in milliseconds, so the table reads a best as its average: 515 is about 85 ms.
+    const page = await t.page({ seed: { arcade: { best: { reaction: 515 }, plays: 1, counts: { reaction: 1 } } } });
+    await open(page, t.base, '#/arcade');
+    const cell = ((await page.locator('.arcade-page tr[data-id="reaction"] td.num > span').first().textContent()) || '').trim();
+    t.check('the Quick Draw best reads as points and about its average', cell === '515 points (about 85 ms)', cell);
   },
 
   async dailybonus(t) {
