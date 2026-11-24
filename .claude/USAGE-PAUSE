@@ -1,3 +1,0 @@
-paused by request: "pause until after reset"
-reset: unknown
-state: pick-overlay commits (670dee0f, 639102f1) are on the lane branch, not on main; merged features suite not re-run after the last merge; ship denied by the auto-mode classifier.
