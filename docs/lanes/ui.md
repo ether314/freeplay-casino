@@ -413,6 +413,21 @@ Review cursor: bothbig
    background (it takes about eight minutes), do items 1 and 2 while it runs, then read the report: layout, contrast and keyboard clean,
    and `DONE exit=0`. Also `node tools/ui/audit.cjs source` and `node tools/playtest/low-balance-toast.cjs` clean. Record the counts here.
 
+## Section 44 backlog (2026-11-24: the phone lap from `bellbonus`, the desktop lap after it, and a centring check that would have caught Section 42's faults; take them in order)
+
+1. **Review lap at 390 px from `bellbonus`.** Check: `shots --after bellbonus --count 6 --widths 390 --out <scratchpad>/lap33`; each first
+   screen looked at; any clipped control, misplaced button, lone item in a row, lone-word plaque or currency wording fixed with a
+   measurement or recorded here. The review cursor moves to the last screen looked at.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, and any stage that looks off-centre measured
+   against the `.bj-panel` centre before a rule is written (scoped to that game).
+3. **A centring check in the audit.** DONE for the mode and its positive control on 2026-11-24 (a probe copy without the Pick a Box rule
+   reports `pickbox` and `pickboxboost` and exits 1; six sample routes clean). The full-tree count is recorded at the end of this item once
+   the full audit run has finished. Check, as written: `node tools/ui/audit.cjs centre --report FILE` (a new mode) measures each game's main stage
+   (the `.dice-panel`, `.pb-grid`, `.sc-grid`, `.hl-row` and `.ck-screen` blocks, whichever are present) at 1280 px and reports any whose centre
+   is more than 24 px from the `.bj-panel` centre. It is clean on the current tree; a probe copy with the Pick a Box grid's centring rule
+   removed reports `pickbox` and exits 1. Record the count here. Note: a stage that is meant to sit at the left (none today) would be listed in
+   the mode's own accepted list with its reason, as `KNOWN_LIMITS` does for the audit.
+
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
 - None at present: every tap target the audit measures at 390px is 44px or more. Add a line here and an entry in `KNOWN_LIMITS` if a future game cannot meet it.
@@ -430,6 +445,7 @@ Review cursor: bothbig
 
 - 2026-11-23: Review lap 33 (bigdie, bothbig... see the lap: bigdie, bothbig, doubleheads, majoritycoins, odddie, tripleheads; 390 px): clean. Cursor moved to `bothbig`. Section 29 done. Item 2 (lobby middle widths): the tiles read as title, blurb, ENTER from 850 to 1040 px and the ENTER buttons are level. Found: the filter chips at 760 to 850 px left "Free play · 18" alone on the second row (four on the first). Fixed: from 481 to 899 px the filters are the same two-column grid as the phones, with "All games" on its own line (`@media (min-width: 481px) and (max-width: 899px)`, `css/app.css`). Measured: from 390 to 899 px every row has two or three chips and the last row is never single; from 900 px all five share one row. Section 30 written. CORRECTION, same day: the first version of the brace change broke the 560 px block (the ENTER and touch-target rules applied only from 481 to 899 px; the audit found 42 px targets at 320 and 390 px). It was committed and the ship was started, but the ship stopped on a merge conflict, so main never had it. The brace is fixed in f4d98a7, and the full audit at 390 px is clean on 252 layout, 254 contrast and 253 keyboard screens. The earlier line 'quick lobby audit clean' was wrong: the check was piped into `tail`, which hid its exit code.
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 44 item 3 built: `node tools/ui/audit.cjs centre` (a new mode) measures each game's stage at 1280 px against the centre of its controls. Positive control: a probe without the Pick a Box rule reports `pickbox` and `pickboxboost`, exit 1. Section 43 item 3 (the full audit) is still running in the background at the time of writing.
 - 2026-11-24: Section 43 items 1 and 2 done: the phone lap from sixcount (six screens, clean; cursor pickthree) and the desktop lap from pickthree (one fault: Suit Hunt's card touched its suit buttons, 0px apart, now 14px in `css/scene.css`; cursor bellbonus). The full audit (item 3) was started in the background first.
 - 2026-11-24: Section 42 done: the desktop lap from ladderboost (six screens, clean; cursor sixcount). Two checks committed: `node tools/ui/audit.cjs source` (no browser; clean on 386 files) and `tools/playtest/low-balance-toast.cjs` (Two Dice, Pick a Box and Lucky Five show "Not enough ₿ for that bet."). Both have positive controls that fail as they should. Section 43 written (the phone lap from sixcount is next).
 - 2026-11-24: Section 42 item 1 done: the phone lap from reddog (six screens, five clean). Found: Two Dice's eleven totals left a lone 12 at 390 px; the label now has its own line and the totals come six to a row (four to a row at 340 px and narrower), `css/scene.css`. Audit clean on seven routes at 320, 360, 390 and 1280 px. Review cursor is ladderboost.
