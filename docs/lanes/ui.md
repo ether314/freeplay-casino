@@ -464,15 +464,15 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    rectangles) and whether it is clipped (`scrollHeight` above `clientHeight`). Any tile with three or more lines, or a clipped title, is printed; a
    fix is a rule in `css/app.css` if it is a few pixels. The counts are written here.
 
-## Section 103 backlog (2026-11-24: three checks the lane has not run: the lobby search placeholder and the filter chips at 320 px, and the dialogs on the smallest portrait phone, 320 by 568 px; take them in order)
+## Section 103 backlog (2026-11-24: three checks the lane has not run: the lobby search placeholder and the filter chips at 320 px, and the dialogs on the smallest portrait phone, 320 by 568 px; all three done)
 
-1. **The lobby search placeholder fits at 320 px.** Check, as written: at 320 px the search box's placeholder text is measured against the box's
+1. **DONE 2026-11-24, no change: the lobby search placeholder fits at 320 px.** "Search games" is 108 px in a 222 px content box, at 16 px. Check, as written (kept for the record): at 320 px the search box's placeholder text is measured against the box's
    content width (the text width from a canvas measure with the same font, against the input's `clientWidth` less its padding). A placeholder that
    would be cut is printed; a fix is a rule in `css/app.css`, and the count is written here before and after.
-2. **The filter chips at 320 px.** Check, as written: a script at 320 px counts the lobby's filter chips whose text takes two lines or is clipped
+2. **DONE 2026-11-24, no change: the filter chips at 320 px.** Five chips: none clipped, none past the gutter. Two take two lines ("Table games · 106" and the known "Player-favoured · 113" limit); a two-line chip is recorded, not changed, unless it is clipped. Check, as written (kept for the record): a script at 320 px counts the lobby's filter chips whose text takes two lines or is clipped
    (`scrollWidth` above `clientWidth`), and the chips whose right edge is past the row. Any clipped chip is fixed in `css/app.css`; a two-line chip is
    recorded, not changed, unless it is clipped.
-3. **The dialogs on the smallest portrait phone, 320 by 568 px.** Check, as written: "Your numbers" and each Paytable are opened at 320 by 568 px, and
+3. **DONE 2026-11-24: the dialogs at 320 by 568 px.** `landscape-check.cjs --viewports 320x568`: 257 screens, 0 sideways scroll; 271 dialogs opened, 0 Close buttons out of reach. The main action is below the 568 px viewport on 238 of 257 screens: the same height limit as landscape (the design reference stays 390 by 844, where 23 table games sit below the fold, section 95). Check, as written (kept for the record): "Your numbers" and each Paytable are opened at 320 by 568 px, and
    their Close button is checked for reach by scrolling the dialog into view (the same test as `landscape-check.cjs`). Any dialog whose Close cannot be
    reached is printed and recorded; a fix is a few pixels in `css/app.css`.
 
@@ -884,6 +884,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 103 done: search placeholder fits (108 of 222 px); filter chips: none clipped, two wrap; dialogs at 320 by 568: 271 opened, 0 Close out of reach, 0 sideways; the main action below the 568 px viewport on 238 of 257 (a height limit, recorded).
 - 2026-11-24: Section 102 closed (shipped as 3dd587f). Section 103 written (lobby search placeholder, filter chips, and dialogs at 320 by 568). Starting item 1.
 - 2026-11-24: Section 102 done: logo names (no change: the hidden headings carry them); PLAY spacing (no change: the PLAY line sits beside the blurb); lobby titles at 320 px: 9 three-line titles to 1 (a 15px title under 360 px). Full audit running after the title rule.
 - 2026-11-24: Section 101 closed. Section 102 written (logo alt text; the lobby tile PLAY spacing; lobby title lines at 320 px). Starting item 1.

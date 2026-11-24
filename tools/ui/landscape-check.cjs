@@ -3,7 +3,7 @@
 //   BELOW     the main action button (Roll, Spin, Deal, ...) ends below the viewport's bottom edge;
 //   CLOSE     the Close button of "Your numbers" or a Paytable cannot be brought into view by scrolling
 //             the dialog (checked after scrollIntoView, so a dialog that scrolls passes).
-// Usage: node tools/ui/landscape-check.cjs
+// Usage: node tools/ui/landscape-check.cjs [--viewports 320x568]
 // Exits 1 when any row is printed. The BELOW rows of table games are recorded as limits in the lane notes,
 // not fixed by changing the game's layout.
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -11,7 +11,10 @@ const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '../..');
-const VIEWPORTS = [{ width: 844, height: 390 }, { width: 667, height: 375 }];
+// --viewports 320x568,390x844 replaces the two landscape sizes (the smallest portrait phone is 320 by 568)
+const VIEWPORTS = process.argv.includes('--viewports')
+  ? process.argv[process.argv.indexOf('--viewports') + 1].split(',').map((v) => { const [w, h] = v.split('x').map(Number); return { width: w, height: h }; })
+  : [{ width: 844, height: 390 }, { width: 667, height: 375 }];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
 const srv = http.createServer((q, r) => {
   let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
