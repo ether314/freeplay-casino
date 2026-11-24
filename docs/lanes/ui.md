@@ -311,9 +311,11 @@ Review cursor: pickthreeboost
 
 ## Section 35 backlog (2026-11-24: the next phone lap and the lobby's small lists; take them in order)
 
-1. **Review lap at 390 px from `kenoboost`.** Check: `shots --after kenoboost --count 6 --widths 390`; each first screen looked at;
-   any clipped control, lone-word plaque or misplaced button fixed with a measurement or recorded here. The review cursor moves to
-   the last screen looked at.
+1. **Review lap at 390 px from `kenoboost`.** DONE 2026-11-24 (baccarat, chuck-a-luck, dragon tiger, dragon tiger boost, horse race,
+   horse race boost). Two faults fixed: the six number pickers (Chuck-a-luck's YOUR NUMBER, Horse Race's YOUR HORSE) wrapped four and
+   then two; at phone width the label has its own line and the six numbers share one row (`css/scene.css`, scoped to rows of exactly
+   six: Two Dice and Pick Three use the same row class for ten or eleven numbers, and an unscoped rule squeezed them to 26 px, which the
+   audit caught). Measured at 320 px: one row, narrowest 46 px; at 390 px, 54 px. Review cursor: `horsesboost`.
 2. **The "Jump back in" strip at 320 px.** Check: with three recent games seeded (the app keeps the last four opened in this browser),
    the strip's chips are one line each and no chip's label ends on one word; its heading is in Cinzel (measured).
 3. **The sound panel on desktop.** Check: at 1280 px the panel (opened from "...") uses the brass and the Cinzel labels, sits inside the
@@ -334,6 +336,7 @@ Review cursor: pickthreeboost
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 35 item 1 done: the phone lap from kenoboost (six screens): the six number pickers share one row at phone width (scoped to rows of exactly six after the audit caught Two Dice and Pick Three). Layout audit clean on 247 game screens and the lobby. Review cursor is horsesboost.
 - 2026-11-24: Section 34 done: the full audit all is clean (layout 246, contrast 496, keyboard 247; DONE exit=0). Section 35 written (the next phone lap from kenoboost, the Jump back in strip at 320 px, the sound panel on desktop).
 - 2026-11-24: Section 34 items 1 and 2 done: the desktop lap from minesboost (six first screens, clean; the horse race's below-the-fold screen clean). Review cursor is kenoboost. A full audit all started in the background (item 3).
 - 2026-11-23: Review lap 25 (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, pickthreeboost; 390 px): clean. Cursor moved to `pickthreeboost`. The ladder's rung list sat flush on the message below it (gap 0 in coinstreak, coinstreakboost and ladder): `body .lad-rung { margin-bottom: 10px }`. Primary action at 1280 by 720 (section 21 item 2): dice, mines, roulette, dice duel and three card below the fold; at 1366 by 768: dice (77 px), roulette (232 px) and mines (68 px). Fixed: Mines, by limiting the grid width by the height left (`body .mn-grid`), so Start is at 754 px on a 768 px screen; 390 px unchanged. Recorded, not fixed (section 22 item 2): Dice Roll and European Roulette. Layout audit clean on mines, the ladder games and dice at 320, 390 and 1280 px.
