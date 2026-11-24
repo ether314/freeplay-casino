@@ -989,15 +989,34 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 
 ## Section 47 backlog (2026-11-24: the phone lap from `topcard`, the desktop lap after it, and the rows of pills that leave one pill alone; take them in order)
 
-1. **Review lap at 390 px from `topcard`.** Check: `shots --after topcard --count 6 --widths 390 --out <scratchpad>/lap40`; each first screen
+1. **Review lap at 390 px from `topcard`.** DONE 2026-11-24 (luckyseven, luckysevenboost, oddtotal, pairparity, pairparityboost, twinorsuit):
+   clean. The review cursor is `twinorsuit`. Check, as written: `shots --after topcard --count 6 --widths 390 --out <scratchpad>/lap40`; each first screen
    looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a measurement
    or recorded here. The review cursor moves to the last screen looked at.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width; a stage that looks off-centre is measured
-   with `centre`, and a line that looks cramped with `gap`, before a rule is written.
-3. **Rows of pills with one pill alone.** Check: at 390 px, count the rows of `.ck-pays` or `.dice-pays` pills (the rules under a stage) that
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-11-24 (bigdie, doubleheads, majoritycoins, odddie, tripleheads,
+   twinorsuitboost): clean. The review cursor is `odddie`. Check, as written: the same bar at desktop width; a stage that looks off-centre
+   is measured with `centre`, and a line that looks cramped with `gap`, before a rule is written.
+3. **Rows of pills with one pill alone.** DONE 2026-11-24 as a check: `node tools/ui/audit.cjs pills` (committed) counts the rows of `.ck-pays`
+   pills at 390 px and reports any set where a shorter row sits above a fuller one. Full tree: clean on 256 screens. Its first run flagged
+   Five Card Deal, which was a measuring error (a two-line pill sits a few px off its neighbour; rows now group by centre). The two-column
+   pills at 768 px and below, with an odd last pill spanning the row, are the accepted design (`css/app.css`, the rule at line 704). Positive
+   control: a probe with the first pill spanning Five Card Deal's row reports `fivecard`, exit 1. The original check text follows. Check:
+   at 390 px, count the rows of `.ck-pays` or `.dice-pays` pills (the rules under a stage) that
    hold exactly one pill, across the game screens (a scratch count first; the count and the list go in the log). Each row is either fixed
    with a rule scoped to its games (for example, the pills share the row at phone width), or recorded here as the accepted wrap, with the
    reason. A positive control: a probe copy with the rule removed reports the rows again.
+
+## Section 48 backlog (2026-11-24: the phone lap from `twinorsuit`, the desktop lap from `odddie`, and the nine screens the centring check cannot see; take them in order)
+
+1. **Review lap at 390 px from `twinorsuit`.** Check: `shots --after twinorsuit --count 6 --widths 390 --out <scratchpad>/lap42`; each first
+   screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a
+   measurement or recorded here (`pills` and `centre` are the first measures). The review cursor moves to the last screen looked at.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with `centre`, `gap` and `pills` as the first
+   measures before a rule is written.
+3. **The nine screens the centring check cannot see.** Check: `centre` counts nine screens whose root is not a `section.game`, so neither its
+   controls nor its column is measured. Print their ids (a small change to the mode's output), measure each stage against that screen's
+   own column, and fix or record each. The check is clean when every one of the 256 screens is measured; a positive control (a probe with
+   one of them moved left) must report it and exit 1.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -1242,6 +1261,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 - 2026-11-23: Review lap 34 (allsame, anypair, eitherbig, justonebig, loneone, mixedcoins; 390 px): clean. Cursor moved to `allsame`. Section 30 done: the filter chips have no single chip on a last row from 390 to 1280 px (rows of 2 or 3 from 390 to 899; one row of five from 900 px); the full audit at 900 px is clean (252 layout, 254 contrast, 253 keyboard). Section 31 written.
 - 2026-11-23: Review lap 33 (bigdie, bothbig, doubleheads, majoritycoins, odddie, tripleheads; 390 px): clean. Cursor moved to `bothbig`. Section 29 done. Item 2 (lobby middle widths): the tiles read as title, blurb, ENTER from 850 to 1040 px and the ENTER buttons are level. Found: the filter chips at 760 to 850 px left "Free play · 18" alone on the second row (four on the first). Fixed: from 481 to 899 px the filters are the same two-column grid as the phones, with "All games" on its own line (`@media (min-width: 481px) and (max-width: 899px)`, `css/app.css`). Measured: from 390 to 899 px every row has two or three chips and the last row is never single; from 900 px all five share one row. Section 30 written. CORRECTION, same day: the first version of the brace change broke the 560 px block (the ENTER and touch-target rules applied only from 481 to 899 px; the audit found 42 px targets at 320 and 390 px). It was committed and the ship was started, but the ship stopped on a merge conflict, so main never had it. The brace is fixed in f4d98a7, and the full audit at 390 px is clean on 252 layout, 254 contrast and 253 keyboard screens. The earlier line 'quick lobby audit clean' was wrong: the check was piped into `tail`, which hid its exit code.
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 47 done: item 1 (phone lap from topcard, clean; cursor twinorsuit), item 2 (desktop lap from twinorsuit, clean; cursor odddie), item 3 (the `pills` check: clean on 256 screens at 390 px after its first run flagged Five Card Deal by a few px of measuring error; positive control reports fivecard). Section 48 written; the phone lap from twinorsuit is next.
 - 2026-11-24: Section 46 done: item 3 (the gap check: Pick a Box and its boost and Gem Swap get 14px; nine games are clear by eye and listed in `GAP_EXEMPT`; full tree clean on 256 screens; positive control reports three), items 1 and 2 (phone lap from aces5boost, clean, cursor samesuit; desktop lap from samesuit, clean, cursor topcard). Section 47 written; the phone lap from topcard is next.
 - 2026-11-24: Section 45 done: item 3 (the centre mode now measures screens without a controls block against their column; full tree clean, 224 + 23 measured, 9 with no stage in the selector list; positive control reports three arcade stages). Section 46 written; the phone lap from aces5boost is next.
 - 2026-11-24: Section 45 items 1 and 2 done: the phone lap from alldiffboost (six screens, clean; cursor aces5boost) and the desktop lap from aces5boost (six screens, clean; cursor samesuit). Measuring every game found the card games' prompt touching their cards (about 48 games, 2px in); now 14px, `css/scene.css`. Twelve stages with the prompt at 0px are recorded for their own look. Item 3 (the 32 screens without a controls block) is next.
