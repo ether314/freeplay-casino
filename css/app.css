@@ -423,7 +423,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .paytable img { width: 40px; height: 40px; }
   .paytable img.pt-sprite { width: 52px; height: 52px; margin: -6px 0; }
 }
-.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 90; padding: 10px 20px; border-radius: 99px; background: linear-gradient(180deg, #34161d, #140a0d); border: 1px solid rgba(227, 180, 94, 0.6); font-weight: 800; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); animation: fadein 0.2s; }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 90; pointer-events: none; padding: 10px 20px; border-radius: 99px; background: linear-gradient(180deg, #34161d, #140a0d); border: 1px solid rgba(227, 180, 94, 0.6); font-weight: 800; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); animation: fadein 0.2s; }
 .toast.out { opacity: 0; transition: opacity 0.4s; }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 
@@ -630,7 +630,7 @@ body .hr-track .hr-lane .hr-horse { font-size: 12px; }
 }
 /* the mini-game intro card (Lockpick, Pick a Rank and the rest) sits on a scrim over the game. At 82% the game's controls showed through the
    card's title and copy, so the scrim is 94%: the game beneath reads as inactive, and the card's words stand clear of it. */
-.mg .mg-overlay { background: rgba(14, 6, 28, 0.94); }
+.mg .mg-overlay { background: rgba(14, 6, 28, 0.97); }
 /* the dice faces to pick in Double Pick and Triple Pick: no game stylesheet styles them, so they are tiles here. The chosen face
    has aria-pressed="true" (the game sets it), and a phone tile is 52px, over the 44px tap target. */
 .dp-face { width: 56px; height: 56px; display: grid; place-items: center; padding: 0; border-radius: 14px; border: 2px solid rgba(247, 201, 72, 0.45); background: linear-gradient(180deg, #2a1769, #150c3a); color: #fff; font-size: 34px; line-height: 1; cursor: pointer; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4); }
