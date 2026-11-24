@@ -38,14 +38,14 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 24 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 27 from `stardouble`** (the same check as the standing item 2: `shots --after stardouble --count 6`).
+1. **Review lap 28 from `tworeel`** (the same check as the standing item 2: `shots --after tworeel --count 6`).
 2. **Roulette's bets on a 768 px laptop: keep the decision, check it again if the layout changes.** DECIDED 2026-11-23: European
    Roulette keeps its wheel (350 px) and its table (302 px); the Spin button is at 940 to 1000 px on a 768 px screen, so the page
    scrolls once. The alternatives were a 200 px wheel, or the bet table zoomed to 80% (its spots would drop under 44 px); both make the
    game harder to use than one scroll. Revisit only if the games lane moves the chips and Spin beside the table.
-3. **Full audit at the default widths after the Dice Roll change.** Check: `node tools/ui/audit.cjs all --report FILE` is clean.
+3. **Full audit at the default widths after the Dice Roll change.** DONE 2026-11-23: clean on 247 layout, 498 contrast and 248 keyboard screens.
 
-Review cursor: stardouble
+Review cursor: tworeel
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -357,6 +357,7 @@ Review cursor: stardouble
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 27 (rising, risingboost, stardoubleboost, twin, twinboost, tworeel; 390 px): clean except the game prompt. Twin Cards left "rank." alone on its last line, and the same happens in 45 of 220 games' prompts (`.dice-message`, shared). `.dice-message { text-wrap: balance }` in `css/app.css`: 0 of 220 after. Cursor moved to `tworeel`. Layout audit clean on twin, overunder, gemswap and dice at 320 and 390 px.
 - 2026-11-24: Section 36 done: the tablet lobby (247 blurbs, none orphaned; all ENTER buttons inside their tiles at 768 and 1024 px) and the play-money card (centred, 640 px, back button 298 px). Section 37 written (the phone lap from threecard, the dialogs at 768 px, a full audit).
 - 2026-11-24: Section 36 item 1 done: the desktop lap from horsesboost (six screens); the arcade play fields were left-aligned at 1280 px and are centred now (measured). Layout audit clean on 247 game screens and the lobby.
 - 2026-11-24: Section 35 done (see the log line above). Section 36 written (the desktop lap from horsesboost; the tablet lobby's blurbs and ENTER buttons; the play-money page at tablet widths).
