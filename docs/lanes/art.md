@@ -188,7 +188,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 1280 px: the 1 to 80 grid sits inside a complete bulb rim, so the cut bulb only shows at phone width (REVIEW.md). The pays row wraps to two lines, which is fine at desktop width. Decision: keep the Keno board at 1280 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the defect is visible. "120 of 120" runs out of its box, and its last digit overlaps the edge of the ATTEMPTS box beside it. The evidence is added to the REVIEW.md item for the features lane. Decision: no art change; the fix is theirs.)
 - [x] (done 2026-11-24, by eye at 320 px: the grid reflows to five columns, the numbers and the six dashed circles read clearly, and the draw counts sit beside them. Decision: keep the Lucky Numbers screen at 320 px.)
-- [ ] Roulette table at 1280 px, by eye: the wheel and the bet table at desktop width (`tools/ui/audit.cjs shots --ids roulette --widths 1280 --count 1`). Read the wheel and the bets, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 1280 px: the wheel sits to the left with the spin button and prompt beside it, and the full bet table below reads clearly with its numbers, colours and outside bets. Decision: keep the desktop roulette.)
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
