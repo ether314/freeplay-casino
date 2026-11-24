@@ -1019,6 +1019,27 @@ const scenarios = {
     t.check('an unplayed game this week reads a dash', ((await cell('catch')) || '').trim() === '—', await cell('catch'));
   },
 
+  async pickoverlay(t) {
+    // A result overlay names the pick bonus once: after a pick play it says "Today's pick: +10 XP.", and the next result does not repeat it.
+    const page = await t.page();
+    await open(page, t.base, '#/stack');
+    const out = await page.evaluate(async () => {
+      const f = await import('/js/minigames/frame.js');
+      const st = await import('/js/store.js');
+      const p = await import('/js/features/pick.js');
+      const fr = f.frame({ title: 'T', rules: 'r' });
+      document.body.append(fr.el);
+      st.recordArcade(p.dailyPickId(st.today()), 1, 10);
+      fr.show('Result', 'You scored 1.', []);
+      const first = fr.el.querySelector('.mg-pick')?.textContent || '';
+      fr.show('Again', 'You scored 1.', []);
+      const second = fr.el.querySelector('.mg-pick')?.textContent || '';
+      return { first, second };
+    });
+    t.check('a pick play names its bonus on the result', out.first === "Today's pick: +10 XP.", JSON.stringify(out));
+    t.check('the next result does not repeat it', out.second === '', JSON.stringify(out));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
