@@ -45,8 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Achievements this week.** The Progress page says how many achievements were unlocked this week ("2 unlocked this
-      week"). Check: seeded unlocks at now and 30 days ago show "1 unlocked this week"; none this week shows nothing.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -104,6 +102,8 @@ Nothing is blocked.
 
 ## Shipped
 
+- Achievements this week: "N unlocked this week." under the achievement XP line, from the unlock times (`achievementsSince`
+  in `js/features/progress.js`). Checked by `features.cjs` (achweek: one this week, one 30 days ago shows "1"; none shows nothing)
 - Weekly reset date: the weekly section says "New challenges Monday, Nov 30." (`nextWeekStart`, `resetText`; the Monday
   after the current week). Checked by `features.cjs` (weekreset: a Tuesday and a Monday give Nov 30; the line shows)
 - Mini-games this week: the Progress page's weekly line says "3 mini-games played this week." from the week's distinct
