@@ -133,6 +133,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 ## UI lane: the Suit Hunt card no longer touches its suit buttons
 
+- Blackjack on phones up to 480px: the 3D table is a little taller (16:14, was 4:3), so it reads larger beside the bet controls. Deal stays above the fold on an 844px phone.
 - The card's row came straight after the four suit buttons, so the card's edge met them. It has 14px of room now, at phone and desktop
   widths.
 - **Change:** `css/scene.css` (one rule scoped to Suit Hunt).

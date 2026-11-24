@@ -130,6 +130,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 - [ ] Blackjack: the table reads as a table on a real phone and on a real GPU (the headless check used software WebGL).
 - [ ] Blackjack on a phone: the table could be larger; it fits but is small next to the bet controls.
+      Changed 2026-11-23 (UI lane, headless, 390px and 320px): the table is 16:14 on phones up to 480px (was 4:3), so the felt is 366 by 320px at 390px; Deal stays at 687px of 844px. Still a judgement for a person whether it reads as large enough.
 
 ## Three Card Poker (nobody has played it)
 

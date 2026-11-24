@@ -36,13 +36,13 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 37 backlog, 2026-11-23 (each item names its check)
+## Section 38 backlog, 2026-11-23 (each item names its check)
 
 1. **Review lap 40 from `sevenoreleven`** (the same check as the standing item 2: `shots --after sevenoreleven --count 6`).
-2. **Blackjack's table on a phone (REVIEW.md, "could be larger").** Check: at 390 px, measure the felt against the screen width (16 px
-   gutters) and the height left for the bet controls. Decision to record: the felt is at the width the phone allows, so 'larger' can
-   only mean taller; check whether a taller felt keeps Deal above 844 px before deciding.
-3. **Full audit at 390 px (regression).** Check: `node tools/ui/audit.cjs all --widths 390 --report FILE` is clean.
+2. **The blackjack table at the 480 to 481 px step.** DONE 2026-11-23: the taller 16:14 table applies up to 480 px; at 481 px the table
+   is 4:3 (452 by 339 px). Deal is at 761 px of 844 at 480 px and 706 px at 481 px. The step (about 56 px) sits between two phone sizes
+   that no common phone has, so it is recorded as a decision, not smoothed. Audit clean at 320, 390, 480 and 481 px.
+3. **Full audit at 1024 px (regression after the blackjack change).** Check: `node tools/ui/audit.cjs all --widths 1024 --report FILE` is clean.
 
 Review cursor: sevenoreleven
 
@@ -444,6 +444,7 @@ Review cursor: sevenoreleven
 
 ## Log (one line per pass)
 
+- 2026-11-23: Section 37 done. Blackjack on a phone (REVIEW.md, "could be larger"): the felt is 4:3 at 366 by 275 px at 390 px, and Deal ends at 641 px of 844 px, so there was room to grow it. `@media (max-width: 480px) { body .felt.is3d { aspect-ratio: 16 / 14 } }` (`css/app.css`): the felt is 366 by 320 px at 390 px, and Deal at 687 px. The first try (up to 560 px) put the felt at 461 px tall at 560 px and 396 px at 561 px, too sharp a step, so the rule stops at 480 px. Full audit at 390 px clean (256 layout, 258 contrast, 257 keyboard). REVIEW.md: evidence added under the blackjack item, left unticked; changelog line added. Section 38 written.
 - 2026-11-23: Review lap 39 (aceorking, bothhigh, bothlow, headsred, sevenoreleven, tailseven; 390 px): clean. Cursor moved to `sevenoreleven`. Section 36 done: the full audit at 900 px is clean (256 layout, 258 contrast, 257 keyboard). Section 37 written.
 - 2026-11-23: Review lap 39 not yet taken; the cursor stays at `headshigh` for the next lap. Section 35 items 2 and 3 done: Gem Swap cells 51 px square, Sic Bo bet buttons 56 px tall at 390 px. Both REVIEW.md items stay unticked, with the measurements added as evidence. Section 36 written.
 - 2026-11-23: Review lap 38 (facepickboost, fivefaces, fourfaces, headshigh, threefaces, twofaces; 390 px): clean. Cursor moved to `headshigh`. Section 34 done: the full audit at 1366 px is clean (256 layout, 258 contrast, 257 keyboard). Section 35 written (REVIEW.md's Gem Swap and Sic Bo items, both measurable).
