@@ -11,12 +11,13 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const root = process.cwd();
-const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, both: 2 };
 const KNOWN = {
   chuckaluck: 'three dice drawn as text glyphs (.ck-mini), not .die elements',
   sixsymbols: 'three symbol faces (the game is "six symbols"), not dice',
   sixsymbolsboost: 'three symbol faces (the game is "six symbols"), not dice',
   firsttail: 'the blurb says "up to six coins", a maximum the player picks, so the picture shows one coin',
+  plus3: 'the blurb says "your two cards and the dealer\'s up card": three cards are in play, so the picture shows three',
 };
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
 const server = http.createServer((req, res) => {
@@ -36,8 +37,9 @@ server.listen(0, '127.0.0.1', async () => {
       const art = t.querySelector('.art'); if (!art) continue;
       const dice = [...art.querySelectorAll('.die')].filter((d) => !d.closest('.art-rays')).length;
       const coins = [...art.querySelectorAll('img[src*="coin"]')].filter((d) => !d.closest('.art-rays')).length;
+      const cards = [...art.querySelectorAll('.mini-card')].filter((d) => !d.closest('.art-rays')).length;
       const blurb = (t.querySelector('.blurb, .tile-blurb, p, .sub') || t).textContent.replace(/\s+/g, ' ').trim();
-      out.push({ id, dice, coins, blurb });
+      out.push({ id, dice, coins, cards, blurb });
     }
     return out;
   });
@@ -61,10 +63,21 @@ server.listen(0, '127.0.0.1', async () => {
     const want = WORDS[m[1].toLowerCase()];
     if (r.coins !== want) bad.push(`${r.id}: the blurb says ${m[1]} coins, the picture draws ${r.coins} ("${r.blurb.slice(0, 80)}")`);
   }
+  // cards: a blurb's "Two cards" against the card pictures (`.mini-card`)
+  const cdrx = /\b(one|two|three|four|five|six|both)\s+cards?\b/i;
+  let cardChecked = 0;
+  for (const r of rows) {
+    const m = r.blurb.match(cdrx);
+    if (!m || KNOWN[r.id]) continue;
+    cardChecked++;
+    const want = WORDS[m[1].toLowerCase()];
+    if (r.cards !== want) bad.push(`${r.id}: the blurb says ${m[1]} cards, the picture draws ${r.cards} ("${r.blurb.slice(0, 80)}")`);
+  }
+  console.log(`tiles whose blurb names a card count: ${cardChecked}`);
   console.log(`tiles whose blurb names a coin count: ${coinChecked}`);
   console.log(`tiles whose blurb names a dice count: ${checked + skipped} of ${rows.length} (${checked} counted, ${skipped} listed in KNOWN)`);
   for (const b of bad) console.log('MISMATCH ' + b);
-  console.log(bad.length ? `${bad.length} mismatch(es)` : 'all dice and coin counts match the blurbs');
+  console.log(bad.length ? `${bad.length} mismatch(es)` : 'all dice, coin and card counts match the blurbs');
   await browser.close();
   server.close();
   process.exitCode = bad.length ? 1 : 0;

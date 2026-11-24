@@ -3,6 +3,14 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the card tiles show the cards their games deal
+
+- The one-card games (Ace Hunt, Suit Hunt, Top Card, Ace or King, and their boosts) showed two cards. They show one.
+- The five-card games (Five Card Deal, Red Five, Five Card Aces, and their boosts) showed two or three cards. They show a fan of five. Pick a Card shows a fan of four.
+- Pick a Rank and its boost showed three cards for a two-card game. They show two matching kings.
+- Change: `js/lobby.js` (the card picture functions), `js/main.js` (the Five Card, Pick a Rank and their boost bindings), `css/scene.css` (the card fans).
+- Checked: the card count check passes (59 tiles); the tile sweep is clean at 320, 390, 849 and 1280 px.
+
 ## Art lane: the coin and single-die tiles show the coins and dice their games use
 
 - Majority Coins, Exactly Two and their boosts, Quad Heads, Longest Run, Coin Match Three Boost and Coin Pattern showed one or two coins for games of three or four. They show three or four now.
