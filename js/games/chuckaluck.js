@@ -1,26 +1,36 @@
-// Chuck-a-luck: bet on a number from 1 to 6, then three dice are rolled. One match pays 1:1, two matches 2:1, three matches
-// 11.36:1. The stake comes back on a win too. Odds and return are checked in tools/simulate-chuck.mjs: 96.0000% exactly.
+// Chuck-a-luck: bet on a number from 1 to 6, then three dice are rolled. The pays are in chuck-rules.js, and the odds and return
+// are checked in tools/simulate-chuck.mjs: 96.0000% exactly. The boost is chuckaluck-boost.js, the same screen with other pays.
 import { h, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { PROFIT, returnFor } from './chuck-rules.js';
 
-export const PROFIT = { 1: 1, 2: 2, 3: 11.36 }; // profit multiple by the number of matches
+export { PROFIT, returnFor };
 const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const ROLL_MS = 900;
 
-/** Units returned on a win: the stake plus the profit. Whole cents for whole-token stakes. */
-export const returnFor = (stake, matches) => (matches === 0 ? 0 : Math.round(stake * (PROFIT[matches] + 1)));
-
+/** The base game: the usual pays, 96% exactly. */
 export function mount(root, ctx) {
+  return mountChuck(root, ctx, {
+    profit: PROFIT,
+    title: 'Chuck-a-luck',
+    subtitle: 'Three dice · 96% return',
+    hint: 'Pick a number from 1 to 6. Roll three dice. Each die that shows your number is a match. The return is 96% on average.',
+  });
+}
+
+/** Shared by Chuck-a-luck (96%) and its player-favored variant: the same dice and matches, with the pays from `profit`. */
+export function mountChuck(root, ctx, { profit, title, subtitle, hint }) {
   const { store } = ctx;
   let bet = 500;
   let pick = 1;
   let busy = false;
   const offSpace = onSpace(() => roll());
+  const payLabel = (k) => `${Number(profit[k].toFixed(2))}:1`;
 
   const diceEls = [0, 1, 2].map(() => h('div', { class: 'ck-die', text: FACES[0] }));
   const message = h('div', { class: 'dice-message', text: 'Pick a number, set your stake, then roll.' });
@@ -31,7 +41,7 @@ export function mount(root, ctx) {
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: CURRENCY + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
-  const payRow = h('div', { class: 'ck-pays' }, [['1 match', '1:1'], ['2 matches', '2:1'], ['3 matches', '11.36:1']].map(([a, b]) => h('span', { class: 'ck-pay', text: `${a} · ${b}` })));
+  const payRow = h('div', { class: 'ck-pays' }, [['1 match', payLabel(1)], ['2 matches', payLabel(2)], ['3 matches', payLabel(3)]].map(([a, b]) => h('span', { class: 'ck-pay', text: `${a} · ${b}` })));
 
   function setPick(n) {
     if (busy) return;
@@ -79,7 +89,7 @@ export function mount(root, ctx) {
     }
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
     const matches = faces.filter((f) => f === pick).length;
-    const ret = returnFor(stake, matches);
+    const ret = returnFor(stake, matches, profit);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     resultGlow(root, ret, stake);
@@ -110,12 +120,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game chuck' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Chuck-a-luck' }), h('span', { class: 'muted small', text: 'Three dice · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, diceEls), message),
       h('div', { class: 'ck-picks' }, h('span', { class: 'label', text: 'YOUR NUMBER' }), pickBtns),
       payRow,
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), rollBtn)),
-      h('p', { class: 'hint', text: 'Pick a number from 1 to 6. Roll three dice. Each die that shows your number is a match. The return is 96% on average.' }),
+      h('p', { class: 'hint', text: hint }),
     ),
   );
   return {

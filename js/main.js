@@ -58,6 +58,7 @@ import * as gemHd from './games/gem-hd.js';
 import * as dragonTiger from './games/dragontiger.js';
 import * as dragonTigerBoost from './games/dragontiger-boost.js';
 import * as chuckaluck from './games/chuckaluck.js';
+import * as chuckaluckBoost from './games/chuckaluck-boost.js';
 import * as horses from './games/horses.js';
 import * as horsesBoost from './games/horses-boost.js';
 import * as baccarat from './games/baccarat.js';
@@ -189,6 +190,7 @@ import * as suitHunt from './games/suithunt.js';
 import * as suitHuntBoost from './games/suithunt-boost.js';
 import * as wildTriple from './games/wildtriple.js';
 import * as bellBonus from './games/bellbonus.js';
+import * as bellBonusBoost from './games/bellbonus-boost.js';
 import * as starDouble from './games/stardouble.js';
 import * as starDoubleBoost from './games/stardouble-boost.js';
 import * as rising from './games/rising.js';
@@ -328,6 +330,7 @@ const GAMES = [
   { id: 'dragontiger', name: 'Dragon Tiger', cat: 'table', blurb: 'Higher card wins · ties return half · 96% return', mod: dragonTiger, art: lobby.artDragonTiger },
   { id: 'dragontigerboost', name: 'Dragon Tiger Boost', cat: 'bonus', blurb: 'Player-favored · higher card wins 1.13× · 102% return', mod: dragonTigerBoost, art: lobby.artDragonTiger },
   { id: 'chuckaluck', name: 'Chuck-a-luck', cat: 'table', blurb: 'Three dice · pick your number · 96% return', mod: chuckaluck, art: lobby.artChuck },
+  { id: 'chuckaluckboost', name: 'Chuck-a-luck Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three dice · two matches 2.88 to 1 · 102% return', mod: chuckaluckBoost, art: lobby.artChuck },
   { id: 'horses', name: 'Horse Race', cat: 'table', blurb: 'Six horses · one in six · 96% return', mod: horses, art: lobby.artHorses },
   { id: 'horsesboost', name: 'Horse Race Boost', cat: 'bonus', blurb: 'Player-favored · six horses · one in six · 102% return', mod: horsesBoost, art: lobby.artHorses },
   { id: 'baccarat', name: 'Baccarat', cat: 'table', blurb: 'Player, Banker or Tie · 98.9% best bet', mod: baccarat, art: lobby.artBaccarat },
@@ -384,6 +387,7 @@ const GAMES = [
   { id: 'suithunt', name: 'Suit Hunt', cat: 'table', blurb: 'Pick a suit · one card · 2.84× · 96% return', mod: suitHunt, art: lobby.artSuitHunt },
   { id: 'wildtriple', name: 'Crown Wild Triple', cat: 'slots', blurb: 'Three reels · one line · crowns are wild · 95.90% return', mod: wildTriple, art: lobby.artWildTriple },
   { id: 'bellbonus', name: 'Bell Bonus', cat: 'slots', blurb: 'Three reels · three bells give a free spin · 96.03% return', mod: bellBonus, art: lobby.artBellBonus },
+  { id: 'bellbonusboost', name: 'Bell Bonus Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three reels · free spin on three bells · 102% return', mod: bellBonusBoost, art: lobby.artBellBonus },
   { id: 'stardouble', name: 'Star Double', cat: 'slots', blurb: 'Three reels · stars are wild and double a win · 96.18% return', mod: starDouble, art: lobby.artStarDouble },
   { id: 'stardoubleboost', name: 'Star Double Boost', cat: 'bonus', blurb: 'Three reels · stars are wild and double a win · 102% return', mod: starDoubleBoost, art: lobby.artStarDouble },
   { id: 'rising', name: 'Rising Three', cat: 'table', blurb: 'Three cards · each higher than the last · 95.94% return', mod: rising, art: lobby.artRising },
@@ -557,6 +561,7 @@ for (const sin of SINS) TRACK_FOR[sin.id] = 'sins';
 TRACK_FOR.girls = 'gem';
 TRACK_FOR.gemhd = 'gemhd';
 TRACK_FOR.chuckaluck = 'lounge';
+TRACK_FOR.chuckaluckboost = 'lounge';
 TRACK_FOR.horses = 'paddock';
 TRACK_FOR.keno = 'keno';
 TRACK_FOR.crash = 'crash';
@@ -643,6 +648,7 @@ TRACK_FOR.suithunt = 'lounge';
 TRACK_FOR.suithuntboost = 'lounge';
 TRACK_FOR.wildtriple = 'gem';
 TRACK_FOR.bellbonus = 'gem';
+TRACK_FOR.bellbonusboost = 'gem';
 TRACK_FOR.stardouble = 'gem';
 TRACK_FOR.stardoubleboost = 'gem';
 TRACK_FOR.doublepick = 'lounge';
