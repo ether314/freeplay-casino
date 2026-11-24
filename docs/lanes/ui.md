@@ -1396,6 +1396,15 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 **The scan's three candidates, decided on screenshots:** Baccarat's ROAD row and its Player, Tie and Banker buttons sat 112px left of the felt, and Pachinko's seven bin tallies sat at the left edge while the board is centred. Both are centred now (`css/scene.css`, one rule; measured at 390 and 1280px; the layout audit is clean on the Baccarat and Pachinko screens at 320, 390 and 1280px). Bingo's caller was a false positive: its box is centred (x 450 to 830), and the dash sits in it.
 
+## Laps backlog 10 (2026-11-24: the laps continue from `gemhd`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `gemhd`.** Check: `shots --after gemhd --count 6 --widths 390 --out <scratchpad>/lap70`; each first screen looked at;
+   any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage
+   (measure the centre with a Range or the element box, as for Sum to Ten, Six Again, Edge Walk, Baccarat and Pachinko), or currency
+   wording fixed with a measurement or recorded here. The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). DONE 2026-11-24 after the Baccarat and Pachinko change: ALL clean (layout 278 screens, contrast 560, keyboard 279; DONE exit=0), run alone in the background with one wait for its exit.
+
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
 - None at present: every tap target the audit measures at 390px is 44px or more. Add a line here and an entry in `KNOWN_LIMITS` if a future game cannot meet it.
@@ -1725,6 +1734,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 - 2026-11-24: the laps block (formerly 'Section 109 backlog' here) is not numbered now: another session closed its own Section 109 (landmarks, toasts) and is at Section 112. The laps start from `dicethirteenboost`.
 - 2026-11-24: laps 4 items 1 and 2 done: the phone lap from doublesboost (six screens, clean; printed cursor topcardboost) and the desktop lap from topcardboost (six screens, clean; printed cursor nosixboost). Item 3 (a full audit alone) is due after the next pair of laps, which start from `nosixboost`.
 - 2026-11-24: full audit alone on the settled tree after the Dice Race and Sum to Ten change: ALL clean (layout 273, contrast 550, keyboard 274; DONE exit=0). Laps backlog 8 written (from `rollflipboost`).
+- 2026-11-24: full audit alone after the Baccarat and Pachinko change: ALL clean (layout 278, contrast 560, keyboard 279; DONE exit=0). Laps backlog 10 written (from `gemhd`).
 - 2026-11-24: laps 9 items 1 and 2 done: the phone lap from crash (six screens, clean; printed cursor wrath) and the desktop lap from wrath (six screens, clean; printed cursor gemhd). The scan's three candidates decided: Baccarat's bet row and ROAD line and Pachinko's bins were left of their centred stages and are centred now (css/scene.css); Bingo's caller was a false positive.
 - 2026-11-24: full audit alone after the resume: ALL clean (layout 277, contrast 558, keyboard 278; DONE exit=0). Laps backlog 9 written (from `crash`).
 - 2026-11-24: RESUMED at 19:18 UTC on the owner's instruction ("keep going"). Neither usage figure is visible in this session, so the reset could not be read; the pause was the owner's request, and the owner's later instruction lifts it. `.claude/USAGE-PAUSE` is removed. The two CSS rules are audited (layout clean on sixagain, sixagainboost, edgewalk, edgewalkboost at 320, 390, 1280) and shipped with the smoke test. The scheduled 22:23 UTC check is no longer needed.
