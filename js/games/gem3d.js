@@ -71,6 +71,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
   }
   const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx], ready: () => !!S });
   const kit = buildStage({ title: cfg.title, tagline: cfg.tagline, theme: cfg.theme, reelsEl: sceneEl, winEl, betEl, spinBtn, bump: setBet, store, bare: true, tools: controls.el });
+  if (cfg.machineClass) kit.stage.classList.add(cfg.machineClass); // a per-machine hook for css/app.css
   controls.attach(kit.cabinet);
 
   // ------------------------------------------------------------------------------------------
