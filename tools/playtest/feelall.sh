@@ -34,5 +34,6 @@ run roundglow  node tools/playtest/roundglow.cjs
 run dailycoins node tools/playtest/dailycoins.cjs
 run quietchime node tools/playtest/quietchime.cjs
 run eqbars     node tools/playtest/eqbars.cjs
+run sfxlevels  node tools/playtest/sfxlevels.cjs
 run bannerduck node tools/playtest/bannerduck.cjs
 exit $fail
