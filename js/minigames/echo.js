@@ -19,6 +19,7 @@ export const PERFECT = Array.from({ length: ROUNDS }, (_, i) => (i + 1) * (i + 1
 export function mount(root, ctx) {
   const fr = frame({
     title: 'Gem Echo',
+    timeLabel: 'Progress',
     rules: 'Watch the gems light up, then tap them back in the same order. Each round adds one gem. Every gem you get right scores its round number. A wrong tap ends the game; eight rounds finish it. With the keyboard, Tab to a gem and press Enter.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);

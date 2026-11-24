@@ -28,6 +28,7 @@ export function placeGems(rand = Math.random) {
 export function mount(root, ctx) {
   const fr = frame({
     title: 'Gem Dig',
+    timeLabel: 'Digs',
     rules: 'Three gems are hidden in a 5 × 5 field. Dig a cell: a gem scores 30 points, and an empty cell costs nothing but one of your twelve digs. With the keyboard, Tab to a cell and press Enter.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
