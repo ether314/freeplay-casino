@@ -24,7 +24,7 @@ export function mount(root, ctx) {
   });
 }
 
-/** Shared by Star Double (96%) and its player-favoured variant: same reels and rule, different pays and labels. */
+/** Shared by Star Double (96%) and its player-favored variant: same reels and rule, different pays and labels. */
 export function mountStarDouble(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;

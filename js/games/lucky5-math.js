@@ -24,7 +24,7 @@ export const PAY = {
   star: [10, 30, 60],
 };
 
-// Player-favoured paytable: the lemon three-of-a-kind raised from 20 to 29, a 101.9506% return (tools/simulate-lucky5.mjs).
+// Player-favored paytable: the lemon three-of-a-kind raised from 20 to 29, a 101.9506% return (tools/simulate-lucky5.mjs).
 export const BOOST_PAY = { ...PAY, lemon: [29, 50, 150] };
 
 /** Profit multiple for one payline of five symbols. A run must start on the first reel. */

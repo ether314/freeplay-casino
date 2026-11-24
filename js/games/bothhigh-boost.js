@@ -1,4 +1,4 @@
-// Both High Boost: the Both High rule with a player-favoured pay: 10.27:1 profit, for a 102.00% return, exact (tools/simulate-bothhigh.mjs).
+// Both High Boost: the Both High rule with a player-favored pay: 10.27:1 profit, for a 102.00% return, exact (tools/simulate-bothhigh.mjs).
 import { mountBothHigh } from './bothhigh.js';
 import { BOOST_PAY } from './bothhigh-math.js';
 

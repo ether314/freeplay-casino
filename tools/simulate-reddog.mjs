@@ -27,7 +27,7 @@ console.log(`three-card draws: ${TOTAL.toLocaleString('en-US')} (counted ${sum.t
 console.log(`same rank ${counts.same}, adjacent push ${counts.push}, spread ${counts.spread}, lose ${counts.lose}`);
 console.log(`Red Dog return: ${((back / 100 / TOTAL) * 100).toFixed(4)}%`);
 
-// Player-favoured variant: the same draws on the boosted spread and same-rank payout.
+// Player-favored variant: the same draws on the boosted spread and same-rank payout.
 let boostBack = 0;
 for (let a = 0; a < 52; a++)
   for (let b = 0; b < 52; b++) {

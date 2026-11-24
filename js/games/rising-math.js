@@ -2,7 +2,7 @@
 // the one before it (2 < 3 < … < A). A win pays 5.95:1 (the stake comes back too). Pure functions only, so
 // tools/simulate-rising.mjs can enumerate all 132,600 ordered draws.
 export const BOOST_PAY = 6.39;
-// Player-favoured variant: 6.39 is the closest two-decimal pay to 102% (1.02 × 132600 ÷ 18304 − 1 = 6.3889), so the return is 102.0110%.
+// Player-favored variant: 6.39 is the closest two-decimal pay to 102% (1.02 × 132600 ÷ 18304 − 1 = 6.3889), so the return is 102.0110%.
 export const PAY = 5.95;
 
 /** Rank 0 (two) to 12 (ace) for a card 0..51. */

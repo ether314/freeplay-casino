@@ -4,7 +4,7 @@
 // Pure functions only, so tools/simulate-longestrun.mjs can enumerate all 16 flips.
 export const FLIPS = 4;
 export const RETURN = { 2: 1.2, 3: 3, 4: 3.36 }; // returned multiple by the longest run of heads
-// Player-favoured variant: 5 × 1.3 + 2 × 3.2 + 1 × 3.42 = 16.32, so the return is 16.32 / 16 = 102.00% exactly.
+// Player-favored variant: 5 × 1.3 + 2 × 3.2 + 1 × 3.42 = 16.32, so the return is 16.32 / 16 = 102.00% exactly.
 export const BOOST_RETURN = { 2: 1.3, 3: 3.2, 4: 3.42 };
 
 /** The longest run of heads in a list of flips (true = heads). */

@@ -4,7 +4,7 @@
 // Cards are numbered 0..51: rank = card % 13 (0 = two … 12 = ace), suit = floor(card / 13). Pure functions only, so
 // tools/simulate-cardrun.mjs can enumerate all 22,100 hands.
 export const PAY = 29.14;
-// Player-favoured variant: a run pays 31.02:1, for a return of 102.00% to within 0.001%.
+// Player-favored variant: a run pays 31.02:1, for a return of 102.00% to within 0.001%.
 export const BOOST_PAY = 31.02;
 export const RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
 export const SUITS = ['♠', '♥', '♦', '♣'];

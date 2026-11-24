@@ -8,7 +8,7 @@ const FILLER = ['bell', 'bar', 'seven']; // the other stops: pictures only, they
 export const STRIP = Array.from({ length: STOPS }, (_, i) => (CHERRY_AT.includes(i) ? 'cherry' : FILLER[i % FILLER.length]));
 
 export const PAY = { 3: 1.5, 4: 3, 5: 12, 6: 65.5 }; // returned multiple by cherries in the window
-// Player-favoured variant: 1.6×, 3.2×, 12.8× and 68.6×, for a return of 101.9925%.
+// Player-favored variant: 1.6×, 3.2×, 12.8× and 68.6×, for a return of 101.9925%.
 export const BOOST_PAY = { 3: 1.6, 4: 3.2, 5: 12.8, 6: 68.6 };
 
 /** The two symbols a reel shows when it stops at `stop`: the stop and the one below it. */

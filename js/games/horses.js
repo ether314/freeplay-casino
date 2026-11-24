@@ -22,7 +22,7 @@ export function mount(root, ctx) {
   });
 }
 
-/** Shared by Horse Race (96%) and its player-favoured variant: same race and rule, different multiple and labels. */
+/** Shared by Horse Race (96%) and its player-favored variant: same race and rule, different multiple and labels. */
 export function mountHorses(root, ctx, { multiple, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;

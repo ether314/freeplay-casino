@@ -1,6 +1,6 @@
 // Pick a Suit: choose one suit, then draw two cards from a fresh deck. If both cards are your suit (78 of the 1,326 pairs,
 // 1 in 17) it pays 15.32:1 (the stake back too). Anything else loses. The return is 78/1326 × 16.32 = 96.00%, exact.
-// Player-favoured variant: 16.34:1, for 78/1326 × 17.34 = 102.00% exactly.
+// Player-favored variant: 16.34:1, for 78/1326 × 17.34 = 102.00% exactly.
 // Cards are numbered 0..51: suit = floor(card / 13) (0 spades, 1 hearts, 2 diamonds, 3 clubs). Pure functions only.
 export const PAY = 15.32;
 export const BOOST_PAY = 16.34;

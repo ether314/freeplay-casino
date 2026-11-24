@@ -1,4 +1,4 @@
-// Any Pair Boost: the Any Pair rule with a player-favoured pay: 1.3:1 profit, for a 102.00% return, exact (tools/simulate-anypair.mjs).
+// Any Pair Boost: the Any Pair rule with a player-favored pay: 1.3:1 profit, for a 102.00% return, exact (tools/simulate-anypair.mjs).
 import { mountAnyPair } from './anypair.js';
 import { BOOST_PAY } from './anypair-math.js';
 
