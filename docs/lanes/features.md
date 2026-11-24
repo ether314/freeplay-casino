@@ -45,13 +45,9 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Weekly reward preview.** Each weekly challenge row says what its claim pays before it is met ("Claim 40 XP when
-      met"). Check: a row's button text names its XP both before and after the goal is met.
 - [ ] **Arcade table row count.** The Arcade table's heading line says how many games are listed ("9 mini-games"), and
       the bests-only filter count updates it ("3 of 9 played"). Check: with no filter the line says "9 mini-games"; with two
       games played and the unplayed filter on it says "7 of 9 mini-games".
-- [ ] **Attempts on the Gem Pairs board.** The board shows the attempts so far beside the score ("3 attempts"), so the
-      cost of each extra attempt is visible. Check: after one wrong pair is turned over, `.gp-attempts` reads "1 attempt".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
