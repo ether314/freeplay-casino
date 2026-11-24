@@ -420,8 +420,8 @@ Review cursor: allsame
 2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-11-24 (alldiff, alldiffboost, neighbour, neighbourboost, tworeel, tworeelboost): clean. The review cursor is `alldiffboost`. Check, as written: the same bar at desktop width, and any stage that looks off-centre measured
    against the `.bj-panel` centre before a rule is written (scoped to that game).
 3. **A centring check in the audit.** DONE for the mode and its positive control on 2026-11-24 (a probe copy without the Pick a Box rule
-   reports `pickbox` and `pickboxboost` and exits 1; six sample routes clean). The full-tree count is recorded at the end of this item once
-   the full audit run has finished. Check, as written: `node tools/ui/audit.cjs centre --report FILE` (a new mode) measures each game's main stage
+   reports `pickbox` and `pickboxboost` and exits 1; six sample routes clean). Full tree, 2026-11-24: clean on 256 game screens at 1280 px;
+   32 screens have no `.bj-panel` to measure against and are NOT checked by this mode (a later item can measure those against the viewport). Check, as written: `node tools/ui/audit.cjs centre --report FILE` (a new mode) measures each game's main stage
    (the `.dice-panel`, `.pb-grid`, `.sc-grid`, `.hl-row` and `.ck-screen` blocks, whichever are present) at 1280 px and reports any whose centre
    is more than 24 px from the `.bj-panel` centre. It is clean on the current tree; a probe copy with the Pick a Box grid's centring rule
    removed reports `pickbox` and exits 1. Record the count here. Note: a stage that is meant to sit at the left (none today) would be listed in
