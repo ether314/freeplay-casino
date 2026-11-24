@@ -16,7 +16,18 @@ const DEAL_MS = 220;
 const SIZE = 'width:64px;height:92px;padding:6px 7px;';
 const cardEl = (c) => h('div', { class: 'hl-card flip-in' + (Math.floor(c / 13) === 1 || Math.floor(c / 13) === 2 ? ' red' : ''), style: SIZE, 'aria-label': `${RANK_LABEL[c % 13]} of ${['spades', 'hearts', 'diamonds', 'clubs'][Math.floor(c / 13)]}` }, h('span', { class: 'hl-r', style: 'font-size:24px', text: RANK_LABEL[c % 13] }), h('span', { class: 'hl-s', style: 'font-size:20px', text: SUITS[Math.floor(c / 13)] }));
 
+/** The base game: a pair of jacks or better pays 2 to 1, and the higher hands pay more, a 96% return. */
 export function mount(root, ctx) {
+  return mountFiveCardDeal(root, ctx, {
+    pay: PAY,
+    title: 'Five Card Deal',
+    subtitle: 'Best five-card hand · 96.18% return',
+    note: 'Five cards, no draw. A pair pays only when it is jacks or better; a pair below jacks loses, like high card. Every deal is random from your browser\u2019s crypto RNG.',
+  });
+}
+
+/** Shared by Five Card Deal (96%) and its player-favored variant: same cards and rule, different pay and labels. */
+export function mountFiveCardDeal(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -30,7 +41,7 @@ export function mount(root, ctx) {
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '$' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
-  const payRows = ['PAIR', 'TWO_PAIR', 'TRIPS', 'STRAIGHT', 'FLUSH', 'FULL', 'QUADS', 'STRAIGHT_FLUSH'].map((k) => h('span', { class: 'ck-pay', text: `${HAND[k]} · ${PAY[k]}:1` }));
+  const payRows = ['PAIR', 'TWO_PAIR', 'TRIPS', 'STRAIGHT', 'FLUSH', 'FULL', 'QUADS', 'STRAIGHT_FLUSH'].map((k) => h('span', { class: 'ck-pay', text: `${HAND[k]} · ${pay[k]}:1` }));
 
   function setBet(v) {
     if (busy) return;
@@ -64,7 +75,7 @@ export function mount(root, ctx) {
       await sleep(DEAL_MS);
     }
     const { key, name } = classify(hand);
-    const ret = returnFor(stake, key);
+    const ret = returnFor(stake, key, pay);
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (ret === 0) {
@@ -94,7 +105,7 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game fivecard' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Five Card Deal' }), h('span', { class: 'muted small', text: 'Best five-card hand · 96.18% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'hl-row fc-hand', style: 'flex-wrap:nowrap;gap:6px' }, slots),
       message,
       h('div', { class: 'ck-pays fc-pays' }, payRows),
@@ -104,7 +115,7 @@ export function mount(root, ctx) {
         chipRow,
         h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn),
       ),
-      h('p', { class: 'hint', text: 'Five cards, no draw. A pair pays only when it is jacks or better; a pair below jacks loses, like high card. Every deal is random from your browser’s crypto RNG.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {

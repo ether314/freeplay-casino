@@ -153,7 +153,7 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .featured-blurb { font-size: 13px; color: var(--muted); }
 .claim-title { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: 0.05em; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .section-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0 0 14px; }
-.section-title { position: relative; padding-bottom: 10px; font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: 0.12em; margin-right: auto; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.section-title { position: relative; padding-bottom: 10px; text-wrap: balance; font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: 0.12em; margin-right: auto; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 /* a brass hairline under the section title, fading out to the right: the look of a gilded panel edge */
 .section-title::after { content: ''; position: absolute; left: 0; bottom: 0; width: 96px; height: 1px; background: linear-gradient(90deg, #e3b45e, rgba(227, 180, 94, 0)); }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -170,7 +170,7 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .tile { display: flex; flex-direction: column; }
 .tile-info { flex: 1; position: relative; padding: 14px 16px 16px; border-radius: 0 0 19px 19px; background: linear-gradient(180deg, #2a161d, #120a0d); display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-content: start; gap: 2px 10px; align-items: center; }
 .tile-title { font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: 0.05em; color: var(--gold2); }
-.tile-blurb { grid-column: 1; color: var(--muted); font-size: 12.5px; line-height: 1.3; min-height: 2.6em; } /* two lines reserved, so every PLAY button lines up */
+.tile-blurb { grid-column: 1; color: var(--muted); font-size: 12.5px; line-height: 1.3; min-height: 2.6em; text-wrap: pretty; } /* two lines reserved, so every PLAY button lines up */
 .tile-play { grid-row: 1 / span 2; grid-column: 2; font-family: var(--display); font-weight: 700; letter-spacing: 0.1em; padding: 8px 18px; border-radius: 99px; color: #2b1700; border: 1px solid #6b4510; background: var(--brass); box-shadow: 0 2px 0 #6b4510, 0 6px 14px rgba(0, 0, 0, 0.4); }
 .tile:hover .tile-play { filter: brightness(1.12); }
 /* the PLAY button hangs from the first line of the title, not the middle of the block: a title that wraps (European Roulette at 1024 px)
@@ -556,7 +556,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .game-head { flex-wrap: wrap; row-gap: 2px; }
   .game-head > .small { flex: 1 0 100%; order: 3; text-align: left; }
   /* keep the hero eyebrow on one line and the filter chips to two short rows */
-  .hero-eyebrow { font-size: 10px; letter-spacing: 0.12em; padding: 3px 10px; }
+  /* 11px, the floor for small caps; the tracking is tighter so the pill still fits the copy at 320 px */
+  .hero-eyebrow { font-size: 11px; letter-spacing: 0.06em; padding: 3px 10px; }
   .filters { gap: 6px; }
   .filter { font-size: 13px; padding: 6px 13px; min-height: 44px; display: inline-flex; align-items: center; }
   /* the lobby's ENTER buttons: 42px at 320 px (the audit measures tap targets at 390 px only), so 44px on every phone */
@@ -615,11 +616,19 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .pg-level { white-space: nowrap; }
 }
 /* the progress card's "Today's pick" link is inline, so at 1024 px the first action button ran onto its line with no gap: the link takes its own line */
-.pg-card a.pg-pick { display: flex; align-items: center; min-height: 44px; text-wrap: pretty; } /* a full 44px tap row, so the "Today's pick" link is easy to hit on a phone */
+.pg-card a.pg-pick { display: flex; align-items: center; min-height: 44px; text-wrap: pretty; }
+/* the progress card's two wide buttons: their two lines are balanced, so no single word is left alone on the second line */
+.pg-card .btn { text-wrap: balance; } /* a full 44px tap row, so the "Today's pick" link is easy to hit on a phone */
 /* the two buttons under the progress card are inline, so they touched at 1440 px: a gap to the right and below */
 .pg-card a.pg-open { margin: 0 10px 8px 0; }
 /* the slot tagline under the reels wraps onto two or three lines: balanced, so no single word is left on the last line */
 .win-lines { text-wrap: balance; }
+/* the Sic Bo bet labels ("Small 4–10") broke after the dash, leaving "10" alone: each label stays on one line in its cell */
+.sb-bet { white-space: nowrap; }
+/* keno's top row on phones: the count has a line of its own, and Clear and Quick pick share the line below (Clear used to wrap alone) */
+@media (max-width: 480px) {
+  .kn-top > :first-child { flex-basis: 100%; }
+}
 /* the last small text on phones: horse numbers, baccarat odds, pachinko bin labels and the wheel's table headers are 12px
    (they were 10 and 11px); the game sets some of these in its own stylesheet, so these rules are a little more specific */
 /* horse numbers sit on the horse badges at every width: 12px */
@@ -681,7 +690,8 @@ body .hr-track .hr-lane .hr-horse { font-size: 12px; }
 .game-search::placeholder { color: var(--muted); font-weight: 600; }
 .game-search:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 .no-match { text-align: center; margin: 24px 0; }
-.filter:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+/* keyboard focus on a filter chip: a white ring, so it stays apart from the brass plate of the chip that is on (its border is the same brass) */
+.filter:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* Rendered 3D symbols on the tiles: the PNGs have more empty space around them than the vector art, so they are drawn a little larger. */
 .art .sym.sym3d { width: 108px; }
@@ -691,7 +701,7 @@ body .hr-track .hr-lane .hr-horse { font-size: 12px; }
 .art-vault .sym.sym3d.l, .art-vault .sym.sym3d.r { width: 92px; }
 
 /* ---------- the play-money page (the footer's link on every screen) and the footer link ---------- */
-.footer a { color: var(--gold2); text-decoration: underline; text-underline-offset: 3px; letter-spacing: 0.12em; font-family: var(--display); font-weight: 600; }
+.footer a { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 12px; color: var(--gold2); text-decoration: underline; text-underline-offset: 3px; letter-spacing: 0.12em; font-family: var(--display); font-weight: 600; } /* a 44px tap target, so the play-money link is easy to hit on a phone */
 .pm-page { max-width: 640px; margin: 28px auto 0; padding: 40px clamp(20px, 5vw, 44px); border-radius: 22px; border: 1px solid rgba(218, 178, 98, 0.5); background: linear-gradient(180deg, rgba(227, 180, 94, 0.08), rgba(227, 180, 94, 0.01)), rgba(14, 8, 10, 0.8); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); }
 .pm-title { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 6vw, 40px); letter-spacing: 0.08em; margin-bottom: 14px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .pm-lede { font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.4; color: #f1e7d6; margin: 0 0 20px; text-wrap: pretty; }
@@ -700,3 +710,5 @@ body .hr-track .hr-lane .hr-horse { font-size: 12px; }
 .pm-list li::marker { color: var(--gold); }
 .pm-back { display: inline-flex; margin-top: 26px; text-decoration: none; text-wrap: balance; }
 
+/* "The Gaming Floor" fits one line at 320 and 360 px at 22px; at 26px "Floor" was left alone on a second line at 320 px */
+@media (max-width: 360px) { .section-title { font-size: 22px; letter-spacing: 0.08em; } }

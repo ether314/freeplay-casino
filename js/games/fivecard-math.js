@@ -22,6 +22,9 @@ export const HAND = {
  * Profit multiple for each hand (the stake comes back on a win as well). A pair pays only when it is jacks or
  * better; lower pairs and high card lose. The table gives 96.17% and is checked in tools/simulate-fivecard.mjs.
  */
+export const BOOST_PAY = { HIGH: 0, PAIR: 2.18, TWO_PAIR: 3.25, TRIPS: 8.54, STRAIGHT: 12.77, FLUSH: 19.16, FULL: 42.48, QUADS: 159.13, STRAIGHT_FLUSH: 530.36 };
+// Player-favoured variant: each pay is close to one scale factor (1.0605 on each 1 + pay), within 0.03 of it, chosen to give the
+// return closest to 102%: 101.999954% over all 2,598,960 hands (the simulator prints it as 102.0000%).
 export const PAY = {
   HIGH: 0,
   PAIR: 2,
@@ -62,4 +65,4 @@ export function classify(hand) {
 }
 
 /** Units paid for a stake on a dealt hand, the stake included. Whole cents for whole-dollar stakes. */
-export const returnFor = (stake, key) => (PAY[key] === 0 ? 0 : Math.round(stake * (PAY[key] + 1)));
+export const returnFor = (stake, key, table = PAY) => (table[key] === 0 ? 0 : Math.round(stake * (table[key] + 1)));

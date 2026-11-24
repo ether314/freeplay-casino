@@ -49,6 +49,7 @@ import { mounts as sinMounts, SINS } from './games/sins.js';
 import * as girls from './games/girls.js';
 import * as gemHd from './games/gem-hd.js';
 import * as dragonTiger from './games/dragontiger.js';
+import * as dragonTigerBoost from './games/dragontiger-boost.js';
 import * as chuckaluck from './games/chuckaluck.js';
 import * as horses from './games/horses.js';
 import * as horsesBoost from './games/horses-boost.js';
@@ -61,6 +62,7 @@ import * as threecard from './games/threecard.js';
 import * as pachinko from './games/pachinko.js';
 import * as sicbo from './games/sicbo.js';
 import * as fivecard from './games/fivecard.js';
+import * as fivecardBoost from './games/fivecard-boost.js';
 import * as pickbox from './games/pickbox.js';
 import * as triple from './games/triple.js';
 import * as pickboxBoost from './games/pickbox-boost.js';
@@ -138,6 +140,7 @@ import * as lucky5Boost from './games/lucky5-boost.js';
 import * as sameColour from './games/samecolor.js';
 import * as sameColourBoost from './games/samecolor-boost.js';
 import * as sixCount from './games/sixcount.js';
+import * as sixCountBoost from './games/sixcount-boost.js';
 import * as coinStreak from './games/coinstreak.js';
 import * as coinStreakBoost from './games/coinstreak-boost.js';
 import * as diceDuel from './games/diceduel.js';
@@ -166,8 +169,10 @@ import * as allDifferent from './games/alldiff.js';
 import * as allDifferentBoost from './games/alldiff-boost.js';
 import * as redFive from './games/redfive.js';
 import * as faceCards from './games/faces.js';
+import * as faceCardsBoost from './games/faces-boost.js';
 import * as redFiveBoost from './games/redfive-boost.js';
 import * as aces5 from './games/aces5.js';
+import * as aces5Boost from './games/aces5-boost.js';
 import * as thirteen from './games/thirteen.js';
 import * as thirteenBoost from './games/thirteen-boost.js';
 import * as highTotal from './games/hightotal.js';
@@ -261,6 +266,7 @@ const GAMES = [
   { id: 'mines', name: 'Mines', cat: 'table', blurb: 'Reveal safe cells · cash out any time · 96% return', mod: mines, art: lobby.artMines },
   { id: 'keno', name: 'Keno', cat: 'table', blurb: 'Pick 10 of 80 · 96% return', mod: keno, art: lobby.artKeno },
   { id: 'dragontiger', name: 'Dragon Tiger', cat: 'table', blurb: 'Higher card wins · ties return half · 96% return', mod: dragonTiger, art: lobby.artDragonTiger },
+  { id: 'dragontigerboost', name: 'Dragon Tiger Boost', cat: 'bonus', blurb: 'Player-favored · higher card wins 1.13× · 102% return', mod: dragonTigerBoost, art: lobby.artDragonTiger },
   { id: 'chuckaluck', name: 'Chuck-a-luck', cat: 'table', blurb: 'Three dice · pick your number · 96% return', mod: chuckaluck, art: lobby.artChuck },
   { id: 'horses', name: 'Horse Race', cat: 'table', blurb: 'Six horses · one in six · 96% return', mod: horses, art: lobby.artHorses },
   { id: 'horsesboost', name: 'Horse Race Boost', cat: 'bonus', blurb: 'Player-favored · six horses · one in six · 102% return', mod: horsesBoost, art: lobby.artHorses },
@@ -278,6 +284,7 @@ const GAMES = [
   { id: 'pachinko', name: 'Pachinko', cat: 'arcade', blurb: 'Free play · drop the balls · watch the bins fill', mod: pachinko, art: lobby.artPachinko },
   { id: 'coinpusher', name: 'Coin Pusher', cat: 'arcade', blurb: 'Free play · no tokens · push the coins off', mod: coinpusher, art: lobby.artCoinPusher },
   { id: 'fivecard', name: 'Five Card Deal', cat: 'table', blurb: 'Five cards · best hand pays · 96.18% return', mod: fivecard, art: lobby.artFiveCard },
+  { id: 'fivecardboost', name: 'Five Card Deal Boost', cat: 'bonus', blurb: 'Player-favored · five cards · best hand pays · 102% return', mod: fivecardBoost, art: lobby.artFiveCard },
   { id: 'triple', name: 'Triple Seven', cat: 'slots', blurb: 'Three reels · one line · 96.11% return', mod: triple, art: lobby.artTriple },
   { id: 'pickbox', name: 'Pick a Box', cat: 'table', blurb: 'Instant win · six boxes · 96% return', mod: pickbox, art: lobby.artPickBox },
   { id: 'pickboxboost', name: 'Pick a Box Boost', cat: 'bonus', blurb: 'Player-favoured · six boxes · 102% return', mod: pickboxBoost, art: lobby.artPickBox },
@@ -297,6 +304,7 @@ const GAMES = [
   { id: 'samecolor', name: 'Same Colour Pair', cat: 'table', blurb: 'Two cards · both red or both black · 96.08% return', mod: sameColour, art: lobby.artSameColour },
   { id: 'samecolorboost', name: 'Same Colour Pair Boost', cat: 'bonus', blurb: 'Player-favored · two cards · both red or both black pays 1.08× · 102% return', mod: sameColourBoost, art: lobby.artSameColour },
   { id: 'sixcount', name: 'Six Count', cat: 'table', blurb: 'Four dice · count the sixes · 95.99% return', mod: sixCount, art: lobby.artSixCount },
+  { id: 'sixcountboost', name: 'Six Count Boost', cat: 'bonus', blurb: 'Player-favored · four dice · count the sixes · 102% return', mod: sixCountBoost, art: lobby.artSixCount },
   { id: 'coinstreak', name: 'Coin Streak', cat: 'table', blurb: 'Five coin flips · cash out any time · 96% return', mod: coinStreak, art: lobby.artCoinStreak },
   { id: 'coinstreakboost', name: 'Coin Streak Boost', cat: 'bonus', blurb: 'Player-favoured · five coin flips · cash out any time · 102% return', mod: coinStreakBoost, art: lobby.artCoinStreak },
   { id: 'diceduel', name: 'Dice Duel', cat: 'table', blurb: 'You vs the house · two dice each · push on a tie · 96% return', mod: diceDuel, art: lobby.artDiceDuel },
@@ -322,8 +330,10 @@ const GAMES = [
   { id: 'alldiffboost', name: 'All Different Boost', cat: 'bonus', blurb: 'Player-favored · three dice · three different faces pay 0.84× · 102% return', mod: allDifferentBoost, art: lobby.artAllDiff },
   { id: 'redfive', name: 'Red Five', cat: 'table', blurb: 'Five cards · four or five reds pay · 96% return', mod: redFive, art: lobby.artRedFive },
   { id: 'faces', name: 'Face Cards', cat: 'table', blurb: 'Three cards · two or three faces pay · 96% return', mod: faceCards, art: lobby.artFaces },
+  { id: 'facesboost', name: 'Face Cards Boost', cat: 'bonus', blurb: 'Player-favored · three cards · two or three faces pay · 102% return', mod: faceCardsBoost, art: lobby.artFaces },
   { id: 'redfiveboost', name: 'Red Five Boost', cat: 'bonus', blurb: 'Player-favoured · five cards · about 102% return', mod: redFiveBoost, art: lobby.artRedFive },
   { id: 'aces5', name: 'Five Card Aces', cat: 'table', blurb: 'Five cards · two or more aces pay · 96% return', mod: aces5, art: lobby.artAces5 },
+  { id: 'aces5boost', name: 'Five Card Aces Boost', cat: 'bonus', blurb: 'Player-favored · five cards · two, three or four aces pay · 102% return', mod: aces5Boost, art: lobby.artAces5 },
   { id: 'thirteen', name: 'Thirteen', cat: 'table', blurb: 'Two cards · values add to 13 · 12.26× · 96% return', mod: thirteen, art: lobby.artThirteen },
   { id: 'thirteenboost', name: 'Thirteen Boost', cat: 'bonus', blurb: 'Player-favored · two cards · values add to 13 · 13.09× · 102% return', mod: thirteenBoost, art: lobby.artThirteen },
   { id: 'hightotal', name: 'High Total', cat: 'table', blurb: 'Three dice · a total of 15 or more pays 9.37× · 96% return', mod: highTotal, art: lobby.artHighTotal },
@@ -486,6 +496,7 @@ TRACK_FOR.scratch = 'scratchfun';
 TRACK_FOR.wheel = 'wheelspin';
 TRACK_FOR.roulette = 'redblack';
 TRACK_FOR.dragontiger = 'banker';
+TRACK_FOR.dragontigerboost = 'banker';
 TRACK_FOR.baccarat = 'banker';
 TRACK_FOR.gemstack = 'arcade';
 TRACK_FOR.coinpusher = 'arcade';
@@ -500,6 +511,7 @@ TRACK_FOR.lottery = 'lounge';
 TRACK_FOR.marbles = 'vault';
 TRACK_FOR.bingo = 'lounge';
 TRACK_FOR.fivecard = 'lounge';
+TRACK_FOR.fivecardboost = 'lounge';
 TRACK_FOR.pickbox = 'vault';
 TRACK_FOR.triple = 'gem';
 TRACK_FOR.pickboxboost = 'vault';
@@ -519,6 +531,7 @@ TRACK_FOR.lucky5boost = 'gem';
 TRACK_FOR.samecolor = 'lounge';
 TRACK_FOR.samecolorboost = 'lounge';
 TRACK_FOR.sixcount = 'lounge';
+TRACK_FOR.sixcountboost = 'lounge';
 TRACK_FOR.coinstreak = 'lounge';
 TRACK_FOR.coinstreakboost = 'lounge';
 TRACK_FOR.diceduel = 'lounge';
@@ -579,8 +592,10 @@ TRACK_FOR.alldiff = 'lounge';
 TRACK_FOR.alldiffboost = 'lounge';
 TRACK_FOR.redfive = 'lounge';
 TRACK_FOR.faces = 'lounge';
+TRACK_FOR.facesboost = 'lounge';
 TRACK_FOR.redfiveboost = 'lounge';
 TRACK_FOR.aces5 = 'lounge';
+TRACK_FOR.aces5boost = 'lounge';
 TRACK_FOR.thirteen = 'lounge';
 TRACK_FOR.thirteenboost = 'lounge';
 TRACK_FOR.hightotal = 'lounge';
@@ -774,7 +789,7 @@ function openNumbers() {
   const body = h(
     'div',
     { class: 'numbers' },
-    h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)} · ${se.rounds} rounds · ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} of ${st.roundCap} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per ₿1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
+    h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)} · ${se.rounds}\u00a0rounds · ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} of ${st.roundCap} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per ₿1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
     h('p', { class: 'honest', text: 'Most games here pay back less than you put in, on average (slots about 99%, roulette 97.3%, blackjack about 99% at best). Short runs can look very different. Long runs do not. The three Player-favoured games (Boost Dice, Coin Flip, Lucky Wheel) pay back 102% on average, so over time the house loses money on them. They are here for fun, and their numbers show up in your totals like any other game.' }),
     h('h3', { text: 'Your limits' }),
     h('div', { class: 'setting' }, h('label', {}, 'Rounds per day ', capInput), h('button', { class: 'btn btn-ghost', text: 'Save', onclick: () => {

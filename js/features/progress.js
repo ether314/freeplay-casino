@@ -109,6 +109,7 @@ function weeklySection() {
     return h('li', { class: 'pg-weekly-row' + (p.claimed ? ' on' : ''), 'data-id': c.id },
       h('strong', { text: c.text }),
       h('span', { class: 'muted small', text: `${fmtValue(c, Math.min(p.value, p.goal))} of ${fmtValue(c, p.goal)} this week · ${c.xp} XP` }),
+      c.key === 'games' ? h('span', { class: 'muted small pg-week-played', text: `Played: ${(store.getState().week.games || []).map((id) => GAME_NAMES[id] || id).join(', ') || 'none yet'}` }) : null,
       button);
   });
   const w = store.getState().week;
@@ -266,6 +267,12 @@ export function mount(root, ctx) {
 
     // The list is built once per render; the checkbox above hides the unlocked rows in place.
     const achs = h('ul', { class: 'pg-achs' });
+    // Two boxes filter the list in place: Locked only and Unlocked only (ticking one unticks the other).
+    const applyAchFilter = () => achs.querySelectorAll('.pg-ach').forEach((li) => {
+      li.hidden = (lockedBox.checked && li.classList.contains('on')) || (unlockedBox.checked && !li.classList.contains('on'));
+    });
+    const lockedBox = h('input', { type: 'checkbox', class: 'pg-locked-box', onchange: () => { if (lockedBox.checked) unlockedBox.checked = false; applyAchFilter(); } });
+    const unlockedBox = h('input', { type: 'checkbox', class: 'pg-unlocked-box', onchange: () => { if (unlockedBox.checked) lockedBox.checked = false; applyAchFilter(); } });
     const badges = ACHIEVEMENTS.map((a) => {
       const when = st.achievements[a.id];
       return h(
@@ -367,7 +374,8 @@ export function mount(root, ctx) {
           ? h('ul', { class: 'pg-recent-list' }, recentAchievements(st.achievements).map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: ` · ${new Date(when).toLocaleDateString()}` }))))
           : h('p', { class: 'muted small', text: 'No achievements yet. Play a round to get your first.' }),
       ),
-      h('label', { class: 'pg-locked-only' }, h('input', { type: 'checkbox', class: 'pg-locked-box', onchange: (e) => achs.querySelectorAll('.pg-ach').forEach((li) => (li.hidden = e.target.checked && li.classList.contains('on'))) }), h('span', { text: ' Locked only' })),
+      h('label', { class: 'pg-locked-only' }, lockedBox, h('span', { text: ' Locked only' })),
+      h('label', { class: 'pg-locked-only' }, unlockedBox, h('span', { text: ' Unlocked only' })),
       achs,
       h('h3', { class: 'pg-h3', text: 'Your games' }),
       gameRows.length

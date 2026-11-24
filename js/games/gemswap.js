@@ -3,6 +3,7 @@
 // daily limit. The rules are in swap-rules.js and their checks are in tools/check-swap.mjs.
 import { h, sleep, reducedMotion, onSpace } from '../ui.js';
 import { sfx } from '../audio.js';
+import { resultGlow } from '../fx.js';
 import { randInt } from '../rng.js';
 import { ROWS, COLS, makeBoard, validSwaps, isValidSwap, resolve, swapped, adjacent, pointsFor } from './swap-rules.js';
 
@@ -115,6 +116,7 @@ export function mount(root) {
       score += gained;
       scoreEl.textContent = String(score);
       sfx(step.cascade > 1 ? 'chime' : 'coin');
+      resultGlow(root, gained, 1); // a match is a win: the view glows as it pays (one line, games lane)
       message.className = 'dice-message win';
       message.textContent = step.cascade > 1 ? `Cascade ${step.cascade}! +${gained}` : `+${gained}`;
       await sleep(reducedMotion() ? 0 : 260);
