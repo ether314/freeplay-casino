@@ -255,8 +255,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .game.vaultkey .vk-cards, .game.vaultkey .vk-doors { background: url('../assets/bg-vault.svg') center / cover no-repeat, #1a0f3a; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
 .game.cherryscatter .cs-reels { background: url('../assets/bg-gem.svg') center / cover no-repeat, #1a0f3a; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
 .game.longestrun .lr-coins { background: url('../assets/bg-dice.svg') center / cover no-repeat, #2a1260; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
-/* the blank coins' question marks are set inline (#6a648e on #2a2740, 2.6:1 over the picture): a lighter lavender that is still dim, 5:1 */
-.game.longestrun .lr-coin[style*='color:#6a648e'] { color: #9d96c9 !important; }
+/* the blank pieces' question marks are set inline (#6a648e on #2a2740, 2.6:1 over the picture): a lighter lavender that is still dim, 5:1. Any game's blank piece: Longest Run's coins, First Tail's and Coin Pattern's tiles, Walk's steps (2026-11-24) */
+.game [style*='color:#6a648e'] { color: #9d96c9 !important; }
 /* Suit Hunt, Ace or King, Top Card, Both Low, Both High and Ace Hunt (and their Boosts, which share the root class): their card spots sat on a bare page, so each spot gets the card family's green felt in a gold-framed box (art lane, 2026-11-23). */
 .game.suithunt .hl-slot, .game.aceorking .hl-slot, .game.topcard .hl-slot, .game.bothlow .hl-slot, .game.bothhigh .hl-slot, .game.acehunt .hl-slot { background: url('../assets/bg-table.svg') center / cover no-repeat, #1a4a2e; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 16px; }
 /* the empty card spot is a 2 px dashed outline at 13% white, which is nearly invisible on the felt: a gold dash at 55% and a faint dark fill keep the spot readable */
@@ -330,3 +330,6 @@ button.mb-pick { color: #0b0614; }
 .art-rl .rps-hand { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; line-height: 1; background: radial-gradient(circle at 35% 30%, #fff6c8, #f0b43a 70%); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.18); }
 /* Gem Echo's pads are dim (55%) in the game, which over the gold tile read as out of focus: on the tile they are full strength, with a crisp rim and a shadow. */
 .art.art-echo .ge-pad { opacity: 1; border-color: rgba(255, 255, 255, 0.55); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35); }
+
+/* The base Gem Rush tile is the machine's own look (art lane, 2026-11-24, against the Gem Rush machine): a deeper violet cabinet with the machine's gold frame as an inset ring. CSS only, so the tile adds no bytes to the lobby (the machine's pictures are 0.2 to 1.4 MB, too heavy for a tile). Gem Rush 3D has the same classes with `art-3d`, so it keeps its own tile. */
+.art.art-slots:not(.art-3d) { background: radial-gradient(circle at 50% 42%, #7a3fd0, #3a1880 60%, #170a40 100%); box-shadow: inset 0 0 0 4px #e8c46a, inset 0 0 0 10px rgba(30, 12, 66, 0.7); }

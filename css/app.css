@@ -262,7 +262,7 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .fx-layer { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
 .spark { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; background: radial-gradient(circle, #fff 0 25%, #ffe28a 55%, transparent 75%); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); animation: sparkfly 0.95s ease-out forwards; }
 @keyframes sparkfly { from { opacity: 1; transform: translate(0, 0) scale(var(--s)); } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2) rotate(120deg); } }
-.win-lines { min-height: 26px; text-align: center; margin: 14px 0 4px; font-family: var(--display); font-size: 17px; letter-spacing: 0.04em; color: var(--gold2); text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); }
+.win-lines { min-height: 26px; text-align: center; margin: 14px 0 4px; font-family: var(--display); font-size: 17px; letter-spacing: 0.04em; color: #fff6d6; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); }
 .hud { display: grid; grid-template-columns: 1fr 1fr 1.25fr auto; gap: 10px; align-items: center; margin-top: 10px; padding: 12px 14px; border-radius: 20px; background: linear-gradient(180deg, #2c1868, #150c3a); border: 2px solid rgba(247, 201, 72, 0.45); box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.55), 0 10px 24px rgba(0, 0, 0, 0.4); }
 .hud-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
 .hud-val, .win-amount { font-family: var(--display); font-size: 25px; font-variant-numeric: tabular-nums; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -390,7 +390,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(7, 4, 6, 0.8); backdrop-filter: blur(7px); animation: fadein 0.15s; }
 .modal { width: min(470px, 100%); max-height: 90vh; overflow: auto; border-radius: 22px; padding: 26px; border: 2px solid transparent; background: linear-gradient(180deg, #2a1419, #120a0d) padding-box, linear-gradient(145deg, #f8e2a0, #a8772a 32%, #3b2611 58%, #d4a24c) border-box; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65); }
 .modal.wide { width: min(640px, 100%); }
-.modal h2 { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: 0.05em; margin-bottom: 12px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.modal h2 { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: 0.05em; text-wrap: balance; margin-bottom: 12px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .modal-body p { margin: 0 0 12px; }
 .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 18px; }
 /* A tall dialog scrolls, and its buttons stay in reach at the foot. */
@@ -560,6 +560,11 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .hero-eyebrow { font-size: 11px; letter-spacing: 0.06em; padding: 3px 10px; }
   .filters { gap: 6px; }
   .filter { font-size: 13px; padding: 6px 13px; min-height: 44px; display: inline-flex; align-items: center; }
+  /* the filter chips wrap into a two-column grid with "All games" on a line of its own, so the four others fill two rows and no
+     chip is left alone on the last row (the flex wrap left "Free play" alone at 390 px) */
+  .filters { display: grid; grid-template-columns: 1fr 1fr; }
+  .filters > .filter:first-child { grid-column: 1 / -1; }
+  .filter { text-wrap: balance; }
   /* the lobby's ENTER buttons: 42px at 320 px (the audit measures tap targets at 390 px only), so 44px on every phone */
   .tile-play { min-height: 44px; display: flex; align-items: center; justify-content: center; }
   /* touch targets: at least 44px tall on phones (brand, back and Paytable links, buttons) */
@@ -623,6 +628,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .pg-card a.pg-open { margin: 0 10px 8px 0; }
 /* the slot tagline under the reels wraps onto two or three lines: balanced, so no single word is left on the last line */
 .win-lines { text-wrap: balance; }
+/* the picture above a game's mode buttons (Over or Under, Coin Flip, Mines, Dragon Tiger, Dice Roll) sat flush on them; a 10px gap */
+body .ck-screen, body .cf-screen, body .mn-screen, body .dt-felt, body .dice-felt { margin-bottom: 10px; }
 /* the Sic Bo bet labels ("Small 4–10") broke after the dash, leaving "10" alone: each label stays on one line in its cell */
 .sb-bet { white-space: nowrap; }
 /* keno's top row on phones: the count has a line of its own, and Clear and Quick pick share the line below (Clear used to wrap alone) */

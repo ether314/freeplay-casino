@@ -44,13 +44,25 @@ export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)'
 
 export function modal({ title, body, actions = [{ label: 'OK', value: true, primary: true }], dismissible = true, className = '' }) {
   return new Promise((resolve) => {
+    // the control that had focus when the dialog opened ("Your numbers", a Paytable link): focus goes back there on close
+    const opener = document.activeElement;
     const close = (value) => {
       backdrop.remove();
       document.removeEventListener('keydown', onKey);
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
       resolve(value);
     };
     const onKey = (e) => {
-      if (e.key === 'Escape' && dismissible) close(undefined);
+      if (e.key === 'Escape' && dismissible) return close(undefined);
+      // a focus trap: a dialog is aria-modal, so Tab wraps between its first and last control and never reaches the page behind it
+      if (e.key !== 'Tab') return;
+      const list = [...box.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter((el) => !el.disabled && el.offsetParent !== null);
+      if (!list.length) return;
+      const first = list[0];
+      const last = list[list.length - 1];
+      const inside = box.contains(document.activeElement);
+      if (e.shiftKey && (document.activeElement === first || !inside)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !inside)) { e.preventDefault(); first.focus(); }
     };
     const box = h(
       'div',

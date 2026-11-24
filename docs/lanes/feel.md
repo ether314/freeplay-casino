@@ -13,30 +13,36 @@ and reduced-motion support.
 
 `js/audio.js`, `js/fx.js`, `css/motion.css`, `assets/audio/`. Shared-file edits (`index.html`) are kept to one line.
 
-## State (as of 2026-11-23)
+## State (as of 2026-11-23, after items 104 to 114 were opened)
 
 Before this lane started: a procedural audio engine, four music tracks, a Sound panel (music, effects, volume; muted by
 default), reel spin and stop sounds, win and loss sounds, coin showers, a big-win banner, and reduced-motion checks.
 
 Now in place:
-- **Music:** one loop per game family. Lobby, Gem Rush (plus its HD variant), Vault Heist, Velvet Table (lounge), Coin Rush
-  (arcade), Paddock Gallop (horses), Seven Chorale (sins), Lucky Draw (keno), Rocket Climb (crash), Minefield (mines),
-  Lucky Scratch (scratch), Wheel Spin (wheel), Red and Black (roulette), Banker Waltz (baccarat, dragon tiger), Heads or
-  Tails (coin games), Total Roll (total games), Pattern Dice (face-matching dice), Poker Face (poker-style cards), Card
-  Room (other cards), Dice Hall (other dice), Your Progress (progress page). Families are routed in `trackFor` and `TRACK_FOR`.
-- **Win, loss, spin:** every round game has a win and loss sound, a result glow, and a spin or deal cue. Big wins (10x and
-  30x) get the shower and banner, once. Slot scatter and crown-only wins have their own sounds.
-- **Mini-games:** a round start chip, score pops and penalty buzzes or neutral clicks, a new-best fanfare, a match chime, a
-  mismatch card sound, a stack drop thud, a reaction chime and buzz, and a catch-lives buzz.
-- **Navigation:** hover ticks and click sounds on tiles, filters, progress controls and achievement rows; a chime and
-  sparkles on achievement unlocks and level-ups; a coin on daily token and XP claims.
-- **Reduced motion:** every visual is off; the sounds still play.
-- **Checks:** smoke over every lobby route (177, clean), headless win and loss glows on every route, a sound-event log
-  (`window.__sfxLog`), and loudness readings for each track.
+- **Music:** 28 loops in `TRACKS`, one per game family or route group (the list is in `trackFor` and `TRACK_FOR`). Each loop's
+  gain is set from a full-loop mean in a fresh page (items 85 to 89). All 28 sit between 0.2 and 0.35; the lobby is 0.30 (reference).
+  The first click starts the lobby loop; no sound plays before it (item 100).
+- **Results:** every win, loss, bust, big win, coin rattle and cash-out pulses the game view, whether or not the game pays through the
+  store (`onSfx` in `js/audio.js`, the pulse in `js/fx.js`). A game with its own glow keeps it. Big wins (10x and 30x) get the shower and
+  banner, once.
+- **Coverage:** the full lobby, 196 routes, has a round sound, a result sound and an animation over six rounds (item 111). Exempt, with
+  reasons: bingo and pachinko (no win or loss by design), coin pusher (its animation is a canvas effect the class count cannot see).
+- **Mini-games and arcade:** a round start chip, score pops and penalty buzzes, a new-best fanfare, a memory match chime and glow, a stack
+  drop thud, a stacked block's glow, a reaction chime and buzz, a catch-lives buzz, a lottery miss sound, a marble loss, a gem swap's match glow.
+- **Mute:** the Sound toggle silences every cue, the new ones included; the sound log still records each call (items 18, 101).
+- **Navigation:** hover ticks and click sounds on tiles, filters, progress controls and achievement rows; a chime and sparkles on
+  achievement unlocks and level-ups; a coin on daily token and XP claims.
+- **Reduced motion:** every visual is off, the result pulse's animation included (item 97); the sounds still play.
+- **Vault bonus:** the entry keeps the game's fanfare, and the end plays one payout rattle; the bonus music plays while BONUS shows (item 107).
+- **Checks:** see the Checks index below. Smoke: the full lobby, 196 routes, no errors, after the last sound change (the fourth full run).
 
-Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`);
-the rest of the dice games that share Dice Hall (item 56). The cross-lane items that needed a games or features file have
-been done from `js/fx.js` instead (items 26, 48, 49), with no change to those files.
+Open:
+- Item 83: a separate sound for each sin's seal (needs a small games-lane change in the slot kit).
+- Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
+- Item 113 and 114: this section (done by the rewrite) and an audit of the changelog against the feel lane's commits.
+
+Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
+three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and pachinko have no result cue, by decision.
 
 ## Checks index (run from the repo root)
 
@@ -552,17 +558,43 @@ Open, in order:
     mounts the same module's `mountBoost`. `tools/playtest/bonusend.cjs` now runs both: no coin sound on entry, one on the end, none on a
     repeat, and the music reads "Hold and Win" during the bonus (music on, the bonus music starts only with it on).
 
-108. OPEN: the seven sins play their chorale. Run `routeloop.cjs` on the sin routes (pride, greed, wrath, envy, sloth, gluttony, lust) and
-    expect "Seven Chorale" on each. Check: no sin route plays another loop by mistake.
+108. DONE (2026-11-23): the seven sins play their chorale. `routeloop.cjs` on pride, greed, wrath, envy, sloth, gluttony and lust: all seven
+    play "Seven Chorale", none plays the lobby loop, no errors.
+
 109. DONE (2026-11-23): the coverage record for the changed routes. `feelcover.cjs` over the three batches that hold them: batch 00 (blackjack,
     40 routes): no gaps, bingo and coin pusher exempt. Batch 01 (gemswap, marbles, 40 routes): gemstack flagged once (no animation), and
     passes on a solo rerun: its animation comes from a bust in the six rounds, so it is timing-sensitive (item 110). Batch 02 (memory,
     40 routes): no gaps, pachinko exempt. Totals: 120 routes, one flag that did not repeat.
-110. OPEN: gemstack has a steady result pulse. Its only animation is the bust pulse, which needs a bust in six rounds. Add a `resultGlow`
-    on a stacked gem (one line in `js/games/gemstack.js`, games lane) so a good drop glows as a win. Check: gemstack has win glows in three
-    runs of `feelcover.cjs`, with no "no animation" line.
-111. OPEN: close the lobby record after items 104 to 110. Run `feelcover.cjs` over the five batches and write the counts, and the exempt list,
-    into item 99's record (or a new item 111 record here). Check: the counts are in these notes, and the flags are no more than item 109's.
+110. DONE (2026-11-23): gemstack has a steady result pulse. Each block that lands raises the tower a level, so it glows as a win (`resultGlow`
+    after its landing sound, one line and an import in `js/games/gemstack.js`, games lane). Three runs of `feelcover.cjs`: 8 win glows and
+    the bust loss each time, no gaps.
+
+111. DONE (2026-11-23): the closing lobby coverage record, after items 104 to 110. `feelcover.cjs` over all 196 routes in five batches (40,
+    40, 40, 40, 36): no gaps and no undriven routes. Exempt, with reasons: bingo, coin pusher, pachinko. Last full record (item 99) had 6
+    flags; the three that were timing-sensitive (gemstack, gemswap, marbles) now pass on the routes' own changes (items 105 and 110).
+113. DONE (2026-11-23): the State section is rewritten to the current status (see State above), with the open items and the checks index.
+
+114. DONE (2026-11-23): the changelog audit. The ten behaviour changes of this section (Gem Stack landing, Gem Swap match, Marble Race loss,
+    Memory match, Arcade results, Lottery miss, Music balance, Coin and card music, Dice rolls music, Hold & Win payout) each have a
+    line under "## Feel lane". A spot check of 19 earlier names (the music loops, the big-win, mega-win and achievement cues, the stack
+    drop) found each one too. No gap.
+115. DONE (2026-11-23): the listening review covers the new cues. Four unchecked items in the Sound section of `REVIEW.md`: the new music
+    loops (with their gains set from measured levels), the Hold & Win payout rattle, the arcade results and their loss sounds, and the memory,
+    Gem Stack and Gem Swap glows. None is ticked; the person's review stays with the person (lane rules, "What still needs a person").
+
+116. DONE (2026-11-23): the cheap checks re-run on the tree at aecddec, all exit 0: `tracks.cjs`, `mutecues.cjs`, `bonusend.cjs`,
+    `pulsemotion.cjs`, `gesture.cjs`, `sfxnames.cjs`. The results are recorded here; the Checks index names each command.
+117. DONE (2026-11-23): the music steps back under a big win. `duckMusicFor(2000)` (new in `js/audio.js`) lowers the music bus to 30% when the
+    big-win banner opens, and returns it over about a second; the sound effects are not ducked, so the fanfare plays at full level.
+    `tools/playtest/bannerduck.cjs` reads the bus gain: 0.72 before, 0.22 during, 0.66 about 2.6 seconds in.
+
+118. DONE (2026-11-23): the README's music and sound section matches the game. The "Five tracks" bullet described the start of the lane; it now
+    says a loop per game family, and the big-win duck. The effects bullet says a win, loss or bust lights the view, and that slot wins that
+    pay no more than the bet stay quiet (the slot kit's `quiet` path, which the pulse never sees). `README.md` is a shared file: the
+    change is these two bullets only.
+
+119. DONE (2026-11-23): the progress page plays its own loop. `routeloop.cjs` on `#/progress` prints "Your Progress", with no error.
+
 
 ## Changes to goal
 

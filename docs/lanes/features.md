@@ -45,10 +45,13 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Next achievement on the lobby card, with its fraction.** The card's "Next:" line gives the fraction too: "Next:
-      Lightning. Get a Quick Draw score of 500 (300 of 500 points)". Check: seeded `arcade.best.reaction` of 300 shows "300 of 500 points" in the card's next line.
-- [ ] **Lockpick guesses on the lobby pill.** The lobby tile's best pill names the guesses for Lockpick: "Best 80 · 3 guesses".
-      Check: seeded `arcade.best.lockpick` of 80 shows that text on the Lockpick tile; Whack-a-Gem still shows "Best 42".
+- [ ] **Latest achievement on the Arcade page.** The Arcade page names the newest arcade achievement unlocked ("Latest: Lucky
+      day"), or says none. Check: seeded `achievements` with `lucky-day` at a time shows "Latest: Lucky day"; none shows nothing.
+- [ ] **Next arcade achievement on the Arcade page.** The Arcade page gives the first locked arcade achievement with its
+      fraction: "Next in the arcade: Arcade regular, 0 of 10 games". Check: a new player sees that line; a seeded 10 plays
+      moves it on to the next one.
+- [ ] **Best notes on the Progress page.** The Progress page's bests table uses the same notes as the Arcade table: Lockpick's
+      guesses, Gem Dig's gems and Quick Draw's milliseconds. Check: seeded lockpick 80 shows "(3 guesses)" on `#/progress`.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -108,14 +111,23 @@ Nothing is blocked.
 
 ## Shipped
 
+- Today's pick pill: "Today's pick · +10 XP", then "Today's pick · claimed" once the bonus is in (`pickPill` in
+  `js/lobby.js`). Checked by `features.cjs` (pickpillstate) and the layout audit (clean, 243 game screens and the lobby).
+  Full check: 387 checks pass after this change.
+- Gem Dig's best as gems: "60 points (2 of 3 gems)" on the Arcade table, from `bestNote` in `js/features/arcade.js`
+  (30 a gem). Checked by `features.cjs` (digtable). Full check: 384 checks pass after this change.
+- Fraction on the lobby card's Next line: "Next: First round. Play your first round. 0 of 1 round." (`js/features/progress.js`).
+  Checked by `features.cjs` (nextfraction) and the layout audit (clean, 240 game screens and the lobby). Full check: 379
+  checks pass after this change.
+- Lockpick guesses on the lobby pill: the Lockpick tile's pill reads "Best 80 · 3 guesses" (`bestPill` in `js/lobby.js`,
+  `bestNote` from `js/features/arcade.js`). Checked by `features.cjs` (lockpillguess: Lockpick names the guesses; Whack-a-Gem
+  still shows "Best 42")
 - Level on the Arcade page: the header line reads "Level 3 · Regular" and links to Progress (`levelLine` in
   `js/features/arcade.js`). Checked by `features.cjs` (arcadelevel: 100 XP shows it; the link goes to `#/progress`)
 - Play today's pick link: a "Play today's pick" button on the Arcade page goes to the day's pick (`js/features/arcade.js`).
   Checked by `features.cjs` (playpick: the href is today's pick)
 - Unlocked only: a box beside "Locked only" on the Progress page hides the locked achievements (`js/features/progress.js`).
   Checked by `features.cjs` (unlockedonly). Full check: 378 checks pass after this change.
-- Play today's pick: a button on the Arcade page goes to today's pick (`js/features/arcade.js`). Checked by
-  `features.cjs` (pickplay). Full check: 370 checks pass after this change.
 - Plays this week per game: the Arcade table shows "N this week" under a game's count, from a weekly per-game counter
   (`week.plays`, reset with the week, merged by the larger count) (`js/store.js`, `js/features/arcade.js`). Checked by
   `features.cjs` (weekplays: three show; a play makes four; a new week shows none)

@@ -9,6 +9,16 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `js/games/slots.js` (the `crown-win` class, set on a crown line win and cleared at the start of each spin; base Gem Rush only), `css/motion.css` (the tint and its reduced-motion guard), `tools/playtest/gem-rush-machine.cjs` (a check after the forced crown win; the sound loop now starts with a forced win, so its win sound is always proven).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean.
 
+## Art lane: the Gem Rush tile wears the machine's gold ring
+
+- The Gem Rush lobby tile is the machine's deeper violet with its gold frame as an inset ring, so it matches the cabinet a player opens. The gems are unchanged. Gem Rush 3D keeps its own tile.
+- Change: one rule at the end of `css/scene.css`; the tile adds no bytes to the lobby (the machine's pictures are too heavy for a tile, so the look is CSS).
+- Checked: the tile beside the machine at 390 px, lobby contrast at 390 px, the lobby's layout fingerprint, and smoke on the Gem Rush routes.
+
+## Art lane: the art checks are back to green on the current main
+
+- Nothing changes for a player. The full guard run failed three checks on the current main: the reel check expected the old flat symbol pictures for base Gem Rush (the Gem Rush machine draws its sprites now); the 3D reel check could not see a spin on a slow page (the spin ends between two pictures); and the weight limits did not allow for the other lanes' JavaScript. Each is fixed in the checks. Contrast also found the question-mark tiles of Walk, First Tail and Coin Pattern at 2.6:1; they are lighter now.
+- Checked: the complete guard suite passes on the current main (14 of 14), and each fix was rerun on its own first. Not checked: a real phone.
 ## Art lane: Gem Rush's window flashes on a big win
 
 - On a big win (ten times the bet or more, the rumble's trigger) the gold window bezel brightens, four times over half a second. Off under reduced motion.
@@ -784,6 +794,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Arcade results:** a win, a loss or a bust now lights the game view, as the casino games do, in the arcade games that have no token payout.
 - **Gem Swap match:** a valid swap that pays glows as a win.
 - **Marble Race loss:** when your marble finishes second or lower, the race plays a loss sound and the view glows as a loss.
+- **Gem Stack landing:** each block that lands on the tower glows as a win.
+- **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.
 - **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
 - **Music balance:** Wheel Spin, Your Progress, Pattern Dice and Minefield were too quiet and are raised; Dice Hall, Dice Rally, Vault Heist, Hold and Win and the lobby were too loud and are lowered. Every loop now sits in the same range.
 - **Total game music:** the over-or-under, lucky seven and high-total games play a new loop, Total Roll.
@@ -1052,6 +1064,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Five Card Deal Boost** (table, cards): the best hand pays on a scale 1.0605 times the base (jacks or better pair 2.18:1, straight flush 530.36:1). Closest two-decimal pays to 102%: 101.999954%, shown as 102.0000%, exact over all 2,598,960 hands (`tools/simulate-fivecard.mjs`, which now prints both).
 - **Dragon Tiger Boost** (table, cards): the higher card pays 1.13:1 for the boost (1:1 on the base), a tie still returns half the stake. The closest two-decimal pay to 102%: 102.1538%, exact over the 13 ranks (`tools/simulate-dragon.mjs`, which now prints both).
 - **High-Low Boost** (table, cards): the higher-or-lower payout set for a 102% return on every call, ties counted in: (1.02 − P(tie)) / P(win). Exact on every rank and call, 102.0000% (`tools/simulate-hilo.mjs`, which now prints both). High-Low and its boost share one screen, and the odds moved to js/games/hilo-math.js.
+- **Scratch Card Boost** (table, grid): the prize table raised to 1.58×, 3.21×, 10.65× and 53.1× (1.5×, 3×, 10× and 50× on the base). Exact 102.0000% (`tools/simulate-scratch.mjs`, which now prints both). The tier table moves to js/games/scratch-math.js, and Scratch Card and its boost share one screen.
+- **Plinko Boost** (table, pegs): the nine bins pay 6.43×, 2.12×, 1.15×, 1.07× and 0.43× (edges to centre) instead of 6.08×, 2.0×, 1.1×, 1.0× and 0.4×. Exact 102.0000% over the binomial bins (`tools/simulate-plinko.mjs`, which now prints both). The multipliers move to js/games/plinko-math.js.
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
@@ -1717,6 +1731,9 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Picks claimed on the Arcade page:** the pick line has the lifetime total ("6 picks claimed."), as the Progress page does. Checked by `features.cjs` (arcadepicks: six shows; none shows "0 picks claimed.").
 - **Play today's pick:** the Arcade page has a "Play today's pick" button under the pick line, going straight to the game. Checked by `features.cjs` (pickplay: the button names the pick, goes to it, and opens the game).
 - **Unlocked only:** a box beside "Locked only" on the Progress page shows only the unlocked achievements. Ticking one unticks the other. Checked by `features.cjs` (unlockedonly: one unlock leaves one row; ticking Locked only unticks it; unticking both brings every row back).
+- **Fraction on the Next line:** the lobby card's "Next:" line gives the fraction for a count-based achievement, so a new player sees "First round. Play your first round. 0 of 1 round." Checked by `features.cjs` (nextfraction) and the layout audit (clean across the lobby and 240 game screens).
+- **Gem Dig's best as gems:** the Arcade table reads a Gem Dig best as its gems: "60 points (2 of 3 gems)", "90 points (3 of 3 gems)". A Gem Dig score is 30 a gem. Checked by `features.cjs` (digtable: 60 and 90 read as gems; unplayed still says Not played).
+- **Today's pick pill:** the pill on today's pick tile says its XP ("Today's pick · +10 XP") until the day's bonus is in, then "Today's pick · claimed". Checked by `features.cjs` (pickpillstate: the states; at 390 px the pill does not cover the badge) and the layout audit (clean across the lobby and 243 game screens).
 - **Today's pick on the lobby tile:** the tile of today's pick carries a "Today's pick" pill on its picture, top right, so the daily bonus shows in the lobby. Only that tile has it. Checked by `features.cjs` (picktile: only today's pick tile has the pill, and it sits inside the picture) and the layout audit (clean across the lobby and 236 game screens).
 - **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.

@@ -816,6 +816,15 @@ const scenarios = {
     t.check('the level line links to the Progress page', (await link.getAttribute('href')) === '#/progress');
   },
 
+  async lockpillguess(t) {
+    // The Lockpick tile's best pill names the guesses: "Best 80 · 3 guesses". Other tiles keep "Best N".
+    const page = await t.page({ seed: { arcade: { best: { lockpick: 80, whack: 42 }, plays: 2, counts: { lockpick: 1, whack: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/');
+    const pill = (id) => page.locator(`a.tile[href="#/${id}"] .tile-best`).textContent();
+    t.check('the Lockpick pill names the guesses', ((await pill('lockpick')) || '').trim() === 'Best 80 · 3 guesses', await pill('lockpick'));
+    t.check('Whack-a-Gem still shows "Best 42"', ((await pill('whack')) || '').trim() === 'Best 42', await pill('whack'));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -843,9 +852,12 @@ const scenarios = {
       });
     }
     // Waits for the game to ask for the taps, then returns the gems that lit for this round.
-    async function watchRound(page, from) {
+    // Waits until the game asks for taps and at least `need` gems have lit since `from`, so a slow frame cannot cut the list short.
+    async function watchRound(page, from, need = 1) {
       for (const until = Date.now() + 25000; Date.now() < until;) {
-        if (/your turn/i.test((await page.locator('.ge-status').textContent()) || '')) break;
+        const asked = /your turn/i.test((await page.locator('.ge-status').textContent()) || '');
+        const lit = await page.evaluate((n) => window.__lit.length - n, from);
+        if (asked && lit >= need) break;
         await page.waitForTimeout(50);
       }
       return page.evaluate((n) => window.__lit.slice(n), from);
@@ -860,7 +872,7 @@ const scenarios = {
     let perfect = true;
     let from = 0; // the first gem lights as soon as Start is clicked, so round 1 counts from zero
     for (let round = 1; round <= 8 && perfect; round++) {
-      const shown = await watchRound(page, from);
+      const shown = await watchRound(page, from, round);
       const prefixOk = JSON.stringify(shown.slice(0, round - 1)) === JSON.stringify(sequence);
       t.check(`round ${round} shows ${round} gems in order`, shown.length === round && prefixOk, JSON.stringify(shown));
       if (shown.length !== round || !prefixOk) { perfect = false; break; }
@@ -1575,21 +1587,6 @@ const scenarios = {
     t.check('with none the line says 0 picks claimed.', ((await fresh.locator('.arcade-picks').textContent()) || '').trim() === '0 picks claimed.');
   },
 
-  async pickplay(t) {
-    // A "Play today's pick" button on the Arcade page goes to today's pick.
-    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
-    const d = new Date();
-    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const page = await t.page();
-    await open(page, t.base, '#/arcade');
-    const link = page.locator('.arcade-pick-play a');
-    t.check('the button names today\'s pick', ((await link.textContent()) || '').trim() === "Play today's pick", await link.textContent());
-    t.check('the button goes to today\'s pick', (await link.getAttribute('href')) === '#/' + pickModule.dailyPickId(today), await link.getAttribute('href'));
-    await link.click();
-    await page.waitForTimeout(300);
-    t.check('following it opens the game', (await page.locator('.mg-overlay button', { hasText: 'Start' }).count()) === 1);
-  },
-
   async unlockedonly(t) {
     // The Unlocked only box hides the locked rows in place; ticking it unticks Locked only.
     const page = await t.page({ seed: { achievements: { 'first-round': 1700000000000 } } });
@@ -1602,6 +1599,50 @@ const scenarios = {
     t.check('ticking Locked only unticks Unlocked only, so the locked rows show', !(await page.locator('.pg-unlocked-box').isChecked()) && (await shown()) === all - 1, `${await shown()} of ${all}`);
     await page.locator('.pg-locked-box').uncheck();
     t.check('unticking both brings every row back', (await shown()) === all, `${await shown()} of ${all}`);
+  },
+
+  async nextfraction(t) {
+    // The lobby card's Next line gives the fraction for a count-based achievement: a new player's next is First round, 0 of 1 round.
+    const page = await t.page();
+    await open(page, t.base, '#/');
+    const text = ((await page.locator('.pg-next').textContent()) || '').trim();
+    t.check('the Next line gives the fraction: "First round ... 0 of 1 round."', text.includes('Next: First round.') && text.includes('0 of 1 round.'), text);
+  },
+
+  async digtable(t) {
+    // Gem Dig scores 30 a gem, so the table says how many: 60 is two of three gems, 90 is all three.
+    const cell = async (page) => ((await page.locator('.arcade-page tr[data-id="dig"] td.num > span').first().textContent()) || '').trim();
+    const two = await t.page({ seed: { arcade: { best: { dig: 60 }, plays: 1, counts: { dig: 1 } } } });
+    await open(two, t.base, '#/arcade');
+    t.check('a Gem Dig best of 60 reads as two of three gems', (await cell(two)) === '60 points (2 of 3 gems)', await cell(two));
+    const three = await t.page({ seed: { arcade: { best: { dig: 90 }, plays: 1, counts: { dig: 1 } } } });
+    await open(three, t.base, '#/arcade');
+    t.check('a Gem Dig best of 90 reads as three of three gems', (await cell(three)) === '90 points (3 of 3 gems)', await cell(three));
+    const none = await t.page();
+    await open(none, t.base, '#/arcade');
+    t.check('an unplayed Gem Dig still says Not played', (await cell(none)) === 'Not played', await cell(none));
+  },
+
+  async pickpillstate(t) {
+    // The pick pill says its XP until the day's bonus is in, then "claimed"; at phone width it does not cover the badge.
+    const pickModule = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const pick = pickModule.dailyPickId(today);
+    const fresh = await t.page({ phone: true });
+    await open(fresh, t.base, '#/');
+    const pill = () => fresh.evaluate((id) => document.querySelector(`a.tile[href="#/${id}"] .tile-pick`).textContent, pick);
+    t.check('the pill says its XP before the bonus is in', ((await pill()) || '') === "Today's pick · +10 XP", await pill());
+    const overlap = await fresh.evaluate((id) => {
+      const tile = document.querySelector(`a.tile[href="#/${id}"]`);
+      const b = tile.querySelector('.badge').getBoundingClientRect();
+      const p = tile.querySelector('.tile-pick').getBoundingClientRect();
+      return p.left < b.right && b.left < p.right && p.top < b.bottom && b.top < p.bottom;
+    }, pick);
+    t.check('at phone width the pill does not cover the badge', !overlap);
+    const played = await t.page({ seed: { pickDay: today } });
+    await open(played, t.base, '#/');
+    t.check('after the bonus the pill says claimed', ((await played.evaluate((id) => document.querySelector(`a.tile[href="#/${id}"] .tile-pick`).textContent, pick)) || '') === "Today's pick · claimed");
   },
 
   async dailybonus(t) {

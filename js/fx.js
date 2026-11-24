@@ -1,7 +1,7 @@
 // Visual effects: ambient background, sparkle bursts, coin fountain, big-win overlay.
 // Everything is canvas/DOM + CSS, no libraries. All motion respects prefers-reduced-motion.
 import { h, fmt, countUp, reducedMotion } from './ui.js';
-import { sfx, setTrack, onSfx } from './audio.js';
+import { sfx, setTrack, onSfx, duckMusicFor } from './audio.js';
 import { subscribe, getSession } from './store.js';
 
 // ---- ambient floating gold dust behind everything ----
@@ -230,6 +230,7 @@ export function streamers(count = 70) {
 export function winBanner(title, amount) {
   lastBigAt = performance.now();
   sfx('big');
+  duckMusicFor(2000); // the music steps back so the fanfare reads over it
   const amt = h('div', { class: 'bw-amount', text: fmt(0) });
   let timer = 0;
   const close = () => {
