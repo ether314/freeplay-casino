@@ -89,6 +89,8 @@ import * as rollFlip from './games/rollflip.js';
 import * as rollFlipBoost from './games/rollflip-boost.js';
 import * as twoBag from './games/twobag.js';
 import * as twoBagBoost from './games/twobag-boost.js';
+import * as sixAgain from './games/sixagain.js';
+import * as sixAgainBoost from './games/sixagain-boost.js';
 import * as fivecard from './games/fivecard.js';
 import * as fivecardBoost from './games/fivecard-boost.js';
 import * as pickbox from './games/pickbox.js';
@@ -281,16 +283,18 @@ const GAMES = [
   { id: 'blackjackboost', name: 'Blackjack Boost', cat: 'bonus', blurb: 'Player-favored · 6 decks · naturals pay 2.2:1 · 102% return', mod: blackjackBoost, art: lobby.artBlackjack },
   { id: 'diceclimb', name: 'Dice Climb', cat: 'table', blurb: 'Pick safe rolls · a 1 or 2 busts · 96% return', mod: diceClimb, art: lobby.artOneDie },
   { id: 'diceclimbboost', name: 'Dice Climb Boost', cat: 'bonus', blurb: 'Player-favored · pick safe rolls · 102% return', mod: diceClimbBoost, art: lobby.artOneDie },
-  { id: 'sumtoten', name: 'Sum to Ten', cat: 'table', blurb: 'Roll until 10 · predict the rolls · 96% return', mod: sumToTen, art: lobby.artDice },
-  { id: 'sumtotenboost', name: 'Sum to Ten Boost', cat: 'bonus', blurb: 'Player-favored · roll until 10 · 102% return', mod: sumToTenBoost, art: lobby.artDice },
+  { id: 'sumtoten', name: 'Sum to Ten', cat: 'table', blurb: 'Roll until 10 · predict the rolls · 96% return', mod: sumToTen, art: lobby.artOneDie },
+  { id: 'sumtotenboost', name: 'Sum to Ten Boost', cat: 'bonus', blurb: 'Player-favored · roll until 10 · 102% return', mod: sumToTenBoost, art: lobby.artOneDie },
   { id: 'dicerace', name: 'Dice Race', cat: 'table', blurb: 'You vs the house · first to 10 · 96% return', mod: diceRace, art: lobby.artDice },
   { id: 'diceraceboost', name: 'Dice Race Boost', cat: 'bonus', blurb: 'Player-favored · you vs the house · first to 10 · 102% return', mod: diceRaceBoost, art: lobby.artDice },
-  { id: 'newhigh', name: 'New High', cat: 'table', blurb: 'Three dice, then a fourth · beat the high · 96% return', mod: newHigh, art: lobby.artDice },
-  { id: 'newhighboost', name: 'New High Boost', cat: 'bonus', blurb: 'Player-favored · three dice, then a fourth · 102% return', mod: newHighBoost, art: lobby.artDice },
+  { id: 'newhigh', name: 'New High', cat: 'table', blurb: 'Three dice, then a fourth · beat the high · 96% return', mod: newHigh, art: lobby.artThreeDice },
+  { id: 'newhighboost', name: 'New High Boost', cat: 'bonus', blurb: 'Player-favored · three dice, then a fourth · 102% return', mod: newHighBoost, art: lobby.artThreeDice },
   { id: 'rollflip', name: 'Roll and Flip', cat: 'table', blurb: 'A die sets the coin count · all heads or a tail · 96% return', mod: rollFlip, art: lobby.artDice },
   { id: 'rollflipboost', name: 'Roll and Flip Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a die sets the coin count · 102% return', mod: rollFlipBoost, art: lobby.artDice },
   { id: 'twobag', name: 'Two From the Bag', cat: 'table', blurb: 'Six balls, two red · none, one or both red · 96% return', mod: twoBag, art: lobby.artCoinFlip },
   { id: 'twobagboost', name: 'Two From the Bag Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six balls, two red · 102% return', mod: twoBagBoost, art: lobby.artCoinFlip },
+  { id: 'sixagain', name: 'Six Again', cat: 'table', blurb: 'A six rolls again · reach 10 or stay under · 96% return', mod: sixAgain, art: lobby.artDice },
+  { id: 'sixagainboost', name: 'Six Again Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a six rolls again · reach 10 · 102% return', mod: sixAgainBoost, art: lobby.artDice },
   { id: 'roulette', name: 'European Roulette', cat: 'table', blurb: 'Single zero · all the classic bets', mod: roulette, art: lobby.artRoulette },
   { id: 'rouletteboost', name: 'European Roulette Boost', cat: 'bonus', blurb: 'Player-favored · single zero · 102% return', mod: rouletteBoost, art: lobby.artRoulette },
   { id: 'dice', name: 'Dice Roll', cat: 'table', blurb: 'Pick your odds · 1 to 100 · 96% return', mod: dice, art: lobby.artDice },
@@ -584,6 +588,8 @@ TRACK_FOR.rollflip = 'lounge';
 TRACK_FOR.rollflipboost = 'lounge';
 TRACK_FOR.twobag = 'lounge';
 TRACK_FOR.twobagboost = 'lounge';
+TRACK_FOR.sixagain = 'lounge';
+TRACK_FOR.sixagainboost = 'lounge';
 TRACK_FOR.gemswap = 'gem';
 TRACK_FOR.penalty = 'vault';
 TRACK_FOR.lottery = 'lounge';

@@ -20,6 +20,7 @@ export const scoreFor = (points) => Math.max(0, points);
 export function mount(root, ctx) {
   const fr = frame({
     title: 'Gem Catch',
+    timeLabel: 'Lives',
     rules: 'Move the basket with the mouse, a touch drag or the arrow keys. Catch gems (+10) and crowns (+30). A missed gem or a bomb costs a life. Three lives.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);

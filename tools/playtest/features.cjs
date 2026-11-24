@@ -996,6 +996,28 @@ const scenarios = {
     t.check('the lobby card says "12 days on the floor."', line === '12 days on the floor.', line);
   },
 
+  async weekheader(t) {
+    // The This week heading carries the week's total plays: seeded week plays of 3 and 1 read "This week (4)"; a fresh week reads "This week (0)".
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, xpClaimed: 0, games: ['whack', 'stack'], plays: { whack: 3, stack: 1 }, claimed: [] } } });
+    await open(page, t.base, '#/arcade');
+    const head = async () => ((await page.locator('th[data-sort="week"] button').textContent()) || '').trim();
+    t.check('the This week heading totals the week', (await head()) === 'This week (4)', await head());
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/arcade');
+    t.check('a fresh week reads "This week (0)"', ((await fresh.locator('th[data-sort="week"] button').textContent()) || '').trim() === 'This week (0)');
+  },
+
+  async weekdash(t) {
+    // A row's This week cell reads a dash when the game has no plays this week, and the count once it has.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, xpClaimed: 0, games: ['whack'], plays: { whack: 3 }, claimed: [] } } });
+    await open(page, t.base, '#/arcade');
+    const cell = (id) => page.locator(`tr[data-id="${id}"] td.num`).nth(2).textContent();
+    t.check('a game with three plays this week reads "3"', ((await cell('whack')) || '').trim() === '3', await cell('whack'));
+    t.check('an unplayed game this week reads a dash', ((await cell('catch')) || '').trim() === '—', await cell('catch'));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1045,6 +1067,7 @@ const scenarios = {
     for (let round = 1; round <= 8 && perfect; round++) {
       const shown = await watchRound(page, from, round);
       if (round === 2) t.check('the Time stat names round 2 of 8 while it is watched', ((await page.locator('.mg-time').textContent()) || '').trim() === 'Round 2 of 8', await page.locator('.mg-time').textContent());
+      if (round === 2) t.check('the Score stat names the target: 1 of 204 after one round', ((await page.locator('.mg-score').textContent()) || '').trim() === '1 of 204', await page.locator('.mg-score').textContent());
       const prefixOk = JSON.stringify(shown.slice(0, round - 1)) === JSON.stringify(sequence);
       t.check(`round ${round} shows ${round} gems in order`, shown.length === round && prefixOk, JSON.stringify(shown));
       if (shown.length !== round || !prefixOk) { perfect = false; break; }
@@ -1096,6 +1119,7 @@ const scenarios = {
     //    points must match the scoring function at that position, swing by swing.
     await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
     t.check('the Time stat names swing 1 of 5 once the game starts', ((await page.locator('.mg-time').textContent()) || '').trim() === 'Swing 1 of 5', await page.locator('.mg-time').textContent());
+    t.check('the Score stat names the target: 0 of 150', ((await page.locator('.mg-score').textContent()) || '').trim() === '0 of 150', await page.locator('.mg-score').textContent());
     let total = 0;
     const stops = [];
     let prev = null;
@@ -2018,6 +2042,7 @@ const scenarios = {
     await open(dig, t.base, '#/dig');
     t.check('the dig game starts with 12 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '12 digs left', await dig.locator('.mg-time').textContent());
     await dig.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    t.check('the Score stat names the target: 0 of 90', ((await dig.locator('.mg-score').textContent()) || '').trim() === '0 of 90', await dig.locator('.mg-score').textContent());
     await dig.locator('.gd-cell:not([disabled])').first().click();
     await dig.waitForTimeout(150);
     t.check('after one dig the Time stat reads 11 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '11 digs left', await dig.locator('.mg-time').textContent());

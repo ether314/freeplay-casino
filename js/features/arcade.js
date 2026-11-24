@@ -129,7 +129,7 @@ export function mount(root) {
       h('td', {}, h('a', { href: '#/' + g.id, text: g.name }), g.id === dailyPickId(store.today()) ? h('span', { class: 'arcade-pick-tag', text: "Today's pick" }) : null, h('div', { class: 'muted small', text: g.blurb })),
       h('td', { class: 'num' }, h('span', { text: best == null ? 'Not played' : `${best} ${g.unit}${bestNote(g.id, best)}` }), PERFECT_SCORE[g.id] ? h('div', { class: 'muted small arcade-perfect', text: `Perfect score ${PERFECT_SCORE[g.id]}` }) : null),
       h('td', { class: 'num' }, h('span', { text: String(counts[g.id] || 0) }), !(counts[g.id] > 0) ? h('div', { class: 'muted small arcade-first', text: `First play: +${store.FIRST_PLAY_XP} XP` }) : null, st.arcade.lastPlayed?.[g.id] ? h('div', { class: 'muted small arcade-last', text: lastPlayedLabel(st.arcade.lastPlayed[g.id]) }) : null, (st.week?.plays?.[g.id] || 0) > 0 ? h('div', { class: 'muted small arcade-week', text: `${st.week.plays[g.id]} this week` }) : null),
-      h('td', { class: 'num', text: String(st.week?.plays?.[g.id] || 0) }),
+      h('td', { class: 'num', text: st.week?.plays?.[g.id] > 0 ? String(st.week.plays[g.id]) : '—' }),
       h('td', { class: 'num pg-recent' }, (st.arcade.recent?.[g.id] || []).length
         ? h('a', { href: '#/' + g.id, text: recentText(st.arcade.recent[g.id]) }) // the scores link to the game's own screen
         : recentText([])));
@@ -156,8 +156,11 @@ export function mount(root) {
       toast('Recent scores cleared');
     },
   });
+  // The This week heading carries the week's total plays: "This week (4)".
+  const weekTotal = Object.values(st.week?.plays || {}).reduce((sum, n) => sum + (n || 0), 0);
+  const plainLabel = { name: 'Game', best: 'Best', plays: 'Plays', week: `This week (${weekTotal})` };
   const headCell = (key, label, cls) => h('th', { class: cls, 'data-sort': key }, h('button', { class: 'arcade-sort', 'data-key': key, text: label, onclick: () => applySort(key) }));
-  const thead = h('thead', {}, h('tr', {}, headCell('name', 'Game', ''), headCell('best', 'Best', 'num'), headCell('plays', 'Plays', 'num'), headCell('week', 'This week', 'num'), h('th', { class: 'num', text: 'Last five' })));
+  const thead = h('thead', {}, h('tr', {}, headCell('name', 'Game', ''), headCell('best', 'Best', 'num'), headCell('plays', 'Plays', 'num'), headCell('week', plainLabel.week, 'num'), h('th', { class: 'num', text: 'Last five' })));
 
   // Sorting: the chosen column and direction are kept in the store, so they survive a reload.
   // Clicking the same column again reverses it; a new column starts from the highest first.
@@ -170,7 +173,7 @@ export function mount(root) {
     thead.querySelectorAll('th[data-sort]').forEach((th) => {
       const on = th.dataset.sort === sort.key;
       th.setAttribute('aria-sort', on ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none');
-      const label = { name: 'Game', best: 'Best', plays: 'Plays', week: 'This week' }[th.dataset.sort];
+      const label = plainLabel[th.dataset.sort];
       th.querySelector('button').textContent = on ? `${label} ${sort.dir === 'asc' ? '▲' : '▼'}` : label;
     });
   }
@@ -180,7 +183,7 @@ export function mount(root) {
     tbody.replaceChildren(...ARCADE_GAMES.map((g) => byId[g.id]));
     thead.querySelectorAll('th[data-sort]').forEach((th) => {
       th.setAttribute('aria-sort', 'none');
-      th.querySelector('button').textContent = { name: 'Game', best: 'Best', plays: 'Plays', week: 'This week' }[th.dataset.sort];
+      th.querySelector('button').textContent = plainLabel[th.dataset.sort];
     });
   }
   function applySort(key) {

@@ -18,6 +18,7 @@ export const PERFECT = SWINGS * strikeScore(50);
 export function mount(root, ctx) {
   const fr = frame({
     title: 'High Striker',
+    timeLabel: 'Progress',
     rules: 'The marker rises and falls up the gauge. Tap to stop it. The middle scores the most, and the score falls off quickly away from it. Five swings. With the keyboard, Tab to the gauge and press Enter or Space.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
@@ -78,7 +79,7 @@ export function mount(root, ctx) {
     gauge.dataset.live = '0';
     gauge.dataset.pos = String(at);
     marker.style.bottom = `${at}%`;
-    fr.score.textContent = String(total);
+    fr.score.textContent = `${total} of ${PERFECT}`;
     status.textContent = `Stopped at ${at}: ${points} points.`;
     later(() => (swing === SWINGS ? finish() : next()), 900);
   }
@@ -103,7 +104,7 @@ export function mount(root, ctx) {
     swing = 0;
     total = 0;
     fr.hide();
-    fr.score.textContent = '0';
+    fr.score.textContent = `0 of ${PERFECT}`;
     next();
   }
 
