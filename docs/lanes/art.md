@@ -190,7 +190,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 320 px: the grid reflows to five columns, the numbers and the six dashed circles read clearly, and the draw counts sit beside them. Decision: keep the Lucky Numbers screen at 320 px.)
 - [x] (done 2026-11-24, by eye at 1280 px: the wheel sits to the left with the spin button and prompt beside it, and the full bet table below reads clearly with its numbers, colours and outside bets. Decision: keep the desktop roulette.)
 - [x] (done 2026-11-24, by eye at 320 px: the six lanes with their numbered horses, the six colour-coded picks, the chips and the bet controls all fit and read clearly. Decision: keep the Horse Race at 320 px.)
-- [ ] Marble Race at 320 px, by eye: the picks and the track at the narrowest width (`tools/ui/audit.cjs shots --ids marbles --widths 320 --count 1`). Read the picks against the track, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 320 px: the five picks wrap onto two rows, and the track and finish line read clearly. The track is empty before the race, the games-lane note already in REVIEW.md. Decision: keep the Marble Race at 320 px.)
 - [ ] Crash at 1280 px, by eye: the multiplier scene and the controls at desktop width (`tools/ui/audit.cjs shots --ids crash --widths 1280 --count 1`). Read the scene against the controls, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
