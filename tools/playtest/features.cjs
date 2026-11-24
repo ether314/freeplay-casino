@@ -1465,6 +1465,15 @@ const scenarios = {
     t.check('a chest and a pick on different days do not', !((await state(otherDay)).achievements || {})['lucky-day']);
   },
 
+  async achgroups(t) {
+    // The Progress page counts achievements by group: three seeded Arcade unlocks show "Arcade 3 of 15" and the rest show their own counts.
+    const page = await t.page({ seed: { achievements: { 'whack-30': 1700000000000, 'stack-10': 1700000000000, 'catch-150': 1700000000000 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-ach-groups').textContent()) || '').trim();
+    t.check('three Arcade unlocks show "Arcade 3 of 15"', line.includes('Arcade 3 of 15'), line);
+    t.check('the other groups show none, Floor out of 11', line.includes('Floor 0 of 11') && line.includes('Daily 0 of 5') && line.includes('Weekly 0 of 1'), line);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
