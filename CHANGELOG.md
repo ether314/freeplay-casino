@@ -8,6 +8,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On a big win (ten times the bet or more) the WIN counter shows a small heap of gold coins with rubies on top, in its bottom-right corner, rendered in Blender (`tools/assets/gemrush-pile.py`, `assets/machine/coin-pile.webp`). It is kept clear of the amount.
 - Change: `tools/assets/gemrush-pile.py`, `assets/machine/coin-pile.png` and `.webp` (new), `css/scene.css` (the WIN cell's background on a big win), `tools/playtest/gem-rush-machine.cjs` (a check on a forced big win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 498 screens. A person should look (see `REVIEW.md`).
+## Art lane: Blackjack's hand labels stop covering the table message on phones
+
+- At phone widths the player's hand label ("YOU") sat under the table message, so "HIT OR DOUBLE?" read as "D OR DOUBLE?" at 320 px. The label moves to the top-right on phones, beside the dealer's; the message keeps its band.
+- Change: one rule at the end of `css/scene.css` (under 480 px, `.felt.is3d .hand-player`).
+- Checked: the table at 320 px and 390 px (the labels and the message do not overlap; 1280 px is unchanged), the layout audit of `blackjack` at 320 and 390 px (clean).
+
 ## Art lane: the big win's WIN amount has the same plate
 
 - On a big win the cell had its own background (the coin pile), with no plate, so the WIN amount sat on it. The big-win cell now has the same dark plate as the normal one, and it reads 4.8:1 at its worst glyph pixels once the big-win banner has cleared (the banner, the feel lane's overlay, covers the amount while it plays).

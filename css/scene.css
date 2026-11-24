@@ -415,3 +415,9 @@ html .hl-calls { margin-top: 12px; }
 
 /* Gem Rush's WIN cell: its gold amount is fill-clipped text, and its darker stops sat on the bronze glow at 2.2:1 for the worst 5 in 100 glyph pixels (needs 3:1 for large text). A soft dark plate under the amount, as the cell's own first background layer, gives the gold something darker to stand on (the amount's own background is its fill, so a plate on the amount would darken the digits). Found by tools/playtest/machine-readouts.cjs. */
 .machine-gem-rush .hud-cell.win { background: radial-gradient(ellipse 56% 62% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), url('../assets/machine/glow-ring.webp') center / 100% 100% no-repeat; }
+
+/* Blackjack on a phone: the player's hand label sat in the bottom-left corner, where the centred table message ran underneath it ("HIT OR DOUBLE?" read as "D OR DOUBLE?" at 320 px). At phone widths the label moves to the top-right, beside the dealer's on the top-left, and the message keeps the bottom band. Found in the 320 px check of the table (art lane). */
+@media (max-width: 480px) {
+  .felt.is3d .hand-player { left: auto; right: 20px; bottom: auto; top: 14px; text-align: right; }
+  .felt.is3d .hand-player .hand-label { display: inline-block; width: max-content; }
+}
