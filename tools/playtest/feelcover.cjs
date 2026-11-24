@@ -18,7 +18,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
 const ACTIONS = ['Spin', 'Roll', 'Race', 'Flip', 'Deal', 'Drop', 'Buy card', 'Play', 'Start', 'Bet', 'Quick pick', 'Reveal all', 'Draw',
-  'Try this code', 'Start race', 'Call', 'Drop a coin'];
+  'Try this code', 'Start race', 'Call', 'Drop a coin', 'Hit', 'Stand'];
 // controls the extra presses leave alone: navigation, settings, help and the way out
 const DENY = /back|home|menu|sound|turbo|auto|limit|break|reset|help|close|cancel|exit|rules|how|info|quit|buy/i;
 // routes that pass with a stated reason: no win or loss by design, or an animation drawn on a canvas, which the class count
@@ -112,7 +112,7 @@ async function playOne(browser, base, id) {
       const b = others.nth((round * 5 + i * 3 + id.length) % n); // a fixed choice, so two runs of a route match
       if (await b.isVisible({ timeout: 200 }).catch(() => false)) await b.click({ timeout: 800 }).then(() => { actions++; }, () => {});
     }
-    await page.waitForTimeout(id === 'slots' || id === 'slotsboost' || id === 'vaultboost' || id === 'vaultrush' ? 2500 : 1500);
+    await page.waitForTimeout(id === 'slots' || id === 'slotsboost' || id === 'vaultboost' || id === 'vaultrush' || id === 'blackjack' ? 2500 : 1500);
   }
   const logs = await page.evaluate(() => ({ sounds: window.__sfxLog.map((c) => c.name), glows: window.__glowLog }));
   await page.close();
