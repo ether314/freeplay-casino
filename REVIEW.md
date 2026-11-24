@@ -54,6 +54,7 @@ open for anyone to check later, but they no longer block work.
       totals update as each card lands, and the winning hand glows.
 
 ## Mini-games (features lane)
+- [ ] Two From the Bag (`#/twobag`, 390 px): the two draw slots are plain circles with "?" until the draw, while the tile shows balls. Suggestion from the art lane (2026-11-24): show a red or blue ball in each slot once it is drawn (the balls are in `js/games/twobag-math.js`'s draw). Games lane's decision.
 - [ ] Marble Race (`#/marbles`, 390 px): the track is empty in the idle state, so the five picks (1 to 5, in colour) have no marble on the track to match. Found by the art lane on 2026-11-24. Games lane: show the five marbles at the top of the track before the race, in the same colours as the picks.
 - [ ] Blackjack Boost (`#/blackjackboost`): the header says "naturals pay 2.2:1" and the rules line says "Naturals pay 2.20 to 1". Found by the art lane on 2026-11-24. Games lane: use one notation for the naturals pay on both lines.
 - [ ] Bingo (`#/bingo`, 390 px): the "← Lobby" link and the "Bingo" title sit about 50 px right of where the other game screens put them (the link starts at x 85 against 32), so the header does not line up with the screen below. Found by the art lane on 2026-11-24. Games lane: align the header with the other screens.
