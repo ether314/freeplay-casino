@@ -7,6 +7,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Triple Heads Boost',
     subtitle: 'Three coins · 102% return',
-    note: 'Three fair coins. Three heads pays 7.16 to 1 on your stake, with the stake back. Any other result loses. One outcome in eight wins, so the return is 102% on average. Play money.',
+    note: 'Three fair coins. Three heads pays 7.16 to 1 on your stake, with the stake back. Any other result loses. One outcome in eight wins, so the return is 102% on average.',
   });
 }

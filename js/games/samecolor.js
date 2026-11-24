@@ -106,7 +106,7 @@ export function mount(root, ctx) {
       message,
       h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Both red or both black · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Mixed · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Two cards. Win if both are red or both are black; a mixed pair loses. The return is 96.08% on average. Play money.' }),
+      h('p', { class: 'hint', text: 'Two cards. Win if both are red or both are black; a mixed pair loses. The return is 96.08% on average.' }),
     ),
   );
   return {

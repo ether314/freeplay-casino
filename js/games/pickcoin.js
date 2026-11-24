@@ -16,7 +16,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Pick a Coin',
     subtitle: 'One in three · 96% return',
-    note: 'Three coins. One hides the win, placed at random when you play. Picking it pays 1.88 to 1 on your stake, with the stake back. One in 3 wins, so the return is 96% on average. Play money.',
+    note: 'Three coins. One hides the win, placed at random when you play. Picking it pays 1.88 to 1 on your stake, with the stake back. One in 3 wins, so the return is 96% on average.',
   });
 }
 

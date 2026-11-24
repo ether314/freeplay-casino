@@ -19,7 +19,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Ace or King',
     subtitle: 'One card · 96% return',
-    note: 'One card from a full deck. Eight of the 52 are aces or kings. Either pays 5.24 to 1 on your stake, with the stake back. Any other card loses. The return is 96% on average. Play money.',
+    note: 'One card from a full deck. Eight of the 52 are aces or kings. Either pays 5.24 to 1 on your stake, with the stake back. Any other card loses. The return is 96% on average.',
   });
 }
 

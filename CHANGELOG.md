@@ -9,6 +9,15 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: the casino look, and play money on its own page
+
+- **Type:** Cinzel (600 and 700) replaces Lilita One for titles, buttons, the brand and the balance plaque. EB Garamond sets the lobby's prose, the lede in italic. Lilita One stays only for the canvas lettering in blackjack, pachinko and marbles.
+- **Palette:** ink and oxblood with brass, a green felt glow and a faint diamond carpet pattern. Violet and pink are gone from the shared chrome: the top bar, the hero, the filters, the dialogs and the toasts. The tile artwork is unchanged (art lane).
+- **Lobby:** the hero reads "Welcome to the House" on a velvet card with a spotlight and a dotted marquee ring. The daily card is brass-framed, the section is "The Gaming Floor", the tiles say ENTER, and the filter chips and buttons are brass plates.
+- **Play money:** the top-bar tag, the hero, the coin tooltip and every game's rules note no longer say play money. The disclosure is on its own page, `#/play-money`, linked from the footer at the bottom of every screen.
+- **Removed:** the 1-800-GAMBLER helpline line, from the footer, the limit lock screen and "Your numbers", at the owner's request.
+- **Checked:** the layout audit is clean on the lobby and all 216 game screens at 320 and 390 px. Contrast: see the lane notes. The play-money page was screenshotted at 390 and 1280 px.
+- **Not checked:** a real phone; the README and this changelog still describe the play money (they are documentation, not the UI). The tile artwork is still violet, which is the art lane's to change.
 ## Art lane: Gem Rush's winning star scatter has a sparkle burst
 
 - A winning star scatter shows a gold glow with four sparkle rays behind it. The burst is built from the existing star sprite with ImageMagick (`tools/assets/gemrush-burst.sh`, `assets/symbols-3d/webp/star-burst*.webp`). Only the winning star cells switch to it; a resting star is unchanged. The crown's halo uses the same mechanism.

@@ -22,7 +22,7 @@ export function mount(root, ctx) {
     table: RETURN,
     title: 'Longest Run',
     subtitle: 'Four coins · 96% return',
-    note: 'Four fair coins are flipped. The longest run of heads pays: two in a row 1.2 times the stake, three 3 times, four 3.36 times. No run of two, or a single head, loses. The return is 96.00% on average. Play money.',
+    note: 'Four fair coins are flipped. The longest run of heads pays: two in a row 1.2 times the stake, three 3 times, four 3.36 times. No run of two, or a single head, loses. The return is 96.00% on average.',
   });
 }
 

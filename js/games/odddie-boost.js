@@ -7,6 +7,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Odd Die Boost',
     subtitle: 'One die · 102% return',
-    note: 'One die. An odd face (1, 3 or 5) pays 1.04 to 1 on your stake, with the stake back. An even face loses. The return is 102% on average. Play money.',
+    note: 'One die. An odd face (1, 3 or 5) pays 1.04 to 1 on your stake, with the stake back. An even face loses. The return is 102% on average.',
   });
 }

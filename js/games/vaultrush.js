@@ -232,7 +232,7 @@ export function mount(root, ctx) {
       { class: 'game slots' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: ctx.title ? 'Vault Rush Boost' : 'Vault Rush' }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       kit.stage,
-      h('p', { class: 'hint', text: 'Space to spin · Turbo and Auto spins are optional and come with limits · Crypto tokens are play money' }),
+      h('p', { class: 'hint', text: 'Space to spin · Turbo and Auto spins are optional and come with limits' }),
     ),
   );
 

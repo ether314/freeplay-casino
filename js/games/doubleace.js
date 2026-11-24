@@ -22,7 +22,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Double Ace',
     subtitle: 'Two cards · 96% return',
-    note: 'Two cards. Both aces (12 of 2,652 ordered pairs) pay 211.16 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average. Play money.',
+    note: 'Two cards. Both aces (12 of 2,652 ordered pairs) pay 211.16 to 1 on your stake, with the stake back. Anything else loses. The return is 96% on average.',
   });
 }
 

@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Seven or Eleven',
     subtitle: 'Two dice · 96% return',
-    note: 'Two dice. A total of 7 or 11 (8 of 36 rolls) pays 3.32 to 1 on your stake, with the stake back. Any other total loses. The return is 96% on average. Play money.',
+    note: 'Two dice. A total of 7 or 11 (8 of 36 rolls) pays 3.32 to 1 on your stake, with the stake back. Any other total loses. The return is 96% on average.',
   });
 }
 

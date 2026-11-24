@@ -7,6 +7,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Double Heads Boost',
     subtitle: 'Two coins · 102% return',
-    note: 'Two fair coins. Two heads pays 3.08 to 1 on your stake, with the stake back. Any other result loses. One outcome in four wins, so the return is 102% on average. Play money.',
+    note: 'Two fair coins. Two heads pays 3.08 to 1 on your stake, with the stake back. Any other result loses. One outcome in four wins, so the return is 102% on average.',
   });
 }

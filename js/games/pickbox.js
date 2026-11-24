@@ -135,6 +135,6 @@ export function mount(root, ctx) {
     title: 'Pick a Box',
     subtitle: 'Instant win · 96% return',
     pays: ['2.88× · 1 box in 6', '1.92× · 1 in 6', '0.96× · 1 in 6', 'Empty · 3 in 6'],
-    note: 'Six boxes; three are empty. Each box holds the prize shown when you open it, and the prizes are shuffled when you deal. The return is 96% on average. Play money.',
+    note: 'Six boxes; three are empty. Each box holds the prize shown when you open it, and the prizes are shuffled when you deal. The return is 96% on average.',
   });
 }

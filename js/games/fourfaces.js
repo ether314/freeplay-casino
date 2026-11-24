@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Four Faces',
     subtitle: 'One die · 96% return',
-    note: 'Choose four faces of one die, then roll. If one of your four comes up (4 in 6) it pays 0.44 to 1 on your stake, with the stake back. The other two faces lose. The return is 96% on average. Play money.',
+    note: 'Choose four faces of one die, then roll. If one of your four comes up (4 in 6) it pays 0.44 to 1 on your stake, with the stake back. The other two faces lose. The return is 96% on average.',
   });
 }
 

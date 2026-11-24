@@ -104,7 +104,7 @@ export function mount(root, ctx) {
       message,
       h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Two aces · ${PAY[2]}:1` }), h('span', { class: 'ck-pay', text: `Three aces · ${PAY[3]}:1` }), h('span', { class: 'ck-pay', text: `Four aces · ${PAY[4]}:1` })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Five cards from a full deck. Two aces pay 18 to 1, three pay 100 to 1 and four pay 1,500 to 1, with the stake back. Anything else loses. The return is 96.17% on average. Play money.' }),
+      h('p', { class: 'hint', text: 'Five cards from a full deck. Two aces pay 18 to 1, three pay 100 to 1 and four pay 1,500 to 1, with the stake back. Anything else loses. The return is 96.17% on average.' }),
     ),
   );
   return {

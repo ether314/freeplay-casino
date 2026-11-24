@@ -22,7 +22,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Three of a Color',
     subtitle: 'Three cards · 96% return',
-    note: 'Three cards are dealt from a fresh deck. If all three are the same color (red: hearts or diamonds; black: spades or clubs) it pays 3.08 to 1 on your stake, with the stake back. Anything else loses. The return is 96.00% on average. Play money.',
+    note: 'Three cards are dealt from a fresh deck. If all three are the same color (red: hearts or diamonds; black: spades or clubs) it pays 3.08 to 1 on your stake, with the stake back. Anything else loses. The return is 96.00% on average.',
   });
 }
 
