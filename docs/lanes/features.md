@@ -73,8 +73,8 @@ Each item is one cycle and names the check that proves it.
 
 ## Decisions
 
-- XP pace left as it is (2026-11-24). A table round pays 1 XP, so at the 300-round cap a heavy day pays 300 XP from rounds
-  alone, and a heavy profile reaches level 10 in 4 days (`tools/playtest/xp-pacing.cjs`). The alternative: pay rounds at a
+- XP pace left as it is (2026-11-24). A table round pays 1 XP, so at the 300-round cap a heavy day pays about 300 XP from
+  rounds alone, and a heavy profile reaches level 10 in 4 days (`tools/playtest/xp-pacing.cjs`, with weekly challenges in). The alternative: pay rounds at a
   fraction of an XP, or cap the round XP a day. Not changed: the pace is the owner's call, and the numbers are on record.
 - `grantExtraCoins` is deleted, not kept behind a flag. CLAUDE.md leaves instant refills out, and nothing calls the function.
 - A damaged saved `nextRoundCap` means "no pending change", not 0. Rejected: clamping it to the 10-round minimum, which would
@@ -178,9 +178,11 @@ Each item is one cycle and names the check that proves it.
 
 - XP pacing simulator (test-only, no game change): `tools/playtest/xp-pacing.cjs`. It plays one ordinary day through the store
   (40 rounds, the bonus, the chest, the challenge, four arcade plays with the pick), and checks that the XP added equals the sum
-  of its sources (255 on the seeded day). It then prints days to levels 5, 10 and 20 for light, typical and heavy days: light
-  135 XP a day (level 10 in 15 days), typical 195 (11 days), heavy 645 (4 days). Proved on purpose: stopping the challenge reward
-  made the check fail (237 added against 267). The pace itself is left as it is (see Decisions).
+  of its sources (264 on the seeded day). Weekly challenges are included: three a week, averaged over seven weeks, about 24.5 XP
+  a day, and a fully met week must pay the rewards it has. It then prints days to levels 5, 10 and 20 for light, typical and
+  heavy days: light 159 XP a day (level 10 in 13 days), typical 219 (10 days), heavy 669 (4 days). Proved on purpose: stopping
+  the challenge reward failed the check (237 added against 267), and stopping the weekly reward failed it (0 added against 200).
+  The pace itself is left as it is (see Decisions).
 - Stack Tower's lobby pill names its unit: "Best 12 slabs" (`js/lobby.js`). Checked by `features.cjs` (stackpill)
 - Quick Draw's lobby pill names its average: "Best 515 · about 85 ms" (`js/lobby.js`). Checked by `features.cjs` (reactionpill)
 - Stats order and session XP check (test-only, no game change): `progress-check.cjs` (39 checks, all passing). Games list most
