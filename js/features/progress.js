@@ -416,6 +416,7 @@ export function mount(root, ctx) {
           }),
           h('p', { class: 'muted small', text: 'XP only, once a day. It never adds to your balance.' }),
           h('p', { class: 'muted small pg-chests-opened', text: chestsLine(st.stats.chests || 0) }),
+          h('p', { class: 'muted small pg-memory-pairs', text: `Gem Pairs: ${st.stats.pairs || 0} ${(st.stats.pairs || 0) === 1 ? 'pair' : 'pairs'} found.` }),
           h('p', { class: 'muted small pg-dig-gems', text: `Gem Dig: ${st.stats.gems || 0} ${(st.stats.gems || 0) === 1 ? 'gem' : 'gems'} found.` }),
           h('p', { class: 'muted small pg-chests-week', text: chestsWeekLine(st.week.chests || 0) }),
           h('p', { class: 'muted small pg-chest-last', text: lastChestLine(st.chestDay) }),

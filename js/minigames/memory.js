@@ -69,6 +69,7 @@ export function mount(root, ctx) {
         a.el.classList.add('match');
         b.el.classList.add('match');
         matched += 1; // the feel layer (js/fx.js) already chimes once per matched pair, so no cue here
+        store.addLifetime('pairs', 1); // lifetime pairs matched over all rounds
         open = [];
         busy = false;
         if (matched === SYMBOLS.length) finish();
