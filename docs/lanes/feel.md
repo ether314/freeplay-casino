@@ -742,6 +742,11 @@ Open, in order:
 160. DONE (2026-11-23): the listening-review items are complete. REVIEW.md's Sound section has an unchecked line for each new cue: the music loops, the
     Hold & Win payout rattle, the arcade results, and the memory, Gem Stack and Gem Swap glows. The Gem Stack line now says the landing plays a coin
     (item 154). None is ticked.
+161. OPEN: the music and sound choices are remembered. The README says the Sound choice is remembered. Turn the music off and the effects on, reload the
+    page, and read the choices back. Check: music off and effects on after the reload (the `freeplay.audio` key holds them).
+162. OPEN: sound quiets during a dialog. The README says sound quiets itself during the reality-check, break and limit dialogs (`duck(true)` in
+    `js/main.js`). Open the break dialog from "Your numbers", read whether the master level is ducked (a read-only `isDucked()` in `js/audio.js`),
+    and close it. Check: ducked while the dialog is open, not ducked after it closes.
 
 ## Changes to goal
 
