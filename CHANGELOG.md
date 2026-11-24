@@ -291,6 +291,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: the browser tab names the game
+
+- Every game's tab (and its bookmark or history entry) said only "Freeplay". It now says the game's name, for example "Dice Roll · Freeplay", and the pages say "Your numbers · Freeplay", "Arcade · Freeplay" or "Play money · Freeplay".
+- **Change:** `js/main.js` (the router sets the title; a one-line change in a shared file).
+- **Checked:** `node tools/ui/title-check.cjs`: all 256 game routes name their game in the tab title.
+
 ## UI lane: the notes and the arcade rules no longer end on a lone word
 
 - A game's short notes, the arcade games' rules and start cards, and the keno and mines hints ended with one word alone on a line in 16 places across the phone, tablet and desktop widths. They are balanced now (one word fewer on the last line, and the lines even out).
