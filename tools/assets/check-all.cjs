@@ -1,4 +1,4 @@
-// Runs every art-lane guard in turn and prints one line for each and a verdict.
+// Runs every art-lane guard and prints one line for each and a verdict.
 //
 //   check-assets.cjs      every referenced asset exists and loads (static, and a crawl of every route)
 //   check-3d-flat.cjs     no CSS 3D flip has been flattened by a filter, an opacity and so on
@@ -11,14 +11,46 @@
 //   check-boards.cjs      (full run only, reported but never failing) game boards whose pieces sit on a bare page, by route: a note for the next person to look at
 //   check-contrast.cjs    all visible text has at least 4.5:1 (3:1 large) against the pixels behind it: every route and the lobby at 1280 px, and the 28 backdrop routes and the lobby at 320 px (the quick run: eight routes and the lobby)
 //
-// Usage: node tools/assets/check-all.cjs [--quick]
-//   (default)  everything, about 20 minutes: all 146 routes for the first three, three widths for the hero, 3D and flat reels, contrast on all 146 routes at 1280 px
-//   --quick    about 3 minutes: the static asset check only, the 3D-flip check on the 14 routes that have one, the hero at 1280 px, the 3D reels only, eight contrast routes
+// Usage: node tools/assets/check-all.cjs [--quick] [--jobs=N] [--at=REV]
+//   (default)     everything, about 20 minutes at --jobs=2: all 146 routes for the first three, three widths for the hero, 3D and flat reels, contrast on all 146 routes at 1280 px
+//   --quick       about 3 minutes: the static asset check only, the 3D-flip check on the 14 routes that have one, the hero at 1280 px, the 3D reels only, eight contrast routes
+//   --jobs=N      how many steps run at once (default 2; 1 runs them in turn, as this script did before). The steps that sample an animation over time (the hero
+//                 orbit, the reels, the bulb ring) always run alone, so the timing they measure is not shared with another step.
+//   --at=REV      run the guard on a snapshot of REV (a commit, branch or tag) in a temporary git worktree, and remove it when done. The checkout you run from
+//                 is not read, so you can keep working and shipping while the guard runs. Without it, the guard reads the working tree.
 // Exit code 1 if any guard fails; on a failure the tail of that guard's output is printed. Run it from the repo root. Needs Playwright with Chromium.
-const { spawnSync } = require('child_process');
+const { spawn, spawnSync } = require('child_process');
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
-const quick = process.argv.includes('--quick');
+const args = process.argv.slice(2);
+const quick = args.includes('--quick');
+const jobsArg = args.find((a) => a.startsWith('--jobs='));
+const jobs = jobsArg ? Math.max(1, Math.floor(Number(jobsArg.slice('--jobs='.length))) || 1) : 2;
+const atArg = args.find((a) => a.startsWith('--at='));
+const at = atArg ? atArg.slice('--at='.length) : null;
+
+// --at: run this same script from a snapshot of the revision, so the guard reads that tree and not the checkout the lane is working in
+if (at) {
+  const repo = process.cwd();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guard-snapshot-'));
+  const add = spawnSync('git', ['worktree', 'add', '--detach', dir, at], { cwd: repo, encoding: 'utf8' });
+  if (add.status !== 0) {
+    console.error(`could not snapshot ${at}: ${(add.stderr || '').trim()}`);
+    process.exit(2);
+  }
+  console.log(`guard: snapshot of ${at} at ${dir}`);
+  const rest = args.filter((a) => !a.startsWith('--at='));
+  const child = spawn('node', [path.join(dir, 'tools', 'assets', 'check-all.cjs'), ...rest], { cwd: dir, stdio: 'inherit' });
+  child.on('exit', (code) => {
+    spawnSync('git', ['worktree', 'remove', '--force', dir], { cwd: repo, encoding: 'utf8' });
+    console.log(`guard: snapshot removed (${dir})`);
+    process.exit(code === null ? 1 : code);
+  });
+  return;
+}
+
 const FLIP_ROUTES = ['coinflip', 'quadheads', 'tripleheads', 'majoritycoins', 'exactlytwo', 'coinmatch3', 'mixedcoins', 'doubleheads', 'tailseven', 'headsred', 'headshigh', 'memory', 'blackjack', 'baccarat'];
 // first-load weight limits in KB (gzipped, as nginx.conf serves): about 10% above what each measured on 2026-11-24, so a new 1 MB asset or an eager import of a big library fails here.
 // slots (base Gem Rush) is 1,237 KB since its machine pictures became WebP (2026-11-24; they were 3,860 KB as PNG); the limit is about 10% above that.
@@ -33,9 +65,9 @@ const CONTRAST_ROUTES = ['baccarat', 'dragontiger', 'dice', 'hilo', 'plinko', 'm
 const steps = [
   { name: 'assets', script: 'check-assets.cjs', args: quick ? ['--static'] : [] },
   { name: '3d-flat', script: 'check-3d-flat.cjs', args: quick ? FLIP_ROUTES : [] },
-  { name: 'hero-orbit', script: 'check-hero-orbit.cjs', args: quick ? ['1280'] : [] },
-  { name: 'reels', script: 'check-reels.cjs', args: quick ? ['--3d'] : [] },
-  { name: 'bulb-ring', script: '../playtest/bulb-ring.cjs', args: [] }, // the Gem Rush bulb ring (tools/playtest): about a minute, and it runs on the quick run too
+  { name: 'hero-orbit', script: 'check-hero-orbit.cjs', args: quick ? ['1280'] : [], solo: true }, // samples one full orbit of the hero: runs alone
+  { name: 'reels', script: 'check-reels.cjs', args: quick ? ['--3d'] : [], solo: true }, // the 3D reels spin in time: runs alone
+  { name: 'bulb-ring', script: '../playtest/bulb-ring.cjs', args: [], solo: true }, // the Gem Rush bulb ring (tools/playtest): about a minute, and it runs on the quick run too
   ...(quick ? [] : [{ name: 'fingerprint', script: 'fingerprint.cjs', args: ['--check'], soft: true }]), // takes about 3 minutes; moved routes are listed, and are a prompt to look, not a failure
   { name: 'sharpness', script: 'check-sharpness.cjs', args: quick ? ['-'] : [] }, // about 2 minutes for every route
   // the 3D tables at a device pixel ratio of 3 (all seven are drawn at 3x since js/three-kit.js's limit moved to 1,200,000 device px): a note that names any table that
@@ -54,20 +86,64 @@ const steps = [
   ...(quick ? [] : [{ name: 'lobby-768', script: 'check-contrast.cjs', args: ['--width=768', '--height=12000', '-'] }]),
 ];
 
-let failed = 0;
-const t0 = Date.now();
-for (const step of steps) {
+// one step: its output is collected and printed as soon as it finishes, so a long guard shows its progress
+function runStep(step) {
   const t = Date.now();
-  const r = spawnSync('node', [path.join(__dirname, step.script), ...step.args], { encoding: 'utf8', timeout: 25 * 60 * 1000, maxBuffer: 64 * 1024 * 1024 });
-  const secs = Math.round((Date.now() - t) / 1000);
-  const lines = (r.stdout || '').split('\n').map((l) => l.trim()).filter(Boolean);
-  const ok = r.status === 0;
-  if (!ok && !step.soft) failed++;
-  console.log(`${ok ? 'ok  ' : step.soft ? 'note' : 'FAIL'} ${step.name.padEnd(11)} ${String(secs).padStart(4)} s  ${lines[lines.length - 1] || (r.error ? String(r.error.message) : '(no output)')}`);
-  if (!ok) {
-    for (const l of lines.slice(step.soft ? -30 : -12)) console.log('       ' + l);
-    if (r.stderr) for (const l of r.stderr.trim().split('\n').slice(-6)) console.log('       ' + l);
-  }
+  return new Promise((resolve) => {
+    const child = spawn('node', [path.join(__dirname, step.script), ...step.args], { cwd: process.cwd() });
+    let out = '';
+    let err = '';
+    child.stdout.on('data', (d) => { out += d; });
+    child.stderr.on('data', (d) => { err += d; });
+    const killer = setTimeout(() => child.kill('SIGKILL'), 25 * 60 * 1000);
+    const finish = (status, extra) => {
+      clearTimeout(killer);
+      const secs = Math.round((Date.now() - t) / 1000);
+      const lines = out.split('\n').map((l) => l.trim()).filter(Boolean);
+      const ok = status === 0;
+      const outLine = `${ok ? 'ok  ' : step.soft ? 'note' : 'FAIL'} ${step.name.padEnd(11)} ${String(secs).padStart(4)} s  ${lines[lines.length - 1] || extra || '(no output)'}`;
+      const detail = [];
+      if (!ok) {
+        for (const l of lines.slice(step.soft ? -30 : -12)) detail.push('       ' + l);
+        for (const l of err.trim().split('\n').filter(Boolean).slice(-6)) detail.push('       ' + l);
+      }
+      console.log([outLine, ...detail].join('\n'));
+      resolve({ name: step.name, ok, soft: !!step.soft });
+    };
+    child.on('error', (e) => finish(1, String(e.message)));
+    child.on('close', (code) => finish(code));
+  });
 }
-console.log(failed ? `${failed} of ${steps.length} guards FAILED (${Math.round((Date.now() - t0) / 1000)} s)` : `all ${steps.length} guards passed (${Math.round((Date.now() - t0) / 1000)} s)`);
-process.exit(failed ? 1 : 0);
+
+// the pool: steps start in their listed order, up to `jobs` at a time; a solo step waits for the others to finish and runs alone
+async function runAll() {
+  const queue = steps.slice();
+  const running = new Set();
+  const results = [];
+  const start = (step) => {
+    const p = runStep(step).then((r) => { results.push(r); running.delete(p); });
+    running.add(p);
+  };
+  while (queue.length || running.size) {
+    while (queue.length) {
+      const next = queue[0];
+      if (next.solo) {
+        if (running.size === 0) { queue.shift(); start(next); }
+        break;
+      }
+      if (running.size >= jobs) break;
+      queue.shift();
+      start(next);
+    }
+    if (running.size) await Promise.race(running);
+  }
+  return results;
+}
+
+(async () => {
+  const t0 = Date.now();
+  const results = await runAll();
+  const failed = results.filter((r) => !r.ok && !r.soft).length;
+  console.log(failed ? `${failed} of ${steps.length} guards FAILED (${Math.round((Date.now() - t0) / 1000)} s, --jobs=${jobs})` : `all ${steps.length} guards passed (${Math.round((Date.now() - t0) / 1000)} s, --jobs=${jobs})`);
+  process.exit(failed ? 1 : 0);
+})();
