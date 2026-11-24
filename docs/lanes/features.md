@@ -77,6 +77,11 @@ Each item is one cycle and names the check that proves it.
 - [ ] **The result overlay names the pick bonus.** When a game played today's pick pays its bonus, the result line adds
       "Today's pick: +10 XP." Check: the Stack Tower result for a pick play that drops off target shows that line; a second play
       of the same day does not.
+- [ ] **The pick note on Gem Pairs' and Quick Draw's results.** Their result lines add `pickNote(r)` from `js/minigames/frame.js`,
+      as Stack Tower's does. Check: with the clock set to a day Gem Pairs is the pick, a perfect run's result reads "Today's
+      pick: +10 XP."; the same for Quick Draw on its day.
+- [ ] **The pick note on the remaining results.** Whack-a-Gem, Gem Catch, Gem Echo, Gem Dig, High Striker and Lockpick add
+      `pickNote(r)` to their result lines. Check: Gem Echo's result on its pick day names the bonus (a perfect game is quick to play).
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
