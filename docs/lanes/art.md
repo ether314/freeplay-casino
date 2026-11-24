@@ -47,8 +47,6 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24: a 320 px tile screenshot shows the three gems whole, with the POPULAR badge clear of them) Gem Rush tile at 320 px.
 - [ ] Roulette wheel in 3D: the Roulette tiles show a flat wheel. Render a Blender wheel (`tools/assets/roulette-wheel.py`, `assets/machine/roulette-wheel.webp`) and use it in `artRoulette` in `js/lobby.js` (a minimal change, announced in the commit). Check: a 390 px tile screenshot of Roulette reads as a 3D wheel, `node tools/ui/audit.cjs --ids roulette,rouletteboost --widths 320,390` is clean, and the contrast audit is clean.
 - [ ] Gem Rush row in the lobby grid at 1280 px: the Gem Rush tile keeps its size beside its neighbours on desktop. Check: a 1280 px lobby screenshot shows the Gem Rush tile and its row neighbours at the same size, and `node tools/ui/audit.cjs --ids slots --widths 1280` is clean.
-- [ ] Draw and round check at 320 px (2026-11-24): `tools/playtest/draws-check.cjs` ran at 390, 768 and 1280 px. Check: `node tools/playtest/draws-check.cjs --width=320` passes every measurement on Keno, Lucky Numbers, Mines and Mines Boost (the inactive cells excepted, as the tool says), and the 320 px end screens read.
-- [ ] Faded open numbers, read by eye (2026-11-24): after six picks the open Lucky Numbers cells are disabled and fade to 40%, measured at 2.6:1, and the tool reports them as inactive rather than failing them. Check: a 390 px screenshot of the grid after six picks (`page.locator('.lt-panel')`) is read, and a decision is written here: keep the fade (as the WCAG 1.4.3 exemption for inactive controls allows) or raise the open cells to 0.6, measured again.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
@@ -258,6 +256,8 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - Mines Boost round states (2026-11-24): the same Mines measurement on `minesboost` at 390 px, all pass
 - Lucky Numbers board cells (2026-11-24): the picks, drawn and open numbers measured at 390 and 1280 px, all at 4.5:1 or more; `draws-check.cjs`
 - Mines safe gem at desktop width (2026-11-24): the gem's contrast measured 9.2:1 at 1280 px and 5.9:1 at 390 px once the fade is measured as it renders; the fix is the dark ink and the full-brightness safe cell (`css/scene.css`)
+- Draw and round check at 320 px (2026-11-24): every active state measured (none covered) and every one at 4.5:1 or more; `draws-check.cjs --width=320`
+- Faded open numbers (2026-11-24): read by eye at 390 px after the draw; kept faded as the inactive cue (WCAG 1.4.3 exempts it), the drawn and picked numbers at full brightness
 - Draw check at tablet width (2026-11-24): `draws-check.cjs --width=768` passes; the 768 px Keno and Lucky Numbers screens read
 - Nine items from main (2026-11-24): the coin heap at 320, 768 and on a big win, the Pride and star scatter bursts at 320 and 390 px, Lucky Numbers and Keno hit balls at 320 px, the draws at 320 px; see their entries in the done log
 - Coin heap on a big win (2026-11-24, from main): `gemrush-pile.py`, `assets/machine/coin-pile.webp`, at the WIN counter
