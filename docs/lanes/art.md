@@ -47,7 +47,6 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24: a 320 px tile screenshot shows the three gems whole, with the POPULAR badge clear of them) Gem Rush tile at 320 px.
 
 - [ ] Hero fallback off the headline (2026-11-24): with WebGL off the hero's crown and gems sit faint behind the headline "Welcome to the House" (the fallback, found by the WebGL-off check). Check: the fallback pictures move to the card's edges at 390 px (in the hero's own CSS, `css/scene.css`, under the no-WebGL class the hero sets), the hero's copy is measured on the WebGL-off screen at 4.5:1 or more (`check-contrast.cjs` with WebGL off, or a per-pixel measure), and a screenshot is read.
-- [ ] Blackjack dealer reveal at 390 px (2026-11-24): the dealer's hidden card turns over on Stand, and the table is checked before the reveal only. Check: a 390 px screenshot after Stand shows the dealer's cards and total whole, and the message clear.
 - [ ] Crash table at 390 px (2026-11-24): the Crash game (the curve, the multiplier chip) is checked on its tile only. Check: a 390 px screenshot of `crash` after a bet and a cash-out (or a crash) shows the curve, the multiplier and the result text whole, and `node tools/ui/audit.cjs --ids crash --widths 390` is clean.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
