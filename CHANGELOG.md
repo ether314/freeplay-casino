@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's window flashes on a big win
+
+- On a big win (ten times the bet or more, the rumble's trigger) the gold window bezel brightens, four times over half a second. Off under reduced motion.
+- Change: `css/motion.css` (the flash and its reduced-motion guard), `tools/playtest/gem-rush-machine.cjs` (the check).
+- Checked: `tools/playtest/gem-rush-machine.cjs` reads the flash on a big win; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean.
+
 ## Art lane: Gem Rush has a phone stage
 
 - At phone widths (600 px and below) the crystal backdrop is a tall picture (`tools/assets/gemrush-stage.py portrait`, `assets/machine/stage-gem-portrait.png`), so the crystals still frame the cabinet. The lower part of the stage has a darker band, so the tagline keeps its contrast.
