@@ -46,7 +46,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and p
 
 ## Checks index (run from the repo root)
 
-One command runs the 21 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 22 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -69,6 +69,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `roundglow.cjs` | `node tools/playtest/roundglow.cjs` | a push shows no glow or banner; a loss glows the view once; a small win glows once and no banner | about 15 s |
 | `dailycoins.cjs` | `node tools/playtest/dailycoins.cjs` | the daily tokens COLLECT plays one coin shower and the button goes | about 10 s |
 | `quietchime.cjs` | `node tools/playtest/quietchime.cjs` | with quiet toasts on, an achievement unlock plays no chime and shows no toast; with them off, one each | about 15 s |
+| `sfxlevels.cjs` | `node tools/playtest/sfxlevels.cjs` | each sound effect's peak level: none saturates (0.9 or more), none is silent (under 0.02) | about 40 s |
 | `eqbars.cjs` | `node tools/playtest/eqbars.cjs` | the Sound button's bars move with the output level while sound is on, and hold still with it off | about 10 s |
 | `feelcover.cjs` | `GAMES=<ids> SMOKE_JOBS=12 node tools/playtest/feelcover.cjs` (batches of about 40; `SAVE=`, `COMPARE=` for a baseline) | each route makes a round sound, a result sound and an animation; exempt routes are listed with reasons | about 2 to 3 min a batch |
 | `pulsemotion.cjs` | `node tools/playtest/pulsemotion.cjs` | the result pulse's animation is off under reduced motion | about 10 s |
@@ -661,9 +662,11 @@ Open, in order:
     profile has already collected today), clicks COLLECT once, and counts one `coins` call; the button is gone afterwards. The click is
     dispatched from the page: a pointer click timed out in Playwright's stability wait, while the element is on top at its centre (checked),
     so this is the test's wait, not a covered button.
-140. OPEN: no sound effect is too loud. Fire each of the 27 effects in `SFX` once in a fresh page with sound on, and sample the level: each peak
-    stays under 0.9 (no effect saturates the meter), and each audible effect peaks above 0.02. Check: a table of the 27 peaks; any outlier is
-    turned down in `js/audio.js`, and the table is written here.
+140. DONE (2026-11-23): no sound effect is too loud. `tools/playtest/sfxlevels.cjs` fires each of the 27 effects once with the music off and keeps the
+    peak of the level meter: all between 0.33 (`shimmer`) and 0.83 (`card`), none at 0.9 or more, none under 0.02. The loudest: card 0.83,
+    win 0.81, cashout 0.68, tension 0.67. (The meter saturates at 1, so 0.9 is a loud-but-not-clipping line; the listening review still
+    judges the sound.)
+
 141. DONE (2026-11-23): one command for the quick feel checks. `bash tools/playtest/feelall.sh` runs 21 checks (the Checks index's quick rows),
     prints PASS or FAIL for each, and exits 1 on any failure. On the current tree: all 21 pass, in 4 minutes 19 seconds. The long checks
     (`tracks.cjs --all` in its two halves, the batched coverage and loop sweeps) are listed in the script's header.
