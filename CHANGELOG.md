@@ -259,6 +259,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: Vault Rush Boost 3D's title fits on one line
+
+- The plaque of Vault Rush Boost 3D wrapped "VAULT RUSH BOOST 3D" to two lines, which made the plaque 75 px tall and put the Spin button at 847 px on a 390 by 844 px phone, below the fold. Its title is now set at 0.68 of the base logo size (capped for 320 px), so it sits on one line and the Spin is at 808 px.
+- **Change:** `css/app.css` (a rule for `.machine-vault-rush-boost`), `js/games/vault3d.js` (the boosted machine's `machineClass`), `js/games/gem3d.js` (the 3D mount adds that class to its stage). The base Vault Rush 3D and Gem Rush 3D are unchanged.
+- **Checked:** the fold check no longer lists Vault Rush Boost 3D; the layout audit is clean on the full lobby and every game screen.
+
 ## UI lane: the Vault Rush and Gem Rush 3D Paytables name their own machine
 
 - The Paytable of Vault Rush 3D, Vault Rush Boost 3D and Gem Rush 3D HD was titled "Gem Rush 3D paytable", so the Vault Rush screens showed the wrong name in their dialog and to a screen reader. Each now names its own machine.
