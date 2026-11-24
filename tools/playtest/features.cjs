@@ -1439,6 +1439,32 @@ const scenarios = {
     t.check('every mini-game blurb fits two lines at desktop width', tall.length === 0, JSON.stringify(tall.length ? tall : rows.map((r) => r.height)));
   },
 
+  async achievements3(t) {
+    // Weekly sweep (three weekly challenges claimed this week), Flawless pairs (Gem Pairs 120) and Lucky day (chest and pick on one day).
+    const W = await weekly();
+    const start = W.weekStart();
+    const two = await t.page({ seed: { week: { start, rounds: 0, payouts: 0, wagered: 0, games: [], claimed: ['rounds25', 'payouts5'] } } });
+    await open(two, t.base, '#/progress');
+    t.check('two weekly claims do not unlock Weekly sweep', !((await state(two)).achievements || {})['weekly-3']);
+    t.check('the Progress page shows 2 of 3 challenges', ((await two.locator('.pg-achs').textContent()) || '').includes('2 of 3 challenges'));
+    const three = await t.page({ seed: { week: { start, rounds: 0, payouts: 0, wagered: 0, games: [], claimed: ['rounds25', 'payouts5', 'arcade5'] } } });
+    await open(three, t.base, '#/');
+    t.check('three weekly claims in one week unlock Weekly sweep', !!((await state(three)).achievements || {})['weekly-3']);
+    const memOk = await t.page({ seed: { arcade: { best: { memory: 120 }, plays: 1, counts: { memory: 1 } } } });
+    await open(memOk, t.base, '#/');
+    t.check('a perfect Gem Pairs unlocks Flawless pairs', !!((await state(memOk)).achievements || {})['memory-120']);
+    const memShort = await t.page({ seed: { arcade: { best: { memory: 116 }, plays: 1, counts: { memory: 1 } } } });
+    await open(memShort, t.base, '#/progress');
+    const memState = await state(memShort);
+    t.check('116 in Gem Pairs does not, and shows 116 of 120 points', !(memState.achievements || {})['memory-120'] && ((await memShort.locator('.pg-achs').textContent()) || '').includes('116 of 120 points'));
+    const sameDay = await t.page({ seed: { chestDay: '2026-01-05', pickDay: '2026-01-05' } });
+    await open(sameDay, t.base, '#/');
+    t.check('a chest and a pick on the same day unlock Lucky day', !!((await state(sameDay)).achievements || {})['lucky-day']);
+    const otherDay = await t.page({ seed: { chestDay: '2026-01-05', pickDay: '2026-01-06' } });
+    await open(otherDay, t.base, '#/');
+    t.check('a chest and a pick on different days do not', !((await state(otherDay)).achievements || {})['lucky-day']);
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
