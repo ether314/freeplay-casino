@@ -671,7 +671,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Hold & Win payout:** when the Hold & Win bonus ends, a coin rattle plays once as the payout lands.
 - **Arcade results:** a win, a loss or a bust now lights the game view, as the casino games do, in the arcade games that have no token payout.
 - **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
-- **Music balance:** Wheel Spin, Your Progress and Pattern Dice were too quiet and are raised; Minefield, Vault Heist and Hold and Win were too loud and are lowered. Every loop now sits in the same range, and the lobby is a little quieter, level with the games.
+- **Music balance:** Wheel Spin, Your Progress, Pattern Dice and Minefield were too quiet and are raised; Dice Hall, Dice Rally, Vault Heist, Hold and Win and the lobby were too loud and are lowered. Every loop now sits in the same range.
 - **Total game music:** the over-or-under, lucky seven and high-total games play a new loop, Total Roll.
 - **Coin game music:** the coin games (Coin Flip, Pick a Coin and the other heads-or-tails games) play a new bouncy loop, Heads or Tails, instead of the Dice Hall track.
 - **Baccarat and Dragon Tiger music:** both play a new waltz, Banker Waltz, instead of the Card Room track.
