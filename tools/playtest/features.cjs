@@ -1996,6 +1996,23 @@ const scenarios = {
     t.check('Whack-a-Gem keeps its Time stat', await whack.locator('.mg-time').locator('xpath=..').isVisible());
   },
 
+  async hudcounts(t) {
+    // Dig's and Lockpick's Time stat names what is left: after one dig, "11 digs left"; after one guess, "9 guesses left".
+    const dig = await t.page();
+    await open(dig, t.base, '#/dig');
+    t.check('the dig game starts with 12 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '12 digs left', await dig.locator('.mg-time').textContent());
+    await dig.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await dig.locator('.gd-cell:not([disabled])').first().click();
+    await dig.waitForTimeout(150);
+    t.check('after one dig the Time stat reads 11 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '11 digs left', await dig.locator('.mg-time').textContent());
+    const lock = await t.page();
+    await open(lock, t.base, '#/lockpick');
+    await lock.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await lock.locator('.lp-try').click();
+    await lock.waitForTimeout(150);
+    t.check('after one guess the Time stat reads 9 guesses left', ((await lock.locator('.mg-time').textContent()) || '').trim() === '9 guesses left', await lock.locator('.mg-time').textContent());
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');

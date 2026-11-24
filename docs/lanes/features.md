@@ -65,6 +65,8 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Last five cell links to the chart of scores.** The Last five cell's scores link to the game's own screen. Check: each
+      score in the whack row is a link to `#/whack`.
 - [ ] **Counts in the HUD's Time stat.** Dig shows "12 digs left" and Lockpick "10 guesses left" in the empty Time stat, the
       same counts the status line gives. Check: after one dig, the Time stat reads "11 digs left"; a new Lockpick round reads
       "10 guesses left". Both stats are visible, so the HUD keeps three columns.
@@ -140,6 +142,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Digs and guesses left in the HUD: Gem Dig's Time stat reads "11 digs left", Lockpick's "9 guesses left"
+  (`js/minigames/dig.js`, `js/minigames/lockpick.js`). Checked by `features.cjs` (hudcounts) and the layout audit (clean,
+  261 game screens and the lobby). Full check: 447 checks pass after this change.
 - Games played today on the Arcade page: "2 games played today." from each game's last play day (`gamesTodayLine` in
   `js/features/arcade.js`). Checked by `features.cjs` (gamestoday)
 - Quick Draw's start screen: no label behind the instructions (`js/minigames/reaction.js`); games with no timer hide
