@@ -552,10 +552,19 @@ Open, in order:
     mounts the same module's `mountBoost`. `tools/playtest/bonusend.cjs` now runs both: no coin sound on entry, one on the end, none on a
     repeat, and the music reads "Hold and Win" during the bonus (music on, the bonus music starts only with it on).
 
-108. OPEN: the seven sins play their chorale. Run `routeloop.cjs` on the sin routes (pride, greed, wrath, envy, sloth, gluttony, lust) and
-    expect "Seven Chorale" on each. Check: no sin route plays another loop by mistake.
-109. OPEN: refresh the coverage record for the routes changed in items 104 and 105 (memory, gemswap, marbles, blackjack). Check: `feelcover.cjs`
-    on those four plus their batch neighbours shows no new gap, and the counts are written here.
+108. DONE (2026-11-23): the seven sins play their chorale. `routeloop.cjs` on pride, greed, wrath, envy, sloth, gluttony and lust: all seven
+    play "Seven Chorale", none plays the lobby loop, no errors.
+
+109. DONE (2026-11-23): the coverage record for the changed routes. `feelcover.cjs` over the three batches that hold them: batch 00 (blackjack,
+    40 routes): no gaps, bingo and coin pusher exempt. Batch 01 (gemswap, marbles, 40 routes): gemstack flagged once (no animation), and
+    passes on a solo rerun: its animation comes from a bust in the six rounds, so it is timing-sensitive (item 110). Batch 02 (memory,
+    40 routes): no gaps, pachinko exempt. Totals: 120 routes, one flag that did not repeat.
+110. DONE (2026-11-23): gemstack has a steady result pulse. Each block that lands raises the tower a level, so it glows as a win (`resultGlow`
+    after its landing sound, one line and an import in `js/games/gemstack.js`, games lane). Three runs of `feelcover.cjs`: 8 win glows and
+    the bust loss each time, no gaps.
+
+111. OPEN: close the lobby record after items 104 to 110. Run `feelcover.cjs` over the five batches and write the counts, and the exempt list,
+    into item 99's record (or a new item 111 record here). Check: the counts are in these notes, and the flags are no more than item 109's.
 
 ## Changes to goal
 

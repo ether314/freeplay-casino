@@ -816,6 +816,15 @@ const scenarios = {
     t.check('the level line links to the Progress page', (await link.getAttribute('href')) === '#/progress');
   },
 
+  async lockpillguess(t) {
+    // The Lockpick tile's best pill names the guesses: "Best 80 · 3 guesses". Other tiles keep "Best N".
+    const page = await t.page({ seed: { arcade: { best: { lockpick: 80, whack: 42 }, plays: 2, counts: { lockpick: 1, whack: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/');
+    const pill = (id) => page.locator(`a.tile[href="#/${id}"] .tile-best`).textContent();
+    t.check('the Lockpick pill names the guesses', ((await pill('lockpick')) || '').trim() === 'Best 80 · 3 guesses', await pill('lockpick'));
+    t.check('Whack-a-Gem still shows "Best 42"', ((await pill('whack')) || '').trim() === 'Best 42', await pill('whack'));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
