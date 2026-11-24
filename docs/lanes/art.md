@@ -216,7 +216,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 320 px: the four roll-count picks stack one to a row, the ten roll slots sit as two rows of five, and the stake row reads clearly. Decision: keep the Sum to Ten screen at 320 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the 1 to 50 grid reads, but the top row's bulbs are cut at the board's edges, the left and the right, and the right one is cut at this width too. The games lane's board; the Keno REVIEW.md note now names 320 px. Decision: keep the picture.)
 - [x] (done 2026-11-24, by eye at 320 px: the peg pyramid and the pays read clearly. The two outer bins run to the board's edges with no margin; that is the games lane's layout, in REVIEW.md. Decision: keep the picture.)
-- [ ] Pachinko at 320 px, by eye: the pins and the seven bins at the narrowest width (`tools/ui/audit.cjs shots --ids pachinko --widths 320 --count 1`). Read the bins and their counts, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 320 px: the pin grid, the seven bins with their counts, and the bin slots below read clearly, with the tap prompt at the foot. Decision: keep the Pachinko board at 320 px.)
 - [ ] Gem Breaker at 320 px, by eye: the brick rows, the paddle and the score at the narrowest width (`tools/ui/audit.cjs shots --ids gembreaker --widths 320 --count 1`). Read the bricks and the lives, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
