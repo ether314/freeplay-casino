@@ -196,7 +196,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 320 px: the three stat cards fit, and the Start card and its rules read clearly. Decision: keep Quick Draw at 320 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the B I N G O columns, the numbers and the FREE centre read clearly, the ball placeholder and the Call buttons sit below, and the header lines up with the other screens (the offset in REVIEW.md is a 390 px matter). Decision: keep Bingo at 320 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the pays pills, the chips and the Deal button read clearly. The closed boxes are the plain squares parked under Blocked. Decision: keep the Pick a Box Boost screen at 320 px.)
-- [ ] Edge Walk at 320 px, by eye: the step track and the two edges at the narrowest width (`tools/ui/audit.cjs shots --ids edgewalk --widths 320 --count 1`). Read the track against its status line, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 320 px: the track wraps as five steps and then +1 and +2, the games lane's note in REVIEW.md with this width added. The picks and the stakes read clearly. Decision: keep the picture; the track layout is theirs.)
 - [ ] Dice Race at 320 px, by eye: the two lanes and the die at the narrowest width (`tools/ui/audit.cjs shots --ids dicerace --widths 320 --count 1`). Read the lanes and totals, and write a decision line here. Check: the screenshot is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
