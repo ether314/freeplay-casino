@@ -50,8 +50,8 @@ Each item is one cycle and names the check that proves it.
 - [ ] **Arcade table row count.** The Arcade table's heading line says how many games are listed ("9 mini-games"), and
       the bests-only filter count updates it ("3 of 9 played"). Check: with no filter the line says "9 mini-games"; with two
       games played and the unplayed filter on it says "7 of 9 mini-games".
-- [ ] **Lobby card shows the pick game name.** The progress card's "Today's pick" line names the game ("Today's pick: Gem
-      Dig, +10 XP once"). Check: the card's pick link text contains the name from `dailyPickId(today)`.
+- [ ] **Attempts on the Gem Pairs board.** The board shows the attempts so far beside the score ("3 attempts"), so the
+      cost of each extra attempt is visible. Check: after one wrong pair is turned over, `.gp-attempts` reads "1 attempt".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
