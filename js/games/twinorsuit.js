@@ -104,7 +104,7 @@ export function mount(root, ctx) {
       message,
       h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Same rank or same suit · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Neither · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Two cards. A matching rank or a matching suit (780 of 2,652 ordered pairs) pays 2.26 to 1 on your stake, with the stake back. Neither loses. The return is 95.88% on average. Play money.' }),
+      h('p', { class: 'hint', text: 'Two cards. A matching rank or a matching suit (780 of 2,652 ordered pairs) pays 2.26 to 1 on your stake, with the stake back. Neither loses. The return is 95.88% on average.' }),
     ),
   );
   return {

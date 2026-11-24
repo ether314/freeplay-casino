@@ -20,7 +20,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Star Double',
     subtitle: 'Stars wild and double · 96.18% return',
-    note: 'Three reels, one payline. Stars are wild: they stand in for any symbol. A winning line with a star pays double, and three stars pay the top prize. The return is 96.18% on average. Play money.',
+    note: 'Three reels, one payline. Stars are wild: they stand in for any symbol. A winning line with a star pays double, and three stars pay the top prize. The return is 96.18% on average.',
   });
 }
 

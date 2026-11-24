@@ -104,7 +104,7 @@ export function mount(root, ctx) {
         chipRow,
         h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn),
       ),
-      h('p', { class: 'hint', text: 'Five cards, no draw. A pair pays only when it is jacks or better; a pair below jacks loses, like high card. Every deal is random from your browser’s crypto RNG. Play money.' }),
+      h('p', { class: 'hint', text: 'Five cards, no draw. A pair pays only when it is jacks or better; a pair below jacks loses, like high card. Every deal is random from your browser’s crypto RNG.' }),
     ),
   );
   return {

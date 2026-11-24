@@ -21,7 +21,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Pick a Rank',
     subtitle: 'Two cards · 96% return',
-    note: 'Choose one rank, two to ace. Two cards are drawn from a fresh deck: if both are your rank (6 of the 1,326 pairs, 1 in 221) it pays 211.16 to 1 on your stake, with the stake back. Anything else loses. The return is 96.00% on average. Play money.',
+    note: 'Choose one rank, two to ace. Two cards are drawn from a fresh deck: if both are your rank (6 of the 1,326 pairs, 1 in 221) it pays 211.16 to 1 on your stake, with the stake back. Anything else loses. The return is 96.00% on average.',
   });
 }
 

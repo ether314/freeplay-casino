@@ -11,6 +11,6 @@ export function mount(root, ctx) {
     rungs: FLIPS,
     title: 'Coin Streak Boost',
     subtitle: 'Five coin flips · 102% return',
-    note: 'Player-favoured: the same five flips, each holding half the time, with richer multipliers. Cash out after any flip to keep its multiplier; a miss loses the stake. Cashing out after any flip returns 102% on average. Play money.',
+    note: 'Player-favoured: the same five flips, each holding half the time, with richer multipliers. Cash out after any flip to keep its multiplier; a miss loses the stake. Cashing out after any flip returns 102% on average.',
   });
 }

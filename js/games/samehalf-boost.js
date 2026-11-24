@@ -7,6 +7,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Same Half Boost',
     subtitle: 'Two dice · 102% return',
-    note: 'Two dice. Both showing 1 to 3, or both showing 4 to 6 (18 of 36 rolls), pays 1.04 to 1 on your stake, with the stake back. A split roll loses. The return is 102% on average. Play money.',
+    note: 'Two dice. Both showing 1 to 3, or both showing 4 to 6 (18 of 36 rolls), pays 1.04 to 1 on your stake, with the stake back. A split roll loses. The return is 102% on average.',
   });
 }

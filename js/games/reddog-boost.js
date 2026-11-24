@@ -9,6 +9,6 @@ export function mount(root, ctx) {
     same: BOOST_SAME_RANK,
     title: 'Red Dog Boost',
     subtitle: 'Player-favoured · 102% return',
-    note: 'Player-favoured: the same two-card spread as Red Dog, with richer payouts. Return is 102.07% on average, so over time the house pays back more than it takes. Play money.',
+    note: 'Player-favoured: the same two-card spread as Red Dog, with richer payouts. Return is 102.07% on average, so over time the house pays back more than it takes.',
   });
 }

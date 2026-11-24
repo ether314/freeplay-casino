@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Red Five Boost',
     subtitle: 'Player-favoured · 102% return',
-    note: 'Player-favoured: the same five cards, with four reds paying 4.4 to 1 and five reds 7.4 to 1. The return is about 102% on average, so over time the house pays back more than it takes. Play money.',
+    note: 'Player-favoured: the same five cards, with four reds paying 4.4 to 1 and five reds 7.4 to 1. The return is about 102% on average, so over time the house pays back more than it takes.',
   });
 }

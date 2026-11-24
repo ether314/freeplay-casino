@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Three Faces',
     subtitle: 'One die · 96% return',
-    note: 'Choose three faces of one die, then roll. If one of your three comes up (3 in 6) it pays 0.92 to 1 on your stake, with the stake back. The other three faces lose. The return is 96% on average. Play money.',
+    note: 'Choose three faces of one die, then roll. If one of your three comes up (3 in 6) it pays 0.92 to 1 on your stake, with the stake back. The other three faces lose. The return is 96% on average.',
   });
 }
 

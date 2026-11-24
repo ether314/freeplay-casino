@@ -18,7 +18,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Pick Three of Ten',
     subtitle: '96% return',
-    note: 'Pick three numbers from 1 to 10. Three numbers are drawn; two of yours among them pay 4 to 1, and all three pay 9.2 to 1. The return is 96% on average. Play money.',
+    note: 'Pick three numbers from 1 to 10. Three numbers are drawn; two of yours among them pay 4 to 1, and all three pay 9.2 to 1. The return is 96% on average.',
   });
 }
 

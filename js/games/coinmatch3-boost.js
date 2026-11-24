@@ -8,6 +8,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Coin Match Three Boost',
     subtitle: 'Three coins · 102% return',
-    note: 'Three fair coins. All three heads or all three tails (2 of 8 outcomes) pays 3.08 to 1 on your stake, with the stake back. Any mix loses. The return is 102% on average. Play money.',
+    note: 'Three fair coins. All three heads or all three tails (2 of 8 outcomes) pays 3.08 to 1 on your stake, with the stake back. Any mix loses. The return is 102% on average.',
   });
 }

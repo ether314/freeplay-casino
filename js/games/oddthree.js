@@ -106,7 +106,7 @@ export function mount(root, ctx) {
       message,
       h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Odd total · ${PAY}:1` }), h('span', { class: 'ck-pay', text: 'Even total · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
-      h('p', { class: 'hint', text: 'Three cards. Ace is 1, two to ten are face value, jack 11, queen 12, king 13. An odd total pays 0.93 to 1 on your stake, with the stake back. An even total loses. The return is 96.10% on average. Play money.' }),
+      h('p', { class: 'hint', text: 'Three cards. Ace is 1, two to ten are face value, jack 11, queen 12, king 13. An odd total pays 0.93 to 1 on your stake, with the stake back. An even total loses. The return is 96.10% on average.' }),
     ),
   );
   return {

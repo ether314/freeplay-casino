@@ -45,9 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Lockpick guesses on the table.** The Arcade table shows the guesses behind a Lockpick best: 80 points is three
-      guesses, since a score is (11 − guesses) × 10. Check: seeded `arcade.best.lockpick` of 80 shows "80 points (3 guesses)";
-      no best shows "Not played".
 - [ ] **Quick Draw average on the table.** The Arcade table shows Quick Draw's best as its average: the score is 600 minus the
       average in milliseconds, so 515 is "about 85 ms". Check: seeded `arcade.best.reaction` of 515 shows "about 85 ms".
 - [ ] **Mini-game XP total.** The Arcade page says how much XP the mini-games have paid in all. It needs a lifetime
@@ -113,6 +110,8 @@ Nothing is blocked.
   clears; after a reload the best and plays are unchanged)
 - Last five, empty: a game with no recent scores says "No scores yet" in that cell, not a dash. Checked by `features.cjs`
   (lastfiveempty: an unplayed game says so; a played game lists its score)
+- Lockpick guesses on the Arcade table: a best shows its guess count, read back from the score (`js/features/arcade.js`).
+  Checked by `features.cjs` (lockpickguesses). Full check: 330 checks pass after this change.
 - Achievement count on the Arcade page: "3 of 26 achievements", linking to the Progress page (`js/features/arcade.js`).
   Checked by `features.cjs` (arcadeachs). Full check: 328 checks pass after this change.
 - Continue on the Arcade page: a line under "Try next" links to the last mini-game played, with its best

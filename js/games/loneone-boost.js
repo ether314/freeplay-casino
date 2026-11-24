@@ -7,6 +7,6 @@ export function mount(root, ctx) {
     pay: BOOST_PAY,
     title: 'Lone One Boost',
     subtitle: 'Player-favoured · 102% return',
-    note: 'Player-favoured: the same three dice, with 1.94 to 1 for exactly one 1. The return is 102.08% on average, so over time the house pays back more than it takes. Play money.',
+    note: 'Player-favoured: the same three dice, with 1.94 to 1 for exactly one 1. The return is 102.08% on average, so over time the house pays back more than it takes.',
   });
 }

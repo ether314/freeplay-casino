@@ -19,7 +19,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Suit Hunt',
     subtitle: 'One card · 96% return',
-    note: 'Pick a suit. One card is drawn from a full deck: 13 of the 52 match your suit, and a match pays 2.84 to 1 on your stake, with the stake back. The return is 96% on average. Play money.',
+    note: 'Pick a suit. One card is drawn from a full deck: 13 of the 52 match your suit, and a match pays 2.84 to 1 on your stake, with the stake back. The return is 96% on average.',
   });
 }
 

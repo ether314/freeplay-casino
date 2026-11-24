@@ -153,6 +153,7 @@ import * as starDouble from './games/stardouble.js';
 import * as starDoubleBoost from './games/stardouble-boost.js';
 import * as rising from './games/rising.js';
 import * as twin from './games/twin.js';
+import * as twinBoost from './games/twin-boost.js';
 import * as twoReel from './games/tworeel.js';
 import * as twoReelBoost from './games/tworeel-boost.js';
 import * as neighbour from './games/neighbour.js';
@@ -202,6 +203,7 @@ import * as loneOneBoost from './games/loneone-boost.js';
 import * as allSame from './games/allsame.js';
 import * as allSameBoost from './games/allsame-boost.js';
 import * as doubleAce from './games/doubleace.js';
+import * as doubleAceBoost from './games/doubleace-boost.js';
 import * as quadHeads from './games/quadheads.js';
 import * as quadHeadsBoost from './games/quadheads-boost.js';
 import * as exactlyTwoBoost from './games/exactlytwo-boost.js';
@@ -295,6 +297,7 @@ const GAMES = [
   { id: 'stardoubleboost', name: 'Star Double Boost', cat: 'bonus', blurb: 'Three reels · stars are wild and double a win · 102% return', mod: starDoubleBoost, art: lobby.artStarDouble },
   { id: 'rising', name: 'Rising Three', cat: 'table', blurb: 'Three cards · each higher than the last · 95.94% return', mod: rising, art: lobby.artRising },
   { id: 'twin', name: 'Twin Cards', cat: 'table', blurb: 'Two cards · matching rank pays 15.32× · 96% return', mod: twin, art: lobby.artTwin },
+  { id: 'twinboost', name: 'Twin Cards Boost', cat: 'bonus', blurb: 'Player-favored · two cards · same rank pays 16.34× · 102% return', mod: twinBoost, art: lobby.artTwin },
   { id: 'tworeel', name: 'Twin Reels', cat: 'slots', blurb: 'Two reels · one line · matching pair wins · 96% return', mod: twoReel, art: lobby.artTwoReel },
   { id: 'tworeelboost', name: 'Twin Reels Boost', cat: 'bonus', blurb: 'Player-favoured · two reels · 102% return', mod: twoReelBoost, art: lobby.artTwoReel },
   { id: 'neighbour', name: 'Neighbour Dice', cat: 'table', blurb: 'Two dice · faces one apart win 2.46× · 96% return', mod: neighbour, art: lobby.artNeighbour },
@@ -329,6 +332,7 @@ const GAMES = [
   { id: 'anypair', name: 'Any Pair', cat: 'table', blurb: 'Three dice · two or three alike pays 1.16× · 96% return', mod: anyPair, art: lobby.artAnyPair },
   { id: 'allsame', name: 'All Same', cat: 'table', blurb: 'Three dice · three alike pays 33.56× · 96% return', mod: allSame, art: lobby.artAllSame },
   { id: 'doubleace', name: 'Double Ace', cat: 'table', blurb: 'Two cards · both aces pays 211.16× · 96% return', mod: doubleAce, art: lobby.artDoubleAce },
+  { id: 'doubleaceboost', name: 'Double Ace Boost', cat: 'bonus', blurb: 'Player-favored · two cards · both aces pays 224.42× · 102% return', mod: doubleAceBoost, art: lobby.artDoubleAce },
   { id: 'quadheads', name: 'Quad Heads', cat: 'table', blurb: 'Four coins · all four heads pays 14.36× · 96% return', mod: quadHeads, art: lobby.artQuadHeads },
   { id: 'quadheadsboost', name: 'Quad Heads Boost', cat: 'bonus', blurb: 'Four coins · all four heads pays 15.32× · 102% return', mod: quadHeadsBoost, art: lobby.artQuadHeads },
   { id: 'flushthree', name: 'Flush Three', cat: 'table', blurb: 'Three cards · all one suit pays 17.55× · 96% return', mod: flushThree, art: lobby.artFlushThree },
@@ -537,6 +541,7 @@ TRACK_FOR.lockpick = 'lounge';
 TRACK_FOR.dig = 'gem';
 TRACK_FOR.progress = 'progress';
 TRACK_FOR.twin = 'lounge';
+TRACK_FOR.twinboost = 'lounge';
 TRACK_FOR.tworeel = 'gem';
 TRACK_FOR.tworeelboost = 'gem';
 TRACK_FOR.neighbour = 'lounge';
@@ -585,6 +590,7 @@ TRACK_FOR.anypairboost = 'lounge';
 TRACK_FOR.allsame = 'lounge';
 TRACK_FOR.allsameboost = 'lounge';
 TRACK_FOR.doubleace = 'lounge';
+TRACK_FOR.doubleaceboost = 'lounge';
 TRACK_FOR.quadheads = 'lounge';
 TRACK_FOR.quadheadsboost = 'lounge';
 TRACK_FOR.exactlytwoboost = 'lounge';
@@ -650,8 +656,6 @@ TRACK_FOR.fourdiceboost = 'lounge';
 TRACK_FOR.longestrun = 'lounge';
 TRACK_FOR.longestrunboost = 'lounge';
 
-const HELP_LINE = 'Need to talk to someone? In the US, call or text 1-800-GAMBLER (1-800-426-2537), free and confidential, 24/7.';
-
 // ---- lock screen (break, daily limit, out of coins) -------------------------------------------
 function showLock(r) {
   const timer = h('div', { class: 'lock-timer' });
@@ -666,7 +670,7 @@ function showLock(r) {
     title: r.title,
     className: 'lock',
     dismissible: false,
-    body: h('div', {}, h('p', { text: r.text }), timer, h('p', { class: 'muted small', text: HELP_LINE })),
+    body: h('div', {}, h('p', { text: r.text }), timer),
     actions: [{ label: 'Back to lobby', value: true, primary: true }],
   }).then(() => {
     clearInterval(iv);
@@ -753,7 +757,6 @@ function openNumbers() {
       location.hash = '#/';
       document.querySelector('.modal-backdrop')?.remove();
     } }))),
-    h('p', { class: 'muted small', text: HELP_LINE }),
   );
   modal({ title: 'Your numbers', body, className: 'wide', actions: [{ label: 'Close', value: true, primary: true }] });
 }
@@ -864,13 +867,13 @@ app.append(
   h(
     'header',
     { class: 'topbar' },
-    h('a', { class: 'brand', href: '#/' }, crown(), h('span', { class: 'brand-name', text: 'Freeplay' }), h('span', { class: 'brand-tag', text: 'play money only' })),
-    h('div', { class: 'pills' }, h('div', { class: 'pill coin', title: 'Crypto tokens are play money. They have no cash value.' }, h('img', { class: 'coin-ico', src: 'assets/symbols/coin.svg', alt: '', draggable: 'false' }), balEl), h('div', { class: 'pill', id: 'net' }, netEl)),
+    h('a', { class: 'brand', href: '#/' }, crown(), h('span', { class: 'brand-name', text: 'Freeplay' })),
+    h('div', { class: 'pills' }, h('div', { class: 'pill coin' }, h('img', { class: 'coin-ico', src: 'assets/symbols/coin.svg', alt: '', draggable: 'false' }), balEl), h('div', { class: 'pill', id: 'net' }, netEl)),
     soundControl(),
     h('button', { class: 'icon-btn numbers-btn', text: 'Your numbers', onclick: openNumbers }),
   ),
   view,
-  h('footer', { class: 'footer' }, h('p', { text: 'For adults (18+). Crypto tokens are play money with no cash value. No purchases, no cash-out, no prizes.' }), h('p', { text: HELP_LINE })),
+  h('footer', { class: 'footer' }, h('p', { text: 'For adults (18+).' }), h('p', {}, h('a', { href: '#/play-money', text: 'Play money' }))),
 );
 
 const ctx = { store, games: GAMES, ensurePlayable };
@@ -881,10 +884,10 @@ function route() {
   const id = location.hash.replace(/^#\//, '');
   const game = GAMES.find((g) => g.id === id);
   if (game) lobby.rememberGame(game.id);
-  const page = !game && id === 'progress' ? progress : !game && id === 'arcade' ? arcadePage : null;
+  const page = !game && id === 'progress' ? progress : !game && id === 'arcade' ? arcadePage : !game && id === 'play-money' ? lobby.playMoney : null;
   current = (game ? game.mod : page || lobby).mount(view, ctx);
   store.setCurrentGame(game ? game.id : null);
-  setTrack(trackFor(game ? game.id : '', TRACK_FOR[game ? game.id : page ? (page === arcadePage ? 'lobby' : 'progress') : 'lobby']));
+  setTrack(trackFor(game ? game.id : '', TRACK_FOR[game ? game.id : page ? (page === arcadePage || page === lobby.playMoney ? 'lobby' : 'progress') : 'lobby']));
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);

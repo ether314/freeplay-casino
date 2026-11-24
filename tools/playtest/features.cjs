@@ -1322,6 +1322,16 @@ const scenarios = {
     t.check('following it opens the Progress page', (await page.locator('.pg-achs').count()) === 1);
   },
 
+  async lockpickguesses(t) {
+    // A Lockpick best shows the guesses behind it: a score is (11 - guesses) x 10, so 80 is three guesses.
+    const page = await t.page({ seed: { arcade: { best: { lockpick: 80, whack: 42 }, plays: 2, counts: { lockpick: 1, whack: 1 } } } });
+    await open(page, t.base, '#/arcade');
+    const cell = (id) => page.locator(`.arcade-page tr[data-id="${id}"] td.num > span`).first().textContent();
+    t.check('the Lockpick best shows its guesses', ((await cell('lockpick')) || '').trim() === '80 points (3 guesses)', await cell('lockpick'));
+    t.check('other games keep the plain best', ((await cell('whack')) || '').trim() === '42 points', await cell('whack'));
+    t.check('an unplayed game still says so', ((await cell('dig')) || '').trim() === 'Not played', await cell('dig'));
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');

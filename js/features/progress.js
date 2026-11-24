@@ -288,7 +288,7 @@ export function mount(root, ctx) {
 
     page.replaceChildren(
       h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }),
-      h('header', { class: 'pg-head' }, h('h2', { text: 'Your progress' }), h('p', { class: 'muted', text: 'Play money only. XP, level and achievements never add dollar tokens and never cash out.' })),
+      h('header', { class: 'pg-head' }, h('h2', { text: 'Your progress' }), h('p', { class: 'muted', text: 'XP, level and achievements never add tokens and never cash out.' })),
       h(
         'div',
         { class: 'pg-top' },

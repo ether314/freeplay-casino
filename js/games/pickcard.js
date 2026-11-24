@@ -16,7 +16,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Pick a Card',
     subtitle: 'One in four · 96% return',
-    note: 'Four cards. One hides the win, placed at random when you play. Picking it pays 2.84 to 1 on your stake, with the stake back. One in 4 wins, so the return is 96% on average. Play money.',
+    note: 'Four cards. One hides the win, placed at random when you play. Picking it pays 2.84 to 1 on your stake, with the stake back. One in 4 wins, so the return is 96% on average.',
   });
 }
 

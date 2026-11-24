@@ -17,7 +17,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Rock Paper Scissors',
     subtitle: 'Against the house · 96% return',
-    note: 'Pick rock, paper or scissors. The house picks one at random. Rock beats scissors, scissors beats paper, paper beats rock. A win pays 0.88 to 1 on your stake; a tie gives the stake back; a loss loses the stake. The return is 96.00% on average. Play money.',
+    note: 'Pick rock, paper or scissors. The house picks one at random. Rock beats scissors, scissors beats paper, paper beats rock. A win pays 0.88 to 1 on your stake; a tie gives the stake back; a loss loses the stake. The return is 96.00% on average.',
   });
 }
 
