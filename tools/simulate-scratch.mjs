@@ -1,15 +1,11 @@
 // Checks Scratch Card: exact return from the tier weights, plus grid rules over many random cards.
 // Uses the same tier table and grid rules as js/games/scratch.js.
-const TIERS = [
-  { weight: 707, mult: 0 },
-  { weight: 180, mult: 1.5 },
-  { weight: 80, mult: 3 },
-  { weight: 30, mult: 10 },
-  { weight: 3, mult: 50 },
-];
+import { TIERS, BOOST_TIERS, rtpOf } from '../js/games/scratch-math.js';
+
 const total = TIERS.reduce((a, t) => a + t.weight, 0);
-const rtp = TIERS.reduce((a, t) => a + (t.weight / 1000) * t.mult, 0);
-console.log(`weights sum to ${total}/1000; exact return ${(rtp * 100).toFixed(3)}%`);
+const rtp = rtpOf(TIERS);
+console.log(`weights sum to ${total}/1000; exact return ${(rtp * 100).toFixed(4)}%`);
+console.log(`Scratch Card Boost return: ${(rtpOf(BOOST_TIERS) * 100).toFixed(4)}%  (exact: 0.180×1.58 + 0.080×3.21 + 0.030×10.65 + 0.003×53.1)`);
 
 // Grid rules: a losing grid never has three of a kind; a winning grid has exactly three of its winning symbol.
 const SYMS = 6;

@@ -7,27 +7,11 @@ import { sfx } from '../audio.js';
 import { randInt, shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { TIERS, tierFor } from './scratch-math.js';
 
-export const TIERS = [
-  { weight: 707, mult: 0, symbol: null },
-  { weight: 180, mult: 1.5, symbol: 'star' },
-  { weight: 80, mult: 3, symbol: 'bell' },
-  { weight: 30, mult: 10, symbol: 'seven' },
-  { weight: 3, mult: 50, symbol: 'diamond' },
-];
-export const RTP = TIERS.reduce((a, t) => a + (t.weight / 1000) * t.mult, 0);
 const SYMBOLS = ['star', 'bell', 'seven', 'diamond', 'crown', 'coin'];
 const CHIPS = [100, 500, 1000, 5000];
 
-/** Tier index for a draw of 0..999. */
-export const tierFor = (draw) => {
-  let acc = 0;
-  for (let i = 0; i < TIERS.length; i++) {
-    acc += TIERS[i].weight;
-    if (draw < acc) return i;
-  }
-  return TIERS.length - 1;
-};
 
 /** Fills `n` cells from the symbol indices allowed, never using one more than twice. */
 function fill(allowed, n) {
@@ -39,18 +23,29 @@ function fill(allowed, n) {
 }
 
 /** Builds the 9 symbol indices (0..5) for a tier. Losing grids never hold three of a kind; winning grids hold exactly three of the tier's symbol. */
-export function buildGrid(tier) {
+export function buildGrid(tier, tiers = TIERS) {
   const all = SYMBOLS.map((_, i) => i);
-  if (TIERS[tier].mult === 0) {
+  if (tiers[tier].mult === 0) {
     return shuffle(fill(all, 9));
   }
-  const winner = SYMBOLS.indexOf(TIERS[tier].symbol);
+  const winner = SYMBOLS.indexOf(tiers[tier].symbol);
   const others = all.filter((i) => i !== winner);
   const cells = [winner, winner, winner, ...fill(others, 6)];
   return shuffle(cells);
 }
 
+/** The base game: three of a kind pays 1.5×, 3×, 10× or 50×, a 96% return. */
 export function mount(root, ctx) {
+  return mountScratch(root, ctx, {
+    tiers: TIERS,
+    title: 'Scratch Card',
+    subtitle: 'Three of a kind wins · 96% return',
+    note: 'Drag across the foil to scratch. The prize is set when you buy, so scratching only reveals it. Three of a kind pays 1.5×, 3×, 10× or 50×. The return is 96% on average. Play money.',
+  });
+}
+
+/** Shared by Scratch Card (96%) and its player-favored variant: same cards and grid rules, different prize table and labels. */
+export function mountScratch(root, ctx, { tiers, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let card = null; // { tier, grid, stake, revealed: Set }
@@ -109,8 +104,8 @@ export function mount(root, ctx) {
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
     if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
-    const tier = tierFor(randInt(1000));
-    card = { tier, grid: buildGrid(tier), stake: bet, revealed: new Set(), done: false };
+    const tier = tierFor(randInt(1000), tiers);
+    card = { tier, grid: buildGrid(tier, tiers), stake: bet, revealed: new Set(), done: false };
     cells.forEach((c, i) => {
       c.foil.classList.remove('gone');
       c.cell.classList.remove('win', 'win-cell');
@@ -143,7 +138,7 @@ export function mount(root, ctx) {
     if (!card || card.done) return;
     card.done = true;
     const { tier, stake } = card;
-    const prize = TIERS[tier];
+    const prize = tiers[tier];
     const ret = prize.mult ? Math.floor(stake * prize.mult) : 0;
     if (ret > 0) store.payout(ret);
     store.finishRound();
@@ -179,10 +174,10 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game scratch' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Scratch Card' }), h('span', { class: 'muted small', text: 'Three of a kind wins · 96% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'sc-screen' }, grid, message),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), buyBtn, revealBtn)),
-      h('p', { class: 'hint', text: 'Drag across the foil to scratch. The prize is set when you buy, so scratching only reveals it. Three of a kind pays 1.5×, 3×, 10× or 50×. The return is 96% on average.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
