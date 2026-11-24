@@ -243,6 +243,29 @@ server.listen(0, '127.0.0.1', async () => {
     check(/GEM RUSH BOOST/i.test(boostTitle), `Gem Rush Boost keeps its own title ("${boostTitle}")`);
     const boostSprites = await page.$$eval('.machine-gem-rush .strip img', (imgs) => imgs.length > 0 && imgs.every((i) => (i.getAttribute('src') || '').includes('symbols-3d/webp/')));
     check(boostSprites, 'Gem Rush Boost draws the HD sprites');
+    // 4. a sin machine's win: Pride's sevens (its own symbol) line up on the middle line, and the winning cells carry the shared win glow
+    await page.goto(base + '#/pride', { waitUntil: 'load' });
+    await page.waitForSelector('.strip img', { timeout: 15000 });
+    await page.waitForTimeout(600);
+    for (let k = 0; k < 2; k++) await page.click('button.step[aria-label="Lower bet"]');
+    const prideStops = await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      const s = [0, 1, 2].map((r) => {
+        for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === 'seven') return k;
+        return -1;
+      });
+      const queue = [...s, 0, 0];
+      const orig = crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+      return s;
+    });
+    check(prideStops.every((k) => k >= 0), `Pride: three sevens can be lined up (stops ${prideStops.join(', ')})`);
+    await page.click('.btn-spin');
+    await page.waitForFunction(() => !document.querySelector('.btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.win-lines')?.textContent || ''), null, { timeout: 30000 });
+    const prideWin = await page.$$eval('.strip img.win', (imgs) => imgs.map((i) => ({ anim: getComputedStyle(i).animationName, src: i.getAttribute('src') || '' })));
+    check(prideWin.length > 0 && prideWin.every((c) => c.anim.includes('winpop')), `Pride's winning sevens carry the shared win glow (${prideWin.length} cells)`);
+    check(prideWin.length > 0 && prideWin.every((c) => c.src.includes('sins/win/pride-win')), 'Pride\'s winning sevens show the sin\'s own win glow (sins/win/pride-win)');
+
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
