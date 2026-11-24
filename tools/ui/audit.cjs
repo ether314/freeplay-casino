@@ -21,6 +21,7 @@
 //   overflow  the page scrolls sideways (lobby at six widths, each game screen at 320 and 390 px)
 //   tap       a button or link smaller than 44 px on a 390 px phone
 //   gutter    the game column or the lobby's hero sits less than 16 px from a viewport edge, at phone widths up to 533 px
+//   widow     an odds row (.ck-pays, three or more pills) leaves one pill alone on its last row, at phone widths up to 480 px
 //   dialog    "Your numbers" or a Paytable that runs past the screen or clips a cell
 //   error     a page error while a screen loads
 //   contrast  (mode `contrast` only) text under WCAG AA, measured on the pixels behind it; see contrastOf
@@ -38,6 +39,7 @@ const TAP_WIDTH = 390;
 const MIN_TAP = 44;
 const GUTTER = 16; // the phone side gutter in the goal; the page's side padding is clamp(16px, 3vw, 28px) (css/app.css)
 const GUTTER_MAX_WIDTH = 533; // at 533 px and below, 3vw is under 16px, so the gutter is 16px
+const WIDOW_MAX_WIDTH = 480; // the two-column odds rule (css/app.css) applies at 480 px and below
 const WORKERS = 8;
 const KNOWN_LIMITS = [
 ];
@@ -185,6 +187,33 @@ async function gutterOf(page) {
   });
 }
 
+// the odds rows (.ck-pays with three or more pills): a last row of one pill under rows of two or more. Pills are grouped into rows by
+// vertical overlap, not by their top edge (pills of different heights in one row are centred, so their tops differ). The odd last pill
+// of a two-column box spans both columns on purpose, so it is not a widow.
+async function widowsOf(page) {
+  return page.evaluate(() => {
+    const out = [];
+    for (const box of document.querySelectorAll('.ck-pays')) {
+      const items = [...box.querySelectorAll(':scope > .ck-pay')].filter((e) => e.getBoundingClientRect().height > 0);
+      if (items.length < 3) continue;
+      const rows = [];
+      for (const it of items) {
+        const b = it.getBoundingClientRect();
+        const row = rows.find((r) => b.top < r.bottom - 2 && b.bottom > r.top + 2);
+        if (row) { row.n++; row.top = Math.min(row.top, b.top); row.bottom = Math.max(row.bottom, b.bottom); }
+        else rows.push({ n: 1, top: b.top, bottom: b.bottom });
+      }
+      rows.sort((a, b) => a.top - b.top);
+      const last = rows[rows.length - 1];
+      const widow = rows.length > 1 && last.n === 1 && Math.max(...rows.slice(0, -1).map((r) => r.n)) >= 2;
+      const cols = getComputedStyle(box).gridTemplateColumns;
+      const spanned = cols !== 'none' && cols.trim().split(/\s+/).length === 2 && items.length % 2 === 1;
+      if (widow && !spanned) out.push(`${items.length} pills in rows ${rows.map((r) => r.n).join(',')}`);
+    }
+    return out;
+  });
+}
+
 async function check(browser, base) {
   const findings = [];
   const accepted = {};
@@ -264,6 +293,9 @@ async function check(browser, base) {
       if (w <= GUTTER_MAX_WIDTH) {
         const g = await gutterOf(page);
         if (g !== null && g < GUTTER - 0.5) add('gutter', `${id}@${w}`, `${g}px from the edge, the goal is ${GUTTER}px`);
+      }
+      if (w <= WIDOW_MAX_WIDTH) {
+        for (const d of await widowsOf(page)) add('widow', `${id}@${w}`, d);
       }
       const gameCopy = await page.evaluate(measureCopy);
       if (gameCopy) add('copy', `${id}@${w}`, gameCopy);
