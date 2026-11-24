@@ -38,15 +38,10 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 12 backlog (each item names its check; take them in order)
 
-1. **Review lap 13 from `strike`** (the same check as the standing item 2: `shots --after strike --count 6`).
-2. **High Striker's status line under the intro card.** Check: `shots --ids strike --widths 390 --folds 1`: the board's status
-   line ("Five swings. Tap to stop the marker ...") shows faintly through the intro card's top edge. The line is the game's
-   own element (`p.hs-status`, features lane), so the fix is a rule in `css/app.css` that hides it while the intro card is open
-   (`.mg-overlay:not([hidden]) ~ ...` or the stage's own state), or a note to the features lane if it cannot be done from here.
-3. **Game-screen fallbacks (the casino-look backlog, item 2 above).** Check: `shots --ids lobby,slots,dice --widths 390,1280`:
+1. **Game-screen fallbacks (the casino-look backlog, item 2 below).** Check: `shots --ids lobby,slots,dice --widths 390,1280`:
    brass and ink show around each game's own art, not violet.
 
-Review cursor: strike
+Review cursor: vaultrush
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -102,6 +97,7 @@ Review cursor: strike
 ## Log (one line per pass)
 
 - 2026-11-24: Section 10 done: the play-money link is the last thing on the lobby, a game, the blackjack table and progress at 390 and 1280 px (gap 0); the tile focus ring shows on a brass frame; game subtitles at 320 px are a full-width line under the title, not a three-line column. Layout audit clean on 225 game screens and the lobby.
+- 2026-11-23: Review lap 13 (dig, gem3d, lockpick, memory, slots, vaultrush; 390 px): clean, except the intro-card leak below. Cursor moved to `vaultrush`. The leak was in the casino look's scrim, not the intro card: `css/scene.css` gives the intro overlays of the grid games a radial scrim that falls to 50% at the edges, so the board text showed through the card's top edge (Gem Dig, High Striker). The scrim edges are now 96 to 97% (`css/scene.css`, the three gradient stops), and while an intro card is open the board's own status line is hidden (`.mg-stage:has(> .mg-overlay:not([hidden])) > .mg-board > p`, `css/app.css`). Checked: Gem Dig and High Striker show no text through the card; the layout and contrast audits are clean on the five minigame routes at 320 and 390 px.
 - 2026-11-24: Section 9 done. The phone top bar's "Your numbers" is a full-width brass strip at 560 px and narrower (the same tap height, label unchanged): layout audit clean on 224 game screens and the lobby. The coin dim on phones is a decision (kept, it sits under the lede otherwise). Section 10 written.
 - 2026-11-23: Review lap 12 (catch, echo, reaction, stack, strike, whack; 390 px): clean in the new brass and ink look; the intro cards read. Observation for the features lane: on High Striker, the board's status line (`p.hs-status`) shows faintly through the top edge of the intro card; the intro scrim is now 97% (`.mg .mg-overlay`), and it still shows. Lucky Wheel labels (section 11 item 2, done): 4.5× and 12× read and do not touch the pointer; no change. Text floor at 1440 px (section 11 item 3, done): no visible text under 11 px on 224 routes. Quick audit of Lockpick, High Striker and Pick a Rank at 320 and 390 px: clean.
 - 2026-11-24: Section 8 done. Contrast on `main` (d7974b7): clean on 448 screens at 390 and 1280 px. A run during a merge had conflict markers in the tree ("Unexpected token '<<'" on about 30 routes) and is not counted. Toast over Close at 320 px: fixed with `pointer-events: none` on `.toast`; negative control confirmed.

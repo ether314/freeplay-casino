@@ -694,6 +694,18 @@ const scenarios = {
     t.check('after a reload the best and plays are unchanged', row[1] === '9 points' && row[2] === '2', JSON.stringify(row));
   },
 
+  async arcadexp(t) {
+    // The Arcade page says how much XP the mini-games have paid in all: a seeded total shows, and a play adds what it paid.
+    const page = await t.page({ seed: { arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 420 } } });
+    await open(page, t.base, '#/arcade');
+    t.check('a seeded total of 420 shows "Mini-games have paid 420 XP."', (await page.locator('.arcade-xp').textContent()).trim() === 'Mini-games have paid 420 XP.', await page.locator('.arcade-xp').textContent());
+    const [g] = await plainGames(1);
+    const paid = await page.evaluate(async (id) => { const m = await import('/js/store.js'); const r = m.recordArcade(id, 1, 10); return 10 + r.bonus + r.pick; }, g);
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    t.check('a first play adds what it paid to the total', (await page.locator('.arcade-xp').textContent()).trim() === `Mini-games have paid ${420 + paid} XP.`, `paid ${paid}: ${await page.locator('.arcade-xp').textContent()}`);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];

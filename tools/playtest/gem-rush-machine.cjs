@@ -185,7 +185,7 @@ server.listen(0, '127.0.0.1', async () => {
     const burst = await page.$$eval('.machine-gem-rush .strip img[data-sym="star"]', (imgs) => imgs.filter((i) => (i.getAttribute('src') || '').includes('star-burst')).length);
     check(burst > 0, `a winning star shows the burst (${burst} cells)`);
     // 2g. the paying gems: four cherries (rubies, which pay from four up) and three diamonds across the middle line pay, and the winning cells show their halo
-    for (const [sym, pic, drums] of [['cherry', 'ruby-halo', 4], ['diamond', 'diamond-halo', 3]]) {
+    for (const [sym, pic, drums] of [['cherry', 'ruby-halo', 4], ['diamond', 'diamond-halo', 3], ['lemon', 'topaz-halo', 4], ['grape', 'amethyst-halo', 3], ['bell', 'emerald-halo', 3], ['bar', 'bars-halo', 3]]) {
       const gemStops = await page.evaluate(async ([symbol, n]) => {
         const m = await import('/js/games/slots-math.js');
         const s = Array.from({ length: n }, (_, r) => {
