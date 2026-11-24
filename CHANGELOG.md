@@ -1228,6 +1228,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Arcade results:** a win, a loss or a bust now lights the game view, as the casino games do, in the arcade games that have no token payout.
 - **Gem Swap match:** a valid swap that pays glows as a win.
 - **Marble Race loss:** when your marble finishes second or lower, the race plays a loss sound and the view glows as a loss.
+- **Gem Stack landing sound:** a block that lands plays a coin (the chime still rings every five levels), not the stop thud.
 - **Gem Stack landing:** each block that lands on the tower glows as a win.
 - **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.
 - **Lottery miss:** a draw with fewer than three matches plays a short loss sound, not a click.
@@ -2188,6 +2189,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Chest week:** an achievement (30 XP) for opening five daily chests in one week, with its count on the Progress page ("4 of 5 chests"). Checked by `features.cjs` (chestweek: five unlock it; four do not and show the fraction).
 - **Arcade group count:** the Arcade page gives the arcade achievements' count ("Arcade 3 of 15 achievements."), the same count as the Progress page's groups line. Checked by `features.cjs` (arcadegroup: three arcade unlocks show it).
 - **Chests this week on the card:** the lobby card's chest line adds this week's count ("Chest waiting: 10 to 50 XP · 3 this week"), and nothing when there are none. Checked by `features.cjs` (chestcardweek) and the layout audit (clean across the lobby and 249 game screens).
+- **Next level in the level-up toast:** the toast says how much XP the next level needs ("Level 2 · Newcomer. 75 XP to level 3."). Checked by `features.cjs` (leveltoast: the toast names the XP to level 3; a reload does not repeat it) and the layout audit (clean across the lobby and 256 game screens).
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).

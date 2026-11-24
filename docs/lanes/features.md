@@ -117,6 +117,10 @@ Nothing is blocked.
 
 ## Shipped
 
+- Next level in the level-up toast: "Level 2 · Newcomer. 75 XP to level 3." (`js/features/achievements.js`). Checked by
+  `features.cjs` (leveltoast) and the layout audit (clean, 256 game screens and the lobby). Full check: 430 checks pass.
+  The Quick Draw round-label check waits up to 15 seconds for the TAP cue, and the arcadepage check passes alone, so the
+  two timeouts seen in one parallel run were load, not the feature.
 - All-games plays total: "All games: 9 plays." under the Progress page's arcade table (`arcadeAllPlaysLine` in
   `js/features/progress.js`). Checked by `features.cjs` (allplaysline)
 - Average of the last five: the Last five cell ends "(avg 30)", the rounded average (`recentText` in

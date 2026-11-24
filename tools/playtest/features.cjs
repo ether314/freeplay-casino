@@ -1296,7 +1296,7 @@ const scenarios = {
     await page.locator('.chip.c500').first().click({ timeout: 5000 }).catch(() => {});
     await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
     const seen = await toastsFor(page, 4000);
-    const levelToasts = seen.filter((x) => /^Level 2 · Newcomer$/.test(x));
+    const levelToasts = seen.filter((x) => /^Level 2 · Newcomer\. \d+ XP to level 3\.$/.test(x));
     t.check('crossing into level 2 shows one level-up toast', levelToasts.length === 1, JSON.stringify(seen));
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(300);
@@ -1862,7 +1862,7 @@ const scenarios = {
     await page.waitForTimeout(150);
     const label = () => page.locator('.qd-label').textContent();
     t.check('the first round is named on the pad', /^Round 1 of 5\. Wait for green/.test((await label()) || ''), await label());
-    await page.waitForFunction(() => /TAP/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 6000 });
+    await page.waitForFunction(() => /TAP/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 15000 });
     await page.locator('.qd-pad').click({ force: true });
     await page.waitForFunction(() => /ms/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 3000 }).catch(() => {});
     await page.waitForTimeout(1200);
