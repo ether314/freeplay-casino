@@ -947,6 +947,14 @@ const scenarios = {
     t.check('a second click reverses it: the first game with no plays this week comes first', (await first()) === 'memory', String(await first()));
   },
 
+  async arcadechest(t) {
+    // The Arcade page's header names what a daily chest pays, read from the store's limits.
+    const page = await t.page();
+    await open(page, t.base, '#/arcade');
+    const line = ((await page.locator('.arcade-chest').textContent()) || '').trim();
+    t.check('the Arcade page says daily chests pay 10 to 50 XP', line === 'Daily chests pay 10 to 50 XP.', line);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
