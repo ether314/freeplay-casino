@@ -328,10 +328,19 @@ Review cursor: stardouble
    first screens). One fault fixed: the arcade play fields (Gem Breaker, Gem Stack and the other canvas games) are 380px wide and sat on
    the left of the page, with the right two-thirds empty. `.gs-screen, .gs-hud` have auto margins now (`css/scene.css`); measured
    centred at 390 and 1280 px. Review cursor: `threecard`.
-2. **The lobby's tile blurbs and ENTER buttons at 768 and 1024 px.** Check: no blurb ends its last line on one word (the Range measure,
-   as in Section 20), and every ENTER button sits inside its tile (measured on all tiles at both widths).
-3. **The play-money page at 768 and 1024 px.** Check: the page's card is centred, its lede and list stay under 75 characters a line
-   (measured), and the back button is not wider than its card.
+2. **The lobby's tile blurbs and ENTER buttons at 768 and 1024 px.** DONE 2026-11-24: 247 blurbs at each width, none ending on one word;
+   247 of 247 ENTER buttons inside their tiles at both widths. No change.
+3. **The play-money page at 768 and 1024 px.** DONE 2026-11-24: the card is centred (384 and 512 px, its view's centre), 640 px wide; the
+   back button is 298 px; the longest line is about 71 characters; no overflow. No change.
+
+## Section 37 backlog (2026-11-24: the phone lap from `threecard` and the dialogs on tablets; take them in order)
+
+1. **Review lap at 390 px from `threecard`.** Check: `shots --after threecard --count 6 --widths 390`; each first screen looked at;
+   any clipped control, lone-word plaque or misplaced button fixed with a measurement or recorded here.
+2. **"Your numbers" and the Paytable at 768 px.** Check: both dialogs are no wider than 470 px, their titles are one line or a balanced
+   pair, and their Close button is 44 px tall (measured), with no sideways scroll.
+3. **A full `audit all` at the end of the lap.** Check: `node tools/ui/audit.cjs all --report FILE` in the background is clean, and the
+   report ends `DONE exit=0`.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -348,6 +357,7 @@ Review cursor: stardouble
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 36 done: the tablet lobby (247 blurbs, none orphaned; all ENTER buttons inside their tiles at 768 and 1024 px) and the play-money card (centred, 640 px, back button 298 px). Section 37 written (the phone lap from threecard, the dialogs at 768 px, a full audit).
 - 2026-11-24: Section 36 item 1 done: the desktop lap from horsesboost (six screens); the arcade play fields were left-aligned at 1280 px and are centred now (measured). Layout audit clean on 247 game screens and the lobby.
 - 2026-11-24: Section 35 done (see the log line above). Section 36 written (the desktop lap from horsesboost; the tablet lobby's blurbs and ENTER buttons; the play-money page at tablet widths).
 - 2026-11-24: Section 35 done: the phone lap from kenoboost (number pickers on one row; scoped after the audit caught Two Dice); the Jump back in heading is in Cinzel; the sound panel is inside the 1280 px screen with a brass slider focus ring (its labels stay sans, decided). Layout audit clean on 247 game screens and the lobby.
