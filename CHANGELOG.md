@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush Boost wears the same machine
+
+- Gem Rush Boost, the player-favoured variant of the first machine, now has the same look: the velvet reel window, the gold bezel, the frame, the crystal stage and the HD gem sprites. It keeps its own title and its boosted paytable.
+- Change: `js/games/slots.js` (the look applies to the Boost as well as the base game; the sins are unchanged), `tools/playtest/gem-rush-machine.cjs` (checks on the Boost route).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes, including the Boost checks; `node tools/ui/audit.cjs --ids slotsboost --widths 320,390` is clean. The Boost is the same machine, so its sounds, tunes and halos follow the base game. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's winning gems have a tinted halo
 
 - A winning cherry, lemon, grape, bell, bar or diamond shows a glow tinted to its own stone behind the sprite, the same mechanism as the crown, star and seven. One recipe builds them all (`tools/assets/gemrush-halos.sh`, `assets/symbols-3d/webp/<gem>-halo*.webp`). A resting symbol is unchanged.
