@@ -105,12 +105,23 @@ Review cursor: gluttony
 
 ## Section 15 backlog (2026-11-24: copy that reads well; take them in order)
 
-1. **No orphans in the prose.** Check: at 320, 360 and 390 px, the hero lede (`.hero p`) and the daily card (`.claim p`) end their
-   last line with at least two words (measured with a Range over the text, not by eye). Fix with `text-wrap: pretty` if not.
-2. **The play-money page at 320 px.** Check: `#/play-money` has no sideways scroll at 320 px, its back button is 44 px or taller, and
-   "cash-out" and "top-up" never split at a hyphen (the non-breaking hyphens in `js/lobby.js`).
-3. **The lobby heading row at 768 and 1280 px.** Check: "The Gaming Floor" and the filter chips share one row without the brass
-   hairline under the heading touching a chip (measured), or they wrap cleanly below it at 768 px.
+1. **No orphans in the prose.** DONE 2026-11-24: measured with a Range. The hero lede ended on "hurry." alone at 320 px; `text-wrap:
+   pretty` on `.hero p`, `.claim p` and `.pm-lede` fixes it (last line "no hurry."). Every paragraph at 320, 360 and 390 px now ends with 2+ words.
+2. **The play-money page at 320 px.** DONE 2026-11-24: no sideways scroll at 320 or 390 px; the back button is 70 px tall at 320 px
+   (two lines) and 46 px at 390 px; "cash-out" and "top-up" never split. The button's two lines are balanced (`text-wrap: balance`),
+   so "floor" no longer stands alone.
+3. **The lobby heading row at 768 and 1280 px.** DONE 2026-11-24: measured. At 768 px the chips wrap onto two rows 16 px below the
+   heading's hairline; at 1024 and 1280 px they share one row. No overlap in any case. No change.
+
+## Section 16 backlog (2026-11-24: the rest of the lobby and the hero; take them in order)
+
+1. **The hero paragraph size on 1280 px.** Check: at 1280 px the lede is at least as large as the sans body text around it (20 px
+   serif italic versus the 15 px sans it sits beside), and the hero's text column keeps to 40 characters or fewer per line (measured).
+2. **The daily card's button.** Check: at 320 px the COLLECT button (when a claim is due) is a full-width brass plate of at least 44 px,
+   with its label on one line; the card's copy and button do not overlap (measured by boxes). Needs the claim state: use a fresh
+   store (`localStorage` cleared) so the claim is due.
+3. **The tile PLAY-to-ENTER button at 320 px.** Check: every ENTER button is at least 44 px tall and inside its tile, and no tile's
+   title wraps into its button (measured on all tiles at 320 px).
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -127,6 +138,7 @@ Review cursor: gluttony
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 15 done: orphans fixed with `text-wrap: pretty` (the hero lede ended on "hurry." alone at 320 px), the play-money back button balanced, the lobby heading row measured clean at 768, 1024 and 1280 px. Layout audit clean on 233 game screens and the lobby. Section 16 written.
 - 2026-11-24: Section 14 done with no code change: the NEW and BOOSTED tiles show the focus ring; the filter chips are one line each at 320 and 390 px; the long desktop titles do not overlap their back link or subtitle. Section 15 written (orphans in the prose, the play-money page at 320 px, the lobby heading row).
 - 2026-11-24: Section 13 item 3 done: `audit all` clean (layout 228 screens, contrast 458, keyboard 229). Section 14 written (focus rings on NEW and BOOSTED tiles, filter chips at 320 px, long titles on desktop).
 - 2026-11-24: Section 13 items 1 and 2 done. Review lap 14 (blackjack, crash, roulette, Gem Rush Boost, Vault Rush Boost 3D, dice; 390 px): the slot title plaques were left-aligned after the font change, now centred (`.plaque`). Hero coin measured at 320 to 1280 px: clear of the words, inside the card. Cursor moved to `vaultboost`.
