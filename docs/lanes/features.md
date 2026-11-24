@@ -63,9 +63,12 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Daily rewards check.** Each daily reward pays once a day and not again the same day: the XP daily bonus (25 XP), the
-      chest (10 to 50 XP) and the arcade pick (`PICK_XP`). Check: `progress-check.cjs` claims each twice on one day, and reads
-      the XP after each claim. No screen change.
+- [ ] **Weekly claim check.** `claimWeekly` pays a challenge's XP once, and only when the challenge is done and not yet claimed.
+      Check: `progress-check.cjs` claims an unfinished challenge (0 XP), then a finished one (its XP), then the same one again
+      (0 XP), and reads the XP and `week.xpClaimed` after each. No screen change.
+- [ ] **History cap check.** The chip history keeps the newest `HISTORY_MAX` (200) entries, oldest first. Check:
+      `progress-check.cjs` writes 250 ledger entries through the store's own calls and reads 200 back, with the newest last.
+      No screen change.
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
 - [ ] **The pick note on Gem Pairs' and Quick Draw's results.** Their result lines add `pickNote(r)` from `js/minigames/frame.js`,
@@ -168,6 +171,10 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Daily rewards check (no game change): `tools/playtest/progress-check.cjs` (16 checks, all passing). The XP bonus (25 XP)
+  and the chest (10 to 50 XP) each pay on the first claim of the day and not again, and the arcade pick pays `PICK_XP` once,
+  on the first play of its day (the second play of the same day pays 0 bonus). Proved by removing the once-a-day guard from
+  `claimDailyBonus` on purpose: the second claim paid 25 again and the check failed. `js/store.js` was restored from git.
 - Level curve check (no game change): `levelFor` and `xpForLevel` agree from level 2 to 60, so each level starts where
   `xpForLevel` says and one XP less is the level before. `tools/playtest/progress-check.cjs` (15 checks, all passing). Proved by
   changing the level divisor from 25 to 26 on purpose: the check failed at levels 2 to 6, and `js/store.js` was restored from git.

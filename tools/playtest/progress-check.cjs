@@ -302,6 +302,39 @@ async function main() {
   }
   check('each level starts where xpForLevel says, and one XP less is the level before', badLevels.length === 0, `levels ${badLevels.slice(0, 5).join(', ')}`);
 
+  // 15. Daily rewards: the XP bonus and the chest pay once a day, and the pick bonus pays on the first play of its day.
+  const pickModule = await import(pathToFileURL(path.join(JS, 'features', 'pick.js')).href);
+  const daily = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  const bonus1 = daily.claimDailyBonus();
+  const bonus2 = daily.claimDailyBonus();
+  const chest1 = daily.openChest();
+  const chest2 = daily.openChest();
+  const pickId = pickModule.dailyPickId(TODAY);
+  const play1 = daily.recordArcade(pickId, 10, 5);
+  const pick1 = daily.takePickXp();
+  const play2 = daily.recordArcade(pickId, 10, 5);
+  const pick2 = daily.takePickXp();
+  const got = daily.getState();
+  const expectedXp = bonus1 + chest1 + (5 + play1.bonus + play1.pick) + (5 + play2.bonus + play2.pick);
+  const dailyOk =
+    bonus1 === daily.DAILY_BONUS_XP &&
+    bonus2 === 0 &&
+    chest1 >= daily.CHEST_MIN_XP &&
+    chest1 <= daily.CHEST_MAX_XP &&
+    chest2 === 0 &&
+    play1.pick === pickModule.PICK_XP &&
+    pick1 === pickModule.PICK_XP &&
+    play2.pick === 0 &&
+    pick2 === 0 &&
+    got.xp === expectedXp &&
+    got.stats.chests === 1 &&
+    got.stats.picks === 1;
+  check(
+    'daily rewards pay once a day: the bonus, the chest and the pick',
+    dailyOk,
+    JSON.stringify({ bonus1, bonus2, chest1, chest2, pick1, pick2, play1, play2, xp: got.xp, expectedXp }),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }
