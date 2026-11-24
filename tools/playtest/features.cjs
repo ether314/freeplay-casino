@@ -1908,6 +1908,20 @@ const scenarios = {
     t.check('a best of 80 reads "80 (3 guesses)" before any play', ((await page.locator('.mg-best').textContent()) || '').trim() === '80 (3 guesses)', await page.locator('.mg-best').textContent());
   },
 
+  async daysonfloor(t) {
+    // Each new local day the floor is opened adds one day on the floor. Seeded five with today's day shows five; seeded five with an
+    // older day shows six once the floor opens.
+    const pad = (n) => String(n).padStart(2, '0');
+    const d = new Date();
+    const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const same = await t.page({ seed: { day: today, stats: { days: 5 } } });
+    await open(same, t.base, '#/progress');
+    t.check('the same day adds nothing: 5 days on the floor', ((await same.locator('.pg-days').textContent()) || '').trim() === '5 days on the floor.', await same.locator('.pg-days').textContent());
+    const older = await t.page({ seed: { day: '2020-01-01', stats: { days: 5 } } });
+    await open(older, t.base, '#/progress');
+    t.check('a new day adds one: 6 days on the floor', ((await older.locator('.pg-days').textContent()) || '').trim() === '6 days on the floor.', await older.locator('.pg-days').textContent());
+  },
+
   async dailybonus(t) {
     const page = await t.page();
     await open(page, t.base, '#/progress');
