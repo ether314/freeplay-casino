@@ -69,9 +69,17 @@ Each item is one cycle and names the check that proves it.
       of 4 for stack and 1 for whack put Stack Tower first after one click, and Whack-a-Gem first after the second.
 - [ ] **Days on the floor on the lobby card.** The card's progress line adds the count: "12 days on the floor". Check: seeded
       `stats.days` of 12 with today's day shows "12 days on the floor" on the card.
-- [ ] **Games played today on the Arcade page.** The Arcade header says how many different games were played today ("2 games
-      played today."). The store keeps each game's last play day, so this counts games, not plays. Check: seeded `lastPlayed`
-      with two games on today's date shows "2 games played today."; none shows nothing.
+- [ ] **Last five cell links to the chart of scores.** The Last five cell's scores link to the game's own screen. Check: each
+      score in the whack row is a link to `#/whack`.
+- [ ] **Counts in the HUD's Time stat.** Dig shows "12 digs left" and Lockpick "10 guesses left" in the empty Time stat, the
+      same counts the status line gives. Check: after one dig, the Time stat reads "11 digs left"; a new Lockpick round reads
+      "10 guesses left". Both stats are visible, so the HUD keeps three columns.
+- [ ] **Perfect drops in Stack Tower's Time stat.** The stat shows how many drops were perfect ("3 perfect"). Check: a seeded
+      tower with one perfect drop shows "1 perfect" after a drop that lands exactly; a new game shows "0 perfect".
+- [ ] **Plays today on the Arcade page.** The Arcade header says how many mini-game plays happened today ("3 plays today").
+      Check: seeded `lastPlayed` days of today for two games with two plays shows "2 plays today"; none shows nothing.
+- [ ] **Pick tag on the Arcade row.** The pick's row carries a "Today's pick" tag (already present); the Arcade header's pick line
+      links to that row. Check: the "Play today's pick" link's href matches the tagged row's name link.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -142,6 +150,12 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Games played today on the Arcade page: "2 games played today." from each game's last play day (`gamesTodayLine` in
+  `js/features/arcade.js`). Checked by `features.cjs` (gamestoday)
+- Quick Draw's start screen: no label behind the instructions (`js/minigames/reaction.js`); games with no timer hide
+  their empty Time stat (`css/minigames.css`). Checked by `features.cjs` (reactionlabel, hudtime), the 320 and 390 px
+  text-overlap sweep of the nine mini-games (clean), and the layout audit (clean, 259 game screens). Full check: 442 checks
+  pass after this change.
 - Last five cell links: a played game's Last five scores are a link to the game's screen; an unplayed game's cell stays
   plain text (`js/features/arcade.js`). Checked by `features.cjs` (recentlink)
 - Week on the floor and Month on the floor: achievements for seven and thirty days on the floor, in the Floor group

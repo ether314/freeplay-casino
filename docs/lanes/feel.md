@@ -56,7 +56,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and p
 
 ## Checks index (run from the repo root)
 
-One command runs the 33 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 34 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -88,6 +88,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `duckdialog.cjs` | `node tools/playtest/duckdialog.cjs` | the sound is ducked while the break or limit dialog is open, and returns when it closes | about 10 s |
 | `levelchime.cjs` | `node tools/playtest/levelchime.cjs` | a round that raises the level and unlocks an achievement plays the fanfare and the chime once each | about 10 s |
 | `idlequiet.cjs` | `node tools/playtest/idlequiet.cjs` | the lobby plays no sound for ten seconds with no input | about 15 s |
+| `reducedsparks.cjs` | `node tools/playtest/reducedsparks.cjs` | an achievement unlock adds sparkles with normal motion and none under reduced motion | about 10 s |
 | `bannerduck.cjs` | `node tools/playtest/bannerduck.cjs` | the music steps back to 30% under a big-win banner and returns | about 10 s |
 | `turbospeed.cjs` | `node tools/playtest/turbospeed.cjs` | a Turbo spin takes about 0.44 of a normal one (the README says about half) | about 20 s |
 | `loopfade.cjs` | `node tools/playtest/loopfade.cjs` | a new loop fades in from silence over about 0.7 s, and the old loop fades out when the route changes and is removed | about 10 s |
@@ -774,11 +775,14 @@ Open, in order:
     (one short of level 2), one round gives the level-up fanfare (`win`, once) and the achievement chime (`chime`, once).
 167. DONE (2026-11-23): the lobby makes no sound while idle. `tools/playtest/idlequiet.cjs`: ten seconds with no input gives no sound call at all, so
     the watchers and the ambient animations play nothing on their own.
-168. OPEN: split the runner into two halves. `tools/playtest/feelall.sh` now runs 33 checks in about eight minutes, close to the ten-minute foreground
-    limit. Give it `FEELALL_PART=1` and `FEELALL_PART=2` (the first and second half of the list), each about four minutes. Check: the two halves
-    together run the 33 checks once each, and the full run still works without `FEELALL_PART`.
+168. DONE (2026-11-23): the runner splits into two halves. `FEELALL_PART=1 bash tools/playtest/feelall.sh` (17 checks, 4 min 16 s, all PASS) and
+    `FEELALL_PART=2` (16 checks): together the 33 checks, each once. A dialog check failed once on the second half (its "Back to lobby" pointer
+    click waited); it is dispatched now, and passes three runs in a row.
+
 169. OPEN: each session records the usage figures before it starts a section. The Usage limits section of these notes says what to write. Check: the
     section's figure line holds a real reading (or "not visible") from the start of the session that reads it, and is updated then.
+170. DONE (2026-11-23): reduced motion removes the achievement sparkles. `tools/playtest/reducedsparks.cjs`: a first round adds sparkle layers with normal
+    motion (three) and none with the reduce preference (`winSparkles` returns early), with the sound still due.
 
 ## Changes to goal
 
