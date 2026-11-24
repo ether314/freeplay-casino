@@ -70,6 +70,7 @@ export function bestNote(id, best) {
     return ` (${n} ${n === 1 ? 'guess' : 'guesses'})`;
   }
   if (id === 'reaction') return ` (about ${600 - best} ms)`;
+  if (id === 'dig' && best % 30 === 0) return ` (${best / 30} of 3 gems)`; // Gem Dig scores 30 a gem
   return '';
 }
 
