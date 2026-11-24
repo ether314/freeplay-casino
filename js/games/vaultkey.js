@@ -80,7 +80,7 @@ export function mountVaultKey(root, ctx, { prizes, title, subtitle, note }) {
     if (busy || phase !== 'idle') return;
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
-    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(bet)) return toast('Not enough ₿ for that bet.');
     stake = bet;
     keyAt = randInt(CARDS);
     layout = permute(prizes);

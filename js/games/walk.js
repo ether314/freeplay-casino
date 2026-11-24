@@ -81,7 +81,7 @@ export function mountWalk(root, ctx, { pay, title, subtitle, note }) {
     if (!ctx.ensurePlayable()) return;
     if (pick === 0) return toast('Pick where the walk ends first.');
     if (bet < MIN_BET) return toast('Pick a bet first.');
-    if (!store.placeBet(bet)) return toast('Not enough dollar tokens for that bet.');
+    if (!store.placeBet(bet)) return toast('Not enough ₿ for that bet.');
     busy = true;
     const stake = bet;
     const chosen = pick;
