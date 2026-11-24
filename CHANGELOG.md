@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's winning gems have a tinted halo
+
+- A winning cherry, lemon, grape, bell, bar or diamond shows a glow tinted to its own stone behind the sprite, the same mechanism as the crown, star and seven. One recipe builds them all (`tools/assets/gemrush-halos.sh`, `assets/symbols-3d/webp/<gem>-halo*.webp`). A resting symbol is unchanged.
+- Change: `tools/assets/gemrush-halos.sh` and the halo pictures (new), `js/games/slots.js` (the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (checks on a forced four-cherry and a forced three-diamond win).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes, including the ruby halo on four winning cherries and the diamond halo on three. The layout is unchanged. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's winning Lucky Sevens have a warm halo
 
 - A winning Lucky Seven shows a warm gold halo behind it, the same mechanism as the crown's halo and the star's burst. Built with ImageMagick from the existing seven sprite (`tools/assets/gemrush-seven.sh`, `assets/symbols-3d/webp/seven-halo*.webp`). Only the winning sevens switch; a resting seven is unchanged.
