@@ -6,7 +6,7 @@
 //
 // The frames show only the canvas: the card's text and dotted border are hidden while they are sampled, so the touches counted are model pixels.
 //
-// Usage: node tools/assets/check-hero-orbit.cjs [width ...]      (default: 1280 800 390 320)
+// Usage: node tools/assets/check-hero-orbit.cjs [--dpr=N] [width ...]      (default: 1280 800 390 320; --dpr sets the device pixel ratio, default 1)
 // Exit code 1 if any frame touches an edge. Needs Playwright with Chromium (npm i -g playwright). Software WebGL makes this take about 15 s per width.
 const http = require('http');
 const fs = require('fs');
@@ -51,10 +51,13 @@ function countTouches({ frames, bounds }) {
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
-  const widths = process.argv.slice(2).map(Number).filter(Boolean);
+  // --dpr=N sets the device pixel ratio (default 1); the widths are the other arguments
+  const dprArg = process.argv.find((x) => x.startsWith("--dpr="));
+  const dpr = dprArg ? +dprArg.slice(6) : 1;
+  const widths = process.argv.slice(2).filter((x) => !x.startsWith("--")).map(Number).filter(Boolean);
   let bad = 0;
   for (const width of widths.length ? widths : [1280, 800, 390, 320]) {
-    const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: dpr });
     await page.goto(base, { waitUntil: 'load' });
     await page.waitForTimeout(3500);
     // only the 3D canvas is visible in the frames: the card's text and its dotted border are drawn over the canvas, and they are not models (the border's
@@ -70,7 +73,8 @@ server.listen(0, '127.0.0.1', async () => {
       frames.push((await page.screenshot({ clip: { x: geo.x, y: geo.y, width: geo.w, height: geo.h } })).toString('base64'));
       await page.waitForTimeout(200);
     }
-    const touched = await page.evaluate(countTouches, { frames, bounds: geo.bounds });
+    // the frames are device-pixel screenshots of CSS-pixel clips, so the bounds are scaled to device pixels (at 3x the edge bands sat inside the card otherwise)
+    const touched = await page.evaluate(countTouches, { frames, bounds: geo.bounds.map((n) => n * dpr) });
     const total = touched.left + touched.right + touched.top + touched.bottom;
     bad += total;
     console.log(`${String(width).padStart(5)} px: ${total ? 'CUT OFF' : 'ok     '} frames touching a visible edge (of 40): left ${touched.left}, right ${touched.right}, top ${touched.top}, bottom ${touched.bottom}`);
