@@ -807,6 +807,15 @@ const scenarios = {
     t.check("the link goes to today's pick", href === want, `${href} vs ${want}`);
   },
 
+  async arcadelevel(t) {
+    // The Arcade page's header line gives the level and its title, linking to the Progress page.
+    const page = await t.page({ seed: { xp: 100 } });
+    await open(page, t.base, '#/arcade');
+    const link = page.locator('.arcade-level a');
+    t.check('100 XP shows "Level 3 · Regular" on the Arcade page', (await link.textContent()).trim() === 'Level 3 · Regular', await link.textContent());
+    t.check('the level line links to the Progress page', (await link.getAttribute('href')) === '#/progress');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
