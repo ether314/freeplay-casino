@@ -45,6 +45,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Keno | Pick 10 of 80; 20 are drawn. Pay depends on how many of your picks come up. The top prize is about one round in nine million | 96% (exact, `node tools/simulate-keno.mjs`) |
 | Mines | 5×5 grid with 3, 5 or 10 mines. Reveal safe cells to raise the multiplier, then cash out or hit a mine | 96% at every cash-out point (exact, `node tools/simulate-mines.mjs`) |
 | Plinko | Drop a ball through eight rows of pegs into nine bins; the bin follows a binomial distribution. Edge bins pay 6.08×, centre 0.4× | 96% (exact, `node tools/simulate-plinko.mjs`) |
+| Plinko Boost (player-favored) | The same nine bins with the multipliers raised: edges 6.43×, centre 0.43× | 102.0000% exact (`node tools/simulate-plinko.mjs`) |
 | Scratch Card | Scratch a 3×3 grid; three of a kind wins 1.5×, 3×, 10× or 50×. The prize is set when you buy | 96% (exact, `node tools/simulate-scratch.mjs`) |
 | Scratch Card Boost (player-favored) | The same grid with the prize table raised to 102%: three of a kind pays 1.58×, 3.21×, 10.65× or 53.1× | 102.0000% exact (`node tools/simulate-scratch.mjs`) |
 | High-Low | Call higher or lower than a card; equal ranks push. The payout is set from the exact odds, ties counted in | 96% for every call (exact, `node tools/simulate-hilo.mjs`) |
