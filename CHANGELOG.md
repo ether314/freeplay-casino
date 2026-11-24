@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's crown win tints the bezel and the WIN counter too
+
+- On a crown wild line win the window bezel flashes violet and gold, and the WIN counter takes a violet glow, so the crown's win is seen across the whole machine. Off under reduced motion.
+- Change: `css/motion.css` (the bezel flash, the WIN glow and the reduced-motion guard), `tools/playtest/gem-rush-machine.cjs` (checks after the forced crown win).
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 492 screens. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's plaque takes a violet tint on a crown win
 
 - A crown wild line win tints the title plaque's halo violet and gold, three times over 0.8 seconds, so the wild stands apart from the other wins. Off under reduced motion.
