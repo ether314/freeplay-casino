@@ -65,16 +65,15 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Last five cell links to the chart of scores.** The Last five cell's scores link to the game's own screen. Check: each
-      score in the whack row is a link to `#/whack`.
-- [ ] **Counts in the HUD's Time stat.** Dig shows "12 digs left" and Lockpick "10 guesses left" in the empty Time stat, the
-      same counts the status line gives. Check: after one dig, the Time stat reads "11 digs left"; a new Lockpick round reads
-      "10 guesses left". Both stats are visible, so the HUD keeps three columns.
 - [ ] **Perfect drops in Stack Tower's Time stat.** The stat shows how many drops were perfect ("3 perfect"). Check: a seeded
       tower with one perfect drop shows "1 perfect" after a drop that lands exactly; a new game shows "0 perfect".
       BLOCKED: two attempts, neither lands a perfect drop reliably in a headless run (blind Space presses over four games;
       a 240 ms cadence). What would unblock it: a seeded or stepped mover in `js/minigames/stack.js`, or reading the moving
       slab's position and pressing at the exact moment in the check. Not built; no unproven check is shipped.
+- [ ] **Arcade week header total.** The Arcade table's This week heading shows the week's total plays: "This week (4)". Check:
+      seeded week plays summing to 4 show that heading; a fresh week shows "This week (0)".
+- [ ] **Dash for no plays this week.** A row's This week cell reads "—" when the game has no plays this week, not "0". Check:
+      an unplayed game's This week cell reads "—"; a game with three plays reads "3".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
