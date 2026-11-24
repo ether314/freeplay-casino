@@ -21,7 +21,7 @@ export function mount(root, ctx) {
     multiples: MULTIPLES,
     title: 'Top Die',
     subtitle: 'Three dice · predict the highest · 96% return',
-    note: 'Roll three six-sided dice and pick the highest face you expect (1 to 6). The chance that the highest is 1 is 1 in 216; 6 is 91 in 216. Each pick pays the closest two-decimal multiple to a 96% return, so every pick returns between 95.92% and 96.06%.',
+    note: 'Roll three six-sided dice and pick the highest face you expect (1 to 6). The chance that the highest is 1 is 1 in 216; 6 is 91 in 216. Each pick pays the closest two-decimal multiple to a 96% return, so every pick returns between 95.93% and 96.06%.',
   });
 }
 
