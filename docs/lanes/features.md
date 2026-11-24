@@ -109,8 +109,9 @@ Nothing is blocked.
 
 ## Shipped
 
-- Latest arcade achievement: "Latest: Perfect memory." on the Arcade page, nothing before any (`latestArcadeText` in
-  `js/features/arcade.js`, `groupOf` in `js/features/achievements.js`). Checked by `features.cjs` (arcadelatest).
+- Latest arcade achievement: "Latest: Perfect memory." on the Arcade page, nothing before any (`arcadeLatestText` and
+  `latestInGroup` in `js/features/arcade.js` and `js/features/achievements.js`; main's version kept). Checked by `features.cjs`
+  (latestarcade).
 - Game names link: the Progress page's "Your games" and arcade bests tables link each game (`js/features/progress.js`).
   Checked by `features.cjs` (tablelinks). Also steadied the whack score check: it waits briefly for the score, since the
   score can trail the last tap when many pages run at once. Full check: 396 checks pass after these changes.

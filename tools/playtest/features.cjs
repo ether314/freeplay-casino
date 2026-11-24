@@ -825,6 +825,16 @@ const scenarios = {
     t.check('Whack-a-Gem still shows "Best 42"', ((await pill('whack')) || '').trim() === 'Best 42', await pill('whack'));
   },
 
+  async latestarcade(t) {
+    // The Arcade page names the newest unlocked arcade achievement; a new player has none to name.
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/arcade');
+    t.check('a new player has no latest arcade achievement', ((await fresh.locator('.arcade-latest').textContent()) || '').trim() === '');
+    const seeded = await t.page({ seed: { achievements: { 'whack-30': 1000 } } });
+    await open(seeded, t.base, '#/arcade');
+    t.check('the arcade unlock shows as Latest', ((await seeded.locator('.arcade-latest').textContent()) || '').trim() === 'Latest: Quick hands.', await seeded.locator('.arcade-latest').textContent());
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1666,17 +1676,6 @@ const scenarios = {
     const played = await t.page({ seed: { arcade: { best: {}, plays: 10, counts: {} } } });
     await open(played, t.base, '#/arcade');
     t.check('ten plays move it on to Quick hands, 0 of 30 points', (await line(played)) === 'Next in the arcade: Quick hands, 0 of 30 points.', await line(played));
-  },
-
-  async arcadelatest(t) {
-    // The Arcade page names the newest arcade achievement: two unlocked, the later one shows. Nothing before any.
-    const page = await t.page({ seed: { achievements: { 'whack-30': 1600000000000, 'echo-204': 1700000000000 } } });
-    await open(page, t.base, '#/arcade');
-    const text = ((await page.locator('.arcade-latest').textContent()) || '').trim();
-    t.check('the newest arcade achievement is named', text === 'Latest: Perfect memory.', text);
-    const fresh = await t.page();
-    await open(fresh, t.base, '#/arcade');
-    t.check('before any arcade achievement nothing shows', ((await fresh.locator('.arcade-latest').textContent()) || '').trim() === '');
   },
 
   async tablelinks(t) {

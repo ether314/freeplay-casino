@@ -4,7 +4,7 @@ import * as store from '../store.js';
 import { levelTitle } from './levels.js';
 import { h, toast } from '../ui.js';
 import { dailyPickId, PICK_XP } from './pick.js';
-import { ACHIEVEMENTS, achievementCount, achievementProgress, groupOf, nextInGroup } from './achievements.js';
+import { ACHIEVEMENTS, achievementCount, achievementProgress, nextInGroup, latestInGroup } from './achievements.js';
 import { PERFECT as STRIKE_PERFECT } from '../minigames/strike.js';
 import { PERFECT as ECHO_PERFECT } from '../minigames/echo.js';
 import { PERFECT as DIG_PERFECT } from '../minigames/dig.js';
@@ -74,11 +74,10 @@ export function bestNote(id, best) {
   return '';
 }
 
-/** The newest arcade achievement unlocked: "Latest: Perfect memory.", or nothing before any arcade achievement. */
-function latestArcadeText(st) {
-  const got = Object.entries(st.achievements || {}).filter(([id]) => groupOf(id) === 'Arcade').sort((a, b) => b[1] - a[1]);
-  const def = got.length ? ACHIEVEMENTS.find((a) => a.id === got[0][0]) : null;
-  return def ? `Latest: ${def.name}.` : '';
+/** The newest unlocked arcade achievement: "Latest: Quick hands." Empty when none is unlocked. */
+function arcadeLatestText(st) {
+  const latest = latestInGroup(st.achievements || {}, 'Arcade');
+  return latest ? `Latest: ${latest.name}.` : '';
 }
 
 /** The next arcade achievement, with its fraction when it counts something: "Next in the arcade: Quick hands, 0 of 30 points." */
@@ -162,7 +161,7 @@ export function mount(root) {
       : null,
     h('p', { class: 'arcade-achs' }, h('a', { href: '#/progress', text: `${achievementCount()} of ${ACHIEVEMENTS.length} achievements` })),
     h('p', { class: 'arcade-next-ach muted small', text: arcadeNextText(st) }),
-    h('p', { class: 'arcade-latest muted small', text: latestArcadeText(st) }),
+    h('p', { class: 'arcade-latest muted small', text: arcadeLatestText(st) }),
     h('label', { class: 'arcade-filter' },
       h('input', {
         type: 'checkbox',
