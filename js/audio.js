@@ -1340,13 +1340,19 @@ const TRACKS = {
 // ballad, dice and coin games the dice-hall tune, and anything else keeps the track it was given. Cards are tested
 // first, and "ace" must not match inside "faces" (the die-face games).
 const FAMILIES = [
-  [/coin|heads|tails|exactlytwo/, 'cointoss'], // the coin games (Exactly Two counts three coins) get their own loop, before the dice rule
+  // single games and boosts, matched exactly (item 177): the free-play games share the arcade loop, a boost plays its base game's loop
+  [/^(bingo|lottery|lockpick|memory)$/, 'arcade'],
+  [/^minesboost$/, 'minefield'],
+  [/^rouletteboost$/, 'redblack'],
+  [/^pickthree(boost)?$/, 'keno'], // pick numbers, count the matches: the keno loop
+  [/^vaultkey(boost)?$/, 'vault'], // find the key, then open a vault door
+  [/coin|heads|tails|exactlytwo|firsttail|longestrun/, 'cointoss'], // the coin games (Exactly Two counts three coins) get their own loop, before the dice rule
   [/overunder|luckyseven|sevenoreleven|hightotal|over14|oddtotal|thirteen|lowthree|lowdice|overunderboost/, 'totals'], // the total games
-  [/bothbig|eitherbig|justonebig|bigdie|odddie|pairparity|anypair|allsame|alldiff|doubles|nosix|loneone|dicethirteen|quadheads|tripleheads|doubleheads|twofaces|threefaces|fourfaces|fivefaces|facepick/, 'patterns'], // the face-matching games
-  [/threecard|fivecard|flush|samesuit|samecolor|suithunt|acehunt|aceorking|aces5|twinorsuit|doubleace|samehalf|bothblack/, 'poker'], // the poker-style card games
-  [/(?<!f)ace|card|suit|baccarat|blackjack|hilo|reddog|redfive|twin|flush|bothblack|samecolor|neighbour|dragontiger|starpair|topcard|^faces$|^oddthree$|^rising$/, 'felt'], // Face Cards, Odd Three and Rising Three are card games, not dice
+  [/bothbig|eitherbig|justonebig|bigdie|odddie|pairparity|anypair|allsame|alldiff|doubles|nosix|loneone|dicethirteen|quadheads|tripleheads|doubleheads|twofaces|threefaces|fourfaces|fivefaces|facepick|doublepick|triplepick/, 'patterns'], // the face-matching games
+  [/threecard|fivecard|plus3|threecolor|flush|samesuit|samecolor|suithunt|acehunt|aceorking|aces5|twinorsuit|doubleace|samehalf|bothblack/, 'poker'], // the poker-style card games
+  [/(?<!f)ace|card|suit|baccarat|blackjack|hilo|reddog|redfive|twin|flush|bothblack|samecolor|neighbour|bothhigh|bothlow|pickcolor|pickrank|dragontiger|starpair|topcard|^faces(boost)?$|^oddthree(boost)?$|^rising(boost)?$/, 'felt'], // Face Cards, Odd Three and Rising Three are card games, not dice
   [/twodice|diceduel|dicerun|sixsymbols|sixcount/, 'rally'], // the two-, three- and six-dice rolls get their own loop, before the general dice rule
-  [/dice|repeatroll|die$|doubles|sicbo|craps|faces?|sixsymbols|sixcount|luckyseven|sevenoreleven|nosix|loneone|bothbig|eitherbig|justonebig|coin|heads|tails|exactlytwo|samehalf|overunder|chuckaluck|thirteen|hightotal|oddthree|over14|lowthree|oddtotal|pairparity|anypair|allsame|alldiff|rising/, 'tumble'],
+  [/dice|repeatroll|sumtoten|topdie|die$|doubles|sicbo|craps|faces?|sixsymbols|sixcount|luckyseven|sevenoreleven|nosix|loneone|bothbig|eitherbig|justonebig|coin|heads|tails|exactlytwo|samehalf|overunder|chuckaluck|thirteen|hightotal|oddthree|over14|lowthree|oddtotal|pairparity|anypair|allsame|alldiff|rising/, 'tumble'],
 ];
 // Gem Rush plays one of these tunes, picked at random each time the game opens (art lane, 2026-11-23)
 const GEM_RUSH_TUNES = ['gem', 'gemcrown', 'gemjackpot', 'gemstomp', 'gemvelvet'];
