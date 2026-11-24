@@ -176,7 +176,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 390 px: a face-up gem card between two face-down cards, which fits a pairs game, and the tile check is clean. Decision: keep the Gem Pairs tile.)
 - [x] (done 2026-11-24, by eye at 390 px: the GEM RUSH 3D HD plaque fits on one line, the bulb ring sits round the frame, and the reels show their gems and gold bars clearly. Decision: keep the Gem Rush 3D HD cabinet.)
 - [x] (done 2026-11-24, by eye at 390 px: the GEM RUSH 3D plaque, the bulb-ring frame and the reels (emeralds, gold coins, gold bars, the crown and the drops) read clearly, and the Spin button sits below. Decision: keep the Gem Rush 3D cabinet.)
-- [ ] Girls lobby tile, by eye at 390 px: the tile's picture against the girls' reel (`tools/playtest/tile-art.cjs --width=390 girls`). Write a decision line here. Check: the tile is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 390 px: the queen in the gold medallion, with a heroine either side in their own circles on the magenta rays, matches the blurb "Heroines and a queen", and the tile check is clean. Decision: keep the Girls tile.)
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
