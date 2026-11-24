@@ -65,7 +65,7 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 193: measure `marbleburst.cjs` over three runs (its time and pass rate), then decide whether it joins the runner.
+- Item 194: re-run the whole-lobby coverage (`feelcover.cjs`) after the new bursts, in batches, and record the result.
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -89,7 +89,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `lobbybatch.cjs` | `node tools/playtest/lobbybatch.cjs 1 2`, then `2 2` | the whole lobby, in two batches of about 130 routes, each under ten minutes, with no errors (not in the runner: it takes two calls) | about 6 min each |
 | `routetracks.cjs` | `node tools/playtest/routetracks.cjs` | every lobby route starts a music loop, and none starts Velvet Table (the lounge loop) unless it is in the decided list (in the runner: about one minute) | about 1 min |
 | `arcadeburst.cjs` | `node tools/playtest/arcadeburst.cjs` | Lucky Numbers throws a burst of coins on a draw of three or more matches, not on a loss, and not with reduced motion (the draw is forced) | about 30 s |
-| `marbleburst.cjs` | `node tools/playtest/marbleburst.cjs` | the marble race throws a burst of coins when the backed marble (Blue) wins, and a race it loses throws none; races run until one of each (about 20 to 400 s, not in the runner) | 20 to 400 s |
+| `marbleburst.cjs` | `node tools/playtest/marbleburst.cjs` | the marble race throws a burst of coins when the backed marble (Blue) wins, and a race it loses throws none; races run until one of each (three runs: 78 s, 35 s, 46 s; by hand, not in the runner, as its time varies) | 35 to 80 s in the runs so far; up to about 6 min |
 | `memoryburst.cjs` | `node tools/playtest/memoryburst.cjs` (and `REDUCED_MOTION=1`) | clearing Gem Pairs throws one burst of coins at the end, none part-way, and the board ends on its result; reduced motion throws none | about 15 s each |
 | `bingoline.cjs` | `node tools/playtest/bingoline.cjs` (and `REDUCED_MOTION=1`) | Bingo's completed line glows and throws a burst of coins, with none before it (the caller runs until a line completes); reduced motion throws none | about 50 s each |
 | `coinpusherpush.cjs` | `node tools/playtest/coinpusherpush.cjs` | a push of three coins pulses the view (the one coin-pusher cue; not in the runner, see item 187: about one push in a thousand drops) | 1 to 3 min |
@@ -943,9 +943,14 @@ Open, in order:
 192. DONE (2026-11-24): ten 3x store rounds 200 ms apart throw ten bursts, one each (`layersCreated` 10), at most seven layers on the page at
     once (a burst lasts about 1.6 s), and none left after 3.5 s. `tools/playtest/rapidburst.cjs`; in the runner (47 checks).
 
-193. OPEN: measure `tools/playtest/marbleburst.cjs` over three runs: its time (a race is about 15 seconds, and the check stops at one win
-    and one loss, so 20 to 400 seconds) and its pass rate. The check is slow and depends on chance, so the result decides whether it joins
-    the runner (only if it is reliable and under a minute on average) or stays by hand, with the time in the Checks index.
+193. DONE (2026-11-24): `marbleburst.cjs` ran three times, all PASS, in 78 s (5 races), 35 s (2 races) and 46 s (3 races). The average
+    is about a minute, but the number of races is chance, and the worst case is 25 races (about 6 minutes). The runner's second half already
+    takes about five minutes, so the check stays by hand. The Checks index has its times.
+
+194. OPEN: re-run the whole-lobby coverage (`tools/playtest/feelcover.cjs`, in batches as item 175 does for the smoke test) after the
+    bursts and glows of items 172 to 190. Check: every route the driver plays reports its glow or cue counts, the routes on the EXEMPT
+    list are the same (bingo, coin pusher and pachinko, with their reasons, and Gem Breaker's clear, blocked under item 191), and the
+    result is written under the Smoke runs or the Glow pass section with its date.
 
 ## Changes to goal
 
