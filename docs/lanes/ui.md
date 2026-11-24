@@ -96,12 +96,21 @@ Review cursor: gluttony
 
 ## Section 14 backlog (2026-11-24: focus, chips and headers at the edges; take them in order)
 
-1. **Focus rings on the NEW and BOOSTED tiles.** Check: Tab to a NEW tile and a BOOSTED tile at 1280 px; the 3px white focus ring
-   with its dark halo is visible on both frames (screenshot), the way it is on Gem Rush.
-2. **Filter chips at 320 px.** Check: the brass "on" chip keeps 4.5:1 text (the contrast audit passes), and the wrap into rows reads
-   as deliberate: no chip splits its label across two lines (screenshot at 320 px, every filter selected in turn).
-3. **Long game titles on desktop.** Check: at 1280 px "Triple Pick Boost" and "European Roulette" keep their back link, title and
-   subtitle on one row without collision (screenshot), and the layout audit is clean.
+1. **Focus rings on the NEW and BOOSTED tiles.** DONE 2026-11-24: focus-visible on Dice Roll (NEW) and Gem Rush Boost (BOOSTED) at 1280 px;
+   the 3px white ring with its dark halo shows on both frames (screenshots). No change.
+2. **Filter chips at 320 px.** DONE 2026-11-24: every chip is one line (44 px tall) at 320 and 390 px; at 320 px the chips stack one per
+   row, left-aligned, which the notes already accepted as the ragged wrap. Contrast audit clean. No change.
+3. **Long game titles on desktop.** DONE 2026-11-24: at 1280 px "Triple Pick Boost" and "European Roulette" sit on one row with the
+   back link and the subtitle; measured boxes do not overlap and the page does not scroll sideways. No change.
+
+## Section 15 backlog (2026-11-24: copy that reads well; take them in order)
+
+1. **No orphans in the prose.** Check: at 320, 360 and 390 px, the hero lede (`.hero p`) and the daily card (`.claim p`) end their
+   last line with at least two words (measured with a Range over the text, not by eye). Fix with `text-wrap: pretty` if not.
+2. **The play-money page at 320 px.** Check: `#/play-money` has no sideways scroll at 320 px, its back button is 44 px or taller, and
+   "cash-out" and "top-up" never split at a hyphen (the non-breaking hyphens in `js/lobby.js`).
+3. **The lobby heading row at 768 and 1280 px.** Check: "The Gaming Floor" and the filter chips share one row without the brass
+   hairline under the heading touching a chip (measured), or they wrap cleanly below it at 768 px.
 
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
@@ -118,6 +127,7 @@ Review cursor: gluttony
 
 ## Log (one line per pass)
 
+- 2026-11-24: Section 14 done with no code change: the NEW and BOOSTED tiles show the focus ring; the filter chips are one line each at 320 and 390 px; the long desktop titles do not overlap their back link or subtitle. Section 15 written (orphans in the prose, the play-money page at 320 px, the lobby heading row).
 - 2026-11-24: Section 13 item 3 done: `audit all` clean (layout 228 screens, contrast 458, keyboard 229). Section 14 written (focus rings on NEW and BOOSTED tiles, filter chips at 320 px, long titles on desktop).
 - 2026-11-24: Section 13 items 1 and 2 done. Review lap 14 (blackjack, crash, roulette, Gem Rush Boost, Vault Rush Boost 3D, dice; 390 px): the slot title plaques were left-aligned after the font change, now centred (`.plaque`). Hero coin measured at 320 to 1280 px: clear of the words, inside the card. Cursor moved to `vaultboost`.
 - 2026-11-23: Review lap 15 (envy, gluttony, greed, pride, sloth, wrath; 390 px): clean; each sin slot has its own backdrop colour, no violet fallback. Observation: the taglines leave "lines." alone on some sin slots (section 15 item 2). Cursor moved to `gluttony`. Roulette's 4px overflow (section 14 item 2): it is a transient during the 3D wheel's mount. The page is 390 px wide once settled, and the first sample after load is 394 px with no element box past 390 px. The audit now measures a third time after 3 seconds (`tools/ui/audit.cjs`, `overflowOf`), so a slow mount under load is measured settled, while a real overflow still persists and fails. Layout audit clean on 228 screens and the lobby. Intro cards at 1024 px (section 14 item 3, done): centred, legible, no board text through the card.
