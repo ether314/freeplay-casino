@@ -485,6 +485,19 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
 
+## UI lane: the arcade stat tiles name what they show
+
+- **Fixed:** the middle stat tile of the arcade games was labelled **Time** on all nine games, but on eight of them it holds something
+  else: Gem Catch's lives, Gem Dig's digs left, Lockpick's guesses left, Gem Pairs' attempts, Stack Tower's perfect drops, and the
+  round or swing counts of Gem Echo, Quick Draw and High Striker. Each game now sets its own label (Lives, Digs, Guesses, Attempts,
+  Perfect), and the three round-style games say Progress. Whack-a-Gem keeps Time.
+- **Change:** `js/minigames/frame.js` (the frame takes a `timeLabel`, default Time) and one `timeLabel` line in each of eight games
+  (`js/minigames/catch.js`, `dig.js`, `echo.js`, `lockpick.js`, `memory.js`, `reaction.js`, `stack.js`, `strike.js`). The features lane owns
+  this folder; the change is labels only, and the values are unchanged.
+- **Checked:** every arcade route shows its new label at 390px with no page errors; the features playtest scenarios for the arcade games
+  and the HUD (lobby, whack, dig, lockpick, echo, reaction, stack, strike, catch, memory, hudtime, hudcounts, reactionlabel,
+  lockpicklabel, stackperfect, qdround, gpattempts) all pass; the layout audit is clean on the nine games at 320, 390 and 1280px.
+
 ## UI lane: the lobby shows its games again
 
 - **Fixed on main:** the lobby showed no game tiles (`g.art is not a function` on load) after the games lane's American-spelling
@@ -2284,6 +2297,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Swing in the header:** High Striker's Time stat reads "Swing 2 of 5", the same count the status line gives. Checked by `features.cjs` (strike: swing 1 of 5 once the game starts) and the layout audit (clean across the lobby and 263 game screens).
 - **Perfect drops in the header:** Stack Tower's Time stat counts the perfect drops ("2 perfect"), and a new game reads "0 perfect". Checked by `features.cjs` (stackperfect: the count matches the perfect blocks the tower shows) and the layout audit (clean across the lobby and 263 game screens).
 - **Lives in Gem Catch's header:** the lives move from the box under the board into the header's Time stat ("2 lives"). Checked by `features.cjs` (catch: three lives in the Time stat; no separate box; hudtime) and the layout audit (clean across the lobby and 263 game screens).
+- **The target during play:** the Score stat names the perfect score while a game runs: Gem Echo "1 of 204", Gem Dig "0 of 90", High Striker "0 of 150". Checked by `features.cjs` (echo, dig, strike: the Score stat at the start and during the game) and the layout audit (clean across the lobby and 267 game screens).
 - **Attempts on the Gem Pairs board:** the board shows the attempts so far ("3 attempts") above the cards, so each extra attempt that lowers the score is visible. Checked by `features.cjs` (gpattempts: one wrong pair shows "1 attempt") and the layout audit (clean across the lobby and 251 game screens).
 - **Round on the Quick Draw pad:** the pad names the round ("Round 2 of 5. Wait for green…"), so you can see how far you are. Checked by `features.cjs` (qdround) and the layout audit (clean across the lobby and 251 game screens).
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).

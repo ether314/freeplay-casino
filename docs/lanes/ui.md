@@ -1290,7 +1290,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 6 (2026-11-24: the laps continue from `wheel`, the cursor the last desktop lap printed; take them in order)
 
-1. **Review lap at 390 px from `wheel`.** Check: `shots --after wheel --count 6 --widths 390 --out <scratchpad>/lap62`; each first screen looked at;
+1. **Review lap at 390 px from `wheel`.** DONE 2026-11-24 (catch, echo, reaction, stack, strike, whack): one fault family, fixed. The middle stat tile was labelled Time on the arcade games, but it holds lives, rounds, swings or perfect drops on eight of nine. Each game now sets its own label (`timeLabel` in `js/minigames/frame.js`, one line in each game; cross-lane, labels only). The printed cursor is `strike`. Check, as written: `shots --after wheel --count 6 --widths 390 --out <scratchpad>/lap62`; each first screen looked at;
    any clipped control, misplaced button, lone item in a button row, lone-word plaque or currency wording fixed with a measurement or
    recorded here (`pills`, `centre` and `gap` are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
@@ -1569,6 +1569,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
 - 2026-11-24: the laps block (formerly 'Section 109 backlog' here) is not numbered now: another session closed its own Section 109 (landmarks, toasts) and is at Section 112. The laps start from `dicethirteenboost`.
 - 2026-11-24: laps 4 items 1 and 2 done: the phone lap from doublesboost (six screens, clean; printed cursor topcardboost) and the desktop lap from topcardboost (six screens, clean; printed cursor nosixboost). Item 3 (a full audit alone) is due after the next pair of laps, which start from `nosixboost`.
+- 2026-11-24: laps 6 item 1 done: the phone lap from wheel found the arcade stat tile labelled Time on eight games that show other things; fixed with a per-game timeLabel (features lane's folder, labels only, said in the commit). Playtest scenarios for the arcade HUD pass; layout clean on nine games at 320, 390, 1280. The printed cursor is `strike`.
 - 2026-11-24: full audit alone on the current tree: ALL clean (layout 265, contrast 534, keyboard 266; DONE exit=0). Laps backlog 6 written (from `wheel`).
 - 2026-11-24: laps 5 items 1 and 2 done: the phone lap from rps (six screens, clean; printed cursor firsttail) and the desktop lap from firsttail (six screens, clean; printed cursor wheel). The next pair starts from `wheel`.
 - 2026-11-24: full audit alone on the merged tree after the lobby fix: ALL clean (layout 263, contrast 530, keyboard 264; DONE exit=0). Laps backlog 5 written (from `rps`).
