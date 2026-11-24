@@ -75,6 +75,7 @@ export function mount(root, ctx) {
     const points = digScore(found);
     const xp = 10 + Math.min(40, Math.floor(points / 10));
     const r = store.recordArcade(ID, points, xp);
+    store.addLifetime('gems', found); // lifetime gems found over all rounds
     fr.best.textContent = bestLabel(r.best, PERFECT);
     fr.score.textContent = `${points} of ${PERFECT}`;
     status.textContent = found === GEMS ? 'All three gems found.' : `${found} of ${GEMS} found. The rest are shown.`;
