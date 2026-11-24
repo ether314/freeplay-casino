@@ -30,6 +30,12 @@ export function weekValue(week, challenge) {
 }
 
 /** Days left in the week that contains `date`, counting today: 7 on a Monday, 1 on a Sunday. */
+/** The Monday after the week that contains `date`, as YYYY-MM-DD in local time. Pure. */
+export function nextWeekStart(date = new Date()) {
+  const [y, m, d] = weekStart(date).split('-').map(Number);
+  return ymd(new Date(y, m - 1, d + 7));
+}
+
 export function daysLeftInWeek(date = new Date()) {
   return 7 - ((new Date(date).getDay() + 6) % 7);
 }

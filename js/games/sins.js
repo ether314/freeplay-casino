@@ -16,11 +16,19 @@ export const SINS = [
   { id: 'lust', name: 'Lust', theme: 'sin-lust', tagline: 'Lust wants the rarest prize. Match 3 or more on any of 10 lines.' },
 ];
 
+// On a win each sin symbol shows its own glow in the sin's colour (tools/assets/sins-halos.sh). The seven sins are the same on every machine.
+export const SIN_WIN_PICTURES = Object.fromEntries(
+  Object.entries(SIN_FILES)
+    .filter(([sym]) => sym !== 'star' && sym !== 'crown')
+    .map(([sym, file]) => [sym, `assets/sins/win/${file}-win-288.webp`]),
+);
+
 /** A mount function for one sin's machine. */
 export function sinMount(sin) {
   return (root, ctx) =>
     slots.mount(root, {
       ...ctx,
+      winPictures: SIN_WIN_PICTURES,
       theme: sin.theme,
       tagline: sin.tagline,
       title: sin.name.toUpperCase(),

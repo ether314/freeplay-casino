@@ -728,6 +728,32 @@ const scenarios = {
     t.check('with no bests the line is empty', (await none.locator('.arcade-bests').textContent()).trim() === '');
   },
 
+  async weekgames(t) {
+    // The Progress page says how many different mini-games were played this week; a fresh week says nothing.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, games: ['whack', 'stack', 'memory'], claimed: [] } } });
+    await open(page, t.base, '#/progress');
+    const line = (await page.locator('.pg-week-games').textContent()).trim();
+    t.check('three mini-games this week show "3 mini-games played this week."', line === '3 mini-games played this week.', line);
+    const fresh = await t.page({});
+    await open(fresh, t.base, '#/progress');
+    t.check('a fresh week says nothing', (await fresh.locator('.pg-week-games').textContent()).trim() === '');
+  },
+
+  async weekreset(t) {
+    // The next week starts on the Monday after the current one: Tuesday Nov 24 2026 gives Nov 30, and so does Monday Nov 23.
+    const page = await t.page();
+    await open(page, t.base, '#/progress');
+    const got = await page.evaluate(async () => {
+      const w = await import('/js/features/weekly.js');
+      const p = await import('/js/features/progress.js');
+      return { tue: w.nextWeekStart(new Date(2026, 10, 24, 12)), mon: w.nextWeekStart(new Date(2026, 10, 23, 12)), text: p.resetText('2026-11-30') };
+    });
+    t.check('the Monday after a Tuesday, and after a Monday, is Nov 30', got.tue === '2026-11-30' && got.mon === '2026-11-30', JSON.stringify(got));
+    t.check('the reset line names the date', got.text === 'New challenges Monday, Nov 30.', got.text);
+    t.check('the Progress page shows the reset line', /^New challenges /.test(((await page.locator('.pg-week-reset').textContent()) || '').trim()));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
