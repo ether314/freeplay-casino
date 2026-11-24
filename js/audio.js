@@ -1757,6 +1757,18 @@ export function setTrack(name) {
   }
 }
 /** Lower everything while a dialog (reality check, break, limit) is on screen. */
+// the music (not the sound effects) drops to 30% for a moment, so a big-win fanfare reads over it; then it comes back
+const MUSIC_LEVEL = 0.72;
+let musicDuckTimer = 0;
+export function duckMusicFor(ms) {
+  if (!ctx || !musicBus) return;
+  musicBus.gain.setTargetAtTime(MUSIC_LEVEL * 0.3, ctx.currentTime, 0.08);
+  clearTimeout(musicDuckTimer);
+  musicDuckTimer = setTimeout(() => {
+    if (ctx && musicBus) musicBus.gain.setTargetAtTime(MUSIC_LEVEL, ctx.currentTime, 0.3);
+  }, ms);
+}
+export const musicGain = () => (musicBus ? musicBus.gain.value : null);
 export function duck(on) {
   ducked = !!on;
   if (master) master.gain.setTargetAtTime(state.vol * 0.9 * (ducked ? 0.25 : 1), ctx.currentTime, 0.15);
