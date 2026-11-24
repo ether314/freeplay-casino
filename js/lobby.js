@@ -3,6 +3,7 @@ import { h, s, fmt, toast } from './ui.js';
 import { DAILY_COINS } from './store.js';
 import { webglAvailable, canAffordHero3D, whenIdle } from './three-kit.js';
 import { progressCard } from './features/progress.js';
+import { dailyPickId } from './features/pick.js';
 
 const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbols/${n}.svg`, alt: '', draggable: 'false' });
 // The rendered 3D symbols (assets/symbols-3d/): used on the tiles and the hero, where they should look like the reels.
@@ -197,6 +198,8 @@ export function mount(root, ctx) {
   });
   const noMatch = h('p', { class: 'muted no-match', text: 'No games match that search.', hidden: true });
 
+  // Today's arcade pick: a small pill on the artwork, top right. Only the pick carries it.
+  const pickPill = (g) => (g.id === dailyPickId(store.today()) ? h('span', { class: 'tile-pick', text: "Today's pick" }) : null);
   // A mini-game's best score is a small pill on the artwork, so the text under the picture keeps its height. Table games have no best.
   const bestPill = (g) => {
     const best = store.getState().arcade?.best?.[g.id];
@@ -206,7 +209,7 @@ export function mount(root, ctx) {
     h(
       'a',
       { class: 'tile', href: '#/' + g.id, 'data-cat': g.cat },
-      h('div', { class: 'tile-frame' }, g.art(), h('span', { class: 'badge', text: g.badge || BADGE[g.id] || 'PLAY' }), bestPill(g), h('span', { class: 'shine' })),
+      h('div', { class: 'tile-frame' }, g.art(), h('span', { class: 'badge', text: g.badge || BADGE[g.id] || 'PLAY' }), bestPill(g), pickPill(g), h('span', { class: 'shine' })),
       h('div', { class: 'tile-info' }, h('div', { class: 'tile-title', text: g.name }), h('div', { class: 'tile-blurb', text: g.blurb }), h('span', { class: 'tile-play', text: 'ENTER' })),
     );
 

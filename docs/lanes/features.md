@@ -45,9 +45,6 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **Today's pick tag on the lobby tile.** The tile of today's pick carries a "Today's pick" pill, top right, so the
-      daily bonus is visible from the lobby. Check: `ONLY=lobby`-style check: only the pick's tile has the pill, and the
-      tile text blocks keep their height.
 - [ ] **Arcade week lists the games.** The Arcade week row on the Progress page names the mini-games played this week
       ("Played: Whack-a-Gem, Stack Tower, Gem Pairs, Quick Draw"). Check: a seeded week with four games shows those names.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
@@ -107,6 +104,10 @@ Nothing is blocked.
 
 ## Shipped
 
+- Today's pick on the lobby tile: a "Today's pick" pill on the picture, top right (`pickPill` in `js/lobby.js`, the
+  `.tile-pick` rule in `css/minigames.css`). A small shared-file change: one import and one helper in `js/lobby.js`.
+  Checked by `features.cjs` (picktile) and the layout audit (clean, 236 game screens and the lobby). Full check: 361 checks
+  pass after this change.
 - Achievement groups: a line above the Progress page's achievements counts each group ("Floor 0 of 11 · Arcade 3 of 15 ·
   Daily 0 of 5 · Weekly 0 of 1"), from `groupCounts` in `js/features/achievements.js`. Checked by `features.cjs`
   (achgroups). Full check: 358 checks pass after this change.
