@@ -262,6 +262,9 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - Mines Boost round states (2026-11-24): the same Mines measurement on `minesboost` at 390 px, all pass
 - Lucky Numbers board cells (2026-11-24): the picks, drawn and open numbers measured at 390 and 1280 px, all at 4.5:1 or more; `draws-check.cjs`
 - Mines safe gem at desktop width (2026-11-24): the gem's contrast measured 9.2:1 at 1280 px and 5.9:1 at 390 px once the fade is measured as it renders; the fix is the dark ink and the full-brightness safe cell (`css/scene.css`)
+- Draw and round check at 320 px (2026-11-24): every active state measured (none covered) and every one at 4.5:1 or more; `draws-check.cjs --width=320`
+- Faded open numbers (2026-11-24): read by eye at 390 px after the draw; kept faded as the inactive cue (WCAG 1.4.3 exempts it), the drawn and picked numbers at full brightness
+- Gem Rush row at 1280 px and the Roulette wheel (2026-11-24, from main): the done entries in the log
 - Draw check at tablet width (2026-11-24): `draws-check.cjs --width=768` passes; the 768 px Keno and Lucky Numbers screens read
 - Nine items from main (2026-11-24): the coin heap at 320, 768 and on a big win, the Pride and star scatter bursts at 320 and 390 px, Lucky Numbers and Keno hit balls at 320 px, the draws at 320 px; see their entries in the done log
 - Coin heap on a big win (2026-11-24, from main): `gemrush-pile.py`, `assets/machine/coin-pile.webp`, at the WIN counter
