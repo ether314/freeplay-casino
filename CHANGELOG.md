@@ -37,6 +37,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `artMines` in `js/lobby.js` (the shared lobby file; one function, minimal) and a scoped rule in `css/scene.css`. The lobby and Mines fingerprint baselines were refreshed. The lobby's extra height comes from main's two new boost tiles (Mines Boost and Keno Boost), not from this change.
 - Checked: the Mines and Mines Boost tiles at 390 px against the game's board, the Mines route at 390 px, the contrast audit (clean at 390 and 1280 px), and the layout audit on the lobby and both Mines routes. Not checked: a tablet width.
 
+## Art lane: the Roulette tiles show a 3D wheel
+
+- The European Roulette and Roulette Boost tiles show a 3D wheel, rendered in Blender (`tools/assets/roulette-wheel.py`, `assets/machine/roulette-wheel.webp`): 37 pockets in the real order, a gold rim and a gold hub. It keeps the flat wheel's size and its hover spin.
+- Change: `tools/assets/roulette-wheel.py` and `assets/machine/roulette-wheel.webp` (new), `js/lobby.js` (the Roulette tile's wheel class in `artRoulette`, one line, announced), `css/scene.css` (the picture, at the end of the file).
+- Checked: `node tools/ui/audit.cjs --ids roulette,rouletteboost --widths 320,390` is clean; the contrast audit is clean across 506 screens. A person should look (see `REVIEW.md`).
+
 ## Art lane: the Gem Rush lobby tile sits on the machine's velvet
 
 - The Gem Rush tile in the lobby (and Gem Rush Boost's, the same machine) has the machine's violet velvet behind its three gems, not the old flat rays.
@@ -1147,6 +1153,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Craps Boost** (table, dice): the pass line pays 1.07 to 1 for the boost, the closest two-decimal pay to 102% (1 to 1 on the base). The return is 102.0364%, exact over the 244/495 chance of winning (`tools/simulate-craps.mjs`, which now prints both). The screen is shared (`mountCraps`), and the pay is in js/games/craps-rules.js.
 - **Baccarat Boost** (table, cards): the closest two-decimal pay to 102% on each bet: Player 1.07 to 1 (101.8949%), Banker 1.02 to 1 with no commission (102.1450%) and Tie 9.69 to 1 (102.0099%). Exact over the endless-deck hands (`tools/simulate-baccarat.mjs`, which now prints both). The base is unchanged. The screen is shared (`mountBaccarat`), and the bet odds labels now come from the return table. The pays are `BOOST_RETURN` in js/games/baccarat-rules.js.
 - **Sic Bo Boost** (table, dice): Small and Big pay 1.10 to 1 (102.0833%), and a single number pays 1.20 to 1 for each die that shows it (102.1296%). The base is unchanged at 97.2222% and 92.1296%. Exact over the 216 outcomes (`tools/simulate-sicbo.mjs`, which now prints both). The screen is shared (`mountSicBo`), and the pays are `BASE_PAYS` and `BOOST_PAYS` in js/games/sicbo-rules.js.
+- **Three Card Poker Boost** (table, cards): a win pays 1.10 to 1 on the play bet and the ante, and the ante pays 1.10 to 1 when the dealer does not qualify. The return is 102.0958% with the suggested play and the ante bonus, the closest two-decimal pay to 102% (the base is 97.9853%). Exact over all 407 million deals (`tools/simulate-tcp.mjs`, which now prints both and checks the pay). The screen is shared (`mountThreeCard`), and the pay is `BOOST_PAY` in js/games/tcp-rules.js.
 - **Dice Duel Boost** (table, dice): a higher total pays 1.05:1 for the boost, the closest two-decimal pay to 102% (0.91:1 on the base). The return is 102.2184%, exact over all 1,296 pairs of rolls (`tools/simulate-diceduel.mjs`, which now prints both).
 - **Triple Pick** and **Triple Pick Boost** (table, dice): choose one face; all three dice showing it pays 206.36:1 (219.32:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 216 rolls (`tools/simulate-triplepick.mjs`).
 - **Double Pick** and **Double Pick Boost** (table, dice): choose one face; both dice showing it pays 33.56:1 (35.72:1 for the boost). Return 96.0000% and 102.0000%, exact over all six faces and 36 rolls (`tools/simulate-doublepick.mjs`).
