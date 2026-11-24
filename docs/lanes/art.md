@@ -230,7 +230,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 1280 px: the three stat cards, the Start card and the rules fit comfortably at desktop width. Decision: keep the Stack Tower at 1280 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the wheel reads with its numbers and the green zero, the spin control sits in the centre, and the bet table starts below. Decision: keep the roulette at 320 px.)
 - [x] (done 2026-11-24, by eye at 320 px: the three dice on the felt, the small and big bets with the single faces in a four-column grid, and the chips and stake read clearly. Decision: keep Sic Bo at 320 px.)
-- [ ] Bell Bonus Boost at 320 px, by eye: the three reel slots and the pays pills at the narrowest width (`tools/ui/audit.cjs shots --ids bellbonusboost --widths 320 --count 1`). Read the pills and the slots, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 320 px: the three reel slots and the free-spin prompt read clearly, but the pays pills wrap to uneven heights; that is the games lane's, now at 320 px in REVIEW.md. Decision: keep the picture.)
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
