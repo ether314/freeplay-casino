@@ -42,7 +42,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 2. **Full audit at 390 px after the face-tab gap.** DONE 2026-11-24: `all --widths 390` is clean (layout 256 screens, contrast 258, keyboard 257; exit 0).
 3. **Picture spacing across the dice and coin games.** DONE 2026-11-24: `node tools/ui/picture-gap.cjs` (committed with this section) measures the gap above and below the picture on every route that has one: 100 pictures at 390 px, none closer than 10 px to a neighbour. Above a picture: 10 px under the face-tab row (facepick, fivefaces, fourfaces, threefaces, twofaces and their boosts), 12 px under the game header (84 routes), 14 px under the dp-faces and rps-hands rows (doublepick, triplepick, rps and their boosts). Below: 10 px in most games; 18 px where a picture sits above a picks row (chuckaluck, sixsymbols, twodice and their boosts). Decision: the check is a minimum of 10 px, and the extra 2 to 8 px are the header and row spacing that the other screens share, so no CSS changed. Rejected: forcing exactly 10 px above every picture, which would move 79 screens for 2 px. A positive control (`--min 11`) fails with 95 pictures and exits 1.
 
-Review cursor: girls (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
+Review cursor: keno (moved by section 89 item 2; the section 45 cursor was `suithuntboost`)
 
 ## Section 46 backlog (2026-11-24: the phone lap from `suithuntboost`, the desktop lap after it, and the picture-gap check in the docs; take them in order)
 
@@ -817,6 +817,15 @@ Review cursor: girls (moved by section 89 item 2; the section 45 cursor was `sui
    mound) and the gap probe (23 pairs under 4 px) are read again after those lanes merge, and each count is written in the log. A new target under 44 px on a
    route the UI lane owns is fixed in `css/app.css`; one in a game's file is handed to its lane.
 
+## Section 125 backlog (2026-11-24: the phone review pass continues (cursor girls), and each fault it finds is fixed the same way as the last one; take them in order)
+
+1. **DONE 2026-11-24: Gem Rush 3D HD's plaque on one line at phone width.** The review lap from `girls` showed "GEM RUSH 3D HD" on two lines in its plaque
+   (75 px, against 47 px on Gem Rush 3D). Measured at 320, 390 and 1280 px: the HD title wraps at 320 and 390 px (14 characters against 11). Fix: the HD machine
+   gets `machine-gem-rush-hd` from `js/games/gem-hd.js` (a minimal change, the class hook from section 98), and `css/app.css` sets its logo to 0.78 of the base
+   size, capped at 5vw. After: one line at 320 (36 px), 390 (39 px) and 1280 px (60 px); the layout audit is clean on Gem Rush 3D and the HD machine.
+2. **Phone review pass, cursor `girls`.** The laps before it (from `gem3d`, `vaultrush` to `greed`, and `girls` to `scratch`) read clean apart from item 1. The
+   pass continues in six-screen laps from the cursor the lap prints; a fault is fixed in `css/app.css` or handed to the lane that owns the file.
+
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
 1. **Contrast after the new palette.** DONE 2026-11-24: clean on 448 screens at 390 and 1280 px on `main` (d7974b7). The first run
@@ -1404,6 +1413,10 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24 17:23 UTC: PAUSED at the owner's request ("pause until after reset"). Nothing in flight in the repo. Shipped: the phone review laps from gem3d to keno (cursor `keno`), Gem Rush 3D HD's plaque on one line (section 125). In flight: a phone review lap from `keno` (screenshots only, in the scratchpad; not yet read). Next when resumed: read that lap, record it with lapnote.py, continue the pass from the printed cursor; section 122 watch items on the next merges; the scheduled one-day wake-up (trig_0197mKjh3DxFeVYouyfYPJrs) reads the pause file first and deletes it only when the figure for the limit it names is below 98%.
+- 2026-11-24: 390 px review lap from scratch (keno, mines, minesboost, plinko, plinkoboost, scratchboost). Clean. Keno's number grid and pay pills, Mines' cells and the Plinko bins read at phone width; the Scratch Card Boost title sits on its own row under the back link (the decided wrap). No change. Review cursor is `keno`.
+- 2026-11-24: 390 px review lap from girls (boostdice, coinflip, gemhd, hilo, hiloboost, scratch). One fault, fixed in section 125: Gem Rush 3D HD's plaque wrapped to two lines at phone width; now one line at 320, 390 and 1280 px. The rest read clean. Review cursor is `scratch`.
+- 2026-11-24: Section 125 done: the review lap from girls found Gem Rush 3D HD's plaque wrapping at phone width; fixed like Vault Rush Boost (machine class, smaller logo); one line at 320, 390 and 1280 px.
 - 2026-11-24: 390 px review lap from greed (envy, girls, gluttony, lust, sloth, wrath). Clean. The seven sins screens read alike at phone width: plaque, reels, Spin and balance rows, and the caption lines. Review cursor is `girls`.
 - 2026-11-24: 390 px review lap from dice (greed, pride, slotsboost, vaultboost, crash, crashboost). Clean. Vault Rush Boost 3D's plaque is on one line (section 98); the slot cabinets and the Crash rows read at phone width. No change. Review cursor is `greed`.
 - 2026-11-24: 390 px review lap from letitride (dice, edgewalk, edgewalkboost, letitrideboost, roulette, rouletteboost). Clean. The roulette board and the Edge Walk position row read at phone width; the European Roulette Boost title breaks as Europe- an / Roulette Boost, balanced. No change. Review cursor is `dice`.

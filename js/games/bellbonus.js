@@ -15,6 +15,16 @@ const REEL = 'width:96px;height:96px;display:grid;place-items:center;border-radi
 const symImg = (name) => (name ? h('img', { src: `assets/symbols/${name === 'bell' ? 'bell-gold' : name}.svg`, alt: name, draggable: 'false', style: 'width:72%;height:72%' }) : h('span', { class: 'muted', text: '—' }));
 
 export function mount(root, ctx) {
+  return mountBellBonus(root, ctx, {
+    pays: PAY,
+    title: 'Bell Bonus',
+    subtitle: 'Free spin on three bells · 96.03% return',
+    hint: 'Three reels, one payline. Three bells pay nothing directly but give one free spin on the same reels; the free spin cannot trigger another. The return is 96.03% on average.',
+  });
+}
+
+/** Shared by Bell Bonus and its player-favored variant: the same reels and free spin, with the pays from . */
+export function mountBellBonus(root, ctx, { pays, title, subtitle, hint }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
@@ -29,10 +39,10 @@ export function mount(root, ctx) {
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
   const payRows = [
-    `Three sevens · ${PAY.seven}:1`,
-    `Three bars · ${PAY.bar}:1`,
-    `Three cherries · ${PAY.cherry}:1`,
-    `Cherry on the first reel · ${PAY.firstCherry}:1`,
+    `Three sevens · ${pays.seven}:1`,
+    `Three bars · ${pays.bar}:1`,
+    `Three cherries · ${pays.cherry}:1`,
+    `Cherry on the first reel · ${pays.firstCherry}:1`,
     'Three bells · free spin',
   ].map((text) => h('span', { class: 'ck-pay', text }));
 
@@ -79,14 +89,14 @@ export function mount(root, ctx) {
     message.textContent = 'Spinning…';
     let ret = 0;
     const row = await turn();
-    ret += returnFor(stake, row);
+    ret += returnFor(stake, row, pays);
     let freeNote = '';
     if (isBellTrigger(row)) {
       message.textContent = 'Three bells! Free spin…';
       sfx('bonus');
       await sleep(reducedMotion() ? 0 : 500);
       const free = await turn();
-      ret += returnFor(stake, free);
+      ret += returnFor(stake, free, pays);
       freeNote = ' Free spin included.';
     }
     if (ret > 0) store.payout(ret);
@@ -118,12 +128,12 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game bellbonus' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Bell Bonus' }), h('span', { class: 'muted small', text: 'Free spin on three bells · 96.03% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'bb-reels', style: 'display:flex;gap:12px;justify-content:center;margin:18px 0' }, reelCells),
       message,
       h('div', { class: 'ck-pays' }, payRows),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), spinBtn)),
-      h('p', { class: 'hint', text: 'Three reels, one payline. Three bells pay nothing directly but give one free spin on the same reels; the free spin cannot trigger another. The return is 96.03% on average.' }),
+      h('p', { class: 'hint', text: hint }),
     ),
   );
   return {
