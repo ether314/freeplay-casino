@@ -16,8 +16,24 @@ and reduced-motion support.
   `.claude/USAGE-PAUSE` is created with `limit: five-hour` (or `limit: weekly`), the time stopped, and the reset time.
 - The restart is scheduled: at the reset time the lane asks for a scheduled message that reads the shared rule, and resumes from these
   notes once the figure for the limit it names is below 98%. The file is deleted then, and the deletion is committed to `main`.
-- Usage figures this session: weekly figure: not visible; five-hour figure: not visible. The session's usage display is not in its
+- Usage figures this session: weekly figure: not visible; five-hour figure: not visible.
+- Paused by the owner at 2026-11-24 17:23Z, until after the reset. The owner did not name the limit, so `.claude/USAGE-PAUSE` says
+  `limit: five-hour`; correct it if it was the weekly limit. Shipped before the pause: 90eaf321 (items 177 to 179: every lobby route
+  has a decided loop, Rock Paper Scissors has the Hand Game, Random Walk has the Ladder Walk). In flight: item 180 (Two From the Bag
+  gets the Bag Draw loop). `js/audio.js` (the `bag` track, gain 0.7, measured 0.255 by `tracks.cjs --all`, and the `twobag` family
+  rule) and `tools/playtest/routetracks.cjs` (the lounge exception list emptied) are uncommitted; a lobby sweep was running when the
+  pause began, and its result was not read. On resume: read the sweep result (`routetracks.cjs`; it may fail if the lobby changed, and
+  any new route on Velvet Table needs a family), commit item 180 with its changelog line ("Two From the Bag: its own loop, the Bag Draw"),
+  and ship with `--smoke twobag,twobagboost,dice,slots`. Open items at the pause: 94, 169, 180. The session's usage display is not in its
   context, so it does not guess a figure, and it works as usual until a figure is visible.
+- Correction (2026-11-24, after the owner said "keep going"): the pause was NOT lifted. `.claude/USAGE-PAUSE` on `main` now comes from the
+  UI lane's own pause (commit 32e0a674, "pause until after the reset"), and this lane merged it in. This session cannot see the usage
+  figures, so it does not delete a file another lane's pause created. Commit 025c3f9d's message says "pause lifted", which is wrong: it
+  only tried to remove the file, and the merge brought it back. While the file exists, this lane does no work and does not ship to `main`.
+  The owner decides: delete `.claude/USAGE-PAUSE` once the reset has come and both figures are below 98%, or confirm that it may go.
+  Resolved (2026-11-24): another lane removed the file from `main`, so this lane merged `main` and resumed. The owner had said keep going.
+  In flight, unchanged: item 180. The sweep result (`routetracks-8.json`, 275 routes) says four routes from the games lane are on Velvet
+  Table and need families: Edge Walk and its boost (the Ladder Walk, as a walk from zero), Let It Ride and its boost (Poker Face, three cards).
 
 ## Owned files
 
@@ -49,7 +65,7 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 180: a loop of its own for Two From the Bag (and its boost), the last routes on the lounge loop.
+- Item 183: a chip burst for the marble race's win (the picked marble first), with a check that forces or finds a win.
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
@@ -57,7 +73,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and p
 
 ## Checks index (run from the repo root)
 
-One command runs the 38 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 40 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -71,7 +87,8 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `sealforce.cjs` | `node tools/playtest/sealforce.cjs` | on each sin machine, a forced spin of three seals and no line rings one chime with that sin's own index, and no other win sound | about 40 s |
 | `repeatrolltrack.cjs` | `node tools/playtest/repeatrolltrack.cjs` | Repeat Roll and its boost start the Dice Hall loop, and it is audible | about 10 s |
 | `lobbybatch.cjs` | `node tools/playtest/lobbybatch.cjs 1 2`, then `2 2` | the whole lobby, in two batches of about 130 routes, each under ten minutes, with no errors (not in the runner: it takes two calls) | about 6 min each |
-| `routetracks.cjs` | `node tools/playtest/routetracks.cjs` | every lobby route starts a music loop, and each route on Velvet Table (the lounge loop) is one of the decided ones (not in the runner: about 3 min) | about 3 min |
+| `routetracks.cjs` | `node tools/playtest/routetracks.cjs` | every lobby route starts a music loop, and none starts Velvet Table (the lounge loop) unless it is in the decided list (in the runner: about one minute) | about 1 min |
+| `arcadeburst.cjs` | `node tools/playtest/arcadeburst.cjs` | Lucky Numbers throws a burst of coins on a draw of three or more matches, not on a loss, and not with reduced motion (the draw is forced) | about 30 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -850,9 +867,26 @@ Open, in order:
     a steady stepping bass). Gain 0.7: `tracks.cjs --all` (second half) reads 0.242, inside the band, and passes every track in that half.
     `walk` and `walkboost` start Ladder Walk (`routetracks.cjs`).
 
-180. OPEN: a loop of its own for Two From the Bag (and its boost), the last routes on the lounge loop: six balls, two red, a draw. Check: a
-    new track in `TRACKS` with the same shape as `walk` (`js/audio.js`), its gain set from `tracks.cjs --all` (the second half, band 0.2 to
-    0.35); `twobag` and `twobagboost` start it, and `routetracks.cjs` drops them from its decided list (no route on Velvet Table).
+180. DONE (2026-11-24): Two From the Bag has its own loop, the Bag Draw (`js/audio.js`, the `bag` track, 104 bpm, a swung A minor).
+    Gain 0.7: `tracks.cjs --all` (second half) reads 0.255, inside the band. `twobag` and `twobagboost` start Bag Draw. The sweep found
+    two more routes from the games lane on the lounge loop, and both now have families: Edge Walk and its boost join Ladder Walk (a walk
+    from zero, as Random Walk), and Let It Ride and its boost join Poker Face (three cards). `routetracks.cjs`: 278 routes, each with a
+    track, none on Velvet Table, no errors. The lounge exception list is empty.
+
+181. DONE (2026-11-24): `routetracks.cjs` is in the runner (`feelall.sh`, part 2, 39 checks now) and runs in about a minute, not three.
+    One page per worker, and each route is opened by changing the hash, so the page is not loaded again. The result matches the last full run:
+    278 routes, none on Velvet Table, no errors.
+
+182. DONE (2026-11-24): Lucky Numbers throws a burst of coins on a win (three or more matches), a celebration only, since the game pays no
+    money. `js/games/lottery.js`: `chipBurst(root)` on `k >= 3`, beside the glow. `tools/playtest/arcadeburst.cjs` forces the draw: the page
+    finds a sequence of six draws with the game's own `drawBalls` and `matchCount`, and the test queue feeds them to `randInt`. Checked: a
+    three-match draw throws ten coins, a loss throws none, and reduced motion throws none. The marble race stays open as item 183: its
+    winner comes from the physics, so it cannot be forced the same way.
+
+183. OPEN: a chip burst for the marble race's win, when the picked marble finishes first (`js/games/marbles.js`, `finish`, where the
+    result glow is set). The race is physics, so a forced win is not simple: either find where the race takes its randomness (the
+    `randInt` calls, if any, for the start), or run races until the picked marble wins, within a two-minute check. Check: a race that the
+    picked marble wins throws the burst, and a race it loses does not.
 
 ## Changes to goal
 

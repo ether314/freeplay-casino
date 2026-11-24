@@ -1041,6 +1041,23 @@ const scenarios = {
     t.check('the next result does not repeat it', out.second === '', JSON.stringify(out));
   },
 
+  async memorypill(t) {
+    // Gem Pairs' pill names its attempts: a best of 120 is 8 attempts; a best of 100 is 13.
+    const page = await t.page({ seed: { arcade: { best: { memory: 120 }, plays: 1, counts: { memory: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/');
+    const pill = ((await page.locator('a.tile[href="#/memory"] .tile-best').textContent()) || '').trim();
+    t.check('a 120 best on Gem Pairs names 8 attempts', pill === 'Best 120 · 8 attempts', pill);
+  },
+
+  async stackpill(t) {
+    // Stack Tower's best pill names its unit: a best of 12 reads "Best 12 slabs"; Whack-a-Gem keeps "Best 42".
+    const page = await t.page({ seed: { arcade: { best: { stack: 12, whack: 42 }, plays: 2, counts: { stack: 1, whack: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/');
+    const pill = async (id) => ((await page.locator(`a.tile[href="#/${id}"] .tile-best`).textContent()) || '').trim();
+    t.check('Stack Tower\'s pill names its slabs', (await pill('stack')) === 'Best 12 slabs', await pill('stack'));
+    t.check('Whack-a-Gem still shows "Best 42"', (await pill('whack')) === 'Best 42', await pill('whack'));
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1089,7 +1106,7 @@ const scenarios = {
     let from = 0; // the first gem lights as soon as Start is clicked, so round 1 counts from zero
     for (let round = 1; round <= 8 && perfect; round++) {
       const shown = await watchRound(page, from, round);
-      if (round === 2) t.check('the Time stat names round 2 of 8 while it is watched', ((await page.locator('.mg-time').textContent()) || '').trim() === 'Round 2 of 8', await page.locator('.mg-time').textContent());
+      if (round === 2) t.check('the Time stat names round 2 of 8 while it is watched', ((await page.locator('.mg-time').textContent()) || '').trim() === '2 of 8', await page.locator('.mg-time').textContent());
       if (round === 2) t.check('the Score stat names the target: 1 of 204 after one round', ((await page.locator('.mg-score').textContent()) || '').trim() === '1 of 204', await page.locator('.mg-score').textContent());
       const prefixOk = JSON.stringify(shown.slice(0, round - 1)) === JSON.stringify(sequence);
       t.check(`round ${round} shows ${round} gems in order`, shown.length === round && prefixOk, JSON.stringify(shown));
@@ -1141,7 +1158,7 @@ const scenarios = {
     // 2. A real game: five swings, each tapped at a different moment. The gauge records where each one stopped, and the
     //    points must match the scoring function at that position, swing by swing.
     await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
-    t.check('the Time stat names swing 1 of 5 once the game starts', ((await page.locator('.mg-time').textContent()) || '').trim() === 'Swing 1 of 5', await page.locator('.mg-time').textContent());
+    t.check('the Time stat names swing 1 of 5 once the game starts', ((await page.locator('.mg-time').textContent()) || '').trim() === '1 of 5', await page.locator('.mg-time').textContent());
     t.check('the Score stat names the target: 0 of 150', ((await page.locator('.mg-score').textContent()) || '').trim() === '0 of 150', await page.locator('.mg-score').textContent());
     let total = 0;
     const stops = [];
@@ -1964,7 +1981,7 @@ const scenarios = {
     await cards.nth(0).click();
     await cards.nth(other).click();
     await page.waitForTimeout(1200);
-    t.check('one wrong pair shows "1 attempt" in the Time stat', ((await page.locator('.mg-time').textContent()) || '').trim() === '1 attempt', await page.locator('.mg-time').textContent());
+    t.check('one wrong pair shows "1 attempt" in the Time stat', ((await page.locator('.mg-time').textContent()) || '').trim() === '1', await page.locator('.mg-time').textContent());
     t.check('the board has no extra attempts line', (await page.locator('.gp-attempts').count()) === 0);
     t.check('the Score stat names the top: 120 of 120 at the start', ((await page.locator('.mg-score').textContent()) || '').trim() === '120 of 120', await page.locator('.mg-score').textContent());
   },
@@ -1983,7 +2000,8 @@ const scenarios = {
     await page.waitForFunction(() => /ms/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 3000 }).catch(() => {});
     await page.waitForTimeout(1200);
     t.check('after one timed tap the next round is named', /^Round 2 of 5\. Wait for green/.test((await label()) || ''), await label());
-    t.check('the Time stat names round 2 of 5', ((await page.locator('.mg-time').textContent()) || '').trim() === 'Round 2 of 5', await page.locator('.mg-time').textContent());
+    // The stat's label now says "Round" (the UI lane's timeLabel), so the value reads "2 of 5".
+    t.check('the Time stat names round 2 of 5', ((await page.locator('.mg-time').textContent()) || '').trim() === '2 of 5', await page.locator('.mg-time').textContent());
   },
 
   async stackbest(t) {
@@ -2066,12 +2084,12 @@ const scenarios = {
     // Dig's and Lockpick's Time stat names what is left: after one dig, "11 digs left"; after one guess, "9 guesses left".
     const dig = await t.page();
     await open(dig, t.base, '#/dig');
-    t.check('the dig game starts with 12 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '12 digs left', await dig.locator('.mg-time').textContent());
+    t.check('the dig game starts with 12 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '12', await dig.locator('.mg-time').textContent());
     await dig.locator('.mg-overlay button', { hasText: 'Start' }).click();
     t.check('the Score stat names the target: 0 of 90', ((await dig.locator('.mg-score').textContent()) || '').trim() === '0 of 90', await dig.locator('.mg-score').textContent());
     await dig.locator('.gd-cell:not([disabled])').first().click();
     await dig.waitForTimeout(150);
-    t.check('after one dig the Time stat reads 11 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '11 digs left', await dig.locator('.mg-time').textContent());
+    t.check('after one dig the Time stat reads 11 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '11', await dig.locator('.mg-time').textContent());
     const lock = await t.page();
     await open(lock, t.base, '#/lockpick');
     await lock.locator('.mg-overlay button', { hasText: 'Start' }).click();

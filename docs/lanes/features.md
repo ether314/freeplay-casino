@@ -63,18 +63,9 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
-- [ ] **Achievement table check.** Every achievement has a unique id, a non-negative XP, a `test` that returns a boolean on a
-      fresh state, and belongs to exactly one group in `GROUPS`. Check: `progress-check.cjs` reads `ACHIEVEMENTS` and `GROUPS`
-      from `js/features/achievements.js` (if that module loads in Node; if not, the check says so and the item moves to Blocked).
-      No screen change.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
-- [ ] **The pick note on Gem Pairs' and Quick Draw's results.** Their result lines add `pickNote(r)` from `js/minigames/frame.js`,
-      as Stack Tower's does. Check: with the clock set to a day Gem Pairs is the pick, a perfect run's result reads "Today's
-      pick: +10 XP."; the same for Quick Draw on its day.
-- [ ] **The pick note on the remaining results.** Whack-a-Gem, Gem Catch, Gem Echo, Gem Dig, High Striker and Lockpick add
-      `pickNote(r)` to their result lines. Check: Gem Echo's result on its pick day names the bonus (a perfect game is quick to play).
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -131,6 +122,10 @@ Each item is one cycle and names the check that proves it.
 
 ## Blocked
 
+- 2026-11-24, state of the backlog: no open item can be built without a screen change. The pure-logic checks in
+  `tools/playtest/progress-check.cjs` (37 checks) cover the save, the rewards, the self-limits, the weekly and pick tables,
+  and the achievement and level tables. Every item left (Hard field, the two pick notes, the remaining pick notes) changes a
+  game screen and waits on the layout audit below. The next step is the audit, from a session where it is allowed.
 - Layout audit (`node tools/ui/audit.cjs`): refused permission by the auto-mode classifier in this session (2026-11-24),
   so no change that alters a screen can be checked here. Every remaining backlog item except the recurring smoke run
   changes a screen. Unblock: run the audit from a session where it is allowed (or grant the Bash permission), then ship
@@ -146,6 +141,11 @@ Each item is one cycle and names the check that proves it.
   (b) keep the inline line and drop the sort.
 
 ## Whole-lobby runs
+
+- 2026-11-24 about 20:00 UTC (features lane, on `main` at a93b425, after the store changes in this session): 279 routes,
+  no page errors, exit 0 under `SMOKE_STRICT=1`, 12 routes at once, run in the background with `PROGRESS` in the scratchpad.
+  58 routes registered no clicks (the smoke script finds no action button on them). The `GAMES=all` run reads every tile, so
+  the count includes the lobby root. Recorded under the recurring item; the item stays open.
 
 - 2026-11-24: text-overlap sweep of the lobby and all 267 routes at 320 px (`tools/playtest/text-overlap.cjs`): 0 overlapping
   pairs, 15,861 text boxes measured. No fix was needed.
@@ -171,6 +171,20 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Gem Pairs attempts on the pill: a 120 best reads "Best 120 · 8 attempts" on the lobby and "120 points (8 attempts)" on the table (`bestNote` in `js/features/arcade.js`). Checked by `features.cjs` (memorypill)
+- The pick bonus on every result, once: the shared frame's line (`js/minigames/frame.js`); Stack Tower's duplicate note is removed. Checked by `features.cjs` (pickoverlay, and the Stack Tower pick check reads the bonus paragraph once)
+- Week calendar check (no game change): `progress-check.cjs` (37 checks, all passing). For every day of 2026, `weekStart` is a
+  Monday, `daysLeftInWeek` counts 7 on a Monday down to 1 on a Sunday, and `nextWeekStart` is seven days after `weekStart`.
+  Proved on purpose: starting weeks on Sunday failed the check (36 of 37). `weekly.js` was restored from git.
+- Level title and pick list checks (no game change, shipped with the week item's commit): `progress-check.cjs` (36 checks, all
+  passing). Every level from 1 to 60 has a title, and the thresholds rise from level 1. Every pick game is an arcade game with a
+  name and a blurb. Proved on purpose: a title threshold moved from 1 to 2 failed the level check; a pick game renamed out of the
+  arcade list failed the pick check (35 of 36 each). The files were restored from git.
+- Achievement table check (no game change): `progress-check.cjs` (34 checks, all passing). Every achievement has a unique id, a
+  whole XP of zero or more, a `test` that returns a boolean on a fresh save, and a group (`groupOf` is never `Other`).
+  `achievements.js` imports `ui.js`, which reads the DOM when it loads, so the check gives Node a minimal `document` stub; nothing
+  draws. Proved on purpose: sending every achievement to `Other` failed the check (33 of 34). `achievements.js` was restored
+  from git.
 - Daily challenge and settings checks (no game change): `progress-check.cjs` (33 checks, all passing). The daily challenge is
   ready at ten rounds in one day and pays its XP once a day. The Arcade sort and the mini-game settings survive a reload, and an
   invalid value is dropped on load. Proved on purpose: a challenge with no round count failed (32 of 33), and a settings value

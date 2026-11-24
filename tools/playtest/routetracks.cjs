@@ -10,12 +10,9 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
 const JOBS = Number(process.env.ROUTE_JOBS || 8);
 const LOUNGE = 'Velvet Table';
-// the routes that may stay on the lounge loop, each with its reason (item 177). A route that starts Velvet Table and is not here fails
-// the sweep, so a new route must get a family or be added here with its reason.
-const DECIDED_LOUNGE = {
-  twobag: 'Two From the Bag: a draw of six balls, not coins, dice or cards; no family fits a table draw',
-  twobagboost: 'the boost of Two From the Bag',
-};
+// the routes that may stay on the lounge loop, each with its reason (item 177). None now (items 177 to 180 gave every route a loop):
+// a route that starts Velvet Table fails the sweep, so a new route must get a family or be added here with its reason.
+const DECIDED_LOUNGE = {};
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
@@ -34,28 +31,30 @@ server.listen(0, '127.0.0.1', async () => {
     const ids = await lobby.$$eval('a.tile', (els) => [...new Set(els.map((e) => (e.getAttribute('href') || '').replace(/^#\//, '')).filter(Boolean))]);
     await lobby.close();
     const queue = [...ids];
+    // one page per worker: each route is opened by changing the hash (the app's own router), not by loading the page again
     const worker = async () => {
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      page.on('pageerror', (e) => report.errors.push('pageerror: ' + e.message));
+      await page.goto(base + '#/lobby', { waitUntil: 'load' });
+      await page.waitForTimeout(500);
       while (queue.length) {
         const id = queue.shift();
-        const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-        page.on('pageerror', (e) => report.errors.push(id + ': ' + e.message));
         try {
-          await page.goto(base + '#/' + id, { waitUntil: 'load' });
-          await page.waitForTimeout(900);
-          report.routes[id] = await page.evaluate(async () => {
+          report.routes[id] = await page.evaluate(async (route) => {
             const A = await import('/js/audio.js');
-            // a fresh page has music off and no loop running: turn it on, as tracks.cjs does, then read the loop that starts
+            const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+            location.hash = '#/' + route;
+            // a fresh page has music off and no loop running: turn it on, as tracks.cjs does, then read the loop the route started
             A.setMusic(true);
-            await new Promise((r) => setTimeout(r, 400));
+            await wait(700);
             return A.getState().track;
-          });
+          }, id);
         } catch (e) {
           report.errors.push(id + ': ' + e.message.split('\n')[0]);
           report.routes[id] = null;
-        } finally {
-          await page.close();
         }
       }
+      await page.close();
     };
     await Promise.all(Array.from({ length: Math.min(JOBS, queue.length) }, worker));
     const byTrack = {};
