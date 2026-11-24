@@ -8,6 +8,8 @@ Done when each new game plays in the lobby and its simulator output matches the 
 
 ## Done
 
+LANE STOPPED ON PURPOSE (owner request, after the Stop hook kept re-prompting with nothing unblocked): this checkout has an untracked `.claude/STOP` file, the off switch that `tools/lane-keepalive.sh` documents. It is not committed, so it stops only this session. To run the lane again, delete `.claude/STOP` in this checkout. The next family and the art pictures are still open (see the backlog).
+
 weekly figure: not visible (this session shows no usage display; working as usual, 2026-11-24).
 5-hour figure: not visible (same session; working as usual). The 5-hour rule is in docs/lanes/README.md, section "Usage limits: stop at 98%".
 
