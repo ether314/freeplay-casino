@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: Gem Rush's WIN counter has a gold glow
+
+- The WIN counter sits on a soft gold halo, brightest behind the amount and fading to nothing at its edges, rendered in Blender (`tools/assets/gemrush-glow.py`, `assets/machine/glow-ring.png`). The amount stays readable at phone width.
+- Change: `tools/assets/gemrush-glow.py` and `assets/machine/glow-ring.png` (new), `css/scene.css` (the WIN cell's background), `tools/playtest/gem-rush-machine.cjs` (a check on the glow). Cross-lane, as the owner asked. The math is unchanged.
+- Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots` is clean; the contrast audit is clean across 436 screens. A person should look (see `REVIEW.md`).
+
 ## Art lane: Gem Rush's win coin is a rendered gold coin with a ruby
 
 - The coins that fly from a win to the WIN counter are now a gold coin with a bevelled rim and a ruby in its face, rendered in Blender (`tools/assets/gemrush-coin.py`, `assets/machine/coin-gold.png`). They replace the flat lobby coin.
