@@ -26,7 +26,9 @@ export function mount(root, ctx) {
   fr.board.setAttribute('role', 'application');
   fr.board.setAttribute('aria-label', 'Tower: press Space or tap to drop a slab');
   fr.board.append(tower);
-  fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
+  // The best in slabs, as the Arcade table names it: "10 slabs".
+  const slabs = (n) => `${n} ${n === 1 ? 'slab' : 'slabs'}`;
+  fr.best.textContent = slabs(store.getState().arcade.best[ID] ?? 0);
   fr.time.textContent = '';
 
   let blocks = [];
@@ -128,7 +130,7 @@ export function mount(root, ctx) {
     const r = store.recordArcade(ID, score, xp);
     cue.finish(score > 0);
     if (r.newBest && score > 0) cue.best();
-    fr.best.textContent = String(r.best);
+    fr.best.textContent = slabs(r.best);
     const heading = r.newBest && score > 0 ? newBestHeading(r, score) : 'The tower fell';
     timers.push(
       setTimeout(() => {

@@ -710,8 +710,8 @@ Open, in order:
     item 111 (none), or each new one is named and fixed or listed under Blocked.
 152. OPEN: the whole lobby through the smoke test after this section. `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1` in five batches (the same ids as
     151). Check: no page or console error on any route; the count is written into "Smoke runs".
-153. OPEN: both halves of the loudness guard after the gain changes (Pattern Dice, Lobby Groove). Run `TRACKS_PART=1` and `TRACKS_PART=2` with
-    `tools/playtest/tracks.cjs --all`. Check: both exit 0, and the 28 loops are each in the band (0.2 to 0.35, the lobby reported only).
+153. DONE (2026-11-23): both halves of the loudness guard after the gain changes. `TRACKS_PART=1` (14 loops) and `TRACKS_PART=2` (14 loops) both exit 0:
+    every loop is in the band (0.216 for Velvet Table to 0.333 for Wheel Spin; the lobby 0.291, reported only).
 
 ## Changes to goal
 
