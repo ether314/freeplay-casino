@@ -52,10 +52,16 @@ Each item is one cycle and names the check that proves it.
       games played and the unplayed filter on it says "7 of 9 mini-games".
 - [ ] **First-play bonus on unplayed rows.** An unplayed game's row says what its first play pays ("First play: +15 XP").
       Check: a new player's catch row shows "First play: +15 XP"; a played game's row shows no such line.
+- [ ] **Average of the Last five on the Arcade table.** The Last five cell gives the average of the recent scores after the
+      list: "20 · 30 · 40 · 50 · 99 (avg 48)". Check: seeded `arcade.recent.whack` of those five shows "(avg 48)"; an unplayed game shows "No scores yet".
 - [ ] **Next level in the level-up toast.** The level-up toast says how much XP the next level needs: "Level 3 · Regular.
       75 XP to level 4". Check: a seeded XP that crosses into level 3 shows the toast with "XP to level 4".
 - [ ] **Average XP per chest on the Progress page.** The chest block gives the average: "Chests have paid 96 XP, 32 a chest."
       Check: seeded `stats.chestXp` of 96 with three chests shows that line; none shows nothing.
+- [ ] **Arcade table sort by this week's plays.** A "This week" heading sorts the rows by this week's plays. Check: seeded week plays
+      of 4 for stack and 1 for whack put Stack Tower first after one click, and Whack-a-Gem first after the second.
+- [ ] **Progress page shows the arcade plays total.** The Progress page's arcade table gets a total row: "All games: 9 plays".
+      Check: seeded counts summing to 9 show that total line; none shows "All games: 0 plays".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -118,6 +124,8 @@ Nothing is blocked.
 - Average of the last five: the Last five cell ends "(avg 30)", the rounded average (`recentText` in
   `js/features/arcade.js`). Checked by `features.cjs` (arcadehistory, lastfiveempty, lastfivenewest, clearrecent). Full
   check: 426 checks pass after this change.
+- First-play bonus on unplayed rows: an unplayed Arcade row reads "First play: +15 XP" under its count (`js/features/arcade.js`).
+  Checked by `features.cjs` (firstplayrow)
 - Lockpick's best with its guesses: "80 (3 guesses)" in the header (`js/minigames/lockpick.js`). Checked by
   `features.cjs` (lockpicklabel) and the layout audit (clean, 252 game screens and the lobby). Full check: 425 checks pass.
 - Quick Draw's best with its average: "515 (about 85 ms)" in the header (`js/minigames/reaction.js`). Checked by

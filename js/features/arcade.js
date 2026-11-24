@@ -122,7 +122,7 @@ export function mount(root) {
     const tr = h('tr', { 'data-id': g.id, class: g.id === pick.id ? 'arcade-suggested' : null },
       h('td', {}, h('a', { href: '#/' + g.id, text: g.name }), g.id === dailyPickId(store.today()) ? h('span', { class: 'arcade-pick-tag', text: "Today's pick" }) : null, h('div', { class: 'muted small', text: g.blurb })),
       h('td', { class: 'num' }, h('span', { text: best == null ? 'Not played' : `${best} ${g.unit}${bestNote(g.id, best)}` }), PERFECT_SCORE[g.id] ? h('div', { class: 'muted small arcade-perfect', text: `Perfect score ${PERFECT_SCORE[g.id]}` }) : null),
-      h('td', { class: 'num' }, h('span', { text: String(counts[g.id] || 0) }), st.arcade.lastPlayed?.[g.id] ? h('div', { class: 'muted small arcade-last', text: lastPlayedLabel(st.arcade.lastPlayed[g.id]) }) : null, (st.week?.plays?.[g.id] || 0) > 0 ? h('div', { class: 'muted small arcade-week', text: `${st.week.plays[g.id]} this week` }) : null),
+      h('td', { class: 'num' }, h('span', { text: String(counts[g.id] || 0) }), !(counts[g.id] > 0) ? h('div', { class: 'muted small arcade-first', text: `First play: +${store.FIRST_PLAY_XP} XP` }) : null, st.arcade.lastPlayed?.[g.id] ? h('div', { class: 'muted small arcade-last', text: lastPlayedLabel(st.arcade.lastPlayed[g.id]) }) : null, (st.week?.plays?.[g.id] || 0) > 0 ? h('div', { class: 'muted small arcade-week', text: `${st.week.plays[g.id]} this week` }) : null),
       h('td', { class: 'num pg-recent', text: recentText(st.arcade.recent?.[g.id] || []) }));
     byId[g.id] = tr;
     return tr;

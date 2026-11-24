@@ -408,7 +408,7 @@ const scenarios = {
     const rows = await page.locator('.pg-arcade tbody tr').evaluateAll((trs) => trs.map((tr) => ({ id: tr.dataset.id, best: tr.children[1].textContent.trim(), plays: tr.children[2].textContent.trim() })));
     const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
     t.check('whack shows its best and plays', byId.whack && byId.whack.best === '42 points' && byId.whack.plays === '5', JSON.stringify(byId.whack));
-    t.check('an unplayed game says so, with 0 plays', byId.reaction && byId.reaction.best === 'Not played' && byId.reaction.plays === '0', JSON.stringify(byId.reaction));
+    t.check('an unplayed game says so, with 0 plays', byId.reaction && byId.reaction.best === 'Not played' && byId.reaction.plays.startsWith('0'), JSON.stringify(byId.reaction));
     t.check('every mini-game is listed', rows.length === 9);
     await page.locator('.arcade-next a').click();
     await page.waitForTimeout(400);
@@ -911,6 +911,15 @@ const scenarios = {
     await open(page, t.base, '#/arcade');
     const cell = ((await page.locator('tr[data-id="whack"] td.pg-recent').textContent()) || '').trim();
     t.check('the newest score comes first, then the rounded average', cell === '4 · 9 (avg 7)', cell);
+  },
+
+  async firstplayrow(t) {
+    // An unplayed game's row says what its first play pays; a played game's row does not.
+    const page = await t.page({ seed: { arcade: { best: { whack: 9 }, plays: 1, counts: { whack: 1 }, recent: {}, xp: 0 } } });
+    await open(page, t.base, '#/arcade');
+    const first = (id) => page.locator(`tr[data-id="${id}"] .arcade-first`);
+    t.check('an unplayed game says its first play pays 15 XP', ((await first('catch').textContent()) || '').trim() === 'First play: +15 XP', await first('catch').textContent().catch(() => 'missing'));
+    t.check('a played game says nothing about a first play', (await first('whack').count()) === 0);
   },
 
   async variety(t) {
