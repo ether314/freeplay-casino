@@ -161,6 +161,7 @@ import * as twoReelBoost from './games/tworeel-boost.js';
 import * as neighbour from './games/neighbour.js';
 import * as neighbourBoost from './games/neighbour-boost.js';
 import * as allDifferent from './games/alldiff.js';
+import * as allDifferentBoost from './games/alldiff-boost.js';
 import * as redFive from './games/redfive.js';
 import * as faceCards from './games/faces.js';
 import * as redFiveBoost from './games/redfive-boost.js';
@@ -314,6 +315,7 @@ const GAMES = [
   { id: 'neighbour', name: 'Neighbour Dice', cat: 'table', blurb: 'Two dice · faces one apart win 2.46× · 96% return', mod: neighbour, art: lobby.artNeighbour },
   { id: 'neighbourboost', name: 'Neighbour Dice Boost', cat: 'bonus', blurb: 'Player-favored · two dice · faces one apart · 102% return', mod: neighbourBoost, art: lobby.artNeighbour },
   { id: 'alldiff', name: 'All Different', cat: 'table', blurb: 'Three dice · three different faces win 0.73× · 96% return', mod: allDifferent, art: lobby.artAllDiff },
+  { id: 'alldiffboost', name: 'All Different Boost', cat: 'bonus', blurb: 'Player-favored · three dice · three different faces pay 0.84× · 102% return', mod: allDifferentBoost, art: lobby.artAllDiff },
   { id: 'redfive', name: 'Red Five', cat: 'table', blurb: 'Five cards · four or five reds pay · 96% return', mod: redFive, art: lobby.artRedFive },
   { id: 'faces', name: 'Face Cards', cat: 'table', blurb: 'Three cards · two or three faces pay · 96% return', mod: faceCards, art: lobby.artFaces },
   { id: 'redfiveboost', name: 'Red Five Boost', cat: 'bonus', blurb: 'Player-favoured · five cards · about 102% return', mod: redFiveBoost, art: lobby.artRedFive },
@@ -459,12 +461,12 @@ const GAMES = [
   { id: 'whack', name: 'Whack-a-Gem', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · 30 seconds · points and XP only', mod: whack, art: whack.art },
   { id: 'stack', name: 'Stack Tower', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stack the slabs · points and XP only', mod: stack, art: stack.art },
   { id: 'reaction', name: 'Quick Draw', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · tap on green · five rounds · points and XP only', mod: reaction, art: reaction.art },
-  { id: 'catch', name: 'Gem Catch', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · slide the basket · three lives · points and XP only', mod: gemCatch, art: gemCatch.art },
-  { id: 'echo', name: 'Gem Echo', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · repeat the gems, one more each round · points and XP only', mod: gemEcho, art: gemEcho.art },
+  { id: 'catch', name: 'Gem Catch', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · catch the gems · points and XP only', mod: gemCatch, art: gemCatch.art },
+  { id: 'echo', name: 'Gem Echo', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · repeat the gems · points and XP only', mod: gemEcho, art: gemEcho.art },
   { id: 'strike', name: 'High Striker', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · stop the marker near the middle · five swings', mod: strike, art: strike.art },
-  { id: 'lockpick', name: 'Lockpick', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · crack the three-digit code in ten guesses · points and XP only', mod: lockpick, art: lockpick.art },
-  { id: 'dig', name: 'Gem Dig', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · dig three hidden gems in twelve digs · points and XP only', mod: gemDig, art: gemDig.art },
-  { id: 'memory', name: 'Gem Pairs', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · find the pairs in few attempts · points and XP only', mod: memory, art: memory.art },
+  { id: 'lockpick', name: 'Lockpick', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · crack the code · points and XP only', mod: lockpick, art: lockpick.art },
+  { id: 'dig', name: 'Gem Dig', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · dig for three gems · points and XP only', mod: gemDig, art: gemDig.art },
+  { id: 'memory', name: 'Gem Pairs', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · find the pairs · points and XP only', mod: memory, art: memory.art },
 ];
 
 const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', dice: 'lounge', crash: 'gem', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault', hilo: 'lounge', scratch: 'vault', plinko: 'gem', mines: 'lounge', keno: 'gem', slotsboost: 'gem', vaultboost: 'vault' };
@@ -568,6 +570,7 @@ TRACK_FOR.tworeelboost = 'gem';
 TRACK_FOR.neighbour = 'lounge';
 TRACK_FOR.neighbourboost = 'lounge';
 TRACK_FOR.alldiff = 'lounge';
+TRACK_FOR.alldiffboost = 'lounge';
 TRACK_FOR.redfive = 'lounge';
 TRACK_FOR.faces = 'lounge';
 TRACK_FOR.redfiveboost = 'lounge';

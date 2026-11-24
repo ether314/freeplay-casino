@@ -26,7 +26,7 @@ server.listen(0, '127.0.0.1', async () => {
       for (let i = 0; i < 12; i++) {
         await page.locator('button', { hasText: /^\s*Clear\s*$/ }).first().click({ timeout: 1500 }).catch(() => {});
         await page.locator('.chip.c100').first().click({ timeout: 1500 }).catch(() => {});
-        await page.locator('button', { hasText: /^\s*(Deal|Play)\s*$/ }).first().click({ timeout: 1500 }).catch(() => {});
+        await page.locator('button', { hasText: /^\s*(Deal|Play|Roll)\s*$/ }).first().click({ timeout: 1500 }).catch(() => {});
         await page.waitForTimeout(1500);
         msgs.push(((await page.locator('.dice-message').first().textContent().catch(() => '')) || '').slice(0, 80));
       }
