@@ -56,6 +56,8 @@ Each item is one cycle and names the check that proves it.
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
+- Last five, empty and clear recent scores: `main` shipped both while this lane had "No scores yet" in progress. The
+  cell text is the same on both sides, and there is one `lastfiveempty` scenario (main's), so the duplicate check is gone.
 - Checks that read XP totals must not depend on today's date. The daily pick changes every day and pays 10 XP, so a check
   that plays a fixed game broke on 2026-11-24, when that game became the pick. The scenarios now use `plainGames()`, the
   games that are not today's pick; a check that fails only on some dates is a bug in the check.

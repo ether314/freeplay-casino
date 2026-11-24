@@ -184,6 +184,26 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
     const burst = await page.$$eval('.machine-gem-rush .strip img[data-sym="star"]', (imgs) => imgs.filter((i) => (i.getAttribute('src') || '').includes('star-burst')).length);
     check(burst > 0, `a winning star shows the burst (${burst} cells)`);
+    // 2g. the paying gems: four cherries (rubies, which pay from four up) and three diamonds across the middle line pay, and the winning cells show their halo
+    for (const [sym, pic, drums] of [['cherry', 'ruby-halo', 4], ['diamond', 'diamond-halo', 3], ['lemon', 'topaz-halo', 4], ['grape', 'amethyst-halo', 3], ['bell', 'emerald-halo', 3], ['bar', 'bars-halo', 3]]) {
+      const gemStops = await page.evaluate(async ([symbol, n]) => {
+        const m = await import('/js/games/slots-math.js');
+        const s = Array.from({ length: n }, (_, r) => {
+          for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === symbol) return k;
+          return -1;
+        });
+        const queue = [...s, 0, 0];
+        const orig = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+        return s;
+      }, [sym, drums]);
+      check(gemStops.every((k) => k >= 0), `${drums} of the ${sym} symbol can be lined up on the middle line (stops ${gemStops.join(', ')})`);
+      await page.click('.machine-gem-rush .btn-spin');
+      await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
+      const haloCells = await page.$$eval(`.machine-gem-rush .strip img[data-sym="${sym}"]`, (imgs, p) => imgs.filter((i) => (i.getAttribute('src') || '').includes(p)).length, pic);
+      check(haloCells > 0, `a winning ${sym} shows its halo (${pic}, ${haloCells} cells)`);
+    }
+
     // 2c. music: Gem Rush picks one of its five tunes each time it opens; other games keep theirs
     const tunes = await page.evaluate(async () => {
       const a = await import('/js/audio.js');
