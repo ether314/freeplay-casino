@@ -782,6 +782,22 @@ const scenarios = {
     t.check('a play sets its game to today', (await page.locator('tr[data-id="catch"] .arcade-last').textContent()).trim() === want, `${want} (${today})`);
   },
 
+  async weekplays(t) {
+    // The Arcade table counts each game's plays this week; a play adds one, and a new week shows none.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, games: ['whack'], plays: { whack: 3 }, claimed: [] } } });
+    await open(page, t.base, '#/arcade');
+    t.check('three plays this week show "3 this week"', (await page.locator('tr[data-id="whack"] .arcade-week').textContent()).trim() === '3 this week', await page.locator('tr[data-id="whack"] .arcade-week').textContent());
+    t.check('a game not played this week shows nothing', (await page.locator('tr[data-id="catch"] .arcade-week').count()) === 0);
+    await page.evaluate(async () => { const m = await import('/js/store.js'); m.recordArcade('whack', 1, 10); });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    t.check('another play makes it 4', (await page.locator('tr[data-id="whack"] .arcade-week').textContent()).trim() === '4 this week', await page.locator('tr[data-id="whack"] .arcade-week').textContent());
+    const fresh = await t.page({});
+    await open(fresh, t.base, '#/arcade');
+    t.check('a new week shows no weekly counts', (await fresh.locator('.arcade-week').count()) === 0);
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
