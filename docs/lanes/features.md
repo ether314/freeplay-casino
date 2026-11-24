@@ -45,6 +45,10 @@ Each item is one cycle and names the check that proves it.
 
 - [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
       Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Last played on the Arcade table.** Each row says when the game was last played ("Last played Nov 20"), from a
+      `lastPlayed` day kept in the store. Check: a seeded day shows that line; an unplayed game shows nothing.
+- [ ] **Plays this week per game.** The Arcade table counts each game's plays this week ("3 this week"), from a weekly
+      per-game counter that resets with the week. Check: seeded week plays of 3 for whack show "3 this week"; a new week shows none.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -88,6 +92,8 @@ Nothing is blocked.
 
 ## Whole-lobby runs
 
+- 2026-11-24 00:49 (local, on the features lane after `8f7adc3`): 234 routes, no page errors, 0 errors reported under strict
+  mode. 36 routes registered no clicks (the screens that load without a round in this smoke script).
 - 2026-11-23 20:57 (local, on the features lane after `a63d835`): 203 routes, no page errors, 0 errors reported under
   strict mode. 29 routes registered no clicks: acehunt, acehuntboost, aceorking, aceorkingboost, bingo, coinpusher,
   doublepick, doublepickboost, gembreaker, gemswap, marbles, pachinko, penalty, pickcolor, pickcolorboost, pickrank,
