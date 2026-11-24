@@ -54,6 +54,7 @@ open for anyone to check later, but they no longer block work.
       totals update as each card lands, and the winning hand glows.
 
 ## Mini-games (features lane)
+- [ ] Dice Roll (`#/dice`, 320 px): the "PAYOUT ON WIN" label wraps onto two lines, so its value sits lower than the MULTIPLIER value in the card beside it. Found by the art lane on 2026-11-24. Games lane: keep the labels to one line at 320 px (a smaller label size, or a shorter label).
 - [ ] Plinko (`#/plinko`, 320 px): the two outer bins (6.08x) run right to the board's edges, with no margin to the rounded corners. Found by the art lane on 2026-11-24. Games lane: inset the bin row by a few pixels at 320 px, so the outer bins sit inside the board.
 - [ ] Chuck-a-luck Boost (`#/chuckaluckboost`, 320 px): the title breaks at its hyphen ("Chuck-a-" and "luck Boost"), and the "2 matches · 2.88:1" pill wraps unevenly under its neighbours. Found by the art lane on 2026-11-24. Games lane: keep the title's words together, and give the pays pills one height.
 - [ ] Bell Bonus Boost (`#/bellbonusboost`, 390 px): the pays pills are uneven: "Cherry on the first reel · 3.57:1" wraps to two lines and is taller than the others, and "Three bells · free spin" sits alone on its row. Found by the art lane on 2026-11-24. At 320 px the pills wrap into uneven heights as well ("Three sevens · 200:1", "Three cherries · 10:1" and "Cherry on the first reel · 3.57:1" take two lines each, "Three bars · 25:1" takes one). Games lane: give the pills one height and wrap them in a tidy grid at 320 px and 390 px.
