@@ -38,7 +38,7 @@ empty, run the audit and the screenshot review loop and add what they find.
 
 ## Section 36 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 40 from `headshigh`'s successor, the cursor printed by lap 39** (the same check as the standing item 2).
+1. **Review lap 39 from `headshigh`** (the same check as the standing item 2: `shots --after headshigh --count 6`).
 2. **Gem Swap and Sic Bo (REVIEW.md, the two items).** DONE 2026-11-23: measured at 390 px. Gem Swap's 36 cells are 51 px square; Sic Bo's eight bet buttons are 56 px tall with one-line labels. Both REVIEW.md items stay unticked (the mis-tap and the 'easy to tell apart' judgements need a person); the measurements are added under each as evidence.
 3. **Full audit at 900 px after the REVIEW.md work (no code change, a regression check).** Check: `node tools/ui/audit.cjs all --widths 900 --report FILE` is clean.
 
