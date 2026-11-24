@@ -218,6 +218,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: the game header's back link stays on one line at 600px
+
+- At 600px a long game title (European Roulette Boost, Cherry Scatter Boost and about twenty more) squeezed "← Lobby" into a narrow column, so "Lobby" sat alone under the arrow. The link stays on one line now, and the title wraps instead.
+- **Change:** `css/app.css` (the game header's back link does not shrink or wrap).
+- **Checked:** no game's back link wraps at 390, 600 or 1280px (every route); the layout audit is clean at 320, 390, 600 and 768px (256 game screens and the lobby each).
+
 ## UI lane: Six Symbols' picks are centred on wide screens
 
 - The "YOUR SYMBOL" label sat in the same row as the first four symbol picks, so that row was centred with the label and sat 55px right of the picks below it. The label has a line of its own now, and the picks centre beneath it. The same label rule applies to Chuck-a-Luck ("YOUR NUMBER") and Two Dice Total ("YOUR TOTAL"), which read as a centred heading over their picks.

@@ -153,7 +153,8 @@ of a few minutes.
   arcade stat value that wraps (`.mg-stat strong`, at phone widths up to 480 px), and exits 1 on a finding. It takes about 100 seconds,
   so run it in the foreground with a time limit of three minutes or more. `--report FILE` also writes the findings to a
   file, which ends in `DONE` when the run is complete.
-- `--ids a,b` limits it to routes; `--widths 320,360,390` checks in-between widths; `list` prints every route id;
+- `--ids a,b` limits it to routes; `--widths 320,360,390` checks in-between widths (two widths run at a time: four at once
+  overloaded the page loads); `list` prints every route id;
   `shots --after <id> --count 6 --out DIR` writes screenshots for a review loop. Accepted limits live in `KNOWN_LIMITS`
   in the script, each with its reason.
 - `node tools/ui/audit.cjs contrast --report FILE` checks text against WCAG AA (4.5:1, or 3:1 for large text) on the
