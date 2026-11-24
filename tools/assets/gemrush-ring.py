@@ -1,12 +1,13 @@
 # The Gem Rush cabinet's bulb ring (art lane, 2026-11-24): the marquee bulbs around the frame, one picture per size.
 #
 # The ring is the frame plus 15 px on each side (css/motion.css, .machine-gem-rush .frame::before). The bulbs sit on a rounded path 12 px inside its outer edge,
-# spaced 12 px apart along the path, so they follow the corners (a repeated picture cannot). Two pictures: the narrow one for a phone (ring 363 x 249 px at a
-# 390 px screen) and the wide one for the desktop cabinet (ring 810 x 517 px at 1280 px). The ring is drawn at the viewport's size with background-size 100% 100%,
-# so each picture scales a little and its aspect differs from the frame's by a few per cent; the bulbs are small, so that does not show.
+# spaced 12 px apart along the path, so they follow the corners (a repeated picture cannot). Three pictures, one per frame size: the narrow one for a phone
+# (ring 363 x 249 px at a 390 px screen), the middle one for a large phone or a small tablet (ring 447 x 300 px at 480 px) and the wide one for the desktop
+# cabinet (ring 810 x 517 px at 1280 px). The ring is drawn at the viewport's size with background-size 100% 100%, and each picture is stretched to fill it
+# (preserveAspectRatio="none"): a picture drawn at the wrong size puts its bulbs inside or outside the frame by about 12 px times the scale.
 #
 # Run from the repo root:   python3 tools/assets/gemrush-ring.py
-# Writes assets/machine/bulb-ring.svg and assets/machine/bulb-ring-wide.svg (plain SVG text: no image library needed).
+# Writes assets/machine/bulb-ring.svg, bulb-ring-mid.svg and bulb-ring-wide.svg (plain SVG text: no image library needed).
 import math
 import os
 
@@ -95,7 +96,7 @@ def ring_svg(w, h):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for name, (w, h) in (('bulb-ring.svg', (363, 249)), ('bulb-ring-wide.svg', (810, 517))):
+    for name, (w, h) in (('bulb-ring.svg', (363, 249)), ('bulb-ring-mid.svg', (447, 300)), ('bulb-ring-wide.svg', (810, 517))):
         text, count = ring_svg(w, h)
         with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
             f.write(text)

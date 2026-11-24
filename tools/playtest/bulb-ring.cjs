@@ -7,7 +7,7 @@
 // Exit 0 when every check passes at every width, 1 with the failed checks listed otherwise.
 //
 // Checks, at 320, 390, 410, 420, 430, 480, 520, 560, 599, 600, 768, 1024, 1280, 1440 and 1920 px:
-//   1. the ring uses the picture for its width (narrow below WIDE_FROM px, wide from WIDE_FROM px, as in css/motion.css)
+//   1. the ring uses the picture for its width (narrow below MID_FROM px, middle from MID_FROM px, wide from WIDE_FROM px, as in css/motion.css)
 //   2. the ring's box and the picture's box differ in aspect by at most 10 % (the picture is stretched to the ring; see STRETCH_LIMIT)
 //   3. the straight-edge bulbs' centres lie at least 2 px outside the gold frame's outer edge, so at most 1 px of a bulb's
 //      3 px radius is on the gold (the corner bulbs follow the rounded corners and are not judged by a sharp rectangle)
@@ -32,10 +32,11 @@ const server = http.createServer((req, res) => {
 });
 
 // 320 px is the narrowest width the lobby supports; 1024 to 1920 px are the desktop widths (the cabinet's own size is capped, so the ring must hold there too)
-const WIDTHS = [320, 390, 410, 420, 430, 480, 520, 560, 599, 600, 768, 1024, 1280, 1440, 1920];
+const WIDTHS = [320, 390, 410, 420, 430, 480, 500, 510, 520, 560, 599, 600, 768, 1024, 1280, 1440, 1920];
 // the viewport width from which the wide picture is drawn: must match the min-width in css/motion.css. Chosen where the narrow
 // picture's bulbs stop sitting 2 px outside the frame (measured: 3.0 px at 390, 1.6 px at 430)
-const WIDE_FROM = 410;
+const MID_FROM = 410;
+const WIDE_FROM = 510;
 // % the picture's width-to-height ratio may differ from the ring's box: a sanity bound against a wrong picture, not a match.
 // Two pictures cannot match every frame from 390 to 1280 px (the frame's shape changes with its width). Measured: 0 to 2.2 % on
 // the narrow picture to 410 px, 4.6 % at 599 px on it, and 5.8 % to 6.2 % on the wide one at 420 to 430 px, where a bulb
@@ -60,7 +61,7 @@ function readRing(file) {
   const bulbs = [...text.matchAll(/<use href="#b" x="([\d.]+)" y="([\d.]+)"\/>/g)].map((b) => [Number(b[1]), Number(b[2])]);
   return { w: Number(m[1]), h: Number(m[2]), bulbs };
 }
-const RINGS = { narrow: readRing('bulb-ring.svg'), wide: readRing('bulb-ring-wide.svg') };
+const RINGS = { narrow: readRing('bulb-ring.svg'), mid: readRing('bulb-ring-mid.svg'), wide: readRing('bulb-ring-wide.svg') };
 
 // the bulb centres on the screen: the picture is stretched to the ring's box
 function bulbPoints(g, ring) {
@@ -170,7 +171,7 @@ server.listen(0, '127.0.0.1', async () => {
         await page.waitForTimeout(300);
 
         const g = await page.evaluate(geometry);
-        const kind = width >= WIDE_FROM ? 'wide' : 'narrow';
+        const kind = width >= WIDE_FROM ? 'wide' : width >= MID_FROM ? 'mid' : 'narrow';
         const ring = RINGS[kind];
         const stretch = Math.abs((g.ring.w / ring.w) / (g.ring.h / ring.h) - 1) * 100;
         const pts = bulbPoints(g, ring);
@@ -194,7 +195,7 @@ server.listen(0, '127.0.0.1', async () => {
 
         const { share: lit, seen, where } = await litIn(page, g, pts, `bulb-ring-${width}`);
         const inside = g.ring.x >= 0 && g.ring.x + g.ring.w <= g.vw;
-        const pictureOk = g.picture.includes(kind === 'wide' ? 'bulb-ring-wide.svg' : 'bulb-ring.svg');
+        const pictureOk = g.picture.includes({ narrow: 'bulb-ring.svg', mid: 'bulb-ring-mid.svg', wide: 'bulb-ring-wide.svg' }[kind]);
         const tag = `${width} px (${kind})`;
         rows.push(`${tag.padEnd(22)} frame ${f.w.toFixed(0)} x ${f.h.toFixed(0)}  ring ${g.ring.w.toFixed(0)} x ${g.ring.h.toFixed(0)}  ` +
           `stretch ${stretch.toFixed(1)} %  nearest straight-edge bulb ${minClear.toFixed(1)} px outside the gold  ` +
