@@ -27,7 +27,14 @@ function slots(label) {
   return { box: h('div', { class: 'tcp-hand' }, h('div', { class: 'tcp-head' }, h('span', { class: 'label', text: label }), name), cards), cards, name };
 }
 
+const BASE_NOTE = 'Play a second bet equal to your ante, or fold. The dealer needs Queen high or better; if not, the ante pays 1 to 1. An ante bonus pays on your hand either way: straight flush 5 to 1, three of a kind 4 to 1, straight 1 to 1. The return is 97.99% when you follow the suggestion.';
+
 export function mount(root, ctx) {
+  return mountThreeCard(root, ctx, { pay: 1, title: 'Three Card Poker', subtitle: 'Ante, then play or fold · 98% return', note: BASE_NOTE });
+}
+
+/** The table for Three Card Poker (pay 1) and its boost (pay: BOOST_PAY), which pays more on a win. */
+export function mountThreeCard(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let ante = 500;
   let phase = 'bet'; // bet | decide | done
@@ -123,7 +130,7 @@ export function mount(root, ctx) {
     }
     phase = 'done';
     const bonus = anteBonus(hand.player);
-    const net = played ? settlePlayed(hand.player, hand.dealer) : -1;
+    const net = played ? settlePlayed(hand.player, hand.dealer, pay) : -1;
 
     // reveal the dealer's cards in turn
     for (let i = 0; i < 3; i++) {
@@ -144,13 +151,13 @@ export function mount(root, ctx) {
     let text;
     if (!played) {
       text = `You folded. The ante is lost${bonus ? `, but your ${handName(hand.player).toLowerCase()} still pays ${bonus} to 1 on the ante bonus` : ''}.`;
-    } else if (net === 1) text = 'The dealer does not qualify. The ante pays 1 to 1 and your play bet is returned.';
-    else if (net === 2) text = `You win with ${handName(hand.player).toLowerCase()}, against the dealer's ${handName(hand.dealer).toLowerCase()}.`;
+    } else if (net === pay) text = `The dealer does not qualify. The ante pays ${pay % 1 ? pay.toFixed(2) : pay} to 1 and your play bet is returned.`;
+    else if (net === 2 * pay) text = `You win with ${handName(hand.player).toLowerCase()}, against the dealer's ${handName(hand.dealer).toLowerCase()}.`;
     else if (net === 0) text = 'A tie. Both bets are returned.';
     else text = `The dealer wins with ${handName(hand.dealer).toLowerCase()}. Both bets are lost.`;
     if (bonus && played) text += ` Ante bonus ${bonus} to 1.`;
 
-    if (played && net === 2) playerRow.box.classList.add('win');
+    if (played && net === 2 * pay) playerRow.box.classList.add('win');
     if (played && net === -2) dealerRow.box.classList.add('win');
     if (!played) dealerRow.box.classList.add('win');
     if (totalPayout > 0 && won) {
@@ -183,10 +190,10 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game threecard' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Three Card Poker' }), h('span', { class: 'muted small', text: 'Ante, then play or fold · 98% return' })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'felt tcp-felt' }, dealerRow.box, playerRow.box, message, hint),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'ANTE' }), anteEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), h('div', { class: 'tcp-actions' }, dealBtn, playBtn, foldBtn))),
-      h('p', { class: 'hint', text: 'Play a second bet equal to your ante, or fold. The dealer needs Queen high or better; if not, the ante pays 1 to 1. An ante bonus pays on your hand either way: straight flush 5 to 1, three of a kind 4 to 1, straight 1 to 1. The return is 97.99% when you follow the suggestion.' }),
+      h('p', { class: 'hint', text: note }),
     ),
   );
   return {
