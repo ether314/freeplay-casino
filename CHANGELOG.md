@@ -291,6 +291,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: the lobby's tile pictures load as the player scrolls
+
+- The lobby's 189 tile pictures all loaded when the page opened, most of them far below the first screen. The tile pictures now wait until they are near the screen (about 653 KB of pictures at load, down from 661 KB; the rest is background art, which is not yet deferred).
+- **Change:** `js/lobby.js` (the tile symbols are `loading="lazy"`).
+- **Checked:** the layout audit is clean on the lobby and the slot screen.
+
 ## UI lane: the browser tab names the game
 
 - Every game's tab (and its bookmark or history entry) said only "Freeplay". It now says the game's name, for example "Dice Roll · Freeplay", and the pages say "Your numbers · Freeplay", "Arcade · Freeplay" or "Play money · Freeplay".
