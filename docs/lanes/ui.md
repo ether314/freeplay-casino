@@ -36,13 +36,13 @@ empty, run the audit and the screenshot review loop and add what they find.
    then move the cursor below. A full lap over every game is one pass.
 3. **Lobby and hero polish:** lighting, spacing and typography on desktop and phone, judged from screenshots.
 
-## Section 31 backlog, 2026-11-23 (each item names its check)
+## Section 32 backlog, 2026-11-23 (each item names its check)
 
-1. **Review lap 35 from `allsame`** (the same check as the standing item 2: `shots --after allsame --count 6`).
-2. **The filter chips at 320 px.** Check: `$scratchpad/chips.cjs` with `WS=320` shows no single chip on the last row.
-3. **Full audit at 1440 px.** Check: `node tools/ui/audit.cjs all --widths 1440 --report FILE` is clean.
+1. **Review lap 36 from `flushthreeboost`** (the same check as the standing item 2: `shots --after flushthreeboost --count 6`).
+2. **Full audit at 320 px.** Check: `node tools/ui/audit.cjs all --widths 320 --report FILE` is clean.
+3. **Full audit at the default widths.** Check: `node tools/ui/audit.cjs all --report FILE` is clean.
 
-Review cursor: allsame
+Review cursor: flushthreeboost
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -442,6 +442,7 @@ Review cursor: allsame
 
 ## Log (one line per pass)
 
+- 2026-11-23: Review lap 35 (doubleace, doubleaceboost, flushthree, flushthreeboost, quadheads, quadheadsboost; 390 px): clean. Chips at 320 and 360 px: rows of two or three, no single last-row chip. Full `all` at 1440 px: clean (254 layout, 256 contrast, 255 keyboard). Section 31 done. Section 32 written. The weekly usage limit reset during this section; no pause file was written, and the work resumed from the notes.
 - 2026-11-23: Review lap 34 (allsame, anypair, eitherbig, justonebig, loneone, mixedcoins; 390 px): clean. Cursor moved to `allsame`. Section 30 done: the filter chips have no single chip on a last row from 390 to 1280 px (rows of 2 or 3 from 390 to 899; one row of five from 900 px); the full audit at 900 px is clean (252 layout, 254 contrast, 253 keyboard). Section 31 written.
 - 2026-11-23: Review lap 33 (bigdie, bothbig, doubleheads, majoritycoins, odddie, tripleheads; 390 px): clean. Cursor moved to `bothbig`. Section 29 done. Item 2 (lobby middle widths): the tiles read as title, blurb, ENTER from 850 to 1040 px and the ENTER buttons are level. Found: the filter chips at 760 to 850 px left "Free play · 18" alone on the second row (four on the first). Fixed: from 481 to 899 px the filters are the same two-column grid as the phones, with "All games" on its own line (`@media (min-width: 481px) and (max-width: 899px)`, `css/app.css`). Measured: from 390 to 899 px every row has two or three chips and the last row is never single; from 900 px all five share one row. Section 30 written. CORRECTION, same day: the first version of the brace change broke the 560 px block (the ENTER and touch-target rules applied only from 481 to 899 px; the audit found 42 px targets at 320 and 390 px). It was committed and the ship was started, but the ship stopped on a merge conflict, so main never had it. The brace is fixed in f4d98a7, and the full audit at 390 px is clean on 252 layout, 254 contrast and 253 keyboard screens. The earlier line 'quick lobby audit clean' was wrong: the check was piped into `tail`, which hid its exit code.
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
