@@ -1441,6 +1441,12 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first.
 3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 14: the last full run was after the Baccarat and Pachinko change.
 
+## Laps backlog 15 (2026-11-24: the laps continue from `ladderboost`, the cursor the last laps printed; take them in order)
+
+1. **Review lap at 1280 px from `ladderboost`.** Check: `shots --after ladderboost --count 6 --widths 1280 --out <scratchpad>/desk2`; each first screen looked at (the sheet at one-third scale is enough for layout, then full size for any doubt); the review cursor moves to the printed cursor.
+2. **Review lap at 390 px from the cursor item 1 leaves.** Check: `shots --after <cursor> --count 6 --widths 390 --out <scratchpad>/phone2`; the same measures as Laps backlog 14 item 1 (`pills`, `centre`, `gap` first).
+3. **Every third lap, a full `audit all` alone** (run it in the background with its pid in `.git/lane-waiting`, then one wait for its exit). Due after laps 15: the last full run was after laps 14 (clean: layout 278, contrast 560, keyboard 279).
+
 ## Known limits (accepted, listed in `KNOWN_LIMITS` in the audit so they do not fail it)
 
 - None at present: every tap target the audit measures at 390px is 44px or more. Add a line here and an entry in `KNOWN_LIMITS` if a future game cannot meet it.
@@ -1466,6 +1472,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Laps backlog 14 done: item 2 (the 1280 px lap from `reddog`: Ladder, Ladder Boost, Red Dog Boost, Six Symbols, Six Symbols Boost, Two Dice Total Boost; clean; printed cursor `ladderboost`), item 1 (the 390 px lap from `reddog`: the same six routes; clean; printed cursor `ladderboost`), and item 3 (`audit all` alone, in the background: ALL clean, layout 278, contrast 560, keyboard 279; DONE exit=0; the report is in the scratchpad as audit-all-2.txt). An earlier foreground run was killed at the ten-minute limit at `coinmatch3` and is not counted. Laps backlog 15 written (from `ladderboost`).
 - 2026-11-24: full layout audit after the arcade and game merges (`node tools/ui/audit.cjs`): clean on 278 game screens and the lobby (exit 0; output in the scratchpad, audit-full-1.log). Review cursor is `chuckaluckboost`; the next lap starts from there.
 - 2026-11-24: 390 px review lap after minesboost (keno, kenoboost, dragontiger, dragontigerboost, chuckaluck, chuckaluckboost; the printed next cursor is chuckaluckboost). Clean. Keno's pay rows and Dragon Tiger's side picker read at phone width. No change. The list has now had one full pass this session: this lap wraps onto routes read in the first lap after the resume. Review cursor is `chuckaluckboost`.
 - 2026-11-24: 390 px review lap after hiloboost (mines, plinko, plinkoboost, scratch, scratchboost, minesboost; the printed next cursor is minesboost). Clean. Plinko's bin strip, Scratch Card's grid and buy row, and the Mines and Mines Boost titles read at phone width. No change. Review cursor is `minesboost`.
