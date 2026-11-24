@@ -523,17 +523,33 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
    requested before the first tile is on screen (`performance` entries for `img` and CSS backgrounds). The total is written here. If it is over 300 KB,
    the lobby's tile images get `loading="lazy"` in `js/lobby.js` (a shared file: fetch and merge `origin/main` first), and the total is written again.
 
-## Section 106 backlog (2026-11-24: the accessibility basics no check has counted yet: every visible control has a name, every field has a label, and the page declares its language and viewport; take them in order)
+## Section 106 backlog (2026-11-24: the accessibility basics no check had counted: every visible control has a name, every field has a label, and the page declares its language and viewport; all three done, with no change needed)
 
-1. **Every visible control has a name.** Check, as written: a script at 390 by 844 px visits the lobby and every game route and lists each visible
+1. **DONE 2026-11-24: every visible control has a name.** Measured on the lobby and all 256 routes at 390 px: 0 unnamed controls. The probe was tested
+   first: on Dice it counted 17 controls, and with an unnamed button and a placeholder-only input added to the page it flagged both. Check, as written (kept): a script at 390 by 844 px visits the lobby and every game route and lists each visible
    `button`, `a[href]` and `input` whose accessible name is empty (no text, no `aria-label`, no `title`, no label). It exits 0 with no rows, or each
    row is named in the file that builds it (the UI lane's own files first; a minimal change to another lane's file, named in the commit), and the count
    is written here before and after.
-2. **Every field has a label.** Check, as written: the same script lists each visible `input`, `select` and `textarea` with no `label`, `aria-label`,
+2. **DONE 2026-11-24: every field has a label.** The same pass found no input without a name; the lobby search box has one (`aria-label` or a label), so its
+   placeholder is not the only name. Check, as written (kept): the same script lists each visible `input`, `select` and `textarea` with no `label`, `aria-label`,
    or `aria-labelledby`, and each placeholder used as the only name. The lobby search box is the known field; any other is named and recorded.
-3. **The page declares its language and its viewport.** Check, as written: `index.html` has `<html lang="en">` (American English, the organisation's
+3. **DONE 2026-11-24: the page declares its language and its viewport.** `index.html`: `<html lang="en">`, `width=device-width, initial-scale=1`, and no zoom
+   lock. Check, as written (kept): `index.html` has `<html lang="en">` (American English, the organisation's
    instruction), a `<meta name="viewport">` with `width=device-width, initial-scale=1`, and no zoom lock (`user-scalable=no` or `maximum-scale=1`).
    Any that is missing or locks zoom is fixed in `index.html` and the check is written here.
+
+## Section 107 backlog (2026-11-24: three states that a player relies on are checked for what a screen reader and a reduced-motion setting see: the lobby's filter chips report which filter is on, the sound toggle reports its state, and the animations stop under reduced motion; take them in order)
+
+1. **The filter chips report the one that is on.** Check, as written: a script at 390 px reads each lobby filter chip (`.filter`) and its state: `aria-pressed`
+   or `aria-current` must be `true` on the one that is on and absent or `false` on the others. A mismatch is fixed in `js/lobby.js` (the UI lane's file), and the
+   count is written here before and after.
+2. **The sound toggle reports its state.** Check, as written: the sound control in the top bar has an accessible name that changes with its state (or
+   `aria-pressed` that matches it). The script toggles it once and reads it again; a control that reports the same state after the change is fixed in
+   `js/main.js` (a minimal change, named in the commit).
+3. **Animations stop under reduced motion, in the UI lane's CSS.** Check, as written: with `prefers-reduced-motion: reduce` emulated, a script opens the
+   lobby and one game screen and counts the running CSS animations (`document.getAnimations()`) that belong to the lane's own selectors
+   (`css/app.css`, `css/scene.css`, `css/play.css`). Each animation still running is listed, and a `prefers-reduced-motion` rule in `css/app.css` stops
+   it. The count before and after is written here. The feel lane's `css/motion.css` is not changed.
 
 ## Casino-look backlog (2026-11-24; the items below are numbered for that work, not for the sections above)
 
@@ -955,6 +971,7 @@ Review cursor: gem3d (moved by section 89 item 2; the section 45 cursor was `sui
 ## Log (one line per pass)
 
 - weekly figure: not visible (this session has no usage display to read, so it works as usual; the pause rule applies once the figure shows 98%).
+- 2026-11-24: Section 106 done: no visible control without a name (0 of 257 screens; probe checked with a positive control); every field named; the page declares lang=en and a viewport that does not lock zoom. Section 107 written (filter chips, sound toggle, reduced motion). Starting item 1.
 - 2026-11-24: Section 105 closed (shipped as 87b7897). Section 106 written (accessible names, field labels, page language and viewport). Starting item 1.
 - 2026-11-24: Section 105 done: tab titles named the game on every route (256 of 256; the router in js/main.js); Tab order breaks on 13 routes (markup in the games and features lanes, handed on); lobby image weight 661 KB at load, 652 KB after lazy tile symbols (target 300 KB not met; the background art handed to the art lane). Section 106 next.
 - 2026-11-24: Section 105 item 1 done: the tab title was "Freeplay" on every route; the router now names the game (256 of 256, `title-check.cjs`). Shared file js/main.js, a one-line change.
