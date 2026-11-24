@@ -12,7 +12,7 @@ const CHIPS = [100, 500, 1000, 5000];
 const SPIN_TICKS = 12;
 const TICK_MS = 60;
 const REEL = 'width:96px;height:96px;display:grid;place-items:center;border-radius:16px;background:#fff8e6;box-shadow:inset 0 0 0 2px #d9b25a,0 10px 20px rgba(0,0,0,.4);';
-const symImg = (name) => (name ? h('img', { src: `assets/symbols/${name}.svg`, alt: name, draggable: 'false', style: 'width:72%;height:72%' }) : h('span', { class: 'muted', text: '—' }));
+const symImg = (name) => (name ? h('img', { src: `assets/symbols/${name === 'bell' ? 'bell-gold' : name}.svg`, alt: name, draggable: 'false', style: 'width:72%;height:72%' }) : h('span', { class: 'muted', text: '—' }));
 
 export function mount(root, ctx) {
   const { store } = ctx;

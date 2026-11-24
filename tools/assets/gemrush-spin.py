@@ -3,6 +3,7 @@
 # 100% 100%: a 9-slice cannot give a pill its ends, because its corners shrink to the rim thickness. The label stays in CSS.
 #
 # Run from the repo root:   blender -b --python tools/assets/gemrush-spin.py -- assets/machine/spin-gem.png
+#   (the 784 px copy for a 3x phone: SPIN_RES=784 blender -b --python tools/assets/gemrush-spin.py -- assets/machine/spin-gem-784.png; art lane, 2026-11-24)
 # Blender 4.0 (apt: blender). Deterministic: no random numbers, so a re-run gives the same picture.
 import math
 import os
@@ -150,8 +151,11 @@ scene.cycles.samples = 96
 scene.cycles.use_denoising = False
 # Standard, not AgX: AgX washes the gold toward white
 scene.view_settings.view_transform = 'Standard'
-scene.render.resolution_x = 560
-scene.render.resolution_y = 300
+# the width in pixels: 560 (the default, 300 high) for a 1x or 2x screen; SPIN_RES=784 for a 3x phone, where the button is drawn 301 CSS px
+# wide and 560 px would be enlarged 1.61 times (art lane, 2026-11-24; tools/playtest/machine-pixels.cjs). The same aspect at either size
+SPIN_RES = int(os.environ.get('SPIN_RES', '560'))
+scene.render.resolution_x = SPIN_RES
+scene.render.resolution_y = round(SPIN_RES * 300 / 560)
 scene.render.resolution_percentage = 100
 scene.render.film_transparent = True
 scene.render.image_settings.file_format = 'PNG'

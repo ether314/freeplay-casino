@@ -3,11 +3,171 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the 3D game tables are sharp on 3x phones
+
+- On a 3x phone the 3D tables (Gem Rush 3D and HD, Vault Rush and its Boost) were drawn at 2x and scaled up, so they looked soft. They are drawn at 3x now: the stage limit is 700,000 device pixels, up from 300,000. The three 358 px tables (Roulette, its Boost and Blackjack) stay at 2x: at 3x they would cost about 2.25 times the pixels of the others, so that is a deliberate trade, and the limit is one number in `js/three-kit.js`.
+- Cost: the tables draw about 2.25 times as many pixels on a 3x phone. This was not measured on a phone; headless rendering cannot say. An old 3x phone is the thing to watch.
+- Checked: `check-sharpness.cjs --dpr=3` across all 260 routes: the four tables are no longer soft, and the three accepted ones are listed. The quick guard run passes all 10 guards. The 2x sweep is unchanged and clean.
+
+## Art lane: the Gem Rush lobby tile's velvet is sharper on 3x phones
+
+- The Gem Rush lobby tile sits on its 512 px velvet, which was drawn 352 CSS px wide on a 390 px 3x phone: 2.06 device pixels per picture pixel. On a 3x phone the 1024 px copy is used now (1.03). 2x and 1x phones keep the 512 px file, so they are unchanged (2x reads 1.38, the weight trade-off the 512 px choice always made).
+- Weight: a 3x phone's lobby first load grows by 90 KB (1,759 KB to 1,849 KB). The 1x lobby is 1,656 KB, within its 1,680 KB limit, unchanged. The 3x lobby was already over that 1x limit before this change; its own 3x budget is a separate decision.
+- Change: `css/scene.css` (one `min-resolution` rule, its comment), with `tools/playtest/machine-pixels.cjs --route=-` as the check.
+
+## Art lane: the Gem Rush reel velvet and spin button are sharper on 3x phones
+
+- The spin button on a 3x phone was enlarged 1.61 times across (its 560 px copy is drawn 301 CSS px wide). A 784 px copy, `spin-gem-784.webp` (75 KB), is used from 2.5 device pixels per CSS pixel: 1.15 at 3x. 1x and 2x screens keep the 560 px file (2x reads 1.07, unchanged). The slots first load at 3x is 1,327 KB, budget 1,360 KB.
+- On a 3x phone the reel window's velvet was enlarged 1.67 times (its 512 px copy is drawn 285 CSS px wide). A 768 px copy, `reel-velvet-768.webp` (68 KB), is used from 2.5 device pixels per CSS pixel, below 600 px: 1.11 at 3x. 2x and 1x phones keep the 512 px file, and the desktop copy is unchanged.
+- Change: `css/scene.css` (a `min-resolution` rule for the reel window), `assets/machine/reel-velvet-768.webp` and its PNG source, `tools/assets/gemrush-velvet.py` (documents the 768 px render), `tools/playtest/machine-pixels.cjs` (chooses an `image-set()` candidate by the device's density).
+- Checked: `machine-pixels.cjs` at 390 px: 3x 1.11, 2x 1.11, 1x 0.56. `gem-rush-machine.cjs` and `unused-assets.cjs` pass. Slots first load 1,258 KB at 1x and 1,273 KB at 3x, budget 1,360 KB.
+- Not checked: the desktop copy is 1.43 at 2x and 2.14 at 3x on a 1280 px screen; that is queued.
+
+## Art lane: the Gem Rush cabinet frame is sharper on 3x phones
+
+- The gold frame was drawn at 1.57 device pixels per picture pixel on a 3x phone, so its edges were enlarged and soft there. The frame is re-rendered at 624 px (it was 480) and its border slice moves from 46 to 60, so it is 1.20 device pixels per picture pixel at 3x.
+- Change: `tools/assets/gemrush-frame.py` (the render size), `assets/machine/gemrush-frame.png` and `.webp` (51 KB, was 36 KB), `css/scene.css` (the border-image slice, one number and its comment: the UI lane's file, a minimal change), and the new `tools/playtest/machine-pixels.cjs`, which reads each cabinet picture's device pixels per image pixel at any width and density.
+- Checked: `machine-pixels.cjs` at 390 px and 3x: the frame 1.20, and the window bezel 0.77, plaque 0.95 and logo 0.43 unchanged. `gem-rush-machine.cjs` and `bulb-ring.cjs` pass. Slots first load 1,279 KB, budget 1,360 KB.
+- Not checked: how the frame looks by eye on a 3x phone. The reel velvet (1.67), the spin button (1.61) and the portrait stage (1.83) are over the limit too; they are the next items in the lane's notes.
+
+## Art lane: the Gem Rush bulb ring sits round the outside of the cabinet
+
+- The cabinet's marquee bulbs were drawn about 20 px inside the gold frame. The ring is placed from the frame's padding box, which sits 24 px inside the border, and its inset ignored that border. The ring is 15 px outside the frame now, and the bulbs run round its outside at every width checked.
+- The bulb picture fills its box now (`preserveAspectRatio="none"`). The default kept its shape and centred it, which put the bulbs well inside the frame at some widths.
+- The narrow picture is used below 410 px and the wide one from 410 px (it was 600 px). The narrow picture's bulbs slip inside the frame as the cabinet widens: 3.0 px outside at 390 px, 1.6 px at 430 px, and 3.5 px inside at 599 px.
+- Change: `css/motion.css` (the ring's inset and its breakpoint, one rule: a minimal change to the feel lane's file), `tools/assets/gemrush-ring.py` and both `assets/machine/bulb-ring*.svg` (regenerated), and the new `tools/playtest/bulb-ring.cjs`.
+- Checked: `node tools/playtest/bulb-ring.cjs` passes at 390, 410, 420, 430, 480, 520, 560, 599, 600, 768 and 1280 px. Every straight-edge bulb sits 2 px or more outside the frame, and 96 to 99 % of the bulbs in view read as lit in a screenshot. `gem-rush-machine.cjs` and `motion-reduce.cjs` pass.
+- Also checked: the winning and big-win states at 390 and 1280 px (96 to 98 % of the bulbs in view lit).
+- Middle picture (later in this section; it changes the 410 px switch above): a third ring, `assets/machine/bulb-ring-mid.svg` (447 x 300, 115 bulbs, 12.6 KB), is used from 410 px to 509 px, and the wide one from 510 px. The wide picture was loose at 430 to 520 px, with its bulbs 7 to 9 px outside the frame; the middle one keeps them 2.5 to 4.4 px outside from 410 to 500 px, and stretches its picture 1.7 % at most there.
+- Fingerprint: the Gem Rush screen (`slots`) was re-recorded in `tools/assets/fingerprints.json` at 390 px, because the ring moved its first screen (read by eye: the ring sits round the frame). No other route's stored picture changed.
+- Guard run: `tools/assets/check-all.cjs` runs the ring check as its `bulb-ring` step, on the quick run and the full run. The check covers 15 widths now (320 px, and 1024 to 1920 px as well).
+- Smaller: each bulb part is one `<use>` placement, so the wide picture is 22.9 KB (was 36.0 KB) and the narrow one 10.3 KB (was 15.9 KB). The drawing matches the old one in place; its edge pixels differ by anti-aliasing (up to 2 levels per channel at the design size).
+- Not checked: a real phone.
+
+## Art lane: the lobby hero's gems are drawn at full density on 3x phones
+
+- The lobby hero's 3D gems were drawn at two-thirds of a 3x phone's density and scaled up, so their edges looked soft. The hero is drawn at full density now. The 3D game tables keep their 2x cap, as they are larger.
+- Change: `js/three-kit.js` (the shared renderer's pixel ratio, one function).
+- Checked: the hero's canvas on a 3x phone is three device pixels per css pixel; the 3D stages stay at two; the quick guard passes 8 of 8.
+
+## Art lane: the Gem Rush reel window is sharp on a wide screen
+
+- The velvet behind the Gem Rush reels was a 512 px picture stretched to about three times its size on a desktop. From 600 px wide the cabinet uses a 1024 px copy, so the weave reads finer. Phones keep the smaller picture.
+- Change: `assets/machine/reel-velvet-1024.webp` and `.png` (new), `css/scene.css` (one media rule), `tools/assets/gemrush-velvet.py` (the size is a setting, `VELVET_RES`), `tools/playtest/gem-rush-machine.cjs` (its two velvet checks accept either file).
+- Checked: `gem-rush-machine.cjs` passes; the slots route's weight is 1263 KB (budget 1360); the quick guard passes 8 of 8; the layout audit is clean.
+
+## Art lane: the Gem Rush cabinet's bulbs are lit bulbs, not a dotted line
+
+- The marquee around the Gem Rush cabinet is a ring of lit bulbs, drawn to follow the corners, instead of a dotted border. Narrow frames (under 600 px) use one ring and wider frames use another. The blink is as before, and reduced motion stops it.
+- Change: `assets/machine/bulb-ring.svg` and `bulb-ring-wide.svg` (new, written by `tools/assets/gemrush-ring.py`), `css/motion.css` (the ring's rule, the feel lane's file: one rule and one media query).
+- Checked: `gem-rush-machine.cjs` passes; the layout audit is clean; the quick guard passes 8 of 8.
+
+## Art lane: the lobby's badges clear the pictures on narrow tiles
+
+- On narrow lobby tiles (phones and the tablet grid), the NEW and BOOSTED badges sat over the top-left card of a three-card game and the Lucky Wheel's rim. The picture moves down 10 px on those tiles, so the badge clears it. The wide tiles are unchanged.
+- Change: `css/scene.css` (the tile frame's size container and the narrow-tile rule at the end of the file).
+- Checked: the badge check passes at 320 and 849 px; the tile sweep is clean at 320, 390, 600, 849 and 1280 px; the layout audit is clean; the quick guard passes 8 of 8.
+
+## Art lane: the card tiles show the cards their games deal
+
+- The one-card games (Ace Hunt, Suit Hunt, Top Card, Ace or King, and their boosts) showed two cards. They show one.
+- The five-card games (Five Card Deal, Red Five, Five Card Aces, and their boosts) showed two or three cards. They show a fan of five. Pick a Card shows a fan of four.
+- Pick a Rank and its boost showed three cards for a two-card game. They show two matching kings.
+- Change: `js/lobby.js` (the card picture functions), `js/main.js` (the Five Card, Pick a Rank and their boost bindings), `css/scene.css` (the card fans).
+- Checked: the card count check passes (59 tiles); the tile sweep is clean at 320, 390, 849 and 1280 px.
+
+## Art lane: the coin and single-die tiles show the coins and dice their games use
+
+- Majority Coins, Exactly Two and their boosts, Quad Heads, Longest Run, Coin Match Three Boost and Coin Pattern showed one or two coins for games of three or four. They show three or four now.
+- The single-die games (Two, Three, Four and Five Faces and their boosts) showed two dice. They show one.
+- Change: `js/lobby.js` (the picture functions), `js/main.js` (the coin tile bindings), `css/scene.css` (a four-coin row), `tools/playtest/dice-counts.cjs` (dice and coins).
+- Checked: the count check passes; the tile sweep is clean at 320, 390, 849 and 1280 px.
+
+## Art lane: the dice tiles show the dice their games roll
+
+- Ten three-dice games (High Total, Lone One, Any Pair, All Same, No Six, Dice Thirteen, Low Three, Dice Run, and their boosts) drew two dice on their lobby tiles. They draw three now, with faces that match the rule. Four Dice Hands and its Boost drew two dice; they draw four.
+- Change: `js/lobby.js` (the eight picture functions, one line each), `js/main.js` (three tile bindings), `tools/playtest/dice-counts.cjs` (new check: each tile's dice against its blurb).
+- Checked: the dice count check passes (54 tiles counted, 3 listed with reasons); the tile sweep is clean at 320, 390, 849 and 1280 px.
+
+## Art lane: the Horse Race tile shows its six horses
+
+- The Horse Race tile showed four runners while its blurb says six. The tile shows all six now, each in its own colour.
+- Change: `js/lobby.js` (the lobby tile's runner list, one line, announced), `css/scene.css` (the tile's six runner rules).
+- Checked: the tile sweep is clean at 320, 390, 849 and 1280 px; the layout audit of both Horse Race routes is clean at 320 and 390 px.
+
+## Art lane: the lobby's symbols and dice stay whole between 481 and 849 px
+
+- On a lobby tile at about 849 px wide, the Gem Rush tile's outer gems and the Six Count tile's outer dice were cut at the picture's edges. The symbols and dice now scale to the picture when it is narrow, and the picture is whole.
+- Change: `css/scene.css` (the end of the file: the picture is a size container, and under 270 px its symbols and dice are sized to it). Tiles at 320 px and wider than 270 px of picture are unchanged.
+- Checked: the tile sweep is clean at 320, 390, 600, 768, 849, 1024 and 1280 px; the layout audit is clean (256 game screens and the lobby).
+
+## Art lane: the Horse Race numbers sit on white discs
+
+- Each runner's number sits on a small white disc, so it reads on every width. At 768 px the dark parts of some horses made the numbers hard to read.
+- Change: `css/scene.css` (the six runner rules, `.hr-horse`).
+- Checked: the number contrast passes at 320, 390, 768, 1024 and 1280 px; the layout audit of the route at 320 and 390 px is clean. A person should look at the track on a phone (see `REVIEW.md`).
+
+## Art lane: the lobby hero's diamond swings a little less
+
+- At 1024 px wide the diamond's tip reached the hero card's right edge on about one frame in ten. Its swing is now 0.8 (was 0.95) and its centre sits 0.05 further left. The orbit is otherwise as it was.
+- Change: `js/hero3d.js` (one line, the diamond's position), the comment above it.
+- Checked: the hero orbit guard passes at 320, 390, 768, 800, 1024 and 1280 px; 150 frames at 1024 px show no tip at the card's edge.
+
+## Art lane: the lobby hero's ruby sits a little further right
+
+- The ruby in the lobby hero's 3D orbit is centred 0.1 units further right, so its edge no longer touches the canvas's left edge (it grazed it on about one frame in 150 at 1280 px). On screen the change is small; the orbit is otherwise as it was.
+- The hero orbit guard (`tools/assets/check-hero-orbit.cjs`) now samples only the 3D canvas. It had counted the card's dotted border and its text as models, so it reported cuts that were not there.
+- Change: `js/hero3d.js` (one line, the ruby's position), `tools/assets/check-hero-orbit.cjs`.
+- Checked: the hero orbit guard passes at 1280, 800 and 390 px; `node tools/assets/check-all.cjs --quick` passes all 8 guards; a negative control (a wider diamond orbit) still fails the guard at 1280 px.
+
 ## Art lane: Gem Rush's big win puts a heap of coins on the WIN counter
 
 - On a big win (ten times the bet or more) the WIN counter shows a small heap of gold coins with rubies on top, in its bottom-right corner, rendered in Blender (`tools/assets/gemrush-pile.py`, `assets/machine/coin-pile.webp`). It is kept clear of the amount.
 - Change: `tools/assets/gemrush-pile.py`, `assets/machine/coin-pile.png` and `.webp` (new), `css/scene.css` (the WIN cell's background on a big win), `tools/playtest/gem-rush-machine.cjs` (a check on a forced big win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes; `node tools/ui/audit.cjs --ids slots --widths 320,390` is clean; the contrast audit is clean across 498 screens. A person should look (see `REVIEW.md`).
+## Art lane: Bell Bonus shows gold bells
+
+- The Bell Bonus tile and its reels showed emeralds for "three bells": the flat set's bell is the emerald the other games use. Bell Bonus now has a gold bell, on its tile and its reels.
+- Change: `assets/symbols/bell-gold.svg` (new), `artBellBonus` in `js/lobby.js`, and one line in `js/games/bellbonus.js` (the games lane's file, announced: a bell stop draws the gold bell). The other games' emerald bell is unchanged.
+- Checked: the tile and the reels at 390 px, the layout audit at 320 and 390 px (clean).
+
+## Art lane: the Blackjack cards tilt a little more
+
+- Each card on the Blackjack tile is tilted 16 degrees in its rendered picture (was 9), so its rounded edge shows a little more.
+- Change: `assets/machine/blackjack-card.webp` (re-rendered by `tools/assets/blackjack-cards.py`).
+- Checked: the tile at 390 px (the rank and suit on their cards), the layout audit at 320 and 390 px (clean). The lobby and Blackjack fingerprints are re-baselined.
+
+## Art lane: Sic Bo's tiles show their dice, and Top Die Boost shows three
+
+- The Sic Bo tile (and Sic Bo Boost) was blank in the lobby: its dice were styled only on the Craps route. It shows three dice now, on the machine's red velvet.
+- Top Die and Top Die Boost showed two dice on their tiles for a game of three. Both show three now.
+- Change: `artSicBo` in `js/lobby.js` (the shared lobby file, one function), `js/main.js` (the two Top Die lines, one each, shared file, announced), and a rule at the end of `css/scene.css`.
+- Checked: the four tiles at 390 px, the layout audit of those routes at 320 and 390 px (clean). The lobby and Sic Bo fingerprints are re-baselined; both moves are also on a clean export of `HEAD`.
+
+## Art lane: Blackjack's hand labels stop covering the table message on phones
+
+- At phone widths the player's hand label ("YOU") sat under the table message, so "HIT OR DOUBLE?" read as "D OR DOUBLE?" at 320 px. The label moves to the top-right on phones, beside the dealer's; the message keeps its band.
+- Change: one rule at the end of `css/scene.css` (under 480 px, `.felt.is3d .hand-player`).
+- Checked: the table at 320 px and 390 px (the labels and the message do not overlap; 1280 px is unchanged), the layout audit of `blackjack` at 320 and 390 px (clean).
+
+## Art lane: the big win's WIN amount has the same plate
+
+- On a big win the cell had its own background (the coin pile), with no plate, so the WIN amount sat on it. The big-win cell now has the same dark plate as the normal one, and it reads 4.8:1 at its worst glyph pixels once the big-win banner has cleared (the banner, the feel lane's overlay, covers the amount while it plays).
+- Change: one more background layer in `css/scene.css` (`.machine-gem-rush .cabinet.big-win .hud-cell.win`). `tools/playtest/machine-readouts.cjs` takes `--big=1`.
+- Checked: the machine after a forced five-sevens win at 390 px (the banner has cleared), and the win amount and line text in that state. Not checked: the banner's own look over the amount, which is the feel lane's.
+
+## Art lane: Gem Rush's WIN amount reads on a dark plate
+
+- The WIN amount's gold digits sat on the bronze glow, and their darker part was close to it: 2.3:1 for the worst glyph pixels (3:1 is the large-text line). A soft dark plate now sits under the digits, so the same win reads 5.0:1 at its worst and 7.1:1 at the median.
+- Change: the WIN cell's first background layer in `css/scene.css` (`.machine-gem-rush .hud-cell.win`). The machine's own pictures are unchanged.
+- Checked: `tools/playtest/machine-readouts.cjs` (new) at 390 and 1280 px after a forced win, and the layout audit of the machine at 320 and 390 px (clean). Not checked: the big-win state, which has its own WIN background, and a tablet width.
+
+## Art lane: the Blackjack tile's cards are rendered
+
+- The two cards on the Blackjack tile were flat boxes. Each is now a rendered card body with a soft shadow in its margin (`assets/machine/blackjack-card.webp`), with the rank and suit on top as before.
+- Change: `miniCard3d` in `js/lobby.js` (the shared lobby file; one helper and one call), and three rules at the end of `css/scene.css` (`.art.art-bj .mini-card.mini-3d`). The picture is 37 KB at three times the size; the lobby limit moved from 1,630 to 1,680 KB in `check-all.cjs` for it (the lobby measured 1,604 KB without it).
+- Checked: the Blackjack tile at 390 px (the cards sit inside their margins), the layout audit at 320 and 390 px (clean), the full contrast audit at 390 and 1280 px (508 screens, clean), and the lobby and Blackjack fingerprints (re-baselined; the lobby's move is from main's new tiles, confirmed on a clean export of HEAD). Not checked: a person's view of the depth (see `REVIEW.md`).
+
 ## Art lane: a finished round keeps its results bright
 
 - The disabled fade (half opacity) dimmed the results of a finished round: the lost mines and the safe gems on Mines, and the drawn numbers on Lucky Numbers, at 2.0 to 2.9:1. Those cells now keep full brightness, and the Mines safe gem takes the dark green ink the Keno hits use (5.9:1 at 390 px). The unrevealed and open cells stay dimmed as inactive, which WCAG exempts.
@@ -131,8 +291,150 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `tools/assets/gemrush-seven.sh` and the two WebP pictures (new), `js/games/slots.js` (the seven's entry in the win map, base Gem Rush only), `tools/playtest/gem-rush-machine.cjs` (a check on the forced three-sevens win).
 - Checked: `tools/playtest/gem-rush-machine.cjs` passes, with three halo cells on the forced sevens win; no page errors. The layout is unchanged. A person should look (see `REVIEW.md`).
 
+## UI lane: the lobby's tile pictures load as the player scrolls
+
+- The lobby's 189 tile pictures all loaded when the page opened, most of them far below the first screen. The tile pictures now wait until they are near the screen (about 653 KB of pictures at load, down from 661 KB; the rest is background art, which is not yet deferred).
+- **Change:** `js/lobby.js` (the tile symbols are `loading="lazy"`).
+- **Checked:** the layout audit is clean on the lobby and the slot screen.
+
+## UI lane: the browser tab names the game
+
+- Every game's tab (and its bookmark or history entry) said only "Freeplay". It now says the game's name, for example "Dice Roll · Freeplay", and the pages say "Your numbers · Freeplay", "Arcade · Freeplay" or "Play money · Freeplay".
+- **Change:** `js/main.js` (the router sets the title; a one-line change in a shared file).
+- **Checked:** `node tools/ui/title-check.cjs`: all 256 game routes name their game in the tab title.
+
+## UI lane: the notes and the arcade rules no longer end on a lone word
+
+- A game's short notes, the arcade games' rules and start cards, and the keno and mines hints ended with one word alone on a line in 16 places across the phone, tablet and desktop widths. They are balanced now (one word fewer on the last line, and the lines even out).
+- **Change:** `css/app.css` (text wrapping on those paragraphs). Nothing else moves.
+- **Checked:** `node tools/ui/text-widows.cjs` finds 1 such paragraph left (the arcade overlay's line at 1280 px); the layout audit is clean.
+
+## UI lane: lobby titles on the narrowest phones take two lines, not three
+
+- At 320px nine lobby tile titles ran to three lines. Under 360px the titles are 15px (they are 17px on wider phones), and only one title ("European Roulette Boost") still takes three lines.
+- **Change:** `css/app.css` (one rule, for widths of 359px and under).
+- **Checked:** the layout audit is clean on the lobby and every game screen at 320px and wider.
+
+## UI lane: the phone text is 13px where it was 12px
+
+- The small caps labels (BET, BALANCE, TOTAL BET), the footer and its Play money link, the horse numbers, the baccarat odds, the Pick a Color label, the wheel's table headings and the "Jump back in" heading were 12px on phones. They are 13px now, which is easier to read at arm's length.
+- **Change:** `css/app.css` only. The arcade stat labels, the keno pay pills and the 3D blackjack hand labels are still 12px, in other lanes' stylesheets; they are recorded for those lanes.
+- **Checked:** no visible text under 13px on the lane's classes; the layout audit is clean on all 256 routes; a few table games sit 2 to 21 px lower, all already below the fold.
+
+## UI lane: Vault Rush Boost 3D's title fits on one line
+
+- The plaque of Vault Rush Boost 3D wrapped "VAULT RUSH BOOST 3D" to two lines, which made the plaque 75 px tall and put the Spin button at 847 px on a 390 by 844 px phone, below the fold. Its title is now set at 0.68 of the base logo size (capped for 320 px), so it sits on one line and the Spin is at 808 px.
+- **Change:** `css/app.css` (a rule for `.machine-vault-rush-boost`), `js/games/vault3d.js` (the boosted machine's `machineClass`), `js/games/gem3d.js` (the 3D mount adds that class to its stage). The base Vault Rush 3D and Gem Rush 3D are unchanged.
+- **Checked:** the fold check no longer lists Vault Rush Boost 3D; the layout audit is clean on the full lobby and every game screen.
+
+## UI lane: the Vault Rush and Gem Rush 3D Paytables name their own machine
+
+- The Paytable of Vault Rush 3D, Vault Rush Boost 3D and Gem Rush 3D HD was titled "Gem Rush 3D paytable", so the Vault Rush screens showed the wrong name in their dialog and to a screen reader. Each now names its own machine.
+- **Change:** `js/games/gem3d.js` (the 3D mount reads the machine's `paytableName` for its heading and Paytable title) and `js/games/gem-hd.js` (the HD route names itself "Gem Rush 3D HD"). Copy only; a minimal change from the UI lane, the games lane's files.
+- **Checked:** the Paytable titles of gem3d, gemhd, vaultrush and vaultboost read as their names; the layout audit is clean on those four screens.
+
+## UI lane: Gem Rush Boost's Paytable states its 102% return
+
+- The Paytable of Gem Rush Boost said "Long-run return is 99%" and that the machine keeps ₿1 of every ₿100, under a header that says 102%. The Boost's Paytable now says 102% and that the machine pays back ₿102 for every ₿100 wagered. The base game's text is unchanged.
+- **Change:** `js/games/slots.js` (the shared Paytable's return line, switched on the boosted table; a minimal change from the UI lane, the games lane's file).
+- **Checked:** `node tools/ui/return-text.cjs --paytable` finds no Paytable that disagrees with its game's header (11 Paytables opened, 10 figures checked).
+
+## UI lane: Ace Hunt Boost's note states its 102% return
+
+- The Ace Hunt Boost screen said "The return is 96.15% on average" under a header that said 102%. The note now says 102.00%, which is the exact return at 12.26:1 (4/52 of 13.26).
+- **Change:** `js/games/acehunt-boost.js` (one line, the copy only; a minimal change from the UI lane, the games lane's file).
+- **Checked:** `node tools/ui/return-text.cjs` finds no header and note that disagree on any game screen (217 headers, 203 notes).
+
+## UI lane: the game header's back link stays on one line at 600px
+
+- At 600px a long game title (European Roulette Boost, Cherry Scatter Boost and about twenty more) squeezed "← Lobby" into a narrow column, so "Lobby" sat alone under the arrow. The link stays on one line now, and the title wraps instead.
+- **Change:** `css/app.css` (the game header's back link does not shrink or wrap).
+- **Checked:** no game's back link wraps at 390, 600 or 1280px (every route); the layout audit is clean at 320, 390, 600 and 768px (256 game screens and the lobby each).
+
+## UI lane: Six Symbols' picks are centred on wide screens
+
+- The "YOUR SYMBOL" label sat in the same row as the first four symbol picks, so that row was centred with the label and sat 55px right of the picks below it. The label has a line of its own now, and the picks centre beneath it. The same label rule applies to Chuck-a-Luck ("YOUR NUMBER") and Two Dice Total ("YOUR TOTAL"), which read as a centred heading over their picks.
+- **Change:** `css/app.css` (the label inside a pick row takes a full-width line).
+- **Checked:** the Six Symbols rows (four and two) are centred at 1024, 1280 and 1440px; the layout audit is clean at 320 and 390px (256 game screens and the lobby).
+
+## UI lane: the lobby's tiles between 481 and 849px put PLAY under the blurb
+
+- Between 481 and 849px a lobby tile had its PLAY button beside its title, which left the title a narrow column: at 600px 108 of the 185 wrapping titles had one word alone on a third line ("European Roulette / Boost" in three lines). PLAY sits under the blurb now, as it already does from 850px, so each title has the whole tile. At 600px that leaves 3 such titles; at 768px none wraps to a lone word.
+- **Change:** `css/app.css` (the tile's single-column band from 481px to 849px; the blurb keeps four lines so the PLAY buttons stay level in each row).
+- **Checked:** the PLAY buttons are level in every row at 600, 768 and 1024px (spread 0); the audit is clean at 320, 390, 600 and 768px (256 game screens and the lobby each).
+
+## UI lane: Repeat Roll's and Top Die's picks sit three to a row on wide screens
+
+- Repeat Roll's six roll counts and Top Die's six faces left one pick alone on the second row from 1024px up ("7 rolls" and "Highest 6" by themselves). They sit three to a row, centred, from 961px.
+- **Change:** `css/app.css` (from 961px, the six picks of Repeat Roll and Top Die).
+- **Checked:** three and three at 1024, 1280 and 1440px; at 390 and 600px the rows are unchanged; the layout audit is clean at 320 and 390px (256 game screens and the lobby).
+
+## UI lane: Keno's pay row has no lone pill on wide screens
+
+- Keno Boost's seven pays wrapped to six and one from 1024px up, which left "4 hits · 1.07×" alone on the second row. They sit four to a row, centred, so seven make four and three at 481px and wider. Keno's own pays (one row that only just fitted) show four and three too.
+- **Change:** `css/app.css` (from 481px, the Keno pay row of seven pays).
+- **Checked:** the rows are four and three at 600, 768, 1024, 1280 and 1440px; at phone widths they are unchanged (two, three, two); the layout audit is clean at 320 and 390px (256 game screens and the lobby).
+
+## UI lane: the lobby's tile titles no longer leave one word alone
+
+- A long game title in the lobby ("Scratch Card Boost", "Five Card Deal Boost") wrapped with its last word alone on the second line: 48 of the 52 wrapping titles at 390px, and 71 of the 80 at 1280px. Titles are balanced now, and at 390px they are 17px, so the wrapping titles drop from 52 to 24 and only three leave one word alone.
+- **Change:** `css/app.css` (the lobby tile title gets balanced wrapping; at 480px and below the title is 17px, so the longest three-word titles fit their lines).
+- **Checked:** the PLAY buttons stay level in every lobby row at 1024, 1280 and 1440px (spread 0); the layout audit is clean at 320 and 390px (256 game screens and the lobby).
+
+## UI lane: long game titles no longer leave one word alone
+
+- On phones, four long game titles wrapped to two lines with one word alone on the second line: European Roulette Boost, Over or Under Seven Boost, Lucky Seven Cards Boost and Rock Paper Scissors Boost. Their two lines are balanced now ("European / Roulette Boost").
+- **Change:** `css/app.css` (`.game-head h1` gets balanced wrapping).
+- **Checked:** a scan of every game title at 390px: no title leaves a single word on its last line (before: four); the layout audit is clean at 320 and 390px (256 game screens and the lobby).
+
+## UI lane: Dice Roll's third readout tile spans the phone width
+
+- On phones (560px and below) Dice Roll's readout is two columns, and Profit on win sat alone on the last row. The tile spans both columns now.
+- **Change:** `css/app.css` (one rule at 560px and below, for `.dice-readout` with an odd last tile).
+- **Checked:** the three tiles sit in two rows at 320, 390 and 560px, with the third at the full width inside the 16px gutter; the layout audit is clean at 320 and 390px (256 game screens and the lobby).
+
+## UI lane: Lucky Numbers' and Marble Race's pick rows are balanced on phones
+
+- Lucky Numbers' six number slots sat five and one at 390px; they are two rows of three now. Marble Race's five marbles sat four and one; they are one row of five at 360 to 480px, and three and two below 360px. The marbles keep their 44px size.
+- **Change:** `css/app.css` (the pick rows as grids at 480px and below, and the marbles at 359px and below).
+- **Checked:** measured at 320, 359, 360, 390, 600 and 1280px; the layout audit is clean at 320 and 390px (256 game screens and the lobby).
+
+## UI lane: an empty Time tile shows a dash in the arcade games
+
+- The Time tile in the arcade games was blank beside Score and Best when a game has no timer (Gem Catch, Lockpick and others). It shows a dash now. A timed game (Whack-a-Gem) shows its time as before.
+- **Change:** `css/app.css` (one rule for an empty `.mg-time`).
+- **Checked:** Gem Catch, Quick Draw and Lockpick: the three tiles are the same height at 320, 390 and 1280px; the layout audit is clean at 320 and 390px.
+
+## UI lane: the odds rows stay balanced up to 768px
+
+- The two-column odds rows (the rule from the lone-pill fix) now apply up to 768px, not only on phones: at 600px, Five Card Deal, Twin Reels Boost, Cherry Scatter Boost and Longest Run each left one pill alone on the last row.
+- **Change:** `css/app.css` (the odds rule's range, 768px and below).
+- **Checked:** no odds row at 390, 600 or 768px leaves a lone pill (the scan of all routes); the layout audit is clean at 600 and 768px (256 game screens and the lobby each).
+
+## UI lane: the Best score stays on one line on phones
+
+- Gem Echo, Gem Pairs and High Striker showed their best as "0 of 204" on two lines at 390px, so that tile was twice as tall as its neighbours. On phones (480px and below) the Score, Time and Best values stay on one line and scale with the width: 19.5px at 390px, 16px at 320px.
+- **Change:** `css/app.css` (one rule at 480px and below, for `.mg-stat strong`).
+- **Checked:** no arcade stat value wraps or overflows at 320 or 390px (every route); the layout audit is clean at 320 and 390px (256 game screens and the lobby).
+
+## UI lane: the odds rows on phones have no lone pill
+
+- Games with three or more odds pills under the picture (First Tail, 21 Plus Three, Red Dog, Star Double, Bell Bonus and about thirty more, boosts included) left one pill alone on the last row at 390px. They are two columns now, and an odd last pill sits centred across both.
+- **Change:** `css/app.css` (one rule at 480px and below, for `.ck-pays` with three or more pills).
+- **Checked:** every odds row at 390px keeps its pills inside the 16px gutter; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the flagged rows read as balanced pairs in screenshots.
+
+## UI lane: the phone gutter is 16px, the figure in the goal (was 12px)
+
+- On phones, the top bar, the lobby and every game screen sit 16px from the edges (they sat 12px in). Wider screens grow the gutter with the width as before, and the desktop columns keep their 28px.
+- **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
+- **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
+
 ## UI lane: the Suit Hunt card no longer touches its suit buttons
 
+- Four, Three, Five and Two Faces: the face-tab row has a 10px gap above its picture (it sat flush on it).
+- Gem Stack on phones: a swipe on the play area no longer scrolls the page (the area takes taps only).
+- Jump back in on phones: the recent-game chips are a two-column grid, so no chip is left alone on the last row (four chips make two full rows).
+- Blackjack on phones up to 480px: the 3D table is a little taller (16:14, was 4:3), so it reads larger beside the bet controls. Deal stays above the fold on an 844px phone.
 - The card's row came straight after the four suit buttons, so the card's edge met them. It has 14px of room now, at phone and desktop
   widths.
 - **Change:** `css/scene.css` (one rule scoped to Suit Hunt).
@@ -1876,6 +2178,7 @@ existing effects). Sic Bo is the version already on main; the games lane did not
 - **Stack Tower's best in slabs:** the header's best reads "10 slabs" ("1 slab" for one), as the Arcade table does. Checked by `features.cjs` (stackbest: 10 and 1 read as slabs; the best-survives check expects the label) and the layout audit (clean across the lobby and 252 game screens).
 - **Quick Draw's best with its average:** the header's best reads "515 (about 85 ms)", as the Arcade table does. Checked by `features.cjs` (reactionlabel and the reaction best-survives check) and the layout audit (clean across the lobby and 252 game screens).
 - **Lockpick's best with its guesses:** the header's best reads "80 (3 guesses)", as the Arcade table does. Checked by `features.cjs` (lockpicklabel and the lockpick best-survives check) and the layout audit (clean across the lobby and 252 game screens).
+- **Average of the last five:** the Arcade table's Last five cell ends with the rounded average ("50 · 40 · 30 · 20 · 10 (avg 30)"). Checked by `features.cjs` (arcadehistory, lastfiveempty, lastfivenewest and clearrecent: their exact-text checks expect the average).
 - **Today's pick on the lobby tile:** the tile of today's pick carries a "Today's pick" pill on its picture, top right, so the daily bonus shows in the lobby. Only that tile has it. Checked by `features.cjs` (picktile: only today's pick tile has the pill, and it sits inside the picture) and the layout audit (clean across the lobby and 236 game screens).
 - **Mini-game blurbs fit the tile:** five mini-game blurbs (Gem Pairs, Gem Catch, Gem Echo, Lockpick, Gem Dig) are shorter, so each lobby tile's text takes two lines, as the other tiles do, and the tiles line up in a row. Each still says "points and XP only". Checked by `features.cjs` (blurbwrapdesktop: every mini-game blurb fits two lines at desktop width) and the layout audit (clean across the lobby and 233 game screens).
 - **Continue:** the lobby's progress card links to the mini-game you played last, with its best.

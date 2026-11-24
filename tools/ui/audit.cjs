@@ -20,6 +20,9 @@
 // What the check measures:
 //   overflow  the page scrolls sideways (lobby at six widths, each game screen at 320 and 390 px)
 //   tap       a button or link smaller than 44 px on a 390 px phone
+//   gutter    the game column or the lobby's hero sits less than 16 px from a viewport edge, at phone widths up to 533 px
+//   widow     an odds row (.ck-pays, .kn-pays) or a pick row (.lt-picks, .mb-picks) with three or more picks leaves one alone on its last row, at widths up to 768 px
+//   stat      an arcade stat value (.mg-stat strong: Score, Time, Best) wraps onto a second line or is wider than its tile, at phone widths up to 480 px
 //   dialog    "Your numbers" or a Paytable that runs past the screen or clips a cell
 //   error     a page error while a screen loads
 //   contrast  (mode `contrast` only) text under WCAG AA, measured on the pixels behind it; see contrastOf
@@ -35,6 +38,10 @@ const LOBBY_SIZES = [[320, 720], [360, 780], [390, 844], [768, 1024], [1024, 900
 const GAME_SIZES = [[320, 720], [390, 844]];
 const TAP_WIDTH = 390;
 const MIN_TAP = 44;
+const GUTTER = 16; // the phone side gutter in the goal; the page's side padding is clamp(16px, 3vw, 28px) (css/app.css)
+const GUTTER_MAX_WIDTH = 533; // at 533 px and below, 3vw is under 16px, so the gutter is 16px
+const WIDOW_MAX_WIDTH = 768; // the two-column odds rule (css/app.css) applies at 768 px and below
+const STAT_MAX_WIDTH = 480; // the one-line stat value rule (css/app.css) applies at 480 px and below
 const WORKERS = 8;
 const KNOWN_LIMITS = [
 ];
@@ -172,6 +179,64 @@ async function workers(items, n, start, each) {
   }));
 }
 
+// the nearest distance from a viewport edge to the game column (.game) or the lobby's hero (.hero), in px; null when neither is on the page
+async function gutterOf(page) {
+  return page.evaluate(() => {
+    const e = document.querySelector('.game, .hero');
+    if (!e) return null;
+    const b = e.getBoundingClientRect();
+    return Math.min(Math.round(b.left), Math.round(innerWidth - b.right));
+  });
+}
+
+// the odds rows (.ck-pays) and the pick rows (.lt-picks, .mb-picks), with three or more items: a last row of one item under rows of two or more. Items are grouped into rows by
+// vertical overlap, not by their top edge (pills of different heights in one row are centred, so their tops differ). The odd last pill
+// of a two-column box spans both columns on purpose, so it is not a widow.
+async function widowsOf(page) {
+  return page.evaluate(() => {
+    const out = [];
+    const sets = [['.ck-pays', ':scope > .ck-pay'], ['.kn-pays', ':scope > .kn-pay'], ['.lt-picks', ':scope > .lt-pick'], ['.mb-picks', ':scope > .mb-pick']];
+    for (const [boxSel, itemSel] of sets) for (const box of document.querySelectorAll(boxSel)) {
+      const items = [...box.querySelectorAll(itemSel)].filter((e) => e.getBoundingClientRect().height > 0);
+      if (items.length < 3) continue;
+      const rows = [];
+      for (const it of items) {
+        const b = it.getBoundingClientRect();
+        const row = rows.find((r) => b.top < r.bottom - 2 && b.bottom > r.top + 2);
+        if (row) { row.n++; row.top = Math.min(row.top, b.top); row.bottom = Math.max(row.bottom, b.bottom); }
+        else rows.push({ n: 1, top: b.top, bottom: b.bottom });
+      }
+      rows.sort((a, b) => a.top - b.top);
+      const last = rows[rows.length - 1];
+      const widow = rows.length > 1 && last.n === 1 && Math.max(...rows.slice(0, -1).map((r) => r.n)) >= 2;
+      const cols = getComputedStyle(box).gridTemplateColumns;
+      const spanned = cols !== 'none' && cols.trim().split(/\s+/).length === 2 && items.length % 2 === 1;
+      if (widow && !spanned) out.push(`${boxSel} ${items.length} items in rows ${rows.map((r) => r.n).join(',')}`);
+    }
+    return out;
+  });
+}
+
+// the arcade stat values (.mg-stat strong): a value taller than 1.5 lines wraps; a value wider than its tile overflows it
+async function statsOf(page) {
+  return page.evaluate(() => {
+    const out = [];
+    for (const s of document.querySelectorAll('.mg-stat strong')) {
+      const b = s.getBoundingClientRect();
+      if (b.height === 0) continue;
+      const cs = getComputedStyle(s);
+      const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
+      const par = s.parentElement;
+      const pcs = getComputedStyle(par);
+      const inner = par.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight);
+      const text = s.textContent.trim().slice(0, 16);
+      if (b.height > lh * 1.5) out.push(`"${text}" wraps onto ${Math.round(b.height / lh)} lines`);
+      else if (b.width > inner + 0.5) out.push(`"${text}" is ${Math.round(b.width - inner)}px wider than its tile`);
+    }
+    return out;
+  });
+}
+
 async function check(browser, base) {
   const findings = [];
   const accepted = {};
@@ -186,6 +251,10 @@ async function check(browser, base) {
     await page.waitForTimeout(500);
     const o = await overflowOf(page);
     if (o.over > 0) add('overflow', `lobby@${w}`, `${o.over}px ${o.worst.join(' | ')}`);
+    if (w <= GUTTER_MAX_WIDTH) {
+      const g = await gutterOf(page);
+      if (g !== null && g < GUTTER - 0.5) add('gutter', `lobby@${w}`, `${g}px from the edge, the goal is ${GUTTER}px`);
+    }
     const lobbyCopy = await page.evaluate(measureCopy);
     if (lobbyCopy) add('copy', `lobby@${w}`, lobbyCopy);
     // the lobby's tap targets at the two narrow phone widths; .tile-play is the ENTER label (a span, so the generic selector misses it)
@@ -230,7 +299,8 @@ async function check(browser, base) {
   if (opt.ids) ids = list(opt.ids);
 
   const sizes = opt.widths ? list(opt.widths).map((w) => [Number(w), Number(w) < 700 ? Math.round(Number(w) * 2.16) : 900]) : GAME_SIZES;
-  await Promise.all(sizes.map(async ([w, h]) => {
+  // two widths at a time: four at once (32 pages) overloaded the machine and timed out the page loads
+  for (let i = 0; i < sizes.length; i += 2) await Promise.all(sizes.slice(i, i + 2).map(async ([w, h]) => {
     await workers(ids, WORKERS, async () => {
       const page = await browser.newPage({ viewport: { width: w, height: h } });
       const ctx = { page, id: 'lobby' };
@@ -244,6 +314,16 @@ async function check(browser, base) {
       await page.waitForTimeout(500);
       const o = await overflowOf(page);
       if (o.over > 0) add('overflow', `${id}@${w}`, `${o.over}px ${o.worst.join(' | ')}`);
+      if (w <= GUTTER_MAX_WIDTH) {
+        const g = await gutterOf(page);
+        if (g !== null && g < GUTTER - 0.5) add('gutter', `${id}@${w}`, `${g}px from the edge, the goal is ${GUTTER}px`);
+      }
+      if (w <= WIDOW_MAX_WIDTH) {
+        for (const d of await widowsOf(page)) add('widow', `${id}@${w}`, d);
+      }
+      if (w <= STAT_MAX_WIDTH) {
+        for (const d of await statsOf(page)) add('stat', `${id}@${w}`, d);
+      }
       const gameCopy = await page.evaluate(measureCopy);
       if (gameCopy) add('copy', `${id}@${w}`, gameCopy);
       if (w === TAP_WIDTH) {

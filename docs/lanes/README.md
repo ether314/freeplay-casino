@@ -148,10 +148,13 @@ of a few minutes.
 ### Layout audit (any lane)
 
 - `node tools/ui/audit.cjs` checks the lobby at six widths and every game screen at 320 and 390 px for sideways
-  scroll, undersized tap targets, clipped dialogs and page errors, and exits 1 on a finding. It takes about 100 seconds,
+  scroll, undersized tap targets, clipped dialogs, page errors, a 16px side gutter (the game column or the lobby hero,
+  at phone widths up to 533 px), a lone pill on the last row of an odds row (`.ck-pays`) or a pick row (`.lt-picks`, `.mb-picks`), at widths up to 768 px and an
+  arcade stat value that wraps (`.mg-stat strong`, at phone widths up to 480 px), and exits 1 on a finding. It takes about 100 seconds,
   so run it in the foreground with a time limit of three minutes or more. `--report FILE` also writes the findings to a
   file, which ends in `DONE` when the run is complete.
-- `--ids a,b` limits it to routes; `--widths 320,360,390` checks in-between widths; `list` prints every route id;
+- `--ids a,b` limits it to routes; `--widths 320,360,390` checks in-between widths (two widths run at a time: four at once
+  overloaded the page loads); `list` prints every route id;
   `shots --after <id> --count 6 --out DIR` writes screenshots for a review loop. Accepted limits live in `KNOWN_LIMITS`
   in the script, each with its reason.
 - `node tools/ui/audit.cjs contrast --report FILE` checks text against WCAG AA (4.5:1, or 3:1 for large text) on the
@@ -164,6 +167,17 @@ of a few minutes.
   finding. It takes about eight minutes, so run it in the background, then read the report file.
 - `node tools/ui/audit.cjs keyboard --report FILE` presses Tab through every screen at 1280 px and reports any visible
   control that Tab never reaches, and any focused control with no outline (about two minutes; run it in the background).
+- `node tools/ui/return-text.cjs` compares each game screen's header return ("102% return") with the return its note states, at the header's own precision, on every route. `--paytable` does the same with each game's Paytable dialog, and `--lobby` with each lobby tile's "N% return". It exits 1 on a mismatch; a fix is a copy change in the game's file, named in the commit.
+- `node tools/ui/fold-check.cjs` opens every route at 390 by 844 px and prints each game whose main action button ends below the fold, and each stage whose gap above it is outside 8 to 24 px. `node tools/ui/title-sizes.cjs` counts the game titles' font sizes per width (at most two per width).
+- `node tools/ui/focus-return.cjs` opens "Your numbers" and each Paytable at 390 px, closes each with Escape, and checks that focus is back on the control that opened it. It exits 1 on any.
+- `node tools/ui/name-check.cjs` checks that every game screen's heading and Paytable title name the game its lobby tile names. It exits 1 on a mismatch.
+- `node tools/ui/small-text.cjs [--below 11]` counts the visible text under that size at 390 px on every route, and names the classes and sizes that account for it. It is a measurement and exits 0.
+- `node tools/ui/landscape-check.cjs [--viewports 320x568]` opens every route at 844 by 390 and 667 by 375 px (a phone held sideways; `--viewports` sets other sizes) and prints sideways scroll, a main action button below the viewport, and a dialog whose Close button cannot be reached. The button count is a height limit, recorded rather than fixed.
+- `node tools/ui/text-widows.cjs` counts the one-word last lines in each screen's paragraphs and hints, the lobby's text, and the titles, at 390, 1280 and 320 px. The lobby's three-word titles are a recorded limit (section 104).
+- `node tools/ui/title-check.cjs` checks that every game route's browser tab title names the game its lobby tile names. It exits 1 on a mismatch.
+- `node tools/ui/dialog-widows.cjs` counts the paragraphs in "Your numbers" and each game's Paytable at 390 px whose last line holds one word. It exits 1 on any.
+- `node tools/ui/picture-gap.cjs [--min 10]` measures the gap above and below each game's picture at 390 px on every route
+  that has one, and exits 1 when any is closer than `--min` px. It is a measurement, not part of `all`; it takes about a minute.
 
 ### What still needs a person
 

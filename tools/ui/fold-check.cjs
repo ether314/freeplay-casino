@@ -1,0 +1,77 @@
+// Two measurements on every game screen at 390 by 844 px (a phone's first screen):
+//   1. The main action button (Roll, Spin, Deal, Draw, Flip, Play, Walk, Pick, Start or Bet) must end above
+//      the fold: its bottom edge at or above 844 px. Each route whose button is lower is printed as FOLD.
+//   2. The gap from whatever sits directly above the first stage (a picture, reel, board or table) to the top
+//      of the stage must be 8 to 24 px: the game header, or a pick row. Each route outside that band is printed as GAP.
+// Usage: node tools/ui/fold-check.cjs [--gap-min 8] [--gap-max 24]
+// Exits 1 when any route is printed. A route with no action button or no stage is counted as skipped.
+const http = require('http'), fs = require('fs'), path = require('path');
+const { execFileSync } = require('child_process');
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '../..');
+const arg = (name, dflt) => (process.argv.includes(name) ? Number(process.argv[process.argv.indexOf(name) + 1]) : dflt);
+const GAP_MIN = arg('--gap-min', 8), GAP_MAX = arg('--gap-max', 24), FOLD = 844;
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
+const srv = http.createServer((q, r) => {
+  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
+  if (p.endsWith('/')) p += 'index.html';
+  fs.readFile(p, (e, d) => {
+    if (e) { r.writeHead(404); r.end(); return; }
+    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
+    r.end(d);
+  });
+});
+const ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
+  .split('\n').map((s) => s.trim()).filter(Boolean);
+
+const MEASURE = `(() => {
+  const vis = (e) => e && e.offsetParent !== null && e.getBoundingClientRect().height > 0;
+  const ACTIONS = ['roll', 'spin', 'deal', 'draw', 'flip', 'play', 'walk', 'pick', 'start', 'bet'];
+  const btn = [...document.querySelectorAll('button')].find((e) => vis(e) && ACTIONS.includes(e.textContent.trim().toLowerCase()));
+  const stage = [...document.querySelectorAll('.ck-screen, .cf-screen, .mn-screen, .dt-felt, .dice-felt')].find(vis);
+  // the gap is to whatever sits directly above the stage: the game header, or a pick row between them
+  let above = stage ? stage.previousElementSibling : null;
+  while (above && !vis(above)) above = above.previousElementSibling;
+  return {
+    button: btn ? { label: btn.textContent.trim(), bottom: Math.round(btn.getBoundingClientRect().bottom) } : null,
+    gap: above && stage ? Math.round(stage.getBoundingClientRect().top - above.getBoundingClientRect().bottom) : null,
+    above: above ? String(above.className).slice(0, 24) : null,
+  };
+})()`;
+
+(async () => {
+  await new Promise((ok) => srv.listen(0, ok));
+  const port = srv.address().port;
+  const b = await chromium.launch();
+  const rows = [];
+  let next = 0;
+  async function worker() {
+    const pg = await b.newPage({ viewport: { width: 390, height: FOLD } });
+    while (next < ids.length) {
+      const id = ids[next++];
+      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.waitForTimeout(400);
+      rows.push({ id, r: await pg.evaluate(MEASURE) });
+    }
+    await pg.close();
+  }
+  await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
+  await b.close();
+  srv.close();
+
+  rows.sort((x, y) => (x.id < y.id ? -1 : 1));
+  let folds = 0, gaps = 0, withButton = 0, withGap = 0;
+  for (const { id, r } of rows) {
+    if (r.button) {
+      withButton++;
+      if (r.button.bottom > FOLD) { folds++; console.log(`FOLD ${id.padEnd(20)} ${r.button.label} bottom ${r.button.bottom} px (fold ${FOLD})`); }
+    }
+    if (r.gap !== null) {
+      withGap++;
+      if (r.gap < GAP_MIN || r.gap > GAP_MAX) { gaps++; console.log(`GAP  ${id.padEnd(20)} ${r.above} to stage ${r.gap} px (band ${GAP_MIN} to ${GAP_MAX})`); }
+    }
+  }
+  console.log(`routes ${ids.length}; action buttons measured ${withButton}; folds ${folds}; stages measured ${withGap}; gaps above the stage outside the band ${gaps}`);
+  process.exit(folds || gaps ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(2); });
