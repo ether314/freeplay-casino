@@ -81,6 +81,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Decisions
 
+- The found Gem Dig cell shows the diamond sprite Whack-a-Gem and Gem Pairs use (`assets/symbols/diamond.svg`), not the emerald
+  reel sprite the art lane suggested (2026-11-25). Reason: one gem for every mini-game. The green gradient stays. Rejected: a
+  bare gradient, which the art lane said reads as a glowing cell, not a gem.
 - Check `git log --oneline -20 -- js/minigames js/features js/store.js` before starting a backlog item (2026-11-25). Other
   sessions have landed the same features here: the Quick Draw taps counter (`b805856`) came in while this lane's note still
   listed it as open, and the gem and pair counters came from another session. A backlog item that is already on `main` gets
@@ -215,6 +218,9 @@ Each item is one cycle and names the check that proves it.
 ## Shipped
 
 - Lifetime slabs in Stack Tower: "Stack Tower: 120 slabs stacked." on the Progress page, from `stats.slabs` (`js/minigames/stack.js`). Checked by `features.cjs` (stackslabs)
+- A gem in each found Gem Dig cell (REVIEW item, art lane 2026-11-25): the diamond sprite is drawn in the cell (`js/minigames/dig.js`,
+  `.gd-gem` in `css/minigames.css`). Checked: `tools/playtest/gemdig-field.cjs --gem` (the gem screenshot shows it at 390 px),
+  `features.cjs` (ALL PASSED). The box stays unticked for a person.
 - Mini-game titles in the display face (two REVIEW items answered, 2026-11-25): `.mg-head h2` now uses `var(--display)`, the face
   the other game titles use, at the same size (`css/minigames.css`). Checked: `text-overlap` at 320 and 390 px on the lane's routes
   (0 overlaps), `title-sizes` (two sizes per width, the limit), `title-check` (278 names), `text-widows` (0 on the lane's routes),
