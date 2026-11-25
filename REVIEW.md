@@ -24,6 +24,7 @@ person's decision, not a check that has been done, so the boxes stay unticked. I
 open for anyone to check later, but they no longer block work.
 
 ## Sound (nobody has listened)
+- [ ] Let It Ride win (`#/letitride`, 390 px): the coin shower of a win covers most of the result line ("Pair of tens or better. You win ₿18.00.") and part of the balance for a second or so after the round resolves. Found by the art lane on 2026-11-25 with `tools/playtest/letitride-result.cjs`. The cards and the result are readable once the shower thins. Feel lane: keep the coins off the result line and the balance (a shorter shower, or one that falls below the table).
 
 - [ ] New synthesized effects in `js/audio.js`: `flip`, `tick`, `bust`, `cashout`, `scratch`. Check they are audible, not too loud,
       and not harsh. Sound is on by default now: the first tap starts the music, and M turns it off and on.
