@@ -73,9 +73,13 @@ stops or idles.
      so no `--smoke` is needed.
   4. Schedule the restart: a session that has stopped asks for its own wake-up (`send_later`) at the reset time (the `reset:` line; if
      the display gives no reset time, five hours after the time stopped), with the message: "Usage window reset: read both figures;
-     delete .claude/USAGE-PAUSE only if every limit it names is below 98%; then continue from the lane notes." If no wake-up can be
-     scheduled, the lane's next scheduled run restarts it.
-  5. End the turn. The Stop hook lets a turn end while the file exists, so the lane waits.
+     delete .claude/USAGE-PAUSE only if every limit it names is below 98%; then continue from the lane notes." The hook does the same
+     without a wake-up: `tools/lane-keepalive.sh` works out the reset time from the file, and once it has passed, the next turn end is
+     blocked with a note to read both figures. If a figure is not visible the lane works as usual; if every limit is below 98% the
+     file is deleted, and if one is still at 98% the lane writes a new reset line and waits again. If no wake-up can be scheduled and
+     the reset time is unknown, the hook uses five hours after the stopped line.
+  5. End the turn. The Stop hook lets a turn end while the file exists and its reset time has not passed, so the lane waits. Once that
+     time has passed, the hook sends the lane back to work.
 - While `.claude/USAGE-PAUSE` exists, do no work: no checks, no backlog items, no polling. Wait for the reset.
 - When the reset has come and every limit the file names is below 98%, delete `.claude/USAGE-PAUSE`, commit the deletion to `main`
   and continue from the lane notes. A session that starts with the file present reads both figures first, and deletes the file only
@@ -234,7 +238,8 @@ of a few minutes.
 - Off switch: `touch .claude/STOP` (delete the file to run again). Each session has its own checkout, so commit the file
   to stop every lane.
 - A usage limit at 98% (weekly or five-hour) is the other stop. The hook checks for the pause file `.claude/USAGE-PAUSE` after the off
-  switch, and lets the turn end while it exists (see "Usage limits: stop at 98%").
+  switch, and lets the turn end while it exists and its reset time (the `reset:` line, or five hours after the `stopped:` line) has not
+  passed. After that time it blocks the turn end once, so the lane reads both figures and resumes (see "Usage limits: stop at 98%").
 - While `.git/lane-waiting` names a live pid, the hook lets the turn end: the lane is waiting for one background check,
   and its completion notice wakes it. Once that pid has exited, the hook keeps the lane working, so it reads the result
   and deletes the file.
