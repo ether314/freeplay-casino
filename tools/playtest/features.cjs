@@ -2324,6 +2324,49 @@ const scenarios = {
     }
   },
 
+  async resultfit(t) {
+    // A result overlay names the outcome, the score and the XP, with its buttons. The longest results the games give must stay
+    // inside the stage at 320 and 390 px, with no sideways scroll. The overlay is built by the shared frame on a real game's stage.
+    const results = [
+      ['New best, +1200', 'You stacked 40 slabs and earned 50 XP, the most this tower has held.'],
+      ['Out of guesses', 'The code was 9 4 7. You ran out of guesses after ten tries, so the round scores nothing.'],
+      ['Five swings done', 'You scored 150 points and earned 50 XP. The middle of the gauge scores the most.'],
+    ];
+    for (const width of [320, 390]) {
+      const page = await t.page({ width });
+      await open(page, t.base, '#/whack');
+      for (const [heading, text] of results) {
+        const problems = await page.evaluate(
+          async ([heading, text]) => {
+            const f = await import('/js/minigames/frame.js');
+            const stage = document.querySelector('.mg-stage');
+            const fr = f.frame({ title: 'Probe', rules: 'r' });
+            stage.append(fr.el);
+            fr.show(heading, text, [
+              { label: 'Play again', primary: true, onClick() {} },
+              { label: 'Lobby', onClick() {} },
+            ]);
+            const ov = fr.el.querySelector('.mg-overlay');
+            const ob = ov.getBoundingClientRect();
+            const sb = stage.getBoundingClientRect();
+            const bad = [];
+            if (ob.left < sb.left - 0.5 || ob.right > sb.right + 0.5) bad.push(`overlay ${Math.round(ob.left)}-${Math.round(ob.right)} outside the stage ${Math.round(sb.left)}-${Math.round(sb.right)}`);
+            for (const el of ov.querySelectorAll('h3, p, button')) {
+              const r = el.getBoundingClientRect();
+              if (r.right > ob.right + 0.5 || r.left < ob.left - 0.5) bad.push(`${el.tagName.toLowerCase()} "${(el.textContent || '').slice(0, 18)}" outside the overlay`);
+            }
+            if (document.documentElement.scrollWidth > window.innerWidth) bad.push('sideways scroll');
+            fr.el.remove();
+            return bad;
+          },
+          [heading, text],
+        );
+        t.check(`a "${heading}" result fits the stage at ${width} px`, problems.length === 0, problems.join('; '));
+      }
+      await page.close();
+    }
+  },
+
   async stackperfect(t) {
     // The Time stat counts the perfect drops: it matches the blocks the game marks as perfect, and a new game reads "0 perfect".
     const page = await t.page();
