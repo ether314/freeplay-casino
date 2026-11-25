@@ -13,7 +13,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 // dice: a roll of 1 wins a roll-under bet; coinflip: a draw of 0 is heads, the default call (item 200)
 // the newer table games (item 202): the house hand 0 is Rock, so Paper wins; a six each roll reaches 10; a die of 1 with a heads is all heads;
 // a draw of 0 is a step up
-const FORCE = { roulette: 1, slots: 36, crash: 999999999, keno: 0, dice: 0, coinflip: 0, mines: 0, wheel: 99, plinko: 0, scratch: 999, blackjack: 0, hilo: 'hilo', rps: 0, rpsboost: 0, sixagain: 'sixagain', sixagainboost: 'sixagain', rollflip: 0, rollflipboost: 0, edgewalk: 1, edgewalkboost: 1 };
+const FORCE = { roulette: 1, slots: 36, crash: 999999999, keno: 0, dice: 0, coinflip: 0, mines: 0, wheel: 99, plinko: 0, scratch: 999, blackjack: 0, hilo: 'hilo', rps: 0, rpsboost: 0, sixagain: 'sixagain', sixagainboost: 'sixagain', rollflip: 0, rollflipboost: 0, edgewalk: 1, edgewalkboost: 1, walk: 1, walkboost: 1, newhigh: 'newhigh', newhighboost: 'newhigh', twobag: 0, twobagboost: 0, letitride: 0, letitrideboost: 0 };
 // the face-picking games need a varying draw, or their loop never ends (as the experiments found): the first five draws are 36 (a win),
 // then the draws cycle through 0 to 15
 const CYCLE = ['gemhd', 'vaultrush', 'vaultboost'];
@@ -155,6 +155,37 @@ const DRIVE = {
     await page.waitForTimeout(150);
     await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Walk')?.click());
   },
+  walk: async (page) => {
+    await page.evaluate(() => document.querySelector('button[aria-label^="Add"]')?.click());
+    await page.waitForTimeout(150);
+    await page.evaluate(() => document.querySelector('button[aria-label="Walk ends at +3"]')?.click());
+    await page.waitForTimeout(150);
+    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Walk')?.click());
+  },
+  newhigh: async (page) => {
+    await page.evaluate(() => document.querySelector('button[aria-label^="Add"]')?.click());
+    await page.waitForTimeout(150);
+    await page.evaluate(() => document.querySelector('button[aria-label="Fourth beats the high"]')?.click());
+    await page.waitForTimeout(150);
+    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Roll')?.click());
+  },
+  twobag: async (page) => {
+    await page.evaluate(() => document.querySelector('button[aria-label^="Add"]')?.click());
+    await page.waitForTimeout(150);
+    await page.evaluate(() => document.querySelector('button[aria-label="One red"]')?.click());
+    await page.waitForTimeout(150);
+    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Draw')?.click());
+  },
+  letitride: async (page) => {
+    await page.evaluate(() => document.querySelector('button[aria-label^="Add"]')?.click());
+    await page.waitForTimeout(150);
+    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Deal')?.click());
+    // the third card, then the fourth: ride each bet (a Ride button is enabled at each decision)
+    for (let k = 0; k < 2; k++) {
+      await page.waitForTimeout(1500);
+      await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Ride' && !b.disabled)?.click());
+    }
+  },
   keno: async (page) => {
     await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Quick pick')?.click());
     await page.waitForTimeout(150);
@@ -168,6 +199,10 @@ for (const id of SEAL_ROUTES) DRIVE[id] = DRIVE.seal;
 DRIVE.rpsboost = DRIVE.rps;
 DRIVE.edgewalkboost = DRIVE.edgewalk;
 DRIVE.sixagainboost = DRIVE.sixagain;
+DRIVE.walkboost = DRIVE.walk;
+DRIVE.newhighboost = DRIVE.newhigh;
+DRIVE.twobagboost = DRIVE.twobag;
+DRIVE.letitrideboost = DRIVE.letitride;
 DRIVE.rollflipboost = DRIVE.rollflip;
 
 server.listen(0, '127.0.0.1', async () => {
@@ -195,6 +230,7 @@ server.listen(0, '127.0.0.1', async () => {
           }
           const draws = window.__draws;
           if (value === 'cycle') buf.fill(draws < 5 ? 36 : (draws - 5) % 16);
+          else if (value === 'newhigh') buf.fill(draws === 3 ? 5 : 0); // three dice of 1 and a fourth of 6: the fourth beats the high
           else if (value === 'sixagain') buf.fill(draws < 2 ? 5 : 0); // a six, a six (the total 12), then a one: reaches 10 and stops rolling
           else if (value === 'hilo') buf.fill(draws === 0 ? 6 : draws === 2 ? 12 : 0); // the first card a 7, the next a King: higher wins, with a payout above a quiet win
           else buf.fill(value);
