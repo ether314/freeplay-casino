@@ -14,6 +14,7 @@
 }
 .mg-head h2 {
   margin: 0;
+  font-family: var(--display); /* the same display face as the other game titles (REVIEW: art lane, 2026-11-24) */
   font-size: clamp(1.4rem, 4vw, 1.9rem);
   color: #ffe28a;
 }
@@ -968,6 +969,10 @@
   text-wrap: pretty; /* no single word alone on the last line (text-widows) */
   font-weight: 700;
   color: #ffe28a;
+  /* the stage picture (a striped awning) sat behind this line, and yellow text on it was hard to read: a dark band behind the text */
+  background: rgba(14, 6, 24, 0.82);
+  border-radius: 8px;
+  padding: 4px 10px;
 }
 .hs-wrap {
   display: flex;
@@ -1156,6 +1161,19 @@
 .gd-found {
   background: radial-gradient(circle at 35% 30%, #c9ffe0, #22d283 60%, #0d7a48) !important;
   box-shadow: 0 0 14px #22d283;
+}
+/* the gem in a found cell: centred, with the cell's own size (a cell is a button, so the gem is absolutely placed) */
+.gd-cell { position: relative; }
+.gd-gem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62%;
+  height: 62%;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
 }
 .gd-missed {
   background: radial-gradient(circle at 35% 30%, #ffe9a8, #b8862a 60%, #5a3d10) !important;

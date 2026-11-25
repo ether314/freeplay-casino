@@ -87,6 +87,7 @@ export function mount(root, ctx) {
   function finish() {
     const xp = 10 + Math.min(40, Math.floor(total / 10));
     const r = store.recordArcade(ID, total, xp);
+    if (total === PERFECT) store.addLifetime('perfects', 1); // lifetime perfect games
     cue.finish(total > 0);
     if (r.newBest && total > 0) cue.best();
     fr.best.textContent = bestLabel(r.best, PERFECT);

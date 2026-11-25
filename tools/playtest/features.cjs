@@ -1145,6 +1145,50 @@ const scenarios = {
     t.check('a new player has cracked none', ((await fresh.locator('.pg-lockpick-cracks').textContent()) || '').trim() === 'Lockpick: 0 codes cracked.');
   },
 
+  async catchcrowns(t) {
+    // The Progress page counts the crowns Gem Catch has given over all rounds: seeded 9 shows "Gem Catch: 9 crowns caught."
+    const page = await t.page({ seed: { stats: { crowns: 9 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-catch-crowns').textContent()) || '').trim();
+    t.check('nine lifetime crowns show on the Progress page', line === 'Gem Catch: 9 crowns caught.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has caught none', ((await fresh.locator('.pg-catch-crowns').textContent()) || '').trim() === 'Gem Catch: 0 crowns caught.');
+  },
+
+  async stackslabs(t) {
+    // The Progress page counts the slabs Stack Tower has stacked over all rounds: seeded 120 shows "Stack Tower: 120 slabs stacked."
+    const page = await t.page({ seed: { stats: { slabs: 120 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-stack-slabs').textContent()) || '').trim();
+    t.check('120 lifetime slabs show on the Progress page', line === 'Stack Tower: 120 slabs stacked.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has stacked none', ((await fresh.locator('.pg-stack-slabs').textContent()) || '').trim() === 'Stack Tower: 0 slabs stacked.');
+  },
+
+  async perfectgames(t) {
+    // The Progress page counts the perfect games (a top score) over all mini-games: seeded 2 shows "Perfect games: 2."
+    const page = await t.page({ seed: { stats: { perfects: 2 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-perfects').textContent()) || '').trim();
+    t.check('two lifetime perfect games show on the Progress page', line === 'Perfect games: 2.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has none', ((await fresh.locator('.pg-perfects').textContent()) || '').trim() === 'Perfect games: 0.');
+  },
+
+  async lockpickguesses(t) {
+    // The Progress page counts Lockpick guesses over all rounds: seeded 40 shows "Lockpick: 40 guesses made."
+    const page = await t.page({ seed: { stats: { guesses: 40 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-guesses').textContent()) || '').trim();
+    t.check('forty lifetime guesses show on the Progress page', line === 'Lockpick: 40 guesses made.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has made none', ((await fresh.locator('.pg-guesses').textContent()) || '').trim() === 'Lockpick: 0 guesses made.');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -2245,7 +2289,7 @@ const scenarios = {
   },
 
   async hudcounts(t) {
-    // Dig's and Lockpick's Time stat names what is left: after one dig, "11 digs left"; after one guess, "9 guesses left".
+    // Dig's and Lockpick's Time stat is the count left under its label: after one dig, "11"; after one guess, "9".
     const dig = await t.page();
     await open(dig, t.base, '#/dig');
     t.check('the dig game starts with 12 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '12', await dig.locator('.mg-time').textContent());
@@ -2259,7 +2303,79 @@ const scenarios = {
     await lock.locator('.mg-overlay button', { hasText: 'Start' }).click();
     await lock.locator('.lp-try').click();
     await lock.waitForTimeout(150);
-    t.check('after one guess the Time stat reads 9 guesses left', ((await lock.locator('.mg-time').textContent()) || '').trim() === '9 guesses left', await lock.locator('.mg-time').textContent());
+    t.check('after one guess the Time stat reads 9 under Guesses', ((await lock.locator('.mg-time').textContent()) || '').trim() === '9', await lock.locator('.mg-time').textContent());
+  },
+
+  async hudingame(t) {
+    // Every mini-game's stat values fit their boxes once the game has started, at 320 and 390 px. The arcade-hud tool measures
+    // before Start, so a value that only appears in play (Lockpick's guesses) needs this check.
+    const games = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
+    for (const width of [320, 390]) {
+      for (const g of games) {
+        const page = await t.page({ width });
+        await open(page, t.base, '#/' + g);
+        const start = page.locator('.mg-overlay button', { hasText: 'Start' });
+        if ((await start.count()) > 0) await start.first().click();
+        await page.waitForTimeout(400);
+        const over = await page.evaluate(() =>
+          Array.from(document.querySelectorAll('.mg-stat'))
+            .map((box) => {
+              const strong = box.querySelector('strong');
+              if (!strong) return null;
+              const b = box.getBoundingClientRect();
+              const r = document.createRange();
+              r.selectNodeContents(strong);
+              const text = r.getBoundingClientRect();
+              return { label: (box.querySelector('span')?.textContent || '').trim(), value: strong.textContent.trim(), px: Math.round(text.right - (b.right - 2)) };
+            })
+            .filter((row) => row && row.px > 0),
+        );
+        t.check(`${g} at ${width} px: every stat value fits its box in play`, over.length === 0, JSON.stringify(over));
+      }
+    }
+  },
+
+  async resultfit(t) {
+    // A result overlay names the outcome, the score and the XP, with its buttons. The longest results the games give must stay
+    // inside the stage at 320 and 390 px, with no sideways scroll. The overlay is built by the shared frame on a real game's stage.
+    const results = [
+      ['New best, +1200', 'You stacked 40 slabs and earned 50 XP, the most this tower has held.'],
+      ['Out of guesses', 'The code was 9 4 7. You ran out of guesses after ten tries, so the round scores nothing.'],
+      ['Five swings done', 'You scored 150 points and earned 50 XP. The middle of the gauge scores the most.'],
+    ];
+    for (const width of [320, 390]) {
+      const page = await t.page({ width });
+      await open(page, t.base, '#/whack');
+      for (const [heading, text] of results) {
+        const problems = await page.evaluate(
+          async ([heading, text]) => {
+            const f = await import('/js/minigames/frame.js');
+            const stage = document.querySelector('.mg-stage');
+            const fr = f.frame({ title: 'Probe', rules: 'r' });
+            stage.append(fr.el);
+            fr.show(heading, text, [
+              { label: 'Play again', primary: true, onClick() {} },
+              { label: 'Lobby', onClick() {} },
+            ]);
+            const ov = fr.el.querySelector('.mg-overlay');
+            const ob = ov.getBoundingClientRect();
+            const sb = stage.getBoundingClientRect();
+            const bad = [];
+            if (ob.left < sb.left - 0.5 || ob.right > sb.right + 0.5) bad.push(`overlay ${Math.round(ob.left)}-${Math.round(ob.right)} outside the stage ${Math.round(sb.left)}-${Math.round(sb.right)}`);
+            for (const el of ov.querySelectorAll('h3, p, button')) {
+              const r = el.getBoundingClientRect();
+              if (r.right > ob.right + 0.5 || r.left < ob.left - 0.5) bad.push(`${el.tagName.toLowerCase()} "${(el.textContent || '').slice(0, 18)}" outside the overlay`);
+            }
+            if (document.documentElement.scrollWidth > window.innerWidth) bad.push('sideways scroll');
+            fr.el.remove();
+            return bad;
+          },
+          [heading, text],
+        );
+        t.check(`a "${heading}" result fits the stage at ${width} px`, problems.length === 0, problems.join('; '));
+      }
+      await page.close();
+    }
   },
 
   async stackperfect(t) {
@@ -2512,7 +2628,7 @@ server.listen(0, '127.0.0.1', async () => {
           scratch,
           check: (label, ok, detail = '') => checks.push(ok ? `PASS ${label}` : `FAIL ${label}${detail ? ' :: ' + detail : ''}`),
           page: async (o = {}) => {
-            const ctx = await browser.newContext({ viewport: o.phone ? { width: 390, height: 844 } : { width: 1280, height: 900 }, hasTouch: !!o.touch, isMobile: !!o.touch });
+            const ctx = await browser.newContext({ viewport: o.width ? { width: o.width, height: 844 } : o.phone ? { width: 390, height: 844 } : { width: 1280, height: 900 }, hasTouch: !!o.touch, isMobile: !!o.touch });
             contexts.push(ctx);
             if (o.seed || o.rawSeed) {
               await ctx.addInitScript(([k, s, raw]) => { // seed once, before the app loads; later loads keep what the app saved

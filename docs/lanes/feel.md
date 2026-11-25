@@ -65,7 +65,7 @@ Now in place:
 - **Checks:** see the Checks index below. Smoke: the full lobby, 196 routes, no errors, after the last sound change (the fourth full run).
 
 Open:
-- Item 201: add the seven sin machines to the forced-win pass (each sin's seal, forced as `sealforce.cjs` does).
+- Item 205: split the runner into three parts (part 1 is 7 min 23 s, close to the eight-minute line).
 - Item 169: each session records its usage figures before it starts a section.
 - Item 199: a real usage pause ends with the lane resumed at its restart time: record it at the next pause (`usage-pause.cjs`).
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
@@ -75,7 +75,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Pachinko ha
 
 ## Checks index (run from the repo root)
 
-One command runs the 47 quick checks below: `bash tools/playtest/feelall.sh` (exits 1 on any failure). Timed on 2026-11-24: `FEELALL_PART=1` took 6 min 54 s and `FEELALL_PART=2` took 4 min 8 s (21 checks each, all PASS).
+One command runs the 48 quick checks below: `bash tools/playtest/feelall.sh` (exits 1 on any failure). Timed on 2026-11-25 with 48 checks: `FEELALL_PART=1` took 7 min 23 s and `FEELALL_PART=2` took 4 min 46 s (24 checks each, all PASS).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -98,7 +98,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `lockpickburst.cjs` | `node tools/playtest/lockpickburst.cjs` (and `REDUCED_MOTION=1`) | a Lockpick crack glows and throws ten coins, a wrong guess throws none, and reduced motion throws none (the code is seeded) | about 15 s each |
 | `rapidburst.cjs` | `node tools/playtest/rapidburst.cjs` | ten 3x rounds 200 ms apart throw ten bursts (one each) and leave no coin layer or coin behind after 3.5 s | about 10 s |
 | `tools/lane/usage-pause-test.cjs` | `node tools/lane/usage-pause-test.cjs` | the usage pause: pause writes the reset, check waits and then passes, clear removes a five-hour pause after its reset and never a weekly one (16 cases) | seconds |
-| `forcewin.cjs` | `node tools/playtest/forcewin.cjs` | the forced-win pass: one forced win on each of 15 major games (roulette, slots, crash, keno, dice, coin flip, Mines, Wheel Spin, Plinko, Scratch, Blackjack, Hi-Lo, Gem Rush HD, Vault Rush and Boost): each shows a win glow and a win sound (by hand, not in the runner: about 100 s, which would push the runner's second half near eight minutes) | about 100 s |
+| `forcewin.cjs` | `node tools/playtest/forcewin.cjs` | the forced-win pass: one forced win on each of 42 routes (the major games, the seven sins, the newer table games with their boosts, and the arcade free-play wins): each shows a win glow or the coin burst, and a win sound. Six routes at a time (`FORCEWIN_JOBS`); in part 2 of the runner (about 60 s) | about 60 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -987,9 +987,22 @@ Open, in order:
     gem, then cash out), Wheel Spin (99), Plinko (0), Scratch (999), Blackjack (0, deal and stand), Hi-Lo (a seven against a King: the first
     draw 6, the next 12, from the deal). Fifteen routes, all PASS (`tools/playtest/forcewin.cjs`, 103 s). The pass is kept out of the runner.
 
-201. OPEN: add the seven sin machines to the forced-win pass. Each sin's seal (the all-scatter win) is forced by `tools/playtest/sealforce.cjs`
-    through the randInt queue, which the pass does not use yet. Check: each sin shows a win glow and the sin's own chime, in one run of
-    `forcewin.cjs` (with the sins added to it, or in `sealforce.cjs`, whichever keeps one pass per route).
+201. DONE (2026-11-25): the seven sin machines are in the forced-win pass. Each sin's seal is forced through the randInt queue (the
+    `sealforce.cjs` method, with the achievements unlocked first) and must show a win glow and a chime whose argument is the sin's index
+    (Pride 0 to Lust 6). All seven PASS. The pass now has 22 routes, all PASS in 163 s.
+
+202. DONE (2026-11-25): the newer table games are in the forced-win pass, boosts included: Rock Paper Scissors, Six Again, Roll and Flip, Edge
+    Walk, Random Walk, New High, Two From the Bag (a draw of 0: the balls win for One red) and Let It Ride (a draw of 0: three of a kind). The
+    pass has 38 routes in all, every one PASS, in 264 s.
+203. DONE (2026-11-25): the arcade free-play wins are in the pass: Lucky Numbers (a queue of draws with three matches, as `arcadeburst.cjs`),
+    Lockpick (three Math.random values for the code, as `lockpickburst.cjs`), Gem Pairs (the pairs found by their faces, as `memoryburst.cjs`;
+    its win is the coin burst, so a win counts as a glow or eight coins) and Bingo (the caller runs to a line, as `bingoline.cjs`). The pass
+    has 42 routes, all PASS in 297 s.
+204. DONE (2026-11-25): the pass runs six routes at a time (`FORCEWIN_JOBS`, default 6): 42 routes, all PASS, in 61 s. It is part 2 of the
+    runner (the last check): part 2 took 4 min 46 s, with 24 checks, all PASS.
+205. OPEN: split the runner into three parts. Part 1 took 7 min 23 s with 24 checks (part 2 took 4 min 46 s), which is close to the eight-minute
+    line. Check: `FEELALL_PART=1`, `2` and `3` each run in under five minutes on a timing, the three cover all 48 checks once, and the Checks index
+    shows the three times.
 
 ## Changes to goal
 
