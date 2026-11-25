@@ -264,7 +264,8 @@ server.listen(0, '127.0.0.1', async () => {
   try {
     // FORCEWIN_CASES='[["wheel",0]]' runs chosen routes with chosen forced values (for trying a value); the default is the pass
     const cases = process.env.FORCEWIN_CASES ? JSON.parse(process.env.FORCEWIN_CASES) : [...Object.entries(FORCE), ...CYCLE.map((r) => [r, 'cycle']), ...SEAL_ROUTES.map((r) => [r, 'seal'])];
-    for (const [route, value] of cases) {
+    // the routes run in parallel, FORCEWIN_JOBS at a time (default 6): each has its own context, so they do not share state
+    const runCase = async ([route, value]) => {
       const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });
       // the forcing applies to this route only: the init script checks the hash of the page it runs in
       await context.addInitScript(({ route, value }) => {
@@ -326,7 +327,10 @@ server.listen(0, '127.0.0.1', async () => {
       const mark = seen.glow || seen.burst >= 8;
       report.routes[`${route}:${value}`] = { value, glow: seen.glow, burst: seen.burst, winSound, sealOk, sounds: [...new Set(seen.sounds)], ok: mark && winSound && sealOk };
       await context.close();
-    }
+    };
+    const queue = [...cases];
+    const JOBS = Math.max(1, Number(process.env.FORCEWIN_JOBS) || 6);
+    await Promise.all(Array.from({ length: JOBS }, async () => { while (queue.length) await runCase(queue.shift()); }));
     report.ok = Object.values(report.routes).every((r) => r.ok) && report.errors.length === 0;
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
