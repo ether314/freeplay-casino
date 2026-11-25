@@ -81,6 +81,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Decisions
 
+- The four stage pictures from the art lane stay (2026-11-25). Looked at each at 390 px in play: Gem Echo, Gem Dig and Lockpick read
+  well. The one fix is High Striker's status line, which now has a dark band. The art lane's question ("look at them in a real
+  round") is answered in REVIEW.md; the boxes stay open for a person.
 - The found Gem Dig cell shows the diamond sprite Whack-a-Gem and Gem Pairs use (`assets/symbols/diamond.svg`), not the emerald
   reel sprite the art lane suggested (2026-11-25). Reason: one gem for every mini-game. The green gradient stays. Rejected: a
   bare gradient, which the art lane said reads as a glowing cell, not a gem.
@@ -217,6 +220,13 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Lockpick's guess count fits its box in play (2026-11-25): the Time stat is the bare count under "Guesses", as Gem Dig's digs
+  are; "10 guesses left" ran 21 px over the box at 320 and 390 px. The arcade-hud tool measures before Start, so it missed this.
+  A new check, `features.cjs` `hudingame`, starts each mini-game at 320 and 390 px and fails if a stat value runs past its box
+  (ALL PASSED). Proved on purpose: restoring the old wording failed it.
+- High Striker's status line on a dark band (2026-11-25): the stage picture is a striped awning, and yellow text over it was hard
+  to read. `.hs-status` now has a dark band behind it (`css/minigames.css`). Checked: a phone-width screenshot, `text-overlap` at
+  320 and 390 px (0 overlaps), `text-widows` (0 on the lane's routes), `features.cjs` (ALL PASSED).
 - Lifetime slabs in Stack Tower: "Stack Tower: 120 slabs stacked." on the Progress page, from `stats.slabs` (`js/minigames/stack.js`). Checked by `features.cjs` (stackslabs)
 - A gem in each found Gem Dig cell (REVIEW item, art lane 2026-11-25): the diamond sprite is drawn in the cell (`js/minigames/dig.js`,
   `.gd-gem` in `css/minigames.css`). Checked: `tools/playtest/gemdig-field.cjs --gem` (the gem screenshot shows it at 390 px),
