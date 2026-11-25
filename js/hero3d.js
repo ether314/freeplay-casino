@@ -67,11 +67,16 @@ export async function mountHero3D(container) {
   const ruby = normalised(THREE, rubyModel, 0.7);
   // at 320 px the ruby is about 12 CSS px and sank into the maroon card; a red glow of its own keeps it readable as a spark (art lane, 2026-11-25)
   ruby.traverse((o) => { if (o.material && 'emissive' in o.material) { o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = 0.6; } });
+  // the diamond is pale and translucent, so at 320 px its glint is lost on the maroon card; a cool glow of its own keeps it a bright glint (art lane, 2026-11-25)
+  diamond.traverse((o) => { if (o.material && 'emissive' in o.material) { o.material.emissive = new THREE.Color(0xbfd8ff); o.material.emissiveIntensity = 0.6; } });
   scene.add(diamond, ruby);
 
   const stopFit = fitToContainer(container, renderer, (w, h) => {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    // the diamond's glow is strong on a phone, where its glint is lost, and gentle on a desktop, where a strong glow flattens it to a white shape (art lane, 2026-11-25)
+    const glow = w < 600 ? 0.6 : 0.15;
+    diamond.traverse((o) => { if (o.material && 'emissiveIntensity' in o.material) o.material.emissiveIntensity = glow; });
   });
   const t0 = performance.now();
   let raf = 0;

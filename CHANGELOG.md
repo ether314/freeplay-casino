@@ -53,6 +53,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `js/wheelart.js` puts a small dark tag behind the label of any slice narrower than 10°. The odds, the other slices and the game are unchanged.
 - Checked: the 12× tag reads at 320 and 390 px (`tools/ui/audit.cjs shots --ids wheel`), and `tools/playtest/wheel-result.cjs` spins and resolves to a result. The wheel's fingerprint is within its tolerance, so it is not re-baselined.
 
+## Art lane: the lobby hero's diamond glints at phone width
+
+- At 320 px the diamond in the lobby hero was pale and translucent on the maroon card, so its glint was hard to see.
+- Change: `js/hero3d.js` gives the diamond a cool glow that is strong below 600 px and gentle on a desktop, where a strong glow flattens it. The orbit and the size are unchanged.
+- Checked: `check-hero-orbit.cjs --border 320 390 1280` is clean (0 frames touching an edge at each width); six frames at 320 px show the glint in most of them, and one frame at 1280 px keeps the diamond a gem, not a white shape.
+
 ## Art lane: the lobby hero's ruby shows as a red gem at phone width
 
 - At 320 px the ruby in the lobby hero was about 12 px and dark red on the maroon card, so it was nearly lost.
