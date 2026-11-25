@@ -1134,6 +1134,17 @@ const scenarios = {
     t.check('a new player has tapped none', ((await fresh.locator('.pg-reaction-taps').textContent()) || '').trim() === 'Quick Draw: 0 taps.');
   },
 
+  async lockpickcracks(t) {
+    // The Progress page counts Lockpick codes cracked over all rounds: seeded 3 shows "Lockpick: 3 codes cracked."
+    const page = await t.page({ seed: { stats: { cracks: 3 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-lockpick-cracks').textContent()) || '').trim();
+    t.check('three lifetime cracks show on the Progress page', line === 'Lockpick: 3 codes cracked.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has cracked none', ((await fresh.locator('.pg-lockpick-cracks').textContent()) || '').trim() === 'Lockpick: 0 codes cracked.');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
