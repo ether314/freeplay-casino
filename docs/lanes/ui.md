@@ -1620,7 +1620,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 1. **Review lap at 390 px from `sixsymbols`.** DONE 2026-11-25 (ladder, ladderboost, overunder, overunderboost, sixsymbolsboost, twodiceboost): clean. The printed cursor is `overunderboost`. Check: Check: `shots --after sixsymbols --count 6 --widths 390 --out <scratchpad>/lap172`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from `overunderboost`.** DONE 2026-11-25 (coinstreak, lucky5boost, samecolor, samecolorboost, sixcount, sixcountboost): clean. The printed cursor is `coinstreak`. Check: Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 62: the last full run was after laps 61 (DONE 2026-11-25, clean). Run it in the background with the pid in `.git/lane-waiting`, then one wait for its exit.
+3. DONE 2026-11-25: the full `audit all` alone, in the background: ALL clean (280, 564, 281, arcade HUD 9). **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 62: the last full run was after laps 61 (DONE 2026-11-25, clean). Run it in the background with the pid in `.git/lane-waiting`, then one wait for its exit.
 
 ## Laps backlog 61 (2026-11-25: the laps continue from `fivecard`, the cursor the last desktop lap printed; take them in order)
 
@@ -1899,6 +1899,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 
 ## Log (one line per pass)
 
+- 2026-11-25: PAUSED at the owner's request ("pause and merge to main"). Laps backlog 62 complete: item 3, the full `audit all` alone, in the background: ALL clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9; DONE exit=0). Nothing is half-done. NEXT, when the lane resumes: write the next laps block from `coinstreak`, the printed cursor of laps 62 item 2, and take its 390 px lap first. The lane stops on the local `.claude/STOP` file (not committed, so other lanes are unaffected); delete it to resume.
 - 2026-11-25: Laps backlog 62 item 2 done: the 1280 px lap from `overunderboost` (coinstreak, lucky5boost, samecolor, samecolorboost, sixcount, sixcountboost): clean, no change; printed cursor `coinstreak`. Item 3 (a full `audit all` alone) runs next, in the background.
 - 2026-11-25: Laps backlog 62 item 1 done: the 390 px lap from `sixsymbols` (ladder, ladderboost, overunder, overunderboost, sixsymbolsboost, twodiceboost): clean, no change; printed cursor `overunderboost`. Item 2 (the 1280 px lap from `overunderboost`) runs next.
 - 2026-11-25: Laps backlog 61 complete: the full `audit all` alone after laps 61 is clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes; DONE exit=0). Laps backlog 62 written from `sixsymbols`, the printed cursor of laps 61 item 2.
