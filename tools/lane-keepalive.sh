@@ -15,8 +15,10 @@ root="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}
 [ -e "$root/.claude/USAGE-PAUSE" ] && exit 0
 # A background check the lane is waiting for: while the pid written to .git/lane-waiting is alive, let the turn end (its completion notice wakes the
 # session). Once the pid has exited, keep the lane working so it reads the result and deletes the file. The file lives in .git/, never committed.
-waitfile="$(git -C "$root" rev-parse --absolute-git-dir 2>/dev/null)/lane-waiting"
-if [ -s "$waitfile" ] && kill -0 "$(cat "$waitfile")" 2>/dev/null; then exit 0; fi
+waitdir="$(git -C "$root" rev-parse --absolute-git-dir 2>/dev/null)"
+waitfile="$waitdir/lane-waiting"
+# Outside a git repo there is no .git/ to read: skip the check rather than read /lane-waiting at the filesystem root.
+if [ -n "$waitdir" ] && [ -s "$waitfile" ] && kill -0 "$(cat "$waitfile")" 2>/dev/null; then exit 0; fi
 # The loop cap: count the blocks in this checkout's .git directory, and stop blocking once the count reaches the limit.
 limit="${LANE_LOOP_LIMIT:-10}"
 case "$limit" in ''|*[!0-9]*) limit=10 ;; esac
