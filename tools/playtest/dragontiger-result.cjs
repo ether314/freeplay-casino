@@ -29,7 +29,8 @@ server.listen(0, '127.0.0.1', async () => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e.message)));
-    await page.goto(base + '#/dragontiger', { waitUntil: 'load' });
+    // ROUTE picks the screen: dragontiger (default) or dragontigerboost, which mounts the same screen
+    await page.goto(base + '#/' + (process.env.ROUTE || 'dragontiger'), { waitUntil: 'load' });
     await page.waitForTimeout(1200);
     await page.locator('button.chip').first().click();
     await page.waitForTimeout(150);
