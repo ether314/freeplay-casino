@@ -8,10 +8,36 @@ fail=0
 TOTAL=$(grep -c '^run ' "$0")
 PARTS=4
 SIZE=$(( (TOTAL + PARTS - 1) / PARTS ))
+# --count (item 207): the four parts must cover every check exactly once, so their sizes add up to TOTAL and none is empty
+if [ "${1:-}" = "--count" ]; then
+  covered=0; empty=0
+  for p in $(seq 1 "$PARTS"); do
+    lo=$(( (p - 1) * SIZE + 1 )); hi=$(( p * SIZE )); [ "$hi" -gt "$TOTAL" ] && hi=$TOTAL
+    size=$(( hi >= lo ? hi - lo + 1 : 0 )); covered=$((covered + size)); [ "$size" -eq 0 ] && empty=1
+    echo "part $p: $size checks"
+  done
+  echo "total $TOTAL, covered $covered"
+  if [ "$covered" -eq "$TOTAL" ] && [ "$empty" -eq 0 ]; then echo "the parts cover every check once"; exit 0; fi
+  echo "the parts do not cover every check once"; exit 1
+fi
+# --index (item 208): every check in the runner is listed in the Checks index of the lane notes, by its script's name in backticks
+if [ "${1:-}" = "--index" ]; then
+  missing=0; checked=0
+  while IFS= read -r line; do
+    script=$(printf '%s\n' "$line" | grep -o 'tools/playtest/[A-Za-z0-9_.-]*\.cjs' | head -1)
+    [ -z "$script" ] && continue
+    checked=$((checked + 1))
+    base=$(basename "$script")
+    if ! grep -q "\`$base\`" docs/lanes/feel.md; then echo "not in the Checks index: $base"; missing=1; fi
+  done < <(grep '^run ' "$0")
+  echo "checked $checked runner checks against the Checks index"
+  [ "$missing" -eq 0 ] && { echo "every runner check is in the Checks index"; exit 0; }
+  exit 1
+fi
 N=0
 run() {
   local name="$1"; shift
-  # FEELALL_PART=1, 2 or 3 runs one third of the list (item 205: each third is under five minutes); unset runs all of them
+  # FEELALL_PART=1 to 4 runs one of four parts (item 206: each part is under five minutes); unset runs all of them
   N=$((N + 1))
   if [ -n "${FEELALL_PART:-}" ]; then
     lo=$(( (FEELALL_PART - 1) * SIZE + 1 )); hi=$(( FEELALL_PART * SIZE ))
