@@ -14,6 +14,7 @@
 }
 .mg-head h2 {
   margin: 0;
+  font-family: var(--display); /* the same display face as the other game titles (REVIEW: art lane, 2026-11-24) */
   font-size: clamp(1.4rem, 4vw, 1.9rem);
   color: #ffe28a;
 }

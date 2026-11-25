@@ -215,6 +215,12 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Mini-game titles in the display face (two REVIEW items answered, 2026-11-25): `.mg-head h2` now uses `var(--display)`, the face
+  the other game titles use, at the same size (`css/minigames.css`). Checked: `text-overlap` at 320 and 390 px on the lane's routes
+  (0 overlaps), `title-sizes` (two sizes per width, the limit), `title-check` (278 names), `text-widows` (0 on the lane's routes),
+  `features.cjs` (ALL PASSED), and a phone-width screenshot with the font loaded and no sideways scroll. The stat-box item was
+  measured fixed: `arcade-hud.cjs` passes at 320 and 390 px (its positive control reports a deliberate overflow). Both REVIEW boxes
+  stay unticked for a person to confirm by eye.
 - Lifetime crowns in Gem Catch: "Gem Catch: 9 crowns caught." on the Progress page, from `stats.crowns` (`js/minigames/catch.js`). Checked by `features.cjs` (catchcrowns)
 - Lifetime Lockpick cracks: "Lockpick: 3 codes cracked." on the Progress page, from `stats.cracks` (`js/minigames/lockpick.js`). Checked by `features.cjs` (lockpickcracks)
 - Lifetime Quick Draw taps: "Quick Draw: 35 taps." on the Progress page, from `stats.taps` (`js/minigames/reaction.js`). Checked by `features.cjs` (reactiontaps)
