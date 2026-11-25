@@ -243,6 +243,8 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 - [ ] Pachinko bin counts (games or ui lane, found by the art lane's 320 px read, 2026-11-25): each bin's landed count is shown twice, once inside the bin on the board and again in a row of numbers under the board, above the bin labels 1 to 7. One of the two rows could go. The art lane did not change `js/games/pachinko.js`.
 
+- [ ] Red Dog odds pills at 390 px (ui lane, `.ck-pays`, found by the art lane's deal check `tools/playtest/reddog-result.cjs`, 2026-11-25): "Outside or on an edge · lose" wraps to two lines, so that pill is taller than the others, and the "Gap 3 · 1.17:1" pill beside it sits off the line. A shorter label ("Outside · lose") or an even row height would line the pills up. The art lane did not change the styles.
+
 ## Pull requests
 
 - [ ] The 14 commits after PR #1 (since `80927a8`) are on `claude/pensive-hamilton-uj2vv2` with no open PR.
