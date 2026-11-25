@@ -1526,11 +1526,17 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 1. **Review lap at 390 px from `threecolor`.** DONE 2026-11-25 (threecolorboost, firsttail, firsttailboost, coinpattern, coinpatternboost, walk): clean, no change. The Random Walk pills wrap in two columns as accepted earlier. The printed cursor is `walk`. Check: `shots --after threecolor --count 6 --widths 390 --out <scratchpad>/lap152`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, value past its tile, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap`, and a Range measure of stat values are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from `walk`.** DONE 2026-11-25 (walkboost, wheel, whack, stack, reaction, catch): clean, no change. `audit centre` clean: 2 against their controls and 4 arcade screens against their game column. The printed cursor is `catch`. Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
+## Laps backlog 57 (2026-11-25: the laps continue from `pride`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `pride`.** Check: `shots --after pride --count 6 --widths 390 --out <scratchpad>/lap162`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 57: the last full run was after laps 56 (DONE 2026-11-25, clean). Run it in the background with the pid in `.git/lane-waiting`, then one wait for its exit.
+
 ## Laps backlog 56 (2026-11-25: the laps continue from `sixagainboost`, the cursor the last desktop lap printed; take them in order)
 
 1. **Review lap at 390 px from `sixagainboost`.** DONE 2026-11-25 (edgewalk, edgewalkboost, letitride, letitrideboost, roulette, rouletteboost): clean. The printed cursor is `rouletteboost`. Check: Check: `shots --after sixagainboost --count 6 --widths 390 --out <scratchpad>/lap160`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from `rouletteboost`.** DONE 2026-11-25 (crash, crashboost, dice, pride, slotsboost, vaultboost): clean. The printed cursor is `pride`. Check: Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 56: the last full run was after laps 55 (DONE 2026-11-25, clean). Run it in the background with the pid in `.git/lane-waiting`, then one wait for its exit.
+3. DONE 2026-11-25: the full `audit all` alone, in the background: ALL clean (280, 564, 281, arcade HUD 9). **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 56: the last full run was after laps 55 (DONE 2026-11-25, clean). Run it in the background with the pid in `.git/lane-waiting`, then one wait for its exit.
 
 ## Laps backlog 55 (2026-11-25: the laps continue from `diceclimbboost`, the cursor the last desktop lap printed; take them in order)
 
@@ -1773,6 +1779,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 
 ## Log (one line per pass)
 
+- 2026-11-25: Laps backlog 56 complete: the full `audit all` alone after laps 56 is clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes; DONE exit=0). Laps backlog 57 written from `pride`, the printed cursor of laps 56 item 2.
 - 2026-11-25: Laps backlog 56 item 2 done: the 1280 px lap from `rouletteboost` (crash, crashboost, dice, pride, slotsboost, vaultboost): clean, no change; printed cursor `pride`. Item 3 (a full `audit all` alone) runs next, in the background.
 - 2026-11-25: Laps backlog 56 item 1 done: the 390 px lap from `sixagainboost` (edgewalk, edgewalkboost, letitride, letitrideboost, roulette, rouletteboost): clean, no change; printed cursor `rouletteboost`. Item 2 (the 1280 px lap from `rouletteboost`) runs next.
 - 2026-11-25: Laps backlog 55 complete: the full `audit all` alone after laps 55 is clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes; DONE exit=0). Laps backlog 56 written from `sixagainboost`, the printed cursor of laps 55 item 2.
