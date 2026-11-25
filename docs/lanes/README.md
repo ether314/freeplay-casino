@@ -75,13 +75,17 @@ stops or idles.
   4. Schedule the restart: the session asks for its own wake-up (`send_later`, or `create_trigger` with `run_once_at`) at the time the
      script printed (the reset time). The message is the one the script prints: "Usage window reset: run node tools/lane/usage-pause.cjs
      check; if it exits 0, read both figures; delete .claude/USAGE-PAUSE only if every limit it names is below 98%; then continue from
-     the lane notes." At the wake-up, `check` exits 0 once the reset has passed and 1 while the window is still open. The Stop hook has no
-     clock, so the check is run by the session, not by the hook. If no wake-up can be scheduled, the lane's next scheduled run restarts it.
+     the lane notes." Since 2026-11-25 the message says more: at the wake-up, a five-hour pause is cleared by `clear` once its reset has
+     passed (see below). `check` exits 0 once the reset has passed and 1 while the window is still open. The Stop hook has no clock, so
+     the check is run by the session, not by the hook. If no wake-up can be scheduled, the lane's next scheduled run restarts it.
   5. End the turn. The Stop hook lets a turn end while the file exists, so the lane waits.
 - While `.claude/USAGE-PAUSE` exists, do no work: no checks, no backlog items, no polling. Wait for the reset.
 - When the reset has come and every limit the file names is below 98%, delete `.claude/USAGE-PAUSE`, commit the deletion to `main`
   and continue from the lane notes. A session that starts with the file present reads both figures first, and deletes the file only
   when every limit it names is below 98%. A five-hour pause that ends with the weekly figure still at 98% stays in place.
+- A five-hour pause clears at its reset without a figure (the owner's rule, 2026-11-25; item 198 of the feel lane). `node tools/lane/usage-pause.cjs clear`
+  removes `.claude/USAGE-PAUSE` once the reset has passed. The lane cannot read the usage display, so the reset time stands in for the figure, and
+  the session then commits the deletion to `main` and continues. A pause that names weekly is never cleared by the script: its figure is read by hand.
 - Every lane follows this rule. It is in the shared rules that every lane reads (and `CLAUDE.md` imports them), and in
   `tools/lane-keepalive.sh`. The pause reaches the other lanes through `main`: a lane that merges `main` while paused
   stops too, and whichever lane resumes first removes the file for everyone.
