@@ -1112,6 +1112,17 @@ const scenarios = {
     t.check('a new player has found none', ((await fresh.locator('.pg-dig-gems').textContent()) || '').trim() === 'Gem Dig: 0 gems found.');
   },
 
+  async echorounds(t) {
+    // The Progress page counts the Gem Echo rounds cleared over all games: seeded 12 shows "Gem Echo: 12 rounds cleared."; none shows 0.
+    const page = await t.page({ seed: { stats: { echoRounds: 12 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-echo-rounds').textContent()) || '').trim();
+    t.check('twelve Gem Echo rounds cleared show on the Progress page', line === 'Gem Echo: 12 rounds cleared.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has cleared none', ((await fresh.locator('.pg-echo-rounds').textContent()) || '').trim() === 'Gem Echo: 0 rounds cleared.');
+  },
+
   async memorypairs(t) {
     // The Progress page counts the pairs Gem Pairs has matched over all rounds: seeded 40 shows "Gem Pairs: 40 pairs found."
     const page = await t.page({ seed: { stats: { pairs: 40 } } });

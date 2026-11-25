@@ -435,3 +435,13 @@ in the lobby and its simulator matches the README.
 
 - The owner asked the lane to keep moving toward the goal. The closed-family rule above stays for the families it names. Nudge Reels is a slot (not on the closed list): three reels, one payline, and a pair one stop from a match is nudged onto it and pays as three of a kind. Rejected alternatives this pass: a shell game with three cups (a uniform one-in-three pick, the same as Pick a Coin), a respin slot (close to Vault Rush), and a nudge that pays only on near misses (pays about 2% of spins, so it cannot reach 96%).
 - Shipped: Nudge Reels (96.0000% exact, all 8,000 stops) and Nudge Reels Boost (102.0000%, cherries 13:1). Browser check: `tools/playtest/nudge.cjs`, 12 spins each, no page errors.
+
+- 2026-11-25: first step toward the photo-real goal: Nudge Reels reel tiles got a glossy lit face and symbol shadows (inline styles in `js/games/nudge.js`, no asset change). Checked at 390 px (screenshot, no page errors). Still flat symbols; the art lane owns the photo-real renders.
+
+- 2026-11-25 (owner request, "add the recording to the art lane"): the reference recording of a commercial online slot is at /root/.claude/uploads/c0ceb1d7-25bc-51c4-9b40-ed3e55b8c23e/b9c9dfd2-Screen_Recording_2026-11-24_at_9.18.03PM_online-video-cutter.com.mp4 (outside the repo; not copied into it). No art-lane session was reachable from this session (ListAgents showed none), so this lane cannot write docs/lanes/art.md. Handoff for the art lane: use the recording for lighting, glossy material and depth only; do not copy its characters, logo, layout or name. Deliver photo-real symbol renders and backdrops under tools/assets/ and assets/symbols-3d/ for the games lane's reel tiles.
+
+## Blocked (2026-11-25): photo-real symbols need the art lane
+
+- Done in this lane: the lit reel tile and symbol shadow on the reel screens (Nudge Reels, Triple Seven and its boost, Bell Bonus, Star Double, Twin Reels, Crown Wild Triple). Visual only, inline styles.
+- Blocked: the photo-real look itself needs rendered symbols and backdrops from the art lane (`tools/assets/`, `assets/symbols-3d/`). No art-lane session is reachable from here, so the handoff stays in this file (see "Goal changes").
+- Next, when the art lane delivers: point each reel screen's `symImg` at the new render.

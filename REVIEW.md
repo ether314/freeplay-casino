@@ -241,6 +241,8 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 - [ ] Coin Pusher tray at 390 px (games lane's `js/games/coinpusher.js`, lines 196 to 200; found by the art lane's by-eye read, 2026-11-25): the tray at the left of the shelf, where coins fall past the front edge, is a flat brown-to-indigo gradient with no rim, so it reads as a separate block beside the wooden cabinet, which is the backdrop's slatted wood (`assets/bg-pusher.svg`). The art lane did not change it. Suggested fix: a wood rim on the tray, in the backdrop's wood colours. The rest of the screen (the slats, the pegs, the spotlight) reads well. Check: the tray reads as part of the cabinet at 390 px.
 
+- [ ] Pachinko bin counts (games or ui lane, found by the art lane's 320 px read, 2026-11-25): each bin's landed count is shown twice, once inside the bin on the board and again in a row of numbers under the board, above the bin labels 1 to 7. One of the two rows could go. The art lane did not change `js/games/pachinko.js`.
+
 ## Pull requests
 
 - [ ] The 14 commits after PR #1 (since `80927a8`) are on `claude/pensive-hamilton-uj2vv2` with no open PR.

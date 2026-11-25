@@ -41,7 +41,8 @@ server.listen(0, '127.0.0.1', async () => {
       const b = [...document.querySelectorAll('button')].find((x) => (x.textContent || '').trim() === 'Spin');
       return t && !/Spinning|Set your stake/.test(t) && b && !b.disabled;
     }, null, { timeout: 60000 });
-    await page.waitForTimeout(500);
+    // a win plays a celebration (a banner and a coin shower) over the wheel for about eight seconds; wait for it to clear before the shot
+    await page.waitForTimeout(8500);
     const msg = ((await page.locator('.dice-message').first().textContent()) || '').trim();
     console.log(`result line: "${msg}"`);
     if (!msg || /Spinning|Set your stake/.test(msg)) throw new Error('the spin did not resolve to a result line');
