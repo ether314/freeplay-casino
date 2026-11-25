@@ -74,6 +74,7 @@ export function mount(root, ctx) {
     if (phase !== 'go') return;
     const ms = performance.now() - goAt;
     times.push(ms);
+    store.addLifetime('taps', 1); // lifetime timed taps over all rounds
     cue.hit();
     setPad('hit', `${Math.round(ms)} ms`);
     fr.score.textContent = String(scoreFor(avg()));

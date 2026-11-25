@@ -255,14 +255,29 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 1280 px: the peg pyramid and the nine bins with their pays read clearly, and the outer bins sit inside the board with room to spare. The margin note in REVIEW.md is for 320 px only. Decision: keep Plinko at 1280 px.)
 - [x] (done 2026-11-24, by eye at 1280 px: the pin grid and the seven bins with their counts read clearly, and the board sits centred with the tap area below. Decision: keep Pachinko at 1280 px.)
 - [x] (done 2026-11-24, by eye at 1280 px: the stat cards, the Start card and the rules read clearly and sit centred. Decision: keep Quick Draw at 1280 px.)
-- [ ] Lucky Numbers at 320 px and 390 px: a second read of the draw area at 390 px (`tools/ui/audit.cjs shots --ids lottery --widths 390 --count 2`). Read the draw area and the Draw button on the second screen, and write a decision line here. Check: the screenshot is read and the decision is here.
-- [ ] Gem Breaker at 1280 px, by eye: the brick rows and the paddle at desktop width (`tools/ui/audit.cjs shots --ids gembreaker --widths 1280 --count 1`). Read the bricks and the paddle, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-24, by eye at 390 px, second screen: the foot of the grid, the draw label, the pick prompt, the Quick pick, Clear and Draw buttons, and the odds card read clearly. Decision: keep the Lucky Numbers draw area as it is.)
+- [x] (done 2026-11-24, by eye at 1280 px: the five brick rows in the gem colours, the paddle and ball on the synthwave grid, and the score, lives and level read clearly. Decision: keep Gem Breaker at 1280 px.)
+- [x] (done 2026-11-24: `tile-art.cjs --width=1280` over all 278 tiles: 0 findings.)
+- [x] (done 2026-11-24: `tile-art.cjs --width=320` over all 278 tiles: 0 findings.)
+- [x] (done 2026-11-25: `unused-assets.cjs` reported 10 unused files, all the 192 px WebP copies in `assets/symbols-3d/webp/` (ruby, emerald, topaz, amethyst, diamond, coin, crown, seven, star, bars). They are not unused: `js/games/slots.js` builds `${base}-192.webp` at run time for the 3x phone's reel srcset (line 73), and the checker's suffix list did not include `-192`. The checker now strips `-192`, and it exits 0 on 223 assets. No file was deleted.)
+- [x] (done 2026-11-25, by eye at 390 px: the card is 358 x 243 px and its 3D canvas 142 x 81 px (about 13% of the card). The coin reads, the diamond is faint and the ruby is a small fragment under the coin. Decision: keep the picture as it is. A larger picture needs a taller canvas and a larger card, which moves the welcome text, a layout decision for the ui lane (REVIEW.md). No change to `js/hero3d.js`, so no `check-hero-orbit.cjs` run is needed.)
+- [x] (done 2026-11-25: `check-sharpness.cjs --dpr=3 --width=390 gemhd vaultrush`: 0 raster images on 2 routes and 2 canvases measured, no soft raster images or canvases. Decision: the 3x HD sprites are sharp on both cabinets.)
+- [ ] Pick a Box closed boxes: blocked (see the Blocked section); re-check the cell class the games lane has named, once it does, and if it has, draw the picture. Check: the picture is read at 390 px.
+- [x] (done 2026-11-25, by eye at 1280 px: the three dice and the fourth slot, the two picks and their odds, and the chips and Roll read clearly, with the rules centred below. Decision: keep New High at 1280 px.)
+- [x] (done 2026-11-25, by eye at 1280 px: the number track, the roll under and roll over choice, the win-chance slider, and the Multiplier, Payout on win and Profit on win cards sit in one row with their labels on one line. The label wrap in REVIEW.md is phone-width only. Decision: keep Dice Roll at 1280 px.)
+- [x] (done 2026-11-25: `tile-art.cjs --width=320 girls`: 0 findings, so the queen and the heroines are drawn in the tile at the narrowest width. The picture itself was read by eye at 390 px earlier (the girls tile, kept). The screenshot taken this run was at 390 px, so no new by-eye decision is claimed at 320 px.)
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
-## Paused (2026-11-24, by the owner: pause until after reset)
+## Resumed (2026-11-25): the pause ended
 
-- Shipped this session: the tile fixes (Roll and Flip, Six Again: one die; Two From the Bag: six balls, two red), the lazy-art waits in `tile-art.cjs` and `dice-counts.cjs`, the Chuck-a-Luck Boost known entry, and the merged-tree checks: `tile-art.cjs` exit 0 at 320 and 390 px (0 findings on 276 tiles), `dice-counts.cjs` exit 0, the contrast audit clean across 556 screens.
+- five-hour figure: not visible to this session; weekly figure: not visible. The owner asked to continue after the reset, and the UI lane had already removed `.claude/USAGE-PAUSE` from `main` (`22e4ab7a`, "owner said keep going"), so this run resumes from the lane notes.
+- Shipped this run: no hook change. I had added a clock check to `tools/lane-keepalive.sh` and the README, then dropped it: the UI lane's `tools/lane/usage-pause.cjs` (`5eb81502`) already restarts a lane, and the hook stays clockless by design. Checked the script on fixtures at 01:15Z: a future reset is paused (exit 1), a passed reset resumes (exit 0), an unknown reset is paused (exit 1), and no file is not paused (exit 0). The wake-up is still the session's: `pause` prints the time and the message, and the session schedules it with `send_later`, because no script can call the scheduler.
+- Standing newest-game tile review: no game ids have been added to `main` since `f43766fc`, so nothing to read this pass.
+
+## Paused history (2026-11-24, by the owner: pause until after reset)
+
+- Shipped then: the tile fixes (Roll and Flip, Six Again: one die; Two From the Bag: six balls, two red), the lazy-art waits in `tile-art.cjs` and `dice-counts.cjs`, the Chuck-a-Luck Boost known entry, and the merged-tree checks: `tile-art.cjs` exit 0 at 320 and 390 px (0 findings on 276 tiles), `dice-counts.cjs` exit 0, the contrast audit clean across 556 screens.
 - Next, when the pause ends: (1) the lazy-loading item if the ui or games lane has applied `lazy-games.py`; (2) the standing newest-game tile review from the last pass (`11562fd`, then the current `main`); (3) the person checks in `REVIEW.md`; (4) the blocked phone crystal tips, waiting on a ui-lane decision.
 - In flight: nothing. The merge with `main` is committed; the ship step had not yet run.
 
@@ -305,6 +320,8 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 - The bulb ring was wrong on the cabinet until this pass: its bulbs sat inside the gold at every width (about 20 px at 390 px), and the narrow picture's bulbs slipped further in above 410 px. Fixed and measured by `tools/playtest/bulb-ring.cjs` (11 widths pass). The open queue now holds its next three items: the winning and big-win states, the ring's weight, and the guard run.
 - Main now serves the machine pictures as WebP (another lane converted them and rewrote the CSS url() to .webp). The machine check reads either format, matching the basename with a dot, and fetches gemrush-frame.webp.
 - A stray file may sit at the filesystem root, /machine-run10.log, from a shell redirect with an unset variable. Removing it was refused by the safety check, so a person should delete it.
+
+- Guard `weight`, checked again 2026-11-25 (`node tools/assets/weight.cjs --json blackjack`): the blackjack first load is 1,149,678 bytes in 461 requests: JavaScript 611,235, the vendor three.js bundle 421,591 (`/assets/vendor/three/three.core.js` alone is 291,505), fonts 41,060, CSS 73,899, and art 1,311. So no art change can clear the budget. The overrun is the games and ui lanes' static imports in `js/main.js` and the vendor bundle, which is not the art lane's to change. Stays blocked until `lazy-games.py` is applied (see the open queue).
 
 ## Asset index
 

@@ -1,7 +1,7 @@
 // Asset files that no code or tool mentions (art lane, 2026-11-24). Run from the repo root: node tools/assets/unused-assets.cjs
 //
 // Many files are named at run time, so an asset is matched by its base name: the name without its extension, and without the variant suffixes the art uses
-// (-288 for the 288 px copy, -halo and -seal for the Seven Sins' extra pictures, -win for a win glow, -burst for the slots' star, -halo-288). A base name found
+// (-192 for the 192 px copy the slots' 3x phone reels use, -288 for the 288 px copy, -halo and -seal for the Seven Sins' extra pictures, -win for a win glow, -burst for the slots' star, -halo-288). A base name found
 // anywhere in js/, css/, index.html or tools/ counts as used. Words in docs/ do not count: a note about a file is not a reference to it.
 //
 // Exit 0 when every asset is mentioned. The code searched: js/, css/, tools/, assets/vendor/ and the root's html, js and manifest files. Exit 1 when any is not; the list is printed, and each one is either deleted (after a look at it) or kept with a
@@ -46,7 +46,7 @@ const codeText = [...CODE_DIRS.flatMap((d) => walk(path.join(ROOT, d))).filter((
 // the base name of an asset: no extension, then the variant suffixes stripped (repeatedly)
 function baseName(file) {
   let s = path.basename(file, path.extname(file));
-  for (let i = 0; i < 3; i++) s = s.replace(/-(288|halo|seal|win|burst)$/, '');
+  for (let i = 0; i < 3; i++) s = s.replace(/-(192|288|halo|seal|win|burst)$/, '');
   return s;
 }
 
