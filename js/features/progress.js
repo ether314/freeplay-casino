@@ -416,6 +416,7 @@ export function mount(root, ctx) {
           }),
           h('p', { class: 'muted small', text: 'XP only, once a day. It never adds to your balance.' }),
           h('p', { class: 'muted small pg-chests-opened', text: chestsLine(st.stats.chests || 0) }),
+          h('p', { class: 'muted small pg-stack-slabs', text: `Stack Tower: ${st.stats.slabs || 0} ${(st.stats.slabs || 0) === 1 ? 'slab' : 'slabs'} stacked.` }),
           h('p', { class: 'muted small pg-catch-crowns', text: `Gem Catch: ${st.stats.crowns || 0} ${(st.stats.crowns || 0) === 1 ? 'crown' : 'crowns'} caught.` }),
           h('p', { class: 'muted small pg-lockpick-cracks', text: `Lockpick: ${st.stats.cracks || 0} ${(st.stats.cracks || 0) === 1 ? 'code' : 'codes'} cracked.` }),
           h('p', { class: 'muted small pg-reaction-taps', text: `Quick Draw: ${st.stats.taps || 0} ${(st.stats.taps || 0) === 1 ? 'tap' : 'taps'}.` }),
