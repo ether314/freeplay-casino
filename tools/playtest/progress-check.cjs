@@ -937,6 +937,19 @@ async function main() {
     JSON.stringify({ betAtLimit, kind: capReason && capReason.kind, betNextDay }),
   );
 
+  // 42. Quick Draw taps: a lifetime counter (addLifetime, one per timed tap), kept across a reload and carried by a transfer.
+  const tapper = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  const tapsAtStart = tapper.getState().stats.taps;
+  for (let i = 0; i < 35; i++) tapper.addLifetime('taps', 1);
+  const tapsReloaded = (await loadModule(mem.get(KEY))).getState().stats.taps;
+  const tapsReceiver = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  tapsReceiver.importProgress(JSON.parse(JSON.stringify(tapper.exportProgress())));
+  check(
+    'Quick Draw taps count over all games, stay across a reload, and travel in a transfer',
+    tapsAtStart === 0 && tapper.getState().stats.taps === 35 && tapsReloaded === 35 && tapsReceiver.getState().stats.taps === 35,
+    JSON.stringify({ tapsAtStart, taps: tapper.getState().stats.taps, tapsReloaded, receiver: tapsReceiver.getState().stats.taps }),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }
