@@ -14,10 +14,10 @@ and reduced-motion support.
 - Both the five-hour limit and the weekly limit stop this lane at 98%, as the shared rule "Usage limits: stop at 98%" in
   `docs/lanes/README.md` says. Nothing new starts at 98%: the step in hand is finished, the lane notes are written, and
   `.claude/USAGE-PAUSE` is created with `limit: five-hour` (or `limit: weekly`), the time stopped, and the reset time.
-- The restart is automatic (item 198, the owner's request of 2026-11-25). `tools/lane/usage-pause.cjs pause` writes the pause file with
-  its restart time and prints the one-shot wake-up. A five-hour pause resumes by itself at its restart time: the Stop hook runs
-  `usage-pause.cjs resume` at each turn end, removes the file once the time has come, and tells the session to commit the deletion.
-  A weekly pause is never removed by the script: its figure is read by hand. `tools/lane/test-usage-pause.sh` checks both paths.
+- The restart is automatic (item 198, the owner's request of 2026-11-25). `tools/lane/usage-pause.cjs pause` writes the pause with its
+  reset time and prints the one-shot wake-up at that time. At the wake-up the session runs `check`, and then `clear`: a five-hour pause is
+  removed once its reset has passed, without a figure (the lane cannot see the display). A weekly pause waits for its figure, read by hand.
+  The Stop hook keeps its design (no clock); `tools/lane/usage-pause-test.cjs` checks the script, 16 cases.
 - Usage figures this session: weekly figure: not visible; five-hour figure: not visible.
 - Paused by the owner at 2026-11-24 17:23Z, until after the reset. The owner did not name the limit, so `.claude/USAGE-PAUSE` says
   `limit: five-hour`; correct it if it was the weekly limit. Shipped before the pause: 90eaf321 (items 177 to 179: every lobby route
@@ -97,7 +97,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `coinpusherpush.cjs` | `node tools/playtest/coinpusherpush.cjs` | a push of three coins pulses the view (the one coin-pusher cue; not in the runner, see item 187: about one push in a thousand drops) | 1 to 3 min |
 | `lockpickburst.cjs` | `node tools/playtest/lockpickburst.cjs` (and `REDUCED_MOTION=1`) | a Lockpick crack glows and throws ten coins, a wrong guess throws none, and reduced motion throws none (the code is seeded) | about 15 s each |
 | `rapidburst.cjs` | `node tools/playtest/rapidburst.cjs` | ten 3x rounds 200 ms apart throw ten bursts (one each) and leave no coin layer or coin behind after 3.5 s | about 10 s |
-| `tools/lane/test-usage-pause.sh` | `bash tools/lane/test-usage-pause.sh` | the usage pause: a five-hour pause resumes at its restart time, a weekly one stays, and the Stop hook does the same (12 cases, in temporary repos) | seconds |
+| `tools/lane/usage-pause-test.cjs` | `node tools/lane/usage-pause-test.cjs` | the usage pause: pause writes the reset, check waits and then passes, clear removes a five-hour pause after its reset and never a weekly one (16 cases) | seconds |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -969,13 +969,13 @@ Open, in order:
     calls that counted no action; the two that count actions stay Playwright clicks). Batches 1, 2, 5 and 6 at twelve jobs (5 with a time
     limit of 560 s: the first try hit the 280 s limit and reported marbles as a fatal page close) show no gap: 30 routes each.
 
-198. DONE (2026-11-25): the usage pause resumes by itself at its restart time, as the owner asked. `tools/lane/usage-pause.cjs` (pause,
-    status, resume) writes `.claude/USAGE-PAUSE` with `restart:` and prints the one-shot wake-up. `tools/lane-keepalive.sh` runs `resume` at
-    each turn end: a five-hour pause past its restart time is removed and the turn is told to commit the deletion; a weekly pause, or a
-    five-hour pause before its time, stays. The shared rules (`docs/lanes/README.md`, the usage section, a minimal change named in the
-    commit) describe the steps. Check: `bash tools/lane/test-usage-pause.sh` (12 cases, all PASS on 2026-11-25).
-199. OPEN: the first real usage pause after this change ends with the lane resumed at its restart time, by the Stop hook or the
-    scheduled wake-up. Check: the notes record the pause's `restart:` line, the time the lane resumed, and which path resumed it. Until a
+198. DONE (2026-11-25): a five-hour pause clears by itself at its reset, as the owner asked. `main` had a pause script from another lane
+    (`tools/lane/usage-pause.cjs` pause and check, with the wake-up at the reset; the Stop hook keeps no clock by design). This lane kept
+    that design: the first version put a clock into the hook, and that was dropped. Added to the script: `clear`, which removes a five-hour
+    pause once its reset has passed, without a figure; a weekly pause is refused. The wake-up's message says so. The shared rules
+    (`docs/lanes/README.md`, the usage section; a minimal change named in the commit) carry the rule. Check:
+    `node tools/lane/usage-pause-test.cjs` (16 of 16 PASS on 2026-11-25; the 3 `clear` cases are new).
+199. OPEN: the first real usage pause after this change ends with the lane resumed at its restart time, by the scheduled wake-up. Check: the notes record the pause's `restart:` line, the time the lane resumed, and which path resumed it. Until a
     pause happens, this item is the watch on the change.
 
 ## Changes to goal

@@ -39,9 +39,12 @@ specifics:
   not visible, write "five-hour figure: not visible" (or "weekly figure: not visible") at the top of this file and keep
   working; do not stop on a guess.
 - At 98% of either figure, finish the step in hand, then: write this file (what shipped, the backlog as it stands, what
-  was in flight); create `.claude/USAGE-PAUSE` whose first line is `limit: five-hour` or `limit: weekly`, then the time
-  stopped, then `reset: <time>` if the display gives one, otherwise `reset: unknown`; commit and ship with
+  was in flight); create the pause with `node tools/lane/usage-pause.cjs pause --limit five-hour` (or `weekly`, or
+  `"five-hour weekly"`), which writes `.claude/USAGE-PAUSE` and prints the wake-up time and message; commit and ship with
   `node tools/lane/ship.cjs`.
+- The restart after a five-hour reset is the wake-up: the session schedules it at the printed time, and the message runs
+  `node tools/lane/usage-pause.cjs check`, which exits 0 once the reset has passed. The Stop hook has no clock and does not lift
+  a pause (see Decisions). The tool's behaviour is checked by `tools/lane/usage-pause-test.cjs`.
 - Schedule the restart with a scheduled message to this session at the reset time, or five hours after the stop when no
   reset time is shown. The message reads: "Read the Usage limits section of docs/lanes/features.md; check the figure the
   pause file names; if it is below 98%, delete `.claude/USAGE-PAUSE`, ship that, and continue from the Backlog."
@@ -72,13 +75,17 @@ Each item is one cycle and names the check that proves it.
       `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
       `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
       notes as "Cross-lane, for the owners". No screen change without a finding.
-- [ ] **Lifetime gems found on Gem Dig.** The Progress page says how many gems Gem Dig has given over all rounds: "Gem Dig: 12 gems found." A lifetime `stats.gems` counter (kept across a progress reset) is added to when a round ends. Check: a seeded `stats.gems` of 12 shows that line; none shows "Gem Dig: 0 gems found."
-- [ ] **Lifetime pairs found in Gem Pairs.** The Progress page says how many pairs Gem Pairs has matched over all rounds: "Gem Pairs: 40 pairs found." A lifetime `stats.pairs` counter (kept across a reset) is added to on each match. Check: a seeded `stats.pairs` of 40 shows that line; a new game adds one per match.
+- [ ] **Lifetime rounds tapped in Quick Draw.** The Progress page says how many Quick Draw rounds have been tapped over all games: "Quick Draw: 35 taps." A lifetime `stats.taps` counter is added to on each timed tap. Check: a seeded `stats.taps` of 35 shows that line; a new player shows "Quick Draw: 0 taps.".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
 
+- The five-hour restart is the wake-up, not the Stop hook (2026-11-25). Rejected: a clock in `tools/lane-keepalive.sh` that
+  lifts a five-hour-only pause after its reset. It works, and a test of it passed (12 checks), but the hook is documented as
+  clock-free, and the wake-up already restarts the session at the reset time. The pause tool (`usage-pause.cjs`, from main)
+  prints that time, and the session schedules the wake-up with `send_later`. The reversal, if the owner wants it: add the lift to
+  the hook and keep the weekly limit out of it.
 - While the layout audit is refused (2026-11-24), a change to one of this lane's screens may ship when the separate layout
   tools in the README pass on the affected routes: `text-widows`, `text-overlap` (320 and 390 px), `fold-check`, `name-check`,
   `focus-return`, `dialog-widows`, `small-text`. The change must not add text or controls to a screen; it may only fix wrapping
@@ -197,6 +204,8 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Lifetime gems found on Gem Dig: "Gem Dig: 12 gems found." on the Progress page, from `stats.gems` (`js/minigames/dig.js`, `addLifetime` in `js/store.js`). Checked by `features.cjs` (diggems)
+- Lifetime pairs found in Gem Pairs: "Gem Pairs: 40 pairs found." on the Progress page, from `stats.pairs` (`js/minigames/memory.js`). Checked by `features.cjs` (memorypairs)
 - Gem Dig result names the digs used: "You found 3 of 3 gems in 7 digs: 90 points and 42 XP." (`js/minigames/dig.js`). Checked by `features.cjs` (dig: the named count equals the cells dug)
 - Try next line names the first-play bonus: "· first play +15 XP" while the suggested game is unplayed (`js/features/arcade.js`). Checked by `features.cjs` (trynextbonus)
 - Gem Echo's pill names its rounds: "Best 30 · 4 rounds" (`js/features/arcade.js`, `js/lobby.js`). Checked by `features.cjs` (echopill)

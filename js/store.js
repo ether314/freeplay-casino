@@ -42,7 +42,7 @@ const fresh = () => ({
   quickAllowed: true, // master switch for Turbo and Auto spins; switching it back ON only applies tomorrow
   nextQuickAllowed: null,
   turbo: false,
-  stats: { wagered: 0, won: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0, dailyClaims: 0, chests: 0, chestXp: 0, picks: 0, days: 0 },
+  stats: { wagered: 0, won: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0, dailyClaims: 0, chests: 0, chestXp: 0, picks: 0, days: 0, gems: 0, pairs: 0, taps: 0 },
   xp: 0,
   achievements: {}, // id -> unlock time; achievements are never removed
   history: [], // chip ledger, oldest first: { t, k: 'bet' | 'win' | 'claim', g: game id, a: amount, b: balance after }
@@ -382,6 +382,13 @@ export function takePickXp() {
   const v = pendingPickXp;
   pendingPickXp = 0;
   return v;
+}
+
+/** Adds to a lifetime counter in stats (gems found on Gem Dig, pairs matched in Gem Pairs). Kept across a progress reset. */
+export function addLifetime(key, n) {
+  state.stats[key] = (state.stats[key] || 0) + n;
+  save();
+  emit();
 }
 
 export function recordArcade(gameId, score, xp) {
