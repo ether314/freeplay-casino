@@ -1496,7 +1496,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 1. **Review lap at 390 px from `fivefaces`.** Check: `shots --after fivefaces --count 6 --widths 390 --out <scratchpad>/lap188`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, value past its tile, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap`, and a Range measure of stat values are the first measures). A wrapped pill whose lines sit off-centre is measured with the Range probe used for the 2026-11-25 pill change (CHANGELOG). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due now, after laps 69: the last full run was after laps 66 (DONE 2026-11-25, clean: layout 280, contrast 564, keyboard 281, arcade HUD 9). Run it in the background with the pid file and every path set before the `&`, and read the report file. Then record the counts here and in the log.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). DONE 2026-11-25 after laps 69: ALL clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes; DONE exit=0). The last full run before it was after laps 66. Due next after laps 72.
 
 ## Laps backlog 68 (2026-11-25: the laps continue from `dicethirteenboost`, the cursor the last desktop lap printed; take them in order)
 
@@ -1875,6 +1875,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 
 ## Log (one line per pass)
 
+- 2026-11-25: full `audit all` alone after laps 69 (background, one wait, exit 0; report read): ALL clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes; DONE exit=0). Laps backlog 69 item 3 done. Laps backlog 69 items 1 and 2 are next, from `fivefaces`; the full audit is due after laps 72.
 - 2026-11-25: Laps backlog 61 item 2 done: the 1280 px lap from `lucky5` (nudge, nudgeboost, reddog, reddogboost, sixsymbols, tripleboost): clean, no change; printed cursor `sixsymbols`. Item 3 (a full `audit all` alone) runs next, in the background.
 - 2026-11-25: Laps backlog 61 item 1 done: the 390 px lap from `fivecard` (fivecardboost, lucky5, pickbox, pickboxboost, triple, twodice): clean, no change; printed cursor `lucky5`. Item 2 (the 1280 px lap from `lucky5`) runs next.
 - 2026-11-25: Laps backlog 60 complete: the full `audit all` alone after laps 60 is clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes; DONE exit=0). Laps backlog 61 written from `fivecard`, the printed cursor of laps 60 item 2.
