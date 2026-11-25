@@ -158,6 +158,11 @@ Each item is one cycle and names the check that proves it.
 
 ## Blocked
 
+- 2026-11-25, what is next: the backlog holds Hard field (blocked on the full layout audit) and the two recurring runs (the layout
+  sweep and the whole-lobby smoke, the latter due a few hours after its last run). The first step for any session that can run
+  the audit is `node tools/ui/audit.cjs --report <file>` from the lane branch, then Hard field. Until then, the lane's reachable
+  work is done: the review items it can answer are answered (titles, gem, stat boxes, stage pictures, Quick Draw start screen), and
+  the in-game HUD and result-overlay checks are in `features.cjs`.
 - 2026-11-24, state of the backlog: no open item can be built without a screen change. The pure-logic checks in
   `tools/playtest/progress-check.cjs` (41 checks, including two 60-day soaks through the store's own calls) cover the save,
   the rewards, the self-limits (round limit, breaks, reality check, Turbo switch, round cap), the weekly and pick tables, the
