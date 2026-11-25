@@ -96,6 +96,7 @@ export function mount(root, ctx) {
     pads.forEach((p) => p.classList.remove('on'));
     const xp = 10 + Math.min(40, Math.floor(score / 10));
     const r = store.recordArcade(ID, score, xp);
+    if (score === PERFECT) store.addLifetime('perfects', 1); // lifetime perfect games
     cue.finish(won);
     if (r.newBest && score > 0) cue.best();
     fr.best.textContent = bestLabel(r.best, PERFECT);
