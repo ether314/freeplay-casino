@@ -68,4 +68,5 @@ run showertaps node tools/playtest/showertaps.cjs
 run levelchime node tools/playtest/levelchime.cjs
 run idlequiet  node tools/playtest/idlequiet.cjs
 run reducedsparks node tools/playtest/reducedsparks.cjs
+run forcewin    node tools/playtest/forcewin.cjs
 exit $fail

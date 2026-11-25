@@ -65,6 +65,8 @@ export async function mountHero3D(container) {
   scene.add(coin);
   const diamond = normalised(THREE, diamondModel, 0.95);
   const ruby = normalised(THREE, rubyModel, 0.7);
+  // at 320 px the ruby is about 12 CSS px and sank into the maroon card; a red glow of its own keeps it readable as a spark (art lane, 2026-11-25)
+  ruby.traverse((o) => { if (o.material && 'emissive' in o.material) { o.material.emissive = new THREE.Color(0xb0102a); o.material.emissiveIntensity = 0.6; } });
   scene.add(diamond, ruby);
 
   const stopFit = fitToContainer(container, renderer, (w, h) => {
