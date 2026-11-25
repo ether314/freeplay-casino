@@ -65,7 +65,7 @@ Now in place:
 - **Checks:** see the Checks index below. Smoke: the full lobby, 196 routes, no errors, after the last sound change (the fourth full run).
 
 Open:
-- Item 201: add the seven sin machines to the forced-win pass (each sin's seal, forced as `sealforce.cjs` does).
+- Item 202: extend the forced-win pass to the newer table games from the games lane (Edge Walk, Let It Ride, Two From the Bag and the rest).
 - Item 169: each session records its usage figures before it starts a section.
 - Item 199: a real usage pause ends with the lane resumed at its restart time: record it at the next pause (`usage-pause.cjs`).
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
@@ -98,7 +98,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `lockpickburst.cjs` | `node tools/playtest/lockpickburst.cjs` (and `REDUCED_MOTION=1`) | a Lockpick crack glows and throws ten coins, a wrong guess throws none, and reduced motion throws none (the code is seeded) | about 15 s each |
 | `rapidburst.cjs` | `node tools/playtest/rapidburst.cjs` | ten 3x rounds 200 ms apart throw ten bursts (one each) and leave no coin layer or coin behind after 3.5 s | about 10 s |
 | `tools/lane/usage-pause-test.cjs` | `node tools/lane/usage-pause-test.cjs` | the usage pause: pause writes the reset, check waits and then passes, clear removes a five-hour pause after its reset and never a weekly one (16 cases) | seconds |
-| `forcewin.cjs` | `node tools/playtest/forcewin.cjs` | the forced-win pass: one forced win on each of 15 major games (roulette, slots, crash, keno, dice, coin flip, Mines, Wheel Spin, Plinko, Scratch, Blackjack, Hi-Lo, Gem Rush HD, Vault Rush and Boost): each shows a win glow and a win sound (by hand, not in the runner: about 100 s, which would push the runner's second half near eight minutes) | about 100 s |
+| `forcewin.cjs` | `node tools/playtest/forcewin.cjs` | the forced-win pass: one forced win on each of 28 routes (the major games, the seven sins, and the newer table games Rock Paper Scissors, Six Again, Roll and Flip, Edge Walk, with their boosts): each shows a win glow and a win sound (by hand, not in the runner: about 210 s) | about 210 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -987,9 +987,15 @@ Open, in order:
     gem, then cash out), Wheel Spin (99), Plinko (0), Scratch (999), Blackjack (0, deal and stand), Hi-Lo (a seven against a King: the first
     draw 6, the next 12, from the deal). Fifteen routes, all PASS (`tools/playtest/forcewin.cjs`, 103 s). The pass is kept out of the runner.
 
-201. OPEN: add the seven sin machines to the forced-win pass. Each sin's seal (the all-scatter win) is forced by `tools/playtest/sealforce.cjs`
-    through the randInt queue, which the pass does not use yet. Check: each sin shows a win glow and the sin's own chime, in one run of
-    `forcewin.cjs` (with the sins added to it, or in `sealforce.cjs`, whichever keeps one pass per route).
+201. DONE (2026-11-25): the seven sin machines are in the forced-win pass. Each sin's seal is forced through the randInt queue (the
+    `sealforce.cjs` method, with the achievements unlocked first) and must show a win glow and a chime whose argument is the sin's index
+    (Pride 0 to Lust 6). All seven PASS. The pass now has 22 routes, all PASS in 163 s.
+
+202. OPEN: extend the forced-win pass to the newer table games still outside it: Let It Ride (and its boost), Two From the Bag (and its boost),
+    Random Walk (and its boost) and New High (and its boost). Done (2026-11-25): Rock Paper Scissors, Six Again, Roll and Flip and Edge Walk,
+    each with its boost, forced and PASS (28 routes in all, 210 s). Forcing used: Rock Paper Scissors' house hand 0 (Rock), so Paper; Six Again
+    draws 6, 6, 1 (a total of 13); Roll and Flip a die of 1 and a heads; Edge Walk a step of 1. Check: the four remaining in one run of
+    `forcewin.cjs`, each with a win glow and a win-type sound.
 
 ## Changes to goal
 
