@@ -74,6 +74,7 @@ export function mount(root, ctx) {
     const xp = 10 + Math.min(40, Math.floor(points / 10));
     const r = store.recordArcade(ID, points, xp);
     if (cracked) store.addLifetime('cracks', 1); // lifetime codes cracked over all rounds
+    store.addLifetime('lockpickGames', 1); // lifetime Lockpick games finished
     cue.finish(cracked);
     if (r.newBest && points > 0) cue.best();
     fr.best.textContent = bestText(r.best);

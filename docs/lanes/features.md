@@ -67,14 +67,14 @@ specifics:
 Each item is one cycle and names the check that proves it.
 
 
-- [ ] **Hard field: the screen.** The rules are shipped (`js/minigames/dig-field.js`, check 43: 7×7, five gems, twenty digs, 150). What is left is the screen, and it waits for two things: the layout audit, and the tap-target decision in Decisions (a 7×7 grid is too small to tap on a phone). Switching `FIELD_NAME` to `hard` is the one line that puts it on screen, once both are done.
+- [ ] **Hard field: the screen.** The rules are shipped (`js/minigames/dig-field.js`, check 43: 7×7, five gems, twenty digs, 150). The layout audit ran clean on 2026-11-25. What is left is the owner's decision on one best key for two field sizes, and then the tablet-width grid. Switching `FIELD_NAME` to `hard` is the one line that puts it on screen, once both are done.
 - [ ] **Layout sweep for this lane's screens (recurring).** With the audit refused, run the separate layout tools on the lane's
       routes: `tools/ui/text-widows.cjs` (no one-word last line on `strike`), `tools/playtest/text-overlap.cjs --width=320` and
       `--width=390` on `whack stack memory reaction catch echo strike lockpick dig arcade progress` (0 overlaps), and
       `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
       `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
       notes as "Cross-lane, for the owners". No screen change without a finding.
-- [ ] **Lifetime Quick Draw games finished.** The Progress page says how many Quick Draw games have ended over all rounds: "Quick Draw: 9 games finished." A lifetime `stats.reactionGames` counter is added to when a game ends. Check: a seeded `stats.reactionGames` of 9 shows that line; a new player shows "Quick Draw: 0 games finished.".
+- [ ] **Lifetime Lockpick games finished.** The Progress page says how many Lockpick games have ended over all rounds: "Lockpick: 12 games finished." A lifetime `stats.lockpickGames` counter is added to when a game ends. Check: a seeded `stats.lockpickGames` of 12 shows that line; a new player shows "Lockpick: 0 games finished.".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -160,6 +160,7 @@ Each item is one cycle and names the check that proves it.
 
 ## Blocked
 
+- 2026-11-25, the layout audit ran in this session and is clean: `node tools/ui/audit.cjs --report <scratchpad file>` exits 0, "AUDIT: clean (280 game screens and the lobby)". The audit is no longer what blocks Hard field. What blocks it now is the owner's decision on one best key for two field sizes (see the bullet below). The audit should be run again before any screen change that follows it.
 - Hard field on wider screens (2026-11-25): a 7 by 7 field only where the grid is at least 344 px wide would give one game two perfect scores (90 on a phone, 150 on a tablet) under one best key (`arcade.best.dig`), and the arcade's "Perfect score" line and best label would mean two things. Recommendation for the owner: either keep the hard field off, or make it its own arcade game with its own best key, which is a games-lane decision too. Parked until the owner picks; the rules stay in `dig-field.js`, checked by `progress-check.cjs` 43.
 - 2026-11-25, what is next: the backlog holds Hard field (blocked on the full layout audit) and the two recurring runs (the layout
   sweep and the whole-lobby smoke, the latter due a few hours after its last run). The first step for any session that can run
@@ -229,6 +230,7 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Lifetime Quick Draw games: "Quick Draw: 9 games finished." on the Progress page, from `stats.reactionGames` (`features.cjs`: reactiongames)
 - Lifetime Gem Catch games: "Gem Catch: 20 games finished." on the Progress page, from `stats.catchGames` (`features.cjs`: catchgames)
 - Lifetime Gem Pairs games: "Gem Pairs: 15 games finished." on the Progress page, from `stats.memoryGames` (`features.cjs`: memorygames)
 - Gem Echo rounds on the Progress page (2026-11-25): "Gem Echo: 12 rounds cleared." from `stats.echoRounds` (`js/features/progress.js`). Checked: `features.cjs` `echorounds` (seeded 12; a new player 0), `text-overlap` on the Progress page at 320 and 390 px (0 overlaps), `text-widows` (no new one-word line on the Progress page), and no sideways scroll at 320 or 390 px. Shipped under the refined rule in Decisions.
