@@ -65,7 +65,7 @@ Now in place:
 - **Checks:** see the Checks index below. Smoke: the full lobby, 196 routes, no errors, after the last sound change (the fourth full run).
 
 Open:
-- Item 202: extend the forced-win pass to the newer table games from the games lane (Edge Walk, Let It Ride, Two From the Bag and the rest).
+- Item 203: add the arcade free-play wins to the forced-win pass (Lucky Numbers, Lockpick, Gem Pairs, Bingo), forced as their burst checks do.
 - Item 169: each session records its usage figures before it starts a section.
 - Item 199: a real usage pause ends with the lane resumed at its restart time: record it at the next pause (`usage-pause.cjs`).
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
@@ -98,7 +98,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `lockpickburst.cjs` | `node tools/playtest/lockpickburst.cjs` (and `REDUCED_MOTION=1`) | a Lockpick crack glows and throws ten coins, a wrong guess throws none, and reduced motion throws none (the code is seeded) | about 15 s each |
 | `rapidburst.cjs` | `node tools/playtest/rapidburst.cjs` | ten 3x rounds 200 ms apart throw ten bursts (one each) and leave no coin layer or coin behind after 3.5 s | about 10 s |
 | `tools/lane/usage-pause-test.cjs` | `node tools/lane/usage-pause-test.cjs` | the usage pause: pause writes the reset, check waits and then passes, clear removes a five-hour pause after its reset and never a weekly one (16 cases) | seconds |
-| `forcewin.cjs` | `node tools/playtest/forcewin.cjs` | the forced-win pass: one forced win on each of 28 routes (the major games, the seven sins, and the newer table games Rock Paper Scissors, Six Again, Roll and Flip, Edge Walk, with their boosts): each shows a win glow and a win sound (by hand, not in the runner: about 210 s) | about 210 s |
+| `forcewin.cjs` | `node tools/playtest/forcewin.cjs` | the forced-win pass: one forced win on each of 38 routes (the major games, the seven sins, and the newer table games with their boosts: Rock Paper Scissors, Six Again, Roll and Flip, Edge Walk, Random Walk, New High, Two From the Bag, Let It Ride): each shows a win glow and a win sound (by hand, not in the runner: about 265 s) | about 265 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -991,11 +991,12 @@ Open, in order:
     `sealforce.cjs` method, with the achievements unlocked first) and must show a win glow and a chime whose argument is the sin's index
     (Pride 0 to Lust 6). All seven PASS. The pass now has 22 routes, all PASS in 163 s.
 
-202. OPEN: extend the forced-win pass to the newer table games still outside it: Let It Ride (and its boost), Two From the Bag (and its boost),
-    Random Walk (and its boost) and New High (and its boost). Done (2026-11-25): Rock Paper Scissors, Six Again, Roll and Flip and Edge Walk,
-    each with its boost, forced and PASS (28 routes in all, 210 s). Forcing used: Rock Paper Scissors' house hand 0 (Rock), so Paper; Six Again
-    draws 6, 6, 1 (a total of 13); Roll and Flip a die of 1 and a heads; Edge Walk a step of 1. Check: the four remaining in one run of
-    `forcewin.cjs`, each with a win glow and a win-type sound.
+202. DONE (2026-11-25): the newer table games are in the forced-win pass, boosts included: Rock Paper Scissors, Six Again, Roll and Flip, Edge
+    Walk, Random Walk, New High, Two From the Bag (a draw of 0: the balls win for One red) and Let It Ride (a draw of 0: three of a kind). The
+    pass has 38 routes in all, every one PASS, in 264 s.
+203. OPEN: add the arcade free-play wins to the forced-win pass: Lucky Numbers (a draw of three matches, forced as `arcadeburst.cjs` does), Lockpick
+    (a seeded code, as `lockpickburst.cjs` does), Gem Pairs (a cleared board, as `memoryburst.cjs` does) and Bingo (a completed line, as
+    `bingoline.cjs` does). Check: each shows a win glow and a win-type sound in one run of `forcewin.cjs`.
 
 ## Changes to goal
 
