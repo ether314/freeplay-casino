@@ -65,7 +65,7 @@ Now in place:
 - **Checks:** see the Checks index below. Smoke: the full lobby, 196 routes, no errors, after the last sound change (the fourth full run).
 
 Open:
-- Item 206: rebalance the runner's three parts so each is under five minutes (part 1 is 5 min 55 s).
+- Item 208: a check that every check in the runner appears in the Checks index (the index is the one place the checks are listed).
 - Item 169: each session records its usage figures before it starts a section.
 - Item 199: a real usage pause ends with the lane resumed at its restart time: record it at the next pause (`usage-pause.cjs`).
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
@@ -75,7 +75,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Pachinko ha
 
 ## Checks index (run from the repo root)
 
-One command runs the 48 quick checks below: `bash tools/playtest/feelall.sh` (exits 1 on any failure). Timed on 2026-11-25 with 48 checks in three parts (`FEELALL_PART=1`, `2`, `3`, 16 checks each, all PASS): part 1 took 5 min 55 s, part 2 2 min 36 s, part 3 3 min 54 s.
+One command runs the 48 quick checks below: `bash tools/playtest/feelall.sh` (exits 1 on any failure). Timed on 2026-11-25 with 48 checks in four parts (`FEELALL_PART=1` to `4`, 12 checks each, all PASS): part 1 took 4 min 58 s, part 2 2 min 15 s, part 3 1 min 57 s, part 4 2 min 50 s.
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -1002,9 +1002,13 @@ Open, in order:
     runner (the last check): part 2 took 4 min 46 s, with 24 checks, all PASS.
 205. DONE (2026-11-25): the runner has three parts (`FEELALL_PART=1`, `2`, `3`, 16 checks each, by position in the list). All 48 PASS. Timed: part 1
     5 min 55 s, part 2 2 min 36 s, part 3 3 min 54 s. The target was under five minutes for each part, so part 1 misses it by 55 s. Item 206.
-206. OPEN: rebalance the runner so each part is under five minutes. Part 1 holds the heaviest checks (5 min 55 s), and the split is by position, so
-    the checks can be reordered, or a fourth part added. Check: each of the parts takes under five minutes, all 48 checks still run once, and the
-    Checks index shows the new timings.
+206. DONE (2026-11-25): the runner has four parts (`FEELALL_PART=1` to `4`, 12 checks each, by position in the list; `PARTS=4` in
+    `feelall.sh`). All 48 PASS. Timed: part 1 4 min 58 s, part 2 2 min 15 s, part 3 1 min 57 s, part 4 2 min 50 s: each under five minutes.
+207. DONE (2026-11-25): `bash tools/playtest/feelall.sh --count` prints each part's size and the total, and exits 0 only when the four parts cover
+    all 48 checks once and none is empty. Run: parts 12, 12, 12, 12; total 48, covered 48; exit 0.
+208. OPEN: a check that every check in the runner appears in the Checks index. Check: a script (or the `--count` mode, extended) reads each `run`
+    line's name, looks for it in the index table, and fails if one is missing from the index (or an index row names no runner check, unless it is
+    a check run by hand, marked so in its row).
 
 ## Changes to goal
 
