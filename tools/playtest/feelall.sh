@@ -34,6 +34,7 @@ run memoryburst node tools/playtest/memoryburst.cjs
 run bingoline   node tools/playtest/bingoline.cjs
 run memoryreduce env REDUCED_MOTION=1 node tools/playtest/memoryburst.cjs
 run bingoreduce  env REDUCED_MOTION=1 node tools/playtest/bingoline.cjs
+run forcewin    node tools/playtest/forcewin.cjs
 run lockpick     node tools/playtest/lockpickburst.cjs
 run lockpickreduce env REDUCED_MOTION=1 node tools/playtest/lockpickburst.cjs
 run rapidburst node tools/playtest/rapidburst.cjs
