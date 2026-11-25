@@ -245,6 +245,8 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 - [ ] Red Dog odds pills at 390 px (ui lane, `.ck-pays`, found by the art lane's deal check `tools/playtest/reddog-result.cjs`, 2026-11-25): "Outside or on an edge · lose" wraps to two lines, so that pill is taller than the others, and the "Gap 3 · 1.17:1" pill beside it sits off the line. A shorter label ("Outside · lose") or an even row height would line the pills up. The art lane did not change the styles. The same wrap is on Five Card's pills ("Pair of jacks or better · 2:1", 2026-11-25).
 
+- [ ] Mines Profit card after a mine (games lane, found by the art lane's read of `tools/playtest/mines-rounds.cjs` end screens, 2026-11-25): after a mine the result reads "A mine! You lose ₿5.00.", but the Profit card still shows the profit from before the mine (+₿2.17 on `mines`, +₿0.80 on `minesboost`). A lost round should show the loss (−₿5.00) or no profit. The art lane did not change the game.
+
 ## Pull requests
 
 - [ ] The 14 commits after PR #1 (since `80927a8`) are on `claude/pensive-hamilton-uj2vv2` with no open PR.
