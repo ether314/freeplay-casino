@@ -158,6 +158,11 @@ Each item is one cycle and names the check that proves it.
 
 ## Blocked
 
+- 2026-11-25, what is next: the backlog holds Hard field (blocked on the full layout audit) and the two recurring runs (the layout
+  sweep and the whole-lobby smoke, the latter due a few hours after its last run). The first step for any session that can run
+  the audit is `node tools/ui/audit.cjs --report <file>` from the lane branch, then Hard field. Until then, the lane's reachable
+  work is done: the review items it can answer are answered (titles, gem, stat boxes, stage pictures, Quick Draw start screen), and
+  the in-game HUD and result-overlay checks are in `features.cjs`.
 - 2026-11-24, state of the backlog: no open item can be built without a screen change. The pure-logic checks in
   `tools/playtest/progress-check.cjs` (41 checks, including two 60-day soaks through the store's own calls) cover the save,
   the rewards, the self-limits (round limit, breaks, reality check, Turbo switch, round cap), the weekly and pick tables, the
@@ -177,6 +182,8 @@ Each item is one cycle and names the check that proves it.
   (b) keep the inline line and drop the sort.
 
 ## Whole-lobby runs
+
+- 2026-11-25, 02:10 UTC, the layout sweep again after the lane's commits since ce35277b (the perfect-games, slabs, crowns and codes counters, the title face, the Gem Dig gem, the Lockpick value, the High Striker band): `text-overlap` at 320 and 390 px on the 11 lane routes, 0 overlaps (678 and 627 text boxes); the Progress page alone at 390 px, 0 overlaps (237 boxes). Observation, not changed: the Progress page is now 7,865 px tall at 390 px wide, about nine phone screens of counters. Whether it should be split or grouped is the owner's call.
 
 - 2026-11-25, the layout sweep for this lane (after the Progress page and Quick Draw changes from other sessions): `text-overlap` at 320 and 390 px on the 11 lane routes, 0 overlaps (674 and 623 text boxes). `name-check` and `title-check` 0 mismatches. `text-widows`: no one-word last line on any lane route (the lobby has 94, the ui lane's). `dialog-widows` 0 one-word last lines (292 dialogs). `fold-check`: no lane route below the fold (the five cross-lane routes are listed under Decisions). `focus-return` 292 dialogs, all back on their opener. `picture-gap` 0 gaps under 10 px. The sweep found nothing to fix on this lane's screens.
 
@@ -219,6 +226,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Result overlay fit (test-only, no game change, 2026-11-25): `features.cjs` `resultfit` puts the longest realistic results into a
+  real stage at 320 and 390 px and fails if the overlay, its text or its buttons run outside the stage, or the page scrolls
+  sideways. All six pass; no overflow was found. Proved on purpose: unwrapping the overlay paragraphs failed seven results.
 - Lifetime perfect games (already on `main`; found stale 2026-11-25): Gem Echo, High Striker and Gem Dig add to `stats.perfects` at their PERFECT score, and the Progress page says "Perfect games: N." (`features.cjs` `perfects` checks). Backlog item removed.
 - Quick Draw start screen (REVIEW item, 2026-11-25): looked at 390 and 320 px; the "Ready" label is empty until the round starts, so no text sits behind the instruction line. The review box stays for a person.
 - Lockpick's guess count fits its box in play (2026-11-25): the Time stat is the bare count under "Guesses", as Gem Dig's digs
