@@ -65,7 +65,7 @@ Now in place:
 - **Checks:** see the Checks index below. Smoke: the full lobby, 196 routes, no errors, after the last sound change (the fourth full run).
 
 Open:
-- Item 207: a check that the runner's four parts cover every check exactly once (their PASS counts sum to the total).
+- Item 208: a check that every check in the runner appears in the Checks index (the index is the one place the checks are listed).
 - Item 169: each session records its usage figures before it starts a section.
 - Item 199: a real usage pause ends with the lane resumed at its restart time: record it at the next pause (`usage-pause.cjs`).
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
@@ -1004,8 +1004,11 @@ Open, in order:
     5 min 55 s, part 2 2 min 36 s, part 3 3 min 54 s. The target was under five minutes for each part, so part 1 misses it by 55 s. Item 206.
 206. DONE (2026-11-25): the runner has four parts (`FEELALL_PART=1` to `4`, 12 checks each, by position in the list; `PARTS=4` in
     `feelall.sh`). All 48 PASS. Timed: part 1 4 min 58 s, part 2 2 min 15 s, part 3 1 min 57 s, part 4 2 min 50 s: each under five minutes.
-207. OPEN: a check that the runner's four parts cover every check exactly once. Check: `bash tools/playtest/feelall.sh --count` prints the total
-    and each part's size, and fails if a part is empty or the sizes do not add up to the number of `run` lines.
+207. DONE (2026-11-25): `bash tools/playtest/feelall.sh --count` prints each part's size and the total, and exits 0 only when the four parts cover
+    all 48 checks once and none is empty. Run: parts 12, 12, 12, 12; total 48, covered 48; exit 0.
+208. OPEN: a check that every check in the runner appears in the Checks index. Check: a script (or the `--count` mode, extended) reads each `run`
+    line's name, looks for it in the index table, and fails if one is missing from the index (or an index row names no runner check, unless it is
+    a check run by hand, marked so in its row).
 
 ## Changes to goal
 
