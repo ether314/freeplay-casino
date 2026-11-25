@@ -96,6 +96,7 @@ export function mount(root, ctx) {
           it.el.classList.add('hit');
         } else {
           score += PTS[it.kind];
+          if (it.kind === 'crown') store.addLifetime('crowns', 1); // lifetime crowns caught over all rounds
           cue.hit();
         }
         removeItem(it);
