@@ -219,6 +219,9 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Result overlay fit (test-only, no game change, 2026-11-25): `features.cjs` `resultfit` puts the longest realistic results into a
+  real stage at 320 and 390 px and fails if the overlay, its text or its buttons run outside the stage, or the page scrolls
+  sideways. All six pass; no overflow was found. Proved on purpose: unwrapping the overlay paragraphs failed seven results.
 - Lifetime perfect games (already on `main`; found stale 2026-11-25): Gem Echo, High Striker and Gem Dig add to `stats.perfects` at their PERFECT score, and the Progress page says "Perfect games: N." (`features.cjs` `perfects` checks). Backlog item removed.
 - Quick Draw start screen (REVIEW item, 2026-11-25): looked at 390 and 320 px; the "Ready" label is empty until the round starts, so no text sits behind the instruction line. The review box stays for a person.
 - Lockpick's guess count fits its box in play (2026-11-25): the Time stat is the bare count under "Guesses", as Gem Dig's digs
