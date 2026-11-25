@@ -75,7 +75,6 @@ Each item is one cycle and names the check that proves it.
       `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
       `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
       notes as "Cross-lane, for the owners". No screen change without a finding.
-- [ ] **Lifetime perfect games.** The Progress page says how many perfect games (a top score) the mini-games have had: "Perfect games: 2." A lifetime `stats.perfects` counter is added to when Gem Echo, High Striker or Gem Dig reaches its PERFECT score. Check: a seeded `stats.perfects` of 2 shows that line; a new player shows "Perfect games: 0.".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -220,6 +219,8 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Lifetime perfect games (already on `main`; found stale 2026-11-25): Gem Echo, High Striker and Gem Dig add to `stats.perfects` at their PERFECT score, and the Progress page says "Perfect games: N." (`features.cjs` `perfects` checks). Backlog item removed.
+- Quick Draw start screen (REVIEW item, 2026-11-25): looked at 390 and 320 px; the "Ready" label is empty until the round starts, so no text sits behind the instruction line. The review box stays for a person.
 - Lockpick's guess count fits its box in play (2026-11-25): the Time stat is the bare count under "Guesses", as Gem Dig's digs
   are; "10 guesses left" ran 21 px over the box at 320 and 390 px. The arcade-hud tool measures before Start, so it missed this.
   A new check, `features.cjs` `hudingame`, starts each mini-game at 320 and 390 px and fails if a stat value runs past its box
