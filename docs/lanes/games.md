@@ -445,3 +445,9 @@ in the lobby and its simulator matches the README.
 - Done in this lane: the lit reel tile and symbol shadow on the reel screens (Nudge Reels, Triple Seven and its boost, Bell Bonus, Star Double, Twin Reels, Crown Wild Triple). Visual only, inline styles.
 - Blocked: the photo-real look itself needs rendered symbols and backdrops from the art lane (`tools/assets/`, `assets/symbols-3d/`). No art-lane session is reachable from here, so the handoff stays in this file (see "Goal changes").
 - Next, when the art lane delivers: point each reel screen's `symImg` at the new render.
+
+## Paused by the owner (2026-11-25): "pause and merge to main"
+
+- The lane is paused with the documented off switch: `.claude/STOP` in this checkout (untracked, excluded locally, so it stops only this checkout). Nothing is in flight.
+- Last shipped: Nudge Reels and the reel styling on six reel screens (on `main`). Blocked: the photo-real symbols need the art lane's renders.
+- To restart: delete `.claude/STOP` in this checkout, then continue from the Blocked note above.
