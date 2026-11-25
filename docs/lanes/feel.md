@@ -65,7 +65,7 @@ Now in place:
 - **Checks:** see the Checks index below. Smoke: the full lobby, 196 routes, no errors, after the last sound change (the fourth full run).
 
 Open:
-- Item 208: a check that every check in the runner appears in the Checks index (the index is the one place the checks are listed).
+- Item 209: a sparkle when a Gem Pairs pair is found (a new particle effect; off with reduced motion).
 - Item 169: each session records its usage figures before it starts a section.
 - Item 199: a real usage pause ends with the lane resumed at its restart time: record it at the next pause (`usage-pause.cjs`).
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
@@ -1006,9 +1006,13 @@ Open, in order:
     `feelall.sh`). All 48 PASS. Timed: part 1 4 min 58 s, part 2 2 min 15 s, part 3 1 min 57 s, part 4 2 min 50 s: each under five minutes.
 207. DONE (2026-11-25): `bash tools/playtest/feelall.sh --count` prints each part's size and the total, and exits 0 only when the four parts cover
     all 48 checks once and none is empty. Run: parts 12, 12, 12, 12; total 48, covered 48; exit 0.
-208. OPEN: a check that every check in the runner appears in the Checks index. Check: a script (or the `--count` mode, extended) reads each `run`
-    line's name, looks for it in the index table, and fails if one is missing from the index (or an index row names no runner check, unless it is
-    a check run by hand, marked so in its row).
+208. DONE (2026-11-25): `bash tools/playtest/feelall.sh --index` lists the runner's checks by their script names and checks each is in the Checks
+    index (backticked). Run: 48 of 48 in the index, exit 0. A negative test (a copy with an extra check and no index row) fails, exit 1 (the
+    copy is removed).
+209. OPEN: a sparkle when a Gem Pairs pair is found (`js/minigames/memory.js`, a one-line change beside the existing match pulse; the features
+    lane's file, named in the commit). It is a new particle effect in the vision: the sparkles from `winSparkles` (`js/fx.js`) on the matched
+    card. Check: a new `tools/playtest/matchsparkle.cjs` flips one pair and reads the sparkle layers (`.fx-sparkle-layer`): at least one with
+    normal motion, none with reduced motion.
 
 ## Changes to goal
 
