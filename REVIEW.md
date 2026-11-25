@@ -247,6 +247,8 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 - [ ] Mines Profit card after a mine (games lane, found by the art lane's read of `tools/playtest/mines-rounds.cjs` end screens, 2026-11-25): after a mine the result reads "A mine! You lose ₿5.00.", but the Profit card still shows the profit from before the mine (+₿2.17 on `mines`, +₿0.80 on `minesboost`). A lost round should show the loss (−₿5.00) or no profit. The art lane did not change the game.
 
+- [ ] Dice Duel felt rule under the prompt at 390 px (ui lane, found by the art lane's read `tools/ui/audit.cjs shots --ids diceduel`, 2026-11-25): the felt's bottom rule runs through the prompt "roll against the house." and touches its second line. Move the rule below the prompt, or the prompt above it. The pay pills wrap unevenly here too, as on Red Dog and Five Card. The art lane did not change the styles.
+
 ## Pull requests
 
 - [ ] The 14 commits after PR #1 (since `80927a8`) are on `claude/pensive-hamilton-uj2vv2` with no open PR.
