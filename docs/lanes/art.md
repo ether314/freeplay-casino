@@ -302,6 +302,8 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 - Shipped this run: no hook change. I had added a clock check to `tools/lane-keepalive.sh` and the README, then dropped it: the UI lane's `tools/lane/usage-pause.cjs` (`5eb81502`) already restarts a lane, and the hook stays clockless by design. Checked the script on fixtures at 01:15Z: a future reset is paused (exit 1), a passed reset resumes (exit 0), an unknown reset is paused (exit 1), and no file is not paused (exit 0). The wake-up is still the session's: `pause` prints the time and the message, and the session schedules it with `send_later`, because no script can call the scheduler.
 - Standing newest-game tile review: no game ids have been added to `main` since `f43766fc`, so nothing to read this pass.
 
+- Full guard on `c519c9e9` (2026-11-25, `node tools/assets/check-all.cjs --at=HEAD --jobs=2`, 1,794 s): 15 of 17 ok. The hero orbit failed at 1280 px (one frame of 40 grazed the left edge). The same fix (the ruby: radius 1.0 on centre -0.2) had already landed on `main` as `927d8b63`, so this run took main's `js/hero3d.js` and changelog and dropped its own copy. Checked on that version: clean at 320, 390, 800 and 1280 px, and at 2x and 3x on 1280 and 390 px. The weight guard still fails (3 routes, blocked; see Blocked).
+
 ## Paused history (2026-11-24, by the owner: pause until after reset)
 
 - Shipped then: the tile fixes (Roll and Flip, Six Again: one die; Two From the Bag: six balls, two red), the lazy-art waits in `tile-art.cjs` and `dice-counts.cjs`, the Chuck-a-Luck Boost known entry, and the merged-tree checks: `tile-art.cjs` exit 0 at 320 and 390 px (0 findings on 276 tiles), `dice-counts.cjs` exit 0, the contrast audit clean across 556 screens.
