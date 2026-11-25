@@ -75,12 +75,16 @@ Each item is one cycle and names the check that proves it.
       `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
       `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
       notes as "Cross-lane, for the owners". No screen change without a finding.
-- [ ] **Lifetime perfect games.** The Progress page says how many perfect games (a top score) the mini-games have had: "Perfect games: 2." A lifetime `stats.perfects` counter is added to when Gem Echo, High Striker or Gem Dig reaches its PERFECT score. Check: a seeded `stats.perfects` of 2 shows that line; a new player shows "Perfect games: 0.".
+- [ ] **Lifetime Lockpick guesses made.** The Progress page says how many guesses Lockpick has taken over all rounds: "Lockpick: 40 guesses made." A lifetime `stats.guesses` counter is added to on each guess. Check: a seeded `stats.guesses` of 40 shows that line; a new player shows "Lockpick: 0 guesses made.".
+- [ ] **Lifetime Gem Echo rounds cleared.** The Progress page says how many Gem Echo rounds have been cleared over all games: "Gem Echo: 12 rounds cleared." A lifetime `stats.echoRounds` counter is added to when a round is cleared. Check: a seeded `stats.echoRounds` of 12 shows that line; a new player shows "Gem Echo: 0 rounds cleared.".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
 
+- The four stage pictures from the art lane stay (2026-11-25). Looked at each at 390 px in play: Gem Echo, Gem Dig and Lockpick read
+  well. The one fix is High Striker's status line, which now has a dark band. The art lane's question ("look at them in a real
+  round") is answered in REVIEW.md; the boxes stay open for a person.
 - The found Gem Dig cell shows the diamond sprite Whack-a-Gem and Gem Pairs use (`assets/symbols/diamond.svg`), not the emerald
   reel sprite the art lane suggested (2026-11-25). Reason: one gem for every mini-game. The green gradient stays. Rejected: a
   bare gradient, which the art lane said reads as a glowing cell, not a gem.
@@ -156,6 +160,11 @@ Each item is one cycle and names the check that proves it.
 
 ## Blocked
 
+- 2026-11-25, what is next: the backlog holds Hard field (blocked on the full layout audit) and the two recurring runs (the layout
+  sweep and the whole-lobby smoke, the latter due a few hours after its last run). The first step for any session that can run
+  the audit is `node tools/ui/audit.cjs --report <file>` from the lane branch, then Hard field. Until then, the lane's reachable
+  work is done: the review items it can answer are answered (titles, gem, stat boxes, stage pictures, Quick Draw start screen), and
+  the in-game HUD and result-overlay checks are in `features.cjs`.
 - 2026-11-24, state of the backlog: no open item can be built without a screen change. The pure-logic checks in
   `tools/playtest/progress-check.cjs` (41 checks, including two 60-day soaks through the store's own calls) cover the save,
   the rewards, the self-limits (round limit, breaks, reality check, Turbo switch, round cap), the weekly and pick tables, the
@@ -175,6 +184,8 @@ Each item is one cycle and names the check that proves it.
   (b) keep the inline line and drop the sort.
 
 ## Whole-lobby runs
+
+- 2026-11-25, 02:10 UTC, the layout sweep again after the lane's commits since ce35277b (the perfect-games, slabs, crowns and codes counters, the title face, the Gem Dig gem, the Lockpick value, the High Striker band): `text-overlap` at 320 and 390 px on the 11 lane routes, 0 overlaps (678 and 627 text boxes); the Progress page alone at 390 px, 0 overlaps (237 boxes). Observation, not changed: the Progress page is now 7,865 px tall at 390 px wide, about nine phone screens of counters. Whether it should be split or grouped is the owner's call.
 
 - 2026-11-25, the layout sweep for this lane (after the Progress page and Quick Draw changes from other sessions): `text-overlap` at 320 and 390 px on the 11 lane routes, 0 overlaps (674 and 623 text boxes). `name-check` and `title-check` 0 mismatches. `text-widows`: no one-word last line on any lane route (the lobby has 94, the ui lane's). `dialog-widows` 0 one-word last lines (292 dialogs). `fold-check`: no lane route below the fold (the five cross-lane routes are listed under Decisions). `focus-return` 292 dialogs, all back on their opener. `picture-gap` 0 gaps under 10 px. The sweep found nothing to fix on this lane's screens.
 
@@ -217,6 +228,19 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Lifetime perfect games: "Perfect games: 2." on the Progress page, from `stats.perfects` (Gem Echo, High Striker and Gem Dig) (`features.cjs`: perfectgames)
+- Result overlay fit (test-only, no game change, 2026-11-25): `features.cjs` `resultfit` puts the longest realistic results into a
+  real stage at 320 and 390 px and fails if the overlay, its text or its buttons run outside the stage, or the page scrolls
+  sideways. All six pass; no overflow was found. Proved on purpose: unwrapping the overlay paragraphs failed seven results.
+- Lifetime perfect games (already on `main`; found stale 2026-11-25): Gem Echo, High Striker and Gem Dig add to `stats.perfects` at their PERFECT score, and the Progress page says "Perfect games: N." (`features.cjs` `perfects` checks). Backlog item removed.
+- Quick Draw start screen (REVIEW item, 2026-11-25): looked at 390 and 320 px; the "Ready" label is empty until the round starts, so no text sits behind the instruction line. The review box stays for a person.
+- Lockpick's guess count fits its box in play (2026-11-25): the Time stat is the bare count under "Guesses", as Gem Dig's digs
+  are; "10 guesses left" ran 21 px over the box at 320 and 390 px. The arcade-hud tool measures before Start, so it missed this.
+  A new check, `features.cjs` `hudingame`, starts each mini-game at 320 and 390 px and fails if a stat value runs past its box
+  (ALL PASSED). Proved on purpose: restoring the old wording failed it.
+- High Striker's status line on a dark band (2026-11-25): the stage picture is a striped awning, and yellow text over it was hard
+  to read. `.hs-status` now has a dark band behind it (`css/minigames.css`). Checked: a phone-width screenshot, `text-overlap` at
+  320 and 390 px (0 overlaps), `text-widows` (0 on the lane's routes), `features.cjs` (ALL PASSED).
 - Lifetime slabs in Stack Tower: "Stack Tower: 120 slabs stacked." on the Progress page, from `stats.slabs` (`js/minigames/stack.js`). Checked by `features.cjs` (stackslabs)
 - A gem in each found Gem Dig cell (REVIEW item, art lane 2026-11-25): the diamond sprite is drawn in the cell (`js/minigames/dig.js`,
   `.gd-gem` in `css/minigames.css`). Checked: `tools/playtest/gemdig-field.cjs --gem` (the gem screenshot shows it at 390 px),

@@ -42,8 +42,9 @@ export function mount(root, ctx) {
 
   let code = [];
   let guesses = 0;
-  // The HUD's Time stat names the guesses left, the same count the status line gives.
-  const guessesLeft = () => `${MAX_GUESSES - guesses} ${MAX_GUESSES - guesses === 1 ? 'guess' : 'guesses'} left`;
+  // The HUD's Time stat is the count of guesses left, a bare number under its "Guesses" label, as Gem Dig shows its digs. The words
+  // "guesses left" made the value run out of its box at phone widths (about 21 px over at 390 px).
+  const guessesLeft = () => String(MAX_GUESSES - guesses);
   let live = false;
 
   function newCode() {
