@@ -1496,7 +1496,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 1. **Review lap at 390 px from `bellbonusboost`.** Check: `shots --after bellbonusboost --count 6 --widths 390 --out <scratchpad>/lap176`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, value past its tile, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap`, and a Range measure of stat values are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due now, after laps 63: the last full run was after laps 60 (DONE 2026-11-25, clean: layout 280, contrast 564, keyboard 281, arcade HUD 9). Run it in the background with the pid file and every path set before the `&`, and read the report file. Then record the counts here and in the log.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). DONE 2026-11-25 after laps 63: ALL clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes; DONE exit=0). The last full run before it was after laps 60. Due next after laps 66.
 
 ## Laps backlog 62 (2026-11-25: the laps continue from `coinstreak`, the cursor the last desktop lap printed; take them in order)
 
@@ -1821,6 +1821,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 
 ## Log (one line per pass)
 
+- 2026-11-25: full `audit all` alone after laps 63 (background, one wait, exit 0; report read): ALL clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes; DONE exit=0). Laps backlog 63 item 3 done. Laps backlog 63 items 1 and 2 are next, from `bellbonusboost`; the full audit is due after laps 66.
 - 2026-11-25: Laps backlog 58 item 2 done: the 1280 px lap from `minesboost` (keno, kenoboost, dragontiger, dragontigerboost, chuckaluck, chuckaluckboost): clean, no change; printed cursor `chuckaluckboost`. Item 3 (a full `audit all` alone) runs next, in the background.
 - 2026-11-25: Laps backlog 58 item 1 done: the 390 px lap from `hiloboost` (mines, minesboost, plinko, plinkoboost, scratch, scratchboost): clean, no change; printed cursor `minesboost`. Item 2 (the 1280 px lap from `minesboost`) runs next.
 - 2026-11-25: Laps backlog 57 complete: the full `audit all` alone after laps 57 is clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes; DONE exit=0). Laps backlog 58 written from `hiloboost`, the printed cursor of laps 57 item 2.
