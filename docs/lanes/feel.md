@@ -65,7 +65,7 @@ Now in place:
 - **Checks:** see the Checks index below. Smoke: the full lobby, 196 routes, no errors, after the last sound change (the fourth full run).
 
 Open:
-- Item 205: split the runner into three parts (part 1 is 7 min 23 s, close to the eight-minute line).
+- Item 209: a sparkle when a Gem Pairs pair is found (a new particle effect; off with reduced motion).
 - Item 169: each session records its usage figures before it starts a section.
 - Item 199: a real usage pause ends with the lane resumed at its restart time: record it at the next pause (`usage-pause.cjs`).
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
@@ -75,7 +75,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Pachinko ha
 
 ## Checks index (run from the repo root)
 
-One command runs the 48 quick checks below: `bash tools/playtest/feelall.sh` (exits 1 on any failure). Timed on 2026-11-25 with 48 checks: `FEELALL_PART=1` took 7 min 23 s and `FEELALL_PART=2` took 4 min 46 s (24 checks each, all PASS).
+One command runs the 48 quick checks below: `bash tools/playtest/feelall.sh` (exits 1 on any failure). Timed on 2026-11-25 with 48 checks in four parts (`FEELALL_PART=1` to `4`, 12 checks each, all PASS): part 1 took 4 min 58 s, part 2 2 min 15 s, part 3 1 min 57 s, part 4 2 min 50 s.
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -1000,9 +1000,19 @@ Open, in order:
     has 42 routes, all PASS in 297 s.
 204. DONE (2026-11-25): the pass runs six routes at a time (`FORCEWIN_JOBS`, default 6): 42 routes, all PASS, in 61 s. It is part 2 of the
     runner (the last check): part 2 took 4 min 46 s, with 24 checks, all PASS.
-205. OPEN: split the runner into three parts. Part 1 took 7 min 23 s with 24 checks (part 2 took 4 min 46 s), which is close to the eight-minute
-    line. Check: `FEELALL_PART=1`, `2` and `3` each run in under five minutes on a timing, the three cover all 48 checks once, and the Checks index
-    shows the three times.
+205. DONE (2026-11-25): the runner has three parts (`FEELALL_PART=1`, `2`, `3`, 16 checks each, by position in the list). All 48 PASS. Timed: part 1
+    5 min 55 s, part 2 2 min 36 s, part 3 3 min 54 s. The target was under five minutes for each part, so part 1 misses it by 55 s. Item 206.
+206. DONE (2026-11-25): the runner has four parts (`FEELALL_PART=1` to `4`, 12 checks each, by position in the list; `PARTS=4` in
+    `feelall.sh`). All 48 PASS. Timed: part 1 4 min 58 s, part 2 2 min 15 s, part 3 1 min 57 s, part 4 2 min 50 s: each under five minutes.
+207. DONE (2026-11-25): `bash tools/playtest/feelall.sh --count` prints each part's size and the total, and exits 0 only when the four parts cover
+    all 48 checks once and none is empty. Run: parts 12, 12, 12, 12; total 48, covered 48; exit 0.
+208. DONE (2026-11-25): `bash tools/playtest/feelall.sh --index` lists the runner's checks by their script names and checks each is in the Checks
+    index (backticked). Run: 48 of 48 in the index, exit 0. A negative test (a copy with an extra check and no index row) fails, exit 1 (the
+    copy is removed).
+209. OPEN: a sparkle when a Gem Pairs pair is found (`js/minigames/memory.js`, a one-line change beside the existing match pulse; the features
+    lane's file, named in the commit). It is a new particle effect in the vision: the sparkles from `winSparkles` (`js/fx.js`) on the matched
+    card. Check: a new `tools/playtest/matchsparkle.cjs` flips one pair and reads the sparkle layers (`.fx-sparkle-layer`): at least one with
+    normal motion, none with reduced motion.
 
 ## Changes to goal
 

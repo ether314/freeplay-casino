@@ -1112,6 +1112,17 @@ const scenarios = {
     t.check('a new player has found none', ((await fresh.locator('.pg-dig-gems').textContent()) || '').trim() === 'Gem Dig: 0 gems found.');
   },
 
+  async echorounds(t) {
+    // The Progress page counts the Gem Echo rounds cleared over all games: seeded 12 shows "Gem Echo: 12 rounds cleared."; none shows 0.
+    const page = await t.page({ seed: { stats: { echoRounds: 12 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-echo-rounds').textContent()) || '').trim();
+    t.check('twelve Gem Echo rounds cleared show on the Progress page', line === 'Gem Echo: 12 rounds cleared.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has cleared none', ((await fresh.locator('.pg-echo-rounds').textContent()) || '').trim() === 'Gem Echo: 0 rounds cleared.');
+  },
+
   async memorypairs(t) {
     // The Progress page counts the pairs Gem Pairs has matched over all rounds: seeded 40 shows "Gem Pairs: 40 pairs found."
     const page = await t.page({ seed: { stats: { pairs: 40 } } });
@@ -1187,6 +1198,61 @@ const scenarios = {
     const fresh = await t.page();
     await open(fresh, t.base, '#/progress');
     t.check('a new player has made none', ((await fresh.locator('.pg-guesses').textContent()) || '').trim() === 'Lockpick: 0 guesses made.');
+  },
+
+  async echorounds(t) {
+    // The Progress page counts Gem Echo rounds cleared over all games: seeded 12 shows "Gem Echo: 12 rounds cleared."
+    const page = await t.page({ seed: { stats: { echoRounds: 12 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-echo-rounds').textContent()) || '').trim();
+    t.check('twelve lifetime rounds show on the Progress page', line === 'Gem Echo: 12 rounds cleared.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has cleared none', ((await fresh.locator('.pg-echo-rounds').textContent()) || '').trim() === 'Gem Echo: 0 rounds cleared.');
+  },
+
+  async memorygames(t) {
+    // The Progress page counts Gem Pairs games finished over all rounds: seeded 15 shows "Gem Pairs: 15 games finished."
+    const page = await t.page({ seed: { stats: { memoryGames: 15 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-memory-games').textContent()) || '').trim();
+    t.check('fifteen lifetime games show on the Progress page', line === 'Gem Pairs: 15 games finished.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has finished none', ((await fresh.locator('.pg-memory-games').textContent()) || '').trim() === 'Gem Pairs: 0 games finished.');
+  },
+
+  async catchgames(t) {
+    // The Progress page counts Gem Catch games finished over all rounds: seeded 20 shows "Gem Catch: 20 games finished."
+    const page = await t.page({ seed: { stats: { catchGames: 20 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-catch-games').textContent()) || '').trim();
+    t.check('twenty lifetime Gem Catch games show on the Progress page', line === 'Gem Catch: 20 games finished.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has finished none', ((await fresh.locator('.pg-catch-games').textContent()) || '').trim() === 'Gem Catch: 0 games finished.');
+  },
+
+  async reactiongames(t) {
+    // The Progress page counts Quick Draw games finished over all rounds: seeded 9 shows "Quick Draw: 9 games finished."
+    const page = await t.page({ seed: { stats: { reactionGames: 9 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-reaction-games').textContent()) || '').trim();
+    t.check('nine lifetime Quick Draw games show on the Progress page', line === 'Quick Draw: 9 games finished.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has finished none', ((await fresh.locator('.pg-reaction-games').textContent()) || '').trim() === 'Quick Draw: 0 games finished.');
+  },
+
+  async lockpickgames(t) {
+    // The Progress page counts Lockpick games finished over all rounds: seeded 12 shows "Lockpick: 12 games finished."
+    const page = await t.page({ seed: { stats: { lockpickGames: 12 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-lockpick-games').textContent()) || '').trim();
+    t.check('twelve lifetime Lockpick games show on the Progress page', line === 'Lockpick: 12 games finished.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has finished none', ((await fresh.locator('.pg-lockpick-games').textContent()) || '').trim() === 'Lockpick: 0 games finished.');
   },
 
   async variety(t) {

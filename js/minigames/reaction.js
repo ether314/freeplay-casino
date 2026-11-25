@@ -101,6 +101,7 @@ export function mount(root, ctx) {
     const score = scoreFor(avg());
     const xp = 10 + Math.min(40, Math.floor(score / 10));
     const r = store.recordArcade(ID, score, xp);
+    store.addLifetime('reactionGames', 1); // lifetime Quick Draw games finished
     cue.finish(score > 0);
     if (r.newBest && score > 0) cue.best();
     fr.best.textContent = bestText(r.best);

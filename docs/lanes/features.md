@@ -67,14 +67,14 @@ specifics:
 Each item is one cycle and names the check that proves it.
 
 
-- [ ] **Hard field: the screen.** The rules are shipped (`js/minigames/dig-field.js`, check 43: 7×7, five gems, twenty digs, 150). What is left is the screen, and it waits for two things: the layout audit, and the tap-target decision in Decisions (a 7×7 grid is too small to tap on a phone). Switching `FIELD_NAME` to `hard` is the one line that puts it on screen, once both are done.
+- [ ] **Hard field: the screen.** The rules are shipped (`js/minigames/dig-field.js`, check 43: 7×7, five gems, twenty digs, 150). The layout audit ran clean on 2026-11-25. What is left is the owner's decision on one best key for two field sizes, and then the tablet-width grid. Switching `FIELD_NAME` to `hard` is the one line that puts it on screen, once both are done.
 - [ ] **Layout sweep for this lane's screens (recurring).** With the audit refused, run the separate layout tools on the lane's
       routes: `tools/ui/text-widows.cjs` (no one-word last line on `strike`), `tools/playtest/text-overlap.cjs --width=320` and
       `--width=390` on `whack stack memory reaction catch echo strike lockpick dig arcade progress` (0 overlaps), and
       `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
       `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
       notes as "Cross-lane, for the owners". No screen change without a finding.
-- [ ] **Lifetime Gem Echo rounds cleared.** The Progress page says how many Gem Echo rounds have been cleared over all games: "Gem Echo: 12 rounds cleared." A lifetime `stats.echoRounds` counter is added to when a round is cleared. Check: a seeded `stats.echoRounds` of 12 shows that line; a new player shows "Gem Echo: 0 rounds cleared.". The counter is on `main` (2026-11-25): `stats.guesses` and `stats.echoRounds`, checked by `progress-check.cjs` 44 and `features.cjs` (guess and echo). The Progress line adds text to that page, so it waits for the layout audit (see Blocked).
+- [ ] **Lifetime Lockpick games finished.** The Progress page says how many Lockpick games have ended over all rounds: "Lockpick: 12 games finished." A lifetime `stats.lockpickGames` counter is added to when a game ends. Check: a seeded `stats.lockpickGames` of 12 shows that line; a new player shows "Lockpick: 0 games finished.".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -96,6 +96,7 @@ Each item is one cycle and names the check that proves it.
   clock-free, and the wake-up already restarts the session at the reset time. The pause tool (`usage-pause.cjs`, from main)
   prints that time, and the session schedules the wake-up with `send_later`. The reversal, if the owner wants it: add the lift to
   the hook and keep the weekly limit out of it.
+- A new line of text in an existing list may ship when the separate tools pass on its page (refined 2026-11-25). The tools: `text-overlap` at 320 and 390 px, `text-widows` (no new one-word line), and a sideways-scroll measurement at 320 and 390 px. This is how the Gem Echo rounds line on the Progress page shipped. A new button, control or dialog still waits for the full audit.
 - While the layout audit is refused (2026-11-24), a change to one of this lane's screens may ship when the separate layout
   tools in the README pass on the affected routes: `text-widows`, `text-overlap` (320 and 390 px), `fold-check`, `name-check`,
   `focus-return`, `dialog-widows`, `small-text`. The change must not add text or controls to a screen; it may only fix wrapping
@@ -159,6 +160,8 @@ Each item is one cycle and names the check that proves it.
 
 ## Blocked
 
+- 2026-11-25, the layout audit ran in this session and is clean: `node tools/ui/audit.cjs --report <scratchpad file>` exits 0, "AUDIT: clean (280 game screens and the lobby)". The audit is no longer what blocks Hard field. What blocks it now is the owner's decision on one best key for two field sizes (see the bullet below). The audit should be run again before any screen change that follows it.
+- Hard field on wider screens (2026-11-25): a 7 by 7 field only where the grid is at least 344 px wide would give one game two perfect scores (90 on a phone, 150 on a tablet) under one best key (`arcade.best.dig`), and the arcade's "Perfect score" line and best label would mean two things. Recommendation for the owner: either keep the hard field off, or make it its own arcade game with its own best key, which is a games-lane decision too. Parked until the owner picks; the rules stay in `dig-field.js`, checked by `progress-check.cjs` 43.
 - 2026-11-25, what is next: the backlog holds Hard field (blocked on the full layout audit) and the two recurring runs (the layout
   sweep and the whole-lobby smoke, the latter due a few hours after its last run). The first step for any session that can run
   the audit is `node tools/ui/audit.cjs --report <file>` from the lane branch, then Hard field. Until then, the lane's reachable
@@ -227,6 +230,10 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Lifetime Quick Draw games: "Quick Draw: 9 games finished." on the Progress page, from `stats.reactionGames` (`features.cjs`: reactiongames)
+- Lifetime Gem Catch games: "Gem Catch: 20 games finished." on the Progress page, from `stats.catchGames` (`features.cjs`: catchgames)
+- Lifetime Gem Pairs games: "Gem Pairs: 15 games finished." on the Progress page, from `stats.memoryGames` (`features.cjs`: memorygames)
+- Gem Echo rounds on the Progress page (2026-11-25): "Gem Echo: 12 rounds cleared." from `stats.echoRounds` (`js/features/progress.js`). Checked: `features.cjs` `echorounds` (seeded 12; a new player 0), `text-overlap` on the Progress page at 320 and 390 px (0 overlaps), `text-widows` (no new one-word line on the Progress page), and no sideways scroll at 320 or 390 px. Shipped under the refined rule in Decisions.
 - Lifetime counter for Gem Echo rounds cleared (2026-11-25): `stats.echoRounds` counts each round cleared, over all rounds. (The Lockpick guesses counter and its Progress line came from `28d59615` on `main`, which this lane merged; the store defaults keep both.) Both are in the store defaults, so they survive a reload and travel in a transfer (`progress-check.cjs` 44). Checked in play: `features.cjs` (one guess counts once; a perfect Gem Echo game counts eight). The Progress-page lines wait for the layout audit.
 - Gem Dig's rules in their own module, with the hard field checked (2026-11-25): `js/minigames/dig-field.js` holds the field sizes, the gems and the digs, and the points. Gem Dig reads the classic field, so the screen is unchanged (`features.cjs` ALL PASSED; the art lane's `gemdig-field.cjs` still draws 25 cells). `progress-check.cjs` check 43 proves the hard field (7 by 7, five gems, twenty digs, 150 for all gems, 0 for a dig that finds nothing) and that five distinct cells are placed. Proved on purpose: four hard gems failed it.
 - Lifetime perfect games: "Perfect games: 2." on the Progress page, from `stats.perfects` (Gem Echo, High Striker and Gem Dig) (`features.cjs`: perfectgames)

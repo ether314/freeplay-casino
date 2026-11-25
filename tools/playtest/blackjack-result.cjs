@@ -30,7 +30,8 @@ server.listen(0, '127.0.0.1', async () => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e.message)));
-    await page.goto(base + '#/blackjack', { waitUntil: 'load' });
+    // ROUTE picks the table: blackjack (default) or blackjackboost, which uses the same deal and hit controls
+    await page.goto(base + '#/' + (process.env.ROUTE || 'blackjack'), { waitUntil: 'load' });
     await page.waitForTimeout(1500);
     await page.getByRole('button', { name: 'Deal', exact: true }).first().click();
     // the cards are dealt one at a time; wait for the player's total to show a number
@@ -38,6 +39,8 @@ server.listen(0, '127.0.0.1', async () => {
       const t = [...document.querySelectorAll('span.total')];
       return t.length >= 2 && /\d/.test(t[t.length - 1].textContent || '');
     }, null, { timeout: 15000 });
+    // the status line reads "Dealing…" while the cards turn over; wait until the deal settles before reading the hands
+    await page.waitForFunction(() => !/Dealing/.test(document.body.innerText || ''), null, { timeout: 30000 });
     await page.waitForTimeout(600);
     const totals = await page.locator('span.total').allTextContents();
     const hit = await page.getByRole('button', { name: 'Hit', exact: true }).count();

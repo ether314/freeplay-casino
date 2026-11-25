@@ -151,6 +151,7 @@ export function mount(root, ctx) {
     const s = scoreFor(score);
     const xp = 10 + Math.min(40, Math.floor(s / 10));
     const r = store.recordArcade(ID, s, xp);
+    store.addLifetime('catchGames', 1); // lifetime Gem Catch games finished
     cue.finish(s > 0);
     if (r.newBest && s > 0) cue.best();
     fr.best.textContent = String(r.best);

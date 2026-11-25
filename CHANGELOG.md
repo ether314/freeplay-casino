@@ -29,11 +29,41 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `js/minigames/frame.js` (one line: the daily-pick paragraph is spread in only when there is a bonus, so no `null` reaches the overlay), `js/minigames/reaction.js` (the HUD label and its three counter strings). Both files belong to the features lane; the changes are minimal and only touch what is described here.
 - **Checked:** at 390 px the overlays on Gem Catch, Quick Draw, Stack Tower and Whack-a-Gem have no "null" text, the Quick Draw counter sits 7 px inside its box, and the layout audit is clean on those four routes.
 
+## UI lane: wrapped odds pills on phones are centred, not left-aligned
+
+- On phones, a pay pill that wrapped to two lines (Star Double's "A win with a star pays 2×", Five Card Deal Boost's hands, Ace First Boost's "One card, then an ace") left both lines against its left edge, so the pill looked off-centre beside its centred neighbours. Each line is now centred in its pill.
+- **Change:** `css/app.css` (one property, `text-align: center`, in the phone rule for odds rows of three or more pills). Single-line pills are unchanged.
+- **Checked:** at 390 px the wrapped lines sat 26 to 42 px left of their pill's centre before; now 0 px on all six wrapped pills (Star Double, Five Card Deal Boost, Ace First Boost). The layout audit is clean on Star Double, Five Card Deal Boost, Ace First Boost, Dice and Slots at 320 and 390 px, and the pill check is clean on 560 screens. Five Card Deal Boost still breaks one pill before its "·", which is the games lane's string (recorded in the UI lane notes).
+
 ## UI lane: the Baccarat road odds no longer leave a lone "1" on a line
 
 - On phones, a road cell's odds ("pays 0.95 to 1") wrapped the final "1" onto a line of its own, in Baccarat and Baccarat Boost. The two lines now balance, so the break falls between "pays 0.95" and "to 1".
 - **Change:** `css/app.css` (one rule: `text-wrap: balance` on `.bac-zone-odds`). The games lane's `css/baccarat.css` is unchanged.
 - **Checked:** at 390 px the odds now measure two lines (59 px and 33 px) where the second held only the "1". The phone review lap of six routes (Baccarat, Baccarat Boost, Horse Race Boost, Three Card Poker, Three Card Poker Boost, Sic Bo) found nothing else to change.
+
+## Art lane: the crown's WILD label is readable on the Scratch Card
+
+- The WILD plaque on the crown symbol was set at about 6 px on a Scratch Card cell, too small to read on a phone.
+- Change: `assets/symbols/crown.svg` sets the label at a larger size (19 to 32) on the same plaque. The crown's shape and colours are unchanged. The crown is also drawn in Whack-a-Gem and Gem Catch, where the label is larger too.
+- Checked: the old and new crowns side by side at the cell size and at 2x, and the Scratch Card reveal (`tools/playtest/scratch-result.cjs`) runs. The Whack and Catch fingerprints are within tolerance, so they are not re-baselined.
+
+## Art lane: the Lucky Wheel's thinnest slice has a readable label
+
+- The 12× slice is 1% of the wheel, so its label ran over the slices beside it and was hard to read at phone width.
+- Change: `js/wheelart.js` puts a small dark tag behind the label of any slice narrower than 10°. The odds, the other slices and the game are unchanged.
+- Checked: the 12× tag reads at 320 and 390 px (`tools/ui/audit.cjs shots --ids wheel`), and `tools/playtest/wheel-result.cjs` spins and resolves to a result. The wheel's fingerprint is within its tolerance, so it is not re-baselined.
+
+## Art lane: the vault picture has no coin pile cut off at phone width
+
+- On a phone the vault picture's left coin pile was cut off by the card's edge, which looked like an accident.
+- Change: `assets/bg-vault.svg` drops that left pile and its partly visible neighbour, so the bottom left shows the bullion bars only. The right side and the rest of the picture are unchanged.
+- Checked: the Lockpick card at 390 px has no cut coin at its left edge (`tools/playtest/lockpick-start.cjs`), and the fingerprints of the routes that show the vault picture (lockpick, vaultkey, vaultrush, vaultboost, wheel, scratch, scratchboost) are within tolerance.
+
+## Art lane: the lobby hero's diamond glints at phone width
+
+- At 320 px the diamond in the lobby hero was pale and translucent on the maroon card, so its glint was hard to see.
+- Change: `js/hero3d.js` gives the diamond a cool glow that is strong below 600 px and gentle on a desktop, where a strong glow flattens it. The orbit and the size are unchanged.
+- Checked: `check-hero-orbit.cjs --border 320 390 1280` is clean (0 frames touching an edge at each width); six frames at 320 px show the glint in most of them, and one frame at 1280 px keeps the diamond a gem, not a white shape.
 
 ## Art lane: the lobby hero's ruby shows as a red gem at phone width
 
