@@ -185,6 +185,8 @@ Each item is one cycle and names the check that proves it.
 
 ## Whole-lobby runs
 
+- 2026-11-25, 02:10 UTC, the layout sweep again after the lane's commits since ce35277b (the perfect-games, slabs, crowns and codes counters, the title face, the Gem Dig gem, the Lockpick value, the High Striker band): `text-overlap` at 320 and 390 px on the 11 lane routes, 0 overlaps (678 and 627 text boxes); the Progress page alone at 390 px, 0 overlaps (237 boxes). Observation, not changed: the Progress page is now 7,865 px tall at 390 px wide, about nine phone screens of counters. Whether it should be split or grouped is the owner's call.
+
 - 2026-11-25, the layout sweep for this lane (after the Progress page and Quick Draw changes from other sessions): `text-overlap` at 320 and 390 px on the 11 lane routes, 0 overlaps (674 and 623 text boxes). `name-check` and `title-check` 0 mismatches. `text-widows`: no one-word last line on any lane route (the lobby has 94, the ui lane's). `dialog-widows` 0 one-word last lines (292 dialogs). `fold-check`: no lane route below the fold (the five cross-lane routes are listed under Decisions). `focus-return` 292 dialogs, all back on their opener. `picture-gap` 0 gaps under 10 px. The sweep found nothing to fix on this lane's screens.
 
 - 2026-11-25, 01:21 to about 01:36 UTC (features lane, on `main` at 343028d): 279 routes, no page errors, exit 0 under
