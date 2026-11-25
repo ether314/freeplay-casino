@@ -11,7 +11,9 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
 // dice: a roll of 1 wins a roll-under bet; coinflip: a draw of 0 is heads, the default call (item 200)
-const FORCE = { roulette: 1, slots: 36, crash: 999999999, keno: 0, dice: 0, coinflip: 0, mines: 0, wheel: 99, plinko: 0, scratch: 999, blackjack: 0, hilo: 'hilo' };
+// the newer table games (item 202): the house hand 0 is Rock, so Paper wins; a six each roll reaches 10; a die of 1 with a heads is all heads;
+// a draw of 0 is a step up
+const FORCE = { roulette: 1, slots: 36, crash: 999999999, keno: 0, dice: 0, coinflip: 0, mines: 0, wheel: 99, plinko: 0, scratch: 999, blackjack: 0, hilo: 'hilo', rps: 0, rpsboost: 0, sixagain: 'sixagain', sixagainboost: 'sixagain', rollflip: 0, rollflipboost: 0, edgewalk: 1, edgewalkboost: 1 };
 // the face-picking games need a varying draw, or their loop never ends (as the experiments found): the first five draws are 36 (a win),
 // then the draws cycle through 0 to 15
 const CYCLE = ['gemhd', 'vaultrush', 'vaultboost'];
@@ -125,6 +127,34 @@ const DRIVE = {
     if (!stops) return;
     await page.evaluate((st) => { window.__stopQueue = st.slice(); document.querySelector('.btn-spin')?.click(); }, stops);
   },
+  rps: async (page) => {
+    await page.evaluate(() => document.querySelector('button[aria-label^="Add"]')?.click());
+    await page.waitForTimeout(150);
+    await page.evaluate(() => document.querySelector('button[aria-label="Paper"]')?.click());
+    await page.waitForTimeout(150);
+    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Play')?.click());
+  },
+  sixagain: async (page) => {
+    await page.evaluate(() => document.querySelector('button[aria-label^="Add"]')?.click());
+    await page.waitForTimeout(150);
+    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim().startsWith('Reaches'))?.click());
+    await page.waitForTimeout(150);
+    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Roll')?.click());
+  },
+  rollflip: async (page) => {
+    await page.evaluate(() => document.querySelector('button[aria-label^="Add"]')?.click());
+    await page.waitForTimeout(150);
+    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim().startsWith('All heads'))?.click());
+    await page.waitForTimeout(150);
+    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Roll')?.click());
+  },
+  edgewalk: async (page) => {
+    await page.evaluate(() => document.querySelector('button[aria-label^="Add"]')?.click());
+    await page.waitForTimeout(150);
+    await page.evaluate(() => document.querySelector('#main button.ew-pick')?.click());
+    await page.waitForTimeout(150);
+    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Walk')?.click());
+  },
   keno: async (page) => {
     await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Quick pick')?.click());
     await page.waitForTimeout(150);
@@ -135,6 +165,10 @@ const DRIVE = {
 };
 
 for (const id of SEAL_ROUTES) DRIVE[id] = DRIVE.seal;
+DRIVE.rpsboost = DRIVE.rps;
+DRIVE.edgewalkboost = DRIVE.edgewalk;
+DRIVE.sixagainboost = DRIVE.sixagain;
+DRIVE.rollflipboost = DRIVE.rollflip;
 
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
@@ -161,6 +195,7 @@ server.listen(0, '127.0.0.1', async () => {
           }
           const draws = window.__draws;
           if (value === 'cycle') buf.fill(draws < 5 ? 36 : (draws - 5) % 16);
+          else if (value === 'sixagain') buf.fill(draws < 2 ? 5 : 0); // a six, a six (the total 12), then a one: reaches 10 and stops rolling
           else if (value === 'hilo') buf.fill(draws === 0 ? 6 : draws === 2 ? 12 : 0); // the first card a 7, the next a King: higher wins, with a payout above a quiet win
           else buf.fill(value);
           window.__draws = draws + 1;
