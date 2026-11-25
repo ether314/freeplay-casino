@@ -159,6 +159,7 @@ Each item is one cycle and names the check that proves it.
 
 ## Blocked
 
+- Hard field on wider screens (2026-11-25): a 7 by 7 field only where the grid is at least 344 px wide would give one game two perfect scores (90 on a phone, 150 on a tablet) under one best key (`arcade.best.dig`), and the arcade's "Perfect score" line and best label would mean two things. Recommendation for the owner: either keep the hard field off, or make it its own arcade game with its own best key, which is a games-lane decision too. Parked until the owner picks; the rules stay in `dig-field.js`, checked by `progress-check.cjs` 43.
 - 2026-11-25, what is next: the backlog holds Hard field (blocked on the full layout audit) and the two recurring runs (the layout
   sweep and the whole-lobby smoke, the latter due a few hours after its last run). The first step for any session that can run
   the audit is `node tools/ui/audit.cjs --report <file>` from the lane branch, then Hard field. Until then, the lane's reachable
