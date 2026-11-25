@@ -264,7 +264,7 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-25: `check-sharpness.cjs --dpr=3 --width=390 gemhd vaultrush`: 0 raster images on 2 routes and 2 canvases measured, no soft raster images or canvases. Decision: the 3x HD sprites are sharp on both cabinets.)
 - [ ] Pick a Box closed boxes: blocked (see the Blocked section); re-check the cell class the games lane has named, once it does, and if it has, draw the picture. Check: the picture is read at 390 px.
 - [x] (done 2026-11-25, by eye at 1280 px: the three dice and the fourth slot, the two picks and their odds, and the chips and Roll read clearly, with the rules centred below. Decision: keep New High at 1280 px.)
-- [ ] Dice Roll at 1280 px, by eye: the number track, the odds and the three cards at desktop width (`tools/ui/audit.cjs shots --ids dice --widths 1280 --count 1`). Read the track and the cards, and write a decision line here. Check: the screenshot is read and the decision is here.
+- [x] (done 2026-11-25, by eye at 1280 px: the number track, the roll under and roll over choice, the win-chance slider, and the Multiplier, Payout on win and Profit on win cards sit in one row with their labels on one line. The label wrap in REVIEW.md is phone-width only. Decision: keep Dice Roll at 1280 px.)
 - [ ] Girls tile at 320 px, by eye: the tile's picture at the narrowest width (`tools/playtest/tile-art.cjs --width=320 girls`, then a screenshot). Read the queen and the heroines in the tile, and write a decision line here. Check: the tile is read and the decision is here.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
