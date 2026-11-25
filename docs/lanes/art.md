@@ -257,6 +257,9 @@ there are fewer, add concrete ones before starting work.
 - [x] (done 2026-11-24, by eye at 1280 px: the stat cards, the Start card and the rules read clearly and sit centred. Decision: keep Quick Draw at 1280 px.)
 - [x] (done 2026-11-24, by eye at 390 px, second screen: the foot of the grid, the draw label, the pick prompt, the Quick pick, Clear and Draw buttons, and the odds card read clearly. Decision: keep the Lucky Numbers draw area as it is.)
 - [x] (done 2026-11-24, by eye at 1280 px: the five brick rows in the gem colours, the paddle and ball on the synthwave grid, and the score, lives and level read clearly. Decision: keep Gem Breaker at 1280 px.)
+- [x] (done 2026-11-24: `tile-art.cjs --width=1280` over all 278 tiles: 0 findings.)
+- [x] (done 2026-11-24: `tile-art.cjs --width=320` over all 278 tiles: 0 findings.)
+- [x] (done 2026-11-25: `unused-assets.cjs` reported 10 unused files, all the 192 px WebP copies in `assets/symbols-3d/webp/` (ruby, emerald, topaz, amethyst, diamond, coin, crown, seven, star, bars). They are not unused: `js/games/slots.js` builds `${base}-192.webp` at run time for the 3x phone's reel srcset (line 73), and the checker's suffix list did not include `-192`. The checker now strips `-192`, and it exits 0 on 223 assets. No file was deleted.)
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
