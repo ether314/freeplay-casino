@@ -66,25 +66,22 @@ stops or idles.
   and stops at 98% only once that figure is visible.
 - At 98% on either limit, start nothing new. Finish the step in hand, or stop at a point where nothing is half-committed, then:
   1. Write your lane notes: what shipped, what is next (the backlog as it stands) and what was in flight.
-  2. Create the pause with `tools/lane/usage-pause.sh pause five-hour` (or `weekly`, or `five-hour weekly`). It writes
-     `.claude/USAGE-PAUSE` with the limit, the time you stopped, and the reset: five hours after the stop, or the reset the usage
-     display gives, as ISO 8601 UTC (`tools/lane/usage-pause.sh pause weekly 2026-11-30T09:00:00Z`).
+  2. Run `node tools/lane/usage-pause.cjs pause --limit five-hour` (or `weekly`, or `"five-hour weekly"`; add `--reset <time>` with the
+     reset the usage display gives). It writes `.claude/USAGE-PAUSE` in the format below and prints the wake-up time and message.
+     The file's first line names each limit at 98%: `limit: five-hour`, `limit: weekly`, or `limit: five-hour weekly`. Then the time
+     you stopped, then the reset time (`reset: <time>`). If the display gives no reset time, the script takes five hours after the stop.
   3. Commit the notes and the pause file and merge them to `main` with `node tools/lane/ship.cjs`. Nothing that runs has changed,
      so no `--smoke` is needed.
-  4. Schedule the restart: a session that has stopped asks for its own wake-up (`send_later`) at the reset time the script printed,
-     with the message: "Usage window reset: read both figures; delete .claude/USAGE-PAUSE only if every limit it names is below 98%;
-     then continue from the lane notes." If no wake-up can be scheduled, the lane's next scheduled run restarts it. A pause that
-     names only the five-hour limit also lifts itself: the Stop hook removes it once its reset time has passed, so the lane
-     carries on without a person (see the next point).
+  4. Schedule the restart: the session asks for its own wake-up (`send_later`, or `create_trigger` with `run_once_at`) at the time the
+     script printed (the reset time). The message is the one the script prints: "Usage window reset: run node tools/lane/usage-pause.cjs
+     check; if it exits 0, read both figures; delete .claude/USAGE-PAUSE only if every limit it names is below 98%; then continue from
+     the lane notes." At the wake-up, `check` exits 0 once the reset has passed and 1 while the window is still open. The Stop hook has no
+     clock, so the check is run by the session, not by the hook. If no wake-up can be scheduled, the lane's next scheduled run restarts it.
   5. End the turn. The Stop hook lets a turn end while the file exists, so the lane waits.
 - While `.claude/USAGE-PAUSE` exists, do no work: no checks, no backlog items, no polling. Wait for the reset.
 - When the reset has come and every limit the file names is below 98%, delete `.claude/USAGE-PAUSE`, commit the deletion to `main`
   and continue from the lane notes. A session that starts with the file present reads both figures first, and deletes the file only
   when every limit it names is below 98%. A five-hour pause that ends with the weekly figure still at 98% stays in place.
-- The five-hour window resets on its own, so the Stop hook does the five-hour part by itself: when a pause names only the five-hour
-  limit and its reset time has passed, `tools/lane-keepalive.sh` removes the file (through `tools/lane/usage-pause.sh lift`) and the
-  lane keeps working. The removal is staged, so the lane's next commit carries it to `main`. A pause that names the weekly limit is
-  never lifted by the hook.
 - Every lane follows this rule. It is in the shared rules that every lane reads (and `CLAUDE.md` imports them), and in
   `tools/lane-keepalive.sh`. The pause reaches the other lanes through `main`: a lane that merges `main` while paused
   stops too, and whichever lane resumes first removes the file for everyone.

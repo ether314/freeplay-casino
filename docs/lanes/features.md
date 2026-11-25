@@ -39,12 +39,12 @@ specifics:
   not visible, write "five-hour figure: not visible" (or "weekly figure: not visible") at the top of this file and keep
   working; do not stop on a guess.
 - At 98% of either figure, finish the step in hand, then: write this file (what shipped, the backlog as it stands, what
-  was in flight); create the pause with `tools/lane/usage-pause.sh pause five-hour` (or `weekly`, or `five-hour weekly`), which
-  writes `.claude/USAGE-PAUSE` with the limit, the stop time and the reset (five hours after the stop, or the display's reset as
-  ISO 8601 UTC); commit and ship with `node tools/lane/ship.cjs`.
-- A pause that names only the five-hour limit lifts itself: the Stop hook calls `tools/lane/usage-pause.sh lift` and removes the
-  file once its reset time has passed, so the lane keeps working. The weekly limit never lifts itself. The lift is checked by
-  `tools/lane/usage-pause-check.sh` (12 checks).
+  was in flight); create the pause with `node tools/lane/usage-pause.cjs pause --limit five-hour` (or `weekly`, or
+  `"five-hour weekly"`), which writes `.claude/USAGE-PAUSE` and prints the wake-up time and message; commit and ship with
+  `node tools/lane/ship.cjs`.
+- The restart after a five-hour reset is the wake-up: the session schedules it at the printed time, and the message runs
+  `node tools/lane/usage-pause.cjs check`, which exits 0 once the reset has passed. The Stop hook has no clock and does not lift
+  a pause (see Decisions). The tool's behaviour is checked by `tools/lane/usage-pause-test.cjs`.
 - Schedule the restart with a scheduled message to this session at the reset time, or five hours after the stop when no
   reset time is shown. The message reads: "Read the Usage limits section of docs/lanes/features.md; check the figure the
   pause file names; if it is below 98%, delete `.claude/USAGE-PAUSE`, ship that, and continue from the Backlog."
