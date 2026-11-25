@@ -4,11 +4,13 @@
 //
 // Usage: node tools/playtest/gemdig-field.cjs [outFile]     (run from the repo root; needs Playwright with Chromium; a few seconds)
 //        the screenshot goes to outFile, default <tmp>/gemdig-field-390.png. Exit 0 when the field is drawn and a cell reveals a result.
+//        --gem also digs until a gem shows and screenshots it (outFile with -gem before .png).
 const http = require('http');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { chromium } = require('playwright');
+const CELLS = 25;
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 const server = http.createServer((req, res) => {
@@ -50,6 +52,20 @@ server.listen(0, '127.0.0.1', async () => {
     if (!shown) throw new Error('the dug cell shows neither a gem nor an empty mark');
     await page.screenshot({ path: out, fullPage: false });
     console.log(`screenshot: ${out}`);
+    // --gem: keep digging (up to the twelve digs) until a gem shows, and screenshot the field with the gem uncovered
+    if (process.argv.includes('--gem')) {
+      let found = false;
+      for (let i = 0; i < CELLS && !found; i++) {
+        if (await cells.nth(i).isDisabled()) continue;
+        await cells.nth(i).click();
+        await page.waitForTimeout(250);
+        found = (await page.locator('button.gd-cell.gd-found').count()) > 0;
+      }
+      if (!found) throw new Error('no gem was found within the twelve digs; rerun the check');
+      const gemOut = out.replace(/\.png$/, '') + '-gem.png';
+      await page.screenshot({ path: gemOut, fullPage: false });
+      console.log(`gem screenshot: ${gemOut}`);
+    }
     if (errors.length) throw new Error(`page errors: ${errors.slice(0, 2).join('; ')}`);
     ok = true;
   } catch (e) {
