@@ -269,9 +269,15 @@ there are fewer, add concrete ones before starting work.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
-## Paused (2026-11-24, by the owner: pause until after reset)
+## Resumed (2026-11-25): the pause ended
 
-- Shipped this session: the tile fixes (Roll and Flip, Six Again: one die; Two From the Bag: six balls, two red), the lazy-art waits in `tile-art.cjs` and `dice-counts.cjs`, the Chuck-a-Luck Boost known entry, and the merged-tree checks: `tile-art.cjs` exit 0 at 320 and 390 px (0 findings on 276 tiles), `dice-counts.cjs` exit 0, the contrast audit clean across 556 screens.
+- five-hour figure: not visible to this session; weekly figure: not visible. The owner asked to continue after the reset, and the UI lane had already removed `.claude/USAGE-PAUSE` from `main` (`22e4ab7a`, "owner said keep going"), so this run resumes from the lane notes.
+- Shipped this run: no hook change. I had added a clock check to `tools/lane-keepalive.sh` and the README, then dropped it: the UI lane's `tools/lane/usage-pause.cjs` (`5eb81502`) already restarts a lane, and the hook stays clockless by design. Checked the script on fixtures at 01:15Z: a future reset is paused (exit 1), a passed reset resumes (exit 0), an unknown reset is paused (exit 1), and no file is not paused (exit 0). The wake-up is still the session's: `pause` prints the time and the message, and the session schedules it with `send_later`, because no script can call the scheduler.
+- Standing newest-game tile review: no game ids have been added to `main` since `f43766fc`, so nothing to read this pass.
+
+## Paused history (2026-11-24, by the owner: pause until after reset)
+
+- Shipped then: the tile fixes (Roll and Flip, Six Again: one die; Two From the Bag: six balls, two red), the lazy-art waits in `tile-art.cjs` and `dice-counts.cjs`, the Chuck-a-Luck Boost known entry, and the merged-tree checks: `tile-art.cjs` exit 0 at 320 and 390 px (0 findings on 276 tiles), `dice-counts.cjs` exit 0, the contrast audit clean across 556 screens.
 - Next, when the pause ends: (1) the lazy-loading item if the ui or games lane has applied `lazy-games.py`; (2) the standing newest-game tile review from the last pass (`11562fd`, then the current `main`); (3) the person checks in `REVIEW.md`; (4) the blocked phone crystal tips, waiting on a ui-lane decision.
 - In flight: nothing. The merge with `main` is committed; the ship step had not yet run.
 
@@ -314,6 +320,8 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 - The bulb ring was wrong on the cabinet until this pass: its bulbs sat inside the gold at every width (about 20 px at 390 px), and the narrow picture's bulbs slipped further in above 410 px. Fixed and measured by `tools/playtest/bulb-ring.cjs` (11 widths pass). The open queue now holds its next three items: the winning and big-win states, the ring's weight, and the guard run.
 - Main now serves the machine pictures as WebP (another lane converted them and rewrote the CSS url() to .webp). The machine check reads either format, matching the basename with a dot, and fetches gemrush-frame.webp.
 - A stray file may sit at the filesystem root, /machine-run10.log, from a shell redirect with an unset variable. Removing it was refused by the safety check, so a person should delete it.
+
+- Guard `weight`, checked again 2026-11-25 (`node tools/assets/weight.cjs --json blackjack`): the blackjack first load is 1,149,678 bytes in 461 requests: JavaScript 611,235, the vendor three.js bundle 421,591 (`/assets/vendor/three/three.core.js` alone is 291,505), fonts 41,060, CSS 73,899, and art 1,311. So no art change can clear the budget. The overrun is the games and ui lanes' static imports in `js/main.js` and the vendor bundle, which is not the art lane's to change. Stays blocked until `lazy-games.py` is applied (see the open queue).
 
 ## Asset index
 
