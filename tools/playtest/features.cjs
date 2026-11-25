@@ -1262,6 +1262,8 @@ const scenarios = {
     }
     if (perfect) {
       await finished(page, 8000);
+      const echoStats = (await state(page)).stats;
+      t.check('a perfect Gem Echo game counts eight rounds cleared over all games', echoStats.echoRounds === 8, JSON.stringify(echoStats.echoRounds));
       const text = await overlayText(page);
       t.check('a perfect game scores 204 and finishes', /204 points/.test(text) && /finished all 8 rounds/.test(text), text);
       const st = await state(page);
@@ -2315,6 +2317,7 @@ const scenarios = {
     await lock.locator('.lp-try').click();
     await lock.waitForTimeout(150);
     t.check('after one guess the Time stat reads 9 under Guesses', ((await lock.locator('.mg-time').textContent()) || '').trim() === '9', await lock.locator('.mg-time').textContent());
+    t.check('one guess counts once over all rounds', (await state(lock)).stats.guesses === 1, JSON.stringify((await state(lock)).stats.guesses));
   },
 
   async hudingame(t) {
