@@ -80,6 +80,10 @@ Each item is one cycle and names the check that proves it.
 
 ## Decisions
 
+- Check `git log --oneline -20 -- js/minigames js/features js/store.js` before starting a backlog item (2026-11-25). Other
+  sessions have landed the same features here: the Quick Draw taps counter (`b805856`) came in while this lane's note still
+  listed it as open, and the gem and pair counters came from another session. A backlog item that is already on `main` gets
+  its check proved and its entry moved to Shipped, not a second implementation.
 - The five-hour restart is the wake-up, not the Stop hook (2026-11-25). Rejected: a clock in `tools/lane-keepalive.sh` that
   lifts a five-hour-only pause after its reset. It works, and a test of it passed (12 checks), but the hook is documented as
   clock-free, and the wake-up already restarts the session at the reset time. The pause tool (`usage-pause.cjs`, from main)
@@ -167,6 +171,10 @@ Each item is one cycle and names the check that proves it.
   (b) keep the inline line and drop the sort.
 
 ## Whole-lobby runs
+
+- 2026-11-25, 01:21 to about 01:36 UTC (features lane, on `main` at 343028d): 279 routes, no page errors, exit 0 under
+  `SMOKE_STRICT=1`, 12 routes at once, run in the background with `PROGRESS` in the scratchpad. The lane's first run on
+  2026-11-25; the previous one was 2026-11-24 at about 20:00 UTC.
 
 - 2026-11-24 about 21:00 UTC, the separate layout tools (features lane's routes): `text-overlap` at 320 and 390 px on 11 routes,
   0 overlaps (670 and 618 text boxes). `name-check`, `title-check`, `focus-return` (292 dialogs), `dialog-widows`, `picture-gap`

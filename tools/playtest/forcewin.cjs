@@ -10,7 +10,8 @@ const path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
-const FORCE = { roulette: 1, slots: 36, crash: 999999999, keno: 0 };
+// dice: a roll of 1 wins a roll-under bet; coinflip: a draw of 0 is heads, the default call (item 200)
+const FORCE = { roulette: 1, slots: 36, crash: 999999999, keno: 0, dice: 0, coinflip: 0 };
 // the face-picking games need a varying draw, or their loop never ends (as the experiments found): the first five draws are 36 (a win),
 // then the draws cycle through 0 to 15
 const CYCLE = ['gemhd', 'vaultrush', 'vaultboost'];
@@ -40,6 +41,16 @@ const DRIVE = {
   gemhd: async (page) => { await page.evaluate(() => (document.querySelector('.btn-spin') || [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Spin'))?.click()); },
   vaultrush: async (page) => { await page.evaluate(() => (document.querySelector('.btn-spin') || [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Spin'))?.click()); },
   vaultboost: async (page) => { await page.evaluate(() => (document.querySelector('.btn-spin') || [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Spin'))?.click()); },
+  dice: async (page) => {
+    await page.evaluate(() => document.querySelector('button[aria-label^="Add"]')?.click());
+    await page.waitForTimeout(150);
+    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Roll')?.click());
+  },
+  coinflip: async (page) => {
+    await page.evaluate(() => document.querySelector('button[aria-label^="Add"]')?.click());
+    await page.waitForTimeout(150);
+    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Flip')?.click());
+  },
   keno: async (page) => {
     await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Quick pick')?.click());
     await page.waitForTimeout(150);
