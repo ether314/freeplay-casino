@@ -172,6 +172,8 @@ Each item is one cycle and names the check that proves it.
 
 ## Whole-lobby runs
 
+- 2026-11-25, the layout sweep for this lane (after the Progress page and Quick Draw changes from other sessions): `text-overlap` at 320 and 390 px on the 11 lane routes, 0 overlaps (674 and 623 text boxes). `name-check` and `title-check` 0 mismatches. `text-widows`: no one-word last line on any lane route (the lobby has 94, the ui lane's). `dialog-widows` 0 one-word last lines (292 dialogs). `fold-check`: no lane route below the fold (the five cross-lane routes are listed under Decisions). `focus-return` 292 dialogs, all back on their opener. `picture-gap` 0 gaps under 10 px. The sweep found nothing to fix on this lane's screens.
+
 - 2026-11-25, 01:21 to about 01:36 UTC (features lane, on `main` at 343028d): 279 routes, no page errors, exit 0 under
   `SMOKE_STRICT=1`, 12 routes at once, run in the background with `PROGRESS` in the scratchpad. The lane's first run on
   2026-11-25; the previous one was 2026-11-24 at about 20:00 UTC.
