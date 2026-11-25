@@ -1511,7 +1511,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Laps backlog 55 (2026-11-25: the laps continue from `diceclimbboost`, the cursor the last desktop lap printed; take them in order)
 
 1. **Review lap at 390 px from `diceclimbboost`.** DONE 2026-11-25 (dicerace, diceraceboost, newhigh, newhighboost, sumtoten, sumtotenboost): clean. The printed cursor is `newhighboost`. Check: Check: `shots --after diceclimbboost --count 6 --widths 390 --out <scratchpad>/lap158`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the printed cursor.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
+2. **Review lap at 1280 px from `newhighboost`.** DONE 2026-11-25 (rollflip, rollflipboost, sixagain, sixagainboost, twobag, twobagboost): clean. The printed cursor is `sixagainboost`. Check: Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
 3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 55: the last full run was after laps 54 (DONE 2026-11-25, clean). Run it in the background with the pid in `.git/lane-waiting`, then one wait for its exit.
 
 ## Laps backlog 52 (2026-11-25: the laps continue from `triplepick`, the cursor the last desktop lap printed; take them in order)
@@ -1747,6 +1747,7 @@ Superseded 2026-11-25: this block repeats Laps backlog 51 from its first lap (th
 
 ## Log (one line per pass)
 
+- 2026-11-25: Laps backlog 55 item 2 done: the 1280 px lap from `newhighboost` (rollflip, rollflipboost, sixagain, sixagainboost, twobag, twobagboost): clean, no change; printed cursor `sixagainboost`. Item 3 (a full `audit all` alone) runs next, in the background.
 - 2026-11-25: Laps backlog 55 item 1 done: the 390 px lap from `diceclimbboost` (dicerace, diceraceboost, newhigh, newhighboost, sumtoten, sumtotenboost): clean, no change; printed cursor `newhighboost`. Item 2 (the 1280 px lap from `newhighboost`) runs next.
 - 2026-11-25: The triplepick block (52) is marked superseded in its item 1, so no open item is left from it. Laps backlog 55 written from `diceclimbboost`, the printed cursor of laps 54 item 2.
 - 2026-11-25: Laps backlog 54 item 3 done: the full `audit all` alone, in the background: ALL clean (layout 278 screens, contrast 560, keyboard 279, arcade HUD 9 routes; DONE exit=0). Laps backlog 54 is complete.
