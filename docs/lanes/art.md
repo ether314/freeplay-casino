@@ -304,6 +304,8 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 
 - Full guard on `c519c9e9` (2026-11-25, `node tools/assets/check-all.cjs --at=HEAD --jobs=2`, 1,794 s): 15 of 17 ok. The hero orbit failed at 1280 px (one frame of 40 grazed the left edge). The same fix (the ruby: radius 1.0 on centre -0.2) had already landed on `main` as `927d8b63`, so this run took main's `js/hero3d.js` and changelog and dropped its own copy. Checked on that version: clean at 320, 390, 800 and 1280 px, and at 2x and 3x on 1280 and 390 px. The weight guard still fails (3 routes, blocked; see Blocked).
 
+- Stop hook (shared tooling, 2026-11-25): the loop cap now counts only blocks with no new code. A commit outside `docs/` and `CHANGELOG.md` resets the count, so a lane that ships is kept working; a lane with no new code still stops after `LANE_LOOP_LIMIT` (10). The art lane's own open items are blocked (see Blocked), so the next session with new code keeps it going.
+
 ## Paused history (2026-11-24, by the owner: pause until after reset)
 
 - Shipped then: the tile fixes (Roll and Flip, Six Again: one die; Two From the Bag: six balls, two red), the lazy-art waits in `tile-art.cjs` and `dice-counts.cjs`, the Chuck-a-Luck Boost known entry, and the merged-tree checks: `tile-art.cjs` exit 0 at 320 and 390 px (0 findings on 276 tiles), `dice-counts.cjs` exit 0, the contrast audit clean across 556 screens.
