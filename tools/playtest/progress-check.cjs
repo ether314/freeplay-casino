@@ -970,6 +970,21 @@ async function main() {
     JSON.stringify({ hardPerfect: fieldPerfect(FIELDS.hard), classicPerfect: fieldPerfect(FIELDS.classic), hardGems, FIELD_NAME }),
   );
 
+  // 44. Lockpick guesses and Gem Echo rounds cleared: lifetime counters that count up, stay across a reload, and travel in a transfer.
+  const lifeCount = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  for (let i = 0; i < 40; i++) lifeCount.addLifetime('guesses', 1);
+  for (let i = 0; i < 12; i++) lifeCount.addLifetime('echoRounds', 1);
+  const lifeReloaded = (await loadModule(mem.get(KEY))).getState().stats;
+  const lifeReceiver = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  lifeReceiver.importProgress(JSON.parse(JSON.stringify(lifeCount.exportProgress())));
+  const lifeRecv = lifeReceiver.getState().stats;
+  const lifeSent = lifeCount.getState().stats;
+  check(
+    'Lockpick guesses and Gem Echo rounds count up, stay across a reload, and travel in a transfer',
+    lifeSent.guesses === 40 && lifeSent.echoRounds === 12 && lifeReloaded.guesses === 40 && lifeReloaded.echoRounds === 12 && lifeRecv.guesses === 40 && lifeRecv.echoRounds === 12,
+    JSON.stringify({ sent: [lifeSent.guesses, lifeSent.echoRounds], reloaded: [lifeReloaded.guesses, lifeReloaded.echoRounds], receiver: [lifeRecv.guesses, lifeRecv.echoRounds] }),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }

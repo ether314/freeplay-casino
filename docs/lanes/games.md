@@ -435,3 +435,5 @@ in the lobby and its simulator matches the README.
 
 - The owner asked the lane to keep moving toward the goal. The closed-family rule above stays for the families it names. Nudge Reels is a slot (not on the closed list): three reels, one payline, and a pair one stop from a match is nudged onto it and pays as three of a kind. Rejected alternatives this pass: a shell game with three cups (a uniform one-in-three pick, the same as Pick a Coin), a respin slot (close to Vault Rush), and a nudge that pays only on near misses (pays about 2% of spins, so it cannot reach 96%).
 - Shipped: Nudge Reels (96.0000% exact, all 8,000 stops) and Nudge Reels Boost (102.0000%, cherries 13:1). Browser check: `tools/playtest/nudge.cjs`, 12 spins each, no page errors.
+
+- 2026-11-25: first step toward the photo-real goal: Nudge Reels reel tiles got a glossy lit face and symbol shadows (inline styles in `js/games/nudge.js`, no asset change). Checked at 390 px (screenshot, no page errors). Still flat symbols; the art lane owns the photo-real renders.

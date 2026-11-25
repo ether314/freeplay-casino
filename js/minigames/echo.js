@@ -83,6 +83,7 @@ export function mount(root, ctx) {
     pos += 1;
     if (pos === seq.length) {
       phase = 'show'; // no taps until the next sequence is shown
+      store.addLifetime('echoRounds', 1); // lifetime Gem Echo rounds cleared over all games
       if (round === ROUNDS) return end(true);
       cue.hit();
       status.textContent = `Round ${round} cleared. The next round starts in a moment.`;

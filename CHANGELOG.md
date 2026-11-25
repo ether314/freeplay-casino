@@ -7,6 +7,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 - **Nudge Reels** (slot): three reels, one payline, 20 stops each. Three of a kind pays as Triple Seven; a pair of sevens or bells pays a small amount on its own, a pair of bars or cherries returns the stake, and a pair one stop from a match is nudged onto it and pays as three of a kind. Return 96.0000%, exact over all 8,000 stops (`tools/simulate-nudge.mjs`).
 - **Nudge Reels Boost** (player-favored): the same reels and nudge, with cherries at 13:1. Return 102.0000%, exact (`tools/simulate-nudge.mjs`).
+- **Nudge Reels** screen: the reel tiles have a glossy lit face, an inner bevel and a drop shadow, and the symbols cast a shadow. Visual only; the symbols are still the flat art (photo-real symbols come from the art lane).
 
 ## UI lane: a check now measures the arcade stat boxes; Gem Pairs' score fits at 320 px
 
