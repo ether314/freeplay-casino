@@ -89,8 +89,8 @@ export async function mountHero3D(container) {
     diamond.position.set(Math.cos(t * 0.8) * 0.8 - 0.1, Math.sin(t * 1.1) * 0.6 + 0.5, Math.sin(t * 0.8) * 0.9);
     // tilted toward the camera so the table and facets show, rather than the thin edge
     diamond.rotation.set(-0.45, t * 0.9 * k, 0.1);
-    // a smaller orbit, centred a little left, so the ruby's edge stays clear of the canvas's left edge (at -0.35 it grazed that edge on 1 frame in 150 at 1280 px, 2026-11-24)
-    ruby.position.set(Math.cos(t * 0.7 + 3) * 1.15 - 0.25,Math.sin(t * 0.9 + 2) * 0.5 - 0.6, Math.sin(t * 0.7 + 3) * 0.8);
+    // a smaller orbit, centred a little left, so the ruby's edge stays clear of the canvas's left edge (at -0.35 it grazed that edge on 1 frame in 150 at 1280 px, 2026-11-24; at a 1.15 radius on -0.25 it grazed on 1 frame in 40, 2026-11-25; 1.0 on -0.2 touches nothing at 320, 390, 800 or 1280 px)
+    ruby.position.set(Math.cos(t * 0.7 + 3) * 1.0 - 0.2,Math.sin(t * 0.9 + 2) * 0.5 - 0.6, Math.sin(t * 0.7 + 3) * 0.8);
     ruby.rotation.set(0, t * 0.7 * k + 1, 0.1);
     renderer.render(scene, camera);
   };
