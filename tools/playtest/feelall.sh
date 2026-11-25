@@ -6,7 +6,7 @@
 cd "$(dirname "$0")/../.." || exit 2
 fail=0
 TOTAL=$(grep -c '^run ' "$0")
-PARTS=3
+PARTS=4
 SIZE=$(( (TOTAL + PARTS - 1) / PARTS ))
 N=0
 run() {
