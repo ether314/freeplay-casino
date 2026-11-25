@@ -75,6 +75,7 @@ Each item is one cycle and names the check that proves it.
       `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
       `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
       notes as "Cross-lane, for the owners". No screen change without a finding.
+- [ ] **Lifetime crowns caught in Gem Catch.** The Progress page says how many crowns Gem Catch has given over all rounds: "Gem Catch: 9 crowns caught." A lifetime `stats.crowns` counter (kept across a reset) is added to on each crown caught. Check: a seeded `stats.crowns` of 9 shows that line; a new player shows "Gem Catch: 0 crowns caught.".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -213,6 +214,7 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Lifetime Lockpick cracks: "Lockpick: 3 codes cracked." on the Progress page, from `stats.cracks` (`js/minigames/lockpick.js`). Checked by `features.cjs` (lockpickcracks)
 - Lifetime Quick Draw taps: "Quick Draw: 35 taps." on the Progress page, from `stats.taps` (`js/minigames/reaction.js`). Checked by `features.cjs` (reactiontaps)
 - Lifetime gems found on Gem Dig: "Gem Dig: 12 gems found." on the Progress page, from `stats.gems` (`js/minigames/dig.js`, `addLifetime` in `js/store.js`). Checked by `features.cjs` (diggems)
 - Lifetime pairs found in Gem Pairs: "Gem Pairs: 40 pairs found." on the Progress page, from `stats.pairs` (`js/minigames/memory.js`). Checked by `features.cjs` (memorypairs)
