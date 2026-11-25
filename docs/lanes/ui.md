@@ -1511,7 +1511,7 @@ Superseded 2026-11-25: this block repeats Laps backlog 51 from its first lap (th
 
 1. **Review lap at 390 px from `catch`.** DONE 2026-11-25 (dig, echo, lockpick, memory, slots, strike): clean. The printed cursor is `slots`. Check: Check: `shots --after catch --count 6 --widths 390 --out <scratchpad>/lap156`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from `slots`.** DONE 2026-11-25 (blackjack, blackjackboost, diceclimb, diceclimbboost, gem3d, vaultrush): clean. The printed cursor is `diceclimbboost`. Check: Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 54: the last full run was after laps 51 (DONE 2026-11-25, clean). Run it in the background with the pid in `.git/lane-waiting`, then one wait for its exit.
+3. DONE 2026-11-25: the full `audit all` alone, in the background: ALL clean (278, 560, 279, arcade HUD 9). **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 54: the last full run was after laps 51 (DONE 2026-11-25, clean). Run it in the background with the pid in `.git/lane-waiting`, then one wait for its exit.
 
 ## Laps backlog 52 (2026-11-25: the laps continue from `threecolor`, the cursor the last desktop lap printed; take them in order)
 
@@ -1735,6 +1735,7 @@ Superseded 2026-11-25: this block repeats Laps backlog 51 from its first lap (th
 
 ## Log (one line per pass)
 
+- 2026-11-25: Laps backlog 54 item 3 done: the full `audit all` alone, in the background: ALL clean (layout 278 screens, contrast 560, keyboard 279, arcade HUD 9 routes; DONE exit=0). Laps backlog 54 is complete.
 - 2026-11-25: Laps backlog 54 item 2 done: the 1280 px lap from `slots` (blackjack, blackjackboost, diceclimb, diceclimbboost, gem3d, vaultrush): clean, no change; printed cursor `diceclimbboost`. Item 3 (a full `audit all` alone) runs next, in the background.
 - 2026-11-25: Laps backlog 54 item 1 done: the 390 px lap from `catch` (dig, echo, lockpick, memory, slots, strike): clean, no change; printed cursor `slots`. Item 2 (the 1280 px lap from `slots`) runs next.
 - 2026-11-25: The threecolor block's item 2 done: the 1280 px lap from `walk` (walkboost, wheel, whack, stack, reaction, catch): clean, no change; printed cursor `catch`. Laps backlog 54 written from `catch`; its item 3 is the full audit the threecolor block names.
