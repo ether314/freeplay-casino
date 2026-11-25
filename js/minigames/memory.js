@@ -4,7 +4,7 @@ import * as store from '../store.js';
 import { h } from '../ui.js';
 import { frame, bestLabel, newBestHeading } from './frame.js';
 import * as cue from './cue.js';
-import { chipBurst } from '../fx.js';
+import { chipBurst, winSparkles } from '../fx.js';
 
 const ID = 'memory';
 const SYMBOLS = ['diamond', 'cherry', 'bell', 'coin', 'crown', 'seven', 'star', 'bar'];
@@ -68,6 +68,7 @@ export function mount(root, ctx) {
         a.gone = b.gone = true;
         a.el.classList.add('match');
         b.el.classList.add('match');
+        winSparkles(a.el, 8); // a found pair sparkles on its card (item 209; the sparkles stay off with reduced motion)
         matched += 1; // the feel layer (js/fx.js) already chimes once per matched pair, so no cue here
         store.addLifetime('pairs', 1); // lifetime pairs matched over all rounds
         open = [];

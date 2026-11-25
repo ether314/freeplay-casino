@@ -65,7 +65,7 @@ Now in place:
 - **Checks:** see the Checks index below. Smoke: the full lobby, 196 routes, no errors, after the last sound change (the fourth full run).
 
 Open:
-- Item 209: a sparkle when a Gem Pairs pair is found (a new particle effect; off with reduced motion).
+- Item 210: time the runner's five parts (50 checks): parts 1 to 3 are timed; parts 4 and 5 are not yet.
 - Item 169: each session records its usage figures before it starts a section.
 - Item 199: a real usage pause ends with the lane resumed at its restart time: record it at the next pause (`usage-pause.cjs`).
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
@@ -75,7 +75,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Pachinko ha
 
 ## Checks index (run from the repo root)
 
-One command runs the 48 quick checks below: `bash tools/playtest/feelall.sh` (exits 1 on any failure). Timed on 2026-11-25 with 48 checks in four parts (`FEELALL_PART=1` to `4`, 12 checks each, all PASS): part 1 took 4 min 58 s, part 2 2 min 15 s, part 3 1 min 57 s, part 4 2 min 50 s.
+One command runs the 50 quick checks below: `bash tools/playtest/feelall.sh` (exits 1 on any failure). Timed on 2026-11-25 with 48 checks in four parts (`FEELALL_PART=1` to `4`, 12 checks each, all PASS): part 1 took 4 min 58 s, part 2 2 min 15 s, part 3 1 min 57 s, part 4 2 min 50 s.
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -99,6 +99,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `rapidburst.cjs` | `node tools/playtest/rapidburst.cjs` | ten 3x rounds 200 ms apart throw ten bursts (one each) and leave no coin layer or coin behind after 3.5 s | about 10 s |
 | `tools/lane/usage-pause-test.cjs` | `node tools/lane/usage-pause-test.cjs` | the usage pause: pause writes the reset, check waits and then passes, clear removes a five-hour pause after its reset and never a weekly one (16 cases) | seconds |
 | `forcewin.cjs` | `node tools/playtest/forcewin.cjs` | the forced-win pass: one forced win on each of 42 routes (the major games, the seven sins, the newer table games with their boosts, and the arcade free-play wins): each shows a win glow or the coin burst, and a win sound. Six routes at a time (`FORCEWIN_JOBS`); in part 2 of the runner (about 60 s) | about 60 s |
+| `matchsparkle.cjs` | `node tools/playtest/matchsparkle.cjs` (and `REDUCED_MOTION=1`) | a found Gem Pairs pair sparkles on its card (one sparkle layer), and reduced motion shows none | about 10 s each |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -1009,10 +1010,15 @@ Open, in order:
 208. DONE (2026-11-25): `bash tools/playtest/feelall.sh --index` lists the runner's checks by their script names and checks each is in the Checks
     index (backticked). Run: 48 of 48 in the index, exit 0. A negative test (a copy with an extra check and no index row) fails, exit 1 (the
     copy is removed).
-209. OPEN: a sparkle when a Gem Pairs pair is found (`js/minigames/memory.js`, a one-line change beside the existing match pulse; the features
-    lane's file, named in the commit). It is a new particle effect in the vision: the sparkles from `winSparkles` (`js/fx.js`) on the matched
-    card. Check: a new `tools/playtest/matchsparkle.cjs` flips one pair and reads the sparkle layers (`.fx-sparkle-layer`): at least one with
-    normal motion, none with reduced motion.
+209. DONE (2026-11-25): a found Gem Pairs pair sparkles on its card (`js/minigames/memory.js`, `winSparkles(a.el, 8)` in the match branch; the
+    features lane's file, one line plus the import, named in the commit). `tools/playtest/matchsparkle.cjs`: one sparkle layer with normal motion,
+    none with `REDUCED_MOTION=1`. Both in the runner (50 checks); `memoryburst.cjs` still passes.
+210. OPEN (partly, 2026-11-25): the runner has five parts now (`PARTS=5`, 10 checks each, 50 in all), because four parts put 13 checks in
+    part 1 at 5 min 27 s. Timed: part 1 4 min 15 s, part 2 2 min 13 s, part 3 1 min 56 s, all PASS. Parts 4 and 5 are not timed yet. Check:
+    each part under five minutes, all 50 checks PASS across the five, and `--count` and `--index` exit 0 (both do now).
+211. DONE (2026-11-25): the bust sound's kick is quieter (`js/audio.js`, `bust`: the kick's velocity 0.9 to 0.6). `tools/playtest/sfxlevels.cjs`
+    failed once in the runner: the bust peaked at 0.991 (the guard is 0.9), and the peak moved between runs (0.926 in another, with the random
+    source seeded). It now peaks at 0.58 to 0.60 (three runs, all PASS). The seed is in the check (as tracks.cjs does), so the reading is steady.
 
 ## Changes to goal
 

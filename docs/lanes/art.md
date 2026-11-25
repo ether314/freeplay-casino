@@ -355,6 +355,10 @@ there are fewer, add concrete ones before starting work.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
+## Paused (2026-11-25, by the owner: pause, merge to main)
+
+- Stopped at 2026-11-25T03:18:20Z: `.claude/USAGE-PAUSE` written with no usage limit (`limit: none`) and `reset: unknown`, so it holds until it is removed. Nothing is in flight. Next, when the owner removes the file: the standing newest-game tile review (no new ids since `f43766fc` as of this pause), the lazy-loading item (waits on `lazy-games.py` being applied), the Pick a Box `.pb-box` rule (waits on a stylesheet the art lane does not own), the phone crystal tips (waits on the ui lane's layout decision), and the person checks in `REVIEW.md`.
+
 ## Resumed (2026-11-25): the pause ended
 
 - five-hour figure: not visible to this session; weekly figure: not visible. The owner asked to continue after the reset, and the UI lane had already removed `.claude/USAGE-PAUSE` from `main` (`22e4ab7a`, "owner said keep going"), so this run resumes from the lane notes.
