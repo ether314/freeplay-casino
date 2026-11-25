@@ -35,6 +35,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (one rule: `text-wrap: balance` on `.bac-zone-odds`). The games lane's `css/baccarat.css` is unchanged.
 - **Checked:** at 390 px the odds now measure two lines (59 px and 33 px) where the second held only the "1". The phone review lap of six routes (Baccarat, Baccarat Boost, Horse Race Boost, Three Card Poker, Three Card Poker Boost, Sic Bo) found nothing else to change.
 
+## Art lane: the Lucky Wheel's thinnest slice has a readable label
+
+- The 12× slice is 1% of the wheel, so its label ran over the slices beside it and was hard to read at phone width.
+- Change: `js/wheelart.js` puts a small dark tag behind the label of any slice narrower than 10°. The odds, the other slices and the game are unchanged.
+- Checked: the 12× tag reads at 320 and 390 px (`tools/ui/audit.cjs shots --ids wheel`), and `tools/playtest/wheel-result.cjs` spins and resolves to a result. The wheel's fingerprint is within its tolerance, so it is not re-baselined.
+
 ## Art lane: the lobby hero's ruby shows as a red gem at phone width
 
 - At 320 px the ruby in the lobby hero was about 12 px and dark red on the maroon card, so it was nearly lost.
