@@ -14,10 +14,10 @@ const SPIN_TICKS = 14;
 const TICK_MS = 70;
 
 // Reel cells are sized inline, because the slot styles in css/ belong to the other lanes.
-const REEL = 'width:96px;height:96px;display:grid;place-items:center;border-radius:16px;background:#fff8e6;box-shadow:inset 0 0 0 2px #d9b25a,0 10px 20px rgba(0,0,0,.4);';
+const REEL = 'width:96px;height:96px;display:grid;place-items:center;border-radius:18px;background:radial-gradient(circle at 30% 24%,#fffdf6 0%,#f6ecd2 42%,#cfa868 100%);box-shadow:inset 0 3px 5px rgba(255,255,255,.85),inset 0 -8px 14px rgba(90,55,12,.38),0 14px 24px rgba(0,0,0,.55),0 0 0 3px #7a5a22;';
 const symImg = (name) =>
   name
-    ? h('img', { src: `assets/symbols/${name}.svg`, alt: name, draggable: 'false', style: 'width:72%;height:72%' })
+    ? h('img', { src: `assets/symbols/${name}.svg`, alt: name, draggable: 'false', style: 'width:72%;height:72%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))' })
     : h('span', { class: 'muted', text: '—' });
 
 /** Shared by Triple Seven (96%) and Triple Seven Boost (102%): same reels, different paytable and labels. */

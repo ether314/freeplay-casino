@@ -1112,6 +1112,17 @@ const scenarios = {
     t.check('a new player has found none', ((await fresh.locator('.pg-dig-gems').textContent()) || '').trim() === 'Gem Dig: 0 gems found.');
   },
 
+  async echorounds(t) {
+    // The Progress page counts the Gem Echo rounds cleared over all games: seeded 12 shows "Gem Echo: 12 rounds cleared."; none shows 0.
+    const page = await t.page({ seed: { stats: { echoRounds: 12 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-echo-rounds').textContent()) || '').trim();
+    t.check('twelve Gem Echo rounds cleared show on the Progress page', line === 'Gem Echo: 12 rounds cleared.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has cleared none', ((await fresh.locator('.pg-echo-rounds').textContent()) || '').trim() === 'Gem Echo: 0 rounds cleared.');
+  },
+
   async memorypairs(t) {
     // The Progress page counts the pairs Gem Pairs has matched over all rounds: seeded 40 shows "Gem Pairs: 40 pairs found."
     const page = await t.page({ seed: { stats: { pairs: 40 } } });
@@ -1189,6 +1200,17 @@ const scenarios = {
     t.check('a new player has made none', ((await fresh.locator('.pg-guesses').textContent()) || '').trim() === 'Lockpick: 0 guesses made.');
   },
 
+  async echorounds(t) {
+    // The Progress page counts Gem Echo rounds cleared over all games: seeded 12 shows "Gem Echo: 12 rounds cleared."
+    const page = await t.page({ seed: { stats: { echoRounds: 12 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-echo-rounds').textContent()) || '').trim();
+    t.check('twelve lifetime rounds show on the Progress page', line === 'Gem Echo: 12 rounds cleared.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has cleared none', ((await fresh.locator('.pg-echo-rounds').textContent()) || '').trim() === 'Gem Echo: 0 rounds cleared.');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
@@ -1251,6 +1273,8 @@ const scenarios = {
     }
     if (perfect) {
       await finished(page, 8000);
+      const echoStats = (await state(page)).stats;
+      t.check('a perfect Gem Echo game counts eight rounds cleared over all games', echoStats.echoRounds === 8, JSON.stringify(echoStats.echoRounds));
       const text = await overlayText(page);
       t.check('a perfect game scores 204 and finishes', /204 points/.test(text) && /finished all 8 rounds/.test(text), text);
       const st = await state(page);
@@ -2304,6 +2328,7 @@ const scenarios = {
     await lock.locator('.lp-try').click();
     await lock.waitForTimeout(150);
     t.check('after one guess the Time stat reads 9 under Guesses', ((await lock.locator('.mg-time').textContent()) || '').trim() === '9', await lock.locator('.mg-time').textContent());
+    t.check('one guess counts once over all rounds', (await state(lock)).stats.guesses === 1, JSON.stringify((await state(lock)).stats.guesses));
   },
 
   async hudingame(t) {
