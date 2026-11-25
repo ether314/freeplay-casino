@@ -81,6 +81,11 @@ Each item is one cycle and names the check that proves it.
 
 ## Decisions
 
+- The five-hour restart is the wake-up, not the Stop hook (2026-11-25). Rejected: a clock in `tools/lane-keepalive.sh` that
+  lifts a five-hour-only pause after its reset. It works, and a test of it passed (12 checks), but the hook is documented as
+  clock-free, and the wake-up already restarts the session at the reset time. The pause tool (`usage-pause.cjs`, from main)
+  prints that time, and the session schedules the wake-up with `send_later`. The reversal, if the owner wants it: add the lift to
+  the hook and keep the weekly limit out of it.
 - While the layout audit is refused (2026-11-24), a change to one of this lane's screens may ship when the separate layout
   tools in the README pass on the affected routes: `text-widows`, `text-overlap` (320 and 390 px), `fold-check`, `name-check`,
   `focus-return`, `dialog-widows`, `small-text`. The change must not add text or controls to a screen; it may only fix wrapping
