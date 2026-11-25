@@ -3,6 +3,11 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Games lane: Nudge Reels (new slot, a near miss is nudged onto a match)
+
+- **Nudge Reels** (slot): three reels, one payline, 20 stops each. Three of a kind pays as Triple Seven; a pair of sevens or bells pays a small amount on its own, a pair of bars or cherries returns the stake, and a pair one stop from a match is nudged onto it and pays as three of a kind. Return 96.0000%, exact over all 8,000 stops (`tools/simulate-nudge.mjs`).
+- **Nudge Reels Boost** (player-favored): the same reels and nudge, with cherries at 13:1. Return 102.0000%, exact (`tools/simulate-nudge.mjs`).
+
 ## UI lane: a check now measures the arcade stat boxes; Gem Pairs' score fits at 320 px
 
 - The check `tools/ui/arcade-hud.cjs` measures each stat label and value by its text extent (a box measure cannot see overflow, because the value is stretched to its box). It found "120 of 120" running out of the Score box on Gem Pairs. The fix on `main` (the value size and the tile padding in `css/app.css`) makes it fit at every phone width from 320 to 480 px, and the check confirms it.
@@ -29,9 +34,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (one rule: `text-wrap: balance` on `.bac-zone-odds`). The games lane's `css/baccarat.css` is unchanged.
 - **Checked:** at 390 px the odds now measure two lines (59 px and 33 px) where the second held only the "1". The phone review lap of six routes (Baccarat, Baccarat Boost, Horse Race Boost, Three Card Poker, Three Card Poker Boost, Sic Bo) found nothing else to change.
 
-## Art lane: the lobby hero's ruby stays clear of the card's left edge
+## Art lane: the lobby hero's picture stays inside the card at desktop width
 
-The ruby in the lobby hero swings a little less wide and sits a little further right, so it no longer clips the card's left edge on a frame of its orbit at desktop width. The coin and the diamond are unchanged.
+- The coin, diamond and ruby in the lobby hero swung far enough left to touch the card's left edge on some frames at 1280 px.
+- Change: `js/hero3d.js`, the diamond and the ruby swing a little less to the left. The orbit is otherwise as it was.
+- Checked: `check-hero-orbit.cjs --border 1280 800 390 320` is clean at all four widths, and four 1280 px runs in a row are clean.
 
 ## Art lane: the blackjack table has no hard edge at its top
 

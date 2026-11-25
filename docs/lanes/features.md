@@ -75,12 +75,17 @@ Each item is one cycle and names the check that proves it.
       `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
       `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
       notes as "Cross-lane, for the owners". No screen change without a finding.
-- [ ] **Lifetime rounds tapped in Quick Draw.** The Progress page says how many Quick Draw rounds have been tapped over all games: "Quick Draw: 35 taps." A lifetime `stats.taps` counter is added to on each timed tap. Check: a seeded `stats.taps` of 35 shows that line; a new player shows "Quick Draw: 0 taps.".
+- [ ] **Lifetime slabs stacked in Stack Tower.** The Progress page says how many slabs Stack Tower has stacked over all rounds: "Stack Tower: 120 slabs stacked." A lifetime `stats.slabs` counter (kept across a reset) is added to when a round ends with its score. Check: a seeded `stats.slabs` of 120 shows that line; a new player shows "Stack Tower: 0 slabs stacked.".
+- [ ] **Lifetime perfect games.** The Progress page says how many perfect games (a top score) the mini-games have had: "Perfect games: 2." A lifetime `stats.perfects` counter is added to when Gem Echo, High Striker or Gem Dig reaches its PERFECT score. Check: a seeded `stats.perfects` of 2 shows that line; a new player shows "Perfect games: 0.".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
 ## Decisions
 
+- Check `git log --oneline -20 -- js/minigames js/features js/store.js` before starting a backlog item (2026-11-25). Other
+  sessions have landed the same features here: the Quick Draw taps counter (`b805856`) came in while this lane's note still
+  listed it as open, and the gem and pair counters came from another session. A backlog item that is already on `main` gets
+  its check proved and its entry moved to Shipped, not a second implementation.
 - The five-hour restart is the wake-up, not the Stop hook (2026-11-25). Rejected: a clock in `tools/lane-keepalive.sh` that
   lifts a five-hour-only pause after its reset. It works, and a test of it passed (12 checks), but the hook is documented as
   clock-free, and the wake-up already restarts the session at the reset time. The pause tool (`usage-pause.cjs`, from main)
@@ -169,6 +174,12 @@ Each item is one cycle and names the check that proves it.
 
 ## Whole-lobby runs
 
+- 2026-11-25, the layout sweep for this lane (after the Progress page and Quick Draw changes from other sessions): `text-overlap` at 320 and 390 px on the 11 lane routes, 0 overlaps (674 and 623 text boxes). `name-check` and `title-check` 0 mismatches. `text-widows`: no one-word last line on any lane route (the lobby has 94, the ui lane's). `dialog-widows` 0 one-word last lines (292 dialogs). `fold-check`: no lane route below the fold (the five cross-lane routes are listed under Decisions). `focus-return` 292 dialogs, all back on their opener. `picture-gap` 0 gaps under 10 px. The sweep found nothing to fix on this lane's screens.
+
+- 2026-11-25, 01:21 to about 01:36 UTC (features lane, on `main` at 343028d): 279 routes, no page errors, exit 0 under
+  `SMOKE_STRICT=1`, 12 routes at once, run in the background with `PROGRESS` in the scratchpad. The lane's first run on
+  2026-11-25; the previous one was 2026-11-24 at about 20:00 UTC.
+
 - 2026-11-24 about 21:00 UTC, the separate layout tools (features lane's routes): `text-overlap` at 320 and 390 px on 11 routes,
   0 overlaps (670 and 618 text boxes). `name-check`, `title-check`, `focus-return` (292 dialogs), `dialog-widows`, `picture-gap`
   (0 gaps under 10 px), `title-sizes` and `small-text` (0 text under 11 px) show nothing on the lane's routes. `fold-check` and
@@ -204,6 +215,15 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Mini-game titles in the display face (two REVIEW items answered, 2026-11-25): `.mg-head h2` now uses `var(--display)`, the face
+  the other game titles use, at the same size (`css/minigames.css`). Checked: `text-overlap` at 320 and 390 px on the lane's routes
+  (0 overlaps), `title-sizes` (two sizes per width, the limit), `title-check` (278 names), `text-widows` (0 on the lane's routes),
+  `features.cjs` (ALL PASSED), and a phone-width screenshot with the font loaded and no sideways scroll. The stat-box item was
+  measured fixed: `arcade-hud.cjs` passes at 320 and 390 px (its positive control reports a deliberate overflow). Both REVIEW boxes
+  stay unticked for a person to confirm by eye.
+- Lifetime crowns in Gem Catch: "Gem Catch: 9 crowns caught." on the Progress page, from `stats.crowns` (`js/minigames/catch.js`). Checked by `features.cjs` (catchcrowns)
+- Lifetime Lockpick cracks: "Lockpick: 3 codes cracked." on the Progress page, from `stats.cracks` (`js/minigames/lockpick.js`). Checked by `features.cjs` (lockpickcracks)
+- Lifetime Quick Draw taps: "Quick Draw: 35 taps." on the Progress page, from `stats.taps` (`js/minigames/reaction.js`). Checked by `features.cjs` (reactiontaps)
 - Lifetime gems found on Gem Dig: "Gem Dig: 12 gems found." on the Progress page, from `stats.gems` (`js/minigames/dig.js`, `addLifetime` in `js/store.js`). Checked by `features.cjs` (diggems)
 - Lifetime pairs found in Gem Pairs: "Gem Pairs: 40 pairs found." on the Progress page, from `stats.pairs` (`js/minigames/memory.js`). Checked by `features.cjs` (memorypairs)
 - Gem Dig result names the digs used: "You found 3 of 3 gems in 7 digs: 90 points and 42 XP." (`js/minigames/dig.js`). Checked by `features.cjs` (dig: the named count equals the cells dug)

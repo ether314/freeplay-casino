@@ -11,6 +11,10 @@
 //       Exit 1 while the window is still open, or when the reset time is unknown. The Stop hook has no clock, so this check
 //       is run by the session, at the wake-up, not by the hook.
 //
+//   node tools/lane/usage-pause.cjs clear [--now ISO time]
+//       Removes a five-hour pause once its reset has passed, without reading a figure (the owner's rule, 2026-11-25). Exit 0 when removed
+//       or not paused; exit 1 while the window is open, or when the pause names weekly (that one waits for its figure, read by hand).
+//
 // Both take --file PATH (the default is .claude/USAGE-PAUSE in the repo), so the commands can be tested on a scratch file.
 // The pause file keeps the format the README describes: a limit line, the stop time, and the reset time.
 const fs = require('fs');
@@ -74,7 +78,7 @@ function pause() {
   console.log(`wrote ${file}: ${note}`);
   console.log(`wake-up: schedule it for ${reset.toISOString()} (send_later with the time, or create_trigger with run_once_at).`);
   console.log('message for the wake-up:');
-  console.log('Usage window reset: run node tools/lane/usage-pause.cjs check; if it exits 0, read both figures; delete .claude/USAGE-PAUSE only if every limit it names is below 98%; then continue from the lane notes.');
+  console.log('Usage window reset: run node tools/lane/usage-pause.cjs check; if it exits 0 and the pause names five-hour, run node tools/lane/usage-pause.cjs clear (a five-hour pause clears at its reset without a figure: the owner asked for this on 2026-11-25); if it names weekly, read both figures and delete .claude/USAGE-PAUSE only if every limit it names is below 98%; then continue from the lane notes.');
 }
 
 function check() {
@@ -98,9 +102,32 @@ function check() {
   process.exit(0);
 }
 
+// clear: a five-hour pause ends at its reset without a figure (the owner's rule, 2026-11-25); a weekly pause never does here.
+function clear() {
+  const now = opt('--now') ? time(opt('--now'), '--now') : new Date();
+  const p = readPause();
+  if (!p) {
+    console.log('not paused: nothing to clear');
+    process.exit(0);
+  }
+  if (p.limit !== 'five-hour') {
+    console.log(`not cleared: the pause names "${p.limit}"; read the figure for that limit and delete ${file} by hand once it is below 98%`);
+    process.exit(1);
+  }
+  const reset = p.reset ? new Date(p.reset) : null;
+  if (!reset || Number.isNaN(reset.getTime()) || now < reset) {
+    console.log('not cleared: the five-hour window has not reset yet');
+    process.exit(1);
+  }
+  fs.unlinkSync(file);
+  console.log(`cleared: the five-hour window reset at ${reset.toISOString()}, so ${file} was removed; commit the deletion to main and continue from the lane notes`);
+  process.exit(0);
+}
+
 if (cmd === 'pause') pause();
+else if (cmd === 'clear') clear();
 else if (cmd === 'check') check();
 else {
-  console.error('usage: node tools/lane/usage-pause.cjs pause --limit <five-hour|weekly|five-hour weekly> [--reset ISO] [--stopped ISO] [--force]\n       node tools/lane/usage-pause.cjs check [--now ISO]');
+  console.error('usage: node tools/lane/usage-pause.cjs pause --limit <five-hour|weekly|five-hour weekly> [--reset ISO] [--stopped ISO] [--force]\n       node tools/lane/usage-pause.cjs clear [--now ISO]   (removes a five-hour pause after its reset; not a weekly one)\n       node tools/lane/usage-pause.cjs check [--now ISO]');
   process.exit(2);
 }

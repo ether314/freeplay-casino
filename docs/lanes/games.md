@@ -422,3 +422,14 @@ in the lobby and its simulator matches the README.
 - The owner asked for the Stop hook to loop only 10 times. `tools/lane-keepalive.sh` now blocks at most `LANE_LOOP_LIMIT` times per checkout (default 10), then lets the turn end. The count is in `.git/lane-keepalive-count` and is never committed. Delete that file to start a new run. The off switch `.claude/STOP` and the usage pause still work as before.
 - Scratch test (not in the repo): 12 runs gave 10 blocks, then allows.
 - The continue message the owner was receiving comes from a session-level Stop condition, not from this script; this change does not reach it.
+
+## Blocked (2026-11-25): no open game family
+
+- Backlog state: every game family in the lane backlog is shipped. The rule closing the next family (see "Decided, not waiting for the owner") still stands: a new family needs a mechanic outside counts, walks, bags, races, poker and stop rules. Candidates checked this pass and rejected as near-duplicates: a shell game with three cups (a uniform one-in-three pick, the same as Pick a Coin), a branching maze with fair exits (a walk on a tree, close to Edge Walk), and a respin slot (a hold-reels variant, close to Vault Rush).
+- Blocked: no new mechanic passes the rule. The lane needs one of: a mechanic the owner accepts outside the closed list, or a decision to close the games lane.
+- Simulator sweep: 125 pass, 0 fail, 0 error; the one no-exact-figure row (simulate-slots.mjs) is the Monte Carlo cross-check and stays so by design.
+
+## Family reopened (2026-11-25): Nudge Reels
+
+- The owner asked the lane to keep moving toward the goal. The closed-family rule above stays for the families it names. Nudge Reels is a slot (not on the closed list): three reels, one payline, and a pair one stop from a match is nudged onto it and pays as three of a kind. Rejected alternatives this pass: a shell game with three cups (a uniform one-in-three pick, the same as Pick a Coin), a respin slot (close to Vault Rush), and a nudge that pays only on near misses (pays about 2% of spins, so it cannot reach 96%).
+- Shipped: Nudge Reels (96.0000% exact, all 8,000 stops) and Nudge Reels Boost (102.0000%, cherries 13:1). Browser check: `tools/playtest/nudge.cjs`, 12 spins each, no page errors.

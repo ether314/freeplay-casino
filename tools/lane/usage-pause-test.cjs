@@ -97,6 +97,27 @@ const read = (f) => fs.readFileSync(f, 'utf8');
   check('--force replaces a pause the session has checked', forced.code === 0 && read(f).startsWith('limit: weekly'), `exit ${forced.code}`);
 }
 
+// clear (the owner's rule, 2026-11-25): a five-hour pause ends at its reset without a figure; a weekly pause does not
+{
+  const f = fileIn('clear-five.txt');
+  run(['pause', '--limit', 'five-hour', '--stopped', '2026-11-25T01:00:00Z', '--file', f]);
+  const early = run(['clear', '--now', '2026-11-25T03:00:00Z', '--file', f]);
+  check('clear waits while the five-hour window is open (exit 1)', early.code === 1 && fs.existsSync(f), `exit ${early.code}`);
+  const late = run(['clear', '--now', '2026-11-25T07:00:00Z', '--file', f]);
+  check('clear removes a five-hour pause after its reset (exit 0)', late.code === 0 && !fs.existsSync(f), `exit ${late.code}`);
+}
+{
+  const f = fileIn('clear-weekly.txt');
+  run(['pause', '--limit', 'weekly', '--stopped', '2026-11-18T01:00:00Z', '--reset', '2026-11-25T01:00:00Z', '--file', f]);
+  const w = run(['clear', '--now', '2026-11-26T00:00:00Z', '--file', f]);
+  check('clear never removes a weekly pause (exit 1)', w.code === 1 && fs.existsSync(f), `exit ${w.code}`);
+}
+{
+  const f = fileIn('clear-none.txt');
+  const none = run(['clear', '--file', f]);
+  check('clear with no pause exits 0', none.code === 0, `exit ${none.code}`);
+}
+
 console.log('');
 console.log(`${count - fails} of ${count} checks passed.`);
 process.exitCode = fails ? 1 : 0;
