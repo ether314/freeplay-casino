@@ -67,8 +67,7 @@ specifics:
 Each item is one cycle and names the check that proves it.
 
 
-- [ ] **Hard field.** A bigger Gem Dig: a 7×7 field with five gems and twenty digs, worth 30 each (a perfect game 150).
-      Check: the scripted rules give 150 for all five gems and 0 for a dig that finds nothing; the page shows the 7×7 grid.
+- [ ] **Hard field: the screen.** The rules are shipped (`js/minigames/dig-field.js`, check 43: 7×7, five gems, twenty digs, 150). What is left is the screen, and it waits for two things: the layout audit, and the tap-target decision in Decisions (a 7×7 grid is too small to tap on a phone). Switching `FIELD_NAME` to `hard` is the one line that puts it on screen, once both are done.
 - [ ] **Layout sweep for this lane's screens (recurring).** With the audit refused, run the separate layout tools on the lane's
       routes: `tools/ui/text-widows.cjs` (no one-word last line on `strike`), `tools/playtest/text-overlap.cjs --width=320` and
       `--width=390` on `whack stack memory reaction catch echo strike lockpick dig arcade progress` (0 overlaps), and
@@ -82,6 +81,7 @@ Each item is one cycle and names the check that proves it.
 
 ## Decisions
 
+- Hard field on screen: phones keep the classic field (2026-11-25). Measured: the grid is capped at 320 px, so a 7 by 7 cell is about 26 px at 320 px and 36 px at 390 px, under the audit's 44 px tap rule. A 44 px cell needs a grid at least 344 px wide. So the hard field shows only where the grid is that wide (a tablet or desktop layout). Rejected: a 7 by 7 grid on phones, and a grid that scrolls sideways (the audit fails sideways scroll). The grid's 320 px cap changes with it, and the audit checks the change. Also measured: the classic 5 by 5 cells are 39 px at 320 px already, which the audit may flag at that width.
 - The four stage pictures from the art lane stay (2026-11-25). Looked at each at 390 px in play: Gem Echo, Gem Dig and Lockpick read
   well. The one fix is High Striker's status line, which now has a dark band. The art lane's question ("look at them in a real
   round") is answered in REVIEW.md; the boxes stay open for a person.
@@ -228,6 +228,7 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Gem Dig's rules in their own module, with the hard field checked (2026-11-25): `js/minigames/dig-field.js` holds the field sizes, the gems and the digs, and the points. Gem Dig reads the classic field, so the screen is unchanged (`features.cjs` ALL PASSED; the art lane's `gemdig-field.cjs` still draws 25 cells). `progress-check.cjs` check 43 proves the hard field (7 by 7, five gems, twenty digs, 150 for all gems, 0 for a dig that finds nothing) and that five distinct cells are placed. Proved on purpose: four hard gems failed it.
 - Lifetime perfect games: "Perfect games: 2." on the Progress page, from `stats.perfects` (Gem Echo, High Striker and Gem Dig) (`features.cjs`: perfectgames)
 - Result overlay fit (test-only, no game change, 2026-11-25): `features.cjs` `resultfit` puts the longest realistic results into a
   real stage at 320 and 390 px and fails if the overlay, its text or its buttons run outside the stage, or the page scrolls
