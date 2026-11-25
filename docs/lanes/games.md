@@ -417,3 +417,8 @@ in the lobby and its simulator matches the README.
 - [x] Craps Boost: 102.0364% (`tools/simulate-craps.mjs`, exact over the 244/495 chance of winning). Browser check 12 fresh rounds on each route, no page errors (`tools/playtest/craps-boost.cjs`); 320 px and audit clean.
 - [x] European Roulette Boost: 102.0000% straight-up and 102.1622% on even-money and dozen or column bets (`tools/simulate-roulette.mjs`, exact over the 37 numbers). Browser check 12 new results on each route, no page errors (`tools/playtest/roulette-boost.cjs`); 320 px and audit clean.
 - [x] Next section: Blackjack Boost, done (see the Done list and the backlog item above).
+## Stop hook loop cap (2026-11-25)
+
+- The owner asked for the Stop hook to loop only 10 times. `tools/lane-keepalive.sh` now blocks at most `LANE_LOOP_LIMIT` times per checkout (default 10), then lets the turn end. The count is in `.git/lane-keepalive-count` and is never committed. Delete that file to start a new run. The off switch `.claude/STOP` and the usage pause still work as before.
+- Scratch test (not in the repo): 12 runs gave 10 blocks, then allows.
+- The continue message the owner was receiving comes from a session-level Stop condition, not from this script; this change does not reach it.
