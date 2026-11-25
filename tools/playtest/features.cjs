@@ -1156,6 +1156,17 @@ const scenarios = {
     t.check('a new player has caught none', ((await fresh.locator('.pg-catch-crowns').textContent()) || '').trim() === 'Gem Catch: 0 crowns caught.');
   },
 
+  async stackslabs(t) {
+    // The Progress page counts the slabs Stack Tower has stacked over all rounds: seeded 120 shows "Stack Tower: 120 slabs stacked."
+    const page = await t.page({ seed: { stats: { slabs: 120 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-stack-slabs').textContent()) || '').trim();
+    t.check('120 lifetime slabs show on the Progress page', line === 'Stack Tower: 120 slabs stacked.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has stacked none', ((await fresh.locator('.pg-stack-slabs').textContent()) || '').trim() === 'Stack Tower: 0 slabs stacked.');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
