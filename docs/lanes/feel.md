@@ -65,7 +65,7 @@ Now in place:
 - **Checks:** see the Checks index below. Smoke: the full lobby, 196 routes, no errors, after the last sound change (the fourth full run).
 
 Open:
-- Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
+- Item 200: extend the forced-win pass to the other major store games (wheel, plinko, scratch, mines, dice, blackjack, hi-lo, coin flip).
 - Item 169: each session records its usage figures before it starts a section.
 - Item 199: a real usage pause ends with the lane resumed at its restart time: record it at the next pause (`usage-pause.cjs`).
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
@@ -75,7 +75,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Pachinko ha
 
 ## Checks index (run from the repo root)
 
-One command runs the 47 quick checks below: `bash tools/playtest/feelall.sh` (exits 1 on any failure). Timed on 2026-11-24: `FEELALL_PART=1` took 6 min 54 s and `FEELALL_PART=2` took 4 min 8 s (21 checks each, all PASS).
+One command runs the 48 quick checks below: `bash tools/playtest/feelall.sh` (exits 1 on any failure). Timed on 2026-11-24: `FEELALL_PART=1` took 6 min 54 s and `FEELALL_PART=2` took 4 min 8 s (21 checks each, all PASS).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -98,6 +98,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `lockpickburst.cjs` | `node tools/playtest/lockpickburst.cjs` (and `REDUCED_MOTION=1`) | a Lockpick crack glows and throws ten coins, a wrong guess throws none, and reduced motion throws none (the code is seeded) | about 15 s each |
 | `rapidburst.cjs` | `node tools/playtest/rapidburst.cjs` | ten 3x rounds 200 ms apart throw ten bursts (one each) and leave no coin layer or coin behind after 3.5 s | about 10 s |
 | `tools/lane/usage-pause-test.cjs` | `node tools/lane/usage-pause-test.cjs` | the usage pause: pause writes the reset, check waits and then passes, clear removes a five-hour pause after its reset and never a weekly one (16 cases) | seconds |
+| `forcewin.cjs` | `node tools/playtest/forcewin.cjs` | the forced-win pass: one forced win on roulette, slots, crash, keno, dice, coin flip, Gem Rush HD and both Vault Rush routes: each shows a win glow and a win sound (in the runner) | about 60 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -586,9 +587,12 @@ Open, in order:
 93. DONE (2026-11-23): a regression baseline. `SAVE=<file>` writes the routes that pass; `COMPARE=<file>` exits 1 and names any baseline
     route that now fails. Checked: a five-route baseline compares clean (exit 0); a fabricated baseline that lists bingo as passing
     names bingo and exits 1. No real hook was broken, so the compare is tested only against a fabricated baseline.
-94. OPEN: a forced-win pass for the major games. The check counts any result sound, not the win one. Add `FORCE=win` to
-    `feelcover.cjs`, which seeds the random source (test only, in an init script) so each round wins. Check: every major route under
-    `FORCE=win` shows an `fx-win` glow and a sound that is not its loss sound (`lose`).
+94. DONE (2026-11-25): the forced-win pass for nine major games. `tools/playtest/forcewin.cjs` forces each route's random draws in an init
+    script (roulette 1, red; slots 36; crash 999999999, cashed out at once; keno 0), or cycles them with the first five at 36 for the Gem Rush
+    HD and Vault Rush routes, whose face-picking loop needs a varying draw. The draws count from each spin, not from page load (the first
+    version counted from load, so the vault spins lost). Every route shows a win glow (fx-win) and a win-type sound: roulette (chime),
+    slots, crash, keno, Gem Rush HD, Vault Rush and Vault Rush Boost. Two runs, both PASS (49 s on the second). In the runner (48 checks).
+    Item 200 then added dice and coin flip: nine routes, all PASS in 60 s. The rest of the major store games are item 200.
 95. DONE (2026-11-23), exempt, not driven: coin pusher. Its pulse fires only on a push of three coins or more, and six rounds (eight
     drops a round) pushed one coin at a time. Its animation is the plate flash and the coin burst on the tray, drawn on a canvas,
     which the class count cannot see. `feelcover.cjs` lists it as exempt with that reason, as it does pachinko. The three-coin pulse
@@ -977,6 +981,10 @@ Open, in order:
     `node tools/lane/usage-pause-test.cjs` (16 of 16 PASS on 2026-11-25; the 3 `clear` cases are new).
 199. OPEN: the first real usage pause after this change ends with the lane resumed at its restart time, by the scheduled wake-up. Check: the notes record the pause's `restart:` line, the time the lane resumed, and which path resumed it. Until a
     pause happens, this item is the watch on the change.
+
+200. OPEN: extend the forced-win pass (`tools/playtest/forcewin.cjs`) to the rest of the major store games: wheel, plinko, scratch, mines,
+    blackjack and hi-lo. Done so far: dice and coin flip (forced draws 0: a roll of 1, and heads). Each needs its own forcing and driver, found in the same way as the seven in item 94: the game's random
+    draws, and its own controls. Check: each route in the list shows a win glow and a win-type sound, in two runs.
 
 ## Changes to goal
 
