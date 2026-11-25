@@ -53,6 +53,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - Change: `js/wheelart.js` puts a small dark tag behind the label of any slice narrower than 10°. The odds, the other slices and the game are unchanged.
 - Checked: the 12× tag reads at 320 and 390 px (`tools/ui/audit.cjs shots --ids wheel`), and `tools/playtest/wheel-result.cjs` spins and resolves to a result. The wheel's fingerprint is within its tolerance, so it is not re-baselined.
 
+## Art lane: the vault picture has no coin pile cut off at phone width
+
+- On a phone the vault picture's left coin pile was cut off by the card's edge, which looked like an accident.
+- Change: `assets/bg-vault.svg` drops that left pile and its partly visible neighbour, so the bottom left shows the bullion bars only. The right side and the rest of the picture are unchanged.
+- Checked: the Lockpick card at 390 px has no cut coin at its left edge (`tools/playtest/lockpick-start.cjs`), and the fingerprints of the routes that show the vault picture (lockpick, vaultkey, vaultrush, vaultboost, wheel, scratch, scratchboost) are within tolerance.
+
 ## Art lane: the lobby hero's diamond glints at phone width
 
 - At 320 px the diamond in the lobby hero was pale and translucent on the maroon card, so its glint was hard to see.
