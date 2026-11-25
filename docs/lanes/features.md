@@ -74,7 +74,7 @@ Each item is one cycle and names the check that proves it.
       `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
       `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
       notes as "Cross-lane, for the owners". No screen change without a finding.
-- [ ] **Lifetime Lockpick games finished.** The Progress page says how many Lockpick games have ended over all rounds: "Lockpick: 12 games finished." A lifetime `stats.lockpickGames` counter is added to when a game ends. Check: a seeded `stats.lockpickGames` of 12 shows that line; a new player shows "Lockpick: 0 games finished.".
+- [ ] **Lifetime Stack Tower games finished.** The Progress page says how many Stack Tower games have ended over all rounds: "Stack Tower: 30 games finished." A lifetime `stats.stackGames` counter is added to when a game ends. Check: a seeded `stats.stackGames` of 30 shows that line; a new player shows "Stack Tower: 0 games finished.".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -160,6 +160,7 @@ Each item is one cycle and names the check that proves it.
 
 ## Blocked
 
+- 2026-11-25, paused at the owner's request ("pause and merge to main"). In flight when paused: the full audit (`node tools/ui/audit.cjs all --report <scratchpad file>`) was stopped before it finished, so it has no result. Nothing else is half-done. What is next, in order: (1) run the full audit again, in the background, with the lane wait file, about eight minutes, and record the result here; (2) the owner's decision on one best key for the two Gem Dig field sizes, then the tablet-width grid for the hard field.
 - 2026-11-25, the layout audit ran in this session and is clean: `node tools/ui/audit.cjs --report <scratchpad file>` exits 0, "AUDIT: clean (280 game screens and the lobby)". The audit is no longer what blocks Hard field. What blocks it now is the owner's decision on one best key for two field sizes (see the bullet below). The audit should be run again before any screen change that follows it.
 - Hard field on wider screens (2026-11-25): a 7 by 7 field only where the grid is at least 344 px wide would give one game two perfect scores (90 on a phone, 150 on a tablet) under one best key (`arcade.best.dig`), and the arcade's "Perfect score" line and best label would mean two things. Recommendation for the owner: either keep the hard field off, or make it its own arcade game with its own best key, which is a games-lane decision too. Parked until the owner picks; the rules stay in `dig-field.js`, checked by `progress-check.cjs` 43.
 - 2026-11-25, what is next: the backlog holds Hard field (blocked on the full layout audit) and the two recurring runs (the layout
@@ -230,6 +231,7 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Lifetime Lockpick games: "Lockpick: 12 games finished." on the Progress page, from `stats.lockpickGames` (`features.cjs`: lockpickgames)
 - Lifetime Quick Draw games: "Quick Draw: 9 games finished." on the Progress page, from `stats.reactionGames` (`features.cjs`: reactiongames)
 - Lifetime Gem Catch games: "Gem Catch: 20 games finished." on the Progress page, from `stats.catchGames` (`features.cjs`: catchgames)
 - Lifetime Gem Pairs games: "Gem Pairs: 15 games finished." on the Progress page, from `stats.memoryGames` (`features.cjs`: memorygames)

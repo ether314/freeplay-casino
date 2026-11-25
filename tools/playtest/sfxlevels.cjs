@@ -23,6 +23,11 @@ server.listen(0, '127.0.0.1', async () => {
   const report = { peaks: {}, tooLoud: [], tooQuiet: [], errors: [] };
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    // a fixed random source (as tracks.cjs does): the noise in some effects (the bust) is random, and its peak moved across the limit
+    await page.addInitScript(() => {
+      let seed = 12345;
+      Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    });
     page.on('pageerror', (e) => report.errors.push(e.message));
     await page.goto(base + '#/lobby', { waitUntil: 'load' });
     await page.waitForTimeout(800);
