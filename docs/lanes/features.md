@@ -74,6 +74,7 @@ Each item is one cycle and names the check that proves it.
       `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
       `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
       notes as "Cross-lane, for the owners". No screen change without a finding.
+- [ ] **Lifetime Gem Pairs games finished.** The Progress page says how many Gem Pairs games have been finished over all rounds: "Gem Pairs: 15 games finished." A lifetime `stats.memoryGames` counter is added to when a game ends with every pair found. Check: a seeded `stats.memoryGames` of 15 shows that line; a new player shows "Gem Pairs: 0 games finished.".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 

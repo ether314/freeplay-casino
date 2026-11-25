@@ -26,7 +26,9 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch();
   let ok = false;
   try {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    // WIDTH sets the phone width (default 390); the page must not scroll sideways at any width
+    const width = Number(process.env.WIDTH) || 390;
+    const page = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: 2 });
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e.message)));
     await page.goto(base + '#/memory', { waitUntil: 'load' });
@@ -42,6 +44,9 @@ server.listen(0, '127.0.0.1', async () => {
     const up = await page.locator('button.gp-card.up').count();
     console.log(`face-up cards: ${up} (want 2)`);
     if (up !== 2) throw new Error(`${up} cards are face up, not 2`);
+    const sideways = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    console.log(`width ${width}: sideways scroll ${sideways}px`);
+    if (sideways > 1) throw new Error(`the page scrolls sideways by ${sideways}px at ${width}px`);
     await page.screenshot({ path: out, fullPage: false });
     console.log(`screenshot: ${out}`);
     if (errors.length) throw new Error(`page errors: ${errors.slice(0, 2).join('; ')}`);
