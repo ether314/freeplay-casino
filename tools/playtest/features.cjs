@@ -1222,6 +1222,17 @@ const scenarios = {
     t.check('a new player has finished none', ((await fresh.locator('.pg-memory-games').textContent()) || '').trim() === 'Gem Pairs: 0 games finished.');
   },
 
+  async catchgames(t) {
+    // The Progress page counts Gem Catch games finished over all rounds: seeded 20 shows "Gem Catch: 20 games finished."
+    const page = await t.page({ seed: { stats: { catchGames: 20 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-catch-games').textContent()) || '').trim();
+    t.check('twenty lifetime Gem Catch games show on the Progress page', line === 'Gem Catch: 20 games finished.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has finished none', ((await fresh.locator('.pg-catch-games').textContent()) || '').trim() === 'Gem Catch: 0 games finished.');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
