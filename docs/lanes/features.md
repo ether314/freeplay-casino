@@ -75,6 +75,8 @@ Each item is one cycle and names the check that proves it.
       `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
       `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
       notes as "Cross-lane, for the owners". No screen change without a finding.
+- [ ] **Lifetime Lockpick guesses made.** The Progress page says how many guesses Lockpick has taken over all rounds: "Lockpick: 40 guesses made." A lifetime `stats.guesses` counter is added to on each guess. Check: a seeded `stats.guesses` of 40 shows that line; a new player shows "Lockpick: 0 guesses made.".
+- [ ] **Lifetime Gem Echo rounds cleared.** The Progress page says how many Gem Echo rounds have been cleared over all games: "Gem Echo: 12 rounds cleared." A lifetime `stats.echoRounds` counter is added to when a round is cleared. Check: a seeded `stats.echoRounds` of 12 shows that line; a new player shows "Gem Echo: 0 rounds cleared.".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -226,6 +228,7 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Lifetime perfect games: "Perfect games: 2." on the Progress page, from `stats.perfects` (Gem Echo, High Striker and Gem Dig) (`features.cjs`: perfectgames)
 - Result overlay fit (test-only, no game change, 2026-11-25): `features.cjs` `resultfit` puts the longest realistic results into a
   real stage at 320 and 390 px and fails if the overlay, its text or its buttons run outside the stage, or the page scrolls
   sideways. All six pass; no overflow was found. Proved on purpose: unwrapping the overlay paragraphs failed seven results.
