@@ -1,106 +1,72 @@
 #!/usr/bin/env node
-// The usage pause for the lanes (see "Usage limits: stop at 98%" in docs/lanes/README.md). Two commands:
+// Writes the usage-limit pause for a lane, and prints the wake-up the session schedules so the lane restarts by itself
+// when the window resets (see "Usage limits: stop at 98%" in docs/lanes/README.md).
 //
-//   node tools/lane/usage-pause.cjs pause --limit five-hour [--reset <ISO time>] [--stopped <ISO time>] [--force]
-//       Writes .claude/USAGE-PAUSE for a limit at 98% and prints the time for the wake-up. When the usage display gives no
-//       reset time, the reset is taken as five hours after the stop, as the README says. Prints the message to send with the
-//       wake-up. The session then schedules it (send_later, at the printed time): the scheduler is not something a script can call.
+// Usage:
+//   node tools/lane/usage-pause.cjs --limit five-hour [--reset "2026-11-25T18:00:00Z"]
+//   node tools/lane/usage-pause.cjs --limit five-hour,weekly --reset unknown
+//   node tools/lane/usage-pause.cjs --check        prints the pause and whether its reset time has come
 //
-//   node tools/lane/usage-pause.cjs check [--now <ISO time>]
-//       Exit 0 when the lane may work: no pause file, or the reset time has passed (it then says to read both figures first).
-//       Exit 1 while the window is still open, or when the reset time is unknown. The Stop hook has no clock, so this check
-//       is run by the session, at the wake-up, not by the hook.
+// The pause file (.claude/USAGE-PAUSE) has a `limit:` line, a `stopped:` line, and a `reset:` line. Without a --reset the
+// five-hour window is taken to end five hours after the stop, as the rules say. The script cannot read the usage figures,
+// so it never deletes the pause: a session deletes it only after reading both figures and seeing every limit below 98%.
 //
-// Both take --file PATH (the default is .claude/USAGE-PAUSE in the repo), so the commands can be tested on a scratch file.
-// The pause file keeps the format the README describes: a limit line, the stop time, and the reset time.
+// After writing, the script prints `wake_at` (ISO time, UTC) and `wake_message`. The session then calls send_later with
+// those, so the message arrives at the reset and the lane reads the figures and resumes from its notes.
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
-const ROOT = path.resolve(__dirname, '../..');
-const LIMITS = ['five-hour', 'weekly', 'five-hour weekly'];
-const WINDOW_MS = 5 * 60 * 60 * 1000;
+const root = process.env.CLAUDE_PROJECT_DIR || execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
+const file = path.join(root, '.claude', 'USAGE-PAUSE');
+const FIVE_HOURS = 5 * 60 * 60 * 1000;
+const WAKE_MESSAGE =
+  'Usage window reset: read both figures; delete .claude/USAGE-PAUSE only if every limit it names is below 98%; then continue from the lane notes.';
+
 const args = process.argv.slice(2);
-const cmd = args[0];
-
-function opt(name) {
+const opt = (name) => {
   const i = args.indexOf(name);
-  return i >= 0 && i + 1 < args.length ? args[i + 1] : null;
-}
-const file = opt('--file') || path.join(ROOT, '.claude', 'USAGE-PAUSE');
+  return i >= 0 ? args[i + 1] : undefined;
+};
 
-function time(value, what) {
-  const t = new Date(value);
-  if (Number.isNaN(t.getTime())) {
-    console.error(`${what}: "${value}" is not a time. Use an ISO time such as 2026-11-25T15:00:00Z.`);
-    process.exit(2);
-  }
-  return t;
+function parse(text) {
+  const get = (key) => (text.match(new RegExp('^' + key + ': (.*)$', 'm')) || [])[1];
+  return { limit: get('limit'), stopped: get('stopped'), reset: get('reset') };
 }
 
-function readPause() {
-  if (!fs.existsSync(file)) return null;
-  const lines = fs.readFileSync(file, 'utf8').split('\n');
-  const get = (key) => {
-    const l = lines.find((x) => x.startsWith(key + ':'));
-    return l ? l.slice(key.length + 1).trim() : null;
-  };
-  return { limit: (lines[0] || '').replace(/^limit:\s*/, ''), stopped: get('stopped'), reset: get('reset') };
+function resetTime(stoppedIso, reset) {
+  if (reset && reset !== 'unknown') {
+    const t = Date.parse(reset);
+    if (!Number.isNaN(t)) return new Date(t);
+  }
+  return new Date(Date.parse(stoppedIso) + FIVE_HOURS);
 }
 
-function pause() {
-  const limit = opt('--limit');
-  if (!LIMITS.includes(limit)) {
-    console.error(`--limit must be one of: ${LIMITS.join(', ')} (the limit at 98%, as the usage display names it).`);
-    process.exit(2);
-  }
-  if (fs.existsSync(file) && !args.includes('--force')) {
-    console.error(`${file} already exists. Read it; pass --force only to replace a pause you have checked.`);
-    process.exit(2);
-  }
-  const stopped = opt('--stopped') ? time(opt('--stopped'), '--stopped') : new Date();
-  const givenReset = opt('--reset');
-  let reset;
-  let note;
-  if (givenReset && givenReset !== 'unknown') {
-    reset = time(givenReset, '--reset');
-    note = `the display gives the reset as ${reset.toISOString()}`;
-  } else {
-    reset = new Date(stopped.getTime() + WINDOW_MS);
-    note = 'the display gives no reset time, so the reset is five hours after the stop';
-  }
-  const text = `limit: ${limit}\nstopped: ${stopped.toISOString()}\nreset: ${reset.toISOString()}\n`;
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, text);
-  console.log(`wrote ${file}: ${note}`);
-  console.log(`wake-up: schedule it for ${reset.toISOString()} (send_later with the time, or create_trigger with run_once_at).`);
-  console.log('message for the wake-up:');
-  console.log('Usage window reset: run node tools/lane/usage-pause.cjs check; if it exits 0, read both figures; delete .claude/USAGE-PAUSE only if every limit it names is below 98%; then continue from the lane notes.');
-}
-
-function check() {
-  const now = opt('--now') ? time(opt('--now'), '--now') : new Date();
-  const p = readPause();
-  if (!p) {
-    console.log('not paused: the lane may work');
+if (args.includes('--check')) {
+  if (!fs.existsSync(file)) {
+    console.log('no pause: the lane is not paused');
     process.exit(0);
   }
-  const reset = p.reset ? new Date(p.reset) : null;
-  if (!reset || Number.isNaN(reset.getTime())) {
-    console.log(`paused (${p.limit}); the reset time is unknown, so the lane waits for the usage display to show it`);
-    process.exit(1);
-  }
-  if (now < reset) {
-    const mins = Math.ceil((reset.getTime() - now.getTime()) / 60000);
-    console.log(`paused (${p.limit}) until ${reset.toISOString()}: ${mins} minutes to go`);
-    process.exit(1);
-  }
-  console.log(`reset passed (${reset.toISOString()}): read both figures; delete .claude/USAGE-PAUSE only if every limit it names (${p.limit}) is below 98%; then continue from the lane notes`);
+  const p = parse(fs.readFileSync(file, 'utf8'));
+  const at = resetTime(p.stopped, p.reset);
+  const due = Date.now() >= at.getTime();
+  console.log(JSON.stringify({ limit: p.limit, stopped: p.stopped, reset_at: at.toISOString(), reset_has_come: due }));
+  console.log(due ? 'the reset time has come: read both figures before deleting the pause' : 'the reset time has not come yet: do nothing');
   process.exit(0);
 }
 
-if (cmd === 'pause') pause();
-else if (cmd === 'check') check();
-else {
-  console.error('usage: node tools/lane/usage-pause.cjs pause --limit <five-hour|weekly|five-hour weekly> [--reset ISO] [--stopped ISO] [--force]\n       node tools/lane/usage-pause.cjs check [--now ISO]');
+const limit = opt('--limit');
+if (!limit || !/^(five-hour|weekly)(,(five-hour|weekly))?$/.test(limit)) {
+  console.error('usage: usage-pause.cjs --limit five-hour|weekly|five-hour,weekly [--reset <time>|unknown]');
   process.exit(2);
 }
+const stopped = new Date().toISOString();
+const reset = opt('--reset') || (limit.includes('five-hour') ? '' : 'unknown');
+const at = resetTime(stopped, reset);
+const resetLine = reset && reset !== '' ? reset : at.toISOString();
+const text = `limit: ${limit.replace(',', ' ')}\nstopped: ${stopped}\nreset: ${resetLine}\n`;
+fs.mkdirSync(path.dirname(file), { recursive: true });
+fs.writeFileSync(file, text);
+console.log(text.trimEnd());
+console.log(`wake_at: ${at.toISOString()}`);
+console.log(`wake_message: ${WAKE_MESSAGE}`);
