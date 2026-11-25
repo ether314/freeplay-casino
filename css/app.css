@@ -728,7 +728,7 @@ body .mn-grid { width: min(380px, 92vw, calc(100vh - 470px)); }
 @media (max-width: 768px) {
   body .ck-pays:has(> .ck-pay:nth-child(3)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; align-items: center; gap: 8px; }
   body .ck-pays:has(> .ck-pay:nth-child(3)) > .ck-pay:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  body .ck-pays:has(> .ck-pay:nth-child(3)) > .ck-pay { text-wrap: balance; }
+  body .ck-pays:has(> .ck-pay:nth-child(3)) > .ck-pay { text-wrap: balance; text-align: center; }
 }
 /* The arcade stat values (.mg-stat strong, Score, Time, Best) are 24px in three columns. "0 of 204" (Echo, Memory, Strike's best)
    wrapped to two lines at 390 px, so that tile was twice as tall as the others. At 480 px and below the value stays on one line
