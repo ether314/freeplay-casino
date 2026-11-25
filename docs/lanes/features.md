@@ -75,7 +75,6 @@ Each item is one cycle and names the check that proves it.
       `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
       `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
       notes as "Cross-lane, for the owners". No screen change without a finding.
-- [ ] **Lifetime rounds tapped in Quick Draw.** The Progress page says how many Quick Draw rounds have been tapped over all games: "Quick Draw: 35 taps." A lifetime `stats.taps` counter is added to on each timed tap. Check: a seeded `stats.taps` of 35 shows that line; a new player shows "Quick Draw: 0 taps.".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -204,6 +203,7 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Lifetime Quick Draw taps: "Quick Draw: 35 taps." on the Progress page, from `stats.taps` (`js/minigames/reaction.js`). Checked by `features.cjs` (reactiontaps)
 - Lifetime gems found on Gem Dig: "Gem Dig: 12 gems found." on the Progress page, from `stats.gems` (`js/minigames/dig.js`, `addLifetime` in `js/store.js`). Checked by `features.cjs` (diggems)
 - Lifetime pairs found in Gem Pairs: "Gem Pairs: 40 pairs found." on the Progress page, from `stats.pairs` (`js/minigames/memory.js`). Checked by `features.cjs` (memorypairs)
 - Gem Dig result names the digs used: "You found 3 of 3 gems in 7 digs: 90 points and 42 XP." (`js/minigames/dig.js`). Checked by `features.cjs` (dig: the named count equals the cells dug)
