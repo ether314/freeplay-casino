@@ -1571,7 +1571,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 ## Laps backlog 59 (2026-11-25: the laps continue from `chuckaluckboost`, the cursor the last desktop lap printed; take them in order)
 
 1. **Review lap at 390 px from `chuckaluckboost`.** DONE 2026-11-25 (baccarat, baccaratboost, horses, horsesboost, threecard, threecardboost): clean. The printed cursor is `threecardboost`. Check: Check: `shots --after chuckaluckboost --count 6 --widths 390 --out <scratchpad>/lap166`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the printed cursor.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
+2. **Review lap at 1280 px from `threecardboost`.** DONE 2026-11-25 (repeatroll, repeatrollboost, sicbo, sicboboost, topdie, topdieboost): clean. The printed cursor is `topdieboost`. Check: Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
 3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 59: the last full run was after laps 58 (DONE 2026-11-25, clean). Run it in the background with the pid in `.git/lane-waiting`, then one wait for its exit.
 
 ## Laps backlog 58 (2026-11-25: the laps continue from `hiloboost`, the cursor the last desktop lap printed; take them in order)
@@ -1834,6 +1834,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - 2026-11-25: Laps backlog 63 items 1 to 3 done. Item 2: the 1280 px lap from `twinboost` (tworeel, tworeelboost, neighbour, neighbourboost, alldiff, alldiffboost): clean, no change; `audit centre` clean (6 against their controls); printed cursor `alldiffboost`. Laps backlog 64 is next, from `alldiffboost`; the full audit is due after laps 66. The wrapped-pill fix is pushed as `abb81bad`, with the smoke test passed on the merged tree.
+- 2026-11-25: Laps backlog 59 item 2 done: the 1280 px lap from `threecardboost` (repeatroll, repeatrollboost, sicbo, sicboboost, topdie, topdieboost): clean, no change; printed cursor `topdieboost`. Item 3 (a full `audit all` alone) runs next, in the background.
 - 2026-11-25: Laps backlog 63 item 1 done: the 390 px lap from `bellbonusboost` (stardouble, stardoubleboost, rising, risingboost, twin, twinboost): one fault fixed, the wrapped odds pills centred (`css/app.css`, CHANGELOG entry); printed cursor `twinboost`. Item 2 (the 1280 px lap from `twinboost`) is next.
 - 2026-11-25: Laps backlog 59 item 1 done: the 390 px lap from `chuckaluckboost` (baccarat, baccaratboost, horses, horsesboost, threecard, threecardboost): clean, no change; printed cursor `threecardboost`. Item 2 (the 1280 px lap from `threecardboost`) runs next.
 - 2026-11-25: Laps backlog 58 complete: the full `audit all` alone after laps 58 is clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes; DONE exit=0). Laps backlog 59 written from `chuckaluckboost`, the printed cursor of laps 58 item 2.
