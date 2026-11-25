@@ -28,7 +28,9 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch();
   let ok = false;
   try {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    // WIDTH sets the phone width (default 390); the page must not scroll sideways at any width
+    const width = Number(process.env.WIDTH) || 390;
+    const page = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: 2 });
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e.message)));
     await page.goto(base + '#/dig', { waitUntil: 'load' });
@@ -50,6 +52,9 @@ server.listen(0, '127.0.0.1', async () => {
     console.log(`dug cell 13 class: "${revealed}"`);
     const shown = /gd-found|gd-empty/.test(revealed);
     if (!shown) throw new Error('the dug cell shows neither a gem nor an empty mark');
+    const sideways = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    console.log(`width ${width}: sideways scroll ${sideways}px`);
+    if (sideways > 1) throw new Error(`the page scrolls sideways by ${sideways}px at ${width}px`);
     await page.screenshot({ path: out, fullPage: false });
     console.log(`screenshot: ${out}`);
     // --gem: keep digging (up to the twelve digs) until a gem shows, and screenshot the field with the gem uncovered
