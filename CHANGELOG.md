@@ -29,6 +29,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (one rule: `text-wrap: balance` on `.bac-zone-odds`). The games lane's `css/baccarat.css` is unchanged.
 - **Checked:** at 390 px the odds now measure two lines (59 px and 33 px) where the second held only the "1". The phone review lap of six routes (Baccarat, Baccarat Boost, Horse Race Boost, Three Card Poker, Three Card Poker Boost, Sic Bo) found nothing else to change.
 
+## Art lane: the lobby hero's picture stays inside the card at desktop width
+
+- The coin, diamond and ruby in the lobby hero swung far enough left to touch the card's left edge on some frames at 1280 px.
+- Change: `js/hero3d.js`, the diamond and the ruby swing a little less to the left. The orbit is otherwise as it was.
+- Checked: `check-hero-orbit.cjs --border 1280 800 390 320` is clean at all four widths, and four 1280 px runs in a row are clean.
+
 ## Art lane: the blackjack table has no hard edge at its top
 
 - A faint line ran across the top of the blackjack table at phone widths. The warm glow sprites behind the table sat too high and were cut off by the top of the 3D view.
