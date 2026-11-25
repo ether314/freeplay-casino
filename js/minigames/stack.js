@@ -134,6 +134,7 @@ export function mount(root, ctx) {
     cancelAnimationFrame(raf);
     const xp = 10 + Math.min(40, score * 2);
     const r = store.recordArcade(ID, score, xp);
+    store.addLifetime('slabs', score); // lifetime slabs stacked over all rounds
     cue.finish(score > 0);
     if (r.newBest && score > 0) cue.best();
     fr.best.textContent = slabs(r.best);
