@@ -74,7 +74,7 @@ Each item is one cycle and names the check that proves it.
       `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
       `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
       notes as "Cross-lane, for the owners". No screen change without a finding.
-- [ ] **Lifetime Lockpick games finished.** The Progress page says how many Lockpick games have ended over all rounds: "Lockpick: 12 games finished." A lifetime `stats.lockpickGames` counter is added to when a game ends. Check: a seeded `stats.lockpickGames` of 12 shows that line; a new player shows "Lockpick: 0 games finished.".
+- [ ] **Lifetime Stack Tower games finished.** The Progress page says how many Stack Tower games have ended over all rounds: "Stack Tower: 30 games finished." A lifetime `stats.stackGames` counter is added to when a game ends. Check: a seeded `stats.stackGames` of 30 shows that line; a new player shows "Stack Tower: 0 games finished.".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -230,6 +230,7 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Lifetime Lockpick games: "Lockpick: 12 games finished." on the Progress page, from `stats.lockpickGames` (`features.cjs`: lockpickgames)
 - Lifetime Quick Draw games: "Quick Draw: 9 games finished." on the Progress page, from `stats.reactionGames` (`features.cjs`: reactiongames)
 - Lifetime Gem Catch games: "Gem Catch: 20 games finished." on the Progress page, from `stats.catchGames` (`features.cjs`: catchgames)
 - Lifetime Gem Pairs games: "Gem Pairs: 15 games finished." on the Progress page, from `stats.memoryGames` (`features.cjs`: memorygames)
