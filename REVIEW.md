@@ -54,6 +54,7 @@ open for anyone to check later, but they no longer block work.
       totals update as each card lands, and the winning hand glows.
 
 ## Mini-games (features lane)
+- [ ] Lobby hero at 390 px (UI lane): the hero card is 358 x 243 px, and its 3D canvas is only 142 x 81 px, so the coin, diamond and ruby are a small cluster in the top-right corner (about 13% of the card). The art lane kept the picture as it is, because a larger picture needs a taller canvas and a larger card, which moves the welcome text. UI lane: decide whether the hero should give the picture more height on phones.
 - [ ] Dice Roll (`#/dice`, 320 px): the "PAYOUT ON WIN" label wraps onto two lines, so its value sits lower than the MULTIPLIER value in the card beside it. Found by the art lane on 2026-11-24. Games lane: keep the labels to one line at 320 px (a smaller label size, or a shorter label).
 - [ ] Plinko (`#/plinko`, 320 px): the two outer bins (6.08x) run right to the board's edges, with no margin to the rounded corners. Found by the art lane on 2026-11-24. Games lane: inset the bin row by a few pixels at 320 px, so the outer bins sit inside the board.
 - [ ] Chuck-a-luck Boost (`#/chuckaluckboost`, 320 px): the title breaks at its hyphen ("Chuck-a-" and "luck Boost"), and the "2 matches · 2.88:1" pill wraps unevenly under its neighbours. Found by the art lane on 2026-11-24. Games lane: keep the title's words together, and give the pays pills one height.
