@@ -425,7 +425,6 @@ export function mount(root, ctx) {
           h('p', { class: 'muted small pg-reaction-taps', text: `Quick Draw: ${st.stats.taps || 0} ${(st.stats.taps || 0) === 1 ? 'tap' : 'taps'}.` }),
           h('p', { class: 'muted small pg-memory-pairs', text: `Gem Pairs: ${st.stats.pairs || 0} ${(st.stats.pairs || 0) === 1 ? 'pair' : 'pairs'} found.` }),
           h('p', { class: 'muted small pg-dig-gems', text: `Gem Dig: ${st.stats.gems || 0} ${(st.stats.gems || 0) === 1 ? 'gem' : 'gems'} found.` }),
-          h('p', { class: 'muted small pg-echo-rounds', text: `Gem Echo: ${st.stats.echoRounds || 0} ${(st.stats.echoRounds || 0) === 1 ? 'round' : 'rounds'} cleared.` }),
           h('p', { class: 'muted small pg-chests-week', text: chestsWeekLine(st.week.chests || 0) }),
           h('p', { class: 'muted small pg-chest-last', text: lastChestLine(st.chestDay) }),
           h('p', { class: 'muted small pg-chest-xp', text: chestXpText(st.stats.chestXp || 0, st.stats.chests || 0) }),
