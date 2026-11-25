@@ -75,7 +75,8 @@ Each item is one cycle and names the check that proves it.
       `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
       `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
       notes as "Cross-lane, for the owners". No screen change without a finding.
-- [ ] **Lifetime crowns caught in Gem Catch.** The Progress page says how many crowns Gem Catch has given over all rounds: "Gem Catch: 9 crowns caught." A lifetime `stats.crowns` counter (kept across a reset) is added to on each crown caught. Check: a seeded `stats.crowns` of 9 shows that line; a new player shows "Gem Catch: 0 crowns caught.".
+- [ ] **Lifetime slabs stacked in Stack Tower.** The Progress page says how many slabs Stack Tower has stacked over all rounds: "Stack Tower: 120 slabs stacked." A lifetime `stats.slabs` counter (kept across a reset) is added to when a round ends with its score. Check: a seeded `stats.slabs` of 120 shows that line; a new player shows "Stack Tower: 0 slabs stacked.".
+- [ ] **Lifetime perfect games.** The Progress page says how many perfect games (a top score) the mini-games have had: "Perfect games: 2." A lifetime `stats.perfects` counter is added to when Gem Echo, High Striker or Gem Dig reaches its PERFECT score. Check: a seeded `stats.perfects` of 2 shows that line; a new player shows "Perfect games: 0.".
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
@@ -214,6 +215,13 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- Mini-game titles in the display face (two REVIEW items answered, 2026-11-25): `.mg-head h2` now uses `var(--display)`, the face
+  the other game titles use, at the same size (`css/minigames.css`). Checked: `text-overlap` at 320 and 390 px on the lane's routes
+  (0 overlaps), `title-sizes` (two sizes per width, the limit), `title-check` (278 names), `text-widows` (0 on the lane's routes),
+  `features.cjs` (ALL PASSED), and a phone-width screenshot with the font loaded and no sideways scroll. The stat-box item was
+  measured fixed: `arcade-hud.cjs` passes at 320 and 390 px (its positive control reports a deliberate overflow). Both REVIEW boxes
+  stay unticked for a person to confirm by eye.
+- Lifetime crowns in Gem Catch: "Gem Catch: 9 crowns caught." on the Progress page, from `stats.crowns` (`js/minigames/catch.js`). Checked by `features.cjs` (catchcrowns)
 - Lifetime Lockpick cracks: "Lockpick: 3 codes cracked." on the Progress page, from `stats.cracks` (`js/minigames/lockpick.js`). Checked by `features.cjs` (lockpickcracks)
 - Lifetime Quick Draw taps: "Quick Draw: 35 taps." on the Progress page, from `stats.taps` (`js/minigames/reaction.js`). Checked by `features.cjs` (reactiontaps)
 - Lifetime gems found on Gem Dig: "Gem Dig: 12 gems found." on the Progress page, from `stats.gems` (`js/minigames/dig.js`, `addLifetime` in `js/store.js`). Checked by `features.cjs` (diggems)
