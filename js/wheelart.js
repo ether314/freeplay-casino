@@ -77,6 +77,15 @@ export function buildWheelArt(segments) {
       transform: `rotate(${num(angle)} ${num(tx)} ${num(ty)})`, 'font-family': 'system-ui, sans-serif',
     });
     t.textContent = seg.label;
+    if (!wide && span < 10) {
+      // a sliver is narrower than its label, so the label sits on a small dark tag that reads over the neighbouring slices (art lane, 2026-11-25)
+      const w = seg.label.length * size * 0.62 + 5;
+      svg.append(el('rect', {
+        x: num(tx - w / 2), y: num(ty - (size + 4) / 2), width: num(w), height: num(size + 4), rx: 3,
+        fill: 'rgba(20,6,40,0.85)', stroke: '#f1d37e', 'stroke-width': 0.5,
+        transform: `rotate(${num(angle)} ${num(tx)} ${num(ty)})`,
+      }));
+    }
     svg.append(t);
   }
 
