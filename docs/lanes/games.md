@@ -294,6 +294,8 @@ in the lobby and its simulator matches the README.
 
 ## Goal changes
 
+- 2026-11-25 (owner request): make the games more photo-realistic, like the reference recording of a commercial online slot (a glossy 3D grid of gems, a character on the left, a turbo button; frames kept in the owner's upload, not in the repo). Boundaries: the reference is another company's game, so this lane does not copy its characters, logo, layout or name. Photo-real symbols and backdrops are the art lane's files (`tools/assets/`, `assets/symbols-3d/`, `assets/bg-*.svg`); this lane changes only its own screens (`js/games/`) and owns the reel and cell treatment there. First step: none shipped yet; the screen treatment waits for the art lane's render or a decision to apply inline material styling.
+
 - None. The slot type was missing in the first pass; Triple Seven fills it, so the goal is unchanged.
 
 ## Backlog (round after the banner rule)
