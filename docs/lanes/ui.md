@@ -1497,10 +1497,16 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 Superseded 2026-11-25: this block repeats Laps backlog 51 from its first lap (the 390 px lap from `triplepick`, done as `lap152`). Its items are not run; the laps continue in Laps backlog 53, from `threecolor`. Its item 3 names Laps backlog 54, which is not on main.
 
 1. **Review lap at 390 px from `triplepick`.** Check: `shots --after triplepick --count 6 --widths 390 --out <scratchpad>/lap152`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, value past its tile, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap`, and a Range measure of stat values are the first measures). The review cursor moves to the printed cursor.
+## Laps backlog 54 (2026-11-25: the laps continue from `catch`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `catch`.** Check: `shots --after catch --count 6 --widths 390 --out <scratchpad>/lap156`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap` are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due after laps 54: the last full run was after laps 51 (DONE 2026-11-25, clean). Run it in the background with the pid in `.git/lane-waiting`, then one wait for its exit.
+
 ## Laps backlog 52 (2026-11-25: the laps continue from `threecolor`, the cursor the last desktop lap printed; take them in order)
 
 1. **Review lap at 390 px from `threecolor`.** DONE 2026-11-25 (coinpattern, coinpatternboost, firsttail, firsttailboost, threecolorboost, walk): clean. The printed cursor is `walk`. Check: `shots --after threecolor --count 6 --widths 390 --out <scratchpad>/lap152`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, value past its tile, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap`, and a Range measure of stat values are the first measures). The review cursor moves to the printed cursor.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
+2. **Review lap at 1280 px from `walk`.** DONE 2026-11-25 (walkboost, wheel, whack, stack, reaction, catch): clean. The printed cursor is `catch`. Check: Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
 3. **The full `audit all` is not in this block.** It is Laps backlog 54, item 3 (due after laps 54), so it is not run twice.
 
 ## Laps backlog 51 (2026-11-25: the laps continue from `triplepick`, the cursor the last desktop lap printed; take them in order)
@@ -1719,6 +1725,7 @@ Superseded 2026-11-25: this block repeats Laps backlog 51 from its first lap (th
 
 ## Log (one line per pass)
 
+- 2026-11-25: The threecolor block's item 2 done: the 1280 px lap from `walk` (walkboost, wheel, whack, stack, reaction, catch): clean, no change; printed cursor `catch`. Laps backlog 54 written from `catch`; its item 3 is the full audit the threecolor block names.
 - 2026-11-25: The threecolor laps block (named 52 by another session on main; it cites Laps backlog 54 for its full audit): item 1 done, the 390 px lap from `threecolor` (coinpattern, coinpatternboost, firsttail, firsttailboost, threecolorboost, walk): clean, no change; printed cursor `walk`. The 1280 px lap from `walk` was taken after it (walkboost, wheel, whack, stack, reaction, catch); the sheet is in the scratchpad, desk53. My duplicate block 53 was removed.
 - 2026-11-25: Block bookkeeping: Laps backlog 51's items are marked DONE in the block (its log lines already said so); Laps backlog 52 repeated 51 from `triplepick` and is marked superseded; Laps backlog 53 starts from `threecolor`, the printed cursor. Laps backlog 54 (named by 52's item 3) is not on main.
 - 2026-11-25: full `audit all` alone after laps 51 (background, one wait; the notice read "completed", exit 0): ALL clean (layout 278, contrast 560, keyboard 279, arcade HUD 9 routes; DONE exit=0). Laps backlog 52 is next, from `threecolor`; the full audit is due after laps 54. Correction: the laps 52 block was first written from `triplepick`, the cursor of laps 51, not the one after it. Two sessions ran laps 51 items 1 and 2 at once (commits 697e606e and 518dda73 from claude/wonderful-planck-r6l76f, and this session's runs), with the same results. Read the newest log line before a lap, so a pass is not run twice.
