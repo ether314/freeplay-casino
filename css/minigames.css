@@ -969,6 +969,10 @@
   text-wrap: pretty; /* no single word alone on the last line (text-widows) */
   font-weight: 700;
   color: #ffe28a;
+  /* the stage picture (a striped awning) sat behind this line, and yellow text on it was hard to read: a dark band behind the text */
+  background: rgba(14, 6, 24, 0.82);
+  border-radius: 8px;
+  padding: 4px 10px;
 }
 .hs-wrap {
   display: flex;

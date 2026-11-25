@@ -2267,7 +2267,7 @@ const scenarios = {
   },
 
   async hudcounts(t) {
-    // Dig's and Lockpick's Time stat names what is left: after one dig, "11 digs left"; after one guess, "9 guesses left".
+    // Dig's and Lockpick's Time stat is the count left under its label: after one dig, "11"; after one guess, "9".
     const dig = await t.page();
     await open(dig, t.base, '#/dig');
     t.check('the dig game starts with 12 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '12', await dig.locator('.mg-time').textContent());
@@ -2281,7 +2281,36 @@ const scenarios = {
     await lock.locator('.mg-overlay button', { hasText: 'Start' }).click();
     await lock.locator('.lp-try').click();
     await lock.waitForTimeout(150);
-    t.check('after one guess the Time stat reads 9 guesses left', ((await lock.locator('.mg-time').textContent()) || '').trim() === '9 guesses left', await lock.locator('.mg-time').textContent());
+    t.check('after one guess the Time stat reads 9 under Guesses', ((await lock.locator('.mg-time').textContent()) || '').trim() === '9', await lock.locator('.mg-time').textContent());
+  },
+
+  async hudingame(t) {
+    // Every mini-game's stat values fit their boxes once the game has started, at 320 and 390 px. The arcade-hud tool measures
+    // before Start, so a value that only appears in play (Lockpick's guesses) needs this check.
+    const games = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
+    for (const width of [320, 390]) {
+      for (const g of games) {
+        const page = await t.page({ width });
+        await open(page, t.base, '#/' + g);
+        const start = page.locator('.mg-overlay button', { hasText: 'Start' });
+        if ((await start.count()) > 0) await start.first().click();
+        await page.waitForTimeout(400);
+        const over = await page.evaluate(() =>
+          Array.from(document.querySelectorAll('.mg-stat'))
+            .map((box) => {
+              const strong = box.querySelector('strong');
+              if (!strong) return null;
+              const b = box.getBoundingClientRect();
+              const r = document.createRange();
+              r.selectNodeContents(strong);
+              const text = r.getBoundingClientRect();
+              return { label: (box.querySelector('span')?.textContent || '').trim(), value: strong.textContent.trim(), px: Math.round(text.right - (b.right - 2)) };
+            })
+            .filter((row) => row && row.px > 0),
+        );
+        t.check(`${g} at ${width} px: every stat value fits its box in play`, over.length === 0, JSON.stringify(over));
+      }
+    }
   },
 
   async stackperfect(t) {
@@ -2534,7 +2563,7 @@ server.listen(0, '127.0.0.1', async () => {
           scratch,
           check: (label, ok, detail = '') => checks.push(ok ? `PASS ${label}` : `FAIL ${label}${detail ? ' :: ' + detail : ''}`),
           page: async (o = {}) => {
-            const ctx = await browser.newContext({ viewport: o.phone ? { width: 390, height: 844 } : { width: 1280, height: 900 }, hasTouch: !!o.touch, isMobile: !!o.touch });
+            const ctx = await browser.newContext({ viewport: o.width ? { width: o.width, height: 844 } : o.phone ? { width: 390, height: 844 } : { width: 1280, height: 900 }, hasTouch: !!o.touch, isMobile: !!o.touch });
             contexts.push(ctx);
             if (o.seed || o.rawSeed) {
               await ctx.addInitScript(([k, s, raw]) => { // seed once, before the app loads; later loads keep what the app saved
