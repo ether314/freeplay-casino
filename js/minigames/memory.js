@@ -115,6 +115,7 @@ export function mount(root, ctx) {
 
   function finish() {
     running = false;
+    store.addLifetime('memoryGames', 1); // lifetime Gem Pairs games finished
     const score = scoreFor(attempts);
     const xp = 10 + Math.min(40, Math.floor(score / 5));
     const r = store.recordArcade(ID, score, xp);
