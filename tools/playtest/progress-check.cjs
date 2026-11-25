@@ -950,6 +950,26 @@ async function main() {
     JSON.stringify({ tapsAtStart, taps: tapper.getState().stats.taps, tapsReloaded, receiver: tapsReceiver.getState().stats.taps }),
   );
 
+  // 43. Gem Dig's fields: the hard field is 7 by 7 with five gems and twenty digs, worth 150 (on screen only once the audit
+  // allows); the classic field, which players get, is unchanged.
+  const digField = await import(pathToFileURL(path.join(JS, 'minigames', 'dig-field.js')).href);
+  const { FIELDS, FIELD_NAME, digScore, fieldPerfect, placeGemsIn } = digField;
+  const hardRules =
+    FIELDS.hard.size === 7 &&
+    FIELDS.hard.gems === 5 &&
+    FIELDS.hard.digs === 20 &&
+    fieldPerfect(FIELDS.hard) === 150 &&
+    digScore(5) === 150 &&
+    digScore(0) === 0;
+  const classicRules = FIELD_NAME === 'classic' && FIELDS.classic.size === 5 && FIELDS.classic.gems === 3 && fieldPerfect(FIELDS.classic) === 90;
+  const hardGems = [...placeGemsIn(FIELDS.hard, rng(2026))];
+  const hardPlaced = hardGems.length === 5 && new Set(hardGems).size === 5 && hardGems.every((c) => Number.isInteger(c) && c >= 0 && c < 49);
+  check(
+    'Gem Dig: the hard field is 7 by 7 with five gems and twenty digs, worth 150; the classic field stays on screen',
+    hardRules && classicRules && hardPlaced,
+    JSON.stringify({ hardPerfect: fieldPerfect(FIELDS.hard), classicPerfect: fieldPerfect(FIELDS.classic), hardGems, FIELD_NAME }),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }

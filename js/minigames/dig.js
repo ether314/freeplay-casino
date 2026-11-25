@@ -5,24 +5,23 @@ import * as store from '../store.js';
 import { h } from '../ui.js';
 import { frame, bestLabel } from './frame.js';
 import * as cue from './cue.js';
+import { FIELDS, FIELD_NAME, digScore, fieldPerfect, placeGemsIn } from './dig-field.js';
 
 const ID = 'dig';
-const SIZE = 5;
+// The field's size, gems and digs come from dig-field.js (the classic field is on screen; the hard field waits for the audit).
+const FIELD = FIELDS[FIELD_NAME];
+const SIZE = FIELD.size;
 const CELLS = SIZE * SIZE;
-const GEMS = 3;
-const DIGS = 12;
-const GEM_POINTS = 30;
+const GEMS = FIELD.gems;
+const DIGS = FIELD.digs;
 
-/** Points for finding `found` gems. */
-export const digScore = (found) => found * GEM_POINTS;
-/** The most a game can score: all three gems. */
-export const PERFECT = digScore(GEMS);
+export { digScore };
+/** The most a game can score: every gem in the field found. */
+export const PERFECT = fieldPerfect(FIELD);
 
-/** Three different cells, chosen at random. */
+/** The gems of the field on screen, at random. */
 export function placeGems(rand = Math.random) {
-  const gems = new Set();
-  while (gems.size < GEMS) gems.add(Math.floor(rand() * CELLS));
-  return gems;
+  return placeGemsIn(FIELD, rand);
 }
 
 export function mount(root, ctx) {
