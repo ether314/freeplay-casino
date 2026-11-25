@@ -1178,6 +1178,17 @@ const scenarios = {
     t.check('a new player has none', ((await fresh.locator('.pg-perfects').textContent()) || '').trim() === 'Perfect games: 0.');
   },
 
+  async lockpickguesses(t) {
+    // The Progress page counts Lockpick guesses over all rounds: seeded 40 shows "Lockpick: 40 guesses made."
+    const page = await t.page({ seed: { stats: { guesses: 40 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-guesses').textContent()) || '').trim();
+    t.check('forty lifetime guesses show on the Progress page', line === 'Lockpick: 40 guesses made.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has made none', ((await fresh.locator('.pg-guesses').textContent()) || '').trim() === 'Lockpick: 0 guesses made.');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
