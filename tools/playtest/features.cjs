@@ -1123,6 +1123,17 @@ const scenarios = {
     t.check('a new player has matched none', ((await fresh.locator('.pg-memory-pairs').textContent()) || '').trim() === 'Gem Pairs: 0 pairs found.');
   },
 
+  async reactiontaps(t) {
+    // The Progress page counts Quick Draw's timed taps over all rounds: seeded 35 shows "Quick Draw: 35 taps."
+    const page = await t.page({ seed: { stats: { taps: 35 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-reaction-taps').textContent()) || '').trim();
+    t.check('thirty-five lifetime taps show on the Progress page', line === 'Quick Draw: 35 taps.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has tapped none', ((await fresh.locator('.pg-reaction-taps').textContent()) || '').trim() === 'Quick Draw: 0 taps.');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
