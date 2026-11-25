@@ -1705,6 +1705,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Log (one line per pass)
 
+- 2026-11-25: Laps backlog 51 item 2 done: the 1280 px lap from `pickcolor` (pickcolorboost, plus3, plus3boost, rps, rpsboost, threecolor): clean, no change; printed cursor `threecolor`. Item 3 (a full `audit all` alone, in the background) runs next.
 - 2026-11-25: Laps backlog 51 item 1 done: the 390 px lap from `triplepick` (pickcolor, pickrank, pickrankboost, picksuit, picksuitboost, triplepickboost): clean, no change; printed cursor `pickcolor`. Item 2 (the 1280 px lap from `pickcolor`) runs next.
 - 2026-11-25: Laps backlog 50 item 2 done: the 1280 px lap from `acehuntboost` (doublepick, doublepickboost, eitherbigboost, hightotalboost, nosixboost, triplepick): clean, no change; printed cursor `triplepick`.
 - 2026-11-25: Laps backlog 50 items 1 and 2 done: the 390 px lap from `justonebigboost` (anypairboost, topcardboost, fivefacesboost, bothlowboost, bothhighboost, acehuntboost) and the 1280 px lap from `acehuntboost` (hightotalboost, nosixboost, eitherbigboost, doublepick, doublepickboost, triplepick): clean, no change; `audit centre` clean on the six at 1280 px; printed cursor `triplepick`. Laps backlog 51 is next, from `triplepick`; its item 3 is the full `audit all`, due now.
