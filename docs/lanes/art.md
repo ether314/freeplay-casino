@@ -321,6 +321,8 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 - Main now serves the machine pictures as WebP (another lane converted them and rewrote the CSS url() to .webp). The machine check reads either format, matching the basename with a dot, and fetches gemrush-frame.webp.
 - A stray file may sit at the filesystem root, /machine-run10.log, from a shell redirect with an unset variable. Removing it was refused by the safety check, so a person should delete it.
 
+- Guard `weight`, checked again 2026-11-25 (`node tools/assets/weight.cjs --json blackjack`): the blackjack first load is 1,149,678 bytes in 461 requests: JavaScript 611,235, the vendor three.js bundle 421,591 (`/assets/vendor/three/three.core.js` alone is 291,505), fonts 41,060, CSS 73,899, and art 1,311. So no art change can clear the budget. The overrun is the games and ui lanes' static imports in `js/main.js` and the vendor bundle, which is not the art lane's to change. Stays blocked until `lazy-games.py` is applied (see the open queue).
+
 ## Asset index
 
 Every generator in `tools/assets/` and the files it writes. Regenerating is deterministic (seeded) for the plain-Python ones.
