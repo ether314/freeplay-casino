@@ -75,14 +75,14 @@ async function playOne(browser, base, id) {
   await page.waitForTimeout(700);
   let actions = 0; // round buttons really pressed; a route with none was not driven, so silence there proves nothing
   for (let round = 0; round < 6; round++) {
-    await page.locator('.chip.c500').first().click({ timeout: 1500 }).catch(() => {});
+    await page.locator('.chip.c500').first().evaluate((el) => el.click()).catch(() => {});
     // some games bet with amount buttons (₿5, $1) instead of chips; press one, so the round can be dealt or drawn
     const amount = page.locator('#main button:not([disabled])', { hasText: /^\s*[₿$]\d+\s*$/ }).first();
-    if (await amount.isVisible({ timeout: 200 }).catch(() => false)) await amount.click({ timeout: 800 }).catch(() => {});
-    if (id === 'keno') await page.locator('button', { hasText: 'Quick pick' }).first().click({ timeout: 1500 }).catch(() => {});
+    if (await amount.isVisible({ timeout: 200 }).catch(() => false)) await amount.evaluate((el) => el.click()).catch(() => {});
+    if (id === 'keno') await page.locator('button', { hasText: 'Quick pick' }).first().evaluate((el) => el.click()).catch(() => {});
     // Four Faces needs four faces picked before the roll (item 194: it had one, so the roll never ran); the four faces are the same each round
     if (id === 'fourfacesboost' || id === 'fourfaces') {
-      // dispatched in the page (item 195): a Playwright click can time out under load and leave the round unstarted
+      // clicks are dispatched in the page (items 195 and 197): a Playwright click can time out under load and leave the round unstarted
       for (const face of ['⚀', '⚁', '⚂', '⚃']) await page.locator('#main button', { hasText: face }).first().evaluate((el) => el.click()).catch(() => {});
     }
     for (const label of ACTIONS) {
@@ -94,12 +94,12 @@ async function playOne(browser, base, id) {
         break;
       }
     }
-    if (id === 'mines') for (let c = 0; c < 4; c++) await page.locator('.mn-cell:not([disabled])').nth(c).click({ timeout: 800 }).catch(() => {});
+    if (id === 'mines') for (let c = 0; c < 4; c++) await page.locator('.mn-cell:not([disabled])').nth(c).evaluate((el) => el.click()).catch(() => {});
     // arcade games with their own steps: stack drops on Space or a tap on its board; memory turns over two tiles a round;
     // lottery's six picks draw by themselves after a moment
     if (id === 'stack') {
       await page.keyboard.press('Space').catch(() => {});
-      await page.locator('.mg-board').first().click({ timeout: 800 }).catch(() => {});
+      await page.locator('.mg-board').first().evaluate((el) => el.click()).catch(() => {});
     }
     // coin pusher pays only when the plate pushes three coins at once, so drop several a round
     // Bingo: call balls until a line completes (about 45 calls, item 196); each call is a dispatched click, so the round is quick
@@ -116,7 +116,7 @@ async function playOne(browser, base, id) {
       await page.locator('#main button.ew-pick').first().evaluate((el) => el.click()).catch(() => {});
       await page.waitForTimeout(150);
     }
-    if (id === 'coinpusher') for (let c = 0; c < 8; c++) await page.locator('#main button', { hasText: 'Drop a coin' }).first().click({ timeout: 300 }).catch(() => {});
+    if (id === 'coinpusher') for (let c = 0; c < 8; c++) await page.locator('#main button', { hasText: 'Drop a coin' }).first().evaluate((el) => el.click()).catch(() => {});
     if (id === 'memory') {
       // flip a pair: the face of each card is the img in its front; take two face-down cards that show the same picture,
       // by their absolute index among all the cards (the face-down list shrinks as cards turn over)
@@ -125,12 +125,12 @@ async function playOne(browser, base, id) {
       for (let i = 0; i < cards.length && !pair; i++) for (let j = i + 1; j < cards.length && !pair; j++) if (cards[i].down && cards[j].down && cards[i].src && cards[i].src === cards[j].src) pair = [i, j];
       for (const k of pair || [cards.findIndex((c) => c.down), cards.findIndex((c, i) => c.down && i > 0)]) {
         if (k < 0) continue;
-        await page.locator('#main button.gp-card').nth(k).click({ timeout: 800 }).catch(() => {});
+        await page.locator('#main button.gp-card').nth(k).evaluate((el) => el.click()).catch(() => {});
         await page.waitForTimeout(150);
       }
     }
     if (id === 'lottery' && round === 0) {
-      for (let n = 1; n <= 6; n++) await page.locator('#main button', { hasText: new RegExp('^' + n + '$') }).first().click({ timeout: 800 }).catch(() => {});
+      for (let n = 1; n <= 6; n++) await page.locator('#main button', { hasText: new RegExp('^' + n + '$') }).first().evaluate((el) => el.click()).catch(() => {});
       await page.waitForTimeout(2500);
     }
     // multi-step games need a pick before the round can resolve, so press up to two other enabled controls in the game view
@@ -143,15 +143,15 @@ async function playOne(browser, base, id) {
     }
     // gemswap: press Hint and swap the two cells it shows, a valid match; marbles: back a marble before the race starts
     if (id === 'gemswap') {
-      await page.locator('#main button', { hasText: /^\s*Hint\s*$/ }).first().click({ timeout: 800 }).catch(() => {});
+      await page.locator('#main button', { hasText: /^\s*Hint\s*$/ }).first().evaluate((el) => el.click()).catch(() => {});
       await page.waitForTimeout(150);
       const hinted = await page.$$eval('#main button.gw-cell', (els) => els.map((b, k) => (b.classList.contains('hint') ? k : -1)).filter((k) => k >= 0));
       for (const k of hinted.slice(0, 2)) {
-        await page.locator('#main button.gw-cell').nth(k).click({ timeout: 800 }).catch(() => {});
+        await page.locator('#main button.gw-cell').nth(k).evaluate((el) => el.click()).catch(() => {});
         await page.waitForTimeout(250);
       }
     }
-    if (id === 'marbles') await page.locator('#main button.mb-pick').nth(round % 5).click({ timeout: 800 }).catch(() => {});
+    if (id === 'marbles') await page.locator('#main button.mb-pick').nth(round % 5).evaluate((el) => el.click()).catch(() => {});
     await page.waitForTimeout(id === 'slots' || id === 'slotsboost' || id === 'vaultboost' || id === 'vaultrush' || id === 'blackjack' ? 2500 : id === 'marbles' ? 6000 : 1500);
   }
   const logs = await page.evaluate(() => ({ sounds: window.__sfxLog.map((c) => c.name), glows: window.__glowLog }));
