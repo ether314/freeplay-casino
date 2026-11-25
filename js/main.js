@@ -104,6 +104,8 @@ import * as pickboxBoost from './games/pickbox-boost.js';
 import * as twodice from './games/twodice.js';
 import * as lucky5 from './games/lucky5.js';
 import * as tripleBoost from './games/triple-boost.js';
+import * as nudge from './games/nudge.js';
+import * as nudgeBoost from './games/nudge-boost.js';
 import * as reddog from './games/reddog.js';
 import * as reddogBoost from './games/reddog-boost.js';
 import * as smallDoubles from './games/smalldoubles.js';
@@ -363,6 +365,8 @@ const GAMES = [
   { id: 'twodice', name: 'Two Dice Total', cat: 'table', blurb: 'Pick the total of two dice · about 96% return', mod: twodice, art: lobby.artTwoDice },
   { id: 'lucky5', name: 'Lucky Five', cat: 'slots', blurb: 'Five reels · three lines · 96.19% return', mod: lucky5, art: lobby.artLucky5 },
   { id: 'tripleboost', name: 'Triple Seven Boost', cat: 'bonus', blurb: 'Player-favored · three reels · 102% return', mod: tripleBoost, art: lobby.artTriple },
+  { id: 'nudge', name: 'Nudge Reels', cat: 'slots', blurb: 'Three reels · one line · nudge a near miss · 96% return', mod: nudge, art: lobby.artTriple },
+  { id: 'nudgeboost', name: 'Nudge Reels Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · nudge a near miss · 102% return', mod: nudgeBoost, art: lobby.artTriple },
   { id: 'reddog', name: 'Red Dog', cat: 'table', blurb: 'Two cards, then a spread · 96% return', mod: reddog, art: lobby.artRedDog },
   { id: 'reddogboost', name: 'Red Dog Boost', cat: 'bonus', blurb: 'Player-favored · two-card spread · 102% return', mod: reddogBoost, art: lobby.artRedDog },
   { id: 'sixsymbols', name: 'Six Symbols', cat: 'table', blurb: 'Three dice · six symbols · 96.13% return', mod: sixSymbols, art: lobby.artSixSymbols },
@@ -622,6 +626,8 @@ TRACK_FOR.pickboxboost = 'vault';
 TRACK_FOR.twodice = 'lounge';
 TRACK_FOR.lucky5 = 'gem';
 TRACK_FOR.tripleboost = 'gem';
+TRACK_FOR.nudge = 'gem';
+TRACK_FOR.nudgeboost = 'gem';
 TRACK_FOR.reddog = 'lounge';
 TRACK_FOR.reddogboost = 'lounge';
 TRACK_FOR.sixsymbols = 'lounge';
