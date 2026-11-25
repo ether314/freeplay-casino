@@ -34,6 +34,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (one rule: `text-wrap: balance` on `.bac-zone-odds`). The games lane's `css/baccarat.css` is unchanged.
 - **Checked:** at 390 px the odds now measure two lines (59 px and 33 px) where the second held only the "1". The phone review lap of six routes (Baccarat, Baccarat Boost, Horse Race Boost, Three Card Poker, Three Card Poker Boost, Sic Bo) found nothing else to change.
 
+## Art lane: the lobby hero's ruby shows as a red gem at phone width
+
+- At 320 px the ruby in the lobby hero was about 12 px and dark red on the maroon card, so it was nearly lost.
+- Change: `js/hero3d.js` gives the ruby a red glow of its own. Its size, orbit and the card are unchanged.
+- Checked: `check-hero-orbit.cjs --border 320 390 1280` is clean (0 frames touching an edge); six frames at 320 px show the ruby as a red spark (`tools/playtest/hero-frames.cjs`); one frame at 1280 px shows it as a saturated red gem.
+
 ## Art lane: the lobby hero's picture stays inside the card at desktop width
 
 - The coin, diamond and ruby in the lobby hero swung far enough left to touch the card's left edge on some frames at 1280 px.
