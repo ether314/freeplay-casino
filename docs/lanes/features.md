@@ -67,7 +67,7 @@ specifics:
 Each item is one cycle and names the check that proves it.
 
 
-- [ ] **Hard field: the screen.** The rules are shipped (`js/minigames/dig-field.js`, check 43: 7×7, five gems, twenty digs, 150). What is left is the screen, and it waits for two things: the layout audit, and the tap-target decision in Decisions (a 7×7 grid is too small to tap on a phone). Switching `FIELD_NAME` to `hard` is the one line that puts it on screen, once both are done.
+- [ ] **Hard field: the screen.** The rules are shipped (`js/minigames/dig-field.js`, check 43: 7×7, five gems, twenty digs, 150). The layout audit ran clean on 2026-11-25. What is left is the owner's decision on one best key for two field sizes, and then the tablet-width grid. Switching `FIELD_NAME` to `hard` is the one line that puts it on screen, once both are done.
 - [ ] **Layout sweep for this lane's screens (recurring).** With the audit refused, run the separate layout tools on the lane's
       routes: `tools/ui/text-widows.cjs` (no one-word last line on `strike`), `tools/playtest/text-overlap.cjs --width=320` and
       `--width=390` on `whack stack memory reaction catch echo strike lockpick dig arcade progress` (0 overlaps), and
@@ -160,6 +160,7 @@ Each item is one cycle and names the check that proves it.
 
 ## Blocked
 
+- 2026-11-25, the layout audit ran in this session and is clean: `node tools/ui/audit.cjs --report <scratchpad file>` exits 0, "AUDIT: clean (280 game screens and the lobby)". The audit is no longer what blocks Hard field. What blocks it now is the owner's decision on one best key for two field sizes (see the bullet below). The audit should be run again before any screen change that follows it.
 - Hard field on wider screens (2026-11-25): a 7 by 7 field only where the grid is at least 344 px wide would give one game two perfect scores (90 on a phone, 150 on a tablet) under one best key (`arcade.best.dig`), and the arcade's "Perfect score" line and best label would mean two things. Recommendation for the owner: either keep the hard field off, or make it its own arcade game with its own best key, which is a games-lane decision too. Parked until the owner picks; the rules stay in `dig-field.js`, checked by `progress-check.cjs` 43.
 - 2026-11-25, what is next: the backlog holds Hard field (blocked on the full layout audit) and the two recurring runs (the layout
   sweep and the whole-lobby smoke, the latter due a few hours after its last run). The first step for any session that can run
