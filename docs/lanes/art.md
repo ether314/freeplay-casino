@@ -269,9 +269,15 @@ there are fewer, add concrete ones before starting work.
 - [ ] Listen and look (person only, in `REVIEW.md`): the sounds and the five tunes, the plaque and the velvet on a bright screen. Not ticked by the lane.
 
 Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bezel, spin button and velvet reel window, GIMP polish and glass, five tunes, ten sounds, a dozen motion effects, anticipation and the coin flight (`tools/playtest/gem-rush-machine.cjs`).
-## Paused (2026-11-24, by the owner: pause until after reset)
+## Resumed (2026-11-25): the pause ended, and the restart is automatic now
 
-- Shipped this session: the tile fixes (Roll and Flip, Six Again: one die; Two From the Bag: six balls, two red), the lazy-art waits in `tile-art.cjs` and `dice-counts.cjs`, the Chuck-a-Luck Boost known entry, and the merged-tree checks: `tile-art.cjs` exit 0 at 320 and 390 px (0 findings on 276 tiles), `dice-counts.cjs` exit 0, the contrast audit clean across 556 screens.
+- five-hour figure: not visible to this session; weekly figure: not visible. The owner asked to continue after the reset, and the UI lane had already removed `.claude/USAGE-PAUSE` from `main` (`22e4ab7a`, "owner said keep going"), so this run resumes from the lane notes.
+- Shipped this run: the Stop hook (`tools/lane-keepalive.sh`) now resumes a lane on its own once the `reset:` time in `.claude/USAGE-PAUSE` has passed. A pause with `reset: unknown`, or no reset line, holds until the file is removed; the off switch still wins. `docs/lanes/README.md` (the usage pause steps) says so. Checked with fixtures: a future reset holds, a passed reset resumes (valid JSON), unknown and missing resets hold, and `.claude/STOP` wins over a passed reset.
+- Standing newest-game tile review: no game ids have been added to `main` since `f43766fc`, so nothing to read this pass.
+
+## Paused history (2026-11-24, by the owner: pause until after reset)
+
+- Shipped then: the tile fixes (Roll and Flip, Six Again: one die; Two From the Bag: six balls, two red), the lazy-art waits in `tile-art.cjs` and `dice-counts.cjs`, the Chuck-a-Luck Boost known entry, and the merged-tree checks: `tile-art.cjs` exit 0 at 320 and 390 px (0 findings on 276 tiles), `dice-counts.cjs` exit 0, the contrast audit clean across 556 screens.
 - Next, when the pause ends: (1) the lazy-loading item if the ui or games lane has applied `lazy-games.py`; (2) the standing newest-game tile review from the last pass (`11562fd`, then the current `main`); (3) the person checks in `REVIEW.md`; (4) the blocked phone crystal tips, waiting on a ui-lane decision.
 - In flight: nothing. The merge with `main` is committed; the ship step had not yet run.
 
