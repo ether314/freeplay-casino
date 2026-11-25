@@ -15,7 +15,11 @@ const FORCE = { roulette: 1, slots: 36, crash: 999999999, keno: 0, dice: 0, coin
 // the face-picking games need a varying draw, or their loop never ends (as the experiments found): the first five draws are 36 (a win),
 // then the draws cycle through 0 to 15
 const CYCLE = ['gemhd', 'vaultrush', 'vaultboost'];
+// the seven sin machines (item 201): each is forced to a seal-only win, through the randInt queue as sealforce.cjs does, and
+// its seal must ring the chime with the sin's own index (its place in SINS)
+const SEAL_ROUTES = ['pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust'];
 const WIN_SOUNDS = ['win', 'big', 'coins', 'cashout', 'chime', 'bonus'];
+const SEAL_WAIT_MS = 5000; // a sin's reels take about 4.5 seconds to stop
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
@@ -95,6 +99,32 @@ const DRIVE = {
     await page.waitForTimeout(500);
     await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim().startsWith('Higher'))?.click());
   },
+  // a sin: unlock every achievement (so no achievement chime, which is the same chime, is mistaken for the seal), then spin a seal-only grid
+  seal: async (page) => {
+    await page.evaluate(async () => {
+      const S = await import('/js/store.js');
+      const { ACHIEVEMENTS } = await import('/js/features/achievements.js');
+      for (const a of ACHIEVEMENTS) S.unlockAchievement(a.id, 0);
+      await new Promise((r) => setTimeout(r, 2000));
+      window.__sounds = []; window.__soundArgs = [];
+    });
+    const stops = await page.evaluate(async () => {
+      const M = await import('/js/games/slots-math.js');
+      let seed = 7;
+      const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x80000000;
+      for (let t = 0; t < 400000; t++) {
+        const st = [0, 1, 2, 3, 4].map(() => Math.floor(rnd() * M.STRIP_LENGTH));
+        const grid = M.gridAt(st);
+        if (grid.flat().filter((x) => x === 'star').length < 3) continue;
+        const res = M.evaluate(grid, 100);
+        const wins = res.wins ?? res.lines ?? [];
+        if (wins.length && wins.every((w) => w.type === 'scatter')) return st;
+      }
+      return null;
+    });
+    if (!stops) return;
+    await page.evaluate((st) => { window.__stopQueue = st.slice(); document.querySelector('.btn-spin')?.click(); }, stops);
+  },
   keno: async (page) => {
     await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Quick pick')?.click());
     await page.waitForTimeout(150);
@@ -104,13 +134,15 @@ const DRIVE = {
   },
 };
 
+for (const id of SEAL_ROUTES) DRIVE[id] = DRIVE.seal;
+
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const report = { routes: {}, errors: [] };
   try {
     // FORCEWIN_CASES='[["wheel",0]]' runs chosen routes with chosen forced values (for trying a value); the default is the pass
-    const cases = process.env.FORCEWIN_CASES ? JSON.parse(process.env.FORCEWIN_CASES) : [...Object.entries(FORCE), ...CYCLE.map((r) => [r, 'cycle'])];
+    const cases = process.env.FORCEWIN_CASES ? JSON.parse(process.env.FORCEWIN_CASES) : [...Object.entries(FORCE), ...CYCLE.map((r) => [r, 'cycle']), ...SEAL_ROUTES.map((r) => [r, 'seal'])];
     for (const [route, value] of cases) {
       const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });
       // the forcing applies to this route only: the init script checks the hash of the page it runs in
@@ -118,7 +150,15 @@ server.listen(0, '127.0.0.1', async () => {
         if (location.hash !== '#/' + route) return;
         // the draws count from each spin (window.__draws, reset by the driver before it presses Spin), not from page load
         window.__draws = 0;
+        window.__stopQueue = [];
+        const real = crypto.getRandomValues.bind(crypto);
         crypto.getRandomValues = (buf) => {
+          if (value === 'seal') {
+            // the sin machines: the queue gives each reel's stop in order (sealforce.cjs)
+            const q = window.__stopQueue;
+            if (q.length && buf instanceof Uint32Array && buf.length === 1) { buf[0] = q.shift(); return buf; }
+            return real(buf);
+          }
           const draws = window.__draws;
           if (value === 'cycle') buf.fill(draws < 5 ? 36 : (draws - 5) % 16);
           else if (value === 'hilo') buf.fill(draws === 0 ? 6 : draws === 2 ? 12 : 0); // the first card a 7, the next a King: higher wins, with a payout above a quiet win
@@ -135,7 +175,8 @@ server.listen(0, '127.0.0.1', async () => {
         const A = await import('/js/audio.js');
         window.__sounds = [];
         window.__glow = false;
-        A.onSfx((name) => window.__sounds.push(name));
+        window.__soundArgs = [];
+        A.onSfx((name, arg) => { window.__sounds.push(name); window.__soundArgs.push(arg); });
         new MutationObserver(() => { if (document.querySelector('.fx-win')) window.__glow = true; })
           .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
       });
@@ -144,12 +185,15 @@ server.listen(0, '127.0.0.1', async () => {
       for (let k = 0; k < spins; k++) {
         await page.evaluate(() => { window.__draws = 0; });
         await DRIVE[route](page);
-        await page.waitForTimeout(route === 'roulette' || route === 'wheel' ? 9000 : 4000); // the roulette and Wheel Spin wheels take longer to stop
+        // the roulette and Wheel Spin wheels take longer to stop; a sin's reels about 4.5 seconds
+        await page.waitForTimeout(route === 'roulette' || route === 'wheel' ? 9000 : SEAL_ROUTES.includes(route) ? SEAL_WAIT_MS : 4000);
         if (await page.evaluate(() => !!document.querySelector('.fx-win') || window.__glow)) break;
       }
-      const seen = await page.evaluate(() => ({ glow: window.__glow || !!document.querySelector('.fx-win'), sounds: window.__sounds.slice() }));
+      const seen = await page.evaluate(() => ({ glow: window.__glow || !!document.querySelector('.fx-win'), sounds: window.__sounds.slice(), args: window.__soundArgs.slice() }));
       const winSound = seen.sounds.some((n) => WIN_SOUNDS.includes(n));
-      report.routes[`${route}:${value}`] = { value, glow: seen.glow, winSound, sounds: [...new Set(seen.sounds)], ok: seen.glow && winSound };
+      // a sin's win must ring the chime with its own index (its place in SEAL_ROUTES, which is the order of SINS)
+      const sealOk = !SEAL_ROUTES.includes(route) || seen.sounds.some((n, i) => n === 'chime' && seen.args[i] === SEAL_ROUTES.indexOf(route));
+      report.routes[`${route}:${value}`] = { value, glow: seen.glow, winSound, sealOk, sounds: [...new Set(seen.sounds)], ok: seen.glow && winSound && sealOk };
       await context.close();
     }
     report.ok = Object.values(report.routes).every((r) => r.ok) && report.errors.length === 0;
