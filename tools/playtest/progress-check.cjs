@@ -950,6 +950,41 @@ async function main() {
     JSON.stringify({ tapsAtStart, taps: tapper.getState().stats.taps, tapsReloaded, receiver: tapsReceiver.getState().stats.taps }),
   );
 
+  // 43. Gem Dig's fields: the hard field is 7 by 7 with five gems and twenty digs, worth 150 (on screen only once the audit
+  // allows); the classic field, which players get, is unchanged.
+  const digField = await import(pathToFileURL(path.join(JS, 'minigames', 'dig-field.js')).href);
+  const { FIELDS, FIELD_NAME, digScore, fieldPerfect, placeGemsIn } = digField;
+  const hardRules =
+    FIELDS.hard.size === 7 &&
+    FIELDS.hard.gems === 5 &&
+    FIELDS.hard.digs === 20 &&
+    fieldPerfect(FIELDS.hard) === 150 &&
+    digScore(5) === 150 &&
+    digScore(0) === 0;
+  const classicRules = FIELD_NAME === 'classic' && FIELDS.classic.size === 5 && FIELDS.classic.gems === 3 && fieldPerfect(FIELDS.classic) === 90;
+  const hardGems = [...placeGemsIn(FIELDS.hard, rng(2026))];
+  const hardPlaced = hardGems.length === 5 && new Set(hardGems).size === 5 && hardGems.every((c) => Number.isInteger(c) && c >= 0 && c < 49);
+  check(
+    'Gem Dig: the hard field is 7 by 7 with five gems and twenty digs, worth 150; the classic field stays on screen',
+    hardRules && classicRules && hardPlaced,
+    JSON.stringify({ hardPerfect: fieldPerfect(FIELDS.hard), classicPerfect: fieldPerfect(FIELDS.classic), hardGems, FIELD_NAME }),
+  );
+
+  // 44. Lockpick guesses and Gem Echo rounds cleared: lifetime counters that count up, stay across a reload, and travel in a transfer.
+  const lifeCount = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  for (let i = 0; i < 40; i++) lifeCount.addLifetime('guesses', 1);
+  for (let i = 0; i < 12; i++) lifeCount.addLifetime('echoRounds', 1);
+  const lifeReloaded = (await loadModule(mem.get(KEY))).getState().stats;
+  const lifeReceiver = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  lifeReceiver.importProgress(JSON.parse(JSON.stringify(lifeCount.exportProgress())));
+  const lifeRecv = lifeReceiver.getState().stats;
+  const lifeSent = lifeCount.getState().stats;
+  check(
+    'Lockpick guesses and Gem Echo rounds count up, stay across a reload, and travel in a transfer',
+    lifeSent.guesses === 40 && lifeSent.echoRounds === 12 && lifeReloaded.guesses === 40 && lifeReloaded.echoRounds === 12 && lifeRecv.guesses === 40 && lifeRecv.echoRounds === 12,
+    JSON.stringify({ sent: [lifeSent.guesses, lifeSent.echoRounds], reloaded: [lifeReloaded.guesses, lifeReloaded.echoRounds], receiver: [lifeRecv.guesses, lifeRecv.echoRounds] }),
+  );
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }

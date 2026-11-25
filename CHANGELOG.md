@@ -7,6 +7,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 - **Nudge Reels** (slot): three reels, one payline, 20 stops each. Three of a kind pays as Triple Seven; a pair of sevens or bells pays a small amount on its own, a pair of bars or cherries returns the stake, and a pair one stop from a match is nudged onto it and pays as three of a kind. Return 96.0000%, exact over all 8,000 stops (`tools/simulate-nudge.mjs`).
 - **Nudge Reels Boost** (player-favored): the same reels and nudge, with cherries at 13:1. Return 102.0000%, exact (`tools/simulate-nudge.mjs`).
+- **Nudge Reels** screen: the reel tiles have a glossy lit face, an inner bevel and a drop shadow, and the symbols cast a shadow. Visual only; the symbols are still the flat art (photo-real symbols come from the art lane).
 
 ## UI lane: a check now measures the arcade stat boxes; Gem Pairs' score fits at 320 px
 
@@ -33,6 +34,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On phones, a road cell's odds ("pays 0.95 to 1") wrapped the final "1" onto a line of its own, in Baccarat and Baccarat Boost. The two lines now balance, so the break falls between "pays 0.95" and "to 1".
 - **Change:** `css/app.css` (one rule: `text-wrap: balance` on `.bac-zone-odds`). The games lane's `css/baccarat.css` is unchanged.
 - **Checked:** at 390 px the odds now measure two lines (59 px and 33 px) where the second held only the "1". The phone review lap of six routes (Baccarat, Baccarat Boost, Horse Race Boost, Three Card Poker, Three Card Poker Boost, Sic Bo) found nothing else to change.
+
+## Art lane: the lobby hero's ruby shows as a red gem at phone width
+
+- At 320 px the ruby in the lobby hero was about 12 px and dark red on the maroon card, so it was nearly lost.
+- Change: `js/hero3d.js` gives the ruby a red glow of its own. Its size, orbit and the card are unchanged.
+- Checked: `check-hero-orbit.cjs --border 320 390 1280` is clean (0 frames touching an edge); six frames at 320 px show the ruby as a red spark (`tools/playtest/hero-frames.cjs`); one frame at 1280 px shows it as a saturated red gem.
 
 ## Art lane: the lobby hero's picture stays inside the card at desktop width
 

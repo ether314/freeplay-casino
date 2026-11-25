@@ -56,6 +56,7 @@ export function mount(root, ctx) {
     const g = digits.map((d) => Number(d.value));
     const hints = g.map((v, i) => hintFor(code[i], v));
     guesses += 1;
+    store.addLifetime('guesses', 1); // lifetime guesses made over all rounds
     const text = hints.map((hint, i) => `${['first', 'second', 'third'][i]} ${hint}`).join(', ');
     history.append(h('li', { text: `${g.join(' ')}: ${text}` }));
     if (hints.every((x) => x === 'right')) return end(true);
