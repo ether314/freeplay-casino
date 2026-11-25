@@ -1167,6 +1167,17 @@ const scenarios = {
     t.check('a new player has stacked none', ((await fresh.locator('.pg-stack-slabs').textContent()) || '').trim() === 'Stack Tower: 0 slabs stacked.');
   },
 
+  async perfectgames(t) {
+    // The Progress page counts the perfect games (a top score) over all mini-games: seeded 2 shows "Perfect games: 2."
+    const page = await t.page({ seed: { stats: { perfects: 2 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-perfects').textContent()) || '').trim();
+    t.check('two lifetime perfect games show on the Progress page', line === 'Perfect games: 2.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has none', ((await fresh.locator('.pg-perfects').textContent()) || '').trim() === 'Perfect games: 0.');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
