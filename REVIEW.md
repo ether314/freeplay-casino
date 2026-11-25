@@ -239,6 +239,8 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 - [ ] Lucky Wheel labels (a choice for the games or ui lane, found by the art lane's result check `tools/playtest/wheel-result.cjs`, 2026-11-25): the segment labels are drawn radially, so on the lower half of the wheel they read upside down (0×, 2.2×, 4.5×, 12× at a resting angle), and the 0× and 2.2× segments are both violet and sit side by side. The art lane kept the radial labels, the usual layout for a prize wheel. Upright labels would need each label counter-rotated as the wheel turns (`js/games/wheel.js`, the games lane's file). Decide whether that is worth it; the picture itself (`js/wheelart.js`) is the art lane's and is unchanged.
 
+- [ ] Coin Pusher tray at 390 px (games lane's `js/games/coinpusher.js`, lines 196 to 200; found by the art lane's by-eye read, 2026-11-25): the tray at the left of the shelf, where coins fall past the front edge, is a flat brown-to-indigo gradient with no rim, so it reads as a separate block beside the wooden cabinet, which is the backdrop's slatted wood (`assets/bg-pusher.svg`). The art lane did not change it. Suggested fix: a wood rim on the tray, in the backdrop's wood colours. The rest of the screen (the slats, the pegs, the spotlight) reads well. Check: the tray reads as part of the cabinet at 390 px.
+
 ## Pull requests
 
 - [ ] The 14 commits after PR #1 (since `80927a8`) are on `claude/pensive-hamilton-uj2vv2` with no open PR.
