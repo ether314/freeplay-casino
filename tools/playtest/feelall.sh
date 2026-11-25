@@ -6,14 +6,17 @@
 cd "$(dirname "$0")/../.." || exit 2
 fail=0
 TOTAL=$(grep -c '^run ' "$0")
-HALF=$(( (TOTAL + 1) / 2 ))
+PARTS=3
+SIZE=$(( (TOTAL + PARTS - 1) / PARTS ))
 N=0
 run() {
   local name="$1"; shift
-  # FEELALL_PART=1 runs the first half of the list, FEELALL_PART=2 the second; unset runs all of them
+  # FEELALL_PART=1, 2 or 3 runs one third of the list (item 205: each third is under five minutes); unset runs all of them
   N=$((N + 1))
-  if [ "${FEELALL_PART:-}" = "1" ] && [ "$N" -gt "$HALF" ]; then return; fi
-  if [ "${FEELALL_PART:-}" = "2" ] && [ "$N" -le "$HALF" ]; then return; fi
+  if [ -n "${FEELALL_PART:-}" ]; then
+    lo=$(( (FEELALL_PART - 1) * SIZE + 1 )); hi=$(( FEELALL_PART * SIZE ))
+    if [ "$N" -lt "$lo" ] || [ "$N" -gt "$hi" ]; then return; fi
+  fi
   if "$@" > /tmp/feelall-"$name".log 2>&1; then
     echo "PASS  $name"
   else
