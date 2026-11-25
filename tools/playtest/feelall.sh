@@ -6,9 +6,9 @@
 cd "$(dirname "$0")/../.." || exit 2
 fail=0
 TOTAL=$(grep -c '^run ' "$0")
-PARTS=4
+PARTS=5
 SIZE=$(( (TOTAL + PARTS - 1) / PARTS ))
-# --count (item 207): the four parts must cover every check exactly once, so their sizes add up to TOTAL and none is empty
+# --count (item 207): the parts must cover every check exactly once, so their sizes add up to TOTAL and none is empty
 if [ "${1:-}" = "--count" ]; then
   covered=0; empty=0
   for p in $(seq 1 "$PARTS"); do
@@ -37,7 +37,7 @@ fi
 N=0
 run() {
   local name="$1"; shift
-  # FEELALL_PART=1 to 4 runs one of four parts (item 206: each part is under five minutes); unset runs all of them
+  # FEELALL_PART=1 to 5 runs one of five parts (item 210: each part is under five minutes); unset runs all of them
   N=$((N + 1))
   if [ -n "${FEELALL_PART:-}" ]; then
     lo=$(( (FEELALL_PART - 1) * SIZE + 1 )); hi=$(( FEELALL_PART * SIZE ))
@@ -63,6 +63,8 @@ run memoryburst node tools/playtest/memoryburst.cjs
 run bingoline   node tools/playtest/bingoline.cjs
 run memoryreduce env REDUCED_MOTION=1 node tools/playtest/memoryburst.cjs
 run bingoreduce  env REDUCED_MOTION=1 node tools/playtest/bingoline.cjs
+run matchsparkle node tools/playtest/matchsparkle.cjs
+run matchsparklereduce env REDUCED_MOTION=1 node tools/playtest/matchsparkle.cjs
 run lockpick     node tools/playtest/lockpickburst.cjs
 run lockpickreduce env REDUCED_MOTION=1 node tools/playtest/lockpickburst.cjs
 run rapidburst node tools/playtest/rapidburst.cjs
