@@ -77,6 +77,16 @@ export function bestNote(id, best) {
     return ` (${n} ${n === 1 ? 'guess' : 'guesses'})`;
   }
   if (id === 'reaction') return ` (about ${600 - best} ms)`;
+  // Gem Echo: round r is worth r squared, so a best is the rounds whose running total reaches it (30 is four rounds).
+  if (id === 'echo') {
+    let total = 0;
+    for (let r = 1; r <= 8; r++) {
+      total += r * r;
+      if (total === best) return ` (${r} ${r === 1 ? 'round' : 'rounds'})`;
+    }
+  }
+  // Gem Pairs: 8 attempts score 120; each extra attempt costs 4 points.
+  if (id === 'memory' && best <= 120) return ` (${8 + (120 - best) / 4} attempts)`;
   if (id === 'dig' && best % 30 === 0) return ` (${best / 30} of 3 gems)`; // Gem Dig scores 30 a gem
   return '';
 }
@@ -127,7 +137,7 @@ export function mount(root) {
     const best = st.arcade.best[g.id];
     const tr = h('tr', { 'data-id': g.id, class: g.id === pick.id ? 'arcade-suggested' : null },
       h('td', {}, h('a', { href: '#/' + g.id, text: g.name }), g.id === dailyPickId(store.today()) ? h('span', { class: 'arcade-pick-tag', text: "Today's pick" }) : null, h('div', { class: 'muted small', text: g.blurb })),
-      h('td', { class: 'num' }, h('span', { text: best == null ? 'Not played' : `${best} ${g.unit}${bestNote(g.id, best)}` }), PERFECT_SCORE[g.id] ? h('div', { class: 'muted small arcade-perfect', text: `Perfect score ${PERFECT_SCORE[g.id]}` }) : null),
+      h('td', { class: 'num' }, h('span', { text: best == null ? 'Not played' : `${best} ${g.unit}${bestNote(g.id, best)}` }), PERFECT_SCORE[g.id] ? h('div', { class: 'muted small arcade-perfect', text: `Perfect score ${PERFECT_SCORE[g.id]}` }) : null, PERFECT_SCORE[g.id] && best != null ? h('div', { class: 'muted small arcade-share', text: `${best} of ${PERFECT_SCORE[g.id]} (${Math.round((best / PERFECT_SCORE[g.id]) * 100)}%)` }) : null),
       h('td', { class: 'num' }, h('span', { text: String(counts[g.id] || 0) }), !(counts[g.id] > 0) ? h('div', { class: 'muted small arcade-first', text: `First play: +${store.FIRST_PLAY_XP} XP` }) : null, st.arcade.lastPlayed?.[g.id] ? h('div', { class: 'muted small arcade-last', text: lastPlayedLabel(st.arcade.lastPlayed[g.id]) }) : null, (st.week?.plays?.[g.id] || 0) > 0 ? h('div', { class: 'muted small arcade-week', text: `${st.week.plays[g.id]} this week` }) : null),
       h('td', { class: 'num', text: st.week?.plays?.[g.id] > 0 ? String(st.week.plays[g.id]) : '—' }),
       h('td', { class: 'num pg-recent' }, (st.arcade.recent?.[g.id] || []).length
@@ -198,7 +208,7 @@ export function mount(root) {
   root.append(h('section', { class: 'pg-page arcade-page' },
     h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }),
     h('header', { class: 'pg-head' }, h('h2', { text: 'Arcade' }), h('p', { class: 'muted', text: `Points and XP only. Nothing here touches your balance. The first time you play each game pays ${store.FIRST_PLAY_XP} XP.` })),
-    h('p', { class: 'arcade-next' }, 'Try next: ', h('a', { href: '#/' + pick.id, text: pick.name }), ` (played ${counts[pick.id] || 0} times)`),
+    h('p', { class: 'arcade-next' }, 'Try next: ', h('a', { href: '#/' + pick.id, text: pick.name }), ` (played ${counts[pick.id] || 0} times)`, !(counts[pick.id] > 0) ? ` · first play +${store.FIRST_PLAY_XP} XP` : ''),
     st.lastGame
       ? h('p', { class: 'arcade-continue' }, h('a', { href: '#/' + st.lastGame, text: `Continue: ${ARCADE_GAMES.find((g) => g.id === st.lastGame)?.name ?? st.lastGame} · best ${st.arcade.best[st.lastGame] ?? 0}` }))
       : null,

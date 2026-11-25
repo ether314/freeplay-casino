@@ -227,6 +227,7 @@ export function progressCard() {
   const bar = h('i');
   const line = h('p', { class: 'muted small' });
   const floorLine = h('p', { class: 'muted small pg-floor' });
+  const triedLine = h('p', { class: 'muted small pg-tried' });
   const latestLine = h('p', { class: 'muted small pg-latest' });
   const recap = h('p', { class: 'pg-recap small' });
   const nextLine = h('p', { class: 'pg-next small' });
@@ -256,6 +257,8 @@ export function progressCard() {
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements · ${dailyLine()}`;
     floorLine.textContent = daysLine(st.stats.days || 0);
+    const tried = ARCADE_IDS.filter((id) => (st.arcade.counts?.[id] || 0) > 0).length;
+    triedLine.textContent = `${tried} of ${ARCADE_IDS.length} mini-games tried`;
     // The newest unlock of any group, or nothing before the first one.
     const newest = Object.entries(st.achievements || {}).sort((a, b) => b[1] - a[1])[0];
     const newestDef = newest ? ACHIEVEMENTS.find((a) => a.id === newest[0]) : null;
@@ -287,6 +290,7 @@ export function progressCard() {
     chestLine,
     line,
     floorLine,
+    triedLine,
     latestLine,
     recap,
     nextLine,
@@ -412,6 +416,8 @@ export function mount(root, ctx) {
           }),
           h('p', { class: 'muted small', text: 'XP only, once a day. It never adds to your balance.' }),
           h('p', { class: 'muted small pg-chests-opened', text: chestsLine(st.stats.chests || 0) }),
+          h('p', { class: 'muted small pg-memory-pairs', text: `Gem Pairs: ${st.stats.pairs || 0} ${(st.stats.pairs || 0) === 1 ? 'pair' : 'pairs'} found.` }),
+          h('p', { class: 'muted small pg-dig-gems', text: `Gem Dig: ${st.stats.gems || 0} ${(st.stats.gems || 0) === 1 ? 'gem' : 'gems'} found.` }),
           h('p', { class: 'muted small pg-chests-week', text: chestsWeekLine(st.week.chests || 0) }),
           h('p', { class: 'muted small pg-chest-last', text: lastChestLine(st.chestDay) }),
           h('p', { class: 'muted small pg-chest-xp', text: chestXpText(st.stats.chestXp || 0, st.stats.chests || 0) }),

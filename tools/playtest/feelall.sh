@@ -28,6 +28,15 @@ run sealpitch  node tools/playtest/sealpitch.cjs
 run chipburst node tools/playtest/chipburst.cjs
 run sealforce node tools/playtest/sealforce.cjs
 run repeatrolltrack node tools/playtest/repeatrolltrack.cjs
+run routetracks   node tools/playtest/routetracks.cjs
+run arcadeburst  node tools/playtest/arcadeburst.cjs
+run memoryburst node tools/playtest/memoryburst.cjs
+run bingoline   node tools/playtest/bingoline.cjs
+run memoryreduce env REDUCED_MOTION=1 node tools/playtest/memoryburst.cjs
+run bingoreduce  env REDUCED_MOTION=1 node tools/playtest/bingoline.cjs
+run lockpick     node tools/playtest/lockpickburst.cjs
+run lockpickreduce env REDUCED_MOTION=1 node tools/playtest/lockpickburst.cjs
+run rapidburst node tools/playtest/rapidburst.cjs
 run bonusend   node tools/playtest/bonusend.cjs
 run pulsemotion node tools/playtest/pulsemotion.cjs
 run pulsesound node tools/playtest/pulsesound.cjs

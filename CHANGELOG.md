@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## UI lane: a check now measures the arcade stat boxes; Gem Pairs' score fits at 320 px
+
+- The check `tools/ui/arcade-hud.cjs` measures each stat label and value by its text extent (a box measure cannot see overflow, because the value is stretched to its box). It found "120 of 120" running out of the Score box on Gem Pairs. The fix on `main` (the value size and the tile padding in `css/app.css`) makes it fit at every phone width from 320 to 480 px, and the check confirms it.
+- **Change:** new `tools/ui/arcade-hud.cjs` (shared tooling, listed in `docs/lanes/README.md`); its `--control` mode makes one value too wide on purpose and passes only if it is reported. No game code changed.
+- **Checked:** the check is clean on all nine arcade routes at 320, 344, 359, 360, 390, 430 and 480 px, its positive control is reported, and the layout audit is clean on the nine routes at 320 and 390 px.
+
 ## UI lane: the arcade stat boxes hold their values at phone width
 
 - Four arcade games printed a HUD value too long for its box, and it ran into the Best box: Gem Dig's "12 digs left", Gem Echo's "Round 1 of 8", Gem Pairs' "0 attempts" and High Striker's "Swing 1 of 5". Each label now names the unit ("Digs left", "Round", "Attempts", "Swing") and the value is the bare count, as Quick Draw already was.
@@ -266,6 +272,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On a 3x phone the reel symbols now load a 192 px copy (about 13 to 26 KB each) instead of the 288 px one, which carried 1.7 times the pixels the screen can show. The 2x desktop and the 384 px file are unchanged.
 - Change: `tools/assets/tile-sprites.sh` (writes the 192 px copies), `assets/symbols-3d/webp/*-192.webp` (new), `js/games/slots.js` (the reel cell's srcset and sizes).
 - Checked: `tools/assets/check-sharpness.cjs` at 3x on a 390 px phone (192 px at 1.12) and at 2x on a 1280 px desktop (384 px at 1.31); nothing is soft.
+
+## Art lane: Roll and Flip and Six Again show one die, and Two From the Bag shows its balls
+
+- Roll and Flip, Roll and Flip Boost, Six Again and Six Again Boost showed two dice on their tiles; their games roll one, so the tiles now show one die.
+- Two From the Bag and its Boost showed a gold coin; the game draws six balls, two red. The tiles now show six balls, two red, on a blue backdrop.
+- Change: `js/main.js` (the art field of those six tiles, announced), `js/lobby.js` (a `artTwoBag` tile picture), `css/scene.css` (the balls and backdrop, at the end of the file), `tools/playtest/tile-art.cjs` and `tools/playtest/dice-counts.cjs` (both wait for the lobby to build a tile's art; `dice-counts` now reads `a die` and fails on too few tiles).
+- Checked: `tile-art.cjs` exits 0 at 320 and 390 px; `dice-counts.cjs` exits 0 and fails on the old wiring; the contrast audit is clean across 550 screens; the layout audit is clean for the six routes at 320 and 390 px. A person should look at the bag (see `REVIEW.md`).
 
 ## Art lane: the lobby's symbol tiles fit their art at phone and tablet widths
 
@@ -541,6 +554,15 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On phones, the top bar, the lobby and every game screen sit 16px from the edges (they sat 12px in). Wider screens grow the gutter with the width as before, and the desktop columns keep their 28px.
 - **Change:** `css/app.css` (the top bar's and the page's side padding, from `clamp(12px, 3vw, 28px)` to `clamp(16px, 3vw, 28px)`).
 - **Checked:** the game column measures 16px from each edge at 320, 390, 480 and 533px, and no screen scrolls sideways; the layout audit is clean at 320 and 390px (256 game screens and the lobby); the top bar fits on one row at 320px.
+
+## UI lane: Gem Pairs' score fits its tile on phones
+
+- **Fixed:** on phones the Score value "120 of 120" in Gem Pairs ran 8 to 13px past its tile (at 320 and 390px). The arcade stat values
+  are a little smaller on phones (about 13px at 320px, 16px at 390px, instead of 16px and 19.5px), and each tile has 2px of side padding
+  instead of 6px. The longest value now fits its tile at 320, 360, 390 and 480px.
+- **Checked:** a measurement of every arcade stat value at 320, 360, 390 and 480px finds none past its tile; the layout audit is clean on
+  the nine arcade routes at 320, 390 and 1280px.
+- **Change:** `css/app.css` (the phone rule for the arcade stat values).
 
 ## UI lane: Baccarat's bets and Pachinko's bins sit under their tables
 
@@ -1399,6 +1421,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Music families:** more routes play the loop of their family. The free-play games share the arcade loop, the boosts play their base game's loop (Mines Boost, Roulette Boost, Vault Key, Pick Three), Face Cards Boost, Odd Three Boost and Rising Three Boost play Card Room, and the card, coin and dice games join their families.
 - **Hand Game:** Rock Paper Scissors has its own music loop, a quick bright tune, instead of the shared lounge loop.
 - **Ladder Walk:** Random Walk has its own music loop, a stepping tune in D minor, instead of the shared lounge loop.
+- **Bag Draw:** Two From the Bag has its own music loop. Edge Walk plays the Ladder Walk, and Let It Ride plays the Poker Face loop.
+- **Lucky Numbers:** a Lucky 3 or better throws a burst of coins, a celebration only (the game pays no money).
+- **Marble Race:** a win by the marble you backed throws a burst of coins, a celebration only.
+- **Gem Pairs:** clearing the board throws a burst of coins, a celebration only.
+- **Bingo:** a completed line glows and throws a burst of coins, a celebration only.
+- **Lockpick:** a cracked code glows and throws a burst of coins, a celebration only (points only, as before).
 - **Chip burst:** a win of three to ten times the stake throws a small burst of gold coins from the stage; off with reduced motion.
 - **Big win banner:** the amount sits above the coin shower, so the coins no longer cross it.
 - **Big win music:** the music steps back for two seconds under the BIG WIN or MEGA WIN banner, so the fanfare reads over it.

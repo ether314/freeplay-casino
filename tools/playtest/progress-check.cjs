@@ -17,7 +17,15 @@ globalThis.localStorage = {
   setItem: (k, v) => void mem.set(k, String(v)),
   removeItem: (k) => void mem.delete(k),
 };
-globalThis.window = { addEventListener() {} }; // store.js saves on pagehide
+globalThis.window = { addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }) }; // store.js saves on pagehide
+// achievements.js imports ui.js, which reads the DOM when it loads. This stub lets it load; nothing here draws.
+const domStub = new Proxy(function () {}, {
+  get: (t, p) => (p === Symbol.toPrimitive ? () => '' : p === 'then' ? undefined : domStub),
+  apply: () => domStub,
+  construct: () => domStub,
+  set: () => true,
+});
+globalThis.document = domStub;
 
 let loads = 0;
 // Each import is a fresh copy of store.js, which reads the save when it loads, as a page load does.
@@ -682,6 +690,251 @@ async function main() {
     'the Arcade sort and settings survive a reload; an invalid value is dropped on load',
     prefsOk,
     JSON.stringify({ sort: reloadedPrefs.arcadeSort, settings: reloadedPrefs.settings, invalid: { sort: invalid.arcadeSort, settings: invalid.settings } }),
+  );
+
+  // 34. The achievement table: unique ids, whole XP of zero or more, a test that returns a boolean on a fresh save,
+  // and a group for every achievement (groupOf is never 'Other').
+  const achievements = await import(pathToFileURL(path.join(JS, 'features', 'achievements.js')).href);
+  const table = achievements.ACHIEVEMENTS;
+  const ids = table.map((a) => a.id);
+  const tableProblems = [];
+  if (new Set(ids).size !== ids.length) tableProblems.push('duplicate ids');
+  for (const a of table) {
+    if (!Number.isInteger(a.xp) || a.xp < 0) tableProblems.push(`${a.id}: xp ${a.xp}`);
+    let testOk = false;
+    try {
+      testOk = typeof a.test === 'function' && typeof a.test(fresh) === 'boolean';
+    } catch {
+      testOk = false;
+    }
+    if (!testOk) tableProblems.push(`${a.id}: test`);
+    if (achievements.groupOf(a.id) === 'Other') tableProblems.push(`${a.id}: no group`);
+  }
+  check(
+    'the achievement table is complete: unique ids, whole XP, a boolean test, and a group for each',
+    tableProblems.length === 0,
+    tableProblems.slice(0, 5).join('; '),
+  );
+
+  // 35. Level titles: every level from 1 to 60 has a title, and the title thresholds rise from level 1.
+  const levels = await import(pathToFileURL(path.join(JS, 'features', 'levels.js')).href);
+  const untitled = [];
+  for (let L = 1; L <= 60; L++) {
+    const title = levels.levelTitle(L);
+    if (typeof title !== 'string' || title.trim() === '') untitled.push(L);
+  }
+  const thresholds = levels.LEVEL_TITLES.map(([level]) => level);
+  const risingFromOne = thresholds[0] === 1 && thresholds.every((v, i) => i === 0 || v > thresholds[i - 1]);
+  check(
+    'every level from 1 to 60 has a title, and the thresholds rise from level 1',
+    untitled.length === 0 && risingFromOne,
+    `untitled: ${untitled.slice(0, 5).join(', ')}; thresholds: ${thresholds.join(', ')}`,
+  );
+
+  // 36. Every pick game is an arcade game with a name and a blurb, so the pick line can name it.
+  const arcadeMod = await import(pathToFileURL(path.join(JS, 'features', 'arcade.js')).href);
+  const arcadeIds = new Set(arcadeMod.ARCADE_GAMES.map((g) => g.id));
+  const notArcade = pickModule.PICK_IDS.filter((id) => !arcadeIds.has(id));
+  const unnamed = arcadeMod.ARCADE_GAMES.filter((g) => !g.name || !g.blurb).map((g) => g.id);
+  check(
+    'every pick game is an arcade game with a name and a blurb',
+    notArcade.length === 0 && unnamed.length === 0,
+    `not arcade: ${notArcade.join(', ')}; unnamed: ${unnamed.join(', ')}`,
+  );
+
+  // 37. The week calendar, for every day of 2026: weekStart is a Monday, daysLeftInWeek counts 7 on a Monday down to 1 on a
+  // Sunday, and nextWeekStart is seven days after weekStart. Dates are read and written in local time, as the game does.
+  const calendar = await import(pathToFileURL(path.join(JS, 'features', 'weekly.js')).href);
+  const calendarProblems = [];
+  for (let i = 0; i < 365; i++) {
+    const at = new Date(2026, 0, 1 + i, 12); // noon, so no time-zone shift can move the day
+    const start = calendar.weekStart(at);
+    const startDay = new Date(`${start}T12:00:00`);
+    if (startDay.getDay() !== 1) calendarProblems.push(`${start} is not a Monday`);
+    const expectedNext = new Date(startDay);
+    expectedNext.setDate(expectedNext.getDate() + 7);
+    if (calendar.nextWeekStart(at) !== ymd(expectedNext)) calendarProblems.push(`next week after ${ymd(at)}`);
+    const expectedLeft = at.getDay() === 0 ? 1 : 8 - at.getDay(); // Monday 7, Tuesday 6 … Saturday 2, Sunday 1
+    if (calendar.daysLeftInWeek(at) !== expectedLeft) calendarProblems.push(`days left on ${ymd(at)}`);
+  }
+  check(
+    'the week calendar agrees for every day of 2026: Monday starts, days left, and the next week',
+    calendarProblems.length === 0,
+    calendarProblems.slice(0, 4).join('; '),
+  );
+
+  // 38. Soak: 60 simulated days of random play through the store's own calls. Each day the saved state must load back
+  // unchanged, every field must stay usable, the history must stay capped, and the lifetime counters must never fall.
+  // The clock is replaced for the run (Date.now and new Date()), so each day is a real calendar day, and restored after.
+  const RealDate = Date;
+  let clockMs = new RealDate(2026, 0, 5, 12).getTime();
+  class SoakDate extends RealDate {
+    constructor(...args) {
+      if (args.length) super(...args);
+      else super(clockMs);
+    }
+    static now() {
+      return clockMs;
+    }
+  }
+  const soakProblems = [];
+  globalThis.Date = SoakDate;
+  try {
+    const roll = rng(20261124);
+    const pick = (list) => list[Math.floor(roll() * list.length)];
+    const soak = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+    const soakGames = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
+    const soakAchievements = ['first-win', 'big-hit', 'rounds-100'];
+    let last = soak.getState();
+    // What the run reached on any day (a reset can clear a figure again, so the end state is not enough).
+    const reached = { history: 0, plays: false, dailyClaims: false, chests: false };
+    for (let day = 0; day < 60; day++) {
+      clockMs = new RealDate(2026, 0, 5 + day, 12).getTime(); // noon, one calendar day after the last
+      soak.claimDaily(); // the balance top-up, once a day
+      for (let n = 0; n < 40; n++) {
+        const r = roll();
+        if (r < 0.3) soak.placeBet(100 + Math.floor(roll() * 5) * 100);
+        else if (r < 0.5) soak.payout(Math.floor(roll() * 400));
+        else if (r < 0.6) soak.finishRound({ fast: roll() < 0.2, auto: roll() < 0.1 });
+        else if (r < 0.7) soak.recordArcade(pick(soakGames), Math.floor(roll() * 150), Math.floor(roll() * 40));
+        else if (r < 0.75) soak.claimDailyBonus();
+        else if (r < 0.8) soak.openChest();
+        else if (r < 0.85) soak.claimChallenge();
+        else if (r < 0.9) soak.claimWeekly(pick(WEEKLY_POOL));
+        else if (r < 0.94) soak.unlockAchievement(pick(soakAchievements), Math.floor(roll() * 30));
+        else soak.setRoundCap(10 + Math.floor(roll() * 400));
+        // After every action, the text the game last saved must load back to the live state.
+        const afterAction = (await loadModule(mem.get(KEY))).getState();
+        const actionDiffs = differences(soak.getState(), afterAction);
+        if (actionDiffs.length && soakProblems.length < 10) soakProblems.push(`day ${day}, action ${n}: save differs at ${actionDiffs[0]}`);
+      }
+      const now = soak.getState();
+      reached.history = Math.max(reached.history, now.history.length);
+      reached.plays ||= now.arcade.plays > 0;
+      reached.dailyClaims ||= now.stats.dailyClaims > 0;
+      reached.chests ||= now.stats.chests > 0;
+      const reloaded = (await loadModule(mem.get(KEY))).getState();
+      const diffs = differences(now, reloaded);
+      if (diffs.length) soakProblems.push(`day ${day}: save differs at ${diffs[0]}`);
+      const bad = problems(now, KEYS);
+      if (now.history.length > soak.HISTORY_MAX) bad.push(`history ${now.history.length}`);
+      if (bad.length) soakProblems.push(`day ${day}: ${bad.join(', ')}`);
+      if (now.xp < last.xp || now.stats.rounds < last.stats.rounds || now.stats.wagered < last.stats.wagered || now.stats.won < last.stats.won) {
+        soakProblems.push(`day ${day}: a lifetime counter fell`);
+      }
+      last = now;
+      // Every ten days, the progress moves to a fresh browser: the receiver must end with at least the sender's lifetime figures.
+      if (day % 10 === 9) {
+        const sent = soak.getState();
+        const exported = JSON.parse(JSON.stringify(soak.exportProgress()));
+        const receiver = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+        const result = receiver.importProgress(exported);
+        const got = receiver.getState();
+        const lower = [];
+        if (!result || result.ok !== true) lower.push('import refused');
+        if (got.xp < sent.xp) lower.push(`xp ${got.xp} < ${sent.xp}`);
+        for (const k of Object.keys(sent.stats)) if (got.stats[k] < sent.stats[k]) lower.push(`stats.${k}`);
+        if (got.arcade.plays < sent.arcade.plays) lower.push('arcade.plays');
+        for (const [id, g] of Object.entries(sent.games)) if ((got.games[id]?.rounds || 0) < g.rounds) lower.push(`games.${id}.rounds`);
+        for (const id of Object.keys(sent.achievements)) if (!(id in got.achievements)) lower.push(`achievement ${id}`);
+        if (lower.length) soakProblems.push(`day ${day}: the transfer lowered ${lower.slice(0, 3).join(', ')}`);
+      }
+      // Every twenty days, the progress is reset: XP and history clear, and the lifetime figures stay.
+      if (day % 20 === 19) {
+        const before = soak.getState();
+        soak.resetProgress();
+        const after = soak.getState();
+        const kept =
+          JSON.stringify(after.stats) === JSON.stringify(before.stats) &&
+          JSON.stringify(after.games) === JSON.stringify(before.games) &&
+          JSON.stringify(after.achievements) === JSON.stringify(before.achievements) &&
+          after.balance === before.balance;
+        if (after.xp !== 0 || after.history.length !== 0 || !kept) soakProblems.push(`day ${day}: a reset did not keep the lifetime figures`);
+        last = after; // a reset lowers XP on purpose, so the counters are compared again from here
+      }
+    }
+    // The run must reach the paths it exists to test, or a clean result proves nothing.
+    if (reached.history < soak.HISTORY_MAX || !reached.plays || !reached.dailyClaims || !reached.chests) {
+      soakProblems.push(
+        `the soak did not reach every path: history ${reached.history}, plays ${reached.plays}, daily claims ${reached.dailyClaims}, chests ${reached.chests}`,
+      );
+    }
+  } finally {
+    globalThis.Date = RealDate;
+  }
+  check(
+    '60 simulated days of play keep the save, the fields and the counters sound',
+    soakProblems.length === 0,
+    soakProblems.slice(0, 4).join('\n        '),
+  );
+
+  // 39. Games most played first, the chip ledger newest first, and session XP counts only the XP earned since this load.
+  const order = await loadModule(JSON.stringify({ ...base, xp: 40 }));
+  order.setCurrentGame('slots');
+  order.placeBet(100);
+  order.finishRound();
+  order.finishRound();
+  order.setCurrentGame('dice');
+  for (let i = 0; i < 3; i++) {
+    order.placeBet(100);
+    order.finishRound();
+  }
+  order.setCurrentGame('keno');
+  for (let i = 0; i < 3; i++) {
+    order.placeBet(500);
+    order.finishRound();
+  }
+  const gameOrder = order.getGameStats().map((g) => g.id).join(',');
+  order.setCurrentGame(null);
+  order.payout(250);
+  const orderLedger = order.getHistory();
+  const sessionBefore = order.sessionXp();
+  const xpNow = order.getState().xp;
+  const reloadedOrder = await loadModule(mem.get(KEY));
+  const orderOk =
+    gameOrder === 'keno,dice,slots' &&
+    orderLedger[0].k === 'win' &&
+    orderLedger[0].a === 250 &&
+    orderLedger[1].k === 'bet' &&
+    sessionBefore > 0 &&
+    sessionBefore === xpNow - 40 &&
+    reloadedOrder.sessionXp() === 0;
+  check(
+    'games most played first, the ledger newest first, and session XP counts only this load',
+    orderOk,
+    JSON.stringify({ gameOrder, newest: orderLedger[0], before: orderLedger[1] && orderLedger[1].k, sessionBefore, xpNow, reloaded: reloadedOrder.sessionXp() }),
+  );
+
+  // 40. The reality check: due after the set minutes of play, cleared when acknowledged, and never due at zero minutes.
+  const reality = await loadModule(JSON.stringify({ ...base, xp: 0, realityMinutes: 20 }));
+  for (let i = 0; i < 1199; i++) reality.tickSecond();
+  const notYetDue = reality.realityDue();
+  reality.tickSecond();
+  const isDue = reality.realityDue();
+  reality.ackReality();
+  const clearedByAck = reality.realityDue();
+  for (let i = 0; i < 1200; i++) reality.tickSecond();
+  const dueAgain = reality.realityDue();
+  reality.setRealityMinutes(0);
+  for (let i = 0; i < 5000; i++) reality.tickSecond();
+  const neverDue = reality.realityDue();
+  check(
+    'the reality check comes due after the set minutes, clears on acknowledgement, and never comes due at zero',
+    notYetDue === false && isDue === true && clearedByAck === false && dueAgain === true && neverDue === false,
+    JSON.stringify({ notYetDue, isDue, clearedByAck, dueAgain, neverDue }),
+  );
+
+  // 41. The daily round limit: at the limit, bets stop with the cap reason; a new day reopens them.
+  const limited = await loadModule(JSON.stringify({ ...base, xp: 0, roundCap: 10 }));
+  for (let i = 0; i < 10; i++) limited.finishRound();
+  const betAtLimit = limited.placeBet(100);
+  const capReason = limited.lockReason();
+  const nextDay = await loadModule(JSON.stringify({ ...base, xp: 0, roundCap: 10, day: YESTERDAY, roundsToday: 10 }));
+  const betNextDay = nextDay.placeBet(100);
+  check(
+    'the daily round limit stops bets until the next day',
+    betAtLimit === false && capReason !== null && capReason.kind === 'cap' && betNextDay === true,
+    JSON.stringify({ betAtLimit, kind: capReason && capReason.kind, betNextDay }),
   );
 
   console.log(`\n${count - failed} of ${count} checks passed.`);

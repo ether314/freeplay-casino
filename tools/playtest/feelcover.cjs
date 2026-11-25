@@ -18,14 +18,13 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
 const ACTIONS = ['Spin', 'Roll', 'Race', 'Flip', 'Deal', 'Drop', 'Buy card', 'Play', 'Start', 'Bet', 'Quick pick', 'Reveal all', 'Draw',
-  'Try this code', 'Start race', 'Call', 'Drop a coin', 'Hit', 'Stand'];
+  'Try this code', 'Start race', 'Call', 'Drop a coin', 'Hit', 'Stand', 'Walk'];
 // controls the extra presses leave alone: navigation, settings, help and the way out
 const DENY = /back|home|menu|sound|turbo|auto|limit|break|reset|help|close|cancel|exit|rules|how|info|quit|buy/i;
 // routes that pass with a stated reason: no win or loss by design, or an animation drawn on a canvas, which the class count
 // cannot see (lane notes items 91, 92 and 95)
 const EXEMPT = {
   coinpusher: 'canvas animation: the plate flashes and a coin lands on the tray with each push (js/games/coinpusher.js); the three-coin pulse is not driven',
-  bingo: 'a card has no loss: it waits for the next call, and only a full line plays big',
   pachinko: 'a free drop: every landing plays one coin and a particle burst (canvas), and no bin is a win or a loss',
 };
 const PLAIN = new Set(['click', 'chip', 'tick']); // the button and hover sounds, which do not count as a round sound
@@ -81,8 +80,11 @@ async function playOne(browser, base, id) {
     const amount = page.locator('#main button:not([disabled])', { hasText: /^\s*[₿$]\d+\s*$/ }).first();
     if (await amount.isVisible({ timeout: 200 }).catch(() => false)) await amount.click({ timeout: 800 }).catch(() => {});
     if (id === 'keno') await page.locator('button', { hasText: 'Quick pick' }).first().click({ timeout: 1500 }).catch(() => {});
-    // die games need a face picked before the roll: cycle through the six faces, one per round
-    if (id === 'fourfacesboost' || id === 'fourfaces') await page.locator('#main button', { hasText: ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'][round % 6] }).first().click({ timeout: 800 }).catch(() => {});
+    // Four Faces needs four faces picked before the roll (item 194: it had one, so the roll never ran); the four faces are the same each round
+    if (id === 'fourfacesboost' || id === 'fourfaces') {
+      // dispatched in the page (item 195): a Playwright click can time out under load and leave the round unstarted
+      for (const face of ['⚀', '⚁', '⚂', '⚃']) await page.locator('#main button', { hasText: face }).first().evaluate((el) => el.click()).catch(() => {});
+    }
     for (const label of ACTIONS) {
       const btn = page.locator('button', { hasText: new RegExp('^\\s*' + label + '\\s*$', 'i') }).filter({ hasNot: page.locator('[disabled]') }).first();
       const enabled = await btn.isEnabled({ timeout: 300 }).catch(() => false);
@@ -100,6 +102,20 @@ async function playOne(browser, base, id) {
       await page.locator('.mg-board').first().click({ timeout: 800 }).catch(() => {});
     }
     // coin pusher pays only when the plate pushes three coins at once, so drop several a round
+    // Bingo: call balls until a line completes (about 45 calls, item 196); each call is a dispatched click, so the round is quick
+    if (id === 'bingo') {
+      for (let c = 0; c < 75; c++) {
+        const done = await page.evaluate(() => !!document.querySelector('.dice-message.win') && /BINGO/.test(document.querySelector('.dice-message.win').textContent));
+        if (done) break;
+        await page.evaluate(() => [...document.querySelectorAll('#main button')].find((b) => b.textContent.trim() === 'Call')?.click());
+        await page.waitForTimeout(20);
+      }
+    }
+    // Edge Walk needs an edge picked before its Walk button is enabled (item 194: the driver had no step for it)
+    if (id === 'edgewalk' || id === 'edgewalkboost') {
+      await page.locator('#main button.ew-pick').first().evaluate((el) => el.click()).catch(() => {});
+      await page.waitForTimeout(150);
+    }
     if (id === 'coinpusher') for (let c = 0; c < 8; c++) await page.locator('#main button', { hasText: 'Drop a coin' }).first().click({ timeout: 300 }).catch(() => {});
     if (id === 'memory') {
       // flip a pair: the face of each card is the img in its front; take two face-down cards that show the same picture,

@@ -236,8 +236,10 @@ export function mount(root, ctx) {
     const best = store.getState().arcade?.best?.[g.id];
     if (best == null) return null;
     // Lockpick's pill names the guesses behind the best ("Best 80 · 3 guesses"); the other games show the score alone.
-    const guesses = g.id === 'lockpick' ? bestNote(g.id, best).replace(/^ \(|\)$/g, '') : '';
-    return h('span', { class: 'tile-best', text: `Best ${best.toLocaleString('en-US')}${guesses ? ` · ${guesses}` : ''}` });
+    const guesses = ['lockpick', 'memory', 'reaction', 'echo'].includes(g.id) ? bestNote(g.id, best).replace(/^ \(|\)$/g, '') : '';
+    // Stack Tower's pill names its unit ("Best 12 slabs"); the points games keep the bare score.
+    const unit = g.id === 'stack' ? ' slabs' : '';
+    return h('span', { class: 'tile-best', text: `Best ${best.toLocaleString('en-US')}${unit}${guesses ? ` · ${guesses}` : ''}` });
   };
   // A tile's art (its pictures are a few dozen elements) is built when the tile nears the screen, not all 263 at once (section 120).
   // The placeholder is the art's height (.art-slot in css/app.css), so the tiles lay out as before.

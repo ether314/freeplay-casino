@@ -16,8 +16,24 @@ and reduced-motion support.
   `.claude/USAGE-PAUSE` is created with `limit: five-hour` (or `limit: weekly`), the time stopped, and the reset time.
 - The restart is scheduled: at the reset time the lane asks for a scheduled message that reads the shared rule, and resumes from these
   notes once the figure for the limit it names is below 98%. The file is deleted then, and the deletion is committed to `main`.
-- Usage figures this session: weekly figure: not visible; five-hour figure: not visible. The session's usage display is not in its
+- Usage figures this session: weekly figure: not visible; five-hour figure: not visible.
+- Paused by the owner at 2026-11-24 17:23Z, until after the reset. The owner did not name the limit, so `.claude/USAGE-PAUSE` says
+  `limit: five-hour`; correct it if it was the weekly limit. Shipped before the pause: 90eaf321 (items 177 to 179: every lobby route
+  has a decided loop, Rock Paper Scissors has the Hand Game, Random Walk has the Ladder Walk). In flight: item 180 (Two From the Bag
+  gets the Bag Draw loop). `js/audio.js` (the `bag` track, gain 0.7, measured 0.255 by `tracks.cjs --all`, and the `twobag` family
+  rule) and `tools/playtest/routetracks.cjs` (the lounge exception list emptied) are uncommitted; a lobby sweep was running when the
+  pause began, and its result was not read. On resume: read the sweep result (`routetracks.cjs`; it may fail if the lobby changed, and
+  any new route on Velvet Table needs a family), commit item 180 with its changelog line ("Two From the Bag: its own loop, the Bag Draw"),
+  and ship with `--smoke twobag,twobagboost,dice,slots`. Open items at the pause: 94, 169, 180. The session's usage display is not in its
   context, so it does not guess a figure, and it works as usual until a figure is visible.
+- Correction (2026-11-24, after the owner said "keep going"): the pause was NOT lifted. `.claude/USAGE-PAUSE` on `main` now comes from the
+  UI lane's own pause (commit 32e0a674, "pause until after the reset"), and this lane merged it in. This session cannot see the usage
+  figures, so it does not delete a file another lane's pause created. Commit 025c3f9d's message says "pause lifted", which is wrong: it
+  only tried to remove the file, and the merge brought it back. While the file exists, this lane does no work and does not ship to `main`.
+  The owner decides: delete `.claude/USAGE-PAUSE` once the reset has come and both figures are below 98%, or confirm that it may go.
+  Resolved (2026-11-24): another lane removed the file from `main`, so this lane merged `main` and resumed. The owner had said keep going.
+  In flight, unchanged: item 180. The sweep result (`routetracks-8.json`, 275 routes) says four routes from the games lane are on Velvet
+  Table and need families: Edge Walk and its boost (the Ladder Walk, as a walk from zero), Let It Ride and its boost (Poker Face, three cards).
 
 ## Owned files
 
@@ -36,7 +52,7 @@ Now in place:
   store (`onSfx` in `js/audio.js`, the pulse in `js/fx.js`). A game with its own glow keeps it. Big wins (10x and 30x) get the shower and
   banner, once.
 - **Coverage:** the full lobby, 196 routes, has a round sound, a result sound and an animation over six rounds (item 111). Exempt, with
-  reasons: bingo and pachinko (no win or loss by design), coin pusher (its animation is a canvas effect the class count cannot see).
+  reasons: pachinko (no win or loss by design), coin pusher (its animation is a canvas effect the class count cannot see).
 - **Mini-games and arcade:** a round start chip, score pops and penalty buzzes, a new-best fanfare, a memory match chime and glow, a stack
   drop thud, a stacked block's glow, a reaction chime and buzz, a catch-lives buzz, a lottery miss sound, a marble loss, a gem swap's match glow.
 - **Mute:** the Sound toggle silences every cue, the new ones included; the sound log still records each call (items 18, 101).
@@ -49,15 +65,15 @@ Now in place:
 Open:
 - Item 94: a forced-win pass for the major games, so the win sound is checked, not only some result sound.
 - Item 169: each session records its usage figures before it starts a section.
-- Item 180: a loop of its own for Two From the Bag (and its boost), the last routes on the lounge loop.
+- Item 197: convert the rest of `feelcover.cjs`'s clicks to dispatched clicks, then rerun batches 1, 2, 5 and 6 at twelve jobs.
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
 
 Not done or not verifiable here: a person listening to the sound and judging the loudness and the new cues (`REVIEW.md`). The
-three-coin coin-pusher pulse is not driven (its physics decides it). Bingo and pachinko have no result cue, by decision.
+three-coin coin-pusher pulse is not driven (its physics decides it). Pachinko has no result cue, by decision. Bingo's completed line has its glow and coin burst now (item 185); its big-win fanfare was already there.
 
 ## Checks index (run from the repo root)
 
-One command runs the 38 quick checks below: `bash tools/playtest/feelall.sh` (about 4 minutes; exits 1 on any failure).
+One command runs the 47 quick checks below: `bash tools/playtest/feelall.sh` (exits 1 on any failure). Timed on 2026-11-24: `FEELALL_PART=1` took 6 min 54 s and `FEELALL_PART=2` took 4 min 8 s (21 checks each, all PASS).
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -71,7 +87,14 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `sealforce.cjs` | `node tools/playtest/sealforce.cjs` | on each sin machine, a forced spin of three seals and no line rings one chime with that sin's own index, and no other win sound | about 40 s |
 | `repeatrolltrack.cjs` | `node tools/playtest/repeatrolltrack.cjs` | Repeat Roll and its boost start the Dice Hall loop, and it is audible | about 10 s |
 | `lobbybatch.cjs` | `node tools/playtest/lobbybatch.cjs 1 2`, then `2 2` | the whole lobby, in two batches of about 130 routes, each under ten minutes, with no errors (not in the runner: it takes two calls) | about 6 min each |
-| `routetracks.cjs` | `node tools/playtest/routetracks.cjs` | every lobby route starts a music loop, and each route on Velvet Table (the lounge loop) is one of the decided ones (not in the runner: about 3 min) | about 3 min |
+| `routetracks.cjs` | `node tools/playtest/routetracks.cjs` | every lobby route starts a music loop, and none starts Velvet Table (the lounge loop) unless it is in the decided list (in the runner: about one minute) | about 1 min |
+| `arcadeburst.cjs` | `node tools/playtest/arcadeburst.cjs` | Lucky Numbers throws a burst of coins on a draw of three or more matches, not on a loss, and not with reduced motion (the draw is forced) | about 30 s |
+| `marbleburst.cjs` | `node tools/playtest/marbleburst.cjs` | the marble race throws a burst of coins when the backed marble (Blue) wins, and a race it loses throws none; races run until one of each (three runs: 78 s, 35 s, 46 s; by hand, not in the runner, as its time varies) | 35 to 80 s in the runs so far; up to about 6 min |
+| `memoryburst.cjs` | `node tools/playtest/memoryburst.cjs` (and `REDUCED_MOTION=1`) | clearing Gem Pairs throws one burst of coins at the end, none part-way, and the board ends on its result; reduced motion throws none | about 15 s each |
+| `bingoline.cjs` | `node tools/playtest/bingoline.cjs` (and `REDUCED_MOTION=1`) | Bingo's completed line glows and throws a burst of coins, with none before it (the caller runs until a line completes); reduced motion throws none | about 50 s each |
+| `coinpusherpush.cjs` | `node tools/playtest/coinpusherpush.cjs` | a push of three coins pulses the view (the one coin-pusher cue; not in the runner, see item 187: about one push in a thousand drops) | 1 to 3 min |
+| `lockpickburst.cjs` | `node tools/playtest/lockpickburst.cjs` (and `REDUCED_MOTION=1`) | a Lockpick crack glows and throws ten coins, a wrong guess throws none, and reduced motion throws none (the code is seeded) | about 15 s each |
+| `rapidburst.cjs` | `node tools/playtest/rapidburst.cjs` | ten 3x rounds 200 ms apart throw ten bursts (one each) and leave no coin layer or coin behind after 3.5 s | about 10 s |
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
@@ -850,9 +873,98 @@ Open, in order:
     a steady stepping bass). Gain 0.7: `tracks.cjs --all` (second half) reads 0.242, inside the band, and passes every track in that half.
     `walk` and `walkboost` start Ladder Walk (`routetracks.cjs`).
 
-180. OPEN: a loop of its own for Two From the Bag (and its boost), the last routes on the lounge loop: six balls, two red, a draw. Check: a
-    new track in `TRACKS` with the same shape as `walk` (`js/audio.js`), its gain set from `tracks.cjs --all` (the second half, band 0.2 to
-    0.35); `twobag` and `twobagboost` start it, and `routetracks.cjs` drops them from its decided list (no route on Velvet Table).
+180. DONE (2026-11-24): Two From the Bag has its own loop, the Bag Draw (`js/audio.js`, the `bag` track, 104 bpm, a swung A minor).
+    Gain 0.7: `tracks.cjs --all` (second half) reads 0.255, inside the band. `twobag` and `twobagboost` start Bag Draw. The sweep found
+    two more routes from the games lane on the lounge loop, and both now have families: Edge Walk and its boost join Ladder Walk (a walk
+    from zero, as Random Walk), and Let It Ride and its boost join Poker Face (three cards). `routetracks.cjs`: 278 routes, each with a
+    track, none on Velvet Table, no errors. The lounge exception list is empty.
+
+181. DONE (2026-11-24): `routetracks.cjs` is in the runner (`feelall.sh`, part 2, 39 checks now) and runs in about a minute, not three.
+    One page per worker, and each route is opened by changing the hash, so the page is not loaded again. The result matches the last full run:
+    278 routes, none on Velvet Table, no errors.
+
+182. DONE (2026-11-24): Lucky Numbers throws a burst of coins on a win (three or more matches), a celebration only, since the game pays no
+    money. `js/games/lottery.js`: `chipBurst(root)` on `k >= 3`, beside the glow. `tools/playtest/arcadeburst.cjs` forces the draw: the page
+    finds a sequence of six draws with the game's own `drawBalls` and `matchCount`, and the test queue feeds them to `randInt`. Checked: a
+    three-match draw throws ten coins, a loss throws none, and reduced motion throws none. The marble race stays open as item 183: its
+    winner comes from the physics, so it cannot be forced the same way.
+
+183. DONE (2026-11-24): the marble race throws a burst of coins when the backed marble finishes first (`js/games/marbles.js`, `finish`,
+    beside the glow; a games-lane file, a two-line change named in the commit). `tools/playtest/marbleburst.cjs` backs Blue and runs races
+    until it has measured one win and one loss: the win threw ten coins, the loss none (33 s). Red is not used: see the finding below.
+    Finding, not fixed (the games lane's file): the race is not fair to every colour. In a probe (scratch, not in the repo), Red finished
+    3rd to 5th in all 25 races of the check, and Gold in 4 of 4 races (5, 4, 5, 4). Blue won 3 of 4 (2, 1, 1, 1) and Violet 3 of 4 (1, 5, 1,
+    1). The start positions and the release order differ by colour (`js/games/marbles.js`, `start`: x = 100 + i*12, y = 40 - i*14). The
+    games lane should look at this before the Marble Race return is trusted. A task suggestion for that lane timed out twice when queued, so
+    this note and the commit 5bb8aa88 are the record; the games lane should take it up from here.
+
+184. DONE (2026-11-24): clearing Gem Pairs throws a burst of coins once, at the end (a celebration only; the game pays no money). One line in
+    `finish()` of `js/minigames/memory.js` (the features lane's file; the commit names it), and `chipBurst` is imported from `js/fx.js`.
+    `tools/playtest/memoryburst.cjs` clears the board pair by pair, reading each hidden card's face: no coins at four pairs, ten at the end,
+    and the result is shown (`New best, +120` on a fresh page). Added to the runner (41 checks).
+
+185. DONE (2026-11-24): a completed Bingo line glows and throws a coin burst (free play; a celebration only). The premise was partly wrong: a
+    completed line already played the big-win fanfare (`sfx('big')`), and the earlier note that Bingo had no result cue was out of date.
+    What was missing was the visual: `js/games/bingo.js` (games lane's file; the commit names it) calls `resultGlow(root, 2, 1)` and
+    `chipBurst(root)` in `checkWin`. `tools/playtest/bingoline.cjs` turns on Auto call and lets the caller run (about 45 calls): no coins
+    before the win, ten after, and the glow is seen. Two runs: 45 and 44 calls, both pass (about 50 s each). Added to the runner (42 checks).
+
+186. DECIDED (2026-11-24), no code: Pachinko has no result. It is a free-play histogram: a ball lands and is counted, and nothing pays
+    or loses (`js/games/pachinko.js`: "nothing is staked or paid"). A result cue would have nothing to report. It keeps its drop sound
+    (`chip`) and its landing coin (`coin`) with a burst of particles. Rejected: a cue for each bin, which would be noise on a counter.
+
+187. BLOCKED (2026-11-24): the coin pusher's three-coin pulse, not driven by any check. `tools/playtest/coinpusherpush.cjs` drops coins
+    at the game's pace, moving the pointer to a random place on the shelf before each drop, and waits for a push of three. Evidence: four
+    runs, 245, 245, 107 and 422 drops; one three-coin push (107 drops, 48 s, the pulse seen), and none in the other 774 drops. Pushes of one
+    or two coins are common (320 and 30 in the last run). A three-coin push is too rare to be a check that passes reliably. Unblock: a
+    test seam in `js/games/coinpusher.js` (the games lane's file) that lands three coins together, or a plate that pushes more often in a
+    test build. The check stays in `tools/playtest/` for a person or a later session; it is not in the runner.
+
+188. DONE (2026-11-24): the runner's halves are timed. `FEELALL_PART=1` took 6 min 54 s (21 checks, all PASS) and `FEELALL_PART=2` took
+    4 min 8 s (21 checks, all PASS): 42 in all. Part 1 is under the eight-minute split line, so the runner is not split. The timing is in the
+    Checks index.
+
+189. DONE (2026-11-24): reduced motion throws no coin burst for Gem Pairs or Bingo. `memoryburst.cjs` and `bingoline.cjs` take
+    `REDUCED_MOTION=1`: the board clears (8 pairs) or the line completes, the result shows, and no coins fly (0). Both are in the runner
+    as `memoryreduce` and `bingoreduce`. The normal runs still pass (the Gem Pairs run: ten coins at the end, none at four pairs).
+
+190. DONE (2026-11-24): Lockpick's crack glows and throws the coin burst (free play; points only). `js/minigames/lockpick.js` (the
+    features lane's file, two lines named in the commit): `resultGlow(root, 2, 1)` and `chipBurst(root)` in `end(true)`. The code comes from
+    `Math.random` at Start, so `tools/playtest/lockpickburst.cjs` seeds it (3, 1, 4): a wrong guess first throws none, the right code
+    throws ten coins and glows. Reduced motion: the crack still glows, with no coins (`REDUCED_MOTION=1`). Both in the runner (`lockpick`,
+    `lockpickreduce`).
+
+191. BLOCKED (2026-11-24): a Gem Breaker level clear glows and throws the coin burst. The level clear already plays a chime and the
+    win message (`js/games/gembreaker.js`, `nextLevel`). A check cannot see the ball or the bricks: both are drawn on a canvas and kept in
+    closure variables (`bricks`, the ball's position). Not attempted beyond reading the code. Unblock: a test seam in
+    `js/games/gembreaker.js` (the games lane's file) that reports the bricks left and the ball's position, or a level that starts with
+    one brick. Until then the feel lane leaves Gem Breaker's clear with its chime and message.
+
+192. DONE (2026-11-24): ten 3x store rounds 200 ms apart throw ten bursts, one each (`layersCreated` 10), at most seven layers on the page at
+    once (a burst lasts about 1.6 s), and none left after 3.5 s. `tools/playtest/rapidburst.cjs`; in the runner (47 checks).
+
+193. DONE (2026-11-24): `marbleburst.cjs` ran three times, all PASS, in 78 s (5 races), 35 s (2 races) and 46 s (3 races). The average
+    is about a minute, but the number of races is chance, and the worst case is 25 races (about 6 minutes). The runner's second half already
+    takes about five minutes, so the check stays by hand. The Checks index has its times.
+
+194. DONE (2026-11-24): the whole-lobby coverage re-run (`feelcover.cjs`, 278 routes, in ten batches of 30 at six jobs). Every route
+    reports its sounds and glows, with no gap. Three gaps were the driver's own, not the games': Edge Walk and its boost were never picked or
+    walked (the driver now presses an `.ew-pick` and then Walk); Four Faces and its boost needed four faces picked, not one (the driver now
+    picks four, and Walk is in its action list). A false gap for Four Faces came from running batch 4 at twelve jobs: its clicks timed out
+    under load (item 195). Batches at twelve jobs (1, 2, 5, 6) passed with no gaps; batches at six (3, 4, 7 to 10) passed too.
+
+195. DONE (2026-11-24): the coverage driver's Four Faces and Edge Walk steps use clicks dispatched in the page, so a slow page cannot
+    make them miss. Batch 4 (with Four Faces) at twelve jobs: no gap, and Four Faces shows its sounds and glows (`cover-prog-4`, 129 s).
+    One run at twelve jobs, so the flake is cured for this batch, not proven; the other steps still use the 800 ms click, and a gap at
+    twelve jobs should be rerun at six before it is counted.
+
+196. DONE (2026-11-24): Bingo is driven and leaves the exempt list. `tools/playtest/feelcover.cjs` calls Bingo's Call button until a
+    line completes (dispatched clicks, at most 75 calls): the route plays `tick` and `big` and shows eight win glows, with no gap. Its
+    exempt entry is gone. Pachinko and the coin pusher stay exempt, with their reasons.
+
+197. OPEN: convert the rest of `tools/playtest/feelcover.cjs`'s clicks to dispatched clicks (item 195 did the Four Faces and Edge Walk
+    steps only), then rerun batches 1, 2, 5 and 6 at twelve jobs. Check: each of those batches shows no gap at twelve jobs, or a gap that
+    passes when rerun at six.
 
 ## Changes to goal
 

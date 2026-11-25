@@ -75,12 +75,13 @@ export function mount(root, ctx) {
     const points = digScore(found);
     const xp = 10 + Math.min(40, Math.floor(points / 10));
     const r = store.recordArcade(ID, points, xp);
+    store.addLifetime('gems', found); // lifetime gems found over all rounds
     fr.best.textContent = bestLabel(r.best, PERFECT);
     fr.score.textContent = `${points} of ${PERFECT}`;
     status.textContent = found === GEMS ? 'All three gems found.' : `${found} of ${GEMS} found. The rest are shown.`;
     cue.finish(points > 0);
     if (r.newBest && points > 0) cue.best();
-    fr.show(found === GEMS ? 'All three gems' : 'Dig over', `You found ${found} of ${GEMS} gems: ${points} points and ${xp} XP.`, [
+    fr.show(found === GEMS ? 'All three gems' : 'Dig over', `You found ${found} of ${GEMS} gems in ${digs} ${digs === 1 ? 'dig' : 'digs'}: ${points} points and ${xp} XP.`, [
       { label: 'Play again', primary: true, onClick: start },
       { label: 'Lobby', onClick: () => (location.hash = '#/') },
     ]);
