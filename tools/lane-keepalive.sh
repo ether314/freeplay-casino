@@ -9,7 +9,9 @@
 # Loop cap: this hook blocks at most LANE_LOOP_LIMIT times (default 10) without new code. The count resets when the lane commits outside
 # docs/ and CHANGELOG.md, so a lane that ships keeps being kept working, while a stuck lane stops after the cap. The count is kept in
 # .git/lane-keepalive-count (never committed); delete that file to start a new run.
-cat > /dev/null # the hook input is not needed
+# A session goal (/goal) is left to its own stop check: while one is set, this hook lets the turn end, because a block here ends the turn as
+# "a hook ended the turn" and pauses the goal. The hook reads the goal from the session transcript (see goal_active below).
+input="$(cat)" # the hook input (JSON): transcript_path is the session transcript
 [ "${CLAUDE_CODE_REMOTE:-}" = "true" ] || exit 0
 root="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
 [ -e "$root/.claude/STOP" ] && exit 0
@@ -20,6 +22,21 @@ waitdir="$(git -C "$root" rev-parse --absolute-git-dir 2>/dev/null)"
 waitfile="$waitdir/lane-waiting"
 # Outside a git repo there is no .git/ to read: skip the check rather than read /lane-waiting at the filesystem root.
 if [ -n "$waitdir" ] && [ -s "$waitfile" ] && kill -0 "$(cat "$waitfile")" 2>/dev/null; then exit 0; fi
+# A session goal is active when the last goal_status attachment in the transcript is not met. The goal writes one with met false each turn
+# it is set, and one with met true when it is met or cleared; the goal reads the transcript the same way. Any failure to read it (no jq, no
+# transcript, no record) counts as no goal, so the hook keeps its old behaviour.
+goal_active() {
+  local transcript status
+  command -v jq >/dev/null 2>&1 || return 1
+  transcript="$(printf '%s' "$1" | jq -r '.transcript_path // empty' 2>/dev/null)"
+  [ -n "$transcript" ] && [ -r "$transcript" ] || return 1
+  # The newest record is near the end of the file; read the tail first, then the whole file only if the tail has none.
+  status="$(tail -c 67108864 "$transcript" 2>/dev/null | grep -F '"attachment":{"type":"goal_status"' | tail -n 1)"
+  [ -n "$status" ] || status="$(timeout 5 grep -F '"attachment":{"type":"goal_status"' "$transcript" 2>/dev/null | tail -n 1)"
+  [ -n "$status" ] || return 1
+  [ -n "$(printf '%s' "$status" | jq -r 'select(.type == "attachment") | .attachment | select((.met or .failed) | not) | .condition // empty' 2>/dev/null)" ]
+}
+if goal_active "$input"; then exit 0; fi
 # The loop cap: count the blocks in this checkout's .git directory, and stop blocking once the count reaches the limit.
 limit="${LANE_LOOP_LIMIT:-10}"
 case "$limit" in ''|*[!0-9]*) limit=10 ;; esac

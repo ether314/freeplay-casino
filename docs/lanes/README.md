@@ -244,6 +244,10 @@ of a few minutes.
 - While `.git/lane-waiting` names a live pid, the hook lets the turn end: the lane is waiting for one background check,
   and its completion notice wakes it. Once that pid has exited, the hook keeps the lane working, so it reads the result
   and deletes the file.
+- With a session goal set (`/goal`), the hook lets the turn end and the goal's own stop check keeps the session working until
+  its evaluator confirms the goal is met. A block from the hook during a goal ends the turn as "a hook ended the turn" and pauses
+  the goal, so the hook does not block then. The hook reads the goal from the session transcript: the last `goal_status` record
+  with `met` false means a goal is set. Clearing a goal, or meeting it, writes one with `met` true, and the hook blocks again.
 - A session reads hooks when it starts, so one that began before this hook existed needs a restart to pick it up.
 
 ## Lanes
