@@ -1,0 +1,8 @@
+# Cross-lane changes
+
+One line for each change a lane made in a file another lane owns, to unblock one of its own items (see "Blocked items: resolve them yourself"
+in `docs/lanes/README.md`). Add yours at the top, with the date, the lane that made it, the file or files, the item it unblocked, and the commit.
+The owning lane reads this file when it merges `main`. A lane that disagrees with a change here reverts or reworks it in its own files and says
+why in its own notes; it does not ask a person.
+
+Format: `date | lane | files | item unblocked | commit`
