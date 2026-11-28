@@ -46,6 +46,10 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (one rule: `text-wrap: balance` on `.bac-zone-odds`). The games lane's `css/baccarat.css` is unchanged.
 - **Checked:** at 390 px the odds now measure two lines (59 px and 33 px) where the second held only the "1". The phone review lap of six routes (Baccarat, Baccarat Boost, Horse Race Boost, Three Card Poker, Three Card Poker Boost, Sic Bo) found nothing else to change.
 
+## Art lane: Pick a Box shows gift boxes, and the prizes can be read
+
+The six closed boxes in Pick a Box and Pick a Box Boost are wrapped gifts instead of plain squares with a question mark. When a box opens, its prize now shows in dark text at full strength; before, it was near-white on cream and dimmed, so the amount could hardly be read. A change in `css/scratch.css`, which the games lane's cells use, logged in `docs/lanes/cross-lane.md`.
+
 ## Art lane: the crown's WILD label is readable on the Scratch Card
 
 - The WILD plaque on the crown symbol was set at about 6 px on a Scratch Card cell, too small to read on a phone.
