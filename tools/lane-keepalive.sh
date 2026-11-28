@@ -26,7 +26,7 @@ case "$limit" in ''|*[!0-9]*) limit=10 ;; esac
 gitdir="$(git -C "$root" rev-parse --absolute-git-dir 2>/dev/null)"
 countfile="${gitdir:-$root/.claude}/lane-keepalive-count"
 # The last commit outside docs/ and CHANGELOG.md: new code resets the count.
-progress="$(git -C "$root" log -1 --format=%H -- . ':!docs' ':!CHANGELOG.md' 2>/dev/null)"
+progress="$(git -C "$root" log -1 --format=%H origin/main..HEAD -- . ':!docs' ':!CHANGELOG.md' 2>/dev/null)"
 count=0
 stored_progress=""
 if [ -s "$countfile" ]; then
