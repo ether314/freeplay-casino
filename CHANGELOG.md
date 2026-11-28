@@ -9,6 +9,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Nudge Reels Boost** (player-favored): the same reels and nudge, with cherries at 13:1. Return 102.0000%, exact (`tools/simulate-nudge.mjs`).
 - **Nudge Reels** screen: the reel tiles have a glossy lit face, an inner bevel and a drop shadow, and the symbols cast a shadow. Visual only; the symbols are still the flat art (photo-real symbols come from the art lane).
 
+## UI lane: the total and status lines under three stages have room above their prompt
+
+- **Sum to Ten**, **Six Again** and **Edge Walk** (both boosts included): the bold prompt under the running total or status line sat touching it (the gap audit, `tools/ui/audit.cjs gap`, measured 0 px). The prompt now sits 10 px under the line, as the other stages' prompts do. Measured at 1280 px: `gap` is clean on all 280 screens, and Sum to Ten Boost reads as one grouped pair, not cramped. Change in `css/scene.css`.
+- Not checked: a phone-width pass on these three screens after the change; the next UI review lap covers them.
+
 ## UI lane: a check now measures the arcade stat boxes; Gem Pairs' score fits at 320 px
 
 - The check `tools/ui/arcade-hud.cjs` measures each stat label and value by its text extent (a box measure cannot see overflow, because the value is stretched to its box). It found "120 of 120" running out of the Score box on Gem Pairs. The fix on `main` (the value size and the tile padding in `css/app.css`) makes it fit at every phone width from 320 to 480 px, and the check confirms it.

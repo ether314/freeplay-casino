@@ -507,6 +507,9 @@ html .hl-calls { margin-top: 12px; }
 /* Edge Walk: the status line under the track ("Start at 0", then "Heads: now at 1") sat flush left in the section, away from the centred
    track it describes. Centred now. Scoped to the section's own child, so the hint and the pick buttons are unchanged. */
 .game.edgewalk > div.muted.small { text-align: center; }
+/* The gap audit (tools/ui/audit.cjs gap) found the bold prompt under each of these status lines touching the line's box (0 px): Sum to
+   Ten, Six Again and Edge Walk. The prompt now sits 10 px under the line, as the other stages' prompts do (14 to 16 px). */
+.game .st-total + .dice-message, .game .sa-total + .dice-message, .game.edgewalk > div.muted.small + .dice-message { margin-top: 10px; }
 /* Baccarat: the road line and the Player, Tie and Banker buttons are capped at 780px with no auto margins, so they sat 112px left of the
    table they belong to (the felt is centred). Pachinko: the seven bin tallies are 380px with no auto margins, so they sat at the left
    edge while the board above them is centred. Both are centred under their stage now (measured at 1280px). */
