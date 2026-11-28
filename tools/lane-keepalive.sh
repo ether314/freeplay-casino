@@ -6,6 +6,9 @@
 # pause file .claude/USAGE-PAUSE in place (see "Usage limits: stop at 98%" in docs/lanes/README.md).
 #
 # Off switch: create the file .claude/STOP (touch .claude/STOP). Remove it to run again.
+# Idle marker: when every open item is blocked, the lane runs node tools/lane/idle.cjs "<reason>" and this hook lets the turn end until the
+# owner's next message (the marker is .git/lane-idle; tools/lane/continue-hook.sh removes it). That is how a lane with nothing to do stops
+# without a loop.
 # Loop cap: this hook blocks at most LANE_LOOP_LIMIT times (default 10) without new code. The count resets when the lane commits outside
 # docs/ and CHANGELOG.md, so a lane that ships keeps being kept working, while a stuck lane stops after the cap. The count is kept in
 # .git/lane-keepalive-count (never committed); delete that file to start a new run.
@@ -37,6 +40,9 @@ goal_active() {
   [ -n "$(printf '%s' "$status" | jq -r 'select(.type == "attachment") | .attachment | select((.met or .failed) | not) | .condition // empty' 2>/dev/null)" ]
 }
 if goal_active "$input"; then exit 0; fi
+# The lane has said every open item is blocked (node tools/lane/idle.cjs "<reason>"): let the turn end. The marker is .git/lane-idle (never
+# committed). The owner's next message removes it (tools/lane/continue-hook.sh), so a "continue" or a scheduled run starts the lane again.
+if [ -n "$waitdir" ] && [ -s "$waitdir/lane-idle" ]; then exit 0; fi
 # The loop cap: count the blocks in this checkout's .git directory, and stop blocking once the count reaches the limit.
 limit="${LANE_LOOP_LIMIT:-10}"
 case "$limit" in ''|*[!0-9]*) limit=10 ;; esac
@@ -55,5 +61,5 @@ case "$count" in ''|*[!0-9]*) count=0 ;; esac
 [ "$count" -ge "$limit" ] && exit 0
 printf '%s\n%s\n' "$progress" $((count + 1)) > "$countfile" 2>/dev/null
 # One line, with no double quotes or backslashes, so it can be printed as JSON without a JSON tool.
-reason='Keep working. This repo runs unattended: nobody is watching and no person will answer, so do not end your turn, do not ask questions and do not wait for a reply or a clock. Read the Working unattended section of docs/lanes/README.md and your lane notes in docs/lanes, then do the next item of your lane goal: build it, verify it (simulator or smoke test), commit, merge origin/main, push your lane branch and fast-forward main. When a section of the backlog is done, merge it to main at once and start the next section in the same turn. If an item is blocked, do another one. The usage limit (weekly or five-hour) at 98% is the other stop: then run node tools/lane/usage-pause.cjs pause with the limit, and schedule the wake-up it prints (see Usage limits: stop at 98% in docs/lanes/README.md). To stop on purpose, create the file .claude/STOP.'
+reason='Keep working. This repo runs unattended: nobody is watching and no person will answer, so do not end your turn, do not ask questions and do not wait for a reply or a clock. Read the Working unattended section of docs/lanes/README.md and your lane notes in docs/lanes, then do the next item of your lane goal: build it, verify it (simulator or smoke test), commit, merge origin/main, push your lane branch and fast-forward main. When a section of the backlog is done, merge it to main at once and start the next section in the same turn. If an item is blocked, do another one. If every open item is blocked, write what each one waits on in your lane notes, ship the notes, then run node tools/lane/idle.cjs with a one-line reason: this hook then lets the turn end until the owner writes again. The usage limit (weekly or five-hour) at 98% is the other stop: then run node tools/lane/usage-pause.cjs pause with the limit, and schedule the wake-up it prints (see Usage limits: stop at 98% in docs/lanes/README.md). To stop on purpose, create the file .claude/STOP.'
 printf '{"decision":"block","reason":"%s"}\n' "$reason"

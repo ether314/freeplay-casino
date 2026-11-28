@@ -236,7 +236,13 @@ of a few minutes.
 - `.claude/settings.json` runs `tools/lane-keepalive.sh` as a Stop hook. In a cloud session that is about to end its
   turn, it tells the session to keep working and take the next backlog item. It never touches interactive sessions on a
   person's own machine, and it has no clock or date in it.
-- If an item is blocked, note what is stuck in your lane notes and take the next one. Do not stop.
+- If an item is blocked, note what is stuck in your lane notes and take the next one. Do not stop while an unblocked item is left.
+- If every open item is blocked, the lane may go idle. Write what each item waits on in your lane notes and ship them, then run
+  `node tools/lane/idle.cjs "<one-line reason>"`. It refuses with uncommitted changes or commits not on the remote branch. It writes
+  `.git/lane-idle` (never committed), and the hook lets the turn end while that file exists. The owner's next message removes it
+  (`tools/lane/continue-hook.sh`, a UserPromptSubmit hook in `.claude/settings.json`), so a "continue" or a scheduled run starts the
+  lane again with a fresh count of blocks. `node tools/lane/idle.cjs --clear` removes it by hand. Going idle with an unblocked item
+  left is a stop, and "Every run ships work" still applies.
 - Off switch: `touch .claude/STOP` (delete the file to run again). Each session has its own checkout, so commit the file
   to stop every lane.
 - A usage limit at 98% (weekly or five-hour) is the other stop. The hook checks for the pause file `.claude/USAGE-PAUSE` after the off
