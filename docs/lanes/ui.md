@@ -1492,11 +1492,17 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-11-25 (headshighboost, doublesboost, suithuntboost, aceorkingboost, headsredboost, justonebigboost): clean, no change. `audit centre` clean on the six (6 against their controls, 0 against their game column). The printed cursor is `justonebigboost`. Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
 3. **The full `audit all` is not in this block.** It is Laps backlog 51, item 3 (due after laps 51), so it is not run twice.
 
+## Laps backlog 91 (2026-11-28: the laps continue from `loneoneboost`, the cursor the last desktop lap printed; take them in order)
+
+1. **Review lap at 390 px from `loneoneboost`.** Check: `shots --after loneoneboost --count 6 --widths 390 --out <scratchpad>/lap232`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, value past its tile, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap`, and a Range measure of stat values are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
+3. **The full `audit all` is not in this block.** It is due after laps 93 (its last run is Laps backlog 89, item 3), so it is not run here.
+
 ## Laps backlog 90 (2026-11-28: the laps continue from `eitherbig`, the cursor the last desktop lap printed; take them in order)
 
-1. **Review lap at 390 px from `eitherbig`.** Check: `shots --after eitherbig --count 6 --widths 390 --out <scratchpad>/lap230`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, value past its tile, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap`, and a Range measure of stat values are the first measures). The review cursor moves to the printed cursor.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
-3. **The full `audit all` is not in this block.** It is item 3 of Laps backlog 89 (due after laps 90), so it is not run twice.
+1. **Review lap at 390 px from `eitherbig`.** DONE 2026-11-28 (justonebig, mixedcoins, loneone, anypair, allsame, doubleace): clean, no change. The Just One Big and Lone One pill rows centre, and Mixed Coins' two-coin prompt wraps evenly. The printed cursor is `doubleace`. Check: `shots --after eitherbig --count 6 --widths 390 --out <scratchpad>/lap230`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, value past its tile, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap`, and a Range measure of stat values are the first measures). The review cursor moves to the printed cursor.
+2. **Review lap at 1280 px from `doubleace`.** DONE 2026-11-28 (doubleaceboost, quadheads, quadheadsboost, flushthree, flushthreeboost, loneoneboost): clean, no change. `audit centre` clean on the six (6 against their controls). The printed cursor is `loneoneboost`. Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
+3. **The full `audit all` is not in this block.** It is item 3 of Laps backlog 89, so it is not run twice.
 
 ## Laps backlog 89 (2026-11-28: the laps continue from `pairparityboost`, the cursor the last desktop lap printed; take them in order)
 
@@ -2007,6 +2013,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 
 ## Log (one line per pass)
 
+- 2026-11-28: Laps backlog 90 items 1 and 2 done: the 390 px lap from `eitherbig` (justonebig, mixedcoins, loneone, anypair, allsame, doubleace) and the 1280 px lap from `doubleace` (doubleaceboost, quadheads, quadheadsboost, flushthree, flushthreeboost, loneoneboost): clean, no change; `audit centre` clean at 1280 px (6 against their controls); printed cursor `loneoneboost`. Laps backlog 91 is next, from `loneoneboost`; the full audit is due after laps 93.
 - 2026-11-28: full `audit all` alone after laps 89 (background, one wait, exit 0; report read): ALL clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes; DONE exit=0). Laps backlog 89 item 3 done. Laps backlog 90 is next, from `eitherbig`; the full audit is due after laps 93.
 - 2026-11-28: Laps backlog 89 items 1 and 2 done: the 390 px lap from `pairparityboost` (oddtotal, luckyseven, luckysevenboost, twinorsuit, twinorsuitboost, tripleheads) and the 1280 px lap from `tripleheads` (majoritycoins, doubleheads, bigdie, odddie, bothbig, eitherbig): clean, no change; `audit centre` clean at 1280 px (6 against their controls); printed cursor `eitherbig`. Laps backlog 90 is next, from `eitherbig`; its item 3 is the full `audit all`, due now.
 - 2026-11-28: Laps backlog 88 items 1 and 2 done: the 390 px lap from `thirteenboost` (hightotal, oddthree, oddthreeboost, samesuit, samesuitboost, over14) and the 1280 px lap from `over14` (over14boost, lowdice, lowdiceboost, topcard, pairparity, pairparityboost): clean, no change; `audit centre` clean at 1280 px (6 against their controls); printed cursor `pairparityboost`. Laps backlog 89 is next, from `pairparityboost`; the full audit is due after laps 90.
