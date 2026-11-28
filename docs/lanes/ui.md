@@ -1496,7 +1496,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 1. **Review lap at 390 px from `kenoboost`.** Check: `shots --after kenoboost --count 6 --widths 390 --out <scratchpad>/lap212`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, value past its tile, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap`, and a Range measure of stat values are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six.
-3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). Due now, after laps 81: the last full run was after laps 78 (DONE 2026-11-28, clean: layout 280, contrast 564, keyboard 281, arcade HUD 9). Run it in the background with the pid file and every path set before the `&`, and read the report file. Then record the counts here and in the log.
+3. **Every third lap, a full `audit all` alone** (Laps backlog 3, item 3). DONE 2026-11-28 after laps 81: ALL clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes; DONE exit=0). The last full run before it was after laps 78. Due next after laps 84.
 
 ## Laps backlog 80 (2026-11-28: the laps continue from `gemhd`, the cursor the last desktop lap printed; take them in order)
 
@@ -1953,6 +1953,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 
 ## Log (one line per pass)
 
+- 2026-11-28: full `audit all` alone after laps 81 (background, one wait, exit 0; report read): ALL clean (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes; DONE exit=0). Laps backlog 81 item 3 done. Laps backlog 81 items 1 and 2 are next, from `kenoboost`; the full audit is due after laps 84.
 - 2026-11-28: Laps backlog 80 items 1 and 2 done: the 390 px lap from `gemhd` (boostdice, coinflip, hilo, hiloboost, scratch, scratchboost) and the 1280 px lap from `scratchboost` (plinko, plinkoboost, mines, minesboost, keno, kenoboost): clean, no change; `audit centre` clean at 1280 px (6 against their controls); printed cursor `kenoboost`. Laps backlog 81 is next, from `kenoboost`; its item 3 is the full `audit all`, due now.
 - 2026-11-28: Laps backlog 79 items 1 and 2 done: the 390 px lap from `crash` (crashboost, slotsboost, vaultboost, pride, greed, wrath) and the 1280 px lap from `wrath` (envy, sloth, gluttony, lust, girls, gemhd): clean, no change; `audit centre` clean at 1280 px (6 against their game column, slot and girls screens); printed cursor `gemhd`. Laps backlog 80 is next, from `gemhd`; the full audit is due after laps 81.
 - 2026-11-28: Laps backlog 78 items 1 and 2 done: the 390 px lap from `rollflipboost` (twobag, twobagboost, sixagain, sixagainboost, letitride, letitrideboost) and the 1280 px lap from `letitrideboost` (edgewalk, edgewalkboost, roulette, rouletteboost, dice, crash): clean, no change; `audit centre` clean at 1280 px (6 against their controls); printed cursor `crash`. Laps backlog 79 is next, from `crash`; the full audit is item 3 of Laps backlog 81.
