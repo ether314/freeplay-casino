@@ -6,7 +6,7 @@
 //   check-reels.cjs       the 3D reels and the flat reels land on the symbols the game's own math says
 //   check-sharpness.cjs   no raster <img> is stretched past its pixels on a 2x phone screen (every route; the quick run: the lobby)
 //   bulb-ring.cjs         (tools/playtest) the Gem Rush bulb ring sits round the outside of the cabinet at 11 widths, and reads lit in both win states (about a minute)
-//   weight.cjs            the lobby, three 3D games and Dice stay within their first-load budgets (about 10% over what they measured on 2026-11-23)
+//   weight.cjs            the lobby, three 3D games and Dice stay within their first-load budgets (about 10% over what they measured on 2026-11-28, after games load on first visit; before that the budgets were 1100 for blackjack and gem3d and 680 for Dice)
 //   fingerprint.cjs      (full run only, reported but never failing) routes whose first screen at 390 px differs from tools/assets/fingerprints.json: any lane's change can move a screen, so a moved route is for you to look at, not a failure
 //   check-boards.cjs      (full run only, reported but never failing) game boards whose pieces sit on a bare page, by route: a note for the next person to look at
 //   check-contrast.cjs    all visible text has at least 4.5:1 (3:1 large) against the pixels behind it: every route and the lobby at 1280 px, and the 28 backdrop routes and the lobby at 320 px (the quick run: eight routes and the lobby)
@@ -58,7 +58,7 @@ const FLIP_ROUTES = ['coinflip', 'quadheads', 'tripleheads', 'majoritycoins', 'e
 const WEIGHT_ROUTES = ['-', 'vaultrush', 'gemhd', 'gem3d', 'blackjack', 'dice', 'slots'];
 // the Dice limit is 680 KB (2026-11-24): the Dice route measures 646 KB on main and on an export of main from before this session's changes, so the other lanes' games grew it; the lazy-loading item is the fix
 // the lobby limit is 1,680 KB since the Blackjack tile's card pictures (`assets/machine/blackjack-card.webp`, 37 KB at three times the size, 2026-11-24): the lobby measured 1,604 KB without them and 1,641 KB with them
-const WEIGHT_BUDGET = '--budget=-:1680,vaultrush:1600,gemhd:1600,gem3d:1100,blackjack:1100,dice:680,slots:1360';
+const WEIGHT_BUDGET = '--budget=-:1120,vaultrush:1250,gemhd:1230,gem3d:730,blackjack:740,dice:260,slots:770';
 // the routes whose scenes were drawn on 2026-11-23, run at a tablet width too (768): the cover crops and the hero's container breakpoints behave differently there
 const SCENE_ROUTES = ['catch', 'stack', 'whack', 'memory', 'reaction', 'mines', 'keno', 'lottery', 'gemstack', 'gembreaker', 'plinko', 'crash', 'horses', 'baccarat'];
 const CONTRAST_ROUTES = ['baccarat', 'dragontiger', 'dice', 'hilo', 'plinko', 'marbles', 'pachinko', 'horses'];
@@ -76,7 +76,7 @@ const steps = [
   ...(quick ? [] : [{ name: 'boards', script: 'check-boards.cjs', args: ['--strict'], soft: true }]), // about 5 minutes; bare boards are listed as a note, and do not fail the run
   { name: 'weight', script: 'weight.cjs', args: ['--wait=3500', WEIGHT_BUDGET, ...WEIGHT_ROUTES] },
   // the lobby on a 3x phone loads the 3x copies (the sprites at 384 px, the velvet at 1024 px for 2.5x and up): 1,849 KB on 2026-11-24, so the limit is about 10% above that (art lane)
-  { name: 'weight-3x', script: 'weight.cjs', args: ['--dpr=3', '--wait=3500', '--budget=-:2040', '-'] },
+  { name: 'weight-3x', script: 'weight.cjs', args: ['--dpr=3', '--wait=3500', '--budget=-:1180', '-'] },
   { name: 'contrast', script: 'check-contrast.cjs', args: quick ? CONTRAST_ROUTES : ['--all'] }, // the full run measures every route, about 7 minutes
   ...(quick ? [] : [{ name: 'contrast-320', script: 'check-contrast.cjs', args: ['--width=320'] }]), // the narrowest supported width
   ...(quick ? [] : [{ name: 'contrast-768', script: 'check-contrast.cjs', args: ['--width=768', ...SCENE_ROUTES] }]), // a tablet
