@@ -7,4 +7,6 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-28 | art | `js/main.js` (the games and ui lanes' router table: `tools/assets/lazy-games.py --apply`), `tools/assets/check-all.cjs` (budgets) | the art weight guard, over budget on blackjack, gem3d and dice because every game loaded on every route; Dice first load 701 to 236 KB, whole-lobby strict smoke 281 routes with no errors | see `git log -- js/main.js`
+
 2026-11-28 | art | `css/scratch.css` (the `.pb-box` rules, for the games lane's Pick a Box) | Pick a Box closed boxes: the gift-box picture needed a rule on the cell class; the same rules fix opened boxes, whose prize text was near-white on cream and dimmed to half by the global disabled style | see `git log -- css/scratch.css`
