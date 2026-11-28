@@ -6,3 +6,5 @@ The owning lane reads this file when it merges `main`. A lane that disagrees wit
 why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
+
+2026-11-28 | art | `css/scratch.css` (the `.pb-box` rules, for the games lane's Pick a Box) | Pick a Box closed boxes: the gift-box picture needed a rule on the cell class; the same rules fix opened boxes, whose prize text was near-white on cream and dimmed to half by the global disabled style | see `git log -- css/scratch.css`
