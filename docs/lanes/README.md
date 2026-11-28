@@ -2,7 +2,8 @@
 
 Five agents work on this repo in parallel, one per lane. Each lane owns the files
 listed below. Only edit your own lane's files, unless a change elsewhere is minimal
-and you say so in the commit message.
+and you say so in the commit message, or the change is the one that unblocks one of
+your own items (see "Blocked items: resolve them yourself").
 
 ## Shared rules
 
@@ -40,9 +41,34 @@ stops or idles.
   (its check passes and its notes and changelog are written), merge it to `main` at once with
   `node tools/lane/ship.cjs --smoke <routes>`, then start the next section in the same turn. Do not wait to batch
   several sections into one merge, and do not stop between sections to report or to ask what comes next.
-- Keep moving forward. Each turn ends when the work is merged and the next section is written down, when a section is
-  blocked and its "Blocked" note is written, or when a usage limit (weekly or five-hour) reaches 98% (see "Usage limits: stop
-  at 98%"). Stopping to summarise is not an ending.
+- Keep moving forward. Each turn ends when the work is merged and the next section is written down, when every open item
+  is blocked only by a person and its "Blocked" note is written (see "Blocked items: resolve them yourself"), or when a usage
+  limit (weekly or five-hour) reaches 98% (see "Usage limits: stop at 98%"). Stopping to summarise is not an ending.
+
+### Blocked items: resolve them yourself
+
+An item that is "blocked" waits on something else changing first. Do not wait for that to happen: find out which of three kinds of block it is, and
+take the step that removes it. A lane that sits on a blocked item has stopped, and nobody is coming to unblock it.
+
+1. **It waits on a file another lane owns** (a stylesheet rule, an import in `js/main.js`, a shared helper). Make that change yourself. It is
+   yours to make when it is the smallest change that unblocks your item, and when you (a) run the checks that cover what you touched: the smoke
+   test on the routes the change reaches, the audit or guard the other lane's notes name, and the whole-lobby smoke test
+   (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`) when the change reaches every route, like an edit to `js/main.js`; (b) start the commit
+   message with `cross-lane change for the <lane> lane:` and name the item it unblocks; (c) add one line to `docs/lanes/cross-lane.md` (the
+   shared log, since only a lane writes its own notes), so the owning lane finds the change when it next reads; (d) ship it like any other
+   section. If a check fails, revert it, and after two failed attempts park the item with the evidence (see below).
+2. **It waits on a decision** (a layout, a copy choice, a budget). Make the decision: pick the option you would recommend, record it and the
+   alternative you rejected in your lane notes, and do the work. A budget may be changed only with the measured figures and the cause written next
+   to it, never to hide a regression the lane caused.
+3. **It waits on a person**: a thing only a person can do, such as listening to the sound, trying a real phone, or granting a permission. Write it in
+   your notes starting `Person-only:` and add it to `REVIEW.md`. It never blocks your other items.
+
+A lane never resolves these itself: permission settings or anything the harness refused, force-pushes and history rewrites on `main`, secrets and
+credentials, the owner's off switch (`.claude/STOP`) and the usage pause (`.claude/USAGE-PAUSE`). These are the existing rules, restated.
+
+Write each blocked item in the "Blocked" section of your lane notes (the bullets before any `###` subheading) as one bullet that holds either
+`Person-only:` (kind 3) or `Tried:` (what you did, and the evidence it failed, twice for kinds 1 and 2). `node tools/lane/idle.cjs --lane <name> "<reason>"`
+reads that section and refuses to let the lane go idle while a bullet holds neither. So the only way to stop is to have tried, or to need a person.
 
 ### Keep moving: merge at every section
 
@@ -236,9 +262,11 @@ of a few minutes.
 - `.claude/settings.json` runs `tools/lane-keepalive.sh` as a Stop hook. In a cloud session that is about to end its
   turn, it tells the session to keep working and take the next backlog item. It never touches interactive sessions on a
   person's own machine, and it has no clock or date in it.
-- If an item is blocked, note what is stuck in your lane notes and take the next one. Do not stop while an unblocked item is left.
-- If every open item is blocked, the lane may go idle. Write what each item waits on in your lane notes and ship them, then run
-  `node tools/lane/idle.cjs "<one-line reason>"`. It refuses with uncommitted changes or commits not on the remote branch. It writes
+- If an item is blocked, resolve the block yourself (see "Blocked items: resolve them yourself"), and take the next item meanwhile. Do not stop
+  while an unblocked item is left.
+- If every open item is blocked by a person or has been tried twice, the lane may go idle. Write each item in the "Blocked" section of your lane
+  notes as `Person-only:` or `Tried:` and ship the notes, then run `node tools/lane/idle.cjs --lane <name> "<one-line reason>"`. It refuses with
+  uncommitted changes, with commits not on the remote branch, and with a "Blocked" bullet that holds neither tag. It writes
   `.git/lane-idle` (never committed), and the hook lets the turn end while that file exists. The owner's next message removes it
   (`tools/lane/continue-hook.sh`, a UserPromptSubmit hook in `.claude/settings.json`), so a "continue" or a scheduled run starts the
   lane again with a fresh count of blocks. `node tools/lane/idle.cjs --clear` removes it by hand. Going idle with an unblocked item
