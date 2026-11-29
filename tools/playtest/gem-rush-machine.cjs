@@ -395,6 +395,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(120);
     const lockMark = await page.$eval('.machine-gem-rush .hud-cell.bet .label', (x) => { const cs = getComputedStyle(x, '::after'); return cs.content !== 'none' && cs.width !== '0px'; }).catch(() => false);
     check(lockMark, 'a lock mark follows the TOTAL BET label while Auto spins runs');
+    // the SPIN sheen dims while SPIN is disabled, and shows when it is ready (round-eight item BB)
+    const sheenBusy = await page.evaluate(() => { const b = document.querySelector('.machine-gem-rush .btn-spin'); b.disabled = true; const o1 = getComputedStyle(b, '::after').opacity; b.disabled = false; const o2 = getComputedStyle(b, '::after').opacity; return [o1, o2]; });
+    check(sheenBusy[0] === '0.15' && sheenBusy[1] !== '0.15', `the SPIN sheen dims while SPIN is disabled (${sheenBusy.join(' / ')})`);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.evaluate(() => document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.remove('auto-on'));
 
