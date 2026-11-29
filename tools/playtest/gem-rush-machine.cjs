@@ -604,6 +604,8 @@ server.listen(0, '127.0.0.1', async () => {
       crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
       document.querySelector('.btn-spin')?.click();
     });
+    // the 3D tag's text from the win on (round-thirty-one item AB): under motion it counts up from zero, so there are several readings
+    await page.evaluate(() => { window.__tagSeq3d = []; window.__tagObs3d?.disconnect(); window.__tagObs3d = new MutationObserver(() => { document.querySelectorAll('.machine-gem-rush .scene3d .win-tag').forEach((t) => { const v = t.textContent; if (window.__tagSeq3d.at(-1) !== v) window.__tagSeq3d.push(v); }); }); window.__tagObs3d.observe(document.body, { subtree: true, childList: true, characterData: true }); });
     let bw3d = null;
     for (let i = 0; i < 60 && !bw3d; i++) { await page.waitForTimeout(500); bw3d = await page.evaluate(() => { const c = document.querySelector('.bw'); return c ? { tagged: c.classList.contains('gem-tier'), tone: c.style.getPropertyValue('--tone'), title: c.querySelector('.bw-title')?.textContent || '' } : null; }); }
     check(!!bw3d && bw3d.title === 'SUPERB WIN', `a five-crown win on Gem Rush 3D (100 times the bet or more) shows the SUPERB WIN card (${bw3d?.title})`);
@@ -612,6 +614,8 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(600);
     const tags3d = await page.$$eval('.machine-gem-rush .scene3d .win-tag', (els) => els.map((e) => e.textContent || ''));
     check(tags3d.length > 0 && tags3d.every((x) => /\d/.test(x)), `Gem Rush 3D tags each line win with its amount (${tags3d.join(', ') || 'no tags'})`);
+    const seq3d = await page.evaluate(() => { window.__tagObs3d?.disconnect(); return window.__tagSeq3d || []; });
+    check(new Set(seq3d).size >= 3 && tags3d.every((x) => seq3d.includes(x)), `Gem Rush 3D's win tag counts up to its amount under motion (${seq3d.length} readings: ${seq3d.slice(0, 5).join(' | ')})`);
     // the 3D tag takes the flat tag's glint (round-thirty-one item AA; the same .machine-gem-rush .win-tag rule). Reduced motion's read is the flat machine's in section 12
     const tagGlint3d = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .scene3d .win-tag'); return tg ? getComputedStyle(tg, '::after').animationName : null; });
     check(tagGlint3d === 'gr-tag-shine', `Gem Rush 3D's win tag takes the glint under motion (animation: ${tagGlint3d})`);
@@ -671,6 +675,27 @@ server.listen(0, '127.0.0.1', async () => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     const thudOn = await thudDuration();
     check(parseFloat(thudOn) > 0.3, `with motion on the reel stop thud lasts ${thudOn} (the control for the check above)`);
+    // 12b. under reduced motion Gem Rush 3D's win tag shows its amount at once, with no count (round-thirty-one item AB): a three-crown win on the 3D machine, the tag's text read from the win on
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(base + '#/gem3d', { waitUntil: 'load' });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('.machine-gem-rush .scene3d', { timeout: 15000 });
+    await page.waitForTimeout(3500);
+    await page.evaluate(() => { window.__tagSeq3r = []; window.__tagObs3r?.disconnect(); window.__tagObs3r = new MutationObserver(() => { document.querySelectorAll('.machine-gem-rush .scene3d .win-tag').forEach((t) => { const v = t.textContent; if (window.__tagSeq3r.at(-1) !== v) window.__tagSeq3r.push(v); }); }); window.__tagObs3r.observe(document.body, { subtree: true, childList: true, characterData: true }); });
+    await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      const s = [0, 1, 2].map((r) => { for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === 'crown') return k; return -1; });
+      const queue = [...s, 0, 0];
+      const orig = crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+      document.querySelector('.btn-spin')?.click();
+    });
+    let tag3r = null;
+    for (let i = 0; i < 40 && !tag3r; i++) { await page.waitForTimeout(250); tag3r = await page.evaluate(() => document.querySelector('.machine-gem-rush .scene3d .win-tag')?.textContent || null); }
+    await page.waitForTimeout(800);
+    const seq3r = await page.evaluate(() => { window.__tagObs3r.disconnect(); return window.__tagSeq3r || []; });
+    check(!!tag3r && seq3r.length === 1, `under reduced motion Gem Rush 3D's win tag shows its amount at once, with no count (${seq3r.length} reading${seq3r.length === 1 ? '' : 's'}: ${seq3r.join(' | ')})`);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
