@@ -390,6 +390,11 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(120);
     const rimStill = await page.$eval('.machine-gem-rush .hud-cell.bet', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');
     check(rimStill === 'none', 'reduced motion keeps the TOTAL BET rim still');
+    // a small lock mark follows the TOTAL BET label while Auto runs (round-eight item BA)
+    await page.evaluate(() => document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.add('auto-on'));
+    await page.waitForTimeout(120);
+    const lockMark = await page.$eval('.machine-gem-rush .hud-cell.bet .label', (x) => { const cs = getComputedStyle(x, '::after'); return cs.content !== 'none' && cs.width !== '0px'; }).catch(() => false);
+    check(lockMark, 'a lock mark follows the TOTAL BET label while Auto spins runs');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.evaluate(() => document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.remove('auto-on'));
 
