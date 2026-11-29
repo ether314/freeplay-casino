@@ -1585,6 +1585,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(1300);
     const titleVD = await page.evaluate(() => { const h = document.querySelector('.modal:has(.paytable.gem-paytable.gem-boost) h2'); if (!h) return null; const cs = getComputedStyle(h); return { anim: cs.animationName, filter: cs.filter }; });
     check(!!titleVD && titleVD.anim === 'gr-title-light-boost' && titleVD.filter.includes('255, 160, 90'), `Gem Rush Boost's Paytable title glows copper (animation ${titleVD?.anim}; filter ${String(titleVD?.filter).slice(0, 60)})`);
+    // KG (round-fifty-six item KG): the Boost Paytable's top row is copper-tinted
+    const rowKG = await page.evaluate(() => { const r = document.querySelector('.modal:has(.paytable.gem-paytable.gem-boost) tbody tr:first-child'); return r ? getComputedStyle(r).backgroundImage : null; });
+    check(!!rowKG && rowKG.includes('rgba(255, 150, 80'), `Gem Rush Boost's Paytable top row is copper-tinted (background ${String(rowKG).slice(0, 80)})`);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
     // VA (round-fifty-four item VA): Boost's WIN heaps are copper, at each of the three sizes; a win of stars alone keeps its teal heap
@@ -1643,6 +1646,8 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(1300);
     const titleBaseVD = await page.evaluate(() => { const h = document.querySelector('.modal:has(.paytable.gem-paytable) h2'); return h ? { anim: getComputedStyle(h).animationName, filter: getComputedStyle(h).filter } : null; });
     check(!!titleBaseVD && titleBaseVD.anim === 'gr-title-light' && titleBaseVD.filter.includes('255, 226, 138'), `the base Paytable title keeps its gold glow (animation ${titleBaseVD?.anim}; filter ${String(titleBaseVD?.filter).slice(0, 60)})`);
+    const rowBaseKG = await page.evaluate(() => { const r = document.querySelector('.modal:has(.paytable.gem-paytable) tbody tr:first-child'); return r ? getComputedStyle(r).backgroundImage : null; });
+    check(!!rowBaseKG && rowBaseKG.includes('rgba(255, 214, 90') && !rowBaseKG.includes('rgba(255, 150, 80'), `the base Paytable top row keeps its gold tint (background ${String(rowBaseKG).slice(0, 80)})`);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
     const heapBaseVA = await page.evaluate(() => {
