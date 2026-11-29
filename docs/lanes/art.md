@@ -787,7 +787,7 @@ HG. DONE 2026-11-29 (round thirty-eight): the badge pops once as it appears (`gr
 HH. DONE 2026-11-29 (round thirty-eight): the 3D quiet tag pops in 0.2 s, as the flat one does (section 13, check passes).
 
 ### Vision (round thirty-nine, 2026-11-29; round thirty-eight is closed. These finish the star badge and check the 3D badges' pop)
-Round thirty-nine is closed: IA to IF, IH and II are done, and IG is decided. Round forty is closed: JA to JE are done, and JF is dropped (it was JD). Round forty-one is written below. Next: KA.
+Round thirty-nine is closed: IA to IF, IH and II are done, and IG is decided. Round forty is closed: JA to JE are done, and JF is dropped (it was JD). Round forty-one: KA to KC are done, KD and LA are queued, and LB to LD are Vision items. Next: KD.
 Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not visible.
 IA. DONE 2026-11-29: section 13 reads the 3D star badge's branch in `js/games/gem3d.js` (`c.stars >= 4 ? \`★${c.stars}\` : null`, check passes). A forced four-star win on the 3D machine is too rare to search for, so the check reads the code, as the 3D rules do.
 IB. DONE 2026-11-29: a star count's badge takes the teal of a star tag: the class `win-tag-x star` in `labelWins` and `showWins3d`, and `.machine-gem-rush .win-tag-x.star` in `css/scene.css`. The direct unit reads the ★4 badge's background, `rgb(120, 240, 255)` (check passes). Cross-lane: two games-lane files and a ui-lane file.
@@ -816,10 +816,15 @@ JF. DROPPED 2026-11-29: the same as JD (the win line's live region), and JD is d
 
 ### Vision (round forty-one, 2026-11-29; round forty is closed. These check the badges and the merged tags against the win line and the reels at phone width)
 Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not visible.
-KA. Queue: the ×N and ★N badges stay clear of the win line under the reels at 320 px. Check: section 13 forces a two-line cell on the flat machine at 320 px, and the badge's box does not intersect `.win-lines`.
-KB. Queue: a merged tag at 390 px does not cover the win line under the reels. Check: section 13 reads the tag's box and `.win-lines`' box at 390 px, and they do not intersect.
-KC. Queue: a count badge's figures are at least 9 px at 320 px (the badge is 10 px). Check: section 13 reads the badge's `fontSize` at 320 px, and it is 9 px or more.
-KD. Vision: the win line names a merged cell's count of wins, "2 wins on one cell", so the line says why one tag has a larger figure. Check: section 13's two-line cell reads `.win-lines` and it contains "one cell".
+KA. DONE 2026-11-29: at 320 and 390 px a two-line cell's `×2` badge sits clear of the win line (at 320 px the badge is at `[162,413]`, the line at `[66,522]`; section 13, check passes).
+KB. DONE 2026-11-29: at 320 and 390 px the merged tag does not cover the win line (320 px: the tag at `[80,411]`; 390 px: `[102,379]`; section 13, check passes).
+KC. DONE 2026-11-29: the badge's figures are 10 px at 320 and 390 px (section 13, check passes; the 9 px floor).
+KD. Queue: the win line names a merged cell's count of wins, "2 wins on one cell", so the line says why one tag has a larger figure. Check: section 13's two-line cell reads `.win-lines` and it contains "one cell".
+LA. Queue: the flake. Three early checks (the coin flight count, the coin strip turn-over, and the random ring within 30 spins) failed together in two of about eight runs, and passed on rerun. Check: record five runs in this note; if the three fail together again, add a readiness wait before the first spin (`waitForLoadState('networkidle')` and the coin strip's image loaded) and re-run five times.
+### Vision (round forty-one, the rest)
+LB. Vision: the 3D win line is a polite status too (JD is in the shared `buildStage`, so the 3D machine has it). Check: section 11's 3D win reads `.win-lines` role and aria-live.
+LC. Vision: the flake's first run after a reload is the slowest; a 320 px run and a 390 px run show no flake. Check: record the flake count per width over five runs (LA's record).
+LD. Vision: the win line's text for a merged cell does not repeat the tag's amount (it names the wins, not the figure). Check: section 13's two-line cell: the line contains no ₿ figure.
 
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.

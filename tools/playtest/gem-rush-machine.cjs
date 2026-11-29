@@ -798,7 +798,9 @@ server.listen(0, '127.0.0.1', async () => {
       const quietLineText = await page.$eval('.machine-gem-rush .win-lines', (el) => el.textContent || '').catch(() => '');
       const returnedFig = amountOf((quietLineText.match(/Returned (\S+)/) || [])[1]);
       // HC (round-thirty-eight item HC): the quiet tag's amount is the figure the line under the reels names as returned
-      check(quietTags.length === 1 && Math.abs(amountOf(quietTags[0]) - returnedFig) < 0.006, `a quiet win's tag matches the "Returned" figure under the reels (tag ${quietTags.join(', ')}; line "${quietLineText}")`);
+      // a quiet win can have a tag on each of its cells: their figures sum to the Returned figure (two-decimal rounding, so 0.012)
+      const quietSum = quietTags.reduce((s, x) => s + amountOf(x), 0);
+      check(quietTags.length >= 1 && Math.abs(quietSum - returnedFig) < 0.012, `a quiet win's tags sum to the "Returned" figure under the reels (tags ${quietTags.join(', ')}; line "${quietLineText}")`);
       // JA (round-forty item JA): a quiet tag says it is a quiet return
       const quietAria = await page.$eval('.machine-gem-rush .win-tag', (e) => e.getAttribute('aria-label') || '').catch(() => '');
       check(quietAria.startsWith('Quiet win, ₿'), `a quiet tag's label says it is a quiet return ("${quietAria}")`);
@@ -1246,6 +1248,34 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForSelector('.bw .bw-sub', { timeout: 20000 }).catch(() => {});
       const sub3d5 = await page.$eval('.bw .bw-sub', (e) => e.textContent || '').catch(() => null);
       check(sub3d5 === '5 Stars', `Gem Rush 3D's five-star card says "5 Stars" under its title (${sub3d5})`);
+    }
+    // KA, KB and KC (round-forty-one items): a two-line cell's badge and tag stay clear of the win line at 320 and 390 px, and the badge's figures are 9 px or more
+    if (Array.isArray(stackStops)) {
+      for (const width of [320, 390]) {
+        await page.goto(base + '#/slots', { waitUntil: 'load' });
+        await page.reload({ waitUntil: 'load' });
+        await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
+        await page.setViewportSize({ width, height: 800 });
+        await page.waitForTimeout(400);
+        await forceSpin(stackStops);
+        await page.waitForFunction(() => !!document.querySelector('.machine-gem-rush .win-tag-x') && !!document.querySelector('.machine-gem-rush .win-tag'), null, { timeout: 12000 }).catch(() => {});
+        await page.waitForTimeout(1200);
+        const geo = await page.evaluate(() => {
+          const r = (el) => { const b = el.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; };
+          const hit = (a, b) => !!a && !!b && a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+          const lines = document.querySelector('.machine-gem-rush .win-lines');
+          const badge = document.querySelector('.machine-gem-rush .win-tag-x');
+          const tag = document.querySelector('.machine-gem-rush .win-tag');
+          const L = lines ? r(lines) : null;
+          return { lines: L, badge: badge ? r(badge) : null, tag: tag ? r(tag) : null, badgeFont: badge ? parseFloat(getComputedStyle(badge).fontSize) : 0 };
+        });
+        const badgeHits = !!geo.badge && !!geo.lines && ((a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3])(geo.badge, geo.lines);
+        const tagHits = !!geo.tag && !!geo.lines && ((a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3])(geo.tag, geo.lines);
+        check(!!geo.badge && !!geo.lines && !badgeHits, `at ${width} px the ×2 badge stays clear of the win line (badge ${JSON.stringify(geo.badge?.map(Math.round))}; line ${JSON.stringify(geo.lines?.map(Math.round))})`);
+        check(!!geo.tag && !!geo.lines && !tagHits, `at ${width} px the merged tag does not cover the win line (tag ${JSON.stringify(geo.tag?.map(Math.round))})`);
+        check(geo.badgeFont >= 9, `at ${width} px the badge's figures are at least 9 px (${geo.badgeFont} px)`);
+      }
+      await page.setViewportSize({ width: 1280, height: 800 });
     }
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
