@@ -1538,6 +1538,10 @@ The diamond on the Gem Rush reels is lit against a darker studio, so its facets 
 
 While Auto spins is running, its button breathes with a slow gold ring, and the ring stops if the phone asks for reduced motion. The TOTAL BET cell on the Gem Rush screen has a thin gold rim inside its edge. Nothing moves or changes size.
 
+## Art lane: the TOTAL BET coin stack shows all its coins
+
+The small coin stack in the TOTAL BET cell on the Gem Rush screen was cut off at its bottom edge, so it looked like one pale disc. It now shows five gold coins, the whole stack, in a warmer gold.
+
 ## Feel lane
 
 ### Added

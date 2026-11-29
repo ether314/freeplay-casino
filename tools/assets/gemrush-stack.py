@@ -24,11 +24,11 @@ def gold_material(name):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     p = mat.node_tree.nodes['Principled BSDF']
-    p.inputs['Base Color'].default_value = (1.0, 0.7, 0.3, 1.0)
+    p.inputs['Base Color'].default_value = (1.0, 0.68, 0.12, 1.0)
     p.inputs['Metallic'].default_value = 0.0
     p.inputs['Roughness'].default_value = 0.3
     p.inputs['Emission Color'].default_value = (1.0, 0.75, 0.35, 1.0)
-    p.inputs['Emission Strength'].default_value = 0.35
+    p.inputs['Emission Strength'].default_value = 0.22
     return mat
 
 
@@ -37,7 +37,7 @@ COINS = 5
 for i in range(COINS):
     z = -0.6 + i * 0.22
     turn = math.radians(9 * ((i % 3) - 1))
-    bpy.ops.mesh.primitive_cylinder_add(vertices=72, radius=1.0, depth=0.2, location=(0.0, 0.0, z))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=72, radius=1.0, depth=0.2, location=(0.0, 2.8, z))
     coin = bpy.context.active_object
     coin.rotation_euler = (0.0, 0.0, turn)
     coin.data.materials.append(gold)
@@ -63,15 +63,15 @@ def area(name, loc, size, energy, color):
 
 world = bpy.data.worlds.new('StackWorld')
 world.use_nodes = True
-world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.2, 0.1, 0.04, 1.0)
+world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.07, 0.04, 0.015, 1.0)
 world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.5
 scene.world = world
-area('Key', (-2.0, -2.0, 3.5), 3.0, 120, (1.0, 0.8, 0.5))
+area('Key', (-2.6, -1.6, 3.0), 3.0, 75, (1.0, 0.78, 0.4))
 area('Rim', (2.6, 1.6, 2.2), 2.0, 60, (0.7, 0.8, 1.0))
 
 cam_data = bpy.data.cameras.new('Camera')
 cam_data.type = 'ORTHO'
-cam_data.ortho_scale = 3.6
+cam_data.ortho_scale = 3.8
 cam = bpy.data.objects.new('Camera', cam_data)
 cam.location = (0.0, -10.0, 8.0)
 cam.rotation_euler = (math.radians(58), 0.0, 0.0)
