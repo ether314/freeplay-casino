@@ -1726,6 +1726,14 @@ On a wide screen the BALANCE, WIN and TOTAL BET labels on the Gem Rush screen no
 
 The Auto spins setup now offers Infinite as a spin count, next to 10, 25 and 50. An infinite run has no spin limit: it keeps going until its loss limit, a big win, a bonus feature, your daily round limit, a dialog or the tab change stops it, or you press Stop. The loss limit still applies, so an infinite run can never lose more than the limit you chose.
 
+## Art lane: the Auto status bar sweeps during an infinite run
+
+While an infinite Auto run goes on, the status bar gives a slow gold sweep, so it reads as still running. Reduced motion stops it.
+
+## Art lane: the Stop button pulses while an Auto run is on
+
+While an Auto spins run is going on, its Stop button has a slow red ring, so the way out is easy to find. Reduced motion stops the pulse.
+
 ## Feel lane
 
 ### Added
