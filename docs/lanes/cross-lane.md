@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .cabinet.big-win…pile-s/pile-m` and the plain big-win heap take the copper heap pictures, `coin-pile-boost.webp`, `coin-pile-s-boost.webp`, `coin-pile-m-boost.webp`; each excludes `.star-win`) | round-fifty-four item VA (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/games/slots.js` (the paytable body gets the class `gem-boost` when the title is `GEM RUSH BOOST`, one line, so Boost's paytable gems can take an amber halo) and `css/scene.css` (`.paytable.gem-paytable.gem-boost img`) | round-fifty-three item UZ (no blocked item) | see `git log -- js/games/slots.js`
 2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .cabinet.auto-on .pm-auto` runs its own copper keyframes, `gr-auto-ring-boost`, and stops under reduced motion) | round-fifty-three item UY (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .step` takes a copper radial gradient and rim: Boost's bet stepper discs are copper) | round-fifty-three item UX (no blocked item) | see `git log -- css/scene.css`

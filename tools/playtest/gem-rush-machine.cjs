@@ -116,7 +116,7 @@ server.listen(0, '127.0.0.1', async () => {
       const bg = (cls) => { cab.classList.add('big-win', cls); const v = getComputedStyle(cab.querySelector('.hud-cell.win')).backgroundImage; cab.classList.remove('big-win', cls); return v; };
       return { s: bg('pile-s'), m: bg('pile-m'), l: bg('none') };
     });
-    check(tiers.s.includes('coin-pile-s.webp') && tiers.m.includes('coin-pile-m.webp') && tiers.l.includes('coin-pile.webp'), 'the coin heap steps up: small, medium and large pictures for the three win sizes');
+    check(tiers.s.includes('coin-pile-s.webp') && tiers.m.includes('coin-pile-m.webp') && tiers.l.includes('coin-pile.webp'), `the coin heap steps up: small, medium and large pictures for the three win sizes (s ${tiers.s.slice(-45)}; m ${tiers.m.slice(-45)}; l ${tiers.l.slice(-45)})`);
     const line = await page.$eval('.machine-gem-rush .win-lines', (el) => el.textContent.trim());
     check(line.length > 0 && !/Spinning/.test(line), `a spin shows its result (last: "${line.slice(0, 60)}")`);
 
@@ -1572,6 +1572,13 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!haloUZ && haloUZ.includes('255, 160, 90'), `Gem Rush Boost's Paytable gems have an amber halo (filter ${String(haloUZ).slice(0, 80)})`);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
+    // VA (round-fifty-four item VA): Boost's WIN heaps are copper, at each of the three sizes; a win of stars alone keeps its teal heap
+    const heapVA = await page.evaluate(() => {
+      const c = document.querySelector('.stage.machine-gem-rush.boost .cabinet'); const w = c?.querySelector('.hud-cell.win'); if (!c || !w) return null;
+      const read = (...cls) => { c.classList.remove('big-win', 'pile-s', 'pile-m', 'star-win'); c.classList.add(...cls); const v = getComputedStyle(w).backgroundImage; c.classList.remove(...cls); return v; };
+      return { small: read('big-win', 'pile-s'), medium: read('big-win', 'pile-m'), large: read('big-win'), star: read('big-win', 'pile-s', 'star-win') };
+    });
+    check(!!heapVA && heapVA.small.includes('coin-pile-s-boost') && heapVA.medium.includes('coin-pile-m-boost') && heapVA.large.includes('coin-pile-boost') && heapVA.star.includes('coin-pile-s-teal'), `Gem Rush Boost's WIN heaps are copper at each size, and a win of stars alone keeps its teal (small ${String(heapVA?.small).slice(-40)}; large ${String(heapVA?.large).slice(-40)}; star ${String(heapVA?.star).slice(-40)})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -1604,6 +1611,11 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!haloBaseUZ && haloBaseUZ.filter.includes('255, 226, 138') && !haloBaseUZ.boost, `the base Paytable's gems keep their gold halo (filter ${String(haloBaseUZ?.filter).slice(0, 80)})`);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
+    const heapBaseVA = await page.evaluate(() => {
+      const c = document.querySelector('.stage.machine-gem-rush .cabinet'); const w = c?.querySelector('.hud-cell.win'); if (!c || !w) return null;
+      c.classList.add('big-win', 'pile-s'); const v = getComputedStyle(w).backgroundImage; c.classList.remove('big-win', 'pile-s'); return v;
+    });
+    check(!!heapBaseVA && heapBaseVA.includes('coin-pile-s.webp') && !heapBaseVA.includes('boost'), `the base WIN heap keeps its gold (background ${String(heapBaseVA).slice(-60)})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
