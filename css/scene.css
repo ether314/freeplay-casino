@@ -552,3 +552,8 @@ html .hl-calls { margin-top: 12px; }
 .machine-gem-rush .pm-btn { background: linear-gradient(180deg, #fff3b0 0%, #e0b04f 52%, #a9772a 100%); border: 1px solid #8a5200; color: #3a2000; text-shadow: 0 1px 0 rgba(255, 246, 200, 0.6); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #6e4308; }
 .machine-gem-rush .pm-btn:disabled { opacity: 0.55; }
 .machine-gem-rush .pm-btn[aria-pressed="true"] { box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35); filter: brightness(0.95); }
+
+/* the bet stepper's + and − on Gem Rush (art lane, 2026-11-29): gold discs with a dark sign, as the SPIN button's gold. Sizes are unchanged (css/app.css);
+   the auto-spin dimming (css/play.css) still applies. */
+.machine-gem-rush .step { background: radial-gradient(circle at 35% 28%, #fff3b0 0%, #e0b04f 55%, #a9772a 100%); border: 2px solid #8a5200; color: #3a2000; text-shadow: 0 1px 0 rgba(255, 246, 200, 0.6); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 2px 0 #6e4308; }
+.machine-gem-rush .step:disabled { opacity: 0.5; }
