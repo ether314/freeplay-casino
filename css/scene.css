@@ -800,6 +800,9 @@ body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: b
 .machine-gem-rush .cabinet.star-win:not(.crown-win) .hud-cell.win { box-shadow: 0 0 22px rgba(120, 240, 255, 0.6); border-radius: 16px; }
 /* a win of stars alone sets its win line in the star's teal (art lane, round-forty-four OR) */
 .machine-gem-rush .win-lines.star { color: #78f0ff; }
+/* Boost's win line is copper-rimmed (art lane, round-fifty-two item QX): a rust plate and a copper rim; a win of stars alone keeps its teal text */
+.stage.machine-gem-rush.boost .win-lines { background: linear-gradient(180deg, #7a3416 0%, #34140a 100%); box-shadow: inset 0 0 0 1px rgba(255, 170, 110, 0.75), inset 0 1px 0 rgba(255, 190, 130, 0.25), 0 2px 6px rgba(0, 0, 0, 0.5); }
+.stage.machine-gem-rush.boost .win-lines:not(.star) { color: #ffc58a; }
 /* a star tag's glint is teal, not gold (art lane, round-forty-five QB) */
 .machine-gem-rush .win-tag.scatter::after { background: linear-gradient(105deg, transparent 40%, rgba(190, 250, 255, 0.75) 50%, transparent 60%); }
 /* the TAP TO CONTINUE pill of a win of stars alone is teal (art lane, round-forty-five PA): winBanner gives the card star-card when it has a subtitle (js/fx.js); later than the gold gem-tier rule, so it wins */
