@@ -306,7 +306,7 @@ server.listen(0, '127.0.0.1', async () => {
     check(phoneStage.includes('stage-gem-portrait.'), 'at 390 px the stage is the tall crystal backdrop');
 
     // 6. Auto spins: while the cabinet is auto-on, the Auto spins pill breathes with a gold ring; reduced motion stops it
-    await page.evaluate(() => document.querySelector('.cabinet')?.classList.add('auto-on'));
+    await page.evaluate(() => document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.add('auto-on'));
     await page.waitForTimeout(150);
     const autoAnim = await page.$eval('.pm-auto', (x) => getComputedStyle(x).animationName).catch(() => 'none');
     check(autoAnim.includes('gr-auto-ring'), 'Auto spins: the Auto pill breathes with a gold ring while the cabinet is auto-on');
@@ -315,7 +315,17 @@ server.listen(0, '127.0.0.1', async () => {
     const autoStill = await page.$eval('.pm-auto', (x) => getComputedStyle(x).animationName).catch(() => 'none');
     check(autoStill === 'none', 'reduced motion stops the Auto ring');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.evaluate(() => document.querySelector('.cabinet')?.classList.remove('auto-on'));
+    // 6b. Auto spins: the glint travels along the top lamp bar while auto-on; reduced motion keeps the lamps still
+    await page.evaluate(() => document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.add('auto-on'));
+    await page.waitForTimeout(150);
+    const lampAnim = await page.$eval('.stage.machine-gem-rush .reels', (x) => getComputedStyle(x, '::before').animationName).catch(() => 'none');
+    check(lampAnim.includes('gr-lamp-chase'), `Auto spins: a glint travels along the top lamp bar while auto-on (animation: ${lampAnim})`);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForTimeout(150);
+    const lampStill = await page.$eval('.stage.machine-gem-rush .reels', (x) => getComputedStyle(x, '::before').animationName).catch(() => 'none');
+    check(lampStill === 'none', 'reduced motion keeps the top lamp bar still');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.evaluate(() => document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.remove('auto-on'));
 
     // 7. the TOTAL BET cell has a thin gold rim (an inset line on its ::after), inside its own box
     const betRim = await page.$eval('.machine-gem-rush .hud-cell.bet', (x) => getComputedStyle(x, '::after').boxShadow).catch(() => 'none');
