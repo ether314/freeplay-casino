@@ -31,6 +31,9 @@ server.listen(0, '127.0.0.1', async () => {
     // WIDTH sets the phone width (default 390); the page must not scroll sideways at any width
     const width = Number(process.env.WIDTH) || 390;
     const page = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: 2 });
+    // the play money starts at 10000 coins (₿100.00): at the ₿5.00 bet the balance is gone in about 20 spins, so the Hold & Win board (about 1 spin in 125) never came in MAX_SPINS.
+    // The check raises the balance in the store's own saved state (freeplay.v1) before the page loads, only when no save exists (round-sixty-seven item RN).
+    await page.addInitScript(() => { try { if (!localStorage.getItem('freeplay.v1')) localStorage.setItem('freeplay.v1', JSON.stringify({ balance: 1000000000 })); } catch {} });
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e.message)));
     await page.goto(base + '#/vaultrush', { waitUntil: 'load' });
