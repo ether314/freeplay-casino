@@ -205,7 +205,7 @@ server.listen(0, '127.0.0.1', async () => {
     check(crownRest.bezel === 'gr-bezel-crown', `a crown line win tints the window bezel (animation: ${crownRest.bezel})`);
     check(crownRest.win.includes('200, 150, 255'), 'a crown line win gives the WIN counter a violet glow');
     // the cells that do not pay dim during a win (round-five item R)
-    await page.waitForSelector('.machine-gem-rush .cabinet.winning', { timeout: 5000 }).catch(() => {}); // the win's class lands with the result
+    await page.waitForFunction(() => !!document.querySelector('.machine-gem-rush .cabinet.winning .strip img.win'), null, { timeout: 5000 }).catch(() => {}); // the win's class and its paying cells land with the result (a run read 0 dimmed when only the class had landed)
     // the win tag counts up from zero (round-twenty-nine item YD): record each text the tag shows, from the win on
     await page.evaluate(() => { window.__tagSeq = []; window.__tagObs?.disconnect(); window.__tagObs = new MutationObserver(() => { document.querySelectorAll('.machine-gem-rush .win-tag').forEach((t) => { const v = t.textContent; if (window.__tagSeq.at(-1) !== v) window.__tagSeq.push(v); }); }); window.__tagObs.observe(document.body, { subtree: true, childList: true, characterData: true }); });
     await page.waitForTimeout(450); // the dim fades in over 0.35 s
@@ -635,6 +635,8 @@ server.listen(0, '127.0.0.1', async () => {
       crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
       document.querySelector('.btn-spin')?.click();
     });
+    // the win tag's text from the win on (round-thirty item ZB): under reduced motion the amount shows at once, so there is one reading
+    await page.evaluate(() => { window.__tagSeq12 = []; window.__tagObs12 = new MutationObserver(() => { document.querySelectorAll('.machine-gem-rush .win-tag').forEach((t) => { const v = t.textContent; if (window.__tagSeq12.at(-1) !== v) window.__tagSeq12.push(v); }); }); window.__tagObs12.observe(document.body, { subtree: true, childList: true, characterData: true }); });
     let shower = 0, cardUp = false, still = null;
     for (let i = 0; i < 60; i++) { await page.waitForTimeout(120); const sn = await page.evaluate(() => { const c = document.querySelector('.bw'); const cab = document.querySelector('.machine-gem-rush .cabinet'); return { canvas: document.querySelectorAll('canvas.fx-canvas').length, card: !!c, rumble: cab ? getComputedStyle(cab).animationName : 'none', rise: c ? getComputedStyle(c.querySelector('.bw-inner'), '::after').animationName : 'none', tagOn: !!document.querySelector('.machine-gem-rush .win-tag'), tag: document.querySelector('.machine-gem-rush .win-tag') ? getComputedStyle(document.querySelector('.machine-gem-rush .win-tag')).animationName : 'none' }; }); shower = Math.max(shower, sn.canvas); if (sn.card && !still) still = sn; if (sn.card) cardUp = true; if (cardUp && i > 4) break; }
     check(still && still.rumble === 'none', `under reduced motion the big-win cabinet does not rumble (animation: ${still?.rumble})`);
@@ -646,6 +648,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(gem3dSrc.includes('(reducedMotion() ? 1 - (1 - p) ** 3 : easeOutBack(p, 1.05))'), 'under reduced motion the 3D reel settles with a plain ease-out, with no bounce (the rule in js/games/gem3d.js)');
     check(gem3dSrc.includes('scale.setScalar(reducedMotion() ? 2.0 : 2.0 + 0.3 * Math.sin(t * 6))'), 'under reduced motion the 3D win glow holds its size and does not breathe (the rule in js/games/gem3d.js)');
     check(shower === 0 && cardUp, `under reduced motion a five-crown win draws no coin shower, and the big-win card still shows (shower canvases ${shower}, card ${cardUp})`);
+    const tagSeq12 = await page.evaluate(() => { window.__tagObs12?.disconnect(); return window.__tagSeq12 || []; });
+    check(tagSeq12.length === 1, `under reduced motion the win tag shows its amount at once, with no count (${tagSeq12.length} reading${tagSeq12.length === 1 ? '' : 's'}: ${tagSeq12.join(' | ')})`);
     // the reel stop thud (round-twenty-nine item YA): app.css shortens every animation to 0.01 ms under reduced motion, so the thud is instant. A probe element reads its duration; with motion on it is 0.36 s, which is the control
     const thudDuration = () => page.evaluate(() => { const d = document.createElement('div'); d.className = 'reel thud'; document.body.append(d); const v = getComputedStyle(d).animationDuration; d.remove(); return v; });
     const thudOff = await thudDuration();
