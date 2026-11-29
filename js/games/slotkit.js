@@ -103,7 +103,7 @@ export function clearWins(kit, rl) {
   kit.paylines.classList.remove('quiet');
   kit.cabinet.classList.remove('winning');
   for (const r of rl.reels) r.strip.querySelectorAll('.win, .win-soft').forEach((n) => n.classList.remove('win', 'win-soft'));
-  kit.fxLayer?.querySelectorAll('.win-tag').forEach((n) => n.remove());
+  kit.fxLayer?.querySelectorAll('.win-tag, .win-tag-x').forEach((n) => n.remove());
 }
 
 /**
@@ -154,8 +154,9 @@ export function labelWins(kit, rl, wins, money) {
     if ((w.type !== 'line' && w.type !== 'scatter') || !w.cells?.length) continue;
     const [reel, row] = w.cells[Math.floor((w.cells.length - 1) / 2)];
     const key = reel * 3 + row;
-    const c = cells.get(key) ?? { reel, row, amount: 0, line: false };
+    const c = cells.get(key) ?? { reel, row, amount: 0, line: false, count: 0 };
     c.amount += w.amount;
+    c.count += 1;
     c.line = c.line || w.type === 'line';
     cells.set(key, c);
   }
@@ -167,6 +168,13 @@ export function labelWins(kit, rl, wins, money) {
     tag.style.left = `${x}px`;
     tag.style.top = `${y0}px`;
     kit.fxLayer.append(tag);
+    // two or more wins through the cell: a small "×2" badge beside the tag, not inside it, so the tag's figure stays the sum (round-thirty-seven item GA)
+    if (c.count >= 2) {
+      const badge = h('span', { class: 'win-tag-x', text: `×${c.count}` });
+      badge.style.left = `${x + 46}px`;
+      badge.style.top = `${y0}px`;
+      kit.fxLayer.append(badge);
+    }
   }
 }
 

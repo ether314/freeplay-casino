@@ -222,6 +222,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!coin && coin.w === '12px' && coin.h === '12px' && coin.d === 'inline-block', `the win tag has a 12 px gold coin before its amount (${JSON.stringify(coin)})`);
     // EE (round-thirty-five item EE): the tag's figures are tabular, so the count does not change the tag's width
     const tabularFig = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .win-tag'); return tg ? getComputedStyle(tg).fontVariantNumeric : null; });
+    const payingPop = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .cabinet.winning .win-tag'); return tg ? getComputedStyle(tg).animationDuration : null; });
+    check(payingPop === '0.35s', `a paying tag pops in 0.35 s (the control for HB; animation: ${payingPop})`);
     check(!!tabularFig && tabularFig.includes('tabular-nums'), `the win tag's figures are tabular (font-variant-numeric: ${tabularFig})`);
     // a crown line win's tag takes the crown's violet (round-thirty-one item AD); with the crown class off, the same tag is gold again (the control)
     const crownTag = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .cabinet.crown-win .win-tag'); return tg ? getComputedStyle(tg).boxShadow : null; });
@@ -757,6 +759,9 @@ server.listen(0, '127.0.0.1', async () => {
       const sumBB = await page.evaluate(async ([stops, bet]) => { const m = await import('/js/games/slots-math.js'); return m.evaluate(m.gridAt(stops), bet, m.GEM_PAYTABLE, m.GEM_SCATTER_PAY).total /* the gem machines pay on the 101% table */ }, [stackStops, betBB]);
       const mergedBB = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => e.textContent || ''));
       check(mergedBB.length === 1 && Math.abs(amountOf(mergedBB[0]) - sumBB) < 0.006, `two line wins through one cell make one tag with their sum (${mergedBB.join(', ')}; the wins total ${sumBB.toFixed(2)})`);
+      // GA (round-thirty-seven item GA): two wins through one cell show a ×2 badge beside the tag, and the tag's figure stays the sum
+      const badgeBB = await page.$$eval('.machine-gem-rush .win-tag-x', (els) => els.map((e) => e.textContent || ''));
+      check(badgeBB.length === 1 && badgeBB[0] === '×2', `two wins through one cell show a ×2 badge beside the tag (${badgeBB.join(', ') || 'no badge'})`);
     }
     // BC (round-thirty-two item BC): a quiet win (its total is no more than the bet) still tags its line with the amount, and the cabinet does not glow
     for (let i = 0; i < 12; i++) await page.locator('button[aria-label="Lower bet"]').first().click().catch(() => {});
@@ -782,6 +787,10 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForTimeout(1200);
       const quietTags = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => e.textContent || ''));
       const glowing = await page.evaluate(() => !!document.querySelector('.machine-gem-rush .cabinet.winning'));
+      const quietLineText = await page.$eval('.machine-gem-rush .win-lines', (el) => el.textContent || '').catch(() => '');
+      const returnedFig = amountOf((quietLineText.match(/Returned (\S+)/) || [])[1]);
+      // HC (round-thirty-eight item HC): the quiet tag's amount is the figure the line under the reels names as returned
+      check(quietTags.length === 1 && Math.abs(amountOf(quietTags[0]) - returnedFig) < 0.006, `a quiet win's tag matches the "Returned" figure under the reels (tag ${quietTags.join(', ')}; line "${quietLineText}")`);
       check(quietTags.length > 0 && !glowing, `a quiet win tags its line with its amount (${quietTags.join(', ') || 'no tags'}) and the cabinet does not glow (glowing ${glowing})`);
     // CD (round-thirty-three item CD): the quiet win's tag is muted; with the cabinet's winning class on (a paying win), the same tag is not
     const quietFilter = await page.evaluate(() => { const cab = document.querySelector('.machine-gem-rush .cabinet'); const tg = document.querySelector('.machine-gem-rush .win-tag'); if (!cab || !tg) return null; const quiet = getComputedStyle(tg).filter; cab.classList.add('winning'); const paying = getComputedStyle(tg).filter; cab.classList.remove('winning'); return { quiet, paying }; });
@@ -871,6 +880,9 @@ server.listen(0, '127.0.0.1', async () => {
       const betCC = amountOf(await page.locator('.machine-gem-rush .hud-cell.bet .bet-amount').first().textContent().catch(() => ''));
       const sumCC = await page.evaluate(async ([stops, bet]) => { const m = await import('/js/games/slots-math.js'); return m.evaluate(m.gridAt(stops), bet, m.GEM_PAYTABLE, m.GEM_SCATTER_PAY).total /* the gem machines pay on the 101% table */ }, [tripleStops, betCC]);
       check(mergedCC.length === 1 && Math.abs(amountOf(mergedCC[0]) - sumCC) < 0.006, `three line wins through one cell make one tag with their sum at 320 px (${mergedCC.join(', ')}; the wins total ${sumCC.toFixed(2)})`);
+      // GC (round-thirty-seven item GC): the merged tag's figures are at least 11 px at 320 px
+      const tagFontFlat = await page.$eval('.machine-gem-rush .win-tag', (e) => parseFloat(getComputedStyle(e).fontSize)).catch(() => 0);
+      check(tagFontFlat >= 11, `the merged tag's figures are at least 11 px at 320 px (${tagFontFlat} px)`);
       check(inside, `the merged tag at 320 px stays inside the reel window (${boxes.tags.length} tag; tags ${JSON.stringify(boxes.tags)}; window ${JSON.stringify(boxes.wrap.map(Math.round))})`);
       await page.setViewportSize({ width: 1280, height: 800 });
     }
@@ -934,6 +946,9 @@ server.listen(0, '127.0.0.1', async () => {
       const bet3d = amountOf(await page.locator('.machine-gem-rush .hud-cell.bet .bet-amount').first().textContent().catch(() => ''));
       const sum3d = await page.evaluate(async ([stops, bet]) => { const m = await import('/js/games/slots-math.js'); return m.evaluate(m.gridAt(stops), bet, m.GEM_PAYTABLE, m.GEM_SCATTER_PAY).total /* the gem machines pay on the 101% table */ }, [tripleStops, bet3d]);
       check(merged3d.length === 1 && Math.abs(amountOf(merged3d[0]) - sum3d) < 0.006, `three line wins through one cell make one tag with their sum on Gem Rush 3D (${merged3d.join(', ')}; the wins total ${sum3d.toFixed(2)})`);
+      // GD (round-thirty-seven item GD): three wins through one cell show a ×3 badge on the 3D machine too
+      const badge3d = await page.$$eval('.machine-gem-rush .scene3d .win-tag-x', (els) => els.map((e) => e.textContent || ''));
+      check(badge3d.length === 1 && badge3d[0] === '×3', `three wins through one cell show a ×3 badge on Gem Rush 3D (${badge3d.join(', ') || 'no badge'})`);
       check(inside3d, `the merged tag on Gem Rush 3D at 390 px stays inside the scene (${scene3dBoxes.tags.length} tags; tags ${JSON.stringify(scene3dBoxes.tags)}; scene ${JSON.stringify(scene3dBoxes.scene.map(Math.round))})`);
       await page.setViewportSize({ width: 1280, height: 800 });
     }
@@ -958,6 +973,8 @@ server.listen(0, '127.0.0.1', async () => {
       });
       const oneInside = one3d.tags.length === 1 && one3d.tags.every(([l, t, r, b]) => l >= one3d.scene[0] && t >= one3d.scene[1] && r <= one3d.scene[2] && b <= one3d.scene[3]);
       check(oneInside, `a single line tag on Gem Rush 3D at 320 px stays inside the scene (${JSON.stringify(one3d.tags)}; scene ${JSON.stringify(one3d.scene.map(Math.round))})`);
+      const tagFont3d = await page.$eval('.machine-gem-rush .scene3d .win-tag', (e) => parseFloat(getComputedStyle(e).fontSize)).catch(() => 0);
+      check(tagFont3d >= 11, `the 3D tag's figures are at least 11 px at 320 px (${tagFont3d} px)`);
       await page.setViewportSize({ width: 1280, height: 800 });
     }
     // FB (round-thirty-six item FB): two tags on different rows of one reel do not overlap at 320 px (two lines whose middle cells share a reel, on different rows)
@@ -995,13 +1012,18 @@ server.listen(0, '127.0.0.1', async () => {
     }
     // FE (round-thirty-six item FE): labelWins makes one tag per middle cell, the sum of the wins through it. A line through the cell keeps the gold rim; a star win alone is teal.
     // Called directly with known cells, since a random stop set almost never puts a star on a line's middle cell
-    const feUnit = await page.evaluate(async () => {
+    const feRes = await page.evaluate(async () => {
       const sl = await import('/js/games/slotkit.js');
       const root = document.createElement('div');
       root.className = 'machine-gem-rush';
       root.style.cssText = 'position:fixed;left:0;top:0;width:400px;height:400px';
       document.body.append(root);
-      const mk = (x, y, w, h) => { const d = document.createElement('div'); d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px`; root.append(d); return d; };
+      // a cabinet that is not winning: a quiet win's tags are muted by it (GE)
+      const cab = document.createElement('div');
+      cab.className = 'cabinet';
+      cab.style.cssText = 'position:absolute;left:0;top:0;width:400px;height:400px';
+      root.append(cab);
+      const mk = (x, y, w, h) => { const d = document.createElement('div'); d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px`; cab.append(d); return d; };
       const wrap = mk(0, 0, 320, 300);
       const reels = [0, 1, 2, 3, 4].map((i) => ({ el: mk(i * 60, 0, 50, 300) }));
       const fxLayer = mk(0, 0, 320, 300);
@@ -1012,12 +1034,23 @@ server.listen(0, '127.0.0.1', async () => {
       const starOnly = { type: 'scatter', symbol: 'star', count: 3, amount: 4, cells: [[0, 0], [3, 0], [4, 0]] }; // its middle star is (3,0), on its own
       sl.labelWins(kit, rl, [line, star, starOnly], (v) => `₿${v.toFixed(2)}`);
       // countUp sets dataset.v to the target at once; the count itself runs on animation frames
-      const tags = [...fxLayer.querySelectorAll('.win-tag')].map((e) => ({ target: Number(e.dataset.v), scatter: e.classList.contains('scatter'), rim: getComputedStyle(e).boxShadow }));
+      const tags = [...fxLayer.querySelectorAll('.win-tag')].map((e) => ({ target: Number(e.dataset.v), scatter: e.classList.contains('scatter'), rim: getComputedStyle(e).boxShadow, filter: getComputedStyle(e).filter, coin: getComputedStyle(e, '::before').width, anim: getComputedStyle(e).animationDuration }));
+      const badgeEl = fxLayer.querySelector('.win-tag-x');
+      const badgeFilter = badgeEl ? getComputedStyle(badgeEl).filter : null;
       root.remove();
-      return tags;
+      return { tags, badgeFilter };
     });
+    const feUnit = feRes.tags;
     const feMerged = feUnit.find((t) => Math.abs(t.target - 3.06) < 0.001);
     const feStar = feUnit.find((t) => Math.abs(t.target - 4) < 0.001);
+    // GE (round-thirty-seven item GE): a quiet merged tag keeps its muted filter
+    check(!!feMerged && feMerged.filter.includes('brightness(0.8)'), `a merged tag on a cabinet that is not winning is muted (filter: ${feMerged?.filter})`);
+    // HA (round-thirty-eight item HA): the ×N badge of a quiet cell is muted with its tag
+    check(!!feRes.badgeFilter && feRes.badgeFilter.includes('brightness(0.8)'), `a ×2 badge on a quiet win is muted too (filter: ${feRes.badgeFilter})`);
+    // HB (round-thirty-eight item HB): a quiet tag pops in 0.2 s; a paying tag takes 0.35 s (checked in section 8)
+    check(!!feMerged && feMerged.anim === '0.2s', `a quiet tag pops in 0.2 s (animation: ${feMerged?.anim})`);
+    // GF (round-thirty-seven item GF): a star-only tag has the same 12 px gold coin as a line's
+    check(!!feStar && feStar.coin === '12px', `a star-only tag has the 12 px gold coin (${feStar?.coin})`);
     check(feUnit.length === 2 && !!feMerged && !feMerged.scatter && feMerged.rim.includes('255, 214, 90') && !!feStar && feStar.scatter && feStar.rim.includes('120, 240, 255'), `a line and a star through one cell make one gold tag with their sum (₿3.06), and a star alone is teal (₿4.00) (${JSON.stringify(feUnit.map((t) => [t.target, t.scatter]))})`);
     // FF (round-thirty-six item FF): a single line tag on the top row of the 3D machine at 320 px stays inside the scene
     const topRow = await page.evaluate(async () => {
@@ -1053,6 +1086,42 @@ server.listen(0, '127.0.0.1', async () => {
       const topInside = top3d.tags.length === 1 && top3d.tags.every(([l, t, r, b]) => l >= top3d.scene[0] && t >= top3d.scene[1] && r <= top3d.scene[2] && b <= top3d.scene[3]);
       check(topInside, `a single line tag on the top row of Gem Rush 3D at 320 px stays inside the scene (${JSON.stringify(top3d.tags.map((b) => b.map(Math.round)))}; scene ${JSON.stringify(top3d.scene.map(Math.round))})`);
       await page.setViewportSize({ width: 1280, height: 800 });
+    }
+    // GB (round-thirty-seven item GB): merged tags do not pile up across spins: after a two-cell win, the tags are that win's alone
+    const forceSpin = async (stops) => {
+      await page.waitForFunction(() => { const b = document.querySelector('.btn-spin'); return !!b && !b.disabled; }, null, { timeout: 15000 }).catch(() => {});
+      await page.evaluate((s) => {
+        const queue = [...s];
+        const orig = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+        document.querySelector('.btn-spin')?.click();
+      }, stops);
+    };
+    if (Array.isArray(crownStops) && Array.isArray(twoRowStops)) {
+      await page.goto(base + '#/slots', { waitUntil: 'load' });
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
+      await page.waitForTimeout(400);
+      await forceSpin([...crownStops, 0, 0]);
+      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .win-tag').length >= 1, null, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(1500);
+      await forceSpin(twoRowStops);
+      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .win-tag').length >= 2, null, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(1500);
+      const afterGB = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.length);
+      check(afterGB === 2, `after a second two-cell win the flat machine shows that win's two tags alone (${afterGB} tags)`);
+      await page.goto(base + '#/gem3d', { waitUntil: 'load' });
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForSelector('.machine-gem-rush .scene3d', { timeout: 15000 });
+      await page.waitForTimeout(3500);
+      await forceSpin([...crownStops, 0, 0]);
+      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .scene3d .win-tag').length >= 1, null, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(1500);
+      await forceSpin(twoRowStops);
+      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .scene3d .win-tag').length >= 2, null, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(1500);
+      const afterGB3d = await page.$$eval('.machine-gem-rush .scene3d .win-tag', (els) => els.length);
+      check(afterGB3d === 2, `after a second two-cell win Gem Rush 3D shows that win's two tags alone (${afterGB3d} tags)`);
     }
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {

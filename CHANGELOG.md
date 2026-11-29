@@ -14,6 +14,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Scatter wins**: a win of three or more stars is tagged with its amount on its middle star, on the flat machine and on Gem Rush 3D.
 - **Quiet wins**: a win that pays no more than the bet keeps its tag (on Gem Rush 3D too) and is muted, so it reads apart from a paying win.
 - **One tag per cell**: the wins through one middle cell make one tag with their sum, on the flat and the 3D machine. Tags never stack into the next row, and the tag keeps the gold of a line (or the teal of a star win alone).
+- **Win count badge**: when two or more wins pay through one cell, a small "×N" badge sits beside the tag, on both machines. A quiet cell's badge and tag are muted, and a quiet tag pops in 0.2 s, so a small return reads as small.
 - **Scatter tags**: a star win's tag has a teal rim, so it reads apart from a line win's gold.
 - **Scatter glow**: a star win's stars glow teal on the flat machine, and its glow is teal on Gem Rush 3D.
 - **Gem Rush 3D crown wins**: the 3D machine now takes the flat machine's violet plaque, bezel and WIN cell on a crown win. Before, only the big-win card was violet there.
