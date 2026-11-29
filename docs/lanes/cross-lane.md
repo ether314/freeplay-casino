@@ -7,6 +7,9 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/games/gem3d.js` (showWins3d tags scatter wins on their middle star, quiet wins too, and bottom-row tags stack up: the 3D tag block is no longer inside `if (!quiet)`) | round-thirty-three items CA, CC and CE (no blocked item) | see `git log -- js/games/gem3d.js`
+2026-11-29 | art | `js/games/slotkit.js` (`labelWins`: a tag on the bottom row stacks up, so a third tag stays inside the reel window) | round-thirty-three item CC (no blocked item) | see `git log -- js/games/slotkit.js`
+2026-11-29 | art | `css/scene.css` (a quiet win's Gem Rush tag is muted with a filter: `.machine-gem-rush .cabinet:not(.winning) .win-tag`) | round-thirty-three item CD (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/games/gem3d.js` (a crown line win adds `crown-win` to the 3D cabinet, so the plaque, bezel, WIN cell and tags take the flat machine's violet tints; `clearWins3d` removes it) | round-thirty-two item BE (no blocked item) | see `git log -- js/games/gem3d.js`
 2026-11-29 | art | `js/games/slotkit.js` (`labelWins` tags a scatter win on its middle star, as a line win is tagged on its middle cell) | round-thirty-two item BD (no blocked item) | see `git log -- js/games/slotkit.js`
 2026-11-29 | art | `css/scene.css` (a crown line win's Gem Rush tag takes the crown's violet rim: `.machine-gem-rush .cabinet.crown-win .win-tag`) | round-thirty-one item AD (no blocked item) | see `git log -- css/scene.css`

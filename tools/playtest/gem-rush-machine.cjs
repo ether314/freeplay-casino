@@ -628,6 +628,9 @@ server.listen(0, '127.0.0.1', async () => {
     // BE (round-thirty-two): a crown win on the 3D machine takes the violet tints of the flat one, so its tags have the violet rim (the rule is .cabinet.crown-win)
     const tagRim3d = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .cabinet.crown-win .scene3d .win-tag'); return tg ? getComputedStyle(tg).boxShadow : null; });
     check(!!tagRim3d && tagRim3d.includes('200, 150, 255'), `Gem Rush 3D's crown win takes the violet rim on its tags (box-shadow: ${tagRim3d})`);
+    // CB (round-thirty-three item CB): the 3D crown win's plaque and bezel take the violet tints under motion
+    const tints3d = await page.evaluate(() => { const cab = document.querySelector('.machine-gem-rush .cabinet.crown-win'); if (!cab) return null; return { plaque: getComputedStyle(cab.querySelector('.plaque')).animationName, bezel: getComputedStyle(cab.querySelector('.frame'), '::after').animationName }; });
+    check(!!tints3d && tints3d.plaque === 'gr-halo-crown' && tints3d.bezel === 'gr-bezel-crown', `Gem Rush 3D's crown win tints the plaque and the bezel (${JSON.stringify(tints3d)})`);
     // the 3D paytable takes the Gem Rush paytable's styling (round-twenty item NA)
     await page.evaluate(() => [...document.querySelectorAll('button, a')].find((x) => x.textContent.trim() === 'Paytable')?.click());
     await page.waitForSelector('.modal .paytable', { timeout: 8000 }).catch(() => {});
@@ -706,6 +709,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(800);
     const seq3r = await page.evaluate(() => { window.__tagObs3r.disconnect(); return window.__tagSeq3r || []; });
     check(!!tag3r && seq3r.length === 1, `under reduced motion Gem Rush 3D's win tag shows its amount at once, with no count (${seq3r.length} reading${seq3r.length === 1 ? '' : 's'}: ${seq3r.join(' | ')})`);
+    // CB under reduced motion: the same tints are off on the 3D machine (the plaque and the bezel stop, as on the flat one)
+    const tints3dRest = await page.evaluate(() => { const cab = document.querySelector('.machine-gem-rush .cabinet.crown-win'); if (!cab) return null; return { plaque: getComputedStyle(cab.querySelector('.plaque')).animationName, bezel: getComputedStyle(cab.querySelector('.frame'), '::after').animationName }; });
+    check(!!tints3dRest && tints3dRest.plaque === 'none' && tints3dRest.bezel === 'none', `under reduced motion Gem Rush 3D's crown tints do not run (${JSON.stringify(tints3dRest)})`);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     // 13. stacked win tags (round-thirty-two item BB): two line wins through the same middle cell give two tags, one 16 px below the other
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -762,6 +768,9 @@ server.listen(0, '127.0.0.1', async () => {
       const quietTags = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => e.textContent || ''));
       const glowing = await page.evaluate(() => !!document.querySelector('.machine-gem-rush .cabinet.winning'));
       check(quietTags.length > 0 && !glowing, `a quiet win tags its line with its amount (${quietTags.join(', ') || 'no tags'}) and the cabinet does not glow (glowing ${glowing})`);
+    // CD (round-thirty-three item CD): the quiet win's tag is muted; with the cabinet's winning class on (a paying win), the same tag is not
+    const quietFilter = await page.evaluate(() => { const cab = document.querySelector('.machine-gem-rush .cabinet'); const tg = document.querySelector('.machine-gem-rush .win-tag'); if (!cab || !tg) return null; const quiet = getComputedStyle(tg).filter; cab.classList.add('winning'); const paying = getComputedStyle(tg).filter; cab.classList.remove('winning'); return { quiet, paying }; });
+    check(!!quietFilter && quietFilter.quiet.includes('brightness(0.8)') && quietFilter.paying === 'none', `a quiet win's tag is muted, and a paying one is not (${JSON.stringify(quietFilter)})`);
     }
     // BD (round-thirty-two item BD): a scatter win (three or more stars) tags its middle star with its amount. The stop set has only the scatter, so the tag can only come from it
     const scatterStops = await page.evaluate(async () => {
@@ -785,6 +794,89 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForTimeout(1200);
       const scatterTags = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => e.textContent || ''));
       check(scatterTags.length === 1 && /\d/.test(scatterTags[0]), `a scatter win tags its middle star with its amount (${scatterTags.join(', ') || 'no tags'})`);
+    }
+    // CA (round-thirty-three item CA): the 3D machine tags a scatter win on its middle star too, with the same stop set as BD
+    if (Array.isArray(scatterStops)) {
+      await page.goto(base + '#/gem3d', { waitUntil: 'load' });
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForSelector('.machine-gem-rush .scene3d', { timeout: 15000 });
+      await page.waitForTimeout(3500);
+      await page.evaluate((stops) => {
+        const queue = [...stops];
+        const orig = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+        document.querySelector('.btn-spin')?.click();
+      }, scatterStops);
+      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .scene3d .win-tag').length >= 1, null, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(1000);
+      const scatter3d = await page.$$eval('.machine-gem-rush .scene3d .win-tag', (els) => els.map((e) => e.textContent || ''));
+      check(scatter3d.length === 1 && /\d/.test(scatter3d[0]), `Gem Rush 3D tags a scatter win on its middle star (${scatter3d.join(', ') || 'no tags'})`);
+    }
+    // CC (round-thirty-three item CC): three line wins through one middle cell stack three tags, and at 320 px all three stay inside the reel window
+    const tripleStops = await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      for (let n = 0; n < 800000; n++) {
+        const stops = [0, 1, 2, 3, 4].map(() => Math.floor(Math.random() * m.STRIP_LENGTH));
+        const { wins } = m.evaluate(m.gridAt(stops), 10);
+        const counts = new Map();
+        for (const w of wins) { if (w.type !== 'line' || w.cells.length < 3) continue; const [r, row] = w.cells[Math.floor((w.cells.length - 1) / 2)]; const k = `${r},${row}`; counts.set(k, (counts.get(k) || 0) + 1); }
+        if ([...counts.values()].some((c) => c >= 3)) return stops;
+      }
+      return null;
+    });
+    check(Array.isArray(tripleStops), `a stop set exists where three line wins share a middle cell (${JSON.stringify(tripleStops)})`);
+    if (Array.isArray(tripleStops)) {
+      // back on the flat machine: section CA left the 3D route
+      await page.goto(base + '#/slots', { waitUntil: 'load' });
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.waitForTimeout(400);
+      await page.evaluate((stops) => {
+        const queue = [...stops];
+        const orig = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+        document.querySelector('.btn-spin')?.click();
+      }, tripleStops);
+      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .win-tag').length >= 3, null, { timeout: 10000 }).catch(() => {});
+      await page.waitForTimeout(1200);
+      const boxes = await page.evaluate(() => {
+        const w = document.querySelector('.machine-gem-rush .reels-wrap').getBoundingClientRect();
+        return { wrap: [w.left, w.top, w.right, w.bottom], tags: [...document.querySelectorAll('.machine-gem-rush .win-tag')].map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; }) };
+      });
+      const inside = boxes.tags.length >= 3 && boxes.tags.every(([l, t, r, b]) => l >= boxes.wrap[0] && t >= boxes.wrap[1] && r <= boxes.wrap[2] && b <= boxes.wrap[3]);
+      check(inside, `three stacked tags at 320 px stay inside the reel window (${boxes.tags.length} tags; tags ${JSON.stringify(boxes.tags)}; window ${JSON.stringify(boxes.wrap.map(Math.round))})`);
+      await page.setViewportSize({ width: 1280, height: 800 });
+    }
+    // CE (round-thirty-three item CE): a quiet win on Gem Rush 3D gets a tag too, as on the flat machine (BC): the bet is at its minimum, and the search is the same one
+    await page.goto(base + '#/gem3d', { waitUntil: 'load' });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('.machine-gem-rush .scene3d', { timeout: 15000 });
+    await page.waitForTimeout(3500);
+    for (let i = 0; i < 12; i++) await page.locator('button[aria-label="Lower bet"]').first().click().catch(() => {});
+    const ceBet = Number((await page.locator('.machine-gem-rush .hud-cell.bet .bet-amount').first().textContent().catch(() => '')).replace(/[^\d.]/g, '')) || 1;
+    const quiet3d = await page.evaluate(async (bet) => {
+      const m = await import('/js/games/slots-math.js');
+      for (let n = 0; n < 400000; n++) {
+        const stops = [0, 1, 2, 3, 4].map(() => Math.floor(Math.random() * m.STRIP_LENGTH));
+        const { total, wins } = m.evaluate(m.gridAt(stops), bet);
+        if (total > 0 && total <= bet && wins.some((w) => w.type === 'line')) return stops;
+      }
+      return null;
+    }, ceBet);
+    check(Array.isArray(quiet3d), `a stop set exists with a quiet line win on the 3D machine at ₿${ceBet} (${JSON.stringify(quiet3d)})`);
+    if (Array.isArray(quiet3d)) {
+      await page.evaluate((stops) => {
+        const queue = [...stops];
+        const orig = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+        document.querySelector('.btn-spin')?.click();
+      }, quiet3d);
+      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .scene3d .win-tag').length >= 1, null, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(1200);
+      const quiet3dTags = await page.$$eval('.machine-gem-rush .scene3d .win-tag', (els) => els.map((e) => e.textContent || ''));
+      const glowing3d = await page.evaluate(() => !!document.querySelector('.machine-gem-rush .cabinet.winning'));
+      check(quiet3dTags.length >= 1 && !glowing3d, `Gem Rush 3D tags a quiet win and does not glow (${quiet3dTags.join(', ') || 'no tags'}; glowing ${glowing3d})`);
     }
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
