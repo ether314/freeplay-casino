@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/app.css` (`.hw-cell[class*="jp-"] .hw-coin .amt` takes clamp(9px, 3vw, 13px), so a jackpot coin's value at the default bet fits its coin at 320 and 390 px; base coins unchanged) and `tools/playtest/vaultrush-bonus.cjs` (measures each tier's value against its coin) | round-sixty-seven item RP (no blocked item) | a8c0dc93
 2026-11-29 | art | `css/scene.css` (`.machine-gem-rush .reels .reel:nth-child(3) .strip img:nth-child(3):not(.win)` glints once in nine seconds while idle, `gr-idle-glint`; reduced motion stops it) | round-sixty item PR (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.machine-gem-rush .cabinet.closing .pm-auto` and the Boost copy take a filter flash on a finite run's last spin) | round-sixty item PQ (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .plaque` takes the copper ring picture, `gemrush-plaque-boost.webp`, as its `border-image`) | round-sixty-six item RL (no blocked item) | see `git log -- css/scene.css`

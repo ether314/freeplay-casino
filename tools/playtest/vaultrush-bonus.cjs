@@ -79,6 +79,31 @@ server.listen(0, '127.0.0.1', async () => {
       if (w) w.scrollIntoView({ block: 'center' });
     });
     await page.waitForTimeout(250);
+    // No coin value may be wider than its coin. A clone of one real coin carries each tier's value at the default bet (₿5.00: the base top
+    // is 10 times the bet, the tiers are 20, 50 and 150 times it), so every tier is measured whether or not the board shows it. Values at
+    // a higher bet are printed but not failed: at 320 px a 37 px coin cannot show ₿1500.00 or more legibly (art lane, round-sixty-seven RP).
+    const measure = (values) => page.evaluate((list) => {
+      const real = document.querySelector('.hw-cell:has(.amt)'); // a cell with a coin (an empty cell has no value)
+      if (!real) return [];
+      return list.map(([cls, txt]) => {
+        const cell = real.cloneNode(true);
+        cell.className = 'hw-cell ' + cls;
+        cell.querySelector('.jp')?.remove();
+        const amt = cell.querySelector('.amt'); amt.textContent = txt;
+        real.parentNode.appendChild(cell);
+        const r = document.createRange(); r.selectNodeContents(amt);
+        const out = { text: txt, tier: cls || 'base', text_w: Math.round(r.getBoundingClientRect().width), coin_w: Math.round(cell.querySelector('.hw-coin').getBoundingClientRect().width) };
+        cell.remove();
+        return out;
+      });
+    }, values);
+    const fit = await measure([['', '₿50.00'], ['jp-mini', '₿100.00'], ['jp-minor', '₿250.00'], ['jp-major', '₿750.00']]);
+    const higher = await measure([['jp-mini', '₿1000.00'], ['jp-minor', '₿2500.00'], ['jp-major', '₿1500.00'], ['jp-major', '₿7500.00']]);
+    if (!fit.length) throw new Error('no coin cell to measure');
+    const clipped = fit.filter((f) => f.text_w > f.coin_w);
+    console.log(`coin values at the default bet, ${width}px: ${fit.map((f) => `${f.tier} ${f.text} ${f.text_w}/${f.coin_w}`).join('; ')}`);
+    console.log(`higher bets (known limit, not failed) at ${width}px: ${higher.map((f) => `${f.tier} ${f.text} ${f.text_w}/${f.coin_w}`).join('; ')}`);
+    if (clipped.length) throw new Error(`coin values wider than their coins at ${width}px: ${clipped.map((f) => f.text).join(', ')}`);
     const sideways = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     console.log(`width ${width}: sideways scroll ${sideways}px`);
     if (sideways > 1) throw new Error(`the page scrolls sideways by ${sideways}px at ${width}px`);

@@ -38,6 +38,10 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked:** `tools/playtest/progress-check.cjs` (43 of 43; the cap tests now check that an old cap is dropped, that 500 rounds leave bets open, and that the setter is gone). `tools/playtest/features.cjs` (all pass). `tools/playtest/gem-rush-machine.cjs` (all pass). `tools/playtest/smoke.cjs` on slots, gem3d, dice, blackjack and coinpusher with `SMOKE_STRICT=1`: no page errors.
 - **Not checked:** the settings dialog at 320 px (`tools/ui/audit.cjs` was not run), and a real phone.
 
+## Art lane: Hold & Win jackpot coins fit their coins at phone widths
+
+- **Jackpot coins**: a jackpot coin's value at the default ₿5.00 bet (₿100.00, ₿250.00, ₿750.00) is set smaller, so it sits inside its coin at 320 px and at 390 px. At 320 px the MINI coin's ₿100.00 was cut off before. Bets of ₿10 and up show eight-character values (₿1000.00 and more) that still run over the coin's edge; that is a known limit for a later decision.
+
 ## Art lane: the Gem Rush win tag counts up and has a gold coin
 
 - **Count-up**: each line win's amount on the reels counts up from zero to its value in 0.4 s, as the big-win card's amount does. Reduced motion shows the amount at once.
