@@ -1786,6 +1786,10 @@ While the Gem Rush reels turn, each reel that is spinning has a thin gold edge, 
 
 While a win stands on Gem Rush, the WIN amount has a thin gold line under it. On a big win, the crystals on the stage are a little brighter.
 
+## Art lane: the 3D Gem Rush machines have the Gem Rush frame, plaque and big-win card
+
+Gem Rush 3D and Gem Rush 3D HD now have the same title plate, bulb frame and stage backdrop as the flat Gem Rush, and their big-win card takes the Gem Rush look, tinted by the winning symbol. Vault Rush 3D is unchanged.
+
 ## Feel lane
 
 ### Added

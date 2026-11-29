@@ -569,6 +569,23 @@ server.listen(0, '127.0.0.1', async () => {
     const loopsReduced = await page.evaluate(() => document.getAnimations().filter((a) => { const tg = a.effect && a.effect.target; if (!tg || !tg.closest || !tg.closest('.machine-gem-rush')) return false; return a.playState === 'running' && a.effect.getComputedTiming().iterations === Infinity; }).length);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     check(loopsReduced === 0, `reduced motion stops every looping animation in the Gem Rush machine (${loopsReduced} running)`);
+    // 11. Gem Rush 3D (round-nineteen items MA and MC): the 3D stage carries the Gem Rush dressing, and a forced five-crown win tags
+    // its big-win card with the crown's colour (the same card as the flat machine's)
+    await page.goto(base + '#/gem3d', { waitUntil: 'load' });
+    await page.waitForTimeout(3500);
+    const dressed = await page.evaluate(() => !!document.querySelector('.stage.machine-gem-rush'));
+    check(dressed, 'Gem Rush 3D carries the Gem Rush dressing (the stage class)');
+    await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      const s = [0, 1, 2, 3, 4].map((r) => { for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === 'crown') return k; return -1; });
+      const queue = [...s];
+      const orig = crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+      document.querySelector('.btn-spin')?.click();
+    });
+    let bw3d = null;
+    for (let i = 0; i < 60 && !bw3d; i++) { await page.waitForTimeout(500); bw3d = await page.evaluate(() => { const c = document.querySelector('.bw'); return c ? { tagged: c.classList.contains('gem-tier'), tone: c.style.getPropertyValue('--tone') } : null; }); }
+    check(!!bw3d && bw3d.tagged && bw3d.tone === '200, 150, 255', `Gem Rush 3D's big-win card is the Gem Rush card, tinted by the crown (${JSON.stringify(bw3d)})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
