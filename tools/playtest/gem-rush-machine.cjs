@@ -218,6 +218,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the WIN figure stays brighter while the win stands (round-seven item AD): a crown line win is still on the reels here
     const winStand = await page.$eval('.machine-gem-rush .cabinet.winning .hud-cell.win .win-amount', (x) => getComputedStyle(x).filter).catch(() => 'none');
     check(winStand.includes('0.9'), `the WIN figure stays brighter while a win stands (filter: ${winStand.slice(0, 70)})`);
+    // the WIN cell has a gold underline while a win stands (round-seventeen item KC)
+    const winLine = await page.$eval('.machine-gem-rush .cabinet.winning .hud-cell.win', (x) => getComputedStyle(x, '::after').backgroundColor).catch(() => 'none');
+    check(winLine === 'rgb(255, 214, 90)', `the WIN cell has a gold underline while a win stands (${winLine})`);
     const lampGlow = await page.$eval('.machine-gem-rush .reels', (x) => getComputedStyle(x, '::before').filter).catch(() => 'none');
     check(lampGlow.includes('200, 150, 255'), `the top lamp bar takes the crown colour during the wash (filter: ${lampGlow.slice(0, 80)})`);
     // a spinning reel has a gold edge (round-sixteen item JD)
@@ -529,6 +532,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the status bar sweeps while an infinite run goes on (round-thirteen item GB)
     const sweep = await page.$eval('.machine-gem-rush .pm-status', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');
     check(sweep === 'gr-endless-sweep', `the status bar sweeps during an infinite run (animation: ${sweep})`);
+    // the stage's crystals brighten on a big win (round-seventeen item KE)
+    const stageBright = await page.$eval('.stage.machine-gem-rush', (x) => { x.querySelector('.cabinet').classList.add('big-win'); const f = getComputedStyle(x, '::before').filter; x.querySelector('.cabinet').classList.remove('big-win'); return f; }).catch(() => 'none');
+    check(stageBright.includes('brightness(2.1)'), `the stage's crystals brighten on a big win (filter: ${stageBright.slice(0, 40)})`);
     // the cabinet frame flares once when an infinite run starts (round-fourteen item HA)
     const flare = await page.$eval('.machine-gem-rush .cabinet .frame', (x) => getComputedStyle(x).animationName).catch(() => 'none');
     check(flare === 'gr-endless-flare', `the cabinet frame flares when an infinite run starts (animation: ${flare})`);
@@ -553,6 +559,16 @@ server.listen(0, '127.0.0.1', async () => {
     const endInfo = await page.evaluate(() => ({ status: document.querySelector('.machine-gem-rush .pm-status .pm-left')?.textContent || '', note: document.querySelector('.machine-gem-rush .pm-note')?.textContent || '' })).catch(() => ({ status: '', note: '' }));
     check(closed, `a finite run closes the cabinet on its last spin (the bulbs brighten) [last status: "${endInfo.status}"; note: "${endInfo.note.slice(0, 90)}"]`);
     await page.waitForFunction(() => document.querySelector('.machine-gem-rush .pm-status')?.hidden === true, null, { timeout: 60000 }).catch(() => {});
+    // 10. the controls are at least 44 px tall at phone width (round-eighteen item LD), and reduced motion stops the machine's loops (item LE)
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(200);
+    const smallTaps = await page.$$eval('.machine-gem-rush button', (bs) => bs.filter((b) => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.height < 44; }).map((b) => (b.getAttribute('aria-label') || b.textContent.trim()).slice(0, 20)));
+    check(smallTaps.length === 0, `the Gem Rush controls are at least 44 px tall at 390 px${smallTaps.length ? ' (short: ' + smallTaps.join(', ') + ')' : ''}`);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForTimeout(600);
+    const loopsReduced = await page.evaluate(() => document.getAnimations().filter((a) => { const tg = a.effect && a.effect.target; if (!tg || !tg.closest || !tg.closest('.machine-gem-rush')) return false; return a.playState === 'running' && a.effect.getComputedTiming().iterations === Infinity; }).length);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    check(loopsReduced === 0, `reduced motion stops every looping animation in the Gem Rush machine (${loopsReduced} running)`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
