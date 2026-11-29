@@ -1604,6 +1604,12 @@ server.listen(0, '127.0.0.1', async () => {
     // BS (round-fifty-five item BS): Boost's plaque shine is a warm cream sweep; the base's is white
     const shineBS = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush.boost .plaque'); return p ? getComputedStyle(p, '::after').backgroundImage : null; });
     check(!!shineBS && shineBS.includes('rgba(255, 214, 184') && !shineBS.includes('rgba(255, 250, 220'), `Gem Rush Boost's plaque shine is warm (background ${String(shineBS).slice(0, 90)})`);
+    // KF (round-fifty-six item KF): Boost's WIN figure glows copper, at the winning size, while a win stands
+    const figKF = await page.evaluate(() => {
+      const c = document.querySelector('.stage.machine-gem-rush.boost .cabinet'); const f = c?.querySelector('.hud-cell.win .win-amount'); if (!c || !f) return null;
+      c.classList.add('winning'); const v = getComputedStyle(f).filter; c.classList.remove('winning'); return v;
+    });
+    check(!!figKF && figKF.includes('255, 150, 80') && figKF.includes('14px'), `Gem Rush Boost's WIN figure glows copper while a win stands (filter ${String(figKF).slice(0, 80)})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -1648,6 +1654,11 @@ server.listen(0, '127.0.0.1', async () => {
     check(glowBaseBR === 'idleglow', `the base SPIN keeps its gold idle glow (animation ${glowBaseBR})`);
     const shineBaseBS = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush .plaque'); return p ? getComputedStyle(p, '::after').backgroundImage : null; });
     check(!!shineBaseBS && shineBaseBS.includes('rgba(255, 250, 220'), `the base plaque shine keeps its white (background ${String(shineBaseBS).slice(0, 90)})`);
+    const figBaseKF = await page.evaluate(() => {
+      const c = document.querySelector('.stage.machine-gem-rush .cabinet'); const f = c?.querySelector('.hud-cell.win .win-amount'); if (!c || !f) return null;
+      c.classList.add('winning'); const v = getComputedStyle(f).filter; c.classList.remove('winning'); return v;
+    });
+    check(!!figBaseKF && figBaseKF.includes('247, 201, 72') && !figBaseKF.includes('255, 150, 80'), `the base WIN figure keeps its gold winning glow (filter ${String(figBaseKF).slice(0, 80)})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
