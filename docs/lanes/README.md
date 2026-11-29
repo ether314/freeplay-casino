@@ -41,9 +41,8 @@ stops or idles.
   (its check passes and its notes and changelog are written), merge it to `main` at once with
   `node tools/lane/ship.cjs --smoke <routes>`, then start the next section in the same turn. Do not wait to batch
   several sections into one merge, and do not stop between sections to report or to ask what comes next.
-- Keep moving forward. Each turn ends when the work is merged and the next section is written down, when every open item
-  is blocked only by a person and its "Blocked" note is written (see "Blocked items: resolve them yourself"), or when a usage
-  limit (weekly or five-hour) reaches 98% (see "Usage limits: stop at 98%"). Stopping to summarise is not an ending.
+- Keep moving forward. Each turn ends when the work is merged and the next section is written down, or when a usage limit (weekly or five-hour)
+  reaches 98% (see "Usage limits: stop at 98%"). Stopping to summarise is not an ending, and a lane never idles (see "Never idle").
 
 ### Blocked items: resolve them yourself
 
@@ -67,8 +66,18 @@ A lane never resolves these itself: permission settings or anything the harness 
 credentials, the owner's off switch (`.claude/STOP`) and the usage pause (`.claude/USAGE-PAUSE`). These are the existing rules, restated.
 
 Write each blocked item in the "Blocked" section of your lane notes (the bullets before any `###` subheading) as one bullet that holds either
-`Person-only:` (kind 3) or `Tried:` (what you did, and the evidence it failed, twice for kinds 1 and 2). `node tools/lane/idle.cjs --lane <name> "<reason>"`
-reads that section and refuses to let the lane go idle while a bullet holds neither. So the only way to stop is to have tried, or to need a person.
+`Person-only:` (kind 3) or `Tried:` (what you did, and the evidence it failed, twice for kinds 1 and 2). A blocked item never stops the lane:
+take the next item, or the next Vision item (see "Never idle").
+
+### Never idle
+
+A lane always has work, because its goal is never finished. Its notes hold two lists: the **queue** (concrete items, each with the check that will
+prove it) and the **Vision** list (ideas drawn from the lane goal that are not yet in the queue). When the queue has no unblocked item, do not wait,
+do not report and do not stop: take the first Vision item, move it to the queue with its check, and start it in the same turn. If the Vision list is
+empty, write at least five new ones from your lane goal first: look at the product as a player would, at a phone width and at a desktop width, and list
+what would make it more stunning, beautiful, realistic or fun inside your lane's files. An item is concrete when it names the files it changes and
+the check that proves it, and when it ships something a player or the next agent can see. Person-only items go in `REVIEW.md` and never block anything
+else. The only stops are the off switch (`.claude/STOP`), the usage limit at 98%, and a background check you are waiting on.
 
 ### Keep moving: merge at every section
 
@@ -262,15 +271,9 @@ of a few minutes.
 - `.claude/settings.json` runs `tools/lane-keepalive.sh` as a Stop hook. In a cloud session that is about to end its
   turn, it tells the session to keep working and take the next backlog item. It never touches interactive sessions on a
   person's own machine, and it has no clock or date in it.
-- If an item is blocked, resolve the block yourself (see "Blocked items: resolve them yourself"), and take the next item meanwhile. Do not stop
-  while an unblocked item is left.
-- If every open item is blocked by a person or has been tried twice, the lane may go idle. Write each item in the "Blocked" section of your lane
-  notes as `Person-only:` or `Tried:` and ship the notes, then run `node tools/lane/idle.cjs --lane <name> "<one-line reason>"`. It refuses with
-  uncommitted changes, with commits not on the remote branch, and with a "Blocked" bullet that holds neither tag. It writes
-  `.git/lane-idle` (never committed), and the hook lets the turn end while that file exists. The owner's next message removes it
-  (`tools/lane/continue-hook.sh`, a UserPromptSubmit hook in `.claude/settings.json`), so a "continue" or a scheduled run starts the
-  lane again with a fresh count of blocks. `node tools/lane/idle.cjs --clear` removes it by hand. Going idle with an unblocked item
-  left is a stop, and "Every run ships work" still applies.
+- If an item is blocked, resolve the block yourself (see "Blocked items: resolve them yourself") and take the next item meanwhile. A lane never
+  idles: with no unblocked item left, take the first Vision item (see "Never idle"). The hook blocks each time the turn tries to end, and has no
+  count or cap, because a lane always has work.
 - Off switch: `touch .claude/STOP` (delete the file to run again). Each session has its own checkout, so commit the file
   to stop every lane.
 - A usage limit at 98% (weekly or five-hour) is the other stop. The hook checks for the pause file `.claude/USAGE-PAUSE` after the off
