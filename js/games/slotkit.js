@@ -172,7 +172,7 @@ export function labelWins(kit, rl, wins, money) {
     // two or more wins through the cell: a "×N" badge; a star win of four or five: a "★N" badge (HF). Beside the tag, not in it, so the figure stays the sum (round-thirty-seven item GA)
     const badgeText = c.count >= 2 ? `×${c.count}` : c.stars >= 4 ? `★${c.stars}` : null;
     if (badgeText) {
-      const badge = h('span', { class: 'win-tag-x', text: badgeText });
+      const badge = h('span', { class: c.count >= 2 ? 'win-tag-x' : 'win-tag-x star', text: badgeText }); // a star count takes the teal of a star tag (round-thirty-nine item IB)
       const onLeft = c.reel >= 3; // the rightmost reels put the badge on the left, so it stays in the reel window (HE)
       badge.style.left = `${onLeft ? x - 46 : x + 46}px`;
       if (onLeft) badge.style.transform = 'translate(-100%, -50%)';

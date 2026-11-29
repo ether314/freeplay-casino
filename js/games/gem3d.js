@@ -301,7 +301,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         // two or more wins through the cell: a "×N" badge; a star win of four or five: a "★N" badge (HF); the rightmost reels put it on the left (HE) (round-thirty-seven item GA)
         const badgeText = c.count >= 2 ? `×${c.count}` : c.stars >= 4 ? `★${c.stars}` : null;
         if (badgeText) {
-          const badge = h('span', { class: 'win-tag-x', text: badgeText });
+          const badge = h('span', { class: c.count >= 2 ? 'win-tag-x' : 'win-tag-x star', text: badgeText }); // a star count takes the teal of a star tag (round-thirty-nine item IB)
           const onLeft = c.reel >= 3;
           const bx = ((v.x + 1) / 2) * sceneEl.clientWidth;
           badge.style.left = `${onLeft ? bx - 46 : bx + 46}px`;

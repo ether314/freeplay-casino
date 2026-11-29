@@ -597,6 +597,8 @@ html .hl-calls { margin-top: 12px; }
 /* the badge pops once as it appears, so the player sees a sum was made (art lane, round-thirty-eight item HG); reduced motion stops it */
 .machine-gem-rush .win-tag-x { animation: gr-badge-pop 0.35s cubic-bezier(.2, .9, .3, 1.2) both; }
 @keyframes gr-badge-pop { from { opacity: 0; scale: 0.5; } to { opacity: 1; scale: 1; } }
+/* a star count's badge takes the teal of a star tag (round-thirty-nine item IB) */
+.machine-gem-rush .win-tag-x.star { background: #78f0ff; color: #06202a; }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .win-tag-x { animation: none; } }
 /* the reel window's win wash (art lane, Vision item 3): on a line win the window takes an inset glow in the top win's colour (--wash, set by js/games/slots.js),
    which fades back over two seconds. Reduced motion skips it. */

@@ -687,6 +687,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(gem3dSrc.includes('(reducedMotion() ? 1 - (1 - p) ** 3 : easeOutBack(p, 1.05))'), 'under reduced motion the 3D reel settles with a plain ease-out, with no bounce (the rule in js/games/gem3d.js)');
     check(gem3dSrc.includes('scale.setScalar(reducedMotion() ? 2.0 : 2.0 + 0.3 * Math.sin(t * 6))'), 'under reduced motion the 3D win glow holds its size and does not breathe (the rule in js/games/gem3d.js)');
     // a crown line win's 3D glow is violet, the other wins gold (round-thirty-one item AE): read in the code, as the other 3D rules are
+    // IA (round-thirty-nine item IA): the 3D ★N badge is in the code (no 3D four-star win is forced here)
+    check(gem3dSrc.includes('c.stars >= 4 ? `★${c.stars}` : null'), 'Gem Rush 3D shows a ★N badge for a star win of four or five (the rule in js/games/gem3d.js)');
     check(gem3dSrc.includes("const glowColour = wins.some((x) => x.type === 'line' && x.symbol === 'crown') ? 0xc896ff : wins.some((x) => x.type === 'scatter') ? 0x78f0ff : 0xffe9a0;") && gem3dSrc.includes('color: glowColour'), 'a crown line win glows violet on Gem Rush 3D, and the other wins keep the gold (the rule in js/games/gem3d.js)');
     check(gem3dSrc.includes("wins.some((x) => x.type === 'scatter') ? 0x78f0ff : 0xffe9a0"), 'a scatter win glows teal on Gem Rush 3D (the rule in js/games/gem3d.js)');
     check(shower === 0 && cardUp, `under reduced motion a five-crown win draws no coin shower, and the big-win card still shows (shower canvases ${shower}, card ${cardUp})`);
@@ -955,6 +957,9 @@ server.listen(0, '127.0.0.1', async () => {
       // GD (round-thirty-seven item GD): three wins through one cell show a ×3 badge on the 3D machine too
       const badge3d = await page.$$eval('.machine-gem-rush .scene3d .win-tag-x', (els) => els.map((e) => e.textContent || ''));
       check(badge3d.length === 1 && badge3d[0] === '×3', `three wins through one cell show a ×3 badge on Gem Rush 3D (${badge3d.join(', ') || 'no badge'})`);
+      // IC (round-thirty-nine item IC): the 3D badge pops once, as the flat one does
+      const badge3dPop = await page.$eval('.machine-gem-rush .scene3d .win-tag-x', (e) => getComputedStyle(e).animationName).catch(() => 'none');
+      check(badge3dPop === 'gr-badge-pop', `the 3D ×3 badge pops once as it appears (animation: ${badge3dPop})`);
       check(inside3d, `the merged tag on Gem Rush 3D at 390 px stays inside the scene (${scene3dBoxes.tags.length} tags; tags ${JSON.stringify(scene3dBoxes.tags)}; scene ${JSON.stringify(scene3dBoxes.scene.map(Math.round))})`);
       await page.setViewportSize({ width: 1280, height: 800 });
     }
@@ -1150,11 +1155,13 @@ server.listen(0, '127.0.0.1', async () => {
       const badge = fxLayer.querySelector('.win-tag-x');
       const wr = wrap.getBoundingClientRect();
       const br = badge ? badge.getBoundingClientRect() : null;
-      const out = { text: badge?.textContent || null, inside: !!br && br.left >= wr.left && br.right <= wr.right, badge: br ? [Math.round(br.left - wr.left), Math.round(br.right - wr.left)] : null, wrap: [0, Math.round(wr.width)] };
+      const out = { bg: badge ? getComputedStyle(badge).backgroundColor : null, text: badge?.textContent || null, inside: !!br && br.left >= wr.left && br.right <= wr.right, badge: br ? [Math.round(br.left - wr.left), Math.round(br.right - wr.left)] : null, wrap: [0, Math.round(wr.width)] };
       root.remove();
       return out;
     });
     check(badgeUnit.text === '★4', `a star win of four shows a ★4 badge (${badgeUnit.text})`);
+    // IB (round-thirty-nine item IB): the star count takes the teal of a star tag
+    check(badgeUnit.bg === 'rgb(120, 240, 255)', `the ★4 badge is teal, like a star tag (background ${badgeUnit.bg})`);
     check(badgeUnit.inside, `the ★4 badge on reel 4 stays inside the reel window (badge ${JSON.stringify(badgeUnit.badge)} of ${JSON.stringify(badgeUnit.wrap)})`);
     // HD (round-thirty-eight item HD): a badge inside a 3D cabinet that is not winning is muted, as the flat one is
     await page.goto(base + '#/gem3d', { waitUntil: 'load' });
