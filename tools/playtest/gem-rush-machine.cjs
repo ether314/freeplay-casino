@@ -330,6 +330,18 @@ server.listen(0, '127.0.0.1', async () => {
     // 7. the TOTAL BET cell has a thin gold rim (an inset line on its ::after), inside its own box
     const betRim = await page.$eval('.machine-gem-rush .hud-cell.bet', (x) => getComputedStyle(x, '::after').boxShadow).catch(() => 'none');
     check(betRim.includes('inset') && betRim.includes('255, 214, 90'), 'the TOTAL BET cell has a gold rim');
+
+    // 8. the big-win card's winged crest: a Gem Rush banner (tagged .gem-tier by js/games/slots.js) shows the crest above its title
+    await page.evaluate(() => {
+      const el = document.createElement('div');
+      el.className = 'bw gem-tier';
+      el.innerHTML = '<div class="bw-rays"></div><div class="bw-glow"></div><div class="bw-inner"><div class="bw-title">MEGA WIN</div></div>';
+      document.body.append(el);
+    });
+    await page.waitForTimeout(150);
+    const crestBg = await page.$eval('.bw.gem-tier .bw-inner', (x) => getComputedStyle(x, '::after').backgroundImage).catch(() => 'none');
+    check(crestBg.includes('crest-gem.webp'), 'the Gem Rush big-win card shows the winged crest');
+    await page.evaluate(() => document.querySelectorAll('.bw.gem-tier').forEach((el) => el.remove()));
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
