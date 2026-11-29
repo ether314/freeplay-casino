@@ -413,6 +413,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.modal .paytable.gem-paytable', { timeout: 8000 });
     const titleAnim = await page.$eval('.modal:has(.paytable.gem-paytable) h2', (x) => getComputedStyle(x).animationName).catch(() => 'none');
     check(titleAnim === 'gr-title-light', `the Paytable title takes a light pulse as it opens (animation: ${titleAnim})`);
+    // the Paytable's star note sits under a gold left rule (round-seven item AC)
+    const starRule = await page.$$eval('.modal .paytable.gem-paytable > p', (ps) => { const p = ps.find((x) => /Star pays anywhere/.test(x.textContent)); return p ? getComputedStyle(p).borderLeftWidth : 'none'; });
+    check(starRule === '3px', `the Paytable's star note has a gold left rule (${starRule})`);
     // the Turbo bolt flickers while Turbo is on (round-five item P)
     const boltAnim = await page.evaluate(() => { const b = document.querySelector('.machine-gem-rush .pm-turbo'); if (!b) return 'none'; b.setAttribute('aria-pressed', 'true'); const n = getComputedStyle(b.querySelector('svg')).animationName; b.setAttribute('aria-pressed', 'false'); return n; });
     check(boltAnim === 'gr-bolt', `the Turbo bolt flickers while Turbo is on (animation: ${boltAnim})`);
