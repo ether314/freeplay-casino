@@ -631,10 +631,10 @@ ME. NOTE, not started: the 3D reels have no lamp bar or velvet window (the flat 
 
 ### Vision (round twenty, 2026-11-29; round nineteen is done. These close the gaps between the flat Gem Rush and its 3D versions)
 NA. DONE 2026-11-29: the 3D Gem Rush paytable dialog carries `gem-paytable` when dressed (`js/games/gem3d.js`, the body's class from `cfg.dressing`), so its title glow, crown row tint and star-note rule match the flat's. Vault Rush 3D's paytable is its own function and is unchanged. Checks: `gem-rush-machine.cjs` section 11 (the 3D paytable has `gem-paytable`).
-NB. The 3D Gem Rush HUD matches the flat's (the TOTAL BET rim, the coin stack, the padlock while Auto runs, the top-aligned cells at desktop width). Check: the 3D HUD captured at 390 and 1280 px and read by eye; `audit.cjs --ids gem3d --widths 390,1280` clean.
-NC. The 3D Gem Rush Auto run shows the same status sweep and Stop pulse as the flat (shared play controls). Check: `gem-rush-machine.cjs` section 11 (the 3D status bar's sweep during an infinite run).
-ND. The 3D Gem Rush paytable shows the Gem Rush paytable's 101% copy and the same figures (`return-text.cjs --paytable` covers the 3D routes: check the 3D paytables read 101%). Check: `return-text.cjs --paytable` 0 mismatches including the 3D routes.
-NE. The Gem Rush 3D lobby tile shows the crest corner mark like the flat tile, if the 3D tile's picture is the Gem Rush picture (the art for `gem3d` is `lobby.artGem3d`, a different picture: check first, then decide). Check: `tile-art.cjs` clean at 320 and 390 px.
+NB. DONE 2026-11-29: the 3D HUD matches the flat's (captured at 390 px: the coin stack, the TOTAL BET rim, the WIN glow, the gold SPIN); `audit.cjs --ids gem3d --widths 1280` and `--widths 390,320` clean.
+NC. DONE 2026-11-29: the 3D route's infinite run shows the status sweep (`gr-endless-sweep`) and the Stop pulse (`gr-stop-ring`), read in the running state (the play controls are shared).
+ND. DONE 2026-11-29: the 3D paytable's return sentence says 101% and its figures are the Gem Rush table (×25.51, ×26352.19 read in the dialog). `return-text.cjs` does not name the 3D routes, so this was read by a probe.
+NE. DROPPED 2026-11-29, premise checked: the 3D lobby tile is a trio of symbols (crown, diamond, seven: `artGem3d` in `js/lobby.js`), not the machine picture the crest mark belongs to.
 
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.
