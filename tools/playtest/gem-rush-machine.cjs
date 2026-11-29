@@ -575,6 +575,11 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(3500);
     const dressed = await page.evaluate(() => !!document.querySelector('.stage.machine-gem-rush'));
     check(dressed, 'Gem Rush 3D carries the Gem Rush dressing (the stage class)');
+    // the 3D SPIN sits above the fold at 390 by 844 px (round-twenty-five item TB)
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(300);
+    const spinBottom = await page.evaluate(() => Math.round(document.querySelector('.btn-spin')?.getBoundingClientRect().bottom || 9999));
+    check(spinBottom <= 844, `Gem Rush 3D's SPIN is above the fold at 390 by 844 px (bottom ${spinBottom})`);
     await page.evaluate(async () => {
       const m = await import('/js/games/slots-math.js');
       const s = [0, 1, 2, 3, 4].map((r) => { for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === 'crown') return k; return -1; });
