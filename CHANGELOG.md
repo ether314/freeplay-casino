@@ -1580,6 +1580,10 @@ On the big-win card, the amount (for example, the win in money) sat partly under
 
 During the reel window's win wash on Gem Rush, the lamps along the top of the reels take the winning colour too, and fade back with it.
 
+## Art lane: the bulbs round the Gem Rush cabinet blink fast on a big win
+
+When a big win rumbles the Gem Rush cabinet, the ring of bulbs round the frame blinks twice as fast, then settles. Reduced motion keeps the bulbs still.
+
 ## Feel lane
 
 ### Added
