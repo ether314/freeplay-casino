@@ -1696,6 +1696,10 @@ On a 320-pixel screen the MEGA WIN and BIG WIN title on the Gem Rush card stays 
 
 On a 320-pixel screen the dark plate under the reels on Gem Rush is a rounded rectangle, not a tall capsule, so the three-line prompt sits in it neatly.
 
+## Art lane: the bet's coin stack clears the stepper on the narrowest phones
+
+On a 320-pixel screen the small coin stack in the TOTAL BET cell is a little smaller, so it no longer touches the minus button.
+
 ## Feel lane
 
 ### Added
