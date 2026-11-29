@@ -1684,6 +1684,9 @@ server.listen(0, '127.0.0.1', async () => {
     // QG (round-sixty-two item QG): a star landing's foot puff is teal (the dust puff is gold on the other landings)
     const puffQG = await page.evaluate(() => { const r = document.querySelector('.stage.machine-gem-rush.boost .reel:nth-child(2)'); if (!r) return null; r.classList.add('thud', 'star-land'); const n = getComputedStyle(r, '::after').animationName; r.classList.remove('thud', 'star-land'); return n; });
     check(puffQG === 'gr-star-puff', `a star landing's foot puff is teal (animation ${puffQG})`);
+    // RL (round-sixty-six item RL): Boost's title plaque ring is copper
+    const plaqueRL = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush.boost .plaque'); return p ? getComputedStyle(p).borderImageSource : null; });
+    check(!!plaqueRL && plaqueRL.includes('gemrush-plaque-boost'), `Gem Rush Boost's title plaque ring is copper (border-image ${String(plaqueRL).slice(-50)})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -1763,6 +1766,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(glintCalm === 'none', `under reduced motion the idle glint is still (animation ${glintCalm})`);
     const lampBasePW = await page.evaluate(() => { const r = document.querySelector('.stage.machine-gem-rush .reels'); return r ? getComputedStyle(r, '::after').filter : null; });
     check(lampBasePW === 'none', `the base bottom lamp row keeps its gold (filter ${lampBasePW})`);
+    const plaqueBaseRL = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush .plaque'); return p ? getComputedStyle(p).borderImageSource : null; });
+    check(!!plaqueBaseRL && plaqueBaseRL.includes('gemrush-plaque.webp') && !plaqueBaseRL.includes('boost'), `the base title plaque ring keeps its gold (border-image ${String(plaqueBaseRL).slice(-50)})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);

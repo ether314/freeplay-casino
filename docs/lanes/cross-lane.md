@@ -9,6 +9,7 @@ Format: `date | lane | files | item unblocked | commit`
 
 2026-11-29 | art | `css/scene.css` (`.machine-gem-rush .reels .reel:nth-child(3) .strip img:nth-child(3):not(.win)` glints once in nine seconds while idle, `gr-idle-glint`; reduced motion stops it) | round-sixty item PR (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.machine-gem-rush .cabinet.closing .pm-auto` and the Boost copy take a filter flash on a finite run's last spin) | round-sixty item PQ (no blocked item) | see `git log -- css/scene.css`
+2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .plaque` takes the copper ring picture, `gemrush-plaque-boost.webp`, as its `border-image`) | round-sixty-six item RL (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.tile-frame:has(> .art-boost) > .badge` pulses once, `gr-badge-once`, when the Boost tile first shows; reduced motion stops it) | round-sixty-four item QT (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.machine-gem-rush .reel.thud.star-land::after` is teal, `gr-star-puff`, in place of the gold dust puff on a star landing) | round-sixty-two item QG (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .reels::after` takes a copper hue turn, the bottom lamp row; `.tile:has(.art-boost) .tile-play` takes a copper ENTER pill, the Boost tile only) | round-sixty-one items PW and PX (no blocked item) | see `git log -- css/scene.css`
