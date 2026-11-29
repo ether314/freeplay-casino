@@ -612,6 +612,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(600);
     const tags3d = await page.$$eval('.machine-gem-rush .scene3d .win-tag', (els) => els.map((e) => e.textContent || ''));
     check(tags3d.length > 0 && tags3d.every((x) => /\d/.test(x)), `Gem Rush 3D tags each line win with its amount (${tags3d.join(', ') || 'no tags'})`);
+    // the 3D tag takes the flat tag's glint (round-thirty-one item AA; the same .machine-gem-rush .win-tag rule). Reduced motion's read is the flat machine's in section 12
+    const tagGlint3d = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .scene3d .win-tag'); return tg ? getComputedStyle(tg, '::after').animationName : null; });
+    check(tagGlint3d === 'gr-tag-shine', `Gem Rush 3D's win tag takes the glint under motion (animation: ${tagGlint3d})`);
     // the 3D paytable takes the Gem Rush paytable's styling (round-twenty item NA)
     await page.evaluate(() => [...document.querySelectorAll('button, a')].find((x) => x.textContent.trim() === 'Paytable')?.click());
     await page.waitForSelector('.modal .paytable', { timeout: 8000 }).catch(() => {});
