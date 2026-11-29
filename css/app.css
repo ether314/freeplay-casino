@@ -336,6 +336,8 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
 @keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 .hw-coin { width: 86%; aspect-ratio: 1; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; font-family: var(--display); color: #3a2000; background: radial-gradient(circle at 35% 28%, #fffbe0, #ffd84a 45%, #f0a516 75%, #b8780a); border: 3px solid #fff0b8; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6), inset 0 -4px 8px rgba(160, 90, 0, 0.5), inset 0 3px 4px rgba(255, 255, 255, 0.8); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6); }
 .hw-coin .amt { font-size: clamp(12px, 2.6vw, 19px); }
+/* a jackpot coin's value at the default ₿5.00 bet (₿100.00, ₿250.00, ₿750.00) must fit its coin: at 320 px it fits only at this size (36 to 37 px of a 37 px coin). Bets from ₿10 show eight characters that still run over the coin edge: a known limit, measured by tools/playtest/vaultrush-bonus.cjs (art lane, round-sixty-seven item RP) */
+.hw-cell[class*="jp-"] .hw-coin .amt { font-size: clamp(9px, 3vw, 13px); }
 .hw-coin .jp { font-size: clamp(8px, 1.6vw, 11px); letter-spacing: 0.1em; }
 .hw-cell.pop .hw-coin { animation: coinpop 0.5s cubic-bezier(.2, 1.6, .4, 1); }
 @keyframes coinpop { from { transform: scale(0) rotate(-120deg); } to { transform: scale(1) rotate(0); } }
