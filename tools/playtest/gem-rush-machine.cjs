@@ -1565,6 +1565,13 @@ server.listen(0, '127.0.0.1', async () => {
     });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     check(ringUYcalm === 'none', `under reduced motion Boost's auto-spin ring holds still (animation ${ringUYcalm})`);
+    // UZ (round-fifty-three item UZ): Boost's Paytable gems have an amber halo (js/games/slots.js gives its body gem-boost)
+    await page.locator('button.link', { hasText: 'Paytable' }).first().click();
+    await page.waitForSelector('.paytable.gem-paytable.gem-boost img', { timeout: 8000 }).catch(() => {});
+    const haloUZ = await page.evaluate(() => { const i = document.querySelector('.paytable.gem-paytable.gem-boost img'); return i ? getComputedStyle(i).filter : null; });
+    check(!!haloUZ && haloUZ.includes('255, 160, 90'), `Gem Rush Boost's Paytable gems have an amber halo (filter ${String(haloUZ).slice(0, 80)})`);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -1591,6 +1598,12 @@ server.listen(0, '127.0.0.1', async () => {
       c.classList.add('auto-on'); const n = getComputedStyle(p).animationName; c.classList.remove('auto-on'); return n;
     });
     check(ringBaseUY === 'gr-auto-ring', `the base auto-spin ring keeps its gold (animation ${ringBaseUY})`);
+    await page.locator('button.link', { hasText: 'Paytable' }).first().click();
+    await page.waitForSelector('.paytable.gem-paytable img', { timeout: 8000 }).catch(() => {});
+    const haloBaseUZ = await page.evaluate(() => { const i = document.querySelector('.paytable.gem-paytable img'); return i ? { filter: getComputedStyle(i).filter, boost: !!document.querySelector('.paytable.gem-boost') } : null; });
+    check(!!haloBaseUZ && haloBaseUZ.filter.includes('255, 226, 138') && !haloBaseUZ.boost, `the base Paytable's gems keep their gold halo (filter ${String(haloBaseUZ?.filter).slice(0, 80)})`);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);

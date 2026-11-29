@@ -284,7 +284,7 @@ export function mount(root, ctx) {
       className: 'wide',
       body: h(
         'div',
-        { class: gemRush ? 'paytable gem-paytable' : 'paytable' }, // the Gem Rush gems get a gold halo (css/scene.css), as the lit reels have
+        { class: gemRush ? 'paytable gem-paytable' + (title === 'GEM RUSH BOOST' ? ' gem-boost' : '') : 'paytable' }, // the Gem Rush gems get a gold halo (css/scene.css), as the lit reels have; Boost's halo is amber (gem-boost, art lane round-fifty-three UZ)
         h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), h('th', { text: '3' }), h('th', { text: '4' }), h('th', { text: '5' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted', text: `Values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The Crown is wild and replaces every symbol except the Star.` }),
         h('p', { class: 'muted star-note', text: `Star pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${scatterPay[3]}, 4 → ×${scatterPay[4]}, 5 → ×${scatterPay[5]}.` }),
