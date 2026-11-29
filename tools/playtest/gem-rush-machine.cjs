@@ -637,7 +637,13 @@ server.listen(0, '127.0.0.1', async () => {
     const gem3dSrc = fs.readFileSync(path.join(ROOT, 'js/games/gem3d.js'), 'utf8');
     check(gem3dSrc.includes('const turns = reducedMotion() ? 1 : 3 + i;'), 'under reduced motion each 3D reel turns once with no column offset (the rule in js/games/gem3d.js)');
     check(shower === 0 && cardUp, `under reduced motion a five-crown win draws no coin shower, and the big-win card still shows (shower canvases ${shower}, card ${cardUp})`);
+    // the reel stop thud (round-twenty-nine item YA): app.css shortens every animation to 0.01 ms under reduced motion, so the thud is instant. A probe element reads its duration; with motion on it is 0.36 s, which is the control
+    const thudDuration = () => page.evaluate(() => { const d = document.createElement('div'); d.className = 'reel thud'; document.body.append(d); const v = getComputedStyle(d).animationDuration; d.remove(); return v; });
+    const thudOff = await thudDuration();
+    check(parseFloat(thudOff) < 0.001, `under reduced motion the reel stop thud lasts ${thudOff}, not 0.36 s`);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
+    const thudOn = await thudDuration();
+    check(parseFloat(thudOn) > 0.3, `with motion on the reel stop thud lasts ${thudOn} (the control for the check above)`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
