@@ -141,6 +141,8 @@ export function mount(root, ctx) {
   controls.attach(kit.cabinet);
 
   const describe = (w) => (w.type === 'scatter' ? `${w.count} ${labels.star ?? 'Stars'}` : `${w.count}× ${labels[w.symbol]}`);
+  // a win of stars alone is titled by its count under the card's title, "5 Stars" (round-thirty-nine item IE)
+  const starSub = (wins) => (wins.length && wins.every((w) => w.type === 'scatter') ? `${wins[0].count} Stars` : null);
 
   // Gem Rush's win sounds (art lane, 2026-11-23): a star scatter shimmers, the crown wild fanfares, and any other win rings its
   // top gem and stings by how big it is (x3 and up, x10, x30).
@@ -245,7 +247,7 @@ export function mount(root, ctx) {
           const topSym = result.wins.filter((w) => w.type === 'line').sort((a, b) => b.amount - a.amount)[0]?.symbol;
           // Gem Rush has a third tier: SUPERB WIN from 100 times the bet (round twenty-two, QA); the other machines keep two
           const tier = gemRush && mult >= 100 ? 'SUPERB WIN' : mult >= 30 ? 'MEGA WIN' : 'BIG WIN';
-          winBanner(tier, result.total, gemRush ? WIN_WASH[topSym] ?? null : null);
+          winBanner(tier, result.total, gemRush ? WIN_WASH[topSym] ?? null : null, starSub(result.wins));
           // the Gem Rush banner carries its own winged crest (css/scene.css, .bw.gem-tier): tag the banner this game just made
           if (gemRush) [...document.querySelectorAll('.bw')].pop()?.classList.add('gem-tier');
         }

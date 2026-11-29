@@ -761,3 +761,5 @@ body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: b
 @keyframes gr-lamp-chase { from { background-position: 0 0, center top; } to { background-position: 100% 0, center top; } }
 .stage.machine-gem-rush .cabinet.auto-on .reels::before { background: linear-gradient(90deg, rgba(255, 236, 160, 0) 0%, rgba(255, 236, 160, 0.85) 50%, rgba(255, 236, 160, 0) 100%) 0 0 / 28% 100% no-repeat, url('../assets/machine/lightbar.webp') center top / 100% 100% no-repeat; animation: gr-lamp-chase 2.2s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush .cabinet.auto-on .reels::before { animation: none; } }
+/* the card's second line for a win of stars alone, "5 Stars" (art lane, round-thirty-nine item IE) */
+.bw .bw-sub { font: 800 14px/1.2 var(--display, system-ui); letter-spacing: 0.2em; text-transform: uppercase; color: #ffe27a; margin-top: 6px; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }

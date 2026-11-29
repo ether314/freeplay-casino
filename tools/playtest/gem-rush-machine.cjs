@@ -1185,6 +1185,32 @@ server.listen(0, '127.0.0.1', async () => {
       return f;
     });
     check(hd.includes('brightness(0.8)'), `a ×N badge on a 3D cabinet that is not winning is muted (filter: ${hd})`);
+    // IE (round-thirty-nine item IE): a five-star win's card says "5 Stars" under its title (the stop set is searched: five stars, and nothing else pays)
+    const fiveStars = await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      for (let n = 0; n < 2000000; n++) {
+        const stops = [0, 1, 2, 3, 4].map(() => Math.floor(Math.random() * m.STRIP_LENGTH));
+        const { wins } = m.evaluate(m.gridAt(stops), 10);
+        if (wins.length === 1 && wins[0].type === 'scatter' && wins[0].count === 5) return stops;
+      }
+      return null;
+    });
+    check(Array.isArray(fiveStars), `a stop set exists where five stars pay alone (${JSON.stringify(fiveStars)})`);
+    if (Array.isArray(fiveStars)) {
+      await page.goto(base + '#/slots', { waitUntil: 'load' });
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
+      await page.waitForTimeout(400);
+      await page.evaluate((stops) => {
+        const queue = [...stops];
+        const orig = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+        document.querySelector('.btn-spin')?.click();
+      }, fiveStars);
+      await page.waitForSelector('.bw .bw-sub', { timeout: 15000 }).catch(() => {});
+      const sub5 = await page.$eval('.bw .bw-sub', (e) => e.textContent || '').catch(() => null);
+      check(sub5 === '5 Stars', `a five-star win's card says "5 Stars" under its title (${sub5})`);
+    }
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
