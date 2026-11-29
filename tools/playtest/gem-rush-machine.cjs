@@ -844,18 +844,19 @@ server.listen(0, '127.0.0.1', async () => {
         const orig = crypto.getRandomValues.bind(crypto);
         crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
         // the peaks are kept by an observer installed before the click: a loaded machine can miss a 360 ms reel sweep or a flying coin when it polls (round-fifty-three: the two star timing checks failed in some runs under load)
-        window.__starLandMax = 0; window.__starCoinsMax = 0;
+        // every reel that gets the sweep is recorded by its position, so a sweep is never missed; two reels need not overlap (the stops land a few hundred ms apart)
+        window.__starLandSeen = new Set(); window.__starCoinsMax = 0;
         new MutationObserver(() => {
-          window.__starLandMax = Math.max(window.__starLandMax, document.querySelectorAll('.machine-gem-rush .reel.star-land').length);
+          [...document.querySelectorAll('.machine-gem-rush .reel')].forEach((el, i) => { if (el.classList.contains('star-land')) window.__starLandSeen.add(i); });
           window.__starCoinsMax = Math.max(window.__starCoinsMax, document.querySelectorAll('.gr-coin.star').length);
         }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
         document.querySelector('.btn-spin')?.click();
       }, scatterStops);
       // QA (round-forty-five): the reels that land stars take the teal sweep, read as they land
       // PL (round-forty-seven PL): every stopped star reel sweeps teal; the largest count seen while the reels land is kept, since each reel's class lasts 360 ms
-      await page.waitForFunction(() => window.__starLandMax >= 2, null, { timeout: 8000 }).catch(() => {});
-      const starLandN = await page.evaluate(() => window.__starLandMax);
-      check(starLandN >= 2, `the reels that land stars all take the teal sweep (${starLandN} reels at most at once, of three that land stars)`);
+      await page.waitForFunction(() => window.__starLandSeen.size >= 3, null, { timeout: 8000 }).catch(() => {});
+      const starLandN = await page.evaluate(() => window.__starLandSeen.size);
+      check(starLandN >= 3, `the reels that land stars all take the teal sweep (${starLandN} of the three that land stars swept during the spin)`);
       await page.waitForFunction(() => !!document.querySelector('.machine-gem-rush .win-tag.scatter'), null, { timeout: 10000 }).catch(() => {});
       // OC and OH are read first: the coins fly for about a second, and the landing wait below runs longer
       const starCoinsOC = await page.evaluate(() => window.__starCoinsMax);
@@ -1496,6 +1497,16 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!tileSA && tileSA.includes('hue-rotate'), `Gem Rush Boost's lobby tile is warm (filter: ${tileSA})`);
     const tileBaseSA = await lobbyPage.evaluate(() => { const img = document.querySelector('.art:not(.art-boost) img[src*="tile-gem-rush"]'); return img ? getComputedStyle(img).filter : null; });
     check(!!tileBaseSA && !tileBaseSA.includes('hue-rotate'), `the base Gem Rush tile keeps its gold (filter: ${tileBaseSA})`);
+    // BQ (round-fifty-five item BQ): Boost's lobby tile shimmers (its own copper keyframes; the filter moves between two reads), and holds still under reduced motion with its hue turn
+    const shimmerBQ = await lobbyPage.evaluate(() => { const i = document.querySelector('.art-boost img[src*="tile-gem-rush"]'); return i ? getComputedStyle(i).animationName : null; });
+    const bqF1 = await lobbyPage.evaluate(() => getComputedStyle(document.querySelector('.art-boost img[src*="tile-gem-rush"]')).filter);
+    await lobbyPage.waitForTimeout(1200);
+    const bqF2 = await lobbyPage.evaluate(() => getComputedStyle(document.querySelector('.art-boost img[src*="tile-gem-rush"]')).filter);
+    check(shimmerBQ === 'gr-tile-shimmer-boost' && bqF1 !== bqF2, `Gem Rush Boost's lobby tile shimmers (animation ${shimmerBQ}; its filter moves between two reads: ${bqF1 !== bqF2})`);
+    await lobbyPage.emulateMedia({ reducedMotion: 'reduce' });
+    const bqStill = await lobbyPage.evaluate(() => { const cs = getComputedStyle(document.querySelector('.art-boost img[src*="tile-gem-rush"]')); return { a: cs.animationName, f: cs.filter }; });
+    await lobbyPage.emulateMedia({ reducedMotion: 'no-preference' });
+    check(bqStill.a === 'none' && bqStill.f.includes('hue-rotate(-12deg)'), `under reduced motion Boost's lobby tile holds still with its hue turn (animation ${bqStill.a}; filter ${bqStill.f.slice(0, 40)})`);
     // QZ (round-fifty-two item QZ): the BOOSTED badge on Gem Rush's Boost tile is bronze; another tile's badge keeps its gold rim
     const badgeQZ = await lobbyPage.evaluate(() => { const b = document.querySelector('.tile-frame:has(> .art-boost) > .badge'); if (!b) return null; const cs = getComputedStyle(b); return { border: cs.borderTopColor, bg: cs.backgroundImage, text: cs.color, text0: b.textContent }; });
     check(!!badgeQZ && badgeQZ.border === 'rgb(224, 154, 90)' && badgeQZ.bg.includes('rgb(138, 66, 32)') && badgeQZ.text === 'rgb(255, 224, 192)', `Gem Rush Boost's BOOSTED badge is bronze (border ${badgeQZ?.border}, text ${badgeQZ?.text}, label ${badgeQZ?.text0})`);
