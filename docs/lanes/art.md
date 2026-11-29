@@ -615,6 +615,13 @@ KC. DONE 2026-11-29: the WIN figure has a 2 px gold underline while a win stands
 KD. The Turbo button's label switches to 'Turbo on' while Turbo is on, so the state is written as well as shown. (A copy change in the ui lane's control: a note only, not started.)
 KE. DONE 2026-11-29: the stage's crystals brighten to brightness 2.1 on a big win (`.stage.machine-gem-rush:has(.cabinet.big-win)::before`, `css/scene.css`; the base was 1.7). Checks: `gem-rush-machine.cjs` (the stage's filter on big-win carries brightness(2.1)).
 
+### Vision (round eighteen, 2026-11-29; round seventeen is done, KD is a note)
+LA. DROPPED 2026-11-29, premise checked: scrolled to its end at 390 px the return box ends at 700 px and the Close bar starts at 718 px, so nothing overlaps (captured and read by eye). At the top of the scroll the bar covers the text beneath it, as a sticky footer does; that is the ui lane's logged item, not a fix for the art lane.
+LB. DONE 2026-11-29, verified by probe (no change): the paytable's only control is Close, which takes focus on the first Tab and keeps it inside the dialog. Tab order checked in a probe, not added to the machine check.
+LC. DONE 2026-11-29, verified by probe (no change): every Gem Rush control shows the global 3 px gold focus ring when reached by the keyboard (`:focus-visible` in `css/app.css`, rgb(248, 223, 156)); checked for Turbo, Auto spins, both steppers and SPIN.
+LD. DONE 2026-11-29: the controls are 44 px or taller at 390 px (Turbo 44, Auto spins 44, both steppers 44, SPIN 66). Now a permanent check: `gem-rush-machine.cjs` section 10.
+LE. DONE 2026-11-29: under reduced motion the Gem Rush machine runs no looping animation (0 running; with normal motion the same count is 7: the stage glow, the rays, the glints, the plaque shine, the bulbs, and the SPIN button's two glows). Now a permanent check: `gem-rush-machine.cjs` section 10.
+
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.
 

@@ -559,6 +559,16 @@ server.listen(0, '127.0.0.1', async () => {
     const endInfo = await page.evaluate(() => ({ status: document.querySelector('.machine-gem-rush .pm-status .pm-left')?.textContent || '', note: document.querySelector('.machine-gem-rush .pm-note')?.textContent || '' })).catch(() => ({ status: '', note: '' }));
     check(closed, `a finite run closes the cabinet on its last spin (the bulbs brighten) [last status: "${endInfo.status}"; note: "${endInfo.note.slice(0, 90)}"]`);
     await page.waitForFunction(() => document.querySelector('.machine-gem-rush .pm-status')?.hidden === true, null, { timeout: 60000 }).catch(() => {});
+    // 10. the controls are at least 44 px tall at phone width (round-eighteen item LD), and reduced motion stops the machine's loops (item LE)
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(200);
+    const smallTaps = await page.$$eval('.machine-gem-rush button', (bs) => bs.filter((b) => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.height < 44; }).map((b) => (b.getAttribute('aria-label') || b.textContent.trim()).slice(0, 20)));
+    check(smallTaps.length === 0, `the Gem Rush controls are at least 44 px tall at 390 px${smallTaps.length ? ' (short: ' + smallTaps.join(', ') + ')' : ''}`);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForTimeout(600);
+    const loopsReduced = await page.evaluate(() => document.getAnimations().filter((a) => { const tg = a.effect && a.effect.target; if (!tg || !tg.closest || !tg.closest('.machine-gem-rush')) return false; return a.playState === 'running' && a.effect.getComputedTiming().iterations === Infinity; }).length);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    check(loopsReduced === 0, `reduced motion stops every looping animation in the Gem Rush machine (${loopsReduced} running)`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
