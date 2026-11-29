@@ -108,6 +108,8 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
     }
     status.hidden = false;
     status.classList.toggle('endless', run.total === Infinity); // an infinite run shows a slow sweep (css/scene.css, round thirteen)
+    // the cabinet's bulbs brighten on a finite run's last spin, so the close of the run shows (css/scene.css, round fifteen)
+    status.closest('.cabinet')?.classList.toggle('closing', run.total !== Infinity && run.left === 1);
     left.textContent = run.stop ? 'Stopping after this spin…' : run.total === Infinity ? `${run.played} spin${run.played === 1 ? '' : 's'} played, no spin limit` : `${run.left} of ${run.total} spins left`;
     const n = runNet();
     net.textContent = `Run ${fmtSigned(n)}`;

@@ -515,6 +515,16 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForFunction(() => document.querySelector('.machine-gem-rush .pm-status')?.hidden === true, null, { timeout: 30000 }).catch(() => {});
     const stopped = await page.$eval('.machine-gem-rush .pm-status', (x) => x.hidden).catch(() => false);
     check(stopped, 'Stop ends an infinite run');
+    // a finite run's last spin closes the cabinet: the bulbs brighten (round-fifteen item IA). No win stop and no bonus stop,
+    // and the largest loss limit, so a 10-spin run reaches its last spin
+    await page.evaluate(() => document.querySelector('.machine-gem-rush .pm-auto')?.click());
+    await page.waitForSelector('.modal.pm-modal .pm-opt', { timeout: 8000 });
+    await page.evaluate(() => { const opts = [...document.querySelectorAll('.modal.pm-modal .pm-opt')]; opts.find((x) => x.textContent.trim() === '10')?.click(); opts.find((x) => x.textContent.trim() === 'Never')?.click(); opts.find((x) => /50\.00/.test(x.textContent))?.click(); document.querySelector('.modal.pm-modal .pm-check input')?.click(); });
+    await page.evaluate(() => document.querySelector('.modal.pm-modal .btn-primary')?.click());
+    let closed = false;
+    for (let i = 0; i < 90 && !closed; i++) { await page.waitForTimeout(500); closed = await page.evaluate(() => !!document.querySelector('.machine-gem-rush .cabinet.closing')); }
+    check(closed, 'a finite run closes the cabinet on its last spin (the bulbs brighten)');
+    await page.waitForFunction(() => document.querySelector('.machine-gem-rush .pm-status')?.hidden === true, null, { timeout: 60000 }).catch(() => {});
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
