@@ -490,6 +490,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(1500);
     const stillRunning = await page.$eval('.machine-gem-rush .pm-status', (x) => !x.hidden).catch(() => false);
     check(stillRunning, 'an infinite run keeps going past its first spins');
+    // the status bar sweeps while an infinite run goes on (round-thirteen item GB)
+    const sweep = await page.$eval('.machine-gem-rush .pm-status', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');
+    check(sweep === 'gr-endless-sweep', `the status bar sweeps during an infinite run (animation: ${sweep})`);
     await page.evaluate(() => document.querySelector('.machine-gem-rush .pm-stop')?.click());
     await page.waitForFunction(() => document.querySelector('.machine-gem-rush .pm-status')?.hidden === true, null, { timeout: 30000 }).catch(() => {});
     const stopped = await page.$eval('.machine-gem-rush .pm-status', (x) => x.hidden).catch(() => false);
