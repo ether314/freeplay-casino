@@ -700,6 +700,8 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: lin
 .machine-gem-rush .cabinet.star-win .hud-cell.win .win-amount { background: linear-gradient(180deg, #f2feff 0%, #a8f6ff 34%, #3fc4e0 54%, #b8f8ff 70%, #1f7d99 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 10px rgba(120, 240, 255, 0.7)); }
 /* Boost's WIN figure is copper (art lane, round-fifty-one item YE), on the same gradient-clipped text; a star win and a crown win keep their own */
 .stage.machine-gem-rush.boost .cabinet:not(.star-win):not(.crown-win) .hud-cell.win .win-amount { background: linear-gradient(180deg, #fff2e0 0%, #ffc58a 34%, #d9803a 54%, #ffd0a0 70%, #9a4a16 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 10px rgba(255, 150, 80, 0.55)); }
+/* Boost's WIN figure glows copper while a win stands (art lane, round-fifty-six item KF): the figure's copper glow above outranks the base's winning glow, so this rule repeats it at the winning size, more specific than that rule */
+.stage.machine-gem-rush.boost .cabinet.winning:not(.star-win):not(.crown-win) .hud-cell.win .win-amount { filter: drop-shadow(0 0 14px rgba(255, 150, 80, 0.9)); }
 /* on desktop the title plate has a fine gold edge, so it frames the cabinet at the bigger size (art lane, round-seven item AE); an outline, so the plate's own shadow is unchanged */
 @media (min-width: 900px) { .machine-gem-rush .plaque { outline: 1px solid rgba(255, 214, 90, 0.6); outline-offset: 3px; } }
 /* while Auto spins runs, the TOTAL BET label carries a small gold padlock (art lane, round-eight item BA): an inline SVG, so the locked bet reads as locked */
