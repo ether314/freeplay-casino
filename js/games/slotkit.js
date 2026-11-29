@@ -49,9 +49,10 @@ export function createReels({ img, filler, onStop = null }) {
       rest(i, finalCol);
       el.classList.remove('spinning');
       el.classList.add('thud');
+      el.classList.toggle('star-land', finalCol.includes('star')); // a reel that lands a star sweeps teal (round-forty-five QA)
       if (onStop) onStop(i);
       else sfx('stop');
-      setTimeout(() => el.classList.remove('thud'), 360);
+      setTimeout(() => el.classList.remove('thud', 'star-land'), 360);
     });
   }
 
