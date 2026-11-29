@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/scene.css` (the crystal backdrop of a win of stars alone is teal: `.stage.machine-gem-rush:has(.cabinet.star-win)::before`, and its big-win form; the sparks of a star-win cabinet are teal: `.machine-gem-rush .cabinet.star-win .spark`) | round-forty-seven items PH and PI (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (a win of stars alone's bulb ring is teal: `.machine-gem-rush .cabinet.star-win .frame::before`, the 3D too) | round-forty-six items PD and PG (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/fx.js` (`coinShower(count, tint)`: a win of stars alone's shower draws a teal copy of the coin, and its canvas has the class `star`) and `js/games/slots.js` and `js/games/gem3d.js` (they pass `star` for a win of stars alone) | round-forty-six item PC (no blocked item) | see `git log -- js/fx.js`
 2026-11-29 | art | `js/fx.js` (`winBanner` gives the card the class `star-card` when it has a subtitle, so the TAP TO CONTINUE pill is teal for a win of stars alone) and `css/scene.css` (`.bw.star-card .bw-amount::after`, `gr-tap-pulse-star`) | round-forty-six item PA (no blocked item) | see `git log -- js/fx.js`

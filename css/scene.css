@@ -739,6 +739,9 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .pm-summary.pm-summary-endless
 .machine-gem-rush .cabinet.winning .hud-cell.win { position: relative; }
 .machine-gem-rush .cabinet.winning .hud-cell.win::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: -5px; height: 2px; background: #ffd65a; pointer-events: none; }
 .stage.machine-gem-rush:has(.cabinet.big-win)::before { filter: brightness(2.1) saturate(1.2); }
+/* the crystal backdrop of a win of stars alone is teal (art lane, round-forty-seven PH): a hue filter, after the big-win rule so a star big win keeps its brightness */
+.stage.machine-gem-rush:has(.cabinet.star-win)::before { filter: hue-rotate(150deg) brightness(1.7) saturate(1.2); }
+.stage.machine-gem-rush:has(.cabinet.star-win.big-win)::before { filter: hue-rotate(150deg) brightness(2.1) saturate(1.2); }
 /* on the Gem Rush screen the toasts (achievements, notices) sit under the header, not over SPIN at the bottom (art lane, round-twenty-three item RB); the toast has pointer-events none, so nothing is blocked */
 body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: balance; }
 /* the 3D Gem Rush machines (their cabinet is bare) keep SPIN above the fold at 390 by 844 px: an empty note row is not shown, and the tagline sits a little smaller and closer (art lane, round-twenty-five item TB) */
@@ -791,3 +794,5 @@ body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: b
 @media (prefers-reduced-motion: reduce) { .bw.star-card .bw-amount::after { animation: none; } }
 /* the bulb ring of a win of stars alone is teal (art lane, round-forty-six PD, PG): the ring is an SVG on the frame's ::before, transparent everywhere but the bulbs, so a hue filter tints only them; the 3D machine takes it too (the same class) */
 .machine-gem-rush .cabinet.star-win .frame::before { filter: hue-rotate(150deg) saturate(1.15); }
+/* the sparks of a landing star cell are teal on a win of stars alone (art lane, round-forty-seven PI): the burst's spark (css/app.css) with the star's teal in the same radial gradient */
+.machine-gem-rush .cabinet.star-win .spark { background: radial-gradient(circle, #fff 0 25%, #78f0ff 55%, transparent 75%); }
