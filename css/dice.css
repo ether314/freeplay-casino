@@ -56,3 +56,8 @@
 .art-dice .die.r { transform: translateX(-16px) translateY(-6px) rotate(10deg); }
 .tile:hover .art-dice .die.l { transform: translateX(16px) translateY(2px) rotate(-18deg); }
 .tile:hover .art-dice .die.r { transform: translateX(-16px) translateY(-10px) rotate(14deg); }
+
+/* The play screens' dice: a .ck-die box that shows a die face (js/dice-faces.js) holds the rendered die instead of the glyph, so the box
+   gives way to the picture: no cream card behind it, and the die carries its own shadow. Art lane, 2026-11-29. */
+.ck-die.has-face { background: none; box-shadow: none; padding: 0; }
+.ck-die .die-face { display: block; width: 100%; height: 100%; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.5)); pointer-events: none; }

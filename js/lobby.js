@@ -28,10 +28,9 @@ export const artVault = () => h('div', { class: 'art art-vault' }, h('div', { cl
 // the Blackjack tile's cards: the same face, with the card's 3D body (a Blender picture, tools/assets/blackjack-cards.py) behind it in css/scene.css
 const miniCard3d = (r, suit, red) => h('div', { class: 'mini-card mini-3d' + (red ? ' red' : ''), 'aria-hidden': 'true' }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
 export const artBlackjack = () => h('div', { class: 'art art-bj' }, h('div', { class: 'art-rays' }), miniCard3d('A', '♠', false), miniCard3d('K', '♥', true), h('div', { class: 'mini-chips' }, h('i'), h('i'), h('i')));
-const die = (cls, face) => {
-  const pips = { 1: [[50, 50]], 2: [[30, 30], [70, 70]], 3: [[30, 30], [50, 50], [70, 70]], 4: [[30, 30], [70, 30], [30, 70], [70, 70]], 5: [[30, 30], [70, 30], [50, 50], [30, 70], [70, 70]], 6: [[30, 28], [70, 28], [30, 50], [70, 50], [30, 72], [70, 72]] }[face];
-  return s('svg', { class: 'die ' + cls, viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('rect', { x: 4, y: 4, width: 92, height: 92, rx: 20, fill: '#fff7e0', stroke: '#fff0b8', 'stroke-width': 3 }), ...pips.map(([x, y]) => s('circle', { cx: x, cy: y, r: 8.5, fill: '#2a1648' })));
-};
+// A die showing `face`: the rendered die (assets/dice/die-N.png, tools/assets/die.py: a gold-edged ivory die with violet pips).
+// Art lane, 2026-11-29: this replaced the flat SVG die with its pips drawn in code.
+const die = (cls, face) => h('img', { class: 'die ' + cls, src: `assets/dice/die-${face}.png`, alt: '', 'aria-hidden': 'true', draggable: 'false', loading: 'lazy' });
 export const artDice = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 5), die('r', 3));
 // one die, for Dice Climb: the game rolls one six-sided die each time (art lane, 2026-11-24; the two-die tile was the wrong picture)
 export const artOneDie = () => h('div', { class: 'art art-dice art-one' }, h('div', { class: 'art-rays' }), die('c', 4));
