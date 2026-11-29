@@ -31,7 +31,7 @@ const lazy = (url) => ({
 });
 
 const GAMES = [
-  { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: lazy('./games/slots.js'), art: lobby.artSlots },
+  { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: lazy('./games/slots.js'), art: lobby.artGemRush },
   { id: 'gem3d', name: 'Gem Rush 3D', cat: 'slots', blurb: 'Real 3D drum reels \u00b7 10 lines \u00b7 wild & scatter', mod: lazy('./games/gem3d.js'), art: lobby.artGem3d },
   { id: 'vaultrush', name: 'Vault Rush', cat: 'slots', blurb: 'Hold & Win respins · 4 jackpots', mod: lazy('./games/vault3d.js'), art: lobby.artVault },
   { id: 'blackjack', name: 'Blackjack', cat: 'table', blurb: '6 decks · pays 3:2 · double down', mod: lazy('./games/blackjack.js'), art: lobby.artBlackjack },

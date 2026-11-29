@@ -16,8 +16,8 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 
 ## Open queue (the standing queue)
 
-- [ ] (promoted 2026-11-29) The Gem Rush lobby tile as a 3D hero: the crown and diamond in the cabinet frame, rendered, sharp at 3x. Check: `tile-sharp.cjs` at 3x, `tile-art.cjs` clean.
-
+- [x] (done 2026-11-29: a row of warm gold lamps along the top of the reel window, `tools/assets/gemrush-lightbar.py` (Blender, 17 lamps, transparent 1024 x 48) -> `assets/machine/lightbar.webp`, on `.machine-gem-rush .reels::before` (`css/scene.css`; the reels' own pseudo-element was free, the glass is on `.reels-wrap`). Read at 1280 px by eye: small lamps on the top edge, no symbol covered. Checks: `gem-rush-machine.cjs` all pass; `audit.cjs --ids slots` clean; `check-contrast.cjs slots` clean; `check-sharpness.cjs --dpr=2 slots` clean; `unused-assets` 0 unmentioned.)
+- [x] (done 2026-11-29: the Gem Rush lobby tile shows the cabinet's gold ring with the crown and the diamond inside, `tools/assets/gemrush-tile.py` -> `assets/machine/tile-gem-rush.webp` (576 px, transparent outside the ring). `js/lobby.js` `artGemRush` and `js/main.js` bind it to the slots tile. Checks: `tile-art.cjs` clean at 390 and 320 px; `tile-sharp.cjs` clean; a 3x capture of the tile read by eye (no dark box, sharp); `audit.cjs --ids slots` clean; lobby contrast clean; the lobby fingerprint re-baselined (the tile changed on purpose); `unused-assets` 0 unmentioned.)
 - [x] (done 2026-11-29: the Gem Rush paytable's gems have a soft gold halo, `.paytable.gem-paytable img` in `css/scene.css`; `js/games/slots.js` gives the Gem Rush paytable the `gem-paytable` class (the Boost too), so no other game's dialog changes. Read at 390 and 1280 px by eye (`paytable-390.png` in the scratchpad): the halo sits on the gems and the table and text read as before. Checks: `audit.cjs --ids slots` clean, `check-contrast.cjs slots` clean, `check-sharpness.cjs --dpr=2 slots` clean.)
 - [x] (dropped 2026-11-29, premise checked: the reel symbols already cast a shadow, `.machine-gem-rush .strip img { filter: drop-shadow(0 7px 5px rgba(0,0,0,0.5)) }` in `css/scene.css`, so each gem sits on the velvet. A baked shadow would double it.)
 - [x] (done 2026-11-29: the heap on the WIN counter is sized by the win. `tools/assets/gemrush-pile.py` takes a tier (`s` six coins, `m` ten, the default `l` sixteen, the picture the big win always showed); `assets/machine/coin-pile-s.webp` and `coin-pile-m.webp` are new. `js/games/slots.js` sets `pile-s` under 30x the bet, `pile-m` under 100x, and none (the large picture) from 100x; `css/scene.css` has one rule per tier. Checks: `gem-rush-machine.cjs` (its heap check and a new step-up check of the three tiers) all pass; `check-sharpness.cjs --dpr=3` on `slots` and `gemhd` clean; `unused-assets.cjs` 0 unmentioned. The three piles were compared by eye: the small one is six coins, the large one is fuller.)
@@ -420,9 +420,13 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 
 ## Vision (ideas for the goal that are not yet in the queue; take the first when the queue has no unblocked item)
 
-Goal: make Gem Rush (the first slot machine) more stunning, beautiful, realistic and fun, with Blender and GIMP. Written 2026-11-29 from Gem Rush at 1280 and 390 px.
+Goal: make Gem Rush (the first slot machine) more stunning, beautiful, realistic and fun, with Blender and GIMP. Refilled 2026-11-29 from the screens at 390 and 1280 px, after the coin turn, the sized heap, the paytable halo and the tile.
 
-1. The Gem Rush lobby tile as a 3D hero: the crown and diamond in the cabinet frame, rendered, sharp at 3x. Check: `tile-sharp.cjs` at 3x, `tile-art.cjs` clean.
+1. Gem Rush's win counter digits in gold 3D: the WIN amount is plain text; a GIMP-polished gold gradient over the digits (`tools/assets/gimp/gold-digits.scm`, one `.hud-cell.win .val` rule). Check: `check-contrast.cjs slots` clean at 390 and 1280 px (the gold must keep 4.5:1 on the dark centre), read by eye.
+2. A Gem Rush big-win picture: the MEGA WIN banner's ribbon rendered in Blender (`assets/machine/ribbon.webp`) behind the title text, replacing the flat band. Check: the banner read at 390 px by eye, `check-contrast.cjs slots` clean on the banner, and the bezel and banner in `gem-rush-machine.cjs` still pass.
+3. Spin button glints: the gold pill gets a Blender-rendered sheen sprite that sweeps once per spin (`tools/assets/gemrush-sheen.py`, `assets/machine/spin-sheen.webp`). Check: `gem-rush-machine.cjs` (the spin button check) passes, read by eye at 390 px, sharpness at 3x.
+4. Reel symbols get a glassy top highlight: a GIMP pass on the 384 px symbol sprites adding a thin white specular line along each gem's upper facet (`tools/assets/gimp/gem-spec.scm`, sprites re-cut to `assets/symbols-3d/webp`). Check: `check-sharpness.cjs --dpr=3 slots gemhd`, the reels read by eye at 390 and 1280 px, `fingerprint.cjs --check` moves only the Gem Rush routes (re-baselined by eye).
+
 
 ## Blocked (2026-11-24)
 
