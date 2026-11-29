@@ -219,6 +219,11 @@ server.listen(0, '127.0.0.1', async () => {
     check(winStand.includes('0.9'), `the WIN figure stays brighter while a win stands (filter: ${winStand.slice(0, 70)})`);
     const lampGlow = await page.$eval('.machine-gem-rush .reels', (x) => getComputedStyle(x, '::before').filter).catch(() => 'none');
     check(lampGlow.includes('200, 150, 255'), `the top lamp bar takes the crown colour during the wash (filter: ${lampGlow.slice(0, 80)})`);
+    // the gold specks drift on the stage while Auto spins runs (round-nine item CD)
+    await page.evaluate(() => document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.add('auto-on'));
+    const dust = await page.$eval('.stage.machine-gem-rush', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');
+    await page.evaluate(() => document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.remove('auto-on'));
+    check(dust === 'gr-dust', `gold specks drift on the stage while Auto spins runs (animation: ${dust})`);
     const glassFlash = await page.$eval('.machine-gem-rush .reels-wrap', (x) => getComputedStyle(x, '::before').animationName).catch(() => 'none');
     check(glassFlash === 'gr-glass-flash', `the reel glass catches the light during the win wash (animation: ${glassFlash})`);
 
