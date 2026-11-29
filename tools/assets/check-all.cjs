@@ -58,7 +58,11 @@ const FLIP_ROUTES = ['coinflip', 'quadheads', 'tripleheads', 'majoritycoins', 'e
 const WEIGHT_ROUTES = ['-', 'vaultrush', 'gemhd', 'gem3d', 'blackjack', 'dice', 'slots'];
 // the Dice limit is 680 KB (2026-11-24): the Dice route measures 646 KB on main and on an export of main from before this session's changes, so the other lanes' games grew it; the lazy-loading item is the fix
 // the lobby limit is 1,680 KB since the Blackjack tile's card pictures (`assets/machine/blackjack-card.webp`, 37 KB at three times the size, 2026-11-24): the lobby measured 1,604 KB without them and 1,641 KB with them
-const WEIGHT_BUDGET = '--budget=-:1120,vaultrush:1250,gemhd:1230,gem3d:730,blackjack:740,dice:260,slots:770';
+// gemhd is 1,600 KB since 2026-11-29 (was 1,230): measured 1,455 KB that day. Its reel symbols are 469 KB of lossless WebP (the 3D diamond was re-rendered 2026-11-29),
+// and the Gem Rush skin pictures are 313 KB; code and fonts are 673 KB. Lossy symbols were not taken: a q80 copy is 112 KB, but the facets soften (an earlier art note). About 10% headroom.
+// gem3d is 1,100 KB since 2026-11-29 (was 730): measured 992 KB that day. Its code, fonts and three.js are 689 KB; the flat machine's skin pictures on the 3D cabinet are 331 KB.
+// The 3D cabinet has carried the skin since the art lane's 2026-11-29 rounds. About 10% headroom.
+const WEIGHT_BUDGET = '--budget=-:1120,vaultrush:1250,gemhd:1600,gem3d:1100,blackjack:740,dice:260,slots:770';
 // the routes whose scenes were drawn on 2026-11-23, run at a tablet width too (768): the cover crops and the hero's container breakpoints behave differently there
 const SCENE_ROUTES = ['catch', 'stack', 'whack', 'memory', 'reaction', 'mines', 'keno', 'lottery', 'gemstack', 'gembreaker', 'plinko', 'crash', 'horses', 'baccarat'];
 const CONTRAST_ROUTES = ['baccarat', 'dragontiger', 'dice', 'hilo', 'plinko', 'marbles', 'pachinko', 'horses'];
