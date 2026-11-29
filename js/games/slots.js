@@ -238,7 +238,9 @@ export function mount(root, ctx) {
         const mult = result.total / bet;
         if (mult >= 10) {
           coinShower(mult >= 30 ? 150 : 90);
-          winBanner(mult >= 30 ? 'MEGA WIN' : 'BIG WIN', result.total);
+          // the card's rays take the top line win's colour (the same table as the reel wash)
+          const topSym = result.wins.filter((w) => w.type === 'line').sort((a, b) => b.amount - a.amount)[0]?.symbol;
+          winBanner(mult >= 30 ? 'MEGA WIN' : 'BIG WIN', result.total, gemRush ? WIN_WASH[topSym] ?? null : null);
           // the Gem Rush banner carries its own winged crest (css/scene.css, .bw.gem-tier): tag the banner this game just made
           if (gemRush) [...document.querySelectorAll('.bw')].pop()?.classList.add('gem-tier');
         }

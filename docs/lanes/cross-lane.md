@@ -19,6 +19,12 @@ Format: `date | lane | files | item unblocked | commit`
 
 2026-11-29 | art | `css/scene.css` (one rule: `.bw.gem-tier .bw-amount::after`, the 'TAP TO CONTINUE' plate on the Gem Rush card only) | Vision item 4, the tap line (no blocked item) | see `git log -- css/scene.css`
 
+2026-11-29 | art | `js/fx.js` (`winBanner` takes an optional tone and sets `--tone` on the card: one parameter and one line) and `js/games/slots.js` (the Gem Rush banner passes the top win's colour: one argument) | round-six item Y (no blocked item) | see `git log -- js/fx.js js/games/slots.js`
+
+2026-11-29 | art | `css/scene.css` (the big-win rays take `--tone` on Gem Rush: `.bw.gem-tier .bw-rays`) | round-six item Y (no blocked item) | see `git log -- css/scene.css`
+
+2026-11-29 | art | `css/scene.css` (round six, item X: the Turbo pill's on state brighter with a ring, off muted) | round-six item X (no blocked item) | see `git log -- css/scene.css`
+
 2026-11-29 | art | `css/scene.css` (round six, item W: the frame glows while Auto spins runs) | round-six item W (no blocked item) | see `git log -- css/scene.css`
 
 2026-11-29 | art | `css/scene.css` (round six, item V: the bottom lamp row dims to 0.35 on a big win) | round-six item V (no blocked item) | see `git log -- css/scene.css`

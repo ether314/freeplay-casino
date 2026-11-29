@@ -1640,6 +1640,14 @@ During a big win on the Gem Rush screen, the lamp row under the reels dims a lit
 
 While Auto spins runs on Gem Rush, the frame round the reels has a faint warm glow, so the machine reads as running a set.
 
+## Art lane: the Turbo button shows whether Turbo is on
+
+On Gem Rush the Turbo button is brighter with a gold ring while Turbo is on, and slightly muted while it is off.
+
+## Art lane: the big-win rays take the colour of the win
+
+On Gem Rush, the sunburst behind a MEGA or BIG WIN card takes the colour of the top winning symbol, as the reel glow does: violet for a crown, gold for a star, and so on. Other games are unchanged.
+
 ## Feel lane
 
 ### Added
