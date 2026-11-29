@@ -16,6 +16,8 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 
 ## Open queue (the standing queue)
 
+- [ ] (promoted 2026-11-29) The Gem Rush lobby tile as a 3D hero: the crown and diamond in the cabinet frame, rendered, sharp at 3x. Check: `tile-sharp.cjs` at 3x, `tile-art.cjs` clean.
+
 - [x] (done 2026-11-29: the Gem Rush paytable's gems have a soft gold halo, `.paytable.gem-paytable img` in `css/scene.css`; `js/games/slots.js` gives the Gem Rush paytable the `gem-paytable` class (the Boost too), so no other game's dialog changes. Read at 390 and 1280 px by eye (`paytable-390.png` in the scratchpad): the halo sits on the gems and the table and text read as before. Checks: `audit.cjs --ids slots` clean, `check-contrast.cjs slots` clean, `check-sharpness.cjs --dpr=2 slots` clean.)
 - [x] (dropped 2026-11-29, premise checked: the reel symbols already cast a shadow, `.machine-gem-rush .strip img { filter: drop-shadow(0 7px 5px rgba(0,0,0,0.5)) }` in `css/scene.css`, so each gem sits on the velvet. A baked shadow would double it.)
 - [x] (done 2026-11-29: the heap on the WIN counter is sized by the win. `tools/assets/gemrush-pile.py` takes a tier (`s` six coins, `m` ten, the default `l` sixteen, the picture the big win always showed); `assets/machine/coin-pile-s.webp` and `coin-pile-m.webp` are new. `js/games/slots.js` sets `pile-s` under 30x the bet, `pile-m` under 100x, and none (the large picture) from 100x; `css/scene.css` has one rule per tier. Checks: `gem-rush-machine.cjs` (its heap check and a new step-up check of the three tiers) all pass; `check-sharpness.cjs --dpr=3` on `slots` and `gemhd` clean; `unused-assets.cjs` 0 unmentioned. The three piles were compared by eye: the small one is six coins, the large one is fuller.)
