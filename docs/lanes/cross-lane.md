@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/scene.css` (round fifteen, item ID: the TAP TO CONTINUE plate pulses once as the Gem Rush card appears) | round-fifteen item ID (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (round fifteen, item IB: the TOTAL BET figure steps down to 0.8 opacity while an Auto run is on) | round-fifteen item IB (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/games/playmode.js` (renderStatus sets `closing` on the cabinet on a finite run's last spin) and `css/scene.css` (the bulbs brighten while closing) | round-fifteen item IA (no blocked item) | see `git log -- js/games/playmode.js css/scene.css`
 2026-11-29 | art | `css/scene.css` (round fourteen, item HD: the top lamp row brightens while Turbo is on) | round-fourteen item HD (no blocked item) | see `git log -- css/scene.css`

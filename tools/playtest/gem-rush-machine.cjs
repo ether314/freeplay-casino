@@ -443,6 +443,9 @@ server.listen(0, '127.0.0.1', async () => {
     check(crestAnim.includes('gr-crest-glint'), `the crest shimmers while its card is up (animation: ${crestAnim})`);
     const tapLine = await page.$eval('.bw.gem-tier .bw-amount', (x) => getComputedStyle(x, '::after').content).catch(() => 'none');
     check(/TAP TO CONTINUE/.test(tapLine), 'the Gem Rush big-win card says it can be tapped away');
+    // the TAP TO CONTINUE plate pulses once when the card appears (round-fifteen item ID)
+    const tapPulse = await page.$eval('.bw.gem-tier .bw-amount', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');
+    check(tapPulse === 'gr-tap-pulse', `the TAP TO CONTINUE plate pulses once as the card appears (animation: ${tapPulse})`);
     // the card's title keeps one line at 320 px (round-ten item DA)
     await page.setViewportSize({ width: 320, height: 640 });
     await page.waitForTimeout(150);
