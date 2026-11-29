@@ -496,6 +496,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the status bar sweeps while an infinite run goes on (round-thirteen item GB)
     const sweep = await page.$eval('.machine-gem-rush .pm-status', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');
     check(sweep === 'gr-endless-sweep', `the status bar sweeps during an infinite run (animation: ${sweep})`);
+    // the cabinet frame flares once when an infinite run starts (round-fourteen item HA)
+    const flare = await page.$eval('.machine-gem-rush .cabinet .frame', (x) => getComputedStyle(x).animationName).catch(() => 'none');
+    check(flare === 'gr-endless-flare', `the cabinet frame flares when an infinite run starts (animation: ${flare})`);
     // the Stop button pulses a red ring while the run is on (round-thirteen item GC)
     const stopPulse = await page.$eval('.machine-gem-rush .pm-status .pm-stop', (x) => getComputedStyle(x).animationName).catch(() => 'none');
     check(stopPulse === 'gr-stop-ring', `the Stop button pulses a red ring during a run (animation: ${stopPulse})`);

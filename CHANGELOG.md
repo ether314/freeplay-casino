@@ -1742,6 +1742,10 @@ In the Auto spins setup on Gem Rush, the Infinite choice has a gold infinity sig
 
 On a 320-pixel screen, the last lines of the Auto spins summary on Gem Rush can be read above the Start and Cancel buttons when the setup is scrolled to its end.
 
+## Art lane: the Gem Rush frame flares when an infinite Auto run starts
+
+When an infinite Auto run starts on Gem Rush, the frame round the reels gives one warm flare, then settles into its gold glow. Reduced motion skips it.
+
 ## Feel lane
 
 ### Added
