@@ -1628,6 +1628,10 @@ On Gem Rush, the lightning bolt on the Turbo button flickers while Turbo is on, 
 
 When a Gem Rush win lands, the symbols that do not pay dim a little, so the winning ones stand out. The dim fades in over a third of a second, and it clears with the next spin.
 
+## Art lane: the title's shine quickens on a big win
+
+On a big win on the Gem Rush screen, the light that crosses the title plate passes twice as fast, so the title reads as celebrating. Reduced motion keeps it off.
+
 ## Feel lane
 
 ### Added

@@ -366,6 +366,9 @@ server.listen(0, '127.0.0.1', async () => {
     check(shine.cls && shine.anim === 'gr-coin-shine', `a bet change makes the coin stack shine once (animation: ${shine.anim})`);
     const pulseFast = await page.$eval('.stage.machine-gem-rush', (x) => { x.querySelector('.cabinet').classList.add('big-win'); const d = getComputedStyle(x, '::before').animationDuration; x.querySelector('.cabinet').classList.remove('big-win'); return d; }).catch(() => 'none');
     check(pulseFast === '1.2s', `a big win quickens the stage's crystal pulse (${pulseFast})`);
+    // the plaque's shine crosses twice as fast on a big win (round-five item S)
+    const shineFast = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.add('big-win'); const d = getComputedStyle(cab.querySelector('.plaque'), '::after').animationDuration; cab.classList.remove('big-win'); return d; }).catch(() => 'none');
+    check(shineFast === '2.5s', `a big win quickens the plaque's shine (${shineFast})`);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForTimeout(120);
     const rimStill = await page.$eval('.machine-gem-rush .hud-cell.bet', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');
