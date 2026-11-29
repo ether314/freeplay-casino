@@ -625,6 +625,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the 3D tag takes the flat tag's glint (round-thirty-one item AA; the same .machine-gem-rush .win-tag rule). Reduced motion's read is the flat machine's in section 12
     const tagGlint3d = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .scene3d .win-tag'); return tg ? getComputedStyle(tg, '::after').animationName : null; });
     check(tagGlint3d === 'gr-tag-shine', `Gem Rush 3D's win tag takes the glint under motion (animation: ${tagGlint3d})`);
+    // BE (round-thirty-two): a crown win on the 3D machine takes the violet tints of the flat one, so its tags have the violet rim (the rule is .cabinet.crown-win)
+    const tagRim3d = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .cabinet.crown-win .scene3d .win-tag'); return tg ? getComputedStyle(tg).boxShadow : null; });
+    check(!!tagRim3d && tagRim3d.includes('200, 150, 255'), `Gem Rush 3D's crown win takes the violet rim on its tags (box-shadow: ${tagRim3d})`);
     // the 3D paytable takes the Gem Rush paytable's styling (round-twenty item NA)
     await page.evaluate(() => [...document.querySelectorAll('button, a')].find((x) => x.textContent.trim() === 'Paytable')?.click());
     await page.waitForSelector('.modal .paytable', { timeout: 8000 }).catch(() => {});
@@ -704,6 +707,85 @@ server.listen(0, '127.0.0.1', async () => {
     const seq3r = await page.evaluate(() => { window.__tagObs3r.disconnect(); return window.__tagSeq3r || []; });
     check(!!tag3r && seq3r.length === 1, `under reduced motion Gem Rush 3D's win tag shows its amount at once, with no count (${seq3r.length} reading${seq3r.length === 1 ? '' : 's'}: ${seq3r.join(' | ')})`);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
+    // 13. stacked win tags (round-thirty-two item BB): two line wins through the same middle cell give two tags, one 16 px below the other
+    await page.goto(base + '#/slots', { waitUntil: 'load' });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
+    await page.waitForTimeout(400);
+    // a stop set where two line wins share a middle cell: searched in the page with the game's own evaluate, not forced by hand
+    const stackStops = await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      for (let n = 0; n < 400000; n++) {
+        const stops = [0, 1, 2, 3, 4].map(() => Math.floor(Math.random() * m.STRIP_LENGTH));
+        const { wins } = m.evaluate(m.gridAt(stops), 10);
+        const mids = wins.filter((w) => w.type === 'line' && w.cells.length >= 3).map((w) => { const [r, row] = w.cells[Math.floor((w.cells.length - 1) / 2)]; return `${r},${row}`; });
+        if (mids.length !== new Set(mids).size) return stops;
+      }
+      return null;
+    });
+    check(Array.isArray(stackStops), `a stop set exists where two line wins share a middle cell (${JSON.stringify(stackStops)})`);
+    if (Array.isArray(stackStops)) {
+      await page.evaluate((stops) => {
+        const queue = [...stops];
+        const orig = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+        document.querySelector('.btn-spin')?.click();
+      }, stackStops);
+      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .win-tag').length >= 2, null, { timeout: 10000 }).catch(() => {});
+      await page.waitForTimeout(1200);
+      const tagPos = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => [e.style.left, parseFloat(e.style.top)]));
+      const stacked = tagPos.some((a, i) => tagPos.some((b, j) => j > i && a[0] === b[0] && Math.abs(Math.abs(a[1] - b[1]) - 16) < 0.5));
+      check(stacked, `two line wins through one cell stack their tags 16 px apart (${JSON.stringify(tagPos)})`);
+    }
+    // BC (round-thirty-two item BC): a quiet win (its total is no more than the bet) still tags its line with the amount, and the cabinet does not glow
+    for (let i = 0; i < 12; i++) await page.locator('button[aria-label="Lower bet"]').first().click().catch(() => {});
+    const bcBet = Number((await page.locator('.machine-gem-rush .hud-cell.bet .bet-amount').first().textContent().catch(() => '')).replace(/[^\d.]/g, '')) || 1;
+    const quietStops = await page.evaluate(async (bet) => {
+      const m = await import('/js/games/slots-math.js');
+      for (let n = 0; n < 400000; n++) {
+        const stops = [0, 1, 2, 3, 4].map(() => Math.floor(Math.random() * m.STRIP_LENGTH));
+        const { total, wins } = m.evaluate(m.gridAt(stops), bet);
+        if (total > 0 && total <= bet && wins.some((w) => w.type === 'line')) return stops;
+      }
+      return null;
+    }, bcBet);
+    check(Array.isArray(quietStops), `a stop set exists with a line win no more than the ₿${bcBet} bet (${JSON.stringify(quietStops)})`);
+    if (Array.isArray(quietStops)) {
+      await page.evaluate((stops) => {
+        const queue = [...stops];
+        const orig = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+        document.querySelector('.btn-spin')?.click();
+      }, quietStops);
+      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .win-tag').length >= 1, null, { timeout: 10000 }).catch(() => {});
+      await page.waitForTimeout(1200);
+      const quietTags = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => e.textContent || ''));
+      const glowing = await page.evaluate(() => !!document.querySelector('.machine-gem-rush .cabinet.winning'));
+      check(quietTags.length > 0 && !glowing, `a quiet win tags its line with its amount (${quietTags.join(', ') || 'no tags'}) and the cabinet does not glow (glowing ${glowing})`);
+    }
+    // BD (round-thirty-two item BD): a scatter win (three or more stars) tags its middle star with its amount. The stop set has only the scatter, so the tag can only come from it
+    const scatterStops = await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      for (let n = 0; n < 400000; n++) {
+        const stops = [0, 1, 2, 3, 4].map(() => Math.floor(Math.random() * m.STRIP_LENGTH));
+        const { wins } = m.evaluate(m.gridAt(stops), 10);
+        if (wins.length > 0 && wins.every((w) => w.type === 'scatter')) return stops;
+      }
+      return null;
+    });
+    check(Array.isArray(scatterStops), `a stop set exists where only the scatter pays (${JSON.stringify(scatterStops)})`);
+    if (Array.isArray(scatterStops)) {
+      await page.evaluate((stops) => {
+        const queue = [...stops];
+        const orig = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+        document.querySelector('.btn-spin')?.click();
+      }, scatterStops);
+      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .win-tag').length >= 1, null, { timeout: 10000 }).catch(() => {});
+      await page.waitForTimeout(1200);
+      const scatterTags = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => e.textContent || ''));
+      check(scatterTags.length === 1 && /\d/.test(scatterTags[0]), `a scatter win tags its middle star with its amount (${scatterTags.join(', ') || 'no tags'})`);
+    }
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);

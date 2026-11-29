@@ -10,6 +10,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Glint**: as a line win lands, one gold glint crosses its tag, once. Reduced motion removes it.
 - **3D machines**: Gem Rush 3D and HD tag each line win with its amount on its middle cell too, as the flat machine does.
 - **Crown wins**: a crown line win's tag takes the crown's violet rim, and on Gem Rush 3D the win's glow is violet too. Other wins keep the gold.
+- **Crown wins on 3D**: Gem Rush 3D takes the flat machine's violet tints on a crown win (the plaque, the bezel, the WIN cell and the tag's rim), which it lacked before.
+- **Scatter wins**: a win of three or more stars is tagged with its amount on its middle star, on the flat machine. Quiet wins keep their tag too.
 - **Checked, not changed**: the 3D tag follows the camera's sway by about 0.2 px, which is too small to matter, so it keeps the position it was given.
 - **Checked**: section 8 of `tools/playtest/gem-rush-machine.cjs` reads the count and the coin. Not checked: how the coin reads by eye at 2x on a phone (queued).
 
