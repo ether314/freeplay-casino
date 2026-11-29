@@ -1626,6 +1626,13 @@ server.listen(0, '127.0.0.1', async () => {
     // NF (round-fifty-eight item NF): a reel's stop shows a dust puff at its foot (the ::after on the thud); reduced motion hides it
     const puffNF = await page.evaluate(() => { const r = document.querySelector('.stage.machine-gem-rush.boost .reel'); if (!r) return null; r.classList.add('thud'); const n = getComputedStyle(r, '::after').animationName; r.classList.remove('thud'); return n; });
     check(puffNF === 'gr-reel-puff', `a reel's stop shows a dust puff (animation ${puffNF})`);
+    // NG (round-fifty-eight item NG): the WIN figure pops once its count-up ends; reduced motion stops it
+    const popNG = await page.evaluate(() => { const c = document.querySelector('.stage.machine-gem-rush.boost .cabinet'); const f = c?.querySelector('.hud-cell.win .win-amount'); if (!c || !f) return null; c.classList.add('winning'); const n = getComputedStyle(f).animationName; c.classList.remove('winning'); return n; });
+    check(popNG === 'gr-win-pop', `the WIN figure pops once its count-up ends (animation ${popNG})`);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const popCalm = await page.evaluate(() => { const c = document.querySelector('.stage.machine-gem-rush.boost .cabinet'); const f = c?.querySelector('.hud-cell.win .win-amount'); if (!c || !f) return null; c.classList.add('winning'); const n = getComputedStyle(f).animationName; c.classList.remove('winning'); return n; });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    check(popCalm === 'none', `under reduced motion the WIN figure does not pop (animation ${popCalm})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
