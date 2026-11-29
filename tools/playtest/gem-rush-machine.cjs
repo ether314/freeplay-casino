@@ -478,6 +478,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the Turbo bolt flickers while Turbo is on (round-five item P)
     const boltAnim = await page.evaluate(() => { const b = document.querySelector('.machine-gem-rush .pm-turbo'); if (!b) return 'none'; b.setAttribute('aria-pressed', 'true'); const n = getComputedStyle(b.querySelector('svg')).animationName; b.setAttribute('aria-pressed', 'false'); return n; });
     check(boltAnim === 'gr-bolt', `the Turbo bolt flickers while Turbo is on (animation: ${boltAnim})`);
+    // the top lamp row brightens while Turbo is on (round-fourteen item HD)
+    const lampOn = await page.evaluate(() => { const b = document.querySelector('.machine-gem-rush .pm-turbo'); b.setAttribute('aria-pressed', 'true'); const f = getComputedStyle(document.querySelector('.machine-gem-rush .reels'), '::before').filter; b.setAttribute('aria-pressed', 'false'); return f; });
+    check(lampOn.includes('brightness(1.3)'), `the top lamp row brightens while Turbo is on (filter: ${lampOn.slice(0, 40)})`);
     // the Turbo pill reads on at a glance: brighter with a ring when pressed (round-six item X)
     const turboOn = await page.evaluate(() => { const b = document.querySelector('.machine-gem-rush .pm-turbo'); b.setAttribute('aria-pressed', 'true'); const r = getComputedStyle(b).backgroundImage; const sh = getComputedStyle(b).boxShadow; b.setAttribute('aria-pressed', 'false'); return r.includes('255, 211, 77') && sh.includes('255, 214, 90'); });
     check(turboOn, 'the Turbo pill is brighter with a gold ring when on');
@@ -512,6 +515,16 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForFunction(() => document.querySelector('.machine-gem-rush .pm-status')?.hidden === true, null, { timeout: 30000 }).catch(() => {});
     const stopped = await page.$eval('.machine-gem-rush .pm-status', (x) => x.hidden).catch(() => false);
     check(stopped, 'Stop ends an infinite run');
+    // a finite run's last spin closes the cabinet: the bulbs brighten (round-fifteen item IA). No win stop and no bonus stop,
+    // and the largest loss limit, so a 10-spin run reaches its last spin
+    await page.evaluate(() => document.querySelector('.machine-gem-rush .pm-auto')?.click());
+    await page.waitForSelector('.modal.pm-modal .pm-opt', { timeout: 8000 });
+    await page.evaluate(() => { const opts = [...document.querySelectorAll('.modal.pm-modal .pm-opt')]; opts.find((x) => x.textContent.trim() === '10')?.click(); opts.find((x) => x.textContent.trim() === 'Never')?.click(); opts.find((x) => /50\.00/.test(x.textContent))?.click(); document.querySelector('.modal.pm-modal .pm-check input')?.click(); });
+    await page.evaluate(() => document.querySelector('.modal.pm-modal .btn-primary')?.click());
+    let closed = false;
+    for (let i = 0; i < 90 && !closed; i++) { await page.waitForTimeout(500); closed = await page.evaluate(() => !!document.querySelector('.machine-gem-rush .cabinet.closing')); }
+    check(closed, 'a finite run closes the cabinet on its last spin (the bulbs brighten)');
+    await page.waitForFunction(() => document.querySelector('.machine-gem-rush .pm-status')?.hidden === true, null, { timeout: 60000 }).catch(() => {});
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);

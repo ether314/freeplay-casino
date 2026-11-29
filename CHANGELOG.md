@@ -1754,6 +1754,14 @@ The crown, the wild, has a faint gold band in the Gem Rush paytable, so it is th
 
 On Gem Rush the amount on a MEGA or BIG WIN card has a soft glow in the colour of the winning symbol, as its rays do.
 
+## Art lane: the top lamps of the Gem Rush reels brighten while Turbo is on
+
+With Turbo on, the lamp row above the Gem Rush reels is brighter, so the faster spins are visible on the machine.
+
+## Art lane: the Gem Rush bulbs brighten on a finite Auto run's last spin
+
+When a finite Auto run on Gem Rush reaches its last spin, the bulbs round the cabinet brighten a little, so the close of the run shows.
+
 ## Feel lane
 
 ### Added
