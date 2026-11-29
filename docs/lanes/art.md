@@ -787,7 +787,7 @@ HG. DONE 2026-11-29 (round thirty-eight): the badge pops once as it appears (`gr
 HH. DONE 2026-11-29 (round thirty-eight): the 3D quiet tag pops in 0.2 s, as the flat one does (section 13, check passes).
 
 ### Vision (round thirty-nine, 2026-11-29; round thirty-eight is closed. These finish the star badge and check the 3D badges' pop)
-Round thirty-nine is closed: IA to IF, IH and II are done, and IG is decided. Round forty: JA to JC are done, and JD to JF are queued. Next: JD.
+Round thirty-nine is closed: IA to IF, IH and II are done, and IG is decided. Round forty is closed: JA to JE are done, and JF is dropped (it was JD). Round forty-one is written below. Next: KA.
 Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not visible.
 IA. DONE 2026-11-29: section 13 reads the 3D star badge's branch in `js/games/gem3d.js` (`c.stars >= 4 ? \`★${c.stars}\` : null`, check passes). A forced four-star win on the 3D machine is too rare to search for, so the check reads the code, as the 3D rules do.
 IB. DONE 2026-11-29: a star count's badge takes the teal of a star tag: the class `win-tag-x star` in `labelWins` and `showWins3d`, and `.machine-gem-rush .win-tag-x.star` in `css/scene.css`. The direct unit reads the ★4 badge's background, `rgb(120, 240, 255)` (check passes). Cross-lane: two games-lane files and a ui-lane file.
@@ -809,9 +809,17 @@ Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not vi
 JA. DONE 2026-11-29: a quiet tag's label says "Quiet win, ₿0.31" (`labelWins` takes the `quiet` flag from `js/games/slots.js`). Section 13 reads it on the quiet win (check passes).
 JB. DONE 2026-11-29: the ×N badge's label says "2 wins through this cell", and a star count's badge says "4 stars" (`labelWins`). Section 13 reads the ×2 label (check passes).
 JC. DONE 2026-11-29: the 3D quiet tag says "Quiet win, ₿0.20" (`showWins3d`, with the same `quiet` flag). Section 11's quiet 3D win reads it (check passes).
-JD. Queue: the tags' `aria-label` is announced once when the win lands, so the amount is heard. Check: the win line `.win-lines` carries `role="status"` (or `aria-live="polite"`) in the stage, so each win's line is announced.
-JE. Queue: the star badge `★N` takes the same pop as the ×N badge (HG) and the same teal as its tag (IB), so a star count and a line count read as one family. Check: section 13 reads the ★4 badge's animation name, and it is `gr-badge-pop`.
-JF. Queue: the win line under the reels is announced by its `role="status"`, so the player hears what paid. Check: section 13 reads `.win-lines` and its `role` is `status` (or its `aria-live` is `polite`).
+JD. DONE 2026-11-29: the win line under the reels is a polite status (`role="status"`, `aria-live="polite"` in `buildStage`, `js/games/slotkit.js`), so a screen reader hears what paid. Section 13 reads it (check passes).
+JE. DONE 2026-11-29: the ★4 badge pops as the ×N badge does (`gr-badge-pop`), read in the direct unit (check passes). The teal of IB is already on it.
+JF. DROPPED 2026-11-29: the same as JD (the win line's live region), and JD is done.
+
+
+### Vision (round forty-one, 2026-11-29; round forty is closed. These check the badges and the merged tags against the win line and the reels at phone width)
+Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not visible.
+KA. Queue: the ×N and ★N badges stay clear of the win line under the reels at 320 px. Check: section 13 forces a two-line cell on the flat machine at 320 px, and the badge's box does not intersect `.win-lines`.
+KB. Queue: a merged tag at 390 px does not cover the win line under the reels. Check: section 13 reads the tag's box and `.win-lines`' box at 390 px, and they do not intersect.
+KC. Queue: a count badge's figures are at least 9 px at 320 px (the badge is 10 px). Check: section 13 reads the badge's `fontSize` at 320 px, and it is 9 px or more.
+KD. Vision: the win line names a merged cell's count of wins, "2 wins on one cell", so the line says why one tag has a larger figure. Check: section 13's two-line cell reads `.win-lines` and it contains "one cell".
 
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.
