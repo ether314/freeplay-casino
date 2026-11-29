@@ -7,6 +7,8 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/scene.css` (a crown line win's Gem Rush tag takes the crown's violet rim: `.machine-gem-rush .cabinet.crown-win .win-tag`) | round-thirty-one item AD (no blocked item) | see `git log -- css/scene.css`
+2026-11-29 | art | `js/games/gem3d.js` (a crown line win's 3D glow is violet, `0xc896ff`, in `showWins3d`; the other wins keep the gold) | round-thirty-one item AE (no blocked item) | see `git log -- js/games/gem3d.js`
 2026-11-29 | art | `js/games/gem3d.js` (`showWins3d` and `clearWins3d`: each Gem Rush 3D line win is tagged with its amount on its middle cell, projected through the camera and counted up; quiet wins get none) | round-thirty item ZE (no blocked item) | see `git log -- js/games/gem3d.js`
 2026-11-29 | art | `css/scene.css` (each Gem Rush line-win tag takes one gold glint as it lands: `.machine-gem-rush .win-tag::after`, `gr-tag-shine`, removed under reduced motion) | round-thirty item ZD (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/games/slotkit.js` (`labelWins`: each line win's tag counts up from zero to its amount in 0.4 s under motion, with `countUp`; reduced motion shows the amount at once) | round-twenty-nine item YD (no blocked item) | see `git log -- js/games/slotkit.js`

@@ -9,6 +9,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Coin**: a 12 px gold coin sits before the amount, drawn in CSS, so the tag is no heavier.
 - **Glint**: as a line win lands, one gold glint crosses its tag, once. Reduced motion removes it.
 - **3D machines**: Gem Rush 3D and HD tag each line win with its amount on its middle cell too, as the flat machine does.
+- **Crown wins**: a crown line win's tag takes the crown's violet rim, and on Gem Rush 3D the win's glow is violet too. Other wins keep the gold.
+- **Checked, not changed**: the 3D tag follows the camera's sway by about 0.2 px, which is too small to matter, so it keeps the position it was given.
 - **Checked**: section 8 of `tools/playtest/gem-rush-machine.cjs` reads the count and the coin. Not checked: how the coin reads by eye at 2x on a phone (queued).
 
 ## Art lane: the Gem Rush machine's reduced-motion settings are checked, and the 3D reels turn once
