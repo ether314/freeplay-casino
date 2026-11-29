@@ -372,6 +372,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the bottom lamp row dims on a big win, so the top row carries it (round-six item V)
     const bottomLamp = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.add('big-win'); const o = getComputedStyle(cab.querySelector('.reels'), '::after').opacity; cab.classList.remove('big-win'); return o; }).catch(() => 'none');
     check(bottomLamp === '0.35', `a big win dims the bottom lamp row (opacity ${bottomLamp})`);
+    // the frame glows steadily while Auto spins runs (round-six item W)
+    const frameGlow = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.add('auto-on'); const s = getComputedStyle(cab.querySelector('.frame')).boxShadow; cab.classList.remove('auto-on'); return s; }).catch(() => 'none');
+    check(frameGlow.includes('255, 210, 90'), 'the frame glows steadily while Auto spins runs');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForTimeout(120);
     const rimStill = await page.$eval('.machine-gem-rush .hud-cell.bet', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');

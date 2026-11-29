@@ -610,6 +610,8 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: lin
 .machine-gem-rush .cabinet.big-win .plaque::after { animation-duration: 2.5s; }
 /* during a big win the bottom lamp row dims, so the top row carries the celebration (art lane, round-six item V) */
 .machine-gem-rush .cabinet.big-win .reels::after { opacity: 0.35; }
+/* while Auto spins runs the cabinet frame has a steady warm outer glow, so the machine reads as running a set (art lane, round-six item W); it is not motion, so reduced motion keeps it */
+.machine-gem-rush .cabinet.auto-on .frame { box-shadow: 0 0 48px rgba(255, 210, 90, 0.32); }
 /* the big-win card's winged crest (art lane, video target 1): on a Gem Rush win the banner is tagged .gem-tier (js/games/slots.js), and the crest rises above the title. Reduced motion shows it without the rise. */
 .bw.gem-tier .bw-inner::after { content: ''; position: absolute; left: 50%; top: 0; width: clamp(110px, 36vw, 170px); aspect-ratio: 1; transform: translate(-50%, -62%); background: url('../assets/machine/crest-gem.webp') center / contain no-repeat; filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); z-index: 2; pointer-events: none; animation: gr-crest-in 0.6s cubic-bezier(.2, .9, .3, 1.2) both, gr-crest-glint 3s ease-in-out 0.6s infinite; }
 @keyframes gr-crest-glint { 0%, 100% { filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); } 50% { filter: drop-shadow(0 0 22px rgba(255, 236, 160, 0.9)) brightness(1.12); } }

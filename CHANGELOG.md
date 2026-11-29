@@ -1636,6 +1636,10 @@ On a big win on the Gem Rush screen, the light that crosses the title plate pass
 
 During a big win on the Gem Rush screen, the lamp row under the reels dims a little, so the lamps above carry the celebration.
 
+## Art lane: the cabinet frame glows while Auto spins runs
+
+While Auto spins runs on Gem Rush, the frame round the reels has a faint warm glow, so the machine reads as running a set.
+
 ## Feel lane
 
 ### Added
