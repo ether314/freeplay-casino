@@ -1616,6 +1616,13 @@ server.listen(0, '127.0.0.1', async () => {
     // KH (round-fifty-six item KH): Boost's stage rays are copper
     const raysKH = await page.evaluate(() => { const r = document.querySelector('.stage.machine-gem-rush.boost .rays'); return r ? getComputedStyle(r).backgroundImage : null; });
     check(!!raysKH && raysKH.includes('rgba(255, 170, 110') && !raysKH.includes('rgba(255, 233, 160'), `Gem Rush Boost's stage rays are copper (background ${String(raysKH).slice(0, 80)})`);
+    // MF (round-fifty-seven item MF): Boost's TOTAL BET rim is copper, and its auto-run breath is copper
+    const rimMF = await page.evaluate(() => {
+      const c = document.querySelector('.stage.machine-gem-rush.boost .cabinet'); const cell = c?.querySelector('.hud-cell.bet'); if (!c || !cell) return null;
+      const plain = getComputedStyle(cell, '::after').boxShadow; c.classList.add('auto-on'); const on = getComputedStyle(cell, '::after').animationName; c.classList.remove('auto-on');
+      return { plain, on };
+    });
+    check(!!rimMF && rimMF.plain.includes('255, 170, 110') && rimMF.on === 'gr-rim-live-boost', `Gem Rush Boost's TOTAL BET rim is copper, and it breathes copper while auto-on (rim ${String(rimMF?.plain).slice(0, 60)}; animation ${rimMF?.on})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -1669,6 +1676,12 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!figBaseKF && figBaseKF.includes('247, 201, 72') && !figBaseKF.includes('255, 150, 80'), `the base WIN figure keeps its gold winning glow (filter ${String(figBaseKF).slice(0, 80)})`);
     const raysBaseKH = await page.evaluate(() => { const r = document.querySelector('.stage.machine-gem-rush .rays'); return r ? getComputedStyle(r).backgroundImage : null; });
     check(!!raysBaseKH && raysBaseKH.includes('rgba(255, 233, 160') && !raysBaseKH.includes('rgba(255, 170, 110'), `the base stage rays keep their gold (background ${String(raysBaseKH).slice(0, 80)})`);
+    const rimBaseMF = await page.evaluate(() => {
+      const c = document.querySelector('.stage.machine-gem-rush .cabinet'); const cell = c?.querySelector('.hud-cell.bet'); if (!c || !cell) return null;
+      const plain = getComputedStyle(cell, '::after').boxShadow; c.classList.add('auto-on'); const on = getComputedStyle(cell, '::after').animationName; c.classList.remove('auto-on');
+      return { plain, on };
+    });
+    check(!!rimBaseMF && rimBaseMF.plain.includes('255, 214, 90') && rimBaseMF.on === 'gr-rim-live', `the base TOTAL BET rim keeps its gold (rim ${String(rimBaseMF?.plain).slice(0, 60)}; animation ${rimBaseMF?.on})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
