@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Superseded 2026-11-29 by tools/assets/gemrush-crown-shine.py (the same glow, plus a gold shine on the crown). Kept as the record of the first halo.
 # Builds the Gem Rush crown wild's halo picture from the existing crown sprite (art lane, 2026-11-24), with ImageMagick:
 # a soft gold radial glow composited behind assets/symbols-3d/crown.png, then the 384 and 288 px WebP copies the reels use.
 # Usage (from the repo root): tools/assets/gemrush-crown.sh

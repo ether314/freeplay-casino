@@ -1564,6 +1564,10 @@ A big win on the Gem Rush screen now shows a small winged crest above the MEGA W
 
 Each line win on the Gem Rush screen shows its amount as a small gold tag on the middle symbol of the line, and the tag clears with the next spin. The other games are unchanged.
 
+## Art lane: a winning crown on Gem Rush catches a gold glint
+
+When a crown wins on the Gem Rush screen, its halo now has a gold glint across the crown, as if light had swept over the gold. The glow behind is as before, and the other symbols are unchanged.
+
 ## Feel lane
 
 ### Added
