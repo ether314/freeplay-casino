@@ -586,6 +586,13 @@ server.listen(0, '127.0.0.1', async () => {
     let bw3d = null;
     for (let i = 0; i < 60 && !bw3d; i++) { await page.waitForTimeout(500); bw3d = await page.evaluate(() => { const c = document.querySelector('.bw'); return c ? { tagged: c.classList.contains('gem-tier'), tone: c.style.getPropertyValue('--tone') } : null; }); }
     check(!!bw3d && bw3d.tagged && bw3d.tone === '200, 150, 255', `Gem Rush 3D's big-win card is the Gem Rush card, tinted by the crown (${JSON.stringify(bw3d)})`);
+    // the 3D paytable takes the Gem Rush paytable's styling (round-twenty item NA)
+    await page.evaluate(() => [...document.querySelectorAll('button, a')].find((x) => x.textContent.trim() === 'Paytable')?.click());
+    await page.waitForSelector('.modal .paytable', { timeout: 8000 }).catch(() => {});
+    const pt3d = await page.evaluate(() => !!document.querySelector('.modal .paytable.gem-paytable'));
+    check(pt3d, 'the 3D Gem Rush paytable takes the Gem Rush paytable styling');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
