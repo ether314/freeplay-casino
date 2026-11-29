@@ -155,7 +155,9 @@ export function labelWins(kit, rl, wins, money) {
     const key = reel * 3 + row;
     const k = used.get(key) ?? 0;
     used.set(key, k + 1);
-    const tag = h('span', { class: 'win-tag', text: money(w.amount) });
+    // the amount counts up from zero in 0.4 s under motion (round-twenty-nine item YD); reduced motion shows it at once, as countUp does
+    const tag = h('span', { class: 'win-tag', text: money(0) });
+    countUp(tag, w.amount, 400);
     tag.style.left = `${x}px`;
     tag.style.top = `${y0 + k * 16}px`;
     kit.fxLayer.append(tag);
