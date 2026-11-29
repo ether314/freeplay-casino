@@ -523,7 +523,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         if (mult >= 10) {
           coinShower(mult >= 30 ? 150 : 90);
           // the card takes the top line win's colour and its Gem Rush tag (as the flat machine's does: js/games/slots.js)
-          const topSym = result.wins.filter((w) => w.type === 'line').sort((a, b) => b.amount - a.amount)[0]?.symbol;
+          const topSym = result.wins.filter((w) => w.type === 'line').sort((a, b) => b.amount - a.amount)[0]?.symbol ?? (result.wins.length && result.wins.every((w) => w.type === 'scatter') ? 'star' : undefined); // a win of stars alone is teal (round-forty-four OD)
           const tier = cfg.dressing && mult >= 100 ? 'SUPERB WIN' : mult >= 30 ? 'MEGA WIN' : 'BIG WIN'; // the Gem Rush machines' third tier (round twenty-two, QA)
           winBanner(tier, result.total, cfg.dressing ? flat.WIN_WASH[topSym] ?? null : null, result.wins.length && result.wins.every((w) => w.type === 'scatter') ? `${result.wins[0].count} Stars` : null); // a star win's count, under the title (round-thirty-nine item IE)
           if (cfg.dressing) [...document.querySelectorAll('.bw')].pop()?.classList.add('gem-tier');

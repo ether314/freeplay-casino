@@ -838,6 +838,11 @@ server.listen(0, '127.0.0.1', async () => {
         document.querySelector('.btn-spin')?.click();
       }, scatterStops);
       await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .win-tag').length >= 1, null, { timeout: 10000 }).catch(() => {});
+      // OC and OH (round-forty-four): read the flying coins and the reel's wash as the win lands
+      const starCoinsOC = await page.$$eval('.gr-coin.star', (els) => els.length);
+      const washOH = await page.$eval('.machine-gem-rush .reels', (e) => e.style.getPropertyValue('--wash')).catch(() => '');
+      check(starCoinsOC >= 1, `a win of stars alone flies teal coins (${starCoinsOC} in flight)`);
+      check(washOH === '120, 240, 255', `a win of stars alone washes the reel teal (--wash: ${washOH})`);
       await page.waitForTimeout(1200);
       const scatterTags = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => e.textContent || ''));
       // IF (round-thirty-nine item IF): the tag's aria-label names its kind and its amount, for a screen reader
@@ -873,6 +878,9 @@ server.listen(0, '127.0.0.1', async () => {
       // IH (round-thirty-nine item IH): the 3D tag carries the same label
       const scatter3dAria = await page.$eval('.machine-gem-rush .scene3d .win-tag.scatter', (e) => e.getAttribute('aria-label') || '').catch(() => '');
       check(/^Star win, ₿/.test(scatter3dAria), `Gem Rush 3D's star tag names its kind and amount ("${scatter3dAria}")`);
+      // OB (round-forty-four OB): the 3D star tag's coin is teal
+      const scatter3dCoin = await page.$eval('.machine-gem-rush .scene3d .win-tag.scatter', (e) => getComputedStyle(e, '::before').backgroundImage).catch(() => '');
+      check(scatter3dCoin.includes('120, 240, 255'), `Gem Rush 3D's star tag coin is teal (${scatter3dCoin.slice(0, 80)})`);
     }
     // CC (round-thirty-three item CC): three line wins through one middle cell stack three tags, and at 320 px all three stay inside the reel window
     const tripleStops = await page.evaluate(async () => {
@@ -919,7 +927,7 @@ server.listen(0, '127.0.0.1', async () => {
       const longLine = await page.evaluate(() => {
         const el = document.querySelector('.machine-gem-rush .win-lines');
         const prev = el.textContent;
-        el.textContent = '4× Ruby · 4× Amethyst · 4× Ruby · 3 wins on one cell';
+        el.textContent = '3× Emerald · 4× Ruby · 3× Gold bars · 3 wins on one cell';
         const cs = getComputedStyle(el); const h = el.getBoundingClientRect().height; const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2; const pads = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
         el.textContent = prev;
         return { h, twoLines: h <= 2 * lh + pads + 2 };
@@ -1089,7 +1097,7 @@ server.listen(0, '127.0.0.1', async () => {
       const starOnly = { type: 'scatter', symbol: 'star', count: 3, amount: 4, cells: [[0, 0], [3, 0], [4, 0]] }; // its middle star is (3,0), on its own
       sl.labelWins(kit, rl, [line, star, starOnly], (v) => `₿${v.toFixed(2)}`);
       // countUp sets dataset.v to the target at once; the count itself runs on animation frames
-      const tags = [...fxLayer.querySelectorAll('.win-tag')].map((e) => ({ target: Number(e.dataset.v), scatter: e.classList.contains('scatter'), rim: getComputedStyle(e).boxShadow, filter: getComputedStyle(e).filter, coin: getComputedStyle(e, '::before').width, anim: getComputedStyle(e).animationDuration }));
+      const tags = [...fxLayer.querySelectorAll('.win-tag')].map((e) => ({ target: Number(e.dataset.v), scatter: e.classList.contains('scatter'), rim: getComputedStyle(e).boxShadow, filter: getComputedStyle(e).filter, coin: getComputedStyle(e, '::before').width, coinBg: getComputedStyle(e, '::before').backgroundImage, anim: getComputedStyle(e).animationDuration }));
       const badgeEl = fxLayer.querySelector('.win-tag-x');
       const badgeFilter = badgeEl ? getComputedStyle(badgeEl).filter : null;
       root.remove();
@@ -1106,6 +1114,10 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!feMerged && feMerged.anim === '0.2s', `a quiet tag pops in 0.2 s (animation: ${feMerged?.anim})`);
     // GF (round-thirty-seven item GF): a star-only tag has the same 12 px gold coin as a line's
     check(!!feStar && feStar.coin === '12px', `a star-only tag has the 12 px gold coin (${feStar?.coin})`);
+    // OA (round-forty-four OA): a star tag's coin is teal
+    check(!!feStar && feStar.coinBg.includes('120, 240, 255'), `a star tag's coin is teal (${feStar?.coinBg?.slice(0, 80)})`);
+    // OG (round-forty-four OG): a quiet star tag is muted too (the star tag sits on a cabinet that is not winning)
+    check(!!feStar && feStar.filter.includes('brightness(0.8)'), `a quiet star tag is muted (filter: ${feStar?.filter})`);
     check(feUnit.length === 2 && !!feMerged && !feMerged.scatter && feMerged.rim.includes('255, 214, 90') && !!feStar && feStar.scatter && feStar.rim.includes('120, 240, 255'), `a line and a star through one cell make one gold tag with their sum (₿3.06), and a star alone is teal (₿4.00) (${JSON.stringify(feUnit.map((t) => [t.target, t.scatter]))})`);
     // FF (round-thirty-six item FF): a single line tag on the top row of the 3D machine at 320 px stays inside the scene
     const topRow = await page.evaluate(async () => {
@@ -1256,6 +1268,9 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForSelector('.bw .bw-sub', { timeout: 15000 }).catch(() => {});
       const sub5 = await page.$eval('.bw .bw-sub', (e) => e.textContent || '').catch(() => null);
       check(sub5 === '5 Stars', `a five-star win's card says "5 Stars" under its title (${sub5})`);
+      // OD (round-forty-four OD): the card of a win of stars alone takes the star's teal
+      const tone5 = await page.$eval('.bw', (e) => e.style.getPropertyValue('--tone')).catch(() => '');
+      check(tone5 === '120, 240, 255', `a five-star card is teal (--tone: ${tone5})`);
     }
     // II (round-thirty-nine item II): the five-star card on Gem Rush 3D says "5 Stars" too
     if (Array.isArray(fiveStars)) {
