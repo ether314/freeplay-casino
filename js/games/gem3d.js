@@ -265,7 +265,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
       for (const f of winFaces.splice(0)) f.scale.setScalar(1);
       winning = false;
       kit.cabinet.classList.remove('winning');
-      kit.cabinet.classList.remove('crown-win');
+      kit.cabinet.classList.remove('crown-win', 'star-win');
     };
     // quiet = the win pays no more than the bet: thin lines only, no sound, sparkles, glow or pulsing.
     const showWins3d = (wins, { quiet = false } = {}) => {
@@ -274,6 +274,8 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         kit.cabinet.classList.add('winning');
         // a crown line win takes the flat machine's violet tints (plaque, bezel, WIN cell and tags): css/motion.css and css/scene.css, .crown-win (round-thirty-two item BE)
         if (wins.some((w) => w.type === 'line' && w.symbol === 'crown')) kit.cabinet.classList.add('crown-win');
+        // a win of stars alone glows the WIN counter teal, as on the flat machine (round-forty-four OM)
+        if (wins.length && wins.every((w) => w.type === 'scatter')) kit.cabinet.classList.add('star-win');
         sfx(wins.every((w) => w.type === 'scatter') ? 'chime' : wins.some((w) => w.type === 'line' && w.symbol === 'crown') ? 'bonus' : 'win', wins.length);
       }
       // the amount of each middle cell's wins, as one gold tag on that cell (round-thirty item ZE; round-thirty-six item FA): projected to the screen; a star win alone is teal (round-thirty-four item DE)
