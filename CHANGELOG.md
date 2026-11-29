@@ -61,6 +61,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Fixed, the WIN figure of a win of stars alone**: the figure was still gold. Its text is a gradient, so the teal set on its colour never showed. It is a teal gradient with a teal glow now, on the flat machine's WIN counter. Boost's WIN figure is copper, and its SPIN button is copper too.
 - **Gem Rush, each reel's stop**: a faint dust puff sits at the foot of each reel as it lands (both machines' flat reels; reduced motion hides it).
 - **Gem Rush, the WIN figure**: it settles with a short pop when its count-up ends (0.9 s, or 0.45 s under Turbo). Reduced motion stops it.
+- **Gem Rush, a star landing**: the puff at the foot of the reel is teal, not gold (the star's colour).
 - **Gem Rush Boost**: its bottom lamp row is copper, and its lobby tile's ENTER pill is copper (the other tiles keep their brass).
 - **Gem Rush, the TOTAL BET stack**: it shows one coin on the low bets, three on the middle ones and five on the high ones. The machine now opens on ₿5.00, so it starts with three coins.
 - **Gem Rush, the reels at rest**: a rare glint crosses the middle gem of the middle reel every nine seconds while the machine is idle. Reduced motion stops it.

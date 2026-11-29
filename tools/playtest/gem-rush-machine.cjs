@@ -1678,6 +1678,9 @@ server.listen(0, '127.0.0.1', async () => {
     // PW (round-sixty-one item PW): Boost's bottom lamp row is copper (a hue turn on the same lamps)
     const lampPW = await page.evaluate(() => { const r = document.querySelector('.stage.machine-gem-rush.boost .reels'); return r ? getComputedStyle(r, '::after').filter : null; });
     check(!!lampPW && lampPW.includes('hue-rotate(-18deg)'), `Gem Rush Boost's bottom lamp row is copper (filter ${String(lampPW).slice(0, 60)})`);
+    // QG (round-sixty-two item QG): a star landing's foot puff is teal (the dust puff is gold on the other landings)
+    const puffQG = await page.evaluate(() => { const r = document.querySelector('.stage.machine-gem-rush.boost .reel:nth-child(2)'); if (!r) return null; r.classList.add('thud', 'star-land'); const n = getComputedStyle(r, '::after').animationName; r.classList.remove('thud', 'star-land'); return n; });
+    check(puffQG === 'gr-star-puff', `a star landing's foot puff is teal (animation ${puffQG})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
