@@ -4,7 +4,7 @@ import { h, fmt, modal, countUp, reducedMotion, isModalOpen, toast } from '../ui
 import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
-import { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, PAYTABLE, SCATTER_PAY, LINES, WILD } from './slots-math.js';
+import { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, PAYTABLE, SCATTER_PAY, LINES, WILD, GEM_PAYTABLE, GEM_SCATTER_PAY } from './slots-math.js';
 import { buildStage, LINE_COLORS } from './slotkit.js';
 import { createPlayControls, pace, isQuietWin, quietLine } from './playmode.js';
 import * as flat from './slots.js';
@@ -39,6 +39,8 @@ export const DEFAULT_CFG = {
   title: 'GEM RUSH 3D',
   tagline: 'Real 3D drum reels. Match 3 or more from the left on any of 10 lines.',
   theme: 'gem',
+  pay: GEM_PAYTABLE, // 101% (slots-math.js); Vault Rush 3D sets its own
+  scatterPay: GEM_SCATTER_PAY,
   SYMBOLS,
   STRIP_LENGTH,
   gridAt,
@@ -69,7 +71,9 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     betIdx = Math.max(0, Math.min(BETS.length - 1, betIdx + delta));
     betEl.textContent = fmt(BETS[betIdx]);
   }
-  const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx], ready: () => !!S });
+  // Gem Rush 3D and Gem Rush 3D HD pay back 101%; Vault Rush 3D passes its own paytable (99%), and its Auto note keeps the default wording
+  const keepLine = (cfg.pay ?? PAYTABLE) === GEM_PAYTABLE ? 'On average the machine pays back about ₿101 for every ₿100 you put through it.' : undefined;
+  const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx], ready: () => !!S, keepLine });
   const kit = buildStage({ title: cfg.title, tagline: cfg.tagline, theme: cfg.theme, reelsEl: sceneEl, winEl, betEl, spinBtn, bump: setBet, store, bare: true, tools: controls.el });
   if (cfg.machineClass) kit.stage.classList.add(cfg.machineClass); // a per-machine hook for css/app.css
   controls.attach(kit.cabinet);
@@ -495,10 +499,10 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
   function showPaytable() {
     if (cfg.paytable) return cfg.paytable();
     const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
-      h('tr', {}, h('td', {}, paytableIcon(n, cfg.sprites)), h('td', { text: LABEL[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + PAYTABLE[n][k] }))),
+      h('tr', {}, h('td', {}, paytableIcon(n, cfg.sprites)), h('td', { text: LABEL[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + (cfg.pay ?? PAYTABLE)[n][k] }))),
     );
     // The Star pays anywhere on the reels, so its row shows the scatter pays, labeled as such.
-    rows.push(h('tr', {}, h('td', {}, paytableIcon('star', cfg.sprites)), h('td', { text: 'Star (anywhere)' }), ...[3, 4, 5].map((k) => h('td', { text: '×' + SCATTER_PAY[k] }))));
+    rows.push(h('tr', {}, h('td', {}, paytableIcon('star', cfg.sprites)), h('td', { text: 'Star (anywhere)' }), ...[3, 4, 5].map((k) => h('td', { text: '×' + (cfg.scatterPay ?? SCATTER_PAY)[k] }))));
     modal({
       title: `${cfg.paytableName ?? 'Gem Rush 3D'} paytable`,
       className: 'wide',
@@ -507,8 +511,8 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         { class: 'paytable' },
         h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), h('th', { text: '3' }), h('th', { text: '4' }), h('th', { text: '5' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted', text: `Values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The Crown is wild and replaces every symbol except the Star.` }),
-        h('p', { class: 'muted', text: `Star pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${SCATTER_PAY[3]}, 4 → ×${SCATTER_PAY[4]}, 5 → ×${SCATTER_PAY[5]}.` }),
-        h('p', { class: 'honest', text: 'Same math as Gem Rush: long-run return is 99%, so on average the machine keeps about ₿1 of every ₿100 wagered.' }),
+        h('p', { class: 'muted', text: `Star pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${(cfg.scatterPay ?? SCATTER_PAY)[3]}, 4 → ×${(cfg.scatterPay ?? SCATTER_PAY)[4]}, 5 → ×${(cfg.scatterPay ?? SCATTER_PAY)[5]}.` }),
+        h('p', { class: 'honest', text: 'Same math as Gem Rush: long-run return is 101%, so on average the machine pays back ₿101 for every ₿100 wagered.' }),
       ),
       actions: [{ label: 'Close', value: true, primary: true }],
     });

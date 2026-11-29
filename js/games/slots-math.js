@@ -51,6 +51,21 @@ export const BOOST_SCATTER_PAY = { 3: 2.06, 4: 12.36, 5: 61.82 };
 // Scatter pays anywhere on the grid, as a multiple of the TOTAL bet.
 export const SCATTER_PAY = { 3: 2, 4: 12, 5: 60 };
 
+// Gem Rush (the slot, Gem Rush 3D and Gem Rush 3D HD): the same paytable scaled by 1.01 / 0.99 and rounded to the cent, with the crown
+// five-of-a-kind solved after rounding, so the exact return is 101.0000%. Checked by enumerating every reel stop: tools/simulate-slots-exact.mjs.
+// The other default machines (Pretty Girls, Seven Sins, Vault Rush) keep PAYTABLE at 99%.
+export const GEM_PAYTABLE = {
+  cherry:  { 3: 0, 4: 20.4, 5: 88.76 },
+  lemon:   { 3: 0, 4: 20.4, 5: 88.76 },
+  grape:   { 3: 2.04, 4: 36.73, 5: 157.11 },
+  bell:    { 3: 3.06, 4: 68.35, 5: 355.03 },
+  bar:     { 3: 5.1, 4: 135.69, 5: 711.08 },
+  seven:   { 3: 8.16, 4: 219.34, 5: 1568.05 },
+  diamond: { 3: 12.24, 4: 396.86, 5: 3137.12 },
+  crown:   { 3: 25.51, 4: 888.6, 5: 26352.19 },
+};
+export const GEM_SCATTER_PAY = { 3: 2.04, 4: 12.24, 5: 61.21 };
+
 const COUNTS = { cherry: 7, lemon: 7, grape: 6, bell: 5, bar: 4, seven: 3, diamond: 2, star: 2, crown: 2 };
 
 function lcg(seed) {

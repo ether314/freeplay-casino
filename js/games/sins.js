@@ -1,5 +1,5 @@
 // The Seven Deadly Sins: seven slot machines on the Gem Rush engine. Each has its own name, colors and tagline.
-// They share nine symbols (the seven sins, a halo wild and a star scatter) and the same 99% paytable, so the house
+// They share nine symbols (the seven sins, a halo wild and a star scatter) and the default 99% paytable (slots-math.js PAYTABLE, not Gem Rush's 101%), so the house
 // edge is identical on every machine. The machines differ in look, not in odds.
 import * as slots from './slots.js';
 

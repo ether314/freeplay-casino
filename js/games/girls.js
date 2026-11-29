@@ -1,5 +1,5 @@
 // Pretty Girls: a slot machine on the Gem Rush engine with illustrated heroines (a mage, archer, explorer, chef, astronaut,
-// musician and painter), a queen as the wild and a star as the scatter. Same 99% paytable as the other default machines.
+// musician and painter), a queen as the wild and a star as the scatter. The default 99% paytable (slots-math.js PAYTABLE), not Gem Rush's 101%.
 import * as slots from './slots.js';
 
 export const GIRL_FILES = { cherry: 'archer', lemon: 'chef', grape: 'musician', bell: 'painter', bar: 'explorer', seven: 'astronaut', diamond: 'mage', star: 'star', crown: 'queen' };

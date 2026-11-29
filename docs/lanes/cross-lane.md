@@ -81,6 +81,10 @@ Format: `date | lane | files | item unblocked | commit`
 
 2026-11-29 | art | `css/scene.css` (the TOTAL BET rim breathes while Auto spins runs: `gr-rim-live` on the cell's `::after`, reduced motion stops it) | Vision item 5 (no blocked item) | see `git log -- css/scene.css`
 
+2026-11-29 | art | `css/scene.css` (round eleven, item EC: the Gem Rush HUD cells start at the top of their row at 600 px and up) | round-eleven item EC (no blocked item) | see `git log -- css/scene.css`
+
+2026-11-29 | art (at the owner's request) | `js/games/slots-math.js` (GEM_PAYTABLE and GEM_SCATTER_PAY at 101%; PAYTABLE and SCATTER_PAY unchanged at 99%), `js/games/slots.js` (the Gem Rush default, its copy and its Auto note), `js/games/playmode.js` (`keepLine` parameter, default unchanged), `js/games/gem3d.js` (its default table and paytable rendering; Vault Rush 3D passes its own), `js/main.js` (the Gem Rush 3D HD blurb), `tools/simulate-slots-exact.mjs` (prints the Gem Rush table), `README.md` (the Gem Rush rows), and comments in `js/games/girls.js` and `js/games/sins.js` | the owner's request: Gem Rush returns 101% (no blocked item) | see `git log -- js/games/slots-math.js`
+
 2026-11-29 | art | `js/games/slotkit.js` (`labelWins`, a new helper that tags each line win's amount on its middle cell; `clearWins` also removes the tags), `js/games/slots.js` (one line after `showWins`: Gem Rush calls `labelWins`; other games do not) | video target 3, the win amounts (no blocked item) | see `git log -- js/games/slotkit.js js/games/slots.js`
 
 2026-11-29 | art | `js/games/slots.js` (one line in the big-win block: the Gem Rush banner is tagged `gem-tier`, so its crest shows; no other game's banner changes) | the big-win crest (video target 1; no blocked item) | see `git log -- js/games/slots.js`
