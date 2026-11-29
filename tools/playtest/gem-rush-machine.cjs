@@ -220,6 +220,9 @@ server.listen(0, '127.0.0.1', async () => {
     check(winStand.includes('0.9'), `the WIN figure stays brighter while a win stands (filter: ${winStand.slice(0, 70)})`);
     const lampGlow = await page.$eval('.machine-gem-rush .reels', (x) => getComputedStyle(x, '::before').filter).catch(() => 'none');
     check(lampGlow.includes('200, 150, 255'), `the top lamp bar takes the crown colour during the wash (filter: ${lampGlow.slice(0, 80)})`);
+    // a spinning reel has a gold edge (round-sixteen item JD)
+    const reelEdge = await page.evaluate(() => { const r = document.querySelector('.machine-gem-rush .reel'); r.classList.add('spinning'); const s = getComputedStyle(r, '::after').boxShadow; r.classList.remove('spinning'); return s; });
+    check(reelEdge.includes('255, 214, 90'), 'a spinning reel has a gold edge');
     // the gold specks drift on the stage while Auto spins runs (round-nine item CD)
     await page.evaluate(() => document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.add('auto-on'));
     const dust = await page.$eval('.stage.machine-gem-rush', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');
