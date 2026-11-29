@@ -1588,6 +1588,10 @@ When a big win rumbles the Gem Rush cabinet, the ring of bulbs round the frame b
 
 Under the amount on the Gem Rush big-win card, a small plate reads TAP TO CONTINUE. Other games' cards are unchanged.
 
+## Art lane: the TOTAL BET rim glows while Auto spins runs
+
+While Auto spins runs on Gem Rush, the gold rim round the TOTAL BET cell brightens and dims slowly, so the bet reads as live. It stops when the phone asks for reduced motion.
+
 ## Feel lane
 
 ### Added

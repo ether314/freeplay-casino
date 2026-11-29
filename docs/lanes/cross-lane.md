@@ -19,6 +19,8 @@ Format: `date | lane | files | item unblocked | commit`
 
 2026-11-29 | art | `css/scene.css` (one rule: `.bw.gem-tier .bw-amount::after`, the 'TAP TO CONTINUE' plate on the Gem Rush card only) | Vision item 4, the tap line (no blocked item) | see `git log -- css/scene.css`
 
+2026-11-29 | art | `css/scene.css` (the TOTAL BET rim breathes while Auto spins runs: `gr-rim-live` on the cell's `::after`, reduced motion stops it) | Vision item 5 (no blocked item) | see `git log -- css/scene.css`
+
 2026-11-29 | art | `js/games/slotkit.js` (`labelWins`, a new helper that tags each line win's amount on its middle cell; `clearWins` also removes the tags), `js/games/slots.js` (one line after `showWins`: Gem Rush calls `labelWins`; other games do not) | video target 3, the win amounts (no blocked item) | see `git log -- js/games/slotkit.js js/games/slots.js`
 
 2026-11-29 | art | `js/games/slots.js` (one line in the big-win block: the Gem Rush banner is tagged `gem-tier`, so its crest shows; no other game's banner changes) | the big-win crest (video target 1; no blocked item) | see `git log -- js/games/slots.js`
