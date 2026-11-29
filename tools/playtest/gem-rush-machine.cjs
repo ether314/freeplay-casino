@@ -1613,6 +1613,9 @@ server.listen(0, '127.0.0.1', async () => {
       c.classList.add('winning'); const v = getComputedStyle(f).filter; c.classList.remove('winning'); return v;
     });
     check(!!figKF && figKF.includes('255, 150, 80') && figKF.includes('14px'), `Gem Rush Boost's WIN figure glows copper while a win stands (filter ${String(figKF).slice(0, 80)})`);
+    // KH (round-fifty-six item KH): Boost's stage rays are copper
+    const raysKH = await page.evaluate(() => { const r = document.querySelector('.stage.machine-gem-rush.boost .rays'); return r ? getComputedStyle(r).backgroundImage : null; });
+    check(!!raysKH && raysKH.includes('rgba(255, 170, 110') && !raysKH.includes('rgba(255, 233, 160'), `Gem Rush Boost's stage rays are copper (background ${String(raysKH).slice(0, 80)})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -1664,6 +1667,8 @@ server.listen(0, '127.0.0.1', async () => {
       c.classList.add('winning'); const v = getComputedStyle(f).filter; c.classList.remove('winning'); return v;
     });
     check(!!figBaseKF && figBaseKF.includes('247, 201, 72') && !figBaseKF.includes('255, 150, 80'), `the base WIN figure keeps its gold winning glow (filter ${String(figBaseKF).slice(0, 80)})`);
+    const raysBaseKH = await page.evaluate(() => { const r = document.querySelector('.stage.machine-gem-rush .rays'); return r ? getComputedStyle(r).backgroundImage : null; });
+    check(!!raysBaseKH && raysBaseKH.includes('rgba(255, 233, 160') && !raysBaseKH.includes('rgba(255, 170, 110'), `the base stage rays keep their gold (background ${String(raysBaseKH).slice(0, 80)})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
