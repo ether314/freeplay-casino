@@ -9,6 +9,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Nudge Reels Boost** (player-favored): the same reels and nudge, with cherries at 13:1. Return 102.0000%, exact (`tools/simulate-nudge.mjs`).
 - **Nudge Reels** screen: the reel tiles have a glossy lit face, an inner bevel and a drop shadow, and the symbols cast a shadow. Visual only; the symbols are still the flat art (photo-real symbols come from the art lane).
 
+## UI lane: the dice and coin games' one-line prompt sits on its own plate, off the picture's gold rim
+
+- **Dice Duel** (and the other dice, card and coin games in the frame that draws the velvet picture): the one-line prompt under the dice sat across the picture's inner gold rim, which ends 26 px above the frame's bottom edge, so the rule ran through the text (seen at 2x, 2026-11-29). The prompt now has its own dark plate, so the rim stops behind it. Measured: the fold check reports the same 24 games as before (no new folds), the picture gap is still at least 10 px, and `gap` is clean on all 280 screens. Change in `css/scene.css`.
+- Not checked: the other games' prompts at 2x, one by one; the full audit covers layout and contrast, not the rim. The plate changes the frame's height by 6 px in one-line games.
+
 ## UI lane: the total and status lines under three stages have room above their prompt
 
 - **Sum to Ten**, **Six Again** and **Edge Walk** (both boosts included): the bold prompt under the running total or status line sat touching it (the gap audit, `tools/ui/audit.cjs gap`, measured 0 px). The prompt now sits 10 px under the line, as the other stages' prompts do. Measured at 1280 px: `gap` is clean on all 280 screens, and Sum to Ten Boost reads as one grouped pair, not cramped. Change in `css/scene.css`.
