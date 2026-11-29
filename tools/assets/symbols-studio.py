@@ -2,6 +2,7 @@
 # assets/symbols-3d/<name>.png under the shared studio (tools/assets/studio.py): seven, crown, star and bars, and the coin
 # re-rendered under the same light, plus the five brilliant-cut gems (ruby, emerald, topaz, amethyst, diamond).
 # High quality: 1024 samples at 3x, denoised, then downscaled to the sprite size.
+#   python tools/assets/symbols-studio.py [--no-glb] [name ...]   (--no-glb renders the sprites without the GLB export)
 #   python tools/assets/symbols-studio.py [name ...]        (no names builds seven, crown, star, bars and coin;
 #                                                             name the gems explicitly, e.g. ruby emerald topaz amethyst diamond)
 import math
@@ -18,6 +19,7 @@ ASSETS = studio.ASSETS
 STAR = [(0.5 * math.cos(math.radians(90 + 36 * i)) * (1.0 if i % 2 == 0 else 0.5), 0.5 * math.sin(math.radians(90 + 36 * i)) * (1.0 if i % 2 == 0 else 0.5)) for i in range(10)]
 FLAT_EYE = (1.5, -4.2, 1.3)  # a near-frontal view, for the flat symbols
 GEM_EYE = (2.2, -2.9, 3.6)  # above, at about 45 degrees, so the table and the facets show
+WORLD_GREY = {"diamond": 0.03}  # the diamond's studio world is dark (the bright one filled every facet, so the white stone read flat); the others keep the bright studio
 EYE = {"seven": FLAT_EYE, "star": FLAT_EYE, "crown": (1.8, -4.4, 1.9), "ruby": GEM_EYE, "emerald": GEM_EYE, "topaz": GEM_EYE, "amethyst": GEM_EYE, "diamond": GEM_EYE}  # the coin keeps the default three-quarter eye: a higher eye turns its gold pale
 SIZE = {"bars": 3.3, "crown": 2.35, "seven": 2.25, "star": 2.15, "ruby": 2.55, "emerald": 2.55, "topaz": 2.55, "amethyst": 2.55, "diamond": 2.2, "coin": 3.1}  # sized so the visible footprint matches the gems; the diamond is smaller because its white table reads much bigger
 
@@ -242,6 +244,9 @@ GLB_MAX_TRIS = {"crown": 30000}
 
 def render_symbol(name):
     studio.reset()
+    if name in WORLD_GREY:  # a darker studio world, so a stone's facets reflect dark between the highlights and read as sparkle
+        g = WORLD_GREY[name]
+        bpy.context.scene.world.node_tree.nodes["Background"].inputs["Color"].default_value = (g, g, g, 1)
     if name == "coin":
         bpy.ops.import_scene.gltf(filepath=os.path.join(ASSETS, "3d", "coin-gold.glb"))
         objs = [o for o in bpy.context.scene.objects if o.type == "MESH"]
@@ -251,7 +256,9 @@ def render_symbol(name):
     joined.name = name
     if name in ("seven", "star"):
         stand_up(joined)
-    if name in GEM_COLOURS:
+    if "--no-glb" in sys.argv:  # sprites only: the glTF exporter needs numpy, which Blender's own Python may lack (the cloud session's does)
+        pass
+    elif name in GEM_COLOURS:
         studio.export_glb([joined], os.path.join(ASSETS, "3d", f"gem-{name}.glb"))
     elif name != "coin":
         studio.export_glb([joined], os.path.join(ASSETS, "3d", f"{name}.glb"), max_tris=GLB_MAX_TRIS.get(name))
@@ -262,6 +269,6 @@ def render_symbol(name):
 
 if __name__ == "__main__":
     names = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    names = [n for n in names if n != "--export-only"] or ["seven", "crown", "star", "bars", "coin"]  # the gems: pass ruby emerald topaz amethyst diamond
+    names = [n for n in names if n not in ("--export-only", "--no-glb")] or ["seven", "crown", "star", "bars", "coin"]  # the gems: pass ruby emerald topaz amethyst diamond
     for name in names:
         render_symbol(name)
