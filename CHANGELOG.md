@@ -8,6 +8,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Count-up**: each line win's amount on the reels counts up from zero to its value in 0.4 s, as the big-win card's amount does. Reduced motion shows the amount at once.
 - **Coin**: a 12 px gold coin sits before the amount, drawn in CSS, so the tag is no heavier.
 - **Glint**: as a line win lands, one gold glint crosses its tag, once. Reduced motion removes it.
+- **3D machines**: Gem Rush 3D and HD tag each line win with its amount on its middle cell too, as the flat machine does.
 - **Checked**: section 8 of `tools/playtest/gem-rush-machine.cjs` reads the count and the coin. Not checked: how the coin reads by eye at 2x on a phone (queued).
 
 ## Art lane: the Gem Rush machine's reduced-motion settings are checked, and the 3D reels turn once
