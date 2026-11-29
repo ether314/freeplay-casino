@@ -218,6 +218,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the WIN figure stays brighter while the win stands (round-seven item AD): a crown line win is still on the reels here
     const winStand = await page.$eval('.machine-gem-rush .cabinet.winning .hud-cell.win .win-amount', (x) => getComputedStyle(x).filter).catch(() => 'none');
     check(winStand.includes('0.9'), `the WIN figure stays brighter while a win stands (filter: ${winStand.slice(0, 70)})`);
+    // the WIN cell has a gold underline while a win stands (round-seventeen item KC)
+    const winLine = await page.$eval('.machine-gem-rush .cabinet.winning .hud-cell.win', (x) => getComputedStyle(x, '::after').backgroundColor).catch(() => 'none');
+    check(winLine === 'rgb(255, 214, 90)', `the WIN cell has a gold underline while a win stands (${winLine})`);
     const lampGlow = await page.$eval('.machine-gem-rush .reels', (x) => getComputedStyle(x, '::before').filter).catch(() => 'none');
     check(lampGlow.includes('200, 150, 255'), `the top lamp bar takes the crown colour during the wash (filter: ${lampGlow.slice(0, 80)})`);
     // a spinning reel has a gold edge (round-sixteen item JD)
@@ -529,6 +532,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the status bar sweeps while an infinite run goes on (round-thirteen item GB)
     const sweep = await page.$eval('.machine-gem-rush .pm-status', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');
     check(sweep === 'gr-endless-sweep', `the status bar sweeps during an infinite run (animation: ${sweep})`);
+    // the stage's crystals brighten on a big win (round-seventeen item KE)
+    const stageBright = await page.$eval('.stage.machine-gem-rush', (x) => { x.querySelector('.cabinet').classList.add('big-win'); const f = getComputedStyle(x, '::before').filter; x.querySelector('.cabinet').classList.remove('big-win'); return f; }).catch(() => 'none');
+    check(stageBright.includes('brightness(2.1)'), `the stage's crystals brighten on a big win (filter: ${stageBright.slice(0, 40)})`);
     // the cabinet frame flares once when an infinite run starts (round-fourteen item HA)
     const flare = await page.$eval('.machine-gem-rush .cabinet .frame', (x) => getComputedStyle(x).animationName).catch(() => 'none');
     check(flare === 'gr-endless-flare', `the cabinet frame flares when an infinite run starts (animation: ${flare})`);

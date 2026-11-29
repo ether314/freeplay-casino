@@ -1782,6 +1782,10 @@ The crown's five-of-a-kind figure in the Gem Rush paytable is bold and gold, so 
 
 While the Gem Rush reels turn, each reel that is spinning has a thin gold edge, so the motion reads from the frame.
 
+## Art lane: the WIN amount is underlined while a Gem Rush win stands, and the stage brightens on a big win
+
+While a win stands on Gem Rush, the WIN amount has a thin gold line under it. On a big win, the crystals on the stage are a little brighter.
+
 ## Feel lane
 
 ### Added

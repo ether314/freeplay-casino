@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/scene.css` (round seventeen: a gold underline on the WIN cell while a win stands, and the stage's crystals brighten on a big win) | round-seventeen items KC and KE (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (round sixteen, item JE: the big-win ribbon takes a soft glow in the win's colour) | round-sixteen item JE (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (round sixteen, item JD: a spinning Gem Rush reel has a 2 px gold edge) | round-sixteen item JD (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (round sixteen, item JB: the crown's five-of-a-kind figure in the Gem Rush paytable is bolder and gold) | round-sixteen item JB (no blocked item) | see `git log -- css/scene.css`
