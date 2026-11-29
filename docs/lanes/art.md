@@ -787,7 +787,7 @@ HG. DONE 2026-11-29 (round thirty-eight): the badge pops once as it appears (`gr
 HH. DONE 2026-11-29 (round thirty-eight): the 3D quiet tag pops in 0.2 s, as the flat one does (section 13, check passes).
 
 ### Vision (round thirty-nine, 2026-11-29; round thirty-eight is closed. These finish the star badge and check the 3D badges' pop)
-Round thirty-nine is closed: IA to IF, IH and II are done, and IG is decided. Round forty is closed: JA to JE are done, and JF is dropped (it was JD). Round forty-one is closed. Round forty-two is written below. Next: MA, the contrast audit.
+Round thirty-nine is closed: IA to IF, IH and II are done, and IG is decided. Round forty is closed: JA to JE are done, and JF is dropped (it was JD). Round forty-one is closed. Round forty-two is written below. Round forty-two is closed (LE, MA, MB and MC are done). Round forty-three is written below. Next: NA, the whole-lobby smoke test.
 Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not visible.
 IA. DONE 2026-11-29: section 13 reads the 3D star badge's branch in `js/games/gem3d.js` (`c.stars >= 4 ? \`★${c.stars}\` : null`, check passes). A forced four-star win on the 3D machine is too rare to search for, so the check reads the code, as the 3D rules do.
 IB. DONE 2026-11-29: a star count's badge takes the teal of a star tag: the class `win-tag-x star` in `labelWins` and `showWins3d`, and `.machine-gem-rush .win-tag-x.star` in `css/scene.css`. The direct unit reads the ★4 badge's background, `rgb(120, 240, 255)` (check passes). Cross-lane: two games-lane files and a ui-lane file.
@@ -830,9 +830,16 @@ LD. DONE 2026-11-29: a paying line names the wins and not their figures (the fig
 ### Vision (round forty-two, 2026-11-29; round forty-one is closed: KA to KD and LA, LB, LD and LE are done, LC is dropped. These are the audits that the colour and layout changes of rounds thirty-five to forty-one still owe)
 Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not visible.
 LE. DONE 2026-11-29: the win line is 14 px at 360 px and below (`css/scene.css`), and the longest paying line seen (four, four, four and the one-cell note) is two lines at 320 px (52 px; section 13, check passes). A quiet line is short and was already within two lines.
-MA. Queue: the contrast audit on the Gem Rush routes. The colours changed in rounds thirty-four to forty-one (the teal star tag and badge, the gold ×N and ★N badges, the muted quiet tag, and the win line at 14 px). The lane rule says to run the contrast audit after any colour change. Check: `node tools/ui/audit.cjs contrast --ids slots,gem3d --report FILE` (run in the background if it takes more than ten minutes) exits 0, or each finding is fixed in its CSS and the audit is run again.
-MB. Queue: the layout audit on the Gem Rush routes at 320 and 390 px after the win line's size change (14 px at 360 px and below) and the badges' left placement on reels 3 and 4. Check: `node tools/ui/audit.cjs --ids slots,gem3d --widths 320,390` exits 0.
-MC. Queue: the win-count badge stops its pop under reduced motion (the `gr-badge-pop` rule in `css/scene.css`). Check: section 12 emulates reduced motion and reads the badge's animation name on a two-line cell, and it is `none`.
+MA. DONE 2026-11-29: `node tools/ui/audit.cjs contrast --ids slots,slotsboost,gem3d --report FILE` is clean (six screens, at 390 and 1280 px). The audit samples screens at rest, and the tags and badges appear only on a win, so they are not in it. Their ratios are computed from the colours: the gold tag figure on its dark pill 15.1:1, the teal star badge 12.6:1, the gold ×N badge 12.7:1, and the muted quiet tag about 9.6:1 (a filter approximation). All clear 4.5:1.
+MB. DONE 2026-11-29: `node tools/ui/audit.cjs --ids slots,slotsboost,gem3d --widths 320,390` is clean (the lobby and three game screens).
+MC. DONE 2026-11-29: section 12 of `gem-rush-machine.cjs` emulates reduced motion and reads the ×2 badge on a two-line cell: `animation: none` (check passes).
+
+
+### Vision (round forty-three, 2026-11-29; round forty-two is closed: LE, MA, MB and MC are done. These are the standing checks the lane owes after this round's changes)
+Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not visible.
+NA. Queue: the whole-lobby smoke test (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`), about six minutes, run in the background with `PROGRESS=FILE`, waited on with one wait for its exit. It has not run since the win-tag changes of rounds twenty-nine to forty-two. Check: every route passes, or each failure is fixed and the run repeated.
+NB. Queue: `tools/playtest/reduced-reels.cjs` (the reel calm path) after rounds thirty to forty-two, which touched the 3D reels' turns and settle (`js/games/gem3d.js`). Check: it exits 0.
+NC. Queue: the keyboard audit on the Gem Rush routes (`node tools/ui/audit.cjs keyboard --report FILE`, about two minutes). The win line, tags and badges are not controls, but the audit confirms no focusable control on the machine lost its outline. Check: the report reads clean for the three routes, or each finding is fixed.
 
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.

@@ -1301,6 +1301,19 @@ server.listen(0, '127.0.0.1', async () => {
       }
       await page.setViewportSize({ width: 1280, height: 800 });
     }
+    // MC (round-forty-two item MC): the win-count badge does not pop under reduced motion
+    if (Array.isArray(stackStops)) {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(base + '#/slots', { waitUntil: 'load' });
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
+      await page.waitForTimeout(400);
+      await forceSpin(stackStops);
+      await page.waitForFunction(() => !!document.querySelector('.machine-gem-rush .win-tag-x'), null, { timeout: 12000 }).catch(() => {});
+      const popRest = await page.$eval('.machine-gem-rush .win-tag-x', (e) => getComputedStyle(e).animationName).catch(() => null);
+      check(popRest === 'none', `under reduced motion the ×2 badge does not pop (animation: ${popRest})`);
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+    }
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
