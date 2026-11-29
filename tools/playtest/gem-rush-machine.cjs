@@ -212,6 +212,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(washing.on && washing.shadow.includes('200, 150, 255'), 'a crown line win washes the reel window in the crown colour');
     const lampGlow = await page.$eval('.machine-gem-rush .reels', (x) => getComputedStyle(x, '::before').filter).catch(() => 'none');
     check(lampGlow.includes('200, 150, 255'), `the top lamp bar takes the crown colour during the wash (filter: ${lampGlow.slice(0, 80)})`);
+    const glassFlash = await page.$eval('.machine-gem-rush .reels-wrap', (x) => getComputedStyle(x, '::before').animationName).catch(() => 'none');
+    check(glassFlash === 'gr-glass-flash', `the reel glass catches the light during the win wash (animation: ${glassFlash})`);
 
     // 2f. the star scatter: three stars across the first three drums on the middle line pay anywhere, and the winning stars show the burst
     const starStops = await page.evaluate(async () => {
@@ -381,6 +383,13 @@ server.listen(0, '127.0.0.1', async () => {
     check(crestAnim.includes('gr-crest-glint'), `the crest shimmers while its card is up (animation: ${crestAnim})`);
     const tapLine = await page.$eval('.bw.gem-tier .bw-amount', (x) => getComputedStyle(x, '::after').content).catch(() => 'none');
     check(/TAP TO CONTINUE/.test(tapLine), 'the Gem Rush big-win card says it can be tapped away');
+    // the Paytable title takes one warm light pulse as it opens (round-four item O)
+    await page.evaluate(() => { document.querySelectorAll('.bw').forEach((el) => el.remove()); [...document.querySelectorAll('button, a')].find((b) => b.textContent.trim() === 'Paytable')?.click(); });
+    await page.waitForSelector('.modal .paytable.gem-paytable', { timeout: 8000 });
+    const titleAnim = await page.$eval('.modal:has(.paytable.gem-paytable) h2', (x) => getComputedStyle(x).animationName).catch(() => 'none');
+    check(titleAnim === 'gr-title-light', `the Paytable title takes a light pulse as it opens (animation: ${titleAnim})`);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
     await page.evaluate(() => document.querySelectorAll('.bw.gem-tier').forEach((el) => el.remove()));
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {

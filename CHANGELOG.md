@@ -1616,6 +1616,10 @@ On Gem Rush, the small coin stack in the TOTAL BET cell gives a quick bright swe
 
 On the Gem Rush screen, the Start button in the Auto spins dialog is the same gold as the SPIN button. Other games' dialogs are unchanged.
 
+## Art lane: the Gem Rush lobby tile carries the crest; the reel glass and the Paytable title catch the light
+
+The Gem Rush tile in the lobby has a small winged crest in its top corner. On a win, the reel window's glass brightens for a moment, and the Gem Rush Paytable title takes one warm light as the dialog opens. Reduced motion keeps the light still.
+
 ## Feel lane
 
 ### Added
