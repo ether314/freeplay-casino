@@ -1554,6 +1554,10 @@ The line under the reels on the Gem Rush screen (the paytable prompt and the win
 
 A big win on the Gem Rush screen now shows a small winged crest above the MEGA WIN or BIG WIN title: a ruby set in a gold ring, with white feathers. It rises into place, and reduced motion shows it without the rise. Other games' big-win cards are unchanged.
 
+## Art lane: a Gem Rush win shows its amount on the winning line
+
+Each line win on the Gem Rush screen shows its amount as a small gold tag on the middle symbol of the line, and the tag clears with the next spin. The other games are unchanged.
+
 ## Feel lane
 
 ### Added
