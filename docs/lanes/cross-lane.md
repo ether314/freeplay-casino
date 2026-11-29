@@ -7,6 +7,8 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/main.js` (the `slotsboost` tile binds `lobby.artGemRush`: one line), `tools/assets/fingerprints.json` (the lobby entry) | the Gem Rush Boost tile matches the base tile; no blocked item | see `git log -- js/main.js`
+
 2026-11-29 | art | `css/scene.css` (the SPIN button sheen rules on `.machine-gem-rush .btn-spin`) | Vision item: the SPIN glint; no blocked item | see `git log -- css/scene.css`
 
 2026-11-29 | art | `css/app.css` (`.bw-inner::before` and `.bw-title` position: the ribbon behind the MEGA WIN title) | Vision item: the MEGA WIN ribbon; no blocked item | see `git log -- css/app.css`

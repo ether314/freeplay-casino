@@ -51,6 +51,10 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (one rule: `text-wrap: balance` on `.bac-zone-odds`). The games lane's `css/baccarat.css` is unchanged.
 - **Checked:** at 390 px the odds now measure two lines (59 px and 33 px) where the second held only the "1". The phone review lap of six routes (Baccarat, Baccarat Boost, Horse Race Boost, Three Card Poker, Three Card Poker Boost, Sic Bo) found nothing else to change.
 
+## Art lane: the Gem Rush Boost tile shows the same framed picture as Gem Rush
+
+The Gem Rush Boost tile in the lobby now shows the cabinet's gold frame with the crown and the diamond, like the base Gem Rush tile. Its BOOSTED badge is unchanged.
+
 ## Art lane: the crystals beside the Gem Rush cabinet glow every few seconds
 
 The crystals at the two edges of the Gem Rush stage pick up a soft glow every few seconds, while the centre stays dark behind the cabinet. Reduced motion turns it off.
