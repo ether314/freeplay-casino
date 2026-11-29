@@ -1623,6 +1623,9 @@ server.listen(0, '127.0.0.1', async () => {
       return { plain, on };
     });
     check(!!rimMF && rimMF.plain.includes('255, 170, 110') && rimMF.on === 'gr-rim-live-boost', `Gem Rush Boost's TOTAL BET rim is copper, and it breathes copper while auto-on (rim ${String(rimMF?.plain).slice(0, 60)}; animation ${rimMF?.on})`);
+    // NF (round-fifty-eight item NF): a reel's stop shows a dust puff at its foot (the ::after on the thud); reduced motion hides it
+    const puffNF = await page.evaluate(() => { const r = document.querySelector('.stage.machine-gem-rush.boost .reel'); if (!r) return null; r.classList.add('thud'); const n = getComputedStyle(r, '::after').animationName; r.classList.remove('thud'); return n; });
+    check(puffNF === 'gr-reel-puff', `a reel's stop shows a dust puff (animation ${puffNF})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -1682,6 +1685,10 @@ server.listen(0, '127.0.0.1', async () => {
       return { plain, on };
     });
     check(!!rimBaseMF && rimBaseMF.plain.includes('255, 214, 90') && rimBaseMF.on === 'gr-rim-live', `the base TOTAL BET rim keeps its gold (rim ${String(rimBaseMF?.plain).slice(0, 60)}; animation ${rimBaseMF?.on})`);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const puffCalm = await page.evaluate(() => { const r = document.querySelector('.stage.machine-gem-rush .reel'); if (!r) return null; r.classList.add('thud'); const d = getComputedStyle(r, '::after').display; r.classList.remove('thud'); return d; });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    check(puffCalm === 'none', `under reduced motion the dust puff is hidden (display ${puffCalm})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);

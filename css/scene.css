@@ -656,6 +656,10 @@ html .hl-calls { margin-top: 12px; }
 .stage.machine-gem-rush.boost .hud-cell.bet::after { box-shadow: inset 0 0 0 1px rgba(255, 170, 110, 0.6); }
 @keyframes gr-rim-live-boost { 0%, 100% { box-shadow: inset 0 0 0 1px rgba(255, 170, 110, 0.6), inset 0 0 10px rgba(255, 170, 110, 0.18); } 50% { box-shadow: inset 0 0 0 1px rgba(255, 196, 150, 0.95), inset 0 0 14px rgba(255, 150, 80, 0.4); } }
 .stage.machine-gem-rush.boost .cabinet.auto-on .hud-cell.bet::after { animation: gr-rim-live-boost 2.4s ease-in-out infinite; }
+/* A faint dust puff at each reel's stop (art lane, round-fifty-eight item NF): a radial puff at the reel's foot, fading in and out with the 0.36 s thud. The landing sweep is ::before (motion.css); ::after is free on a thud. Reduced motion hides it */
+@keyframes gr-reel-puff { 0% { opacity: 0; transform: scaleX(0.6); } 40% { opacity: 1; } 100% { opacity: 0; transform: scaleX(1.25); } }
+.machine-gem-rush .reel.thud::after { content: ''; position: absolute; left: 8%; right: 8%; bottom: 0; height: 14px; background: radial-gradient(ellipse at 50% 50%, rgba(255, 240, 200, 0.35), transparent 70%); pointer-events: none; animation: gr-reel-puff 0.36s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .machine-gem-rush .reel.thud::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush.boost .cabinet.auto-on .hud-cell.bet::after { animation: none; } }
 /* on the narrowest phones the bet's coin stack is a little smaller, so it clears the − stepper (art lane, round-ten item DC) */
 @media (max-width: 380px) { .machine-gem-rush .hud-cell.bet::before { width: 22px; height: 22px; } }
