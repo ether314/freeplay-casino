@@ -569,25 +569,36 @@ TRACK_FOR.fourdiceboost = 'lounge';
 TRACK_FOR.longestrun = 'lounge';
 TRACK_FOR.longestrunboost = 'lounge';
 
-// ---- lock screen (break, daily limit, out of coins) -------------------------------------------
+// ---- lock screen (break, out of coins) -------------------------------------------
 function showLock(r) {
+  // Out of tokens has no clock: the way back is the Add button, or the daily tokens in the lobby.
+  const broke = r.kind === 'broke';
   const timer = h('div', { class: 'lock-timer' });
   const upd = () => {
+    if (broke) return;
     const ms = r.until - Date.now();
     timer.textContent = ms > 0 ? 'Back in ' + fmtDuration(ms) : 'You can play again now.';
   };
   upd();
   const iv = setInterval(upd, 1000);
   duck(true);
+  const actions = broke
+    ? [{ label: `Add ${fmt(store.TOP_UP_COINS)}`, value: 'add', primary: true }, { label: 'Back to lobby', value: true }]
+    : [{ label: 'Back to lobby', value: true, primary: true }];
   modal({
     title: r.title,
     className: 'lock',
     dismissible: false,
     body: h('div', {}, h('p', { text: r.text }), timer),
-    actions: [{ label: 'Back to lobby', value: true, primary: true }],
-  }).then(() => {
+    actions,
+  }).then((value) => {
     clearInterval(iv);
     duck(false);
+    if (value === 'add') {
+      const gained = store.topUp();
+      if (gained) toast(`+${fmt(gained)} in tokens`);
+      return; // stay at the table: the bet can go again
+    }
     location.hash = '#/';
   });
 }
@@ -619,8 +630,6 @@ function openNumbers() {
   const returned = st.stats.wagered ? ((100 * st.stats.won) / st.stats.wagered).toFixed(1) + '%' : '—';
   const row = (k, v) => h('tr', {}, h('th', { text: k }), h('td', { text: v }));
 
-  const capInput = h('input', { type: 'number', min: 10, max: 2000, step: 10, value: st.nextRoundCap ?? st.roundCap, 'aria-label': 'Daily round limit' });
-  const capNote = h('p', { class: 'muted small', text: 'Lowering the limit works immediately. Raising it only takes effect tomorrow.' });
   const realitySel = h('select', { 'aria-label': 'Reality check interval' }, [10, 20, 30, 60].map((m) => h('option', { value: m, text: m + ' minutes', selected: m === st.realityMinutes })));
 
   // Master switch for Turbo and Auto spins: OFF works at once, ON only takes effect tomorrow.
@@ -648,14 +657,9 @@ function openNumbers() {
   const body = h(
     'div',
     { class: 'numbers' },
-    h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)} · ${se.rounds}\u00a0rounds · ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} of ${st.roundCap} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per ₿1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
+    h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)} · ${se.rounds}\u00a0rounds · ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per ₿1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
     h('p', { class: 'honest', text: 'Most games here pay back less than you put in, on average (slots about 99%, roulette 97.3%, blackjack about 99% at best). Short runs can look very different. Long runs do not. The three Player-favored games (Boost Dice, Coin Flip, Lucky Wheel) pay back 102% on average, so over time the house loses money on them. They are here for fun, and their numbers show up in your totals like any other game.' }),
     h('h3', { text: 'Your limits' }),
-    h('div', { class: 'setting' }, h('label', {}, 'Rounds per day ', capInput), h('button', { class: 'btn btn-ghost', text: 'Save', onclick: () => {
-      const r = store.setRoundCap(Number(capInput.value) || 300);
-      toast(r.applied ? `Daily limit set to ${r.cap}` : `Limit rises to ${r.next} tomorrow`);
-    } })),
-    capNote,
     h('div', { class: 'setting' }, h('label', {}, 'Reality check every ', realitySel), h('button', { class: 'btn btn-ghost', text: 'Save', onclick: () => {
       store.setRealityMinutes(Number(realitySel.value));
       toast('Saved');

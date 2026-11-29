@@ -1,6 +1,6 @@
 // The lobby: hero banner, once-a-day tokens card, category filter and the game tiles.
 import { h, s, fmt, toast } from './ui.js';
-import { DAILY_COINS } from './store.js';
+import { DAILY_COINS, TOP_UP_COINS } from './store.js';
 import { webglAvailable, canAffordHero3D, whenIdle } from './three-kit.js';
 import { progressCard } from './features/progress.js';
 import { dailyPickId, PICK_XP } from './features/pick.js';
@@ -318,6 +318,21 @@ export function mount(root, ctx) {
   };
 
   function renderClaim() {
+    // The Add button: under the daily amount the purse can take TOP_UP_COINS at any time, so it can go above ₿100.00.
+    const add = store.canTopUp()
+      ? [
+          h('button', {
+            class: 'btn btn-ghost',
+            text: `Add ${fmt(TOP_UP_COINS)}`,
+            onclick: () => {
+              const gained = store.topUp();
+              toast(gained ? `+${fmt(gained)} in tokens` : 'Your purse is already at the daily amount or more.');
+              renderClaim();
+            },
+          }),
+          h('p', { class: 'muted small', text: `Under ${fmt(DAILY_COINS)} you can add ${fmt(TOP_UP_COINS)} at any time.` }),
+        ]
+      : [];
     if (store.canClaimDaily()) {
       claim.replaceChildren(
         h('div', { class: 'claim-title', text: 'Daily tokens' }),
@@ -331,12 +346,14 @@ export function mount(root, ctx) {
             renderClaim();
           },
         }),
+        ...add,
         featured(),
       );
     } else {
       claim.replaceChildren(
         h('div', { class: 'claim-title', text: 'Daily tokens collected' }),
-        h('p', { class: 'muted', text: 'Today’s allowance is in your purse. The next arrives tomorrow: there is no way to draw more tonight, and that is by design.' }),
+        h('p', { class: 'muted', text: 'Today’s allowance is in your purse. The next arrives tomorrow.' }),
+        ...add,
         featured(),
       );
     }

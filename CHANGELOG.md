@@ -20,6 +20,24 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: the lobby and Two Dice Total and Chuck-a-luck were loaded in a browser at 390 px with no page errors, the faces loaded at 384 px, and a roll updated both dice. The smoke test and the layout audit are run before the push.
 - **Not checked**: how the dice look on a real phone (a person-only check), and the reduced-motion behaviour (the dice do not animate in the face swap).
 
+## Add button under ₿100.00
+
+- **Add button:** while the purse is under ₿100.00, the lobby's Daily tokens card shows Add ₿100.00. A press adds ₿100.00 at once, so the purse can go above ₿100.00. At ₿100.00 or more there is no button.
+- **Out of tokens:** the lock screen offers Add ₿100.00 beside Back to lobby. It has no countdown: the way back is the Add button or tomorrow's daily tokens. After Add, the player stays at the table, so the bet can go again.
+- **Daily tokens** are unchanged: ₿100.00 once a day, topped up to the daily amount when collected.
+- **Owner's decision (2026-11-29):** an instant top-up, rather than a bigger daily amount or a daily amount that stacks. This replaces the "no instant refill" rule in the README and in CLAUDE.md.
+- **Checked:** `tools/playtest/progress-check.cjs` (43 of 43; the Add button adds only under ₿100.00 and clears the broke lock). `tools/playtest/features.cjs` (all pass). `tools/playtest/gem-rush-machine.cjs` (all pass). `tools/playtest/smoke.cjs` on slots, gem3d, dice, blackjack and coinpusher with `SMOKE_STRICT=1` (no page errors). `tools/playtest/low-balance-toast.cjs` (three routes clean). `tools/playtest/duckdialog.cjs` (passes). `tools/ui/audit.cjs --ids lobby` (clean at six widths). A scratch browser check, not committed: the lobby Add took a ₿50.00 purse to ₿150.00, and the Out of tokens Add at ₿0.00 took the Dice table to ₿100.00 with the player still on the table.
+- **Not checked:** a real phone, and the Out of tokens screen at 320 px.
+
+## Round limit removed
+
+- **No daily round limit.** The 300-round default is gone, and so is the Rounds per day setting in Your numbers. Nothing stops play at a round count now, and the lock screen has no "Daily limit reached" screen.
+- **Auto spins** no longer mention a daily limit in their setup or summary. A run stops only for its own reasons: its spin count, its loss limit, a big win, a bonus, a dialog, a reality check, leaving the tab, Stop, or an empty purse.
+- **Old saves:** a save that still holds an old round cap has it dropped on load, so nothing is kept.
+- **Your numbers:** "Today" shows the rounds played today, without an "of N".
+- **Checked:** `tools/playtest/progress-check.cjs` (43 of 43; the cap tests now check that an old cap is dropped, that 500 rounds leave bets open, and that the setter is gone). `tools/playtest/features.cjs` (all pass). `tools/playtest/gem-rush-machine.cjs` (all pass). `tools/playtest/smoke.cjs` on slots, gem3d, dice, blackjack and coinpusher with `SMOKE_STRICT=1`: no page errors.
+- **Not checked:** the settings dialog at 320 px (`tools/ui/audit.cjs` was not run), and a real phone.
+
 ## Art lane: the Gem Rush win tag counts up and has a gold coin
 
 - **Count-up**: each line win's amount on the reels counts up from zero to its value in 0.4 s, as the big-win card's amount does. Reduced motion shows the amount at once.

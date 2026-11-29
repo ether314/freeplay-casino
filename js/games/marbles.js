@@ -1,6 +1,6 @@
 // Marble Race: back one of five marbles, then watch them roll down a zig-zag of ramps. The first across the finish line wins.
-// The physics decides the order, so there is no return to set: free play, nothing is staked or paid, and a race does not count
-// toward the daily limit. A marble that gets stuck is nudged, and after a long stall the rest are placed by how far they got.
+// The physics decides the order, so there is no return to set: free play, nothing is staked or paid, and a race is not counted
+// in Your numbers. A marble that gets stuck is nudged, and after a long stall the rest are placed by how far they got.
 // Physics: Matter.js, loaded through js/physics.js.
 import { h, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';

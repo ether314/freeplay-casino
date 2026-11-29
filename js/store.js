@@ -1,9 +1,10 @@
 // Wallet, stats, self-limits and player progress. Everything lives in this browser's localStorage:
-// there is no account, no purchase, no cash-out, and no instant refill.
+// there is no account, no purchase and no cash-out. Coins come from the daily tokens and the Add button under DAILY_COINS.
 // Progress (XP, level, achievements, chip history, arcade bests, daily bonus) never adds dollar tokens.
 
 const KEY = 'freeplay.v1';
 export const DAILY_COINS = 10000;
+export const TOP_UP_COINS = 10000; // the Add button adds this much (₿100.00) at once, while the purse is under DAILY_COINS
 export const MIN_BET = 100;
 export const DAILY_BONUS_XP = 25;
 export const HISTORY_MAX = 200;
@@ -35,8 +36,6 @@ const fresh = () => ({
   day: today(),
   claimedDay: today(),
   roundsToday: 0,
-  roundCap: 300,
-  nextRoundCap: null, // a raised cap only applies from tomorrow
   realityMinutes: 20,
   breakUntil: 0,
   quickAllowed: true, // master switch for Turbo and Auto spins; switching it back ON only applies tomorrow
@@ -64,10 +63,6 @@ function rollover(s) {
     s.day = today();
     s.roundsToday = 0;
     s.stats.days = (s.stats.days || 0) + 1; // days on the floor: each new local day the floor is opened
-    if (s.nextRoundCap != null) {
-      s.roundCap = s.nextRoundCap;
-      s.nextRoundCap = null;
-    }
     if (s.nextQuickAllowed != null) {
       s.quickAllowed = s.nextQuickAllowed;
       s.nextQuickAllowed = null;
@@ -90,10 +85,6 @@ function sanitize(raw, base) {
   out.day = day(raw.day, base.day);
   out.claimedDay = day(raw.claimedDay, base.claimedDay);
   out.roundsToday = Math.floor(num(raw.roundsToday, 0, 0, 1e6));
-  out.roundCap = Math.floor(num(raw.roundCap, base.roundCap, 10, 2000));
-  // A damaged value is "no pending change" (null), never 0: Math.floor(null) is 0, and a 0 cap locks the next day's floor.
-  const nextCap = num(raw.nextRoundCap, null, 10, 2000);
-  out.nextRoundCap = nextCap === null ? null : Math.floor(nextCap);
   out.realityMinutes = Math.floor(num(raw.realityMinutes, base.realityMinutes, 0, 1440));
   out.breakUntil = num(raw.breakUntil, 0, 0);
   out.quickAllowed = flag(raw.quickAllowed, base.quickAllowed);
@@ -211,17 +202,25 @@ export function claimDaily() {
 }
 
 
+/** The Add button: while the purse is under DAILY_COINS (₿100.00) it adds TOP_UP_COINS at once, at any time, so the purse can go above ₿100.00. */
+export const canTopUp = () => rollover(state).balance < DAILY_COINS;
+export function topUp() {
+  if (!canTopUp()) return 0;
+  state.balance += TOP_UP_COINS;
+  log('claim', TOP_UP_COINS);
+  save();
+  emit();
+  return TOP_UP_COINS;
+}
+
 export function lockReason() {
   rollover(state);
   const now = Date.now();
   if (state.breakUntil > now) {
     return { kind: 'break', until: state.breakUntil, title: 'You are on a break', text: 'You asked for a break, so the tables are closed until the timer runs out.' };
   }
-  if (state.roundsToday >= state.roundCap) {
-    return { kind: 'cap', until: nextMidnight(), title: 'Daily limit reached', text: `You set a limit of ${state.roundCap} rounds a day and you have reached it. See you tomorrow.` };
-  }
-  if (state.balance < MIN_BET && !canClaimDaily()) {
-    return { kind: 'broke', until: nextMidnight(), title: 'Out of crypto tokens', text: 'There is no instant refill, on purpose. Fresh daily tokens arrive tomorrow.' };
+  if (state.balance < MIN_BET) {
+    return { kind: 'broke', until: 0, title: 'Out of crypto tokens', text: 'Add tokens to keep playing. Daily tokens are collected once a day, in the lobby.' };
   }
   return null;
 }
@@ -304,19 +303,6 @@ export function setTurbo(on) {
   save();
   emit();
   return state.turbo;
-}
-
-export function setRoundCap(n) {
-  n = Math.max(10, Math.min(2000, Math.round(n)));
-  if (n <= state.roundCap) {
-    state.roundCap = n;
-    state.nextRoundCap = null;
-  } else {
-    state.nextRoundCap = n; // raising is delayed until tomorrow
-  }
-  save();
-  emit();
-  return { applied: n <= state.roundCap, cap: state.roundCap, next: state.nextRoundCap };
 }
 
 export function setRealityMinutes(m) {

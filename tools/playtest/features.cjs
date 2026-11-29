@@ -451,7 +451,7 @@ const scenarios = {
     const st = await state(page);
     t.check('import restores XP, achievements and bests', st.xp === xpBefore && !!st.achievements['first-round'] && st.arcade.best.whack === 42 && st.games.dice.rounds === 7, JSON.stringify({ xp: st.xp, want: xpBefore, a: Object.keys(st.achievements), best: st.arcade.best }));
     t.check('the lifetime counters come back from the file: days on the floor, picks, chests', st.stats.days >= 6 && st.stats.picks >= 4 && st.stats.chests >= 3 && st.stats.chestXp >= 96, JSON.stringify({ days: st.stats.days, picks: st.stats.picks, chests: st.stats.chests, chestXp: st.stats.chestXp }));
-    t.check('a file with a changed balance and limits changes none of them', st.balance === 4200 && st.roundCap === 150 && st.breakUntil === 0 && st.realityMinutes === 30, JSON.stringify({ b: st.balance, cap: st.roundCap, brk: st.breakUntil, rc: st.realityMinutes }));
+    t.check('a file with a changed balance and limits changes none of them', st.balance === 4200 && st.breakUntil === 0 && st.realityMinutes === 30, JSON.stringify({ b: st.balance, brk: st.breakUntil, rc: st.realityMinutes }));
 
     // A second import never lowers anything, and a non-progress file is refused.
     fs.writeFileSync(path.join(t.scratch, 'progress-older.json'), JSON.stringify({ ...exported, xp: 5, achievements: {} }));
@@ -2600,7 +2600,7 @@ const scenarios = {
     await page.waitForTimeout(300);
     const st = await state(page);
     t.check('clears XP, history, bests and the bonus day', st.xp === 0 && st.history.length === 0 && Object.keys(st.arcade.best).length === 0 && st.dailyBonusDay === null, JSON.stringify({ xp: st.xp, h: st.history.length, best: st.arcade.best }));
-    t.check('keeps balance, round limit and achievements', st.balance === 4200 && st.roundCap === 150 && !!st.achievements['first-round'], JSON.stringify({ b: st.balance, cap: st.roundCap }));
+    t.check('keeps balance and achievements', st.balance === 4200 && !!st.achievements['first-round'], JSON.stringify({ b: st.balance }));
     t.check('keeps the per-game lifetime tallies', st.games.dice.rounds === 7, JSON.stringify(st.games));
   },
 
