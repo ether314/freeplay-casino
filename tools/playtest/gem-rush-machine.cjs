@@ -1495,11 +1495,16 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
     const frameXA = await page.evaluate(() => { const f = document.querySelector('.stage.machine-gem-rush.boost .frame'); return f ? getComputedStyle(f).borderImageSource : null; });
     check(!!frameXA && frameXA.includes('gemrush-frame-boost'), `Gem Rush Boost's frame is bronze (border-image ${frameXA})`);
+    // XB (round-fifty item XB): the TOTAL BET coin stack is bronze on Boost (a filter on its own ::before)
+    const stackXB = await page.evaluate(() => { const c = document.querySelector('.stage.machine-gem-rush.boost .hud-cell.bet'); return c ? getComputedStyle(c, '::before').filter : null; });
+    check(!!stackXB && stackXB.includes('hue-rotate'), `Gem Rush Boost's coin stack is bronze (filter ${stackXB})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
     await page.reload({ waitUntil: 'load' });
     await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
     const frameBaseXA = await page.evaluate(() => { const f = document.querySelector('.stage.machine-gem-rush .frame'); return f ? getComputedStyle(f).borderImageSource : null; });
     check(!!frameBaseXA && frameBaseXA.includes('gemrush-frame.webp'), `the base Gem Rush frame keeps its gold (border-image ${frameBaseXA})`);
+    const stackBaseXB = await page.evaluate(() => { const c = document.querySelector('.stage.machine-gem-rush .hud-cell.bet'); return c ? getComputedStyle(c, '::before').filter : null; });
+    check(stackBaseXB === 'none', `the base coin stack keeps its gold (filter ${stackBaseXB})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
