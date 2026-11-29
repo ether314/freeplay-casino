@@ -665,6 +665,10 @@ html .hl-calls { margin-top: 12px; }
 .machine-gem-rush .cabinet.winning .hud-cell.win .win-amount { display: inline-block; animation: gr-win-pop 0.5s ease-out 0.9s both; }
 .machine-gem-rush .cabinet.winning:has(.pm-turbo[aria-pressed="true"]) .hud-cell.win .win-amount { animation-delay: 0.45s; }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .cabinet.winning .hud-cell.win .win-amount { animation: none; } }
+/* The win line pulses once when a win stands (art lane, round-fifty-nine item PM): a glow in the line's own colour (currentColor, so gold on a line win, teal on a star win, copper on Boost). Reduced motion stops it */
+@keyframes gr-win-line-pulse { 0%, 100% { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); } 50% { text-shadow: 0 0 10px currentColor, 0 1px 0 rgba(0, 0, 0, 0.6); } }
+.machine-gem-rush .cabinet.winning .win-lines { animation: gr-win-line-pulse 0.9s ease-in-out 1; }
+@media (prefers-reduced-motion: reduce) { .machine-gem-rush .cabinet.winning .win-lines { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush.boost .cabinet.auto-on .hud-cell.bet::after { animation: none; } }
 /* on the narrowest phones the bet's coin stack is a little smaller, so it clears the − stepper (art lane, round-ten item DC) */
 @media (max-width: 380px) { .machine-gem-rush .hud-cell.bet::before { width: 22px; height: 22px; } }
