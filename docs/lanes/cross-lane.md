@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/scene.css` (round fourteen, item HC: the big-win amount glows in the card's rays colour, a drop-shadow filter from --tone) | round-fourteen item HC (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (round fourteen, item HB: the crown (wild) row of the Gem Rush paytable carries a faint gold tint) | round-fourteen item HB (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (round fourteen, item HA: the cabinet frame flares once when an infinite Auto run starts; reduced motion skips it) | round-fourteen item HA (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (round thirteen, item GE: the Gem Rush Auto setup has 64 px of room under its body, so its summary clears the sticky Start bar at the end of the scroll) | round-thirteen item GE (no blocked item) | see `git log -- css/scene.css`

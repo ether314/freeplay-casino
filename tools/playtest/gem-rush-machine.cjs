@@ -449,6 +449,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the card's rays take the win's colour (round-six item Y)
     const raysTone = await page.$eval('.bw.gem-tier .bw-rays', (x) => getComputedStyle(x).backgroundImage).catch(() => 'none');
     check(raysTone.includes('200, 150, 255'), 'the big-win card rays take the win colour');
+    // the big-win amount glows in the same colour (round-fourteen item HC)
+    const amountGlow = await page.$eval('.bw.gem-tier .bw-amount', (x) => getComputedStyle(x).filter).catch(() => 'none');
+    check(amountGlow.includes('200, 150, 255'), 'the big-win amount glows in the win colour');
     // the Paytable title takes one warm light pulse as it opens (round-four item O)
     await page.evaluate(() => { document.querySelectorAll('.bw').forEach((el) => el.remove()); [...document.querySelectorAll('button, a')].find((b) => b.textContent.trim() === 'Paytable')?.click(); });
     await page.waitForSelector('.modal .paytable.gem-paytable', { timeout: 8000 });
