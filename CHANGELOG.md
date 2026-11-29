@@ -1746,6 +1746,10 @@ On a 320-pixel screen, the last lines of the Auto spins summary on Gem Rush can 
 
 When an infinite Auto run starts on Gem Rush, the frame round the reels gives one warm flare, then settles into its gold glow. Reduced motion skips it.
 
+## Art lane: the crown row of the Gem Rush paytable is tinted gold
+
+The crown, the wild, has a faint gold band in the Gem Rush paytable, so it is the first row a reader sees.
+
 ## Feel lane
 
 ### Added

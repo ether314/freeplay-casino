@@ -457,6 +457,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the paytable's rows rise in one after another on open (round-nine item CB)
     const rowAnim = await page.$$eval('.modal .paytable.gem-paytable tr', (rows) => rows.slice(1, 3).map((r) => getComputedStyle(r).animationName));
     check(rowAnim.every((n) => n === 'gr-row-in'), `the Paytable rows rise in as it opens (animation: ${rowAnim.join(', ')})`);
+    // the crown row, the wild, carries a faint gold tint (round-fourteen item HB)
+    const crownRow = await page.$eval('.modal .paytable.gem-paytable tbody tr:first-child', (r) => getComputedStyle(r).backgroundImage).catch(() => 'none');
+    check(crownRow.includes('255, 214, 90'), 'the crown (wild) row of the Paytable carries a faint gold tint');
     // the Paytable's star note sits under a gold left rule (round-seven item AC)
     const starRule = await page.$$eval('.modal .paytable.gem-paytable > p', (ps) => { const p = ps.find((x) => /Star pays anywhere/.test(x.textContent)); return p ? getComputedStyle(p).borderLeftWidth : 'none'; });
     check(starRule === '3px', `the Paytable's star note has a gold left rule (${starRule})`);
