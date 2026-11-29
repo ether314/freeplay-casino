@@ -787,7 +787,7 @@ HG. DONE 2026-11-29 (round thirty-eight): the badge pops once as it appears (`gr
 HH. DONE 2026-11-29 (round thirty-eight): the 3D quiet tag pops in 0.2 s, as the flat one does (section 13, check passes).
 
 ### Vision (round thirty-nine, 2026-11-29; round thirty-eight is closed. These finish the star badge and check the 3D badges' pop)
-Round thirty-nine is closed: IA to IF, IH and II are done, and IG is decided. Round forty is closed: JA to JE are done, and JF is dropped (it was JD). Round forty-one: KA to KC are done, KD and LA are queued, and LB to LD are Vision items. Next: KD.
+Round thirty-nine is closed: IA to IF, IH and II are done, and IG is decided. Round forty is closed: JA to JE are done, and JF is dropped (it was JD). Round forty-one: KA to KD are done, LA is queued (the flake, measured next), and LB to LD are Vision items. Next: LA.
 Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not visible.
 IA. DONE 2026-11-29: section 13 reads the 3D star badge's branch in `js/games/gem3d.js` (`c.stars >= 4 ? \`★${c.stars}\` : null`, check passes). A forced four-star win on the 3D machine is too rare to search for, so the check reads the code, as the 3D rules do.
 IB. DONE 2026-11-29: a star count's badge takes the teal of a star tag: the class `win-tag-x star` in `labelWins` and `showWins3d`, and `.machine-gem-rush .win-tag-x.star` in `css/scene.css`. The direct unit reads the ★4 badge's background, `rgb(120, 240, 255)` (check passes). Cross-lane: two games-lane files and a ui-lane file.
@@ -819,7 +819,7 @@ Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not vi
 KA. DONE 2026-11-29: at 320 and 390 px a two-line cell's `×2` badge sits clear of the win line (at 320 px the badge is at `[162,413]`, the line at `[66,522]`; section 13, check passes).
 KB. DONE 2026-11-29: at 320 and 390 px the merged tag does not cover the win line (320 px: the tag at `[80,411]`; 390 px: `[102,379]`; section 13, check passes).
 KC. DONE 2026-11-29: the badge's figures are 10 px at 320 and 390 px (section 13, check passes; the 9 px floor).
-KD. Queue: the win line names a merged cell's count of wins, "2 wins on one cell", so the line says why one tag has a larger figure. Check: section 13's two-line cell reads `.win-lines` and it contains "one cell".
+KD. DONE 2026-11-29: the win line names a cell several wins pay through: "3× Lucky 7 · 3× Emerald · 2 wins on one cell" (`mostWinsOneCell` in `js/games/slotkit.js`, used by `js/games/slots.js` and `js/games/gem3d.js`). Only on paying wins; a quiet win's line keeps its Returned figure. Section 13's two-line cell reads it (check passes). Cross-lane: two games-lane files.
 LA. Queue: the flake. Three early checks (the coin flight count, the coin strip turn-over, and the random ring within 30 spins) failed together in two of about eight runs, and passed on rerun. Check: record five runs in this note; if the three fail together again, add a readiness wait before the first spin (`waitForLoadState('networkidle')` and the coin strip's image loaded) and re-run five times.
 ### Vision (round forty-one, the rest)
 LB. Vision: the 3D win line is a polite status too (JD is in the shared `buildStage`, so the 3D machine has it). Check: section 11's 3D win reads `.win-lines` role and aria-live.

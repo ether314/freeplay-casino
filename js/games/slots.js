@@ -5,7 +5,7 @@ import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { randInt } from '../rng.js';
 import { sfx } from '../audio.js';
 import { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, PAYTABLE, SCATTER_PAY, LINES, WILD, GEM_PAYTABLE, GEM_SCATTER_PAY } from './slots-math.js';
-import { createReels, buildStage, clearWins, showWins, labelWins } from './slotkit.js';
+import { createReels, buildStage, clearWins, showWins, labelWins, mostWinsOneCell } from './slotkit.js';
 import { createPlayControls, pace, isQuietWin, quietLine } from './playmode.js';
 
 const BETS = [100, 200, 500, 1000, 2500, 5000];
@@ -239,7 +239,9 @@ export function mount(root, ctx) {
         kit.winLines.textContent = quietLine(result.total, bet);
       } else {
         const shown = result.wins.slice(0, 3).map(describe).join(' · ');
-        kit.winLines.textContent = shown + (result.wins.length > 3 ? ` · +${result.wins.length - 3} more` : '');
+        // a cell that several wins pay through says so, since its one tag is their sum (round-forty-one item KD)
+        const oneCell = gemRush ? mostWinsOneCell(result.wins) : 0;
+        kit.winLines.textContent = shown + (result.wins.length > 3 ? ` · +${result.wins.length - 3} more` : '') + (oneCell >= 2 ? ` · ${oneCell} wins on one cell` : '');
         const mult = result.total / bet;
         if (mult >= 10) {
           coinShower(mult >= 30 ? 150 : 90);

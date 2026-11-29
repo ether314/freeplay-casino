@@ -761,6 +761,9 @@ server.listen(0, '127.0.0.1', async () => {
       const sumBB = await page.evaluate(async ([stops, bet]) => { const m = await import('/js/games/slots-math.js'); return m.evaluate(m.gridAt(stops), bet, m.GEM_PAYTABLE, m.GEM_SCATTER_PAY).total /* the gem machines pay on the 101% table */ }, [stackStops, betBB]);
       const mergedBB = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => e.textContent || ''));
       check(mergedBB.length === 1 && Math.abs(amountOf(mergedBB[0]) - sumBB) < 0.006, `two line wins through one cell make one tag with their sum (${mergedBB.join(', ')}; the wins total ${sumBB.toFixed(2)})`);
+      // KD (round-forty-one item KD): the win line says that two wins pay through one cell
+      const lineBB = await page.$eval('.machine-gem-rush .win-lines', (el) => el.textContent || '').catch(() => '');
+      check(lineBB.includes('2 wins on one cell'), `the win line says two wins pay through one cell ("${lineBB}")`);
       // GA (round-thirty-seven item GA): two wins through one cell show a ×2 badge beside the tag, and the tag's figure stays the sum
       const badgeBB = await page.$$eval('.machine-gem-rush .win-tag-x', (els) => els.map((e) => e.textContent || ''));
       check(badgeBB.length === 1 && badgeBB[0] === '×2', `two wins through one cell show a ×2 badge beside the tag (${badgeBB.join(', ') || 'no badge'})`);
