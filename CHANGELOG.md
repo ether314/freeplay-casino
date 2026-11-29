@@ -1568,6 +1568,10 @@ Each line win on the Gem Rush screen shows its amount as a small gold tag on the
 
 When a crown wins on the Gem Rush screen, its halo now has a gold glint across the crown, as if light had swept over the gold. The glow behind is as before, and the other symbols are unchanged.
 
+## Art lane: the Gem Rush reel window takes a faint wash of the winning colour
+
+After a line win on the Gem Rush screen, the reel window glows faintly in the colour of the top win (a crown is violet, a star is gold, a bell is green), and the glow fades back over two seconds. Reduced motion skips it.
+
 ## Feel lane
 
 ### Added

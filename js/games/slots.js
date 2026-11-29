@@ -23,6 +23,10 @@ const GEM_WIN_PICTURES = Object.fromEntries(
   ),
 );
 
+// the colour the reel window takes a faint wash of on a win: the winning symbol's own halo colour (art lane, Vision item 3)
+const WIN_WASH = { crown: '200, 150, 255', star: '255, 214, 90', seven: '255, 80, 110', cherry: '255, 80, 110', lemon: '255, 200, 90', grape: '200, 140, 255', bell: '120, 255, 170', bar: '255, 214, 90', diamond: '230, 245, 255' };
+let washTimer = 0;
+
 // three of these on the middle line of the first three drums is the anticipation cue (see spin)
 const TOP_SYMBOLS = ['seven', 'diamond', 'bar'];
 
@@ -178,6 +182,18 @@ export function mount(root, ctx) {
       const quiet = isQuietWin(result.total, bet);
       showWins(kit, rl, result.wins, { quiet, sound: gemRush ? (w) => gemWinSound(w, result.total / bet) : sinIndex !== null ? (w) => sinSound(w, sinIndex) : null });
       if (gemRush) labelWins(kit, rl, result.wins, fmt); // the amount of each line win, on its middle cell (the art lane's target 3)
+      if (gemRush && !quiet) {
+        // the reel window takes a faint wash of the top line win's colour, which fades back (css/scene.css, .reels.wash)
+        const top = result.wins.filter((w) => w.type === 'line').sort((a, b) => b.amount - a.amount)[0];
+        if (top && WIN_WASH[top.symbol]) {
+          rl.reelsEl.style.setProperty('--wash', WIN_WASH[top.symbol]);
+          rl.reelsEl.classList.remove('wash');
+          void rl.reelsEl.offsetWidth; // restart the wash if one is still fading
+          rl.reelsEl.classList.add('wash');
+          clearTimeout(washTimer);
+          washTimer = setTimeout(() => rl.reelsEl.classList.remove('wash'), 2100);
+        }
+      }
       // a winning symbol shows its picture: the gems' halos and the crown, star and seven (gemrush-*.sh), or a sin machine's own glow
       // (ctx.winPictures, from sins.js); srcset is dropped so the new src is used
       const winPictures = ctx.winPictures ?? (gemRush ? GEM_WIN_PICTURES : null);
