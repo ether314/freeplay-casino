@@ -587,8 +587,13 @@ html .hl-calls { margin-top: 12px; }
 .machine-gem-rush .win-tag.scatter { box-shadow: inset 0 0 0 1px rgba(120, 240, 255, 0.85), 0 2px 6px rgba(0, 0, 0, 0.5), 0 0 10px rgba(120, 240, 255, 0.45); }
 /* a scatter win's star cells glow teal, as its tag does (art lane, round-thirty-five item EC); the stars' turn animates the transform only, so this filter holds */
 .machine-gem-rush .strip img.win[data-sym="star"] { filter: drop-shadow(0 0 8px rgba(120, 240, 255, 0.9)); }
+/* the "×2" badge beside a merged tag, when two or more wins pay through its cell (art lane, round-thirty-seven item GA) */
+.machine-gem-rush .win-tag-x { position: absolute; transform: translate(0, -50%); padding: 1px 5px; border-radius: 999px; background: #ffd65a; color: #2a1200; font: 800 10px/1.2 var(--display, system-ui); letter-spacing: 0.02em; white-space: nowrap; pointer-events: none; z-index: 3; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
 /* a quiet win's tag is muted, so a return that pays no more than the bet reads apart from a paying win (art lane, round-thirty-three item CD). A filter, not opacity: the tag's entrance animation (gr-tag-in) holds its opacity at 1 */
 .machine-gem-rush .cabinet:not(.winning) .win-tag { filter: brightness(0.8) saturate(0.6); }
+/* a quiet win's badge and tag share the muting and a shorter pop (art lane, round-thirty-eight items HA and HB): a quiet return reads as a small thing */
+.machine-gem-rush .cabinet:not(.winning) .win-tag-x { filter: brightness(0.8) saturate(0.6); }
+.machine-gem-rush .cabinet:not(.winning) .win-tag { animation-duration: 0.2s; }
 /* the reel window's win wash (art lane, Vision item 3): on a line win the window takes an inset glow in the top win's colour (--wash, set by js/games/slots.js),
    which fades back over two seconds. Reduced motion skips it. */
 @property --wash-a { syntax: '<number>'; inherits: true; initial-value: 0; }

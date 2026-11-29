@@ -283,8 +283,9 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         if ((w.type !== 'line' && w.type !== 'scatter') || !w.cells?.length) continue;
         const [reel, row] = w.cells[Math.floor((w.cells.length - 1) / 2)];
         const key = reel * 3 + row;
-        const c = cellTags.get(key) ?? { reel, row, amount: 0, line: false };
+        const c = cellTags.get(key) ?? { reel, row, amount: 0, line: false, count: 0 };
         c.amount += w.amount;
+        c.count += 1;
         c.line = c.line || w.type === 'line';
         cellTags.set(key, c);
       }
@@ -296,6 +297,14 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         sceneEl.append(tag);
         winTags.push(tag);
         countUp(tag, c.amount, 400);
+        // two or more wins through the cell: a "×2" badge beside the tag (round-thirty-seven item GA)
+        if (c.count >= 2) {
+          const badge = h('span', { class: 'win-tag-x', text: `×${c.count}` });
+          badge.style.left = `${((v.x + 1) / 2) * sceneEl.clientWidth + 46}px`;
+          badge.style.top = tag.style.top;
+          sceneEl.append(badge);
+          winTags.push(badge);
+        }
       }
       // a crown line win's glow is violet, as the flat machine's bezel and WIN cell are (round-thirty-one item AE); other wins keep the gold glow
       // a scatter win's glow is teal, as its tag and its star cells are (round-thirty-five item ED)
