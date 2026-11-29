@@ -3,7 +3,7 @@
 // What the research said, and what this does about it:
 //  - Speed is the biggest lever on how many rounds you play per hour. Real-money regulators (UK, Ontario) ban
 //    turbo and autoplay outright. This is play money, so both are allowed, but only as opt-in tools with limits.
-//  - Turbo and Auto both still count toward the daily round limit and the reality check.
+//  - Turbo and Auto both still count in Your numbers, and the reality check still applies to them.
 //  - An Auto run always has a spin count and a loss limit, locks your bet, and never starts a spin that could take
 //    you past the loss limit. It ends by itself on a big win, a bonus, a dialog, a reality check, or if you leave the tab.
 //  - Wins that return no more than the bet are shown quietly (no fanfare, no win sound): that is a loss, not a win.
@@ -11,7 +11,7 @@
 import { h, s, fmt, fmtSigned, fmtDuration, modal, toast, isModalOpen } from '../ui.js';
 import * as store from '../store.js';
 
-// Infinity is the infinite run: no spin count, so it ends only at the loss limit, a big win, a bonus feature, the daily limit, or Stop
+// Infinity is the infinite run: no spin count, so it ends only at the loss limit, a big win, a bonus feature, or Stop
 export const SPIN_CHOICES = [10, 25, 50, Infinity];
 export const LOSS_CHOICES = [500, 1000, 2000, 5000]; // units: ₿5, ₿10, ₿20, ₿50
 export const WIN_STOP_CHOICES = [10, 25, 50, 0]; // x the bet; 0 = never stop on a win
@@ -33,7 +33,6 @@ const REASON = {
   loss: 'Stopped at your loss limit',
   bigwin: 'Stopped on a big win',
   feature: 'Stopped after a bonus feature',
-  cap: 'Daily round limit reached',
   reality: 'Stopped for your reality check',
   broke: 'Not enough tokens for the next spin',
   user: 'You stopped it',
@@ -120,7 +119,7 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
   function toggleTurbo() {
     if (!store.quickAllowed()) return;
     store.setTurbo(!store.turboOn());
-    note.textContent = store.turboOn() ? 'Turbo is on. Rounds go faster, and every round still counts toward your daily limit.' : '';
+    note.textContent = store.turboOn() ? 'Turbo is on. Rounds go faster, and every round still counts in Your numbers.' : '';
   }
 
   function stopRun(reason) {
@@ -173,7 +172,7 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
         }
         const lock = store.lockReason();
         if (lock) {
-          reason = lock.kind === 'cap' ? 'cap' : 'blocked';
+          reason = 'blocked';
           break;
         }
         const bet = getBet();
@@ -188,8 +187,7 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
         }
         const res = await spin({ auto: true });
         if (!res?.spun) {
-          const l = store.lockReason();
-          reason = l?.kind === 'cap' ? 'cap' : 'blocked';
+          reason = 'blocked';
           break;
         }
         run.left -= 1;
@@ -235,8 +233,6 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
     const groups = [];
     const sync = () => {
       groups.forEach((g) => g());
-      const st = store.getState();
-      const roundsLeft = Math.max(0, st.roundCap - st.roundsToday);
       const endless = pick.spins === Infinity;
       summary.classList.toggle('pm-summary-endless', endless); // set apart by a gold rule in the Gem Rush setup (round sixteen, JA)
       summary.textContent =
@@ -244,9 +240,6 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
           ? `At ${fmt(bet)} a spin, there is no spin limit: the run goes on until a stop below ends it. `
           : `At ${fmt(bet)} a spin, ${pick.spins} spins put up to ${fmt(bet * pick.spins)} through the machine. `) +
         `You cannot lose more than ${fmt(pick.loss)} in this run: it stops before any spin that could pass that. ` +
-        (endless
-          ? `Your daily limit is the last stop it can reach (${roundsLeft} rounds left today). `
-          : pick.spins > roundsLeft ? `Your daily limit stops it sooner (${roundsLeft} rounds left today). ` : '') +
         keepLine;
     };
     const group = (label, values, key, show) => {

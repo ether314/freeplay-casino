@@ -1,6 +1,6 @@
 // Gem Stack: a free-play arcade game. Drop gem blocks onto a tower; each one that lands on the stack adds a level.
-// Free play: no tokens are staked and nothing is paid out, so there is no return to measure, and rounds do not count
-// toward the daily limit. The only thing kept is your best height, in this browser.
+// Free play: no tokens are staked and nothing is paid out, so there is no return to measure, and rounds are not counted
+// in Your numbers. The only thing kept is your best height, in this browser.
 // Physics: Matter.js 0.20.0 (MIT), self-hosted in assets/vendor/matter/ and loaded the first time this screen opens.
 import { h, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';

@@ -3,7 +3,7 @@
 A play-money casino floor in plain HTML, CSS and JavaScript, with no build step. Several
 agents work on it in parallel, each in its own lane. No accounts, no purchases, no cash-out,
 no prizes: `README.md` lists what is left out on purpose (streak bonuses, fake winner tickers,
-instant refills, buying tokens), and that list stays left out.
+buying tokens), and that list stays left out. The one refill is the Add button under ₿100.00, by the owner's choice on 2026-11-29.
 
 The lanes, the files each one owns and the rules for working unattended are in
 `docs/lanes/README.md`, imported here so every session starts with them:
