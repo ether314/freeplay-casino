@@ -51,6 +51,10 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (one rule: `text-wrap: balance` on `.bac-zone-odds`). The games lane's `css/baccarat.css` is unchanged.
 - **Checked:** at 390 px the odds now measure two lines (59 px and 33 px) where the second held only the "1". The phone review lap of six routes (Baccarat, Baccarat Boost, Horse Race Boost, Three Card Poker, Three Card Poker Boost, Sic Bo) found nothing else to change.
 
+## Art lane: Gem Rush's side crystals are whole on desktop
+
+On a desktop-width screen the crystals that frame the Gem Rush cabinet were cut off by the edges of the stage. They now stand in the space beside the cabinet, smaller and complete, with their tips and highlights visible at 1024, 1280 and 1440 px. The phone screen is unchanged.
+
 ## Art lane: the empty-slot dash on the reel screens can be read
 
 On Nudge Reels, Triple Seven, Twin Reels, Bell Bonus, Star Double and Wild Triple (and their Boost screens), the dash that shows in a reel cell before the first spin was pale lavender on the new cream cells and hard to see. It is now a deeper violet. One rule in `css/scene.css`, logged in `docs/lanes/cross-lane.md`.
