@@ -16,6 +16,10 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 
 ## Open queue (the standing queue)
 
+- [ ] A GIMP-painted vignette on the reel velvet's edges (promoted 2026-11-29, Vision item 1): the reel window's corners fall away into the dark, so the centre reads as lit. Check: `check-contrast.cjs slots` clean at 390 and 1280 px, read by eye at 390 px, `check-sharpness.cjs --dpr=2 slots` clean, `unused-assets` 0 unmentioned.
+
+- [x] (dropped 2026-11-29, premise checked: the reel gem sprites are Blender renders with a glossy Principled surface (`tools/assets/symbols3d.py`, roughness set low), and the reel screenshots show their highlights already. A GIMP pass would add a second, fake highlight on top of the real one.)
+
 - [x] (done 2026-11-29, Vision item 1 (spin sheen), changed on the way: the sheen sweeps every five seconds while the button is idle, not once per spin; a spin hook would be the games lane's JavaScript. `tools/assets/gemrush-sheen.py` (Blender: three glint bands, transparent 512 x 160) -> `assets/machine/spin-sheen.webp`; CSS in `css/scene.css`: `.machine-gem-rush .btn-spin::after` (a tilted, soft, screen-blended sweep) with `gr-spin-sheen`, off under reduced motion. Read mid-sweep at 2x: three diagonal glints over the pill, SPIN still readable. Checks: `gem-rush-machine.cjs` all pass; `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `check-sharpness.cjs --dpr=3 slots` clean; `unused-assets` 0 unmentioned.)
 
 - [x] (done 2026-11-29, Vision item 2: the MEGA WIN ribbon. `tools/assets/gemrush-ribbon.py` (Blender: a crimson band with gold edges and two tails, transparent 1024 x 256) -> `assets/machine/ribbon.webp`, on `.bw-inner::before` in `css/app.css`, with `.bw-title` above it. The item's premise (a flat band) was not in the code: the title was gold text on the sunburst with no backing, so the ribbon is a new shape, not a fix. Read at 390 px by eye: the title sits on the ribbon, the amount is readable below it. Checks: `unused-assets` 0 unmentioned; `check-contrast.cjs slots` clean; `gem-rush-machine.cjs` all pass.)
@@ -424,9 +428,12 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 
 ## Vision (ideas for the goal that are not yet in the queue; take the first when the queue has no unblocked item)
 
-Goal: make Gem Rush (the first slot machine) more stunning, beautiful, realistic and fun, with Blender and GIMP. Refilled 2026-11-29 from the screens at 390 and 1280 px, after the coin turn, the sized heap, the paytable halo and the tile.
+Goal: make Gem Rush (the first slot machine) more stunning, beautiful, realistic and fun, with Blender and GIMP. Refilled 2026-11-29 after the light bar, the ribbon and the spin sheen.
 
-1. Reel symbols get a glassy top highlight: a GIMP pass on the 384 px symbol sprites adding a thin white specular line along each gem's upper facet (`tools/assets/gimp/gem-spec.scm`, sprites re-cut to `assets/symbols-3d/webp`). Check: `check-sharpness.cjs --dpr=3 slots gemhd`, the reels read by eye at 390 and 1280 px, `fingerprint.cjs --check` moves only the Gem Rush routes (re-baselined by eye).
+1. A winning-line glint: the symbols on a winning line get a short diagonal glint once each win (CSS on the existing win class, `css/scene.css`, reduced motion off). Check: `gem-rush-machine.cjs` (its win checks) passes; read by eye at 390 px mid-glint with a paused animation.
+2. A gold lobby-tile shimmer: the Gem Rush tile's frame picture (`tile-gem-rush.webp`) gets a slow gold edge shimmer (CSS only, one keyframe, reduced motion off). Check: `tile-art.cjs` clean at 390 and 320 px, a 3x capture read by eye, `tile-sharp.cjs` clean.
+3. A star-row sparkle on the Gem Rush paytable: the Star row gets a small gold sparkle (`assets/machine/star-sparkle.webp`, Blender, 128 px) at its left. Check: `return-text.cjs --paytable` clean on slots, the Paytable read at 390 px by eye, contrast clean.
+4. A cabinet side-glow pulse: the crystals beside the cabinet (the stage picture) pulse their glow once on a win, a CSS filter on the stage's background layer (`.machine-gem-rush.stage` in `css/scene.css`). Check: `gem-rush-machine.cjs` passes, the stage read at 1280 px by eye with the pulse paused, `check-sharpness.cjs --dpr=2 slots` clean.
 
 
 ## Blocked (2026-11-24)
