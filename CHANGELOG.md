@@ -1790,6 +1790,10 @@ While a win stands on Gem Rush, the WIN amount has a thin gold line under it. On
 
 Gem Rush 3D and Gem Rush 3D HD now have the same title plate, bulb frame and stage backdrop as the flat Gem Rush, and their big-win card takes the Gem Rush look, tinted by the winning symbol. Vault Rush 3D is unchanged.
 
+## Games lane: a SUPERB WIN card for the biggest Gem Rush wins
+
+A Gem Rush win of 100 times the bet or more now shows a SUPERB WIN card, a step above MEGA WIN. The other slot machines keep BIG WIN and MEGA WIN.
+
 ## Feel lane
 
 ### Added

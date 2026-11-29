@@ -643,6 +643,13 @@ PC. DONE 2026-11-29: the paytable's Close button is 46 px tall at 390 px (measur
 PD. DONE 2026-11-29: `small-text.cjs --below 11` finds no text under 11 px on the Gem Rush route (its 12 findings across the app are on two Pick a Box routes, not this one).
 PE. DONE 2026-11-29, covered by round ten's DA: the Boost route's big-win card is the same banner (MEGA WIN / BIG WIN, not the machine's name), so the 320 px title check applies to it as it stands.
 
+### Vision (round twenty-two, 2026-11-29; round twenty-one is checked, no changes)
+QA. DONE 2026-11-29: a third Gem Rush win tier, SUPERB WIN, at 100 times the bet or more (`js/games/slots.js` and `js/games/gem3d.js` choose the title; the other machines keep BIG and MEGA). Checks: `gem-rush-machine.cjs` section 11 (a five-crown win on the 3D route shows SUPERB WIN); the card captured at 320 px: the title stays on one line, the crest, the violet rays, the amount and the tap plate fit.
+QB. The SUPERB card's coin shower is the heaviest on the card (150 coins, from the existing rule). Check: a capture at 390 px read by eye for density over the card's amount; no change unless the amount is hidden.
+QC. A SUPERB win's card holds on screen longer than a MEGA win's (the banner closes at 3.8 s for every tier; a longer hold for SUPERB is a feel-lane timing change). Note only, not started: the owner should choose the hold.
+QD. The win count on the WIN figure reads the SUPERB amount in full at 320 px (the figure's own width). Check: the WIN cell captured at 320 px after a five-crown win.
+QE. The tier's title sound differs from BIG and MEGA (the feel lane's audio). Note only, not started: a sound is the feel lane's to add, with a person to listen.
+
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.
 
