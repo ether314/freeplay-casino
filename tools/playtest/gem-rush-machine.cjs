@@ -206,12 +206,19 @@ server.listen(0, '127.0.0.1', async () => {
     check(crownRest.win.includes('200, 150, 255'), 'a crown line win gives the WIN counter a violet glow');
     // the cells that do not pay dim during a win (round-five item R)
     await page.waitForSelector('.machine-gem-rush .cabinet.winning', { timeout: 5000 }).catch(() => {}); // the win's class lands with the result
+    // the win tag counts up from zero (round-twenty-nine item YD): record each text the tag shows, from the win on
+    await page.evaluate(() => { window.__tagSeq = []; window.__tagObs?.disconnect(); window.__tagObs = new MutationObserver(() => { document.querySelectorAll('.machine-gem-rush .win-tag').forEach((t) => { const v = t.textContent; if (window.__tagSeq.at(-1) !== v) window.__tagSeq.push(v); }); }); window.__tagObs.observe(document.body, { subtree: true, childList: true, characterData: true }); });
     await page.waitForTimeout(450); // the dim fades in over 0.35 s
     const dimmed = await page.$$eval('.machine-gem-rush .cabinet.winning .strip img:not(.win)', (els) => els.map((e) => getComputedStyle(e).opacity));
     check(dimmed.length > 0 && dimmed.some((o) => o === '0.7'), `the cells that do not pay dim during a win (${dimmed.filter((o) => o === '0.7').length} dimmed)`);
     // the amount of each line win sits on its middle cell (video target 3)
     const winTags = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => e.textContent || ''));
     check(winTags.length > 0 && winTags.every((x) => /\d/.test(x)), `a crown line win tags its amount on the middle cell (${winTags.join(', ') || 'no tags'})`);
+    const tagSeq = await page.evaluate(() => { window.__tagObs?.disconnect(); return window.__tagSeq || []; });
+    check(new Set(tagSeq).size >= 3 && winTags.every((x) => tagSeq.includes(x)), `the win tag counts up to its amount under motion (${tagSeq.length} readings: ${tagSeq.slice(0, 5).join(' | ')})`);
+    // the tag has a gold coin before its amount, drawn in CSS (round-twenty-nine item YE)
+    const coin = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .win-tag'); if (!tg) return null; const c = getComputedStyle(tg, '::before'); return { w: c.width, h: c.height, d: c.display }; });
+    check(!!coin && coin.w === '12px' && coin.h === '12px' && coin.d === 'inline-block', `the win tag has a 12 px gold coin before its amount (${JSON.stringify(coin)})`);
     // the reel window washes in the crown's colour on a line win, and fades back (video target: Vision item 3)
     const washing = await page.$eval('.machine-gem-rush .reels', (x) => ({ on: x.classList.contains('wash'), shadow: getComputedStyle(x).boxShadow }));
     check(washing.on && washing.shadow.includes('200, 150, 255'), 'a crown line win washes the reel window in the crown colour');

@@ -574,6 +574,8 @@ html .hl-calls { margin-top: 12px; }
 .machine-gem-rush .win-tag { position: absolute; transform: translate(-50%, -50%); padding: 2px 7px; border-radius: 999px; background: rgba(20, 6, 40, 0.9); box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.75), 0 2px 6px rgba(0, 0, 0, 0.5); color: #ffe27a; font: 800 12px/1.2 var(--display, system-ui); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; z-index: 3; animation: gr-tag-in 0.35s cubic-bezier(.2, .9, .3, 1.2) both; }
 @keyframes gr-tag-in { from { opacity: 0; transform: translate(-50%, -30%) scale(0.8); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .win-tag { animation: none; } }
+/* the win tag's amount has a gold coin before it (art lane, video target 3; round-twenty-nine item YE): drawn in CSS, no picture, so no weight */
+.machine-gem-rush .win-tag::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6c4 0 14%, #f5c542 48%, #9a6410 100%); box-shadow: inset 0 0 0 1px rgba(255, 240, 180, 0.7), 0 0 0 1px rgba(40, 20, 0, 0.7); }
 /* the reel window's win wash (art lane, Vision item 3): on a line win the window takes an inset glow in the top win's colour (--wash, set by js/games/slots.js),
    which fades back over two seconds. Reduced motion skips it. */
 @property --wash-a { syntax: '<number>'; inherits: true; initial-value: 0; }

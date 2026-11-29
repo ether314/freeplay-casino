@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush win tag counts up and has a gold coin
+
+- **Count-up**: each line win's amount on the reels counts up from zero to its value in 0.4 s, as the big-win card's amount does. Reduced motion shows the amount at once.
+- **Coin**: a 12 px gold coin sits before the amount, drawn in CSS, so the tag is no heavier.
+- **Checked**: section 8 of `tools/playtest/gem-rush-machine.cjs` reads the count and the coin. Not checked: how the coin reads by eye at 2x on a phone (queued).
+
 ## Art lane: the Gem Rush machine's reduced-motion settings are checked, and the 3D reels turn once
 
 - **Reduced motion, 3D reels** (Gem Rush 3D and HD): each reel turns once in a spin, with no extra turn per reel. The stops still come in order, one after another, so the spin reads the same and moves less. Each reel settles with a plain ease, with no bounce past its stop. The win glow behind a 3D win holds still, and does not breathe.
