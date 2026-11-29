@@ -100,6 +100,13 @@ server.listen(0, '127.0.0.1', async () => {
     check(halo === 'gr-halo', `a big win flares the plaque halo (animation: ${halo})`);
     const bezelFlash = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.add('big-win'); const n = getComputedStyle(cab.querySelector('.frame'), '::after').animationName; cab.classList.remove('big-win'); return n; });
     check(bezelFlash === 'gr-bezel', `a big win flashes the window bezel (animation: ${bezelFlash})`);
+    // the bulbs blink twice as fast on a big win, and stay still under reduced motion (video target; Vision item 3)
+    const bulbs = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.add('big-win'); const cs = getComputedStyle(cab.querySelector('.frame'), '::before'); const r = [cs.animationName, cs.animationDuration]; cab.classList.remove('big-win'); return r; });
+    check(bulbs[0] === 'gr-bulbs' && bulbs[1] === '0.36s', `a big win makes the bulbs blink faster (${bulbs.join(', ')})`);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const bulbsStill = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.add('big-win'); const n = getComputedStyle(cab.querySelector('.frame'), '::before').animationName; cab.classList.remove('big-win'); return n; });
+    check(bulbsStill === 'none', 'reduced motion keeps the bulbs still on a big win');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     const pileBg = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.remove('pile-s', 'pile-m'); cab.classList.add('big-win'); const n = getComputedStyle(cab.querySelector('.hud-cell.win')).backgroundImage; cab.classList.remove('big-win'); return n; });
     check(pileBg.includes('coin-pile.webp'), 'a big win puts the coin heap on the WIN counter');
     // the heap is sized by the win: the class decides the picture (small under 30x, medium under 100x, the large one from 100x)
