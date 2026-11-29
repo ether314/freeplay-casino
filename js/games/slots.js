@@ -170,6 +170,7 @@ export function mount(root, ctx) {
     clearWins(kit, rl);
     kit.cabinet.classList.remove('crown-win', 'star-win');
     kit.winLines.textContent = 'Spinning…';
+    kit.winLines.classList.remove('star');
     countUp(winEl, 0, 200);
 
     const p = pace();
@@ -240,11 +241,13 @@ export function mount(root, ctx) {
       if (gemRush) flyCoins(rl, result.wins, winEl);
       if (quiet) {
         kit.winLines.textContent = quietLine(result.total, bet);
+        kit.winLines.classList.remove('star');
       } else {
         const shown = result.wins.slice(0, 3).map(describe).join(' · ');
         // a cell that several wins pay through says so, since its one tag is their sum (round-forty-one item KD)
         const oneCell = gemRush ? mostWinsOneCell(result.wins) : 0;
         kit.winLines.textContent = shown + (result.wins.length > 3 ? ` · +${result.wins.length - 3} more` : '') + (oneCell >= 2 ? ` · ${oneCell} wins on one cell` : '');
+        kit.winLines.classList.toggle('star', result.wins.every((w) => w.type === 'scatter')); // a win of stars alone sets its line in the star's teal (round-forty-four OR)
         const mult = result.total / bet;
         if (mult >= 10) {
           coinShower(mult >= 30 ? 150 : 90);
@@ -260,6 +263,7 @@ export function mount(root, ctx) {
       }
     } else {
       kit.winLines.textContent = 'No win this spin.';
+      kit.winLines.classList.remove('star');
       sfx('lose');
     }
     controls.finish({ auto });

@@ -654,6 +654,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.modal .paytable', { timeout: 8000 }).catch(() => {});
     const pt3d = await page.evaluate(() => !!document.querySelector('.modal .paytable.gem-paytable'));
     check(pt3d, 'the 3D Gem Rush paytable takes the Gem Rush paytable styling');
+    // OS (round-forty-four OS): the 3D Paytable's star line is teal too
+    const starNote3d = await page.$eval('.modal .star-note', (e) => getComputedStyle(e).color).catch(() => '');
+    check(starNote3d === 'rgb(120, 240, 255)', `the 3D Paytable's star line is teal (${starNote3d})`);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
     // a toast does not cover SPIN on the Gem Rush screen (round-twenty-three item RB)
@@ -847,6 +850,9 @@ server.listen(0, '127.0.0.1', async () => {
       // OE (round-forty-four OE): the WIN counter glows teal on a win of stars alone
       const winGlowOE = await page.$eval('.machine-gem-rush .cabinet.star-win .hud-cell.win', (e) => getComputedStyle(e).boxShadow).catch(() => '');
       check(winGlowOE.includes('120, 240, 255'), `a win of stars alone glows the WIN counter teal (box-shadow: ${winGlowOE})`);
+      // OR (round-forty-four OR): the win line of a win of stars alone is teal
+      const lineColourOR = await page.$eval('.machine-gem-rush .win-lines', (e) => getComputedStyle(e).color).catch(() => '');
+      check(lineColourOR === 'rgb(120, 240, 255)', `a win of stars alone sets its win line in the star's teal (${lineColourOR})`);
       check(starCoinsOC >= 1, `a win of stars alone flies teal coins (${starCoinsOC} in flight)`);
       check(washOH === '120, 240, 255', `a win of stars alone washes the reel teal (--wash: ${washOH})`);
       await page.waitForTimeout(1200);

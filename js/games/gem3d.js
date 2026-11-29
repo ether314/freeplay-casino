@@ -500,6 +500,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     spinning(kit.cabinet, true);
     S.clearWins3d();
     kit.winLines.textContent = 'Spinning…';
+    kit.winLines.classList.remove('star');
     countUp(winEl, 0, 200);
 
     const p = pace();
@@ -517,10 +518,12 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
       countUp(winEl, result.total, p.count);
       if (quiet) {
         kit.winLines.textContent = quietLine(result.total, bet);
+        kit.winLines.classList.remove('star');
       } else {
         const shown = result.wins.slice(0, 3).map(describe).join(' · ');
         const oneCell = mostWinsOneCell(result.wins); // a cell that several wins pay through says so (round-forty-one item KD)
         kit.winLines.textContent = shown + (result.wins.length > 3 ? ` · +${result.wins.length - 3} more` : '') + (oneCell >= 2 ? ` · ${oneCell} wins on one cell` : '');
+        kit.winLines.classList.toggle('star', result.wins.every((w) => w.type === 'scatter')); // a win of stars alone sets its line in the star's teal (round-forty-four OR)
         const mult = result.total / bet;
         if (mult >= 10) {
           coinShower(mult >= 30 ? 150 : 90);
@@ -533,6 +536,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
       }
     } else {
       kit.winLines.textContent = 'No win this spin.';
+      kit.winLines.classList.remove('star');
       sfx('lose');
     }
     let feature = false;
@@ -566,7 +570,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         { class: 'paytable' + (cfg.dressing ? ' gem-paytable' : '') },
         h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), h('th', { text: '3' }), h('th', { text: '4' }), h('th', { text: '5' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted', text: `Values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The Crown is wild and replaces every symbol except the Star.` }),
-        h('p', { class: 'muted', text: `Star pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${(cfg.scatterPay ?? SCATTER_PAY)[3]}, 4 → ×${(cfg.scatterPay ?? SCATTER_PAY)[4]}, 5 → ×${(cfg.scatterPay ?? SCATTER_PAY)[5]}.` }),
+        h('p', { class: 'muted star-note', text: `Star pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${(cfg.scatterPay ?? SCATTER_PAY)[3]}, 4 → ×${(cfg.scatterPay ?? SCATTER_PAY)[4]}, 5 → ×${(cfg.scatterPay ?? SCATTER_PAY)[5]}.` }),
         h('p', { class: 'honest', text: 'Same math as Gem Rush: long-run return is 101%, so on average the machine pays back ₿101 for every ₿100 wagered.' }),
       ),
       actions: [{ label: 'Close', value: true, primary: true }],
