@@ -1612,6 +1612,10 @@ While a big win rumbles the Gem Rush cabinet, the crystals on the stage pulse fa
 
 On Gem Rush, the small coin stack in the TOTAL BET cell gives a quick bright sweep each time the bet goes up or down. Reduced motion keeps it still.
 
+## Art lane: the Auto spins Start button is gold on Gem Rush
+
+On the Gem Rush screen, the Start button in the Auto spins dialog is the same gold as the SPIN button. Other games' dialogs are unchanged.
+
 ## Feel lane
 
 ### Added

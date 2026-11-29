@@ -592,6 +592,8 @@ html .hl-calls { margin-top: 12px; }
 .machine-gem-rush .hud-cell.bet.bumped::before { animation: gr-coin-shine 0.5s ease-out; }
 @keyframes gr-coin-shine { 0% { filter: none; } 40% { filter: brightness(1.7) drop-shadow(0 0 6px rgba(255, 226, 138, 0.9)); } 100% { filter: none; } }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .hud-cell.bet.bumped::before { animation: none; } }
+/* the Auto spins setup dialog's Start button takes the SPIN button's gold while Gem Rush is on the page (art lane, round-four item L); the dialog is appended to the body, so the rule is scoped with :has */
+body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: linear-gradient(180deg, #fff3b0 0%, #e0b04f 52%, #a9772a 100%); border: 1px solid #8a5200; color: #3a2000; text-shadow: 0 1px 0 rgba(255, 246, 200, 0.6); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #6e4308; }
 /* the big-win card's winged crest (art lane, video target 1): on a Gem Rush win the banner is tagged .gem-tier (js/games/slots.js), and the crest rises above the title. Reduced motion shows it without the rise. */
 .bw.gem-tier .bw-inner::after { content: ''; position: absolute; left: 50%; top: 0; width: clamp(110px, 36vw, 170px); aspect-ratio: 1; transform: translate(-50%, -62%); background: url('../assets/machine/crest-gem.webp') center / contain no-repeat; filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); z-index: 2; pointer-events: none; animation: gr-crest-in 0.6s cubic-bezier(.2, .9, .3, 1.2) both, gr-crest-glint 3s ease-in-out 0.6s infinite; }
 @keyframes gr-crest-glint { 0%, 100% { filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); } 50% { filter: drop-shadow(0 0 22px rgba(255, 236, 160, 0.9)) brightness(1.12); } }
