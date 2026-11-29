@@ -19,6 +19,8 @@ Format: `date | lane | files | item unblocked | commit`
 
 2026-11-29 | art | `css/scene.css` (one rule: `.bw.gem-tier .bw-amount::after`, the 'TAP TO CONTINUE' plate on the Gem Rush card only) | Vision item 4, the tap line (no blocked item) | see `git log -- css/scene.css`
 
+2026-11-29 | art | `css/scene.css` (the SPIN sheen crosses in 9 s during an auto run) | round-three item F (no blocked item) | see `git log -- css/scene.css`
+
 2026-11-29 | art | `css/scene.css` (the WIN counter's three coin heaps: each tier its own width, and all three moved beside the amount) | round-two item B (no blocked item) | see `git log -- css/scene.css`
 
 2026-11-29 | art | `css/scene.css` (the big-win crest shimmers while its card is up: `gr-crest-glint`, after the rise-in; reduced motion stops both) | round-two item A (no blocked item) | see `git log -- css/scene.css`

@@ -350,6 +350,8 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(120);
     const rimLive = await page.$eval('.machine-gem-rush .hud-cell.bet', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');
     check(rimLive === 'gr-rim-live', `the TOTAL BET rim breathes while Auto spins runs (animation: ${rimLive})`);
+    const sheenDur = await page.$eval('.machine-gem-rush .btn-spin', (x) => getComputedStyle(x, '::after').animationDuration).catch(() => 'none');
+    check(sheenDur === '9s', `the SPIN sheen crosses slower during an auto run (${sheenDur})`);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForTimeout(120);
     const rimStill = await page.$eval('.machine-gem-rush .hud-cell.bet', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');

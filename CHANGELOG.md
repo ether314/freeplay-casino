@@ -1600,6 +1600,10 @@ While a Gem Rush big-win card is up, its winged crest has a slow gold shimmer af
 
 The coin heap by the WIN amount on Gem Rush is now three clearly different sizes, small, medium and large, as the size of the win calls for. It sits beside the amount, so it no longer covers the last digit.
 
+## Art lane: the SPIN sheen crosses more slowly during an auto run
+
+While Auto spins runs on Gem Rush, the gold sheen across the SPIN button passes more slowly, so the button reads calmer. Reduced motion already hides the sheen.
+
 ## Feel lane
 
 ### Added
