@@ -535,3 +535,9 @@ html .hl-calls { margin-top: 12px; }
    table they belong to (the felt is centred). Pachinko: the seven bin tallies are 380px with no auto margins, so they sat at the left
    edge while the board above them is centred. Both are centred under their stage now (measured at 1280px). */
 .game .bac-road-row, .game .bac-zones, .game .pc-bins { margin-left: auto; margin-right: auto; }
+
+/* the Gem Rush lobby tile's picture (art lane, 2026-11-29): a slow gold shimmer round the cabinet's ring. The tile picture is found by its file
+   name (js/lobby.js artGemRush), so no other tile is touched. Reduced motion turns it off. */
+.art img[src*="tile-gem-rush"] { animation: gr-tile-shimmer 4.5s ease-in-out infinite; }
+@keyframes gr-tile-shimmer { 0%, 100% { filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45)); } 50% { filter: drop-shadow(0 0 10px rgba(255, 226, 138, 0.7)) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45)); } }
+@media (prefers-reduced-motion: reduce) { .art img[src*="tile-gem-rush"] { animation: none; } }
