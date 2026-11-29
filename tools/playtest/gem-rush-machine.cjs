@@ -369,6 +369,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the plaque's shine crosses twice as fast on a big win (round-five item S)
     const shineFast = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.add('big-win'); const d = getComputedStyle(cab.querySelector('.plaque'), '::after').animationDuration; cab.classList.remove('big-win'); return d; }).catch(() => 'none');
     check(shineFast === '2.5s', `a big win quickens the plaque's shine (${shineFast})`);
+    // the bottom lamp row dims on a big win, so the top row carries it (round-six item V)
+    const bottomLamp = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.add('big-win'); const o = getComputedStyle(cab.querySelector('.reels'), '::after').opacity; cab.classList.remove('big-win'); return o; }).catch(() => 'none');
+    check(bottomLamp === '0.35', `a big win dims the bottom lamp row (opacity ${bottomLamp})`);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForTimeout(120);
     const rimStill = await page.$eval('.machine-gem-rush .hud-cell.bet', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');
