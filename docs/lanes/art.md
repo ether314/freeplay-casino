@@ -636,6 +636,13 @@ NC. DONE 2026-11-29: the 3D route's infinite run shows the status sweep (`gr-end
 ND. DONE 2026-11-29: the 3D paytable's return sentence says 101% and its figures are the Gem Rush table (×25.51, ×26352.19 read in the dialog). `return-text.cjs` does not name the 3D routes, so this was read by a probe.
 NE. DROPPED 2026-11-29, premise checked: the 3D lobby tile is a trio of symbols (crown, diamond, seven: `artGem3d` in `js/lobby.js`), not the machine picture the crest mark belongs to.
 
+### Vision (round twenty-one, 2026-11-29; round twenty is done)
+PA. DONE 2026-11-29: the Gem Rush Boost route's plate and win line fit at 320 and 390 px (`audit.cjs --ids slotsboost --widths 320,390` clean).
+PB. DONE 2026-11-29: the Gem Rush Boost paytable says 102% (read by probe: "Long-run return is 102%"); `return-text.cjs` does not name the Boost route, so the probe is the check.
+PC. DONE 2026-11-29: the paytable's Close button is 46 px tall at 390 px (measured on the route).
+PD. DONE 2026-11-29: `small-text.cjs --below 11` finds no text under 11 px on the Gem Rush route (its 12 findings across the app are on two Pick a Box routes, not this one).
+PE. DONE 2026-11-29, covered by round ten's DA: the Boost route's big-win card is the same banner (MEGA WIN / BIG WIN, not the machine's name), so the 320 px title check applies to it as it stands.
+
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.
 
