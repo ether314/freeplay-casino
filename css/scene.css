@@ -652,6 +652,11 @@ html .hl-calls { margin-top: 12px; }
 @keyframes gr-rim-live { 0%, 100% { box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.6), inset 0 0 10px rgba(255, 214, 90, 0.18); } 50% { box-shadow: inset 0 0 0 1px rgba(255, 226, 138, 0.95), inset 0 0 14px rgba(255, 214, 90, 0.4); } }
 .stage.machine-gem-rush .cabinet.auto-on .hud-cell.bet::after { animation: gr-rim-live 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush .cabinet.auto-on .hud-cell.bet::after { animation: none; } }
+/* Boost's TOTAL BET rim is copper (art lane, round-fifty-seven item MF), and its auto-run breath is copper too: its own keyframes, since gr-rim-live animates the gold box-shadow */
+.stage.machine-gem-rush.boost .hud-cell.bet::after { box-shadow: inset 0 0 0 1px rgba(255, 170, 110, 0.6); }
+@keyframes gr-rim-live-boost { 0%, 100% { box-shadow: inset 0 0 0 1px rgba(255, 170, 110, 0.6), inset 0 0 10px rgba(255, 170, 110, 0.18); } 50% { box-shadow: inset 0 0 0 1px rgba(255, 196, 150, 0.95), inset 0 0 14px rgba(255, 150, 80, 0.4); } }
+.stage.machine-gem-rush.boost .cabinet.auto-on .hud-cell.bet::after { animation: gr-rim-live-boost 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush.boost .cabinet.auto-on .hud-cell.bet::after { animation: none; } }
 /* on the narrowest phones the bet's coin stack is a little smaller, so it clears the − stepper (art lane, round-ten item DC) */
 @media (max-width: 380px) { .machine-gem-rush .hud-cell.bet::before { width: 22px; height: 22px; } }
 /* the bet's coin stack shines once when the bet changes (art lane, round-three item J): a quick bright sweep of the stack, set by a .bumped class from js/games/slots.js; reduced motion keeps it still */
