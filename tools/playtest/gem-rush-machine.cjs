@@ -1638,6 +1638,18 @@ server.listen(0, '127.0.0.1', async () => {
     const betNH = await page.evaluate(() => getComputedStyle(document.querySelector('.hud-cell.bet .bet-amount')).animationName);
     await page.locator('button.step[aria-label="Lower bet"]').first().click();
     check(betNH === 'gr-bet-glow', `a bet step makes the TOTAL BET figure glow (animation ${betNH})`);
+    // PV (round-sixty-one item PV): the TOTAL BET stack shows one coin on the low bets, three on the middle ones, five on the high ones
+    const stackAt = () => page.evaluate(() => { const cell = document.querySelector('.stage.machine-gem-rush.boost .hud-cell.bet'); return cell ? { cls: cell.className, bg: getComputedStyle(cell, '::before').backgroundImage } : null; });
+    for (let k = 0; k < 6; k++) await page.locator('button.step[aria-label="Lower bet"]').first().click();
+    const low = await stackAt();
+    check(!!low && low.cls.includes('stack-1') && low.bg.includes('coin-stack-1'), `at the lowest bet the TOTAL BET stack is one coin (${low?.cls}; ${String(low?.bg).slice(-30)})`);
+    for (let k = 0; k < 2; k++) await page.locator('button.step[aria-label="Raise bet"]').first().click();
+    const mid = await stackAt();
+    check(!!mid && mid.cls.includes('stack-3') && mid.bg.includes('coin-stack-3'), `at a middle bet the TOTAL BET stack is three coins (${mid?.cls}; ${String(mid?.bg).slice(-30)})`);
+    for (let k = 0; k < 4; k++) await page.locator('button.step[aria-label="Raise bet"]').first().click();
+    const high = await stackAt();
+    check(!!high && !high.cls.includes('stack-1') && !high.cls.includes('stack-3') && high.bg.includes('coin-stack.webp'), `at the highest bet the TOTAL BET stack is the five-coin stack (${high?.cls}; ${String(high?.bg).slice(-30)})`);
+    for (let k = 0; k < 6; k++) await page.locator('button.step[aria-label="Lower bet"]').first().click();
     // PM (round-fifty-nine item PM): the win line pulses once while a win stands; reduced motion stops it
     const pulsePM = await page.evaluate(() => { const c = document.querySelector('.stage.machine-gem-rush.boost .cabinet'); const w = c?.querySelector('.win-lines'); if (!c || !w) return null; c.classList.add('winning'); const n = getComputedStyle(w).animationName; c.classList.remove('winning'); return n; });
     check(pulsePM === 'gr-win-line-pulse', `the win line pulses once while a win stands (animation ${pulsePM})`);

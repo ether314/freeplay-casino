@@ -116,10 +116,19 @@ export function mount(root, ctx) {
   const winEl = h('span', { class: 'win-amount', text: fmt(0) });
   const spinBtn = h('button', { class: 'btn-spin', text: 'SPIN', onclick: () => controls.press() });
 
+  // the TOTAL BET stack shows one coin on the low bets and three on the middle ones; the five-coin stack is the default (art lane, round-sixty-one item PV; css/scene.css)
+  function syncStack() {
+    if (!gemRush) return;
+    const cell = betEl.closest('.hud-cell');
+    const bet = BETS[betIdx];
+    cell?.classList.toggle('stack-1', bet <= 200);
+    cell?.classList.toggle('stack-3', bet >= 500 && bet <= 1000);
+  }
   function setBet(delta) {
     if (busy || controls.isAuto()) return;
     betIdx = Math.max(0, Math.min(BETS.length - 1, betIdx + delta));
     betEl.textContent = fmt(BETS[betIdx]);
+    syncStack();
     if (gemRush) {
       // the bet's coin stack shines once on each change (css/scene.css, .bumped; art lane, round-three item J)
       const cell = betEl.closest('.hud-cell');
@@ -134,6 +143,7 @@ export function mount(root, ctx) {
   const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx], keepLine });
   // Boost's stage carries the class boost, for its own warm backdrop (round-forty-eight RA; css/scene.css)
   const kit = buildStage({ theme: (ctx.theme ?? 'gem') + (title === 'GEM RUSH BOOST' ? ' boost' : ''), title, tagline: ctx.tagline ?? 'Match 3 or more from the left on any of 10 lines.', reelsEl: rl.reelsEl, winEl, betEl, spinBtn, bump: setBet, store, tools: controls.el });
+  syncStack(); // the stack's size for the starting bet
   if (gemRush) {
     kit.stage.classList.add('machine-gem-rush');
     // the title is a picture now (tools/assets/gemrush-logo.py): the text is decoration, and the screen-reader heading (h1.sr) names the game
