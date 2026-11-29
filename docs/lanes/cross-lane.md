@@ -7,6 +7,8 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/fx.js` (`coinShower(count, tint)`: a win of stars alone's shower draws a teal copy of the coin, and its canvas has the class `star`) and `js/games/slots.js` and `js/games/gem3d.js` (they pass `star` for a win of stars alone) | round-forty-six item PC (no blocked item) | see `git log -- js/fx.js`
+2026-11-29 | art | `js/fx.js` (`winBanner` gives the card the class `star-card` when it has a subtitle, so the TAP TO CONTINUE pill is teal for a win of stars alone) and `css/scene.css` (`.bw.star-card .bw-amount::after`, `gr-tap-pulse-star`) | round-forty-six item PA (no blocked item) | see `git log -- js/fx.js`
 2026-11-29 | art | `css/scene.css` (the WIN figure of a win of stars alone is teal: `.machine-gem-rush .cabinet.star-win .hud-cell.win .win-amount`) | round-forty-five item PF (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (a win of stars alone shows the teal coin piles on the WIN counter: `.machine-gem-rush .cabinet.star-win.big-win.pile-s/pile-m .hud-cell.win`) | round-forty-five item OI (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/motion.css` (a reel that lands a star sweeps teal: `.machine-gem-rush .reel.thud.star-land::before`) and `js/games/slotkit.js` (the reel takes `star-land` when its landed column holds a star) | round-forty-five item QA (no blocked item) | see `git log -- css/motion.css`
