@@ -238,7 +238,7 @@ export function mount(root, ctx) {
       className: 'wide',
       body: h(
         'div',
-        { class: 'paytable' },
+        { class: gemRush ? 'paytable gem-paytable' : 'paytable' }, // the Gem Rush gems get a gold halo (css/scene.css), as the lit reels have
         h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), h('th', { text: '3' }), h('th', { text: '4' }), h('th', { text: '5' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted', text: `Values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The Crown is wild and replaces every symbol except the Star.` }),
         h('p', { class: 'muted', text: `Star pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${scatterPay[3]}, 4 → ×${scatterPay[4]}, 5 → ×${scatterPay[5]}.` }),
