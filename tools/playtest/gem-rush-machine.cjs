@@ -1652,6 +1652,11 @@ server.listen(0, '127.0.0.1', async () => {
     await page.mouse.up();
     await page.locator('button.step[aria-label="Lower bet"]').first().click();
     check(ringPP.includes('255, 176, 110'), `Gem Rush Boost's bet stepper shows a copper ring while held (box-shadow ${String(ringPP).slice(0, 80)})`);
+    // PQ (round-fifty-nine item PQ): the Auto pill flashes on a finite run's last spin (a closing cabinet), copper on Boost
+    await page.evaluate(() => document.querySelector('.stage.machine-gem-rush.boost .cabinet')?.classList.add('closing'));
+    await page.waitForTimeout(700); // the pill's filter transition ends before the read
+    const autoPQ = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush.boost .cabinet .pm-auto'); const f = p ? getComputedStyle(p).filter : null; document.querySelector('.stage.machine-gem-rush.boost .cabinet')?.classList.remove('closing'); return f; });
+    check(!!autoPQ && autoPQ.includes('255, 176, 110') && autoPQ.includes('brightness'), `Gem Rush Boost's Auto pill flashes copper on a closing run (filter ${String(autoPQ).slice(0, 90)})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -1721,6 +1726,10 @@ server.listen(0, '127.0.0.1', async () => {
     await page.mouse.up();
     await page.locator('button.step[aria-label="Lower bet"]').first().click();
     check(ringBasePP.includes('255, 226, 138'), `the base bet stepper shows a gold ring while held (box-shadow ${String(ringBasePP).slice(0, 80)})`);
+    await page.evaluate(() => document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.add('closing'));
+    await page.waitForTimeout(700);
+    const autoBasePQ = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush .cabinet .pm-auto'); const f = p ? getComputedStyle(p).filter : null; document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.remove('closing'); return f; });
+    check(!!autoBasePQ && autoBasePQ.includes('255, 226, 138') && autoBasePQ.includes('brightness'), `the base Auto pill flashes gold on a closing run (filter ${String(autoBasePQ).slice(0, 90)})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);

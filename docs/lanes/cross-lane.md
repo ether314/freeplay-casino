@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/scene.css` (`.machine-gem-rush .cabinet.closing .pm-auto` and the Boost copy take a filter flash on a finite run's last spin) | round-sixty item PQ (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.machine-gem-rush .step:active:not(:disabled)` and the Boost copy take a press ring in the disc's colour) | round-sixty item PP (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.machine-gem-rush .cabinet.winning .win-lines` pulses once, `gr-win-line-pulse`, in the line's own colour; reduced motion stops it) | round-fifty-nine item PM (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.machine-gem-rush .cabinet.winning .hud-cell.win .win-amount` pops once, `gr-win-pop`, after the count-up; reduced motion stops it) | round-fifty-eight item NG (no blocked item) | see `git log -- css/scene.css`

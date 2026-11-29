@@ -867,6 +867,9 @@ body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: b
 @media (min-width: 410px) { .stage.machine-gem-rush.boost .frame::before { background-image: url('../assets/machine/bulb-ring-boost-mid.svg'); } }
 @media (min-width: 510px) { .stage.machine-gem-rush.boost .frame::before { background-image: url('../assets/machine/bulb-ring-boost-wide.svg'); } }
 .stage.machine-gem-rush.boost .cabinet.closing .frame::before { filter: brightness(1.35); }
+/* The Auto pill flashes on a finite run's last spin (art lane, round-fifty-nine item PQ, a 'closing' cabinet): a brighter pill with a soft glow in the disc's colour. A filter, not a box-shadow, so the auto-run ring's keyframes (box-shadow) do not replace it */
+.machine-gem-rush .cabinet.closing .pm-auto { filter: brightness(1.25) drop-shadow(0 0 6px rgba(255, 226, 138, 0.8)); }
+.stage.machine-gem-rush.boost .cabinet.closing .pm-auto { filter: brightness(1.25) drop-shadow(0 0 6px rgba(255, 176, 110, 0.8)); }
 .stage.machine-gem-rush.boost .cabinet.star-win .frame::before { filter: hue-rotate(150deg) saturate(1.15); }
 /* the sparks of a landing star cell are teal on a win of stars alone (art lane, round-forty-seven PI): the burst's spark (css/app.css) with the star's teal in the same radial gradient */
 .machine-gem-rush .cabinet.star-win .spark { background: radial-gradient(circle, #fff 0 25%, #78f0ff 55%, transparent 75%); }
