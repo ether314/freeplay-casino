@@ -276,23 +276,26 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         if (wins.some((w) => w.type === 'line' && w.symbol === 'crown')) kit.cabinet.classList.add('crown-win');
         sfx(wins.every((w) => w.type === 'scatter') ? 'chime' : wins.some((w) => w.type === 'line' && w.symbol === 'crown') ? 'bonus' : 'win', wins.length);
       }
-      // the amount of each line win on its middle cell, as the flat machine's gold tag (round-thirty item ZE; a quiet win too, round-thirty-two item CE): the cell is projected to the screen, and tags on one cell stack down, or up on the bottom row (round-thirty-three item CC)
+      // the amount of each middle cell's wins, as one gold tag on that cell (round-thirty item ZE; round-thirty-six item FA): projected to the screen; a star win alone is teal (round-thirty-four item DE)
       camera.updateMatrixWorld();
-      const usedCells = new Map();
+      const cellTags = new Map();
       for (const w of wins) {
-        // a scatter win is tagged on its middle star, as on the flat machine (round-thirty-three item CA)
         if ((w.type !== 'line' && w.type !== 'scatter') || !w.cells?.length) continue;
         const [reel, row] = w.cells[Math.floor((w.cells.length - 1) / 2)];
-        const v = new THREE.Vector3((reel - 2) * PITCH, rowY(row), FRONT_Z + 0.2).project(camera);
         const key = reel * 3 + row;
-        const k = usedCells.get(key) ?? 0;
-        usedCells.set(key, k + 1);
-        const tag = h('span', { class: w.type === 'scatter' ? 'win-tag scatter' : 'win-tag', text: fmt(0) }); // a scatter tag takes a teal rim (round-thirty-four item DE)
+        const c = cellTags.get(key) ?? { reel, row, amount: 0, line: false };
+        c.amount += w.amount;
+        c.line = c.line || w.type === 'line';
+        cellTags.set(key, c);
+      }
+      for (const c of cellTags.values()) {
+        const v = new THREE.Vector3((c.reel - 2) * PITCH, rowY(c.row), FRONT_Z + 0.2).project(camera);
+        const tag = h('span', { class: c.line ? 'win-tag' : 'win-tag scatter', text: fmt(0) });
         tag.style.left = `${((v.x + 1) / 2) * sceneEl.clientWidth}px`;
-        tag.style.top = `${((1 - v.y) / 2) * sceneEl.clientHeight + (row === 2 ? -k : k) * 20}px`; // 20 px: a tag is 18 px tall, so the stack does not overlap (round-thirty-five item EA)
+        tag.style.top = `${((1 - v.y) / 2) * sceneEl.clientHeight}px`;
         sceneEl.append(tag);
         winTags.push(tag);
-        countUp(tag, w.amount, 400);
+        countUp(tag, c.amount, 400);
       }
       // a crown line win's glow is violet, as the flat machine's bezel and WIN cell are (round-thirty-one item AE); other wins keep the gold glow
       // a scatter win's glow is teal, as its tag and its star cells are (round-thirty-five item ED)

@@ -147,21 +147,25 @@ export function showWins(kit, rl, wins, { quiet = false, sound = null } = {}) {
  */
 export function labelWins(kit, rl, wins, money) {
   const { center } = geometry(kit, rl);
-  const used = new Map();
+  // one tag per middle cell: the sum of the wins through it, so a tag never reaches into the next row (round-thirty-six item FA).
+  // A line through the cell makes the tag gold; a star win alone makes it teal (round-thirty-four item DE)
+  const cells = new Map();
   for (const w of wins) {
-    // a scatter win (three or more stars) is tagged on its middle star, as a line win is on its middle cell (round-thirty-two item BD)
     if ((w.type !== 'line' && w.type !== 'scatter') || !w.cells?.length) continue;
     const [reel, row] = w.cells[Math.floor((w.cells.length - 1) / 2)];
-    const [x, y0] = center(reel, row);
     const key = reel * 3 + row;
-    const k = used.get(key) ?? 0;
-    used.set(key, k + 1);
-    // the amount counts up from zero in 0.4 s under motion (round-twenty-nine item YD); reduced motion shows it at once, as countUp does
-    const tag = h('span', { class: w.type === 'scatter' ? 'win-tag scatter' : 'win-tag', text: money(0) }); // a scatter tag takes a teal rim (round-thirty-four item DE)
-    countUp(tag, w.amount, 400);
+    const c = cells.get(key) ?? { reel, row, amount: 0, line: false };
+    c.amount += w.amount;
+    c.line = c.line || w.type === 'line';
+    cells.set(key, c);
+  }
+  for (const c of cells.values()) {
+    const [x, y0] = center(c.reel, c.row);
+    // the amount counts up from zero in 0.4 s under motion (round-twenty-nine item YD); reduced motion shows it at once
+    const tag = h('span', { class: c.line ? 'win-tag' : 'win-tag scatter', text: money(0) });
+    countUp(tag, c.amount, 400);
     tag.style.left = `${x}px`;
-    // tags on one cell stack down, or up on the bottom row, so a third tag stays inside the reel window (round-thirty-three item CC)
-    tag.style.top = `${y0 + (row === 2 ? -k : k) * 20}px`; // 20 px: a tag is 18 px tall, so the stack does not overlap (round-thirty-five item EA)
+    tag.style.top = `${y0}px`;
     kit.fxLayer.append(tag);
   }
 }

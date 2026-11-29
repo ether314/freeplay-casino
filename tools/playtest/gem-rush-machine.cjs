@@ -725,7 +725,8 @@ server.listen(0, '127.0.0.1', async () => {
     const tints3dRest = await page.evaluate(() => { const cab = document.querySelector('.machine-gem-rush .cabinet.crown-win'); if (!cab) return null; return { plaque: getComputedStyle(cab.querySelector('.plaque')).animationName, bezel: getComputedStyle(cab.querySelector('.frame'), '::after').animationName }; });
     check(!!tints3dRest && tints3dRest.plaque === 'none' && tints3dRest.bezel === 'none', `under reduced motion Gem Rush 3D's crown tints do not run (${JSON.stringify(tints3dRest)})`);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    // 13. stacked win tags (round-thirty-two item BB): two line wins through the same middle cell give two tags, one 16 px below the other
+    // 13. win tags (round-thirty-two item BB, round-thirty-six item FA): the wins through one middle cell make one tag, whose amount is their sum
+    const amountOf = (s) => Number((s || '').replace(/[^\d.]/g, '')) || 0;
     await page.goto(base + '#/slots', { waitUntil: 'load' });
     await page.reload({ waitUntil: 'load' });
     await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
@@ -749,11 +750,12 @@ server.listen(0, '127.0.0.1', async () => {
         crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
         document.querySelector('.btn-spin')?.click();
       }, stackStops);
-      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .win-tag').length >= 2, null, { timeout: 10000 }).catch(() => {});
+      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .win-tag').length >= 1, null, { timeout: 10000 }).catch(() => {});
       await page.waitForTimeout(1200);
-      const tagPos = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => [e.style.left, parseFloat(e.style.top)]));
-      const stacked = tagPos.some((a, i) => tagPos.some((b, j) => j > i && a[0] === b[0] && Math.abs(Math.abs(a[1] - b[1]) - 20) < 0.5));
-      check(stacked, `two line wins through one cell stack their tags 20 px apart (${JSON.stringify(tagPos)})`);
+      const betBB = amountOf(await page.locator('.machine-gem-rush .hud-cell.bet .bet-amount').first().textContent().catch(() => ''));
+      const sumBB = await page.evaluate(async ([stops, bet]) => { const m = await import('/js/games/slots-math.js'); return m.evaluate(m.gridAt(stops), bet, m.GEM_PAYTABLE, m.GEM_SCATTER_PAY).total /* the gem machines pay on the 101% table */ }, [stackStops, betBB]);
+      const mergedBB = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => e.textContent || ''));
+      check(mergedBB.length === 1 && Math.abs(amountOf(mergedBB[0]) - sumBB) < 0.006, `two line wins through one cell make one tag with their sum (${mergedBB.join(', ')}; the wins total ${sumBB.toFixed(2)})`);
     }
     // BC (round-thirty-two item BC): a quiet win (its total is no more than the bet) still tags its line with the amount, and the cabinet does not glow
     for (let i = 0; i < 12; i++) await page.locator('button[aria-label="Lower bet"]').first().click().catch(() => {});
@@ -857,17 +859,18 @@ server.listen(0, '127.0.0.1', async () => {
         crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
         document.querySelector('.btn-spin')?.click();
       }, tripleStops);
-      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .win-tag').length >= 3, null, { timeout: 10000 }).catch(() => {});
+      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .win-tag').length >= 1, null, { timeout: 10000 }).catch(() => {});
       await page.waitForTimeout(1200);
       const boxes = await page.evaluate(() => {
         const w = document.querySelector('.machine-gem-rush .reels-wrap').getBoundingClientRect();
         return { wrap: [w.left, w.top, w.right, w.bottom], tags: [...document.querySelectorAll('.machine-gem-rush .win-tag')].map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; }) };
       });
-      const inside = boxes.tags.length >= 3 && boxes.tags.every(([l, t, r, b]) => l >= boxes.wrap[0] && t >= boxes.wrap[1] && r <= boxes.wrap[2] && b <= boxes.wrap[3]);
-      // EA: no two tags of the stack overlap (each is 18 px tall, the step is 20 px)
-      const apart = !boxes.tags.some((a, i) => boxes.tags.some((b, j) => j > i && a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]));
-      check(apart, `the three stacked tags at 320 px do not overlap (tags ${JSON.stringify(boxes.tags)})`);
-      check(inside, `three stacked tags at 320 px stay inside the reel window (${boxes.tags.length} tags; tags ${JSON.stringify(boxes.tags)}; window ${JSON.stringify(boxes.wrap.map(Math.round))})`);
+      const inside = boxes.tags.length === 1 && boxes.tags.every(([l, t, r, b]) => l >= boxes.wrap[0] && t >= boxes.wrap[1] && r <= boxes.wrap[2] && b <= boxes.wrap[3]);
+      const mergedCC = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => e.textContent || ''));
+      const betCC = amountOf(await page.locator('.machine-gem-rush .hud-cell.bet .bet-amount').first().textContent().catch(() => ''));
+      const sumCC = await page.evaluate(async ([stops, bet]) => { const m = await import('/js/games/slots-math.js'); return m.evaluate(m.gridAt(stops), bet, m.GEM_PAYTABLE, m.GEM_SCATTER_PAY).total /* the gem machines pay on the 101% table */ }, [tripleStops, betCC]);
+      check(mergedCC.length === 1 && Math.abs(amountOf(mergedCC[0]) - sumCC) < 0.006, `three line wins through one cell make one tag with their sum at 320 px (${mergedCC.join(', ')}; the wins total ${sumCC.toFixed(2)})`);
+      check(inside, `the merged tag at 320 px stays inside the reel window (${boxes.tags.length} tag; tags ${JSON.stringify(boxes.tags)}; window ${JSON.stringify(boxes.wrap.map(Math.round))})`);
       await page.setViewportSize({ width: 1280, height: 800 });
     }
     // CE (round-thirty-three item CE): a quiet win on Gem Rush 3D gets a tag too, as on the flat machine (BC): the bet is at its minimum, and the search is the same one
@@ -919,16 +922,18 @@ server.listen(0, '127.0.0.1', async () => {
         crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
         document.querySelector('.btn-spin')?.click();
       }, tripleStops);
-      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .scene3d .win-tag').length >= 3, null, { timeout: 15000 }).catch(() => {});
+      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .scene3d .win-tag').length >= 1, null, { timeout: 15000 }).catch(() => {});
       await page.waitForTimeout(1200);
       const scene3dBoxes = await page.evaluate(() => {
         const s = document.querySelector('.machine-gem-rush .scene3d').getBoundingClientRect();
         return { scene: [s.left, s.top, s.right, s.bottom], tags: [...document.querySelectorAll('.machine-gem-rush .scene3d .win-tag')].map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; }) };
       });
-      const inside3d = scene3dBoxes.tags.length >= 3 && scene3dBoxes.tags.every(([l, t, r, b]) => l >= scene3dBoxes.scene[0] && t >= scene3dBoxes.scene[1] && r <= scene3dBoxes.scene[2] && b <= scene3dBoxes.scene[3]);
-      const apart3d = !scene3dBoxes.tags.some((a, i) => scene3dBoxes.tags.some((b, j) => j > i && a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]));
-      check(apart3d, `the three stacked tags on Gem Rush 3D at 390 px do not overlap (tags ${JSON.stringify(scene3dBoxes.tags)})`);
-      check(inside3d, `three stacked tags on Gem Rush 3D at 390 px stay inside the scene (${scene3dBoxes.tags.length} tags; tags ${JSON.stringify(scene3dBoxes.tags)}; scene ${JSON.stringify(scene3dBoxes.scene.map(Math.round))})`);
+      const inside3d = scene3dBoxes.tags.length === 1 && scene3dBoxes.tags.every(([l, t, r, b]) => l >= scene3dBoxes.scene[0] && t >= scene3dBoxes.scene[1] && r <= scene3dBoxes.scene[2] && b <= scene3dBoxes.scene[3]);
+      const merged3d = await page.$$eval('.machine-gem-rush .scene3d .win-tag', (els) => els.map((e) => e.textContent || ''));
+      const bet3d = amountOf(await page.locator('.machine-gem-rush .hud-cell.bet .bet-amount').first().textContent().catch(() => ''));
+      const sum3d = await page.evaluate(async ([stops, bet]) => { const m = await import('/js/games/slots-math.js'); return m.evaluate(m.gridAt(stops), bet, m.GEM_PAYTABLE, m.GEM_SCATTER_PAY).total /* the gem machines pay on the 101% table */ }, [tripleStops, bet3d]);
+      check(merged3d.length === 1 && Math.abs(amountOf(merged3d[0]) - sum3d) < 0.006, `three line wins through one cell make one tag with their sum on Gem Rush 3D (${merged3d.join(', ')}; the wins total ${sum3d.toFixed(2)})`);
+      check(inside3d, `the merged tag on Gem Rush 3D at 390 px stays inside the scene (${scene3dBoxes.tags.length} tags; tags ${JSON.stringify(scene3dBoxes.tags)}; scene ${JSON.stringify(scene3dBoxes.scene.map(Math.round))})`);
       await page.setViewportSize({ width: 1280, height: 800 });
     }
     // EF (round-thirty-five item EF): a single line win's tag on the 3D machine stays inside the scene at 320 px (crownStops is section 8's three crowns on the middle line)
@@ -952,6 +957,39 @@ server.listen(0, '127.0.0.1', async () => {
       });
       const oneInside = one3d.tags.length === 1 && one3d.tags.every(([l, t, r, b]) => l >= one3d.scene[0] && t >= one3d.scene[1] && r <= one3d.scene[2] && b <= one3d.scene[3]);
       check(oneInside, `a single line tag on Gem Rush 3D at 320 px stays inside the scene (${JSON.stringify(one3d.tags)}; scene ${JSON.stringify(one3d.scene.map(Math.round))})`);
+      await page.setViewportSize({ width: 1280, height: 800 });
+    }
+    // FB (round-thirty-six item FB): two tags on different rows of one reel do not overlap at 320 px (two lines whose middle cells share a reel, on different rows)
+    const twoRowStops = await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      for (let n = 0; n < 800000; n++) {
+        const stops = [0, 1, 2, 3, 4].map(() => Math.floor(Math.random() * m.STRIP_LENGTH));
+        const { wins } = m.evaluate(m.gridAt(stops), 10);
+        const lines = wins.filter((w) => w.type === 'line' && w.cells.length >= 3);
+        if (lines.length !== 2 || lines.length !== wins.length) continue;
+        const mids = lines.map((w) => w.cells[Math.floor((w.cells.length - 1) / 2)]);
+        if (mids[0][0] === mids[1][0] && mids[0][1] !== mids[1][1]) return stops;
+      }
+      return null;
+    });
+    check(Array.isArray(twoRowStops), `a stop set exists with two lines through one reel on different rows (${JSON.stringify(twoRowStops)})`);
+    if (Array.isArray(twoRowStops)) {
+      await page.goto(base + '#/slots', { waitUntil: 'load' });
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.waitForTimeout(400);
+      await page.evaluate((stops) => {
+        const queue = [...stops];
+        const orig = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+        document.querySelector('.btn-spin')?.click();
+      }, twoRowStops);
+      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .win-tag').length >= 2, null, { timeout: 10000 }).catch(() => {});
+      await page.waitForTimeout(1200);
+      const boxesFB = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }));
+      const apartFB = boxesFB.length === 2 && !boxesFB.some((a, i) => boxesFB.some((b, j) => j > i && a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]));
+      check(apartFB, `two tags on different rows of one reel do not overlap at 320 px (${JSON.stringify(boxesFB.map((b) => b.map(Math.round)))})`);
       await page.setViewportSize({ width: 1280, height: 800 });
     }
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
