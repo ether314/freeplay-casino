@@ -19,7 +19,10 @@ const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW'
 
 export const artSlots = () => h('div', { class: 'art art-slots art-machine' }, h('div', { class: 'art-rays' }), sym3('ruby', 'l'), sym3('diamond', 'c'), sym3('emerald', 'r'));
 // Gem Rush's tile (art lane, 2026-11-29): the cabinet's gold ring with the crown and the diamond inside (tools/assets/gemrush-tile.py, assets/machine/tile-gem-rush.webp, 576 px, sharp at 3x)
-export const artGemRush = () => h('div', { class: 'art art-slots art-machine' }, h('div', { class: 'art-rays' }), h('img', { src: 'assets/machine/tile-gem-rush.webp', alt: '', draggable: 'false', loading: 'lazy', style: 'position:relative;z-index:2;height:82%;width:auto;aspect-ratio:1;max-width:82%;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.45));' }));
+// the Boost tile is the same picture, warmed in CSS (.art-boost, css/scene.css; art lane round-forty-nine SA)
+const gemRushTile = (extra) => h('div', { class: 'art art-slots art-machine' + extra }, h('div', { class: 'art-rays' }), h('img', { src: 'assets/machine/tile-gem-rush.webp', alt: '', draggable: 'false', loading: 'lazy', style: 'position:relative;z-index:2;height:82%;width:auto;aspect-ratio:1;max-width:82%;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.45));' }));
+export const artGemRush = () => gemRushTile('');
+export const artGemRushBoost = () => gemRushTile(' art-boost');
 export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('crown', 'l'), sym3('diamond', 'c'), sym3('seven', 'r'));
 export const artVault = () => h('div', { class: 'art art-vault' }, h('div', { class: 'art-rays' }), sym3('coin', 'l'), sym3('crown', 'c'), sym3('coin', 'r'), h('span', { class: 'bubble b1', text: '₿2.50' }), h('span', { class: 'bubble b2', text: 'MINI' }));
 // the Blackjack tile's cards: the same face, with the card's 3D body (a Blender picture, tools/assets/blackjack-cards.py) behind it in css/scene.css

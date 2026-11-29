@@ -1476,6 +1476,17 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
     const stageBase = await page.evaluate(() => getComputedStyle(document.querySelector('.stage')).backgroundBlendMode);
     check(stageBase !== 'overlay', `the base Gem Rush stage keeps its violet (blend ${stageBase})`);
+    // SA (round-forty-nine SA): Gem Rush Boost's lobby tile is warm; the base tile is not. The lobby is read in its own page, as the probe does
+    const lobbyPage = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    await lobbyPage.goto(base + '#/', { waitUntil: 'load' });
+    await lobbyPage.waitForTimeout(1500);
+    await lobbyPage.evaluate(() => document.querySelector('a[href="#/slotsboost"]')?.scrollIntoView({ block: 'center' }));
+    await lobbyPage.waitForTimeout(2500); // the tile's art is built when it nears the screen
+    const tileSA = await lobbyPage.evaluate(() => { const img = document.querySelector('.art-boost img[src*="tile-gem-rush"]'); return img ? getComputedStyle(img).filter : null; });
+    check(!!tileSA && tileSA.includes('hue-rotate'), `Gem Rush Boost's lobby tile is warm (filter: ${tileSA})`);
+    const tileBaseSA = await lobbyPage.evaluate(() => { const img = document.querySelector('.art:not(.art-boost) img[src*="tile-gem-rush"]'); return img ? getComputedStyle(img).filter : null; });
+    check(!!tileBaseSA && !tileBaseSA.includes('hue-rotate'), `the base Gem Rush tile keeps its gold (filter: ${tileBaseSA})`);
+    await lobbyPage.close();
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);

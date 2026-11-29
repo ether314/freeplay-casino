@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/lobby.js` (`artGemRushBoost`, the Boost tile's builder, sharing the base tile's markup) and `js/main.js` (the Boost route's `art` is `lobby.artGemRushBoost`) and `css/scene.css` (`.art.art-boost img[src*="tile-gem-rush"]` warms the tile) | round-forty-nine item SA (no blocked item) | see `git log -- js/lobby.js`
 2026-11-29 | art | `js/games/slots.js` (Boost's stage gets the class `boost`, the theme is `gem boost`) and `css/scene.css` (`.stage.machine-gem-rush.boost` blends the stage's picture over a red-gold) | round-forty-eight item RA (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (the crystal backdrop of a win of stars alone is teal: `.stage.machine-gem-rush:has(.cabinet.star-win)::before`, and its big-win form; the sparks of a star-win cabinet are teal: `.machine-gem-rush .cabinet.star-win .spark`) | round-forty-seven items PH and PI (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (a win of stars alone's bulb ring is teal: `.machine-gem-rush .cabinet.star-win .frame::before`, the 3D too) | round-forty-six items PD and PG (no blocked item) | see `git log -- css/scene.css`

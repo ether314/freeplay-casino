@@ -59,7 +59,7 @@ const GAMES = [
   { id: 'dice', name: 'Dice Roll', cat: 'table', blurb: 'Pick your odds · 1 to 100 · 96% return', mod: lazy('./games/dice.js'), art: lobby.artDice },
   { id: 'crash', name: 'Crash', cat: 'table', blurb: 'Cash out before it crashes · auto cash out', mod: lazy('./games/crash.js'), art: lobby.artCrash },
   { id: 'crashboost', name: 'Crash Boost', cat: 'bonus', blurb: 'Player-favored · cash out before it crashes · 102% return', mod: lazy('./games/crash-boost.js'), art: lobby.artCrash },
-  { id: 'slotsboost', name: 'Gem Rush Boost', cat: 'bonus', blurb: 'Player-favored slots · 102% return · high volatility', mod: lazy('./games/slots-boost.js'), art: lobby.artGemRush },
+  { id: 'slotsboost', name: 'Gem Rush Boost', cat: 'bonus', blurb: 'Player-favored slots · 102% return · high volatility', mod: lazy('./games/slots-boost.js'), art: lobby.artGemRushBoost },
   { id: 'vaultboost', name: 'Vault Rush Boost', cat: 'bonus', blurb: 'Player-favored Hold & Win · about 102% return', mod: lazy('./games/vault-boost.js'), art: lobby.artVault },
   ...SINS.map((sin) => ({ id: sin.id, name: `${sin.name}`, cat: 'slots', blurb: `Seven Sins · ${sin.name.toLowerCase()} machine · 99% return`, mod: sinMounts[sin.id], art: lobby.artSin(sin.id) })),
   { id: 'girls', name: 'Pretty Girls', cat: 'slots', blurb: 'Heroines and a queen · 10 lines · 99% return', mod: lazy('./games/girls.js'), art: lobby.artGirls },
