@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/scene.css` (`.machine-gem-rush .cabinet.winning .hud-cell.win .win-amount` pops once, `gr-win-pop`, after the count-up; reduced motion stops it) | round-fifty-eight item NG (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.machine-gem-rush .reel.thud::after` is a faint dust puff at each reel's stop, `gr-reel-puff`; reduced motion hides it) | round-fifty-eight item NF (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .hud-cell.bet::after` takes a copper rim, and `gr-rim-live-boost` breathes copper while auto-on) | round-fifty-seven item MF (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .rays` takes a copper repeating cone in place of the stage's gold) | round-fifty-six item KH (no blocked item) | see `git log -- css/scene.css`
