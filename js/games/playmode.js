@@ -247,7 +247,7 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
         keepLine;
     };
     const group = (label, values, key, show) => {
-      const btns = values.map((v) => h('button', { type: 'button', class: 'pm-opt', text: show(v), onclick: () => { pick[key] = v; sync(); } }));
+      const btns = values.map((v) => h('button', { type: 'button', class: 'pm-opt' + (v === Infinity ? ' pm-endless' : ''), text: show(v), onclick: () => { pick[key] = v; sync(); } }));
       groups.push(() => btns.forEach((b, i) => b.setAttribute('aria-pressed', String(pick[key] === values[i]))));
       return h('div', { class: 'pm-group' }, h('div', { class: 'pm-label', text: label }), h('div', { class: 'pm-opts', role: 'group', 'aria-label': label }, btns));
     };

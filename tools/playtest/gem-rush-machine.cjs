@@ -483,6 +483,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.modal.pm-modal .pm-opt', { timeout: 8000 });
     const infiniteChip = await page.evaluate(() => { const b = [...document.querySelectorAll('.modal.pm-modal .pm-opt')].find((x) => x.textContent.trim() === 'Infinite'); if (!b) return 'missing'; b.click(); return b.getAttribute('aria-pressed'); });
     check(infiniteChip === 'true', `the Auto spins setup has an Infinite choice, which pressed reads ${infiniteChip}`);
+    // the Infinite chip carries the gold infinity mark (round-thirteen item GD)
+    const mark = await page.evaluate(() => { const b = document.querySelector('.modal.pm-modal .pm-opt.pm-endless'); return b ? getComputedStyle(b, '::after').content : 'none'; });
+    check(/∞/.test(mark), `the Infinite chip carries the gold infinity mark (content: ${mark})`);
     await page.evaluate(() => document.querySelector('.modal.pm-modal .btn-primary')?.click());
     await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .pm-status')?.hidden, null, { timeout: 8000 }).catch(() => {});
     const runText = await page.$eval('.machine-gem-rush .pm-status .pm-left', (x) => x.textContent).catch(() => 'none');

@@ -1734,6 +1734,10 @@ While an infinite Auto run goes on, the status bar gives a slow gold sweep, so i
 
 While an Auto spins run is going on, its Stop button has a slow red ring, so the way out is easy to find. Reduced motion stops the pulse.
 
+## Art lane: the Infinite spin choice shows an infinity mark
+
+In the Auto spins setup on Gem Rush, the Infinite choice has a gold infinity sign after its name.
+
 ## Feel lane
 
 ### Added
