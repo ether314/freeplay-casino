@@ -24,7 +24,7 @@ const GEM_WIN_PICTURES = Object.fromEntries(
 );
 
 // the colour the reel window takes a faint wash of on a win: the winning symbol's own halo colour (art lane, Vision item 3)
-const WIN_WASH = { crown: '200, 150, 255', star: '255, 214, 90', seven: '255, 80, 110', cherry: '255, 80, 110', lemon: '255, 200, 90', grape: '200, 140, 255', bell: '120, 255, 170', bar: '255, 214, 90', diamond: '230, 245, 255' };
+export const WIN_WASH = { crown: '200, 150, 255', star: '255, 214, 90', seven: '255, 80, 110', cherry: '255, 80, 110', lemon: '255, 200, 90', grape: '200, 140, 255', bell: '120, 255, 170', bar: '255, 214, 90', diamond: '230, 245, 255' };
 let washTimer = 0;
 
 // three of these on the middle line of the first three drums is the anticipation cue (see spin)

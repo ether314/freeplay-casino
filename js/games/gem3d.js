@@ -39,6 +39,7 @@ export const DEFAULT_CFG = {
   title: 'GEM RUSH 3D',
   tagline: 'Real 3D drum reels. Match 3 or more from the left on any of 10 lines.',
   theme: 'gem',
+  dressing: 'machine-gem-rush',
   pay: GEM_PAYTABLE, // 101% (slots-math.js); Vault Rush 3D sets its own
   scatterPay: GEM_SCATTER_PAY,
   SYMBOLS,
@@ -76,6 +77,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
   const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx], ready: () => !!S, keepLine });
   const kit = buildStage({ title: cfg.title, tagline: cfg.tagline, theme: cfg.theme, reelsEl: sceneEl, winEl, betEl, spinBtn, bump: setBet, store, bare: true, tools: controls.el });
   if (cfg.machineClass) kit.stage.classList.add(cfg.machineClass); // a per-machine hook for css/app.css
+  if (cfg.dressing) kit.stage.classList.add(cfg.dressing); // the Gem Rush machine's dressing (css/scene.css, .machine-gem-rush); Vault Rush 3D does not set it
   controls.attach(kit.cabinet);
 
   // ------------------------------------------------------------------------------------------
@@ -473,7 +475,10 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         const mult = result.total / bet;
         if (mult >= 10) {
           coinShower(mult >= 30 ? 150 : 90);
-          winBanner(mult >= 30 ? 'MEGA WIN' : 'BIG WIN', result.total);
+          // the card takes the top line win's colour and its Gem Rush tag (as the flat machine's does: js/games/slots.js)
+          const topSym = result.wins.filter((w) => w.type === 'line').sort((a, b) => b.amount - a.amount)[0]?.symbol;
+          winBanner(mult >= 30 ? 'MEGA WIN' : 'BIG WIN', result.total, cfg.dressing ? flat.WIN_WASH[topSym] ?? null : null);
+          if (cfg.dressing) [...document.querySelectorAll('.bw')].pop()?.classList.add('gem-tier');
         }
       }
     } else {

@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/games/gem3d.js` (the default config gives the Gem Rush dressing class; the stage adds it; the big-win card is tagged `gem-rush` and takes the top win's colour) and `js/games/slots.js` (`WIN_WASH` is exported, one word) | round-nineteen items MA and MC: the 3D Gem Rush machines take the Gem Rush dressing and card (no blocked item) | see `git log -- js/games/gem3d.js js/games/slots.js`
 2026-11-29 | art | `css/scene.css` (round seventeen: a gold underline on the WIN cell while a win stands, and the stage's crystals brighten on a big win) | round-seventeen items KC and KE (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (round sixteen, item JE: the big-win ribbon takes a soft glow in the win's colour) | round-sixteen item JE (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (round sixteen, item JD: a spinning Gem Rush reel has a 2 px gold edge) | round-sixteen item JD (no blocked item) | see `git log -- css/scene.css`
