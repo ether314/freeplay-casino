@@ -1294,6 +1294,10 @@ server.listen(0, '127.0.0.1', async () => {
       // OD (round-forty-four OD): the card of a win of stars alone takes the star's teal
       const tone5 = await page.$eval('.bw', (e) => e.style.getPropertyValue('--tone')).catch(() => '');
       check(tone5 === '120, 240, 255', `a five-star card is teal (--tone: ${tone5})`);
+      // OI (round-forty-five OI): a five-star win (61 times the bet, so the medium pile) shows the teal pile on the WIN counter
+      const pileOI = await page.$eval('.machine-gem-rush .cabinet.star-win .hud-cell.win', (e) => getComputedStyle(e).backgroundImage).catch(() => '');
+      check(pileOI.includes('coin-pile-m-teal'), `the WIN counter's pile is the teal one on a win of stars alone (${pileOI.slice(0, 120)})`);
+      check(fs.existsSync(path.join(ROOT, 'assets/machine/coin-pile-s-teal.webp')) && fs.existsSync(path.join(ROOT, 'assets/machine/coin-pile-m-teal.webp')), 'the teal coin piles exist (assets/machine/coin-pile-{s,m}-teal.webp)');
     }
     // II (round-thirty-nine item II): the five-star card on Gem Rush 3D says "5 Stars" too
     if (Array.isArray(fiveStars)) {
@@ -1370,6 +1374,16 @@ server.listen(0, '127.0.0.1', async () => {
       return bg;
     });
     check(landTeal.includes('190, 250, 255'), `a reel that lands a star sweeps teal (${landTeal.slice(0, 80)})`);
+    // OJ (round-forty-five OJ): the endless status sweep is teal after a win of stars alone (the cabinet's star-win class)
+    const sweepOJ = await page.evaluate(() => {
+      const root = document.createElement('div'); root.className = 'machine-gem-rush'; root.style.cssText = 'position:fixed;left:0;top:0'; document.body.append(root);
+      const cab = document.createElement('div'); cab.className = 'cabinet star-win'; root.append(cab);
+      const st = document.createElement('div'); st.className = 'pm-status endless'; cab.append(st);
+      const bg = getComputedStyle(st, '::after').backgroundImage;
+      root.remove();
+      return bg;
+    });
+    check(sweepOJ.includes('120, 240, 255'), `after a win of stars alone the endless status sweep is teal (${sweepOJ.slice(0, 80)})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
