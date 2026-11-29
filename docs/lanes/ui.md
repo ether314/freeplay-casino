@@ -970,6 +970,12 @@ Review cursor: chuckaluckboost (moved by section 89 item 2; the section 45 curso
    frame. The shared mint sample behind `Place your bet` (rgb(113, 200, 147)) suggests the Blackjack screen was lit or flashed for that time in
    run `all556` only; the probe should capture the screen during a full run (for example, a `shots` of `blackjack` taken as the full run passes it). If it is an animation frame, the fix is the element's own rule (not a
    weakened check); if it is load, record the evidence and leave the check as it is. Never exempt the chips or the Deal button to get a clean run.
+   PROBED 2026-11-29 (run `all610`, after the 281 block; the flake is back at 390 px, four lines on `blackjack@390`). Not reproduced in six
+   runs: three isolated `contrast --ids blackjack --widths 390` runs, clean; three `contrast` runs with eight heavy routes at once
+   (`blackjack,blackjackboost,gem3d,gemhd,vaultrush,roulette,rouletteboost,slots`, the load the full pass puts on each page), clean. So
+   load alone does not explain it. The cause is not named yet. Instrumented instead: a failing contrast line now also reports the topmost
+   element at the line's centre (its tag and class, background, image and opacity), so the next flake names the layer over the text.
+   Checked on a throwaway copy with the threshold raised to 50:1 (every line failed, each named its layer; the copy was deleted).
 
 ## Blocked
 

@@ -489,6 +489,18 @@ async function scrollTo(page, y) {
   await page.waitForFunction((yy) => Math.abs(scrollY - yy) < 1, y, { timeout: 3000 }).catch(() => {});
   await page.waitForTimeout(40);
 }
+// the element on top at each point, for a failing contrast line (see contrastOf): its tag and class, its background and its opacity
+const topmostAt = (points) => points.map((p) => {
+  const el = document.elementFromPoint(p.x, p.y);
+  if (!el) return { top: 'none', bg: '', image: '', opacity: 1 };
+  const cs = getComputedStyle(el);
+  let op = 1;
+  for (let q = el; q; q = q.parentElement) op *= parseFloat(getComputedStyle(q).opacity);
+  return {
+    top: `${el.tagName.toLowerCase()}.${String(el.getAttribute('class') || '-').split(' ')[0] || '-'}`, bg: cs.backgroundColor,
+    image: cs.backgroundImage === 'none' ? 'none' : cs.backgroundImage.slice(0, 40), opacity: Math.round(op * 100) / 100,
+  };
+});
 async function contrastOf(page, where) {
   const found = [];
   const total = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -521,7 +533,16 @@ async function contrastOf(page, where) {
     const png = await page.screenshot({ type: 'png' });
     const judged = items.filter((it) => !CONTRAST_EXEMPT.some((e) => e.cls === it.cls));
     const res = await page.evaluate(judgeLines, { dataUrl: 'data:image/png;base64,' + png.toString('base64'), items: judged, normal: CONTRAST_NORMAL, large: CONTRAST_LARGE });
-    for (const r of res) if (r.ratio < r.need) found.push({ key: `${r.text}|${r.cls}`, line: `contrast ${where.padEnd(24)} ${r.ratio}:1, needs ${r.need}  "${r.text}"  ${r.fg} on ${r.bg}  ${r.size}px .${r.cls}` });
+    for (const r of res) {
+      if (r.ratio >= r.need) continue;
+      // a failing line names the layer on top of its text at that moment (the Blackjack flake, Section 24 item 1): the topmost element
+      // at the line's centre, its background and its opacity. The text is still hidden here; the layers above it are not.
+      const it = judged.find((j) => j.text === r.text);
+      const at = it && it.rects[0] ? [{ x: it.rects[0].x + it.rects[0].w / 2, y: it.rects[0].y + it.rects[0].h / 2 }] : null;
+      const top = at ? (await page.evaluate(topmostAt, at))[0] : null;
+      const layer = top ? `  top ${top.top}, bg ${top.bg}, image ${top.image}, opacity ${top.opacity}` : '';
+      found.push({ key: `${r.text}|${r.cls}`, line: `contrast ${where.padEnd(24)} ${r.ratio}:1, needs ${r.need}  "${r.text}"  ${r.fg} on ${r.bg}  ${r.size}px .${r.cls}${layer}` });
+    }
   }
   return found;
 }
