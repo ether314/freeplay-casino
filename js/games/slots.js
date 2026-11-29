@@ -168,7 +168,7 @@ export function mount(root, ctx) {
     controls.busy(true);
     spinning(kit.cabinet, true);
     clearWins(kit, rl);
-    kit.cabinet.classList.remove('crown-win');
+    kit.cabinet.classList.remove('crown-win', 'star-win');
     kit.winLines.textContent = 'Spinning…';
     countUp(winEl, 0, 200);
 
@@ -225,6 +225,8 @@ export function mount(root, ctx) {
       // a big win (ten times the bet or more) makes the whole cabinet rumble (css/motion.css, .big-win)
       // a crown wild line tints the plaque's halo gold and violet, so the wild stands apart (css/motion.css, .crown-win)
       if (gemRush && result.wins.some((w) => w.type === 'line' && w.symbol === 'crown')) kit.cabinet.classList.add('crown-win');
+      // a win of stars alone glows the WIN counter teal, as a crown win glows it violet (round-forty-four OE)
+      if (gemRush && result.wins.length && result.wins.every((w) => w.type === 'scatter')) kit.cabinet.classList.add('star-win');
       if (gemRush && result.total >= bet * 10) {
         kit.cabinet.classList.remove('big-win', 'pile-s', 'pile-m');
         void kit.cabinet.offsetWidth; // restart the rumble if one is already running
@@ -280,7 +282,7 @@ export function mount(root, ctx) {
         { class: gemRush ? 'paytable gem-paytable' : 'paytable' }, // the Gem Rush gems get a gold halo (css/scene.css), as the lit reels have
         h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), h('th', { text: '3' }), h('th', { text: '4' }), h('th', { text: '5' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted', text: `Values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The Crown is wild and replaces every symbol except the Star.` }),
-        h('p', { class: 'muted', text: `Star pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${scatterPay[3]}, 4 → ×${scatterPay[4]}, 5 → ×${scatterPay[5]}.` }),
+        h('p', { class: 'muted star-note', text: `Star pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${scatterPay[3]}, 4 → ×${scatterPay[4]}, 5 → ×${scatterPay[5]}.` }),
         h('p', { class: 'honest', text: pay === PAYTABLE
           ? 'Long-run return is 99%: on average the machine keeps about ₿1 of every ₿100 wagered. Any single session swings far from that, and the more you play, the closer you get to it.'
           : pay === GEM_PAYTABLE
