@@ -686,6 +686,13 @@ WC. DONE 2026-11-29, no change: the SPIN button is 66 px tall at 320 px and read
 WD. DONE 2026-11-29, no change: at 320 px the bet figure keeps 8 px clear of each stepper at the starting bet.
 WE. DONE 2026-11-29, no change: at the maximum bet (₿50.00) the bet figure still keeps 8 px clear of each stepper at 320 px.
 
+### Vision (round twenty-eight, 2026-11-29; round twenty-seven is checked, no changes. These turn the reduced-motion probes into permanent checks)
+XA. The coin shower's reduced-motion probe (UA) joins `gem-rush-machine.cjs` as a section: under reduced motion a forced five-crown win draws no shower canvas, and the card still shows. Check: the machine check's new line passes.
+XB. Under reduced motion the Gem Rush win tag does not pop (its `gr-tag-in` animation is off). Check: the machine check reads the tag's animation after a forced win with reduced motion on.
+XC. Under reduced motion the big-win card's rise-in does not run (`gr-crest-in` off) and its crest shimmer stops. Check: section 8 with reduced motion on.
+XD. Under reduced motion the big-win cabinet rumble does not run (`gr-rumble` off on `.cabinet.big-win`). Check: section 8 with reduced motion on.
+XE. Under reduced motion the 3D reel turns once, not three times plus the column offset (`gem3d.js` `turns`). Check: a 3D spin under reduced motion, its reel's rotation keyframes counted, or the rule read in code and left as a note if no keyframe is exposed.
+
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.
 
