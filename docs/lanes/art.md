@@ -16,6 +16,8 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 
 ## Open queue (the standing queue)
 
+- [ ] A halo on the Paytable's gems (promoted 2026-11-29): the paytable shows the same HD sprites as the reels (`img.pt-sprite`, `css/app.css`), and they sit flat on the dialog. Add a soft gold halo to each sprite in the Gem Rush paytable only (a class on the paytable, not a rule for every game's dialog, which is the games lane's), so the gems match the lit reels. Check: the Paytable at 390 and 1280 px by eye, `return-text.cjs --paytable` clean, the layout audit and the contrast check on `slots` clean, and `check-sharpness.cjs --dpr=2 slots` clean.
+
 - [x] (dropped 2026-11-29, premise checked: the reel symbols already cast a shadow, `.machine-gem-rush .strip img { filter: drop-shadow(0 7px 5px rgba(0,0,0,0.5)) }` in `css/scene.css`, so each gem sits on the velvet. A baked shadow would double it.)
 - [x] (done 2026-11-29: the heap on the WIN counter is sized by the win. `tools/assets/gemrush-pile.py` takes a tier (`s` six coins, `m` ten, the default `l` sixteen, the picture the big win always showed); `assets/machine/coin-pile-s.webp` and `coin-pile-m.webp` are new. `js/games/slots.js` sets `pile-s` under 30x the bet, `pile-m` under 100x, and none (the large picture) from 100x; `css/scene.css` has one rule per tier. Checks: `gem-rush-machine.cjs` (its heap check and a new step-up check of the three tiers) all pass; `check-sharpness.cjs --dpr=3` on `slots` and `gemhd` clean; `unused-assets.cjs` 0 unmentioned. The three piles were compared by eye: the small one is six coins, the large one is fuller.)
 - [x] (done 2026-11-29, Vision item 2, spinning coins: `tools/assets/gemrush-coin-spin.py` renders the win coin at eight Y-turns, 45 degrees apart (frame 2 is edge-on; frame 4 matches frame 0, the coin is symmetric), packed into `assets/machine/coin-spin.webp` (2048 x 256, eight 256 px frames). `js/games/slots.js` `flyCoins` steps the strip through once during the flight (`steps(7, end)`); reduced motion keeps frame 0. `tools/playtest/gem-rush-machine.cjs` now checks the strip (its old check read the coin's `src`, which the flight no longer has) and passes all its checks. `unused-assets.cjs` 0 unmentioned. Logged in `docs/lanes/cross-lane.md`.)
@@ -420,7 +422,6 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 Goal: make Gem Rush (the first slot machine) more stunning, beautiful, realistic and fun, with Blender and GIMP. Written 2026-11-29 from Gem Rush at 1280 and 390 px.
 
 1. The Gem Rush lobby tile as a 3D hero: the crown and diamond in the cabinet frame, rendered, sharp at 3x. Check: `tile-sharp.cjs` at 3x, `tile-art.cjs` clean.
-2. The Paytable's gems at 2x with halos, so the dialog matches the reels. Check: the dialog contrast check and the Paytable dialog by eye at 390 px.
 
 ## Blocked (2026-11-24)
 
