@@ -350,6 +350,9 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
 .bw-glow { position: absolute; width: 70vmin; height: 70vmin; border-radius: 50%; background: radial-gradient(circle, rgba(255, 226, 138, 0.55), transparent 65%); animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 0%, 100% { transform: scale(0.9); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } }
 .bw-inner { position: relative; text-align: center; padding: 0 16px; }
+/* the MEGA WIN ribbon (art lane, 2026-11-29): a crimson banner with gold edges behind the title (tools/assets/gemrush-ribbon.py); the title sits above it */
+.bw-inner::before { content: ''; position: absolute; left: -6%; right: -6%; top: 50%; height: 118%; transform: translateY(-50%); background: url('../assets/machine/ribbon.webp') center / 100% 100% no-repeat; z-index: 0; pointer-events: none; }
+.bw-title { position: relative; z-index: 1; }
 .bw-title { font-family: var(--display); font-size: clamp(54px, 13vw, 140px); letter-spacing: 0.04em; line-height: 1; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 3px #5a3600; filter: drop-shadow(0 8px 0 #3a2000) drop-shadow(0 0 40px rgba(255, 200, 60, 0.8)); animation: bwpop 0.8s cubic-bezier(.2, 1.6, .4, 1); }
 .bw-amount { margin-top: 10px; font-family: var(--display); font-size: clamp(40px, 9vw, 86px); color: #fff; font-variant-numeric: tabular-nums; -webkit-text-stroke: 2px #3a2000; text-shadow: 0 6px 0 #3a2000, 0 0 30px rgba(255, 226, 138, 0.8); }
 @keyframes bwpop { from { opacity: 0; transform: scale(0.2) rotate(-8deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
