@@ -93,5 +93,8 @@ server.listen(0, '127.0.0.1', async () => {
     console.log(JSON.stringify(report, null, 1));
     const failed = report.fatal || Object.values(report).some((r) => r && r.errors && r.errors !== 'none');
     if (STRICT && failed) process.exitCode = 1;
+    // the server keeps keep-alive sockets open, so the process would not end after the report; end it here (round-forty-three NA)
+    server.closeAllConnections?.();
+    setImmediate(() => process.exit());
   }
 });
