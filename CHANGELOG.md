@@ -1684,6 +1684,10 @@ On a wide screen the Gem Rush reel window's edges are a little darker than its c
 
 When the Gem Rush paytable opens, its symbol rows rise into place one after another. Reduced motion shows them at once.
 
+## Art lane: gold specks drift behind the Gem Rush cabinet during Auto spins
+
+While Auto spins runs on Gem Rush, a few gold specks drift slowly across the stage behind the cabinet. Reduced motion stops them.
+
 ## Feel lane
 
 ### Added
