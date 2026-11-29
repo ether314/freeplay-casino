@@ -293,6 +293,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 /* the gold frame is a 3D ring rendered in Blender (tools/assets/gemrush-frame.py): a 9-slice image, so it stretches to any width
    and keeps its rounded corners and its bulbs. The slice is the ring's thickness in the render: 60 px at the 624 px render (46 at the old 480 px one; art lane, 2026-11-24), so the frame is 1.2 device px per image px on a 3x phone (tools/playtest/machine-pixels.cjs). */
 .machine-gem-rush .frame { padding: 0; background: none; border: 24px solid transparent; border-image: url('../assets/machine/gemrush-frame.webp') 60 / 24px stretch; }
+/* Boost's frame is bronze (art lane, round-fifty item XA): its own picture, since a border-image takes no background blend, and a filter here would also warm the reels */
+.stage.machine-gem-rush.boost .frame { border-image: url('../assets/machine/gemrush-frame-boost.webp') 60 / 24px stretch; }
 /* the title plaque: the Blender-rendered gold plate with four gem bezels (tools/assets/gemrush-plaque.py), also a 9-slice. The dark
    well fills the padding box, inside the ring, so no gradient shows through over the frame. */
 .machine-gem-rush .plaque { padding: 0 26px; background: none; border: 18px solid transparent; border-image: url('../assets/machine/gemrush-plaque.webp') 57 / 18px stretch; }

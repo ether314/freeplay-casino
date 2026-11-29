@@ -1489,6 +1489,17 @@ server.listen(0, '127.0.0.1', async () => {
     const tileBaseSA = await lobbyPage.evaluate(() => { const img = document.querySelector('.art:not(.art-boost) img[src*="tile-gem-rush"]'); return img ? getComputedStyle(img).filter : null; });
     check(!!tileBaseSA && !tileBaseSA.includes('hue-rotate'), `the base Gem Rush tile keeps its gold (filter: ${tileBaseSA})`);
     await lobbyPage.close();
+    // section 14, XA (round-fifty item XA): Boost's frame is its own bronze picture; the base frame keeps the gold one
+    await page.goto(base + '#/slotsboost', { waitUntil: 'load' });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
+    const frameXA = await page.evaluate(() => { const f = document.querySelector('.stage.machine-gem-rush.boost .frame'); return f ? getComputedStyle(f).borderImageSource : null; });
+    check(!!frameXA && frameXA.includes('gemrush-frame-boost'), `Gem Rush Boost's frame is bronze (border-image ${frameXA})`);
+    await page.goto(base + '#/slots', { waitUntil: 'load' });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
+    const frameBaseXA = await page.evaluate(() => { const f = document.querySelector('.stage.machine-gem-rush .frame'); return f ? getComputedStyle(f).borderImageSource : null; });
+    check(!!frameBaseXA && frameBaseXA.includes('gemrush-frame.webp'), `the base Gem Rush frame keeps its gold (border-image ${frameBaseXA})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
