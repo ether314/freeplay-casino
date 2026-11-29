@@ -482,7 +482,7 @@ Vision (after the queue; the games-lane hooks need the games lane to take them):
 - DONE 2026-11-29 (video target 3): the win amount on each line win's middle cell. `labelWins` in `js/games/slotkit.js` (called for Gem Rush only, from `slots.js`), styled by `.machine-gem-rush .win-tag` in `css/scene.css`, cleared with the win lines. Checks: `gem-rush-machine.cjs` (a forced crown win tags its amount, section 2e); a forced crown win read at 390 px by eye (the tag sits on the middle cell, with a gold rim); `check-contrast.cjs slots` clean; no page errors. A cross-lane change for the games lane, logged in `docs/lanes/cross-lane.md`.
 - (video 4, games lane hook) A multiplier badge in a gold winged frame on Gem Rush's free-spin or hold feature, if the games lane adds one.
 - (video 5) A gold coin shower at the SUPERB tier, denser than the MEGA tier. The coin shower is in the feel lane's code and `slots.js`; this item is the coin art only (`coin-spin.webp`, a second coin frame).
-- (video 6) A scatter callout: a small gold plate with the symbol's name when three or more gems of one kind land on a line. CSS plate over the stage, art only. Check: `gem-rush-machine.cjs` passes, `check-contrast.cjs slots` clean, read at 390 px.
+- DROPPED 2026-11-29, premise checked and built, then reverted (not shipped): a star scatter callout over the reels. Gem Rush's scatter pays two times the total bet for three stars, and the total bet is ten lines' worth, so a star win is at least twenty times the bet and the big-win card always shows; the card covers the reels and stays until tapped, so a callout under it would never be seen. The big-win card already says the amount (decision, recorded).
 
 
 ### Next (2026-11-29, end of this pass)
