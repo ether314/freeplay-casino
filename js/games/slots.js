@@ -250,7 +250,7 @@ export function mount(root, ctx) {
         kit.winLines.classList.toggle('star', result.wins.every((w) => w.type === 'scatter')); // a win of stars alone sets its line in the star's teal (round-forty-four OR)
         const mult = result.total / bet;
         if (mult >= 10) {
-          coinShower(mult >= 30 ? 150 : 90);
+          coinShower(mult >= 30 ? 150 : 90, result.wins.length && result.wins.every((w) => w.type === 'scatter') ? 'star' : null); // a win of stars alone showers teal coins (round-forty-six PC)
           // the card's rays take the top line win's colour (the same table as the reel wash)
           // a win of stars alone takes the star's teal (round-forty-four OD)
           const topSym = result.wins.filter((w) => w.type === 'line').sort((a, b) => b.amount - a.amount)[0]?.symbol ?? (result.wins.length && result.wins.every((w) => w.type === 'scatter') ? 'star' : undefined);

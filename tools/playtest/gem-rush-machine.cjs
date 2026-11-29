@@ -1300,6 +1300,16 @@ server.listen(0, '127.0.0.1', async () => {
       // PA (round-forty-five PA): the TAP TO CONTINUE pill of a star-only card is teal
       const pillPA = await page.$eval('.bw.star-card .bw-amount', (e) => getComputedStyle(e, '::after').boxShadow).catch(() => '');
       check(pillPA.includes('120, 240, 255'), `the TAP TO CONTINUE pill of a star-only card is teal (box-shadow: ${pillPA.slice(0, 90)})`);
+      // PC (round-forty-six PC): the five-star win's coin shower is teal: its canvas holds more teal coin pixels than gold
+      const showerPC = await page.waitForFunction(() => {
+        const c = document.querySelector('canvas.fx-canvas.star'); if (!c) return false;
+        const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+        let t = 0, g = 0;
+        for (let i = 0; i < d.length; i += 32) { if (d[i + 3] > 200) { const r = d[i], gg = d[i + 1], b = d[i + 2]; if (gg > r + 40 && b > r + 40) t++; else if (r > gg + 40 && r > b + 40) g++; } }
+        window.__showerPC = { t, g };
+        return t > 20 && t > g * 3;
+      }, null, { timeout: 5000, polling: 200 }).then(() => page.evaluate(() => window.__showerPC)).catch(() => page.evaluate(() => window.__showerPC ?? null));
+      check(!!showerPC && showerPC.t > showerPC.g * 3, `the five-star win's coin shower is teal (teal ${showerPC?.t}, gold ${showerPC?.g} sampled pixels)`);
       // OI (round-forty-five OI): a five-star win (61 times the bet, so the medium pile) shows the teal pile on the WIN counter
       const pileOI = await page.$eval('.machine-gem-rush .cabinet.star-win .hud-cell.win', (e) => getComputedStyle(e).backgroundImage).catch(() => '');
       check(pileOI.includes('coin-pile-m-teal'), `the WIN counter's pile is the teal one on a win of stars alone (${pileOI.slice(0, 120)})`);

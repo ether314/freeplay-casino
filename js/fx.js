@@ -80,11 +80,26 @@ const coinImg = new Image();
 coinImg.src = 'assets/symbols/coin.svg';
 
 let lastBigAt = 0; // when a coin shower or big-win banner last played, from a game or from the watcher below
-export function coinShower(count = 110) {
+// a teal copy of the gold coin, drawn once: a win of stars alone showers teal coins (round-forty-six PC)
+let coinTealPic = null;
+function tealCoinPic() {
+  if (!coinTealPic && coinImg.complete && coinImg.naturalWidth) {
+    const c = document.createElement('canvas');
+    c.width = coinImg.naturalWidth;
+    c.height = coinImg.naturalHeight;
+    const x = c.getContext('2d');
+    x.filter = 'hue-rotate(150deg) saturate(1.1)';
+    x.drawImage(coinImg, 0, 0);
+    coinTealPic = c;
+  }
+  return coinTealPic;
+}
+
+export function coinShower(count = 110, tint = null) {
   lastBigAt = performance.now();
   sfx('coins', count);
   if (reducedMotion()) return;
-  const canvas = h('canvas', { class: 'fx-canvas' });
+  const canvas = h('canvas', { class: tint ? `fx-canvas ${tint}` : 'fx-canvas' });
   canvas.width = innerWidth;
   canvas.height = innerHeight;
   document.body.append(canvas);
@@ -126,9 +141,11 @@ export function coinShower(count = 110) {
       g.translate(c.x, c.y);
       g.rotate(c.rot);
       g.scale(Math.max(0.14, Math.abs(Math.cos(c.spin))), 1);
-      if (coinImg.complete && coinImg.naturalWidth) g.drawImage(coinImg, -c.size / 2, -c.size / 2, c.size, c.size);
+      const pic = tint === 'star' ? tealCoinPic() : null;
+      if (pic) g.drawImage(pic, -c.size / 2, -c.size / 2, c.size, c.size);
+      else if (coinImg.complete && coinImg.naturalWidth) g.drawImage(coinImg, -c.size / 2, -c.size / 2, c.size, c.size);
       else {
-        g.fillStyle = '#f7c948';
+        g.fillStyle = tint === 'star' ? '#78f0ff' : '#f7c948';
         g.beginPath();
         g.arc(0, 0, c.size / 2.4, 0, 6.283);
         g.fill();

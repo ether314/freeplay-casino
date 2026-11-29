@@ -526,7 +526,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         kit.winLines.classList.toggle('star', result.wins.every((w) => w.type === 'scatter')); // a win of stars alone sets its line in the star's teal (round-forty-four OR)
         const mult = result.total / bet;
         if (mult >= 10) {
-          coinShower(mult >= 30 ? 150 : 90);
+          coinShower(mult >= 30 ? 150 : 90, result.wins.length && result.wins.every((w) => w.type === 'scatter') ? 'star' : null); // a win of stars alone showers teal coins (round-forty-six PC)
           // the card takes the top line win's colour and its Gem Rush tag (as the flat machine's does: js/games/slots.js)
           const topSym = result.wins.filter((w) => w.type === 'line').sort((a, b) => b.amount - a.amount)[0]?.symbol ?? (result.wins.length && result.wins.every((w) => w.type === 'scatter') ? 'star' : undefined); // a win of stars alone is teal (round-forty-four OD)
           const tier = cfg.dressing && mult >= 100 ? 'SUPERB WIN' : mult >= 30 ? 'MEGA WIN' : 'BIG WIN'; // the Gem Rush machines' third tier (round twenty-two, QA)
