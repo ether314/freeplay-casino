@@ -1,6 +1,6 @@
 // Pachinko: a free-play board. Tap to drop a ball; it bounces down through the pins and lands in one of seven bins. Each bin
 // keeps a count, so the histogram fills up and shows how the balls fall. Free play: nothing is staked or paid, and rounds do
-// not count toward the daily limit. Physics: Matter.js, loaded through js/physics.js.
+// not count in Your numbers. Physics: Matter.js, loaded through js/physics.js.
 import { h, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
 import { loadMatter } from '../physics.js';
