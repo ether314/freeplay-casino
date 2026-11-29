@@ -1672,6 +1672,10 @@ On a wide screen, the GEM RUSH title plate has a fine gold outline round its edg
 
 While Auto spins runs on Gem Rush, a small gold padlock sits after the TOTAL BET label, so it is clear the bet is locked until the run ends.
 
+## Art lane: the SPIN button's sheen dims while a spin runs
+
+On Gem Rush the gold sheen across the SPIN button fades while a spin is running, so the button reads as not ready, and brightens again when it is ready.
+
 ## Feel lane
 
 ### Added
