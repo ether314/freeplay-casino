@@ -9,6 +9,10 @@ Format: `date | lane | files | item unblocked | commit`
 
 2026-11-29 | art | `css/scene.css` (one rule at phone widths: the Gem Rush stage's pulsing glow layer uses the portrait picture the stage already loads, so the landscape picture is no longer fetched at 390 px; the glow is the same picture, cropped the same way) | the slots first-load budget (art lane item: slots 798 KB against a 770 KB budget, 726 KB after; no blocked item) | see `git log -- css/scene.css`
 
+2026-11-29 | art | `js/games/slots.js` (one line in the big-win block: the Gem Rush banner is tagged `gem-tier`, so its crest shows; no other game's banner changes) | the big-win crest (video target 1; no blocked item) | see `git log -- js/games/slots.js`
+
+2026-11-29 | art | `css/scene.css` (the big-win crest rule, `.bw.gem-tier .bw-inner::after`, and the win pill rule `.machine-gem-rush .win-lines`) | video targets 1 and 2 (no blocked item) | see `git log -- css/scene.css`
+
 2026-11-29 | art | `js/games/slotkit.js` (the shared reel spin: a short pull back before each reel runs, a stronger blur mid-run, the overshoot and settle kept; every reel game gets it) | the Gem Rush spin's feel (a creative-pass queue item; no blocked item) | see `git log -- js/games/slotkit.js`
 
 2026-11-29 | art | `js/main.js` (the `slotsboost` tile binds `lobby.artGemRush`: one line), `tools/assets/fingerprints.json` (the lobby entry) | the Gem Rush Boost tile matches the base tile; no blocked item | see `git log -- js/main.js`

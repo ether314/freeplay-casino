@@ -215,6 +215,8 @@ export function mount(root, ctx) {
         if (mult >= 10) {
           coinShower(mult >= 30 ? 150 : 90);
           winBanner(mult >= 30 ? 'MEGA WIN' : 'BIG WIN', result.total);
+          // the Gem Rush banner carries its own winged crest (css/scene.css, .bw.gem-tier): tag the banner this game just made
+          if (gemRush) [...document.querySelectorAll('.bw')].pop()?.classList.add('gem-tier');
         }
       }
     } else {

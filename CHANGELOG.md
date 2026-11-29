@@ -1556,6 +1556,10 @@ While Auto spins is running on the Gem Rush screen, a soft glint travels along t
 
 The line under the reels on the Gem Rush screen (the paytable prompt and the win line) sits on a dark-red plate with a thin gold rim, so it reads as part of the machine.
 
+## Art lane: a winged gold crest tops the Gem Rush big-win card
+
+A big win on the Gem Rush screen now shows a small winged crest above the MEGA WIN or BIG WIN title: a ruby set in a gold ring, with white feathers. It rises into place, and reduced motion shows it without the rise. Other games' big-win cards are unchanged.
+
 ## Feel lane
 
 ### Added
