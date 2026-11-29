@@ -16,8 +16,9 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 
 ## Open queue (the standing queue)
 
-- [ ] (promoted 2026-11-29) Gold round stepper buttons for the bet on the Gem Rush screen (`.machine-gem-rush .bet-stepper .step`): a gold disc with a dark sign, sized to the 44 px tap target. Check: `audit.cjs --ids slots` clean (the tap-target check), contrast clean, read at 390 px by eye.
+- [ ] (promoted 2026-11-29) A Blender-rendered coin stack for the BET cell (`tools/assets/gemrush-stack.py` to `assets/machine/coin-stack.webp`, shown beside the bet amount). Check: `check-sharpness.cjs --dpr=3 slots` clean, `unused-assets.cjs` 0 unmentioned, read at 390 px by eye.
 
+- [x] (done 2026-11-29: the bet stepper's + and − are gold discs with a dark sign on Gem Rush (`.machine-gem-rush .step`, `css/scene.css`); the sizes are unchanged (44 px on a phone, 34 px on desktop, `css/app.css`), so the tap target holds. Checks: `audit.cjs --ids slots` clean (the tap-target check); `check-contrast.cjs slots` clean; read at 390 px by eye (`stepper.png` in the scratchpad); `fingerprint.cjs --check` on `slots`, `gemhd`, `gem3d` matches; `gem-rush-machine.cjs` all pass.)
 - [x] (done 2026-11-29: the Turbo and Auto spins buttons on Gem Rush are gold pills with a dark label, the SPIN button's gold (`.machine-gem-rush .pm-btn` in `css/scene.css`; the shared `playmode.js` buttons keep their look in the other games). A pressed Turbo sinks in (`aria-pressed`). Checks: `check-contrast.cjs slots` clean (the dark label on the gold); `audit.cjs --ids slots` clean; read at 390 px by eye; `gem-rush-machine.cjs` all pass. The fingerprint for `slots` re-baselined (one line of `fingerprints.json`, intended: the buttons changed); `gemhd` and `gem3d` still match.)
 - [x] (done 2026-11-29: the Gem Rush Boost tile shows the framed picture too (`js/main.js`: `slotsboost` binds `lobby.artGemRush`, one line, as the base tile does; the BOOSTED badge is unchanged). Checks: `tile-art.cjs` clean at 390 and 320 px on `slotsboost` and `slots`; `tile-sharp.cjs` clean; the lobby fingerprint re-baselined (the tile changed on purpose; only the lobby entry moved); the lobby contrast and layout clean.)
 
@@ -440,8 +441,7 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 
 Goal: make Gem Rush (the first slot machine) more stunning, beautiful, realistic and fun, with Blender and GIMP. Refilled 2026-11-29 after the Boost tile, the stage glow and the sheen.
 
-1. A Blender-rendered coin stack for the BET cell (`tools/assets/gemrush-stack.py` to `assets/machine/coin-stack.webp`, shown beside the bet amount). Check: `check-sharpness.cjs --dpr=3 slots` clean, `unused-assets.cjs` 0 unmentioned, read at 390 px by eye.
-2. A gold rim on the paytable dialog's title for the Gem Rush paytable only (the `gem-paytable` class from the halo change, `css/scene.css`). Check: the Paytable read at 390 px by eye, `return-text.cjs --paytable` clean on slots, contrast clean.
+1. A gold rim on the paytable dialog's title for the Gem Rush paytable only (the `gem-paytable` class from the halo change, `css/scene.css`). Check: the Paytable read at 390 px by eye, `return-text.cjs --paytable` clean on slots, contrast clean.
 4. A soft gold speaker icon for the sound button on the Gem Rush screen (`assets/machine/sound-gold.webp`, Blender, 128 px, shown when sound is on). Check: `check-sharpness.cjs --dpr=3 slots` clean, `unused-assets.cjs` 0 unmentioned, the header read at 390 px by eye.
 
 
