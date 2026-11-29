@@ -421,6 +421,12 @@ server.listen(0, '127.0.0.1', async () => {
     check(crestAnim.includes('gr-crest-glint'), `the crest shimmers while its card is up (animation: ${crestAnim})`);
     const tapLine = await page.$eval('.bw.gem-tier .bw-amount', (x) => getComputedStyle(x, '::after').content).catch(() => 'none');
     check(/TAP TO CONTINUE/.test(tapLine), 'the Gem Rush big-win card says it can be tapped away');
+    // the card's title keeps one line at 320 px (round-ten item DA)
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.waitForTimeout(150);
+    const titleLines = await page.$eval('.bw.gem-tier .bw-title', (x) => { const lh = parseFloat(getComputedStyle(x).lineHeight) || parseFloat(getComputedStyle(x).fontSize); return Math.round(x.getBoundingClientRect().height / lh); }).catch(() => 0);
+    await page.setViewportSize({ width: 390, height: 844 });
+    check(titleLines === 1, `the Gem Rush card's title keeps one line at 320 px (${titleLines} line(s))`);
     // the card's rays take the win's colour (round-six item Y)
     const raysTone = await page.$eval('.bw.gem-tier .bw-rays', (x) => getComputedStyle(x).backgroundImage).catch(() => 'none');
     check(raysTone.includes('200, 150, 255'), 'the big-win card rays take the win colour');

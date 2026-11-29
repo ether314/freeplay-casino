@@ -645,6 +645,8 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: lin
 .stage.machine-gem-rush:has(.cabinet.auto-on)::after { opacity: 0.8; animation: gr-dust 9s linear infinite; }
 @keyframes gr-dust { from { background-position: 0 0, 35px 55px; } to { background-position: 70px 140px, 145px 165px; } }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush:has(.cabinet.auto-on)::after { animation: none; } }
+/* on the Gem Rush card the title keeps one line down to 320 px (art lane, round-ten item DA): a smaller minimum size on the tagged card only, so MEGA WIN does not wrap onto the ribbon */
+.bw.gem-tier .bw-title { font-size: clamp(38px, 13vw, 140px); }
 /* the big-win card's winged crest (art lane, video target 1): on a Gem Rush win the banner is tagged .gem-tier (js/games/slots.js), and the crest rises above the title. Reduced motion shows it without the rise. */
 .bw.gem-tier .bw-inner::after { content: ''; position: absolute; left: 50%; top: 0; width: clamp(110px, 36vw, 170px); aspect-ratio: 1; transform: translate(-50%, -62%); background: url('../assets/machine/crest-gem.webp') center / contain no-repeat; filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); z-index: 2; pointer-events: none; animation: gr-crest-in 0.6s cubic-bezier(.2, .9, .3, 1.2) both, gr-crest-glint 3s ease-in-out 0.6s infinite; }
 @keyframes gr-crest-glint { 0%, 100% { filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); } 50% { filter: drop-shadow(0 0 22px rgba(255, 236, 160, 0.9)) brightness(1.12); } }

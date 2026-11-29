@@ -1688,6 +1688,10 @@ When the Gem Rush paytable opens, its symbol rows rise into place one after anot
 
 While Auto spins runs on Gem Rush, a few gold specks drift slowly across the stage behind the cabinet. Reduced motion stops them.
 
+## Art lane: the Gem Rush big-win title stays on one line on the narrowest phones
+
+On a 320-pixel screen the MEGA WIN and BIG WIN title on the Gem Rush card stays on one line, so it no longer runs onto the ribbon. Other games are unchanged.
+
 ## Feel lane
 
 ### Added
