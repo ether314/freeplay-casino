@@ -328,6 +328,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 /* Boost's SPIN is copper (art lane, round-fifty-one item YD): its own pictures, at 1x and at 2.5 dppx */
 .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost.webp'); }
 @media (min-resolution: 2.5dppx) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-784.webp'); } }
+/* Boost's plaque shine is warm (art lane, round-fifty-five item BS): the same sweep (motion.css's gr-plaque-shine, which reduced motion stops with !important), in a warm cream in place of the base's white */
+.stage.machine-gem-rush.boost .plaque::after { background: linear-gradient(105deg, transparent 40%, rgba(255, 214, 184, 0.6) 50%, transparent 60%); }
 /* Boost's SPIN idle glow is copper (art lane, round-fifty-five item BR): its own keyframes, where app.css's idleglow is gold. The disabled SPIN and reduced motion stop it, as the base's do */
 @keyframes idleglow-boost { 0%, 100% { box-shadow: 0 7px 0 #6a3210, 0 12px 28px rgba(255, 150, 80, 0.35), inset 0 3px 0 rgba(255, 255, 255, 0.8), inset 0 -6px 12px rgba(140, 60, 20, 0.45); } 50% { box-shadow: 0 7px 0 #6a3210, 0 12px 44px rgba(255, 176, 110, 0.8), inset 0 3px 0 rgba(255, 255, 255, 0.8), inset 0 -6px 12px rgba(140, 60, 20, 0.45); } }
 .stage.machine-gem-rush.boost .btn-spin { animation: idleglow-boost 2.4s ease-in-out infinite; }
