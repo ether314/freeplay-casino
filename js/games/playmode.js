@@ -238,6 +238,7 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
       const st = store.getState();
       const roundsLeft = Math.max(0, st.roundCap - st.roundsToday);
       const endless = pick.spins === Infinity;
+      summary.classList.toggle('pm-summary-endless', endless); // set apart by a gold rule in the Gem Rush setup (round sixteen, JA)
       summary.textContent =
         (endless
           ? `At ${fmt(bet)} a spin, there is no spin limit: the run goes on until a stop below ends it. `

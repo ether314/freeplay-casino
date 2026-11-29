@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/games/playmode.js` (the setup summary toggles `pm-summary-endless` for an infinite run) and `css/scene.css` (the gold rule on that summary) | round-sixteen item JA (no blocked item) | see `git log -- js/games/playmode.js css/scene.css`
 2026-11-29 | art | `css/scene.css` (round fifteen, item IE: the Gem Rush Auto setup's Start button is larger on desktop, 900 px and up) | round-fifteen item IE (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (round fifteen, item ID: the TAP TO CONTINUE plate pulses once as the Gem Rush card appears) | round-fifteen item ID (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (round fifteen, item IB: the TOTAL BET figure steps down to 0.8 opacity while an Auto run is on) | round-fifteen item IB (no blocked item) | see `git log -- css/scene.css`
