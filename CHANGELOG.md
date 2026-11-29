@@ -51,6 +51,10 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (one rule: `text-wrap: balance` on `.bac-zone-odds`). The games lane's `css/baccarat.css` is unchanged.
 - **Checked:** at 390 px the odds now measure two lines (59 px and 33 px) where the second held only the "1". The phone review lap of six routes (Baccarat, Baccarat Boost, Horse Race Boost, Three Card Poker, Three Card Poker Boost, Sic Bo) found nothing else to change.
 
+## Art lane: the win coins turn over as they fly to the WIN counter
+
+Each coin that flies from the reels to the WIN counter now turns over once on the way, instead of flying as a still picture. Reduced motion keeps the still first frame. The change is in `js/games/slots.js`, logged in `docs/lanes/cross-lane.md`.
+
 ## Art lane: Gem Rush's side crystals are whole on desktop
 
 On a desktop-width screen the crystals that frame the Gem Rush cabinet were cut off by the edges of the stage. They now stand in the space beside the cabinet, smaller and complete, with their tips and highlights visible at 1024, 1280 and 1440 px. The phone screen is unchanged.

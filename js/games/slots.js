@@ -47,7 +47,11 @@ function flyCoins(rl, wins, target) {
     const cellH = r.height / 3;
     const x0 = r.left + r.width / 2 - 20;
     const y0 = r.top + cellH * row + cellH / 2 - 20;
-    const coin = h('img', { class: 'gr-coin', src: 'assets/machine/coin-gold.webp', alt: '', 'aria-hidden': 'true' }); // the Blender-rendered gold coin (tools/assets/gemrush-coin.py)
+    // the Blender-rendered gold coin turning over: eight frames in one strip (tools/assets/gemrush-coin-spin.py), stepped through during the flight
+    const coin = h('div', { class: 'gr-coin', 'aria-hidden': 'true' });
+    coin.style.backgroundImage = "url('assets/machine/coin-spin.webp')";
+    coin.style.backgroundSize = '800% 100%';
+    coin.style.backgroundRepeat = 'no-repeat';
     coin.style.left = `${x0}px`;
     coin.style.top = `${y0}px`;
     document.body.append(coin);
@@ -62,6 +66,8 @@ function flyCoins(rl, wins, target) {
       { duration: 820, delay: i * 70, easing: 'cubic-bezier(.35, 0, .4, 1)', fill: 'both' },
     );
     anim.onfinish = () => coin.remove();
+    // the strip turns over once in the flight (reduced motion keeps the first frame)
+    if (!reducedMotion()) coin.animate([{ backgroundPosition: '0% 50%' }, { backgroundPosition: '100% 50%' }], { duration: 820, delay: i * 70, easing: 'steps(7, end)', fill: 'both' });
     if (i < 4) setTimeout(() => sfx('coin'), 820 + i * 70); // the first four land with a ring
   });
 }
