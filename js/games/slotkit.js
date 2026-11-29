@@ -145,7 +145,7 @@ export function showWins(kit, rl, wins, { quiet = false, sound = null } = {}) {
  * The amount of each line win, as a small gold tag on the middle cell of its run (art lane, video target 3).
  * Tags that land on the same cell stack downward. A game calls this itself (Gem Rush does); the other games are unchanged.
  */
-export function labelWins(kit, rl, wins, money) {
+export function labelWins(kit, rl, wins, money, quiet = false) {
   const { center } = geometry(kit, rl);
   // one tag per middle cell: the sum of the wins through it, so a tag never reaches into the next row (round-thirty-six item FA).
   // A line through the cell makes the tag gold; a star win alone makes it teal (round-thirty-four item DE)
@@ -164,7 +164,7 @@ export function labelWins(kit, rl, wins, money) {
   for (const c of cells.values()) {
     const [x, y0] = center(c.reel, c.row);
     // the amount counts up from zero in 0.4 s under motion (round-twenty-nine item YD); reduced motion shows it at once
-    const tag = h('span', { class: c.line ? 'win-tag' : 'win-tag scatter', text: money(0), 'aria-label': `${c.line ? 'Line' : 'Star'} win, ${money(c.amount)}` }); // a screen reader hears the kind and the amount (round-thirty-nine item IF)
+    const tag = h('span', { class: c.line ? 'win-tag' : 'win-tag scatter', text: money(0), 'aria-label': quiet ? `Quiet win, ${money(c.amount)}` : `${c.line ? 'Line' : 'Star'} win, ${money(c.amount)}` }); // a screen reader hears the kind and the amount; a quiet return says so (round-thirty-nine IF, round-forty JA)
     countUp(tag, c.amount, 400);
     tag.style.left = `${x}px`;
     tag.style.top = `${y0}px`;
@@ -172,7 +172,7 @@ export function labelWins(kit, rl, wins, money) {
     // two or more wins through the cell: a "×N" badge; a star win of four or five: a "★N" badge (HF). Beside the tag, not in it, so the figure stays the sum (round-thirty-seven item GA)
     const badgeText = c.count >= 2 ? `×${c.count}` : c.stars >= 4 ? `★${c.stars}` : null;
     if (badgeText) {
-      const badge = h('span', { class: c.count >= 2 ? 'win-tag-x' : 'win-tag-x star', text: badgeText }); // a star count takes the teal of a star tag (round-thirty-nine item IB)
+      const badge = h('span', { class: c.count >= 2 ? 'win-tag-x' : 'win-tag-x star', text: badgeText, 'aria-label': c.count >= 2 ? `${c.count} wins through this cell` : `${c.stars} stars` }); // the badge says what it counts (round-forty JB) // a star count takes the teal of a star tag (round-thirty-nine item IB)
       const onLeft = c.reel >= 3; // the rightmost reels put the badge on the left, so it stays in the reel window (HE)
       badge.style.left = `${onLeft ? x - 46 : x + 46}px`;
       if (onLeft) badge.style.transform = 'translate(-100%, -50%)';

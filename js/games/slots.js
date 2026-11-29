@@ -193,7 +193,7 @@ export function mount(root, ctx) {
       store.payout(result.total);
       const quiet = isQuietWin(result.total, bet);
       showWins(kit, rl, result.wins, { quiet, sound: gemRush ? (w) => gemWinSound(w, result.total / bet) : sinIndex !== null ? (w) => sinSound(w, sinIndex) : null });
-      if (gemRush) labelWins(kit, rl, result.wins, fmt); // the amount of each line win, on its middle cell (the art lane's target 3)
+      if (gemRush) labelWins(kit, rl, result.wins, fmt, quiet); // the amount of each line win, on its middle cell (the art lane's target 3)
       if (gemRush && !quiet) {
         // the reel window takes a faint wash of the top line win's colour, which fades back (css/scene.css, .reels.wash)
         const top = result.wins.filter((w) => w.type === 'line').sort((a, b) => b.amount - a.amount)[0];

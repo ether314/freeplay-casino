@@ -764,6 +764,9 @@ server.listen(0, '127.0.0.1', async () => {
       // GA (round-thirty-seven item GA): two wins through one cell show a ×2 badge beside the tag, and the tag's figure stays the sum
       const badgeBB = await page.$$eval('.machine-gem-rush .win-tag-x', (els) => els.map((e) => e.textContent || ''));
       check(badgeBB.length === 1 && badgeBB[0] === '×2', `two wins through one cell show a ×2 badge beside the tag (${badgeBB.join(', ') || 'no badge'})`);
+      // JB (round-forty item JB): the badge says how many wins it counts
+      const badgeAria = await page.$eval('.machine-gem-rush .win-tag-x', (e) => e.getAttribute('aria-label') || '').catch(() => '');
+      check(badgeAria.includes('2 wins'), `the ×2 badge says how many wins it counts ("${badgeAria}")`);
       // HG (round-thirty-eight item HG): the badge pops once as it appears
       const badgePop = await page.$eval('.machine-gem-rush .win-tag-x', (e) => getComputedStyle(e).animationName).catch(() => 'none');
       check(badgePop === 'gr-badge-pop', `the ×2 badge pops once as it appears (animation: ${badgePop})`);
@@ -796,6 +799,9 @@ server.listen(0, '127.0.0.1', async () => {
       const returnedFig = amountOf((quietLineText.match(/Returned (\S+)/) || [])[1]);
       // HC (round-thirty-eight item HC): the quiet tag's amount is the figure the line under the reels names as returned
       check(quietTags.length === 1 && Math.abs(amountOf(quietTags[0]) - returnedFig) < 0.006, `a quiet win's tag matches the "Returned" figure under the reels (tag ${quietTags.join(', ')}; line "${quietLineText}")`);
+      // JA (round-forty item JA): a quiet tag says it is a quiet return
+      const quietAria = await page.$eval('.machine-gem-rush .win-tag', (e) => e.getAttribute('aria-label') || '').catch(() => '');
+      check(quietAria.startsWith('Quiet win, ₿'), `a quiet tag's label says it is a quiet return ("${quietAria}")`);
       check(quietTags.length > 0 && !glowing, `a quiet win tags its line with its amount (${quietTags.join(', ') || 'no tags'}) and the cabinet does not glow (glowing ${glowing})`);
     // CD (round-thirty-three item CD): the quiet win's tag is muted; with the cabinet's winning class on (a paying win), the same tag is not
     const quietFilter = await page.evaluate(() => { const cab = document.querySelector('.machine-gem-rush .cabinet'); const tg = document.querySelector('.machine-gem-rush .win-tag'); if (!cab || !tg) return null; const quiet = getComputedStyle(tg).filter; cab.classList.add('winning'); const paying = getComputedStyle(tg).filter; cab.classList.remove('winning'); return { quiet, paying }; });
@@ -928,6 +934,9 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForTimeout(1200);
       const quiet3dTags = await page.$$eval('.machine-gem-rush .scene3d .win-tag', (els) => els.map((e) => e.textContent || ''));
       const glowing3d = await page.evaluate(() => !!document.querySelector('.machine-gem-rush .cabinet.winning'));
+      // JC (round-forty item JC): the 3D quiet tag says it is a quiet return
+      const quiet3dAria = await page.$eval('.machine-gem-rush .scene3d .win-tag', (e) => e.getAttribute('aria-label') || '').catch(() => '');
+      check(quiet3dAria.startsWith('Quiet win, ₿'), `Gem Rush 3D's quiet tag says it is a quiet return ("${quiet3dAria}")`);
       check(quiet3dTags.length >= 1 && !glowing3d, `Gem Rush 3D tags a quiet win and does not glow (${quiet3dTags.join(', ') || 'no tags'}; glowing ${glowing3d})`);
       // EB (round-thirty-five item EB): the 3D quiet win names its return under the reels, as the flat machine does
       const quiet3dLine = await page.evaluate(() => document.querySelector('.machine-gem-rush .win-lines')?.textContent || '');

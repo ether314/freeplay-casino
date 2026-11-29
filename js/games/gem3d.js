@@ -292,7 +292,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
       }
       for (const c of cellTags.values()) {
         const v = new THREE.Vector3((c.reel - 2) * PITCH, rowY(c.row), FRONT_Z + 0.2).project(camera);
-        const tag = h('span', { class: c.line ? 'win-tag' : 'win-tag scatter', text: fmt(0), 'aria-label': `${c.line ? 'Line' : 'Star'} win, ${fmt(c.amount)}` }); // as on the flat machine (round-thirty-nine item IH)
+        const tag = h('span', { class: c.line ? 'win-tag' : 'win-tag scatter', text: fmt(0), 'aria-label': quiet ? `Quiet win, ${fmt(c.amount)}` : `${c.line ? 'Line' : 'Star'} win, ${fmt(c.amount)}` }); // as on the flat machine (round-thirty-nine IH, round-forty JC)
         tag.style.left = `${((v.x + 1) / 2) * sceneEl.clientWidth}px`;
         tag.style.top = `${((1 - v.y) / 2) * sceneEl.clientHeight}px`;
         sceneEl.append(tag);
