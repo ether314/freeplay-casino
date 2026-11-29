@@ -26,6 +26,22 @@ empty, run the audit and the screenshot review loop and add what they find.
   owner asked for the contact numbers to go.
 - The README and CHANGELOG still say "play money" (they are documentation, not the UI). Left as they are.
 
+## Decisions made by the lane (2026-11-29: the open questions the maintenance session listed)
+
+- **Phone crystal tips** (`docs/lanes/art.md` line 72, `art-done.md` line 538): no change. This keeps the art lane's 2026-11-28 decision,
+  which the UI lane now confirms. On a 390 px phone the cabinet and the controls cover the stage; the crystals sit behind the cabinet.
+  Rejected: moving the crystals into the 60 px band under the cabinet, where the tagline sits (it would cut the tagline's contrast), and a
+  phone layout that shows the backdrop around the controls (a layout change on every phone screen for a backdrop). Reopen only if the
+  phone layout changes for another reason.
+- **Lobby hero at 390 px** (`REVIEW.md`): no change. The hero keeps its 358 by 243 px card and its 142 by 81 px canvas, so the games stay
+  high on the phone. Rejected: a taller hero, which moves the welcome text down and pushes the first tile row below the fold, on the screen
+  whose job is the games. The owner can ask for it again with the measurement that shows the first row's new position.
+- **Chuck-a-luck dice** (`REVIEW.md`, "drawn or text glyphs"): resolved by the rendered dice (`bbc9a520` and `adf39a90`). The play dice are
+  images from `assets/dice/` on every device, so the font no longer draws them. Rejected: an SVG die, which the lobby used before the
+  rendered die replaced it as too flat. Checked on the play screen in the next lap (pending in this section until then).
+- **Blurbs at three or more lines at 1280 px** (section 21 item 1) and **Gem Breaker and Pachinko scroll after Launch or a drop**
+  (`REVIEW.md`): pending a measurement and a browser reproduction, recorded below when they are decided.
+
 ## Standing work (take the first item that is not blocked; add new items as they turn up)
 
 1. **Audit after every merge that touches `css/`, `js/games/` or `js/lobby.js`:** `node tools/ui/audit.cjs`. Fix every
