@@ -5,9 +5,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 ## Art lane: the dice are rendered in Blender
 
-- **Rendered die**: each face is a gold-edged ivory die with violet gem pips, modelled and lit in Blender (`tools/assets/die.py`, bpy), rendered to six 384 px pictures in `assets/dice/die-1.png` to `die-6.png` (about 540 KB in all).
+- **Rendered die**: each face is a gold-edged ivory die with violet gem pips, modelled and lit in Blender (`tools/assets/die.py`, bpy). It renders two 384 px pictures of each value: `assets/dice/die-1.png` to `die-6.png` (the three-quarter view, for the tiles) and `assets/dice/face-1.png` to `face-6.png` (the head-on top face, for the play screens; about 1.2 MB in all).
 - **Lobby tiles**: each tile whose art is dice (Dice Roll, Two Dice Total, Sic Bo and the others that use the lobby die helper) shows the rendered dice in place of the flat SVG pips.
-- **Play screens**: the rolled dice show the rendered face. `js/dice-faces.js` swaps each die glyph (⚀ to ⚅) in a `.ck-die` box for its picture, and it watches the page, so a roll that sets the glyph again is swapped too. The games themselves are unchanged.
+- **Play screens**: the rolled dice show the head-on top face, so only the rolled value shows. (The first version showed the top and the front of a die together, so two values were visible on one die; the head-on face fixes that.) `js/dice-faces.js` swaps each die glyph (⚀ to ⚅) in a `.ck-die` box for its picture, and it watches the page, so a roll that sets the glyph again is swapped too. The games themselves are unchanged.
 - **Not changed**: Craps keeps its own pip grid (the craps lobby art and the craps table), and the play dice keep their box size (60 px at phone width, from the existing rule in `css/app.css`).
 - **Checked**: the lobby and Two Dice Total and Chuck-a-luck were loaded in a browser at 390 px with no page errors, the faces loaded at 384 px, and a roll updated both dice. The smoke test and the layout audit are run before the push.
 - **Not checked**: how the dice look on a real phone (a person-only check), and the reduced-motion behaviour (the dice do not animate in the face swap).
