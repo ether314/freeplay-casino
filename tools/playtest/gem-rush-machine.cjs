@@ -1528,6 +1528,15 @@ server.listen(0, '127.0.0.1', async () => {
       return { ...plain, star };
     });
     check(!!lineQX && lineQX.shadow.includes('rgba(255, 170, 110, 0.75)') && lineQX.colour === 'rgb(255, 197, 138)' && lineQX.star === 'rgb(120, 240, 255)', `Gem Rush Boost's win line is copper-rimmed, and a star win's text stays teal (rim ${String(lineQX?.shadow).slice(0, 60)}; text ${lineQX?.colour}; star ${lineQX?.star})`);
+    // QY (round-fifty-two item QY): Boost's bulbs are copper; a closing flash and a win of stars alone keep their own filter
+    const bulbsQY = await page.evaluate(() => {
+      const c = document.querySelector('.stage.machine-gem-rush.boost .cabinet'); const f = c?.querySelector('.frame'); if (!c || !f) return null;
+      c.classList.remove('closing', 'star-win', 'crown-win'); const plain = getComputedStyle(f, '::before').filter; const img = getComputedStyle(f, '::before').backgroundImage;
+      c.classList.add('closing'); const closing = getComputedStyle(f, '::before').filter; c.classList.remove('closing');
+      c.classList.add('star-win'); const star = getComputedStyle(f, '::before').filter; c.classList.remove('star-win');
+      return { plain, img, closing, star };
+    });
+    check(!!bulbsQY && bulbsQY.img.includes('bulb-ring-boost') && bulbsQY.plain.includes('rgb(255, 154, 74)') && bulbsQY.closing.includes('brightness(1.35)') && bulbsQY.star.includes('hue-rotate(150deg)'), `Gem Rush Boost's bulbs are copper, a closing flash keeps its brightness, and a star win's bulbs stay teal (picture ${String(bulbsQY?.img).slice(-40)}; closing ${String(bulbsQY?.closing).slice(0, 40)}; star ${String(bulbsQY?.star).slice(0, 40)})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -1543,6 +1552,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!figBaseYE && figBaseYE.includes('rgb(255, 248, 226)') && !figBaseYE.includes('rgb(255, 197, 138)'), `the base WIN figure keeps its gold (background ${String(figBaseYE).slice(0, 70)})`);
     const pillBaseYF = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .pm-btn'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!pillBaseYF && pillBaseYF.includes('rgb(255, 243, 176)') && !pillBaseYF.includes('rgb(255, 217, 184)'), `the base pills keep their gold (background ${String(pillBaseYF).slice(0, 60)})`);
+    const bulbsBaseQY = await page.evaluate(() => { const f = document.querySelector('.stage.machine-gem-rush .cabinet .frame'); return f ? getComputedStyle(f, '::before').filter : null; });
+    check(!!bulbsBaseQY && bulbsBaseQY.includes('255, 216, 74') && !bulbsBaseQY.includes('hue-rotate'), `the base bulbs keep their gold glow (filter ${String(bulbsBaseQY).slice(0, 70)})`);
     const lineBaseQX = await page.evaluate(() => { const w = document.querySelector('.stage.machine-gem-rush .win-lines'); return w ? getComputedStyle(w).boxShadow : null; });
     check(!!lineBaseQX && lineBaseQX.includes('rgba(255, 214, 90, 0.7)') && !lineBaseQX.includes('rgba(255, 170, 110'), `the base win line keeps its gold rim (box-shadow ${String(lineBaseQX).slice(0, 60)})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
