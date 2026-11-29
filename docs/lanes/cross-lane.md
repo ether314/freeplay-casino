@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/games/slotkit.js` and `js/games/gem3d.js` (the wins through one middle cell make one tag, their sum, instead of stacked tags) | round-thirty-six item FA (no blocked item) | see `git log -- js/games/slotkit.js`
 2026-11-29 | art | `js/games/slotkit.js` and `js/games/gem3d.js` (the stacked tags step 20 px, not 16, so a tag does not overlap the next; the bottom row stacks up) | round-thirty-five item EA (no blocked item) | see `git log -- js/games/slotkit.js`
 2026-11-29 | art | `css/scene.css` (a scatter win's star cells glow teal: `.machine-gem-rush .strip img.win[data-sym="star"]`) | round-thirty-five item EC (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/games/gem3d.js` (a scatter-only win's 3D glow is teal, `0x78f0ff`) | round-thirty-five item ED (no blocked item) | see `git log -- js/games/gem3d.js`
