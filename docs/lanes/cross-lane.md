@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/scene.css` (`.art.art-boost img[src*="tile-gem-rush"]` takes its own shimmer, `gr-tile-shimmer-boost`, in place of the `!important` filter that stopped the shimmer; the static filter stays `!important` under reduced motion) | round-fifty-five item BQ (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.modal:has(.paytable.gem-paytable.gem-boost) h2` takes a copper glow and its own entry keyframes, `gr-title-light-boost`) | round-fifty-four item VD (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .cabinet.big-win…pile-s/pile-m` and the plain big-win heap take the copper heap pictures, `coin-pile-boost.webp`, `coin-pile-s-boost.webp`, `coin-pile-m-boost.webp`; each excludes `.star-win`) | round-fifty-four item VA (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/games/slots.js` (the paytable body gets the class `gem-boost` when the title is `GEM RUSH BOOST`, one line, so Boost's paytable gems can take an amber halo) and `css/scene.css` (`.paytable.gem-paytable.gem-boost img`) | round-fifty-three item UZ (no blocked item) | see `git log -- js/games/slots.js`
