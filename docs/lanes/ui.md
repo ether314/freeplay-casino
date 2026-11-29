@@ -1502,7 +1502,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 1. **Review lap at 390 px from `rouletteboost`.** Check: `shots --after rouletteboost --count 6 --widths 390 --out <scratchpad>/lap442`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, value past its tile, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap`, and a Range measure of stat values are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit.cjs gap` once (it is not part of `all`).
-3. **The full `audit all` and the `gap` audit are not in this block.** Their last run is item 3 of Laps backlog 194 (done 2026-11-29); the next run is item 3 of Laps backlog 197 of the next cycle, after laps 200.
+3. **The full `audit all` is due now, after items 1 and 2.** Run `node tools/ui/audit.cjs all --report <scratchpad>/all197.txt` in the background with one `.git/lane-waiting` wait, and record it in this block and the log. `gap` runs in item 2, so it is not run again here. The full audit is then due after laps 200.
 
 ## Laps backlog 196 (2026-11-29: the laps continue from `newhighboost`, the cursor the last desktop lap printed; take them in order)
 
