@@ -1633,6 +1633,11 @@ server.listen(0, '127.0.0.1', async () => {
     const popCalm = await page.evaluate(() => { const c = document.querySelector('.stage.machine-gem-rush.boost .cabinet'); const f = c?.querySelector('.hud-cell.win .win-amount'); if (!c || !f) return null; c.classList.add('winning'); const n = getComputedStyle(f).animationName; c.classList.remove('winning'); return n; });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     check(popCalm === 'none', `under reduced motion the WIN figure does not pop (animation ${popCalm})`);
+    // NH (round-fifty-eight item NH): a bet step makes the TOTAL BET figure glow once (the .bumped class from slots.js)
+    await page.locator('button.step[aria-label="Raise bet"]').first().click();
+    const betNH = await page.evaluate(() => getComputedStyle(document.querySelector('.hud-cell.bet .bet-amount')).animationName);
+    await page.locator('button.step[aria-label="Lower bet"]').first().click();
+    check(betNH === 'gr-bet-glow', `a bet step makes the TOTAL BET figure glow (animation ${betNH})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
