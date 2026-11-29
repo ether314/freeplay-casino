@@ -52,7 +52,7 @@ const repeat = () => s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s
  *   ready()         optional: false while a 3D scene is still loading
  * Returns { el, attach, press, busy, refresh, isAuto, finish, destroy }.
  */
-export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => true }) {
+export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => true, keepLine = 'On average the machine still keeps about 7%.' }) {
   let run = null; // the active auto run
   let dead = false;
   let isBusy = false;
@@ -237,7 +237,7 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
         `At ${fmt(bet)} a spin, ${pick.spins} spins put up to ${fmt(bet * pick.spins)} through the machine. ` +
         `You cannot lose more than ${fmt(pick.loss)} in this run: it stops before any spin that could pass that. ` +
         (pick.spins > roundsLeft ? `Your daily limit stops it sooner (${roundsLeft} rounds left today). ` : '') +
-        'On average the machine still keeps about 7%.';
+        keepLine;
     };
     const group = (label, values, key, show) => {
       const btns = values.map((v) => h('button', { type: 'button', class: 'pm-opt', text: show(v), onclick: () => { pick[key] = v; sync(); } }));

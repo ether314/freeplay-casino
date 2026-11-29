@@ -4,7 +4,7 @@ import { h, fmt, modal, countUp, reducedMotion, isModalOpen, toast } from '../ui
 import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { randInt } from '../rng.js';
 import { sfx } from '../audio.js';
-import { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, PAYTABLE, SCATTER_PAY, LINES, WILD } from './slots-math.js';
+import { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, PAYTABLE, SCATTER_PAY, LINES, WILD, GEM_PAYTABLE, GEM_SCATTER_PAY } from './slots-math.js';
 import { createReels, buildStage, clearWins, showWins, labelWins } from './slotkit.js';
 import { createPlayControls, pace, isQuietWin, quietLine } from './playmode.js';
 
@@ -89,9 +89,10 @@ const sinSound = (wins, idx) => {
   else sfx(wins.some((w) => w.type === 'line' && w.symbol === 'crown') ? 'bonus' : 'win', wins.length);
 };
 export function mount(root, ctx) {
-  const pay = ctx.pay ?? PAYTABLE; // the boosted variant passes its own paytable
-  const scatterPay = ctx.scatterPay ?? SCATTER_PAY;
   const title = ctx.title ?? 'GEM RUSH';
+  // Gem Rush returns 101% (GEM_PAYTABLE); the boosted variant passes its own paytable (102%); the other default machines keep 99%
+  const pay = ctx.pay ?? (title === 'GEM RUSH' ? GEM_PAYTABLE : PAYTABLE);
+  const scatterPay = ctx.scatterPay ?? (title === 'GEM RUSH' ? GEM_SCATTER_PAY : SCATTER_PAY);
   const labels = ctx.labels ?? LABEL;
   const files = ctx.files ?? {};
   const dir = ctx.assetDir ?? 'assets/symbols';
@@ -128,7 +129,9 @@ export function mount(root, ctx) {
     }
   }
 
-  const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx] });
+  // the Auto spins note says what the machine keeps: Gem Rush pays back more than it takes (101%), so the note says so
+  const keepLine = pay === GEM_PAYTABLE ? 'On average the machine pays back about ₿101 for every ₿100 you put through it.' : pay !== PAYTABLE ? 'On average the machine pays back about ₿102 for every ₿100 you put through it.' : undefined;
+  const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx], keepLine });
   const kit = buildStage({ theme: ctx.theme ?? 'gem', title, tagline: ctx.tagline ?? 'Match 3 or more from the left on any of 10 lines.', reelsEl: rl.reelsEl, winEl, betEl, spinBtn, bump: setBet, store, tools: controls.el });
   if (gemRush) {
     kit.stage.classList.add('machine-gem-rush');
@@ -272,8 +275,10 @@ export function mount(root, ctx) {
         h('p', { class: 'muted', text: `Star pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${scatterPay[3]}, 4 → ×${scatterPay[4]}, 5 → ×${scatterPay[5]}.` }),
         h('p', { class: 'honest', text: pay === PAYTABLE
           ? 'Long-run return is 99%: on average the machine keeps about ₿1 of every ₿100 wagered. Any single session swings far from that, and the more you play, the closer you get to it.'
-          // the boosted variant passes its own paytable, which returns 102% (slots-math.js: scaled by 1.02 / 0.99)
-          : 'Long-run return is 102%: on average the machine pays back ₿102 for every ₿100 wagered. Any single session swings far from that, and the more you play, the closer you get to it.' }),
+          : pay === GEM_PAYTABLE
+            ? 'Long-run return is 101%: on average the machine pays back ₿101 for every ₿100 wagered. Any single session swings far from that, and the more you play, the closer you get to it.'
+            // the boosted variant passes its own paytable, which returns 102% (slots-math.js: scaled by 1.02 / 0.99)
+            : 'Long-run return is 102%: on average the machine pays back ₿102 for every ₿100 wagered. Any single session swings far from that, and the more you play, the closer you get to it.' }),
       ),
       actions: [{ label: 'Close', value: true, primary: true }],
     });

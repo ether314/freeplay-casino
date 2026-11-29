@@ -1708,6 +1708,10 @@ On a phone 360 pixels wide or narrower, the Gem Rush paytable shows its symbol p
 
 On a phone 360 pixels wide or narrower, the symbols on the right-hand Gem Rush reel sit clear of the gold frame, so none is cut by its edge. Wider phones are unchanged.
 
+## Games lane: Gem Rush pays back 101%
+
+At the owner's request, the Gem Rush machines return 101% on average (was 99%): the slot, Gem Rush 3D and Gem Rush 3D HD. Every payout is the old paytable scaled by 1.01/0.99 and rounded to the cent, with the crown five-of-a-kind solved so the exact return is 101.0000% (`node tools/simulate-slots-exact.mjs`). The paytable and the return copy say 101%. Gem Rush Boost stays at 102%; Pretty Girls, Seven Sins and Vault Rush keep the default 99% paytable. The Auto spins note says the machine pays back about ₿101 for every ₿100 on Gem Rush.
+
 ## Feel lane
 
 ### Added

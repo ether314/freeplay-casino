@@ -22,9 +22,9 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Game | Rules | Honest long-run return |
 |---|---|---|
 | Gem Rush Boost (player-favored) | Gem Rush on a boosted paytable: every payout scaled by 1.02/0.99, so the house pays back more than it takes | 102.0000% exact (`node tools/simulate-slots-exact.mjs`) |
-| Pretty Girls | Slot machine with illustrated heroines (mage, archer, explorer, chef, astronaut, musician, painter), a queen wild and a star scatter | 99.0000% (same paytable as Gem Rush; exact, `node tools/simulate-slots-exact.mjs`) |
-| Seven Deadly Sins (7 machines) | Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust: one slot machine each, sharing nine symbols (a halo wild, a star scatter) | 99.0000% each (same paytable as Gem Rush; exact, `node tools/simulate-slots-exact.mjs`) |
-| Gem Rush 3D HD | Gem Rush 3D with five of its symbols rendered from Blender models (tools/assets/): ruby, topaz, amethyst, emerald and diamond. Same math as Gem Rush 3D | 99.0000% (same paytable; exact, `node tools/simulate-slots-exact.mjs`) |
+| Pretty Girls | Slot machine with illustrated heroines (mage, archer, explorer, chef, astronaut, musician, painter), a queen wild and a star scatter | 99.0000% (the default paytable, not Gem Rush's; exact, `node tools/simulate-slots-exact.mjs`) |
+| Seven Deadly Sins (7 machines) | Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust: one slot machine each, sharing nine symbols (a halo wild, a star scatter) | 99.0000% each (the default paytable, not Gem Rush's; exact, `node tools/simulate-slots-exact.mjs`) |
+| Gem Rush 3D HD | Gem Rush 3D with five of its symbols rendered from Blender models (tools/assets/): ruby, topaz, amethyst, emerald and diamond. Same math as Gem Rush 3D | 101.0000% (the Gem Rush paytable; exact, `node tools/simulate-slots-exact.mjs`) |
 | Horse Race | Back one of six horses; each has a one-in-six chance and a win returns 5.76 times the stake | 96.0000% exact (`node tools/simulate-horses.mjs`) |
 | Horse Race Boost (player-favored) | Horse Race at 102%: a win returns 6.12 times the stake (back one of six horses, one in six) | 102.0000% exact (`node tools/simulate-horses.mjs`) |
 | Three Card Poker | Ante, then play (a second bet equal to the ante) or fold. Dealer needs Queen high or better; the ante pays 1 to 1 if the dealer does not qualify. An ante bonus pays on your hand either way: straight flush 5 to 1, three of a kind 4 to 1, straight 1 to 1. Suggested play: Queen-6-4 or better | 97.9853% exact with the suggested play and the ante bonus (`node tools/simulate-tcp.mjs`) |
@@ -39,7 +39,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Chuck-a-luck Boost (player-favored) | Chuck-a-luck with two matches paying 2.88:1 and three matches 11.12:1 (one match stays 1:1) | 102.0000% exact (`node tools/simulate-chuck.mjs`, enumerates all 216 rolls) |
 | Dragon Tiger | One card to the Dragon and one to the Tiger; higher card wins, ties return half the stake | 96.15% (exact, `node tools/simulate-dragon.mjs`) |
 | Dragon Tiger Boost (player-favored) | Dragon Tiger at the closest two-decimal pay to 102%: the higher card pays 1.13:1, a tie returns half the stake | 102.1538% (`node tools/simulate-dragon.mjs`, exact over the 13 ranks) |
-| Gem Rush (slots) | 5 reels, 10 paylines, crown wild, star scatter. Flat version, plus **Gem Rush 3D** on real 3D drum reels | 99.0000% exact (`node tools/simulate-slots-exact.mjs`, enumerates all 79 million reel stops) |
+| Gem Rush (slots) | 5 reels, 10 paylines, crown wild, star scatter. Flat version, plus **Gem Rush 3D** on real 3D drum reels | 101.0000% exact (`node tools/simulate-slots-exact.mjs`, enumerates all 79 million reel stops; the paytable scaled by 1.01/0.99 from the old 99%) |
 | Vault Rush Boost (player-favored) | Vault Rush 3D on a boosted paytable and coin scale (coins and the grand prize × 1.0314): lines 69.5617%, Hold & Win 32.5263% | 102.0880% exact (`node tools/simulate-holdwin.mjs`) |
 | Vault Rush (Hold & Win) | 3D drum reels, same lines, plus bonus coins: 6+ start respins, 3 respins reset by each new coin, MINI/MINOR/MAJOR coins, GRAND for a full grid | 99.0499% exact (lines 67.5139%, Hold & Win 31.5361%, `node tools/simulate-holdwin.mjs`) |
 | Blackjack | 3D table: 6 decks, dealer stands on all 17s, 3:2, double any two cards, no split yet; each hand from a fresh six-deck shoe | 99.0993% under the suggested chart (exact, `node tools/simulate-blackjack.mjs`) |
@@ -276,7 +276,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Edge Walk | A counter starts at 0 and moves one step on each fair flip, up on heads and down on tails. The walk ends at the first edge reached, +2 or -4. Pick the edge it reaches first. The chances are 2 in 3 for +2 and 1 in 3 for -4 | 96.0000% if it reaches +2 first (returns 1.44 times the stake), 96.0000% if it reaches -4 first (returns 2.88 times the stake) (exact, `node tools/simulate-edgewalk.mjs`) |
 | Edge Walk Boost (player-favored) | The same walk with each pick paying exactly 102%: +2 first returns 1.53 times the stake, -4 first returns 3.06 times | 102.0000% for each pick (exact, `node tools/simulate-edgewalk.mjs`) |
 | Six Symbols | Pick one of six symbols; roll three dice. Each die showing your symbol pays 1.08:1 on your stake, with the stake back as well; no match loses | 96.1296% exact (`node tools/simulate-symbols.mjs`, enumerates all 216 rolls) |
-| Gem Rush 3D | The Gem Rush math on real 3D drum reels; same paytable as Gem Rush | 99.0000% (same paytable as Gem Rush, `node tools/simulate-slots-exact.mjs`) |
+| Gem Rush 3D | The Gem Rush math on real 3D drum reels; same paytable as Gem Rush | 101.0000% (the Gem Rush paytable, `node tools/simulate-slots-exact.mjs`) |
 | Bingo | Free play: a 5x5 card and 75 balls; no prizes | No return: free play. The rules are checked by `node tools/check-bingo.mjs` |
 | Coin Pusher | Free play: coins dropped onto a sliding plate; the count is for fun | No return: free play |
 | Gem Breaker | Free play: a breakout game; no tokens are staked | No return: free play |
