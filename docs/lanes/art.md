@@ -19,6 +19,7 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 Each run takes the first open item, ships it with its check, and ticks it here. Keep at least three open items: when
 there are fewer, add concrete ones before starting work.
 
+- [ ] Gem Rush desktop stage: the crystal clusters are cut off at both stage edges at 1280 px (the pink and the red tips run into the border). Re-render `stage-gem` (`tools/assets/gemrush-stage.py`) with the clusters moved inward so every tip is whole at 1024, 1280 and 1440 px. Check: screenshots at those widths show whole crystals on `slots`, `gemhd` and `gem3d`; `unused-assets.cjs`, `check-sharpness.cjs`, the contrast check on those routes, and the fingerprint review.
 - [x] (done 2026-11-28, applied by the art lane itself under "Blocked items: resolve them yourself": `python3 tools/assets/lazy-games.py --apply` made 264 game imports load on first visit, 1 stays static (vaultrush). First load, `weight.cjs` at 390 px: Dice 701 to 236 KB, blackjack 1,123 to 667, gem3d 1,121 to 661, slots 1,188 to 698, vaultrush 1,592 to 1,135, gemhd 1,575 to 1,116, lobby 1,477 to 1,010 (1,071 at 3x). `paint.cjs`, fast3g: Dice on screen 2,615 ms (8,175 ms before, per the script's own measurement), lobby 2,508 ms. Budgets in `check-all.cjs` lowered to about 10% over the new figures (lobby 1,120; vaultrush 1,250; gemhd 1,230; gem3d 730; blackjack 740; dice 260; slots 770; lobby at 3x 1,180). Smoke: a spread of 18 routes, then the whole lobby (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`: 281 routes, no errors); click counts match the static build. The fingerprint check moved the same 23 routes on the static build and the lazy one, so lazy loading moves no layout. Logged in `docs/lanes/cross-lane.md`.) After lazy loading lands: re-run `weight.cjs` and `paint.cjs`, lower the budgets, re-baseline, note before and after.
 - [x] (done 2026-11-28: the 21 routes moved because of other lanes' intended changes, read from `git log` since `27bb7a11`: the lit cream reel tiles on every reel screen (Nudge Reels, Triple Seven, the reel screens: `b49ff6aa`, `7609b1a1`, `4d08fff7`), the Sum to Ten, Six Again and Edge Walk prompt 10 px lower (`05196ab4`), and the new stat lines and counters on Arcade, High Striker and Progress. A contact sheet of all 21 at 390 px (scratchpad) shows each rendering correctly. Re-baselined with `fingerprint.cjs --update` for those 21 only; `--check` then matches all 284 routes.) The fingerprint note's 21 moved routes: causes found, re-baselined.
   If nothing has changed in `js/main.js` by the time this item comes up, re-measure and take the next open item instead of waiting.
@@ -368,6 +369,8 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 
 - Standing fingerprint check (2026-11-29): the lobby moved (picture 6.4%, one block 29%, height +19 px). Cause: the lobby's "Today's feature" game rotates by date (on 11-29 it is Top Die Boost); the baseline was taken on 11-28, so the move is expected. Looked at the lobby at 390 px: the hero, the daily-tokens card and the progress card are correct. Re-baselined the lobby only (one entry, stable over two runs). No new game ids since the nudge review, so no tile to read.
 
+- Harness (2026-11-29, shared tooling, the owner: the session keeps working toward the goal and never idles). Removed my earlier idle marker (`tools/lane/idle.cjs`, `tools/lane/continue-hook.sh`, the UserPromptSubmit hook) and the Stop hook's loop cap: they let a lane stop when its queue was empty. A lane now never runs out of work: `docs/lanes/README.md` has a "Never idle" rule (take the first Vision item, or write at least five from the lane goal, put it in the queue with its check, start it), and the hook's instruction says so. Rejected: a longer or smarter cap, because any cap stops a lane that has work or loops one that has none; the fix is to always have work.
+
 ## Paused (2026-11-25, by the owner: pause, merge to main)
 
 - Stopped at 2026-11-25T03:18:20Z: `.claude/USAGE-PAUSE` written with no usage limit (`limit: none`) and `reset: unknown`, so it holds until it is removed. Nothing is in flight. Next, when the owner removes the file: the standing newest-game tile review (no new ids since `f43766fc` as of this pause), the lazy-loading item (waits on `lazy-games.py` being applied), the Pick a Box `.pb-box` rule (waits on a stylesheet the art lane does not own), the phone crystal tips (waits on the ui lane's layout decision), and the person checks in `REVIEW.md`.
@@ -406,6 +409,18 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 - In flight: nothing. The merge with `main` is committed; the ship step had not yet run.
 
 - Scratch Card foil texture (2026-11-25): the foil is a flat cream `div.sc-foil` (`js/games/scratch.js` line 59), styled in CSS that is not the art lane's (`css/scratch.css`, the same stylesheet as Pick a Box). A foil picture (a silver or gold scratch texture) would be an asset in `assets/`, applied by one line in that stylesheet. What would unblock it: the ui or games lane names the foil rule to change, or lets the art lane add `background-image: url(assets/scratch-foil.webp)` to `.sc-foil`. The asset would fail `unused-assets.cjs` until then, so it is not drawn yet.
+
+## Vision (ideas for the goal that are not yet in the queue; take the first when the queue has no unblocked item)
+
+Goal: make Gem Rush (the first slot machine) more stunning, beautiful, realistic and fun, with Blender and GIMP. Written 2026-11-29 from Gem Rush at 1280 and 390 px.
+
+1. A rendered cabinet base: the cabinet floats; give it a plinth and a soft floor reflection (`tools/assets/gemrush-base.py` to `assets/machine/cabinet-base.webp`, one rule in `css/scene.css`). Check: 390 and 1280 px by eye, layout audit clean, no sideways scroll.
+2. A BIG WIN banner: gold 3D lettering on a ribbon over the reels for two seconds on a big win (`assets/machine/bigwin-banner.webp`, a hook in `js/games/slots.js`). Check: `gem-rush-machine.cjs` forces a big win and sees it; reduced motion respected; contrast audit.
+3. Spinning coins: a 12-frame Blender coin turn replaces the single coin picture in the coin flight (`assets/machine/coin-spin.webp`, `flyCoins` in `js/games/slots.js`). Check: the machine check sees the sprite sheet used; sharpness at 3x.
+4. Contact shadows: a soft shadow under each gem on the reel velvet, baked into the 288 px sprites. Check: `reel-sharp.cjs`, a fingerprint review of the Gem Rush routes.
+5. The Gem Rush lobby tile as a 3D hero: the crown and diamond in the cabinet frame, rendered, sharp at 3x. Check: `tile-sharp.cjs` at 3x, `tile-art.cjs` clean.
+6. The Paytable's gems at 2x with halos, so the dialog matches the reels. Check: the dialog contrast check and the Paytable dialog by eye at 390 px.
+7. A coin pile at the foot of the cabinet that grows with the session's wins (art: three pile pictures; a hook in `js/games/slots.js`). Check: a win sequence in the machine check shows the pile step up.
 
 ## Blocked (2026-11-24)
 

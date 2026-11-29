@@ -10,17 +10,6 @@
           }
         ]
       }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/tools/lane/continue-hook.sh\"",
-            "timeout": 5
-          }
-        ]
-      }
     ]
   }
 }
