@@ -1676,6 +1676,10 @@ While Auto spins runs on Gem Rush, a small gold padlock sits after the TOTAL BET
 
 On Gem Rush the gold sheen across the SPIN button fades while a spin is running, so the button reads as not ready, and brightens again when it is ready.
 
+## Art lane: the Gem Rush reel window has a faint vignette on desktop
+
+On a wide screen the Gem Rush reel window's edges are a little darker than its centre, so the reels read as lit from the middle. Phones are unchanged.
+
 ## Feel lane
 
 ### Added

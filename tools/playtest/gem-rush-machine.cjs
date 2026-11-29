@@ -432,6 +432,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(200);
     const plateEdge = await page.$eval('.machine-gem-rush .plaque', (x) => getComputedStyle(x).outlineWidth).catch(() => 'none');
     check(plateEdge === '1px', `the title plate has a fine gold edge on desktop (outline ${plateEdge})`);
+    // the reel window has a faint inner vignette on desktop (round-eight item BD)
+    const vignette = await page.$eval('.machine-gem-rush .reels', (x) => getComputedStyle(x).boxShadow).catch(() => 'none');
+    check(vignette.includes('inset') && vignette.includes('90px'), 'the reel window has an inner vignette on desktop');
     await page.setViewportSize({ width: 390, height: 844 });
     // the Turbo bolt flickers while Turbo is on (round-five item P)
     const boltAnim = await page.evaluate(() => { const b = document.querySelector('.machine-gem-rush .pm-turbo'); if (!b) return 'none'; b.setAttribute('aria-pressed', 'true'); const n = getComputedStyle(b.querySelector('svg')).animationName; b.setAttribute('aria-pressed', 'false'); return n; });
