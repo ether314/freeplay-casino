@@ -154,9 +154,10 @@ export function labelWins(kit, rl, wins, money) {
     if ((w.type !== 'line' && w.type !== 'scatter') || !w.cells?.length) continue;
     const [reel, row] = w.cells[Math.floor((w.cells.length - 1) / 2)];
     const key = reel * 3 + row;
-    const c = cells.get(key) ?? { reel, row, amount: 0, line: false, count: 0 };
+    const c = cells.get(key) ?? { reel, row, amount: 0, line: false, count: 0, stars: 0 };
     c.amount += w.amount;
     c.count += 1;
+    if (w.type === 'scatter') c.stars = w.cells.length; // the star count of a star win on this cell (HF)
     c.line = c.line || w.type === 'line';
     cells.set(key, c);
   }
@@ -168,10 +169,13 @@ export function labelWins(kit, rl, wins, money) {
     tag.style.left = `${x}px`;
     tag.style.top = `${y0}px`;
     kit.fxLayer.append(tag);
-    // two or more wins through the cell: a small "×2" badge beside the tag, not inside it, so the tag's figure stays the sum (round-thirty-seven item GA)
-    if (c.count >= 2) {
-      const badge = h('span', { class: 'win-tag-x', text: `×${c.count}` });
-      badge.style.left = `${x + 46}px`;
+    // two or more wins through the cell: a "×N" badge; a star win of four or five: a "★N" badge (HF). Beside the tag, not in it, so the figure stays the sum (round-thirty-seven item GA)
+    const badgeText = c.count >= 2 ? `×${c.count}` : c.stars >= 4 ? `★${c.stars}` : null;
+    if (badgeText) {
+      const badge = h('span', { class: 'win-tag-x', text: badgeText });
+      const onLeft = c.reel >= 3; // the rightmost reels put the badge on the left, so it stays in the reel window (HE)
+      badge.style.left = `${onLeft ? x - 46 : x + 46}px`;
+      if (onLeft) badge.style.transform = 'translate(-100%, -50%)';
       badge.style.top = `${y0}px`;
       kit.fxLayer.append(badge);
     }

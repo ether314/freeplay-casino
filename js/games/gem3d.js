@@ -283,9 +283,10 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         if ((w.type !== 'line' && w.type !== 'scatter') || !w.cells?.length) continue;
         const [reel, row] = w.cells[Math.floor((w.cells.length - 1) / 2)];
         const key = reel * 3 + row;
-        const c = cellTags.get(key) ?? { reel, row, amount: 0, line: false, count: 0 };
+        const c = cellTags.get(key) ?? { reel, row, amount: 0, line: false, count: 0, stars: 0 };
         c.amount += w.amount;
         c.count += 1;
+        if (w.type === 'scatter') c.stars = w.cells.length; // the star count of a star win on this cell (HF)
         c.line = c.line || w.type === 'line';
         cellTags.set(key, c);
       }
@@ -297,10 +298,14 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         sceneEl.append(tag);
         winTags.push(tag);
         countUp(tag, c.amount, 400);
-        // two or more wins through the cell: a "×2" badge beside the tag (round-thirty-seven item GA)
-        if (c.count >= 2) {
-          const badge = h('span', { class: 'win-tag-x', text: `×${c.count}` });
-          badge.style.left = `${((v.x + 1) / 2) * sceneEl.clientWidth + 46}px`;
+        // two or more wins through the cell: a "×N" badge; a star win of four or five: a "★N" badge (HF); the rightmost reels put it on the left (HE) (round-thirty-seven item GA)
+        const badgeText = c.count >= 2 ? `×${c.count}` : c.stars >= 4 ? `★${c.stars}` : null;
+        if (badgeText) {
+          const badge = h('span', { class: 'win-tag-x', text: badgeText });
+          const onLeft = c.reel >= 3;
+          const bx = ((v.x + 1) / 2) * sceneEl.clientWidth;
+          badge.style.left = `${onLeft ? bx - 46 : bx + 46}px`;
+          if (onLeft) badge.style.transform = 'translate(-100%, -50%)';
           badge.style.top = tag.style.top;
           sceneEl.append(badge);
           winTags.push(badge);

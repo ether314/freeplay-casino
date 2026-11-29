@@ -7,6 +7,8 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/games/slotkit.js` and `js/games/gem3d.js` (a star win of four or five shows a `★N` badge; the rightmost reels' badges sit on the left of their tag, so they stay in the reel window) | round-thirty-eight items HE and HF (no blocked item) | see `git log -- js/games/slotkit.js`
+2026-11-29 | art | `css/scene.css` (the win-count badge pops once: `.machine-gem-rush .win-tag-x` and `gr-badge-pop`, stopped under reduced motion) | round-thirty-eight item HG (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/games/slotkit.js` and `js/games/gem3d.js` (a "×N" badge, `win-tag-x`, beside a cell's tag when two or more wins pay through it; `clearWins` and `clearWins3d` remove it) | round-thirty-seven item GA (no blocked item) | see `git log -- js/games/slotkit.js`
 2026-11-29 | art | `css/scene.css` (a quiet win's badge is muted, and a quiet tag pops in 0.2 s: `.machine-gem-rush .cabinet:not(.winning) .win-tag-x` and `.win-tag`) | round-thirty-eight items HA and HB (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/games/slotkit.js` and `js/games/gem3d.js` (a middle cell's wins make one tag, their sum; a star-only cell's tag takes the class `win-tag scatter`) | round-thirty-six items FA to FF (no blocked item) | see `git log -- js/games/slotkit.js`
