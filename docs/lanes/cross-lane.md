@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/games/slotkit.js` (the flat reel moves in one plain ease with two keyframes under reduced motion; the import of reducedMotion from ui.js is one word) and `tools/playtest/reduced-reels.cjs` (the new check) | round-twenty-six item UB (no blocked item) | see `git log -- js/games/slotkit.js`
 2026-11-29 | art | `css/scene.css` (the 3D Gem Rush machines' cabinet, scoped to `.cabinet.bare`: an empty note row is hidden, the tagline is 15 px, and the tools, HUD and tagline padding are a few pixels smaller, so SPIN is above the fold at 390 by 844) | round-twenty-five item TB (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (the Gem Rush toast takes `text-wrap: balance`, so its two lines are even) | round-twenty-four item SA (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (the toasts sit under the header on the Gem Rush screen: `body:has(.stage.machine-gem-rush) .toast`; the achievement toast no longer covers SPIN) | round-twenty-three item RB (no blocked item) | see `git log -- css/scene.css`

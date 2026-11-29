@@ -567,8 +567,14 @@ server.listen(0, '127.0.0.1', async () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForTimeout(600);
     const loopsReduced = await page.evaluate(() => document.getAnimations().filter((a) => { const tg = a.effect && a.effect.target; if (!tg || !tg.closest || !tg.closest('.machine-gem-rush')) return false; return a.playState === 'running' && a.effect.getComputedTiming().iterations === Infinity; }).length);
+    // under reduced motion a spin moves the reel in one plain ease, with two keyframes (round-twenty-six item UB)
+    await page.evaluate(() => document.querySelector('.machine-gem-rush .btn-spin')?.click());
+    await page.waitForTimeout(120);
+    const reelKf = await page.evaluate(() => { const a = document.querySelector('.machine-gem-rush .reel .strip')?.getAnimations?.()[0]; return a ? a.effect.getKeyframes().length : 0; });
+    await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .reel.spinning'), null, { timeout: 15000 }).catch(() => {});
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     check(loopsReduced === 0, `reduced motion stops every looping animation in the Gem Rush machine (${loopsReduced} running)`);
+    check(reelKf === 2, `under reduced motion a spin moves the reel in two keyframes (${reelKf})`);
     // 11. Gem Rush 3D (round-nineteen items MA and MC): the 3D stage carries the Gem Rush dressing, and a forced five-crown win tags
     // its big-win card with the crown's colour (the same card as the flat machine's)
     await page.goto(base + '#/gem3d', { waitUntil: 'load' });

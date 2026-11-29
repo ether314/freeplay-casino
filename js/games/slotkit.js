@@ -1,5 +1,5 @@
 // Shared slot presentation: reel mechanics, cabinet/stage layout, payline overlay, win highlights.
-import { h, s, countUp } from '../ui.js';
+import { h, s, countUp, reducedMotion } from '../ui.js';
 import { burst } from '../fx.js';
 import { sfx } from '../audio.js';
 
@@ -31,14 +31,18 @@ export function createReels({ img, filler, onStop = null }) {
     if (i === 0) sfx('spin');
     // the wind-up before a reel runs (as commercial reels do): a short pull back against the spin (about 0.6 of a symbol), then the run with a motion blur, then the settle with its overshoot
     const cell = 100 / total;
+    // with reduced motion the reel moves in one plain ease: no pull-back, no blur, no overshoot (round-twenty-five item UB)
+    const calm = reducedMotion();
     const anim = strip.animate(
-      [
-        { transform: `translateY(${from}%)`, filter: 'blur(0px)' },
-        { transform: `translateY(${from - cell * 0.6}%)`, filter: 'blur(0px)', offset: 0.07 },
-        { transform: `translateY(${from * 0.55}%)`, filter: 'blur(4px)', offset: 0.5 },
-        { transform: `translateY(${to}%)`, filter: 'blur(0px)' },
-      ],
-      { duration, easing: 'cubic-bezier(.3,.85,.35,1.1)', fill: 'forwards' },
+      calm
+        ? [{ transform: `translateY(${from}%)` }, { transform: `translateY(${to}%)` }]
+        : [
+          { transform: `translateY(${from}%)`, filter: 'blur(0px)' },
+          { transform: `translateY(${from - cell * 0.6}%)`, filter: 'blur(0px)', offset: 0.07 },
+          { transform: `translateY(${from * 0.55}%)`, filter: 'blur(4px)', offset: 0.5 },
+          { transform: `translateY(${to}%)`, filter: 'blur(0px)' },
+        ],
+      { duration, easing: calm ? 'ease-out' : 'cubic-bezier(.3,.85,.35,1.1)', fill: 'forwards' },
     );
     return anim.finished.then(() => {
       anim.cancel();

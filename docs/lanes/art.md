@@ -672,6 +672,13 @@ TC. Note: at 390 by 844 the toast's top placement (round twenty-three, RB) sits 
 TD. Note: the whole-lobby smoke test's 249 plus 32 routes passed (round twenty-four); no item here needs a re-run until a shared file changes again.
 TE. Note: the landscape finding for the lobby (the first tile's PLAY button sits 1500 px down at 844 by 390) is the ui lane's; logged in REVIEW.md only if the ui lane has not already listed it.
 
+### Vision (round twenty-six, 2026-11-29; round twenty-five is closed: TB done, TA decided, TC to TE notes)
+UA. DONE 2026-11-29: under reduced motion a big win draws no coin shower (the shower returns early in `js/fx.js` when `reducedMotion()`) but the BIG or MEGA or SUPERB card still appears. Measured with a forced five-crown win, reduced motion on and off: 0 shower canvases and the card shown, against 1 canvas with normal motion (a probe, not yet a permanent check).
+UB. DONE 2026-11-29: under reduced motion the flat reels move in one plain ease with two keyframes (no pull-back, blur or overshoot), instead of the four-keyframe wind-up and settle. `js/games/slotkit.js` checks `reducedMotion()` and the reel's durations are unchanged. Checks: `tools/playtest/reduced-reels.cjs` (two keyframes and `ease-out` with reduced motion; four keyframes with normal motion; no page errors).
+UC. Note: the 3D reels under reduced motion already spin one turn (`gem3d.js` turns = 1), with no sway (`sway = 0`); the 3D side needs no change.
+UD. Note: the win-tag pop, the card's rise-in and the big-win rumble all honour reduced motion already (checked in earlier rounds); nothing to add.
+UE. DONE 2026-11-29: the reduced-motion reel check (two keyframes) is now in `gem-rush-machine.cjs` section 10, beside the no-loop check; the shower probe (UA) stays a playtest for now (it needs a forced five-crown win on the flat machine, which the machine check's section 2 cannot reuse without a new spin).
+
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.
 
