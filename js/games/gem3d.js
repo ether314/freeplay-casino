@@ -378,7 +378,8 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
           fin();
           continue;
         }
-        r.theta = tw.from + (tw.to - tw.from) * easeOutBack(p, 1.05);
+        // under reduced motion the reel settles with a plain ease-out, with no bounce past its stop (round-twenty-nine item YB)
+        r.theta = tw.from + (tw.to - tw.from) * (reducedMotion() ? 1 - (1 - p) ** 3 : easeOutBack(p, 1.05));
         r.drum.rotation.x = r.theta;
         shade(r);
       }
@@ -388,7 +389,8 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
 
       const k = 1 + 0.12 * Math.sin(t * 7);
       for (const f of winFaces) f.scale.setScalar(k);
-      for (const o of winObjs) if (o.userData.glow) o.scale.setScalar(2.0 + 0.3 * Math.sin(t * 6));
+      // the win glow breathes, unless reduced motion holds it at its base size (round-twenty-nine item YC)
+      for (const o of winObjs) if (o.userData.glow) o.scale.setScalar(reducedMotion() ? 2.0 : 2.0 + 0.3 * Math.sin(t * 6));
 
       for (let i = sparks.length - 1; i >= 0; i--) {
         const sp = sparks[i];

@@ -5,7 +5,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 ## Art lane: the Gem Rush machine's reduced-motion settings are checked, and the 3D reels turn once
 
-- **Reduced motion, 3D reels** (Gem Rush 3D and HD): each reel turns once in a spin, with no extra turn per reel. The stops still come in order, one after another, so the spin reads the same and moves less.
+- **Reduced motion, 3D reels** (Gem Rush 3D and HD): each reel turns once in a spin, with no extra turn per reel. The stops still come in order, one after another, so the spin reads the same and moves less. Each reel settles with a plain ease, with no bounce past its stop. The win glow behind a 3D win holds still, and does not breathe.
 - **Reduced motion, big wins** (Gem Rush): the coin shower draws nothing, the card still shows, the cabinet does not rumble, the crest does not rise or shimmer, and the win tag does not pop. Each is now a check in `tools/playtest/gem-rush-machine.cjs` (section 12).
 - **Checked, not changed:** the stop thud, the lobby tile's shimmer and the stage's pulse already stop under reduced motion.
 - **Not checked:** the sound (the feel lane) and a real phone with reduced motion switched on.
