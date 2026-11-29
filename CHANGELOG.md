@@ -3,6 +3,15 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the dice are rendered in Blender
+
+- **Rendered die**: each face is a gold-edged ivory die with violet gem pips, modelled and lit in Blender (`tools/assets/die.py`, bpy), rendered to six 384 px pictures in `assets/dice/die-1.png` to `die-6.png` (about 540 KB in all).
+- **Lobby tiles**: each tile whose art is dice (Dice Roll, Two Dice Total, Sic Bo and the others that use the lobby die helper) shows the rendered dice in place of the flat SVG pips.
+- **Play screens**: the rolled dice show the rendered face. `js/dice-faces.js` swaps each die glyph (⚀ to ⚅) in a `.ck-die` box for its picture, and it watches the page, so a roll that sets the glyph again is swapped too. The games themselves are unchanged.
+- **Not changed**: Craps keeps its own pip grid (the craps lobby art and the craps table), and the play dice keep their box size (60 px at phone width, from the existing rule in `css/app.css`).
+- **Checked**: the lobby and Two Dice Total and Chuck-a-luck were loaded in a browser at 390 px with no page errors, the faces loaded at 384 px, and a roll updated both dice. The smoke test and the layout audit are run before the push.
+- **Not checked**: how the dice look on a real phone (a person-only check), and the reduced-motion behaviour (the dice do not animate in the face swap).
+
 ## Art lane: the Gem Rush win tag counts up and has a gold coin
 
 - **Count-up**: each line win's amount on the reels counts up from zero to its value in 0.4 s, as the big-win card's amount does. Reduced motion shows the amount at once.

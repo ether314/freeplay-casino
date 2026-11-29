@@ -19,6 +19,7 @@ import * as gemDig from './minigames/dig.js';
 import * as progress from './features/progress.js';
 import * as arcadePage from './features/arcade.js';
 import { startAchievements } from './features/achievements.js';
+import { startDiceFaces } from './dice-faces.js';
 
 // A game's code is fetched when its route is first opened, not with the page: the router needs only `mount(root, ctx)`, and the visitor may have left by the time the module arrives.
 const lazy = (url) => ({
@@ -818,6 +819,7 @@ document.getElementById('skip-link')?.addEventListener('click', () => {
 store.subscribe(renderWallet);
 renderWallet();
 startAchievements();
+startDiceFaces();
 route();
 startAmbient();
 
