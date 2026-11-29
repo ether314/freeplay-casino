@@ -1489,6 +1489,11 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!tileSA && tileSA.includes('hue-rotate'), `Gem Rush Boost's lobby tile is warm (filter: ${tileSA})`);
     const tileBaseSA = await lobbyPage.evaluate(() => { const img = document.querySelector('.art:not(.art-boost) img[src*="tile-gem-rush"]'); return img ? getComputedStyle(img).filter : null; });
     check(!!tileBaseSA && !tileBaseSA.includes('hue-rotate'), `the base Gem Rush tile keeps its gold (filter: ${tileBaseSA})`);
+    // QZ (round-fifty-two item QZ): the BOOSTED badge on Gem Rush's Boost tile is bronze; another tile's badge keeps its gold rim
+    const badgeQZ = await lobbyPage.evaluate(() => { const b = document.querySelector('.tile-frame:has(> .art-boost) > .badge'); if (!b) return null; const cs = getComputedStyle(b); return { border: cs.borderTopColor, bg: cs.backgroundImage, text: cs.color, text0: b.textContent }; });
+    check(!!badgeQZ && badgeQZ.border === 'rgb(224, 154, 90)' && badgeQZ.bg.includes('rgb(138, 66, 32)') && badgeQZ.text === 'rgb(255, 224, 192)', `Gem Rush Boost's BOOSTED badge is bronze (border ${badgeQZ?.border}, text ${badgeQZ?.text}, label ${badgeQZ?.text0})`);
+    const badgeOtherQZ = await lobbyPage.evaluate(() => { const b = document.querySelector('.tile-frame:not(:has(> .art-boost)) > .badge'); return b ? getComputedStyle(b).borderTopColor : null; });
+    check(badgeOtherQZ === 'rgb(217, 164, 65)', `another tile's badge keeps its gold rim (border ${badgeOtherQZ})`);
     await lobbyPage.close();
     // section 14, XA (round-fifty item XA): Boost's frame is its own bronze picture; the base frame keeps the gold one
     await page.goto(base + '#/slotsboost', { waitUntil: 'load' });

@@ -824,5 +824,7 @@ body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: b
 .stage.machine-gem-rush.boost { background-color: rgb(205, 105, 55); background-blend-mode: overlay; }
 /* Gem Rush Boost's lobby tile is warm (art lane, round-forty-nine SA): the same picture with a warm turn; !important, since the tile's img has an inline filter for its drop shadow */
 .art.art-boost img[src*="tile-gem-rush"] { filter: hue-rotate(-12deg) saturate(1.25) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45)) !important; }
+/* the BOOSTED badge on Gem Rush's Boost tile is bronze (art lane, round-fifty-two item QZ): a rust plate, a copper rim and copper text. Only that tile has the art-boost class, so no other tile's badge changes */
+.tile-frame:has(> .art-boost) > .badge { background: linear-gradient(180deg, #8a4220, #3e1a08); border-color: #e09a5a; color: #ffe0c0; }
 /* Gem Rush Boost's reel velvet is warm too (art lane, round-forty-nine SD): the velvet picture over a red-brown, with overlay, as the stage is (RA) */
 .stage.machine-gem-rush.boost .reels { background-color: rgb(200, 60, 55); background-blend-mode: overlay; }
