@@ -66,24 +66,32 @@ def num(v):
     return f'{v:.2f}'.rstrip('0').rstrip('.')
 
 
-def ring_svg(w, h):
+# The two palettes: GOLD is the base cabinet's ring (the picture the machine has always shown). COPPER is Boost's (art lane,
+# round-fifty-two item QY): the same shapes, with the lit bulbs and their glow in copper. A hue turn cannot colour a cream bulb, so
+# Boost's ring is its own picture (css/scene.css, `.stage.machine-gem-rush.boost .frame::before`). The dark seat is the same for both.
+GOLD = {'glow': ('#fff6c8', '#ffe59a', '#ffd76a'), 'bulb': '#fffbe0'}
+COPPER = {'glow': ('#ffc890', '#ff9e55', '#ff7a2e'), 'bulb': '#ffb866'}
+
+
+def ring_svg(w, h, palette=GOLD):
     pts = rounded_path(w, h, INSET, CORNER)
     bulbs, count = bulbs_on(pts, SPACING)
+    glow0, glow1, glow2 = palette['glow']
     parts = [
         # preserveAspectRatio="none": the picture fills the box it is drawn in (css/motion.css). The default ("meet") keeps the
         # aspect and centres the picture, so at a width whose frame differs in shape the bulbs sat far inside the frame (art lane, 2026-11-24)
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}" width="{w:g}" height="{h:g}" preserveAspectRatio="none">',
         '<defs><radialGradient id="glow">'
-        '<stop offset="0" stop-color="#fff6c8" stop-opacity="0.95"/>'
-        '<stop offset="0.45" stop-color="#ffe59a" stop-opacity="0.5"/>'
-        '<stop offset="1" stop-color="#ffd76a" stop-opacity="0"/>'
+        f'<stop offset="0" stop-color="{glow0}" stop-opacity="0.95"/>'
+        f'<stop offset="0.45" stop-color="{glow1}" stop-opacity="0.5"/>'
+        f'<stop offset="1" stop-color="{glow2}" stop-opacity="0"/>'
         '</radialGradient>'
         # each part is defined once, at the origin, and placed with <use>: about a third fewer bytes. The drawing matches the old
         # per-circle form in place; the edge pixels of the small circles differ by anti-aliasing only (up to 2 levels at 363 x 249 px)
         f'<circle id="g" r="{GLOW_R:g}" fill="url(#glow)"/>'
         # a dark seat under each bulb, so a lit bulb reads on the gold frame (cream on gold alone does not)
         f'<circle id="s" r="{BULB_R + SEAT:g}" fill="#4a2a05"/>'
-        f'<circle id="b" r="{BULB_R:g}" fill="#fffbe0"/>'
+        f'<circle id="b" r="{BULB_R:g}" fill="{palette["bulb"]}"/>'
         '</defs>',
     ]
     # three layers, in this order: every glow, then every seat, then every bulb (so no glow paints over a neighbouring bulb)
@@ -96,11 +104,14 @@ def ring_svg(w, h):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for name, (w, h) in (('bulb-ring.svg', (363, 249)), ('bulb-ring-mid.svg', (447, 300)), ('bulb-ring-wide.svg', (810, 517))):
-        text, count = ring_svg(w, h)
-        with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
-            f.write(text)
-        print(f'wrote {OUT}/{name}: {count} bulbs, ring {w} x {h}')
+    sizes = (('', (363, 249)), ('-mid', (447, 300)), ('-wide', (810, 517)))
+    for label, palette in (('bulb-ring', GOLD), ('bulb-ring-boost', COPPER)):
+        for size, (w, h) in sizes:
+            name = f'{label}{size}.svg'
+            text, count = ring_svg(w, h, palette)
+            with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
+                f.write(text)
+            print(f'wrote {OUT}/{name}: {count} bulbs, ring {w} x {h}')
 
 
 if __name__ == '__main__':
