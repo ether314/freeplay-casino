@@ -578,6 +578,8 @@ html .hl-calls { margin-top: 12px; }
    the auto-spin dimming (css/play.css) still applies. */
 .machine-gem-rush .step { background: radial-gradient(circle at 35% 28%, #fff3b0 0%, #e0b04f 55%, #a9772a 100%); border: 2px solid #8a5200; color: #3a2000; text-shadow: 0 1px 0 rgba(255, 246, 200, 0.6); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 2px 0 #6e4308; }
 .machine-gem-rush .step:disabled { opacity: 0.5; }
+/* Boost's bet stepper discs are copper (art lane, round-fifty-three item UX): the same lit disc, in copper; the sizes and the tap targets are unchanged */
+.stage.machine-gem-rush.boost .step { background: radial-gradient(circle at 35% 28%, #ffe6cc 0%, #f5b77a 55%, #c77a3e 100%); border-color: #6a3210; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 2px 0 #6a3210; }
 
 /* the bet's coin stack (art lane, 2026-11-29): a small stack of gold coins at the TOTAL BET cell's top-left corner (tools/assets/gemrush-stack.py).
    The cell's own ::before is free; the amount and the stepper are unchanged. */
