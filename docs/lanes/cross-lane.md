@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/games/playmode.js` (the Infinite chip is tagged `pm-endless`; the status bar's `endless` class) and `css/scene.css` (the chip's infinity mark) | round-thirteen item GD (no blocked item) | see `git log -- js/games/playmode.js css/scene.css`
 2026-11-29 | art | `css/scene.css` (round thirteen, item GC: the Stop button pulses a red ring during an Auto run; reduced motion stops it) | round-thirteen item GC (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (one rule at phone widths: the Gem Rush stage's pulsing glow layer uses the portrait picture the stage already loads, so the landscape picture is no longer fetched at 390 px; the glow is the same picture, cropped the same way) | the slots first-load budget (art lane item: slots 798 KB against a 770 KB budget, 726 KB after; no blocked item) | see `git log -- css/scene.css`
 

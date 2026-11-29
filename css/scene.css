@@ -664,6 +664,8 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: lin
 @keyframes gr-stop-ring { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 111, 126, 0); } 50% { box-shadow: 0 0 0 5px rgba(255, 111, 126, 0.45); } }
 .machine-gem-rush .pm-status:not([hidden]) .pm-stop { animation: gr-stop-ring 1.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .pm-status:not([hidden]) .pm-stop { animation: none; } }
+/* the Infinite spin chip carries a gold infinity mark, so the choice reads as a lifted spin limit (art lane, round-thirteen item GD); scoped to the Gem Rush setup */
+body:has(.stage.machine-gem-rush) .modal.pm-modal .pm-opt.pm-endless::after { content: '∞'; margin-left: 5px; font-size: 1.15em; line-height: 1; color: #8a5200; }
 /* the big-win card's winged crest (art lane, video target 1): on a Gem Rush win the banner is tagged .gem-tier (js/games/slots.js), and the crest rises above the title. Reduced motion shows it without the rise. */
 .bw.gem-tier .bw-inner::after { content: ''; position: absolute; left: 50%; top: 0; width: clamp(110px, 36vw, 170px); aspect-ratio: 1; transform: translate(-50%, -62%); background: url('../assets/machine/crest-gem.webp') center / contain no-repeat; filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); z-index: 2; pointer-events: none; animation: gr-crest-in 0.6s cubic-bezier(.2, .9, .3, 1.2) both, gr-crest-glint 3s ease-in-out 0.6s infinite; }
 @keyframes gr-crest-glint { 0%, 100% { filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); } 50% { filter: drop-shadow(0 0 22px rgba(255, 236, 160, 0.9)) brightness(1.12); } }
