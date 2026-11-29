@@ -1,14 +1,17 @@
-# Gem Rush Boost's bronze machine pieces (art lane, round-fifty item XA): Boost's frame is bronze, not gold, so the machine's
-# gold ring reads as the Boost family with the stage (RA), the lobby tile (SA) and the velvet (SD). A hue shift in HSV keeps the
-# ring's shading, its value and its alpha. Only the gold band is shifted (hues 15 to 70 degrees), so the dark red-brown edge
-# pixels of the ring keep their colour. The frame is a border-image in css/scene.css, so this picture is the Boost frame's own
-# file; a background blend or a filter on the frame would also warm the reels and the gems, which must keep their colour.
+# Gem Rush Boost's warm machine pieces (art lane, round-fifty XA and round-fifty-one YD): Boost's gold pieces go bronze or copper,
+# so the machine reads as the Boost family with the stage (RA), the lobby tile (SA) and the velvet (SD). A hue shift in HSV keeps each
+# picture's shading, value, saturation and alpha. Only the gold band is shifted (hues 15 to 70 degrees), so the dark red-brown edge
+# pixels of the frame keep their colour. The frame and the SPIN are border-image and background pictures, so each is its own file:
+# a background blend or a filter on the frame would also warm the reels and the gems, which must keep their colour.
 #
 # Run from the repo root (Pillow and numpy, as the other lane scripts):
 #   python3 tools/assets/gemrush-boost-pieces.py
-# Writes assets/machine/gemrush-frame-boost.webp (WebP quality 95, method 6), as the gold frame is.
-# Checks the result before it writes: the gold band's mean hue moves into bronze-orange (14 to 24 degrees), its value and
-# saturation are kept within 0.02, and the alpha is unchanged from the gold frame. Deterministic: no random numbers.
+# Writes, as WebP (quality 95, method 6), as the gold pictures are:
+#   assets/machine/gemrush-frame-boost.webp      from gemrush-frame.png      (bronze, -14 degrees; XA)
+#   assets/machine/spin-gem-boost.webp           from spin-gem.png           (copper, -18 degrees; YD)
+#   assets/machine/spin-gem-boost-784.webp       from spin-gem-784.png       (the same, for 2.5 dppx phones; YD)
+# Each job checks its result before it writes: the gold band's mean hue lands in its target range, the value and saturation
+# are kept within 0.02, and the alpha is unchanged from the gold picture. Deterministic: no random numbers.
 import os
 
 import numpy as np
@@ -16,10 +19,16 @@ from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 OUT_DIR = os.path.join(ROOT, "assets", "machine")
-FRAME_SHIFT_DEG = -14.0  # gold (about 32 degrees) to bronze-orange (about 18 degrees), the Boost family's warm shift
 GOLD_LO, GOLD_HI = 15.0, 70.0  # the gold band in degrees; the dark red-brown edge pixels (under 15 or over 330) are not shifted
 MIN_SAT = 0.25  # below this a pixel is grey or near it, and keeps its colour
 ALPHA_MIN = 200  # the opaque pixels of the picture
+
+# (gold source, Boost output, hue shift in degrees, target range for the gold band's mean hue after the shift)
+JOBS = [
+    ("gemrush-frame.png", "gemrush-frame-boost.webp", -14.0, (14.0, 24.0)),  # gold (about 35) to bronze-orange (about 20)
+    ("spin-gem.png", "spin-gem-boost.webp", -18.0, (14.0, 26.0)),  # gold (about 38) to copper (about 20); -14 left it orange-gold (about 24)
+    ("spin-gem-784.png", "spin-gem-boost-784.webp", -18.0, (14.0, 26.0)),  # the 784 px copy of the SPIN, the same shift
+]
 
 
 def hsv_float(im):
@@ -36,29 +45,27 @@ def mean_hue_deg(h, mask):
     return float(np.degrees(np.arctan2(np.sin(rad).mean(), np.cos(rad).mean())) % 360.0)
 
 
-def bronze(src_path):
+def warm(src_path, shift, target):
     im = Image.open(src_path).convert("RGBA")
     alpha = np.asarray(im.getchannel("A"))
-    h, s, v = hsv_float(im)
-    mask = band(h, s, alpha)
-    h_out = np.where(mask, (h + FRAME_SHIFT_DEG) % 360.0, h)
-    hsv = np.stack([h_out * 255.0 / 360.0, s * 255.0, v * 255.0], axis=-1)
+    h0, s0, v0 = hsv_float(im)
+    mask = band(h0, s0, alpha)
+    h1 = np.where(mask, (h0 + shift) % 360.0, h0)
+    hsv = np.stack([h1 * 255.0 / 360.0, s0 * 255.0, v0 * 255.0], axis=-1)
     hsv = np.clip(np.round(hsv), 0, 255).astype(np.uint8)
     out = Image.fromarray(hsv, "HSV").convert("RGBA")
     out.putalpha(im.getchannel("A"))
-    return out, alpha, (h, s, v), mask
+    h2, s2, v2 = hsv_float(out)
+    hue_before, hue_after = mean_hue_deg(h0, mask), mean_hue_deg(h2, mask)
+    assert target[0] <= hue_after <= target[1], f"{os.path.basename(src_path)}: the gold band's hue {hue_after:.1f} is outside {target}"
+    assert np.abs(v2[mask] - v0[mask]).max() <= 0.02 + 1 / 255, f"{os.path.basename(src_path)}: value changed"
+    assert np.abs(s2[mask] - s0[mask]).max() <= 0.02 + 1 / 255, f"{os.path.basename(src_path)}: saturation changed"
+    assert np.array_equal(np.asarray(out.getchannel("A")), alpha), f"{os.path.basename(src_path)}: alpha changed"
+    return out, hue_before, hue_after, int(mask.sum())
 
 
-src = os.path.join(OUT_DIR, "gemrush-frame.png")
-out, alpha, (h0, s0, v0), mask = bronze(src)
-h1, s1, v1 = hsv_float(out)
-hue_before = mean_hue_deg(h0, mask)
-hue_after = mean_hue_deg(h1, mask)
-assert 14.0 <= hue_after <= 24.0, f"gemrush-frame-boost: the gold band's hue {hue_after:.1f} is not bronze-orange"
-assert np.abs(v1[mask] - v0[mask]).max() <= 0.02 + 1 / 255, "value changed"
-assert np.abs(s1[mask] - s0[mask]).max() <= 0.02 + 1 / 255, "saturation changed"
-assert np.array_equal(np.asarray(out.getchannel("A")), alpha), "alpha changed"
-
-dst = os.path.join(OUT_DIR, "gemrush-frame-boost.webp")
-out.save(dst, "WEBP", quality=95, method=6)
-print("wrote", os.path.normpath(dst), f"gold band hue {hue_before:.1f} -> {hue_after:.1f}, {int(mask.sum())} px shifted")
+for src_name, dst_name, shift, target in JOBS:
+    out, before, after, n = warm(os.path.join(OUT_DIR, src_name), shift, target)
+    dst = os.path.join(OUT_DIR, dst_name)
+    out.save(dst, "WEBP", quality=95, method=6)
+    print("wrote", os.path.normpath(dst), f"gold band hue {before:.1f} -> {after:.1f}, {n} px shifted")

@@ -1501,6 +1501,9 @@ server.listen(0, '127.0.0.1', async () => {
     // XC (round-fifty item XC): the plaque's field is wine on Boost (the navy is the ::before gradient in app.css)
     const plaqueXC = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush.boost .plaque'); return p ? getComputedStyle(p, '::before').backgroundImage : null; });
     check(!!plaqueXC && plaqueXC.includes('74, 22, 50'), `Gem Rush Boost's plaque field is wine (background ${plaqueXC})`);
+    // YD (round-fifty-one item YD): Boost's SPIN is a copper picture (its own file at 1x)
+    const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
+    check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
     await page.reload({ waitUntil: 'load' });
     await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
@@ -1510,6 +1513,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(stackBaseXB === 'none', `the base coin stack keeps its gold (filter ${stackBaseXB})`);
     const plaqueBaseXC = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush .plaque'); return p ? getComputedStyle(p, '::before').backgroundImage : null; });
     check(!!plaqueBaseXC && plaqueBaseXC.includes('42, 23, 99'), `the base plaque field keeps its navy (background ${plaqueBaseXC})`);
+    const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
+    check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
