@@ -680,6 +680,12 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .pm-setup { padding-bottom: 64
 .machine-gem-rush .cabinet:has(.pm-turbo[aria-pressed="true"]) .reels::before { filter: brightness(1.3) drop-shadow(0 0 2px rgba(255, 236, 160, 0.6)); }
 /* the cabinet's bulbs brighten on a finite Auto run's last spin, so the close of the run shows (art lane, round-fifteen item IA); a brightness, not motion */
 .machine-gem-rush .cabinet.closing .frame::before { filter: brightness(1.35); }
+/* while an Auto run is on the bet is locked, so the TOTAL BET figure steps down a little, reading as fixed (art lane, round-fifteen item IB); the figure is large text, kept above the contrast threshold */
+.machine-gem-rush .cabinet.auto-on .hud-cell.bet .bet-amount { opacity: 0.8; }
+/* the TAP TO CONTINUE plate pulses once when the Gem Rush card appears, so the way to dismiss it is noticed (art lane, round-fifteen item ID); it runs once, and reduced motion keeps the plate still */
+@keyframes gr-tap-pulse { 0% { box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.5), 0 0 0 0 rgba(255, 214, 90, 0); } 40% { box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.9), 0 0 0 5px rgba(255, 214, 90, 0.4); } 100% { box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.5), 0 0 0 0 rgba(255, 214, 90, 0); } }
+.bw.gem-tier .bw-amount::after { animation: gr-tap-pulse 1.4s ease-out 0.8s 1 both; }
+@media (prefers-reduced-motion: reduce) { .bw.gem-tier .bw-amount::after { animation: none; } }
 /* the big-win card's winged crest (art lane, video target 1): on a Gem Rush win the banner is tagged .gem-tier (js/games/slots.js), and the crest rises above the title. Reduced motion shows it without the rise. */
 .bw.gem-tier .bw-inner::after { content: ''; position: absolute; left: 50%; top: 0; width: clamp(110px, 36vw, 170px); aspect-ratio: 1; transform: translate(-50%, -62%); background: url('../assets/machine/crest-gem.webp') center / contain no-repeat; filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); z-index: 2; pointer-events: none; animation: gr-crest-in 0.6s cubic-bezier(.2, .9, .3, 1.2) both, gr-crest-glint 3s ease-in-out 0.6s infinite; }
 @keyframes gr-crest-glint { 0%, 100% { filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); } 50% { filter: drop-shadow(0 0 22px rgba(255, 236, 160, 0.9)) brightness(1.12); } }

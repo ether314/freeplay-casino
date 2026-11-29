@@ -1762,6 +1762,14 @@ With Turbo on, the lamp row above the Gem Rush reels is brighter, so the faster 
 
 When a finite Auto run on Gem Rush reaches its last spin, the bulbs round the cabinet brighten a little, so the close of the run shows.
 
+## Art lane: the TOTAL BET figure steps down while Auto spins runs
+
+While an Auto spins run is on, the bet amount on Gem Rush is a little dimmer, so it reads as locked.
+
+## Art lane: the TAP TO CONTINUE plate on Gem Rush's big-win card pulses once
+
+When a Gem Rush big-win card appears, its TAP TO CONTINUE plate gives one soft pulse, so the way to dismiss the card is noticed. Reduced motion keeps it still.
+
 ## Feel lane
 
 ### Added
