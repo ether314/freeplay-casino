@@ -3,6 +3,14 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## UI lane: Gem Breaker and Pachinko keep the title in view on a phone
+
+- **The cause**: the action button (Launch, Drop a ball) sat below the 844 px fold at 390 by 844. Tabbing to it made the browser scroll the page to show it, and the game title went under the top bar. A tap on the board or Space on the page did not scroll.
+- **Gem Breaker**: its stage is capped at 56% of the screen height on phones (`css/arcade.css`, 560 px wide and 700 px tall or more). Launch now sits fully in view at 390 by 844 and 412 by 915, with no scroll on Tab.
+- **Pachinko**: the Drop and Reset buttons sit directly under the board (`js/games/pachinko.js`), above the bin counts, with the same stage cap. Drop is in view at the same sizes.
+- **Not changed**: phones under 700 px tall (320 by 568) still need a scroll to reach the action button; at 360 by 740 the title stays just visible (29 px scroll).
+- **Checked**: the layout check on gembreaker, pachinko, gemstack, coinpusher, marbles and dice is clean; the Gem Breaker and Pachinko playtests pass; the smoke test runs on the same routes before the push.
+
 ## Art lane: the dice are rendered in Blender
 
 - **Rendered die**: each face is a gold-edged ivory die with violet gem pips, modelled and lit in Blender (`tools/assets/die.py`, bpy). It renders two 384 px pictures of each value: `assets/dice/die-1.png` to `die-6.png` (the three-quarter view, for the tiles) and `assets/dice/face-1.png` to `face-6.png` (the head-on top face, for the play screens; about 1.2 MB in all).

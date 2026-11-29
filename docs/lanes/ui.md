@@ -39,8 +39,15 @@ empty, run the audit and the screenshot review loop and add what they find.
 - **Chuck-a-luck dice** (`REVIEW.md`, "drawn or text glyphs"): resolved by the rendered dice (`bbc9a520` and `adf39a90`). The play dice are
   images from `assets/dice/` on every device, so the font no longer draws them. Rejected: an SVG die, which the lobby used before the
   rendered die replaced it as too flat. Checked on the play screen in the next lap (pending in this section until then).
-- **Blurbs at three or more lines at 1280 px** (section 21 item 1) and **Gem Breaker and Pachinko scroll after Launch or a drop**
-  (`REVIEW.md`): pending a measurement and a browser reproduction, recorded below when they are decided.
+- **Gem Breaker and Pachinko: the title scrolls under the top bar** (`REVIEW.md`): decided and done 2026-11-29. The cause, measured with a
+  real Tab to the action button: the Launch and Drop buttons sat below the 844 px fold at 390 by 844, so keyboard focus scrolled the page (48
+  px for Launch, 450 px for Drop). A pointer tap and Space did not scroll. Done: the stage is capped at 56% of the screen height on phones of
+  700 px or more (`css/arcade.css`), and the Pachinko buttons sit under the board (`js/games/pachinko.js`, cross-lane line added). Rejected: a
+  scroll-restore on focus (it would hide the focused button from a keyboard user), and a shorter board (it makes the game harder to play).
+  Still open for shorter phones (320 by 568): a scroll is needed to reach the action button, and it is recorded here as the limit.
+- **Blurbs at three or more lines at 1280 px** (section 21 item 1): pending a measurement, recorded below when decided.
+- **Chuck-a-luck dice** (`REVIEW.md`): resolved by the rendered dice (see the Blender section above); the face selectors on Face Pick and the
+  other face screens still draw their faces as glyphs in small buttons, recorded as the same class and left as they are.
 
 ## Standing work (take the first item that is not blocked; add new items as they turn up)
 
