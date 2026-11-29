@@ -1,7 +1,6 @@
 // Progress check: the saved state and the pure weekly and pick tables. No browser; about a second.
 // The save is read by js/store.js in Node with an in-memory localStorage, so each damaged save below is read the way a
-// page load reads it. A damaged field must fall back to its default. It must never become a value that locks the floor:
-// a damaged nextRoundCap used to become 0, which capped the next day's rounds at zero.
+// page load reads it. A damaged field must fall back to its default. It must never become a value that locks the floor.
 // Run: node tools/playtest/progress-check.cjs   (exits 1 on any failure)
 'use strict';
 const path = require('path');
@@ -86,10 +85,6 @@ function problems(s, keys) {
   const bad = [];
   if (!Number.isInteger(s.balance) || s.balance < 0) bad.push(`balance ${s.balance}`);
   if (!Number.isInteger(s.xp) || s.xp < 0) bad.push(`xp ${s.xp}`);
-  if (!Number.isInteger(s.roundCap) || s.roundCap < 10 || s.roundCap > 2000) bad.push(`roundCap ${s.roundCap}`);
-  if (s.nextRoundCap !== null && (!Number.isInteger(s.nextRoundCap) || s.nextRoundCap < 10 || s.nextRoundCap > 2000)) {
-    bad.push(`nextRoundCap ${s.nextRoundCap}`);
-  }
   if (!Array.isArray(s.history) || s.history.some((e) => !KINDS.has(e.k))) bad.push('history');
   if (!Array.isArray(s.week.games) || !Array.isArray(s.week.claimed)) bad.push('week lists');
   for (const k of keys) if (!(k in s)) bad.push(`missing ${k}`);
@@ -107,8 +102,8 @@ async function main() {
   // 1. No save: a fresh floor.
   check(
     'no save starts a fresh floor',
-    fresh.balance === 10000 && fresh.roundCap === 300 && fresh.nextRoundCap === null,
-    JSON.stringify({ balance: fresh.balance, roundCap: fresh.roundCap, nextRoundCap: fresh.nextRoundCap }),
+    fresh.balance === 10000 && !('roundCap' in fresh) && !('nextRoundCap' in fresh),
+    JSON.stringify({ balance: fresh.balance, roundsToday: fresh.roundsToday, hasCap: 'roundCap' in fresh }),
   );
 
   // 2. A save that is not an object, or not JSON, starts fresh.
@@ -116,34 +111,29 @@ async function main() {
   const freshFails = [];
   for (const raw of notSaves) {
     const s = await load(raw);
-    if (s.balance !== 10000 || s.roundCap !== 300) freshFails.push(`${raw} -> balance ${s.balance}, roundCap ${s.roundCap}`);
+    if (s.balance !== 10000) freshFails.push(`${raw} -> balance ${s.balance}`);
   }
   check('a save that is not an object or not JSON starts fresh', freshFails.length === 0, freshFails.join('; '));
 
-  // 3. A damaged nextRoundCap is ignored: the pending change is "none", not 0.
-  const damagedNext = ['"abc"', '5', '2500', 'true', '{}', '"40"', '[]'];
-  const nextFails = [];
-  for (const v of damagedNext) {
-    const s = await load(JSON.stringify({ ...base, nextRoundCap: JSON.parse(v) }));
-    if (s.nextRoundCap !== null) nextFails.push(`${v} -> ${s.nextRoundCap}`);
-  }
-  check('a damaged nextRoundCap is ignored', nextFails.length === 0, nextFails.join('; '));
-
-  // 4. The player's consequence: a damaged pending cap does not cap tomorrow's rounds at zero.
-  const damagedTomorrow = await load(JSON.stringify({ ...base, day: YESTERDAY, nextRoundCap: 'abc' }));
+  // 3. A save from before the daily round limit was removed: its old cap and any pending change are dropped on load.
+  const oldCap = await load(JSON.stringify({ ...base, roundCap: 40, nextRoundCap: 300 }));
   check(
-    'a damaged pending cap leaves tomorrow at the 300 default',
-    damagedTomorrow.roundCap === 300,
-    `roundCap ${damagedTomorrow.roundCap}`,
+    'an old round cap and its pending change are dropped on load',
+    !('roundCap' in oldCap) && !('nextRoundCap' in oldCap),
+    JSON.stringify({ roundCap: oldCap.roundCap, nextRoundCap: oldCap.nextRoundCap }),
   );
 
-  // 5. A valid pending cap still applies tomorrow.
-  const raisedTomorrow = await load(JSON.stringify({ ...base, day: YESTERDAY, roundCap: 40, nextRoundCap: 300 }));
+  // 4. A save that still carries an old cap plays past it: the round count does not stop a bet.
+  const pastOldCap = await loadModule(JSON.stringify({ ...base, xp: 0, roundCap: 10, roundsToday: 10 }));
   check(
-    'a valid pending cap applies tomorrow',
-    raisedTomorrow.roundCap === 300 && raisedTomorrow.nextRoundCap === null,
-    `roundCap ${raisedTomorrow.roundCap}, nextRoundCap ${raisedTomorrow.nextRoundCap}`,
+    'a save with an old round cap still takes a bet past it',
+    pastOldCap.placeBet(100) === true && pastOldCap.lockReason() === null,
+    JSON.stringify({ lock: pastOldCap.lockReason() && pastOldCap.lockReason().kind }),
   );
+
+  // 5. The round-limit setter is gone from the store.
+  const setterGone = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  check('the round-limit setter is gone', typeof setterGone.setRoundCap === 'undefined', typeof setterGone.setRoundCap);
 
   // 6. A save from before the lifetime stats and arcade XP keeps what it had and gets zeros for the new counters.
   const older = await load(
@@ -471,32 +461,14 @@ async function main() {
     JSON.stringify({ recentBefore: beforeClear.recent, recentAfter: afterClear.recent, best: afterClear.best, xp: afterClear.xp }),
   );
 
-  // 23. Self-limits: a lower round limit applies at once, a raised one waits until tomorrow, and the limit stays within 10 to 2,000.
-  const lowerCap = await loadModule(JSON.stringify({ ...base, xp: 0 }));
-  const lowered = lowerCap.setRoundCap(100);
-  const raiseCap = await loadModule(JSON.stringify({ ...base, xp: 0, roundCap: 100 }));
-  const raised = raiseCap.setRoundCap(250);
-  const tomorrowCap = await loadModule(JSON.stringify({ ...base, xp: 0, day: YESTERDAY, roundCap: 100, nextRoundCap: 250 }));
-  const clampCap = await loadModule(JSON.stringify({ ...base, xp: 0 }));
-  const clampLow = clampCap.setRoundCap(3);
-  const clampHigh = clampCap.setRoundCap(99999);
-  const capOk =
-    lowered.applied === true &&
-    lowerCap.getState().roundCap === 100 &&
-    lowerCap.getState().nextRoundCap === null &&
-    raised.applied === false &&
-    raised.next === 250 &&
-    raiseCap.getState().roundCap === 100 &&
-    raiseCap.getState().nextRoundCap === 250 &&
-    tomorrowCap.getState().roundCap === 250 &&
-    tomorrowCap.getState().nextRoundCap === null &&
-    clampLow.cap === 10 &&
-    clampHigh.applied === false &&
-    clampHigh.next === 2000;
+  // 23. Rounds are counted, not capped: 500 finished rounds in a day leave bets open and the lock screen shows no limit.
+  const manyRounds = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  for (let i = 0; i < 500; i++) manyRounds.finishRound();
+  const betAfter500 = manyRounds.placeBet(100);
   check(
-    'a lower round limit applies at once, a raised one waits until tomorrow, and the limit stays in range',
-    capOk,
-    JSON.stringify({ lowered, raised, tomorrow: tomorrowCap.getState().roundCap, clampLow, clampHigh }),
+    '500 rounds in a day leave bets open, with no round limit',
+    manyRounds.getState().roundsToday === 500 && betAfter500 === true && manyRounds.lockReason() === null,
+    JSON.stringify({ rounds: manyRounds.getState().roundsToday, betAfter500, lock: manyRounds.lockReason() && manyRounds.lockReason().kind }),
   );
 
   // 24. Lifetime counters add up: wagered and won sum the bets and payouts, and biggestWin is the largest payout.
@@ -512,10 +484,24 @@ async function main() {
     JSON.stringify({ wagered: lifetime.wagered, won: lifetime.won, biggestWin: lifetime.biggestWin }),
   );
 
-  // 25. No instant refill: the store exports no function that adds coins on request (CLAUDE.md leaves refills out).
-  const exported = Object.keys(await loadModule(undefined));
-  const refills = exported.filter((name) => /extra|refill|grant/i.test(name));
-  check('the store exports no instant refill', refills.length === 0, refills.join(', '));
+  // 25. The Add button: under the daily amount it adds the top-up at once, never at or above it, and it clears the broke lock.
+  const lowPurse = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 5000 }));
+  const addedLow = lowPurse.topUp();
+  const fullPurse = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 10000 }));
+  const addedFull = fullPurse.topUp();
+  const broke = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 0 }));
+  const brokeBefore = broke.lockReason() && broke.lockReason().kind;
+  broke.topUp();
+  check(
+    'the Add button adds the top-up under the daily amount, never at or above it, and clears the broke lock',
+    addedLow === 10000 &&
+      lowPurse.getState().balance === 15000 &&
+      addedFull === 0 &&
+      fullPurse.getState().balance === 10000 &&
+      brokeBefore === 'broke' &&
+      broke.lockReason() === null,
+    JSON.stringify({ addedLow, addedFull, brokeBefore, after: broke.getState().balance }),
+  );
 
   // 26. A break closes the tables until it ends.
   const onBreak = await loadModule(JSON.stringify({ ...base, xp: 0 }));
@@ -802,7 +788,7 @@ async function main() {
         else if (r < 0.85) soak.claimChallenge();
         else if (r < 0.9) soak.claimWeekly(pick(WEEKLY_POOL));
         else if (r < 0.94) soak.unlockAchievement(pick(soakAchievements), Math.floor(roll() * 30));
-        else soak.setRoundCap(10 + Math.floor(roll() * 400));
+        else soak.setRealityMinutes(pick([10, 20, 30, 60]));
         // After every action, the text the game last saved must load back to the live state.
         const afterAction = (await loadModule(mem.get(KEY))).getState();
         const actionDiffs = differences(soak.getState(), afterAction);
@@ -922,19 +908,6 @@ async function main() {
     'the reality check comes due after the set minutes, clears on acknowledgement, and never comes due at zero',
     notYetDue === false && isDue === true && clearedByAck === false && dueAgain === true && neverDue === false,
     JSON.stringify({ notYetDue, isDue, clearedByAck, dueAgain, neverDue }),
-  );
-
-  // 41. The daily round limit: at the limit, bets stop with the cap reason; a new day reopens them.
-  const limited = await loadModule(JSON.stringify({ ...base, xp: 0, roundCap: 10 }));
-  for (let i = 0; i < 10; i++) limited.finishRound();
-  const betAtLimit = limited.placeBet(100);
-  const capReason = limited.lockReason();
-  const nextDay = await loadModule(JSON.stringify({ ...base, xp: 0, roundCap: 10, day: YESTERDAY, roundsToday: 10 }));
-  const betNextDay = nextDay.placeBet(100);
-  check(
-    'the daily round limit stops bets until the next day',
-    betAtLimit === false && capReason !== null && capReason.kind === 'cap' && betNextDay === true,
-    JSON.stringify({ betAtLimit, kind: capReason && capReason.kind, betNextDay }),
   );
 
   // 42. Quick Draw taps: a lifetime counter (addLifetime, one per timed tap), kept across a reload and carried by a transfer.

@@ -1,6 +1,6 @@
 // Gem Swap: a free-play match-three puzzle. Swap two neighbouring gems; three or more in a row or column clear, the gems above
-// fall, and any new matches cascade for more points. Free play: nothing is staked or paid, and rounds do not count toward the
-// daily limit. The rules are in swap-rules.js and their checks are in tools/check-swap.mjs.
+// fall, and any new matches cascade for more points. Free play: nothing is staked or paid, and rounds are not counted in Your
+// numbers. The rules are in swap-rules.js and their checks are in tools/check-swap.mjs.
 import { h, sleep, reducedMotion, onSpace } from '../ui.js';
 import { sfx } from '../audio.js';
 import { resultGlow } from '../fx.js';

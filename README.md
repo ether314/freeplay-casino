@@ -305,7 +305,7 @@ not a copy of any commercial game, and the exact rules of any specific game were
 ## Free play
 
 Not every game here is for money. The lobby's "Free play" filter holds arcade games with no tokens. They do not stake or pay
-anything, so there is no return to measure, and their rounds do not count toward the daily limit.
+anything, so there is no return to measure, and their rounds are not counted in Your numbers.
 
 - **Gem Stack:** stack gem blocks on a tower with real physics. Your best height is kept in this browser.
 - **Coin Pusher:** tap the shelf to drop coins; a plate sweeps back and forth and pushes them off the front edge. The number
@@ -383,16 +383,16 @@ All original, synthesized live in the browser with the Web Audio API (`js/audio.
 
 ## Built-in guardrails
 
-- **Daily tokens, once a day, no instant refill.** The balance tops up to ₿100.00 when you collect.
-  Hit zero and you are done until tomorrow.
-- **Daily round limit** (default 300). Lowering it works immediately; raising it only takes effect tomorrow.
+- **Daily tokens, once a day.** The balance tops up to ₿100.00 when you collect.
+- **Add tokens under ₿100.00, any time.** The Add button (in the lobby, and on the Out of tokens screen) adds ₿100.00 at once,
+  so the purse can go above ₿100.00. At ₿100.00 or more there is no Add button.
 - **Reality check** every 20 minutes of play, with "I am done for today" as the first option.
 - **Take a break** (30 minutes, 2 hours, rest of today) locks every table.
 - **Your numbers**: lifetime wagered, paid back, net, time played, so the house edge is visible in your own data.
 - **Turbo and Auto spins (slots only) are opt-in tools with limits.** Turbo is about twice as fast, never instant.
   An Auto run has a spin count (10, 25, 50 or Infinite), a loss limit it can never go past, a locked bet, and it stops on a big
   win, a bonus, a dialog, a reality check or when you leave the tab. An Infinite run has no spin count: it runs until one of
-  those stops, the loss limit, your daily round limit or Stop ends it. Both count toward the daily round limit.
+  those stops, the loss limit or Stop ends it. Both count in Your numbers.
   One switch in Your numbers turns both off at once; turning them back on only takes effect tomorrow.
   Wins that pay no more than the bet are shown quietly, with no win sound or sparkles.
 - **Left out on purpose:** buying tokens, redeeming, fake winner tickers,

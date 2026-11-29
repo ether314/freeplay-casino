@@ -1,6 +1,6 @@
 // Coin Pusher: a free-play arcade game. Tap the shelf to drop a coin; a plate slides back and forth and nudges the coins
 // off the front edge into the tray. Coins pushed off are counted for this visit. Nothing is staked or paid out, and rounds
-// do not count toward the daily limit. Physics: Matter.js, loaded through js/physics.js.
+// are not counted in Your numbers. Physics: Matter.js, loaded through js/physics.js.
 import { h, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
 import { loadMatter } from '../physics.js';
