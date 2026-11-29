@@ -858,8 +858,9 @@ server.listen(0, '127.0.0.1', async () => {
       const winGlowOE = await page.$eval('.machine-gem-rush .cabinet.star-win .hud-cell.win', (e) => getComputedStyle(e).boxShadow).catch(() => '');
       check(winGlowOE.includes('120, 240, 255'), `a win of stars alone glows the WIN counter teal (box-shadow: ${winGlowOE})`);
       // PF (round-forty-five PF): the WIN figure of a win of stars alone is teal
-      const winFigPF = await page.$eval('.machine-gem-rush .cabinet.star-win .hud-cell.win .win-amount', (e) => getComputedStyle(e).color).catch(() => '');
-      check(winFigPF === 'rgb(120, 240, 255)', `the WIN figure of a win of stars alone is teal (${winFigPF})`);
+      // the figure's text is a gradient clipped to the text (app.css), so the teal is read in the gradient, not in `color` (round-fifty-one YE: the old colour read passed while the figure stayed gold)
+      const winFigPF = await page.$eval('.machine-gem-rush .cabinet.star-win .hud-cell.win .win-amount', (e) => getComputedStyle(e).backgroundImage).catch(() => '');
+      check(winFigPF.includes('rgb(168, 246, 255)') && !winFigPF.includes('rgb(255, 248, 226)'), `the WIN figure of a win of stars alone is teal (${winFigPF.slice(0, 80)})`);
       // OR (round-forty-four OR): the win line of a win of stars alone is teal
       const lineColourOR = await page.$eval('.machine-gem-rush .win-lines', (e) => getComputedStyle(e).color).catch(() => '');
       check(lineColourOR === 'rgb(120, 240, 255)', `a win of stars alone sets its win line in the star's teal (${lineColourOR})`);
@@ -1502,6 +1503,15 @@ server.listen(0, '127.0.0.1', async () => {
     const plaqueXC = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush.boost .plaque'); return p ? getComputedStyle(p, '::before').backgroundImage : null; });
     check(!!plaqueXC && plaqueXC.includes('74, 22, 50'), `Gem Rush Boost's plaque field is wine (background ${plaqueXC})`);
     // YD (round-fifty-one item YD): Boost's SPIN is a copper picture (its own file at 1x)
+    // YE (round-fifty-one item YE): Boost's WIN figure is copper; a win of stars alone's figure is teal. The figure's text is a gradient clipped to the text, so the gradient is read, not the colour (PF's colour alone never showed)
+    const figYE = await page.evaluate(() => {
+      const c = document.querySelector('.stage.machine-gem-rush.boost .cabinet'); const f = document.querySelector('.stage.machine-gem-rush.boost .hud-cell.win .win-amount');
+      if (!c || !f) return null;
+      c.classList.remove('star-win', 'crown-win'); const plain = getComputedStyle(f).backgroundImage;
+      c.classList.add('star-win'); const star = getComputedStyle(f).backgroundImage; c.classList.remove('star-win');
+      return { plain, star };
+    });
+    check(!!figYE && figYE.plain.includes('rgb(255, 197, 138)') && figYE.star.includes('rgb(168, 246, 255)'), `Gem Rush Boost's WIN figure is copper, and a star win's is teal (plain ${String(figYE?.plain).slice(0, 70)}; star ${String(figYE?.star).slice(0, 70)})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -1513,6 +1523,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(stackBaseXB === 'none', `the base coin stack keeps its gold (filter ${stackBaseXB})`);
     const plaqueBaseXC = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush .plaque'); return p ? getComputedStyle(p, '::before').backgroundImage : null; });
     check(!!plaqueBaseXC && plaqueBaseXC.includes('42, 23, 99'), `the base plaque field keeps its navy (background ${plaqueBaseXC})`);
+    const figBaseYE = await page.evaluate(() => { const f = document.querySelector('.stage.machine-gem-rush .hud-cell.win .win-amount'); return f ? getComputedStyle(f).backgroundImage : null; });
+    check(!!figBaseYE && figBaseYE.includes('rgb(255, 248, 226)') && !figBaseYE.includes('rgb(255, 197, 138)'), `the base WIN figure keeps its gold (background ${String(figBaseYE).slice(0, 70)})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
