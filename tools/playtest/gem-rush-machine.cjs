@@ -1515,6 +1515,9 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!badgeQZ && badgeQZ.border === 'rgb(224, 154, 90)' && badgeQZ.bg.includes('rgb(138, 66, 32)') && badgeQZ.text === 'rgb(255, 224, 192)', `Gem Rush Boost's BOOSTED badge is bronze (border ${badgeQZ?.border}, text ${badgeQZ?.text}, label ${badgeQZ?.text0})`);
     const badgeOtherQZ = await lobbyPage.evaluate(() => { const b = document.querySelector('.tile-frame:not(:has(> .art-boost)) > .badge'); return b ? getComputedStyle(b).borderTopColor : null; });
     check(badgeOtherQZ === 'rgb(217, 164, 65)', `another tile's badge keeps its gold rim (border ${badgeOtherQZ})`);
+    // QT (round-sixty-four item QT): the Boost tile's BOOSTED badge pulses once when the tile first shows
+    const badgeQT = await lobbyPage.evaluate(() => { const b = document.querySelector('.tile-frame:has(> .art-boost) > .badge'); return b ? getComputedStyle(b).animationName : null; });
+    check(badgeQT === 'gr-badge-once', `Gem Rush Boost's BOOSTED badge pulses once when the tile first shows (animation ${badgeQT})`);
     await lobbyPage.close();
     // section 14, XA (round-fifty item XA): Boost's frame is its own bronze picture; the base frame keeps the gold one
     await page.goto(base + '#/slotsboost', { waitUntil: 'load' });

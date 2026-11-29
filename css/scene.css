@@ -896,5 +896,9 @@ body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: b
 @media (prefers-reduced-motion: reduce) { .art.art-boost img[src*="tile-gem-rush"] { animation: none; filter: hue-rotate(-12deg) saturate(1.25) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45)) !important; } }
 /* the BOOSTED badge on Gem Rush's Boost tile is bronze (art lane, round-fifty-two item QZ): a rust plate, a copper rim and copper text. Only that tile has the art-boost class, so no other tile's badge changes */
 .tile-frame:has(> .art-boost) > .badge { background: linear-gradient(180deg, #8a4220, #3e1a08); border-color: #e09a5a; color: #ffe0c0; }
+/* The BOOSTED badge on Gem Rush's Boost tile pulses once when the tile first shows (art lane, round-sixty-four item QT). Reduced motion stops it */
+@keyframes gr-badge-once { 0% { transform: scale(1); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); } 40% { transform: scale(1.12); box-shadow: 0 0 14px rgba(255, 170, 110, 0.85), 0 2px 6px rgba(0, 0, 0, 0.5); } 100% { transform: scale(1); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); } }
+.tile-frame:has(> .art-boost) > .badge { animation: gr-badge-once 0.8s ease-out 1; }
+@media (prefers-reduced-motion: reduce) { .tile-frame:has(> .art-boost) > .badge { animation: none; } }
 /* Gem Rush Boost's reel velvet is warm too (art lane, round-forty-nine SD): the velvet picture over a red-brown, with overlay, as the stage is (RA) */
 .stage.machine-gem-rush.boost .reels { background-color: rgb(200, 60, 55); background-blend-mode: overlay; }
