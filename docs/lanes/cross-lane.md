@@ -7,6 +7,8 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/games/slotkit.js` and `js/games/gem3d.js` (a "×N" badge, `win-tag-x`, beside a cell's tag when two or more wins pay through it; `clearWins` and `clearWins3d` remove it) | round-thirty-seven item GA (no blocked item) | see `git log -- js/games/slotkit.js`
+2026-11-29 | art | `css/scene.css` (a quiet win's badge is muted, and a quiet tag pops in 0.2 s: `.machine-gem-rush .cabinet:not(.winning) .win-tag-x` and `.win-tag`) | round-thirty-eight items HA and HB (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/games/slotkit.js` and `js/games/gem3d.js` (a middle cell's wins make one tag, their sum; a star-only cell's tag takes the class `win-tag scatter`) | round-thirty-six items FA to FF (no blocked item) | see `git log -- js/games/slotkit.js`
 2026-11-29 | art | `js/games/slotkit.js` and `js/games/gem3d.js` (the wins through one middle cell make one tag, their sum, instead of stacked tags) | round-thirty-six item FA (no blocked item) | see `git log -- js/games/slotkit.js`
 2026-11-29 | art | `js/games/slotkit.js` and `js/games/gem3d.js` (the stacked tags step 20 px, not 16, so a tag does not overlap the next; the bottom row stacks up) | round-thirty-five item EA (no blocked item) | see `git log -- js/games/slotkit.js`
