@@ -594,6 +594,12 @@ html .hl-calls { margin-top: 12px; }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .hud-cell.bet.bumped::before { animation: none; } }
 /* the Auto spins setup dialog's Start button takes the SPIN button's gold while Gem Rush is on the page (art lane, round-four item L); the dialog is appended to the body, so the rule is scoped with :has */
 body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: linear-gradient(180deg, #fff3b0 0%, #e0b04f 52%, #a9772a 100%); border: 1px solid #8a5200; color: #3a2000; text-shadow: 0 1px 0 rgba(255, 246, 200, 0.6); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #6e4308; }
+/* the reel glass catches the light for the length of the win wash (art lane, round-four item N): a brightness flash on the glass while .reels has the wash class; reduced motion keeps it still */
+@keyframes gr-glass-flash { from { filter: brightness(1.35); } to { filter: brightness(1); } }
+.machine-gem-rush .reels-wrap:has(> .reels.wash)::before { animation: gr-glass-flash 2.1s ease-out; }
+@media (prefers-reduced-motion: reduce) { .machine-gem-rush .reels-wrap:has(> .reels.wash)::before { animation: none; } }
+/* the Gem Rush lobby tile carries the crest as a small corner mark, top right (art lane, round-four item M): a CSS mark on the tile's own ::before, so lobby.js is unchanged */
+.art-machine:has(> img[src*="tile-gem-rush"])::before { content: ''; position: absolute; top: 9%; right: 9%; width: 24%; aspect-ratio: 1; background: url('../assets/machine/crest-gem.webp') center / contain no-repeat; filter: drop-shadow(0 0 4px rgba(255, 214, 90, 0.7)); z-index: 3; pointer-events: none; }
 /* the big-win card's winged crest (art lane, video target 1): on a Gem Rush win the banner is tagged .gem-tier (js/games/slots.js), and the crest rises above the title. Reduced motion shows it without the rise. */
 .bw.gem-tier .bw-inner::after { content: ''; position: absolute; left: 50%; top: 0; width: clamp(110px, 36vw, 170px); aspect-ratio: 1; transform: translate(-50%, -62%); background: url('../assets/machine/crest-gem.webp') center / contain no-repeat; filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); z-index: 2; pointer-events: none; animation: gr-crest-in 0.6s cubic-bezier(.2, .9, .3, 1.2) both, gr-crest-glint 3s ease-in-out 0.6s infinite; }
 @keyframes gr-crest-glint { 0%, 100% { filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); } 50% { filter: drop-shadow(0 0 22px rgba(255, 236, 160, 0.9)) brightness(1.12); } }
@@ -609,7 +615,10 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: lin
 .machine-gem-rush .hud-cell.bet::after { content: ''; position: absolute; inset: -2px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.6); pointer-events: none; }
 
 /* the Gem Rush paytable's title (art lane, 2026-11-29): a warm gold glow behind the title, as the cabinet's plaque has (the paytable body carries gem-paytable). */
-.modal:has(.paytable.gem-paytable) h2 { filter: drop-shadow(0 0 8px rgba(255, 226, 138, 0.6)); }
+.modal:has(.paytable.gem-paytable) h2 { filter: drop-shadow(0 0 8px rgba(255, 226, 138, 0.6)); animation: gr-title-light 1.1s ease-out 0.15s both; }
+/* the paytable title takes one warm light pulse as it opens (art lane, round-four item O; a pulse of the existing glow, not a travelling sweep); reduced motion keeps it still */
+@keyframes gr-title-light { 0% { filter: drop-shadow(0 0 14px rgba(255, 240, 180, 1)) brightness(1.5); } 100% { filter: drop-shadow(0 0 8px rgba(255, 226, 138, 0.6)); } }
+@media (prefers-reduced-motion: reduce) { .modal:has(.paytable.gem-paytable) h2 { animation: none; } }
 
 /* the reel window's bottom lamp row (art lane, 2026-11-29): the top lamp picture, flipped, along the bottom edge, so the reels are lit from both edges
    (tools/assets/gemrush-lightbar.py). The reels' ::after is free: the top bar is ::before. */
