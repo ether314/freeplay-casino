@@ -596,10 +596,13 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(300);
     // a toast does not cover SPIN on the Gem Rush screen (round-twenty-three item RB)
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.evaluate(async () => { const ui = await import('/js/ui.js'); ui.toast('Achievement unlocked: check'); });
+    await page.evaluate(async () => { const ui = await import('/js/ui.js'); ui.toast('Achievement unlocked: First round (+10 XP)'); });
     await page.waitForTimeout(300);
     const toastOverSpin = await page.evaluate(() => { const a = document.querySelector('.toast')?.getBoundingClientRect(); const c = document.querySelector('.machine-gem-rush .btn-spin')?.getBoundingClientRect(); return !!(a && c && a.bottom > c.top && a.top < c.bottom); });
     check(!toastOverSpin, 'a toast does not cover SPIN on the Gem Rush screen');
+    // the toast's two lines are balanced, so no single word is left on the second line (round-twenty-four item SA)
+    const toastLast = await page.evaluate(() => { const all = document.querySelectorAll('.toast'); const t = all[all.length - 1]; if (!t) return 0; const range = document.createRange(); range.selectNodeContents(t); const rects = [...range.getClientRects()]; const tops = [...new Set(rects.map((x) => Math.round(x.top)))]; const lastRow = rects.filter((x) => Math.round(x.top) === tops[tops.length - 1]); return tops.length > 1 ? Math.round(lastRow.reduce((a, x) => a + x.width, 0)) : 999; });
+    check(toastLast >= 60, `the toast's last line is more than one short word at 390 px (${toastLast} px)`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
