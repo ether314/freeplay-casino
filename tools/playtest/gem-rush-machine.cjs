@@ -461,6 +461,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the big-win amount glows in the same colour (round-fourteen item HC)
     const amountGlow = await page.$eval('.bw.gem-tier .bw-amount', (x) => getComputedStyle(x).filter).catch(() => 'none');
     check(amountGlow.includes('200, 150, 255'), 'the big-win amount glows in the win colour');
+    // the ribbon takes a glow in the win's colour (round-sixteen item JE)
+    const ribbonGlow = await page.$eval('.bw.gem-tier .bw-inner', (x) => getComputedStyle(x, '::before').filter).catch(() => 'none');
+    check(ribbonGlow.includes('200, 150, 255'), 'the big-win ribbon takes a glow in the win colour');
     // the Paytable title takes one warm light pulse as it opens (round-four item O)
     await page.evaluate(() => { document.querySelectorAll('.bw').forEach((el) => el.remove()); [...document.querySelectorAll('button, a')].find((b) => b.textContent.trim() === 'Paytable')?.click(); });
     await page.waitForSelector('.modal .paytable.gem-paytable', { timeout: 8000 });
