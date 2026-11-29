@@ -29,10 +29,13 @@ export function createReels({ img, filler, onStop = null }) {
     const to = -(1 / total) * 100;
     el.classList.add('spinning');
     if (i === 0) sfx('spin');
+    // the wind-up before a reel runs (as commercial reels do): a short pull back against the spin (about 0.6 of a symbol), then the run with a motion blur, then the settle with its overshoot
+    const cell = 100 / total;
     const anim = strip.animate(
       [
         { transform: `translateY(${from}%)`, filter: 'blur(0px)' },
-        { transform: `translateY(${from * 0.55}%)`, filter: 'blur(3px)', offset: 0.45 },
+        { transform: `translateY(${from - cell * 0.6}%)`, filter: 'blur(0px)', offset: 0.07 },
+        { transform: `translateY(${from * 0.55}%)`, filter: 'blur(4px)', offset: 0.5 },
         { transform: `translateY(${to}%)`, filter: 'blur(0px)' },
       ],
       { duration, easing: 'cubic-bezier(.3,.85,.35,1.1)', fill: 'forwards' },

@@ -1525,6 +1525,10 @@ The six closed boxes in Pick a Box and Pick a Box Boost are wrapped gifts instea
   Chromium.
 - Checked: both stages render behind the reels in headless Chromium, and `smoke.cjs` shows no page errors on the
   affected games.
+## Art lane: the reels wind up before they run and overshoot as they stop
+
+Each reel now pulls back a little against its spin before it runs, blurs more while it is fast, and overshoots a touch and settles as it stops. The change is in the shared reel code, so every reel game gets it, not only Gem Rush.
+
 ## Feel lane
 
 ### Added
