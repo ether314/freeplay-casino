@@ -38,14 +38,18 @@ empty, run the audit and the screenshot review loop and add what they find.
   whose job is the games. The owner can ask for it again with the measurement that shows the first row's new position.
 - **Chuck-a-luck dice** (`REVIEW.md`, "drawn or text glyphs"): resolved by the rendered dice (`bbc9a520` and `adf39a90`). The play dice are
   images from `assets/dice/` on every device, so the font no longer draws them. Rejected: an SVG die, which the lobby used before the
-  rendered die replaced it as too flat. Checked on the play screen in the next lap (pending in this section until then).
+  rendered die replaced it as too flat. Checked 2026-11-29 in a browser at 390 px: the three play dice load `face-N.png` at 384 px with no failed requests.
 - **Gem Breaker and Pachinko: the title scrolls under the top bar** (`REVIEW.md`): decided and done 2026-11-29. The cause, measured with a
   real Tab to the action button: the Launch and Drop buttons sat below the 844 px fold at 390 by 844, so keyboard focus scrolled the page (48
   px for Launch, 450 px for Drop). A pointer tap and Space did not scroll. Done: the stage is capped at 56% of the screen height on phones of
   700 px or more (`css/arcade.css`), and the Pachinko buttons sit under the board (`js/games/pachinko.js`, cross-lane line added). Rejected: a
   scroll-restore on focus (it would hide the focused button from a keyboard user), and a shorter board (it makes the game harder to play).
   Still open for shorter phones (320 by 568): a scroll is needed to reach the action button, and it is recorded here as the limit.
-- **Blurbs at three or more lines at 1280 px** (section 21 item 1): pending a measurement, recorded below when decided.
+- **Blurbs at three or more lines at 1280 px** (section 21 item 1): decided and measured 2026-11-29, no change. At 1280 by 800 there are
+  39 of 280 blurbs at three lines (all Boost games, whose copy opens "Player-favored ·"), 241 at two; at 1024 by 768 none are at three. The ENTER
+  labels line up in all 93 lobby rows at 1280 px (0 misaligned), because the tiles stretch to the row and the label is pinned to the foot. Rejected:
+  shorter copy (the games lane owns the blurbs in `js/main.js`, and the prefix carries the boost's meaning), and wider tiles (the grid would drop
+  a column at 1280 px to fix a line count that does not break any row). Section 21 item 1 is closed on this measurement.
 - **Chuck-a-luck dice** (`REVIEW.md`): resolved by the rendered dice (see the Blender section above); the face selectors on Face Pick and the
   other face screens still draw their faces as glyphs in small buttons, recorded as the same class and left as they are.
 
@@ -964,8 +968,8 @@ Review cursor: chuckaluckboost (moved by section 89 item 2; the section 45 curso
 
 ## Section 21 backlog (2026-11-24: the copy's small type at 1280 px; take them in order)
 
-1. **Blurbs on desktop at three or more lines.** BLOCKED on an owner decision (see Section 20, item 1): shorten the copy (the games
-   lane's blurbs in `js/main.js`) or widen the tiles at 1280 px. Not changed. Written up in the Blocked notes below.
+1. **Blurbs on desktop at three or more lines.** DONE 2026-11-29 (decided and measured, no change): 39 of 280 blurbs run to three lines at
+   1280 px, all Boost games, and the ENTER labels stay aligned in every row. See "Decisions made by the lane" at the top of these notes.
 2. **The lobby filters' counts at 1280 px.** DONE 2026-11-24: each chip is one text run ("All games · 240"), so the count shares the
    name's baseline by construction; every chip is 38 px wider than its text (36 px padding and the 2 px border). No change.
 3. **The game header subtitle at 1280 px.** DONE 2026-11-24 (reworded: the first wording compared sizes that differ by design). On
