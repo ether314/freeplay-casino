@@ -1604,6 +1604,10 @@ The coin heap by the WIN amount on Gem Rush is now three clearly different sizes
 
 While Auto spins runs on Gem Rush, the gold sheen across the SPIN button passes more slowly, so the button reads calmer. Reduced motion already hides the sheen.
 
+## Art lane: the Gem Rush stage's crystals pulse quicker on a big win
+
+While a big win rumbles the Gem Rush cabinet, the crystals on the stage pulse faster, then settle. Reduced motion stops the pulse as before.
+
 ## Feel lane
 
 ### Added

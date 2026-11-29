@@ -352,6 +352,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(rimLive === 'gr-rim-live', `the TOTAL BET rim breathes while Auto spins runs (animation: ${rimLive})`);
     const sheenDur = await page.$eval('.machine-gem-rush .btn-spin', (x) => getComputedStyle(x, '::after').animationDuration).catch(() => 'none');
     check(sheenDur === '9s', `the SPIN sheen crosses slower during an auto run (${sheenDur})`);
+    const pulseFast = await page.$eval('.stage.machine-gem-rush', (x) => { x.querySelector('.cabinet').classList.add('big-win'); const d = getComputedStyle(x, '::before').animationDuration; x.querySelector('.cabinet').classList.remove('big-win'); return d; }).catch(() => 'none');
+    check(pulseFast === '1.2s', `a big win quickens the stage's crystal pulse (${pulseFast})`);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForTimeout(120);
     const rimStill = await page.$eval('.machine-gem-rush .hud-cell.bet', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');

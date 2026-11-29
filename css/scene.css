@@ -580,6 +580,8 @@ html .hl-calls { margin-top: 12px; }
 .machine-gem-rush .reels.wash { --wash: 255, 214, 90; --wash-a: 0.5; box-shadow: inset 0 0 60px 6px rgba(var(--wash), var(--wash-a)); animation: gr-wash 2s ease-out both; }
 @keyframes gr-wash { from { --wash-a: 0.5; } to { --wash-a: 0; } }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .reels.wash { animation: none; box-shadow: none; } }
+/* during a big win the stage's crystals pulse quicker (1.2 s, not 6 s), then settle when the cabinet's big-win class clears (art lane, round-three item G); reduced motion stops the pulse as before */
+.stage.machine-gem-rush:has(.cabinet.big-win)::before { animation-duration: 1.2s; }
 /* the top lamp bar takes the win's colour during the wash (art lane, Vision item 2): a coloured glow on the lamps, from the same --wash and --wash-a */
 .machine-gem-rush .reels.wash::before { filter: drop-shadow(0 0 4px rgba(var(--wash), calc(var(--wash-a) * 1.6))) drop-shadow(0 0 1px rgba(var(--wash), calc(var(--wash-a) * 1.2))); }
 /* while Auto spins runs, the TOTAL BET rim breathes brighter, so the bet cell reads as live (art lane, Vision item 5); reduced motion stops it */
