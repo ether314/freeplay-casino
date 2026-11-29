@@ -1640,6 +1640,10 @@ During a big win on the Gem Rush screen, the lamp row under the reels dims a lit
 
 While Auto spins runs on Gem Rush, the frame round the reels has a faint warm glow, so the machine reads as running a set.
 
+## Art lane: the Turbo button shows whether Turbo is on
+
+On Gem Rush the Turbo button is brighter with a gold ring while Turbo is on, and slightly muted while it is off.
+
 ## Feel lane
 
 ### Added

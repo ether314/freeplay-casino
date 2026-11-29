@@ -404,6 +404,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the Turbo bolt flickers while Turbo is on (round-five item P)
     const boltAnim = await page.evaluate(() => { const b = document.querySelector('.machine-gem-rush .pm-turbo'); if (!b) return 'none'; b.setAttribute('aria-pressed', 'true'); const n = getComputedStyle(b.querySelector('svg')).animationName; b.setAttribute('aria-pressed', 'false'); return n; });
     check(boltAnim === 'gr-bolt', `the Turbo bolt flickers while Turbo is on (animation: ${boltAnim})`);
+    // the Turbo pill reads on at a glance: brighter with a ring when pressed (round-six item X)
+    const turboOn = await page.evaluate(() => { const b = document.querySelector('.machine-gem-rush .pm-turbo'); b.setAttribute('aria-pressed', 'true'); const r = getComputedStyle(b).backgroundImage; const sh = getComputedStyle(b).boxShadow; b.setAttribute('aria-pressed', 'false'); return r.includes('255, 211, 77') && sh.includes('255, 214, 90'); });
+    check(turboOn, 'the Turbo pill is brighter with a gold ring when on');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
     await page.evaluate(() => document.querySelectorAll('.bw.gem-tier').forEach((el) => el.remove()));
