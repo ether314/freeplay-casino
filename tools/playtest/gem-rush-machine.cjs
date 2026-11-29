@@ -1542,6 +1542,9 @@ server.listen(0, '127.0.0.1', async () => {
       return { plain, img, closing, star };
     });
     check(!!bulbsQY && bulbsQY.img.includes('bulb-ring-boost') && bulbsQY.plain.includes('rgb(255, 154, 74)') && bulbsQY.closing.includes('brightness(1.35)') && bulbsQY.star.includes('hue-rotate(150deg)'), `Gem Rush Boost's bulbs are copper, a closing flash keeps its brightness, and a star win's bulbs stay teal (picture ${String(bulbsQY?.img).slice(-40)}; closing ${String(bulbsQY?.closing).slice(0, 40)}; star ${String(bulbsQY?.star).slice(0, 40)})`);
+    // UX (round-fifty-three item UX): Boost's bet stepper discs are copper (the base's are read in the slots block)
+    const stepUX = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .step'); return b ? getComputedStyle(b).backgroundImage : null; });
+    check(!!stepUX && stepUX.includes('rgb(255, 230, 204)') && !stepUX.includes('rgb(255, 243, 176)'), `Gem Rush Boost's bet discs are copper (background ${String(stepUX).slice(0, 80)})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -1561,6 +1564,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!bulbsBaseQY && bulbsBaseQY.includes('255, 216, 74') && !bulbsBaseQY.includes('hue-rotate'), `the base bulbs keep their gold glow (filter ${String(bulbsBaseQY).slice(0, 70)})`);
     const lineBaseQX = await page.evaluate(() => { const w = document.querySelector('.stage.machine-gem-rush .win-lines'); return w ? getComputedStyle(w).boxShadow : null; });
     check(!!lineBaseQX && lineBaseQX.includes('rgba(255, 214, 90, 0.7)') && !lineBaseQX.includes('rgba(255, 170, 110'), `the base win line keeps its gold rim (box-shadow ${String(lineBaseQX).slice(0, 60)})`);
+    const stepBaseUX = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .step'); return b ? getComputedStyle(b).backgroundImage : null; });
+    check(!!stepBaseUX && stepBaseUX.includes('rgb(255, 243, 176)') && !stepBaseUX.includes('rgb(255, 230, 204)'), `the base bet discs keep their gold (background ${String(stepBaseUX).slice(0, 80)})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
