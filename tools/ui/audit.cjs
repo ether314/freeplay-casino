@@ -389,7 +389,8 @@ async function shots(browser, base) {
 // screenshots, so the background is what is really behind it: gradients, art and drifting particles included. Each screen
 // is walked in screen-high slices that overlap, so a line under the sticky top bar is judged where it is clear. A line
 // scores its 10th-percentile pixel, so a few particles do not decide it; the median pixel is reported as the background.
-// Exempt: art and decoration (anything under aria-hidden, punctuation with no letters or digits, gradient-filled text).
+// Exempt: art and decoration (anything under aria-hidden, punctuation with no letters or digits, gradient-filled text, and a
+// `.logo` drawn as its own background picture with transparent text).
 const SLICE_OVERLAP = 160;
 const readTextLines = () => {
   const bar = document.querySelector('.topbar');
@@ -408,6 +409,10 @@ const readTextLines = () => {
     for (let p = el; p; p = p.parentElement) op *= parseFloat(getComputedStyle(p).opacity);
     if (op < 0.99) continue;
     if (cs.webkitBackgroundClip === 'text' && cs.color === 'rgba(0, 0, 0, 0)') continue;
+    // a logo drawn as the element's own background picture (the 3D Gem Rush plaque, scene.css `.machine-gem-rush .logo`): the text
+    // is transparent and the letters are pixels in the picture, which the art lane checks (UI lane, 2026-11-29: the four `.logo`
+    // lines on gem3d and gemhd were false findings, read as 1:1 because the DOM text is transparent; the crop shows gold on dark)
+    if (cs.color === 'rgba(0, 0, 0, 0)' && /^url\(/.test(cs.backgroundImage) && cs.backgroundClip === 'border-box' && el.classList.contains('logo')) continue;
     // text under an open overlay (an intro or result card, a modal) is covered and cannot be used until the overlay closes:
     // only the text inside the overlay counts
     if (covers.some((c) => !c.contains(el))) continue;
