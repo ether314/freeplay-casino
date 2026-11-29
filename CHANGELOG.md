@@ -1620,6 +1620,10 @@ On the Gem Rush screen, the Start button in the Auto spins dialog is the same go
 
 The Gem Rush tile in the lobby has a small winged crest in its top corner. On a win, the reel window's glass brightens for a moment, and the Gem Rush Paytable title takes one warm light as the dialog opens. Reduced motion keeps the light still.
 
+## Art lane: the Turbo bolt flickers while Turbo is on
+
+On Gem Rush, the lightning bolt on the Turbo button flickers while Turbo is on, so the button reads as live. Reduced motion keeps it still.
+
 ## Feel lane
 
 ### Added

@@ -600,6 +600,10 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: lin
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .reels-wrap:has(> .reels.wash)::before { animation: none; } }
 /* the Gem Rush lobby tile carries the crest as a small corner mark, top right (art lane, round-four item M): a CSS mark on the tile's own ::before, so lobby.js is unchanged */
 .art-machine:has(> img[src*="tile-gem-rush"])::before { content: ''; position: absolute; top: 9%; right: 9%; width: 24%; aspect-ratio: 1; background: url('../assets/machine/crest-gem.webp') center / contain no-repeat; filter: drop-shadow(0 0 4px rgba(255, 214, 90, 0.7)); z-index: 3; pointer-events: none; }
+/* while Turbo is on, its bolt flickers in a stepped pulse, so the pill reads as live (art lane, round-five item P); reduced motion keeps it still */
+@keyframes gr-bolt { 0% { opacity: 1; } 50% { opacity: 0.45; } }
+.machine-gem-rush .pm-turbo[aria-pressed="true"] svg { animation: gr-bolt 0.9s steps(2, jump-none) infinite; }
+@media (prefers-reduced-motion: reduce) { .machine-gem-rush .pm-turbo[aria-pressed="true"] svg { animation: none; } }
 /* the big-win card's winged crest (art lane, video target 1): on a Gem Rush win the banner is tagged .gem-tier (js/games/slots.js), and the crest rises above the title. Reduced motion shows it without the rise. */
 .bw.gem-tier .bw-inner::after { content: ''; position: absolute; left: 50%; top: 0; width: clamp(110px, 36vw, 170px); aspect-ratio: 1; transform: translate(-50%, -62%); background: url('../assets/machine/crest-gem.webp') center / contain no-repeat; filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); z-index: 2; pointer-events: none; animation: gr-crest-in 0.6s cubic-bezier(.2, .9, .3, 1.2) both, gr-crest-glint 3s ease-in-out 0.6s infinite; }
 @keyframes gr-crest-glint { 0%, 100% { filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); } 50% { filter: drop-shadow(0 0 22px rgba(255, 236, 160, 0.9)) brightness(1.12); } }
