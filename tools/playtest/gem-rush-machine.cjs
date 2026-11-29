@@ -614,6 +614,30 @@ server.listen(0, '127.0.0.1', async () => {
     // the toast's two lines are balanced, so no single word is left on the second line (round-twenty-four item SA)
     const toastLast = await page.evaluate(() => { const all = document.querySelectorAll('.toast'); const t = all[all.length - 1]; if (!t) return 0; const range = document.createRange(); range.selectNodeContents(t); const rects = [...range.getClientRects()]; const tops = [...new Set(rects.map((x) => Math.round(x.top)))]; const lastRow = rects.filter((x) => Math.round(x.top) === tops[tops.length - 1]); return tops.length > 1 ? Math.round(lastRow.reduce((a, x) => a + x.width, 0)) : 999; });
     check(toastLast >= 60, `the toast's last line is more than one short word at 390 px (${toastLast} px)`);
+    // 12. under reduced motion a forced five-crown win draws no coin shower, and the big-win card still shows (round-twenty-eight item XA)
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(base + '#/slots', { waitUntil: 'load' });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
+    await page.waitForTimeout(400);
+    await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      const s = [0, 1, 2, 3, 4].map((r) => { for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === 'crown') return k; return -1; });
+      const queue = [...s];
+      const orig = crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+      document.querySelector('.btn-spin')?.click();
+    });
+    let shower = 0, cardUp = false, still = null;
+    for (let i = 0; i < 60; i++) { await page.waitForTimeout(120); const sn = await page.evaluate(() => { const c = document.querySelector('.bw'); const cab = document.querySelector('.machine-gem-rush .cabinet'); return { canvas: document.querySelectorAll('canvas.fx-canvas').length, card: !!c, rumble: cab ? getComputedStyle(cab).animationName : 'none', rise: c ? getComputedStyle(c.querySelector('.bw-inner'), '::after').animationName : 'none', tagOn: !!document.querySelector('.machine-gem-rush .win-tag'), tag: document.querySelector('.machine-gem-rush .win-tag') ? getComputedStyle(document.querySelector('.machine-gem-rush .win-tag')).animationName : 'none' }; }); shower = Math.max(shower, sn.canvas); if (sn.card && !still) still = sn; if (sn.card) cardUp = true; if (cardUp && i > 4) break; }
+    check(still && still.rumble === 'none', `under reduced motion the big-win cabinet does not rumble (animation: ${still?.rumble})`);
+    check(still && still.rise === 'none', `under reduced motion the big-win crest does not rise or shimmer (animation: ${still?.rise})`);
+    check(still && still.tagOn && still.tag === 'none', `under reduced motion the win tag is on the reels and does not pop (tag present: ${still?.tagOn}, animation: ${still?.tag})`);
+    // the 3D reels turn once under reduced motion (round-twenty-eight item XE). The spin is a JS tween, not a keyframe, so the rule is read in the code
+    const gem3dSrc = fs.readFileSync(path.join(ROOT, 'js/games/gem3d.js'), 'utf8');
+    check(gem3dSrc.includes('const turns = reducedMotion() ? 1 : 3 + i;'), 'under reduced motion each 3D reel turns once with no column offset (the rule in js/games/gem3d.js)');
+    check(shower === 0 && cardUp, `under reduced motion a five-crown win draws no coin shower, and the big-win card still shows (shower canvases ${shower}, card ${cardUp})`);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);

@@ -315,7 +315,8 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
       }
       for (let row = 0; row < 3; row++) setFace(r, faceAt(m2, row), col[row]);
       if (i === 0) sfx('spin');
-      const turns = (reducedMotion() ? 1 : 3) + i;
+      // under reduced motion each reel turns once, with no column offset: the stops keep their order through `delay` (round-twenty-eight item XE)
+      const turns = reducedMotion() ? 1 : 3 + i;
       const from = r.theta;
       const to = from + turns * Math.PI * 2 + mod(m2 * DELTA - from, Math.PI * 2);
       return new Promise((resolve) => {
