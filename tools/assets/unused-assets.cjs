@@ -56,7 +56,10 @@ for (const rel of assets) {
   if (SKIP.test(rel) || KEEP[rel]) continue;
   const base = baseName(rel);
   if (base.length < 3) continue; // too short to search for without matching everything
-  if (!codeText.includes(base)) unused.push(rel);
+  // a numbered file (face-6, die-2) is used when the code builds its name from a template (`face-${face}.png`): the stem before the number, then `${`
+  const stem = base.replace(/\d+$/, '');
+  const templated = stem !== base && codeText.includes(stem + '${');
+  if (!codeText.includes(base) && !templated) unused.push(rel);
 }
 console.log(`assets checked: ${assets.length}; kept by reason: ${Object.keys(KEEP).length}; not mentioned by any code or tool: ${unused.length}`);
 for (const u of unused) console.log('UNUSED ' + u);
