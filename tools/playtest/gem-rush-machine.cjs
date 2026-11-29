@@ -394,6 +394,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the TOTAL BET figure glows once on a bet change (round-seven item AA)
     const betGlow = await page.$eval('.machine-gem-rush .hud-cell.bet .bet-amount', (x) => getComputedStyle(x).animationName).catch(() => 'none');
     check(betGlow === 'gr-bet-glow', `the TOTAL BET figure glows once on a bet change (animation: ${betGlow})`);
+    // the TOTAL BET figure steps down while the bet is locked (round-fifteen item IB)
+    const betLocked = await page.evaluate(() => { const c = document.querySelector('.machine-gem-rush .cabinet'); c.classList.add('auto-on'); const o = getComputedStyle(document.querySelector('.machine-gem-rush .hud-cell.bet .bet-amount')).opacity; c.classList.remove('auto-on'); return o; });
+    check(betLocked === '0.8', `the TOTAL BET figure steps down while Auto runs (opacity ${betLocked})`);
     // a reel symbol lifts under a mouse (round-seven item AB)
     const hoverCell = await page.$('.machine-gem-rush .reel .strip img:nth-child(2)');
     if (hoverCell) { await hoverCell.hover({ timeout: 5000, force: true }).catch(() => {}); await page.waitForTimeout(250); }
@@ -517,13 +520,17 @@ server.listen(0, '127.0.0.1', async () => {
     check(stopped, 'Stop ends an infinite run');
     // a finite run's last spin closes the cabinet: the bulbs brighten (round-fifteen item IA). No win stop and no bonus stop,
     // and the largest loss limit, so a 10-spin run reaches its last spin
+    // a ₿1 bet, so 10 spins cost at most ₿10 and the ₿50 loss limit cannot stop the run before its last spin
+    await page.evaluate(() => { document.querySelector('.machine-gem-rush .hud-cell.bet .step[aria-label="Lower bet"]')?.click(); document.querySelector('.machine-gem-rush .hud-cell.bet .step[aria-label="Lower bet"]')?.click(); });
     await page.evaluate(() => document.querySelector('.machine-gem-rush .pm-auto')?.click());
     await page.waitForSelector('.modal.pm-modal .pm-opt', { timeout: 8000 });
     await page.evaluate(() => { const opts = [...document.querySelectorAll('.modal.pm-modal .pm-opt')]; opts.find((x) => x.textContent.trim() === '10')?.click(); opts.find((x) => x.textContent.trim() === 'Never')?.click(); opts.find((x) => /50\.00/.test(x.textContent))?.click(); document.querySelector('.modal.pm-modal .pm-check input')?.click(); });
     await page.evaluate(() => document.querySelector('.modal.pm-modal .btn-primary')?.click());
     let closed = false;
-    for (let i = 0; i < 90 && !closed; i++) { await page.waitForTimeout(500); closed = await page.evaluate(() => !!document.querySelector('.machine-gem-rush .cabinet.closing')); }
-    check(closed, 'a finite run closes the cabinet on its last spin (the bulbs brighten)');
+    let ended = false;
+    for (let i = 0; i < 300 && !closed && !ended; i++) { await page.waitForTimeout(400); const s = await page.evaluate(() => ({ closing: !!document.querySelector('.machine-gem-rush .cabinet.closing'), hidden: document.querySelector('.machine-gem-rush .pm-status')?.hidden !== false })); closed = s.closing; ended = s.hidden; }
+    const endInfo = await page.evaluate(() => ({ status: document.querySelector('.machine-gem-rush .pm-status .pm-left')?.textContent || '', note: document.querySelector('.machine-gem-rush .pm-note')?.textContent || '' })).catch(() => ({ status: '', note: '' }));
+    check(closed, `a finite run closes the cabinet on its last spin (the bulbs brighten) [last status: "${endInfo.status}"; note: "${endInfo.note.slice(0, 90)}"]`);
     await page.waitForFunction(() => document.querySelector('.machine-gem-rush .pm-status')?.hidden === true, null, { timeout: 60000 }).catch(() => {});
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
