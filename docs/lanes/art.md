@@ -787,21 +787,30 @@ HG. DONE 2026-11-29 (round thirty-eight): the badge pops once as it appears (`gr
 HH. DONE 2026-11-29 (round thirty-eight): the 3D quiet tag pops in 0.2 s, as the flat one does (section 13, check passes).
 
 ### Vision (round thirty-nine, 2026-11-29; round thirty-eight is closed. These finish the star badge and check the 3D badges' pop)
-Next: IE, the big-win card's star count subtitle (the queue's first open item). IA to IC and ID are done, IG is decided, and IE, IF and IH are queued.
+Round thirty-nine is closed: IA to IF, IH and II are done, and IG is decided. Round forty is written below. Next: JA, the quiet tag's label (the queue's first open item).
 Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not visible.
 IA. DONE 2026-11-29: section 13 reads the 3D star badge's branch in `js/games/gem3d.js` (`c.stars >= 4 ? \`★${c.stars}\` : null`, check passes). A forced four-star win on the 3D machine is too rare to search for, so the check reads the code, as the 3D rules do.
 IB. DONE 2026-11-29: a star count's badge takes the teal of a star tag: the class `win-tag-x star` in `labelWins` and `showWins3d`, and `.machine-gem-rush .win-tag-x.star` in `css/scene.css`. The direct unit reads the ★4 badge's background, `rgb(120, 240, 255)` (check passes). Cross-lane: two games-lane files and a ui-lane file.
 IC. DONE 2026-11-29: the 3D ×3 badge pops once (`gr-badge-pop`, section 13, check passes).
 ID. DONE 2026-11-29, with a decision: the line under the reels already names the stars of a star win (`describe` in `js/games/slots.js` writes "3 Stars"). The brief's "Four stars pay 12.24×" is not used, since no paying line states a multiple: the amount is on the tag, as for every line win. Section 13 reads the line after the scatter-only win (check passes).
-IE. Queue: the big-win card of a pure star win (a five-star win is 61× the bet, so a MEGA WIN card) keeps its tier title, and adds its star count beneath it, "5 Stars", in the card's subtitle, so the card says what won. Decision: a subtitle, not a new title, so the tier stays readable. Check: a forced five-star win shows a card whose text includes "5 Stars". The five-star stop set is found by search (about 1 in 10^5 random stop sets).
-IF. Queue: the tags carry an `aria-label` with the kind and the amount ("Star win, ₿2.04" or "Line win, ₿2.55"), so a screen reader hears what the tag says. Check: section 13 reads the flat tag's `aria-label` on a star win and it names "Star" and the amount.
+IE. DONE 2026-11-29: a win of stars alone shows its count under the card's title, "5 Stars" (`winBanner` in `js/fx.js` takes an optional subtitle, `sub`; `starSub` in `js/games/slots.js` and the 3D call in `js/games/gem3d.js` pass it; `.bw .bw-sub` in `css/scene.css`). Decision: a subtitle, not a new title, so the tier stays readable. Section 13 finds a five-star stop set (search) and reads the card (check passes). Cross-lane: `js/fx.js` is the feel lane's file, logged in `docs/lanes/cross-lane.md`.
+II. DONE 2026-11-29: the five-star card on Gem Rush 3D says "5 Stars" under its title, from the same stop set as IE (section 13, check passes).
+IF. DONE 2026-11-29: the flat tags carry an `aria-label` with the kind and the amount, "Star win, ₿2.04" or "Line win, ₿…" (`labelWins` in `js/games/slotkit.js`). Section 13 reads it on the star win (check passes).
 IG. DECIDED 2026-11-29, no change: a paying win's line does not state its amount, for line wins or star wins; the amount is on the tag, and a quiet win's line names its return (HC). Keeping them apart avoids two figures for one win.
-IH. Queue: the 3D tags carry the same `aria-label` as the flat ones (IF), since the 3D tags are built in `showWins3d`, not `labelWins`. Check: section 11 reads the 3D tag's `aria-label` after the five-crown win, and it names the amount.
+IH. DONE 2026-11-29: the 3D tags carry the same label (`showWins3d` in `js/games/gem3d.js`). Section 13 reads the 3D star tag's label (check passes).
 
 ### Flake notes (2026-11-29)
 - The dim check (section 8, "0 dimmed") failed in two of about ten runs since `d6c13ce9`; its repeat (`tools/playtest/dim-repeat.cjs`, five runs) passed; the check now prints its values. Cause not proven.
 - Once, after the badge change, three early checks failed together (the coin flight count read 0, the coin strip turn-over, and a ring within 30 spins); the rerun passed all three. They depend on timing and on random wins, not on the tags.
 - The reel-symbol lift read -1.85 px once, mid-transition; it now waits for -2 px before it reads.
+
+### Vision (round forty, 2026-11-29; round thirty-nine is closed. These finish the labels of the tags and the quiet cases)
+Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not visible.
+JA. Queue: a quiet tag's `aria-label` says it is a quiet return: "Quiet win, ₿0.82". Check: section 13's quiet win (BC) reads the tag's label, and it starts with "Quiet win, ₿".
+JB. Queue: a `×N` badge's `aria-label` says how many wins it counts: "2 wins through this cell". Check: section 13's two-line cell (BB) reads the badge's label, and it contains "2 wins".
+JC. Queue: the 3D quiet tag's `aria-label` says it is a quiet return, as JA does on the flat machine. Check: section 11's 3D quiet win (CE) reads its label, and it starts with "Quiet win, ₿".
+JD. Vision: the tags' `aria-label` is read as a live region once, when the win lands, so the amount is announced. Check: a `role="status"` container exists in the stage, and the first tag of a win is inside it.
+JE. Vision: the star badge `★N` takes the teal pop of IB and the badge pop of HG, with the same timing, so a star count and a line count read as one family. Check: section 13 reads the ★4 badge's animation name, and it is `gr-badge-pop`.
 
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.

@@ -227,7 +227,7 @@ export function streamers(count = 70) {
 }
 
 // ---- big win overlay: rotating sunburst, metallic title, rolling amount, screen shake ----
-export function winBanner(title, amount, tone = null) {
+export function winBanner(title, amount, tone = null, sub = null) {
   lastBigAt = performance.now();
   sfx('big');
   duckMusicFor(2000); // the music steps back so the fanfare reads over it
@@ -238,7 +238,7 @@ export function winBanner(title, amount, tone = null) {
     el.classList.add('out');
     setTimeout(() => el.remove(), 500);
   };
-  const el = h('div', { class: 'bw', onclick: close }, h('div', { class: 'bw-rays' }), h('div', { class: 'bw-glow' }), h('div', { class: 'bw-inner' }, h('div', { class: 'bw-title', text: title }), amt));
+  const el = h('div', { class: 'bw', onclick: close }, h('div', { class: 'bw-rays' }), h('div', { class: 'bw-glow' }), h('div', { class: 'bw-inner' }, h('div', { class: 'bw-title', text: title }), amt, ...(sub ? [h('div', { class: 'bw-sub', text: sub })] : [])));
   document.body.append(el);
   if (tone) el.style.setProperty('--tone', tone); // the rays take a colour (art lane, round-six item Y; css/scene.css, .bw.gem-tier)
   if (!reducedMotion()) {

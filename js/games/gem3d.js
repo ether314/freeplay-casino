@@ -292,7 +292,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
       }
       for (const c of cellTags.values()) {
         const v = new THREE.Vector3((c.reel - 2) * PITCH, rowY(c.row), FRONT_Z + 0.2).project(camera);
-        const tag = h('span', { class: c.line ? 'win-tag' : 'win-tag scatter', text: fmt(0) });
+        const tag = h('span', { class: c.line ? 'win-tag' : 'win-tag scatter', text: fmt(0), 'aria-label': `${c.line ? 'Line' : 'Star'} win, ${fmt(c.amount)}` }); // as on the flat machine (round-thirty-nine item IH)
         tag.style.left = `${((v.x + 1) / 2) * sceneEl.clientWidth}px`;
         tag.style.top = `${((1 - v.y) / 2) * sceneEl.clientHeight}px`;
         sceneEl.append(tag);
@@ -524,7 +524,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
           // the card takes the top line win's colour and its Gem Rush tag (as the flat machine's does: js/games/slots.js)
           const topSym = result.wins.filter((w) => w.type === 'line').sort((a, b) => b.amount - a.amount)[0]?.symbol;
           const tier = cfg.dressing && mult >= 100 ? 'SUPERB WIN' : mult >= 30 ? 'MEGA WIN' : 'BIG WIN'; // the Gem Rush machines' third tier (round twenty-two, QA)
-          winBanner(tier, result.total, cfg.dressing ? flat.WIN_WASH[topSym] ?? null : null);
+          winBanner(tier, result.total, cfg.dressing ? flat.WIN_WASH[topSym] ?? null : null, result.wins.length && result.wins.every((w) => w.type === 'scatter') ? `${result.wins[0].count} Stars` : null); // a star win's count, under the title (round-thirty-nine item IE)
           if (cfg.dressing) [...document.querySelectorAll('.bw')].pop()?.classList.add('gem-tier');
         }
       }

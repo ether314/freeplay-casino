@@ -822,6 +822,9 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .win-tag').length >= 1, null, { timeout: 10000 }).catch(() => {});
       await page.waitForTimeout(1200);
       const scatterTags = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => e.textContent || ''));
+      // IF (round-thirty-nine item IF): the tag's aria-label names its kind and its amount, for a screen reader
+      const scatterAria = await page.$eval('.machine-gem-rush .win-tag.scatter', (e) => e.getAttribute('aria-label') || '').catch(() => '');
+      check(/^Star win, ₿[\d,]+\.\d\d$/.test(scatterAria) && scatterAria.endsWith(scatterTags[0] || '\u0000'), `a star tag's aria-label names the kind and the amount ("${scatterAria}")`);
       check(scatterTags.length === 1 && /\d/.test(scatterTags[0]), `a scatter win tags its middle star with its amount (${scatterTags.join(', ') || 'no tags'})`);
       // ID (round-thirty-nine item ID): the line under the reels names the stars of a star win (the count, as "3 Stars"; the amount is on the tag)
       const starLine = await page.$eval('.machine-gem-rush .win-lines', (el) => el.textContent || '').catch(() => '');
@@ -849,6 +852,9 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForTimeout(1000);
       const scatter3d = await page.$$eval('.machine-gem-rush .scene3d .win-tag', (els) => els.map((e) => e.textContent || ''));
       check(scatter3d.length === 1 && /\d/.test(scatter3d[0]), `Gem Rush 3D tags a scatter win on its middle star (${scatter3d.join(', ') || 'no tags'})`);
+      // IH (round-thirty-nine item IH): the 3D tag carries the same label
+      const scatter3dAria = await page.$eval('.machine-gem-rush .scene3d .win-tag.scatter', (e) => e.getAttribute('aria-label') || '').catch(() => '');
+      check(/^Star win, ₿/.test(scatter3dAria), `Gem Rush 3D's star tag names its kind and amount ("${scatter3dAria}")`);
     }
     // CC (round-thirty-three item CC): three line wins through one middle cell stack three tags, and at 320 px all three stay inside the reel window
     const tripleStops = await page.evaluate(async () => {
@@ -1185,6 +1191,48 @@ server.listen(0, '127.0.0.1', async () => {
       return f;
     });
     check(hd.includes('brightness(0.8)'), `a ×N badge on a 3D cabinet that is not winning is muted (filter: ${hd})`);
+    // IE (round-thirty-nine item IE): a five-star win's card says "5 Stars" under its title (the stop set is searched: five stars, and nothing else pays)
+    const fiveStars = await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      for (let n = 0; n < 2000000; n++) {
+        const stops = [0, 1, 2, 3, 4].map(() => Math.floor(Math.random() * m.STRIP_LENGTH));
+        const { wins } = m.evaluate(m.gridAt(stops), 10);
+        if (wins.length === 1 && wins[0].type === 'scatter' && wins[0].count === 5) return stops;
+      }
+      return null;
+    });
+    check(Array.isArray(fiveStars), `a stop set exists where five stars pay alone (${JSON.stringify(fiveStars)})`);
+    if (Array.isArray(fiveStars)) {
+      await page.goto(base + '#/slots', { waitUntil: 'load' });
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
+      await page.waitForTimeout(400);
+      await page.evaluate((stops) => {
+        const queue = [...stops];
+        const orig = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+        document.querySelector('.btn-spin')?.click();
+      }, fiveStars);
+      await page.waitForSelector('.bw .bw-sub', { timeout: 15000 }).catch(() => {});
+      const sub5 = await page.$eval('.bw .bw-sub', (e) => e.textContent || '').catch(() => null);
+      check(sub5 === '5 Stars', `a five-star win's card says "5 Stars" under its title (${sub5})`);
+    }
+    // II (round-thirty-nine item II): the five-star card on Gem Rush 3D says "5 Stars" too
+    if (Array.isArray(fiveStars)) {
+      await page.goto(base + '#/gem3d', { waitUntil: 'load' });
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
+      await page.waitForTimeout(3500);
+      await page.evaluate((stops) => {
+        const queue = [...stops];
+        const orig = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+        document.querySelector('.btn-spin')?.click();
+      }, fiveStars);
+      await page.waitForSelector('.bw .bw-sub', { timeout: 20000 }).catch(() => {});
+      const sub3d5 = await page.$eval('.bw .bw-sub', (e) => e.textContent || '').catch(() => null);
+      check(sub3d5 === '5 Stars', `Gem Rush 3D's five-star card says "5 Stars" under its title (${sub3d5})`);
+    }
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);

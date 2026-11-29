@@ -164,7 +164,7 @@ export function labelWins(kit, rl, wins, money) {
   for (const c of cells.values()) {
     const [x, y0] = center(c.reel, c.row);
     // the amount counts up from zero in 0.4 s under motion (round-twenty-nine item YD); reduced motion shows it at once
-    const tag = h('span', { class: c.line ? 'win-tag' : 'win-tag scatter', text: money(0) });
+    const tag = h('span', { class: c.line ? 'win-tag' : 'win-tag scatter', text: money(0), 'aria-label': `${c.line ? 'Line' : 'Star'} win, ${money(c.amount)}` }); // a screen reader hears the kind and the amount (round-thirty-nine item IF)
     countUp(tag, c.amount, 400);
     tag.style.left = `${x}px`;
     tag.style.top = `${y0}px`;
