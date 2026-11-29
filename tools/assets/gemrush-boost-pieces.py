@@ -6,10 +6,11 @@
 #
 # Run from the repo root (Pillow and numpy, as the other lane scripts):
 #   python3 tools/assets/gemrush-boost-pieces.py
-# Writes, as WebP (quality 95, method 6), as the gold pictures are:
+# Writes, as WebP (quality 95, method 6), as the gold pictures are (the plaque is added in round sixty-six, item RL):
 #   assets/machine/gemrush-frame-boost.webp      from gemrush-frame.png      (bronze, -14 degrees; XA)
 #   assets/machine/spin-gem-boost.webp           from spin-gem.png           (copper, -18 degrees; YD)
 #   assets/machine/spin-gem-boost-784.webp       from spin-gem-784.png       (the same, for 2.5 dppx phones; YD)
+#   assets/machine/gemrush-plaque-boost.webp     from gemrush-plaque.png     (copper ring, -18 degrees; RL)
 # Each job checks its result before it writes: the gold band's mean hue lands in its target range, the value and saturation
 # are kept within 0.02, and the alpha is unchanged from the gold picture. Deterministic: no random numbers.
 import os
@@ -28,6 +29,7 @@ JOBS = [
     ("gemrush-frame.png", "gemrush-frame-boost.webp", -14.0, (14.0, 24.0)),  # gold (about 35) to bronze-orange (about 20)
     ("spin-gem.png", "spin-gem-boost.webp", -18.0, (14.0, 26.0)),  # gold (about 38) to copper (about 20); -14 left it orange-gold (about 24)
     ("spin-gem-784.png", "spin-gem-boost-784.webp", -18.0, (14.0, 26.0)),  # the 784 px copy of the SPIN, the same shift
+    ("gemrush-plaque.png", "gemrush-plaque-boost.webp", -18.0, (14.0, 26.0)),  # the title plaque's gold ring (round-sixty-six item RL); its ruby and emerald bezels are outside the gold band and keep their hue
 ]
 
 
