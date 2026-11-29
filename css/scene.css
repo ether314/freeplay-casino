@@ -672,6 +672,10 @@ html .hl-calls { margin-top: 12px; }
 @keyframes gr-win-line-pulse { 0%, 100% { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); } 50% { text-shadow: 0 0 10px currentColor, 0 1px 0 rgba(0, 0, 0, 0.6); } }
 .machine-gem-rush .cabinet.winning .win-lines { animation: gr-win-line-pulse 0.9s ease-in-out 1; }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .cabinet.winning .win-lines { animation: none; } }
+/* A rare glint crosses the middle gem of the middle reel every nine seconds while the machine is idle (art lane, round-fifty-nine item PR): a brief brightening in the last tenth of the cycle, and the gem's own shadow kept. A winning symbol keeps its win animation (:not(.win)). Reduced motion stops it */
+@keyframes gr-idle-glint { 0%, 90% { filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.5)); } 95% { filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.5)) brightness(1.6); } 100% { filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.5)); } }
+.machine-gem-rush .reels .reel:nth-child(3) .strip img:nth-child(3):not(.win) { animation: gr-idle-glint 9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .machine-gem-rush .reels .reel:nth-child(3) .strip img:nth-child(3):not(.win) { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush.boost .cabinet.auto-on .hud-cell.bet::after { animation: none; } }
 /* on the narrowest phones the bet's coin stack is a little smaller, so it clears the − stepper (art lane, round-ten item DC) */
 @media (max-width: 380px) { .machine-gem-rush .hud-cell.bet::before { width: 22px; height: 22px; } }
