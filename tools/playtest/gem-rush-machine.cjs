@@ -1471,6 +1471,8 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
     const stageRA = await page.evaluate(() => { const s = document.querySelector('.stage'); const cs = getComputedStyle(s); return { blend: cs.backgroundBlendMode, colour: cs.backgroundColor }; });
     check(stageRA.blend.split(',').every((v) => v.trim() === 'overlay') && stageRA.colour === 'rgb(205, 105, 55)', `Gem Rush Boost's stage is warm (blend ${stageRA.blend}, colour ${stageRA.colour})`);
+    const reelsSD = await page.evaluate(() => { const r = document.querySelector('.stage.boost .reels'); if (!r) return null; const cs = getComputedStyle(r); return { blend: cs.backgroundBlendMode, colour: cs.backgroundColor }; });
+    check(!!reelsSD && reelsSD.blend === 'overlay' && reelsSD.colour === 'rgb(200, 60, 55)', `Gem Rush Boost's reel velvet is warm (blend ${reelsSD?.blend}, colour ${reelsSD?.colour})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
     await page.reload({ waitUntil: 'load' });
     await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
