@@ -15,6 +15,9 @@ argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 OUT = os.path.abspath(argv[0] if argv else 'assets/machine/stage-gem.png')
 # a second argument, portrait, renders the phone stage: a tall picture with the camera pulled back, so the crystals still frame the cabinet
 PORTRAIT = len(argv) > 1 and argv[1] == 'portrait'
+# preview renders a small, quick picture (640 x 400, 48 samples) for choosing where the shards stand; --kx=N and --size=N try other desktop values
+PREVIEW = 'preview' in argv
+opts = {a.split('=')[0]: float(a.split('=')[1]) for a in argv if a.startswith('--') and '=' in a}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -76,9 +79,14 @@ CLUSTERS = [
     (6.2, -1.0, 0.18, -0.12, 2.5, 0.6, topaz), (7.2, 1.6, -0.12, 0.2, 2.9, 0.7, ruby), (5.0, 1.2, 0.1, -0.5, 2.0, 0.5, emerald),
 ]
 # the portrait stage brings the clusters in, so the cover-crop of a phone still shows them
-KX = 0.42 if PORTRAIT else 1.0
+# the desktop stage is about square (it holds the cabinet and the controls), so `cover` shows only the middle 60% of the 16:10 picture and the cabinet hides the
+# middle of that: the shards have to stand in the gutters beside the cabinet, smaller and further in (2026-11-29; before, the outer shards were cut by the stage edge)
+DESKTOP_KX = opts.get('--kx', 0.52)
+DESKTOP_SIZE = opts.get('--size', 0.7)
+KX = 0.42 if PORTRAIT else DESKTOP_KX
+SIZE = 1.0 if PORTRAIT else DESKTOP_SIZE
 for i, (x, y, tx, tz, h, r, mat) in enumerate(CLUSTERS):
-    crystal("Shard%d" % i, (x * KX, y, h / 2 - 2.2), h, r, (tx, 0.0, tz), mat)
+    crystal("Shard%d" % i, (x * KX, y, h * SIZE / 2 - 2.2), h * SIZE, r * SIZE, (tx, 0.0, tz), mat)
 
 # a violet back wall, lit from within, so the shards are silhouetted against it
 bpy.ops.mesh.primitive_plane_add(size=90, location=(0.0, 9.0, 4.0), rotation=(math.radians(90), 0.0, 0.0))
@@ -137,13 +145,13 @@ scene.camera = cam
 
 scene.render.engine = 'CYCLES'
 scene.cycles.device = 'CPU'
-scene.cycles.samples = 320   # enough samples that the glass has no sampling grain (64 left a visible speckle)
+scene.cycles.samples = 48 if PREVIEW else 320   # enough samples that the glass has no sampling grain (64 left a visible speckle); the preview is only for placement
 scene.cycles.use_denoising = False
 scene.cycles.max_bounces = 6
 # Standard, not AgX: AgX would wash the saturated gems toward white
 scene.view_settings.view_transform = 'Standard'
-scene.render.resolution_x = 780 if PORTRAIT else 1280
-scene.render.resolution_y = 1200 if PORTRAIT else 800
+scene.render.resolution_x = (780 if PORTRAIT else 1280) // (2 if PREVIEW else 1)
+scene.render.resolution_y = (1200 if PORTRAIT else 800) // (2 if PREVIEW else 1)
 scene.render.resolution_percentage = 100
 scene.render.film_transparent = False
 scene.render.image_settings.file_format = 'PNG'
