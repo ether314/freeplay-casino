@@ -594,6 +594,12 @@ server.listen(0, '127.0.0.1', async () => {
     check(pt3d, 'the 3D Gem Rush paytable takes the Gem Rush paytable styling');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
+    // a toast does not cover SPIN on the Gem Rush screen (round-twenty-three item RB)
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(async () => { const ui = await import('/js/ui.js'); ui.toast('Achievement unlocked: check'); });
+    await page.waitForTimeout(300);
+    const toastOverSpin = await page.evaluate(() => { const a = document.querySelector('.toast')?.getBoundingClientRect(); const c = document.querySelector('.machine-gem-rush .btn-spin')?.getBoundingClientRect(); return !!(a && c && a.bottom > c.top && a.top < c.bottom); });
+    check(!toastOverSpin, 'a toast does not cover SPIN on the Gem Rush screen');
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
