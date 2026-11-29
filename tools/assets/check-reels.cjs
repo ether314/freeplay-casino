@@ -152,7 +152,8 @@ server.listen(0, '127.0.0.1', async () => {
         const math = await import('/js/games/slots-math.js');
         const files = await (new Function('return (' + filesSrc + ')'))()(route);
         const grid = math.gridAt(stops);
-        const ev = boost ? math.evaluate(grid, 500, math.BOOST_PAYTABLE, math.BOOST_SCATTER_PAY) : math.evaluate(grid, 500);
+        // base Gem Rush (route slots) pays GEM_PAYTABLE at 101%, as js/games/slots.js does for its title GEM RUSH; the other flat machines pay PAYTABLE at 99%
+        const ev = boost ? math.evaluate(grid, 500, math.BOOST_PAYTABLE, math.BOOST_SCATTER_PAY) : route === 'slots' ? math.evaluate(grid, 500, math.GEM_PAYTABLE, math.GEM_SCATTER_PAY) : math.evaluate(grid, 500);
         return { srcs: grid.map((col) => col.map((n) => `${dir}/${files[n] ?? n}${ext}`)), total: ev.total };
       }, { stops, dir: m.dir, ext: m.ext || '.svg', boost: m.boost, filesSrc: m.files.toString(), route: m.route });
       const readBalance = () => page.evaluate(() => { const t = document.querySelector('.pill.coin')?.textContent || ''; const n = t.replace(/[^0-9.]/g, ''); return Math.round(parseFloat(n) * 100); });
