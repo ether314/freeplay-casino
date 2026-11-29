@@ -629,6 +629,13 @@ MC. DONE 2026-11-29: the 3D big-win card is the Gem Rush card: `js/games/gem3d.j
 MD. DROPPED 2026-11-29, premise checked: the 3D reels are a 3D scene, not the flat `.reel` strips, so the flat stop, settle and streak rules cannot reach them; a 3D stop feel would be a new three.js effect, not a CSS item.
 ME. NOTE, not started: the 3D reels have no lamp bar or velvet window (the flat machine's `.reels` pictures); adding them needs the 3D scene's own element, a larger change. Left for a later round, with the reason.
 
+### Vision (round twenty, 2026-11-29; round nineteen is done. These close the gaps between the flat Gem Rush and its 3D versions)
+NA. The 3D Gem Rush paytable dialog carries the flat's `gem-paytable` class when it is dressed, so its title glow, crown row tint and star-note rule match the flat's. Check: `gem-rush-machine.cjs` section 11 (the 3D paytable's body has `gem-paytable`), the 3D paytable read at 390 px.
+NB. The 3D Gem Rush HUD matches the flat's (the TOTAL BET rim, the coin stack, the padlock while Auto runs, the top-aligned cells at desktop width). Check: the 3D HUD captured at 390 and 1280 px and read by eye; `audit.cjs --ids gem3d --widths 390,1280` clean.
+NC. The 3D Gem Rush Auto run shows the same status sweep and Stop pulse as the flat (shared play controls). Check: `gem-rush-machine.cjs` section 11 (the 3D status bar's sweep during an infinite run).
+ND. The 3D Gem Rush paytable shows the Gem Rush paytable's 101% copy and the same figures (`return-text.cjs --paytable` covers the 3D routes: check the 3D paytables read 101%). Check: `return-text.cjs --paytable` 0 mismatches including the 3D routes.
+NE. The Gem Rush 3D lobby tile shows the crest corner mark like the flat tile, if the 3D tile's picture is the Gem Rush picture (the art for `gem3d` is `lobby.artGem3d`, a different picture: check first, then decide). Check: `tile-art.cjs` clean at 320 and 390 px.
+
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.
 
