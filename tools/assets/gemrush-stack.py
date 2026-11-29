@@ -33,7 +33,7 @@ def gold_material(name):
 
 
 gold = gold_material('StackGold')
-COINS = 5
+COINS = int(os.environ.get('STACK_COINS', '5'))  # the bet's stack shows 1, 3 or 5 coins by bet (round-sixty-one item PV); the default is the five-coin stack
 for i in range(COINS):
     z = -0.6 + i * 0.22
     turn = math.radians(9 * ((i % 3) - 1))

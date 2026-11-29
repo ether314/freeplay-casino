@@ -605,6 +605,9 @@ html .hl-calls { margin-top: 12px; }
    The cell's own ::before is free; the amount and the stepper are unchanged. */
 .machine-gem-rush .hud-cell.bet { position: relative; }
 .machine-gem-rush .hud-cell.bet::before { content: ''; position: absolute; left: 2px; top: 2px; width: 30px; height: 30px; background: url('../assets/machine/coin-stack.webp') center / contain no-repeat; pointer-events: none; }
+/* The TOTAL BET stack shows one coin on the low bets and three on the middle ones (art lane, round-sixty-one item PV): slots.js sets stack-1 and stack-3 on the cell; the five-coin stack is the default */
+.machine-gem-rush .hud-cell.bet.stack-1::before { background-image: url('../assets/machine/coin-stack-1.webp'); }
+.machine-gem-rush .hud-cell.bet.stack-3::before { background-image: url('../assets/machine/coin-stack-3.webp'); }
 /* Boost's TOTAL BET coin stack is bronze too (art lane, round-fifty item XB): a filter on this pseudo-element only touches its own picture */
 .stage.machine-gem-rush.boost .hud-cell.bet::before { filter: hue-rotate(-14deg) saturate(1.2); }
 /* a line win's amount on its middle cell (art lane, video target 3): a small dark plate with a gold rim and gold figures, centred on the cell; tags on one cell stack downward. Reduced motion shows them without the pop. */
