@@ -205,6 +205,7 @@ server.listen(0, '127.0.0.1', async () => {
     check(crownRest.bezel === 'gr-bezel-crown', `a crown line win tints the window bezel (animation: ${crownRest.bezel})`);
     check(crownRest.win.includes('200, 150, 255'), 'a crown line win gives the WIN counter a violet glow');
     // the cells that do not pay dim during a win (round-five item R)
+    await page.waitForSelector('.machine-gem-rush .cabinet.winning', { timeout: 5000 }).catch(() => {}); // the win's class lands with the result
     await page.waitForTimeout(450); // the dim fades in over 0.35 s
     const dimmed = await page.$$eval('.machine-gem-rush .cabinet.winning .strip img:not(.win)', (els) => els.map((e) => getComputedStyle(e).opacity));
     check(dimmed.length > 0 && dimmed.some((o) => o === '0.7'), `the cells that do not pay dim during a win (${dimmed.filter((o) => o === '0.7').length} dimmed)`);
@@ -333,6 +334,12 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(400);
     const phoneStage = await page.$eval('.stage.machine-gem-rush', (x) => getComputedStyle(x).backgroundImage);
     check(phoneStage.includes('stage-gem-portrait.'), 'at 390 px the stage is the tall crystal backdrop');
+    // at desktop width the stage shows the landscape crystal backdrop, behind the cabinet (round-eleven item EB)
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.waitForTimeout(200);
+    const deskStage = await page.$eval('.stage.machine-gem-rush', (x) => getComputedStyle(x).backgroundImage).catch(() => 'none');
+    await page.setViewportSize({ width: 390, height: 844 });
+    check(deskStage.includes('stage-gem.') && !deskStage.includes('stage-gem-portrait.'), 'at 1280 px the stage is the landscape crystal backdrop');
 
     // 6. Auto spins: while the cabinet is auto-on, the Auto spins pill breathes with a gold ring; reduced motion stops it
     await page.evaluate(() => document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.add('auto-on'));
