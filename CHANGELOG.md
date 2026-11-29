@@ -1700,6 +1700,10 @@ On a 320-pixel screen the dark plate under the reels on Gem Rush is a rounded re
 
 On a 320-pixel screen the small coin stack in the TOTAL BET cell is a little smaller, so it no longer touches the minus button.
 
+## Art lane: the Gem Rush paytable keeps its symbol pictures on the narrowest phones
+
+On a phone 360 pixels wide or narrower, the Gem Rush paytable shows its symbol pictures again, smaller, so each row still shows which symbol it is. Other games' paytables are unchanged.
+
 ## Feel lane
 
 ### Added
