@@ -5,7 +5,7 @@ import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, PAYTABLE, SCATTER_PAY, LINES, WILD, GEM_PAYTABLE, GEM_SCATTER_PAY } from './slots-math.js';
-import { buildStage, LINE_COLORS } from './slotkit.js';
+import { buildStage, LINE_COLORS, mostWinsOneCell } from './slotkit.js';
 import { createPlayControls, pace, isQuietWin, quietLine } from './playmode.js';
 import * as flat from './slots.js';
 import { createStageRenderer, makeEnvironment, symbolTexture, glowTexture, roundedRect, fitToContainer, easeOutBack, mod, webglAvailable, trackOnScreen } from '../three-kit.js';
@@ -517,7 +517,8 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         kit.winLines.textContent = quietLine(result.total, bet);
       } else {
         const shown = result.wins.slice(0, 3).map(describe).join(' · ');
-        kit.winLines.textContent = shown + (result.wins.length > 3 ? ` · +${result.wins.length - 3} more` : '');
+        const oneCell = mostWinsOneCell(result.wins); // a cell that several wins pay through says so (round-forty-one item KD)
+        kit.winLines.textContent = shown + (result.wins.length > 3 ? ` · +${result.wins.length - 3} more` : '') + (oneCell >= 2 ? ` · ${oneCell} wins on one cell` : '');
         const mult = result.total / bet;
         if (mult >= 10) {
           coinShower(mult >= 30 ? 150 : 90);

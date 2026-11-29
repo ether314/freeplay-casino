@@ -183,6 +183,18 @@ export function labelWins(kit, rl, wins, money, quiet = false) {
   }
 }
 
+/** The most wins through one middle cell (round-forty-one item KD): the win line says so when it is two or more. */
+export function mostWinsOneCell(wins) {
+  const counts = new Map();
+  for (const w of wins) {
+    if ((w.type !== 'line' && w.type !== 'scatter') || !w.cells?.length) continue;
+    const [reel, row] = w.cells[Math.floor((w.cells.length - 1) / 2)];
+    const key = reel * 3 + row;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  return Math.max(0, ...counts.values());
+}
+
 /** Highlight arbitrary cells (e.g. the bonus coins that trigger Hold & Win). */
 export function flashCells(kit, rl, cells) {
   const { center } = geometry(kit, rl);
