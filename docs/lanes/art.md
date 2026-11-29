@@ -16,6 +16,8 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 
 ## Open queue (the standing queue)
 
+- [x] (done 2026-11-29, Vision item 1 (spin sheen), changed on the way: the sheen sweeps every five seconds while the button is idle, not once per spin; a spin hook would be the games lane's JavaScript. `tools/assets/gemrush-sheen.py` (Blender: three glint bands, transparent 512 x 160) -> `assets/machine/spin-sheen.webp`; CSS in `css/scene.css`: `.machine-gem-rush .btn-spin::after` (a tilted, soft, screen-blended sweep) with `gr-spin-sheen`, off under reduced motion. Read mid-sweep at 2x: three diagonal glints over the pill, SPIN still readable. Checks: `gem-rush-machine.cjs` all pass; `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `check-sharpness.cjs --dpr=3 slots` clean; `unused-assets` 0 unmentioned.)
+
 - [x] (done 2026-11-29, Vision item 2: the MEGA WIN ribbon. `tools/assets/gemrush-ribbon.py` (Blender: a crimson band with gold edges and two tails, transparent 1024 x 256) -> `assets/machine/ribbon.webp`, on `.bw-inner::before` in `css/app.css`, with `.bw-title` above it. The item's premise (a flat band) was not in the code: the title was gold text on the sunburst with no backing, so the ribbon is a new shape, not a fix. Read at 390 px by eye: the title sits on the ribbon, the amount is readable below it. Checks: `unused-assets` 0 unmentioned; `check-contrast.cjs slots` clean; `gem-rush-machine.cjs` all pass.)
 
 - [x] (done 2026-11-29: a row of warm gold lamps along the top of the reel window, `tools/assets/gemrush-lightbar.py` (Blender, 17 lamps, transparent 1024 x 48) -> `assets/machine/lightbar.webp`, on `.machine-gem-rush .reels::before` (`css/scene.css`; the reels' own pseudo-element was free, the glass is on `.reels-wrap`). Read at 1280 px by eye: small lamps on the top edge, no symbol covered. Checks: `gem-rush-machine.cjs` all pass; `audit.cjs --ids slots` clean; `check-contrast.cjs slots` clean; `check-sharpness.cjs --dpr=2 slots` clean; `unused-assets` 0 unmentioned.)
@@ -424,8 +426,7 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 
 Goal: make Gem Rush (the first slot machine) more stunning, beautiful, realistic and fun, with Blender and GIMP. Refilled 2026-11-29 from the screens at 390 and 1280 px, after the coin turn, the sized heap, the paytable halo and the tile.
 
-1. Spin button glints: the gold pill gets a Blender-rendered sheen sprite that sweeps once per spin (`tools/assets/gemrush-sheen.py`, `assets/machine/spin-sheen.webp`). Check: `gem-rush-machine.cjs` (the spin button check) passes, read by eye at 390 px, sharpness at 3x.
-2. Reel symbols get a glassy top highlight: a GIMP pass on the 384 px symbol sprites adding a thin white specular line along each gem's upper facet (`tools/assets/gimp/gem-spec.scm`, sprites re-cut to `assets/symbols-3d/webp`). Check: `check-sharpness.cjs --dpr=3 slots gemhd`, the reels read by eye at 390 and 1280 px, `fingerprint.cjs --check` moves only the Gem Rush routes (re-baselined by eye).
+1. Reel symbols get a glassy top highlight: a GIMP pass on the 384 px symbol sprites adding a thin white specular line along each gem's upper facet (`tools/assets/gimp/gem-spec.scm`, sprites re-cut to `assets/symbols-3d/webp`). Check: `check-sharpness.cjs --dpr=3 slots gemhd`, the reels read by eye at 390 and 1280 px, `fingerprint.cjs --check` moves only the Gem Rush routes (re-baselined by eye).
 
 
 ## Blocked (2026-11-24)

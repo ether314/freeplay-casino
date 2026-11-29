@@ -51,6 +51,10 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (one rule: `text-wrap: balance` on `.bac-zone-odds`). The games lane's `css/baccarat.css` is unchanged.
 - **Checked:** at 390 px the odds now measure two lines (59 px and 33 px) where the second held only the "1". The phone review lap of six routes (Baccarat, Baccarat Boost, Horse Race Boost, Three Card Poker, Three Card Poker Boost, Sic Bo) found nothing else to change.
 
+## Art lane: the SPIN button has a glint that sweeps across it
+
+A soft white glint sweeps across the gold SPIN button of Gem Rush every few seconds while the button is idle. It is off for players who have reduced motion turned on.
+
 ## Art lane: the MEGA WIN title sits on a crimson ribbon
 
 The big-win banner's title now sits on a crimson ribbon with gold edges and tails, so the gold lettering has a shape behind it.
