@@ -37,6 +37,8 @@ for (const file of sources) {
       continue;
     }
     ref = ref.replace(/[.\/]+$/, '');
+    // a numbered file named with a placeholder (`face-N.png`, `die-N.png`, in a comment that says which picture a numbered file is) is a pattern, not a path: the real files are face-1 to face-6 and die-1 to die-6 (round-sixty-seven)
+    if (/-N\.[A-Za-z0-9]+$/.test(ref)) continue;
     if (!literal.has(ref)) literal.set(ref, new Set());
     literal.get(ref).add(rel(file));
   }
