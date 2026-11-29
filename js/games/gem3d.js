@@ -265,12 +265,15 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
       for (const f of winFaces.splice(0)) f.scale.setScalar(1);
       winning = false;
       kit.cabinet.classList.remove('winning');
+      kit.cabinet.classList.remove('crown-win');
     };
     // quiet = the win pays no more than the bet: thin lines only, no sound, sparkles, glow or pulsing.
     const showWins3d = (wins, { quiet = false } = {}) => {
       if (!quiet) {
         winning = true;
         kit.cabinet.classList.add('winning');
+        // a crown line win takes the flat machine's violet tints (plaque, bezel, WIN cell and tags): css/motion.css and css/scene.css, .crown-win (round-thirty-two item BE)
+        if (wins.some((w) => w.type === 'line' && w.symbol === 'crown')) kit.cabinet.classList.add('crown-win');
         sfx(wins.every((w) => w.type === 'scatter') ? 'chime' : wins.some((w) => w.type === 'line' && w.symbol === 'crown') ? 'bonus' : 'win', wins.length);
       }
       // the amount of each line win on its middle cell, as the flat machine's gold tag (round-thirty item ZE): the cell is projected to the screen, and tags on one cell stack downward

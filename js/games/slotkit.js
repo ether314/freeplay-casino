@@ -149,7 +149,8 @@ export function labelWins(kit, rl, wins, money) {
   const { center } = geometry(kit, rl);
   const used = new Map();
   for (const w of wins) {
-    if (w.type !== 'line' || !w.cells?.length) continue;
+    // a scatter win (three or more stars) is tagged on its middle star, as a line win is on its middle cell (round-thirty-two item BD)
+    if ((w.type !== 'line' && w.type !== 'scatter') || !w.cells?.length) continue;
     const [reel, row] = w.cells[Math.floor((w.cells.length - 1) / 2)];
     const [x, y0] = center(reel, row);
     const key = reel * 3 + row;
