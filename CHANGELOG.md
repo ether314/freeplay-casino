@@ -1576,6 +1576,10 @@ After a line win on the Gem Rush screen, the reel window glows faintly in the co
 
 On the big-win card, the amount (for example, the win in money) sat partly under the gold ribbon, so its top was cut off on a phone. It now shows whole, over the ribbon, like the title above it.
 
+## Art lane: the top lamp row takes the colour of a win
+
+During the reel window's win wash on Gem Rush, the lamps along the top of the reels take the winning colour too, and fade back with it.
+
 ## Feel lane
 
 ### Added

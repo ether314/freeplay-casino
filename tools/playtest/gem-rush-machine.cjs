@@ -203,6 +203,8 @@ server.listen(0, '127.0.0.1', async () => {
     // the reel window washes in the crown's colour on a line win, and fades back (video target: Vision item 3)
     const washing = await page.$eval('.machine-gem-rush .reels', (x) => ({ on: x.classList.contains('wash'), shadow: getComputedStyle(x).boxShadow }));
     check(washing.on && washing.shadow.includes('200, 150, 255'), 'a crown line win washes the reel window in the crown colour');
+    const lampGlow = await page.$eval('.machine-gem-rush .reels', (x) => getComputedStyle(x, '::before').filter).catch(() => 'none');
+    check(lampGlow.includes('200, 150, 255'), `the top lamp bar takes the crown colour during the wash (filter: ${lampGlow.slice(0, 80)})`);
 
     // 2f. the star scatter: three stars across the first three drums on the middle line pay anywhere, and the winning stars show the burst
     const starStops = await page.evaluate(async () => {
