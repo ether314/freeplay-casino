@@ -1750,6 +1750,10 @@ When an infinite Auto run starts on Gem Rush, the frame round the reels gives on
 
 The crown, the wild, has a faint gold band in the Gem Rush paytable, so it is the first row a reader sees.
 
+## Art lane: the big-win amount glows in the colour of the win
+
+On Gem Rush the amount on a MEGA or BIG WIN card has a soft glow in the colour of the winning symbol, as its rays do.
+
 ## Feel lane
 
 ### Added
