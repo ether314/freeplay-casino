@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/scene.css` (a win of stars alone shows the teal coin piles on the WIN counter: `.machine-gem-rush .cabinet.star-win.big-win.pile-s/pile-m .hud-cell.win`) | round-forty-five item OI (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/motion.css` (a reel that lands a star sweeps teal: `.machine-gem-rush .reel.thud.star-land::before`) and `js/games/slotkit.js` (the reel takes `star-land` when its landed column holds a star) | round-forty-five item QA (no blocked item) | see `git log -- css/motion.css`
 2026-11-29 | art | `css/scene.css` (a star tag's glint is teal: `.machine-gem-rush .win-tag.scatter::after`) | round-forty-five item QB (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/games/slots.js` and `js/games/gem3d.js` (the win line takes the class `star` for a win of stars alone; the 3D and flat Paytable's star paragraph takes `star-note`) and `css/scene.css` (`.machine-gem-rush .win-lines.star`) | round-forty-four items OR and OS (no blocked item) | see `git log -- js/games/slots.js`

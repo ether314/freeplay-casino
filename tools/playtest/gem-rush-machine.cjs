@@ -1294,6 +1294,10 @@ server.listen(0, '127.0.0.1', async () => {
       // OD (round-forty-four OD): the card of a win of stars alone takes the star's teal
       const tone5 = await page.$eval('.bw', (e) => e.style.getPropertyValue('--tone')).catch(() => '');
       check(tone5 === '120, 240, 255', `a five-star card is teal (--tone: ${tone5})`);
+      // OI (round-forty-five OI): a five-star win (61 times the bet, so the medium pile) shows the teal pile on the WIN counter
+      const pileOI = await page.$eval('.machine-gem-rush .cabinet.star-win .hud-cell.win', (e) => getComputedStyle(e).backgroundImage).catch(() => '');
+      check(pileOI.includes('coin-pile-m-teal'), `the WIN counter's pile is the teal one on a win of stars alone (${pileOI.slice(0, 120)})`);
+      check(fs.existsSync(path.join(ROOT, 'assets/machine/coin-pile-s-teal.webp')) && fs.existsSync(path.join(ROOT, 'assets/machine/coin-pile-m-teal.webp')), 'the teal coin piles exist (assets/machine/coin-pile-{s,m}-teal.webp)');
     }
     // II (round-thirty-nine item II): the five-star card on Gem Rush 3D says "5 Stars" too
     if (Array.isArray(fiveStars)) {
