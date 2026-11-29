@@ -241,6 +241,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     // ---- win effects ----
     const glowTex = glowTexture(THREE);
     const winObjs = [];
+    const winTags = [];
     const winFaces = [];
     const sparks = [];
     let winning = false;
@@ -255,6 +256,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
       }
     };
     const clearWins3d = () => {
+      for (const t of winTags.splice(0)) t.remove();
       for (const o of winObjs.splice(0)) {
         scene.remove(o);
         o.geometry?.dispose?.();
@@ -270,6 +272,25 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         winning = true;
         kit.cabinet.classList.add('winning');
         sfx(wins.every((w) => w.type === 'scatter') ? 'chime' : wins.some((w) => w.type === 'line' && w.symbol === 'crown') ? 'bonus' : 'win', wins.length);
+      }
+      // the amount of each line win on its middle cell, as the flat machine's gold tag (round-thirty item ZE): the cell is projected to the screen, and tags on one cell stack downward
+      if (!quiet) {
+        camera.updateMatrixWorld();
+        const usedCells = new Map();
+        for (const w of wins) {
+          if (w.type !== 'line' || !w.cells?.length) continue;
+          const [reel, row] = w.cells[Math.floor((w.cells.length - 1) / 2)];
+          const v = new THREE.Vector3((reel - 2) * PITCH, rowY(row), FRONT_Z + 0.2).project(camera);
+          const key = reel * 3 + row;
+          const k = usedCells.get(key) ?? 0;
+          usedCells.set(key, k + 1);
+          const tag = h('span', { class: 'win-tag', text: fmt(0) });
+          tag.style.left = `${((v.x + 1) / 2) * sceneEl.clientWidth}px`;
+          tag.style.top = `${((1 - v.y) / 2) * sceneEl.clientHeight + k * 16}px`;
+          sceneEl.append(tag);
+          winTags.push(tag);
+          countUp(tag, w.amount, 400);
+        }
       }
       const seen = new Set();
       for (const w of wins) {

@@ -608,6 +608,10 @@ server.listen(0, '127.0.0.1', async () => {
     for (let i = 0; i < 60 && !bw3d; i++) { await page.waitForTimeout(500); bw3d = await page.evaluate(() => { const c = document.querySelector('.bw'); return c ? { tagged: c.classList.contains('gem-tier'), tone: c.style.getPropertyValue('--tone'), title: c.querySelector('.bw-title')?.textContent || '' } : null; }); }
     check(!!bw3d && bw3d.title === 'SUPERB WIN', `a five-crown win on Gem Rush 3D (100 times the bet or more) shows the SUPERB WIN card (${bw3d?.title})`);
     check(!!bw3d && bw3d.tagged && bw3d.tone === '200, 150, 255', `Gem Rush 3D's big-win card is the Gem Rush card, tinted by the crown (${JSON.stringify(bw3d)})`);
+    // the 3D machine tags its line wins with their amounts, as the flat machine does (round-thirty item ZE): the tags sit on the win's cells, and read the amount once they have counted up
+    await page.waitForTimeout(600);
+    const tags3d = await page.$$eval('.machine-gem-rush .scene3d .win-tag', (els) => els.map((e) => e.textContent || ''));
+    check(tags3d.length > 0 && tags3d.every((x) => /\d/.test(x)), `Gem Rush 3D tags each line win with its amount (${tags3d.join(', ') || 'no tags'})`);
     // the 3D paytable takes the Gem Rush paytable's styling (round-twenty item NA)
     await page.evaluate(() => [...document.querySelectorAll('button, a')].find((x) => x.textContent.trim() === 'Paytable')?.click());
     await page.waitForSelector('.modal .paytable', { timeout: 8000 }).catch(() => {});
