@@ -136,8 +136,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(names.filter((n) => n === 'ratchet').length === spins, `the drum ratchets once a spin (${spins} spins; balance ${diag.bal}, modal ${diag.modal}, last: ${diag.last})`);
     check(names.filter((n) => n === 'reelstop').length === spins * 5, 'each reel knocks as it stops (five a spin)');
     check(coinsInFlight > 0, `a win sends coins to the WIN counter (${coinsInFlight} in flight as it lands)`);
-    const coinSrc = await page.$$eval('.gr-coin', (els) => els.map((e) => e.getAttribute('src')));
-    check(coinSrc.length > 0 && coinSrc.every((s) => s.includes('coin-gold.')), 'the flying coins are the Blender-rendered gold coin');
+    const coinSrc = await page.$$eval('.gr-coin', (els) => els.map((e) => e.style.backgroundImage || ''));
+    check(coinSrc.length > 0 && coinSrc.every((s) => s.includes('coin-spin.')), 'the flying coins turn over: each is the Blender-rendered eight-frame coin strip (assets/machine/coin-spin.webp)');
 
     check(heard, `a win rings or sings within ${spins} spins (gemring, tier, shimmer or royal)`);
 

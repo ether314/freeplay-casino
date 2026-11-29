@@ -7,6 +7,8 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/games/slots.js` (`flyCoins`: the win coin is a strip-backed element stepped through during the flight), `tools/playtest/gem-rush-machine.cjs` (the coin check reads the strip) | Vision item (spinning coins): the coin turns over in the flight; no queue item is blocked | see `git log -- js/games/slots.js`
+
 2026-11-29 | art | `css/scene.css` (one rule, beside the existing cream-cell `.muted` rule) | the art contrast guard, failing on 12 reel routes: the empty-slot dash was pale lavender on the new lit cream reel cells, 1.32:1 on 34 elements; now a deeper violet | see `git log -- css/scene.css`
 
 2026-11-28 | art | `js/main.js` (the games and ui lanes' router table: `tools/assets/lazy-games.py --apply`), `tools/assets/check-all.cjs` (budgets) | the art weight guard, over budget on blackjack, gem3d and dice because every game loaded on every route; Dice first load 701 to 236 KB, whole-lobby strict smoke 281 routes with no errors | see `git log -- js/main.js`
