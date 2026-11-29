@@ -1668,6 +1668,10 @@ On Gem Rush, the WIN amount keeps a warm gold glow for as long as the win stands
 
 On a wide screen, the GEM RUSH title plate has a fine gold outline round its edge. Phones are unchanged.
 
+## Art lane: a padlock shows the bet is locked during Auto spins
+
+While Auto spins runs on Gem Rush, a small gold padlock sits after the TOTAL BET label, so it is clear the bet is locked until the run ends.
+
 ## Feel lane
 
 ### Added
