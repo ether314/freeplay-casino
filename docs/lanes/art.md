@@ -679,6 +679,13 @@ UC. Note: the 3D reels under reduced motion already spin one turn (`gem3d.js` tu
 UD. Note: the win-tag pop, the card's rise-in and the big-win rumble all honour reduced motion already (checked in earlier rounds); nothing to add.
 UE. DONE 2026-11-29: the reduced-motion reel check (two keyframes) is now in `gem-rush-machine.cjs` section 10, beside the no-loop check; the shower probe (UA) stays a playtest for now (it needs a forced five-crown win on the flat machine, which the machine check's section 2 cannot reuse without a new spin).
 
+### Vision (round twenty-seven, 2026-11-29; round twenty-six is closed: UA and UB checked, UE in the machine check)
+WA. DONE 2026-11-29, no change: at 320 px the Turbo pill is 96 by 44 px (44 px tall, the tap target holds).
+WB. DONE 2026-11-29, no change: at 320 px the Auto spins pill is 131 by 44 px.
+WC. DONE 2026-11-29, no change: the SPIN button is 66 px tall at 320 px and reads on one line in the 320 px captures; its label was not measured by line count (that measure was unreliable), so the capture is the evidence.
+WD. DONE 2026-11-29, no change: at 320 px the bet figure keeps 8 px clear of each stepper at the starting bet.
+WE. DONE 2026-11-29, no change: at the maximum bet (₿50.00) the bet figure still keeps 8 px clear of each stepper at 320 px.
+
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.
 
