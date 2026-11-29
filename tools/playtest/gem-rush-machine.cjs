@@ -304,6 +304,18 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(400);
     const phoneStage = await page.$eval('.stage.machine-gem-rush', (x) => getComputedStyle(x).backgroundImage);
     check(phoneStage.includes('stage-gem-portrait.'), 'at 390 px the stage is the tall crystal backdrop');
+
+    // 6. Auto spins: while the cabinet is auto-on, the Auto spins pill breathes with a gold ring; reduced motion stops it
+    await page.evaluate(() => document.querySelector('.cabinet')?.classList.add('auto-on'));
+    await page.waitForTimeout(150);
+    const autoAnim = await page.$eval('.pm-auto', (x) => getComputedStyle(x).animationName).catch(() => 'none');
+    check(autoAnim.includes('gr-auto-ring'), 'Auto spins: the Auto pill breathes with a gold ring while the cabinet is auto-on');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForTimeout(150);
+    const autoStill = await page.$eval('.pm-auto', (x) => getComputedStyle(x).animationName).catch(() => 'none');
+    check(autoStill === 'none', 'reduced motion stops the Auto ring');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.evaluate(() => document.querySelector('.cabinet')?.classList.remove('auto-on'));
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
