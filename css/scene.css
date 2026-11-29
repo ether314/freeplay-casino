@@ -594,6 +594,10 @@ html .hl-calls { margin-top: 12px; }
 /* a quiet win's badge and tag share the muting and a shorter pop (art lane, round-thirty-eight items HA and HB): a quiet return reads as a small thing */
 .machine-gem-rush .cabinet:not(.winning) .win-tag-x { filter: brightness(0.8) saturate(0.6); }
 .machine-gem-rush .cabinet:not(.winning) .win-tag { animation-duration: 0.2s; }
+/* the badge pops once as it appears, so the player sees a sum was made (art lane, round-thirty-eight item HG); reduced motion stops it */
+.machine-gem-rush .win-tag-x { animation: gr-badge-pop 0.35s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes gr-badge-pop { from { opacity: 0; scale: 0.5; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .machine-gem-rush .win-tag-x { animation: none; } }
 /* the reel window's win wash (art lane, Vision item 3): on a line win the window takes an inset glow in the top win's colour (--wash, set by js/games/slots.js),
    which fades back over two seconds. Reduced motion skips it. */
 @property --wash-a { syntax: '<number>'; inherits: true; initial-value: 0; }

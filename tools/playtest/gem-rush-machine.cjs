@@ -762,6 +762,9 @@ server.listen(0, '127.0.0.1', async () => {
       // GA (round-thirty-seven item GA): two wins through one cell show a ×2 badge beside the tag, and the tag's figure stays the sum
       const badgeBB = await page.$$eval('.machine-gem-rush .win-tag-x', (els) => els.map((e) => e.textContent || ''));
       check(badgeBB.length === 1 && badgeBB[0] === '×2', `two wins through one cell show a ×2 badge beside the tag (${badgeBB.join(', ') || 'no badge'})`);
+      // HG (round-thirty-eight item HG): the badge pops once as it appears
+      const badgePop = await page.$eval('.machine-gem-rush .win-tag-x', (e) => getComputedStyle(e).animationName).catch(() => 'none');
+      check(badgePop === 'gr-badge-pop', `the ×2 badge pops once as it appears (animation: ${badgePop})`);
     }
     // BC (round-thirty-two item BC): a quiet win (its total is no more than the bet) still tags its line with the amount, and the cabinet does not glow
     for (let i = 0; i < 12; i++) await page.locator('button[aria-label="Lower bet"]').first().click().catch(() => {});
@@ -921,6 +924,9 @@ server.listen(0, '127.0.0.1', async () => {
       // DA (round-thirty-four item DA): the 3D quiet tag is muted by CD's filter too
       const quiet3dFilter = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .scene3d .win-tag'); return tg ? getComputedStyle(tg).filter : null; });
       check(!!quiet3dFilter && quiet3dFilter.includes('brightness(0.8)'), `Gem Rush 3D's quiet tag is muted (filter: ${quiet3dFilter})`);
+      // HH (round-thirty-eight item HH): the 3D quiet tag pops in 0.2 s too
+      const quiet3dPop = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .scene3d .win-tag'); return tg ? getComputedStyle(tg).animationDuration : null; });
+      check(quiet3dPop === '0.2s', `Gem Rush 3D's quiet tag pops in 0.2 s (animation: ${quiet3dPop})`);
     }
     // DB (round-thirty-four item DB): three stacked tags on the 3D machine stay inside the 3D scene at 390 px, as CC does on the flat machine
     if (Array.isArray(tripleStops)) {
@@ -1123,6 +1129,52 @@ server.listen(0, '127.0.0.1', async () => {
       const afterGB3d = await page.$$eval('.machine-gem-rush .scene3d .win-tag', (els) => els.length);
       check(afterGB3d === 2, `after a second two-cell win Gem Rush 3D shows that win's two tags alone (${afterGB3d} tags)`);
     }
+    // HE and HF (round-thirty-eight items HE and HF), called directly: a star win of four on reel 4 shows a ★4 badge that stays inside the reel window
+    const badgeUnit = await page.evaluate(async () => {
+      const sl = await import('/js/games/slotkit.js');
+      const root = document.createElement('div');
+      root.className = 'machine-gem-rush';
+      root.style.cssText = 'position:fixed;left:0;top:0;width:400px;height:400px';
+      document.body.append(root);
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'position:absolute;left:0;top:0;width:300px;height:300px';
+      root.append(wrap);
+      const mk = (x, y, w, h) => { const d = document.createElement('div'); d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px`; wrap.append(d); return d; };
+      const reels = [0, 1, 2, 3, 4].map((i) => ({ el: mk(i * 56, 0, 50, 300) }));
+      const fxLayer = mk(0, 0, 300, 300);
+      const kit = { reelsWrap: wrap, fxLayer };
+      const rl = { reels, cell: () => null };
+      // the middle star is the second in reel order: (4,0)
+      const starFour = { type: 'scatter', symbol: 'star', count: 4, amount: 2, cells: [[0, 0], [4, 0], [4, 1], [4, 2]] };
+      sl.labelWins(kit, rl, [starFour], (v) => `₿${v.toFixed(2)}`);
+      const badge = fxLayer.querySelector('.win-tag-x');
+      const wr = wrap.getBoundingClientRect();
+      const br = badge ? badge.getBoundingClientRect() : null;
+      const out = { text: badge?.textContent || null, inside: !!br && br.left >= wr.left && br.right <= wr.right, badge: br ? [Math.round(br.left - wr.left), Math.round(br.right - wr.left)] : null, wrap: [0, Math.round(wr.width)] };
+      root.remove();
+      return out;
+    });
+    check(badgeUnit.text === '★4', `a star win of four shows a ★4 badge (${badgeUnit.text})`);
+    check(badgeUnit.inside, `the ★4 badge on reel 4 stays inside the reel window (badge ${JSON.stringify(badgeUnit.badge)} of ${JSON.stringify(badgeUnit.wrap)})`);
+    // HD (round-thirty-eight item HD): a badge inside a 3D cabinet that is not winning is muted, as the flat one is
+    await page.goto(base + '#/gem3d', { waitUntil: 'load' });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('.machine-gem-rush .scene3d', { timeout: 15000 });
+    await page.waitForTimeout(2000);
+    const hd = await page.evaluate(() => {
+      const cab = document.querySelector('.machine-gem-rush .cabinet');
+      const wasWinning = cab.classList.contains('winning');
+      cab.classList.remove('winning');
+      const b = document.createElement('span');
+      b.className = 'win-tag-x';
+      b.textContent = '×2';
+      cab.append(b);
+      const f = getComputedStyle(b).filter;
+      b.remove();
+      if (wasWinning) cab.classList.add('winning');
+      return f;
+    });
+    check(hd.includes('brightness(0.8)'), `a ×N badge on a 3D cabinet that is not winning is muted (filter: ${hd})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
