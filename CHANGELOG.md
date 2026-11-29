@@ -1652,6 +1652,14 @@ On Gem Rush, the sunburst behind a MEGA or BIG WIN card takes the colour of the 
 
 On Gem Rush, the bet amount in the TOTAL BET cell glows gold once each time the bet goes up or down. Reduced motion keeps it still.
 
+## Art lane: reel symbols lift under a mouse on Gem Rush
+
+On a computer with a mouse, a symbol on the Gem Rush reels lifts a little when the pointer is over it. Touch screens are unchanged.
+
+## Art lane: the Gem Rush paytable's star note has a rule beside it
+
+The note on the Gem Rush paytable about the star, which pays anywhere, sits beside a gold rule, so it reads as a separate rule of the game.
+
 ## Feel lane
 
 ### Added

@@ -367,6 +367,11 @@ server.listen(0, '127.0.0.1', async () => {
     // the TOTAL BET figure glows once on a bet change (round-seven item AA)
     const betGlow = await page.$eval('.machine-gem-rush .hud-cell.bet .bet-amount', (x) => getComputedStyle(x).animationName).catch(() => 'none');
     check(betGlow === 'gr-bet-glow', `the TOTAL BET figure glows once on a bet change (animation: ${betGlow})`);
+    // a reel symbol lifts under a mouse (round-seven item AB)
+    const hoverCell = await page.$('.machine-gem-rush .reel .strip img:nth-child(2)');
+    if (hoverCell) { await hoverCell.hover({ timeout: 5000, force: true }).catch(() => {}); await page.waitForTimeout(250); }
+    const lift = await page.$eval('.machine-gem-rush .reel .strip img:hover', (x) => getComputedStyle(x).translate).catch(() => 'none');
+    check(lift.includes('-2px'), `a reel symbol lifts 2 px under a mouse (translate: ${lift})`);
     const pulseFast = await page.$eval('.stage.machine-gem-rush', (x) => { x.querySelector('.cabinet').classList.add('big-win'); const d = getComputedStyle(x, '::before').animationDuration; x.querySelector('.cabinet').classList.remove('big-win'); return d; }).catch(() => 'none');
     check(pulseFast === '1.2s', `a big win quickens the stage's crystal pulse (${pulseFast})`);
     // the plaque's shine crosses twice as fast on a big win (round-five item S)
@@ -408,6 +413,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.modal .paytable.gem-paytable', { timeout: 8000 });
     const titleAnim = await page.$eval('.modal:has(.paytable.gem-paytable) h2', (x) => getComputedStyle(x).animationName).catch(() => 'none');
     check(titleAnim === 'gr-title-light', `the Paytable title takes a light pulse as it opens (animation: ${titleAnim})`);
+    // the Paytable's star note sits under a gold left rule (round-seven item AC)
+    const starRule = await page.$$eval('.modal .paytable.gem-paytable > p', (ps) => { const p = ps.find((x) => /Star pays anywhere/.test(x.textContent)); return p ? getComputedStyle(p).borderLeftWidth : 'none'; });
+    check(starRule === '3px', `the Paytable's star note has a gold left rule (${starRule})`);
     // the Turbo bolt flickers while Turbo is on (round-five item P)
     const boltAnim = await page.evaluate(() => { const b = document.querySelector('.machine-gem-rush .pm-turbo'); if (!b) return 'none'; b.setAttribute('aria-pressed', 'true'); const n = getComputedStyle(b.querySelector('svg')).animationName; b.setAttribute('aria-pressed', 'false'); return n; });
     check(boltAnim === 'gr-bolt', `the Turbo bolt flickers while Turbo is on (animation: ${boltAnim})`);

@@ -621,6 +621,10 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: lin
 .machine-gem-rush .hud-cell.bet.bumped .bet-amount { animation: gr-bet-glow 0.5s ease-out; }
 @keyframes gr-bet-glow { 0% { text-shadow: 0 0 0 rgba(255, 226, 138, 0); } 40% { text-shadow: 0 0 12px rgba(255, 226, 138, 0.9); } 100% { text-shadow: 0 0 0 rgba(255, 226, 138, 0); } }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .hud-cell.bet.bumped .bet-amount { animation: none; } }
+/* on a fine pointer (a mouse) a reel symbol lifts 2 px under the cursor, so the reels feel touchable (art lane, round-seven item AB); the individual translate property does not clash with the settle's transform, and touch screens are unchanged */
+@media (hover: hover) and (pointer: fine) { .machine-gem-rush .reel .strip img:hover { translate: 0 -2px; transition: translate 0.15s ease-out; } }
+/* the Paytable's star note sits under a gold left rule, as the honest note does, so the star rule reads as a rule (art lane, round-seven item AC) */
+.modal .paytable.gem-paytable > p:nth-of-type(2) { border-left: 3px solid #ffd65a; padding-left: 10px; }
 /* the big-win card's winged crest (art lane, video target 1): on a Gem Rush win the banner is tagged .gem-tier (js/games/slots.js), and the crest rises above the title. Reduced motion shows it without the rise. */
 .bw.gem-tier .bw-inner::after { content: ''; position: absolute; left: 50%; top: 0; width: clamp(110px, 36vw, 170px); aspect-ratio: 1; transform: translate(-50%, -62%); background: url('../assets/machine/crest-gem.webp') center / contain no-repeat; filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); z-index: 2; pointer-events: none; animation: gr-crest-in 0.6s cubic-bezier(.2, .9, .3, 1.2) both, gr-crest-glint 3s ease-in-out 0.6s infinite; }
 @keyframes gr-crest-glint { 0%, 100% { filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); } 50% { filter: drop-shadow(0 0 22px rgba(255, 236, 160, 0.9)) brightness(1.12); } }
