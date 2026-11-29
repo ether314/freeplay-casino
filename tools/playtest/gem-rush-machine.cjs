@@ -350,12 +350,14 @@ server.listen(0, '127.0.0.1', async () => {
     await page.evaluate(() => {
       const el = document.createElement('div');
       el.className = 'bw gem-tier';
-      el.innerHTML = '<div class="bw-rays"></div><div class="bw-glow"></div><div class="bw-inner"><div class="bw-title">MEGA WIN</div></div>';
+      el.innerHTML = '<div class="bw-rays"></div><div class="bw-glow"></div><div class="bw-inner"><div class="bw-title">MEGA WIN</div><div class="bw-amount">₿80.00</div></div>';
       document.body.append(el);
     });
     await page.waitForTimeout(150);
     const crestBg = await page.$eval('.bw.gem-tier .bw-inner', (x) => getComputedStyle(x, '::after').backgroundImage).catch(() => 'none');
     check(crestBg.includes('crest-gem.webp'), 'the Gem Rush big-win card shows the winged crest');
+    const tapLine = await page.$eval('.bw.gem-tier .bw-amount', (x) => getComputedStyle(x, '::after').content).catch(() => 'none');
+    check(/TAP TO CONTINUE/.test(tapLine), 'the Gem Rush big-win card says it can be tapped away');
     await page.evaluate(() => document.querySelectorAll('.bw.gem-tier').forEach((el) => el.remove()));
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {

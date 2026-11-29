@@ -1584,6 +1584,10 @@ During the reel window's win wash on Gem Rush, the lamps along the top of the re
 
 When a big win rumbles the Gem Rush cabinet, the ring of bulbs round the frame blinks twice as fast, then settles. Reduced motion keeps the bulbs still.
 
+## Art lane: the Gem Rush big-win card says it can be tapped away
+
+Under the amount on the Gem Rush big-win card, a small plate reads TAP TO CONTINUE. Other games' cards are unchanged.
+
 ## Feel lane
 
 ### Added
