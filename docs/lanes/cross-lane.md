@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/scene.css` (each Gem Rush line-win tag takes one gold glint as it lands: `.machine-gem-rush .win-tag::after`, `gr-tag-shine`, removed under reduced motion) | round-thirty item ZD (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/games/slotkit.js` (`labelWins`: each line win's tag counts up from zero to its amount in 0.4 s under motion, with `countUp`; reduced motion shows the amount at once) | round-twenty-nine item YD (no blocked item) | see `git log -- js/games/slotkit.js`
 2026-11-29 | art | `css/scene.css` (a 12 px gold coin before the Gem Rush win tag's amount, `.machine-gem-rush .win-tag::before`, drawn in CSS) | round-twenty-nine item YE (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/games/gem3d.js` (under reduced motion the 3D win glow holds its size: the render loop no longer breathes it at `2.0 + 0.3 sin(6t)`) | round-twenty-nine item YC (no blocked item) | see `git log -- js/games/gem3d.js`
