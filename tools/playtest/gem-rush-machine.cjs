@@ -346,6 +346,12 @@ server.listen(0, '127.0.0.1', async () => {
     const hudTops = await page.$$eval('.machine-gem-rush .hud-cell .label', (ls) => ls.map((l) => Math.round(l.getBoundingClientRect().top)));
     await page.setViewportSize({ width: 390, height: 844 });
     check(hudTops.length === 3 && Math.max(...hudTops) - Math.min(...hudTops) <= 1, `the HUD labels line up across the row at 1280 px (tops ${hudTops.join(', ')})`);
+    // the title plate does not jump across the 600 px breakpoint (round-eleven item EE)
+    const plateAt = {};
+    for (const w of [599, 601]) { await page.setViewportSize({ width: w, height: 800 }); await page.waitForTimeout(250); plateAt[w] = await page.$eval('.machine-gem-rush .plaque', (x) => x.getBoundingClientRect().height).catch(() => 0); }
+    await page.setViewportSize({ width: 390, height: 844 });
+    const jump = Math.abs(plateAt[601] - plateAt[599]) / Math.max(1, plateAt[599]);
+    check(plateAt[599] > 0 && jump <= 0.1, `the title plate does not jump across 600 px (599: ${Math.round(plateAt[599])} px, 601: ${Math.round(plateAt[601])} px)`);
 
     // 6. Auto spins: while the cabinet is auto-on, the Auto spins pill breathes with a gold ring; reduced motion stops it
     await page.evaluate(() => document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.add('auto-on'));
