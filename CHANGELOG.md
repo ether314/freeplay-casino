@@ -9,6 +9,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Nudge Reels Boost** (player-favored): the same reels and nudge, with cherries at 13:1. Return 102.0000%, exact (`tools/simulate-nudge.mjs`).
 - **Nudge Reels** screen: the reel tiles have a glossy lit face, an inner bevel and a drop shadow, and the symbols cast a shadow. Visual only; the symbols are still the flat art (photo-real symbols come from the art lane).
 
+## UI lane: the Slots TOTAL BET label passes contrast again
+
+- **Slots** and **Slots Boost** (the Gem Rush machine): the art lane's gold rim on the TOTAL BET cell ran its top edge through the label's box, and the gold pixels behind the label cut its contrast to 1.9:1 at 390 px and 2.7:1 at 1280 px (the full audit's four `contrast` lines). The rim now sits 2 px outside the cell, and its inner glow is dropped; the layout does not move. The label measures 5.1:1 at 390 px and 13.5:1 at 1280 px behind the text.
+- Checked: `audit.cjs contrast --ids slots,slotsboost` clean at 390 and 1280 px; `tools/playtest/gem-rush-machine.cjs` all checks pass (the rim check still finds a gold inset shadow); the cell read by eye at 390 px at 2x.
+- Not checked: the full audit's other routes (run in laps 188 item 3, below), and the rim on a phone at a different density than 2x.
+
 ## UI lane: the dice and coin games' one-line prompt sits on its own plate, off the picture's gold rim
 
 - **Dice Duel** (and the other dice, card and coin games in the frame that draws the velvet picture): the one-line prompt under the dice sat across the picture's inner gold rim, which ends 26 px above the frame's bottom edge, so the rule ran through the text (seen at 2x, 2026-11-29). The prompt now has its own dark plate, so the rim stops behind it. Measured: the fold check reports the same 24 games as before (no new folds), the picture gap is still at least 10 px, and `gap` is clean on all 280 screens. Change in `css/scene.css`.

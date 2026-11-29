@@ -578,9 +578,11 @@ html .hl-calls { margin-top: 12px; }
 @media (prefers-reduced-motion: reduce) { .bw.gem-tier .bw-inner::after { animation: none; } }
 /* the win line as a pill (art lane, video target 2): the prompt under the reels sits in a dark-red plate with a gold rim and gold figures, as the video's tumble-win pill does */
 .machine-gem-rush .win-lines { display: table; margin: 12px auto 4px; max-width: 92%; padding: 5px 16px; border-radius: 999px; background: linear-gradient(180deg, #6a1224 0%, #2c0612 100%); box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.7), inset 0 1px 0 rgba(255, 214, 90, 0.25), 0 2px 6px rgba(0, 0, 0, 0.5); color: #ffe27a; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
-/* the bet cell's gold rim (art lane, Vision item 3): a thin gold line and a soft inner glow inside the cell's own box, so the layout does not move.
+/* the bet cell's gold rim (art lane, Vision item 3): a thin gold line drawn 2px outside the cell, so the layout does not move. Inside the cell
+   its top edge ran through the TOTAL BET label's box and the audit's contrast check failed on the gold pixels behind the label (UI lane, 2026-11-29);
+   outside, the line sits clear of the label. The inner glow is dropped for the same reason.
    A plain CSS rim, not a border-image from glow-ring.webp: that picture's glow sits outside its frame, so slicing it is fiddly for a 1 px line. */
-.machine-gem-rush .hud-cell.bet::after { content: ''; position: absolute; inset: 0; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.6), inset 0 0 10px rgba(255, 214, 90, 0.18); pointer-events: none; }
+.machine-gem-rush .hud-cell.bet::after { content: ''; position: absolute; inset: -2px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.6); pointer-events: none; }
 
 /* the Gem Rush paytable's title (art lane, 2026-11-29): a warm gold glow behind the title, as the cabinet's plaque has (the paytable body carries gem-paytable). */
 .modal:has(.paytable.gem-paytable) h2 { filter: drop-shadow(0 0 8px rgba(255, 226, 138, 0.6)); }
