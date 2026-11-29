@@ -214,6 +214,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the reel window washes in the crown's colour on a line win, and fades back (video target: Vision item 3)
     const washing = await page.$eval('.machine-gem-rush .reels', (x) => ({ on: x.classList.contains('wash'), shadow: getComputedStyle(x).boxShadow }));
     check(washing.on && washing.shadow.includes('200, 150, 255'), 'a crown line win washes the reel window in the crown colour');
+    // the WIN figure stays brighter while the win stands (round-seven item AD): a crown line win is still on the reels here
+    const winStand = await page.$eval('.machine-gem-rush .cabinet.winning .hud-cell.win .win-amount', (x) => getComputedStyle(x).filter).catch(() => 'none');
+    check(winStand.includes('0.9'), `the WIN figure stays brighter while a win stands (filter: ${winStand.slice(0, 70)})`);
     const lampGlow = await page.$eval('.machine-gem-rush .reels', (x) => getComputedStyle(x, '::before').filter).catch(() => 'none');
     check(lampGlow.includes('200, 150, 255'), `the top lamp bar takes the crown colour during the wash (filter: ${lampGlow.slice(0, 80)})`);
     const glassFlash = await page.$eval('.machine-gem-rush .reels-wrap', (x) => getComputedStyle(x, '::before').animationName).catch(() => 'none');

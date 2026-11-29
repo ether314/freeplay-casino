@@ -1660,6 +1660,10 @@ On a computer with a mouse, a symbol on the Gem Rush reels lifts a little when t
 
 The note on the Gem Rush paytable about the star, which pays anywhere, sits beside a gold rule, so it reads as a separate rule of the game.
 
+## Art lane: the WIN amount stays bright while a win stands
+
+On Gem Rush, the WIN amount keeps a warm gold glow for as long as the win stands on the reels, and clears with the next spin.
+
 ## Feel lane
 
 ### Added
