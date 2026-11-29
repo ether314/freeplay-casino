@@ -1608,6 +1608,10 @@ While Auto spins runs on Gem Rush, the gold sheen across the SPIN button passes 
 
 While a big win rumbles the Gem Rush cabinet, the crystals on the stage pulse faster, then settle. Reduced motion stops the pulse as before.
 
+## Art lane: the bet's coin stack shines when the bet changes
+
+On Gem Rush, the small coin stack in the TOTAL BET cell gives a quick bright sweep each time the bet goes up or down. Reduced motion keeps it still.
+
 ## Feel lane
 
 ### Added
