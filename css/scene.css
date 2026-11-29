@@ -578,6 +578,8 @@ html .hl-calls { margin-top: 12px; }
 .machine-gem-rush .reels.wash { --wash: 255, 214, 90; --wash-a: 0.5; box-shadow: inset 0 0 60px 6px rgba(var(--wash), var(--wash-a)); animation: gr-wash 2s ease-out both; }
 @keyframes gr-wash { from { --wash-a: 0.5; } to { --wash-a: 0; } }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .reels.wash { animation: none; box-shadow: none; } }
+/* the top lamp bar takes the win's colour during the wash (art lane, Vision item 2): a coloured glow on the lamps, from the same --wash and --wash-a */
+.machine-gem-rush .reels.wash::before { filter: drop-shadow(0 0 4px rgba(var(--wash), calc(var(--wash-a) * 1.6))) drop-shadow(0 0 1px rgba(var(--wash), calc(var(--wash-a) * 1.2))); }
 /* the big-win card's winged crest (art lane, video target 1): on a Gem Rush win the banner is tagged .gem-tier (js/games/slots.js), and the crest rises above the title. Reduced motion shows it without the rise. */
 .bw.gem-tier .bw-inner::after { content: ''; position: absolute; left: 50%; top: 0; width: clamp(110px, 36vw, 170px); aspect-ratio: 1; transform: translate(-50%, -62%); background: url('../assets/machine/crest-gem.webp') center / contain no-repeat; filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); z-index: 2; pointer-events: none; animation: gr-crest-in 0.6s cubic-bezier(.2, .9, .3, 1.2) both; }
 @keyframes gr-crest-in { from { opacity: 0; transform: translate(-50%, -40%) scale(0.6); } to { opacity: 1; transform: translate(-50%, -62%) scale(1); } }
