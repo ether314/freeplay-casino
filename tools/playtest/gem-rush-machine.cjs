@@ -388,6 +388,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.modal .paytable.gem-paytable', { timeout: 8000 });
     const titleAnim = await page.$eval('.modal:has(.paytable.gem-paytable) h2', (x) => getComputedStyle(x).animationName).catch(() => 'none');
     check(titleAnim === 'gr-title-light', `the Paytable title takes a light pulse as it opens (animation: ${titleAnim})`);
+    // the Turbo bolt flickers while Turbo is on (round-five item P)
+    const boltAnim = await page.evaluate(() => { const b = document.querySelector('.machine-gem-rush .pm-turbo'); if (!b) return 'none'; b.setAttribute('aria-pressed', 'true'); const n = getComputedStyle(b.querySelector('svg')).animationName; b.setAttribute('aria-pressed', 'false'); return n; });
+    check(boltAnim === 'gr-bolt', `the Turbo bolt flickers while Turbo is on (animation: ${boltAnim})`);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
     await page.evaluate(() => document.querySelectorAll('.bw.gem-tier').forEach((el) => el.remove()));
