@@ -16,6 +16,10 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 
 ## Open queue (the standing queue)
 
+- [x] (done 2026-11-29, Vision item: the side glow, changed on the way: the crystals at the stage's two edges pulse brighter every six seconds while idle, not on a win (a win hook would be the games lane's JavaScript). `css/scene.css`: `.stage.machine-gem-rush::before` (the same stage picture, brightened, masked to the edges, opacity 0 to 0.55), reduced motion off. Read at 1280 px by eye: the edge crystals brighter, the centre dark. Checks: `check-contrast.cjs slots gemhd gem3d` clean; `audit.cjs` on the three routes clean; `check-sharpness.cjs --dpr=2 slots` clean; `fingerprint.cjs --check` on the three routes matches; `gem-rush-machine.cjs` all pass.)
+
+- [x] (dropped 2026-11-29, premise checked: the Vision item put a star sparkle on the paytable's Star row. The paytable has no Star row (`js/games/slots.js`, the rows are crown, diamond, seven, bar, bell, grape, lemon, cherry); the star is only in the text, as a scatter.)
+
 - [x] (done 2026-11-29: the Gem Rush tile picture has a slow gold shimmer round the ring (4.5 s, warm drop-shadow at its peak), `css/scene.css`, found by its file name (`img[src*="tile-gem-rush"]`), so the tile needs no change in `js/lobby.js`; reduced motion turns it off. Checks: `tile-art.cjs` clean at 390 px; `tile-sharp.cjs` clean; `audit.cjs --ids slots` clean; the lobby's contrast clean; the lobby fingerprint still matches (the shimmer moves no layout).)
 - [x] (done 2026-11-29, changed on the way: a gold glow that pulses (1.1 s, brightness to 1.3 and a warm drop-shadow) on each winning symbol, not a diagonal sweep: the star and the crown already had their own turns, and the gems, sevens and bars had nothing. `css/scene.css`: `.machine-gem-rush .strip img.win:not(star):not(crown)` with `gr-win-glint`; reduced motion stops it through the existing win rule in `css/motion.css`. Checks: `gem-rush-machine.cjs` all pass; `audit.cjs --ids slots` clean; `check-contrast.cjs slots` clean; `fingerprint.cjs --check slots gemhd` matches; a paused mid-pulse capture of a winning seven read at 2x.)
 - [x] (done 2026-11-29: a dark vignette on the reel velvet, `tools/assets/gimp/velvet-vignette.scm` (GIMP batch: an ellipse at 84%, inverted and feathered by a quarter of its width, filled black at 42% on a layer) run by `velvet-vignette.sh` on `reel-velvet.png` and its 768 and 1024 sizes, whose WebP copies are regenerated. The corner falls from 52 to 39 (of 255) and the centre stays at 73. Read at 390 px by eye: the reel window's edges fall into the dark, the centre reads lit. Checks: `gem-rush-machine.cjs` all pass; `check-contrast.cjs slots` clean; `check-sharpness.cjs` clean at 2x and 3x; `fingerprint.cjs --check` on `slots`, `gemhd`, `gem3d` matches; `unused-assets` 0 unmentioned.)
@@ -431,8 +435,6 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 
 Goal: make Gem Rush (the first slot machine) more stunning, beautiful, realistic and fun, with Blender and GIMP. Refilled 2026-11-29 after the light bar, the ribbon and the spin sheen.
 
-1. A star-row sparkle on the Gem Rush paytable: the Star row gets a small gold sparkle (`assets/machine/star-sparkle.webp`, Blender, 128 px) at its left. Check: `return-text.cjs --paytable` clean on slots, the Paytable read at 390 px by eye, contrast clean.
-2. A cabinet side-glow pulse: the crystals beside the cabinet (the stage picture) pulse their glow once on a win, a CSS filter on the stage's background layer (`.machine-gem-rush.stage` in `css/scene.css`). Check: `gem-rush-machine.cjs` passes, the stage read at 1280 px by eye with the pulse paused, `check-sharpness.cjs --dpr=2 slots` clean.
 
 
 ## Blocked (2026-11-24)

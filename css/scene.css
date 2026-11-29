@@ -335,6 +335,11 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .machine-gem-rush .cabinet.big-win.pile-m .hud-cell.win { background: radial-gradient(ellipse 56% 62% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), url('../assets/machine/coin-pile-m.webp') right bottom / 24% auto no-repeat, url('../assets/machine/glow-ring.webp') center / 100% 100% no-repeat; }
 /* the stage: a Blender-rendered crystal backdrop (tools/assets/gemrush-stage.py) in place of the gradient, with the centre left dark for the cabinet */
 .stage.machine-gem-rush { background: url('../assets/machine/stage-gem.webp') center / cover no-repeat, #120a38; }
+/* the stage's crystals pulse (art lane, 2026-11-29): the same Blender backdrop, brightened, shows only at the two edges and pulses every six seconds while idle; reduced motion stops it */
+.stage.machine-gem-rush { isolation: isolate; }
+.stage.machine-gem-rush::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url('../assets/machine/stage-gem.webp') center / cover no-repeat; filter: brightness(1.7) saturate(1.2); -webkit-mask-image: linear-gradient(90deg, #000 0 20%, transparent 34% 66%, #000 80%); mask-image: linear-gradient(90deg, #000 0 20%, transparent 34% 66%, #000 80%); opacity: 0; pointer-events: none; animation: gr-stage-glow 6s ease-in-out infinite; }
+@keyframes gr-stage-glow { 0%, 100% { opacity: 0; } 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush::before { animation: none; opacity: 0; } }
 /* phone widths: the tall crystal backdrop (tools/assets/gemrush-stage.py, portrait) so the crystals still frame the cabinet */
 @media (max-width: 600px) { .stage.machine-gem-rush { background: linear-gradient(180deg, rgba(18, 10, 56, 0) 34%, rgba(18, 10, 56, 0.97) 64%), url('../assets/machine/stage-gem-portrait.webp') center / cover no-repeat, #120a38; } }
 
