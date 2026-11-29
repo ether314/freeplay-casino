@@ -51,6 +51,10 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (one rule: `text-wrap: balance` on `.bac-zone-odds`). The games lane's `css/baccarat.css` is unchanged.
 - **Checked:** at 390 px the odds now measure two lines (59 px and 33 px) where the second held only the "1". The phone review lap of six routes (Baccarat, Baccarat Boost, Horse Race Boost, Three Card Poker, Three Card Poker Boost, Sic Bo) found nothing else to change.
 
+## Art lane: warm lamps along the top of the Gem Rush reel window
+
+A row of small gold lamps now runs along the top edge of the Gem Rush reel window, so the reels look lit from above. They sit on the edge and cover no symbol.
+
 ## Art lane: the Gem Rush tile shows the crown and the diamond in the cabinet's gold frame
 
 The Gem Rush tile in the lobby now shows the gold frame of the cabinet, with the crown and the diamond inside it, in place of three loose gems. Sharp at phone widths.
