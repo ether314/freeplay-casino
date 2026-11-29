@@ -469,6 +469,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the crown row, the wild, carries a faint gold tint (round-fourteen item HB)
     const crownRow = await page.$eval('.modal .paytable.gem-paytable tbody tr:first-child', (r) => getComputedStyle(r).backgroundImage).catch(() => 'none');
     check(crownRow.includes('255, 214, 90'), 'the crown (wild) row of the Paytable carries a faint gold tint');
+    // the crown's five-of-a-kind figure is bolder and gold (round-sixteen item JB)
+    const topPrize = await page.$eval('.modal .paytable.gem-paytable tbody tr:first-child td:last-child', (x) => ({ w: getComputedStyle(x).fontWeight, c: getComputedStyle(x).color })).catch(() => ({ w: '', c: '' }));
+    check(Number(topPrize.w) >= 800 && topPrize.c === 'rgb(255, 226, 122)', `the crown's five-of-a-kind figure is bolder and gold (weight ${topPrize.w}, colour ${topPrize.c})`);
     // the Paytable's star note sits under a gold left rule (round-seven item AC)
     const starRule = await page.$$eval('.modal .paytable.gem-paytable > p', (ps) => { const p = ps.find((x) => /Star pays anywhere/.test(x.textContent)); return p ? getComputedStyle(p).borderLeftWidth : 'none'; });
     check(starRule === '3px', `the Paytable's star note has a gold left rule (${starRule})`);
