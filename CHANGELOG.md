@@ -1692,6 +1692,10 @@ While Auto spins runs on Gem Rush, a few gold specks drift slowly across the sta
 
 On a 320-pixel screen the MEGA WIN and BIG WIN title on the Gem Rush card stays on one line, so it no longer runs onto the ribbon. Other games are unchanged.
 
+## Art lane: the Gem Rush prompt plate has square-ish corners on narrow phones
+
+On a 320-pixel screen the dark plate under the reels on Gem Rush is a rounded rectangle, not a tall capsule, so the three-line prompt sits in it neatly.
+
 ## Feel lane
 
 ### Added

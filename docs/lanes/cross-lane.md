@@ -21,6 +21,8 @@ Format: `date | lane | files | item unblocked | commit`
 
 2026-11-29 | art | `css/scene.css` (round eight, item BB: the SPIN sheen dims while SPIN is disabled) | round-eight item BB (no blocked item) | see `git log -- css/scene.css`
 
+2026-11-29 | art | `css/scene.css` (round ten, item DB: the win line's plate has a 22 px corner radius, not a capsule) | round-ten item DB (no blocked item) | see `git log -- css/scene.css`
+
 2026-11-29 | art | `css/scene.css` (round ten, item DA: the Gem Rush card's title keeps one line at 320 px) | round-ten item DA (no blocked item) | see `git log -- css/scene.css`
 
 2026-11-29 | art | `css/scene.css` (round nine, item CD: gold specks drift on the stage's ::after while Auto runs) | round-nine item CD (no blocked item) | see `git log -- css/scene.css`
