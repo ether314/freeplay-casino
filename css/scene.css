@@ -769,6 +769,8 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .pm-summary.pm-summary-endless
 .modal .paytable.gem-paytable tbody tr:first-child td:last-child { font-weight: 800; color: #ffe27a; }
 /* Boost's Paytable top row is copper-tinted (art lane, round-fifty-six item KG): the base's gold tint, on the Boost dialog only (its gem-boost class, UZ) */
 .modal:has(.paytable.gem-paytable.gem-boost) tbody tr:first-child { background: linear-gradient(90deg, rgba(255, 150, 80, 0.2), rgba(255, 150, 80, 0.05)); }
+/* Boost's stage rays are copper (art lane, round-fifty-six item KH): the same repeating cone, in copper in place of app.css's gold (`.stage .rays`); the rotation is unchanged */
+.stage.machine-gem-rush.boost .rays { background: repeating-conic-gradient(from 0deg, rgba(255, 170, 110, 0.18) 0 5deg, transparent 5deg 16deg); }
 /* a spinning reel has a 2 px gold edge, so the motion reads from the frame (art lane, round-sixteen item JD); the streak is unchanged */
 .machine-gem-rush .reel.spinning::after { box-shadow: inset 0 0 0 2px rgba(255, 214, 90, 0.45); }
 /* the big-win card's ribbon takes a soft glow in the win's colour (art lane, round-sixteen item JE): one picture, so the glow is the whole ribbon's, not its ends' */
