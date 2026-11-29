@@ -219,6 +219,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the tag has a gold coin before its amount, drawn in CSS (round-twenty-nine item YE)
     const coin = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .win-tag'); if (!tg) return null; const c = getComputedStyle(tg, '::before'); return { w: c.width, h: c.height, d: c.display }; });
     check(!!coin && coin.w === '12px' && coin.h === '12px' && coin.d === 'inline-block', `the win tag has a 12 px gold coin before its amount (${JSON.stringify(coin)})`);
+    // one gold glint crosses the tag as it lands (round-thirty item ZD)
+    const tagGlint = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .win-tag'); return tg ? getComputedStyle(tg, '::after').animationName : null; });
+    check(tagGlint === 'gr-tag-shine', `the win tag takes one gold glint under motion (animation: ${tagGlint})`);
     // the reel window washes in the crown's colour on a line win, and fades back (video target: Vision item 3)
     const washing = await page.$eval('.machine-gem-rush .reels', (x) => ({ on: x.classList.contains('wash'), shadow: getComputedStyle(x).boxShadow }));
     check(washing.on && washing.shadow.includes('200, 150, 255'), 'a crown line win washes the reel window in the crown colour');
@@ -652,6 +655,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(tagSeq12.length === 1, `under reduced motion the win tag shows its amount at once, with no count (${tagSeq12.length} reading${tagSeq12.length === 1 ? '' : 's'}: ${tagSeq12.join(' | ')})`);
     // the coin flights, their turn and the WIN counter's landing flare are all skipped under reduced motion (flyCoins returns first, round-thirty item ZC); the motion-on coin check in section 8 is the control
     check(coinsMax === 0 && landedMax === 0, `under reduced motion no coin flies to the WIN counter and the counter does not flare (coins ${coinsMax}, flares ${landedMax})`);
+    const tagGlintRest = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .win-tag'); return tg ? getComputedStyle(tg, '::after').animationName : null; });
+    check(tagGlintRest === 'none', `under reduced motion the win tag's glint does not run (animation: ${tagGlintRest})`);
     // the reel stop thud (round-twenty-nine item YA): app.css shortens every animation to 0.01 ms under reduced motion, so the thud is instant. A probe element reads its duration; with motion on it is 0.36 s, which is the control
     const thudDuration = () => page.evaluate(() => { const d = document.createElement('div'); d.className = 'reel thud'; document.body.append(d); const v = getComputedStyle(d).animationDuration; d.remove(); return v; });
     const thudOff = await thudDuration();
