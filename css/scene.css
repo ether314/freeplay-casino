@@ -565,3 +565,7 @@ html .hl-calls { margin-top: 12px; }
 
 /* the Gem Rush paytable's title (art lane, 2026-11-29): a warm gold glow behind the title, as the cabinet's plaque has (the paytable body carries gem-paytable). */
 .modal:has(.paytable.gem-paytable) h2 { filter: drop-shadow(0 0 8px rgba(255, 226, 138, 0.6)); }
+
+/* the reel window's bottom lamp row (art lane, 2026-11-29): the top lamp picture, flipped, along the bottom edge, so the reels are lit from both edges
+   (tools/assets/gemrush-lightbar.py). The reels' ::after is free: the top bar is ::before. */
+.machine-gem-rush .reels::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: url('../assets/machine/lightbar.webp') center bottom / 100% 100% no-repeat; transform: scaleY(-1); z-index: 4; pointer-events: none; opacity: 0.9; }
