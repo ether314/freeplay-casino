@@ -22,6 +22,8 @@ html .btn-primary { color: #2b1700; }
    and put the shared pale --muted lavender in them, which is 2.1:1 on cream (check-contrast.cjs --all, the only failing pattern on any of the 146 routes). A deeper violet reads as a placeholder at 5:1. Matching the
    inline style keeps this to one rule instead of an edit in seven games-lane files. */
 [style*="background:#fff8e6"] .muted { color: #6f5f99; }
+/* The lit reel cells of Nudge Reels, Triple Seven, Twin Reels, Bell Bonus, Star Double and Wild Triple (and their Boost screens) are cream too, with a different inline gradient, so the empty-slot dash was the page's pale lavender on cream, 1.32:1 (check-contrast.cjs --all: 34 elements on 12 routes). Same fix, a deeper violet (art lane, cross-lane change 2026-11-29). */
+[style*="background:radial-gradient(circle at 30% 24%,#fffdf6"] .muted { color: #5a4a7a; }
 
 /* Plinko's board and Crash's chart: illustrated backdrops (assets/bg-pegs.svg, assets/bg-crash.svg) under a light version of each
    board's own gradient, so the pegs and the big multiplier keep their contrast. plinko.css and crash.css load after this file,
