@@ -478,6 +478,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the Turbo bolt flickers while Turbo is on (round-five item P)
     const boltAnim = await page.evaluate(() => { const b = document.querySelector('.machine-gem-rush .pm-turbo'); if (!b) return 'none'; b.setAttribute('aria-pressed', 'true'); const n = getComputedStyle(b.querySelector('svg')).animationName; b.setAttribute('aria-pressed', 'false'); return n; });
     check(boltAnim === 'gr-bolt', `the Turbo bolt flickers while Turbo is on (animation: ${boltAnim})`);
+    // the top lamp row brightens while Turbo is on (round-fourteen item HD)
+    const lampOn = await page.evaluate(() => { const b = document.querySelector('.machine-gem-rush .pm-turbo'); b.setAttribute('aria-pressed', 'true'); const f = getComputedStyle(document.querySelector('.machine-gem-rush .reels'), '::before').filter; b.setAttribute('aria-pressed', 'false'); return f; });
+    check(lampOn.includes('brightness(1.3)'), `the top lamp row brightens while Turbo is on (filter: ${lampOn.slice(0, 40)})`);
     // the Turbo pill reads on at a glance: brighter with a ring when pressed (round-six item X)
     const turboOn = await page.evaluate(() => { const b = document.querySelector('.machine-gem-rush .pm-turbo'); b.setAttribute('aria-pressed', 'true'); const r = getComputedStyle(b).backgroundImage; const sh = getComputedStyle(b).boxShadow; b.setAttribute('aria-pressed', 'false'); return r.includes('255, 211, 77') && sh.includes('255, 214, 90'); });
     check(turboOn, 'the Turbo pill is brighter with a gold ring when on');
