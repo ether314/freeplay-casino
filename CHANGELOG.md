@@ -1648,6 +1648,10 @@ On Gem Rush the Turbo button is brighter with a gold ring while Turbo is on, and
 
 On Gem Rush, the sunburst behind a MEGA or BIG WIN card takes the colour of the top winning symbol, as the reel glow does: violet for a crown, gold for a star, and so on. Other games are unchanged.
 
+## Art lane: the TOTAL BET figure glows when the bet changes
+
+On Gem Rush, the bet amount in the TOTAL BET cell glows gold once each time the bet goes up or down. Reduced motion keeps it still.
+
 ## Feel lane
 
 ### Added

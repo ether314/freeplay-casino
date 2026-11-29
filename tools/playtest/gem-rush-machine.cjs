@@ -364,6 +364,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(60);
     const shine = await page.$eval('.machine-gem-rush .hud-cell.bet', (x) => ({ cls: x.classList.contains('bumped'), anim: getComputedStyle(x, '::before').animationName })).catch(() => ({ cls: false, anim: 'none' }));
     check(shine.cls && shine.anim === 'gr-coin-shine', `a bet change makes the coin stack shine once (animation: ${shine.anim})`);
+    // the TOTAL BET figure glows once on a bet change (round-seven item AA)
+    const betGlow = await page.$eval('.machine-gem-rush .hud-cell.bet .bet-amount', (x) => getComputedStyle(x).animationName).catch(() => 'none');
+    check(betGlow === 'gr-bet-glow', `the TOTAL BET figure glows once on a bet change (animation: ${betGlow})`);
     const pulseFast = await page.$eval('.stage.machine-gem-rush', (x) => { x.querySelector('.cabinet').classList.add('big-win'); const d = getComputedStyle(x, '::before').animationDuration; x.querySelector('.cabinet').classList.remove('big-win'); return d; }).catch(() => 'none');
     check(pulseFast === '1.2s', `a big win quickens the stage's crystal pulse (${pulseFast})`);
     // the plaque's shine crosses twice as fast on a big win (round-five item S)
