@@ -459,7 +459,7 @@ Goal: make Gem Rush (the first slot machine) more stunning, beautiful, realistic
 3. A dim colour wash on the reel window after a win: the velvet picture takes a faint tint of the winning gem's colour (the halo's colour in `js/games/slots.js`) for two seconds, then fades back. Check: `gem-rush-machine.cjs` passes, `check-contrast.cjs slots` clean, read at 390 and 1280 px by eye.
 4. DONE 2026-11-29 (see the queue). The TOTAL BET coin stack reads as a pale flat blob at 390 px (seen in the rim capture, 2026-11-29): re-render `gemrush-stack.py` with a darker shadow side and a gold top rim, then re-cut `coin-stack.webp`. Check: the same capture read by eye, `tools/assets/check-sharpness.cjs` on the stack, `audit.cjs --ids slots` clean.
 5. While Auto spins runs, the reel-top light bar chases left to right (the lamps light in turn), and it stops with the auto run. Reduced motion keeps the lamps still. Check: `gem-rush-machine.cjs` (the lamp animation is on while `auto-on`, `none` under reduced motion), read by eye at 390 px.
-6. The Turbo pill shows a small lightning glyph in its gold, lit while Turbo is on, so the pressed state reads at a glance without the shadow alone. Check: `check-contrast.cjs slots` clean, `audit.cjs --ids slots` clean, read at 390 px by eye.
+6. DROPPED 2026-11-29, premise checked: the Turbo pill already shows a bolt glyph (the screenshot at 390 px, `js/games/playmode.js` builds it), so a second glyph would duplicate it. The pressed state already sinks and changes colour.
 
 
 ## Video target (2026-11-29: the owner's upload, `Gates_of_Olympus_Slot_Game_Big_Bonus_Feature_360p.mp4`, 203 s, 640 x 358, with sound)
@@ -483,6 +483,11 @@ Vision (after the queue; the games-lane hooks need the games lane to take them):
 - (video 4, games lane hook) A multiplier badge in a gold winged frame on Gem Rush's free-spin or hold feature, if the games lane adds one.
 - (video 5) A gold coin shower at the SUPERB tier, denser than the MEGA tier. The coin shower is in the feel lane's code and `slots.js`; this item is the coin art only (`coin-spin.webp`, a second coin frame).
 - (video 6) A scatter callout: a small gold plate with the symbol's name when three or more gems of one kind land on a line. CSS plate over the stage, art only. Check: `gem-rush-machine.cjs` passes, `check-contrast.cjs slots` clean, read at 390 px.
+
+
+### Next (2026-11-29, end of this pass)
+- The art queue is empty. What is left in the Vision list needs a small hook in the games lane's `js/games/slots.js` or `slotkit.js`: video 3 (the win amount on the middle cell of each winning payline, as the video shows its amounts inside each winning cluster), Vision 2 (the crown's gold shine on a win, a sprite swap in `slots.js`), Vision 3 (the win colour wash, which needs the win's colour from `showWins`). Next session: take video 3 first. It is one minimal change in `slotkit.js`'s `showWins` (a label on the middle cell), logged as a cross-lane change with the games lane's prefix, with a `gem-rush-machine.cjs` section for the label and a 390 px read by eye.
+- Vision 5 (the lamp chase) and the video's win pill and crest are done; see the queue. The sound in the video was not heard; no item depends on it.
 
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.
