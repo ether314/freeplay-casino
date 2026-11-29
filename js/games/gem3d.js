@@ -389,7 +389,8 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
 
       const k = 1 + 0.12 * Math.sin(t * 7);
       for (const f of winFaces) f.scale.setScalar(k);
-      for (const o of winObjs) if (o.userData.glow) o.scale.setScalar(2.0 + 0.3 * Math.sin(t * 6));
+      // the win glow breathes, unless reduced motion holds it at its base size (round-twenty-nine item YC)
+      for (const o of winObjs) if (o.userData.glow) o.scale.setScalar(reducedMotion() ? 2.0 : 2.0 + 0.3 * Math.sin(t * 6));
 
       for (let i = sparks.length - 1; i >= 0; i--) {
         const sp = sparks[i];
