@@ -478,6 +478,22 @@ server.listen(0, '127.0.0.1', async () => {
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
     await page.evaluate(() => document.querySelectorAll('.bw.gem-tier').forEach((el) => el.remove()));
+    // 9. Auto spins: the Infinite choice starts a run with no spin limit, and Stop ends it (owner's request)
+    await page.evaluate(() => { document.querySelectorAll('.bw').forEach((el) => el.remove()); document.querySelector('.machine-gem-rush .pm-auto')?.click(); });
+    await page.waitForSelector('.modal.pm-modal .pm-opt', { timeout: 8000 });
+    const infiniteChip = await page.evaluate(() => { const b = [...document.querySelectorAll('.modal.pm-modal .pm-opt')].find((x) => x.textContent.trim() === 'Infinite'); if (!b) return 'missing'; b.click(); return b.getAttribute('aria-pressed'); });
+    check(infiniteChip === 'true', `the Auto spins setup has an Infinite choice, which pressed reads ${infiniteChip}`);
+    await page.evaluate(() => document.querySelector('.modal.pm-modal .btn-primary')?.click());
+    await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .pm-status')?.hidden, null, { timeout: 8000 }).catch(() => {});
+    const runText = await page.$eval('.machine-gem-rush .pm-status .pm-left', (x) => x.textContent).catch(() => 'none');
+    check(/no spin limit/.test(runText), `an infinite run shows no spin limit ("${runText}")`);
+    await page.waitForTimeout(1500);
+    const stillRunning = await page.$eval('.machine-gem-rush .pm-status', (x) => !x.hidden).catch(() => false);
+    check(stillRunning, 'an infinite run keeps going past its first spins');
+    await page.evaluate(() => document.querySelector('.machine-gem-rush .pm-stop')?.click());
+    await page.waitForFunction(() => document.querySelector('.machine-gem-rush .pm-status')?.hidden === true, null, { timeout: 30000 }).catch(() => {});
+    const stopped = await page.$eval('.machine-gem-rush .pm-status', (x) => x.hidden).catch(() => false);
+    check(stopped, 'Stop ends an infinite run');
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);

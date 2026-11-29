@@ -11,7 +11,8 @@
 import { h, s, fmt, fmtSigned, fmtDuration, modal, toast, isModalOpen } from '../ui.js';
 import * as store from '../store.js';
 
-export const SPIN_CHOICES = [10, 25, 50];
+// Infinity is the infinite run: no spin count, so it ends only at the loss limit, a big win, a bonus feature, the daily limit, or Stop
+export const SPIN_CHOICES = [10, 25, 50, Infinity];
 export const LOSS_CHOICES = [500, 1000, 2000, 5000]; // units: ₿5, ₿10, ₿20, ₿50
 export const WIN_STOP_CHOICES = [10, 25, 50, 0]; // x the bet; 0 = never stop on a win
 
@@ -106,7 +107,7 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
       return;
     }
     status.hidden = false;
-    left.textContent = run.stop ? 'Stopping after this spin…' : `${run.left} of ${run.total} spins left`;
+    left.textContent = run.stop ? 'Stopping after this spin…' : run.total === Infinity ? `${run.played} spin${run.played === 1 ? '' : 's'} played, no spin limit` : `${run.left} of ${run.total} spins left`;
     const n = runNet();
     net.textContent = `Run ${fmtSigned(n)}`;
     net.className = 'pm-net ' + (n > 0 ? 'up' : n < 0 ? 'down' : '');
@@ -140,7 +141,7 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
     const se = store.getSession();
     run = { ...cfg, total: cfg.spins, left: cfg.spins, played: 0, start: Date.now(), baseWagered: se.wagered, baseWon: se.won, stop: null, wake: null };
     note.textContent = '';
-    live.textContent = `Auto spins started: up to ${cfg.spins} spins, loss limit ${fmt(cfg.loss)}.`;
+    live.textContent = `Auto spins started: ${cfg.spins === Infinity ? 'no spin limit' : `up to ${cfg.spins} spins`}, loss limit ${fmt(cfg.loss)}.`;
     timer = setInterval(renderStatus, 1000);
     paint();
     renderStatus();
@@ -233,10 +234,15 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
       groups.forEach((g) => g());
       const st = store.getState();
       const roundsLeft = Math.max(0, st.roundCap - st.roundsToday);
+      const endless = pick.spins === Infinity;
       summary.textContent =
-        `At ${fmt(bet)} a spin, ${pick.spins} spins put up to ${fmt(bet * pick.spins)} through the machine. ` +
+        (endless
+          ? `At ${fmt(bet)} a spin, there is no spin limit: the run goes on until a stop below ends it. `
+          : `At ${fmt(bet)} a spin, ${pick.spins} spins put up to ${fmt(bet * pick.spins)} through the machine. `) +
         `You cannot lose more than ${fmt(pick.loss)} in this run: it stops before any spin that could pass that. ` +
-        (pick.spins > roundsLeft ? `Your daily limit stops it sooner (${roundsLeft} rounds left today). ` : '') +
+        (endless
+          ? `Your daily limit is the last stop it can reach (${roundsLeft} rounds left today). `
+          : pick.spins > roundsLeft ? `Your daily limit stops it sooner (${roundsLeft} rounds left today). ` : '') +
         keepLine;
     };
     const group = (label, values, key, show) => {
@@ -248,7 +254,7 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
     const body = h(
       'div',
       { class: 'pm-setup' },
-      group('Number of spins', SPIN_CHOICES, 'spins', (v) => String(v)),
+      group('Number of spins', SPIN_CHOICES, 'spins', (v) => (v === Infinity ? 'Infinite' : String(v))),
       group('Stop if I am down', losses, 'loss', (v) => fmt(v)),
       group('Stop on a single win of', WIN_STOP_CHOICES, 'winStop', (v) => (v ? `${v}× my bet` : 'Never')),
       h('label', { class: 'pm-check' }, feature, ' Stop after a bonus feature'),
