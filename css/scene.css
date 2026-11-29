@@ -597,6 +597,9 @@ html .hl-calls { margin-top: 12px; }
 .machine-gem-rush .step:disabled { opacity: 0.5; }
 /* Boost's bet stepper discs are copper (art lane, round-fifty-three item UX): the same lit disc, in copper; the sizes and the tap targets are unchanged */
 .stage.machine-gem-rush.boost .step { background: radial-gradient(circle at 35% 28%, #ffe6cc 0%, #f5b77a 55%, #c77a3e 100%); border-color: #6a3210; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 2px 0 #6a3210; }
+/* The TOTAL BET stepper shows a press ring while it is held (art lane, round-fifty-nine item PP): gold on the base, copper on Boost, in the disc's own colour. A disabled stepper does not ring */
+.machine-gem-rush .step:active:not(:disabled) { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 0 0 3px rgba(255, 226, 138, 0.55), 0 1px 0 #6e4308; }
+.stage.machine-gem-rush.boost .step:active:not(:disabled) { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 0 0 3px rgba(255, 176, 110, 0.55), 0 1px 0 #6a3210; }
 
 /* the bet's coin stack (art lane, 2026-11-29): a small stack of gold coins at the TOTAL BET cell's top-left corner (tools/assets/gemrush-stack.py).
    The cell's own ::before is free; the amount and the stepper are unchanged. */

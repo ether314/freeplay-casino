@@ -1645,6 +1645,13 @@ server.listen(0, '127.0.0.1', async () => {
     const pulseCalm = await page.evaluate(() => { const c = document.querySelector('.stage.machine-gem-rush.boost .cabinet'); const w = c?.querySelector('.win-lines'); if (!c || !w) return null; c.classList.add('winning'); const n = getComputedStyle(w).animationName; c.classList.remove('winning'); return n; });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     check(pulseCalm === 'none', `under reduced motion the win line holds still (animation ${pulseCalm})`);
+    // PP (round-fifty-nine item PP): the stepper shows a copper press ring while it is held
+    const raisePP = page.locator('button.step[aria-label="Raise bet"]').first();
+    await raisePP.hover(); await page.mouse.down();
+    const ringPP = await raisePP.evaluate((el) => getComputedStyle(el).boxShadow);
+    await page.mouse.up();
+    await page.locator('button.step[aria-label="Lower bet"]').first().click();
+    check(ringPP.includes('255, 176, 110'), `Gem Rush Boost's bet stepper shows a copper ring while held (box-shadow ${String(ringPP).slice(0, 80)})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -1708,6 +1715,12 @@ server.listen(0, '127.0.0.1', async () => {
     const puffCalm = await page.evaluate(() => { const r = document.querySelector('.stage.machine-gem-rush .reel'); if (!r) return null; r.classList.add('thud'); const d = getComputedStyle(r, '::after').display; r.classList.remove('thud'); return d; });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     check(puffCalm === 'none', `under reduced motion the dust puff is hidden (display ${puffCalm})`);
+    const raiseBasePP = page.locator('button.step[aria-label="Raise bet"]').first();
+    await raiseBasePP.hover(); await page.mouse.down();
+    const ringBasePP = await raiseBasePP.evaluate((el) => getComputedStyle(el).boxShadow);
+    await page.mouse.up();
+    await page.locator('button.step[aria-label="Lower bet"]').first().click();
+    check(ringBasePP.includes('255, 226, 138'), `the base bet stepper shows a gold ring while held (box-shadow ${String(ringBasePP).slice(0, 80)})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
