@@ -687,11 +687,20 @@ WD. DONE 2026-11-29, no change: at 320 px the bet figure keeps 8 px clear of eac
 WE. DONE 2026-11-29, no change: at the maximum bet (₿50.00) the bet figure still keeps 8 px clear of each stepper at 320 px.
 
 ### Vision (round twenty-eight, 2026-11-29; round twenty-seven is checked, no changes. These turn the reduced-motion probes into permanent checks)
-XA. The coin shower's reduced-motion probe (UA) joins `gem-rush-machine.cjs` as a section: under reduced motion a forced five-crown win draws no shower canvas, and the card still shows. Check: the machine check's new line passes.
-XB. Under reduced motion the Gem Rush win tag does not pop (its `gr-tag-in` animation is off). Check: the machine check reads the tag's animation after a forced win with reduced motion on.
-XC. Under reduced motion the big-win card's rise-in does not run (`gr-crest-in` off) and its crest shimmer stops. Check: section 8 with reduced motion on.
-XD. Under reduced motion the big-win cabinet rumble does not run (`gr-rumble` off on `.cabinet.big-win`). Check: section 8 with reduced motion on.
-XE. Under reduced motion the 3D reel turns once, not three times plus the column offset (`gem3d.js` `turns`). Check: a 3D spin under reduced motion, its reel's rotation keyframes counted, or the rule read in code and left as a note if no keyframe is exposed.
+Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not visible.
+XA. DONE 2026-11-29: section 12 of `tools/playtest/gem-rush-machine.cjs` emulates reduced motion, reloads, forces a five-crown win and counts the coin-shower canvases. Result: 0 canvases and the big-win card shows (check passes).
+XB. DONE 2026-11-29: section 12 reads the win tag's animation after the forced win under reduced motion. The tag must be on the reels (checked), and its animation is `none`, so `gr-tag-in` is off (check passes).
+XC. DONE 2026-11-29: section 12 reads the crest's `::after` at the card's first frame. It carries both `gr-crest-in` (the rise) and `gr-crest-glint` (the shimmer), and both are `none` under reduced motion (check passes).
+XD. DONE 2026-11-29: section 12 reads the cabinet's animation at the card's first frame, `none` under reduced motion. Section 8 shows `gr-rumble` without it, so the check is not vacuous (check passes).
+XE. DONE 2026-11-29: each 3D reel turns once under reduced motion with no column offset. `js/games/gem3d.js` now reads `const turns = reducedMotion() ? 1 : 3 + i;` (it was one turn plus the reel's index). The stops keep their order through the `delay` argument. The spin is a JS tween, not a keyframe, so section 12 reads the rule in the code. Cross-lane: a games-lane file, logged in `docs/lanes/cross-lane.md`.
+
+### Vision (round twenty-nine, 2026-11-29; round twenty-eight is done. The reduced-motion items are closed, so these turn to the spin's feel and the win tag)
+YA. Queue: under reduced motion the plain slot reel's stop thud (`.reel.thud`, `css/app.css` line 290) does not run on `#/slots`. Check: section 12 reads the reel's animation name after a spin under reduced motion, and it is `none`. If the rule is missing, add it in `css/app.css` next to the thud and record it here.
+YB. Queue: under reduced motion the 3D reel settles with no overshoot. `js/games/gem3d.js` settles with `easeOutBack(p, 1.05)`, which bounces past its stop. Under reduced motion use a plain ease-out, so the reel stops without the bounce. Check: a source check in section 12, as XE does. Cross-lane (games file): logged in `docs/lanes/cross-lane.md` when shipped.
+YC. Verify: the 3D win glow and burst (`js/games/gem3d.js` near line 248, `if (reducedMotion()) return;`) are already off under reduced motion. Check: read the code path, name the effect it gates here, and add a machine check if the effect is visible.
+YD. Visual: the win tag's amount counts up from zero to its value in 0.4 s under normal motion only, as the big-win amount does. Check: section 8 reads the tag's text at about 100 ms and at the end; the first reading is smaller than the end, and the end is the amount. Lives in `labelWins` in `js/games/slots.js` (a games-lane file; cross-lane logged when shipped).
+YE. Visual: the win tag's gold pill gets a small coin at its left edge, drawn in CSS with no new picture, so no weight. Check: a 390 px screenshot of a crown line win, read by eye at 2x, and `tools/playtest/win-tag-coin.cjs` (new) measures the coin 12 to 16 px wide and inside the tag.
+Next: YA, the queue's first item.
 
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.
