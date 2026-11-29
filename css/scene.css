@@ -666,6 +666,9 @@ html .hl-calls { margin-top: 12px; }
 @keyframes gr-reel-puff { 0% { opacity: 0; transform: scaleX(0.6); } 40% { opacity: 1; } 100% { opacity: 0; transform: scaleX(1.25); } }
 .machine-gem-rush .reel.thud::after { content: ''; position: absolute; left: 8%; right: 8%; bottom: 0; height: 14px; background: radial-gradient(ellipse at 50% 50%, rgba(255, 240, 200, 0.35), transparent 70%); pointer-events: none; animation: gr-reel-puff 0.36s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .reel.thud::after { display: none; } }
+/* A star landing's puff is teal (art lane, round-sixty-two item QG): the star's own colour replaces the gold dust on the reel's foot. The landing sweep stays on ::before (motion.css). Reduced motion hides the puff (above) */
+@keyframes gr-star-puff { 0% { opacity: 0; transform: scaleX(0.6); } 40% { opacity: 1; } 100% { opacity: 0; transform: scaleX(1.25); } }
+.machine-gem-rush .reel.thud.star-land::after { background: radial-gradient(ellipse at 50% 50%, rgba(190, 250, 255, 0.7), transparent 70%); animation: gr-star-puff 0.36s ease-out both; }
 /* The WIN figure settles with a short pop when its count-up ends (art lane, round-fifty-eight item NG): the count is 0.9 s (playmode.js, normal) or 0.45 s under Turbo, so the pop waits for it. A span needs inline-block for a transform. Reduced motion stops it */
 @keyframes gr-win-pop { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
 .machine-gem-rush .cabinet.winning .hud-cell.win .win-amount { display: inline-block; animation: gr-win-pop 0.5s ease-out 0.9s both; }
