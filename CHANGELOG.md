@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush machine's reduced-motion settings are checked, and the 3D reels turn once
+
+- **Reduced motion, 3D reels** (Gem Rush 3D and HD): each reel turns once in a spin, with no extra turn per reel. The stops still come in order, one after another, so the spin reads the same and moves less.
+- **Reduced motion, big wins** (Gem Rush): the coin shower draws nothing, the card still shows, the cabinet does not rumble, the crest does not rise or shimmer, and the win tag does not pop. Each is now a check in `tools/playtest/gem-rush-machine.cjs` (section 12).
+- **Checked, not changed:** the stop thud, the lobby tile's shimmer and the stage's pulse already stop under reduced motion.
+- **Not checked:** the sound (the feel lane) and a real phone with reduced motion switched on.
+
 ## Games lane: Nudge Reels (new slot, a near miss is nudged onto a match)
 
 - **Nudge Reels** (slot): three reels, one payline, 20 stops each. Three of a kind pays as Triple Seven; a pair of sevens or bells pays a small amount on its own, a pair of bars or cherries returns the stake, and a pair one stop from a match is nudged onto it and pays as three of a kind. Return 96.0000%, exact over all 8,000 stops (`tools/simulate-nudge.mjs`).
