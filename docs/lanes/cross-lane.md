@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/games/slotkit.js` and `js/games/gem3d.js` (a star count's badge has the class `win-tag-x star`, so it takes the teal of a star tag) and `css/scene.css` (`.machine-gem-rush .win-tag-x.star` fills the badge teal) | round-thirty-nine item IB (no blocked item) | see `git log -- js/games/slotkit.js`
 2026-11-29 | art | `js/games/slotkit.js` and `js/games/gem3d.js` (a star win of four or five shows a `★N` badge; the rightmost reels' badges sit on the left of their tag, so they stay in the reel window) | round-thirty-eight items HE and HF (no blocked item) | see `git log -- js/games/slotkit.js`
 2026-11-29 | art | `css/scene.css` (the win-count badge pops once: `.machine-gem-rush .win-tag-x` and `gr-badge-pop`, stopped under reduced motion) | round-thirty-eight item HG (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/games/slotkit.js` and `js/games/gem3d.js` (a "×N" badge, `win-tag-x`, beside a cell's tag when two or more wins pay through it; `clearWins` and `clearWins3d` remove it) | round-thirty-seven item GA (no blocked item) | see `git log -- js/games/slotkit.js`
