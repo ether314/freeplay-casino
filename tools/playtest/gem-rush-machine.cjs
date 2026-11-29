@@ -905,6 +905,9 @@ server.listen(0, '127.0.0.1', async () => {
       // OM (round-forty-four OM): the 3D WIN counter glows teal on a win of stars alone
       const winGlow3d = await page.$eval('.machine-gem-rush .cabinet.star-win:not(.crown-win) .hud-cell.win', (e) => getComputedStyle(e).boxShadow).catch(() => '');
       check(winGlow3d.includes('120, 240, 255'), `Gem Rush 3D's WIN counter glows teal on a win of stars alone (box-shadow: ${winGlow3d})`);
+      // PG (round-forty-six PG): the 3D bulb ring of a win of stars alone is teal too
+      const ringPG = await page.$eval('.machine-gem-rush .cabinet.star-win .frame', (e) => getComputedStyle(e, '::before').filter).catch(() => '');
+      check(ringPG.includes('hue-rotate(150deg)'), `Gem Rush 3D's bulb ring of a win of stars alone is teal (filter: ${ringPG})`);
     }
     // CC (round-thirty-three item CC): three line wins through one middle cell stack three tags, and at 320 px all three stay inside the reel window
     const tripleStops = await page.evaluate(async () => {
@@ -1300,6 +1303,9 @@ server.listen(0, '127.0.0.1', async () => {
       // PA (round-forty-five PA): the TAP TO CONTINUE pill of a star-only card is teal
       const pillPA = await page.$eval('.bw.star-card .bw-amount', (e) => getComputedStyle(e, '::after').boxShadow).catch(() => '');
       check(pillPA.includes('120, 240, 255'), `the TAP TO CONTINUE pill of a star-only card is teal (box-shadow: ${pillPA.slice(0, 90)})`);
+      // PD (round-forty-six PD): the bulb ring of a win of stars alone is teal (the frame's ::before is an SVG, so a hue filter tints the bulbs only)
+      const ringPD = await page.$eval('.machine-gem-rush .cabinet.star-win .frame', (e) => getComputedStyle(e, '::before').filter).catch(() => '');
+      check(ringPD.includes('hue-rotate(150deg)'), `the bulb ring of a win of stars alone is teal (filter: ${ringPD})`);
       // PC (round-forty-six PC): the five-star win's coin shower is teal: its canvas holds more teal coin pixels than gold
       const showerPC = await page.waitForFunction(() => {
         const c = document.querySelector('canvas.fx-canvas.star'); if (!c) return false;
