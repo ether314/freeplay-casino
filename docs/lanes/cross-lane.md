@@ -25,6 +25,10 @@ Format: `date | lane | files | item unblocked | commit`
 
 2026-11-29 | art | `css/scene.css` (round ten, item DC: the bet's coin stack is 22 px below 380 px wide) | round-ten item DC (no blocked item) | see `git log -- css/scene.css`
 
+2026-11-29 | art | `css/scene.css` (round ten, item DE: the reel symbols take 17% padding below 360 px, clear of the bezel) | round-ten item DE (no blocked item) | see `git log -- css/scene.css`
+
+2026-11-29 | art | `css/scene.css` (round ten, item DD: the Gem Rush paytable keeps its symbol column at 360 px and below, its pictures 28 px; the ui lane's `display: none` on the first column stays for other paytables) | round-ten item DD (no blocked item) | see `git log -- css/scene.css`
+
 2026-11-29 | art | `css/scene.css` (round ten, item DA: the Gem Rush card's title keeps one line at 320 px) | round-ten item DA (no blocked item) | see `git log -- css/scene.css`
 
 2026-11-29 | art | `css/scene.css` (round nine, item CD: gold specks drift on the stage's ::after while Auto runs) | round-nine item CD (no blocked item) | see `git log -- css/scene.css`
