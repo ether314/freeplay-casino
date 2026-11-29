@@ -102,6 +102,13 @@ server.listen(0, '127.0.0.1', async () => {
     check(bezelFlash === 'gr-bezel', `a big win flashes the window bezel (animation: ${bezelFlash})`);
     const pileBg = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.add('big-win'); const n = getComputedStyle(cab.querySelector('.hud-cell.win')).backgroundImage; cab.classList.remove('big-win'); return n; });
     check(pileBg.includes('coin-pile.webp'), 'a big win puts the coin heap on the WIN counter');
+    // the heap is sized by the win: the class decides the picture (small under 30x, medium under 100x, the large one from 100x)
+    const tiers = await page.evaluate(() => {
+      const cab = document.querySelector('.machine-gem-rush .cabinet');
+      const bg = (cls) => { cab.classList.add('big-win', cls); const v = getComputedStyle(cab.querySelector('.hud-cell.win')).backgroundImage; cab.classList.remove('big-win', cls); return v; };
+      return { s: bg('pile-s'), m: bg('pile-m'), l: bg('none') };
+    });
+    check(tiers.s.includes('coin-pile-s.webp') && tiers.m.includes('coin-pile-m.webp') && tiers.l.includes('coin-pile.webp'), 'the coin heap steps up: small, medium and large pictures for the three win sizes');
     const line = await page.$eval('.machine-gem-rush .win-lines', (el) => el.textContent.trim());
     check(line.length > 0 && !/Spinning/.test(line), `a spin shows its result (last: "${line.slice(0, 60)}")`);
 

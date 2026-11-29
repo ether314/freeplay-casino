@@ -43,7 +43,10 @@ ruby = ruby_material('PileRuby')
 
 # the coins: each a flat cylinder with a bevelled rim, laid on a heap. Positions follow a golden-angle spiral, so the heap
 # is fuller at its middle and each coin tilts a little differently, with no random numbers
-COINS = 16
+# the heap's size: a second argument picks the tier (2026-11-29): 's' for a small win (6 coins), 'm' for a medium one (10 coins); the default, 'l' (16 coins),
+# is the picture the big win has always shown. The WIN cell chooses the tier by the win's multiple (js/games/slots.js, the pile-s/m/l classes).
+TIER = argv[1] if len(argv) > 1 else 'l'
+COINS = {'s': 6, 'm': 10, 'l': 16}[TIER]
 GOLDEN = math.pi * (3.0 - math.sqrt(5.0))
 for i in range(COINS):
     r = 0.9 * math.sqrt((i + 0.5) / COINS)

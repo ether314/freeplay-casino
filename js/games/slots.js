@@ -196,10 +196,13 @@ export function mount(root, ctx) {
       // a crown wild line tints the plaque's halo gold and violet, so the wild stands apart (css/motion.css, .crown-win)
       if (gemRush && result.wins.some((w) => w.type === 'line' && w.symbol === 'crown')) kit.cabinet.classList.add('crown-win');
       if (gemRush && result.total >= bet * 10) {
-        kit.cabinet.classList.remove('big-win');
+        kit.cabinet.classList.remove('big-win', 'pile-s', 'pile-m');
         void kit.cabinet.offsetWidth; // restart the rumble if one is already running
         kit.cabinet.classList.add('big-win');
-        setTimeout(() => kit.cabinet.classList.remove('big-win'), 2200);
+        // the coin heap on the WIN counter is sized by the win: small under 30x the bet, medium under 100x, and the large picture from 100x (tools/assets/gemrush-pile.py)
+        const pile = result.total >= bet * 100 ? '' : result.total >= bet * 30 ? 'pile-m' : 'pile-s';
+        if (pile) kit.cabinet.classList.add(pile);
+        setTimeout(() => kit.cabinet.classList.remove('big-win', 'pile-s', 'pile-m'), 2200);
       }
       countUp(winEl, result.total, p.count);
       if (gemRush) flyCoins(rl, result.wins, winEl);
