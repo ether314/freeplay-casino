@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .frame` takes the bronze frame picture, `assets/machine/gemrush-frame-boost.webp`, as its `border-image`) | round-fifty item XA (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .reels` blends the reel velvet to a warm red, `rgb(200, 60, 55)`, over the picture: Boost's reel window is warm) | round-forty-nine item SD (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/lobby.js` (`artGemRushBoost`, the Boost tile's builder, sharing the base tile's markup) and `js/main.js` (the Boost route's `art` is `lobby.artGemRushBoost`) and `css/scene.css` (`.art.art-boost img[src*="tile-gem-rush"]` warms the tile) | round-forty-nine item SA (no blocked item) | see `git log -- js/lobby.js`
 2026-11-29 | art | `js/games/slots.js` (Boost's stage gets the class `boost`, the theme is `gem boost`) and `css/scene.css` (`.stage.machine-gem-rush.boost` blends the stage's picture over a red-gold) | round-forty-eight item RA (no blocked item) | see `git log -- css/scene.css`
