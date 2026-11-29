@@ -629,6 +629,27 @@ MC. DONE 2026-11-29: the 3D big-win card is the Gem Rush card: `js/games/gem3d.j
 MD. DROPPED 2026-11-29, premise checked: the 3D reels are a 3D scene, not the flat `.reel` strips, so the flat stop, settle and streak rules cannot reach them; a 3D stop feel would be a new three.js effect, not a CSS item.
 ME. NOTE, not started: the 3D reels have no lamp bar or velvet window (the flat machine's `.reels` pictures); adding them needs the 3D scene's own element, a larger change. Left for a later round, with the reason.
 
+### Vision (round twenty, 2026-11-29; round nineteen is done. These close the gaps between the flat Gem Rush and its 3D versions)
+NA. DONE 2026-11-29: the 3D Gem Rush paytable dialog carries `gem-paytable` when dressed (`js/games/gem3d.js`, the body's class from `cfg.dressing`), so its title glow, crown row tint and star-note rule match the flat's. Vault Rush 3D's paytable is its own function and is unchanged. Checks: `gem-rush-machine.cjs` section 11 (the 3D paytable has `gem-paytable`).
+NB. DONE 2026-11-29: the 3D HUD matches the flat's (captured at 390 px: the coin stack, the TOTAL BET rim, the WIN glow, the gold SPIN); `audit.cjs --ids gem3d --widths 1280` and `--widths 390,320` clean.
+NC. DONE 2026-11-29: the 3D route's infinite run shows the status sweep (`gr-endless-sweep`) and the Stop pulse (`gr-stop-ring`), read in the running state (the play controls are shared).
+ND. DONE 2026-11-29: the 3D paytable's return sentence says 101% and its figures are the Gem Rush table (×25.51, ×26352.19 read in the dialog). `return-text.cjs` does not name the 3D routes, so this was read by a probe.
+NE. DROPPED 2026-11-29, premise checked: the 3D lobby tile is a trio of symbols (crown, diamond, seven: `artGem3d` in `js/lobby.js`), not the machine picture the crest mark belongs to.
+
+### Vision (round twenty-one, 2026-11-29; round twenty is done)
+PA. DONE 2026-11-29: the Gem Rush Boost route's plate and win line fit at 320 and 390 px (`audit.cjs --ids slotsboost --widths 320,390` clean).
+PB. DONE 2026-11-29: the Gem Rush Boost paytable says 102% (read by probe: "Long-run return is 102%"); `return-text.cjs` does not name the Boost route, so the probe is the check.
+PC. DONE 2026-11-29: the paytable's Close button is 46 px tall at 390 px (measured on the route).
+PD. DONE 2026-11-29: `small-text.cjs --below 11` finds no text under 11 px on the Gem Rush route (its 12 findings across the app are on two Pick a Box routes, not this one).
+PE. DONE 2026-11-29, covered by round ten's DA: the Boost route's big-win card is the same banner (MEGA WIN / BIG WIN, not the machine's name), so the 320 px title check applies to it as it stands.
+
+### Vision (round twenty-two, 2026-11-29; round twenty-one is checked, no changes)
+QA. DONE 2026-11-29: a third Gem Rush win tier, SUPERB WIN, at 100 times the bet or more (`js/games/slots.js` and `js/games/gem3d.js` choose the title; the other machines keep BIG and MEGA). Checks: `gem-rush-machine.cjs` section 11 (a five-crown win on the 3D route shows SUPERB WIN); the card captured at 320 px: the title stays on one line, the crest, the violet rays, the amount and the tap plate fit.
+QB. The SUPERB card's coin shower is the heaviest on the card (150 coins, from the existing rule). Check: a capture at 390 px read by eye for density over the card's amount; no change unless the amount is hidden.
+QC. A SUPERB win's card holds on screen longer than a MEGA win's (the banner closes at 3.8 s for every tier; a longer hold for SUPERB is a feel-lane timing change). Note only, not started: the owner should choose the hold.
+QD. The win count on the WIN figure reads the SUPERB amount in full at 320 px (the figure's own width). Check: the WIN cell captured at 320 px after a five-crown win.
+QE. The tier's title sound differs from BIG and MEGA (the feel lane's audio). Note only, not started: a sound is the feel lane's to add, with a person to listen.
+
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.
 

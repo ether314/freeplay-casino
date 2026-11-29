@@ -7,6 +7,8 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/games/slots.js` and `js/games/gem3d.js` (the Gem Rush win card's title: SUPERB WIN from 100 times the bet, a third tier on the Gem Rush machines only) | round-twenty-two item QA (no blocked item) | see `git log -- js/games/slots.js js/games/gem3d.js`
+2026-11-29 | art | `js/games/gem3d.js` (the 3D Gem Rush paytable body takes `gem-paytable` when dressed) | round-twenty item NA (no blocked item) | see `git log -- js/games/gem3d.js`
 2026-11-29 | art | `js/games/gem3d.js` (the default config gives the Gem Rush dressing class; the stage adds it; the big-win card is tagged `gem-rush` and takes the top win's colour) and `js/games/slots.js` (`WIN_WASH` is exported, one word) | round-nineteen items MA and MC: the 3D Gem Rush machines take the Gem Rush dressing and card (no blocked item) | see `git log -- js/games/gem3d.js js/games/slots.js`
 2026-11-29 | art | `css/scene.css` (round seventeen: a gold underline on the WIN cell while a win stands, and the stage's crystals brighten on a big win) | round-seventeen items KC and KE (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (round sixteen, item JE: the big-win ribbon takes a soft glow in the win's colour) | round-sixteen item JE (no blocked item) | see `git log -- css/scene.css`

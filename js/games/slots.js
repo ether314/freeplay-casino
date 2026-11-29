@@ -243,7 +243,9 @@ export function mount(root, ctx) {
           coinShower(mult >= 30 ? 150 : 90);
           // the card's rays take the top line win's colour (the same table as the reel wash)
           const topSym = result.wins.filter((w) => w.type === 'line').sort((a, b) => b.amount - a.amount)[0]?.symbol;
-          winBanner(mult >= 30 ? 'MEGA WIN' : 'BIG WIN', result.total, gemRush ? WIN_WASH[topSym] ?? null : null);
+          // Gem Rush has a third tier: SUPERB WIN from 100 times the bet (round twenty-two, QA); the other machines keep two
+          const tier = gemRush && mult >= 100 ? 'SUPERB WIN' : mult >= 30 ? 'MEGA WIN' : 'BIG WIN';
+          winBanner(tier, result.total, gemRush ? WIN_WASH[topSym] ?? null : null);
           // the Gem Rush banner carries its own winged crest (css/scene.css, .bw.gem-tier): tag the banner this game just made
           if (gemRush) [...document.querySelectorAll('.bw')].pop()?.classList.add('gem-tier');
         }
