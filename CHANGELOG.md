@@ -1730,6 +1730,10 @@ The Auto spins setup now offers Infinite as a spin count, next to 10, 25 and 50.
 
 While an infinite Auto run goes on, the status bar gives a slow gold sweep, so it reads as still running. Reduced motion stops it.
 
+## Art lane: the Stop button pulses while an Auto run is on
+
+While an Auto spins run is going on, its Stop button has a slow red ring, so the way out is easy to find. Reduced motion stops the pulse.
+
 ## Feel lane
 
 ### Added
