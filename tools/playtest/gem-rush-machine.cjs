@@ -340,6 +340,12 @@ server.listen(0, '127.0.0.1', async () => {
     const deskStage = await page.$eval('.stage.machine-gem-rush', (x) => getComputedStyle(x).backgroundImage).catch(() => 'none');
     await page.setViewportSize({ width: 390, height: 844 });
     check(deskStage.includes('stage-gem.') && !deskStage.includes('stage-gem-portrait.'), 'at 1280 px the stage is the landscape crystal backdrop');
+    // the HUD labels line up across the row at desktop width (round-eleven item EC)
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.waitForTimeout(200);
+    const hudTops = await page.$$eval('.machine-gem-rush .hud-cell .label', (ls) => ls.map((l) => Math.round(l.getBoundingClientRect().top)));
+    await page.setViewportSize({ width: 390, height: 844 });
+    check(hudTops.length === 3 && Math.max(...hudTops) - Math.min(...hudTops) <= 1, `the HUD labels line up across the row at 1280 px (tops ${hudTops.join(', ')})`);
 
     // 6. Auto spins: while the cabinet is auto-on, the Auto spins pill breathes with a gold ring; reduced motion stops it
     await page.evaluate(() => document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.add('auto-on'));
