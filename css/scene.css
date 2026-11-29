@@ -569,6 +569,10 @@ html .hl-calls { margin-top: 12px; }
 @keyframes gr-auto-ring { 0%, 100% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #6e4308, 0 0 0 0 rgba(255, 214, 90, 0); } 50% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #6e4308, 0 0 0 4px rgba(255, 214, 90, 0.55); } }
 .stage.machine-gem-rush .cabinet.auto-on .pm-auto { animation: gr-auto-ring 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush .cabinet.auto-on .pm-auto { animation: none; } }
+/* Boost's auto-spin ring is copper (art lane, round-fifty-three item UY): its own keyframes, since the base's are gold and shared */
+@keyframes gr-auto-ring-boost { 0%, 100% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #6e4308, 0 0 0 0 rgba(255, 150, 80, 0); } 50% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #6e4308, 0 0 0 4px rgba(255, 150, 80, 0.6); } }
+.stage.machine-gem-rush.boost .cabinet.auto-on .pm-auto { animation: gr-auto-ring-boost 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush.boost .cabinet.auto-on .pm-auto { animation: none; } }
 .machine-gem-rush .pm-btn[aria-pressed="true"] { box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35); filter: brightness(0.95); }
 /* Boost's Turbo and Auto pills are copper (art lane, round-fifty-one item YF): an off pill a deeper copper, an on pill a brighter one, so the on state still reads apart */
 .stage.machine-gem-rush.boost .pm-btn { background: linear-gradient(180deg, #ffe6cc 0%, #f5b77a 52%, #c77a3e 100%); border-color: #6a3210; }
