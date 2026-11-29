@@ -578,3 +578,7 @@ html .hl-calls { margin-top: 12px; }
 /* the reel window's bottom lamp row (art lane, 2026-11-29): the top lamp picture, flipped, along the bottom edge, so the reels are lit from both edges
    (tools/assets/gemrush-lightbar.py). The reels' ::after is free: the top bar is ::before. */
 .machine-gem-rush .reels::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: url('../assets/machine/lightbar.webp') center bottom / 100% 100% no-repeat; transform: scaleY(-1); z-index: 4; pointer-events: none; opacity: 0.9; }
+/* while Auto spins runs, a soft glint travels along the top lamp bar, so the lamps seem to light in turn (art lane, Vision item 5); reduced motion keeps the lamps still */
+@keyframes gr-lamp-chase { from { background-position: 0 0, center top; } to { background-position: 100% 0, center top; } }
+.stage.machine-gem-rush .cabinet.auto-on .reels::before { background: linear-gradient(90deg, rgba(255, 236, 160, 0) 0%, rgba(255, 236, 160, 0.85) 50%, rgba(255, 236, 160, 0) 100%) 0 0 / 28% 100% no-repeat, url('../assets/machine/lightbar.webp') center top / 100% 100% no-repeat; animation: gr-lamp-chase 2.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush .cabinet.auto-on .reels::before { animation: none; } }

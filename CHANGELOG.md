@@ -1542,6 +1542,10 @@ While Auto spins is running, its button breathes with a slow gold ring, and the 
 
 The small coin stack in the TOTAL BET cell on the Gem Rush screen was cut off at its bottom edge, so it looked like one pale disc. It now shows five gold coins, the whole stack, in a warmer gold.
 
+## Art lane: the top lamp bar glints while Auto spins runs
+
+While Auto spins is running on the Gem Rush screen, a soft glint travels along the lamps above the reels, as if they were lighting in turn. It stops when the phone asks for reduced motion, and the lamps are unchanged otherwise.
+
 ## Feel lane
 
 ### Added
