@@ -7,6 +7,8 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/scene.css` (the SPIN button sheen rules on `.machine-gem-rush .btn-spin`) | Vision item: the SPIN glint; no blocked item | see `git log -- css/scene.css`
+
 2026-11-29 | art | `css/app.css` (`.bw-inner::before` and `.bw-title` position: the ribbon behind the MEGA WIN title) | Vision item: the MEGA WIN ribbon; no blocked item | see `git log -- css/app.css`
 
 2026-11-29 | art | `css/scene.css` (one rule pair on `.machine-gem-rush .reels`, the reel-top bar) | queue item: the reel-top light bar; no blocked item | see `git log -- css/scene.css`
