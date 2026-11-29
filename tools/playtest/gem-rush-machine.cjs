@@ -424,6 +424,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.modal .paytable.gem-paytable', { timeout: 8000 });
     const titleAnim = await page.$eval('.modal:has(.paytable.gem-paytable) h2', (x) => getComputedStyle(x).animationName).catch(() => 'none');
     check(titleAnim === 'gr-title-light', `the Paytable title takes a light pulse as it opens (animation: ${titleAnim})`);
+    // the paytable's rows rise in one after another on open (round-nine item CB)
+    const rowAnim = await page.$$eval('.modal .paytable.gem-paytable tr', (rows) => rows.slice(1, 3).map((r) => getComputedStyle(r).animationName));
+    check(rowAnim.every((n) => n === 'gr-row-in'), `the Paytable rows rise in as it opens (animation: ${rowAnim.join(', ')})`);
     // the Paytable's star note sits under a gold left rule (round-seven item AC)
     const starRule = await page.$$eval('.modal .paytable.gem-paytable > p', (ps) => { const p = ps.find((x) => /Star pays anywhere/.test(x.textContent)); return p ? getComputedStyle(p).borderLeftWidth : 'none'; });
     check(starRule === '3px', `the Paytable's star note has a gold left rule (${starRule})`);

@@ -1680,6 +1680,10 @@ On Gem Rush the gold sheen across the SPIN button fades while a spin is running,
 
 On a wide screen the Gem Rush reel window's edges are a little darker than its centre, so the reels read as lit from the middle. Phones are unchanged.
 
+## Art lane: the Gem Rush paytable's rows rise in as it opens
+
+When the Gem Rush paytable opens, its symbol rows rise into place one after another. Reduced motion shows them at once.
+
 ## Feel lane
 
 ### Added
