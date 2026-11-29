@@ -24,7 +24,7 @@ const GEM_WIN_PICTURES = Object.fromEntries(
 );
 
 // the colour the reel window takes a faint wash of on a win: the winning symbol's own halo colour (art lane, Vision item 3)
-export const WIN_WASH = { crown: '200, 150, 255', star: '255, 214, 90', seven: '255, 80, 110', cherry: '255, 80, 110', lemon: '255, 200, 90', grape: '200, 140, 255', bell: '120, 255, 170', bar: '255, 214, 90', diamond: '230, 245, 255' };
+export const WIN_WASH = { crown: '200, 150, 255', star: '120, 240, 255', /* a star win is teal, as its tag and its stars are (round-forty-four OD, OH) */ seven: '255, 80, 110', cherry: '255, 80, 110', lemon: '255, 200, 90', grape: '200, 140, 255', bell: '120, 255, 170', bar: '255, 214, 90', diamond: '230, 245, 255' };
 let washTimer = 0;
 
 // three of these on the middle line of the first three drums is the anticipation cue (see spin)
@@ -52,7 +52,7 @@ function flyCoins(rl, wins, target) {
     const x0 = r.left + r.width / 2 - 20;
     const y0 = r.top + cellH * row + cellH / 2 - 20;
     // the Blender-rendered gold coin turning over: eight frames in one strip (tools/assets/gemrush-coin-spin.py), stepped through during the flight
-    const coin = h('div', { class: 'gr-coin', 'aria-hidden': 'true' });
+    const coin = h('div', { class: wins.every((w) => w.type === 'scatter') ? 'gr-coin star' : 'gr-coin', 'aria-hidden': 'true' }); // a win of stars alone flies teal coins (round-forty-four OC)
     coin.style.backgroundImage = "url('assets/machine/coin-spin.webp')";
     coin.style.backgroundSize = '800% 100%';
     coin.style.backgroundRepeat = 'no-repeat';
@@ -196,7 +196,8 @@ export function mount(root, ctx) {
       if (gemRush) labelWins(kit, rl, result.wins, fmt, quiet); // the amount of each line win, on its middle cell (the art lane's target 3)
       if (gemRush && !quiet) {
         // the reel window takes a faint wash of the top line win's colour, which fades back (css/scene.css, .reels.wash)
-        const top = result.wins.filter((w) => w.type === 'line').sort((a, b) => b.amount - a.amount)[0];
+        // a win of stars alone washes teal (round-forty-four OH)
+        const top = result.wins.filter((w) => w.type === 'line').sort((a, b) => b.amount - a.amount)[0] ?? (result.wins.length && result.wins.every((w) => w.type === 'scatter') ? { symbol: 'star' } : undefined);
         if (top && WIN_WASH[top.symbol]) {
           rl.reelsEl.style.setProperty('--wash', WIN_WASH[top.symbol]);
           rl.reelsEl.classList.remove('wash');
@@ -246,7 +247,8 @@ export function mount(root, ctx) {
         if (mult >= 10) {
           coinShower(mult >= 30 ? 150 : 90);
           // the card's rays take the top line win's colour (the same table as the reel wash)
-          const topSym = result.wins.filter((w) => w.type === 'line').sort((a, b) => b.amount - a.amount)[0]?.symbol;
+          // a win of stars alone takes the star's teal (round-forty-four OD)
+          const topSym = result.wins.filter((w) => w.type === 'line').sort((a, b) => b.amount - a.amount)[0]?.symbol ?? (result.wins.length && result.wins.every((w) => w.type === 'scatter') ? 'star' : undefined);
           // Gem Rush has a third tier: SUPERB WIN from 100 times the bet (round twenty-two, QA); the other machines keep two
           const tier = gemRush && mult >= 100 ? 'SUPERB WIN' : mult >= 30 ? 'MEGA WIN' : 'BIG WIN';
           winBanner(tier, result.total, gemRush ? WIN_WASH[topSym] ?? null : null, starSub(result.wins));

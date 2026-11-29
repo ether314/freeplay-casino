@@ -585,6 +585,10 @@ html .hl-calls { margin-top: 12px; }
 .machine-gem-rush .cabinet.crown-win .win-tag { box-shadow: inset 0 0 0 1px rgba(200, 150, 255, 0.9), 0 2px 6px rgba(0, 0, 0, 0.5), 0 0 12px rgba(200, 150, 255, 0.55); }
 /* a scatter win's tag takes a teal rim, so a star win reads apart from a line win (art lane, round-thirty-four item DE) */
 .machine-gem-rush .win-tag.scatter { box-shadow: inset 0 0 0 1px rgba(120, 240, 255, 0.85), 0 2px 6px rgba(0, 0, 0, 0.5), 0 0 10px rgba(120, 240, 255, 0.45); }
+/* a star tag's coin is teal too (round-forty-four OA; OB on Gem Rush 3D, the same rule) */
+.machine-gem-rush .win-tag.scatter::before { background: radial-gradient(circle at 35% 30%, #eafeff 0 14%, #78f0ff 48%, #1f6f80 100%); box-shadow: inset 0 0 0 1px rgba(230, 255, 255, 0.7), 0 0 0 1px rgba(0, 30, 40, 0.7); }
+/* the flying coins of a win of stars alone are teal: the gold coin hue-rotated (round-forty-four OC) */
+.gr-coin.star { filter: hue-rotate(150deg) drop-shadow(0 0 8px rgba(120, 240, 255, 0.85)); }
 /* a scatter win's star cells glow teal, as its tag does (art lane, round-thirty-five item EC); the stars' turn animates the transform only, so this filter holds */
 .machine-gem-rush .strip img.win[data-sym="star"] { filter: drop-shadow(0 0 8px rgba(120, 240, 255, 0.9)); }
 /* the "×2" badge beside a merged tag, when two or more wins pay through its cell (art lane, round-thirty-seven item GA) */
@@ -743,7 +747,7 @@ body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: b
 /* the win line as a pill (art lane, video target 2): the prompt under the reels sits in a dark-red plate with a gold rim and gold figures, as the video's tumble-win pill does */
 .machine-gem-rush .win-lines { display: table; margin: 12px auto 4px; max-width: min(92%, 560px); padding: 5px 16px; border-radius: 22px; background: linear-gradient(180deg, #6a1224 0%, #2c0612 100%); box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.7), inset 0 1px 0 rgba(255, 214, 90, 0.25), 0 2px 6px rgba(0, 0, 0, 0.5); color: #ffe27a; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
 /* on a phone at 360 px or less the win line is 14 px, so a long line of several wins stays within two lines (art lane, round-forty-one item LE) */
-@media (max-width: 360px) { .machine-gem-rush .win-lines { font-size: 14px; } }
+@media (max-width: 360px) { .machine-gem-rush .win-lines { font-size: 13px; padding: 4px 12px; } }
 /* the bet cell's gold rim (art lane, Vision item 3): a thin gold line drawn 2px outside the cell, so the layout does not move. Inside the cell
    its top edge ran through the TOTAL BET label's box and the audit's contrast check failed on the gold pixels behind the label (UI lane, 2026-11-29);
    outside, the line sits clear of the label. The inner glow is dropped for the same reason.
