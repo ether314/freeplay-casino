@@ -11,6 +11,16 @@
 .sc-foil.gone { opacity: 0; transform: scale(1.08) rotate(-3deg); pointer-events: none; }
 .sc-grid:not(.live) .sc-foil { display: none; }
 .sc-cell:hover .sc-foil:not(.gone) { filter: brightness(1.08); }
+/* Pick a Box (art lane, cross-lane change 2026-11-28): a closed box shows a wrapped gift; an opened one keeps the cream square and its prize. */
+.pb-box:not([data-open='1']) { background: #3a2390 url('../assets/symbols/giftbox.svg') center / 86% no-repeat; }
+.pb-box:not([data-open='1']) .sc-symbol { font-size: 0; }
+.pb-box:not([data-open='1']):disabled { opacity: 0.9; }
+.pb-box:not([data-open='1']):not(:disabled):hover { filter: brightness(1.1); }
+/* An opened box is disabled, which the page dims to half, and its label took the page's near-white on the cream square: dark labels, full opacity. */
+.pb-box[data-open='1'] { opacity: 1; }
+.pb-box[data-open='1'] .sc-symbol { color: #2d1a6b; font-weight: 800; font-size: clamp(14px, 4.4vw, 18px); }
+.pb-box[data-open='1'] .pb-hit { color: #0d6b3a; }
+.pb-box[data-open='1'] .pb-miss { color: #5a4a7a; }
 .sc-cell.win-cell { animation: scWin 0.9s ease-in-out infinite alternate; box-shadow: 0 0 0 3px #ffe28a, 0 0 18px rgba(255, 226, 138, 0.8), inset 0 2px 6px rgba(0, 0, 0, 0.25); }
 @keyframes scWin { from { transform: scale(1); } to { transform: scale(1.06); } }
 

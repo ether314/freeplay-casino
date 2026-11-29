@@ -9,6 +9,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Nudge Reels Boost** (player-favored): the same reels and nudge, with cherries at 13:1. Return 102.0000%, exact (`tools/simulate-nudge.mjs`).
 - **Nudge Reels** screen: the reel tiles have a glossy lit face, an inner bevel and a drop shadow, and the symbols cast a shadow. Visual only; the symbols are still the flat art (photo-real symbols come from the art lane).
 
+## UI lane: the total and status lines under three stages have room above their prompt
+
+- **Sum to Ten**, **Six Again** and **Edge Walk** (both boosts included): the bold prompt under the running total or status line sat touching it (the gap audit, `tools/ui/audit.cjs gap`, measured 0 px). The prompt now sits 10 px under the line, as the other stages' prompts do. Measured at 1280 px: `gap` is clean on all 280 screens, and Sum to Ten Boost reads as one grouped pair, not cramped. Change in `css/scene.css`.
+- Not checked: a phone-width pass on these three screens after the change; the next UI review lap covers them.
+
 ## UI lane: a check now measures the arcade stat boxes; Gem Pairs' score fits at 320 px
 
 - The check `tools/ui/arcade-hud.cjs` measures each stat label and value by its text extent (a box measure cannot see overflow, because the value is stretched to its box). It found "120 of 120" running out of the Score box on Gem Pairs. The fix on `main` (the value size and the tile padding in `css/app.css`) makes it fit at every phone width from 320 to 480 px, and the check confirms it.
@@ -40,6 +45,18 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - On phones, a road cell's odds ("pays 0.95 to 1") wrapped the final "1" onto a line of its own, in Baccarat and Baccarat Boost. The two lines now balance, so the break falls between "pays 0.95" and "to 1".
 - **Change:** `css/app.css` (one rule: `text-wrap: balance` on `.bac-zone-odds`). The games lane's `css/baccarat.css` is unchanged.
 - **Checked:** at 390 px the odds now measure two lines (59 px and 33 px) where the second held only the "1". The phone review lap of six routes (Baccarat, Baccarat Boost, Horse Race Boost, Three Card Poker, Three Card Poker Boost, Sic Bo) found nothing else to change.
+
+## Art lane: the empty-slot dash on the reel screens can be read
+
+On Nudge Reels, Triple Seven, Twin Reels, Bell Bonus, Star Double and Wild Triple (and their Boost screens), the dash that shows in a reel cell before the first spin was pale lavender on the new cream cells and hard to see. It is now a deeper violet. One rule in `css/scene.css`, logged in `docs/lanes/cross-lane.md`.
+
+## Art lane: games load when you open them, so every screen opens faster
+
+`js/main.js` now loads a game's code the first time its screen is opened, instead of loading all of them on every page. The first load of Dice falls from about 700 KB to about 240 KB, Blackjack from 1.1 MB to 0.67 MB, and the lobby from 1.5 MB to 1.0 MB. On a slow connection (fast 3G) Dice is on screen after about 2.6 seconds instead of 8. Every route was played by the strict smoke test (281 routes, no errors), and no layout moved. The weight budgets in the guard are lowered to match, so a game that is imported eagerly again is caught. Logged in `docs/lanes/cross-lane.md`.
+
+## Art lane: Pick a Box shows gift boxes, and the prizes can be read
+
+The six closed boxes in Pick a Box and Pick a Box Boost are wrapped gifts instead of plain squares with a question mark. When a box opens, its prize now shows in dark text at full strength; before, it was near-white on cream and dimmed, so the amount could hardly be read. A change in `css/scratch.css`, which the games lane's cells use, logged in `docs/lanes/cross-lane.md`.
 
 ## Art lane: the crown's WILD label is readable on the Scratch Card
 

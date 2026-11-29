@@ -1,0 +1,14 @@
+# Cross-lane changes
+
+One line for each change a lane made in a file another lane owns, to unblock one of its own items (see "Blocked items: resolve them yourself"
+in `docs/lanes/README.md`). Add yours at the top, with the date, the lane that made it, the file or files, the item it unblocked, and the commit.
+The owning lane reads this file when it merges `main`. A lane that disagrees with a change here reverts or reworks it in its own files and says
+why in its own notes; it does not ask a person.
+
+Format: `date | lane | files | item unblocked | commit`
+
+2026-11-29 | art | `css/scene.css` (one rule, beside the existing cream-cell `.muted` rule) | the art contrast guard, failing on 12 reel routes: the empty-slot dash was pale lavender on the new lit cream reel cells, 1.32:1 on 34 elements; now a deeper violet | see `git log -- css/scene.css`
+
+2026-11-28 | art | `js/main.js` (the games and ui lanes' router table: `tools/assets/lazy-games.py --apply`), `tools/assets/check-all.cjs` (budgets) | the art weight guard, over budget on blackjack, gem3d and dice because every game loaded on every route; Dice first load 701 to 236 KB, whole-lobby strict smoke 281 routes with no errors | see `git log -- js/main.js`
+
+2026-11-28 | art | `css/scratch.css` (the `.pb-box` rules, for the games lane's Pick a Box) | Pick a Box closed boxes: the gift-box picture needed a rule on the cell class; the same rules fix opened boxes, whose prize text was near-white on cream and dimmed to half by the global disabled style | see `git log -- css/scratch.css`

@@ -1690,7 +1690,7 @@ const SFX = {
   // a crash: a fast falling siren and a low thud
   bust(t) {
     tone(t, 0.9, fxBus, { type: 'sawtooth', f: 520, slide: 70, gain: 0.1, a: 0.01, d: 0.6, s: 0.1, r: 0.25, lp: 1400 });
-    DRUM.kick(t + 0.75, 0.9, fxBus);
+    DRUM.kick(t + 0.75, 0.6, fxBus); // the kick was 0.9 and the bust's peak sat at the 0.9 guard (item 211)
     noise(t + 0.75, 0.5, fxBus, { freq: 900, gain: 0.12, rev: 0.2 });
   },
   // a scratch: a short, rough burst of filtered noise

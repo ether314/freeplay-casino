@@ -1233,6 +1233,28 @@ const scenarios = {
     t.check('a new player has finished none', ((await fresh.locator('.pg-catch-games').textContent()) || '').trim() === 'Gem Catch: 0 games finished.');
   },
 
+  async reactiongames(t) {
+    // The Progress page counts Quick Draw games finished over all rounds: seeded 9 shows "Quick Draw: 9 games finished."
+    const page = await t.page({ seed: { stats: { reactionGames: 9 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-reaction-games').textContent()) || '').trim();
+    t.check('nine lifetime Quick Draw games show on the Progress page', line === 'Quick Draw: 9 games finished.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has finished none', ((await fresh.locator('.pg-reaction-games').textContent()) || '').trim() === 'Quick Draw: 0 games finished.');
+  },
+
+  async lockpickgames(t) {
+    // The Progress page counts Lockpick games finished over all rounds: seeded 12 shows "Lockpick: 12 games finished."
+    const page = await t.page({ seed: { stats: { lockpickGames: 12 } } });
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-lockpick-games').textContent()) || '').trim();
+    t.check('twelve lifetime Lockpick games show on the Progress page', line === 'Lockpick: 12 games finished.', line);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player has finished none', ((await fresh.locator('.pg-lockpick-games').textContent()) || '').trim() === 'Lockpick: 0 games finished.');
+  },
+
   async variety(t) {
     // Ten different games (table games with a round, plus mini-games with a play) unlock the achievement at load.
     const tables = ['dice', 'blackjack', 'roulette', 'crash', 'hilo', 'scratch', 'plinko', 'mines', 'keno', 'chuckaluck'];
