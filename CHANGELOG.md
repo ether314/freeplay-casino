@@ -1596,6 +1596,10 @@ While Auto spins runs on Gem Rush, the gold rim round the TOTAL BET cell brighte
 
 While a Gem Rush big-win card is up, its winged crest has a slow gold shimmer after it rises in. Reduced motion stops it.
 
+## Art lane: the coin heap on the WIN counter shows its size
+
+The coin heap by the WIN amount on Gem Rush is now three clearly different sizes, small, medium and large, as the size of the win calls for. It sits beside the amount, so it no longer covers the last digit.
+
 ## Feel lane
 
 ### Added
