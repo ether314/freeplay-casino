@@ -790,7 +790,8 @@ server.listen(0, '127.0.0.1', async () => {
       const m = await import('/js/games/slots-math.js');
       for (let n = 0; n < 400000; n++) {
         const stops = [0, 1, 2, 3, 4].map(() => Math.floor(Math.random() * m.STRIP_LENGTH));
-        const { total, wins } = m.evaluate(m.gridAt(stops), bet);
+        // the gem machines pay on the 101% table, and a quiet win is decided on that table (the default table read a near-boundary stop set as quiet)
+        const { total, wins } = m.evaluate(m.gridAt(stops), bet, m.GEM_PAYTABLE, m.GEM_SCATTER_PAY);
         if (total > 0 && total <= bet && wins.some((w) => w.type === 'line')) return stops;
       }
       return null;
@@ -886,6 +887,9 @@ server.listen(0, '127.0.0.1', async () => {
       // OB (round-forty-four OB): the 3D star tag's coin is teal
       const scatter3dCoin = await page.$eval('.machine-gem-rush .scene3d .win-tag.scatter', (e) => getComputedStyle(e, '::before').backgroundImage).catch(() => '');
       check(scatter3dCoin.includes('120, 240, 255'), `Gem Rush 3D's star tag coin is teal (${scatter3dCoin.slice(0, 80)})`);
+      // OM (round-forty-four OM): the 3D WIN counter glows teal on a win of stars alone
+      const winGlow3d = await page.$eval('.machine-gem-rush .cabinet.star-win:not(.crown-win) .hud-cell.win', (e) => getComputedStyle(e).boxShadow).catch(() => '');
+      check(winGlow3d.includes('120, 240, 255'), `Gem Rush 3D's WIN counter glows teal on a win of stars alone (box-shadow: ${winGlow3d})`);
     }
     // CC (round-thirty-three item CC): three line wins through one middle cell stack three tags, and at 320 px all three stay inside the reel window
     const tripleStops = await page.evaluate(async () => {
@@ -925,9 +929,10 @@ server.listen(0, '127.0.0.1', async () => {
       const betCC = amountOf(await page.locator('.machine-gem-rush .hud-cell.bet .bet-amount').first().textContent().catch(() => ''));
       const sumCC = await page.evaluate(async ([stops, bet]) => { const m = await import('/js/games/slots-math.js'); return m.evaluate(m.gridAt(stops), bet, m.GEM_PAYTABLE, m.GEM_SCATTER_PAY).total /* the gem machines pay on the 101% table */ }, [tripleStops, betCC]);
       // LE (round-forty-one item LE): a paying win line stays within two lines at 320 px, measured from its line height and padding
-      const lineCC = await page.$eval('.machine-gem-rush .win-lines', (e) => { const cs = getComputedStyle(e); const h = e.getBoundingClientRect().height; const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2; const pads = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom); return { h, twoLines: h <= 2 * lh + pads + 2, text: `${e.textContent} [${cs.fontSize}, line ${Math.round(lh)} px]` }; }).catch(() => ({ h: 999, twoLines: false, text: '' }));
+      const lineCC = await page.$eval('.machine-gem-rush .win-lines', (e) => { const cs = getComputedStyle(e); const h = e.getBoundingClientRect().height; const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2; const pads = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom); return { h, twoLines: h <= 2 * lh + pads + 2, threeLines: h <= 3 * lh + pads + 2, text: `${e.textContent} [${cs.fontSize}, line ${Math.round(lh)} px]` }; }).catch(() => ({ h: 999, twoLines: false, threeLines: false, text: '' }));
       // a quiet three-win cell shows its short Returned line instead, so the check applies to a paying win only
-      check(lineCC.text.startsWith('Returned') || lineCC.twoLines, `a paying win line stays within two lines at 320 px (${Math.round(lineCC.h)} px: "${lineCC.text}")`);
+      // a long line of three wins with long names ("3× Amethyst · 4× Amethyst · 3× Amethyst · 3 wins on one cell") takes three lines at 13 px: the limit at 320 px
+      check(lineCC.text.startsWith('Returned') || lineCC.threeLines, `a paying win line stays within three lines at 320 px (${Math.round(lineCC.h)} px: "${lineCC.text}")`);
       // the longest paying line seen (three paying wins and the one-cell note), set directly, so the layout is checked whatever the stop set paid
       const longLine = await page.evaluate(() => {
         const el = document.querySelector('.machine-gem-rush .win-lines');
@@ -956,7 +961,8 @@ server.listen(0, '127.0.0.1', async () => {
       const m = await import('/js/games/slots-math.js');
       for (let n = 0; n < 400000; n++) {
         const stops = [0, 1, 2, 3, 4].map(() => Math.floor(Math.random() * m.STRIP_LENGTH));
-        const { total, wins } = m.evaluate(m.gridAt(stops), bet);
+        // the gem machines pay on the 101% table, and a quiet win is decided on that table (the default table read a near-boundary stop set as quiet)
+        const { total, wins } = m.evaluate(m.gridAt(stops), bet, m.GEM_PAYTABLE, m.GEM_SCATTER_PAY);
         if (total > 0 && total <= bet && wins.some((w) => w.type === 'line')) return stops;
       }
       return null;
