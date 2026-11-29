@@ -386,6 +386,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.evaluate(() => {
       const el = document.createElement('div');
       el.className = 'bw gem-tier';
+      el.style.setProperty('--tone', '200, 150, 255');
       el.innerHTML = '<div class="bw-rays"></div><div class="bw-glow"></div><div class="bw-inner"><div class="bw-title">MEGA WIN</div><div class="bw-amount">₿80.00</div></div>';
       document.body.append(el);
     });
@@ -396,6 +397,9 @@ server.listen(0, '127.0.0.1', async () => {
     check(crestAnim.includes('gr-crest-glint'), `the crest shimmers while its card is up (animation: ${crestAnim})`);
     const tapLine = await page.$eval('.bw.gem-tier .bw-amount', (x) => getComputedStyle(x, '::after').content).catch(() => 'none');
     check(/TAP TO CONTINUE/.test(tapLine), 'the Gem Rush big-win card says it can be tapped away');
+    // the card's rays take the win's colour (round-six item Y)
+    const raysTone = await page.$eval('.bw.gem-tier .bw-rays', (x) => getComputedStyle(x).backgroundImage).catch(() => 'none');
+    check(raysTone.includes('200, 150, 255'), 'the big-win card rays take the win colour');
     // the Paytable title takes one warm light pulse as it opens (round-four item O)
     await page.evaluate(() => { document.querySelectorAll('.bw').forEach((el) => el.remove()); [...document.querySelectorAll('button, a')].find((b) => b.textContent.trim() === 'Paytable')?.click(); });
     await page.waitForSelector('.modal .paytable.gem-paytable', { timeout: 8000 });
