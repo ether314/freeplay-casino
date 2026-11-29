@@ -7,6 +7,8 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/games/slots.js` (the Gem Rush paytable's div gets `gem-paytable`), `css/scene.css` (one halo rule) | queue item: the Paytable halo; no blocked item | see `git log -- css/scene.css`
+
 2026-11-29 | art | `js/games/slots.js` (the big-win block sets a pile tier class), `css/scene.css` (two tier rules beside the large one), `tools/playtest/gem-rush-machine.cjs` (a tier check) | queue item: the coin heap sized by the win; no blocked item | see `git log -- js/games/slots.js`
 
 2026-11-29 | art | `js/games/slots.js` (`flyCoins`: the win coin is a strip-backed element stepped through during the flight), `tools/playtest/gem-rush-machine.cjs` (the coin check reads the strip) | Vision item (spinning coins): the coin turns over in the flight; no queue item is blocked | see `git log -- js/games/slots.js`
