@@ -1770,6 +1770,10 @@ While an Auto spins run is on, the bet amount on Gem Rush is a little dimmer, so
 
 When a Gem Rush big-win card appears, its TAP TO CONTINUE plate gives one soft pulse, so the way to dismiss the card is noticed. Reduced motion keeps it still.
 
+## Art lane: the no-limit summary of an infinite Auto run has a gold rule
+
+In the Auto spins setup on Gem Rush, the paragraph about an infinite run has a gold rule beside it, so the no-limit warning stands apart.
+
 ## Feel lane
 
 ### Added

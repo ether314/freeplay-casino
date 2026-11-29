@@ -498,6 +498,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.modal.pm-modal .pm-opt', { timeout: 8000 });
     const infiniteChip = await page.evaluate(() => { const b = [...document.querySelectorAll('.modal.pm-modal .pm-opt')].find((x) => x.textContent.trim() === 'Infinite'); if (!b) return 'missing'; b.click(); return b.getAttribute('aria-pressed'); });
     check(infiniteChip === 'true', `the Auto spins setup has an Infinite choice, which pressed reads ${infiniteChip}`);
+    // the no-limit summary is set apart by a gold rule (round-sixteen item JA)
+    const endRule = await page.$eval('.modal.pm-modal .pm-summary', (x) => getComputedStyle(x).borderLeftWidth).catch(() => 'none');
+    check(endRule === '3px', `the no-limit summary has a gold rule (border ${endRule})`);
     // the Start button is larger on desktop (round-fifteen item IE)
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.waitForTimeout(200);
