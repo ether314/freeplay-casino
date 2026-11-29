@@ -51,6 +51,14 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Change:** `css/app.css` (one rule: `text-wrap: balance` on `.bac-zone-odds`). The games lane's `css/baccarat.css` is unchanged.
 - **Checked:** at 390 px the odds now measure two lines (59 px and 33 px) where the second held only the "1". The phone review lap of six routes (Baccarat, Baccarat Boost, Horse Race Boost, Three Card Poker, Three Card Poker Boost, Sic Bo) found nothing else to change.
 
+## Art lane: the Gem Rush reel window is lit along its bottom edge too
+
+A row of small gold lamps now runs along the bottom edge of the Gem Rush reel window, as the top edge already has, so the reels look lit from both sides.
+
+## Art lane: the Gem Rush paytable's title glows gold
+
+The title of the Gem Rush paytable has a soft gold glow, like the cabinet's plaque. The other paytables are unchanged.
+
 ## Art lane: a small coin stack marks the Gem Rush bet
 
 The TOTAL BET cell on the Gem Rush screen shows a small stack of gold coins in its top-left corner.

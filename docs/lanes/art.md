@@ -16,6 +16,14 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 
 ## Open queue (the standing queue)
 
+- [ ] (promoted 2026-11-29, Vision item 2) Gold ½ and 2× buttons for the Gem Rush bet row (scoped to the machine, the same gold as the SPIN button; Clear stays a ghost). Check: `check-contrast.cjs slots` clean, `audit.cjs --ids slots` clean (the tap-target check), read at 390 px by eye.
+
+- [x] (done 2026-11-29: a bottom lamp row on the reel window, the top lamp picture flipped along the bottom edge, `.machine-gem-rush .reels::after` in `css/scene.css`; the reels are lit from both edges. Read at 1280 px by eye (the bottom edge shows small gold lamps on the frame). Checks: `audit.cjs --ids slots` clean; `check-sharpness.cjs --dpr=2 slots` clean; `fingerprint.cjs --check` on `slots`, `gemhd`, `gem3d` matches (the bottom edge moved nothing); `gem-rush-machine.cjs` all pass.)
+- [x] (dropped 2026-11-29, premise checked: the speaker icon was for Gem Rush, but the sound button is site-wide chrome built in `js/main.js` (`.icon-btn.sound-btn`) for every game, so a gold speaker is a site-wide change, not a Gem Rush one, and belongs to the ui lane if wanted.)
+
+
+- [x] (done 2026-11-29, Vision item: the paytable title, changed on the way: a warm gold glow behind the Gem Rush paytable's title, not a rim, since a rim needs a new picture and the glow reads as the plaque's halo (`.modal:has(.paytable.gem-paytable) h2` in `css/scene.css`; the body carries the `gem-paytable` class). Read at 390 px by eye (the title glows, the table reads as before). Checks: `audit.cjs --ids slots` clean; `check-contrast.cjs slots` clean. The Close button over the last paragraph at 390 px is the ui lane's known finding (REVIEW.md), not this change.)
+
 - [x] (done 2026-11-29: a small gold coin stack at the TOTAL BET cell's top-left corner, `tools/assets/gemrush-stack.py` (Blender, five coins, lit gold) -> `assets/machine/coin-stack.webp` (256 square, the stack centred by a PIL crop, noted in the script), on `.machine-gem-rush .hud-cell.bet::before` (`css/scene.css`; the cell's own pseudo-element was free). Checks: `audit.cjs --ids slots` clean; `check-contrast.cjs slots` clean; `unused-assets` 0 unmentioned; `fingerprint.cjs --check` on `slots`, `gemhd`, `gem3d` matches; `gem-rush-machine.cjs` all pass; read at 390 px by eye (`betcell.png` in the scratchpad).)
 - [x] (done 2026-11-29: the bet stepper's + and − are gold discs with a dark sign on Gem Rush (`.machine-gem-rush .step`, `css/scene.css`); the sizes are unchanged (44 px on a phone, 34 px on desktop, `css/app.css`), so the tap target holds. Checks: `audit.cjs --ids slots` clean (the tap-target check); `check-contrast.cjs slots` clean; read at 390 px by eye (`stepper.png` in the scratchpad); `fingerprint.cjs --check` on `slots`, `gemhd`, `gem3d` matches; `gem-rush-machine.cjs` all pass.)
 - [x] (done 2026-11-29: the Turbo and Auto spins buttons on Gem Rush are gold pills with a dark label, the SPIN button's gold (`.machine-gem-rush .pm-btn` in `css/scene.css`; the shared `playmode.js` buttons keep their look in the other games). A pressed Turbo sinks in (`aria-pressed`). Checks: `check-contrast.cjs slots` clean (the dark label on the gold); `audit.cjs --ids slots` clean; read at 390 px by eye; `gem-rush-machine.cjs` all pass. The fingerprint for `slots` re-baselined (one line of `fingerprints.json`, intended: the buttons changed); `gemhd` and `gem3d` still match.)
@@ -438,10 +446,11 @@ Done so far on Gem Rush: sprites, drum shading, slab, Blender frame, plaque, bez
 
 ## Vision (ideas for the goal that are not yet in the queue; take the first when the queue has no unblocked item)
 
-Goal: make Gem Rush (the first slot machine) more stunning, beautiful, realistic and fun, with Blender and GIMP. Refilled 2026-11-29 after the Boost tile, the stage glow and the sheen.
+Goal: make Gem Rush (the first slot machine) more stunning, beautiful, realistic and fun, with Blender and GIMP. Refilled 2026-11-29 after the paytable title, the bet coin stack and the controls.
 
-1. A gold rim on the paytable dialog's title for the Gem Rush paytable only (the `gem-paytable` class from the halo change, `css/scene.css`). Check: the Paytable read at 390 px by eye, `return-text.cjs --paytable` clean on slots, contrast clean.
-2. A soft gold speaker icon for the sound button on the Gem Rush screen (`assets/machine/sound-gold.webp`, Blender, 128 px, shown when sound is on). Check: `check-sharpness.cjs --dpr=3 slots` clean, `unused-assets.cjs` 0 unmentioned, the header read at 390 px by eye.
+1. An auto-spin ring: while Auto spins runs (the cabinet's `auto-on` class, `css/play.css`), the Auto spins pill gets a slow gold ring pulse, and reduced motion stops it. Check: `gem-rush-machine.cjs` passes, `check-contrast.cjs slots` clean, read by eye at 390 px with the pulse paused.
+2. A Blender-rendered gold 'shine' on the crown symbol when it wins (the crown has its own motion, `gr-crownflare`, so this is a static highlight only, `tools/assets/gemrush-crown-shine.py` to `assets/symbols-3d/webp/crown-shine.webp`, a `::after`-free overlay on the strip cell). Check: `check-sharpness.cjs --dpr=3 slots` clean, `unused-assets` 0 unmentioned, read at 390 px by eye on a paused win.
+3. A gold rim on the Gem Rush cabinet's bet cell border (the `.hud-cell.bet` edge, a CSS border-image from `glow-ring.webp`, the same as the WIN cell's glow). Check: `audit.cjs --ids slots` clean, `check-contrast.cjs slots` clean, read at 390 and 1280 px by eye.
 
 
 ## Blocked (2026-11-24)
