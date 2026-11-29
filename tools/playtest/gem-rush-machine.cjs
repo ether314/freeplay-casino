@@ -1297,6 +1297,9 @@ server.listen(0, '127.0.0.1', async () => {
       // OD (round-forty-four OD): the card of a win of stars alone takes the star's teal
       const tone5 = await page.$eval('.bw', (e) => e.style.getPropertyValue('--tone')).catch(() => '');
       check(tone5 === '120, 240, 255', `a five-star card is teal (--tone: ${tone5})`);
+      // PA (round-forty-five PA): the TAP TO CONTINUE pill of a star-only card is teal
+      const pillPA = await page.$eval('.bw.star-card .bw-amount', (e) => getComputedStyle(e, '::after').boxShadow).catch(() => '');
+      check(pillPA.includes('120, 240, 255'), `the TAP TO CONTINUE pill of a star-only card is teal (box-shadow: ${pillPA.slice(0, 90)})`);
       // OI (round-forty-five OI): a five-star win (61 times the bet, so the medium pile) shows the teal pile on the WIN counter
       const pileOI = await page.$eval('.machine-gem-rush .cabinet.star-win .hud-cell.win', (e) => getComputedStyle(e).backgroundImage).catch(() => '');
       check(pileOI.includes('coin-pile-m-teal'), `the WIN counter's pile is the teal one on a win of stars alone (${pileOI.slice(0, 120)})`);

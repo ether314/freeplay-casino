@@ -784,3 +784,8 @@ body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: b
 .machine-gem-rush .win-lines.star { color: #78f0ff; }
 /* a star tag's glint is teal, not gold (art lane, round-forty-five QB) */
 .machine-gem-rush .win-tag.scatter::after { background: linear-gradient(105deg, transparent 40%, rgba(190, 250, 255, 0.75) 50%, transparent 60%); }
+/* the TAP TO CONTINUE pill of a win of stars alone is teal (art lane, round-forty-five PA): winBanner gives the card star-card when it has a subtitle (js/fx.js); later than the gold gem-tier rule, so it wins */
+/* the pulse of a star card's pill is teal too: its own keyframes, since the gold pulse fills the box shadow while it runs */
+@keyframes gr-tap-pulse-star { 0% { box-shadow: inset 0 0 0 1px rgba(120, 240, 255, 0.5), 0 0 0 0 rgba(120, 240, 255, 0); } 40% { box-shadow: inset 0 0 0 1px rgba(120, 240, 255, 0.9), 0 0 0 5px rgba(120, 240, 255, 0.4); } 100% { box-shadow: inset 0 0 0 1px rgba(120, 240, 255, 0.5), 0 0 0 0 rgba(120, 240, 255, 0); } }
+.bw.star-card .bw-amount::after { box-shadow: inset 0 0 0 1px rgba(120, 240, 255, 0.6), 0 0 14px rgba(120, 240, 255, 0.35); color: #78f0ff; animation: gr-tap-pulse-star 1.4s ease-out 0.8s 1 both; }
+@media (prefers-reduced-motion: reduce) { .bw.star-card .bw-amount::after { animation: none; } }
