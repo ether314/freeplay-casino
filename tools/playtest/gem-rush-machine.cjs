@@ -843,6 +843,9 @@ server.listen(0, '127.0.0.1', async () => {
         crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
         document.querySelector('.btn-spin')?.click();
       }, scatterStops);
+      // QA (round-forty-five): the reels that land stars take the teal sweep, read as they land
+      const starLandN = await page.waitForFunction(() => { const n = document.querySelectorAll('.machine-gem-rush .reel.star-land').length; if (n) window.__starLandN = n; return n > 0; }, null, { timeout: 10000 }).then(() => page.evaluate(() => window.__starLandN)).catch(() => 0);
+      check(starLandN >= 1, `the reels that land a star take the teal sweep (${starLandN} reels)`);
       await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .win-tag').length >= 1, null, { timeout: 10000 }).catch(() => {});
       // OC and OH (round-forty-four): read the flying coins and the reel's wash as the win lands
       const starCoinsOC = await page.$$eval('.gr-coin.star', (els) => els.length);
@@ -867,6 +870,9 @@ server.listen(0, '127.0.0.1', async () => {
       // DE (round-thirty-four item DE): the scatter tag has a teal rim, not the gold of a line tag
       const scatterRim = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .win-tag.scatter'); return tg ? getComputedStyle(tg).boxShadow : null; });
       check(!!scatterRim && scatterRim.includes('120, 240, 255') && !scatterRim.includes('255, 214, 90'), `a scatter tag has a teal rim, not the line tag's gold (box-shadow: ${scatterRim})`);
+      // QB (round-forty-five QB): the star tag's glint is teal
+      const starGlint = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .win-tag.scatter'); return tg ? getComputedStyle(tg, '::after').backgroundImage : ''; });
+      check(starGlint.includes('190, 250, 255'), `a star tag's glint is teal (${starGlint.slice(0, 80)})`);
       // EC (round-thirty-five item EC): the scatter's star cells glow teal
       const starGlow = await page.evaluate(() => { const s = document.querySelector('.machine-gem-rush .strip img.win[data-sym="star"]'); return s ? getComputedStyle(s).filter : null; });
       check(!!starGlow && starGlow.includes('120, 240, 255'), `a scatter win's star cells glow teal (filter: ${starGlow})`);
@@ -1355,6 +1361,15 @@ server.listen(0, '127.0.0.1', async () => {
     const starNoteColour = await page.$eval('.modal .star-note', (e) => getComputedStyle(e).color).catch(() => '');
     check(starNoteColour === 'rgb(120, 240, 255)', `the Paytable's star line is teal (${starNoteColour})`);
     await page.keyboard.press('Escape');
+    // QA (round-forty-five QA): a landing star sweeps teal: the direct check reads the ::before of a landing reel that holds a star
+    const landTeal = await page.evaluate(() => {
+      const root = document.createElement('div'); root.className = 'machine-gem-rush'; root.style.cssText = 'position:fixed;left:0;top:0'; document.body.append(root);
+      const reel = document.createElement('div'); reel.className = 'reel thud star-land'; root.append(reel);
+      const bg = getComputedStyle(reel, '::before').backgroundImage;
+      reel.remove(); root.remove();
+      return bg;
+    });
+    check(landTeal.includes('190, 250, 255'), `a reel that lands a star sweeps teal (${landTeal.slice(0, 80)})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);

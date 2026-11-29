@@ -81,6 +81,8 @@
   mix-blend-mode: screen; animation: gr-glint 0.36s ease-out;
 }
 @keyframes gr-glint { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+/* a reel that lands a star sweeps teal, not gold (art lane, round-forty-five QA): the same sweep in the star's colour */
+.machine-gem-rush .reel.thud.star-land::before { background: linear-gradient(105deg, transparent 38%, rgba(190, 250, 255, 0.6) 50%, transparent 62%); }
 .machine-gem-rush .reel.spinning::after {
   content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
   background: repeating-linear-gradient(180deg, transparent 0 14px, rgba(255, 240, 190, 0.13) 22px, transparent 30px);

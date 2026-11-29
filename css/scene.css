@@ -775,3 +775,5 @@ body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: b
 .machine-gem-rush .cabinet.star-win:not(.crown-win) .hud-cell.win { box-shadow: 0 0 22px rgba(120, 240, 255, 0.6); border-radius: 16px; }
 /* a win of stars alone sets its win line in the star's teal (art lane, round-forty-four OR) */
 .machine-gem-rush .win-lines.star { color: #78f0ff; }
+/* a star tag's glint is teal, not gold (art lane, round-forty-five QB) */
+.machine-gem-rush .win-tag.scatter::after { background: linear-gradient(105deg, transparent 40%, rgba(190, 250, 255, 0.75) 50%, transparent 60%); }

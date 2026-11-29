@@ -7,6 +7,8 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/motion.css` (a reel that lands a star sweeps teal: `.machine-gem-rush .reel.thud.star-land::before`) and `js/games/slotkit.js` (the reel takes `star-land` when its landed column holds a star) | round-forty-five item QA (no blocked item) | see `git log -- css/motion.css`
+2026-11-29 | art | `css/scene.css` (a star tag's glint is teal: `.machine-gem-rush .win-tag.scatter::after`) | round-forty-five item QB (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/games/slots.js` and `js/games/gem3d.js` (the win line takes the class `star` for a win of stars alone; the 3D and flat Paytable's star paragraph takes `star-note`) and `css/scene.css` (`.machine-gem-rush .win-lines.star`) | round-forty-four items OR and OS (no blocked item) | see `git log -- js/games/slots.js`
 2026-11-29 | art | `js/games/gem3d.js` (a win of stars alone adds the class `star-win` to the 3D cabinet, so its WIN counter glows teal; `clearWins3d` removes it) | round-forty-four item OM (no blocked item) | see `git log -- js/games/gem3d.js`
 2026-11-29 | art | `js/games/slots.js` and `js/games/gem3d.js` (`WIN_WASH.star` is teal; a win of stars alone takes `star` as its top symbol for the card and the wash; its flying coins take the class `gr-coin star`) and `css/scene.css` (the star tag's coin, `.gr-coin.star`, the 13 px phone win line) | round-forty-four items OA to OH (no blocked item) | see `git log -- js/games/slots.js`
