@@ -325,6 +325,9 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .stage.machine-gem-rush .cabinet.auto-on .btn-spin::after { animation-duration: 9s; }
 /* a 3x phone draws the button 903 device px wide, so from 2.5 device pixels per CSS pixel the 784 px copy is used (art lane, 2026-11-24; 1.15 at 3x, was 1.61) */
 @media (min-resolution: 2.5dppx) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-784.webp'); } }
+/* Boost's SPIN is copper (art lane, round-fifty-one item YD): its own pictures, at 1x and at 2.5 dppx */
+.stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost.webp'); }
+@media (min-resolution: 2.5dppx) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-784.webp'); } }
 /* the reel glass: a GIMP-painted overlay of faint glare and scratches (tools/assets/gimp/glass.sh) over the reels, under the glare above */
 .machine-gem-rush .reels-wrap::before { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: url('../assets/machine/reel-glass.webp') center / 100% 100% no-repeat; }
 /* the window bezel: a thin Blender-rendered gold ring framing the reel window (tools/assets/gemrush-bezel.py), on the frame's ::after, which the frame's padding box (the window) bounds */
