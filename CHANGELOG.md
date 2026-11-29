@@ -1774,6 +1774,10 @@ When a Gem Rush big-win card appears, its TAP TO CONTINUE plate gives one soft p
 
 In the Auto spins setup on Gem Rush, the paragraph about an infinite run has a gold rule beside it, so the no-limit warning stands apart.
 
+## Art lane: the biggest prize in the Gem Rush paytable is gold
+
+The crown's five-of-a-kind figure in the Gem Rush paytable is bold and gold, so the top prize is the first figure a reader sees.
+
 ## Feel lane
 
 ### Added
