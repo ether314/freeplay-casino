@@ -119,6 +119,13 @@ export function mount(root, ctx) {
     if (busy || controls.isAuto()) return;
     betIdx = Math.max(0, Math.min(BETS.length - 1, betIdx + delta));
     betEl.textContent = fmt(BETS[betIdx]);
+    if (gemRush) {
+      // the bet's coin stack shines once on each change (css/scene.css, .bumped; art lane, round-three item J)
+      const cell = betEl.closest('.hud-cell');
+      cell?.classList.remove('bumped');
+      void cell?.offsetWidth; // restart the shine on a quick second change
+      cell?.classList.add('bumped');
+    }
   }
 
   const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx] });

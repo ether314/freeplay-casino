@@ -352,6 +352,12 @@ server.listen(0, '127.0.0.1', async () => {
     check(rimLive === 'gr-rim-live', `the TOTAL BET rim breathes while Auto spins runs (animation: ${rimLive})`);
     const sheenDur = await page.$eval('.machine-gem-rush .btn-spin', (x) => getComputedStyle(x, '::after').animationDuration).catch(() => 'none');
     check(sheenDur === '9s', `the SPIN sheen crosses slower during an auto run (${sheenDur})`);
+    // the bet's coin stack shines once when the bet changes (round-three item J)
+    await page.evaluate(() => document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.remove('auto-on'));
+    await page.click('.machine-gem-rush .hud-cell.bet .step[aria-label="Raise bet"]');
+    await page.waitForTimeout(60);
+    const shine = await page.$eval('.machine-gem-rush .hud-cell.bet', (x) => ({ cls: x.classList.contains('bumped'), anim: getComputedStyle(x, '::before').animationName })).catch(() => ({ cls: false, anim: 'none' }));
+    check(shine.cls && shine.anim === 'gr-coin-shine', `a bet change makes the coin stack shine once (animation: ${shine.anim})`);
     const pulseFast = await page.$eval('.stage.machine-gem-rush', (x) => { x.querySelector('.cabinet').classList.add('big-win'); const d = getComputedStyle(x, '::before').animationDuration; x.querySelector('.cabinet').classList.remove('big-win'); return d; }).catch(() => 'none');
     check(pulseFast === '1.2s', `a big win quickens the stage's crystal pulse (${pulseFast})`);
     await page.emulateMedia({ reducedMotion: 'reduce' });
