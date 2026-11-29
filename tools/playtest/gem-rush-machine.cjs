@@ -853,6 +853,9 @@ server.listen(0, '127.0.0.1', async () => {
       // OE (round-forty-four OE): the WIN counter glows teal on a win of stars alone
       const winGlowOE = await page.$eval('.machine-gem-rush .cabinet.star-win .hud-cell.win', (e) => getComputedStyle(e).boxShadow).catch(() => '');
       check(winGlowOE.includes('120, 240, 255'), `a win of stars alone glows the WIN counter teal (box-shadow: ${winGlowOE})`);
+      // PF (round-forty-five PF): the WIN figure of a win of stars alone is teal
+      const winFigPF = await page.$eval('.machine-gem-rush .cabinet.star-win .hud-cell.win .win-amount', (e) => getComputedStyle(e).color).catch(() => '');
+      check(winFigPF === 'rgb(120, 240, 255)', `the WIN figure of a win of stars alone is teal (${winFigPF})`);
       // OR (round-forty-four OR): the win line of a win of stars alone is teal
       const lineColourOR = await page.$eval('.machine-gem-rush .win-lines', (e) => getComputedStyle(e).color).catch(() => '');
       check(lineColourOR === 'rgb(120, 240, 255)', `a win of stars alone sets its win line in the star's teal (${lineColourOR})`);
@@ -1384,6 +1387,36 @@ server.listen(0, '127.0.0.1', async () => {
       return bg;
     });
     check(sweepOJ.includes('120, 240, 255'), `after a win of stars alone the endless status sweep is teal (${sweepOJ.slice(0, 80)})`);
+    // OL (round-forty-five OL): a crown line and a star win in one spin: the reel washes the crown's violet (the top line), and the star tag stays teal
+    await page.goto(base + '#/slots', { waitUntil: 'load' });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
+    for (let i = 0; i < 12; i++) await page.locator('button[aria-label="Lower bet"]').first().click().catch(() => {});
+    const betOL = amountOf(await page.locator('.machine-gem-rush .hud-cell.bet .bet-amount').first().textContent().catch(() => ''));
+    const crownStar = await page.evaluate(async (bet) => {
+      const m = await import('/js/games/slots-math.js');
+      for (let n = 0; n < 2000000; n++) {
+        const stops = [0, 1, 2, 3, 4].map(() => Math.floor(Math.random() * m.STRIP_LENGTH));
+        const { total, wins } = m.evaluate(m.gridAt(stops), bet, m.GEM_PAYTABLE, m.GEM_SCATTER_PAY);
+        if (total > bet && wins.some((w) => w.type === 'line' && w.symbol === 'crown') && wins.some((w) => w.type === 'scatter')) return stops;
+      }
+      return null;
+    }, betOL);
+    check(Array.isArray(crownStar), `a stop set exists with a crown line and a star win in one paying spin (${JSON.stringify(crownStar)})`);
+    if (Array.isArray(crownStar)) {
+      await page.evaluate((stops) => {
+        const queue = [...stops];
+        const orig = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+        document.querySelector('.btn-spin')?.click();
+      }, crownStar);
+      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .win-tag').length >= 1, null, { timeout: 12000 }).catch(() => {});
+      await page.waitForTimeout(1200);
+      const washOL = await page.$eval('.machine-gem-rush .reels', (e) => e.style.getPropertyValue('--wash')).catch(() => '');
+      const starTagOL = await page.$$eval('.machine-gem-rush .win-tag.scatter', (els) => els.length);
+      check(washOL === '200, 150, 255', `the reel washes the crown's violet when a crown line and stars pay together (--wash: ${washOL})`);
+      check(starTagOL >= 1, `the star tag stays teal beside the crown wash (${starTagOL} star tags)`);
+    }
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
