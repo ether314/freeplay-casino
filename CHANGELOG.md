@@ -1572,6 +1572,10 @@ When a crown wins on the Gem Rush screen, its halo now has a gold glint across t
 
 After a line win on the Gem Rush screen, the reel window glows faintly in the colour of the top win (a crown is violet, a star is gold, a bell is green), and the glow fades back over two seconds. Reduced motion skips it.
 
+## Art lane: the big-win amount is no longer hidden behind the ribbon
+
+On the big-win card, the amount (for example, the win in money) sat partly under the gold ribbon, so its top was cut off on a phone. It now shows whole, over the ribbon, like the title above it.
+
 ## Feel lane
 
 ### Added

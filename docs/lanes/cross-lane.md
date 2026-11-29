@@ -11,6 +11,8 @@ Format: `date | lane | files | item unblocked | commit`
 
 2026-11-29 | art | `js/games/slots.js` (the win wash: Gem Rush sets the top line win's colour from `WIN_WASH` on `.reels`, not on a quiet win; one table and one block after `labelWins`) | Vision item 3, the reel wash (no blocked item) | see `git log -- js/games/slots.js`
 
+2026-11-29 | art | `css/app.css` (one rule: `.bw-amount { position: relative; z-index: 1; }`, so the big-win amount paints over the ribbon, as the title does) | Vision item 1, the big-win amount (no blocked item) | see `git log -- css/app.css`
+
 2026-11-29 | art | `js/games/slotkit.js` (`labelWins`, a new helper that tags each line win's amount on its middle cell; `clearWins` also removes the tags), `js/games/slots.js` (one line after `showWins`: Gem Rush calls `labelWins`; other games do not) | video target 3, the win amounts (no blocked item) | see `git log -- js/games/slotkit.js js/games/slots.js`
 
 2026-11-29 | art | `js/games/slots.js` (one line in the big-win block: the Gem Rush banner is tagged `gem-tier`, so its crest shows; no other game's banner changes) | the big-win crest (video target 1; no blocked item) | see `git log -- js/games/slots.js`
