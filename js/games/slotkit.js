@@ -161,7 +161,7 @@ export function labelWins(kit, rl, wins, money) {
     countUp(tag, w.amount, 400);
     tag.style.left = `${x}px`;
     // tags on one cell stack down, or up on the bottom row, so a third tag stays inside the reel window (round-thirty-three item CC)
-    tag.style.top = `${y0 + (row === 2 ? -k : k) * 16}px`;
+    tag.style.top = `${y0 + (row === 2 ? -k : k) * 20}px`; // 20 px: a tag is 18 px tall, so the stack does not overlap (round-thirty-five item EA)
     kit.fxLayer.append(tag);
   }
 }

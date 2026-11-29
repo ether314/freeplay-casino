@@ -585,6 +585,8 @@ html .hl-calls { margin-top: 12px; }
 .machine-gem-rush .cabinet.crown-win .win-tag { box-shadow: inset 0 0 0 1px rgba(200, 150, 255, 0.9), 0 2px 6px rgba(0, 0, 0, 0.5), 0 0 12px rgba(200, 150, 255, 0.55); }
 /* a scatter win's tag takes a teal rim, so a star win reads apart from a line win (art lane, round-thirty-four item DE) */
 .machine-gem-rush .win-tag.scatter { box-shadow: inset 0 0 0 1px rgba(120, 240, 255, 0.85), 0 2px 6px rgba(0, 0, 0, 0.5), 0 0 10px rgba(120, 240, 255, 0.45); }
+/* a scatter win's star cells glow teal, as its tag does (art lane, round-thirty-five item EC); the stars' turn animates the transform only, so this filter holds */
+.machine-gem-rush .strip img.win[data-sym="star"] { filter: drop-shadow(0 0 8px rgba(120, 240, 255, 0.9)); }
 /* a quiet win's tag is muted, so a return that pays no more than the bet reads apart from a paying win (art lane, round-thirty-three item CD). A filter, not opacity: the tag's entrance animation (gr-tag-in) holds its opacity at 1 */
 .machine-gem-rush .cabinet:not(.winning) .win-tag { filter: brightness(0.8) saturate(0.6); }
 /* the reel window's win wash (art lane, Vision item 3): on a line win the window takes an inset glow in the top win's colour (--wash, set by js/games/slots.js),

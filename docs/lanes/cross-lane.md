@@ -7,6 +7,9 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/games/slotkit.js` and `js/games/gem3d.js` (the stacked tags step 20 px, not 16, so a tag does not overlap the next; the bottom row stacks up) | round-thirty-five item EA (no blocked item) | see `git log -- js/games/slotkit.js`
+2026-11-29 | art | `css/scene.css` (a scatter win's star cells glow teal: `.machine-gem-rush .strip img.win[data-sym="star"]`) | round-thirty-five item EC (no blocked item) | see `git log -- css/scene.css`
+2026-11-29 | art | `js/games/gem3d.js` (a scatter-only win's 3D glow is teal, `0x78f0ff`) | round-thirty-five item ED (no blocked item) | see `git log -- js/games/gem3d.js`
 2026-11-29 | art | `js/games/slotkit.js` and `js/games/gem3d.js` (a scatter win's tag takes the class `win-tag scatter`, so it has a teal rim) | round-thirty-four item DE (no blocked item) | see `git log -- js/games/slotkit.js`
 2026-11-29 | art | `css/scene.css` (a scatter win's tag has a teal rim: `.machine-gem-rush .win-tag.scatter`) | round-thirty-four item DE (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/games/gem3d.js` (showWins3d tags scatter wins on their middle star, quiet wins too, and bottom-row tags stack up: the 3D tag block is no longer inside `if (!quiet)`) | round-thirty-three items CA, CC and CE (no blocked item) | see `git log -- js/games/gem3d.js`
