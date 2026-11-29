@@ -378,7 +378,8 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
           fin();
           continue;
         }
-        r.theta = tw.from + (tw.to - tw.from) * easeOutBack(p, 1.05);
+        // under reduced motion the reel settles with a plain ease-out, with no bounce past its stop (round-twenty-nine item YB)
+        r.theta = tw.from + (tw.to - tw.from) * (reducedMotion() ? 1 - (1 - p) ** 3 : easeOutBack(p, 1.05));
         r.drum.rotation.x = r.theta;
         shade(r);
       }
