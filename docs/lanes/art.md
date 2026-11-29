@@ -662,6 +662,9 @@ SC. The lobby's Gem Rush tile crest mark at 320 px does not crowd the tile's fra
 SD. The Gem Rush big-win card's TAP TO CONTINUE plate and the SUPERB title share the one pulse rhythm (the title does not pulse; only the plate does). Note only: no change until a person judges the rhythm on a phone.
 SE. The reels' lamp bars and velvet window on the 3D Gem Rush machines (ME, noted in round nineteen): a scoped, larger change, to be planned against the 3D scene's element. Note only; not started this round.
 
+### Whole-lobby smoke (2026-11-29, after round nineteen's shared changes)
+- `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`: the first run recorded 249 of 280 routes, all with no errors, and was killed before its report (a turn ended). The other 32 routes ran in the foreground: exit 0, 33 reports with no errors. Result: all 280 routes, no page errors.
+
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.
 
