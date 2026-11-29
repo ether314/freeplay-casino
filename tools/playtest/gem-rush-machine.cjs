@@ -208,9 +208,10 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForFunction(() => !!document.querySelector('.machine-gem-rush .cabinet.winning .strip img.win'), null, { timeout: 5000 }).catch(() => {}); // the win's class and its paying cells land with the result (a run read 0 dimmed when only the class had landed)
     // the win tag counts up from zero (round-twenty-nine item YD): record each text the tag shows, from the win on
     await page.evaluate(() => { window.__tagSeq = []; window.__tagObs?.disconnect(); window.__tagObs = new MutationObserver(() => { document.querySelectorAll('.machine-gem-rush .win-tag').forEach((t) => { const v = t.textContent; if (window.__tagSeq.at(-1) !== v) window.__tagSeq.push(v); }); }); window.__tagObs.observe(document.body, { subtree: true, childList: true, characterData: true }); });
-    await page.waitForTimeout(450); // the dim fades in over 0.35 s
+    // the dim fades in over 0.35 s: wait for the opacity to settle at 0.7, not for a fixed time (a fixed 450 ms read 0 dimmed in some runs)
+    await page.waitForFunction(() => [...document.querySelectorAll('.machine-gem-rush .cabinet.winning .strip img:not(.win)')].some((i) => getComputedStyle(i).opacity === '0.7'), null, { timeout: 4000 }).catch(() => {});
     const dimmed = await page.$$eval('.machine-gem-rush .cabinet.winning .strip img:not(.win)', (els) => els.map((e) => getComputedStyle(e).opacity));
-    check(dimmed.length > 0 && dimmed.some((o) => o === '0.7'), `the cells that do not pay dim during a win (${dimmed.filter((o) => o === '0.7').length} dimmed)`);
+    check(dimmed.length > 0 && dimmed.some((o) => o === '0.7'), `the cells that do not pay dim during a win (${dimmed.filter((o) => o === '0.7').length} dimmed of ${dimmed.length}; values ${JSON.stringify([...new Set(dimmed)])})`);
     // the amount of each line win sits on its middle cell (video target 3)
     const winTags = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => e.textContent || ''));
     check(winTags.length > 0 && winTags.every((x) => /\d/.test(x)), `a crown line win tags its amount on the middle cell (${winTags.join(', ') || 'no tags'})`);
@@ -219,6 +220,11 @@ server.listen(0, '127.0.0.1', async () => {
     // the tag has a gold coin before its amount, drawn in CSS (round-twenty-nine item YE)
     const coin = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .win-tag'); if (!tg) return null; const c = getComputedStyle(tg, '::before'); return { w: c.width, h: c.height, d: c.display }; });
     check(!!coin && coin.w === '12px' && coin.h === '12px' && coin.d === 'inline-block', `the win tag has a 12 px gold coin before its amount (${JSON.stringify(coin)})`);
+    // a crown line win's tag takes the crown's violet (round-thirty-one item AD); with the crown class off, the same tag is gold again (the control)
+    const crownTag = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .cabinet.crown-win .win-tag'); return tg ? getComputedStyle(tg).boxShadow : null; });
+    check(!!crownTag && crownTag.includes('200, 150, 255'), `a crown line win's tag takes the crown's violet rim (box-shadow: ${crownTag})`);
+    const goldTag = await page.evaluate(() => { const cab = document.querySelector('.machine-gem-rush .cabinet'); const tg = document.querySelector('.machine-gem-rush .win-tag'); if (!cab || !tg) return null; cab.classList.remove('crown-win'); const v = getComputedStyle(tg).boxShadow; cab.classList.add('crown-win'); return v; });
+    check(!!goldTag && goldTag.includes('255, 214, 90') && !goldTag.includes('200, 150, 255'), `without the crown the tag keeps its gold rim (control: ${goldTag})`);
     // one gold glint crosses the tag as it lands (round-thirty item ZD)
     const tagGlint = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .win-tag'); return tg ? getComputedStyle(tg, '::after').animationName : null; });
     check(tagGlint === 'gr-tag-shine', `the win tag takes one gold glint under motion (animation: ${tagGlint})`);
@@ -661,6 +667,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(gem3dSrc.includes('const turns = reducedMotion() ? 1 : 3 + i;'), 'under reduced motion each 3D reel turns once with no column offset (the rule in js/games/gem3d.js)');
     check(gem3dSrc.includes('(reducedMotion() ? 1 - (1 - p) ** 3 : easeOutBack(p, 1.05))'), 'under reduced motion the 3D reel settles with a plain ease-out, with no bounce (the rule in js/games/gem3d.js)');
     check(gem3dSrc.includes('scale.setScalar(reducedMotion() ? 2.0 : 2.0 + 0.3 * Math.sin(t * 6))'), 'under reduced motion the 3D win glow holds its size and does not breathe (the rule in js/games/gem3d.js)');
+    // a crown line win's 3D glow is violet, the other wins gold (round-thirty-one item AE): read in the code, as the other 3D rules are
+    check(gem3dSrc.includes("const glowColour = wins.some((x) => x.type === 'line' && x.symbol === 'crown') ? 0xc896ff : 0xffe9a0;") && gem3dSrc.includes('color: glowColour'), 'a crown line win glows violet on Gem Rush 3D, and the other wins keep the gold (the rule in js/games/gem3d.js)');
     check(shower === 0 && cardUp, `under reduced motion a five-crown win draws no coin shower, and the big-win card still shows (shower canvases ${shower}, card ${cardUp})`);
     const tagSeq12 = await page.evaluate(() => { window.__tagObs12?.disconnect(); return window.__tagSeq12 || []; });
     check(tagSeq12.length === 1, `under reduced motion the win tag shows its amount at once, with no count (${tagSeq12.length} reading${tagSeq12.length === 1 ? '' : 's'}: ${tagSeq12.join(' | ')})`);

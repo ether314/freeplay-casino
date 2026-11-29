@@ -292,6 +292,8 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
           countUp(tag, w.amount, 400);
         }
       }
+      // a crown line win's glow is violet, as the flat machine's bezel and WIN cell are (round-thirty-one item AE); other wins keep the gold glow
+      const glowColour = wins.some((x) => x.type === 'line' && x.symbol === 'crown') ? 0xc896ff : 0xffe9a0;
       const seen = new Set();
       for (const w of wins) {
         if (w.type === 'line') {
@@ -313,7 +315,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
           seen.add(kk);
           const r = reels[reel];
           winFaces.push(r.faces[faceAt(r.m, row)]);
-          const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffe9a0, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }));
+          const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: glowColour, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }));
           glow.position.set((reel - 2) * PITCH, rowY(row), FRONT_Z + 0.12);
           glow.scale.setScalar(2.1);
           glow.userData.glow = true;
