@@ -787,7 +787,7 @@ HG. DONE 2026-11-29 (round thirty-eight): the badge pops once as it appears (`gr
 HH. DONE 2026-11-29 (round thirty-eight): the 3D quiet tag pops in 0.2 s, as the flat one does (section 13, check passes).
 
 ### Vision (round thirty-nine, 2026-11-29; round thirty-eight is closed. These finish the star badge and check the 3D badges' pop)
-Round thirty-nine is closed: IA to IF, IH and II are done, and IG is decided. Round forty is written below. Next: JA, the quiet tag's label (the queue's first open item).
+Round thirty-nine is closed: IA to IF, IH and II are done, and IG is decided. Round forty: JA to JC are done, and JD to JF are queued. Next: JD.
 Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not visible.
 IA. DONE 2026-11-29: section 13 reads the 3D star badge's branch in `js/games/gem3d.js` (`c.stars >= 4 ? \`★${c.stars}\` : null`, check passes). A forced four-star win on the 3D machine is too rare to search for, so the check reads the code, as the 3D rules do.
 IB. DONE 2026-11-29: a star count's badge takes the teal of a star tag: the class `win-tag-x star` in `labelWins` and `showWins3d`, and `.machine-gem-rush .win-tag-x.star` in `css/scene.css`. The direct unit reads the ★4 badge's background, `rgb(120, 240, 255)` (check passes). Cross-lane: two games-lane files and a ui-lane file.
@@ -806,11 +806,12 @@ IH. DONE 2026-11-29: the 3D tags carry the same label (`showWins3d` in `js/games
 
 ### Vision (round forty, 2026-11-29; round thirty-nine is closed. These finish the labels of the tags and the quiet cases)
 Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not visible.
-JA. Queue: a quiet tag's `aria-label` says it is a quiet return: "Quiet win, ₿0.82". Check: section 13's quiet win (BC) reads the tag's label, and it starts with "Quiet win, ₿".
-JB. Queue: a `×N` badge's `aria-label` says how many wins it counts: "2 wins through this cell". Check: section 13's two-line cell (BB) reads the badge's label, and it contains "2 wins".
-JC. Queue: the 3D quiet tag's `aria-label` says it is a quiet return, as JA does on the flat machine. Check: section 11's 3D quiet win (CE) reads its label, and it starts with "Quiet win, ₿".
-JD. Vision: the tags' `aria-label` is read as a live region once, when the win lands, so the amount is announced. Check: a `role="status"` container exists in the stage, and the first tag of a win is inside it.
-JE. Vision: the star badge `★N` takes the teal pop of IB and the badge pop of HG, with the same timing, so a star count and a line count read as one family. Check: section 13 reads the ★4 badge's animation name, and it is `gr-badge-pop`.
+JA. DONE 2026-11-29: a quiet tag's label says "Quiet win, ₿0.31" (`labelWins` takes the `quiet` flag from `js/games/slots.js`). Section 13 reads it on the quiet win (check passes).
+JB. DONE 2026-11-29: the ×N badge's label says "2 wins through this cell", and a star count's badge says "4 stars" (`labelWins`). Section 13 reads the ×2 label (check passes).
+JC. DONE 2026-11-29: the 3D quiet tag says "Quiet win, ₿0.20" (`showWins3d`, with the same `quiet` flag). Section 11's quiet 3D win reads it (check passes).
+JD. Queue: the tags' `aria-label` is announced once when the win lands, so the amount is heard. Check: the win line `.win-lines` carries `role="status"` (or `aria-live="polite"`) in the stage, so each win's line is announced.
+JE. Queue: the star badge `★N` takes the same pop as the ×N badge (HG) and the same teal as its tag (IB), so a star count and a line count read as one family. Check: section 13 reads the ★4 badge's animation name, and it is `gr-badge-pop`.
+JF. Queue: the win line under the reels is announced by its `role="status"`, so the player hears what paid. Check: section 13 reads `.win-lines` and its `role` is `status` (or its `aria-live` is `polite`).
 
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.
