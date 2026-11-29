@@ -220,6 +220,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the tag has a gold coin before its amount, drawn in CSS (round-twenty-nine item YE)
     const coin = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .win-tag'); if (!tg) return null; const c = getComputedStyle(tg, '::before'); return { w: c.width, h: c.height, d: c.display }; });
     check(!!coin && coin.w === '12px' && coin.h === '12px' && coin.d === 'inline-block', `the win tag has a 12 px gold coin before its amount (${JSON.stringify(coin)})`);
+    // EE (round-thirty-five item EE): the tag's figures are tabular, so the count does not change the tag's width
+    const tabularFig = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .win-tag'); return tg ? getComputedStyle(tg).fontVariantNumeric : null; });
+    check(!!tabularFig && tabularFig.includes('tabular-nums'), `the win tag's figures are tabular (font-variant-numeric: ${tabularFig})`);
     // a crown line win's tag takes the crown's violet (round-thirty-one item AD); with the crown class off, the same tag is gold again (the control)
     const crownTag = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .cabinet.crown-win .win-tag'); return tg ? getComputedStyle(tg).boxShadow : null; });
     check(!!crownTag && crownTag.includes('200, 150, 255'), `a crown line win's tag takes the crown's violet rim (box-shadow: ${crownTag})`);
@@ -421,7 +424,7 @@ server.listen(0, '127.0.0.1', async () => {
     check(betLocked === '0.8', `the TOTAL BET figure steps down while Auto runs (opacity ${betLocked})`);
     // a reel symbol lifts under a mouse (round-seven item AB)
     const hoverCell = await page.$('.machine-gem-rush .reel .strip img:nth-child(2)');
-    if (hoverCell) { await hoverCell.hover({ timeout: 5000, force: true }).catch(() => {}); await page.waitForTimeout(250); }
+    if (hoverCell) { await hoverCell.hover({ timeout: 5000, force: true }).catch(() => {}); await page.waitForFunction(() => { const x = document.querySelector('.machine-gem-rush .reel .strip img:hover'); return !!x && getComputedStyle(x).translate.includes('-2px'); }, null, { timeout: 2000 }).catch(() => {}); } // the 0.15 s lift settles; a read mid-transition gave -1.85 px once
     const lift = await page.$eval('.machine-gem-rush .reel .strip img:hover', (x) => getComputedStyle(x).translate).catch(() => 'none');
     check(lift.includes('-2px'), `a reel symbol lifts 2 px under a mouse (translate: ${lift})`);
     const pulseFast = await page.$eval('.stage.machine-gem-rush', (x) => { x.querySelector('.cabinet').classList.add('big-win'); const d = getComputedStyle(x, '::before').animationDuration; x.querySelector('.cabinet').classList.remove('big-win'); return d; }).catch(() => 'none');
@@ -682,7 +685,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(gem3dSrc.includes('(reducedMotion() ? 1 - (1 - p) ** 3 : easeOutBack(p, 1.05))'), 'under reduced motion the 3D reel settles with a plain ease-out, with no bounce (the rule in js/games/gem3d.js)');
     check(gem3dSrc.includes('scale.setScalar(reducedMotion() ? 2.0 : 2.0 + 0.3 * Math.sin(t * 6))'), 'under reduced motion the 3D win glow holds its size and does not breathe (the rule in js/games/gem3d.js)');
     // a crown line win's 3D glow is violet, the other wins gold (round-thirty-one item AE): read in the code, as the other 3D rules are
-    check(gem3dSrc.includes("const glowColour = wins.some((x) => x.type === 'line' && x.symbol === 'crown') ? 0xc896ff : 0xffe9a0;") && gem3dSrc.includes('color: glowColour'), 'a crown line win glows violet on Gem Rush 3D, and the other wins keep the gold (the rule in js/games/gem3d.js)');
+    check(gem3dSrc.includes("const glowColour = wins.some((x) => x.type === 'line' && x.symbol === 'crown') ? 0xc896ff : wins.some((x) => x.type === 'scatter') ? 0x78f0ff : 0xffe9a0;") && gem3dSrc.includes('color: glowColour'), 'a crown line win glows violet on Gem Rush 3D, and the other wins keep the gold (the rule in js/games/gem3d.js)');
+    check(gem3dSrc.includes("wins.some((x) => x.type === 'scatter') ? 0x78f0ff : 0xffe9a0"), 'a scatter win glows teal on Gem Rush 3D (the rule in js/games/gem3d.js)');
     check(shower === 0 && cardUp, `under reduced motion a five-crown win draws no coin shower, and the big-win card still shows (shower canvases ${shower}, card ${cardUp})`);
     const tagSeq12 = await page.evaluate(() => { window.__tagObs12?.disconnect(); return window.__tagSeq12 || []; });
     check(tagSeq12.length === 1, `under reduced motion the win tag shows its amount at once, with no count (${tagSeq12.length} reading${tagSeq12.length === 1 ? '' : 's'}: ${tagSeq12.join(' | ')})`);
@@ -748,8 +752,8 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .win-tag').length >= 2, null, { timeout: 10000 }).catch(() => {});
       await page.waitForTimeout(1200);
       const tagPos = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => [e.style.left, parseFloat(e.style.top)]));
-      const stacked = tagPos.some((a, i) => tagPos.some((b, j) => j > i && a[0] === b[0] && Math.abs(Math.abs(a[1] - b[1]) - 16) < 0.5));
-      check(stacked, `two line wins through one cell stack their tags 16 px apart (${JSON.stringify(tagPos)})`);
+      const stacked = tagPos.some((a, i) => tagPos.some((b, j) => j > i && a[0] === b[0] && Math.abs(Math.abs(a[1] - b[1]) - 20) < 0.5));
+      check(stacked, `two line wins through one cell stack their tags 20 px apart (${JSON.stringify(tagPos)})`);
     }
     // BC (round-thirty-two item BC): a quiet win (its total is no more than the bet) still tags its line with the amount, and the cabinet does not glow
     for (let i = 0; i < 12; i++) await page.locator('button[aria-label="Lower bet"]').first().click().catch(() => {});
@@ -805,6 +809,9 @@ server.listen(0, '127.0.0.1', async () => {
       // DE (round-thirty-four item DE): the scatter tag has a teal rim, not the gold of a line tag
       const scatterRim = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .win-tag.scatter'); return tg ? getComputedStyle(tg).boxShadow : null; });
       check(!!scatterRim && scatterRim.includes('120, 240, 255') && !scatterRim.includes('255, 214, 90'), `a scatter tag has a teal rim, not the line tag's gold (box-shadow: ${scatterRim})`);
+      // EC (round-thirty-five item EC): the scatter's star cells glow teal
+      const starGlow = await page.evaluate(() => { const s = document.querySelector('.machine-gem-rush .strip img.win[data-sym="star"]'); return s ? getComputedStyle(s).filter : null; });
+      check(!!starGlow && starGlow.includes('120, 240, 255'), `a scatter win's star cells glow teal (filter: ${starGlow})`);
     }
     // CA (round-thirty-three item CA): the 3D machine tags a scatter win on its middle star too, with the same stop set as BD
     if (Array.isArray(scatterStops)) {
@@ -831,7 +838,8 @@ server.listen(0, '127.0.0.1', async () => {
         const { wins } = m.evaluate(m.gridAt(stops), 10);
         const counts = new Map();
         for (const w of wins) { if (w.type !== 'line' || w.cells.length < 3) continue; const [r, row] = w.cells[Math.floor((w.cells.length - 1) / 2)]; const k = `${r},${row}`; counts.set(k, (counts.get(k) || 0) + 1); }
-        if ([...counts.values()].some((c) => c >= 3)) return stops;
+        // exactly three line wins, all through one middle cell: the stack alone, with no tag from another cell (EA)
+        if ([...counts.values()].some((c) => c >= 3) && wins.length === 3) return stops;
       }
       return null;
     });
@@ -856,6 +864,9 @@ server.listen(0, '127.0.0.1', async () => {
         return { wrap: [w.left, w.top, w.right, w.bottom], tags: [...document.querySelectorAll('.machine-gem-rush .win-tag')].map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; }) };
       });
       const inside = boxes.tags.length >= 3 && boxes.tags.every(([l, t, r, b]) => l >= boxes.wrap[0] && t >= boxes.wrap[1] && r <= boxes.wrap[2] && b <= boxes.wrap[3]);
+      // EA: no two tags of the stack overlap (each is 18 px tall, the step is 20 px)
+      const apart = !boxes.tags.some((a, i) => boxes.tags.some((b, j) => j > i && a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]));
+      check(apart, `the three stacked tags at 320 px do not overlap (tags ${JSON.stringify(boxes.tags)})`);
       check(inside, `three stacked tags at 320 px stay inside the reel window (${boxes.tags.length} tags; tags ${JSON.stringify(boxes.tags)}; window ${JSON.stringify(boxes.wrap.map(Math.round))})`);
       await page.setViewportSize({ width: 1280, height: 800 });
     }
@@ -888,6 +899,9 @@ server.listen(0, '127.0.0.1', async () => {
       const quiet3dTags = await page.$$eval('.machine-gem-rush .scene3d .win-tag', (els) => els.map((e) => e.textContent || ''));
       const glowing3d = await page.evaluate(() => !!document.querySelector('.machine-gem-rush .cabinet.winning'));
       check(quiet3dTags.length >= 1 && !glowing3d, `Gem Rush 3D tags a quiet win and does not glow (${quiet3dTags.join(', ') || 'no tags'}; glowing ${glowing3d})`);
+      // EB (round-thirty-five item EB): the 3D quiet win names its return under the reels, as the flat machine does
+      const quiet3dLine = await page.evaluate(() => document.querySelector('.machine-gem-rush .win-lines')?.textContent || '');
+      check(quiet3dLine.includes('Returned'), `Gem Rush 3D's quiet win names its return under the reels ("${quiet3dLine}")`);
       // DA (round-thirty-four item DA): the 3D quiet tag is muted by CD's filter too
       const quiet3dFilter = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .scene3d .win-tag'); return tg ? getComputedStyle(tg).filter : null; });
       check(!!quiet3dFilter && quiet3dFilter.includes('brightness(0.8)'), `Gem Rush 3D's quiet tag is muted (filter: ${quiet3dFilter})`);
@@ -912,7 +926,32 @@ server.listen(0, '127.0.0.1', async () => {
         return { scene: [s.left, s.top, s.right, s.bottom], tags: [...document.querySelectorAll('.machine-gem-rush .scene3d .win-tag')].map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; }) };
       });
       const inside3d = scene3dBoxes.tags.length >= 3 && scene3dBoxes.tags.every(([l, t, r, b]) => l >= scene3dBoxes.scene[0] && t >= scene3dBoxes.scene[1] && r <= scene3dBoxes.scene[2] && b <= scene3dBoxes.scene[3]);
+      const apart3d = !scene3dBoxes.tags.some((a, i) => scene3dBoxes.tags.some((b, j) => j > i && a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]));
+      check(apart3d, `the three stacked tags on Gem Rush 3D at 390 px do not overlap (tags ${JSON.stringify(scene3dBoxes.tags)})`);
       check(inside3d, `three stacked tags on Gem Rush 3D at 390 px stay inside the scene (${scene3dBoxes.tags.length} tags; tags ${JSON.stringify(scene3dBoxes.tags)}; scene ${JSON.stringify(scene3dBoxes.scene.map(Math.round))})`);
+      await page.setViewportSize({ width: 1280, height: 800 });
+    }
+    // EF (round-thirty-five item EF): a single line win's tag on the 3D machine stays inside the scene at 320 px (crownStops is section 8's three crowns on the middle line)
+    if (Array.isArray(crownStops)) {
+      await page.goto(base + '#/gem3d', { waitUntil: 'load' });
+      await page.reload({ waitUntil: 'load' });
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.waitForSelector('.machine-gem-rush .scene3d', { timeout: 15000 });
+      await page.waitForTimeout(3500);
+      await page.evaluate((stops) => {
+        const queue = [...stops, 0, 0];
+        const orig = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+        document.querySelector('.btn-spin')?.click();
+      }, crownStops);
+      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .scene3d .win-tag').length >= 1, null, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(1200);
+      const one3d = await page.evaluate(() => {
+        const s = document.querySelector('.machine-gem-rush .scene3d').getBoundingClientRect();
+        return { scene: [s.left, s.top, s.right, s.bottom], tags: [...document.querySelectorAll('.machine-gem-rush .scene3d .win-tag')].map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; }) };
+      });
+      const oneInside = one3d.tags.length === 1 && one3d.tags.every(([l, t, r, b]) => l >= one3d.scene[0] && t >= one3d.scene[1] && r <= one3d.scene[2] && b <= one3d.scene[3]);
+      check(oneInside, `a single line tag on Gem Rush 3D at 320 px stays inside the scene (${JSON.stringify(one3d.tags)}; scene ${JSON.stringify(one3d.scene.map(Math.round))})`);
       await page.setViewportSize({ width: 1280, height: 800 });
     }
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);

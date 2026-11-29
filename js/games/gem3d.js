@@ -289,13 +289,14 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         usedCells.set(key, k + 1);
         const tag = h('span', { class: w.type === 'scatter' ? 'win-tag scatter' : 'win-tag', text: fmt(0) }); // a scatter tag takes a teal rim (round-thirty-four item DE)
         tag.style.left = `${((v.x + 1) / 2) * sceneEl.clientWidth}px`;
-        tag.style.top = `${((1 - v.y) / 2) * sceneEl.clientHeight + (row === 2 ? -k : k) * 16}px`;
+        tag.style.top = `${((1 - v.y) / 2) * sceneEl.clientHeight + (row === 2 ? -k : k) * 20}px`; // 20 px: a tag is 18 px tall, so the stack does not overlap (round-thirty-five item EA)
         sceneEl.append(tag);
         winTags.push(tag);
         countUp(tag, w.amount, 400);
       }
       // a crown line win's glow is violet, as the flat machine's bezel and WIN cell are (round-thirty-one item AE); other wins keep the gold glow
-      const glowColour = wins.some((x) => x.type === 'line' && x.symbol === 'crown') ? 0xc896ff : 0xffe9a0;
+      // a scatter win's glow is teal, as its tag and its star cells are (round-thirty-five item ED)
+      const glowColour = wins.some((x) => x.type === 'line' && x.symbol === 'crown') ? 0xc896ff : wins.some((x) => x.type === 'scatter') ? 0x78f0ff : 0xffe9a0;
       const seen = new Set();
       for (const w of wins) {
         if (w.type === 'line') {
