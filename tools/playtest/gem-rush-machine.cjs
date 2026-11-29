@@ -367,6 +367,8 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(150);
     const crestBg = await page.$eval('.bw.gem-tier .bw-inner', (x) => getComputedStyle(x, '::after').backgroundImage).catch(() => 'none');
     check(crestBg.includes('crest-gem.webp'), 'the Gem Rush big-win card shows the winged crest');
+    const crestAnim = await page.$eval('.bw.gem-tier .bw-inner', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');
+    check(crestAnim.includes('gr-crest-glint'), `the crest shimmers while its card is up (animation: ${crestAnim})`);
     const tapLine = await page.$eval('.bw.gem-tier .bw-amount', (x) => getComputedStyle(x, '::after').content).catch(() => 'none');
     check(/TAP TO CONTINUE/.test(tapLine), 'the Gem Rush big-win card says it can be tapped away');
     await page.evaluate(() => document.querySelectorAll('.bw.gem-tier').forEach((el) => el.remove()));
