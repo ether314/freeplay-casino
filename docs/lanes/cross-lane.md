@@ -19,6 +19,8 @@ Format: `date | lane | files | item unblocked | commit`
 
 2026-11-29 | art | `css/scene.css` (one rule: `.bw.gem-tier .bw-amount::after`, the 'TAP TO CONTINUE' plate on the Gem Rush card only) | Vision item 4, the tap line (no blocked item) | see `git log -- css/scene.css`
 
+2026-11-29 | art | `css/scene.css` (round seven, item AB: a reel symbol lifts 2 px under a fine pointer) | round-seven item AB (no blocked item) | see `git log -- css/scene.css`
+
 2026-11-29 | art | `css/scene.css` (round seven, item AA: the TOTAL BET figure glows once on a bet change) | round-seven item AA (no blocked item) | see `git log -- css/scene.css`
 
 2026-11-29 | art | `js/fx.js` (`winBanner` takes an optional tone and sets `--tone` on the card: one parameter and one line) and `js/games/slots.js` (the Gem Rush banner passes the top win's colour: one argument) | round-six item Y (no blocked item) | see `git log -- js/fx.js js/games/slots.js`
