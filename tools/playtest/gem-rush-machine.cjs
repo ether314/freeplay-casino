@@ -1582,7 +1582,7 @@ server.listen(0, '127.0.0.1', async () => {
     const haloUZ = await page.evaluate(() => { const i = document.querySelector('.paytable.gem-paytable.gem-boost img'); return i ? getComputedStyle(i).filter : null; });
     check(!!haloUZ && haloUZ.includes('255, 160, 90'), `Gem Rush Boost's Paytable gems have an amber halo (filter ${String(haloUZ).slice(0, 80)})`);
     // VD (round-fifty-four item VD): the Boost Paytable's title glows copper once its entry animation has ended
-    await page.waitForTimeout(1300);
+    await page.waitForFunction(() => { const h = document.querySelector('.modal:has(.paytable.gem-paytable.gem-boost) h2'); return !!h && getComputedStyle(h).filter.includes('0.6)'); }, null, { timeout: 4000 }).catch(() => {});
     const titleVD = await page.evaluate(() => { const h = document.querySelector('.modal:has(.paytable.gem-paytable.gem-boost) h2'); if (!h) return null; const cs = getComputedStyle(h); return { anim: cs.animationName, filter: cs.filter }; });
     check(!!titleVD && titleVD.anim === 'gr-title-light-boost' && titleVD.filter.includes('255, 160, 90'), `Gem Rush Boost's Paytable title glows copper (animation ${titleVD?.anim}; filter ${String(titleVD?.filter).slice(0, 60)})`);
     // KG (round-fifty-six item KG): the Boost Paytable's top row is copper-tinted
@@ -1657,6 +1657,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(700); // the pill's filter transition ends before the read
     const autoPQ = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush.boost .cabinet .pm-auto'); const f = p ? getComputedStyle(p).filter : null; document.querySelector('.stage.machine-gem-rush.boost .cabinet')?.classList.remove('closing'); return f; });
     check(!!autoPQ && autoPQ.includes('255, 176, 110') && autoPQ.includes('brightness'), `Gem Rush Boost's Auto pill flashes copper on a closing run (filter ${String(autoPQ).slice(0, 90)})`);
+    // PR (round-fifty-nine item PR): a rare glint crosses the middle gem of the middle reel every nine seconds while idle; reduced motion stops it
+    const glintPR = await page.evaluate(() => { const i = document.querySelector('.stage.machine-gem-rush.boost .reels .reel:nth-child(3) .strip img:nth-child(3)'); return i ? [getComputedStyle(i).animationName, getComputedStyle(i).animationDuration] : null; });
+    check(!!glintPR && glintPR[0] === 'gr-idle-glint' && glintPR[1] === '9s', `a rare glint crosses the middle gem every nine seconds (animation ${glintPR?.join(' ')})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -1687,7 +1690,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.paytable.gem-paytable img', { timeout: 8000 }).catch(() => {});
     const haloBaseUZ = await page.evaluate(() => { const i = document.querySelector('.paytable.gem-paytable img'); return i ? { filter: getComputedStyle(i).filter, boost: !!document.querySelector('.paytable.gem-boost') } : null; });
     check(!!haloBaseUZ && haloBaseUZ.filter.includes('255, 226, 138') && !haloBaseUZ.boost, `the base Paytable's gems keep their gold halo (filter ${String(haloBaseUZ?.filter).slice(0, 80)})`);
-    await page.waitForTimeout(1300);
+    await page.waitForFunction(() => { const h = document.querySelector('.modal:has(.paytable.gem-paytable) h2'); return !!h && getComputedStyle(h).filter.includes('0.6)'); }, null, { timeout: 4000 }).catch(() => {});
     const titleBaseVD = await page.evaluate(() => { const h = document.querySelector('.modal:has(.paytable.gem-paytable) h2'); return h ? { anim: getComputedStyle(h).animationName, filter: getComputedStyle(h).filter } : null; });
     check(!!titleBaseVD && titleBaseVD.anim === 'gr-title-light' && titleBaseVD.filter.includes('255, 226, 138'), `the base Paytable title keeps its gold glow (animation ${titleBaseVD?.anim}; filter ${String(titleBaseVD?.filter).slice(0, 60)})`);
     const rowBaseKG = await page.evaluate(() => { const r = document.querySelector('.modal:has(.paytable.gem-paytable) tbody tr:first-child'); return r ? getComputedStyle(r).backgroundImage : null; });
@@ -1730,6 +1733,10 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(700);
     const autoBasePQ = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush .cabinet .pm-auto'); const f = p ? getComputedStyle(p).filter : null; document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.remove('closing'); return f; });
     check(!!autoBasePQ && autoBasePQ.includes('255, 226, 138') && autoBasePQ.includes('brightness'), `the base Auto pill flashes gold on a closing run (filter ${String(autoBasePQ).slice(0, 90)})`);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const glintCalm = await page.evaluate(() => { const i = document.querySelector('.stage.machine-gem-rush .reels .reel:nth-child(3) .strip img:nth-child(3)'); return i ? getComputedStyle(i).animationName : null; });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    check(glintCalm === 'none', `under reduced motion the idle glint is still (animation ${glintCalm})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
