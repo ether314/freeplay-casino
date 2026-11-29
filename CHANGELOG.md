@@ -1632,6 +1632,10 @@ When a Gem Rush win lands, the symbols that do not pay dim a little, so the winn
 
 On a big win on the Gem Rush screen, the light that crosses the title plate passes twice as fast, so the title reads as celebrating. Reduced motion keeps it off.
 
+## Art lane: the bottom lamp row dims on a big win
+
+During a big win on the Gem Rush screen, the lamp row under the reels dims a little, so the lamps above carry the celebration.
+
 ## Feel lane
 
 ### Added

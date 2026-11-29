@@ -19,6 +19,8 @@ Format: `date | lane | files | item unblocked | commit`
 
 2026-11-29 | art | `css/scene.css` (one rule: `.bw.gem-tier .bw-amount::after`, the 'TAP TO CONTINUE' plate on the Gem Rush card only) | Vision item 4, the tap line (no blocked item) | see `git log -- css/scene.css`
 
+2026-11-29 | art | `css/scene.css` (round six, item V: the bottom lamp row dims to 0.35 on a big win) | round-six item V (no blocked item) | see `git log -- css/scene.css`
+
 2026-11-29 | art | `css/scene.css` (round five, item S: the plaque's shine crosses in 2.5 s on a big win) | round-five item S (no blocked item) | see `git log -- css/scene.css`
 
 2026-11-29 | art | `css/scene.css` (round five, item R: on a win the cells that do not pay dim to 0.7) | round-five item R (no blocked item) | see `git log -- css/scene.css`
