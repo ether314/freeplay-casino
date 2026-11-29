@@ -1592,6 +1592,10 @@ Under the amount on the Gem Rush big-win card, a small plate reads TAP TO CONTIN
 
 While Auto spins runs on Gem Rush, the gold rim round the TOTAL BET cell brightens and dims slowly, so the bet reads as live. It stops when the phone asks for reduced motion.
 
+## Art lane: the big-win crest shimmers
+
+While a Gem Rush big-win card is up, its winged crest has a slow gold shimmer after it rises in. Reduced motion stops it.
+
 ## Feel lane
 
 ### Added
