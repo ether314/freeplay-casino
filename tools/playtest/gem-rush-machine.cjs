@@ -1638,6 +1638,13 @@ server.listen(0, '127.0.0.1', async () => {
     const betNH = await page.evaluate(() => getComputedStyle(document.querySelector('.hud-cell.bet .bet-amount')).animationName);
     await page.locator('button.step[aria-label="Lower bet"]').first().click();
     check(betNH === 'gr-bet-glow', `a bet step makes the TOTAL BET figure glow (animation ${betNH})`);
+    // PM (round-fifty-nine item PM): the win line pulses once while a win stands; reduced motion stops it
+    const pulsePM = await page.evaluate(() => { const c = document.querySelector('.stage.machine-gem-rush.boost .cabinet'); const w = c?.querySelector('.win-lines'); if (!c || !w) return null; c.classList.add('winning'); const n = getComputedStyle(w).animationName; c.classList.remove('winning'); return n; });
+    check(pulsePM === 'gr-win-line-pulse', `the win line pulses once while a win stands (animation ${pulsePM})`);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const pulseCalm = await page.evaluate(() => { const c = document.querySelector('.stage.machine-gem-rush.boost .cabinet'); const w = c?.querySelector('.win-lines'); if (!c || !w) return null; c.classList.add('winning'); const n = getComputedStyle(w).animationName; c.classList.remove('winning'); return n; });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    check(pulseCalm === 'none', `under reduced motion the win line holds still (animation ${pulseCalm})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
