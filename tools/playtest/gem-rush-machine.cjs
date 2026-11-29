@@ -738,7 +738,8 @@ server.listen(0, '127.0.0.1', async () => {
         const stops = [0, 1, 2, 3, 4].map(() => Math.floor(Math.random() * m.STRIP_LENGTH));
         const { wins } = m.evaluate(m.gridAt(stops), 10);
         const mids = wins.filter((w) => w.type === 'line' && w.cells.length >= 3).map((w) => { const [r, row] = w.cells[Math.floor((w.cells.length - 1) / 2)]; return `${r},${row}`; });
-        if (mids.length !== new Set(mids).size) return stops;
+        // exactly two line wins, through one middle cell: the merged tag is their sum alone (FA)
+        if (wins.length === 2 && mids.length !== new Set(mids).size) return stops;
       }
       return null;
     });
@@ -990,6 +991,67 @@ server.listen(0, '127.0.0.1', async () => {
       const boxesFB = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }));
       const apartFB = boxesFB.length === 2 && !boxesFB.some((a, i) => boxesFB.some((b, j) => j > i && a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]));
       check(apartFB, `two tags on different rows of one reel do not overlap at 320 px (${JSON.stringify(boxesFB.map((b) => b.map(Math.round)))})`);
+      await page.setViewportSize({ width: 1280, height: 800 });
+    }
+    // FE (round-thirty-six item FE): labelWins makes one tag per middle cell, the sum of the wins through it. A line through the cell keeps the gold rim; a star win alone is teal.
+    // Called directly with known cells, since a random stop set almost never puts a star on a line's middle cell
+    const feUnit = await page.evaluate(async () => {
+      const sl = await import('/js/games/slotkit.js');
+      const root = document.createElement('div');
+      root.className = 'machine-gem-rush';
+      root.style.cssText = 'position:fixed;left:0;top:0;width:400px;height:400px';
+      document.body.append(root);
+      const mk = (x, y, w, h) => { const d = document.createElement('div'); d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px`; root.append(d); return d; };
+      const wrap = mk(0, 0, 320, 300);
+      const reels = [0, 1, 2, 3, 4].map((i) => ({ el: mk(i * 60, 0, 50, 300) }));
+      const fxLayer = mk(0, 0, 320, 300);
+      const kit = { reelsWrap: wrap, fxLayer };
+      const rl = { reels, cell: () => null };
+      const line = { type: 'line', line: 0, symbol: 'bar', count: 3, amount: 1.02, cells: [[0, 1], [1, 1], [2, 1]] };
+      const star = { type: 'scatter', symbol: 'star', count: 3, amount: 2.04, cells: [[0, 0], [1, 1], [2, 2]] }; // its middle star is (1,1), the line's middle cell
+      const starOnly = { type: 'scatter', symbol: 'star', count: 3, amount: 4, cells: [[0, 0], [3, 0], [4, 0]] }; // its middle star is (3,0), on its own
+      sl.labelWins(kit, rl, [line, star, starOnly], (v) => `₿${v.toFixed(2)}`);
+      // countUp sets dataset.v to the target at once; the count itself runs on animation frames
+      const tags = [...fxLayer.querySelectorAll('.win-tag')].map((e) => ({ target: Number(e.dataset.v), scatter: e.classList.contains('scatter'), rim: getComputedStyle(e).boxShadow }));
+      root.remove();
+      return tags;
+    });
+    const feMerged = feUnit.find((t) => Math.abs(t.target - 3.06) < 0.001);
+    const feStar = feUnit.find((t) => Math.abs(t.target - 4) < 0.001);
+    check(feUnit.length === 2 && !!feMerged && !feMerged.scatter && feMerged.rim.includes('255, 214, 90') && !!feStar && feStar.scatter && feStar.rim.includes('120, 240, 255'), `a line and a star through one cell make one gold tag with their sum (₿3.06), and a star alone is teal (₿4.00) (${JSON.stringify(feUnit.map((t) => [t.target, t.scatter]))})`);
+    // FF (round-thirty-six item FF): a single line tag on the top row of the 3D machine at 320 px stays inside the scene
+    const topRow = await page.evaluate(async () => {
+      const m = await import('/js/games/slots-math.js');
+      for (let n = 0; n < 800000; n++) {
+        const stops = [0, 1, 2, 3, 4].map(() => Math.floor(Math.random() * m.STRIP_LENGTH));
+        const { wins } = m.evaluate(m.gridAt(stops), 10);
+        if (wins.length !== 1 || wins[0].type !== 'line' || wins[0].cells.length < 3) continue;
+        const mid = wins[0].cells[Math.floor((wins[0].cells.length - 1) / 2)];
+        if (mid[1] === 0) return stops;
+      }
+      return null;
+    });
+    check(Array.isArray(topRow), `a stop set exists with one line on the top row (${JSON.stringify(topRow)})`);
+    if (Array.isArray(topRow)) {
+      await page.goto(base + '#/gem3d', { waitUntil: 'load' });
+      await page.reload({ waitUntil: 'load' });
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.waitForSelector('.machine-gem-rush .scene3d', { timeout: 15000 });
+      await page.waitForTimeout(3500);
+      await page.evaluate((stops) => {
+        const queue = [...stops];
+        const orig = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+        document.querySelector('.btn-spin')?.click();
+      }, topRow);
+      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .scene3d .win-tag').length >= 1, null, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(1200);
+      const top3d = await page.evaluate(() => {
+        const s = document.querySelector('.machine-gem-rush .scene3d').getBoundingClientRect();
+        return { scene: [s.left, s.top, s.right, s.bottom], tags: [...document.querySelectorAll('.machine-gem-rush .scene3d .win-tag')].map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }) };
+      });
+      const topInside = top3d.tags.length === 1 && top3d.tags.every(([l, t, r, b]) => l >= top3d.scene[0] && t >= top3d.scene[1] && r <= top3d.scene[2] && b <= top3d.scene[3]);
+      check(topInside, `a single line tag on the top row of Gem Rush 3D at 320 px stays inside the scene (${JSON.stringify(top3d.tags.map((b) => b.map(Math.round)))}; scene ${JSON.stringify(top3d.scene.map(Math.round))})`);
       await page.setViewportSize({ width: 1280, height: 800 });
     }
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
