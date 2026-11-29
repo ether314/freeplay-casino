@@ -796,3 +796,5 @@ body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: b
 .machine-gem-rush .cabinet.star-win .frame::before { filter: hue-rotate(150deg) saturate(1.15); }
 /* the sparks of a landing star cell are teal on a win of stars alone (art lane, round-forty-seven PI): the burst's spark (css/app.css) with the star's teal in the same radial gradient */
 .machine-gem-rush .cabinet.star-win .spark { background: radial-gradient(circle, #fff 0 25%, #78f0ff 55%, transparent 75%); }
+/* Gem Rush Boost's stage is warm, not violet (art lane, round-forty-eight RA): the stage's own picture is blended over a warm red-gold, so the Boost machine reads apart from the base at a glance; the reels are unchanged. The ::before layer is near-transparent here, so the blend is on the stage itself */
+.stage.machine-gem-rush.boost { background-color: rgb(205, 105, 55); background-blend-mode: overlay; }
