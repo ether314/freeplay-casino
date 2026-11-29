@@ -5,7 +5,7 @@ import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { randInt } from '../rng.js';
 import { sfx } from '../audio.js';
 import { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, PAYTABLE, SCATTER_PAY, LINES, WILD } from './slots-math.js';
-import { createReels, buildStage, clearWins, showWins } from './slotkit.js';
+import { createReels, buildStage, clearWins, showWins, labelWins } from './slotkit.js';
 import { createPlayControls, pace, isQuietWin, quietLine } from './playmode.js';
 
 const BETS = [100, 200, 500, 1000, 2500, 5000];
@@ -177,6 +177,7 @@ export function mount(root, ctx) {
       store.payout(result.total);
       const quiet = isQuietWin(result.total, bet);
       showWins(kit, rl, result.wins, { quiet, sound: gemRush ? (w) => gemWinSound(w, result.total / bet) : sinIndex !== null ? (w) => sinSound(w, sinIndex) : null });
+      if (gemRush) labelWins(kit, rl, result.wins, fmt); // the amount of each line win, on its middle cell (the art lane's target 3)
       // a winning symbol shows its picture: the gems' halos and the crown, star and seven (gemrush-*.sh), or a sin machine's own glow
       // (ctx.winPictures, from sins.js); srcset is dropped so the new src is used
       const winPictures = ctx.winPictures ?? (gemRush ? GEM_WIN_PICTURES : null);

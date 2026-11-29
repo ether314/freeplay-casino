@@ -99,6 +99,7 @@ export function clearWins(kit, rl) {
   kit.paylines.classList.remove('quiet');
   kit.cabinet.classList.remove('winning');
   for (const r of rl.reels) r.strip.querySelectorAll('.win, .win-soft').forEach((n) => n.classList.remove('win', 'win-soft'));
+  kit.fxLayer?.querySelectorAll('.win-tag').forEach((n) => n.remove());
 }
 
 /**
@@ -134,6 +135,27 @@ export function showWins(kit, rl, wins, { quiet = false, sound = null } = {}) {
     const [x, y] = center(Math.floor(key / 3), key % 3);
     burst(kit.fxLayer, x, y, 7);
   });
+}
+
+/**
+ * The amount of each line win, as a small gold tag on the middle cell of its run (art lane, video target 3).
+ * Tags that land on the same cell stack downward. A game calls this itself (Gem Rush does); the other games are unchanged.
+ */
+export function labelWins(kit, rl, wins, money) {
+  const { center } = geometry(kit, rl);
+  const used = new Map();
+  for (const w of wins) {
+    if (w.type !== 'line' || !w.cells?.length) continue;
+    const [reel, row] = w.cells[Math.floor((w.cells.length - 1) / 2)];
+    const [x, y0] = center(reel, row);
+    const key = reel * 3 + row;
+    const k = used.get(key) ?? 0;
+    used.set(key, k + 1);
+    const tag = h('span', { class: 'win-tag', text: money(w.amount) });
+    tag.style.left = `${x}px`;
+    tag.style.top = `${y0 + k * 16}px`;
+    kit.fxLayer.append(tag);
+  }
 }
 
 /** Highlight arbitrary cells (e.g. the bonus coins that trigger Hold & Win). */

@@ -197,6 +197,9 @@ server.listen(0, '127.0.0.1', async () => {
     const crownRest = await page.evaluate(() => ({ bezel: getComputedStyle(document.querySelector('.machine-gem-rush .frame'), '::after').animationName, win: getComputedStyle(document.querySelector('.machine-gem-rush .hud-cell.win')).boxShadow }));
     check(crownRest.bezel === 'gr-bezel-crown', `a crown line win tints the window bezel (animation: ${crownRest.bezel})`);
     check(crownRest.win.includes('200, 150, 255'), 'a crown line win gives the WIN counter a violet glow');
+    // the amount of each line win sits on its middle cell (video target 3)
+    const winTags = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => e.textContent || ''));
+    check(winTags.length > 0 && winTags.every((x) => /\d/.test(x)), `a crown line win tags its amount on the middle cell (${winTags.join(', ') || 'no tags'})`);
 
     // 2f. the star scatter: three stars across the first three drums on the middle line pay anywhere, and the winning stars show the burst
     const starStops = await page.evaluate(async () => {
