@@ -837,6 +837,8 @@ server.listen(0, '127.0.0.1', async () => {
     });
     check(Array.isArray(scatterStops), `a stop set exists where only the scatter pays (${JSON.stringify(scatterStops)})`);
     if (Array.isArray(scatterStops)) {
+      // the button must be enabled, or the click is ignored and an earlier win's coins and wash are read instead (round-forty-seven)
+      await page.waitForFunction(() => { const b = document.querySelector('.btn-spin'); return !!b && !b.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''); }, null, { timeout: 15000 }).catch(() => {});
       await page.evaluate((stops) => {
         const queue = [...stops];
         const orig = crypto.getRandomValues.bind(crypto);
@@ -844,12 +846,14 @@ server.listen(0, '127.0.0.1', async () => {
         document.querySelector('.btn-spin')?.click();
       }, scatterStops);
       // QA (round-forty-five): the reels that land stars take the teal sweep, read as they land
-      const starLandN = await page.waitForFunction(() => { const n = document.querySelectorAll('.machine-gem-rush .reel.star-land').length; if (n) window.__starLandN = n; return n > 0; }, null, { timeout: 10000 }).then(() => page.evaluate(() => window.__starLandN)).catch(() => 0);
-      check(starLandN >= 1, `the reels that land a star take the teal sweep (${starLandN} reels)`);
-      await page.waitForFunction(() => document.querySelectorAll('.machine-gem-rush .win-tag').length >= 1, null, { timeout: 10000 }).catch(() => {});
-      // OC and OH (round-forty-four): read the flying coins and the reel's wash as the win lands
+      // PL (round-forty-seven PL): every stopped star reel sweeps teal; the largest count seen while the reels land is kept, since each reel's class lasts 360 ms
+      const starLandN = await page.waitForFunction(() => { const n = document.querySelectorAll('.machine-gem-rush .reel.star-land').length; window.__starLandN = Math.max(window.__starLandN || 0, n); return window.__starLandN >= 2; }, null, { timeout: 8000 }).then(() => page.evaluate(() => window.__starLandN)).catch(() => page.evaluate(() => window.__starLandN || 0));
+      check(starLandN >= 2, `the reels that land stars all take the teal sweep (${starLandN} reels at most at once, of three that land stars)`);
+      await page.waitForFunction(() => !!document.querySelector('.machine-gem-rush .win-tag.scatter'), null, { timeout: 10000 }).catch(() => {});
+      // OC and OH are read first: the coins fly for about a second, and the landing wait below runs longer
       const starCoinsOC = await page.$$eval('.gr-coin.star', (els) => els.length);
       const washOH = await page.$eval('.machine-gem-rush .reels', (e) => e.style.getPropertyValue('--wash')).catch(() => '');
+      // OC and OH (round-forty-four): the flying coins and the reel's wash, read as this win's own star tag appears
       // OE (round-forty-four OE): the WIN counter glows teal on a win of stars alone
       const winGlowOE = await page.$eval('.machine-gem-rush .cabinet.star-win .hud-cell.win', (e) => getComputedStyle(e).boxShadow).catch(() => '');
       check(winGlowOE.includes('120, 240, 255'), `a win of stars alone glows the WIN counter teal (box-shadow: ${winGlowOE})`);
@@ -905,6 +909,9 @@ server.listen(0, '127.0.0.1', async () => {
       // OM (round-forty-four OM): the 3D WIN counter glows teal on a win of stars alone
       const winGlow3d = await page.$eval('.machine-gem-rush .cabinet.star-win:not(.crown-win) .hud-cell.win', (e) => getComputedStyle(e).boxShadow).catch(() => '');
       check(winGlow3d.includes('120, 240, 255'), `Gem Rush 3D's WIN counter glows teal on a win of stars alone (box-shadow: ${winGlow3d})`);
+      // PH (round-forty-seven PH): the crystal backdrop of a win of stars alone is teal
+      const stagePH = await page.$eval('.stage.machine-gem-rush', (e) => getComputedStyle(e, '::before').filter).catch(() => '');
+      check(stagePH.includes('hue-rotate(150deg)'), `the crystal backdrop of a win of stars alone is teal (filter: ${stagePH})`);
       // PG (round-forty-six PG): the 3D bulb ring of a win of stars alone is teal too
       const ringPG = await page.$eval('.machine-gem-rush .cabinet.star-win .frame', (e) => getComputedStyle(e, '::before').filter).catch(() => '');
       check(ringPG.includes('hue-rotate(150deg)'), `Gem Rush 3D's bulb ring of a win of stars alone is teal (filter: ${ringPG})`);
@@ -1303,6 +1310,9 @@ server.listen(0, '127.0.0.1', async () => {
       // PA (round-forty-five PA): the TAP TO CONTINUE pill of a star-only card is teal
       const pillPA = await page.$eval('.bw.star-card .bw-amount', (e) => getComputedStyle(e, '::after').boxShadow).catch(() => '');
       check(pillPA.includes('120, 240, 255'), `the TAP TO CONTINUE pill of a star-only card is teal (box-shadow: ${pillPA.slice(0, 90)})`);
+      // PK (round-forty-seven PK): the bezel flash of a five-star win is teal
+      const bezelPK = await page.$eval('.machine-gem-rush .cabinet.star-win.big-win .frame', (e) => getComputedStyle(e, '::after').animationName).catch(() => 'none');
+      check(bezelPK === 'gr-bezel-star', `a five-star win's bezel flashes teal (animation: ${bezelPK})`);
       // PD (round-forty-six PD): the bulb ring of a win of stars alone is teal (the frame's ::before is an SVG, so a hue filter tints the bulbs only)
       const ringPD = await page.$eval('.machine-gem-rush .cabinet.star-win .frame', (e) => getComputedStyle(e, '::before').filter).catch(() => '');
       check(ringPD.includes('hue-rotate(150deg)'), `the bulb ring of a win of stars alone is teal (filter: ${ringPD})`);
@@ -1433,9 +1443,28 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForTimeout(1200);
       const washOL = await page.$eval('.machine-gem-rush .reels', (e) => e.style.getPropertyValue('--wash')).catch(() => '');
       const starTagOL = await page.$$eval('.machine-gem-rush .win-tag.scatter', (els) => els.length);
-      check(washOL === '200, 150, 255', `the reel washes the crown's violet when a crown line and stars pay together (--wash: ${washOL})`);
+      // the wash takes the colour of the largest line win, which is not always the crown (a grape line can pay more): the expected colour comes from the same stop set
+      const expectedWash = await page.evaluate(async (stops) => {
+        const m = await import('/js/games/slots-math.js');
+        const { WIN_WASH } = await import('/js/games/slots.js');
+        const { wins } = m.evaluate(m.gridAt(stops), 10, m.GEM_PAYTABLE, m.GEM_SCATTER_PAY);
+        const top = wins.filter((w) => w.type === 'line').sort((a, b) => b.amount - a.amount)[0];
+        return WIN_WASH[top?.symbol] ?? null;
+      }, crownStar);
+      check(!!expectedWash && washOL === expectedWash, `the reel washes the largest line win's colour when a crown line and stars pay together (--wash: ${washOL}; expected ${expectedWash})`);
       check(starTagOL >= 1, `the star tag stays teal beside the crown wash (${starTagOL} star tags)`);
     }
+    // PI (round-forty-seven PI): the sparks of a win of stars alone are teal (the burst's spark, in the star-win cabinet)
+    const sparkPI = await page.evaluate(() => {
+      const root = document.createElement('div'); root.className = 'machine-gem-rush'; root.style.cssText = 'position:fixed;left:0;top:0'; document.body.append(root);
+      const cab = document.createElement('div'); cab.className = 'cabinet star-win'; root.append(cab);
+      const layer = document.createElement('div'); layer.className = 'fx-layer'; cab.append(layer);
+      const sp = document.createElement('span'); sp.className = 'spark'; layer.append(sp);
+      const bg = getComputedStyle(sp).backgroundImage;
+      root.remove();
+      return bg;
+    });
+    check(sparkPI.includes('120, 240, 255'), `a win of stars alone's sparks are teal (${sparkPI.slice(0, 70)})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);

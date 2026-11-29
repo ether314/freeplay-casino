@@ -161,6 +161,9 @@
 .machine-gem-rush .cabinet.crown-win .plaque { box-shadow: 0 0 0 3px #3a2200, 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 26px rgba(200, 150, 255, 0.4); animation: gr-halo-crown 0.8s ease-in-out 3; }
 /* the crown wild's win on the bezel and the WIN counter: the bezel takes the violet tint, the WIN cell a violet glow (.crown-win) */
 .machine-gem-rush .cabinet.crown-win .frame::after { animation: gr-bezel-crown 0.8s ease-in-out 3; }
+/* the bezel flash of a win of stars alone is teal (art lane, round-forty-seven PK): its own keyframes, since the gold flash animates the filter itself */
+.machine-gem-rush .cabinet.star-win.big-win .frame::after { animation: gr-bezel-star 0.5s ease-in-out 4; }
+@keyframes gr-bezel-star { 0%, 100% { filter: none; } 50% { filter: brightness(1.6) drop-shadow(0 0 10px rgba(120, 240, 255, 0.9)); } }
 /* the WIN counter flares once when the last coin lands (.landed, set by flyCoins in slots.js) */
 .machine-gem-rush .hud-cell.landed { animation: gr-land 0.6s ease-out; }
 @keyframes gr-land {
