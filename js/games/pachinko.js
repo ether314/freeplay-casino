@@ -290,9 +290,9 @@ export function mount(root) {
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Pachinko' }), h('span', { class: 'muted small', text: 'Free play · no tokens' })),
       h('div', { class: 'gs-hud' }, h('div', { class: 'gs-stat' }, h('span', { class: 'label', text: 'BALLS LANDED' }), countEl), inFlight),
       h('div', { class: 'gs-screen' }, canvas),
+      h('div', { class: 'gs-actions' }, dropBtn, resetBtn),
       bins,
       message,
-      h('div', { class: 'gs-actions' }, dropBtn, resetBtn),
       h('p', { class: 'hint', text: 'Tap the board to drop a ball where you want it. Each ball bounces through the pins into a bin, and the bins show how often each one is hit. Nothing here uses tokens or pays out.' }),
     ),
   );
