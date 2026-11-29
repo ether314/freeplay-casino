@@ -650,6 +650,11 @@ QC. A SUPERB win's card holds on screen longer than a MEGA win's (the banner clo
 QD. The win count on the WIN figure reads the SUPERB amount in full at 320 px (the figure's own width). Check: the WIN cell captured at 320 px after a five-crown win.
 QE. The tier's title sound differs from BIG and MEGA (the feel lane's audio). Note only, not started: a sound is the feel lane's to add, with a person to listen.
 
+### Vision (round twenty-three, 2026-11-29; round twenty-two is closed: QA done, QB and QD checked, QC and QE are notes for the owner and the feel lane)
+RB. DONE 2026-11-29: an achievement toast covered the SPIN button on the Gem Rush screen at 390 px (measured: 66 px of overlap, for 2.7 s). On the Gem Rush screen the toasts sit under the header instead (`body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; }`, `css/scene.css`; the toast has pointer-events none, so nothing is blocked). Checks: measured with a toast shown (no overlap with SPIN); `gem-rush-machine.cjs` section 10 (a toast does not cover SPIN); the capture at 390 px read by eye.
+RC. The toast wraps to two lines at 390 px for the achievement text ('(+10 XP)' falls to a second line). Check: the toast captured at 390 px; a wrap that leaves a single word alone is a finding. Note only: the text is the features lane's copy.
+RD. The toast's top placement on the Gem Rush screen sits over the 'Your numbers' bar for its 2.7 s (a brief cover of a header control; pointer-events none). Check: the header control stays usable (the toast does not block the tap, measured by `elementFromPoint` on 'Your numbers'). Note only until checked.
+
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.
 
