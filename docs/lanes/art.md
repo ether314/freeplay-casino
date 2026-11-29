@@ -16,9 +16,8 @@ pass. That is a floor, not a finish line. The lane keeps going from the standing
 
 ## Open queue (the standing queue)
 
-- [ ] Contact shadows (promoted from the Vision list, 2026-11-29): a soft shadow under each gem on the reel velvet, baked into the 288 px sprites. Check: `reel-sharp.cjs`, a fingerprint review of the Gem Rush routes.
-- [ ] A coin pile that grows with the session's wins (promoted from the Vision list, 2026-11-29): three pile pictures; a hook in `js/games/slots.js`). Check: a win sequence in the machine check shows the pile step up.
-
+- [x] (dropped 2026-11-29, premise checked: the reel symbols already cast a shadow, `.machine-gem-rush .strip img { filter: drop-shadow(0 7px 5px rgba(0,0,0,0.5)) }` in `css/scene.css`, so each gem sits on the velvet. A baked shadow would double it.)
+- [ ] A coin pile sized by the win (promoted 2026-11-29): the pile on a big win is one picture (`gemrush-pile.py`, shown in the WIN cell's corner). Make three piles, small, medium and large, from the same script, and choose the size by the win's multiple of the bet: under 30x the small one, under 100x the medium, from 100x the large (the big-win banner already says MEGA at 30x; keep the piles to that rule). Check: `gem-rush-machine.cjs` forces a win of each size and reads the pile's background; the pile is sharp at 3x (`check-sharpness.cjs --dpr=3 slots`); the layout audit and the contrast check on `slots` are clean; `unused-assets.cjs` 0 unmentioned.
 - [x] (done 2026-11-29, Vision item 2, spinning coins: `tools/assets/gemrush-coin-spin.py` renders the win coin at eight Y-turns, 45 degrees apart (frame 2 is edge-on; frame 4 matches frame 0, the coin is symmetric), packed into `assets/machine/coin-spin.webp` (2048 x 256, eight 256 px frames). `js/games/slots.js` `flyCoins` steps the strip through once during the flight (`steps(7, end)`); reduced motion keeps frame 0. `tools/playtest/gem-rush-machine.cjs` now checks the strip (its old check read the coin's `src`, which the flight no longer has) and passes all its checks. `unused-assets.cjs` 0 unmentioned. Logged in `docs/lanes/cross-lane.md`.)
 
 Each run takes the first open item, ships it with its check, and ticks it here. Keep at least three open items: when
