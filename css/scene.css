@@ -773,3 +773,5 @@ body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: b
 .bw .bw-sub { font: 800 14px/1.2 var(--display, system-ui); letter-spacing: 0.2em; text-transform: uppercase; color: #ffe27a; margin-top: 6px; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
 /* a win of stars alone glows the WIN counter teal, as a crown win glows it violet; a crown win that also pays keeps the violet (art lane, round-forty-four OE) */
 .machine-gem-rush .cabinet.star-win:not(.crown-win) .hud-cell.win { box-shadow: 0 0 22px rgba(120, 240, 255, 0.6); border-radius: 16px; }
+/* a win of stars alone sets its win line in the star's teal (art lane, round-forty-four OR) */
+.machine-gem-rush .win-lines.star { color: #78f0ff; }
