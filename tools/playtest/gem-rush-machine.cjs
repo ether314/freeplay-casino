@@ -345,17 +345,30 @@ server.listen(0, '127.0.0.1', async () => {
     // 7. the TOTAL BET cell has a thin gold rim (an inset line on its ::after), inside its own box
     const betRim = await page.$eval('.machine-gem-rush .hud-cell.bet', (x) => getComputedStyle(x, '::after').boxShadow).catch(() => 'none');
     check(betRim.includes('inset') && betRim.includes('255, 214, 90'), 'the TOTAL BET cell has a gold rim');
+    // the rim breathes while Auto spins runs, and stops under reduced motion (Vision item 5)
+    await page.evaluate(() => document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.add('auto-on'));
+    await page.waitForTimeout(120);
+    const rimLive = await page.$eval('.machine-gem-rush .hud-cell.bet', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');
+    check(rimLive === 'gr-rim-live', `the TOTAL BET rim breathes while Auto spins runs (animation: ${rimLive})`);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForTimeout(120);
+    const rimStill = await page.$eval('.machine-gem-rush .hud-cell.bet', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');
+    check(rimStill === 'none', 'reduced motion keeps the TOTAL BET rim still');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.evaluate(() => document.querySelector('.stage.machine-gem-rush .cabinet')?.classList.remove('auto-on'));
 
     // 8. the big-win card's winged crest: a Gem Rush banner (tagged .gem-tier by js/games/slots.js) shows the crest above its title
     await page.evaluate(() => {
       const el = document.createElement('div');
       el.className = 'bw gem-tier';
-      el.innerHTML = '<div class="bw-rays"></div><div class="bw-glow"></div><div class="bw-inner"><div class="bw-title">MEGA WIN</div></div>';
+      el.innerHTML = '<div class="bw-rays"></div><div class="bw-glow"></div><div class="bw-inner"><div class="bw-title">MEGA WIN</div><div class="bw-amount">₿80.00</div></div>';
       document.body.append(el);
     });
     await page.waitForTimeout(150);
     const crestBg = await page.$eval('.bw.gem-tier .bw-inner', (x) => getComputedStyle(x, '::after').backgroundImage).catch(() => 'none');
     check(crestBg.includes('crest-gem.webp'), 'the Gem Rush big-win card shows the winged crest');
+    const tapLine = await page.$eval('.bw.gem-tier .bw-amount', (x) => getComputedStyle(x, '::after').content).catch(() => 'none');
+    check(/TAP TO CONTINUE/.test(tapLine), 'the Gem Rush big-win card says it can be tapped away');
     await page.evaluate(() => document.querySelectorAll('.bw.gem-tier').forEach((el) => el.remove()));
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
