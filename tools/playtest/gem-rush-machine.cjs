@@ -1173,11 +1173,13 @@ server.listen(0, '127.0.0.1', async () => {
       const badge = fxLayer.querySelector('.win-tag-x');
       const wr = wrap.getBoundingClientRect();
       const br = badge ? badge.getBoundingClientRect() : null;
-      const out = { bg: badge ? getComputedStyle(badge).backgroundColor : null, text: badge?.textContent || null, inside: !!br && br.left >= wr.left && br.right <= wr.right, badge: br ? [Math.round(br.left - wr.left), Math.round(br.right - wr.left)] : null, wrap: [0, Math.round(wr.width)] };
+      const out = { anim: badge ? getComputedStyle(badge).animationName : null, bg: badge ? getComputedStyle(badge).backgroundColor : null, text: badge?.textContent || null, inside: !!br && br.left >= wr.left && br.right <= wr.right, badge: br ? [Math.round(br.left - wr.left), Math.round(br.right - wr.left)] : null, wrap: [0, Math.round(wr.width)] };
       root.remove();
       return out;
     });
     check(badgeUnit.text === '★4', `a star win of four shows a ★4 badge (${badgeUnit.text})`);
+    // JE (round-forty item JE): the star badge pops as the ×N badge does
+    check(badgeUnit.anim === 'gr-badge-pop', `the ★4 badge pops as the ×N badge does (animation: ${badgeUnit.anim})`);
     // IB (round-thirty-nine item IB): the star count takes the teal of a star tag
     check(badgeUnit.bg === 'rgb(120, 240, 255)', `the ★4 badge is teal, like a star tag (background ${badgeUnit.bg})`);
     check(badgeUnit.inside, `the ★4 badge on reel 4 stays inside the reel window (badge ${JSON.stringify(badgeUnit.badge)} of ${JSON.stringify(badgeUnit.wrap)})`);
@@ -1200,6 +1202,9 @@ server.listen(0, '127.0.0.1', async () => {
       return f;
     });
     check(hd.includes('brightness(0.8)'), `a ×N badge on a 3D cabinet that is not winning is muted (filter: ${hd})`);
+    // JD (round-forty item JD): the win line under the reels is a polite status, so a screen reader hears what paid
+    const winLineRole = await page.$eval('.machine-gem-rush .win-lines', (e) => `${e.getAttribute('role')}/${e.getAttribute('aria-live')}`).catch(() => null);
+    check(winLineRole === 'status/polite', `the win line under the reels is a polite status (${winLineRole})`);
     // IE (round-thirty-nine item IE): a five-star win's card says "5 Stars" under its title (the stop set is searched: five stars, and nothing else pays)
     const fiveStars = await page.evaluate(async () => {
       const m = await import('/js/games/slots-math.js');

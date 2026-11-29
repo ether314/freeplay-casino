@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/games/slotkit.js` (the win line under the reels, `.win-lines`, is a polite status: `role="status"`, `aria-live="polite"`) | round-forty item JD (no blocked item) | see `git log -- js/games/slotkit.js`
 2026-11-29 | art | `js/games/slots.js` (labelWins takes the `quiet` flag) and `js/games/slotkit.js` and `js/games/gem3d.js` (each tag has an aria-label: "Line win", "Star win" or "Quiet win", with its amount; the ×N badge says how many wins it counts) | round-forty items JA to JC (no blocked item) | see `git log -- js/games/slotkit.js`
 2026-11-29 | art | `js/fx.js` (`winBanner` takes an optional subtitle, `sub`, drawn under the title as `.bw-sub`; only a win of stars alone passes one, "5 Stars") | round-thirty-nine item IE (no blocked item) | see `git log -- js/fx.js`
 2026-11-29 | art | `js/games/slots.js` and `js/games/gem3d.js` (a win of stars alone passes its count to the card, `starSub` and inline) and `css/scene.css` (`.bw .bw-sub`) | round-thirty-nine item IE (no blocked item) | see `git log -- js/games/slots.js`

@@ -66,7 +66,8 @@ export function buildStage({ title, tagline, theme = 'gem', bare = false, reelsE
   syncBalance();
   const unsub = store.subscribe(syncBalance);
 
-  const winLines = h('div', { class: 'win-lines', text: tagline });
+  // the win line is a polite status: a screen reader hears what paid (round-forty item JD)
+  const winLines = h('div', { class: 'win-lines', text: tagline, role: 'status', 'aria-live': 'polite' });
   const paylines = s('svg', { class: 'paylines', 'aria-hidden': 'true' });
   const fxLayer = h('div', { class: 'fx-layer' });
   const reelsWrap = h('div', { class: 'reels-wrap' }, reelsEl, paylines, fxLayer);
