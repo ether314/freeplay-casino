@@ -200,6 +200,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the amount of each line win sits on its middle cell (video target 3)
     const winTags = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => e.textContent || ''));
     check(winTags.length > 0 && winTags.every((x) => /\d/.test(x)), `a crown line win tags its amount on the middle cell (${winTags.join(', ') || 'no tags'})`);
+    // the reel window washes in the crown's colour on a line win, and fades back (video target: Vision item 3)
+    const washing = await page.$eval('.machine-gem-rush .reels', (x) => ({ on: x.classList.contains('wash'), shadow: getComputedStyle(x).boxShadow }));
+    check(washing.on && washing.shadow.includes('200, 150, 255'), 'a crown line win washes the reel window in the crown colour');
 
     // 2f. the star scatter: three stars across the first three drums on the middle line pay anywhere, and the winning stars show the burst
     const starStops = await page.evaluate(async () => {

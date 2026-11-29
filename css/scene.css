@@ -572,6 +572,12 @@ html .hl-calls { margin-top: 12px; }
 .machine-gem-rush .win-tag { position: absolute; transform: translate(-50%, -50%); padding: 2px 7px; border-radius: 999px; background: rgba(20, 6, 40, 0.9); box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.75), 0 2px 6px rgba(0, 0, 0, 0.5); color: #ffe27a; font: 800 12px/1.2 var(--display, system-ui); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; z-index: 3; animation: gr-tag-in 0.35s cubic-bezier(.2, .9, .3, 1.2) both; }
 @keyframes gr-tag-in { from { opacity: 0; transform: translate(-50%, -30%) scale(0.8); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .win-tag { animation: none; } }
+/* the reel window's win wash (art lane, Vision item 3): on a line win the window takes an inset glow in the top win's colour (--wash, set by js/games/slots.js),
+   which fades back over two seconds. Reduced motion skips it. */
+@property --wash-a { syntax: '<number>'; inherits: true; initial-value: 0; }
+.machine-gem-rush .reels.wash { --wash: 255, 214, 90; --wash-a: 0.5; box-shadow: inset 0 0 60px 6px rgba(var(--wash), var(--wash-a)); animation: gr-wash 2s ease-out both; }
+@keyframes gr-wash { from { --wash-a: 0.5; } to { --wash-a: 0; } }
+@media (prefers-reduced-motion: reduce) { .machine-gem-rush .reels.wash { animation: none; box-shadow: none; } }
 /* the big-win card's winged crest (art lane, video target 1): on a Gem Rush win the banner is tagged .gem-tier (js/games/slots.js), and the crest rises above the title. Reduced motion shows it without the rise. */
 .bw.gem-tier .bw-inner::after { content: ''; position: absolute; left: 50%; top: 0; width: clamp(110px, 36vw, 170px); aspect-ratio: 1; transform: translate(-50%, -62%); background: url('../assets/machine/crest-gem.webp') center / contain no-repeat; filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); z-index: 2; pointer-events: none; animation: gr-crest-in 0.6s cubic-bezier(.2, .9, .3, 1.2) both; }
 @keyframes gr-crest-in { from { opacity: 0; transform: translate(-50%, -40%) scale(0.6); } to { opacity: 1; transform: translate(-50%, -62%) scale(1); } }
