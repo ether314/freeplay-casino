@@ -1570,6 +1570,10 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.paytable.gem-paytable.gem-boost img', { timeout: 8000 }).catch(() => {});
     const haloUZ = await page.evaluate(() => { const i = document.querySelector('.paytable.gem-paytable.gem-boost img'); return i ? getComputedStyle(i).filter : null; });
     check(!!haloUZ && haloUZ.includes('255, 160, 90'), `Gem Rush Boost's Paytable gems have an amber halo (filter ${String(haloUZ).slice(0, 80)})`);
+    // VD (round-fifty-four item VD): the Boost Paytable's title glows copper once its entry animation has ended
+    await page.waitForTimeout(1300);
+    const titleVD = await page.evaluate(() => { const h = document.querySelector('.modal:has(.paytable.gem-paytable.gem-boost) h2'); if (!h) return null; const cs = getComputedStyle(h); return { anim: cs.animationName, filter: cs.filter }; });
+    check(!!titleVD && titleVD.anim === 'gr-title-light-boost' && titleVD.filter.includes('255, 160, 90'), `Gem Rush Boost's Paytable title glows copper (animation ${titleVD?.anim}; filter ${String(titleVD?.filter).slice(0, 60)})`);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
     // VA (round-fifty-four item VA): Boost's WIN heaps are copper, at each of the three sizes; a win of stars alone keeps its teal heap
@@ -1609,6 +1613,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.paytable.gem-paytable img', { timeout: 8000 }).catch(() => {});
     const haloBaseUZ = await page.evaluate(() => { const i = document.querySelector('.paytable.gem-paytable img'); return i ? { filter: getComputedStyle(i).filter, boost: !!document.querySelector('.paytable.gem-boost') } : null; });
     check(!!haloBaseUZ && haloBaseUZ.filter.includes('255, 226, 138') && !haloBaseUZ.boost, `the base Paytable's gems keep their gold halo (filter ${String(haloBaseUZ?.filter).slice(0, 80)})`);
+    await page.waitForTimeout(1300);
+    const titleBaseVD = await page.evaluate(() => { const h = document.querySelector('.modal:has(.paytable.gem-paytable) h2'); return h ? { anim: getComputedStyle(h).animationName, filter: getComputedStyle(h).filter } : null; });
+    check(!!titleBaseVD && titleBaseVD.anim === 'gr-title-light' && titleBaseVD.filter.includes('255, 226, 138'), `the base Paytable title keeps its gold glow (animation ${titleBaseVD?.anim}; filter ${String(titleBaseVD?.filter).slice(0, 60)})`);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
     const heapBaseVA = await page.evaluate(() => {
