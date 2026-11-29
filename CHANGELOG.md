@@ -1534,6 +1534,10 @@ Each reel now pulls back a little against its spin before it runs, blurs more wh
 
 The diamond on the Gem Rush reels is lit against a darker studio, so its facets flash light and dark like a cut stone, instead of reading as flat white glass. The stage's pulsing glow on phones uses the same crystal picture as the stage behind it, so the slots page loads about 70 KB less. The other gems and the rest of the screen are unchanged.
 
+## Art lane: Auto spins pulses gold while it runs, and the TOTAL BET cell has a gold rim
+
+While Auto spins is running, its button breathes with a slow gold ring, and the ring stops if the phone asks for reduced motion. The TOTAL BET cell on the Gem Rush screen has a thin gold rim inside its edge. Nothing moves or changes size.
+
 ## Feel lane
 
 ### Added

@@ -316,6 +316,10 @@ server.listen(0, '127.0.0.1', async () => {
     check(autoStill === 'none', 'reduced motion stops the Auto ring');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.evaluate(() => document.querySelector('.cabinet')?.classList.remove('auto-on'));
+
+    // 7. the TOTAL BET cell has a thin gold rim (an inset line on its ::after), inside its own box
+    const betRim = await page.$eval('.machine-gem-rush .hud-cell.bet', (x) => getComputedStyle(x, '::after').boxShadow).catch(() => 'none');
+    check(betRim.includes('inset') && betRim.includes('255, 214, 90'), 'the TOTAL BET cell has a gold rim');
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
