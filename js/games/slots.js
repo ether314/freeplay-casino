@@ -132,7 +132,8 @@ export function mount(root, ctx) {
   // the Auto spins note says what the machine keeps: Gem Rush pays back more than it takes (101%), so the note says so
   const keepLine = pay === GEM_PAYTABLE ? 'On average the machine pays back about ₿101 for every ₿100 you put through it.' : pay !== PAYTABLE ? 'On average the machine pays back about ₿102 for every ₿100 you put through it.' : undefined;
   const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx], keepLine });
-  const kit = buildStage({ theme: ctx.theme ?? 'gem', title, tagline: ctx.tagline ?? 'Match 3 or more from the left on any of 10 lines.', reelsEl: rl.reelsEl, winEl, betEl, spinBtn, bump: setBet, store, tools: controls.el });
+  // Boost's stage carries the class boost, for its own warm backdrop (round-forty-eight RA; css/scene.css)
+  const kit = buildStage({ theme: (ctx.theme ?? 'gem') + (title === 'GEM RUSH BOOST' ? ' boost' : ''), title, tagline: ctx.tagline ?? 'Match 3 or more from the left on any of 10 lines.', reelsEl: rl.reelsEl, winEl, betEl, spinBtn, bump: setBet, store, tools: controls.el });
   if (gemRush) {
     kit.stage.classList.add('machine-gem-rush');
     // the title is a picture now (tools/assets/gemrush-logo.py): the text is decoration, and the screen-reader heading (h1.sr) names the game

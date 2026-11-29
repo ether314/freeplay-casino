@@ -1465,6 +1465,17 @@ server.listen(0, '127.0.0.1', async () => {
       return bg;
     });
     check(sparkPI.includes('120, 240, 255'), `a win of stars alone's sparks are teal (${sparkPI.slice(0, 70)})`);
+    // RA (round-forty-eight RA): Gem Rush Boost's stage is warm; the base stage is not
+    await page.goto(base + '#/slotsboost', { waitUntil: 'load' });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
+    const stageRA = await page.evaluate(() => { const s = document.querySelector('.stage'); const cs = getComputedStyle(s); return { blend: cs.backgroundBlendMode, colour: cs.backgroundColor }; });
+    check(stageRA.blend.split(',').every((v) => v.trim() === 'overlay') && stageRA.colour === 'rgb(205, 105, 55)', `Gem Rush Boost's stage is warm (blend ${stageRA.blend}, colour ${stageRA.colour})`);
+    await page.goto(base + '#/slots', { waitUntil: 'load' });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
+    const stageBase = await page.evaluate(() => getComputedStyle(document.querySelector('.stage')).backgroundBlendMode);
+    check(stageBase !== 'overlay', `the base Gem Rush stage keeps its violet (blend ${stageBase})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
