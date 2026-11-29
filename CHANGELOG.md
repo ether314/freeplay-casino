@@ -1778,6 +1778,10 @@ In the Auto spins setup on Gem Rush, the paragraph about an infinite run has a g
 
 The crown's five-of-a-kind figure in the Gem Rush paytable is bold and gold, so the top prize is the first figure a reader sees.
 
+## Art lane: a spinning Gem Rush reel has a gold edge
+
+While the Gem Rush reels turn, each reel that is spinning has a thin gold edge, so the motion reads from the frame.
+
 ## Feel lane
 
 ### Added
