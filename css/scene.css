@@ -248,6 +248,9 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 /* The dice and coin family (art lane): 43 games draw their dice or coins and the one-line message inside `.ck-screen`, an unstyled container, so the pieces sat straight on the page. Give them the lobby tile's crimson velvet tray, in a gold-rimmed panel like the Mines and Keno boards.
    `.game .ck-screen` out-ranks chuckaluck.css, which loads later. The message under the dice is light text on a dark part of the picture, and the small labels (HOUSE, YOU) take the lighter muted colour the felts use and the picture sits under a 38% dark scrim: on the plain velvet they measured 2.1 to 4.3:1. */
 .game .ck-screen { --muted: #f1ecfc; --gold2: #fff0b4; padding: 20px 16px 18px; border-radius: 22px; background: linear-gradient(rgba(16, 4, 12, 0.38), rgba(16, 4, 12, 0.38)), url('../assets/bg-dice.svg') center / cover no-repeat, linear-gradient(180deg, #3a1030, #1e0818); border: 2px solid rgba(247, 201, 72, 0.4); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45); }
+/* The picture's inner gold rim (bg-dice.svg) ends about 26 px above the frame's bottom edge, and the one-line message sat across it (the Dice Duel
+   caption, found at 2x on 2026-11-29). The message gets its own dark plate, so the rim stops behind it and the text reads on a solid colour. */
+.game .ck-screen > .dice-message { background: rgba(16, 4, 12, 0.8); border-radius: 10px; padding: 3px 12px; }
 
 /* Gem Swap (art lane): a reef under the surface behind the gem board, and on its lobby tile. gemswap.css loads after this file and sets the board's own gradient, so `html .gw-board` (one more element
    than the game's rule) takes the picture, and the old gradient is kept as the fallback behind it. The tile uses `.art.art-gemswap`, which beats the game's `.art-gemswap`. */
