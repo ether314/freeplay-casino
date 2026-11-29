@@ -694,6 +694,8 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: lin
 .machine-gem-rush .pm-status.endless { position: relative; overflow: hidden; }
 .machine-gem-rush .pm-status.endless::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; background: linear-gradient(90deg, transparent, rgba(255, 226, 138, 0.28), transparent); animation: gr-endless-sweep 2.8s linear infinite; pointer-events: none; }
 @keyframes gr-endless-sweep { from { left: -40%; } to { left: 110%; } }
+/* after a win of stars alone (the cabinet's star-win, until the next spin) the endless status sweep is teal (art lane, round-forty-five OJ) */
+.machine-gem-rush .cabinet.star-win .pm-status.endless::after { background: linear-gradient(90deg, transparent, rgba(120, 240, 255, 0.3), transparent); }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .pm-status.endless::after { animation: none; display: none; } }
 /* while a run is on, its Stop button pulses a slow red ring, so the way out reads as the control to use (art lane, round-thirteen item GC); reduced motion stops the pulse */
 @keyframes gr-stop-ring { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 111, 126, 0); } 50% { box-shadow: 0 0 0 5px rgba(255, 111, 126, 0.45); } }

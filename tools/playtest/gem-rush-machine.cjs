@@ -1374,6 +1374,16 @@ server.listen(0, '127.0.0.1', async () => {
       return bg;
     });
     check(landTeal.includes('190, 250, 255'), `a reel that lands a star sweeps teal (${landTeal.slice(0, 80)})`);
+    // OJ (round-forty-five OJ): the endless status sweep is teal after a win of stars alone (the cabinet's star-win class)
+    const sweepOJ = await page.evaluate(() => {
+      const root = document.createElement('div'); root.className = 'machine-gem-rush'; root.style.cssText = 'position:fixed;left:0;top:0'; document.body.append(root);
+      const cab = document.createElement('div'); cab.className = 'cabinet star-win'; root.append(cab);
+      const st = document.createElement('div'); st.className = 'pm-status endless'; cab.append(st);
+      const bg = getComputedStyle(st, '::after').backgroundImage;
+      root.remove();
+      return bg;
+    });
+    check(sweepOJ.includes('120, 240, 255'), `after a win of stars alone the endless status sweep is teal (${sweepOJ.slice(0, 80)})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
