@@ -287,7 +287,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         const key = reel * 3 + row;
         const k = usedCells.get(key) ?? 0;
         usedCells.set(key, k + 1);
-        const tag = h('span', { class: 'win-tag', text: fmt(0) });
+        const tag = h('span', { class: w.type === 'scatter' ? 'win-tag scatter' : 'win-tag', text: fmt(0) }); // a scatter tag takes a teal rim (round-thirty-four item DE)
         tag.style.left = `${((v.x + 1) / 2) * sceneEl.clientWidth}px`;
         tag.style.top = `${((1 - v.y) / 2) * sceneEl.clientHeight + (row === 2 ? -k : k) * 16}px`;
         sceneEl.append(tag);

@@ -7,6 +7,8 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/games/slotkit.js` and `js/games/gem3d.js` (a scatter win's tag takes the class `win-tag scatter`, so it has a teal rim) | round-thirty-four item DE (no blocked item) | see `git log -- js/games/slotkit.js`
+2026-11-29 | art | `css/scene.css` (a scatter win's tag has a teal rim: `.machine-gem-rush .win-tag.scatter`) | round-thirty-four item DE (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/games/gem3d.js` (showWins3d tags scatter wins on their middle star, quiet wins too, and bottom-row tags stack up: the 3D tag block is no longer inside `if (!quiet)`) | round-thirty-three items CA, CC and CE (no blocked item) | see `git log -- js/games/gem3d.js`
 2026-11-29 | art | `js/games/slotkit.js` (`labelWins`: a tag on the bottom row stacks up, so a third tag stays inside the reel window) | round-thirty-three item CC (no blocked item) | see `git log -- js/games/slotkit.js`
 2026-11-29 | art | `css/scene.css` (a quiet win's Gem Rush tag is muted with a filter: `.machine-gem-rush .cabinet:not(.winning) .win-tag`) | round-thirty-three item CD (no blocked item) | see `git log -- css/scene.css`

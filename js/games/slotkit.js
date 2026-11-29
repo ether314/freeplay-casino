@@ -157,7 +157,7 @@ export function labelWins(kit, rl, wins, money) {
     const k = used.get(key) ?? 0;
     used.set(key, k + 1);
     // the amount counts up from zero in 0.4 s under motion (round-twenty-nine item YD); reduced motion shows it at once, as countUp does
-    const tag = h('span', { class: 'win-tag', text: money(0) });
+    const tag = h('span', { class: w.type === 'scatter' ? 'win-tag scatter' : 'win-tag', text: money(0) }); // a scatter tag takes a teal rim (round-thirty-four item DE)
     countUp(tag, w.amount, 400);
     tag.style.left = `${x}px`;
     // tags on one cell stack down, or up on the bottom row, so a third tag stays inside the reel window (round-thirty-three item CC)
