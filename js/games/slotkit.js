@@ -160,7 +160,8 @@ export function labelWins(kit, rl, wins, money) {
     const tag = h('span', { class: 'win-tag', text: money(0) });
     countUp(tag, w.amount, 400);
     tag.style.left = `${x}px`;
-    tag.style.top = `${y0 + k * 16}px`;
+    // tags on one cell stack down, or up on the bottom row, so a third tag stays inside the reel window (round-thirty-three item CC)
+    tag.style.top = `${y0 + (row === 2 ? -k : k) * 16}px`;
     kit.fxLayer.append(tag);
   }
 }

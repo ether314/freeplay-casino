@@ -276,24 +276,23 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
         if (wins.some((w) => w.type === 'line' && w.symbol === 'crown')) kit.cabinet.classList.add('crown-win');
         sfx(wins.every((w) => w.type === 'scatter') ? 'chime' : wins.some((w) => w.type === 'line' && w.symbol === 'crown') ? 'bonus' : 'win', wins.length);
       }
-      // the amount of each line win on its middle cell, as the flat machine's gold tag (round-thirty item ZE): the cell is projected to the screen, and tags on one cell stack downward
-      if (!quiet) {
-        camera.updateMatrixWorld();
-        const usedCells = new Map();
-        for (const w of wins) {
-          if (w.type !== 'line' || !w.cells?.length) continue;
-          const [reel, row] = w.cells[Math.floor((w.cells.length - 1) / 2)];
-          const v = new THREE.Vector3((reel - 2) * PITCH, rowY(row), FRONT_Z + 0.2).project(camera);
-          const key = reel * 3 + row;
-          const k = usedCells.get(key) ?? 0;
-          usedCells.set(key, k + 1);
-          const tag = h('span', { class: 'win-tag', text: fmt(0) });
-          tag.style.left = `${((v.x + 1) / 2) * sceneEl.clientWidth}px`;
-          tag.style.top = `${((1 - v.y) / 2) * sceneEl.clientHeight + k * 16}px`;
-          sceneEl.append(tag);
-          winTags.push(tag);
-          countUp(tag, w.amount, 400);
-        }
+      // the amount of each line win on its middle cell, as the flat machine's gold tag (round-thirty item ZE; a quiet win too, round-thirty-two item CE): the cell is projected to the screen, and tags on one cell stack down, or up on the bottom row (round-thirty-three item CC)
+      camera.updateMatrixWorld();
+      const usedCells = new Map();
+      for (const w of wins) {
+        // a scatter win is tagged on its middle star, as on the flat machine (round-thirty-three item CA)
+        if ((w.type !== 'line' && w.type !== 'scatter') || !w.cells?.length) continue;
+        const [reel, row] = w.cells[Math.floor((w.cells.length - 1) / 2)];
+        const v = new THREE.Vector3((reel - 2) * PITCH, rowY(row), FRONT_Z + 0.2).project(camera);
+        const key = reel * 3 + row;
+        const k = usedCells.get(key) ?? 0;
+        usedCells.set(key, k + 1);
+        const tag = h('span', { class: 'win-tag', text: fmt(0) });
+        tag.style.left = `${((v.x + 1) / 2) * sceneEl.clientWidth}px`;
+        tag.style.top = `${((1 - v.y) / 2) * sceneEl.clientHeight + (row === 2 ? -k : k) * 16}px`;
+        sceneEl.append(tag);
+        winTags.push(tag);
+        countUp(tag, w.amount, 400);
       }
       // a crown line win's glow is violet, as the flat machine's bezel and WIN cell are (round-thirty-one item AE); other wins keep the gold glow
       const glowColour = wins.some((x) => x.type === 'line' && x.symbol === 'crown') ? 0xc896ff : 0xffe9a0;
