@@ -1664,6 +1664,10 @@ The note on the Gem Rush paytable about the star, which pays anywhere, sits besi
 
 On Gem Rush, the WIN amount keeps a warm gold glow for as long as the win stands on the reels, and clears with the next spin.
 
+## Art lane: the Gem Rush title plate has a fine gold edge on desktop
+
+On a wide screen, the GEM RUSH title plate has a fine gold outline round its edge. Phones are unchanged.
+
 ## Feel lane
 
 ### Added

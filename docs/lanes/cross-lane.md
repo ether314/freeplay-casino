@@ -19,6 +19,8 @@ Format: `date | lane | files | item unblocked | commit`
 
 2026-11-29 | art | `css/scene.css` (one rule: `.bw.gem-tier .bw-amount::after`, the 'TAP TO CONTINUE' plate on the Gem Rush card only) | Vision item 4, the tap line (no blocked item) | see `git log -- css/scene.css`
 
+2026-11-29 | art | `css/scene.css` (round seven, item AE: the title plate has a fine gold outline on desktop) | round-seven item AE (no blocked item) | see `git log -- css/scene.css`
+
 2026-11-29 | art | `css/scene.css` (round seven, item AD: the WIN figure stays brighter while a win stands) | round-seven item AD (no blocked item) | see `git log -- css/scene.css`
 
 2026-11-29 | art | `css/scene.css` (round seven, item AC: the Paytable's star note has a gold left rule) | round-seven item AC (no blocked item) | see `git log -- css/scene.css`

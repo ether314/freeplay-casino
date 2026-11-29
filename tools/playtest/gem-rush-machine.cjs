@@ -419,6 +419,12 @@ server.listen(0, '127.0.0.1', async () => {
     // the Paytable's star note sits under a gold left rule (round-seven item AC)
     const starRule = await page.$$eval('.modal .paytable.gem-paytable > p', (ps) => { const p = ps.find((x) => /Star pays anywhere/.test(x.textContent)); return p ? getComputedStyle(p).borderLeftWidth : 'none'; });
     check(starRule === '3px', `the Paytable's star note has a gold left rule (${starRule})`);
+    // the title plate has a fine gold edge on desktop (round-seven item AE): measure at 1280 px, then back to the phone width
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.waitForTimeout(200);
+    const plateEdge = await page.$eval('.machine-gem-rush .plaque', (x) => getComputedStyle(x).outlineWidth).catch(() => 'none');
+    check(plateEdge === '1px', `the title plate has a fine gold edge on desktop (outline ${plateEdge})`);
+    await page.setViewportSize({ width: 390, height: 844 });
     // the Turbo bolt flickers while Turbo is on (round-five item P)
     const boltAnim = await page.evaluate(() => { const b = document.querySelector('.machine-gem-rush .pm-turbo'); if (!b) return 'none'; b.setAttribute('aria-pressed', 'true'); const n = getComputedStyle(b.querySelector('svg')).animationName; b.setAttribute('aria-pressed', 'false'); return n; });
     check(boltAnim === 'gr-bolt', `the Turbo bolt flickers while Turbo is on (animation: ${boltAnim})`);
