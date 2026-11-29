@@ -1505,6 +1505,9 @@ server.listen(0, '127.0.0.1', async () => {
     check(shimmerBQ === 'gr-tile-shimmer-boost' && bqF1 !== bqF2, `Gem Rush Boost's lobby tile shimmers (animation ${shimmerBQ}; its filter moves between two reads: ${bqF1 !== bqF2})`);
     await lobbyPage.emulateMedia({ reducedMotion: 'reduce' });
     const bqStill = await lobbyPage.evaluate(() => { const cs = getComputedStyle(document.querySelector('.art-boost img[src*="tile-gem-rush"]')); return { a: cs.animationName, f: cs.filter }; });
+    // PX (round-sixty-one item PX): the Boost tile's ENTER pill is copper; the base tile's keeps its brass
+    const pillPX = await lobbyPage.evaluate(() => { const p = document.querySelector('.tile:has(.art-boost) .tile-play'); const q = document.querySelector('.tile:not(:has(.art-boost)) .tile-play'); return { boost: p ? getComputedStyle(p).backgroundImage : null, base: q ? getComputedStyle(q).backgroundImage : null }; });
+    check(!!pillPX.boost && pillPX.boost.includes('rgb(255, 217, 176)') && !!pillPX.base && !pillPX.base.includes('rgb(255, 217, 176)'), `Gem Rush Boost's ENTER pill is copper, and the other tiles' keep their brass (boost ${String(pillPX.boost).slice(0, 50)}; base ${String(pillPX.base).slice(0, 50)})`);
     await lobbyPage.emulateMedia({ reducedMotion: 'no-preference' });
     check(bqStill.a === 'none' && bqStill.f.includes('hue-rotate(-12deg)'), `under reduced motion Boost's lobby tile holds still with its hue turn (animation ${bqStill.a}; filter ${bqStill.f.slice(0, 40)})`);
     // QZ (round-fifty-two item QZ): the BOOSTED badge on Gem Rush's Boost tile is bronze; another tile's badge keeps its gold rim
@@ -1672,6 +1675,9 @@ server.listen(0, '127.0.0.1', async () => {
     // PR (round-fifty-nine item PR): a rare glint crosses the middle gem of the middle reel every nine seconds while idle; reduced motion stops it
     const glintPR = await page.evaluate(() => { const i = document.querySelector('.stage.machine-gem-rush.boost .reels .reel:nth-child(3) .strip img:nth-child(3)'); return i ? [getComputedStyle(i).animationName, getComputedStyle(i).animationDuration] : null; });
     check(!!glintPR && glintPR[0] === 'gr-idle-glint' && glintPR[1] === '9s', `a rare glint crosses the middle gem every nine seconds (animation ${glintPR?.join(' ')})`);
+    // PW (round-sixty-one item PW): Boost's bottom lamp row is copper (a hue turn on the same lamps)
+    const lampPW = await page.evaluate(() => { const r = document.querySelector('.stage.machine-gem-rush.boost .reels'); return r ? getComputedStyle(r, '::after').filter : null; });
+    check(!!lampPW && lampPW.includes('hue-rotate(-18deg)'), `Gem Rush Boost's bottom lamp row is copper (filter ${String(lampPW).slice(0, 60)})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -1749,6 +1755,8 @@ server.listen(0, '127.0.0.1', async () => {
     const glintCalm = await page.evaluate(() => { const i = document.querySelector('.stage.machine-gem-rush .reels .reel:nth-child(3) .strip img:nth-child(3)'); return i ? getComputedStyle(i).animationName : null; });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     check(glintCalm === 'none', `under reduced motion the idle glint is still (animation ${glintCalm})`);
+    const lampBasePW = await page.evaluate(() => { const r = document.querySelector('.stage.machine-gem-rush .reels'); return r ? getComputedStyle(r, '::after').filter : null; });
+    check(lampBasePW === 'none', `the base bottom lamp row keeps its gold (filter ${lampBasePW})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);

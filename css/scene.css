@@ -847,6 +847,8 @@ body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: b
 /* the reel window's bottom lamp row (art lane, 2026-11-29): the top lamp picture, flipped, along the bottom edge, so the reels are lit from both edges
    (tools/assets/gemrush-lightbar.py). The reels' ::after is free: the top bar is ::before. */
 .machine-gem-rush .reels::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: url('../assets/machine/lightbar.webp') center bottom / 100% 100% no-repeat; transform: scaleY(-1); z-index: 4; pointer-events: none; opacity: 0.9; }
+/* Boost's bottom lamp row is copper (art lane, round-sixty-one item PW): the same lamps (lightbar.webp, hue 40 degrees and full value) turned to copper with a hue filter. The row has no filter state of its own (the top bar's states are on ::before) */
+.stage.machine-gem-rush.boost .reels::after { filter: hue-rotate(-18deg) saturate(1.2); }
 /* while Auto spins runs, a soft glint travels along the top lamp bar, so the lamps seem to light in turn (art lane, Vision item 5); reduced motion keeps the lamps still */
 @keyframes gr-lamp-chase { from { background-position: 0 0, center top; } to { background-position: 100% 0, center top; } }
 .stage.machine-gem-rush .cabinet.auto-on .reels::before { background: linear-gradient(90deg, rgba(255, 236, 160, 0) 0%, rgba(255, 236, 160, 0.85) 50%, rgba(255, 236, 160, 0) 100%) 0 0 / 28% 100% no-repeat, url('../assets/machine/lightbar.webp') center top / 100% 100% no-repeat; animation: gr-lamp-chase 2.2s linear infinite; }
@@ -885,6 +887,8 @@ body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: b
 /* Gem Rush Boost's lobby tile is warm (art lane, round-forty-nine SA): the same picture with a warm turn; !important, since the tile's img has an inline filter for its drop shadow */
 /* Boost's tile picture is warmed (SA) and its shimmer is copper (art lane, round-fifty-five item BQ). SA's !important filter pinned the picture and beat the shimmer animation, which is dead on Boost (the probe read one filter a second apart). The hue turn now rides in the copper keyframes; under reduced motion the static filter keeps it with !important, since the picture's inline filter would beat a plain rule */
 .art.art-boost img[src*="tile-gem-rush"] { animation: gr-tile-shimmer-boost 4.5s ease-in-out infinite; }
+/* The Boost tile's ENTER pill is copper (art lane, round-sixty-one item PX): a light copper gradient, so the dark label keeps its contrast; only that tile's pill changes */
+.tile:has(.art-boost) .tile-play { background: linear-gradient(180deg, #ffd9b0 0%, #f0a060 55%, #c97a40 100%); border-color: #7a3a14; }
 @keyframes gr-tile-shimmer-boost { 0%, 100% { filter: hue-rotate(-12deg) saturate(1.25) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45)); } 50% { filter: hue-rotate(-12deg) saturate(1.25) drop-shadow(0 0 10px rgba(255, 160, 90, 0.7)) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45)); } }
 @media (prefers-reduced-motion: reduce) { .art.art-boost img[src*="tile-gem-rush"] { animation: none; filter: hue-rotate(-12deg) saturate(1.25) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45)) !important; } }
 /* the BOOSTED badge on Gem Rush's Boost tile is bronze (art lane, round-fifty-two item QZ): a rust plate, a copper rim and copper text. Only that tile has the art-boost class, so no other tile's badge changes */
