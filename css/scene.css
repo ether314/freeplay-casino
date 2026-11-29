@@ -562,3 +562,6 @@ html .hl-calls { margin-top: 12px; }
    The cell's own ::before is free; the amount and the stepper are unchanged. */
 .machine-gem-rush .hud-cell.bet { position: relative; }
 .machine-gem-rush .hud-cell.bet::before { content: ''; position: absolute; left: 2px; top: 2px; width: 30px; height: 30px; background: url('../assets/machine/coin-stack.webp') center / contain no-repeat; pointer-events: none; }
+
+/* the Gem Rush paytable's title (art lane, 2026-11-29): a warm gold glow behind the title, as the cabinet's plaque has (the paytable body carries gem-paytable). */
+.modal:has(.paytable.gem-paytable) h2 { filter: drop-shadow(0 0 8px rgba(255, 226, 138, 0.6)); }
