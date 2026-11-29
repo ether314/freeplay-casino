@@ -9,6 +9,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Nudge Reels Boost** (player-favored): the same reels and nudge, with cherries at 13:1. Return 102.0000%, exact (`tools/simulate-nudge.mjs`).
 - **Nudge Reels** screen: the reel tiles have a glossy lit face, an inner bevel and a drop shadow, and the symbols cast a shadow. Visual only; the symbols are still the flat art (photo-real symbols come from the art lane).
 
+## UI lane: the Slots Boost Paytable fits a 320 px phone again
+
+- **Slots Boost** (the Gem Rush machine): on a 320 px phone its Paytable table was 300 px wide in a 276 px space, so its right edge ran 8 px past the screen. The symbol pictures come back at the narrowest phones (art lane, scene.css), and the Boost's larger prizes (26,550.79) then did not fit. The narrowest-phone cell rules now win over the later 560 px rules, so the cells are 2 px wide and 12 px type again, as those rules were written: the table is 268 px and stays inside the dialog.
+- Other paytables at 360 px and narrower also use the 12 px cells (they were 13 px). Nothing changes above 360 px.
+- Checked: `audit.cjs check --ids slotsboost,slots` clean at 320 px; the full `audit all` run after the change (see the lane notes).
+
 ## UI lane: the Slots TOTAL BET label passes contrast again
 
 - **Slots** and **Slots Boost** (the Gem Rush machine): the art lane's gold rim on the TOTAL BET cell ran its top edge through the label's box, and the gold pixels behind the label cut its contrast to 1.9:1 at 390 px and 2.7:1 at 1280 px (the full audit's four `contrast` lines). The rim now sits 2 px outside the cell, and its inner glow is dropped; the layout does not move. The label measures 5.1:1 at 390 px and 13.5:1 at 1280 px behind the text.
