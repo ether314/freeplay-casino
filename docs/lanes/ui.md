@@ -965,7 +965,10 @@ Review cursor: chuckaluckboost (moved by section 89 item 2; the section 45 curso
    (and none in three isolated `contrast --ids blackjack` runs). Find the page state the full run samples: a deal or a light on the 3D table, a
    frame of the bj-message or the chips mid-animation, or the page under load from the full run's parallel pages. Check: run
    `node tools/ui/audit.cjs all --report <scratchpad>/allNNN.txt` twice more, and `contrast --ids blackjack` with the screen captured in the state the
-   full run reports (the `judgeLines` sample), so the cause is named. If it is an animation frame, the fix is the element's own rule (not a
+   full run reports (the `judgeLines` sample), so the cause is named. Found 2026-11-29 while reading `contrast()` in `tools/ui/audit.cjs`: a
+   line is reported only when it also fails in a second `contrastOf` pass, so all five lines held across two passes (tens of seconds), not one
+   frame. The shared mint sample behind `Place your bet` (rgb(113, 200, 147)) suggests the Blackjack screen was lit or flashed for that time in
+   run `all556` only; the probe should capture the screen during a full run (for example, a `shots` of `blackjack` taken as the full run passes it). If it is an animation frame, the fix is the element's own rule (not a
    weakened check); if it is load, record the evidence and leave the check as it is. Never exempt the chips or the Deal button to get a clean run.
 
 ## Blocked
