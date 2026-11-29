@@ -496,9 +496,11 @@ const topmostAt = (points) => points.map((p) => {
   const cs = getComputedStyle(el);
   let op = 1;
   for (let q = el; q; q = q.parentElement) op *= parseFloat(getComputedStyle(q).opacity);
+  const b = el.getBoundingClientRect();
   return {
     top: `${el.tagName.toLowerCase()}.${String(el.getAttribute('class') || '-').split(' ')[0] || '-'}`, bg: cs.backgroundColor,
     image: cs.backgroundImage === 'none' ? 'none' : cs.backgroundImage.slice(0, 40), opacity: Math.round(op * 100) / 100,
+    box: `${Math.round(b.left)},${Math.round(b.top)} ${Math.round(b.width)}x${Math.round(b.height)}`,
   };
 });
 async function contrastOf(page, where) {
@@ -540,7 +542,7 @@ async function contrastOf(page, where) {
       const it = judged.find((j) => j.text === r.text);
       const at = it && it.rects[0] ? [{ x: it.rects[0].x + it.rects[0].w / 2, y: it.rects[0].y + it.rects[0].h / 2 }] : null;
       const top = at ? (await page.evaluate(topmostAt, at))[0] : null;
-      const layer = top ? `  top ${top.top}, bg ${top.bg}, image ${top.image}, opacity ${top.opacity}` : '';
+      const layer = top ? `  top ${top.top} box ${top.box} at ${Math.round(at[0].x)},${Math.round(at[0].y)}, bg ${top.bg}, image ${top.image}, opacity ${top.opacity}` : '';
       found.push({ key: `${r.text}|${r.cls}`, line: `contrast ${where.padEnd(24)} ${r.ratio}:1, needs ${r.need}  "${r.text}"  ${r.fg} on ${r.bg}  ${r.size}px .${r.cls}${layer}` });
     }
   }
