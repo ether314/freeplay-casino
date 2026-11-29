@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/scene.css` (the Gem Rush toast takes `text-wrap: balance`, so its two lines are even) | round-twenty-four item SA (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (the toasts sit under the header on the Gem Rush screen: `body:has(.stage.machine-gem-rush) .toast`; the achievement toast no longer covers SPIN) | round-twenty-three item RB (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `js/games/slots.js` and `js/games/gem3d.js` (the Gem Rush win card's title: SUPERB WIN from 100 times the bet, a third tier on the Gem Rush machines only) | round-twenty-two item QA (no blocked item) | see `git log -- js/games/slots.js js/games/gem3d.js`
 2026-11-29 | art | `js/games/gem3d.js` (the 3D Gem Rush paytable body takes `gem-paytable` when dressed) | round-twenty item NA (no blocked item) | see `git log -- js/games/gem3d.js`
