@@ -570,6 +570,9 @@ html .hl-calls { margin-top: 12px; }
 .stage.machine-gem-rush .cabinet.auto-on .pm-auto { animation: gr-auto-ring 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush .cabinet.auto-on .pm-auto { animation: none; } }
 .machine-gem-rush .pm-btn[aria-pressed="true"] { box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35); filter: brightness(0.95); }
+/* Boost's Turbo and Auto pills are copper (art lane, round-fifty-one item YF): an off pill a deeper copper, an on pill a brighter one, so the on state still reads apart */
+.stage.machine-gem-rush.boost .pm-btn { background: linear-gradient(180deg, #ffe6cc 0%, #f5b77a 52%, #c77a3e 100%); border-color: #6a3210; }
+.stage.machine-gem-rush.boost .pm-btn.on { background: linear-gradient(180deg, #fff0e0, #ffc08a 45%, #f08a3a 55%, #c4621f); border-color: #ffd0a0; }
 
 /* the bet stepper's + and − on Gem Rush (art lane, 2026-11-29): gold discs with a dark sign, as the SPIN button's gold. Sizes are unchanged (css/app.css);
    the auto-spin dimming (css/play.css) still applies. */

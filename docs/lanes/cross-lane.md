@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .pm-btn` and `.pm-btn.on` take copper gradients, so Boost's Turbo and Auto pills are copper, the on state brighter) | round-fifty-one item YF (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (the WIN figure of a win of stars alone takes a teal gradient, `.machine-gem-rush .cabinet.star-win .hud-cell.win .win-amount`, in place of a teal colour that never showed; `.stage.machine-gem-rush.boost .cabinet:not(.star-win):not(.crown-win) .hud-cell.win .win-amount` takes a copper gradient) | round-fifty-one items YE and the PF fix (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .btn-spin` takes the copper SPIN pictures, `spin-gem-boost.webp` at 1x and `spin-gem-boost-784.webp` at 2.5 dppx) | round-fifty-one item YD (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .plaque::before` takes a wine gradient, `#4a1632` to `#220919`, in place of the navy: Boost's plaque field is wine) | round-fifty item XC (no blocked item) | see `git log -- css/scene.css`

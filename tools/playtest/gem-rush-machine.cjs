@@ -1512,6 +1512,14 @@ server.listen(0, '127.0.0.1', async () => {
       return { plain, star };
     });
     check(!!figYE && figYE.plain.includes('rgb(255, 197, 138)') && figYE.star.includes('rgb(168, 246, 255)'), `Gem Rush Boost's WIN figure is copper, and a star win's is teal (plain ${String(figYE?.plain).slice(0, 70)}; star ${String(figYE?.star).slice(0, 70)})`);
+    // YF (round-fifty-one item YF): Boost's Turbo and Auto pills are copper, the on state brighter (the base pills are read in the slots block)
+    const pillYF = await page.evaluate(() => {
+      const b = document.querySelector('.stage.machine-gem-rush.boost .pm-btn'); if (!b) return null;
+      b.classList.remove('on'); const off = getComputedStyle(b).backgroundImage;
+      b.classList.add('on'); const on = getComputedStyle(b).backgroundImage; b.classList.remove('on');
+      return { off, on };
+    });
+    check(!!pillYF && pillYF.off.includes('rgb(255, 230, 204)') && pillYF.on.includes('rgb(255, 240, 224)'), `Gem Rush Boost's pills are copper, the on state brighter (off ${String(pillYF?.off).slice(0, 60)}; on ${String(pillYF?.on).slice(0, 60)})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -1525,6 +1533,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!plaqueBaseXC && plaqueBaseXC.includes('42, 23, 99'), `the base plaque field keeps its navy (background ${plaqueBaseXC})`);
     const figBaseYE = await page.evaluate(() => { const f = document.querySelector('.stage.machine-gem-rush .hud-cell.win .win-amount'); return f ? getComputedStyle(f).backgroundImage : null; });
     check(!!figBaseYE && figBaseYE.includes('rgb(255, 248, 226)') && !figBaseYE.includes('rgb(255, 197, 138)'), `the base WIN figure keeps its gold (background ${String(figBaseYE).slice(0, 70)})`);
+    const pillBaseYF = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .pm-btn'); return b ? getComputedStyle(b).backgroundImage : null; });
+    check(!!pillBaseYF && pillBaseYF.includes('rgb(255, 243, 176)') && !pillBaseYF.includes('rgb(255, 217, 184)'), `the base pills keep their gold (background ${String(pillBaseYF).slice(0, 60)})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
