@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `js/games/gem3d.js` (under reduced motion the 3D win glow holds its size: the render loop no longer breathes it at `2.0 + 0.3 sin(6t)`) | round-twenty-nine item YC (no blocked item) | see `git log -- js/games/gem3d.js`
 2026-11-29 | art | `js/games/gem3d.js` (under reduced motion the 3D reel settles with a plain ease-out, `1 - (1 - p) ** 3`, not `easeOutBack`, so it does not bounce past its stop) | round-twenty-nine item YB (no blocked item) | see `git log -- js/games/gem3d.js`
 2026-11-29 | art | `js/games/gem3d.js` (under reduced motion each 3D reel turns once with no column offset: `const turns = reducedMotion() ? 1 : 3 + i`; the stops keep their order through `delay`) | round-twenty-eight item XE (no blocked item) | see `git log -- js/games/gem3d.js`
 2026-11-29 | art | `js/games/slotkit.js` (the flat reel moves in one plain ease with two keyframes under reduced motion; the import of reducedMotion from ui.js is one word) and `tools/playtest/reduced-reels.cjs` (the new check) | round-twenty-six item UB (no blocked item) | see `git log -- js/games/slotkit.js`
