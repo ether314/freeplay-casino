@@ -1498,6 +1498,9 @@ server.listen(0, '127.0.0.1', async () => {
     // XB (round-fifty item XB): the TOTAL BET coin stack is bronze on Boost (a filter on its own ::before)
     const stackXB = await page.evaluate(() => { const c = document.querySelector('.stage.machine-gem-rush.boost .hud-cell.bet'); return c ? getComputedStyle(c, '::before').filter : null; });
     check(!!stackXB && stackXB.includes('hue-rotate'), `Gem Rush Boost's coin stack is bronze (filter ${stackXB})`);
+    // XC (round-fifty item XC): the plaque's field is wine on Boost (the navy is the ::before gradient in app.css)
+    const plaqueXC = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush.boost .plaque'); return p ? getComputedStyle(p, '::before').backgroundImage : null; });
+    check(!!plaqueXC && plaqueXC.includes('74, 22, 50'), `Gem Rush Boost's plaque field is wine (background ${plaqueXC})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
     await page.reload({ waitUntil: 'load' });
     await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
@@ -1505,6 +1508,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!frameBaseXA && frameBaseXA.includes('gemrush-frame.webp'), `the base Gem Rush frame keeps its gold (border-image ${frameBaseXA})`);
     const stackBaseXB = await page.evaluate(() => { const c = document.querySelector('.stage.machine-gem-rush .hud-cell.bet'); return c ? getComputedStyle(c, '::before').filter : null; });
     check(stackBaseXB === 'none', `the base coin stack keeps its gold (filter ${stackBaseXB})`);
+    const plaqueBaseXC = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush .plaque'); return p ? getComputedStyle(p, '::before').backgroundImage : null; });
+    check(!!plaqueBaseXC && plaqueBaseXC.includes('42, 23, 99'), `the base plaque field keeps its navy (background ${plaqueBaseXC})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);

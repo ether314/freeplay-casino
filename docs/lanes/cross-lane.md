@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .plaque::before` takes a wine gradient, `#4a1632` to `#220919`, in place of the navy: Boost's plaque field is wine) | round-fifty item XC (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .hud-cell.bet::before` takes `filter: hue-rotate(-14deg) saturate(1.2)`, so Boost's TOTAL BET coin stack is copper) | round-fifty item XB (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .frame` takes the bronze frame picture, `assets/machine/gemrush-frame-boost.webp`, as its `border-image`) | round-fifty item XA (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .reels` blends the reel velvet to a warm red, `rgb(200, 60, 55)`, over the picture: Boost's reel window is warm) | round-forty-nine item SD (no blocked item) | see `git log -- css/scene.css`

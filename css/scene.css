@@ -299,6 +299,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
    well fills the padding box, inside the ring, so no gradient shows through over the frame. */
 .machine-gem-rush .plaque { padding: 0 26px; background: none; border: 18px solid transparent; border-image: url('../assets/machine/gemrush-plaque.webp') 57 / 18px stretch; }
 .machine-gem-rush .plaque::before { inset: 0; border-radius: 0; }
+/* Boost's plaque field is wine, not navy (art lane, round-fifty item XC): the navy is this layer's gradient in app.css, so a gradient here, with the gold ring and the gems untouched */
+.stage.machine-gem-rush.boost .plaque::before { background: linear-gradient(180deg, #4a1632, #220919); }
 /* the title: "GEM RUSH" as Blender-rendered beveled gold (tools/assets/gemrush-logo.py) is the logo's background; the text stays in the page
    for screen readers and is transparent, so the picture is what shows */
 .machine-gem-rush .logo { width: 5.6em; max-width: 100%; height: auto; aspect-ratio: 1024 / 256; background: url('../assets/machine/logo-gem-rush.webp') center / contain no-repeat; -webkit-background-clip: border-box; background-clip: border-box; color: transparent; -webkit-text-stroke: 0; line-height: 0; overflow: visible; filter: drop-shadow(0 4px 0 rgba(60, 30, 0, 0.8)) drop-shadow(0 0 14px rgba(247, 201, 72, 0.5)); }
