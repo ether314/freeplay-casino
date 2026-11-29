@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .cabinet.auto-on .pm-auto` runs its own copper keyframes, `gr-auto-ring-boost`, and stops under reduced motion) | round-fifty-three item UY (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .step` takes a copper radial gradient and rim: Boost's bet stepper discs are copper) | round-fifty-three item UX (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.tile-frame:has(> .art-boost) > .badge` takes a rust plate, a copper rim and copper text: the BOOSTED badge on Gem Rush's Boost tile only) | round-fifty-two item QZ (no blocked item) | see `git log -- css/scene.css`
 2026-11-29 | art | `css/scene.css` (`.stage.machine-gem-rush.boost .frame::before` takes the copper bulb ring pictures, `bulb-ring-boost*.svg`, at the base's three widths; its closing flash and star-win teal are written out again) | round-fifty-two item QY (no blocked item) | see `git log -- css/scene.css`

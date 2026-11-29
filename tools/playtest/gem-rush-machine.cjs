@@ -843,15 +843,22 @@ server.listen(0, '127.0.0.1', async () => {
         const queue = [...stops];
         const orig = crypto.getRandomValues.bind(crypto);
         crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
+        // the peaks are kept by an observer installed before the click: a loaded machine can miss a 360 ms reel sweep or a flying coin when it polls (round-fifty-three: the two star timing checks failed in some runs under load)
+        window.__starLandMax = 0; window.__starCoinsMax = 0;
+        new MutationObserver(() => {
+          window.__starLandMax = Math.max(window.__starLandMax, document.querySelectorAll('.machine-gem-rush .reel.star-land').length);
+          window.__starCoinsMax = Math.max(window.__starCoinsMax, document.querySelectorAll('.gr-coin.star').length);
+        }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
         document.querySelector('.btn-spin')?.click();
       }, scatterStops);
       // QA (round-forty-five): the reels that land stars take the teal sweep, read as they land
       // PL (round-forty-seven PL): every stopped star reel sweeps teal; the largest count seen while the reels land is kept, since each reel's class lasts 360 ms
-      const starLandN = await page.waitForFunction(() => { const n = document.querySelectorAll('.machine-gem-rush .reel.star-land').length; window.__starLandN = Math.max(window.__starLandN || 0, n); return window.__starLandN >= 2; }, null, { timeout: 8000 }).then(() => page.evaluate(() => window.__starLandN)).catch(() => page.evaluate(() => window.__starLandN || 0));
+      await page.waitForFunction(() => window.__starLandMax >= 2, null, { timeout: 8000 }).catch(() => {});
+      const starLandN = await page.evaluate(() => window.__starLandMax);
       check(starLandN >= 2, `the reels that land stars all take the teal sweep (${starLandN} reels at most at once, of three that land stars)`);
       await page.waitForFunction(() => !!document.querySelector('.machine-gem-rush .win-tag.scatter'), null, { timeout: 10000 }).catch(() => {});
       // OC and OH are read first: the coins fly for about a second, and the landing wait below runs longer
-      const starCoinsOC = await page.$$eval('.gr-coin.star', (els) => els.length);
+      const starCoinsOC = await page.evaluate(() => window.__starCoinsMax);
       const washOH = await page.$eval('.machine-gem-rush .reels', (e) => e.style.getPropertyValue('--wash')).catch(() => '');
       // OC and OH (round-forty-four): the flying coins and the reel's wash, read as this win's own star tag appears
       // OE (round-forty-four OE): the WIN counter glows teal on a win of stars alone
@@ -1545,6 +1552,19 @@ server.listen(0, '127.0.0.1', async () => {
     // UX (round-fifty-three item UX): Boost's bet stepper discs are copper (the base's are read in the slots block)
     const stepUX = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .step'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!stepUX && stepUX.includes('rgb(255, 230, 204)') && !stepUX.includes('rgb(255, 243, 176)'), `Gem Rush Boost's bet discs are copper (background ${String(stepUX).slice(0, 80)})`);
+    // UY (round-fifty-three item UY): Boost's auto-spin ring runs its copper keyframes while auto-on; reduced motion holds it still
+    const ringUY = await page.evaluate(() => {
+      const c = document.querySelector('.stage.machine-gem-rush.boost .cabinet'); const p = c?.querySelector('.pm-auto'); if (!c || !p) return null;
+      c.classList.add('auto-on'); const n = getComputedStyle(p).animationName; c.classList.remove('auto-on'); return n;
+    });
+    check(ringUY === 'gr-auto-ring-boost', `Gem Rush Boost's auto-spin ring is copper while auto-on (animation ${ringUY})`);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const ringUYcalm = await page.evaluate(() => {
+      const c = document.querySelector('.stage.machine-gem-rush.boost .cabinet'); const p = c?.querySelector('.pm-auto'); if (!c || !p) return null;
+      c.classList.add('auto-on'); const n = getComputedStyle(p).animationName; c.classList.remove('auto-on'); return n;
+    });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    check(ringUYcalm === 'none', `under reduced motion Boost's auto-spin ring holds still (animation ${ringUYcalm})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -1566,6 +1586,11 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!lineBaseQX && lineBaseQX.includes('rgba(255, 214, 90, 0.7)') && !lineBaseQX.includes('rgba(255, 170, 110'), `the base win line keeps its gold rim (box-shadow ${String(lineBaseQX).slice(0, 60)})`);
     const stepBaseUX = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .step'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!stepBaseUX && stepBaseUX.includes('rgb(255, 243, 176)') && !stepBaseUX.includes('rgb(255, 230, 204)'), `the base bet discs keep their gold (background ${String(stepBaseUX).slice(0, 80)})`);
+    const ringBaseUY = await page.evaluate(() => {
+      const c = document.querySelector('.stage.machine-gem-rush .cabinet'); const p = c?.querySelector('.pm-auto'); if (!c || !p) return null;
+      c.classList.add('auto-on'); const n = getComputedStyle(p).animationName; c.classList.remove('auto-on'); return n;
+    });
+    check(ringBaseUY === 'gr-auto-ring', `the base auto-spin ring keeps its gold (animation ${ringBaseUY})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
