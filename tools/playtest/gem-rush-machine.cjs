@@ -1594,6 +1594,13 @@ server.listen(0, '127.0.0.1', async () => {
       return { small: read('big-win', 'pile-s'), medium: read('big-win', 'pile-m'), large: read('big-win'), star: read('big-win', 'pile-s', 'star-win') };
     });
     check(!!heapVA && heapVA.small.includes('coin-pile-s-boost') && heapVA.medium.includes('coin-pile-m-boost') && heapVA.large.includes('coin-pile-boost') && heapVA.star.includes('coin-pile-s-teal'), `Gem Rush Boost's WIN heaps are copper at each size, and a win of stars alone keeps its teal (small ${String(heapVA?.small).slice(-40)}; large ${String(heapVA?.large).slice(-40)}; star ${String(heapVA?.star).slice(-40)})`);
+    // BR (round-fifty-five item BR): Boost's SPIN idle glow is copper; reduced motion holds it still
+    const glowBR = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).animationName : null; });
+    check(glowBR === 'idleglow-boost', `Gem Rush Boost's SPIN idle glow is copper (animation ${glowBR})`);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const glowBRcalm = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).animationName : null; });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    check(glowBRcalm === 'none', `under reduced motion Boost's SPIN glow holds still (animation ${glowBRcalm})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
@@ -1634,6 +1641,8 @@ server.listen(0, '127.0.0.1', async () => {
       c.classList.add('big-win', 'pile-s'); const v = getComputedStyle(w).backgroundImage; c.classList.remove('big-win', 'pile-s'); return v;
     });
     check(!!heapBaseVA && heapBaseVA.includes('coin-pile-s.webp') && !heapBaseVA.includes('boost'), `the base WIN heap keeps its gold (background ${String(heapBaseVA).slice(-60)})`);
+    const glowBaseBR = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).animationName : null; });
+    check(glowBaseBR === 'idleglow', `the base SPIN keeps its gold idle glow (animation ${glowBaseBR})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
