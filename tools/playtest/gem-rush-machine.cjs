@@ -73,8 +73,9 @@ server.listen(0, '127.0.0.1', async () => {
       if (n === 0) { // while the first spin runs: the turning reel streaks, and the first reel to land sweeps its light
         await page.waitForSelector('.machine-gem-rush .reel.spinning', { timeout: 5000 });
         streak = await page.$eval('.machine-gem-rush .reel.spinning', (r) => getComputedStyle(r, '::after').animationName);
-        const landed = await page.waitForSelector('.machine-gem-rush .reel.thud', { timeout: 15000 }).catch(() => null);
-        glint = landed ? await page.$eval('.machine-gem-rush .reel.thud', (r) => getComputedStyle(r, '::before').animationName) : null;
+        // the landing class lasts 360 ms: read the glint in the same frame the class is first seen, not after a round trip (a late read gave none once)
+        const landed = await page.waitForFunction(() => { const r = document.querySelector('.machine-gem-rush .reel.thud'); if (r) window.__glintSeen = getComputedStyle(r, '::before').animationName; return !!r; }, null, { timeout: 15000 }).then(() => true).catch(() => false);
+        glint = landed ? await page.evaluate(() => window.__glintSeen) : null;
       }
       await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
       const after = await page.$$eval('.machine-gem-rush .strip img', (imgs) => imgs.filter((i) => i.complete && i.naturalWidth === 0).length);
@@ -129,8 +130,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the sound loop starts with a forced win (three sevens across the middle line), so a win sound is always proven; the loop still goes on until one plays
     await page.evaluate(async () => {
       const m = await import('/js/games/slots-math.js');
-      const s = [0, 1, 2].map((r) => { for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === 'seven') return k; return 0; });
-      const queue = [...s, 0, 0];
+      // five sevens on the middle line: a big win at any bet. Three sevens pay less than the bet at some bets, so they are quiet, make no win sound, and the loop below then needed luck (LA)
+      const s = [0, 1, 2, 3, 4].map((r) => { for (let k = 0; k < m.STRIP_LENGTH; k++) if (m.gridAt(Array(5).fill(k))[r][1] === 'seven') return k; return 0; });
+      const queue = [...s];
       const orig = crypto.getRandomValues.bind(crypto);
       crypto.getRandomValues = (buf) => { if (queue.length) { buf[0] = queue.shift(); return buf; } return orig(buf); };
     });
@@ -841,6 +843,9 @@ server.listen(0, '127.0.0.1', async () => {
       // OC and OH (round-forty-four): read the flying coins and the reel's wash as the win lands
       const starCoinsOC = await page.$$eval('.gr-coin.star', (els) => els.length);
       const washOH = await page.$eval('.machine-gem-rush .reels', (e) => e.style.getPropertyValue('--wash')).catch(() => '');
+      // OE (round-forty-four OE): the WIN counter glows teal on a win of stars alone
+      const winGlowOE = await page.$eval('.machine-gem-rush .cabinet.star-win .hud-cell.win', (e) => getComputedStyle(e).boxShadow).catch(() => '');
+      check(winGlowOE.includes('120, 240, 255'), `a win of stars alone glows the WIN counter teal (box-shadow: ${winGlowOE})`);
       check(starCoinsOC >= 1, `a win of stars alone flies teal coins (${starCoinsOC} in flight)`);
       check(washOH === '120, 240, 255', `a win of stars alone washes the reel teal (--wash: ${washOH})`);
       await page.waitForTimeout(1200);
@@ -1329,6 +1334,15 @@ server.listen(0, '127.0.0.1', async () => {
       check(popRest === 'none', `under reduced motion the ×2 badge does not pop (animation: ${popRest})`);
       await page.emulateMedia({ reducedMotion: 'no-preference' });
     }
+    // OF (round-forty-four OF): the Paytable's star line is teal
+    await page.goto(base + '#/slots', { waitUntil: 'load' });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
+    await page.evaluate(() => [...document.querySelectorAll('button, a')].find((x) => x.textContent.trim() === 'Paytable')?.click());
+    await page.waitForSelector('.modal .star-note', { timeout: 8000 }).catch(() => {});
+    const starNoteColour = await page.$eval('.modal .star-note', (e) => getComputedStyle(e).color).catch(() => '');
+    check(starNoteColour === 'rgb(120, 240, 255)', `the Paytable's star line is teal (${starNoteColour})`);
+    await page.keyboard.press('Escape');
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);

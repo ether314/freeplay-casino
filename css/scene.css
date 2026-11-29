@@ -657,6 +657,8 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: lin
 @media (hover: hover) and (pointer: fine) { .machine-gem-rush .reel .strip img:hover { translate: 0 -2px; transition: translate 0.15s ease-out; } }
 /* the Paytable's star note sits under a gold left rule, as the honest note does, so the star rule reads as a rule (art lane, round-seven item AC) */
 .modal .paytable.gem-paytable > p:nth-of-type(2) { border-left: 3px solid #ffd65a; padding-left: 10px; }
+/* the star's pay line takes the star's teal, as its tags and stars do (art lane, round-forty-four OF) */
+.modal .paytable.gem-paytable .star-note { color: #78f0ff; }
 /* the WIN figure stays brighter while the win stands (art lane, round-seven item AD): the cabinet's winning class holds from the win until the next spin, so the glow lingers with the result */
 .machine-gem-rush .cabinet.winning .hud-cell.win .win-amount { filter: drop-shadow(0 0 14px rgba(247, 201, 72, 0.9)); }
 /* on desktop the title plate has a fine gold edge, so it frames the cabinet at the bigger size (art lane, round-seven item AE); an outline, so the plate's own shadow is unchanged */
@@ -769,3 +771,5 @@ body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: b
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush .cabinet.auto-on .reels::before { animation: none; } }
 /* the card's second line for a win of stars alone, "5 Stars" (art lane, round-thirty-nine item IE) */
 .bw .bw-sub { font: 800 14px/1.2 var(--display, system-ui); letter-spacing: 0.2em; text-transform: uppercase; color: #ffe27a; margin-top: 6px; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
+/* a win of stars alone glows the WIN counter teal, as a crown win glows it violet; a crown win that also pays keeps the violet (art lane, round-forty-four OE) */
+.machine-gem-rush .cabinet.star-win:not(.crown-win) .hud-cell.win { box-shadow: 0 0 22px rgba(120, 240, 255, 0.6); border-radius: 16px; }
