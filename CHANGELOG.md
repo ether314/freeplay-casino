@@ -1704,6 +1704,10 @@ On a 320-pixel screen the small coin stack in the TOTAL BET cell is a little sma
 
 On a phone 360 pixels wide or narrower, the Gem Rush paytable shows its symbol pictures again, smaller, so each row still shows which symbol it is. Other games' paytables are unchanged.
 
+## Art lane: the Gem Rush reel symbols stay clear of the frame on the narrowest phones
+
+On a phone 360 pixels wide or narrower, the symbols on the right-hand Gem Rush reel sit clear of the gold frame, so none is cut by its edge. Wider phones are unchanged.
+
 ## Feel lane
 
 ### Added
