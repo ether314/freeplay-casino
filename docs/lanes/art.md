@@ -787,7 +787,7 @@ HG. DONE 2026-11-29 (round thirty-eight): the badge pops once as it appears (`gr
 HH. DONE 2026-11-29 (round thirty-eight): the 3D quiet tag pops in 0.2 s, as the flat one does (section 13, check passes).
 
 ### Vision (round thirty-nine, 2026-11-29; round thirty-eight is closed. These finish the star badge and check the 3D badges' pop)
-Round thirty-nine is closed: IA to IF, IH and II are done, and IG is decided. Round forty is closed: JA to JE are done, and JF is dropped (it was JD). Round forty-one: KA to KD are done, LA is queued (the flake, measured next), and LB to LD are Vision items. Next: LA.
+Round thirty-nine is closed: IA to IF, IH and II are done, and IG is decided. Round forty is closed: JA to JE are done, and JF is dropped (it was JD). Round forty-one is closed. Round forty-two is written below. Next: MA, the contrast audit.
 Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not visible.
 IA. DONE 2026-11-29: section 13 reads the 3D star badge's branch in `js/games/gem3d.js` (`c.stars >= 4 ? \`★${c.stars}\` : null`, check passes). A forced four-star win on the 3D machine is too rare to search for, so the check reads the code, as the 3D rules do.
 IB. DONE 2026-11-29: a star count's badge takes the teal of a star tag: the class `win-tag-x star` in `labelWins` and `showWins3d`, and `.machine-gem-rush .win-tag-x.star` in `css/scene.css`. The direct unit reads the ★4 badge's background, `rgb(120, 240, 255)` (check passes). Cross-lane: two games-lane files and a ui-lane file.
@@ -820,11 +820,19 @@ KA. DONE 2026-11-29: at 320 and 390 px a two-line cell's `×2` badge sits clear 
 KB. DONE 2026-11-29: at 320 and 390 px the merged tag does not cover the win line (320 px: the tag at `[80,411]`; 390 px: `[102,379]`; section 13, check passes).
 KC. DONE 2026-11-29: the badge's figures are 10 px at 320 and 390 px (section 13, check passes; the 9 px floor).
 KD. DONE 2026-11-29: the win line names a cell several wins pay through: "3× Lucky 7 · 3× Emerald · 2 wins on one cell" (`mostWinsOneCell` in `js/games/slotkit.js`, used by `js/games/slots.js` and `js/games/gem3d.js`). Only on paying wins; a quiet win's line keeps its Returned figure. Section 13's two-line cell reads it (check passes). Cross-lane: two games-lane files.
-LA. Queue: the flake. Three early checks (the coin flight count, the coin strip turn-over, and the random ring within 30 spins) failed together in two of about eight runs, and passed on rerun. Check: record five runs in this note; if the three fail together again, add a readiness wait before the first spin (`waitForLoadState('networkidle')` and the coin strip's image loaded) and re-run five times.
+LA. DONE 2026-11-29, measured, no change: five runs of the machine check. The three early checks (the coin flight count, the coin strip turn-over, the ring within N spins) passed in all five. Earlier, the same three failed together twice in about ten runs (the HG run and the KA run) and passed on rerun. A readiness wait is not added, since the five runs show no pattern to fix. Also: run 4 failed KD's check, which was a test bug (a quiet win shows its Returned line, and the check now follows the bet).
 ### Vision (round forty-one, the rest)
-LB. Vision: the 3D win line is a polite status too (JD is in the shared `buildStage`, so the 3D machine has it). Check: section 11's 3D win reads `.win-lines` role and aria-live.
-LC. Vision: the flake's first run after a reload is the slowest; a 320 px run and a 390 px run show no flake. Check: record the flake count per width over five runs (LA's record).
-LD. Vision: the win line's text for a merged cell does not repeat the tag's amount (it names the wins, not the figure). Check: section 13's two-line cell: the line contains no ₿ figure.
+LB. DONE 2026-11-29: the 3D win line is a polite status too (section 11 reads `role="status"` and `aria-live="polite"` on the 3D page, check passes).
+LC. DROPPED 2026-11-29: the claim that the first run after a reload is slowest is not supported by the five runs in LA.
+LD. DONE 2026-11-29: a paying line names the wins and not their figures (the figures are on the tags). Section 13's two-line cell checks it (check passes).
+
+
+### Vision (round forty-two, 2026-11-29; round forty-one is closed: KA to KD and LA, LB, LD and LE are done, LC is dropped. These are the audits that the colour and layout changes of rounds thirty-five to forty-one still owe)
+Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not visible.
+LE. DONE 2026-11-29: the win line is 14 px at 360 px and below (`css/scene.css`), and the longest paying line seen (four, four, four and the one-cell note) is two lines at 320 px (52 px; section 13, check passes). A quiet line is short and was already within two lines.
+MA. Queue: the contrast audit on the Gem Rush routes. The colours changed in rounds thirty-four to forty-one (the teal star tag and badge, the gold ×N and ★N badges, the muted quiet tag, and the win line at 14 px). The lane rule says to run the contrast audit after any colour change. Check: `node tools/ui/audit.cjs contrast --ids slots,gem3d --report FILE` (run in the background if it takes more than ten minutes) exits 0, or each finding is fixed in its CSS and the audit is run again.
+MB. Queue: the layout audit on the Gem Rush routes at 320 and 390 px after the win line's size change (14 px at 360 px and below) and the badges' left placement on reels 3 and 4. Check: `node tools/ui/audit.cjs --ids slots,gem3d --widths 320,390` exits 0.
+MC. Queue: the win-count badge stops its pop under reduced motion (the `gr-badge-pop` rule in `css/scene.css`). Check: section 12 emulates reduced motion and reads the badge's animation name on a two-line cell, and it is `none`.
 
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.

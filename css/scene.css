@@ -742,6 +742,8 @@ body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: b
 @media (prefers-reduced-motion: reduce) { .bw.gem-tier .bw-inner::after { animation: none; } }
 /* the win line as a pill (art lane, video target 2): the prompt under the reels sits in a dark-red plate with a gold rim and gold figures, as the video's tumble-win pill does */
 .machine-gem-rush .win-lines { display: table; margin: 12px auto 4px; max-width: min(92%, 560px); padding: 5px 16px; border-radius: 22px; background: linear-gradient(180deg, #6a1224 0%, #2c0612 100%); box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.7), inset 0 1px 0 rgba(255, 214, 90, 0.25), 0 2px 6px rgba(0, 0, 0, 0.5); color: #ffe27a; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
+/* on a phone at 360 px or less the win line is 14 px, so a long line of several wins stays within two lines (art lane, round-forty-one item LE) */
+@media (max-width: 360px) { .machine-gem-rush .win-lines { font-size: 14px; } }
 /* the bet cell's gold rim (art lane, Vision item 3): a thin gold line drawn 2px outside the cell, so the layout does not move. Inside the cell
    its top edge ran through the TOTAL BET label's box and the audit's contrast check failed on the gold pixels behind the label (UI lane, 2026-11-29);
    outside, the line sits clear of the label. The inner glow is dropped for the same reason.

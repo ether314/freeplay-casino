@@ -635,6 +635,9 @@ server.listen(0, '127.0.0.1', async () => {
     // the 3D tag takes the flat tag's glint (round-thirty-one item AA; the same .machine-gem-rush .win-tag rule). Reduced motion's read is the flat machine's in section 12
     const tagGlint3d = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .scene3d .win-tag'); return tg ? getComputedStyle(tg, '::after').animationName : null; });
     check(tagGlint3d === 'gr-tag-shine', `Gem Rush 3D's win tag takes the glint under motion (animation: ${tagGlint3d})`);
+    // LB (round-forty-one item LB): the 3D win line is a polite status, as the flat one is
+    const lineRole3dLB = await page.$eval('.machine-gem-rush .win-lines', (e) => `${e.getAttribute('role')}/${e.getAttribute('aria-live')}`).catch(() => null);
+    check(lineRole3dLB === 'status/polite', `Gem Rush 3D's win line is a polite status (${lineRole3dLB})`);
     // BE (round-thirty-two): a crown win on the 3D machine takes the violet tints of the flat one, so its tags have the violet rim (the rule is .cabinet.crown-win)
     const tagRim3d = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .cabinet.crown-win .scene3d .win-tag'); return tg ? getComputedStyle(tg).boxShadow : null; });
     check(!!tagRim3d && tagRim3d.includes('200, 150, 255'), `Gem Rush 3D's crown win takes the violet rim on its tags (box-shadow: ${tagRim3d})`);
@@ -763,7 +766,11 @@ server.listen(0, '127.0.0.1', async () => {
       check(mergedBB.length === 1 && Math.abs(amountOf(mergedBB[0]) - sumBB) < 0.006, `two line wins through one cell make one tag with their sum (${mergedBB.join(', ')}; the wins total ${sumBB.toFixed(2)})`);
       // KD (round-forty-one item KD): the win line says that two wins pay through one cell
       const lineBB = await page.$eval('.machine-gem-rush .win-lines', (el) => el.textContent || '').catch(() => '');
-      check(lineBB.includes('2 wins on one cell'), `the win line says two wins pay through one cell ("${lineBB}")`);
+      // a quiet win (its total is no more than the bet) shows its Returned line instead, so the check follows the bet
+      const bbPaying = sumBB > betBB;
+      check(bbPaying ? lineBB.includes('2 wins on one cell') : lineBB.startsWith('Returned'), `the win line says two wins pay through one cell, or names the quiet return ("${lineBB}")`);
+      // LD (round-forty-one item LD): a paying line names the wins, not their figures (the figures are on the tags)
+      check(!bbPaying || !lineBB.includes('₿'), `a paying win line names the wins and not their figure ("${lineBB}")`);
       // GA (round-thirty-seven item GA): two wins through one cell show a ×2 badge beside the tag, and the tag's figure stays the sum
       const badgeBB = await page.$$eval('.machine-gem-rush .win-tag-x', (els) => els.map((e) => e.textContent || ''));
       check(badgeBB.length === 1 && badgeBB[0] === '×2', `two wins through one cell show a ×2 badge beside the tag (${badgeBB.join(', ') || 'no badge'})`);
@@ -904,6 +911,20 @@ server.listen(0, '127.0.0.1', async () => {
       const mergedCC = await page.$$eval('.machine-gem-rush .win-tag', (els) => els.map((e) => e.textContent || ''));
       const betCC = amountOf(await page.locator('.machine-gem-rush .hud-cell.bet .bet-amount').first().textContent().catch(() => ''));
       const sumCC = await page.evaluate(async ([stops, bet]) => { const m = await import('/js/games/slots-math.js'); return m.evaluate(m.gridAt(stops), bet, m.GEM_PAYTABLE, m.GEM_SCATTER_PAY).total /* the gem machines pay on the 101% table */ }, [tripleStops, betCC]);
+      // LE (round-forty-one item LE): a paying win line stays within two lines at 320 px, measured from its line height and padding
+      const lineCC = await page.$eval('.machine-gem-rush .win-lines', (e) => { const cs = getComputedStyle(e); const h = e.getBoundingClientRect().height; const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2; const pads = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom); return { h, twoLines: h <= 2 * lh + pads + 2, text: `${e.textContent} [${cs.fontSize}, line ${Math.round(lh)} px]` }; }).catch(() => ({ h: 999, twoLines: false, text: '' }));
+      // a quiet three-win cell shows its short Returned line instead, so the check applies to a paying win only
+      check(lineCC.text.startsWith('Returned') || lineCC.twoLines, `a paying win line stays within two lines at 320 px (${Math.round(lineCC.h)} px: "${lineCC.text}")`);
+      // the longest paying line seen (three paying wins and the one-cell note), set directly, so the layout is checked whatever the stop set paid
+      const longLine = await page.evaluate(() => {
+        const el = document.querySelector('.machine-gem-rush .win-lines');
+        const prev = el.textContent;
+        el.textContent = '4× Ruby · 4× Amethyst · 4× Ruby · 3 wins on one cell';
+        const cs = getComputedStyle(el); const h = el.getBoundingClientRect().height; const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2; const pads = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+        el.textContent = prev;
+        return { h, twoLines: h <= 2 * lh + pads + 2 };
+      });
+      check(longLine.twoLines, `the longest paying win line stays within two lines at 320 px (${Math.round(longLine.h)} px)`);
       check(mergedCC.length === 1 && Math.abs(amountOf(mergedCC[0]) - sumCC) < 0.006, `three line wins through one cell make one tag with their sum at 320 px (${mergedCC.join(', ')}; the wins total ${sumCC.toFixed(2)})`);
       // GC (round-thirty-seven item GC): the merged tag's figures are at least 11 px at 320 px
       const tagFontFlat = await page.$eval('.machine-gem-rush .win-tag', (e) => parseFloat(getComputedStyle(e).fontSize)).catch(() => 0);
