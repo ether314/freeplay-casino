@@ -1522,7 +1522,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 1. **Review lap at 390 px from `aceorking`.** Check: `shots --after aceorking --count 6 --widths 390 --out <scratchpad>/lap750`; each first screen looked at; any clipped control, misplaced button, lone item in a button row, lone-word plaque, left-aligned readout or row inside a centred stage, value past its tile, or currency wording fixed with a measurement or recorded here (`pills`, `centre`, `gap`, and a Range measure of stat values are the first measures). The review cursor moves to the printed cursor.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit.cjs gap` once (it is not part of `all`).
-3. **The full `audit all` and the `gap` audit are not in this block.** Laps 350 is the full-audit block just before this one (`all750`, to be run there); the next is item 3 of laps 353.
+3. **The full `audit all` and the `gap` audit are not in this block.** Laps 351 has no full audit; the full run before it is item 3 of laps 350 (`all750`), and the next after it is item 3 of laps 353.
 
 ## Laps backlog 350 (2026-11-29: the laps continue from `pickcoinboost`, the cursor the last desktop lap printed; take them in order)
 
