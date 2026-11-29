@@ -390,8 +390,9 @@ All original, synthesized live in the browser with the Web Audio API (`js/audio.
 - **Take a break** (30 minutes, 2 hours, rest of today) locks every table.
 - **Your numbers**: lifetime wagered, paid back, net, time played, so the house edge is visible in your own data.
 - **Turbo and Auto spins (slots only) are opt-in tools with limits.** Turbo is about twice as fast, never instant.
-  An Auto run has a spin count (10, 25 or 50), a loss limit it can never go past, a locked bet, and it stops on a big
-  win, a bonus, a dialog, a reality check or when you leave the tab. Both count toward the daily round limit.
+  An Auto run has a spin count (10, 25, 50 or Infinite), a loss limit it can never go past, a locked bet, and it stops on a big
+  win, a bonus, a dialog, a reality check or when you leave the tab. An Infinite run has no spin count: it runs until one of
+  those stops, the loss limit, your daily round limit or Stop ends it. Both count toward the daily round limit.
   One switch in Your numbers turns both off at once; turning them back on only takes effect tomorrow.
   Wins that pay no more than the bet are shown quietly, with no win sound or sparkles.
 - **Left out on purpose:** buying tokens, redeeming, fake winner tickers,

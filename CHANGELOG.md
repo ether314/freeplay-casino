@@ -1716,6 +1716,10 @@ At the owner's request, the Gem Rush machines return 101% on average (was 99%): 
 
 On a wide screen the BALANCE, WIN and TOTAL BET labels on the Gem Rush screen now sit on one line, and so do their amounts. Phones are unchanged.
 
+## Games lane: Auto spins has an Infinite choice
+
+The Auto spins setup now offers Infinite as a spin count, next to 10, 25 and 50. An infinite run has no spin limit: it keeps going until its loss limit, a big win, a bonus feature, your daily round limit, a dialog or the tab change stops it, or you press Stop. The loss limit still applies, so an infinite run can never lose more than the limit you chose.
+
 ## Feel lane
 
 ### Added
