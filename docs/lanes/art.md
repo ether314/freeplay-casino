@@ -655,6 +655,13 @@ RB. DONE 2026-11-29: an achievement toast covered the SPIN button on the Gem Rus
 RC. The toast wraps to two lines at 390 px for the achievement text ('(+10 XP)' falls to a second line). Check: the toast captured at 390 px; a wrap that leaves a single word alone is a finding. Note only: the text is the features lane's copy.
 RD. DONE 2026-11-29: the toast does not block the header control beneath it: `elementFromPoint` on 'Your numbers' while a toast shows returns the button (pointer-events none passes the tap through).
 
+### Vision (round twenty-four, 2026-11-29; round twenty-three is closed: RB done, RD checked, RC noted)
+SA. The achievement toast's copy wraps so '(+10 XP)' does not leave 'XP)' alone on a second line at 390 px. Premise: the copy is the features lane's text. Check: the toast captured at 390 px; if the wrap leaves a single word, the fix is a `max-width` on the toast in `css/scene.css` for the Gem Rush screen only (no copy change).
+SB. The paytable's SUPERB tier: a line under the Paytable's return note that says a win of 100 times the bet shows SUPERB WIN (the paytable is the Gem Rush machines'; the copy is the games lane's, so a note until it is taken). Check: `return-text.cjs --paytable` unchanged after any copy change.
+SC. The lobby's Gem Rush tile crest mark at 320 px does not crowd the tile's frame (the tile-art check at 320 px is clean; read the crop by eye). Check: capture the tile at 320 px, read by eye.
+SD. The Gem Rush big-win card's TAP TO CONTINUE plate and the SUPERB title share the one pulse rhythm (the title does not pulse; only the plate does). Note only: no change until a person judges the rhythm on a phone.
+SE. The reels' lamp bars and velvet window on the 3D Gem Rush machines (ME, noted in round nineteen): a scoped, larger change, to be planned against the 3D scene's element. Note only; not started this round.
+
 ## Blocked (2026-11-24)
 - Person-only: the owner's video inspiration ("GATES OF OLYMPUS 1000 SAVE ME??", YouTube my2SB-zR22E). The page gives only its title, with no description, chapters or transcript, and a web search finds nothing about it, so the lane has not seen the video. To unblock: the owner pastes a description, a transcript or the timestamps of the moments to borrow from, or sends screenshots. Until then the lane works from the commercial conventions it already has (see the Vision list), and does not guess at the video's content. Logged 2026-11-29.
 
