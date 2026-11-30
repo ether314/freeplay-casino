@@ -3,6 +3,12 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby hero's picture is bigger on a phone
+
+- **The change**: on a phone the hero's 3D picture is drawn in a wide, short canvas (142 by 81 px), so the camera comes a little closer there and sits a little lower: 5.6 units out at height 0.15, against 6.5 and 0.25 before. The coin is about 18 percent bigger, and the coin, the diamond and the ruby sit higher in the canvas.
+- **Checked**: `tools/assets/check-hero-orbit.cjs` at 390, 320 and 1280 px: no frame of 40 touches an edge. Two closer cameras were tried first and failed (4.4 units cut the bottom edge in 16 frames; 5.2 in 7 frames). The desktop hero (a tall canvas) is unchanged.
+- **Not changed**: the group still fills about 40 percent of the canvas height. The card's dotted border and the swing of the diamond limit it. A bigger picture needs a taller card, which is the ui lane's item in `REVIEW.md`.
+
 ## Art lane: the Gem Rush labels stay at 11 px on a short desktop screen
 
 - **The cause**: the Gem Rush machines' zoom on a short desktop screen also shrank their labels: BALANCE, WIN and TOTAL BET drew at 7.2 to 7.7 px at 720 and 800 px high, the Turbo and Auto spins labels at 9.1 to 9.8 px, and the reel line at 9.8 px.
