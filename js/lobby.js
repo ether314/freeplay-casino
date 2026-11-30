@@ -28,9 +28,9 @@ export const artVault = () => h('div', { class: 'art art-vault' }, h('div', { cl
 // the Blackjack tile's cards: the same face, with the card's 3D body (a Blender picture, tools/assets/blackjack-cards.py) behind it in css/scene.css
 const miniCard3d = (r, suit, red) => h('div', { class: 'mini-card mini-3d' + (red ? ' red' : ''), 'aria-hidden': 'true' }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
 export const artBlackjack = () => h('div', { class: 'art art-bj' }, h('div', { class: 'art-rays' }), miniCard3d('A', '♠', false), miniCard3d('K', '♥', true), h('div', { class: 'mini-chips' }, h('i'), h('i'), h('i')));
-// A die showing `face`: the rendered die (assets/dice/die-N.png, tools/assets/die.py: a gold-edged ivory die with violet pips).
+// A die showing `face`: the rendered die (assets/dice/die-N.webp, made from die-N.png by the art lane, tools/assets/die.py: a gold-edged ivory die with violet pips).
 // Art lane, 2026-11-29: this replaced the flat SVG die with its pips drawn in code.
-const die = (cls, face) => h('img', { class: 'die ' + cls, src: `assets/dice/die-${face}.png`, alt: '', 'aria-hidden': 'true', draggable: 'false', loading: 'lazy' });
+const die = (cls, face) => h('img', { class: 'die ' + cls, src: `assets/dice/die-${face}.webp`, alt: '', 'aria-hidden': 'true', draggable: 'false', loading: 'lazy' });
 export const artDice = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 5), die('r', 3));
 // one die, for Dice Climb: the game rolls one six-sided die each time (art lane, 2026-11-24; the two-die tile was the wrong picture)
 export const artOneDie = () => h('div', { class: 'art art-dice art-one' }, h('div', { class: 'art-rays' }), die('c', 4));
