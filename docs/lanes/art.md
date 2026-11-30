@@ -1033,6 +1033,16 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round one hundred and nine (2026-11-30): the Paytable's sticky Close at rest
+Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
+Round one hundred and eight is closed (V108-A to E decided with no change).
+
+Vision (round one hundred and nine; the queue was empty, so this takes the one layout question the 320 px pass raised, the Close button over the Paytable's note at rest):
+- V109-A (DECIDED 2026-11-30, no change; the owner's review item stays open): the Paytable at 320 × 568 at rest (`r108-paytable-320.png`, scratchpad). The Close button covers the note's last line, a few CSS px of its descenders. The cause is the dialog's sticky button row (`css/app.css`, `.modal-actions { position: sticky; bottom: -26px }`, with a fade): a sticky footer sits on the visible bottom edge, so at scroll top some scrolling content always passes under it, and the fade is the scroll hint. Scrolling brings the whole note clear. A footer that did not stick would scroll the buttons out of reach, which is the design the CSS comment asks for, so the lane does not change it. The `REVIEW.md` item (2026-11-24, the Paytable Close overlap) stays open for the owner to look at on a real screen.
+
+Queue, in order:
+- Round one hundred and nine is closed with V109-A decided. The queue is empty; the owner's answers to the two `REVIEW.md` questions (the creative direction and the crown's glow) are the next steps. Both are person-only and never block the lane.
+
 ### Round one hundred and eight (2026-11-30): the smallest phone, 320 px
 Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
 Round one hundred and seven is closed (V107-A decided: every resting symbol has a glint, by the highlight lift).
