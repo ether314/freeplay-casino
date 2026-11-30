@@ -1041,7 +1041,7 @@ Queue, in order:
 (none; the next item is the first Vision item below)
 
 Vision, round eighty-five (each has its premise check first):
-V85-A. The big-win heap on the WIN counter at 1280 px on Boost (a forced big win): the copper heap's size and its place beside the WIN figure. Premise: the heap reads at desktop width. Check: a forced big win on `slotsboost` at 1280 px, and a 2x look at the WIN cell.
+V85-A is decided with no change (`v85a-win-1280.png`): with a forced big win on `slotsboost` at 1280 px, the WIN cell has its copper glow, a small copper coin pile beside the copper ₿750.00, and the figure reads clearly.
 V85-B. The lobby's Gem Rush tiles at 1280 px (base and Boost together): the ENTER pills' copper and gold side by side. Premise: the two pills read as one family. Check: a look at the lobby at 1280 px and the two pills' computed backgrounds.
 V85-C. The Hold and Win board at 1280 px is the vault route (not the Gem Rush lane's): a cross-check only. Premise: its coins' values fit at desktop width (the lane's known limit is at 320 and 390 px). Check: `WIDTH=1280` on `tools/playtest/vaultrush-bonus.cjs` is not run here; note it for the vault owner.
 V85-D. The Turbo and Auto pills at 1280 px during a run on Boost: their two states at desktop width. Premise: the states read apart. Check: a look at `slotsboost` at 1280 px with a run on.
