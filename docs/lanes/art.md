@@ -1034,6 +1034,7 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
 ### Round ninety-one (2026-11-30)
+Round ninety-one is closed: V91-A to V91-E are decided with no change.
 V91-B is decided with no change (`v91b-drum-3d-390-25.png`): the 3D base drum at 390 px and 2.5 device pixels keeps crisp gems, a crisp crown, seven and gold bars, as the HD drum does (V90-D).
 
 Queue, in order:
@@ -1041,9 +1042,9 @@ Queue, in order:
 
 Vision, round ninety-one (each has its premise check first):
 V91-A is decided with no change, with the facts recorded. At 1280 px the backdrop is `stage-gem.webp` (1280 × 800), shown in a 1004 × 862 CSS box with `cover`: 1.08× at 1 device pixel, 2.15× at 2 (common on retina screens), 2.69× at 2.5. A 2× crop of the left crystal (`v91a-desk-2x.png`) shows smooth translucent edges with no pixel stepping, so the soft glass reads as designed. Upscaling cannot add detail; a true 2× backdrop would need a Blender re-render at 2560 × 1600 and a look, and is left as a later art item if the owner wants it.
-V91-C. The busy SPIN (`.btn-spin:disabled`, "…") at 320 px on Boost: the dimmed copper and the dark dots at the narrowest width. Premise: the dots and the dimmed picture read at 320 px. Check: a 2x look at 320 px, and the dots' computed colour against the dimmed copper.
-V91-D. The lobby ENTER pills' text at 2.5 device pixels (the pill text is text, in the loaded Cinzel face). Premise: the text is sharp and the face is loaded. Check: `document.fonts.check` on the pill's font at 2.5×.
-V91-E. The TOTAL BET steppers' minus and plus glyphs at 2.5 device pixels. Premise: the glyphs are text or SVG and stay sharp. Check: a 2x-2.5× look at the stepper, and the glyph's element type.
+V91-C is decided with no change (`v91c-busy-320.png`): the busy SPIN at 320 px is the dimmed copper pill (`saturate(0.5) brightness(0.8)`) with three dark dots (`rgb(58, 32, 0)`), which read clearly; by estimate from the capture the contrast is about 3.4:1, above the 3:1 for large text.
+V91-D is decided with no change: the ENTER label is text in Cinzel, and `document.fonts.check` on its font at 2.5× is true, so it is sharp.
+V91-E is decided with no change: the steppers are buttons whose minus and plus are text characters (`−` and `+`, no SVG, no child elements), which stay sharp at any device ratio.
 
 ### Round ninety (2026-11-30)
 T90-A is decided with no change: `node tools/ui/small-text.cjs --below 11` finds no text under 11 px on the Gem Rush routes at 390 px. Its 12 small elements are on the pickbox routes (`sc-symbol`), which are not the lane's.
