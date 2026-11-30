@@ -318,6 +318,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 @media (min-resolution: 2.5dppx) { .machine-gem-rush .reels { background-image: url('../assets/machine/reel-velvet-768.webp'); } }
 /* on a wide screen the cabinet's reel window is drawn at about 1.5x the 512 px velvet's size (at 1280 px it is 2.9x), so from 600 px the 1024 px copy is used (art lane, 2026-11-24); phones keep the 512 px file, which is only 0.9x there */
 @media (min-width: 600px) { .machine-gem-rush .reels { background-image: url('../assets/machine/reel-velvet-1024.webp'); } }
+/* 1x desktop screens (1 device pixel per pixel) get the 768 x 768 velvet (reel-velvet-768.webp, 57 KB, not 102 KB): the 1024 copy was drawn at 2 times its size at 1280 by 800 (art lane, round one hundred and fifty-two, item PZ) */
+@media (min-width: 600px) and (max-resolution: 1dppx) { .machine-gem-rush .reels { background-image: url('../assets/machine/reel-velvet-768.webp'); } }
 /* the spin button: a Blender-rendered gold pill (tools/assets/gemrush-spin.py) as its background; the label stays in CSS */
 .machine-gem-rush .btn-spin { background: url('../assets/machine/spin-gem.webp') center / 100% 100% no-repeat; border: 0; }
 /* the SPIN button's sheen (art lane, 2026-11-29): a soft diagonal glint that sweeps across the gold pill every few seconds while it is idle (tools/assets/gemrush-sheen.py); still under reduced motion */
