@@ -1033,6 +1033,12 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round ninety-nine (2026-11-30)
+T99-A is decided with no change: an image-scale audit of the flat Gem Rush route at 1280 px with 2 device pixels per pixel, and at 390 px with 2.5. Every `srcset` symbol takes the smallest candidate at least as large as its device pixels (the 288 or 384 px files at 1280 px, the 192 px files at 390 px), so none is upscaled; the star burst is a 384 px halo on symbols shown at about 146 CSS px, which is a downscale. The background pictures were covered in rounds ninety to ninety-four.
+
+Queue, in order:
+(none)
+
 ### Round ninety-eight (2026-11-30): two REVIEW.md items about the Gem Rush screen
 The two open Gem Rush items in `REVIEW.md` (the art lane's, from 2026-11-24) were checked:
 - The Paytable at 390 × 844 (the Close button over the note's last line): not reproduced. Scrolled to the bottom, the note reads in full ("…the closer you get to it.") with its last line at 700 px and the Close button at 734 px, so there is no overlap (`t97a-paytable-390.png`). The item is left for the owner to confirm, since `REVIEW.md` is a shared file.
