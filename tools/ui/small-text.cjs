@@ -37,7 +37,11 @@ const SMALL = `((below) => {
     // an SVG label is drawn at its font size times the screen scale of its box, not at its size in SVG units
     const ctm = isSvg && e.getScreenCTM ? e.getScreenCTM() : null;
     const scale = ctm ? Math.hypot(ctm.a, ctm.b) : 1;
-    const size = parseFloat(getComputedStyle(e).fontSize) * (isSvg ? scale : 1);
+    // an HTML text is drawn at its font size times the CSS zoom of its ancestors: getComputedStyle keeps the unzoomed size, so a zoomed short-desktop
+    // screen (css/girls.css, css/sins.css, css/marbles.css, css/crash.css, css/bonus.css, css/scene.css) would read as its CSS size (art lane, round 127)
+    let zoom = 1;
+    if (!isSvg) for (let a = e; a; a = a.parentElement) { const q = parseFloat(getComputedStyle(a).zoom); if (q && q !== 1) zoom *= q; }
+    const size = parseFloat(getComputedStyle(e).fontSize) * (isSvg ? scale : zoom);
     // a text set to font-size 0 is drawn as nothing (a closed Pick a Box cell hides its '?' this way, so its gift-box picture shows, css/scratch.css): not visible text
     if (size === 0) continue;
     if (size < below) out.push({ cls: String(e.getAttribute('class') || e.tagName.toLowerCase()).split(' ')[0].slice(0, 30), text: own.slice(0, 30), size });
