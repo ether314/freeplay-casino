@@ -129,6 +129,7 @@ server.listen(0, '127.0.0.1', async () => {
     let spins = 0;
     let heard = false;
     let coinsInFlight = 0;
+    let coinSrc = [];
     // the sound loop starts with a forced win (three sevens across the middle line), so a win sound is always proven; the loop still goes on until one plays
     await page.evaluate(async () => {
       const m = await import('/js/games/slots-math.js');
@@ -143,7 +144,11 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
       spins++;
       heard = (await sfxNames()).some((n) => WIN_SOUNDS.includes(n));
-      if (heard) coinsInFlight = await page.$$eval('.gr-coin', (els) => els.length);
+      if (heard) {
+        // the coins are read in flight, with the count: a coin is removed when its flight ends, so a read after the spin loop finds none (the check failed on that timing)
+        coinsInFlight = await page.$$eval('.gr-coin', (els) => els.length);
+        coinSrc = await page.$$eval('.gr-coin', (els) => els.map((e) => e.style.backgroundImage || ''));
+      }
       if (heard) {
         const flared = await page.waitForFunction(() => document.querySelector('.machine-gem-rush .hud-cell.win')?.classList.contains('landed'), null, { timeout: 3000 }).then(() => true).catch(() => false);
         check(flared, 'the WIN counter flares when the last coin lands');
@@ -154,7 +159,7 @@ server.listen(0, '127.0.0.1', async () => {
     check(names.filter((n) => n === 'ratchet').length === spins, `the drum ratchets once a spin (${spins} spins; balance ${diag.bal}, modal ${diag.modal}, last: ${diag.last})`);
     check(names.filter((n) => n === 'reelstop').length === spins * 5, 'each reel knocks as it stops (five a spin)');
     check(coinsInFlight > 0, `a win sends coins to the WIN counter (${coinsInFlight} in flight as it lands)`);
-    const coinSrc = await page.$$eval('.gr-coin', (els) => els.map((e) => e.style.backgroundImage || ''));
+
     check(coinSrc.length > 0 && coinSrc.every((s) => s.includes('coin-spin.')), 'the flying coins turn over: each is the Blender-rendered eight-frame coin strip (assets/machine/coin-spin.webp)');
 
     check(heard, `a win rings or sings within ${spins} spins (gemring, tier, shimmer or royal)`);

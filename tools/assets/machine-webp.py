@@ -19,6 +19,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MACHINE = os.path.join(HERE, "..", "..", "assets", "machine")
 QUALITY = {"reel-velvet": 95, "stage-gem": 90, "stage-gem-portrait": 90}
 DEFAULT = 95
+# pictures written at a width other than their PNG's (art lane, round one hundred and forty-six, SC): the Gem Rush logo is drawn at
+# 269 to 493 device px across the widths checked (tools/playtest/picture-sizes.cjs), so its 1024 px PNG is written at 480 px
+WIDTH = {"logo-gem-rush": 480}
 
 total_png = total_webp = 0
 for src in sorted(glob.glob(os.path.join(MACHINE, "*.png"))):
@@ -27,6 +30,10 @@ for src in sorted(glob.glob(os.path.join(MACHINE, "*.png"))):
     q = QUALITY.get(name, DEFAULT)
     im = Image.open(src)
     im.load()
+    if name in WIDTH:
+        w = WIDTH[name]
+        # resampled with premultiplied alpha, so the transparent edge of the logo does not fringe
+        im = im.convert("RGBa").resize((w, w * im.height // im.width), Image.LANCZOS).convert("RGBA")
     im.save(out, "WEBP", quality=q, method=6)
     a, b = os.path.getsize(src), os.path.getsize(out)
     total_png += a

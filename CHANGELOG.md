@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush title is a 480 px picture
+
+- **The change**: the Gem Rush title (the 3D gold "GEM RUSH" logo) is a 480-pixel WebP of 21 KB, not a 1024-pixel one of 45 KB. It is drawn at 269 to 493 device pixels across the phone, tablet and desktop widths checked, so the smaller file is never stretched: it reads sharp at 390 px and 3x and at 1920 by 1080 and 2x.
+- **The effect**: the Gem Rush first load is 674 KB at a phone width (budget 770 KB), and the title's download is 24 KB lighter.
+- **Checked**: `tools/playtest/picture-sizes.cjs` (new): no picture over 1.5 times its drawn size, apart from two accepted cases listed in the script, at 390 px and 3x; the title read by eye at both sizes; `tools/playtest/gem-rush-machine.cjs` passes all its checks. Its coin check now reads the coins while they fly; it had been reading them after they landed.
+- **Not checked**: the tablet and desktop sizes of the other Gem Rush pictures, which are the next item in the lane's notes.
+
 ## Art lane: a die's face is ready before the first roll
 
 - **The change**: the play screens' six die faces start downloading when the first face shows, so the rest are in the browser's cache before a roll needs them. Before, each face's first roll left its die box blank for about 0.6 seconds on Fast 3G (most of it the connection's round trip). Now a face appears at once (`js/dice-faces.js`).

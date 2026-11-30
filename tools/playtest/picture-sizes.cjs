@@ -1,0 +1,127 @@
+// Picture sizes against their drawn boxes: for each route, every raster picture (WebP or PNG, not SVG) that is drawn, with its
+// file's real width (decoded in the page, so a srcset density does not change it) against its drawn width in device pixels
+// (the box's CSS width times the density). A picture is flagged when its file is over 1.5 times its drawn size. Exits 1 on any.
+//
+// Usage: node tools/playtest/picture-sizes.cjs [route ...]        (default: the lobby, which is route "lobby")
+//        WIDTH=390 DPR=3 node tools/playtest/picture-sizes.cjs girls sinpride slots
+// Route ids are the hash routes (#/girls); "lobby" is the front page. Images that have not loaded are counted as skipped.
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const root = path.resolve(__dirname, '..', '..');
+const routes = process.argv.slice(2).length ? process.argv.slice(2) : ['lobby'];
+const width = Number(process.env.WIDTH || 390);
+const dpr = Number(process.env.DPR || 3);
+const height = Number(process.env.HEIGHT || 844);
+const LIMIT = 1.5;
+// Accepted limits, each with its reason (the way the audit tool keeps its KNOWN_LIMITS). The die family is drawn at a range of sizes
+// that one file cannot fit under 1.5 times: the lobby's dice draw at 186 to 327 device px (RA, 2026-11-30) and the play faces at
+// 180 to 330 (RC). A 384 px set serves the largest box at 1.17 times; a 256 px set would fit the smallest but be upscaled 1.28 times
+// on the largest. Decided: keep 384 px, no change.
+const ACCEPTED = [{ match: /^assets\/dice\//, reason: 'die family drawn at 180 to 330 device px; one 384 px set (RA, RC)' },
+  { match: /^assets\/machine\/logo-gem-rush\.webp$/, reason: 'the Gem Rush logo draws at 269 to 493 device px; 480 px never upscales it, and the HD route at 1280 by 800 (2x) is 1.78 times (RS)' }];
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg' };
+
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent(req.url.split('?')[0]);
+  if (p.endsWith('/')) p += 'index.html';
+  const f = path.join(root, p);
+  fs.readFile(f, (err, data) => {
+    if (err) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' });
+    res.end(data);
+  });
+});
+
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch();
+  let flagged = 0;
+  for (const id of routes) {
+    const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: dpr });
+    const page = await ctx.newPage();
+    const url = id === 'lobby' ? base : `${base}#/${id}`;
+    await page.goto(url, { waitUntil: 'load' });
+    await page.waitForTimeout(1200);
+    if (id === 'lobby') {
+      // the lobby draws its tiles in steps and lazy-loads the pictures: scroll the whole page once
+      await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); });
+      await page.waitForTimeout(1500);
+    }
+    const rows = await page.evaluate(async () => {
+      const out = [];
+      for (const img of [...document.querySelectorAll('img')]) {
+        const src = img.currentSrc || img.src;
+        if (!src || /\.svg(\?|$)/i.test(src)) continue;
+        const box = img.getBoundingClientRect();
+        if (box.width < 2 || box.height < 2) continue;
+        const style = getComputedStyle(img);
+        if (style.visibility === 'hidden' || style.display === 'none') continue;
+        if (!img.complete || img.naturalWidth === 0) { out.push({ src, skipped: true }); continue; }
+        let fileW = 0;
+        try {
+          const bmp = await createImageBitmap(await (await fetch(src)).blob());
+          fileW = bmp.width;
+          bmp.close();
+        } catch (e) { out.push({ src, skipped: true }); continue; }
+        out.push({ src: src.replace(location.origin + '/', ''), fileW, drawnDevice: Math.round(box.width * window.devicePixelRatio), ratio: +(fileW / (box.width * window.devicePixelRatio)).toFixed(2) });
+      }
+      // CSS background pictures (the art is often a background, and ::before and ::after too): the drawn width is the box, or the
+      // tile's own size when background-size is a length (a repeated pattern). A pseudo-element is drawn in its element's box.
+      const urlOf = (v) => { const m = /url\(["']?([^"')]+)["']?\)/.exec(v || ''); return m ? m[1] : null; };
+      const seenBg = new Set();
+      const bgs = [];
+      for (const el of document.querySelectorAll('body *')) {
+        const box = el.getBoundingClientRect();
+        if (box.width < 2 || box.height < 2) continue;
+        const cs = getComputedStyle(el);
+        if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+        for (const pseudo of ['', '::before', '::after']) {
+          const ps = pseudo ? getComputedStyle(el, pseudo) : cs;
+          if (pseudo && (ps.content === 'none' || ps.content === 'normal')) continue;
+          const u = urlOf(ps.backgroundImage);
+          if (!u || !/\.(webp|png|jpe?g)(\?|$)/i.test(u)) continue;
+          const abs = new URL(u, location.href).href;
+          const sizeMatch = /^([\d.]+)px/.exec(ps.backgroundSize || '');
+          const drawnCss = sizeMatch ? +sizeMatch[1] : box.width;
+          bgs.push({ abs, drawnCss, bg: true });
+        }
+      }
+      for (const b of bgs) {
+        if (seenBg.has(b.abs + '@' + b.drawnCss)) continue;
+        seenBg.add(b.abs + '@' + b.drawnCss);
+        let fileW = 0;
+        try {
+          const bmp = await createImageBitmap(await (await fetch(b.abs)).blob());
+          fileW = bmp.width;
+          bmp.close();
+        } catch (e) { out.push({ src: b.abs.replace(location.origin + '/', ''), skipped: true }); continue; }
+        const drawnDevice = Math.round(b.drawnCss * window.devicePixelRatio);
+        out.push({ src: b.abs.replace(location.origin + '/', ''), fileW, drawnDevice, ratio: +(fileW / (b.drawnCss * window.devicePixelRatio)).toFixed(2), bg: true });
+      }
+      return out;
+    });
+    const seen = new Map();
+    for (const r of rows) {
+      // one row per file: the worst ratio, so a file drawn small in one place and large in another is judged by its largest ratio
+      const prev = seen.get(r.src);
+      if (!prev || (r.ratio || 0) > (prev.ratio || 0)) seen.set(r.src, r);
+    }
+    const pictures = [...seen.values()];
+    const accepted = (r) => ACCEPTED.some((a) => a.match.test(r.src));
+    const over = pictures.filter((r) => !r.skipped && r.ratio > LIMIT && !accepted(r));
+    const acceptedCount = pictures.filter((r) => !r.skipped && r.ratio > LIMIT && accepted(r)).length;
+    const skipped = pictures.filter((r) => r.skipped).length;
+    flagged += over.length;
+    console.log(`${id} at ${width} px, ${dpr}x: ${pictures.length - skipped} pictures measured, ${skipped} skipped, ${over.length} over ${LIMIT} times their drawn size, ${acceptedCount} accepted (${ACCEPTED.map((a) => a.reason).join('; ')})`);
+    for (const r of over) console.log(`  OVER ${r.ratio}x  file ${r.fileW} px, drawn ${r.drawnDevice} device px  ${r.src}`);
+    // SHOW=all prints every measured picture (the ratio is file over drawn: under 1 is upscaled, over 1.5 is oversized)
+    if (process.env.SHOW === 'all') for (const r of pictures) if (!r.skipped) console.log(`  ${r.ratio}x  file ${r.fileW} px, drawn ${r.drawnDevice} device px  ${r.src}${r.bg ? ' (background)' : ''}`);
+    await ctx.close();
+  }
+  await browser.close();
+  server.close();
+  process.exit(flagged ? 1 : 0);
+});
