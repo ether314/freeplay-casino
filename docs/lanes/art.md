@@ -1033,6 +1033,11 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round ninety-five (2026-11-30)
+T95-A is decided with no change in the art lane, and a note for the feel lane. `coinShower` (`js/fx.js`, the feel lane's file) sizes its canvas to `innerWidth` by `innerHeight` in CSS pixels: at 2 device pixels per pixel the backing store is 390 × 844 for a 390 × 844 CSS box, so the browser upscales the whole shower 2×. The coins are a little soft beside the crisp gems (`t95a-shower-2x.png`), but they read as coins. The fix sizes the canvas to the device pixel ratio and sets the context's transform, but `fx.js` positions its coins with `canvas.width` and `canvas.height` as CSS widths, so it needs the feel lane's own change, not an art-lane edit. Logged for the feel lane here; the owner may redirect it.
+
+Round ninety-five's queue is empty. Round ninety-six is written in the next pass, from the goal, with its check first.
+
 ### Round ninety-four (2026-11-30)
 T94-A is decided with no change. The other Gem Rush pictures at desktop width (1280 px) and 2 device pixels per pixel, from their displayed sizes: the plaque's border-image (a 334 × 98 CSS box, the ring 18 px wide, sliced from a 480 px picture) is downscaled in its slices; the frame (`gemrush-frame.webp`, 624 px, shown at 780 × 487 CSS px) is border-image sliced and downscaled; the SPIN picture (`spin-gem.webp`, 560 px, shown at 138 × 74 CSS px, 276 × 148 device px) is downscaled. The reel velvet (`reel-velvet-1024.webp`, 1024 px, `cover` over a 732 × 439 CSS px reel area) is upscaled 1.43× at 2×; it is a noise texture, so the larger grain reads as texture, not as blur, and it stays as it is. The backdrop was the only picture whose upscale showed on a shape, and T93-A made it.
 
