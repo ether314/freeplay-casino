@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Boost SPIN pill is a 256 px picture
+
+- **The change**: the copper SPIN of Gem Rush Boost is a 256-pixel WebP of 9.9 KB, not a 560-pixel one of 41 KB, the same change as the base SPIN's. It draws at 97 to 138 CSS pixels wide below 2.5 density, so on a 2x screen it is 0.93 to 1.32 times its drawn size.
+- **The effect**: a Boost screen downloads 31 KB less for the SPIN.
+- **Checked**: the Boost SPIN read at 1280 by 800 and 2x; `tools/playtest/gem-rush-machine.cjs` passes all its checks; `tools/playtest/picture-sizes.cjs` on all 280 routes at 390 px and 3x is clean apart from the accepted cases.
+- **Not checked**: the Boost SPIN on a real 1x screen (the same accepted case as the base SPIN).
+
 ## Art lane: the SPIN pill is a 256 px picture
 
 - **The change**: the Gem Rush SPIN button's gold pill (the base route, on screens below 2.5 density) is a 256-pixel WebP of 9.7 KB, not a 560-pixel one of 35.6 KB. The button draws at 97 to 138 CSS pixels wide, so the smaller file is about as sharp as the old one on a 2x screen (0.93 to 1.32 times its drawn size). On a 1x screen the file is larger than needed (1.85 to 2.65 times), which is kept for now: a smaller copy there would need a CSS change for about 6 KB.
