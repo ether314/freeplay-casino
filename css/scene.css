@@ -589,7 +589,7 @@ html .hl-calls { margin-top: 12px; }
 
 /* the Turbo and Auto spins buttons on Gem Rush (art lane, 2026-11-29): the SPIN button's gold, with a dark label; a pressed Turbo sinks in.
    Scoped to the machine, so the other slot games keep their own look. */
-.machine-gem-rush .pm-btn { background: linear-gradient(180deg, #fff3b0 0%, #e0b04f 52%, #a9772a 100%); border: 1px solid #8a5200; color: #3a2000; text-shadow: 0 1px 0 rgba(255, 246, 200, 0.6); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #6e4308; }
+.machine-gem-rush .pm-btn { background: linear-gradient(180deg, #fff3b0 0%, #e0b04f 52%, #a9772a 100%); border: 1px solid #8a5200; color: #2a1600; text-shadow: 0 1px 0 rgba(255, 246, 200, 0.6); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #6e4308; }
 .machine-gem-rush .pm-btn:disabled { opacity: 0.55; }
 /* while Auto spins runs (the cabinet's auto-on class, set by playmode.js), the Auto spins pill breathes with a slow gold ring; reduced motion stops it (art lane) */
 @keyframes gr-auto-ring { 0%, 100% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #6e4308, 0 0 0 0 rgba(255, 214, 90, 0); } 50% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #6e4308, 0 0 0 4px rgba(255, 214, 90, 0.55); } }
