@@ -340,6 +340,8 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
 /* a jackpot coin's value at the default ₿5.00 bet (₿100.00, ₿250.00, ₿750.00) must fit its coin: at 320 px it fits only at this size (36 to 37 px of a 37 px coin). Bets from ₿10 show eight characters that still run over the coin edge: a known limit, measured by tools/playtest/vaultrush-bonus.cjs (art lane, round-sixty-seven item RP) */
 .hw-cell[class*="jp-"] .hw-coin .amt { font-size: clamp(9px, 3vw, 13px); }
 .hw-coin .jp { font-size: clamp(8px, 1.6vw, 11px); letter-spacing: 0.1em; }
+/* a base coin is a minted gold face with a bevelled, reeded rim and a plain centre for its value (tools/assets/hw-coin-face.py, art lane, round one hundred and fifteen, V115-A); the jackpot coins keep their coloured discs */
+.hw-cell:not([class*="jp-"]) .hw-coin { background: url('../assets/machine/hw-coin-face.webp') center / 100% 100% no-repeat; }
 .hw-cell.pop .hw-coin { animation: coinpop 0.5s cubic-bezier(.2, 1.6, .4, 1); }
 @keyframes coinpop { from { transform: scale(0) rotate(-120deg); } to { transform: scale(1) rotate(0); } }
 .hw-cell.jp-mini .hw-coin { background: radial-gradient(circle at 35% 28%, #f0fbff, #5fd0ff 45%, #1f86d0 75%, #0c4f9a); }
