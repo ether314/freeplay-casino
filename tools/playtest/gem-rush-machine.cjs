@@ -109,16 +109,19 @@ server.listen(0, '127.0.0.1', async () => {
     const bulbsStill = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.add('big-win'); const n = getComputedStyle(cab.querySelector('.frame'), '::before').animationName; cab.classList.remove('big-win'); return n; });
     check(bulbsStill === 'none', 'reduced motion keeps the bulbs still on a big win');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    const pileBg = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.remove('pile-s', 'pile-m'); cab.classList.add('big-win'); const n = getComputedStyle(cab.querySelector('.hud-cell.win')).backgroundImage; cab.classList.remove('big-win'); return n; });
+    const pileBg = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.remove('pile-s', 'pile-m'); cab.classList.add('pile-l'); const n = getComputedStyle(cab.querySelector('.hud-cell.win')).backgroundImage; cab.classList.remove('pile-l'); return n; });
     check(/coin-pile(-140)?\.webp/.test(pileBg), 'a big win puts the coin heap on the WIN counter');
     // the heap is sized by the win: the class decides the picture (small under 30x, medium under 100x, the large one from 100x)
     const tiers = await page.evaluate(() => {
       const cab = document.querySelector('.machine-gem-rush .cabinet');
       cab.classList.remove('star-win', 'crown-win'); // the big win's own heap (a star or crown win left by an opening spin would change the picture)
-      const bg = (cls) => { cab.classList.add('big-win', cls); const v = getComputedStyle(cab.querySelector('.hud-cell.win')).backgroundImage; cab.classList.remove('big-win', cls); return v; };
-      return { s: bg('pile-s'), m: bg('pile-m'), l: bg('none') };
+      const bg = (cls) => { cab.classList.add(cls); const v = getComputedStyle(cab.querySelector('.hud-cell.win')).backgroundImage; cab.classList.remove(cls); return v; };
+      return { s: bg('pile-s'), m: bg('pile-m'), l: bg('pile-l') };
     });
     check(/coin-pile-s(-72)?\.webp/.test(tiers.s) && /coin-pile-m(-112)?\.webp/.test(tiers.m) && /coin-pile(-140)?\.webp/.test(tiers.l), `the coin heap steps up: small, medium and large pictures for the three win sizes (s ${tiers.s.slice(-45)}; m ${tiers.m.slice(-45)}; l ${tiers.l.slice(-45)})`);
+    // the heap is its own class, so it stays on the counter once the rumble has ended: the big-win card covers the counter for 3.8 s, and a heap that cleared with the rumble (2.2 s) was never seen (art lane, round 161 WA)
+    const stays = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.remove('big-win', 'star-win', 'crown-win'); cab.classList.add('pile-m'); const n = getComputedStyle(cab.querySelector('.hud-cell.win')).backgroundImage; cab.classList.remove('pile-m'); return n; });
+    check(/coin-pile-m(-112)?\.webp/.test(stays), 'the coin heap stays on the WIN counter once the big-win rumble has ended');
     const line = await page.$eval('.machine-gem-rush .win-lines', (el) => el.textContent.trim());
     check(line.length > 0 && !/Spinning/.test(line), `a spin shows its result (last: "${line.slice(0, 60)}")`);
 
@@ -179,8 +182,12 @@ server.listen(0, '127.0.0.1', async () => {
     });
     check(stops.every((k) => k >= 0), `three sevens can be lined up on the middle line (stops ${stops.join(', ')})`);
     await page.evaluate(() => { window.__sfxLog = []; });
+    // a new spin clears the WIN counter's coin heap (round 161 WA): a heap set by hand here must be gone once the spin has started
+    await page.$eval('.machine-gem-rush .cabinet', (cab) => cab.classList.add('pile-l'));
     await page.click('.machine-gem-rush .btn-spin');
-    const anticipating = await page.waitForSelector('.machine-gem-rush .cabinet.anticipate', { timeout: 3000 }).then(() => true).catch(() => false);
+    const heapCleared = await page.waitForFunction(() => !/pile-/.test(document.querySelector('.machine-gem-rush .cabinet')?.className || ''), null, { timeout: 3000 }).then(() => true).catch(() => false);
+    check(heapCleared, "a new spin clears the WIN counter's coin heap");
+    const anticipating =await page.waitForSelector('.machine-gem-rush .cabinet.anticipate', { timeout: 3000 }).then(() => true).catch(() => false);
     check(anticipating, 'the cabinet shows the anticipation cue while the last drum turns');
     await page.waitForFunction(() => !document.querySelector('.machine-gem-rush .btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.machine-gem-rush .win-lines')?.textContent || ''), null, { timeout: 30000 });
     const tensionPlayed = (await sfxNames()).includes('tension');
@@ -1613,8 +1620,8 @@ server.listen(0, '127.0.0.1', async () => {
     // VA (round-fifty-four item VA): Boost's WIN heaps are copper, at each of the three sizes; a win of stars alone keeps its teal heap
     const heapVA = await page.evaluate(() => {
       const c = document.querySelector('.stage.machine-gem-rush.boost .cabinet'); const w = c?.querySelector('.hud-cell.win'); if (!c || !w) return null;
-      const read = (...cls) => { c.classList.remove('big-win', 'pile-s', 'pile-m', 'star-win'); c.classList.add(...cls); const v = getComputedStyle(w).backgroundImage; c.classList.remove(...cls); return v; };
-      return { small: read('big-win', 'pile-s'), medium: read('big-win', 'pile-m'), large: read('big-win'), star: read('big-win', 'pile-s', 'star-win') };
+      const read = (...cls) => { c.classList.remove('big-win', 'pile-s', 'pile-m', 'pile-l', 'star-win'); c.classList.add(...cls); const v = getComputedStyle(w).backgroundImage; c.classList.remove(...cls); return v; };
+      return { small: read('big-win', 'pile-s'), medium: read('big-win', 'pile-m'), large: read('big-win', 'pile-l'), star: read('big-win', 'pile-s', 'star-win') };
     });
     check(!!heapVA && heapVA.small.includes('coin-pile-s-boost') && heapVA.medium.includes('coin-pile-m-boost') && heapVA.large.includes('coin-pile-boost') && heapVA.star.includes('coin-pile-s-teal'), `Gem Rush Boost's WIN heaps are copper at each size, and a win of stars alone keeps its teal (small ${String(heapVA?.small).slice(-40)}; large ${String(heapVA?.large).slice(-40)}; star ${String(heapVA?.star).slice(-40)})`);
     // BR (round-fifty-five item BR): Boost's SPIN idle glow is copper; reduced motion holds it still

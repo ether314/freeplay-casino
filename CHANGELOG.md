@@ -94,6 +94,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: the reel at 390 by 844 and 3x read by eye (sharp); `tools/playtest/gem3d-result.cjs` passes (a spin pays at 390 px).
 - **Not checked**: the frame rate on an older phone (in `REVIEW.md`, with the rest of the 3D stages).
 
+## Art lane: the WIN counter keeps its coin heap after a big win
+
+- **The change**: the coin heap on the WIN counter after a big win now stays until the next spin. It used to clear 2.2 seconds after the win, while the big-win card still covered the counter (the card stays for 3.8 seconds), so no player saw it.
+- **Also**: a new spin clears the heap, and the heap's size still follows the win (small, medium or large).
+- **Not yet**: the heap reads dim and brown, not gold, because the dark centre gradient sits above it. A later section.
+- **Checked**: `tools/playtest/gem-rush-machine.cjs` exits 0 with 355 checks, including two new ones (the heap stays after the rumble; a new spin clears it). A real five-sevens win was captured at 1280 by 800 (2x) and at 390 by 844 (3x), after the card closed.
+
 ## Art lane: the lobby's coin is drawn with one face instead of two
 
 - **The change**: the hero's gold coin is stored with its face once and drawn twice (the back is the same face turned over), so the coin file is 75 KB instead of 98 KB.
