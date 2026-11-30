@@ -52,7 +52,9 @@ export async function mountHero3D(container) {
   const scene = new THREE.Scene();
   scene.environment = heroEnvironment(THREE, renderer);
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
-  camera.position.set(0, 0.25, 7.8);
+  // the camera is 6.5 units out (it was 7.8): the coin, the diamond and the ruby are about 20 percent bigger in the same canvas, so the hero's
+  // picture reads at a phone width (art lane, round one hundred and nine: the 390 px hero showed the three as a small cluster, about 13 percent of the card)
+  camera.position.set(0, 0.25, 6.5);
   scene.add(new THREE.AmbientLight(0xffffff, 0.6));
   renderer.toneMappingExposure = 1.6; // the lobby hero is on a dark background, so it is lit a little brighter
   const key = new THREE.DirectionalLight(0xffeccc, 3.2);
