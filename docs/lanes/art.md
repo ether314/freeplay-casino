@@ -1042,7 +1042,7 @@ Queue, in order:
 (none)
 
 Vision, round eighty-six (each has its premise check first):
-V86-D is decided on the existing check, with its colour not read here: the Gem Rush check requires the merged win tag's figures to be at least 11 px at 320 px (round thirty-seven, GC), and it passed on the last full run (`grm-v82b2.txt`, all checks pass). The tag's colour on Boost is still unread; a forced mid-count look at 320 px would settle it, and is left for the next pass.
+V86-D is decided with no change. The Gem Rush check requires the merged win tag's figures to be at least 11 px at 320 px (round thirty-seven, GC), and it passed on the last full run (`grm-v82b2.txt`). On Boost at 320 px a forced tag measures 12 px, with the figure `rgb(255, 226, 122)`, the same gold as the Gem Rush tag rule on every route; money figures stay gold, as T68-H decided. The capture (`v86d-tag-320.png`) missed the tag itself, so this rests on the computed values, not a look.
 V86-E is decided with no change, by V82-C: the Boost tile's 576 px picture covers its 154 CSS px width at 2.5× (385 device px), so it is sharp.
 
 ### Round eighty-five (2026-11-30)
