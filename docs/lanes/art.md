@@ -1015,10 +1015,46 @@ The queue is empty. The next pass takes one of these with its check first, or th
 
 Vision, round eighty-two (after the queue; each has its premise check first):
 V82-A is decided with no change (2026-11-30, `v82a-gem3d.png`): the 3D machine's stepper discs have the same computed background and brown ring (`rgb(138, 82, 0)`) as the flat machine's, and the look at 390 px, 2x, matches; the stack and the value sit the same way.
-V82-B. The Boost win line at 320 px: its copper bar and its text fit one line. Premise: the text does not wrap at 320 px. Check: a 2x look at a forced win on `slotsboost` at 320 px.
-V82-C. The lobby tile art at 2.5 device pixels for the base and Boost tiles: whether the tile picture is the sharp one. Premise: the tile's `srcset` picks the larger file at 2.5×. Check: the computed `background-image` or `src` at `deviceScaleFactor: 2.5` on the lobby.
-V82-D. The paytable's Boost copper halo (UZ) on the gem images at 2.5 device pixels: its filter may be lost on the sprite's scaled picture. Premise: the `drop-shadow` is applied at 2.5×. Check: the computed `filter` on a Boost paytable image at 2.5×.
-V82-E. The TOTAL BET cell at 320 px with a three-digit bet (₿50.00 at the top bet): whether the value and the coin stack fit the cell. Premise: the value fits. Check: a 2x look at 320 px with the bet at ₿50.00, which takes the minus and plus clicks.
+V82-B is done with a change (2026-11-30, `v82b-win-320.png`). The premise (one line at 320 px) was false: a three-win line with its one-cell note wraps to two lines (47 px high, no sideways scroll), and the copper bar and amber text read well. The fault was the break: "4×" ended one line and "Ruby" began the next. The count and its name are now joined by a no-break space, in `describe` in `js/games/slots.js` and `js/games/gem3d.js` (games lane, cross-lane, logged in `docs/lanes/cross-lane.md` as e2e0fea6). The Gem Rush check passes with the star-line pattern widened to accept either space (b2f30472).
+V82-C is decided with no change (2026-11-30). At 2.5 device pixels the lobby tile's 576 px picture is shown at 154 CSS px (385 device px), so the file has the pixels, on the base and on Boost alike.
+V82-D is decided with no change. The Boost Paytable's halo (`drop-shadow` amber, UZ) is applied at 1× and at 2.5× alike. The picture is chosen from the `srcset` by density: at 2.5× the 192 px file is served for a 36 px icon (90 device px), which is sharp. The `naturalWidth` of 57 is the density-adjusted size of that candidate, not a soft picture.
+V82-E is decided with no change (`v82e-bet50-320.png`). At ₿50.00 and 320 px the value (78 px wide) sits between the steppers, the coin stack fits beside them, and there is no sideways scroll.
+
+### Round eighty-three (2026-11-30)
+T83-B is done with no change: `node tools/ui/audit.cjs --ids slots,slotsboost,gem3d --widths 320,390` exits 0 ("clean, 3 game screens and the lobby"). That covers every layout change this session on the three Gem Rush routes: the STOP rule, the jackpot coin size, the copper crest and glint, the Paytable's copper rule, and the win-line spacing.
+T83-C is decided with no change (`t83c-banner-320.png`): at 320 px the Boost big-win card's copper crest (115 px, the clamp's minimum) sits whole above "MEGA WIN", the title stays on one line, and there is no sideways scroll.
+
+T83-D is decided with no change (`t83d2-gem3d-stop-320.png`): the 3D machine's STOP at 320 px is the red gradient, its label is 86 px in a 235 px button, and it reads clearly. (An earlier capture showed the gold SPIN instead: the game re-applies the button's state after load, so the probe waits 4 s and reads right after setting the state.)
+V83-A is decided with no change (`v83a-turbo-focus.png`): the Turbo pill's keyboard focus ring is the 3 px pale gold outline, offset 3 px, and it stands out on the copper pill and the red stage.
+V83-C is decided with no change: a long three-win line on the 3D machine at 320 px takes three lines (74 px, 23 px line height) and does not scroll sideways.
+
+V83-B is decided with no change (`v83b-chip-focus.png`): a focused chip in the Auto spins setup has the 3 px pale gold ring, offset 3 px, which is clear on the dark dialog.
+V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's focus ring is the 3 px white outline, offset 4 px, which reads against the green frame.
+
+Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
+
+### Round eighty-four (2026-11-30)
+Queue, in order:
+T84-A is done with no change: `node tools/ui/audit.cjs contrast --ids slots,slotsboost,gem3d` exits 0 ("clean, 6 screens at 390 and 1280 px"), so no measured text falls under its threshold after this session's colour changes.
+T84-B is done with no change: `node tools/ui/audit.cjs keyboard --ids slots,slotsboost,gem3d` exits 0 ("clean, 3 screens"), so every visible control on the three routes is reached by Tab and shows a focus outline.
+
+Queue, in order:
+(none; the next item is the first Vision item below)
+
+Vision, round eighty-four (each has its premise check first):
+V84-A. The Paytable's close button focus ring on Boost (a Tab to Close): the ring is the outline's 3 px pale gold, offset 3 px, on the copper-tinted dialog. Premise: the ring is visible on the dialog. Check: a Tab to Close on `slotsboost` and a 2x look.
+V84-B. The STOP's disabled "…" dots on the dim red (`saturate(0.6) brightness(0.85)`): premise: the dots' contrast on the dim red is at least 3:1, the threshold for large text. Check: the dots' colour against the dim red's computed colour, and a 2x look.
+V84-C. The coin shower's amber on Boost at 320 px: the canvas filter (`hue-rotate(-18deg)`) at the narrow width. Premise: the shower's amber reads at 320 px as at 390 px. Check: a forced coin shower on `slotsboost` at 320 px, and a 2x look.
+V84-D. The bet stepper's copper discs' keyboard focus ring on Boost: the ring is outside the disc, on the navy cell. Premise: the ring is visible on the navy. Check: a Tab to the minus step on `slotsboost` and a 2x look.
+V84-E. The big-win card's copper crest on Boost against the white-wing picture at 1280 px: premise: the crest's white wings read cool beside the copper ring. Check: a look at the card at 1280 px, and the wings' computed colour (the picture's pixels).
+
+Round eighty-four's Vision list is written; the first item is V84-A.
+
+Vision, round eighty-three (after the queue):
+V83-B. The Auto spins setup's chip focus rings on Boost (`.modal.pm-modal` chips). Premise: a focused chip's ring is visible on the dark dialog. Check: a Tab through the setup and a 2x look.
+V83-D. The lobby's Gem Rush tile ENTER pill's focus ring (a Tab to the tile). Premise: the ring is visible on the tile's dark ground. Check: a Tab to the Boost tile and a 2x look at 390 px.
+
+Round eighty-two's Vision list is now decided or done: V82-A (decided), V82-B (done, with a change), V82-C, V82-D and V82-E (decided). The queue is empty; the next pass writes it from the goal, with its check first.
 
 T83-A (the HD reel sprites, lossy or not) is decided with no change (2026-11-30). The HD route's symbols are full-size 384 px sprites of 35 to 68 KB each (`assets/symbols-3d/webp/*.webp`). A lossy re-encode of the amethyst saves 44 to 49 KB, but over its visible pixels (alpha above 200) it differs from the lossless source by a mean of 4.7 to 5.0 levels, a 99th percentile of 37, and peaks above 120 (quality 90 and 95). That is far beyond the limits the flat pictures passed, and it matches round forty-two's decision that lossy gems soften their facets. The sprites stay lossless.
 

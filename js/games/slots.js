@@ -151,7 +151,8 @@ export function mount(root, ctx) {
   }
   controls.attach(kit.cabinet);
 
-  const describe = (w) => (w.type === 'scatter' ? `${w.count} ${labels.star ?? 'Stars'}` : `${w.count}× ${labels[w.symbol]}`);
+  // the count and its name stay on one line when the win line wraps (a no-break space, art lane round-eighty item V82-B)
+  const describe = (w) => (w.type === 'scatter' ? `${w.count} ${labels.star ?? 'Stars'}` : `${w.count}× ${labels[w.symbol]}`);
   // a win of stars alone is titled by its count under the card's title, "5 Stars" (round-thirty-nine item IE)
   const starSub = (wins) => (wins.length && wins.every((w) => w.type === 'scatter') ? `${wins[0].count} Stars` : null);
 
