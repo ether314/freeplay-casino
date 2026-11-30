@@ -23,6 +23,8 @@ const ROOT = flag('root', '.machine-gem-rush');
 const MATH = flag('math', '/js/games/slots-math.js');
 // --big forces five sevens on the middle line (a win of ten times the bet or more, which makes the cabinet's big-win state, for 2.2 s)
 const big = flag('big', '0') === '1';
+// --tier=s or m (with --big=1) measures the WIN amount over the small or medium heap: after the forced big win's card has cleared, the cabinet's heap class is swapped, so the picture is the only difference (art lane, round one hundred and sixty-two item XD); the default l is the big win's own heap
+const tier = flag('tier', 'l');
 fs.mkdirSync(out, { recursive: true });
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.glb': 'model/gltf-binary', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
@@ -143,6 +145,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector(`${ROOT} .cabinet.big-win`, { timeout: 15000 }).catch(() => {});
     await page.waitForFunction(() => !document.querySelector('.bw'), null, { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(500);
+    if (tier !== 'l') { await page.evaluate((t) => { const c = document.querySelector('.machine-gem-rush .cabinet'); c.classList.remove('pile-l', 'pile-s', 'pile-m'); c.classList.add('pile-' + t); }, tier); await page.waitForTimeout(300); }
   } else {
     await page.waitForTimeout(6000);
   }

@@ -1,10 +1,10 @@
 // Checks which copy of the Gem Rush WIN counter's coin heap the browser fetches at each density (art lane, round one hundred and
-// sixty-two, item XA). At 3x (a 390 px phone) each tier takes its 3x copy, the width it is drawn at (166, 131 or 88 px); at 1x and 2x
-// (a 1280 px desktop) the copies in use (140, 112 and 72 px) are fetched. The heap is switched on by its cabinet class, as the win sets
-// it, and the fetches are read from the browser's resource timing. Headless, about 30 seconds. The copies themselves are measured by
-// tools/assets/gemrush-pile-sizes.py --check.
+// sixty-two, items XA and XC). The gold heap (Gem Rush), the Boost heap (Gem Rush Boost) and the teal heap (a win of stars alone, on
+// Gem Rush) each take a 3x copy on a 390 px phone, the width it is drawn at (166, 131 or 88 px), and the copies in use (140, 112 and 72
+// px) on a 1280 px desktop at 1x and 2x. The heap is switched on by its cabinet class, as the win sets it, and the fetches are read from
+// the browser's resource timing. Headless, about a minute. The copies themselves are measured by tools/assets/gemrush-pile-sizes.py --check.
 //
-// Usage: node tools/playtest/heap-copies.cjs     (run from the repo root). Exit 0 when every tier fetches the expected copy.
+// Usage: node tools/playtest/heap-copies.cjs     (run from the repo root). Exit 0 when every heap fetches the expected copy.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -23,54 +23,70 @@ const server = http.createServer((req, res) => {
 const failures = [];
 const check = (ok, what) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`); if (!ok) failures.push(what); };
 
-// the class each tier is set with, and the copy each density fetches (the 3x copies are named by their drawn width)
-const TIERS = {
+// per heap: the cabinet classes it is set with, and the copy each density fetches (the 3x copies are named by their drawn width)
+const GOLD = {
   large: { cls: 'pile-l', x1: 'coin-pile-140.webp', x3: 'coin-pile-166.webp' },
   medium: { cls: 'pile-m', x1: 'coin-pile-m-112.webp', x3: 'coin-pile-m-131.webp' },
   small: { cls: 'pile-s', x1: 'coin-pile-s-72.webp', x3: 'coin-pile-s-88.webp' },
 };
+const BOOST = {
+  large: { cls: 'pile-l', x1: 'coin-pile-boost-140.webp', x3: 'coin-pile-boost-166.webp' },
+  medium: { cls: 'pile-m', x1: 'coin-pile-m-boost-112.webp', x3: 'coin-pile-m-boost-131.webp' },
+  small: { cls: 'pile-s', x1: 'coin-pile-s-boost-72.webp', x3: 'coin-pile-s-boost-88.webp' },
+};
+const TEAL = { // a win of stars alone: the star-win class goes with the pile
+  medium: { cls: 'pile-m', extra: 'star-win', x1: 'coin-pile-m-teal-112.webp', x3: 'coin-pile-m-teal-131.webp' },
+  small: { cls: 'pile-s', extra: 'star-win', x1: 'coin-pile-s-teal-72.webp', x3: 'coin-pile-s-teal-88.webp' },
+};
 
-// switches one tier on and returns the heap copies the browser fetched for it
-async function fetchedFor(page, cls) {
+// switches one heap on and returns the heap copies the browser fetched for it
+async function fetchedFor(page, spec) {
   const before = await page.evaluate(() => performance.getEntriesByType('resource').length);
-  await page.evaluate((c) => {
+  await page.evaluate(({ cls, extra }) => {
     const cab = document.querySelector('.machine-gem-rush .cabinet');
-    cab.classList.remove('pile-s', 'pile-m', 'pile-l');
-    cab.classList.add('big-win', c);
-  }, cls);
+    cab.classList.remove('pile-s', 'pile-m', 'pile-l', 'star-win');
+    cab.classList.add('big-win', cls);
+    if (extra) cab.classList.add(extra);
+  }, spec);
   await page.waitForTimeout(600);
   return page.evaluate((b) => performance.getEntriesByType('resource').slice(b)
     .map((e) => e.name.split('/').pop()).filter((n) => /^coin-pile/.test(n)), before);
 }
 
-async function run(browser, base, label, opts, expect) {
+async function run(browser, base, label, route, opts, heap, density, tiers) {
   const ctx = await browser.newContext(opts);
   const page = await ctx.newPage();
-  await page.goto(`${base}#/slots`, { waitUntil: 'load' });
+  await page.goto(`${base}#/${route}`, { waitUntil: 'load' });
   await page.waitForSelector('.machine-gem-rush .hud-cell.win', { timeout: 15000 });
   await page.waitForTimeout(800);
-  for (const [tier, want] of Object.entries(expect)) {
-    const got = [...new Set(await fetchedFor(page, TIERS[tier].cls))];
-    check(got.includes(want) && got.every((g) => g === want), `${label}: the ${tier} heap fetches ${want} (fetched: ${got.join(', ') || 'nothing'})`);
+  for (const tier of tiers) {
+    const spec = heap[tier];
+    const want = spec[density];
+    const got = [...new Set(await fetchedFor(page, spec))];
+    check(got.length === 1 && got[0] === want, `${label}: the ${tier} heap fetches ${want} (fetched: ${got.join(', ') || 'nothing'})`);
   }
   await ctx.close();
 }
+
+const DESKTOP = { viewport: { width: 1280, height: 800 } };
+const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true };
 
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
   try {
-    await run(browser, base, '1x desktop', { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 },
-      { large: TIERS.large.x1, medium: TIERS.medium.x1, small: TIERS.small.x1 });
-    await run(browser, base, '2x desktop', { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 },
-      { large: TIERS.large.x1, medium: TIERS.medium.x1, small: TIERS.small.x1 });
-    await run(browser, base, '3x phone', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true },
-      { large: TIERS.large.x3, medium: TIERS.medium.x3, small: TIERS.small.x3 });
+    await run(browser, base, 'gold 1x desktop', 'slots', { ...DESKTOP, deviceScaleFactor: 1 }, GOLD, 'x1', ['large', 'medium', 'small']);
+    await run(browser, base, 'gold 2x desktop', 'slots', { ...DESKTOP, deviceScaleFactor: 2 }, GOLD, 'x1', ['large', 'medium', 'small']);
+    await run(browser, base, 'gold 3x phone', 'slots', PHONE, GOLD, 'x3', ['large', 'medium', 'small']);
+    await run(browser, base, 'boost 1x desktop', 'slotsboost', { ...DESKTOP, deviceScaleFactor: 1 }, BOOST, 'x1', ['large', 'medium', 'small']);
+    await run(browser, base, 'boost 3x phone', 'slotsboost', PHONE, BOOST, 'x3', ['large', 'medium', 'small']);
+    await run(browser, base, 'teal 1x desktop', 'slots', { ...DESKTOP, deviceScaleFactor: 1 }, TEAL, 'x1', ['medium', 'small']);
+    await run(browser, base, 'teal 3x phone', 'slots', PHONE, TEAL, 'x3', ['medium', 'small']);
   } finally {
     await browser.close();
     server.close();
   }
   if (failures.length) { console.log(`${failures.length} check(s) failed`); process.exit(1); }
-  console.log('every tier fetches the copy for its density');
+  console.log('every heap fetches the copy for its density');
   process.exit(0);
 });
