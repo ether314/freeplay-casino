@@ -1033,6 +1033,13 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round eighty-eight (2026-11-30)
+T88-A is decided with no change: the WIN figure's count-up does not jitter, because the figure is tabular (`app.css` line 306, `.hud-val, .win-amount { font-variant-numeric: tabular-nums }`), and so is the win tag (`css/scene.css` line 622). The digits keep their width as they count.
+T88-B is done: `assets/machine/gemrush-frame-boost.webp` (52 KB, the Boost bronze frame) is re-encoded at quality 92 by `tools/assets/boost-frame-recode.py` (new): mean 0.77, 99th percentile 8.0, 11.6 KB saved, alpha unchanged, and a side-by-side at 624 px shows no visible change (the same limits and the same step as the base frame, T78-C).
+
+Queue, in order:
+T88-C. The Boost copper heap, `assets/machine/coin-pile-boost.webp` (the large WIN heap, a copper coin pile). Premise: a re-encode at quality 92 saves at least 5 KB with a mean difference at most 1 and a 99th percentile at most 8, and the coins' edges show no new grain. Check: the numbers at 90 and 92, and a side-by-side look at the heap's picture size. If the grain shows, decided with no change, as T78-D was.
+
 ### Round eighty-seven (2026-11-30)
 The lane's own UI audits, run on all 280 routes (the Gem Rush routes are among them):
 - `node tools/ui/name-check.cjs`: exit 0, 0 mismatches (279 headings compared; 9 by containment, for example "Vault Rush 3D" for the tile "Vault Rush").
