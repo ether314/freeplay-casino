@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the SPIN button's picture is smaller on 3x phones
+
+- **The change**: the 904-pixel SPIN pictures for 3x phones (Gem Rush and Gem Rush Boost) are re-encoded at WebP quality 92.
+- **The effect**: about 35 KB less for the Gem Rush picture (95 KB to 58 KB) and 33 KB for Boost (91 KB to 57 KB), once per visit on those phones. The picture is drawn at the same size.
+- **Checked**: against the current picture at its drawn size, the mean difference is 0.97 and 0.96 levels of 255 (the bar is 1), with a 99th percentile of 5 and 6 (the bar is 8). `tools/playtest/spin-faces.cjs` passes all its readings.
+- **Not checked**: how the button looks on a real 3x phone.
+
 ## Art lane: the SPIN button's picture is smaller on 2x phones
 
 - **The change**: the 560-pixel SPIN pictures for 2x phones (Gem Rush and Gem Rush Boost) are re-encoded at a lower WebP quality, 92 and 90.
