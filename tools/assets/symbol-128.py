@@ -9,23 +9,25 @@ The copies must be lossless. A lossy WebP encode, even at quality 100, costs abo
 34 dB at 116 px lossy and 43 dB lossless, against the PNG). The 192 px copies are lossless too (coin-192 measures 51 dB at 116 px, 18.7 KB).
 
 This writes `<name>-128.webp` for each symbol from its PNG render (assets/symbols-3d/<name>.png, the lane's source for symbols), premultiplied
-Lanczos, then lossless WebP (method 6). It measures each encoded copy's PSNR at 116 device px against the PNG at that size, over the lobby's dark
-ground, and writes a copy only when it reads 0.9 to 1.5 times at 95 and 116 px and holds 39 dB at 116 px.
+Lanczos, then lossless WebP (method 6). It measures each encoded copy's PSNR at the largest drawn width (125 px) against the PNG at that size, over the
+lobby's dark ground, and writes a copy only when it reads 0.9 to 1.5 times at 90 and 125 px and holds 39 dB at 125 px.
+The reel's topaz and amethyst copies were made this way (round 205, item ZU: `symbol-128.py topaz amethyst`).
 
 Usage: python3 tools/assets/symbol-128.py     (run from the repo root; needs Pillow)
 """
 import io
 import math
+import sys
 
 from PIL import Image
 
 GROUND = (30, 20, 40)  # the lobby's dark ground behind the pictures
-LOW, HIGH = 95, 116    # the smallest and largest drawn widths of the sharp symbols on the 1x lobby screens
+LOW, HIGH = 90, 125    # the smallest and largest drawn widths a 128 px copy serves: the lobby's 1x symbols (95 to 116) and the reel's (90 to 125)
 SIZE = 128
 BAR = 39.0
 R = "assets/symbols-3d/"
 M = "assets/symbols-3d/webp/"
-NAMES = ["coin", "crown", "ruby", "emerald"]
+NAMES = sys.argv[1:] or ["coin", "crown", "ruby", "emerald"]  # e.g. `symbol-128.py topaz amethyst` for the reel's copies (round 205, item ZU)
 
 
 def over(im):
