@@ -38,6 +38,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked:** `tools/playtest/progress-check.cjs` (43 of 43; the cap tests now check that an old cap is dropped, that 500 rounds leave bets open, and that the setter is gone). `tools/playtest/features.cjs` (all pass). `tools/playtest/gem-rush-machine.cjs` (all pass). `tools/playtest/smoke.cjs` on slots, gem3d, dice, blackjack and coinpusher with `SMOKE_STRICT=1`: no page errors.
 - **Not checked:** the settings dialog at 320 px (`tools/ui/audit.cjs` was not run), and a real phone.
 
+## Art lane: the Gem Rush star win is teal
+
+- **The star burst**: the glow and the sparkle rays behind a star win's gold star are teal now, to match the teal of the card's rays and the win tag. Before they were warm yellow, so a star win showed two colours. The star itself is unchanged.
+- **Checked**: `tools/assets/burst-check.py` asserts the glow's hue is teal and that the star is unchanged, and the Gem Rush machine check passes.
+
 ## Art lane: each Gem Rush win has its own colour
 
 - **The win colour**: a win's rays on the big-win card and its wash on the reels take the top symbol's colour. Three of those colours were too alike to tell apart: a Lucky 7 and a ruby were the same red, and the amethyst and the topaz were close to the crown's violet and the gold bars' gold. The Lucky 7 is now a deeper crimson, the amethyst a deeper violet and the topaz an amber orange. The ruby, the crown and the gold bars keep their colours.
