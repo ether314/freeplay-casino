@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Hold and Win coin is a smaller picture on the narrowest 3x phones
+
+- **The change**: on a 3x screen 360 pixels wide or less, the Hold and Win coin draws from the 144-pixel face (6.0 KB) instead of the 192-pixel one (8.1 KB). The 390-pixel phone and the wider screens are unchanged.
+- **The effect**: the coin is drawn 110 to 130 pixels there, so the 144-pixel face reads 1.12 to 1.31 times, against 1.48 to 1.75 times before.
+- **Checked**: `tools/playtest/coin-faces.cjs` (21 sizes, 0 failing), with a 320 by 568 screen at 3x added. The 390 by 844 phone keeps the 192-pixel face, since its coin reads 0.88 times on the 144-pixel one at its largest reading.
+- **Not checked**: how the coin looks on a real narrow phone.
+
 ## Art lane: the lobby's Gem Rush crest is a smaller picture on 2x cards up to 333 pixels wide
 
 - **The change**: on a 2x screen, when the Gem Rush lobby card is 333 pixels wide or less, the crest draws from a 144-pixel copy (4.8 KB) instead of the 224-pixel one (8.3 KB). Wider cards, 1x and 3x screens are unchanged.
