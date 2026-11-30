@@ -983,8 +983,10 @@ T78-C is done (this commit's follow-up): `assets/machine/gemrush-frame.webp` (50
 
 T78-D is decided with no change (2026-11-30, `logo-compare.png`): `assets/machine/logo-gem-rush.webp` (45 KB) re-encoded at quality 92 saves 8.1 KB with a mean difference of 0.97 and a 99th percentile of 8.0, which pass the limits. But the side-by-side shows grain on the letters' metal faces at 1024 px, which the original does not have. The title is the most prominent metal on the page, so the saving is not taken. Quality 88 (mean 1.83, 99th percentile 20) and 90 (mean 1.05, 99th percentile 9) fail the limits outright.
 
+T78-E is done (this commit's follow-up): `assets/machine/reel-velvet.webp` (26 KB) is re-encoded at quality 90 by `tools/assets/velvet-recode.py` (new). Quality 88 and below flatten the velvet's fine grain (quality 86 falls to 2.7 KB), and quality 88 also fails the mean limit (1.11), so 90 is taken: mean 0.94, 99th percentile 4, 14.8 KB saved. A side-by-side (`velvet-compare.png`, scratchpad) keeps the grain. Cold load: `slots` 699 KB, `slotsboost` 703 KB, both within budget (`slots` 770).
+
 Queue, in order:
-T78-E. The base route's velvet, `assets/machine/reel-velvet.webp` (25 KB). A velvet is already a grained texture, so a re-encode may not show. Premise: a quality-88 re-encode saves at least 5 KB with a mean difference at most 1 level and a 99th percentile at most 8, and a side-by-side look shows no new grain. Check: the numbers, the side-by-side look, and the weight tool for `slots`.
+T79-A. The window bezel, `assets/machine/window-bezel.webp` (22 KB, a metal frame like the logo). Premise: the metal shows grain at a re-encode step that saves 5 KB or more, as the logo did at quality 92. Check: the numbers at quality 90 and 92, and the side-by-side at 1024 px. If the grain shows, the item is decided with no change, as T78-D was.
 
 Vision, round seventy-three (after the queue):
 T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
