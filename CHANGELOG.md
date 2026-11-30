@@ -94,6 +94,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: the reel at 390 by 844 and 3x read by eye (sharp); `tools/playtest/gem3d-result.cjs` passes (a spin pays at 390 px).
 - **Not checked**: the frame rate on an older phone (in `REVIEW.md`, with the rest of the 3D stages).
 
+## Art lane: the Gem Rush SPIN buttons are sharp on 3x phones
+
+- **The change**: the SPIN button on a 3x phone is drawn from a 904 px copy of a larger render (960 px, from the same generator), for the gold and the Boost buttons. Before, the 784 px copies were stretched about 15 percent to fill the button.
+- **Checked**: at 390 by 844 and 3x the button's face measured 36 dB (gold) and 36 dB (Boost) before the change, under the 39 dB bar; the new copies measure 41 dB and 41 dB at the drawn width.
+- **Cost**: about 25 KB more on a 3x phone's first use of the Gem Rush and Boost SPIN faces.
+
 ## Art lane: the lobby's Gem Rush crest is sharp on 3x phones
 
 - **The change**: the crest on the Gem Rush and Boost lobby tiles has a 256 px copy for 3x phones, so the crest is no longer stretched from a 224 px copy there. Each copy is about 10 KB and is fetched only on a 3x phone.

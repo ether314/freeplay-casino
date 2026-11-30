@@ -336,12 +336,12 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 /* during an auto run the SPIN sheen crosses slower (9 s, not 5 s), so the button reads calmer (art lane, round-three item F) */
 .stage.machine-gem-rush .cabinet.auto-on .btn-spin::after { animation-duration: 9s; }
 /* a 3x phone draws the button 903 device px wide, so from 2.5 device pixels per CSS pixel the 784 px copy is used (art lane, 2026-11-24; 1.15 at 3x, was 1.61) */
-@media (min-resolution: 2.5dppx) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-784.webp'); } }
+@media (min-resolution: 2.5dppx) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-904.webp'); } }
 /* a landscape phone (3 device pixels per pixel, 430 px high or less) draws the SPIN at about 138 CSS px, so the 560 px copy (30 KB, not 75 KB) is 1.35 times its size there (art lane, round one hundred and fifty-six, PP) */
 @media (min-resolution: 2.5dppx) and (orientation: landscape) and (max-height: 500px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-560.webp'); } }
 /* Boost's SPIN is copper (art lane, round-fifty-one item YD): its own pictures, at 1x and at 2.5 dppx */
 .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost.webp'); }
-@media (min-resolution: 2.5dppx) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-784.webp'); } }
+@media (min-resolution: 2.5dppx) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-904.webp'); } }
 @media (min-resolution: 2.5dppx) and (orientation: landscape) and (max-height: 500px) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-560.webp'); } }
 /* Boost's plaque shine is warm (art lane, round-fifty-five item BS): the same sweep (motion.css's gr-plaque-shine, which reduced motion stops with !important), in a warm cream in place of the base's white */
 .stage.machine-gem-rush.boost .plaque::after { background: linear-gradient(105deg, transparent 40%, rgba(255, 214, 184, 0.6) 50%, transparent 60%); }
