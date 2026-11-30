@@ -1035,7 +1035,20 @@ Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or deci
 
 ### Round eighty-four (2026-11-30)
 Queue, in order:
-T84-A. The contrast audit on the three Gem Rush routes after this session's colour changes (the copper rules, the STOP red, the amber note rule, the gold-on-copper figures): `node tools/ui/audit.cjs contrast --ids slots,slotsboost,gem3d --report <scratchpad file>`. Premise: no measured text falls under 4.5:1 (or 3:1 for large text). Check: the audit reports clean, its exit code is 0, and any finding is named here.
+T84-A is done with no change: `node tools/ui/audit.cjs contrast --ids slots,slotsboost,gem3d` exits 0 ("clean, 6 screens at 390 and 1280 px"), so no measured text falls under its threshold after this session's colour changes.
+T84-B is done with no change: `node tools/ui/audit.cjs keyboard --ids slots,slotsboost,gem3d` exits 0 ("clean, 3 screens"), so every visible control on the three routes is reached by Tab and shows a focus outline.
+
+Queue, in order:
+(none; the next item is the first Vision item below)
+
+Vision, round eighty-four (each has its premise check first):
+V84-A. The Paytable's close button focus ring on Boost (a Tab to Close): the ring is the outline's 3 px pale gold, offset 3 px, on the copper-tinted dialog. Premise: the ring is visible on the dialog. Check: a Tab to Close on `slotsboost` and a 2x look.
+V84-B. The STOP's disabled "…" dots on the dim red (`saturate(0.6) brightness(0.85)`): premise: the dots' contrast on the dim red is at least 3:1, the threshold for large text. Check: the dots' colour against the dim red's computed colour, and a 2x look.
+V84-C. The coin shower's amber on Boost at 320 px: the canvas filter (`hue-rotate(-18deg)`) at the narrow width. Premise: the shower's amber reads at 320 px as at 390 px. Check: a forced coin shower on `slotsboost` at 320 px, and a 2x look.
+V84-D. The bet stepper's copper discs' keyboard focus ring on Boost: the ring is outside the disc, on the navy cell. Premise: the ring is visible on the navy. Check: a Tab to the minus step on `slotsboost` and a 2x look.
+V84-E. The big-win card's copper crest on Boost against the white-wing picture at 1280 px: premise: the crest's white wings read cool beside the copper ring. Check: a look at the card at 1280 px, and the wings' computed colour (the picture's pixels).
+
+Round eighty-four's Vision list is written; the first item is V84-A.
 
 Vision, round eighty-three (after the queue):
 V83-B. The Auto spins setup's chip focus rings on Boost (`.modal.pm-modal` chips). Premise: a focused chip's ring is visible on the dark dialog. Check: a Tab through the setup and a 2x look.
