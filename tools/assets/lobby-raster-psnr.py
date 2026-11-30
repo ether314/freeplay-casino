@@ -53,7 +53,9 @@ def source_for(rel, screen):
         return f"assets/symbols-3d/{m.group(1)}.png", rel
     m = re.match(r"assets/dice/(die-\d)(?:-\d+)?\.webp$", rel)
     if m:
-        return f"assets/dice/{m.group(1)}.png", rel
+        # the lane's dice convention (tools/assets/dice-copy-psnr.py): the 384 px die WebP, the copy the page draws at 3x, is the reference.
+        # Against the PNG the 2x dice read 0.1 to 0.3 dB lower (38.7 to 39.8 dB); both are recorded in docs/lanes/art.md, round 191.
+        return f"assets/dice/{m.group(1)}.webp", rel
     m = re.match(r"assets/machine/(tile-gem-rush)(?:-\d+)?\.webp$", rel)
     if m:
         return f"assets/machine/{m.group(1)}.png", rel
