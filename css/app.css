@@ -247,6 +247,8 @@ html { scroll-padding-top: 140px; }
 .game-head a.back:hover { text-decoration: underline; }
 /* the subtitle wraps onto a narrow phone header: keep a second word on the last line ("Single zero ·" / "35:1" was the common case) */
 .game-head > .small { text-wrap: balance; }
+/* Bingo centres its column (.bingo sets justify-items: center), so its header shrink-wrapped to 306px at 390 px and "← Lobby" sat 26px in from the 16px gutter the board and stats use; the header takes the column's full width */
+.bingo > .game-head { width: 100%; }
 /* the game's note paragraph (the hint under the controls) keeps at least two words on its last line */
 .game p.hint { text-wrap: pretty; }
 .game.keno p.hint, .game.mines p.hint { text-wrap: balance; } /* two-line hints that pretty leaves a lone word on (section 104) */

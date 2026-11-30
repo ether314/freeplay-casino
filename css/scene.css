@@ -109,6 +109,8 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
    penalty spot are the game's own. */
 .penalty .pen-stage { background: url('../assets/bg-stadium.svg') center / cover no-repeat; border-radius: 18px; }
 .penalty .pen-pitch { background: url('../assets/bg-pitch.svg') 0 0 / 100% 100% no-repeat, #1b7d4c; }
+/* penalty.css bleeds the pitch 2% past each side of the stage; at 390 px that ran 9 to 381px, outside the 16px gutter and wider than the goal above it. Phone widths stop it at the stage edge. */
+@media (max-width: 533px) { .penalty .pen-pitch { left: 0; right: 0; } }
 /* the keeper tilts into the dive: penalty.js sets --dive to -1 (left), 0 or 1 (right) along with the sideways slide */
 .penalty .pen-keeper { transform: translateX(-50%) rotate(calc(var(--dive, 0) * 52deg)); transform-origin: 50% 72%; transition: left 0.3s ease, transform 0.3s ease; }
 @media (prefers-reduced-motion: reduce) { .penalty .pen-keeper { transition: none; } }
