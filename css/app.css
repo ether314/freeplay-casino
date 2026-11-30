@@ -350,6 +350,8 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
 @media (max-width: 390px) and (min-resolution: 2dppx) and (max-resolution: 2.49dppx) { .hw-cell:not([class*="jp-"]) .hw-coin { background-image: url('../assets/machine/hw-coin-face-128.webp'); } }
 /* a tablet at 2x draws the coin about 213 device px: the 192 px copy is 0.90 times it and measures 38.3 dB, so tablets take the 256 px copy (hw-coin-face-256.webp, 42 dB at that size; tools/assets/hw-coin-face-256.py, art lane, round 185, IL) */
 @media (min-width: 481px) and (max-width: 1024px) and (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) { .hw-cell:not([class*="jp-"]) .hw-coin { background-image: url('../assets/machine/hw-coin-face-256.webp'); } }
+/* a 3x screen wider than a portrait phone draws the coin 300 device px and more (a sideways phone at 354): the 192 px face the 3x candidate falls back to is 0.54 times that there, so those screens take the 384 px face (art lane, round 196, item GM) */
+@media (min-width: 481px) and (min-resolution: 2.5dppx) { .hw-cell:not([class*="jp-"]) .hw-coin { background-image: url('../assets/machine/hw-coin-face.webp'); } }
 .hw-cell.pop .hw-coin { animation: coinpop 0.5s cubic-bezier(.2, 1.6, .4, 1); }
 @keyframes coinpop { from { transform: scale(0) rotate(-120deg); } to { transform: scale(1) rotate(0); } }
 .hw-cell.jp-mini .hw-coin { background: radial-gradient(circle at 35% 28%, #f0fbff, #5fd0ff 45%, #1f86d0 75%, #0c4f9a); }

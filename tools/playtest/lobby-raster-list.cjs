@@ -12,9 +12,11 @@ let chromium;
 try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/node22/lib/node_modules/playwright')); }
 
 const ROOT = path.resolve(__dirname, '..', '..');
-// SCREENS=land runs the sideways phone instead (844 by 390 at 2x and at 3x; round 195, item FW)
+// SCREENS=land runs the sideways phone instead (844 by 390 at 2x and at 3x; round 195, item FW); SCREENS=short1x the short 1x window (round 196, item FX)
 const SCREENS = process.env.SCREENS === 'land'
   ? [['844 by 390 at 2x', 844, 390, 2], ['844 by 390 at 3x', 844, 390, 3]]
+  : process.env.SCREENS === 'short1x'
+  ? [['568 by 320 at 1x', 568, 320, 1]]
   : [['390 by 844 at 3x', 390, 844, 3], ['1280 by 800 at 1x', 1280, 800, 1], ['1280 by 800 at 2x', 1280, 800, 2]];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2' };
 

@@ -26,7 +26,7 @@ server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
   for (const route of ['slots', 'slotsboost']) {
-    for (const [label, w, h, dpr] of [['390 by 844 at 3x', 390, 844, 3], ['1280 by 800 at 2x', 1280, 800, 2], ['1280 by 800 at 1x', 1280, 800, 1]]) {
+    for (const [label, w, h, dpr] of [['390 by 844 at 3x', 390, 844, 3], ['1280 by 800 at 2x', 1280, 800, 2], ['1280 by 800 at 1x', 1280, 800, 1], ['844 by 390 at 3x', 844, 390, 3]]) {  // the sideways 3x was added in round 196 (item GL)
       const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dpr });
       const files = [];
       page.on('request', (r) => { if (/crest-gem[^/]*\.webp$/.test(r.url())) files.push(r.url().split('/').pop()); });

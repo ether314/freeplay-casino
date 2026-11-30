@@ -16,7 +16,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const CONTROL = process.argv.includes('--control');
 const SOFT = CONTROL ? 2.0 : 0.9;
 const OVER = 1.5;
-const SIZES = [[320, 568, 2], [375, 667, 2], [390, 844, 2], [360, 740, 3], [390, 844, 3], [768, 1024, 2], [1280, 800, 1], [1280, 800, 2], [1024, 768, 1]]; // 1024 by 768 at 1x added in round 188 (item KM)
+const SIZES = [[320, 568, 2], [375, 667, 2], [390, 844, 2], [360, 740, 3], [390, 844, 3], [768, 1024, 2], [1280, 800, 1], [1280, 800, 2], [1024, 768, 1], [844, 390, 2], [844, 390, 3]];  // the sideways phone at 2x and 3x were added in round 196 (item GM) // 1024 by 768 at 1x added in round 188 (item KM)
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 
 const server = http.createServer((req, res) => {
@@ -34,7 +34,7 @@ server.listen(0, '127.0.0.1', async () => {
     const label = `coin at ${w} by ${h}, ${dpr}x`;
     const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dpr });
     const fetched = new Set();
-    page.on('request', (r) => { const m = /hw-coin-face-(\d+)\.webp$/.exec(r.url()); if (m) fetched.add(Number(m[1])); });
+    page.on('request', (r) => { const m = /hw-coin-face(?:-(\d+))?\.webp$/.exec(r.url()); if (m) fetched.add(m[1] ? Number(m[1]) : 384); });  // the master is the 384 px face (no suffix; round 196, item GM)
     await page.goto(`${base}#/vaultrush`, { waitUntil: 'load' });
     await page.waitForTimeout(2000);
     const found = await page.evaluate(async () => {
