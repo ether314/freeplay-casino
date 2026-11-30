@@ -1153,7 +1153,8 @@ Round one hundred and thirty-five (2026-11-30): five premise-first items, each m
 - HD (Vision): the lobby hero's picture at 430 by 932 (a large phone), where the card is wider than at 390. Premise to measure: the wide-canvas camera still keeps the three models inside the canvas and clear of the dotted border. Check: `check-hero-orbit.cjs 430` and a 3x capture of the canvas.
 - HE (Vision): the Hold & Win base coin's minted face at 1920 by 1080 (the plain centre where the value sits). Premise to measure: the value reads over the centre at the coin's full size (the face's centre contrast was measured at 10.5 to 1 in round one hundred and fifteen). Check: a 2x crop of the coins on the board at 1920 by 1080 (the board check's screenshot, `vault-1080-board2.png`, scratchpad).
 - HA (DECIDED 2026-11-30, premise false, no change): the Coin Pusher at 1920 by 1080, unzoomed (`ha-pusher-1920.png`, scratchpad). The shelf's coin and the plate read at full size; the Drop a coin button (769 to 829 px) and Clear the shelf sit in view; the tray's wood rim shows at the bottom left. No change.
-Started now: HB, measured first.
+- HB (DECIDED 2026-11-30, premise false, no change): the Marble Race at 1920 by 1080, unzoomed (`hb-marbles-1920.png`, scratchpad). The five picks, the track and the FINISH label (16 px on its canvas) read at full size, and Start race is in view. No change.
+Started now: HC, measured first.
 
 Round one hundred and thirty-four (2026-11-30): the queue is empty after round one hundred and thirty-three. Five premise-first items, each measured before any change:
 
