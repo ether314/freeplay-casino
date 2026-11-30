@@ -1548,7 +1548,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 805 (2026-11-30: the laps continue from `wrath`, the cursor the last desktop lap printed; take them in order)
 
-1. **Review lap at 390 px from `wrath`.** Check: the six first screens from `shots --after wrath --count 6 --widths 390` are each read, and `check --ids` on the same six exits 0 with `AUDIT: clean (6 game screens and the lobby)`. The printed cursor is the start of item 2's lap.
+1. **Review lap at 390 px from `wrath`.** DONE 2026-11-30 (envy, sloth, gluttony, lust, girls, gemhd): clean, no change. Each first screen was read: the Envy, Sloth, Gluttony and Lust five-reel slots with their title plates, reel frames, caption, Turbo and Auto spins buttons on one row, and the balance and win boxes and Spin button inside the 16px gutter; the Pretty Girls five-reel slot in the same layout, its portrait reels inside the frame; and the Gem Rush 3D slot with its three-line caption inside the frame and its Turbo and Auto spins buttons on one row. `check --ids` printed `AUDIT: clean (6 game screens and the lobby)`, exit 0. The printed cursor is `gemhd`. Item 2 (the 1280 px lap from `gemhd`) is next.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit gap` once (it is not part of `all`).
 3. **No full audit in this block.** Laps 805 is 1 mod 3 (805 = 3 × 268 + 1). The next full audit is item 3 of laps 806 (806 = 3 × 268 + 2).
 
@@ -6643,6 +6643,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-11-30: Laps backlog 805 item 1 done: the 390 px lap from `wrath` (envy, sloth, gluttony, lust, girls, gemhd): clean, no change; `check --ids` clean on the six. The printed cursor is `gemhd`. Item 2 (the 1280 px lap from `gemhd`) is next.
 - 2026-11-30: Laps backlog 804 item 2 done: the 1280 px lap from `crash` (crashboost, slotsboost, vaultboost, pride, greed, wrath): clean, no change; `audit centre` clean on the six (five measured against their game column, these being slot screens), `audit gap` clean (250 with a line under a stage, 30 with no line). The printed cursor is `wrath`; block 805 is written from it. Block 805 item 1 (the 390 px lap from `wrath`) is next.
 - 2026-11-30: Laps backlog 804 item 1 done: the 390 px lap from `letitrideboost` (edgewalk, edgewalkboost, roulette, rouletteboost, dice, crash): clean, no change; `check --ids` clean on the six. The printed cursor is `crash`. Item 2 (the 1280 px lap from `crash`) is next.
 - 2026-11-30: Laps backlog 803 item 3 done: the full `audit all` (`all1203`) printed `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`. Block 804 item 1 (the 390 px lap from `letitrideboost`) is next.
