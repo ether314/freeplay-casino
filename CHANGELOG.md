@@ -40,7 +40,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 ## Art lane: the Gem Rush Lucky Seven has a glint
 
-- **The red 7**: a diagonal glint now crosses the Lucky Seven's face on the Gem Rush reels, as the crown's gold shine does, so the 7 reads as polished like the gems beside it. Its glow is unchanged. Only the Gem Rush reels show this picture; the 7 in the other games is unchanged.
+- **The red 7**: when a Lucky Seven wins on the Gem Rush reels, a diagonal glint now crosses its face, as the crown's gold shine does on a win, so the 7 reads as polished like the gems beside it. Its glow is unchanged. At rest the 7 looks as it did; only the Gem Rush win picture changes, and the 7 in the other games is unchanged.
 - **Checked**: `tools/assets/gemrush-seven-shine.py` asserts that the glint lifts the 7's face by at least 60 levels (it lifts it by 152), and the Gem Rush machine check passes.
 
 ## Art lane: the Gem Rush crystals stand on the floor
