@@ -1050,6 +1050,11 @@ Queue, in order:
 
   Method change (2026-11-30, after band 25): the full-page capture cut or blanked about one tile in five, and each suspect then needed a viewport check, which doubles the work. From band 26 the audit screenshots each tile in its own viewport (one element capture per tile, scrolled into view), and reads contact sheets of about twelve tiles at a time. The full-page capture is no longer used for the audit.
 
+  V110-A is DONE (2026-11-30): every lobby tile was captured in its own 390 px viewport (284 entries, in lobby order) and read in 24 contact sheets at about 300 px wide. Every game tile is whole, and the Pick a Box closed cells (V110-B) are the only defect the audit found. The entries that are not game tiles are the home links (the hero, Craps today's feature, the strike line, the progress and arcade links) and the Play money footer, which are page layout, not tile art. The captures and the sheets are in the scratchpad (`tiles/`, `sheets/`).
+
+Round one hundred and eleven (2026-11-30): the lobby tiles at desktop width.
+- V111-A (queued, next): the same per-tile audit at 1280 × 800, where the lobby lays its tiles out in columns, so a tile's picture can be a different size from the phone. Premise to measure: whether any tile's picture is cut, blank or clipped at desktop width, and whether any picture is over- or under-sized against the other tiles in its row. Check: the per-tile captures and contact sheets, as V110-A, with each defect shown in a viewport before any file changes.
+
 ### Round one hundred and eight (2026-11-30): the smallest phone, 320 px
 Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
 Round one hundred and seven is closed (V107-A decided: every resting symbol has a glint, by the highlight lift).
