@@ -19,7 +19,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 ## Art lane: the Hold and Win coin is a smaller picture on the smallest phones
 
-- **The change**: phones up to 360 px wide at 2x draw the Hold and Win coin from its 96-pixel face (4 KB) instead of the 192-pixel face (8 KB). Larger phones and desktops are unchanged.
+- **The change**: phones up to 390 px wide at 2x draw the Hold and Win coin from its 96-pixel face (4 KB) instead of the 192-pixel face (8 KB). Phones at 3x, larger phones and desktops are unchanged.
 - **The effect**: a 320 by 568 phone downloads about 4 KB less once per visit, and draws the coin at 1.3 times its size instead of 2.6 times.
 - **Checked**: `tools/playtest/coin-faces.cjs`: the coin is drawn from a face between 0.9 and 1.5 times its size at 320 by 568 at 2x, 390 by 844 at 3x and 1280 by 800 at 1x and 2x. The 96-pixel face measures 42 dB at its drawn size (the bar is 39 dB). The Vault Rush route passes the smoke test.
 - **Not checked**: the coin on a real small phone.
