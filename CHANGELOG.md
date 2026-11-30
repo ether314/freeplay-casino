@@ -38,6 +38,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked:** `tools/playtest/progress-check.cjs` (43 of 43; the cap tests now check that an old cap is dropped, that 500 rounds leave bets open, and that the setter is gone). `tools/playtest/features.cjs` (all pass). `tools/playtest/gem-rush-machine.cjs` (all pass). `tools/playtest/smoke.cjs` on slots, gem3d, dice, blackjack and coinpusher with `SMOKE_STRICT=1`: no page errors.
 - **Not checked:** the settings dialog at 320 px (`tools/ui/audit.cjs` was not run), and a real phone.
 
+## Art lane: the Gem Rush big-win crest's feathers are ivory
+
+- **The crest**: the winged crest on the big-win card has ivory feathers now, with a soft warm falloff, where before they were flat paper-white. The gold ring, the ruby and the card are unchanged. The Boost card's copper crest changes the same way, and so does the small copy of the crest on the Gem Rush lobby tile.
+- **During the glint**: the crest still flashes white at the peak of its shine, as before.
+- **Checked**: `tools/assets/gemrush-crest-fan.py` asserts that the clipped white falls below 10 percent, that nothing outside the feathers changes, and that every shaded feather stays light. The Gem Rush machine check passes.
+
 ## Art lane: the Gem Rush Lucky Seven has a glint
 
 - **The red 7**: when a Lucky Seven wins on the Gem Rush reels, a diagonal glint now crosses its face, as the crown's gold shine does on a win, so the 7 reads as polished like the gems beside it. Its glow is unchanged. At rest the 7 looks as it did; only the Gem Rush win picture changes, and the 7 in the other games is unchanged.
