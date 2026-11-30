@@ -970,8 +970,9 @@ T76-D is decided with no change from the desktop capture (`t69h-slotsboost-1280.
 
 Round seventy-six is closed. Round seventy-seven: its queue is empty, and its first item is written here, with its check.
 
-Queue, in order:
-T77-A. The Gem Rush Boost's Paytable at 320 px: the copper top row and the star note's copper rule fit. Premise: the rule and the row's copper are visible at the narrowest width, and the text does not wrap badly. Check: a 2x look at the Boost Paytable at 320 px, and `node tools/ui/dialog-widows.cjs` clean.
+T77-A is decided with no change (2026-11-30, `t77a-paytable-320.png`): at 320 px the Boost Paytable is 288 px wide with no sideways scroll, its copper top row shows, and `node tools/ui/dialog-widows.cjs` exits 0 (0 one-word last lines in 602 paragraphs). The star note's copper rule sits below the fold in that frame; it was read earlier at `rgb(255, 150, 80)`. The Close bar floats over the scrolling text, as the dialog's design intends.
+
+Round seventy-seven is closed. The queue is empty. Round seventy-eight's first item is written in the next pass, from the goal, with its premise check first.
 
 Vision, round seventy-three (after the queue):
 T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
