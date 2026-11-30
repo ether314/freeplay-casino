@@ -10,6 +10,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: the crown at 1x, enlarged, against the larger copies: no visible difference; `tools/playtest/picture-sizes.cjs` at 1x: 1.14 to 1.4 times; `tools/playtest/gem-rush-machine.cjs` passes all its checks; `tools/playtest/tile-art.cjs` at 390 px: no findings.
 - **Not checked**: the symbols on a real 1x monitor.
 
+## Art lane: the SPIN button's picture is smaller on a landscape phone
+
+- **The change**: a phone held sideways (at least 2.5 pixels per screen pixel) draws the Gem Rush SPIN button smaller, so it now loads a 560-pixel copy of 37 KB (base) or 32 KB (Boost), not an 784-pixel one of 75 KB or 65 KB. Phones held upright keep the larger copies.
+- **The effect**: a landscape phone downloads about 40 KB less for the SPIN.
+- **Checked**: `tools/playtest/picture-sizes.cjs` at 844 by 390 and 3x: the SPIN 1.35 times its drawn size (was 1.89); at 390 by 844 and 3x unchanged (0.87); `tools/playtest/gem-rush-machine.cjs` passes all its checks.
+- **Not checked**: the SPIN on a real landscape phone.
+
 ## Art lane: the WIN glow is a smaller picture on 1x screens
 
 - **The change**: on a screen with one picture pixel per screen pixel, the glow behind the WIN amount on Gem Rush is a 128-pixel picture of 1.7 KB, not a 512-pixel one of 8.5 KB. Retina screens keep the original.
