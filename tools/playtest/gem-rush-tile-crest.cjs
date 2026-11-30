@@ -46,9 +46,10 @@ server.listen(0, '127.0.0.1', async () => {
     await page.locator('a[href="#/slotsboost"]').scrollIntoViewIfNeeded();
     await page.waitForTimeout(400);
     const boost = await read(BOOST);
-    const ok = (t, want) => !!t && t.crest.includes(want) && !t.crest.includes(want === 'crest-gem.webp' ? 'boost' : 'crest-gem.webp');
-    const gemOk = ok(gem, 'crest-gem.webp');
-    const boostOk = ok(boost, 'crest-gem-boost.webp');
+    // the tile crests are size-suffixed copies (crest-gem-112, -224, -256; crest-gem-boost-112, -224, -256); the gold check excludes the copper ones
+    const ok = (t, want, not) => !!t && t.crest.includes(want) && !t.crest.includes(not);
+    const gemOk = ok(gem, 'crest-gem-', 'crest-gem-boost');
+    const boostOk = ok(boost, 'crest-gem-boost-', 'never-matches-this');
     if (!gemOk) bad++;
     if (!boostOk) bad++;
     console.log(`${gemOk ? 'ok  ' : 'FAIL'} the Gem Rush tile's corner crest is the gold crest (${gem ? gem.crest.slice(0, 90) : 'no tile'})`);
