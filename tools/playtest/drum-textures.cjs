@@ -27,6 +27,7 @@ const OVER = 1.5;
 const ROUTES = (process.env.DRUM_ROUTES || 'vaultrush,gemhd,gem3d,vaultboost').split(',').map((r) => r.trim()).filter(Boolean);
 const VIEWPORTS = [
   [390, 844, 3], [844, 390, 3], [320, 568, 2], [768, 1024, 2], [1280, 800, 2], [1920, 1080, 2],
+  [568, 320, 1], [1280, 800, 1], // the 1x screens were added in round 190 (item KW)
 ];
 const SYMBOL_FILE = /symbols-3d\/webp\/[a-z]+(?:-(\d+))?\.webp$/;
 const SVG_FILE = /assets\/symbols\/[a-z]+\.svg$/;
