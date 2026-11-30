@@ -1129,6 +1129,18 @@ Round one hundred and twenty-seven (2026-11-30): the queue is empty after round 
 - FE (Vision): the lobby at 1920 by 1080 (the hero, the tokens card, the tiles). Premise: the hero's picture is a small share of a wide card at this size (the card is about 900 px wide). Check: a capture and the picture's share of the card, read by eye.
 Started now: FB, measured first.
 
+- FD (DECIDED 2026-11-30, premise false, no change): the Hold & Win board at 1920 by 1080 (unzoomed; `vault-1080b.txt` and `vault-1080-board2.png`, scratchpad; the board showed after 5 spins on the second run, and the first run's 200 spins missed it, as the feature's random start allows). The board is whole in the window (230 to 815 px), the action row ends at 905 px, RESPINS draws at 11 px, the jackpot plaque values at 15 px, the jackpot coin values at 13 px, and the base coin values are 62 of 125 px wide. Nothing runs past the board's edges.
+- FE (DECIDED 2026-11-30, premise false, no change): the lobby at 1920 by 1080 (`fe-lobby-1920.png`, scratchpad). The hero card is capped at 676 px, the same as at 1280, so the wide screen does not make the picture small: the coin, the diamond and the ruby sit whole in the card's right side, and the tokens card beside it is the same size. No change.
+- Round one hundred and thirty-three is closed: FA is measured (data for the ui lane), FB, FC, FD and FE are decided with no change. The queue is empty.
+
+Round one hundred and thirty-four (2026-11-30): the queue is empty after round one hundred and thirty-three. Five premise-first items, each measured before any change:
+- GA (Vision): the Hold & Win board's jackpot plaque names at 390 by 844 px (12 px css; the names sit above the values). Premise to measure: the names stay inside their plaques at the three phone widths (320, 390 and 430 px), after the bevel of V120-A. Check: `jpnames.cjs` (scratchpad) at those widths, with the name and value boxes.
+- GB (Vision): the Pick a Box cells at 320 by 568 px (the closed boxes and the opened prizes, which the notes read at 390 and 320 px, round 116 and 118). Premise to measure: the prize labels still read after the phone's scale and the box picture (`assets/symbols/giftbox.svg`). Check: `shots --ids pickbox --widths 320` (the audit's shots mode) and a 2x read.
+- GC (Vision): the Dice tiles' rendered dice at 320 px (the Two Dice Total and Sic Bo tiles). Premise to measure: the die faces read at the tile's size at 320 px. Check: the tile captures (`tile-art.cjs` shots at 320) and a read by eye.
+- GD (Vision): the Crash multiplier's bubble on the curve at 1280 by 720 with the 0.9 zoom (the bubble's label). Premise to measure: the curve's multiplier label is legible under the zoom. Check: a capture of the Crash screen during a climb (the controls and the curve), read by eye.
+- GE (Vision): the Girls and Sin tiles at 390 px in the lobby's tile row (the tile's picture against the tile's frame). Premise to measure: the girl and sin pictures fill their frames without clipping. Check: `tile-art.cjs --width=390` (0 findings expected) and a read of the two tiles.
+Started now: GA, measured first.
+
 Round one hundred and thirty-two (2026-11-30): the phone-width checks after this round's changes, and the standing tile review. Five items, each measured:
 - EA (DONE 2026-11-30, the standing newest-game check, nothing new to read): the game ids in `js/main.js` on `origin/main` against `d316684d` (the last pass): 273 on each, and `comm` finds no id added or removed. No new tile.
 - EB (DONE 2026-11-30, measured, no change): `tools/playtest/tile-art.cjs --width=390`: 0 findings on 280 tiles at phone width (the 1280 check was clean in round one hundred and twenty-nine).
