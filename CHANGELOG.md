@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush logo is a smaller copy on 1x screens
+
+- **The change**: on a 1x screen the Gem Rush logo draws from a 320-pixel copy (11.9 KB) instead of the 480-pixel one (20.9 KB). 2x and 3x screens are unchanged.
+- **The effect**: on the 568 by 320 window at 1x the logo is drawn 171.8 device pixels wide. The 320-pixel copy measures 40.3 dB there (the bar is 39 dB), and it is 1.86 times the drawn width, against 2.8 times before. On the five 1x screens checked, the copy is at least 1.3 times the drawn width.
+- **Checked**: `tools/assets/logo-320.py` measures the copy at 172 and 134 pixels against `logo-gem-rush.png`. `tools/playtest/logo-box.cjs` (`SCREENS=one`) reads the drawn width on five 1x screens, and the 1x window fetches the copy.
+- **Not checked**: how the logo looks on a real 1x screen.
+
 ## Art lane: the Blackjack lobby card is sharp on 1x screens
 
 - **The change**: on a 1x desktop, the lobby's Blackjack card body draws from a 136-pixel copy (5.4 KB) instead of the 128-pixel one (5.0 KB). 2x and 3x screens are unchanged.
