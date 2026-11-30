@@ -20,7 +20,7 @@ const SOFT = CONTROL ? 2.0 : 0.9;
 const OVER = 1.5; // reported only: over-size is bytes or decode work, not sharpness (as reel-bands.cjs reports it)
 const BUDGET_KIB = 200; // one copy set: the 192 px set is about 177 KiB; the 384 px set is about 470 KiB
 const ROUTES = ['vaultrush', 'gemhd'];
-const VIEWPORTS = [[390, 844, 3], [1280, 800, 2]];
+const VIEWPORTS = [[390, 844, 3], [1280, 800, 2], [320, 568, 2]];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const SYMBOL_FILE = /symbols-3d\/webp\/([a-z]+)(?:-(\d+))?\.webp$/;
 
@@ -52,8 +52,10 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForTimeout(1500);
       phase = 'paytable';
       await page.locator('button, a', { hasText: /^Paytable$/ }).first().click().catch(() => {});
-      await page.waitForTimeout(1500);
-      const pics = await page.evaluate(async () => {
+      // wait until the pictures have a width and have loaded, not for a fixed time: the dialog animates in, and a picture reads zero
+      // width until it is drawn (at 320 by 568 the check read none)
+      await page.waitForFunction(() => [...document.querySelectorAll('.paytable img.pt-sprite')].some((i) => i.getBoundingClientRect().width >= 4 && i.complete), null, { timeout: 8000 }).catch(() => {});
+      let pics = await page.evaluate(async () => {
         const dpr = window.devicePixelRatio;
         const out = [];
         for (const img of document.querySelectorAll('.paytable img.pt-sprite')) {
@@ -63,10 +65,14 @@ server.listen(0, '127.0.0.1', async () => {
           const probe = new Image(); probe.src = src; await probe.decode();
           out.push({ file: src.split('/').pop(), fileW: probe.naturalWidth, drawn: Math.round(r.width * dpr) });
         }
-        return out;
+        // the Vault Rush Paytable hides its icon column at 360 px and narrower (css/app.css), so no picture is drawn there, by design
+        const iconColumnHidden = (() => { const td = document.querySelector('.paytable td:first-child'); return td ? getComputedStyle(td).display === 'none' : false; })();
+        return { out, iconColumnHidden };
       });
       await page.close();
-      if (!pics.length) { fails++; console.log(`${label}: no sprite pictures in the Paytable  FAIL`); continue; }
+      if (!pics.out.length && pics.iconColumnHidden) { console.log(`${label}: the icon column is hidden at this width (by design, css/app.css, 360 px and narrower), nothing to check  ok`); continue; }
+      if (!pics.out.length) { fails++; console.log(`${label}: no sprite pictures in the Paytable  FAIL`); continue; }
+      pics = pics.out;
       const bad = [];
       const over = [];
       let worst = { ratio: Infinity, file: '' };
