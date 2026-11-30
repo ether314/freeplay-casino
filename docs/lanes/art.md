@@ -942,8 +942,13 @@ T72-B is decided with no change: the header's text is `rgb(217, 207, 191)` on bo
 T72-C is decided with no change: the multiplier text is `rgb(255, 250, 242)` on both routes, a neutral white.
 T72-D is decided with no change: the Close button is the shared gold button (`rgb(43, 23, 0)` text, a gold gradient, a `rgb(107, 69, 16)` border) on both routes, as the shared dialog's buttons are (the same reasoning as U2).
 
-Vision, round seventy-two (after the queue):
-T72-E. The base Paytable's title and the Boost Paytable's title read at 320 px (the title's size and its copper glow). Premise: whether the title's glow clips at 320 px. Check: a 2x look at 320 px on both routes.
+T72-E is decided with no change (2026-11-30, `t72e-title-slotsboost.png`): at 320 px the Boost title wraps to two lines, and its copper glow is not clipped (the title's overflow is visible, with a scroll width of 252 px equal to its client width of 252 px). The base title's glow reads the same way.
+
+Round seventy-two is closed: T72-A to T72-E are decided, with no change needed.
+
+### Round seventy-three (2026-11-30)
+Queue, in order:
+T73-A. The Gem Rush Boost's auto-spins button (`.pm-auto`) when a run is on: its ring (`gr-auto-ring-boost`) is the copper one. Premise: whether the ring's colour on the copper stage reads as the active state of the pill beside the on-state of Turbo. Check: the ring's computed box-shadow and a 2x look with a run on, on `slotsboost`.
 
 ### Vision (round sixty-eight, 2026-11-30; round sixty-seven is closed. RN (the full guard: its reels check now expects base Gem Rush's 101% payout), RO and RP are done. VB (Boost's big-win crest is copper, `crest-gem-boost.webp`), VC (Boost's coin shower is amber, a CSS filter on the shower's canvas, with no change to `js/fx.js`) and VL (Boost's SPIN glint is copper light, `spin-sheen-boost.webp`) are done. VK (the TOTAL BET rim on Boost) and VM (the crown flare) are decided with no change: the rim is already copper (round fifty-seven, MF), and the crown is gold on both routes, so a copper flare would dull it. VF and VG were already done when checked. Round sixty-eight's queue is T68-A; the rest are Vision.)
 Queue, in order (all four decided below, with no change):
