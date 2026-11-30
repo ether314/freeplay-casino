@@ -3,11 +3,11 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
-## Art lane: the Gem Rush stage has a tablet-size picture
+## Art lane: the Gem Rush stage has tablet-size pictures
 
-- **The change**: on a 2x tablet between 601 and 920 pixels wide, the Gem Rush backdrop is a 1536 by 960 picture of 29 KB, not the 2560 by 1600 one of 63 KB, which was drawn at up to 2.3 times its size on those widths. Desktops keep the 2560 by 1600 picture from 921 pixels.
-- **The effect**: a 2x tablet downloads 34 KB less for the Gem Rush backdrop.
-- **Checked**: `tools/playtest/picture-sizes.cjs` at 601, 700, 768, 900 and 920 pixels at 2x: 0.89 to 1.36 times the drawn size; `tools/playtest/gem-rush-machine.cjs` passes all its checks; the stage read at 768 by 1024 and 2x.
+- **The change**: on a tablet between 601 and 920 pixels wide, the Gem Rush backdrop is a smaller picture. On a 2x screen it is 1536 by 960 pixels of 29 KB (was 2560 by 1600 of 63 KB, drawn at up to 2.3 times its size there). On a 1x screen it is 768 by 480 pixels of 19 KB (was 1280 by 800 of 61 KB, drawn at up to 2.3 times its size there). Desktops keep the big pictures from 921 pixels.
+- **The effect**: a tablet downloads 34 KB less on a 2x screen and 42 KB less on a 1x screen for the Gem Rush backdrop.
+- **Checked**: `tools/playtest/picture-sizes.cjs` at 601, 700, 768, 900 and 920 pixels, at 2x and 1x: 0.89 to 1.36 times the drawn size; 921 pixels and 1.5x screens keep the big picture; `tools/playtest/gem-rush-machine.cjs` passes all its checks; the stage read at 768 by 1024 and 2x.
 - **Not checked**: the backdrop on a real tablet.
 
 ## Art lane: the Gem Rush reels pick the right size of their symbols
