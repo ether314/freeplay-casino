@@ -1033,6 +1033,36 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round ninety-seven (2026-11-30): the state of the art queue
+Every Gem Rush picture and surface that the lane can measure has now been checked against its displayed size and device ratio, and each has a decision in these notes. The remaining raster upscales are small: the big-win crest (384 px, about 1.1× at 2.5× on desktop, V89-A), and the phone backdrop (1.55× at 2.5×, a recorded trade-off, V90-C and V96-B). Two things are left that need a person or another lane: the phone backdrop's 2× copy (a budget decision for the owner), and the coin shower's 1× canvas (the feel lane's file, T95-A).
+
+Queue, in order:
+(none)
+
+The next pass should take the owner's direction if one has been written in `REVIEW.md`; otherwise it writes a new goal for the Vision list from the lane's goal (stunning, beautiful, realistic, fun) with a premise check first, and starts it.
+
+### Round ninety-six (2026-11-30)
+T96-A is decided with no change: at 1280 px and 2 device pixels per pixel the lobby tile is 154 CSS px (308 device px), from a 576 px picture: a downscale.
+V96-B is decided with no change, as a recorded trade-off (it extends V90-C): a 2× phone backdrop would be a 1560 × 2400 picture, far over the `slots` headroom (66 KB under its 770 KB budget), so the 1.55× phone upscale stays, and the owner can choose otherwise.
+V96-C is decided with no change: the 3D and HD drums are WebGL canvases with a 2:1 backing store at 2× (the drum canvas is 1464 × 1002 for a 732 × 501 CSS box). The full-screen 1× canvas is the effects layer, which is the feel-lane item logged in T95-A.
+V96-D is decided with no change: the bulb ring is an SVG, a vector, so it is sharp at any device ratio.
+V96-E is decided with no change: the win tag figures are text, so they are sharp at any device ratio.
+
+Round ninety-six is closed: T96-A and V96-B to V96-E are decided, with no change needed. Round ninety-seven is written in the next pass, from the goal, with its check first.
+
+### Round ninety-five (2026-11-30)
+T95-A is decided with no change in the art lane, and a note for the feel lane. `coinShower` (`js/fx.js`, the feel lane's file) sizes its canvas to `innerWidth` by `innerHeight` in CSS pixels: at 2 device pixels per pixel the backing store is 390 × 844 for a 390 × 844 CSS box, so the browser upscales the whole shower 2×. The coins are a little soft beside the crisp gems (`t95a-shower-2x.png`), but they read as coins. The fix sizes the canvas to the device pixel ratio and sets the context's transform, but `fx.js` positions its coins with `canvas.width` and `canvas.height` as CSS widths, so it needs the feel lane's own change, not an art-lane edit. Logged for the feel lane here; the owner may redirect it.
+
+Round ninety-five's queue is empty. Round ninety-six is written in the next pass, from the goal, with its check first.
+
+### Round ninety-four (2026-11-30)
+T94-A is decided with no change. The other Gem Rush pictures at desktop width (1280 px) and 2 device pixels per pixel, from their displayed sizes: the plaque's border-image (a 334 × 98 CSS box, the ring 18 px wide, sliced from a 480 px picture) is downscaled in its slices; the frame (`gemrush-frame.webp`, 624 px, shown at 780 × 487 CSS px) is border-image sliced and downscaled; the SPIN picture (`spin-gem.webp`, 560 px, shown at 138 × 74 CSS px, 276 × 148 device px) is downscaled. The reel velvet (`reel-velvet-1024.webp`, 1024 px, `cover` over a 732 × 439 CSS px reel area) is upscaled 1.43× at 2×; it is a noise texture, so the larger grain reads as texture, not as blur, and it stays as it is. The backdrop was the only picture whose upscale showed on a shape, and T93-A made it.
+
+Round ninety-four's queue is empty. Round ninety-five is written in the next pass, from the goal, with its check first.
+
+### Round ninety-three (2026-11-30)
+T93-A is done (096122f0, a cross-lane change for the ui lane, logged in `docs/lanes/cross-lane.md`). The 2× desktop backdrop that V91-A deferred is now made. `tools/assets/gemrush-stage.py` renders the same framing at 2560 × 1600 with an `hd` option (a616360c), and the result is `assets/machine/stage-gem-2x.webp` (WebP quality 80, 76 KB). Its downscale to 1280 × 800 matches the current picture to a mean of 1.6 levels, which is sampling noise. At 2× the old picture, upscaled, is grainy at the crystal edges and its highlight smears; the new one is clean (`t93a-crop.png`, session scratchpad). Qualities 80, 85 and 92 look the same side by side (`t93a-q.png`), so the smallest is taken. `css/scene.css` serves it on desktop (601 px and wider) at 2 device pixels per pixel or more; 1× screens and phones are unchanged. The check `tools/playtest/gem-rush-retina-backdrop.cjs` passes (1× keeps `stage-gem.webp`, 2× gets `stage-gem-2x.webp`, and a phone at 2× keeps the portrait picture), and the full Gem Rush check passes.
+
 ### Round ninety-two (2026-11-30)
 Round ninety-two is closed: V92-A to V92-E are decided with no change.
 V92-B is decided with no change: the WIN cell's medium heap (`coin-pile-m-boost.webp`, 512 px) is shown as a `30% auto` layer of a 146 CSS px cell, about 44 CSS px, or 110 device px at 2.5×, so the picture is downscaled, not upscaled.
@@ -1054,7 +1084,7 @@ Queue, in order:
 (none)
 
 Vision, round ninety-one (each has its premise check first):
-V91-A is decided with no change, with the facts recorded. At 1280 px the backdrop is `stage-gem.webp` (1280 × 800), shown in a 1004 × 862 CSS box with `cover`: 1.08× at 1 device pixel, 2.15× at 2 (common on retina screens), 2.69× at 2.5. A 2× crop of the left crystal (`v91a-desk-2x.png`) shows smooth translucent edges with no pixel stepping, so the soft glass reads as designed. Upscaling cannot add detail; a true 2× backdrop would need a Blender re-render at 2560 × 1600 and a look, and is left as a later art item if the owner wants it.
+V91-A is decided with no change, with the facts recorded. At 1280 px the backdrop is `stage-gem.webp` (1280 × 800), shown in a 1004 × 862 CSS box with `cover`: 1.08× at 1 device pixel, 2.15× at 2 (common on retina screens), 2.69× at 2.5. A 2× crop of the left crystal (`v91a-desk-2x.png`) shows smooth translucent edges with no pixel stepping, so the soft glass reads as designed. Upscaling cannot add detail; that re-render is now made as T93-A.
 V91-C is decided with no change (`v91c-busy-320.png`): the busy SPIN at 320 px is the dimmed copper pill (`saturate(0.5) brightness(0.8)`) with three dark dots (`rgb(58, 32, 0)`), which read clearly; by estimate from the capture the contrast is about 3.4:1, above the 3:1 for large text.
 V91-D is decided with no change: the ENTER label is text in Cinzel, and `document.fonts.check` on its font at 2.5× is true, so it is sharp.
 V91-E is decided with no change: the steppers are buttons whose minus and plus are text characters (`−` and `+`, no SVG, no child elements), which stay sharp at any device ratio.

@@ -17,6 +17,8 @@ OUT = os.path.abspath(argv[0] if argv else 'assets/machine/stage-gem.png')
 PORTRAIT = len(argv) > 1 and argv[1] == 'portrait'
 # preview renders a small, quick picture (640 x 400, 48 samples) for choosing where the shards stand; --kx=N and --size=N try other desktop values
 PREVIEW = 'preview' in argv
+# hd renders the desktop stage at 2560 x 1600, the same framing and samples, for screens at 2 device pixels per pixel (art lane, round ninety-three item T93-A)
+HD = 'hd' in argv
 opts = {a.split('=')[0]: float(a.split('=')[1]) for a in argv if a.startswith('--') and '=' in a}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -150,8 +152,8 @@ scene.cycles.use_denoising = False
 scene.cycles.max_bounces = 6
 # Standard, not AgX: AgX would wash the saturated gems toward white
 scene.view_settings.view_transform = 'Standard'
-scene.render.resolution_x = (780 if PORTRAIT else 1280) // (2 if PREVIEW else 1)
-scene.render.resolution_y = (1200 if PORTRAIT else 800) // (2 if PREVIEW else 1)
+scene.render.resolution_x = (780 if PORTRAIT else (2560 if HD else 1280)) // (2 if PREVIEW else 1)
+scene.render.resolution_y = (1200 if PORTRAIT else (1600 if HD else 800)) // (2 if PREVIEW else 1)
 scene.render.resolution_percentage = 100
 scene.render.film_transparent = False
 scene.render.image_settings.file_format = 'PNG'

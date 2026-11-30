@@ -374,6 +374,8 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 @keyframes gr-stage-glow { 0%, 100% { opacity: 0; } 50% { opacity: 0.55; } }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush::before { animation: none; opacity: 0; } }
 /* phone widths: the tall crystal backdrop (tools/assets/gemrush-stage.py, portrait) so the crystals still frame the cabinet */
+/* Desktop screens at 2 device pixels per pixel get the 2560 x 1600 backdrop (stage-gem-2x.webp, rendered by tools/assets/gemrush-stage.py hd); 1x screens keep the 1280 x 800 one (art lane, round-ninety-three item T93-A) */
+@media (min-width: 601px) and (min-resolution: 2dppx) { .stage.machine-gem-rush { background-image: url('../assets/machine/stage-gem-2x.webp'); } .stage.machine-gem-rush::before { background-image: url('../assets/machine/stage-gem-2x.webp'); } }
 @media (max-width: 600px) { .stage.machine-gem-rush { background: linear-gradient(180deg, rgba(18, 10, 56, 0) 34%, rgba(18, 10, 56, 0.97) 64%), url('../assets/machine/stage-gem-portrait.webp') center / cover no-repeat, #120a38; } }
 /* and the pulsing glow layer uses the same portrait on phones (art lane): the landscape picture was cropped to a phone box and fetched for nothing (70 KB of the slots first load) */
 @media (max-width: 600px) { .stage.machine-gem-rush::before { background: url('../assets/machine/stage-gem-portrait.webp') center / cover no-repeat; } }
