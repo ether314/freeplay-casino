@@ -884,7 +884,19 @@ PE. DECIDED 2026-11-29, covered by EC: the turning stars already glow teal (`.ma
 Decided, round sixty-nine, premise first:
 - T69-A (the landing dust): no change. The dust is cream on both routes (`rgba(255, 240, 200, 0.35)`, `css/scene.css` line 673), a neutral warm white, not gold or cold.
 - T69-B (the auto-spin summary's gold rule): no change. The rule is the shared `.honest` gold of `css/app.css` line 91, which every game uses.
-Next: round sixty-nine's queue is empty. Its first item comes from the base Gem Rush surfaces (not Boost), premise first, and is moved into the queue with its check when it starts.
+- T69-C (the bottom reel row clipped by its window): no change. Measured at 390 and 320 px: each reel's window holds three whole symbols, the symbols fill it exactly (overhang 0, partly hidden 0; the measurement is in the session's scratchpad).
+- T69-D (the tagline plate, maroon with gold text, on the purple velvet): no change. It reads clearly in the 390 px capture (`r69-slots-390.png`).
+- T69-E (the title plaque's navy panel in its gold frame): no change. It reads as a sign at 390 px and at 1280 px (`t69f-slots-1280.png`).
+- T69-F (the base Gem Rush at 1280 px, the desktop width): no change. The crystals frame the reels, and the gold star and sevens read on the purple.
+
+Vision, round sixty-nine, new (written 2026-11-30, not started; each has its premise check first):
+T69-G. The 3D Gem Rush (`#/gem3d`) at 390 px: its crystal glow and its title plaque against the flat machine's. Premise: whether the 3D machine reads as the same machine at phone width. Check: a 2x look at both at 390 px, and the plaque's computed border on each.
+T69-H. Boost at 1280 px, the desktop width: whether any gold is left on the copper stage, beyond the rules already copper. Premise: a look at `#/slotsboost` at 1280 px. Check: a read of the stage's computed colours for gold on the Boost surfaces, and a 2x look at the stage.
+T69-I. The base Gem Rush at 320 px: whether the title plaque, the tagline and the Turbo and Auto pills all fit. Premise: a look at 320 px. Check: `node tools/ui/audit.cjs --ids slots --widths 320` clean, and a 2x look.
+T69-J. The Boost title plaque's copper ring at 1280 px (RL): premise: whether the ring reads at desktop width as well as at phone width. Check: a look at `#/slotsboost` at 1280 px, the plaque cropped at 2x.
+T69-K. The base Gem Rush's Paytable at 390 px: the crown row's gold tint and the star note's gold rule against the purple dialog. Premise: whether both read as the same gold. Check: a 2x look at the Paytable, and the computed rule colours on `slots`.
+
+Next: T69-G, the first Vision item. It is moved into the queue with its check when it starts.
 
 ### Vision (round sixty-eight, 2026-11-30; round sixty-seven is closed. RN (the full guard: its reels check now expects base Gem Rush's 101% payout), RO and RP are done. VB (Boost's big-win crest is copper, `crest-gem-boost.webp`), VC (Boost's coin shower is amber, a CSS filter on the shower's canvas, with no change to `js/fx.js`) and VL (Boost's SPIN glint is copper light, `spin-sheen-boost.webp`) are done. VK (the TOTAL BET rim on Boost) and VM (the crown flare) are decided with no change: the rim is already copper (round fifty-seven, MF), and the crown is gold on both routes, so a copper flare would dull it. VF and VG were already done when checked. Round sixty-eight's queue is T68-A; the rest are Vision.)
 Queue, in order (all four decided below, with no change):
