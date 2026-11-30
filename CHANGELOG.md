@@ -38,6 +38,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked:** `tools/playtest/progress-check.cjs` (43 of 43; the cap tests now check that an old cap is dropped, that 500 rounds leave bets open, and that the setter is gone). `tools/playtest/features.cjs` (all pass). `tools/playtest/gem-rush-machine.cjs` (all pass). `tools/playtest/smoke.cjs` on slots, gem3d, dice, blackjack and coinpusher with `SMOKE_STRICT=1`: no page errors.
 - **Not checked:** the settings dialog at 320 px (`tools/ui/audit.cjs` was not run), and a real phone.
 
+## Art lane: Hold & Win coin values fit their coins
+
+- **Long values** such as ₿100.00 on a plain coin, and ₿1,500.00 and up on a jackpot coin, no longer run over the edge of their coin at phone widths. A value that fits keeps its normal size, and the amount is the same. At 320 px the larger values are smaller now, so they fit; they are small on the narrowest phones.
+- **Checked**: every coin kind at 320 and 390 px, six values from ₿5.00 to ₿10,000.00, has no value wider than its coin.
+
 ## Art lane: the Pick a Box tile shows its boxes
 
 - **The closed boxes** on the Pick a Box lobby tile were almost invisible, so the tile read as one green box in a dark field. They are lighter now, so the six boxes read as a grid to pick from. The same closed cells on the Keno and Pick Three tiles are lighter too. The games' own grids are unchanged.

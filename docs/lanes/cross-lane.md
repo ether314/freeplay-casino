@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-30 | art | `js/main.js` (one import and one call, `startCoinFit()`, beside `startDiceFaces()`; the new helper is `js/coin-fit.js`, art lane's; it sizes the amount of a Hold & Win coin that is wider than its coin; nothing else in main.js changes) | round-one-hundred-and-twelve item V112-A (no blocked item) | 54b6b6d4
 2026-11-30 | art | `js/games/slots.js` (one value in `GEM_SPRITES`: Gem Rush's Lucky 7 at rest is `seven-gem`, the picture with a soft glint, so it matches the gems; nothing else changed; the other games keep `seven.webp`) and `tools/assets/check-reels.cjs` (its copy of that map, and a Lucky 7's glow mapped to `seven-gem`) | round-one-hundred-and-six item V106-D (no blocked item) | b0089bae, 5fcccf57
 2026-11-30 | art | `js/games/slots.js` (three values in `WIN_WASH`, the colours that tint a win's rays and the reel wash: the Lucky 7 is a deeper crimson (190, 40, 80), the amethyst a deeper violet (160, 100, 255), the topaz an amber orange (255, 150, 60); nothing else changed; the ruby, the crown and the bars keep theirs) | round-one-hundred-and-three item V103-D (no blocked item; the seven and the ruby were the same colour, Delta E 0) | 8cbd61e0
 2026-11-30 | art | `css/scene.css` (one rule beside the Gem Rush lobby tile's corner-crest rule: the Boost tile's crest is `crest-gem-boost.webp`, the copper one, as its frame is copper; nothing else changed) | round-one-hundred-and-two item V102-E (no blocked item) | 867a691e
