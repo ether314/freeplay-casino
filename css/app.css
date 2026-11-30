@@ -360,7 +360,9 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
 @keyframes pulse { 0%, 100% { transform: scale(0.9); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } }
 .bw-inner { position: relative; text-align: center; padding: 0 16px; }
 /* the MEGA WIN ribbon (art lane, 2026-11-29): a crimson banner with gold edges behind the title (tools/assets/gemrush-ribbon.py); the title sits above it */
-.bw-inner::before { content: ''; position: absolute; left: -6%; right: -6%; top: 50%; height: 118%; transform: translateY(-50%); background: url('../assets/machine/ribbon.webp') center / 100% 100% no-repeat; z-index: 0; pointer-events: none; }
+.bw-inner::before { content: ''; position: absolute; left: -6%; right: -6%; top: 50%; height: 118%; transform: translateY(-50%); background: image-set(url('../assets/machine/ribbon.webp') 1x, url('../assets/machine/ribbon-1280.webp') 2x, url('../assets/machine/ribbon-1280.webp') 3x) center / 100% 100% no-repeat; z-index: 0; pointer-events: none; }
+/* a desktop screen at 2x or more draws the ribbon about 2.1 times its 1024 px copy (CJ, round one hundred and seventy-three): the 2240 px copy (ribbon-2240.webp, 47.5 dB at 2194 device px) is used there only, so phones do not download it */
+@media (min-width: 901px) and (min-resolution: 1.5dppx) { .bw-inner::before { background-image: url('../assets/machine/ribbon-2240.webp'); } }
 .bw-title { position: relative; z-index: 1; }
 .bw-amount { position: relative; z-index: 1; }
 .bw-title { font-family: var(--display); font-size: clamp(54px, 13vw, 140px); letter-spacing: 0.04em; line-height: 1; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 3px #5a3600; filter: drop-shadow(0 8px 0 #3a2000) drop-shadow(0 0 40px rgba(255, 200, 60, 0.8)); animation: bwpop 0.8s cubic-bezier(.2, 1.6, .4, 1); }
