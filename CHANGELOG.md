@@ -31,6 +31,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: `tools/assets/coin-spin-640.py` measures every frame at its drawn size: the worst frame measures 40.1 dB (the bar is 39 dB).
 - **Not checked**: how the flight looks on a real 2x screen.
 
+## Art lane: the coin piles are sharper in a short window at 1x
+
+- **The change**: on a 1x window under 500 pixels high, the Gem Rush gold and Boost medium and small coin heaps draw from the 80-pixel copy instead of the 56- and 40-pixel ones (the 1x desktop keeps its copies).
+- **The effect**: the heaps there draw at 68 and 46 device pixels, where the 56- and 40-pixel copies were 0.82 and 0.88 times that. A short window loads about 1 KB more per heap.
+- **Checked**: `tools/playtest/pile-cell.cjs` reads each heap's device width on the windows, and in the browser the short window fetches the 80-pixel copy and the sideways phone its usual copies.
+- **Not checked**: how the heaps look on a real short window.
+
 ## Art lane: the Hold and Win coin is sharper on sideways phones and tablets at 3x
 
 - **The change**: on a 3x screen wider than a portrait phone (a phone held sideways, a tablet, a desktop), the Hold and Win coin draws from its 384-pixel face instead of the 192-pixel one, which the browser fell back to. Portrait phones and 2x screens are unchanged.
