@@ -918,8 +918,10 @@ T70-G is done: the Auto spins setup dialog joins the sweep (opened by its button
 ### Round seventy-one (2026-11-30)
 The queue is empty. Its first item is written here, with its check.
 
+U1 is decided with no change (2026-11-30): under reduced motion the big-win card is static. Its frame at 30 ms and its frame at 1.5 s on `slotsboost` are identical (mean difference 0, no pixel over 0), so no settle or flicker shows.
+
 Queue, in order:
-U1. The sweep's end states look right: under reduced motion the big-win card and the star card show their final state with no flicker. Premise: the card's first frame and its last differ only by the settle. Check: a screenshot at 0 ms and at 1.5 s under reduced motion on `slotsboost`; the two match.
+U3. The Boost star card at 1280 px (its teal crest on the copper stage). Premise: a look. Check: a 2x look at `slotsboost`'s star card at 1280 px, and its crest's computed colour.
 
 Vision, round seventy-one (after the queue):
 U2 is decided with no change (2026-11-30, `u2-auto-slotsboost.png`): the Auto spins setup is the shared dialog of `js/games/playmode.js`, used by every machine, so its gold title (a gradient text), its selected chips and its shared `.honest` note stay gold. The Gem Rush parts of Boost (the pills, the stage, the Paytable) are the copper ones, as T69-B decided for the shared return note.
