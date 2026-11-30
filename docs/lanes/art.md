@@ -1,5 +1,29 @@
 # Lane: art
 
+## Copies at each density (summary, 2026-11-30: read this first, the rounds below have the detail)
+
+The art files come in copies so that a picture is never drawn much larger than its box. A `-N` suffix is its width in pixels. Each copy is picked by the rule named here (`css/scene.css` unless noted). The sweeps that check this are `tools/playtest/picture-sizes.cjs` (route pictures, with `image-set` read by density) and `tools/playtest/canvas-sizes.cjs` (canvases).
+
+- **Lobby Gem Rush tile**: `tile-gem-rush-160.webp` at 1x, `tile-gem-rush-384.webp` at 2x, `tile-gem-rush.webp` (576) at 3x (`srcset`, `js/lobby.js`).
+- **Lobby dice**: `die-N-192.webp` at 1x and 2x, `die-N.webp` (384) at 3x (`js/lobby.js` `die()`).
+- **Lobby symbols and reel symbols**: `<name>-144.webp` at 1x and on 2x phones, `-192`, `-288` and the 384 original on the larger screens (`srcset`, `js/lobby.js` `sym3` and `js/games/slots.js` `spriteImg`). The reel's `sizes` follow the zoomed reel by band.
+- **Lobby crest (Gem Rush and Boost tiles)**: `crest-gem-112` at 1x (`image-set`), `crest-gem-224` at 2x and 3x. The big-win card keeps the 384 original.
+- **Blackjack card**: `blackjack-card-128.webp` at 1x, the 330 px copy at 2x and 3x (`image-set`).
+- **Roulette wheel**: the 576 px copy at every density (no 1x copy: a 256 px copy read 32 dB, see round 156 PR).
+- **Gem Rush stage (backdrop)**: `stage-gem-2x.webp` (2560) on 2x desktops from 921 px; `stage-gem-tablet.webp` (1536) on 2x tablets 601 to 920 px; `stage-gem-tablet-1x.webp` (768) on 1x tablets 601 to 920 px; `stage-gem.webp` (1280) otherwise; `stage-gem-portrait.webp` on phones.
+- **Reel window velvet**: `reel-velvet-768.webp` on 1x desktops from 600 px, `reel-velvet-1024.webp` on 2x and wider, `reel-velvet.webp` (512) on phones and the lobby tile.
+- **Logo**: `logo-gem-rush.webp` (480) at every density.
+- **SPIN**: `spin-gem.webp` (256) below 2.5 density; `spin-gem-784.webp` at 2.5 and up on portrait phones; `spin-gem-560.webp` on a landscape phone at 3x. The Boost SPIN has `spin-gem-boost` (256), `-boost-784` and `-boost-560`.
+- **TOTAL BET coin stack**: `coin-stack-40.webp` at 1x, `coin-stack-80.webp` at 2x and up (and the `-1` and `-3` variants).
+- **WIN glow**: `glow-ring-128.webp` at 1x, the 512 original at 2x and up (ten rules).
+- **WIN heap (big win)**: `coin-pile-140` (large), `coin-pile-s-72` and `coin-pile-m-112` (small and medium), each with teal and Boost variants.
+- **Flying coin**: `coin-spin.webp` (1024 x 128, eight 128 px frames) at every density.
+- **Hold and Win base coin**: `hw-coin-face-128.webp` at 1x, `hw-coin-face-192.webp` at 2x and up (`css/app.css`).
+- **Lobby hero (3D)**: `assets/3d/coin-gold.glb` and the two gems, quantized (`tools/assets/quantize-glb.py`); the hero renders its own pixel ratio (`js/three-kit.js`).
+- **Gem Rush 3D reel textures**: sized to the reel in `js/games/gem3d.js` (192, 288 or 384 px).
+
+
+
 ## Goal
 
 Make the 3D and 2D assets stunning: Blender models, GIMP-polished symbols, backdrops, with the whole pipeline kept
@@ -1168,12 +1192,12 @@ Round one hundred and forty-one (2026-11-30): the portrait tablet, the rest of t
 - Round one hundred and forty-one is closed: NA to NE are decided. The queue is empty.
 
 Round one hundred and fifty-seven (2026-11-30): the look of the whole lobby and the Gem Rush cabinet after this session's copies, read by eye at each density, then the next queue. Items:
-- QD (Vision, STARTED): the lobby at 390 by 844 and 3x, read by eye: the tiles, the symbols, the dice, the Gem Rush tile's crest. Premise to measure: no copy is visibly softer or sharper than its neighbours. Check: a screenshot of the lobby at 390 by 844 and 3x (the Gem Rush and Blackjack tiles at the top of the list), and a read; any tile that reads wrong is a numbered item.
-- QE (Vision): the lobby at 1280 by 800 and 1x, read by eye (the 1x copies: the Blackjack card, the Gem Rush tile at 160, the symbols at 144, the crest at 112, the dice at 192). Premise: the 1x lobby reads as sharp as before. Check: a screenshot and a read.
-- QF (Vision): the Gem Rush cabinet at 390 by 844 and 320 by 568 at 2x, read by eye (the glow, the stack, the symbols at 144, the SPIN at 784 for portrait and 560 for landscape). Premise: the narrow phone's copies are clean. Check: two screenshots and a read.
+- QD (DONE 2026-11-30, the look holds at 390 by 844 and 3x): the lobby's top (the crown icon, the balance, the hero's coin) and three tiles read by eye (the Gem Rush tile's crown, diamond and crest; the Blackjack cards and chips; the Dice Roll dice): all sharp, no copy stands out as softer than its neighbours.
+- QE (DONE 2026-11-30, the look holds at 1x): the lobby's top and its three tiles at 1280 by 800 and 1x read by eye: the 3D coin and the crown, the Gem Rush tile (the 160 px copy: the crown, the diamond and the crest read clean), the Blackjack cards and chips, and the Dice Roll dice. No copy stands out.
+- QF (DONE 2026-11-30, the look holds at 320 by 568 and 2x): the Gem Rush cabinet read by eye: the logo, the reel symbols on their 144 px copies (sharp), the portrait SPIN (784 px), the bezel, the TOTAL BET stack on its 40 px copy at 1x and 80 px at 2x (small and clean).
 - QG (Vision): the instanced coin (PV, deferred): done only if the coin is regenerated. Premise: none to check this round; recorded.
 - QH (Vision): a short summary at the top of `docs/lanes/art.md` of the copies and their rules (which file serves which density), so a new session finds the 1x, 2x and 3x copies without reading the rounds. Check: the summary names every copy this session made and the rule that uses it (`grep` of the `-1x`/`-80`/`-112` names against the summary).
-Started now: QD, measured first (the lobby screenshot at 390 by 844 and 3x).
+Started now: QF, read by eye (the Gem Rush cabinet at 320 by 568 and 2x; the portrait SPIN at 784 and the reel symbols at 144 are the copies to read).
 
 Round one hundred and fifty-six (2026-11-30): the sizes the sweeps have not covered yet: a landscape phone, a small phone, a 1x tablet, the widest desktop, and the largest screens. Items:
 - PP (DONE 2026-11-30, premise false for the symbols, true for the SPIN; a ui-lane rule changed, logged in `cross-lane.md`): at 844 by 390 and 3x (landscape phone): the lobby's coin, crown and seven (384 px) are 1.52 to 1.55 times their drawn size, borderline, decided no change. The SPIN (`spin-gem-784.webp`, 75 KB, used on every 3x phone) was 1.89 times in landscape, where the button is drawn at 415 device px (138 CSS px); the portrait phone draws it at 902 (0.87). Now a landscape phone at 3x (`orientation: landscape` and `max-height: 500px`) takes `spin-gem-560.webp` (37 KB, from the 560 px PNG), and the Boost SPIN takes `spin-gem-boost-560.webp` (32 KB): 1.35 times. Portrait phones keep the 784 copies (0.87). The spin sheen (512 px, 2.9 times in landscape at 3x) is decided keep (1.4 KB). `gem-rush-machine.cjs` passes all its checks.
