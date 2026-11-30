@@ -1033,6 +1033,11 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round ninety-four (2026-11-30)
+T94-A is decided with no change. The other Gem Rush pictures at desktop width (1280 px) and 2 device pixels per pixel, from their displayed sizes: the plaque's border-image (a 334 × 98 CSS box, the ring 18 px wide, sliced from a 480 px picture) is downscaled in its slices; the frame (`gemrush-frame.webp`, 624 px, shown at 780 × 487 CSS px) is border-image sliced and downscaled; the SPIN picture (`spin-gem.webp`, 560 px, shown at 138 × 74 CSS px, 276 × 148 device px) is downscaled. The reel velvet (`reel-velvet-1024.webp`, 1024 px, `cover` over a 732 × 439 CSS px reel area) is upscaled 1.43× at 2×; it is a noise texture, so the larger grain reads as texture, not as blur, and it stays as it is. The backdrop was the only picture whose upscale showed on a shape, and T93-A made it.
+
+Round ninety-four's queue is empty. Round ninety-five is written in the next pass, from the goal, with its check first.
+
 ### Round ninety-three (2026-11-30)
 T93-A is done (096122f0, a cross-lane change for the ui lane, logged in `docs/lanes/cross-lane.md`). The 2× desktop backdrop that V91-A deferred is now made. `tools/assets/gemrush-stage.py` renders the same framing at 2560 × 1600 with an `hd` option (a616360c), and the result is `assets/machine/stage-gem-2x.webp` (WebP quality 80, 76 KB). Its downscale to 1280 × 800 matches the current picture to a mean of 1.6 levels, which is sampling noise. At 2× the old picture, upscaled, is grainy at the crystal edges and its highlight smears; the new one is clean (`t93a-crop.png`, session scratchpad). Qualities 80, 85 and 92 look the same side by side (`t93a-q.png`), so the smallest is taken. `css/scene.css` serves it on desktop (601 px and wider) at 2 device pixels per pixel or more; 1× screens and phones are unchanged. The check `tools/playtest/gem-rush-retina-backdrop.cjs` passes (1× keeps `stage-gem.webp`, 2× gets `stage-gem-2x.webp`, and a phone at 2× keeps the portrait picture), and the full Gem Rush check passes.
 
