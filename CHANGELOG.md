@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the hero's 3D models are smaller
+
+- **The change**: the gold coin and the two gems on the lobby's hero are stored with quantized vertex data (`KHR_mesh_quantization`), so the coin is 97 KB instead of 156 KB and each gem is 7 KB instead of 12 KB. The shapes and the shading are the same.
+- **The effect**: the lobby's first load is 975 KB at a phone width (was 1,042 KB; budget 1,120 KB), because the hero's models come down 67 KB sooner.
+- **Checked**: the hero on one frozen frame, original against quantized: 54 dB; `tools/assets/check-hero-orbit.cjs` at 390 and 1280 px: no frame touches a visible edge.
+- **Not checked**: the hero on a real phone.
+
 ## Art lane: the Gem Rush stage has tablet-size pictures
 
 - **The change**: on a tablet between 601 and 920 pixels wide, the Gem Rush backdrop is a smaller picture. On a 2x screen it is 1536 by 960 pixels of 29 KB (was 2560 by 1600 of 63 KB, drawn at up to 2.3 times its size there). On a 1x screen it is 768 by 480 pixels of 19 KB (was 1280 by 800 of 61 KB, drawn at up to 2.3 times its size there). Desktops keep the big pictures from 921 pixels.
