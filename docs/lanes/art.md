@@ -972,7 +972,15 @@ Round seventy-six is closed. Round seventy-seven: its queue is empty, and its fi
 
 T77-A is decided with no change (2026-11-30, `t77a-paytable-320.png`): at 320 px the Boost Paytable is 288 px wide with no sideways scroll, its copper top row shows, and `node tools/ui/dialog-widows.cjs` exits 0 (0 one-word last lines in 602 paragraphs). The star note's copper rule sits below the fold in that frame; it was read earlier at `rgb(255, 150, 80)`. The Close bar floats over the scrolling text, as the dialog's design intends.
 
-Round seventy-seven is closed. The queue is empty. Round seventy-eight's first item is written in the next pass, from the goal, with its premise check first.
+Round seventy-seven is closed.
+
+### Round seventy-eight (2026-11-30)
+T78-A is decided with no change: the cold-load weight of the two slot routes is within budget (`slots` 748 KB against 770 KB, `slotsboost` 742 KB), with 22 KB of headroom on `slots` at the time (`node tools/assets/weight.cjs --budget=-:1120,slots:770 slots slotsboost`).
+
+T78-B is done (this commit). `assets/machine/stage-gem-portrait.webp`, the largest picture on the flat machine's cold load (78 KB of its 547 KB of images), is re-encoded at WebP quality 88 by `tools/assets/stage-recode.py` (new), which checks the difference before it writes: mean 0.78 levels of 255, 99th percentile 6, and 18.8 KB smaller. Side by side (`stage-compare.png`, session scratchpad) the two match at this size; up close the reflection shows a faint grain from the dithering. That trade is accepted, and it can be reverted with `git revert` of this commit. Cold load: `slots` 748 to 741 KB (budget 770), `slotsboost` 742 to 718 KB.
+
+Queue, in order:
+T78-C. The base route's second-largest picture, `assets/machine/gemrush-frame.webp` (50 KB), at the same quality. Premise: a quality-88 re-encode saves at least 8 KB with a mean difference under 1 level and a 99th percentile under 8. Check: the numbers from `tools/assets/stage-recode.py`'s method on this picture, and a side-by-side look (`stage-compare.png` style) before it is written.
 
 Vision, round seventy-three (after the queue):
 T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
