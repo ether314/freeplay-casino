@@ -1033,6 +1033,20 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round one hundred and one (2026-11-30): the phone's stage
+Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
+Round one hundred is closed: T100-A (the short-desktop fit, `fef5310c`) and V100-A (the contact shadows, `ce9cb4e5`) are done, and V100-B to V100-E are decided with no change on the premises under round one hundred.
+
+Vision (round one hundred and one; the queue was empty, so these were written from the lane goal):
+- V101-A (queued and started 2026-11-30): the phone's Gem Rush stage shows no crystals. Premise (measured): at 390 × 844 the screenshot `r100-phone-slots-390x844.png` shows the rays and the gradient above and below the cabinet, and no crystal. In the raster `stage-gem-portrait.webp` (780 × 1200) the crystal tops are at about 15 percent of the height and the bases at about 49 percent, so the cabinet hides the whole cluster. Change: re-render the phone picture with `tools/assets/gemrush-stage.py` in its portrait mode, with the camera raised so the crystal tops show above the frame at the top of the phone stage. Check: a new `tools/playtest/gem-rush-phone-crystals.cjs` counts saturated crystal pixels in the band above the cabinet at 390 × 844, 375 × 667 and 390 × 664; it must find at least 200 in each.
+- V101-B (candidate): the Boost stage's floor glows (the warm blobs at its bottom edge) may read as smudges rather than light pools. Premise to measure with a crop of the Boost route at 1280 × 800.
+- V101-C (candidate): the "7" symbol may be flatter than the gems beside it. Premise to measure with a crop of the 7 and the gems at 390 px, at 2 device pixels.
+- V101-D (candidate): the desktop floor's reflections under the crystals are blurred blobs with no clear edge. Premise to measure against the raw picture `stage-gem.webp`.
+- V101-E (candidate): the stage's light rays may fade under the zoom at 1280 × 800. Premise to measure: their brightness at 1280 × 800 against 1280 × 920 (no zoom).
+
+Queue, in order:
+- V101-A (started: the phone's picture is re-rendered with the camera raised, and its check is `tools/playtest/gem-rush-phone-crystals.cjs`)
+
 ### Round one hundred (2026-11-30): the short desktop fit
 Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
 T100-A is done. The REVIEW.md item "Gem Rush at 1280 × 800 after a win" is a layout fault: at 1280 × 800 the SPIN sits at 938 px, below the 800 px viewport, so reaching it scrolls the reels under the sticky top bar. The smallest change that puts the SPIN in view is a zoom on the Gem Rush stage in `css/scene.css` (a ui-lane file, logged in `docs/lanes/cross-lane.md`, commit e963debd): 0.7 on desktop screens up to 800 px high, 0.8 from 801 to 900 px high. Phones and screens above 900 px high are unchanged.
@@ -1045,13 +1059,13 @@ Person-only: the REVIEW.md 1280 × 800 item stays unchecked; the owner ticks it 
 Shell habit (cost a run here): `SCR=… && GITDIR=… && node … & PID=$!` backgrounds the whole `&&` chain, so the variables were empty in the parent shell and the wait's file paths were wrong (the check itself was fine). Set paths before the `&`, and keep the wait's paths inside the same subshell.
 Vision (round one hundred, 2026-11-30: T100-A is shipped as `fef5310c`; the queue was empty, so these items were written from the lane goal, and each premise is measured or is marked as to be measured when it starts):
 - V100-A (DONE 2026-11-30, commit ce9cb4e5): contact shadows under the crystal bases in the desktop stage pictures. Result: both pictures pass the script's checks (1×: outside the shadows mean 0.49, 99th percentile 4.0, 72 KB to 61 KB at q90; 2×: mean 0.39, 99th percentile 4.0, 77 KB to 63 KB at q80, its own quality). The full Gem Rush machine check passes. The weight budgets hold: slots 691 KB (770), slotsboost 695, gem3d 951 (1100), gemhd 1413 (1600). Premise (measured): the floor 3 px under the bases reads 44 to 47, against 45 to 46 beside them, and each cap meets the floor with no falloff (the probe on `r100-slots-1280x800.png`; the bottom edge of the crystals per column in `assets/machine/stage-gem.webp`: far green at y 455, magenta at 454, violet at 452, the front shards at 511 to 515, the small green at 490). Change: `tools/assets/gemrush-contact.py` darkens the floor under each base in `stage-gem.webp` and `stage-gem-2x.webp`, and the two Boost routes get it through their CSS filter. Check: the script asserts that the floor under each base is at least 20 percent darker than the floor beside it, that the rest of the picture changes by at most 1 level on average, and that each file grows by at most 15 percent.
-- V100-B (candidate): the same shadows on the phone's picture `stage-gem-portrait.webp`. Premise to measure when started: its bases are in other places, so it needs its own column scan.
-- V100-C (candidate, may be dropped): the wall-to-floor step near y 453 to 465 is two pixels (luminance 78 to 45 at x 200). It is measured, but a hard horizon may suit this product shot: look at a crop before changing it.
-- V100-D (candidate): the TOTAL BET coin stack at 1280 × 800 (`coin-stack-1.webp`) is drawn at 0.7 zoom, about 20 device px across. Premise to measure: whether its coins still read as a stack, in a crop at that size.
-- V100-E (candidate): the win tag's gold coin is 8.4 device px at 1280 × 800 (12 px × 0.7), against 12 px at full size. Decide whether it keeps 12 device px on the short screen, with `gem-rush-machine.cjs` checking the size it is drawn at.
+- V100-B (DECIDED 2026-11-30, no change): the phone's picture gets no shadows, because at 390 × 844 the crystals are hidden behind the cabinet. The phone screenshot `r100-phone-slots-390x844.png` shows no crystal pixel on the stage; the bases in `stage-gem-portrait.webp` sit at about y 590 of 1200, behind the reel frame, so a shadow there would never be seen. (The phone's missing crystals are a separate item, V101-A.)
+- V100-C (DECIDED 2026-11-30, no change): the horizon stays a crisp line. In the raw picture `stage-gem.webp` the crystal bases stand on that line (the wall is 78 and the floor 45 at x 200), and the new contact shadows sit on it; a soft edge would blur the place where the crystals meet the floor.
+- V100-D (DECIDED 2026-11-30, no change): the TOTAL BET coin stack reads as a stack at 1280 × 800. Its layered edges show at five times in the crop `v100d-totalbet-crop.png` (scratchpad), and it is about 20 device px across, in proportion to the − and + buttons beside it.
+- V100-E (DECIDED 2026-11-30, no change): the win tag's coin is 8.4 device px at 1280 × 800 (12 px × 0.7). The whole machine is drawn at 0.7, so the coin keeps its proportion to the reels and the amount; at 12 device px it would be larger than the symbols around it.
 
 Queue, in order:
-- DONE: V100-A (commit ce9cb4e5). Next in the queue: V100-B, the phone's picture, whose premise is measured when it starts (its bases are elsewhere, so it needs its own column scan).
+- DONE: V100-A (commit ce9cb4e5). V100-B to V100-E are decided with no change (above). Round one hundred is closed; the next queue is in round one hundred and one, below.
 - Also this pass: `tools/assets/weight.cjs` crashed on every run (`Cannot access 'seed' before initialization`: the seed was declared after the listen callback that uses it). It is fixed by moving the seed above the server start; it measures the four Gem Rush routes again (the numbers above). Shared tooling; the fix is in its commit.
 
 ### Round ninety-nine (2026-11-30)
