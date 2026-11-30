@@ -488,10 +488,15 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     };
     const stageObserver = new ResizeObserver(onStageSize);
     stageObserver.observe(sceneEl);
+    // The page fits the game to the window with CSS zoom: a new window changes the stage's on-screen width, but not its layout width,
+    // so the observer above does not see it. A window resize is checked after the page has applied its zoom (art lane, round 179, DW).
+    const onWindowResize = () => requestAnimationFrame(onStageSize);
+    window.addEventListener('resize', onWindowResize);
 
     const dispose = () => {
       cancelAnimationFrame(raf);
       stageObserver.disconnect();
+      window.removeEventListener('resize', onWindowResize);
       onScreen.stop();
       stopFit();
       sceneEl.removeEventListener('pointermove', onMove);
