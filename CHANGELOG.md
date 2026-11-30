@@ -31,6 +31,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: `tools/assets/coin-spin-640.py` measures every frame at its drawn size: the worst frame measures 40.1 dB (the bar is 39 dB).
 - **Not checked**: how the flight looks on a real 2x screen.
 
+## Art lane: the coin piles are smaller pictures on 1x screens
+
+- **The change**: on a 1x desktop, the coin heap that grows with a win draws from a smaller copy, for the gold, teal and Boost machines: 80, 56 and 40 pixels for the large, medium and small heaps (the teal heaps at 72 and 48). 2x and 3x screens are unchanged.
+- **The effect**: about 1 to 2.6 KB less per heap on a 1x desktop, about 2 KB for a typical win. The heap is drawn at 25 to 47 device pixels there, where the old copies were three times that.
+- **Checked**: `tools/assets/pile-1x.py` measures each new copy at its drawn size (the bar is 39 dB), and in the browser the 1x screen fetches the new copies while 2x and 3x fetch the old ones.
+- **Not checked**: how the heaps look on a real 1x screen.
+
 ## Art lane: the Gem Rush logo and the TOTAL BET stack are sharper on 2x and 3x screens
 
 - **The change**: on 3x phones the Gem Rush logo draws from a 640-pixel copy (27 KB) instead of the 480-pixel one (21 KB). On a 2x screen the five-coin TOTAL BET stack (the high bets) draws from a 96-pixel copy (3.9 KB), and on a 3x screen from a 128-pixel copy (5.7 KB), where it drew the 80- and 40-pixel copies.
