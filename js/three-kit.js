@@ -61,19 +61,28 @@ export function makeEnvironment(THREE, renderer) {
 
 /** Render one of our SVG symbols to a crisp texture. */
 export function symbolTexture(THREE, renderer, name, size = 384, dir = 'assets/symbols', ext = 'svg') {
+  // A webp sprite drawn at 192 or 288 px loads its own copy at that size (`<name>-<size>.webp`, 49 to 56 dB against the 384 px file at
+  // the same size), not the 384 px file: about 321 KB less per 3D drum at 192 px. The 384 px file is the fallback.
+  const sources = ext === 'webp' && (size === 192 || size === 288)
+    ? [`${dir}/${name}-${size}.${ext}`, `${dir}/${name}.${ext}`]
+    : [`${dir}/${name}.${ext}`];
   return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      c.width = c.height = size;
-      c.getContext('2d').drawImage(img, 0, 0, size, size);
-      const t = new THREE.CanvasTexture(c);
-      t.colorSpace = THREE.SRGBColorSpace;
-      t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      resolve(t);
+    const tryAt = (i) => {
+      if (i >= sources.length) return resolve(null);
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = c.height = size;
+        c.getContext('2d').drawImage(img, 0, 0, size, size);
+        const t = new THREE.CanvasTexture(c);
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        resolve(t);
+      };
+      img.onerror = () => tryAt(i + 1);
+      img.src = sources[i];
     };
-    img.onerror = () => resolve(null);
-    img.src = `${dir}/${name}.${ext}`;
+    tryAt(0);
   });
 }
 
