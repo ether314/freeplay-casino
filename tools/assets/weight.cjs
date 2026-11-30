@@ -50,6 +50,14 @@ const kind = (url) => {
   return 'html';
 };
 
+// a fixed random sequence (as fingerprint.cjs does): a game that deals reels at load shows the same symbols every run, so the figure
+// measures the art, not the draw (a slots load measured 761 to 807 KB on the same tree before this). It is defined before the server
+// starts: the listen callback uses it, and a const declared after that use throws (the run of 2026-11-30 failed on it).
+const seed = () => {
+  let a = 0x9e3779b9;
+  Math.random = () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+};
+
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
@@ -62,12 +70,6 @@ server.listen(0, '127.0.0.1', async () => {
     routes = ['', ...(await page.evaluate(() => [...new Set([...document.querySelectorAll('a[href^="#/"]')].map((a) => a.getAttribute('href').slice(2)).filter(Boolean))]))];
     await page.close();
   }
-  // a fixed random sequence (as fingerprint.cjs does): a game that deals reels at load shows the same symbols every run, so the figure
-  // measures the art, not the draw (a slots load measured 761 to 807 KB on the same tree before this)
-  const seed = () => {
-    let a = 0x9e3779b9;
-    Math.random = () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  };
   const rows = [];
   for (const id of routes) {
     sent = new Map();
