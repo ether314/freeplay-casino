@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the slot symbols are sharper on 1x screens
+
+- **The change**: on a 1x desktop or tablet, the Gem Rush slot symbols amethyst, emerald, ruby and topaz (and crown on the boost machine) draw from a 192-pixel copy instead of the 144-pixel one. 2x and 3x screens are unchanged, and so are the bars, diamond and star, which were sharp enough at 144 pixels.
+- **The effect**: at 103 device pixels the 144-pixel copies measured 34.5 to 36.3 dB (the bar is 39 dB). The first 1x slots load fetches about 65 KB more pictures, and a player who came from the lobby already has most of them.
+- **Checked**: `tools/playtest/route-raster-list.cjs` and `tools/assets/lobby-raster-psnr.py` on the two Gem Rush slot screens: every measured copy passes except the Boost SPIN face on 3x phones, which is recorded in the lane notes.
+- **Not checked**: how the reels look on a real 1x screen.
+
 ## Art lane: the Gem Rush Boost SPIN face is a smaller picture on 1x screens
 
 - **The change**: on a 1x desktop or tablet, the Gem Rush Boost SPIN button draws from a 192-pixel face (6.2 KB) instead of the 256-pixel one (9.9 KB). 2x and 3x screens are unchanged.

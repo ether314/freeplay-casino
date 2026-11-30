@@ -59,6 +59,23 @@ def source_for(rel, screen):
     m = re.match(r"assets/machine/(tile-gem-rush)(?:-\d+)?\.webp$", rel)
     if m:
         return f"assets/machine/{m.group(1)}.png", rel
+    m = re.match(r"assets/dice/(face-\d)(?:-\d+)?\.webp$", rel)  # the play screens' dice faces (round 191, item EL)
+    if m:
+        return f"assets/dice/{m.group(1)}.png", rel
+    m = re.match(r"assets/machine/blackjack-card(?:-\d+)?\.webp$", rel)
+    if m:
+        return "assets/machine/blackjack-card.png", rel
+    m = re.match(r"assets/machine/spin-gem(-boost)?(?:-(\d+))?\.webp$", rel)  # the SPIN faces: the 560 and 904 copies come from larger renders
+    if m:
+        if m.group(1):
+            return "assets/machine/spin-gem-boost-784.webp", rel
+        return {"784": "assets/machine/spin-gem-784.png", "904": "assets/machine/spin-gem-960.png"}.get(m.group(2) or "", "assets/machine/spin-gem.png"), rel
+    m = re.match(r"assets/machine/hw-coin-face(?:-\d+)?\.webp$", rel)
+    if m:
+        return "assets/machine/hw-coin-face.webp", rel
+    m = re.match(r"assets/machine/ribbon(?:-\d+)?\.webp$", rel)
+    if m:
+        return "assets/machine/ribbon.png", rel
     if re.match(r"assets/machine/crest-gem(-boost)?(-\d+)?\.webp$", rel):
         boost = "-boost" in rel
         copy = f"assets/machine/crest-gem{'-boost' if boost else ''}-{CREST_COPY[density(screen)]}.webp"
