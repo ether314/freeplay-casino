@@ -456,8 +456,9 @@ const readTextLines = () => {
     if (cs.webkitBackgroundClip === 'text' && cs.color === 'rgba(0, 0, 0, 0)') continue;
     // a logo drawn as the element's own background picture (the 3D Gem Rush plaque, scene.css `.machine-gem-rush .logo`): the text
     // is transparent and the letters are pixels in the picture, which the art lane checks (UI lane, 2026-11-29: the four `.logo`
-    // lines on gem3d and gemhd were false findings, read as 1:1 because the DOM text is transparent; the crop shows gold on dark)
-    if (cs.color === 'rgba(0, 0, 0, 0)' && /^url\(/.test(cs.backgroundImage) && cs.backgroundClip === 'border-box' && el.classList.contains('logo')) continue;
+    // lines on gem3d and gemhd were false findings, read as 1:1 because the DOM text is transparent; the crop shows gold on dark;
+    // the picture may also be an image-set (the art lane's 2x and 3x copies, 2026-11-30: the 1:1 findings on gem3d and gemhd at 1280 and 390 px came back)
+    if (cs.color === 'rgba(0, 0, 0, 0)' && /^(url|image-set)\(/.test(cs.backgroundImage) && cs.backgroundClip === 'border-box' && el.classList.contains('logo')) continue;
     // text under an open overlay (an intro or result card, a modal) is covered and cannot be used until the overlay closes:
     // only the text inside the overlay counts
     if (covers.some((c) => !c.contains(el))) continue;
