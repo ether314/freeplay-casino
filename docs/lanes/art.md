@@ -1033,6 +1033,14 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round ninety-eight (2026-11-30): two REVIEW.md items about the Gem Rush screen
+The two open Gem Rush items in `REVIEW.md` (the art lane's, from 2026-11-24) were checked:
+- The Paytable at 390 × 844 (the Close button over the note's last line): not reproduced. Scrolled to the bottom, the note reads in full ("…the closer you get to it.") with its last line at 700 px and the Close button at 734 px, so there is no overlap (`t97a-paytable-390.png`). The item is left for the owner to confirm, since `REVIEW.md` is a shared file.
+- The Gem Rush at 1280 × 800 (the sticky header over the top symbol row after a win): the win itself does not scroll the page (nine spins at 1280 × 800 left the scroll position unchanged). The cause is layout. At the top of the page the SPIN button sits at 864 to 938 px, below the 800 px viewport, and TOTAL BET is just above it, so reaching SPIN needs a scroll. A centring scroll (Playwright's click, 362 px) puts the top symbol row under the 61 px bar; a minimal scroll (138 px) leaves it clear. The fix is to fit the machine and its SPIN in the viewport height below the bar (739 px) on short desktop screens. That is the ui lane's layout and header, so it is logged for them here and not changed in the art lane.
+
+Queue, in order:
+(none; the layout fit is for the ui lane)
+
 ### Round ninety-seven (2026-11-30): the state of the art queue
 Every Gem Rush picture and surface that the lane can measure has now been checked against its displayed size and device ratio, and each has a decision in these notes. The remaining raster upscales are small: the big-win crest (384 px, about 1.1× at 2.5× on desktop, V89-A), and the phone backdrop (1.55× at 2.5×, a recorded trade-off, V90-C and V96-B). Two things are left that need a person or another lane: the phone backdrop's 2× copy (a budget decision for the owner), and the coin shower's 1× canvas (the feel lane's file, T95-A).
 
