@@ -1033,6 +1033,30 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round one hundred and nine (2026-11-30): the Paytable's sticky Close at rest
+Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
+Round one hundred and eight is closed (V108-A to E decided with no change).
+
+Vision (round one hundred and nine; the queue was empty, so this takes the one layout question the 320 px pass raised, the Close button over the Paytable's note at rest):
+- V109-A (DECIDED 2026-11-30, no change; the owner's review item stays open): the Paytable at 320 × 568 at rest (`r108-paytable-320.png`, scratchpad). The Close button covers the note's last line, a few CSS px of its descenders. The cause is the dialog's sticky button row (`css/app.css`, `.modal-actions { position: sticky; bottom: -26px }`, with a fade): a sticky footer sits on the visible bottom edge, so at scroll top some scrolling content always passes under it, and the fade is the scroll hint. Scrolling brings the whole note clear. A footer that did not stick would scroll the buttons out of reach, which is the design the CSS comment asks for, so the lane does not change it. The `REVIEW.md` item (2026-11-24, the Paytable Close overlap) stays open for the owner to look at on a real screen.
+
+Queue, in order:
+- Round one hundred and nine is closed with V109-A decided. The queue is empty; the owner's answers to the two `REVIEW.md` questions (the creative direction and the crown's glow) are the next steps. Both are person-only and never block the lane.
+
+### Round one hundred and eight (2026-11-30): the smallest phone, 320 px
+Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
+Round one hundred and seven is closed (V107-A decided: every resting symbol has a glint, by the highlight lift).
+
+Vision (round one hundred and eight; the queue was empty, so these come from the 320 px width, the smallest phone the lane checks):
+- V108-A (DECIDED 2026-11-30, no change): both routes at 320 × 568 (`v108a-320.png`, scratchpad). The flat reels read (the gems, the gold bars and the star), and the 3D drums read (the hearts, the gems, the 7s; the 7 on the drum's bottom row is about 25 CSS px and still identifiable). Both fit above the fold, apart from the rules copy, which is the ui lane's.
+- V108-B (DECIDED 2026-11-30, no change): the win tag at 320 px, with a forced crown win on the flat route (`r108-tag-320.png`, scratchpad). The amount pill is about 85 CSS px wide, over a middle cell of about 57 px, so it covers the crown on the win line's middle reel completely and hides parts of the crowns on the reels either side. That is the placement of video target 3 (the amount sits on the middle cell of the winning line), and the owner asked for it; the other reels' win symbols stay visible. Kept as the spec. Recorded as the cost of that spec at phone widths, not a defect.
+- V108-C (DECIDED 2026-11-30, no change): the Paytable at 320 px (`r108-paytable-320.png`, scratchpad). The thumbnails are small but identifiable, the Lucky 7 row reads, and the value columns are tight: the neighbouring values sit about 5 CSS px apart and do not touch. The Close button sits over the note's last line at rest, because the close is sticky with a fade and the note scrolls beneath it; that is the 2026-11-24 review item, not a new fault.
+- V108-D (DECIDED 2026-11-30, no change): the 3D drum's glass glare over the symbols. The 390 px crop of the drum (`v105d-drum.png`, scratchpad) has the glare crossing the 7s, and the 7s stay red and readable under it; the glare is a faint diagonal sheen over the window, and it hides no face.
+- V108-E (DECIDED 2026-11-30, no change): whether a winning symbol's halo is clipped by its cell at 320 px. Measured on `r108-tag-320.png` (scratchpad): the luminance ramps from about 43 to 118 over about 25 device px down the crown's column, with no hard step, so the glow is not cut at its top or bottom. The straight sides are the edges of the reel's own column, which is the reel's shape.
+
+Queue, in order:
+- Round one hundred and eight is closed: V108-A to E are decided with no change. The queue is empty; round one hundred and nine's Vision list is next, written from the lane goal with each premise measured before it starts.
+
 ### Round one hundred and seven (2026-11-30): do the resting symbols all glint?
 Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
 Round one hundred and six is closed: V106-D (the Lucky 7 at rest, shipped `0200b34b`) is the one game change of that round.
