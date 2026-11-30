@@ -1159,6 +1159,14 @@ Round one hundred and thirty-six (2026-11-30): the queue is empty after round on
 - JE (DECIDED 2026-11-30, premise false, no change): the Hold & Win jackpot names at 1920 by 1080 (`je-names.cjs`, scratchpad): every name sits inside its 217 px plaque (12 px), and the values fit at 15 px.
 - Round one hundred and thirty-six is closed: JA to JE are decided, none needs a change.
 
+Round one hundred and forty-one (2026-11-30): the portrait tablet, the rest of the art screens. Five items, each measured:
+- NA (DECIDED 2026-11-30, measured, no change): the Pride Sin screen at 768 by 1024 (`tab-pride-768.png`): the symbols, the stat row and the SPIN are in view.
+- NB (DECIDED 2026-11-30, measured, no change): the Crash screen at 768 by 1024 (`tab-crash-768.png`): the panel, the chips, the bet row and Bet are in view.
+- NC (DECIDED 2026-11-30, measured, no change): the Lucky Wheel at 768 by 1024 (`tab-wheel-768.png`): the wheel, its labels, the pay table, the chips and the Spin are in view.
+- ND (DECIDED 2026-11-30, measured, no change): the Marble Race at 768 by 1024 (`tab-marbles-768.png`): the track, the picks and Start race are in view.
+- NE (DECIDED 2026-11-30, measured, no change): `tools/playtest/tile-art.cjs --width=768`: 0 findings on 280 tiles.
+- Round one hundred and forty-one is closed: NA to NE are decided. The queue is empty.
+
 Whole-lobby smoke (2026-11-30, after this session's zoom, label and hero changes): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` (`smoke-all.txt`, scratchpad): all 281 routes report no errors, with the clicks counted per route. Recorded here as the lane's standing whole-lobby run.
 
 Round one hundred and forty (2026-11-30): the portrait tablet (768 by 1024 px), which no check in the lane had covered. Five items, each measured:
