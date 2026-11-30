@@ -14,11 +14,22 @@ export function faceOf(text) {
   return single && cp >= GLYPH_BASE && cp <= GLYPH_BASE + 5 ? cp - GLYPH_BASE + 1 : 0;
 }
 
+// The first face on a page starts the other five downloading, so a roll shows its face at once. Without this, each face's first
+// roll left its box blank for the picture's round trip: about 0.6 s a face on Fast 3G, measured by tools/playtest/dice-blank.cjs
+// (round one hundred and forty-five, RD). Six small files, once per page, and only on pages that show dice.
+let facesPreloaded = false;
+function preloadFaces() {
+  if (facesPreloaded) return;
+  facesPreloaded = true;
+  for (let n = 1; n <= 6; n++) new Image().src = `assets/dice/face-${n}.webp`;
+}
+
 // Swaps one .ck-die box to show its die face. Idempotent: a box that already shows the right face is left alone.
 function swap(el) {
   const face = faceOf(el.textContent.trim());
   if (!face) return;
   if (el.dataset.face === String(face) && el.firstElementChild && el.firstElementChild.tagName === 'IMG') return;
+  preloadFaces();
   const img = document.createElement('img');
   img.className = 'die-face';
   img.src = `assets/dice/face-${face}.webp`;
