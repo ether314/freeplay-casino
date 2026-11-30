@@ -949,8 +949,10 @@ Round seventy-two is closed: T72-A to T72-E are decided, with no change needed.
 ### Round seventy-three (2026-11-30)
 T73-A is done (42c4db6b, shipped with this note). The auto pill's ring is a decoration: an active run is carried by the SPIN, which reads STOP (`js/games/playmode.js` lines 88 to 92: the text, the `is-stop` class and the `Stop auto spins` label). On Boost the STOP was the copper picture cut to a corner, because the picture rule outranked play.css's red (the computed `background-image` stayed `spin-gem-boost.webp`, `t73a-stop-slotsboost.png`). `.stage.machine-gem-rush.boost .btn-spin.is-stop` in `css/scene.css` sets the same red as play.css. Check: section 14 of `tools/playtest/gem-rush-machine.cjs` reads it (exit 0, all checks pass). The auto ring's decision: the state is not motion-only, so the ring stays.
 
+T73-B is decided with no change (2026-11-30): the STOP label is 28 px (Cinzel, weight 400, on both 320 and 390 px), which is large text under WCAG, so the threshold is 3:1. The label sits between the red gradient's 42% and 72% stops, which are darker than the `#ff4d62` midpoint, so white on it is at least about 3.2:1 and probably nearer 4:1. Premise not met.
+
 Queue, in order:
-T73-B. The STOP label's contrast: white on the red gradient, at the label's size. Premise: the ratio falls under 3:1 for the label's size. Check: the label's computed font size and weight, the ratio against the gradient's midpoint (`#ff4d62`), and a 2x look at STOP on `slotsboost`.
+T73-C. The STOP's disabled state (`.btn-spin.is-stop:disabled`, dimmed) on Boost. Premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`, decided here with the look's file name.
 
 Vision, round seventy-three (after the queue):
 T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
