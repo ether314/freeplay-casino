@@ -112,6 +112,22 @@ server.listen(0, '127.0.0.1', async () => {
     const sideways = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     console.log(`width ${width}: sideways scroll ${sideways}px`);
     if (sideways > 1) throw new Error(`the page scrolls sideways by ${sideways}px at ${width}px`);
+    // every element on the board that runs past the board's own edges (a clip such as the Grand jackpot plaque at 320 px, round one hundred and
+    // twelve): measured and printed, not failed, so a known clip is recorded rather than hidden
+    const spill = await page.evaluate(() => {
+      const wrap = document.querySelector('.hw-wrap');
+      if (!wrap) return [];
+      const wb = wrap.getBoundingClientRect();
+      const found = [];
+      for (const el of wrap.querySelectorAll('*')) {
+        const r = el.getBoundingClientRect();
+        if (!r.width) continue;
+        const over = Math.max(r.right - wb.right, wb.left - r.left);
+        if (over > 1) found.push({ cls: String(el.className).slice(0, 40), over: Math.round(over), text: (el.textContent || '').trim().slice(0, 24) });
+      }
+      return found.slice(0, 12);
+    });
+    console.log(`elements past the board's edges at ${width}px: ${spill.length ? spill.map((s) => `${s.cls} (${s.over}px, "${s.text}")`).join('; ') : 'none'}`);
     await page.screenshot({ path: out, fullPage: false });
     console.log(`screenshot: ${out}`);
     if (errors.length) throw new Error(`page errors: ${errors.slice(0, 2).join('; ')}`);
