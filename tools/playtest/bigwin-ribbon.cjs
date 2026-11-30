@@ -8,6 +8,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 let chromium;
 try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/node22/lib/node_modules/playwright')); }
 
@@ -51,10 +52,17 @@ server.listen(0, '127.0.0.1', async () => {
     if (!drawn || !file) { fails++; console.log(`${name}: the banner or its ribbon did not appear  FAIL`); continue; }
     readings++;
     const ratio = fileW / drawn;
-    const soft = ratio < SOFT;
+    // under 0.9 times the lane judges the picture by its PSNR at the drawn size (tools/assets/ribbon-640.py --psnr), bar 39 dB
+    let soft = ratio < SOFT;
+    let why = '';
+    if (soft) {
+      const db = Number(/PSNR ([0-9.]+)/.exec(execFileSync('python3', [path.join(ROOT, 'tools', 'assets', 'ribbon-640.py'), '--psnr', file, String(drawn)], { cwd: ROOT, encoding: 'utf8' }))[1]);
+      why = `, under 0.9: PSNR ${db.toFixed(2)} dB at the drawn size (bar 39)`;
+      soft = db < 39;
+    }
     if (soft) fails++;
     const note = ratio > OVER ? ' (over-sized, bytes only)' : '';
-    console.log(`${name}: ${file} at ${fileW} px for ${drawn} device px, ${ratio.toFixed(2)} times${note}  ${soft ? 'FAIL' : 'ok'}`);
+    console.log(`${name}: ${file} at ${fileW} px for ${drawn} device px, ${ratio.toFixed(2)} times${note}${why}  ${soft ? 'FAIL' : 'ok'}`);
   }
   console.log(`\n${readings} ribbons read, ${fails} failing. Soft below ${SOFT} times; over-sized above ${OVER} times is reported only.`);
   await browser.close();

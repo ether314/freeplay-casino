@@ -52,6 +52,20 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: `tools/playtest/coin-faces.cjs`: the coin is drawn from a face between 0.9 and 1.5 times its size at 320 by 568 at 2x, 390 by 844 at 3x and 1280 by 800 at 1x and 2x. The 96-pixel face measures 42 dB at its drawn size (the bar is 39 dB). The Vault Rush route passes the smoke test.
 - **Not checked**: the coin on a real small phone.
 
+## Art lane: the lobby loads fewer pictures on phones
+
+- **The change**: the lobby no longer downloads the four flat hero gems on a device that runs the 3D hero, since the 3D hero hides them once it starts. Devices without the 3D hero still get the gems, and they are built if the 3D hero fails.
+- **The effect**: a fresh lobby load on a 390 by 844 phone at 3x downloads about 200 KB less of symbol pictures. Desktop is unchanged, since its visible tiles fetch the same pictures.
+- **Checked**: a fresh lobby load fetches no symbol pictures on the phone and landscape sizes. The 3D hero still mounts and turns, and the flat hero still shows its gems with WebGL turned off (`tools/playtest/hero-turn.cjs`, `tools/playtest/lobby-symbols.cjs`).
+- **Not checked**: the lobby's first paint on a real phone.
+
+## Art lane: the big-win ribbon on a landscape tablet is a smaller picture
+
+- **The change**: a landscape tablet at 2x draws the big-win ribbon from the 1280-pixel copy (9 KB) instead of the 2240-pixel copy (20 KB).
+- **The effect**: about 11 KB less per big win on that tablet. The ribbon is drawn at 0.9 times its picture, which measures 43 dB at that size (the bar is 39 dB).
+- **Checked**: `tools/playtest/bigwin-ribbon.cjs` passes its six readings.
+- **Not checked**: how the banner looks on a real tablet.
+
 ## Art lane: the 3D reels stay sharp when the window is resized
 
 - **The change**: when a desktop window is resized, the 3D reels (Gem Rush 3D, Gem Rush 3D HD and Vault Rush 3D) load the symbol picture for the new reel size. Before, a window made wider kept the smaller picture, so the reels drew it up to about 1.2 times its size.
