@@ -1033,6 +1033,9 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round ninety-three (2026-11-30)
+T93-A is done (096122f0, a cross-lane change for the ui lane, logged in `docs/lanes/cross-lane.md`). The 2× desktop backdrop that V91-A deferred is now made. `tools/assets/gemrush-stage.py` renders the same framing at 2560 × 1600 with an `hd` option (a616360c), and the result is `assets/machine/stage-gem-2x.webp` (WebP quality 80, 76 KB). Its downscale to 1280 × 800 matches the current picture to a mean of 1.6 levels, which is sampling noise. At 2× the old picture, upscaled, is grainy at the crystal edges and its highlight smears; the new one is clean (`t93a-crop.png`, session scratchpad). Qualities 80, 85 and 92 look the same side by side (`t93a-q.png`), so the smallest is taken. `css/scene.css` serves it on desktop (601 px and wider) at 2 device pixels per pixel or more; 1× screens and phones are unchanged. The check `tools/playtest/gem-rush-retina-backdrop.cjs` passes (1× keeps `stage-gem.webp`, 2× gets `stage-gem-2x.webp`, and a phone at 2× keeps the portrait picture), and the full Gem Rush check passes.
+
 ### Round ninety-two (2026-11-30)
 Round ninety-two is closed: V92-A to V92-E are decided with no change.
 V92-B is decided with no change: the WIN cell's medium heap (`coin-pile-m-boost.webp`, 512 px) is shown as a `30% auto` layer of a 146 CSS px cell, about 44 CSS px, or 110 device px at 2.5×, so the picture is downscaled, not upscaled.
@@ -1054,7 +1057,7 @@ Queue, in order:
 (none)
 
 Vision, round ninety-one (each has its premise check first):
-V91-A is decided with no change, with the facts recorded. At 1280 px the backdrop is `stage-gem.webp` (1280 × 800), shown in a 1004 × 862 CSS box with `cover`: 1.08× at 1 device pixel, 2.15× at 2 (common on retina screens), 2.69× at 2.5. A 2× crop of the left crystal (`v91a-desk-2x.png`) shows smooth translucent edges with no pixel stepping, so the soft glass reads as designed. Upscaling cannot add detail; a true 2× backdrop would need a Blender re-render at 2560 × 1600 and a look, and is left as a later art item if the owner wants it.
+V91-A is decided with no change, with the facts recorded. At 1280 px the backdrop is `stage-gem.webp` (1280 × 800), shown in a 1004 × 862 CSS box with `cover`: 1.08× at 1 device pixel, 2.15× at 2 (common on retina screens), 2.69× at 2.5. A 2× crop of the left crystal (`v91a-desk-2x.png`) shows smooth translucent edges with no pixel stepping, so the soft glass reads as designed. Upscaling cannot add detail; that re-render is now made as T93-A.
 V91-C is decided with no change (`v91c-busy-320.png`): the busy SPIN at 320 px is the dimmed copper pill (`saturate(0.5) brightness(0.8)`) with three dark dots (`rgb(58, 32, 0)`), which read clearly; by estimate from the capture the contrast is about 3.4:1, above the 3:1 for large text.
 V91-D is decided with no change: the ENTER label is text in Cinzel, and `document.fonts.check` on its font at 2.5× is true, so it is sharp.
 V91-E is decided with no change: the steppers are buttons whose minus and plus are text characters (`−` and `+`, no SVG, no child elements), which stay sharp at any device ratio.
