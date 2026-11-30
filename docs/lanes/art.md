@@ -1033,6 +1033,15 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round ninety-six (2026-11-30)
+T96-A is decided with no change: at 1280 px and 2 device pixels per pixel the lobby tile is 154 CSS px (308 device px), from a 576 px picture: a downscale.
+V96-B is decided with no change, as a recorded trade-off (it extends V90-C): a 2× phone backdrop would be a 1560 × 2400 picture, far over the `slots` headroom (66 KB under its 770 KB budget), so the 1.55× phone upscale stays, and the owner can choose otherwise.
+V96-C is decided with no change: the 3D and HD drums are WebGL canvases with a 2:1 backing store at 2× (the drum canvas is 1464 × 1002 for a 732 × 501 CSS box). The full-screen 1× canvas is the effects layer, which is the feel-lane item logged in T95-A.
+V96-D is decided with no change: the bulb ring is an SVG, a vector, so it is sharp at any device ratio.
+V96-E is decided with no change: the win tag figures are text, so they are sharp at any device ratio.
+
+Round ninety-six is closed: T96-A and V96-B to V96-E are decided, with no change needed. Round ninety-seven is written in the next pass, from the goal, with its check first.
+
 ### Round ninety-five (2026-11-30)
 T95-A is decided with no change in the art lane, and a note for the feel lane. `coinShower` (`js/fx.js`, the feel lane's file) sizes its canvas to `innerWidth` by `innerHeight` in CSS pixels: at 2 device pixels per pixel the backing store is 390 × 844 for a 390 × 844 CSS box, so the browser upscales the whole shower 2×. The coins are a little soft beside the crisp gems (`t95a-shower-2x.png`), but they read as coins. The fix sizes the canvas to the device pixel ratio and sets the context's transform, but `fx.js` positions its coins with `canvas.width` and `canvas.height` as CSS widths, so it needs the feel lane's own change, not an art-lane edit. Logged for the feel lane here; the owner may redirect it.
 
