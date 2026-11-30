@@ -1155,7 +1155,9 @@ Round one hundred and thirty-five (2026-11-30): five premise-first items, each m
 - HA (DECIDED 2026-11-30, premise false, no change): the Coin Pusher at 1920 by 1080, unzoomed (`ha-pusher-1920.png`, scratchpad). The shelf's coin and the plate read at full size; the Drop a coin button (769 to 829 px) and Clear the shelf sit in view; the tray's wood rim shows at the bottom left. No change.
 - HB (DECIDED 2026-11-30, premise false, no change): the Marble Race at 1920 by 1080, unzoomed (`hb-marbles-1920.png`, scratchpad). The five picks, the track and the FINISH label (16 px on its canvas) read at full size, and Start race is in view. No change.
 - HC (DECIDED 2026-11-30, premise false, no change): the TOTAL BET coin stack at 1280 by 800 px, the flat machine's 0.7 zoom (`hc-bet-1280x800.png`, scratchpad, a 2x crop of the cell). The stack is 30 px in CSS and about 21 px drawn, and it reads as a pile of coins beside the figures; the cell is 156 by 43 px, with no room for a larger stack. No change.
-Started now: HD, measured first.
+- HD (DECIDED 2026-11-30, premise false, no change): the lobby hero at 430 by 932 px. The canvas is 158 by 81 px (on the wide branch of the camera), `check-hero-orbit.cjs 430` passes with no frame of 40 touching an edge, and the picture sits below the card's dotted border (`hd-hero-430.png`, scratchpad). No change.
+- HE (DECIDED 2026-11-30, premise false, no change): the Hold & Win base coins at 1920 by 1080 (a crop of the board check's screenshot, `he-coins-1920.png`, scratchpad). The minted gold faces show their reeded rim and plain centre, and the values (₿2.50, ₿15.00 and ₿5.00) read dark on gold at a glance; the MINI jackpot coin's value reads on its blue disc. No change.
+- Round one hundred and thirty-five is closed: HA to HE are decided, none needs a change. The queue is empty; the next round is written when it runs out.
 
 Round one hundred and thirty-four (2026-11-30): the queue is empty after round one hundred and thirty-three. Five premise-first items, each measured before any change:
 
