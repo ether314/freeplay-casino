@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby's Gem Rush tile and Blackjack card are smaller on 1x screens
+
+- **The change**: on a screen with one picture pixel per screen pixel, the lobby's Gem Rush tile loads a 160-pixel picture of 7.6 KB, not a 384-pixel one of 30 KB, and each Blackjack card loads a 128-pixel picture of 5 KB, not a 330-pixel one of 36 KB. Retina screens still load the larger pictures.
+- **The effect**: a 1x lobby downloads about 50 KB less for these two pictures.
+- **Checked**: `tools/playtest/picture-sizes.cjs` at 1280 by 800 and 1x: the tile 1.04 times and the card 1.16 times its drawn size; at 2x and 3x as before; `tools/playtest/tile-art.cjs` at 390 px: no findings on 280 tiles; the tile read at 1280 by 800 and 1x (clean).
+- **Not checked**: the lobby on a real 1x monitor.
+
 ## Art lane: the Gem Rush reel window is a smaller picture on a 1x desktop
 
 - **The change**: on a desktop screen with one picture pixel per screen pixel (many external monitors), the Gem Rush reel window's velvet is a 768-pixel picture of 57 KB, not a 1024-pixel one of 102 KB. The 1024 copy is still used on 2x screens, where it is drawn at its full size.

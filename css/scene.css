@@ -511,7 +511,7 @@ html .hl-calls { margin-top: 12px; }
 
 /* Blackjack tile: each card is the 3D card picture (tools/assets/blackjack-cards.py, assets/machine/blackjack-card.webp), which holds the card's body and its soft shadow in an 18 px margin (22 px below). The rank and suit stay text on top; the flat CSS shadow is off so the picture's shadow is the only one. */
 .art.art-bj .mini-card.mini-3d { background: none; box-shadow: none; }
-.art.art-bj .mini-card.mini-3d::before { content: ''; position: absolute; z-index: -1; inset: -18px -18px -22px -18px; background: url('../assets/machine/blackjack-card.webp') center / 100% 100% no-repeat; }
+.art.art-bj .mini-card.mini-3d::before { content: ''; position: absolute; z-index: -1; inset: -18px -18px -22px -18px; background: image-set(url('../assets/machine/blackjack-card-128.webp') 1x, url('../assets/machine/blackjack-card.webp') 2x) center / 100% 100% no-repeat; }
 /* a soft light across the card's face, from main (art lane, b6c7bb8): kept over the rendered card. Its stacked edge (a box-shadow) is not kept: the rendered card's own edge and shadow do that job, and the rule below would have been overridden anyway. */
 .art-bj .mini-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0.06) 100%); }
 
