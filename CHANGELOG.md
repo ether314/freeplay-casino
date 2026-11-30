@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the symbols are smaller pictures on 1x and phone screens
+
+- **The change**: the gem symbols in the lobby and on the Gem Rush reels load a 144-pixel picture of 4 to 8 KB on 1x screens and on 2x phones, where they were 192- or 288-pixel pictures (8 to 45 KB). The 288 and 384 pixel pictures still load on the screens that need them.
+- **The effect**: a 1x lobby and a 1x Gem Rush screen download about 3 to 35 KB less per symbol, and the symbols are drawn at about 1.2 times their size instead of two to three.
+- **Checked**: the crown at 1x, enlarged, against the larger copies: no visible difference; `tools/playtest/picture-sizes.cjs` at 1x: 1.14 to 1.4 times; `tools/playtest/gem-rush-machine.cjs` passes all its checks; `tools/playtest/tile-art.cjs` at 390 px: no findings.
+- **Not checked**: the symbols on a real 1x monitor.
+
 ## Art lane: the Gem Rush crest and coin stacks are smaller on 1x screens
 
 - **The change**: on a screen with one picture pixel per screen pixel, the crest on the lobby's Gem Rush and Boost tiles is a 112-pixel picture of 3.4 KB (was 224 pixels at 8 KB), and the TOTAL BET coin stacks are 40-pixel pictures of 1 to 1.5 KB (were 80 pixels at 2 to 4 KB). Retina screens keep the larger pictures.
