@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the reel's symbols are smaller on 1x screens and sharper on the short window
+
+- **The change**: on a 1x desktop or tablet the reel's coin-like symbols (ruby, topaz, amethyst, emerald, crown) draw from 128-pixel copies, lossless (10.7 to 12.7 KB), instead of 192-pixel ones (20.5 to 25.5 KB). On the 568 by 320 window at 2x and 3x the symbols now draw from the 192-pixel copy at 2x and the 288-pixel copy at 3x, where a smaller copy was drawn soft before.
+- **The effect**: at 2x on that window the symbols were drawn at 180 pixels from the 144-pixel copy, which measured 30.7 dB; the 192-pixel copy reads 1.07 times at 41 to 43 dB. On 1x desktops the 128-pixel copy reads 1.02 to 1.34 times.
+- **Checked**: `tools/playtest/route-raster-list.cjs` with `ROUTES=slots` on 15 windows at 1x, 2x and 3x, and the copy each one fetches against its drawn width. The slots first load is 733 KB at 3x and 521 KB at 1x.
+- **Not checked**: how the reel looks on a real 1x screen.
+
 ## Art lane: the lobby's dice are smaller pictures on 3x screens
 
 - **The change**: on a 3x screen the lobby's dice draw from 288-pixel copies (6.2 to 7.1 KB) instead of the 384-pixel ones (8.4 to 9.7 KB). 1x and 2x screens are unchanged.

@@ -91,8 +91,20 @@ const spriteImg = (file, alt, sym) => {
   // (the bar is 39 dB): they take the 192 px copy there, as the lobby's symbols do (art lane, round 191, item EL; tools/assets/sym-1x-psnr.py).
   // The 1x rule is first, so it wins on a 1x screen wider than a phone; the other screens keep the sizes below.
   const bands = '(max-width: 600px) 57px, (min-width: 901px) and (max-height: 740px) 95px, (min-width: 901px) and (max-height: 800px) 103px, (min-width: 901px) and (max-height: 900px) 117px, (max-width: 900px) 125px, 146px';
-  const sizes = SHARP_AT_1X.has(file) ? `(min-width: 500px) and (max-resolution: 1.49dppx) 190px, ${bands}` : bands;
-  return h('img', { src: `${base}-288.webp`, srcset: `${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`, sizes, alt, draggable: 'false', 'data-sym': sym });
+  // round 205, item ZU: the 568 by 320 window draws the reel's symbols at 90 CSS px, not 57, so its 2x copy was the 144 px file at 0.8 times
+  // (30.7 dB). The SHORT band sends it to the 192 px copy (1.07 times at 2x). The sharp symbols also get a 128 px lossless copy on the 1x
+  // desktops and the 1x tablet (the 117 and 125 px bands, 1.02 to 1.42 times). The phone bands keep the 144 px copy: a 1x phone is 130 px so
+  // the 128 px copy is not picked, and a 2x phone is 72 px, which is 144 device px.
+  const SHORT = '(min-width: 500px) and (max-width: 600px) and (max-height: 500px) 90px';
+  const PHONE_1X = '(max-resolution: 1.49dppx) and (max-width: 600px) 130px';
+  const PHONE_2X = '(max-resolution: 2.49dppx) and (max-width: 600px) 72px';
+  const sizes = SHARP_AT_1X.has(file)
+    ? `(max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${PHONE_2X}, (min-width: 500px) and (max-resolution: 1.49dppx) 190px, ${bands}`
+    : `${SHORT}, ${PHONE_1X}, ${PHONE_2X}, ${bands}`;
+  const srcset = SHARP_AT_1X.has(file)
+    ? `${base}-128.webp 128w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`
+    : `${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`;
+  return h('img', { src: `${base}-288.webp`, srcset, sizes, alt, draggable: 'false', 'data-sym': sym });
 };
 
 // a sin machine's seal (its scatter) rings the chime of its own note, so each sin sounds different; other wins sound as the kit does
