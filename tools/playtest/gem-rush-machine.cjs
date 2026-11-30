@@ -1694,6 +1694,16 @@ server.listen(0, '127.0.0.1', async () => {
     // VL (round-sixty-seven item VL): the SPIN's sweeping glint is copper light on Boost, the base keeps the white one
     const sheenVL = await page.evaluate(() => getComputedStyle(document.querySelector('.stage.machine-gem-rush.boost .btn-spin'), '::after').backgroundImage);
     check(sheenVL.includes('spin-sheen-boost.webp'), `Gem Rush Boost's SPIN glint is copper light (background ${sheenVL.slice(-50)})`);
+    // VC (round-sixty-seven item VC): Boost's coin shower is amber, not gold, and the star's teal shower keeps its colour. Stand-in canvases read the filters
+    const showers = await page.evaluate(() => {
+      const gold = document.createElement('canvas'); gold.className = 'fx-canvas';
+      const star = document.createElement('canvas'); star.className = 'fx-canvas star';
+      document.body.append(gold, star);
+      const out = [getComputedStyle(gold).filter, getComputedStyle(star).filter];
+      gold.remove(); star.remove();
+      return out;
+    });
+    check(showers[0].includes('hue-rotate') && showers[1] === 'none', `Gem Rush Boost's coin shower is amber, the star's stays teal (filter ${showers.join(' / ')})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
     await page.reload({ waitUntil: 'load' });
     await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
