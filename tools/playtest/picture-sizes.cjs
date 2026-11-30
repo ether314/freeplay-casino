@@ -72,6 +72,17 @@ server.listen(0, '127.0.0.1', async () => {
       // CSS background pictures (the art is often a background, and ::before and ::after too): the drawn width is the box, or the
       // tile's own size when background-size is a length (a repeated pattern). A pseudo-element is drawn in its element's box.
       const urlOf = (v) => { const m = /url\(["']?([^"')]+)["']?\)/.exec(v || ''); return m ? m[1] : null; };
+      // an image-set lists one picture per density: the browser takes the lowest density at least the device's, else the highest (the sweep does the same)
+      const pickUrl = (v) => {
+        if (!v || v.indexOf('image-set(') < 0) return urlOf(v);
+        const re = /([^\s,"'()]+\.(?:webp|png|jpe?g))["']?\)?\s*([\d.]+)(?:x|dppx)/g;
+        const c = []; let m;
+        while ((m = re.exec(v))) c.push({ u: m[1], d: +m[2] });
+        if (!c.length) return urlOf(v);
+        const dpr = window.devicePixelRatio || 1;
+        const ok = c.filter((x) => x.d >= dpr).sort((a, b) => a.d - b.d);
+        return (ok.length ? ok[0] : c.sort((a, b) => b.d - a.d)[0]).u;
+      };
       const seenBg = new Set();
       const bgs = [];
       for (const el of document.querySelectorAll('body *')) {
@@ -82,7 +93,7 @@ server.listen(0, '127.0.0.1', async () => {
         for (const pseudo of ['', '::before', '::after']) {
           const ps = pseudo ? getComputedStyle(el, pseudo) : cs;
           if (pseudo && (ps.content === 'none' || ps.content === 'normal')) continue;
-          const u = urlOf(ps.backgroundImage);
+          const u = pickUrl(ps.backgroundImage);
           if (!u || !/\.(webp|png|jpe?g)(\?|$)/i.test(u)) continue;
           const abs = new URL(u, location.href).href;
           const sizeMatch = /^([\d.]+)px/.exec(ps.backgroundSize || '');
