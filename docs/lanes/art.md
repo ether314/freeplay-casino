@@ -995,8 +995,10 @@ T79-D is decided with no change: the reel symbols (`assets/symbols-3d/webp/*-192
 Round seventy-nine is closed: T79-A and T79-B are done (6.6 KB and 5.2 KB smaller, with the scripts in `tools/assets/`), and T79-C and T79-D are decided with no change.
 
 ### Round eighty (2026-11-30)
+T80-A is done (this commit's follow-up), in two parts. `assets/machine/spin-gem-boost-784.webp` (76 KB, the 2.5 device-pixel copy) is re-encoded at quality 94 by `tools/assets/boost-spin-recode.py` (new): mean 0.93, 99th percentile 6, 10.8 KB saved; quality 92 fails the mean limit (1.27). A side-by-side at 784 px (`boost-spin-compare.png`, scratchpad) shows no visible change. `assets/machine/spin-gem-boost.webp` (41 KB, the 1x copy) is decided with no change: at 94 it saves 4.0 KB, below the 5 KB bar, and at 92 its mean is 1.17.
+
 Queue, in order:
-T80-A. The Boost SPIN's pictures, `assets/machine/spin-gem-boost.webp` and `spin-gem-boost-784.webp`, the same glossy pill in copper. Premise: at quality 94 (the base SPIN's step) the copper pictures keep their gloss, with a mean difference at most 1 and a 99th percentile at most 8. Check: the numbers at 92 and 94 for both files, and a side-by-side at 560 px and 784 px. If either fails, that file is decided with no change.
+T81-A. The whole asset guard's weight and asset steps on the routes this round changed (the slot routes, the Boost route and the lobby). Premise: no route is over its budget, and every referenced picture exists after the re-encodes and the new scripts. Check: `node tools/assets/weight.cjs --budget=-:1120,slots:770 slots slotsboost` and `node tools/assets/check-assets.cjs` both exit 0, and the results are written here.
 
 Vision, round seventy-three (after the queue):
 T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
