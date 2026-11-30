@@ -1003,6 +1003,16 @@ T81-B is done. The full asset guard on `09910749` (`node tools/assets/check-all.
 
 The queue is empty. The next item is written in the following pass from the goal, with its check first.
 
+### Round eighty-two (2026-11-30)
+T82-A is decided with no change. The 3D Gem Rush (`gem3d`) is 950 KB cold (budget 1100), and the HD machine (`gemhd`) is 1413 KB (budget 1600). The 3D route's images total 318 KB. Of those, the metal pictures are decided (the logo, the plaque, the spin and the bezel: T78-D, T79-B, T79-C, T79-A), and two soft ones gain nothing from a re-encode: `glow-ring.webp` saves 0.3 KB at quality 88 and 90, and `reel-glass.webp` is unchanged at both (`mean 0`).
+
+Where the weight is now, for the next pass (no queue item yet):
+- `gemhd`'s HD reel sprites (469 KB) are lossless WebP by a decision recorded in round thirty-something, because the lossy facets soften. A revisit needs a 2x look at a lossy step before any change.
+- The Cinzel fonts (`cinzel-600.woff2` and `cinzel-700.woff2`, 15 KB each) are the UI lane's and the site's, not the art lane's; a subset would save weight but is a cross-lane change.
+- `gem3d`'s vendor code (three and matter, 412 KB) is not a picture, so it is not an art-lane item.
+
+The queue is empty. The next pass takes one of these with its check first, or the Vision list.
+
 Vision, round seventy-three (after the queue):
 T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
 T73-D. The auto pill's ring during a run, under reduced motion: the pill looks idle, and the SPIN carries the state (T73-A). Premise: whether the pill needs a static cue too. Check: a 2x look at the pill with a run on and reduced motion.
