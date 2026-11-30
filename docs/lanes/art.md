@@ -1036,7 +1036,7 @@ Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or deci
 ### Round eighty-six (2026-11-30)
 V86-A is decided with no change: the Boost route's first paints (`v86a-t80.png`, `v86a-t250.png`) are the page's dark ground at 80 ms (mean brightness 17), and the stage is built by 250 ms (mean 69 against 72 settled). No unstyled stage shows at any point; the build is the normal load.
 V86-B is decided with no change (`v86b-tile-early.png`): the Boost lobby tile's art is built 60 ms after it scrolls in (its brightness 75 against 77 once settled), so no blank placeholder shows.
-V86-C is decided with no change: the Boost lobby tile lifts 6 px on hover, and its shadow grows to a brighter green glow (`rgb(80, 240, 160)`). That glow is the shared lobby `.tile:hover` rule (`css/app.css`), not a Boost rule, so it is kept with the other shared tile styles.
+V86-C is decided with no change: the Boost lobby tile lifts 6 px on hover, and its shadow grows to a brighter green glow (`rgb(80, 240, 160)`). The green glow is the `bonus` category's hover rule (`.tile[data-cat='bonus']:hover`, `css/scene.css` line 246), which every bonus game's tile shares, not a Boost rule. The lobby's general `.tile:hover` (`css/app.css` line 184) is gold. The category colour is kept, as with the other shared tile styles (an earlier draft of this note named the general rule, which is wrong).
 
 Queue, in order:
 (none)
