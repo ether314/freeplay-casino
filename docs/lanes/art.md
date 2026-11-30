@@ -999,8 +999,28 @@ T80-A is done (this commit's follow-up), in two parts. `assets/machine/spin-gem-
 
 T81-A is done (2026-11-30, on `03430ef3`'s tree). `node tools/assets/weight.cjs --budget=-:1120,slots:770 slots slotsboost` exits 0: `slots` 677 KB (budget 770; it was 748 KB at the start of round seventy-eight), `slotsboost` 696 KB. `node tools/assets/check-assets.cjs` exits 0: 104 paths exist, and the lobby and 283 routes load with no failing request.
 
-Queue, in order:
-T81-B. The full asset guard on the shipped commit, the standing check (`node tools/assets/check-all.cjs --at=HEAD --jobs=2`, in the background with its pid waited on once). Premise: 17 of 17 steps pass, the reels step included, since the re-encodes changed only pictures. Check: the guard's report, read once when it ends, and its verdict written here.
+T81-B is done. The full asset guard on `09910749` (`node tools/assets/check-all.cjs --at=HEAD --jobs=2`, 1683 s) passes all 17 guards: 3d-flat, assets, hero-orbit, reels ("all assertions passed"), bulb-ring, sharpness, sharp-3x, weight ("all 7 measured route(s) within budget"), weight-3x, boards, contrast-320, contrast-768, the three lobby contrast checks and contrast.
+
+The queue is empty. The next item is written in the following pass from the goal, with its check first.
+
+### Round eighty-two (2026-11-30)
+T82-A is decided with no change. The 3D Gem Rush (`gem3d`) is 950 KB cold (budget 1100), and the HD machine (`gemhd`) is 1413 KB (budget 1600). The 3D route's images total 318 KB. Of those, the metal pictures are decided (the logo, the plaque, the spin and the bezel: T78-D, T79-B, T79-C, T79-A), and two soft ones gain nothing from a re-encode: `glow-ring.webp` saves 0.3 KB at quality 88 and 90, and `reel-glass.webp` is unchanged at both (`mean 0`).
+
+Where the weight is now, for the next pass (no queue item yet):
+- `gemhd`'s HD reel sprites (469 KB) are lossless WebP by a decision recorded in round thirty-something, because the lossy facets soften. A revisit needs a 2x look at a lossy step before any change.
+- The Cinzel fonts (`cinzel-600.woff2` and `cinzel-700.woff2`, 15 KB each) are the UI lane's and the site's, not the art lane's; a subset would save weight but is a cross-lane change.
+- `gem3d`'s vendor code (three and matter, 412 KB) is not a picture, so it is not an art-lane item.
+
+The queue is empty. The next pass takes one of these with its check first, or the Vision list.
+
+Vision, round eighty-two (after the queue; each has its premise check first):
+V82-A is decided with no change (2026-11-30, `v82a-gem3d.png`): the 3D machine's stepper discs have the same computed background and brown ring (`rgb(138, 82, 0)`) as the flat machine's, and the look at 390 px, 2x, matches; the stack and the value sit the same way.
+V82-B. The Boost win line at 320 px: its copper bar and its text fit one line. Premise: the text does not wrap at 320 px. Check: a 2x look at a forced win on `slotsboost` at 320 px.
+V82-C. The lobby tile art at 2.5 device pixels for the base and Boost tiles: whether the tile picture is the sharp one. Premise: the tile's `srcset` picks the larger file at 2.5×. Check: the computed `background-image` or `src` at `deviceScaleFactor: 2.5` on the lobby.
+V82-D. The paytable's Boost copper halo (UZ) on the gem images at 2.5 device pixels: its filter may be lost on the sprite's scaled picture. Premise: the `drop-shadow` is applied at 2.5×. Check: the computed `filter` on a Boost paytable image at 2.5×.
+V82-E. The TOTAL BET cell at 320 px with a three-digit bet (₿50.00 at the top bet): whether the value and the coin stack fit the cell. Premise: the value fits. Check: a 2x look at 320 px with the bet at ₿50.00, which takes the minus and plus clicks.
+
+T83-A (the HD reel sprites, lossy or not) is decided with no change (2026-11-30). The HD route's symbols are full-size 384 px sprites of 35 to 68 KB each (`assets/symbols-3d/webp/*.webp`). A lossy re-encode of the amethyst saves 44 to 49 KB, but over its visible pixels (alpha above 200) it differs from the lossless source by a mean of 4.7 to 5.0 levels, a 99th percentile of 37, and peaks above 120 (quality 90 and 95). That is far beyond the limits the flat pictures passed, and it matches round forty-two's decision that lossy gems soften their facets. The sprites stay lossless.
 
 Vision, round seventy-three (after the queue):
 T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
