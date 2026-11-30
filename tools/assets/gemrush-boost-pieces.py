@@ -68,8 +68,15 @@ def warm(src_path, shift, target):
     return out, hue_before, hue_after, int(mask.sum())
 
 
+# pictures written at a width other than their source's (art lane, round one hundred and forty-six, SE): the Boost SPIN pill is drawn at
+# 97 to 138 CSS px below 2.5 density, so its 560 px copy is written at 256 px (as tools/assets/machine-webp.py writes the base SPIN)
+WIDTH = {"spin-gem-boost.webp": 256}
+
 for src_name, dst_name, shift, target in JOBS:
     out, before, after, n = warm(os.path.join(OUT_DIR, src_name), shift, target)
     dst = os.path.join(OUT_DIR, dst_name)
+    if dst_name in WIDTH:
+        w = WIDTH[dst_name]
+        out = out.convert("RGBa").resize((w, w * out.height // out.width), Image.LANCZOS).convert("RGBA")
     out.save(dst, "WEBP", quality=95, method=6)
     print("wrote", os.path.normpath(dst), f"gold band hue {before:.1f} -> {after:.1f}, {n} px shifted")
