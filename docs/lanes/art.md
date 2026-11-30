@@ -1159,6 +1159,14 @@ Round one hundred and thirty-six (2026-11-30): the queue is empty after round on
 - JE (DECIDED 2026-11-30, premise false, no change): the Hold & Win jackpot names at 1920 by 1080 (`je-names.cjs`, scratchpad): every name sits inside its 217 px plaque (12 px), and the values fit at 15 px.
 - Round one hundred and thirty-six is closed: JA to JE are decided, none needs a change.
 
+Round one hundred and forty (2026-11-30): the portrait tablet (768 by 1024 px), which no check in the lane had covered. Five items, each measured:
+- MA (DECIDED 2026-11-30, measured, no change): the lobby hero at 768 by 1024 (`ma-hero.cjs`, scratchpad; the canvas is 156 by 99 px on the wide branch). `check-hero-orbit.cjs 768`: no frame of 40 touches an edge.
+- MB (DECIDED 2026-11-30, measured, no change): the flat Gem Rush at 768 by 1024 (`mb-slots-768.png`): the machine fits the width, the labels read, and the SPIN is in view.
+- MC (DECIDED 2026-11-30, measured, no change): the Pretty Girls at 768 by 1024 (`tab-girls-768.png`): the reels, the stat row and the SPIN are in view, and the girls read.
+- MD (DECIDED 2026-11-30, measured, no change): Vault Rush at 768 by 1024 (`tab-vaultrush-768.png`): the Hold & Win frame, the reels and the SPIN are in view; the gold blocks under the bottom bar run to the card's edges, as the vault's decoration does.
+- ME (DECIDED 2026-11-30, measured, no change): the Coin Pusher at 768 by 1024 (`tab-coinpusher-768.png`): the shelf, the tray with its rim, and the Drop a coin button are in view.
+- Round one hundred and forty is closed: MA to ME are decided, none needs a change. The queue is empty.
+
 Round one hundred and thirty-nine (2026-11-30): the art assets' own margins, measured. Two items so far, each measured:
 - LJ (DECIDED 2026-11-30, premise false, no change): the girls' pictures (`assets/girls/*.svg`). Their viewBox is 200 by 200 and the background circle has a radius of 96, so the circle fills 96 percent of the box; there is no margin to crop. The smaller figure in the reel comes from the reel cell's own padding, which is the games lane's layout.
 - LK (DECIDED 2026-11-30, premise true, a reel-size decision for the owner and the feel lane; no change here): the reel symbol pictures (`assets/symbols-3d/webp/*.webp`, 384 px, 20 base files; `fill` measured as the opaque pixels' bounding box over the picture's larger side). The base symbols fill 61 to 76 percent of their picture (the star 0.61, the diamond 0.64, the seven 0.68, the crown 0.72, the amethyst 0.76). The halos and bursts fill the whole picture on purpose (crown-halo 1.00, star-burst 0.93). A tighter crop, or a scale of about 1.12 to 1.15 inside the reel cell (`css/scene.css`), would make the base symbols larger by that share, but the margins hold the win glints and the scale motions (`css/motion.css`), so it changes the reel's look and the feel. Left as a candidate for the owner and the feel lane.
