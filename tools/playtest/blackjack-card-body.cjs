@@ -3,10 +3,33 @@
 // At 1280 by 800 at 1x and 2x this reads the picture the browser fetched (blackjack-card-128 at 1x, blackjack-card-256 at 2x) and compares its
 // width with the drawn device width. The drawn width is the `::before`'s layout width (computed style) times the card's transform scale
 // (its bounding rect over its layout width) times the device pixel ratio, because the lobby scales the cards. A picture under 0.9 times is soft
-// and fails; over 1.5 times is reported (bytes only).
+// and fails unless its PSNR against the PNG render at that size is 39 dB or more (the lane's premise: 0.9 to 1.5 times, or 39 dB);
+// over 1.5 times is reported (bytes only).
 //
 // Usage: node tools/playtest/blackjack-card-body.cjs     (exit 0 when the body's picture is 0.9 to 1.5 times its drawn width)
 // Headless, about a minute (two page loads).
+const { execFileSync } = require('child_process');
+// the PSNR of a body picture against its PNG render at the drawn width, over the lobby's dark ground (art lane, round 204, item ZQ)
+function psnrAt(copyRel, drawnPx) {
+  const code = `
+import sys, math
+from PIL import Image
+copy, src, w = sys.argv[1], sys.argv[2], int(sys.argv[3])
+G = (30, 20, 40)
+def over(im):
+    bg = Image.new("RGBA", im.size, G + (255,))
+    return Image.alpha_composite(bg, im).convert("RGB")
+def sc(im, w):
+    h = max(1, round(w * im.height / im.width))
+    return im.convert("RGBa").resize((w, h), Image.LANCZOS).convert("RGBA")
+a = over(sc(Image.open(src).convert("RGBA"), w))
+b = over(sc(Image.open(copy).convert("RGBA"), w))
+da, db = a.tobytes(), b.tobytes()
+mse = sum((x - y) ** 2 for x, y in zip(da, db)) / len(da)
+print(99 if mse == 0 else round(10 * math.log10(255 * 255 / mse), 2))
+`;
+  return parseFloat(execFileSync('python3', ['-c', code, 'assets/machine/' + copyRel, 'assets/machine/blackjack-card.png', String(Math.round(drawnPx))], { cwd: ROOT }).toString());
+}
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -60,11 +83,17 @@ server.listen(0, '127.0.0.1', async () => {
     const drawn = Math.round(row.drawn * 10) / 10;
     const ratio = fileW / drawn;
     const note = ratio > OVER ? ' (over-sized, bytes only)' : '';
-    const soft = ratio < SOFT;
+    let soft = ratio < SOFT;
+    let psnrNote = '';
+    if (soft) {
+      const p = psnrAt(file, drawn);
+      if (p >= 39) { soft = false; psnrNote = `, under ${SOFT} times but ${p} dB at ${Math.round(drawn)} px: passes the premise's 39 dB alternative`; }
+      else psnrNote = `, ${p} dB at ${Math.round(drawn)} px: under the 39 dB alternative too`;
+    }
     if (soft) fails++;
-    console.log(`${label}: card ${row.cardCss} CSS px, body ${file} at ${fileW} px for ${drawn} device px, ${ratio.toFixed(2)} times${note}  ${soft ? 'FAIL' : 'ok'}`);
+    console.log(`${label}: card ${row.cardCss} CSS px, body ${file} at ${fileW} px for ${drawn} device px, ${ratio.toFixed(2)} times${note}${psnrNote}  ${soft ? 'FAIL' : 'ok'}`);
   }
-  console.log(`\n${readings} body pictures read, ${fails} failing. Soft below ${SOFT} times; over-sized above ${OVER} times is reported only.`);
+  console.log(`\n${readings} body pictures read, ${fails} failing. Soft below ${SOFT} times unless 39 dB at the drawn size; over-sized above ${OVER} times is reported only.`);
   await browser.close();
   server.close();
   process.exit(fails ? 1 : 0);
