@@ -1033,6 +1033,23 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round eighty-eight (2026-11-30)
+T88-A is decided with no change: the WIN figure's count-up does not jitter, because the figure is tabular (`app.css` line 306, `.hud-val, .win-amount { font-variant-numeric: tabular-nums }`), and so is the win tag (`css/scene.css` line 622). The digits keep their width as they count.
+T88-B is done: `assets/machine/gemrush-frame-boost.webp` (52 KB, the Boost bronze frame) is re-encoded at quality 92 by `tools/assets/boost-frame-recode.py` (new): mean 0.77, 99th percentile 8.0, 11.6 KB saved, alpha unchanged, and a side-by-side at 624 px shows no visible change (the same limits and the same step as the base frame, T78-C).
+
+Queue, in order:
+T88-C. The Boost copper heap, `assets/machine/coin-pile-boost.webp` (the large WIN heap, a copper coin pile). Premise: a re-encode at quality 92 saves at least 5 KB with a mean difference at most 1 and a 99th percentile at most 8, and the coins' edges show no new grain. Check: the numbers at 90 and 92, and a side-by-side look at the heap's picture size. If the grain shows, decided with no change, as T78-D was.
+
+### Round eighty-seven (2026-11-30)
+The lane's own UI audits, run on all 280 routes (the Gem Rush routes are among them):
+- `node tools/ui/name-check.cjs`: exit 0, 0 mismatches (279 headings compared; 9 by containment, for example "Vault Rush 3D" for the tile "Vault Rush").
+- `node tools/ui/title-check.cjs`: exit 0, 0 mismatches (280 game titles name their game).
+- `node tools/ui/return-text.cjs`: exit 0, 0 mismatches (240 routes with a header return; 219 body returns checked). The Boost route's "102% return" matches its note.
+- `node tools/ui/title-sizes.cjs`: exit 0; at 390 and 1280 px the game titles use at most two sizes. The Gem Rush routes have no `.game-head h1` (their title is the plaque), which the tool lists as "without a visible title".
+- `node tools/ui/fold-check.cjs`: exit 1, 22 folds, but none of them is a Gem Rush route (slots, slotsboost, gem3d and gemhd are not listed). The 22 are other lanes' games: baccarat, baccaratboost, boostdice, dice, diceduel, diceduelboost, dragontiger, dragontigerboost, keno, kenoboost, lottery, mines, minesboost, roulette, rouletteboost, sicbo, sicboboost, threecard, threecardboost, topdie, topdieboost and wheel. Their main action buttons sit below 844 px. Those are the owning lanes' files, so this lane changes none of them; the audit's output is in the session scratchpad (`t87-fold.txt`).
+
+T87-A is done: the Gem Rush routes pass the five checks above, and the fold findings are other lanes' routes.
+
 ### Round eighty-six (2026-11-30)
 V86-A is decided with no change: the Boost route's first paints (`v86a-t80.png`, `v86a-t250.png`) are the page's dark ground at 80 ms (mean brightness 17), and the stage is built by 250 ms (mean 69 against 72 settled). No unstyled stage shows at any point; the build is the normal load.
 V86-B is decided with no change (`v86b-tile-early.png`): the Boost lobby tile's art is built 60 ms after it scrolls in (its brightness 75 against 77 once settled), so no blank placeholder shows.
@@ -1042,8 +1059,8 @@ Queue, in order:
 (none)
 
 Vision, round eighty-six (each has its premise check first):
-V86-D. The win tag's count-up on Boost at 320 px (the tag's figure while it counts, `.win-tag`): its copper figure and its size at the narrowest width. Premise: the figure is at least 11 px and reads copper. Check: a forced win on `slotsboost` at 320 px mid count-up, and the figure's computed size and colour.
-V86-E. The lobby's Boost tile art at 2.5 device pixels (`tile-gem-rush.webp`, 576 px) against its shown size: whether the tile picture is sharp at 2.5×. Premise: 576 px covers 2.5× the shown width. Check: the same measurement as V82-C on the Boost tile, and a 2x look at the tile's crown.
+V86-D is decided with no change. The Gem Rush check requires the merged win tag's figures to be at least 11 px at 320 px (round thirty-seven, GC), and it passed on the last full run (`grm-v82b2.txt`). On Boost at 320 px a forced tag measures 12 px, with the figure `rgb(255, 226, 122)`, the same gold as the Gem Rush tag rule on every route; money figures stay gold, as T68-H decided. The capture (`v86d-tag-320.png`) missed the tag itself, so this rests on the computed values, not a look.
+V86-E is decided with no change, by V82-C: the Boost tile's 576 px picture covers its 154 CSS px width at 2.5× (385 device px), so it is sharp.
 
 ### Round eighty-five (2026-11-30)
 T85-A is decided with no change (`t85a-gem3d-1280.png`): the 3D machine at 1280 px reads as Gem Rush (the gold slab frame, the crystals, the velvet, the gold drum symbols). The red "hearts" on the drum are the oval ruby sprite (`assets/symbols-3d/webp/ruby.webp`) seen at the drum's angle, with its white facet highlight, not a different symbol.
