@@ -108,13 +108,17 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     // zoomed width, as drawn), so a reel is about a fifth of it: 171 device px on a 390 px phone at 3x, where a 384 px texture is 2.2 times
     // too large, so a 192 px texture is drawn there; 206 device px at 1280 by 800 and 2x takes 288 (1.4 times); 384 above 300 (art lane,
     // round one hundred and forty-nine, PH)
-    const reelDevicePx = (sceneEl.getBoundingClientRect().width * (window.devicePixelRatio || 1)) / 5;
-    const spriteSize = reelDevicePx <= 200 ? 192 : reelDevicePx <= 300 ? 288 : 384;
-    const texList = await Promise.all(
-      SYMBOLS.map((n) => (cfg.sprites?.[n] ? symbolTexture(THREE, renderer, cfg.sprites[n], spriteSize, 'assets/symbols-3d/webp', 'webp') : symbolTexture(THREE, renderer, n, spriteSize))),
+    const sizeFor = (stageCss) => {
+      const reelDevicePx = (stageCss * (window.devicePixelRatio || 1)) / 5;
+      return reelDevicePx <= 200 ? 192 : reelDevicePx <= 300 ? 288 : 384;
+    };
+    let texSize = sizeFor(sceneEl.getBoundingClientRect().width);
+    const loadTextures = (size) => Promise.all(
+      SYMBOLS.map((n) => (cfg.sprites?.[n] ? symbolTexture(THREE, renderer, cfg.sprites[n], size, 'assets/symbols-3d/webp', 'webp') : symbolTexture(THREE, renderer, n, size))),
     );
+    const texList = await loadTextures(texSize);
     if (!alive) return discard();
-    const tex = Object.fromEntries(SYMBOLS.map((n, i) => [n, texList[i]]));
+    let tex = Object.fromEntries(SYMBOLS.map((n, i) => [n, texList[i]]));
 
     const gold = new THREE.MeshStandardMaterial({ color: 0xf2b830, metalness: 1, roughness: 0.26, envMapIntensity: 1.5 });
 
@@ -460,8 +464,29 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     };
     raf = requestAnimationFrame(loop);
 
+    // The textures are sized when the drum mounts. A rotation or a resize that moves the stage into another size band loads the textures for
+    // that band and points every face at them, so a phone turned to landscape is not left with its 192 px portrait texture (art lane, round
+    // one hundred and seventy-eight, item DR). Stale loads are dropped; the old textures go once nothing uses them.
+    let retexture = 0;
+    const onStageSize = () => {
+      const size = sizeFor(sceneEl.getBoundingClientRect().width);
+      if (size === texSize) return;
+      texSize = size;
+      const run = ++retexture;
+      loadTextures(size).then((list) => {
+        if (!alive || run !== retexture) { list.forEach((t) => t?.dispose?.()); return; }
+        const old = tex;
+        tex = Object.fromEntries(SYMBOLS.map((n, i) => [n, list[i] ?? old[n]]));
+        for (const r of reels) for (const f of r.faces) { f.material.map = tex[f.userData.sym ?? SYMBOLS[0]]; f.material.needsUpdate = true; }
+        for (const [n, t] of Object.entries(old)) if (t && t !== tex[n]) t.dispose();
+      });
+    };
+    const stageObserver = new ResizeObserver(onStageSize);
+    stageObserver.observe(sceneEl);
+
     const dispose = () => {
       cancelAnimationFrame(raf);
+      stageObserver.disconnect();
       onScreen.stop();
       stopFit();
       sceneEl.removeEventListener('pointermove', onMove);

@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the 3D reels stay sharp when a phone turns
+
+- **The change**: when a phone turns from portrait to landscape, the 3D reels (Gem Rush 3D, Gem Rush 3D HD and Vault Rush 3D) load the symbol picture for the new size. Before, a turned Vault Rush reel kept the 192-pixel picture from portrait and drew it about 2.3 times larger.
+- **The effect**: the turned Vault Rush reel draws the 384-pixel picture, 0.86 times its reel, where it drew the 192-pixel picture, 0.43 times. The turned Gem Rush 3D HD reel draws 0.92 times its reel.
+- **Checked**: `tools/playtest/drum-textures.cjs`: both drums turned from 390 by 844 to 844 by 390 at 3x load the new picture, and the other six viewports are unchanged. `tools/playtest/gem-rush-machine.cjs` passes all its checks.
+- **Not checked**: how a turn looks on a real phone. The change is in `js/games/gem3d.js`, the games lane's file, and is logged in `docs/lanes/cross-lane.md`.
+
 ## Art lane: the 3D reels load smaller symbol pictures
 
 - **The change**: the 3D reel symbols (Gem Rush 3D, Gem Rush 3D HD and Vault Rush 3D) load the 192-pixel copy of each picture on phones and 1x screens and the 288-pixel copy on 2x desktops, where they loaded the 384-pixel file. The drawn size is the same as before.
