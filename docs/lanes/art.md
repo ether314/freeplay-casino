@@ -1033,6 +1033,18 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round ninety-one (2026-11-30)
+V91-B is decided with no change (`v91b-drum-3d-390-25.png`): the 3D base drum at 390 px and 2.5 device pixels keeps crisp gems, a crisp crown, seven and gold bars, as the HD drum does (V90-D).
+
+Queue, in order:
+(none)
+
+Vision, round ninety-one (each has its premise check first):
+V91-A. The stage backdrop at 1280 px (desktop): its `cover` scale on a wide stage, and whether the desktop picture is upscaled as much as the phone's 1.55× (V90-C). Premise: the desktop upscale stays within 1.25×. Check: the stage's displayed size at 1280 px × 2.5 against the backdrop's source size.
+V91-C. The busy SPIN (`.btn-spin:disabled`, "…") at 320 px on Boost: the dimmed copper and the dark dots at the narrowest width. Premise: the dots and the dimmed picture read at 320 px. Check: a 2x look at 320 px, and the dots' computed colour against the dimmed copper.
+V91-D. The lobby ENTER pills' text at 2.5 device pixels (the pill text is text, in the loaded Cinzel face). Premise: the text is sharp and the face is loaded. Check: `document.fonts.check` on the pill's font at 2.5×.
+V91-E. The TOTAL BET steppers' minus and plus glyphs at 2.5 device pixels. Premise: the glyphs are text or SVG and stay sharp. Check: a 2x-2.5× look at the stepper, and the glyph's element type.
+
 ### Round ninety (2026-11-30)
 T90-A is decided with no change: `node tools/ui/small-text.cjs --below 11` finds no text under 11 px on the Gem Rush routes at 390 px. Its 12 small elements are on the pickbox routes (`sc-symbol`), which are not the lane's.
 
