@@ -47,17 +47,31 @@ const server = http.createServer((req, res) => {
         const r = el.getBoundingClientRect();
         if (!r.width || !r.height) continue;
         const over = Math.max(r.right - cr.right, cr.left - r.left);
-        if (over > 2) out.push({ tag: el.tagName.toLowerCase(), cls: String(el.getAttribute('class') || '').split(' ').slice(0, 2).join('.').slice(0, 36), over: Math.round(over) });
+        if (over <= 2) continue;
+        // a cut is the part outside the nearest ancestor that hides its overflow (or outside the viewport): a box that sits in the screen's
+        // gutter but is not clipped is not a visible fault. The rays are decorative and are cut on purpose; they are listed, not counted.
+        let cut = Math.max(r.right - window.innerWidth, -r.left, 0);
+        for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+          const ov = getComputedStyle(a).overflowX;
+          if (ov === 'visible') continue;
+          const ar = a.getBoundingClientRect();
+          cut = Math.max(cut, r.right - ar.right, ar.left - r.left);
+          break;
+        }
+        out.push({ tag: el.tagName.toLowerCase(), cls: String(el.getAttribute('class') || '').split(' ').slice(0, 2).join('.').slice(0, 36), over: Math.round(over), cut: Math.round(cut) });
       }
-      out.sort((a, b) => b.over - a.over);
+      out.sort((a, b) => b.cut - a.cut || b.over - a.over);
       return out.slice(0, 3);
     });
-    if (hits.length) {
+    const cutHits = hits.filter((h) => h.cut > 1 && !h.cls.startsWith('rays'));
+    if (cutHits.length) {
       spilling++;
-      console.log(`${id.padEnd(22)} ${hits.map((h) => `${h.tag}.${h.cls} ${h.over}px`).join('; ')}`);
+      console.log(`${id.padEnd(22)} CUT ${cutHits.map((h) => `${h.tag}.${h.cls} by ${h.cut}px`).join('; ')}`);
+    } else if (hits.length) {
+      console.log(`${id.padEnd(22)} outside the column, not cut: ${hits.map((h) => `${h.cls || h.tag} ${h.over}px`).join('; ')}`);
     }
   }
-  console.log(`\n${WIDTH} px: ${routes.length} routes; ${spilling} spill past the screen's sides; ${noRoot} have no .game root`);
+  console.log(`\n${WIDTH} px: ${routes.length} routes; ${spilling} with a part cut by a clipping box or the viewport; ${noRoot} have no .game root`);
   await browser.close();
   server.close();
 })().catch((e) => { console.error('failed:', e.message); process.exit(1); });
