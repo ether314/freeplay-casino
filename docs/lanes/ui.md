@@ -1548,7 +1548,7 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 
 ## Laps backlog 795 (2026-11-30: the laps continue from `bothhigh`, the cursor the last desktop lap printed; take them in order)
 
-1. **Review lap at 390 px from `bothhigh`.** Check: the six first screens from `shots --after bothhigh --count 6 --widths 390` are each read, and `check --ids` on the same six exits 0 with `AUDIT: clean (6 game screens and the lobby)`. The printed cursor is the start of item 2's lap.
+1. **Review lap at 390 px from `bothhigh`.** DONE 2026-11-30 (sevenoreleven, samehalf, coinmatch3, exactlytwo, lowthree, dicerun): clean, no change. Each first screen was read: the Seven or Eleven and Same Half two-dice frames with their pills on one row, the chip row and Roll sit inside the 16px gutter; the Coin Match Three three-coin frame with its All three the same and Any mix pills on one row, the chip row and Flip sit inside it; the Exactly Two three-coin frame, whose Exactly two heads and Any other count pills sit one per row (the layout these notes already record from laps 652, left as built); and the Low Three and Dice Run three-dice frames with their pills on one row, the chip row and Roll sit inside it. `check --ids` printed `AUDIT: clean (6 game screens and the lobby)`, exit 0. The printed cursor is `dicerun`. Item 2 (the 1280 px lap from `dicerun`) is next.
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit gap` once (it is not part of `all`).
 3. **No full audit in this block.** Laps 795 is 0 mod 3 (795 = 3 × 265). The next full audit is item 3 of laps 797 (797 = 3 × 265 + 2).
 
@@ -6573,6 +6573,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-11-30: Laps backlog 795 item 1 done: the 390 px lap from `bothhigh` (sevenoreleven, samehalf, coinmatch3, exactlytwo, lowthree, dicerun): clean, no change; `check --ids` clean on the six. The printed cursor is `dicerun`. Item 2 (the 1280 px lap from `dicerun`) is next.
 - 2026-11-30: Laps backlog 794 item 3 done: the full `audit all` (`all1194`) printed `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`. Block 795 item 1 (the 390 px lap from `bothhigh`) is next.
 - 2026-11-30: Laps backlog 794 item 2 done: the 1280 px lap from `fivefaces` (headshigh, headsred, tailseven, aceorking, bothlow, bothhigh): clean, no change; `audit centre` clean on the six, `audit gap` clean (249 with a line under a stage, 31 with no line). The printed cursor is `bothhigh`; block 795 is written from it. Block 794 item 3 (the full audit, `all1194`) is next.
 - 2026-11-30: Laps backlog 794 item 1 done: the 390 px lap from `pickcardboost` (facepick, twofaces, threefaces, fourfaces, facepickboost, fivefaces): clean, no change; `check --ids` clean on the six. The printed cursor is `fivefaces`. Item 2 (the 1280 px lap from `fivefaces`) is next.
