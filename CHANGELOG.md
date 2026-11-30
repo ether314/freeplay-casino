@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the flying coin is a smaller picture
+
+- **The change**: the gold coin that flies to the WIN counter on Gem Rush turns over through a strip of eight 128-pixel frames (1024 by 128, 28 KB), not 256-pixel frames (2048 by 256, 45 KB). The coin is drawn at 40 CSS pixels, so the frames are about right on a 3x screen.
+- **The effect**: the first win on Gem Rush downloads 17 KB less for the coin.
+- **Checked**: the coin frame against the old frame at the drawn size: 44.6 dB at 3x and 51.5 dB at 2x; `tools/playtest/gem-rush-machine.cjs` passes all its checks.
+- **Not checked**: the turning on a real phone.
+
 ## Art lane: the lobby's dice and Gem Rush tile are the right size on 2x screens
 
 - **The change**: on a 2x screen (most laptops and tablets) the lobby's six dice load 192-pixel copies, 5 KB each, and the Gem Rush tile loads a 384-pixel copy of 30 KB. Phones at 3x still load the full copies (384-pixel dice and the 576-pixel tile), so they look as before.
