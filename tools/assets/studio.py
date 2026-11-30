@@ -8,10 +8,10 @@ import bpy
 from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ASSETS = os.path.join(HERE, "..", "..", "assets")
+ASSETS = os.environ.get("ASSETS_OUT", os.path.join(HERE, "..", "..", "assets"))  # ASSETS_OUT writes the sprites elsewhere (a scratch folder for a test render)
 INTER_BOLD = os.environ.get("COIN_FONT", "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf")
-FINAL = 384  # the reel sprite size
-SUPER = 1152  # rendered at 3x and downscaled, so edges and facets are anti-aliased
+FINAL = int(os.environ.get("FINAL", "384"))  # the reel sprite size (FINAL=444 is a test of a larger sprite; the default is the reel's)
+SUPER = 3 * FINAL  # rendered at 3x and downscaled, so edges and facets are anti-aliased (1152 for the 384 sprite)
 SAMPLES = int(os.environ.get("SAMPLES", "1024"))
 
 
@@ -23,6 +23,7 @@ def reset():
     c = scene.cycles
     c.device = "CPU"
     c.samples = SAMPLES
+    c.seed = int(os.environ.get("SEED", "0"))  # Blender's default seed is 0; another seed gives another noise pattern (a noise-floor test)
     # OpenImageDenoise is not in every Blender build (the apt build of 4.0 lacks it): without it the render keeps its samples and skips the denoiser
     try:
         c.use_denoising = True
