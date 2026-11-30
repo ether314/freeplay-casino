@@ -14,11 +14,13 @@ try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = requ
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const ROUTES = (process.env.ROUTES || 'blackjack,crash,marbles,wheel').split(',').map((r) => r.trim()).filter(Boolean);
-// SCREENS=2x runs the two 2x desktops and tablets instead (1280 by 800 and 768 by 1024 at 2x; round 193, item EW); SCREENS=land3x the sideways phone at 3x (round 196, item FY)
+// SCREENS=2x runs the two 2x desktops and tablets instead (1280 by 800 and 768 by 1024 at 2x; round 193, item EW); SCREENS=land3x the sideways phone at 3x (round 196, item FY); SCREENS=short the short window at 1x and 2x (round 198, item GS)
 const SCREENS = process.env.SCREENS === '2x'
   ? [['1280 by 800 at 2x', 1280, 800, 2], ['768 by 1024 at 2x', 768, 1024, 2]]
   : process.env.SCREENS === 'land3x'
   ? [['844 by 390 at 3x', 844, 390, 3]]
+  : process.env.SCREENS === 'short'
+  ? [['568 by 320 at 1x', 568, 320, 1], ['568 by 320 at 2x', 568, 320, 2]]
   : [['390 by 844 at 3x', 390, 844, 3], ['1280 by 800 at 1x', 1280, 800, 1]];
 const SOFT = 0.9;
 const OVER = 1.5;
