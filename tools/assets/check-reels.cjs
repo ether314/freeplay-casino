@@ -31,8 +31,8 @@ const GAMES = [
 const SIN_IDS = ['pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust'];
 const FLAT = [
   // base Gem Rush draws the Blender sprites since the Gem Rush machine work (js/games/slots.js GEM_SPRITES, the 288 px copies from the srcset): keep this map in step with GEM_SPRITES
-  { route: 'slots', dir: 'assets/symbols-3d/webp', ext: '-288.webp', files: () => ({ cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven', diamond: 'diamond', star: 'star', crown: 'crown' }), boost: false },
-  { route: 'slotsboost', dir: 'assets/symbols-3d/webp', ext: '-288.webp', files: () => ({ cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven', diamond: 'diamond', star: 'star', crown: 'crown' }), boost: true },
+  { route: 'slots', dir: 'assets/symbols-3d/webp', ext: '-288.webp', files: () => ({ cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven-gem', diamond: 'diamond', star: 'star', crown: 'crown' }), boost: false },
+  { route: 'slotsboost', dir: 'assets/symbols-3d/webp', ext: '-288.webp', files: () => ({ cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven-gem', diamond: 'diamond', star: 'star', crown: 'crown' }), boost: true },
   { route: 'girls', dir: 'assets/girls', files: async () => (await import('/js/games/girls.js')).GIRL_FILES, boost: false },
   // files() is sent to the page as source text, so it cannot use variables from here: the route id is passed to it instead
   ...SIN_IDS.map((id) => ({ route: id, dir: 'assets/sins', files: async (route) => ({ ...(await import('/js/games/sins.js')).SIN_FILES, star: route + '-seal', crown: route + '-halo' }), boost: false })),
@@ -175,6 +175,7 @@ server.listen(0, '127.0.0.1', async () => {
       // so it matches its base file
       const baseOf = (src) => src
         .replace(/\/win\/([a-z]+)-win(?:-288)?\.webp$/, (_, name) => `/${name}${m.ext || '.svg'}`)
+        .replace(/\/seven-halo-288\.webp$/, '/seven-gem-288.webp') // the Lucky 7's glow is the resting picture seven-gem (the Gem Rush map)
         .replace(/-halo-288\.webp$/, '-288.webp');
       landed.forEach((col, r) => col.forEach((src, row) => { if (baseOf(src) !== exp.srcs[r][row]) wrong.push(`reel ${r + 1} row ${row + 1}: showed ${src}, expected ${exp.srcs[r][row]}`); }));
       const delta = after - before;

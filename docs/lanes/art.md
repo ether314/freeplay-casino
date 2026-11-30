@@ -1033,6 +1033,16 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round one hundred and seven (2026-11-30): do the resting symbols all glint?
+Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
+Round one hundred and six is closed: V106-D (the Lucky 7 at rest, shipped `0200b34b`) is the one game change of that round.
+
+Vision (round one hundred and seven; the queue was empty, so this checks the one gap V106-D found, across every resting symbol):
+- V107-A (DECIDED 2026-11-30, no change): the resting symbols' highlights, measured on the 288 px pictures in `assets/symbols-3d/webp/`. The method is the highlight lift: the 98th percentile of a picture's luminance minus its median, over its opaque pixels. A raw count of pixels above a fixed brightness was tried first and rejected: it measures how dark a colour is, not whether it glints (the amethyst read 5 percent, its lift is 147). The lifts: the 7 (now `seven-gem`) 142, the ruby 150, the amethyst 147, the emerald 119, the bars 99, the crown 98, the star 95, the topaz 89, and the diamond 47. Every gem and gold symbol has a lift between 89 and 150, so no resting symbol is left without a glint. The diamond is lowest, but its body is the brightest (median 208), so it has the least room to lift; its dark-world render is deliberate (the creative pass of 2026-11-29, item 2, in the queue above), so it is not changed.
+
+Queue, in order:
+- Round one hundred and seven is closed with V107-A decided. The queue is empty; the owner's answer to the creative question in `REVIEW.md` is the next step (a person-only item, never blocking the lane).
+
 ### Round one hundred and six (2026-11-30): the honest state of the art queue
 Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
 Round one hundred and five is closed (V105-A to E decided with no change). Rounds 104 and 105 shipped decisions and notes but no game change, so they are not counted as shipped work; the lane owns that and says so here.
@@ -1041,9 +1051,10 @@ Vision (round one hundred and six; the queue was empty, so this round starts fro
 - V106-A (DECIDED 2026-11-30, no change): the big-win card's backdrop at 390 px. Measured on `r102-bigwin-rest-slots-390.png` (scratchpad, the card with its crest at rest): the upper backdrop is near-black (about 14, 9, 29), with a luminance spread of 2.6 over a patch 40 by 80 px. A texture at that level would not show on a phone, so the card's light is its rays and crest, and no change is made.
 - V106-B (candidate, owner direction needed): new creative art for Gem Rush (a seasonal reel backdrop, a new symbol set, or a new win moment). The measured defects on the Gem Rush screens are exhausted: rounds 96 to 105 decided every remaining premise with no change, or with a change already shipped. A larger creative piece is the owner's call, so it is asked in `REVIEW.md`, and the lane does not invent one unasked.
 - V106-C (candidate): the TOTAL BET coin stack at 1280 × 800. Premise to measure against the owner's direction, once the creative question is answered.
+- V106-D (DONE 2026-11-30, shipped with the cross-lane change for the games lane; the commit messages say V106-B for this item, which is the same item): the Lucky 7 at rest gets a soft glint. Premise (V101-C, measured on `v101c-sevens.png`): the resting 7 has a uniform dark face and no highlight, while the gems beside it have glints. The win picture already has the full glint (`seven-halo`), so the rest was the gap. Change: `tools/assets/gemrush-seven-rest.py` writes `assets/symbols-3d/webp/seven-gem.webp` (and the 288 and 192 copies) from the same 384 px `seven.png`, with the win's sheen at 0.42 strength and no glow; `js/games/slots.js` `GEM_SPRITES` maps the Gem Rush seven to `seven-gem` (one value, a games-lane file, logged in `cross-lane.md`); the other games keep `seven.webp`. Checks: the script asserts the sheen lifts the face by at least 40 levels (it lifts 154), and that outside the sheen the picture is within 1.5 levels on average of a plain encode of the same PNG (the mean is 0.83; the 99th percentile is 5.0, the encoder's own rate control, limit 6). The committed `seven.webp` came from an older source, so it is not the baseline (it differs from a plain encode by about 2 levels on average). `tools/assets/check-reels.cjs` keeps its map in step and maps a Lucky 7's glow to `seven-gem` (shared tooling, commit `5fcccf57`); the flat reel check passes every assertion, and the Gem Rush machine check passes. Viewed: `v106b-seven-rest.png` (scratchpad), the old and the new resting 7 on the reel purple; the new face has a gentle sheen and no glow.
 
 Queue, in order:
-- Round one hundred and six is closed with V106-A decided. The queue is empty; the next step is the owner's answer to the creative question in `REVIEW.md` (a person-only item, never blocking the lane). Until then, the lane keeps the Gem Rush screens as they are and runs the checks on any change it ships.
+- Round one hundred and six is closed with V106-A decided and V106-D shipped. The queue is empty; the next step is the owner's answer to the creative question in `REVIEW.md` (a person-only item, never blocking the lane). Until then, the lane keeps the Gem Rush screens as they are and runs the checks on any change it ships.
 
 ### Round one hundred and five (2026-11-30): the two Gem Rush routes at the other sizes
 Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
