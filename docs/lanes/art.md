@@ -959,8 +959,17 @@ Round seventy-four: T74-A is decided with no change. At 2.5 device pixels per pi
 
 Round seventy-five: T75-A is decided with no change (`t75a-focus-slotsboost.png`). A Tab to the SPIN shows a 3 px pale gold focus ring (`rgb(248, 223, 156)`, offset 3 px) outside the pill, which reads clearly against the indigo surround. T75-E is decided with no change: the 3D machine's STOP is the red gradient (`t75e-gem3d-stop.png`).
 
+T75-B is decided with no change (`t75b-busy-spin.png`): the busy SPIN is the copper picture dimmed (`saturate(0.5) brightness(0.8)`) with dark "…" dots, which reads as a control that is busy, not a broken one.
+
+### Round seventy-six (2026-11-30)
+T76-A is decided with no change (`t76a-hud-slotsboost.png`): on Boost the BALANCE (₿100.00) and TOTAL BET (₿5.00) values stay gold, as the base's do, and the WIN figure takes the copper with its glow. WIN is the one figure that lights up on a win, so it takes the Boost metal; the money figures keep the gold on both routes, as T68-H decided.
+
 Queue, in order:
-T75-B. The SPIN while it is busy (`.btn-spin:disabled`, showing "…", not STOP) on Boost: the copper picture dimmed. Premise: whether it reads as busy and not as a broken SPIN. Check: a 2x look at the disabled SPIN on `slotsboost`, decided here with the look's file name.
+T76-B. The TOTAL BET coin stack at a ₿1 bet (`.hud-cell.bet.stack-1::before`, one coin) on Boost: its copper filter is the same as at ₿5. Premise: the one-coin stack reads copper on the copper stage. Check: at the ₿1 bet, a 2x look at the TOTAL BET cell on `slotsboost`, and the stack's computed filter.
+
+Vision, round seventy-six (after the queue):
+T76-C. The lobby tile's ENTER pill at 320 px: its fit and its copper on the Boost tile. Premise: the pill's text fits and its colour reads. Check: a 2x look at the Boost tile at 320 px, and the audit's lobby pass at 320 px.
+T76-D. The Boost stage's velvet at 1280 px, the desktop width: whether any base purple shows at the stage's edges. Premise: a look. Check: a 2x look at the stage's corners on `slotsboost` at 1280 px.
 
 Vision, round seventy-three (after the queue):
 T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
