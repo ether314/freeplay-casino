@@ -1033,6 +1033,20 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round one hundred and three (2026-11-30): the big-win card at phone width
+Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
+Round one hundred and two is closed: V102-C shipped as `e40b9107` (the crest's feathers are ivory at rest), and V102-E shipped as `921c69e5` (the Boost tile's copper badge, one rule in `css/scene.css`, logged in `cross-lane.md`); V102-A, B and D are decided with no change.
+
+Vision (round one hundred and three; the queue was empty, so these come from the lane goal, each premise measured or read from the code before it starts):
+- V103-A (DECIDED 2026-11-30, no change): the big-win card at 320 px (`r103-320x568-SUPERB-WIN.png`, scratchpad, the card's own DOM and `.bw.gem-tier` CSS). The title "SUPERB WIN" fits: it runs from 18 to 302 px in a 320 px screen. The side ribbon (`.bw-inner::before`, 112 percent of the card's width, centred) runs past both edges at 320 px, so its tails are cut by the screen: a banner that bleeds off the screen is the design, and at 390 px the tails sit inside. The crest's lower rim touches the cap height of the title (about 5 to 10 CSS px): it reads as the crest perched on the title, and any clearance is a layout change for the ui lane, not an art change.
+- V103-B (DECIDED 2026-11-30, no change): the star card's sub-line. Read from `js/games/slots.js` (`starSub`), it is `${count} Stars`, at most "5 Stars", which cannot overflow a 320 px card.
+- V103-C (DECIDED 2026-11-30, no change): the "TAP TO CONTINUE" pill. Its text is `#ffe27a` on `rgba(7, 4, 26, 0.82)`, which works out to about 15 to 1 contrast (text luminance about 0.77, background about 0.003), well above the 4.5 to 1 line.
+- V103-D (queued and next, premise to measure when it starts): the card's rays take the top win's colour (`WIN_WASH` in `js/games/slots.js`, through `--tone`). Premise to measure: whether each symbol's rays read as that symbol's colour on the card, in one crop per symbol at 390 px (the ruby, the emerald, the amethyst, the topaz, the crown and the star), and whether any two of them look alike.
+- V103-E (candidate): the card's title letters at 390 px against their dark plaque at 0.82 opacity. Premise to measure: the title's contrast against the card's own background, in a crop at 390 px.
+
+Queue, in order:
+- V103-D (next: the rays' colour per symbol, premise measured when it starts)
+
 ### Round one hundred and two (2026-11-30): the other Gem Rush surfaces
 Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
 Round one hundred and one is closed (V101-C shipped as `3f7e92c4`; V101-A, B, D and E decided with no change).
