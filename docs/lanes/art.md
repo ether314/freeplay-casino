@@ -997,8 +997,10 @@ Round seventy-nine is closed: T79-A and T79-B are done (6.6 KB and 5.2 KB smalle
 ### Round eighty (2026-11-30)
 T80-A is done (this commit's follow-up), in two parts. `assets/machine/spin-gem-boost-784.webp` (76 KB, the 2.5 device-pixel copy) is re-encoded at quality 94 by `tools/assets/boost-spin-recode.py` (new): mean 0.93, 99th percentile 6, 10.8 KB saved; quality 92 fails the mean limit (1.27). A side-by-side at 784 px (`boost-spin-compare.png`, scratchpad) shows no visible change. `assets/machine/spin-gem-boost.webp` (41 KB, the 1x copy) is decided with no change: at 94 it saves 4.0 KB, below the 5 KB bar, and at 92 its mean is 1.17.
 
+T81-A is done (2026-11-30, on `03430ef3`'s tree). `node tools/assets/weight.cjs --budget=-:1120,slots:770 slots slotsboost` exits 0: `slots` 677 KB (budget 770; it was 748 KB at the start of round seventy-eight), `slotsboost` 696 KB. `node tools/assets/check-assets.cjs` exits 0: 104 paths exist, and the lobby and 283 routes load with no failing request.
+
 Queue, in order:
-T81-A. The whole asset guard's weight and asset steps on the routes this round changed (the slot routes, the Boost route and the lobby). Premise: no route is over its budget, and every referenced picture exists after the re-encodes and the new scripts. Check: `node tools/assets/weight.cjs --budget=-:1120,slots:770 slots slotsboost` and `node tools/assets/check-assets.cjs` both exit 0, and the results are written here.
+T81-B. The full asset guard on the shipped commit, the standing check (`node tools/assets/check-all.cjs --at=HEAD --jobs=2`, in the background with its pid waited on once). Premise: 17 of 17 steps pass, the reels step included, since the re-encodes changed only pictures. Check: the guard's report, read once when it ends, and its verdict written here.
 
 Vision, round seventy-three (after the queue):
 T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
