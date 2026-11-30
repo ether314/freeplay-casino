@@ -1159,6 +1159,8 @@ Round one hundred and thirty-six (2026-11-30): the queue is empty after round on
 - JE (DECIDED 2026-11-30, premise false, no change): the Hold & Win jackpot names at 1920 by 1080 (`je-names.cjs`, scratchpad): every name sits inside its 217 px plaque (12 px), and the values fit at 15 px.
 - Round one hundred and thirty-six is closed: JA to JE are decided, none needs a change.
 
+Whole-lobby smoke (2026-11-30, after this session's zoom, label and hero changes): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` (`smoke-all.txt`, scratchpad): all 281 routes report no errors, with the clicks counted per route. Recorded here as the lane's standing whole-lobby run.
+
 Round one hundred and forty (2026-11-30): the portrait tablet (768 by 1024 px), which no check in the lane had covered. Five items, each measured:
 - MA (DECIDED 2026-11-30, measured, no change): the lobby hero at 768 by 1024 (`ma-hero.cjs`, scratchpad; the canvas is 156 by 99 px on the wide branch). `check-hero-orbit.cjs 768`: no frame of 40 touches an edge.
 - MB (DECIDED 2026-11-30, measured, no change): the flat Gem Rush at 768 by 1024 (`mb-slots-768.png`): the machine fits the width, the labels read, and the SPIN is in view.
