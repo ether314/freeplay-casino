@@ -1139,7 +1139,8 @@ Round one hundred and thirty-four (2026-11-30): the queue is empty after round o
 - GC (Vision): the Dice tiles' rendered dice at 320 px (the Two Dice Total and Sic Bo tiles). Premise to measure: the die faces read at the tile's size at 320 px. Check: the tile captures (`tile-art.cjs` shots at 320) and a read by eye.
 - GD (Vision): the Crash multiplier's bubble on the curve at 1280 by 720 with the 0.9 zoom (the bubble's label). Premise to measure: the curve's multiplier label is legible under the zoom. Check: a capture of the Crash screen during a climb (the controls and the curve), read by eye.
 - GE (Vision): the Girls and Sin tiles at 390 px in the lobby's tile row (the tile's picture against the tile's frame). Premise to measure: the girl and sin pictures fill their frames without clipping. Check: `tile-art.cjs --width=390` (0 findings expected) and a read of the two tiles.
-Started now: GA, measured first.
+- GA (DECIDED 2026-11-30, premise false, no change): the jackpot plaque names and values at 320, 390 and 430 px (`ga-names.cjs`, scratchpad). Every name sits inside its plaque (36 to 54 px in plaques of 64, 81 and 89 px). The values fit their plaques; their sizes are 10.1 to 8.3 px at 320 (the Grand is the smallest, the known phone cost of round one hundred and twelve), 11.1 to 13.4 px at 390, and 12.3 to 15 px at 430. No change; the 320 px cost stands.
+Started now: GB, measured first.
 
 Round one hundred and thirty-two (2026-11-30): the phone-width checks after this round's changes, and the standing tile review. Five items, each measured:
 - EA (DONE 2026-11-30, the standing newest-game check, nothing new to read): the game ids in `js/main.js` on `origin/main` against `d316684d` (the last pass): 273 on each, and `comm` finds no id added or removed. No new tile.
