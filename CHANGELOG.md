@@ -10,6 +10,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: the crown at 1x, enlarged, against the larger copies: no visible difference; `tools/playtest/picture-sizes.cjs` at 1x: 1.14 to 1.4 times; `tools/playtest/gem-rush-machine.cjs` passes all its checks; `tools/playtest/tile-art.cjs` at 390 px: no findings.
 - **Not checked**: the symbols on a real 1x monitor.
 
+## Art lane: the WIN glow is a smaller picture on 1x screens
+
+- **The change**: on a screen with one picture pixel per screen pixel, the glow behind the WIN amount on Gem Rush is a 128-pixel picture of 1.7 KB, not a 512-pixel one of 8.5 KB. Retina screens keep the original.
+- **The effect**: a 1x Gem Rush screen downloads 7 KB less for the glow.
+- **Checked**: the glow against its source over a dark background at the drawn size: 53 dB; `tools/playtest/picture-sizes.cjs` at 1x: 1.02 times its drawn size; `tools/playtest/gem-rush-machine.cjs` passes all its checks.
+- **Not checked**: the glow on a real 1x monitor.
+
 ## Art lane: the Gem Rush crest and coin stacks are smaller on 1x screens
 
 - **The change**: on a screen with one picture pixel per screen pixel, the crest on the lobby's Gem Rush and Boost tiles is a 112-pixel picture of 3.4 KB (was 224 pixels at 8 KB), and the TOTAL BET coin stacks are 40-pixel pictures of 1 to 1.5 KB (were 80 pixels at 2 to 4 KB). Retina screens keep the larger pictures.
