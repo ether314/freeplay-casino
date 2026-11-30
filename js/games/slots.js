@@ -84,7 +84,7 @@ const spriteImg = (file, alt, sym) => {
   // at 1280 by 800 the cell is 103 CSS px, and the old 160 px sizes picked the 384 px file (1.9 times). Measured: 57 px on a phone,
   // 95 px at 1280 by 720, 103 px at 1280 by 800 and 1024 by 768, 117 px at 1280 by 900, 125 px on a 768 by 1024 tablet, 146 px at 1920 by 1080
   const sizes = '(max-width: 600px) 57px, (min-width: 901px) and (max-height: 740px) 95px, (min-width: 901px) and (max-height: 800px) 103px, (min-width: 901px) and (max-height: 900px) 117px, (max-width: 900px) 125px, 146px';
-  return h('img', { src: `${base}-288.webp`, srcset: `${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`, sizes, alt, draggable: 'false', 'data-sym': sym });
+  return h('img', { src: `${base}-288.webp`, srcset: `${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`, sizes, alt, draggable: 'false', 'data-sym': sym });
 };
 
 // a sin machine's seal (its scatter) rings the chime of its own note, so each sin sounds different; other wins sound as the kit does
