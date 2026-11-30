@@ -322,6 +322,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 @media (min-width: 600px) and (max-resolution: 1dppx) { .machine-gem-rush .reels { background-image: url('../assets/machine/reel-velvet-768.webp'); } }
 /* the spin button: a Blender-rendered gold pill (tools/assets/gemrush-spin.py) as its background; the label stays in CSS */
 .machine-gem-rush .btn-spin { background: url('../assets/machine/spin-gem.webp') center / 100% 100% no-repeat; border: 0; }
+/* on a 1x screen the button is drawn at 97 device px (a desktop) and about 138 (a tablet): the 192 px face is 42.1 and 39.9 dB at those sizes, where the 256 px face is 44.3 and 42.3 dB and 2.6 and 1.9 times them (art lane, round 189, item KQ; tools/assets/spin-192.py) */
+@media (max-resolution: 1.49dppx) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-192.webp'); } }
 /* the SPIN button's sheen (art lane, 2026-11-29): a soft diagonal glint that sweeps across the gold pill every few seconds while it is idle (tools/assets/gemrush-sheen.py); still under reduced motion */
 .machine-gem-rush .btn-spin { overflow: hidden; }
 .machine-gem-rush .btn-spin::after { content: ''; position: absolute; top: -30%; bottom: -30%; left: -45%; width: 42%; background: url('../assets/machine/spin-sheen.webp') center / 100% 100% no-repeat; transform: rotate(18deg); filter: blur(2px); mix-blend-mode: screen; opacity: 0.6; pointer-events: none; z-index: 2; animation: gr-spin-sheen 5s ease-in-out infinite; }

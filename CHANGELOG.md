@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the SPIN button's face is a smaller picture on 1x screens
+
+- **The change**: on a 1x desktop or tablet, the Gem Rush SPIN button draws from a 192-pixel face (6.4 KB) instead of the 256-pixel one (9.7 KB). 2x and 3x screens are unchanged.
+- **The effect**: about 3 KB less per SPIN button on a 1x screen. The face is drawn at 1.98 times its picture on a 1x desktop (it was 2.64 times) and 1.39 times on a 1x tablet (it was 1.86 times).
+- **Checked**: at the button's drawn sizes the 192-pixel face measures 42.1 dB and 39.9 dB (the bar is 39 dB). `tools/playtest/spin-faces.cjs` passes its 16 faces.
+- **Not checked**: how the button looks on a real 1x screen.
+
 ## Art lane: the lobby's crown, coin, ruby and emerald symbols are sharp on 1x screens
 
 - **The change**: on a 1x desktop or tablet, the lobby's crown, coin, ruby and emerald symbols draw from a 192-pixel copy instead of the 144-pixel one. Their 2x and 3x copies are unchanged, and so are diamond and seven, which were sharp enough at 144 pixels.
