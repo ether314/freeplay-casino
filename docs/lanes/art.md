@@ -1033,6 +1033,18 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round one hundred and six (2026-11-30): the honest state of the art queue
+Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
+Round one hundred and five is closed (V105-A to E decided with no change). Rounds 104 and 105 shipped decisions and notes but no game change, so they are not counted as shipped work; the lane owns that and says so here.
+
+Vision (round one hundred and six; the queue was empty, so this round starts from the first real premise on the card):
+- V106-A (DECIDED 2026-11-30, no change): the big-win card's backdrop at 390 px. Measured on `r102-bigwin-rest-slots-390.png` (scratchpad, the card with its crest at rest): the upper backdrop is near-black (about 14, 9, 29), with a luminance spread of 2.6 over a patch 40 by 80 px. A texture at that level would not show on a phone, so the card's light is its rays and crest, and no change is made.
+- V106-B (candidate, owner direction needed): new creative art for Gem Rush (a seasonal reel backdrop, a new symbol set, or a new win moment). The measured defects on the Gem Rush screens are exhausted: rounds 96 to 105 decided every remaining premise with no change, or with a change already shipped. A larger creative piece is the owner's call, so it is asked in `REVIEW.md`, and the lane does not invent one unasked.
+- V106-C (candidate): the TOTAL BET coin stack at 1280 × 800. Premise to measure against the owner's direction, once the creative question is answered.
+
+Queue, in order:
+- Round one hundred and six is closed with V106-A decided. The queue is empty; the next step is the owner's answer to the creative question in `REVIEW.md` (a person-only item, never blocking the lane). Until then, the lane keeps the Gem Rush screens as they are and runs the checks on any change it ships.
+
 ### Round one hundred and five (2026-11-30): the two Gem Rush routes at the other sizes
 Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
 Round one hundred and four is closed: V103-F shipped as `1d75cad1`, V104-A's Person-only question is in `REVIEW.md` (`b7e27c67`), and V104-B to E are decided with no change, V104-D and E included (the real forced crown win and the Lucky 7's colour).
