@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby's Gem Rush crest is a smaller picture on 2x cards up to 333 pixels wide
+
+- **The change**: on a 2x screen, when the Gem Rush lobby card is 333 pixels wide or less, the crest draws from a 144-pixel copy (4.8 KB) instead of the 224-pixel one (8.3 KB). Wider cards, 1x and 3x screens are unchanged.
+- **The effect**: the crest is drawn 118 to 160 device pixels there. The 144-pixel copy reads 0.93 to 1.22 times that, against 1.40 to 1.90 times before.
+- **Checked**: `tools/assets/lobby-crest-144.py` measures each copy at 118 pixels (39.2 dB gold, 40.5 dB Boost). A probe on six 2x screens reads the copy each one fetches and its drawn width.
+- **Not checked**: how the crest looks on a real 2x screen.
+
 ## Art lane: the big-win crest is a smaller picture on 1x screens
 
 - **The change**: on a 1x screen the big-win banner's crest draws from a 192-pixel copy (6.6 KB) instead of the 256-pixel one (9.7 KB), for the gold and the Boost banners. 2x and 3x screens are unchanged.
