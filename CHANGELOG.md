@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the SPIN button is sharp on the smallest 2x phones
+
+- **The change**: phones up to 480 px wide at 2x draw the SPIN button's face from the 560-pixel copy, where they drew the 256-pixel one (Gem Rush and Gem Rush Boost).
+- **The effect**: the 256-pixel face was 0.54 times its button on a 320 by 568 phone, so it was upscaled almost twice. The 560-pixel face is 1.19 times. The cost is about 27 KB more per visit on those phones.
+- **Checked**: `tools/playtest/spin-faces.cjs`: eight faces at four screens, none under 0.9 times. `tools/playtest/gem-rush-machine.cjs` passes all its checks. The Gem Rush routes pass the smoke test.
+- **Not checked**: how the SPIN button looks on a real small phone.
+
 ## Art lane: the Hold and Win coin is a smaller picture on the smallest phones
 
 - **The change**: phones up to 360 px wide at 2x draw the Hold and Win coin from its 96-pixel face (4 KB) instead of the 192-pixel face (8 KB). Larger phones and desktops are unchanged.

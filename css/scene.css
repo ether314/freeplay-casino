@@ -343,6 +343,9 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost.webp'); }
 @media (min-resolution: 2.5dppx) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-904.webp'); } }
 @media (min-resolution: 2.5dppx) and (orientation: landscape) and (max-height: 500px) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-560.webp'); } }
+/* a phone at 2x (480 px wide or less) draws the SPIN about 235 CSS px wide, 470 device px: the 256 px base copy was 0.54 times that (upscaled
+   almost twice). The 560 px copy is 1.19 times it (art lane, round 181, item FJ). 2.5x and up keep their own copies above */
+@media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 480px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-560.webp'); } .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-560.webp'); } }
 /* Boost's plaque shine is warm (art lane, round-fifty-five item BS): the same sweep (motion.css's gr-plaque-shine, which reduced motion stops with !important), in a warm cream in place of the base's white */
 .stage.machine-gem-rush.boost .plaque::after { background: linear-gradient(105deg, transparent 40%, rgba(255, 214, 184, 0.6) 50%, transparent 60%); }
 /* Boost's SPIN idle glow is copper (art lane, round-fifty-five item BR): its own keyframes, where app.css's idleglow is gold. The disabled SPIN and reduced motion stop it, as the base's do */
