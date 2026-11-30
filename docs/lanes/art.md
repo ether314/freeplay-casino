@@ -937,10 +937,12 @@ Round seventy-one is closed: U1, U2, U3, U4 and U5 are decided, with no change n
 Queue, in order:
 T72-A. The Boost Paytable's top prize amount (`.modal .paytable.gem-paytable tbody tr:first-child td:last-child`, colour `#ffe27a`, from `css/scene.css` line 804) is gold on the copper top row. Premise: whether the gold reads as a copper row's own colour or as the base's gold left over. Check: the computed colour and the row's background on `slotsboost`, and a 2x look at the Paytable's top row.
 
+T72-A is decided with no change (2026-11-30, `t72a-top-slotsboost.png`): the top prize (`×26550.79`) is the base's emphasis gold (`rgb(255, 226, 122)`, weight 800), and it reads clearly on the copper-tinted top row. Its multipliers stay white, so the biggest number is the one that stands out.
+T72-B is decided with no change: the header's text is `rgb(217, 207, 191)` on both routes, a neutral cream that is not gold.
+T72-C is decided with no change: the multiplier text is `rgb(255, 250, 242)` on both routes, a neutral white.
+T72-D is decided with no change: the Close button is the shared gold button (`rgb(43, 23, 0)` text, a gold gradient, a `rgb(107, 69, 16)` border) on both routes, as the shared dialog's buttons are (the same reasoning as U2).
+
 Vision, round seventy-two (after the queue):
-T72-B. The Boost Paytable's table header row: its text colour may be the base's gold. Premise: the header's computed colour on `slotsboost`. Check: the read and a 2x look.
-T72-C. The Boost Paytable's multiplier numbers in the body rows: their colour may be the base's gold. Premise: the computed colour of the `×` cells on `slotsboost`. Check: the read and a 2x look.
-T72-D. The Boost Paytable's close button: its colour may be the base's gold on the copper-tinted dialog. Premise: the close button's computed background on `slotsboost`. Check: the read and a 2x look.
 T72-E. The base Paytable's title and the Boost Paytable's title read at 320 px (the title's size and its copper glow). Premise: whether the title's glow clips at 320 px. Check: a 2x look at 320 px on both routes.
 
 ### Vision (round sixty-eight, 2026-11-30; round sixty-seven is closed. RN (the full guard: its reels check now expects base Gem Rush's 101% payout), RO and RP are done. VB (Boost's big-win crest is copper, `crest-gem-boost.webp`), VC (Boost's coin shower is amber, a CSS filter on the shower's canvas, with no change to `js/fx.js`) and VL (Boost's SPIN glint is copper light, `spin-sheen-boost.webp`) are done. VK (the TOTAL BET rim on Boost) and VM (the crown flare) are decided with no change: the rim is already copper (round fifty-seven, MF), and the crown is gold on both routes, so a copper flare would dull it. VF and VG were already done when checked. Round sixty-eight's queue is T68-A; the rest are Vision.)
