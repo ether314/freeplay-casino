@@ -922,7 +922,7 @@ Queue, in order:
 U1. The sweep's end states look right: under reduced motion the big-win card and the star card show their final state with no flicker. Premise: the card's first frame and its last differ only by the settle. Check: a screenshot at 0 ms and at 1.5 s under reduced motion on `slotsboost`; the two match.
 
 Vision, round seventy-one (after the queue):
-U2. Boost's Auto spins setup dialog: its title and rules may be gold on the copper stage. Premise: a 2x look at the dialog on `slotsboost`, and the title's computed colour. Check: the playtest reads the title's colour on the Boost setup, and the look is written here.
+U2 is decided with no change (2026-11-30, `u2-auto-slotsboost.png`): the Auto spins setup is the shared dialog of `js/games/playmode.js`, used by every machine, so its gold title (a gradient text), its selected chips and its shared `.honest` note stay gold. The Gem Rush parts of Boost (the pills, the stage, the Paytable) are the copper ones, as T69-B decided for the shared return note.
 U3. The Boost star card at 1280 px (its teal crest on the copper stage). Premise: a look. Check: a 2x look at `slotsboost`'s star card at 1280 px.
 U4. The big-win card's TAP TO CONTINUE plate pulses once (`gr-tap-pulse`, a finite animation the sweep does not count). Premise: whether it stops under reduced motion. Check: read its animation name under reduced motion on the card.
 U5. The title plaque's copper ring (RL) at 320 px on the base and on Boost. Premise: whether the ring's border-image renders at 320 px. Check: a 2x look at 320 px on both routes.
