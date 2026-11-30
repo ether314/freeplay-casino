@@ -30,7 +30,7 @@ const VIEWPORTS = [
 ];
 const SYMBOL_FILE = /symbols-3d\/webp\/[a-z]+(?:-(\d+))?\.webp$/;
 const SVG_FILE = /assets\/symbols\/[a-z]+\.svg$/;
-const LANDSCAPE_LIMIT = 'the landscape phone: the reel is 444 device px and its 384 px texture is 0.86 times it. The 384 px PNG renders are the largest source (assets/symbols-3d/*.png), and a 480 px re-render for one orientation was rejected (about 700 KB of copies). Art lane, round one hundred and seventy-seven, item DM.';
+const LANDSCAPE_LIMIT = 'the landscape phone: the reel is 444 device px and its 384 px texture is 0.86 times it, under the 0.9 ratio. A true 444 px render of the same gem, upscaled from the 384 px render in the same environment, measures 43 dB against the lane\'s 39 dB bar (round one hundred and eighty, item EJ), so the sharpness is within the bar and the limit stands as a ratio only.';
 // A soft drum that is known and accepted. Each names its reason; a new soft drum fails the check.
 const KNOWN_LIMITS = {
   'vaultrush@844x390@3x': LANDSCAPE_LIMIT,
