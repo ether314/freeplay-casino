@@ -81,8 +81,11 @@ scene.cycles.samples = 96
 scene.cycles.use_denoising = False
 scene.cycles.max_bounces = 4
 scene.view_settings.view_transform = 'Standard'
-scene.render.resolution_x = 1024
-scene.render.resolution_y = 256
+# the width in pixels: 1024 (the default) or RIBBON_RES, e.g. 1280 for a 3x phone, where the banner is drawn about 1260 device px wide
+# (art lane, round one hundred and seventy-two, item CJ); the same aspect (4 : 1) at either size
+RIBBON_RES = int(os.environ.get('RIBBON_RES', '1024'))
+scene.render.resolution_x = RIBBON_RES
+scene.render.resolution_y = RIBBON_RES // 4
 scene.render.resolution_percentage = 100
 scene.render.film_transparent = True
 scene.render.image_settings.file_format = 'PNG'
