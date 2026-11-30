@@ -38,6 +38,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked:** `tools/playtest/progress-check.cjs` (43 of 43; the cap tests now check that an old cap is dropped, that 500 rounds leave bets open, and that the setter is gone). `tools/playtest/features.cjs` (all pass). `tools/playtest/gem-rush-machine.cjs` (all pass). `tools/playtest/smoke.cjs` on slots, gem3d, dice, blackjack and coinpusher with `SMOKE_STRICT=1`: no page errors.
 - **Not checked:** the settings dialog at 320 px (`tools/ui/audit.cjs` was not run), and a real phone.
 
+## Art lane: the Pick a Box tile shows its boxes
+
+- **The closed boxes** on the Pick a Box lobby tile were almost invisible, so the tile read as one green box in a dark field. They are lighter now, so the six boxes read as a grid to pick from. The same closed cells on the Keno and Pick Three tiles are lighter too. The games' own grids are unchanged.
+- **Checked**: the Pick a Box tile was screenshot at 390 px before and after, and its closed boxes measure about 2.8 to 1 against the tile's background (1.3 to 1 before).
+
 ## Art lane: the lobby hero's picture is bigger
 
 - **The coin, the diamond and the ruby** in the lobby's Welcome card are about 20 percent bigger, on a phone and a desktop. The card's layout is unchanged; the picture was the small part of the card.

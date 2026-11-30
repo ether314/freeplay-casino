@@ -21,3 +21,6 @@
 .kn-tile { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 22px); gap: 5px; padding: 10px; border-radius: 14px; background: rgba(0, 0, 0, 0.35); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45); }
 .kn-t { width: 22px; height: 22px; border-radius: 6px; background: rgba(255, 255, 255, 0.14); }
 .kn-t.on { background: linear-gradient(180deg, #2fe0a0, #0e8a4a); }
+/* the lobby tiles' closed cells (Keno, Pick Three and Pick a Box, the only .art-keno pictures) read as boxes to pick: white at 14 percent was 1.3 to 1
+   against the tile's purple, so the grid vanished and only the open cell showed (art lane, round one hundred and ten, V110-A band 18). The game's own grid keeps 14 percent. */
+.art-keno .kn-t:not(.on) { background: rgba(255, 255, 255, 0.34); }
