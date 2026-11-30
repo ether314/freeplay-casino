@@ -1,6 +1,7 @@
 // Gem Rush's reduced-motion sweep (art lane, round-seventy item T70-B): with the system's reduced motion on, no Gem Rush animation may keep
 // running, in the idle machine or in a forced big win (the big-win, winning and star-win classes on the cabinet). It lists the running
-// animations by name, so a missed rule is named. Runs the flat machine and Gem Rush Boost, at 390 px. Exit 0 when none runs.
+// animations by name, so a missed rule is named. The states: idle, a forced big win, the open Paytable and the big-win card. Runs the
+// flat machine, Gem Rush Boost and the 3D machine, at 390 px. Exit 0 when none runs.
 //
 // Usage: node tools/playtest/gem-rush-reduced-sweep.cjs   (from the repo root; needs Playwright with Chromium; about a minute)
 const http = require('http');
@@ -20,7 +21,8 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 });
 
-const RUNNING = `(() => document.getAnimations().filter((a) => a.playState === 'running' && /^(gr-|bulbs|idleglow|shimmer)/.test(a.animationName || '')).map((a) => {
+// a running animation counts when its name is a Gem Rush one, or when it loops (infinite) inside the stage, the big-win card or a dialog
+const RUNNING = `(() => document.getAnimations().filter((a) => a.playState === 'running' && (/^(gr-|bulbs|idleglow|shimmer|bw-)/.test(a.animationName || '') || (a.effect && a.effect.getComputedTiming().iterations === Infinity && a.effect.target && a.effect.target.closest && a.effect.target.closest('.stage, .bw, .modal')))).map((a) => {
   const el = a.effect && a.effect.target;
   const where = el ? (el.className && el.className.baseVal === undefined ? String(el.className) : el.tagName).toString().slice(0, 40) : 'none';
   return a.animationName + (a.effect && a.effect.pseudoElement ? a.effect.pseudoElement : '') + ' on ' + where;
@@ -33,7 +35,7 @@ server.listen(0, '127.0.0.1', async () => {
   try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
     const page = await ctx.newPage();
-    for (const route of ['slots', 'slotsboost']) {
+    for (const route of ['slots', 'slotsboost', 'gem3d']) {
       await page.goto(base + '#/' + route, { waitUntil: 'load' });
       await page.waitForSelector('.stage.machine-gem-rush .btn-spin', { timeout: 20000 });
       await page.waitForTimeout(2000);
@@ -41,7 +43,23 @@ server.listen(0, '127.0.0.1', async () => {
       await page.evaluate(() => { const c = document.querySelector('.stage.machine-gem-rush .cabinet'); c.classList.add('big-win', 'winning', 'star-win'); });
       await page.waitForTimeout(1500);
       const win = await page.evaluate(RUNNING);
-      for (const [state, list] of [['idle', idle], ['a forced big win', win]]) {
+      // the open Paytable, then the big-win card (appended to the body, as slots.js appends it)
+      await page.evaluate(() => { [...document.querySelectorAll('button, a')].find((b) => b.textContent.trim() === 'Paytable')?.click(); });
+      await page.waitForSelector('.modal .paytable.gem-paytable', { timeout: 8000 });
+      await page.waitForTimeout(1500);
+      const paytable = await page.evaluate(RUNNING);
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(400);
+      await page.evaluate(() => {
+        document.querySelectorAll('.bw').forEach((x) => x.remove());
+        const el = document.createElement('div');
+        el.className = 'bw gem-tier';
+        el.innerHTML = '<div class="bw-rays"></div><div class="bw-glow"></div><div class="bw-inner"><div class="bw-title">MEGA WIN</div><div class="bw-amount">₿80.00</div></div>';
+        document.body.append(el);
+      });
+      await page.waitForTimeout(1200);
+      const banner = await page.evaluate(RUNNING);
+      for (const [state, list] of [['idle', idle], ['a forced big win', win], ['the open Paytable', paytable], ['the big-win card', banner]]) {
         const ok = list.length === 0;
         if (!ok) bad++;
         console.log(`${ok ? 'ok  ' : 'FAIL'} ${route} in ${state} under reduced motion: ${list.length} running${list.length ? ' (' + list.slice(0, 8).join('; ') + ')' : ''}`);

@@ -908,12 +908,15 @@ Decided 2026-11-30, round sixty-nine's last four items:
 - T70-A (the SPIN's top highlight reads cold): decided with no change. The highlight is a pixel rim in the picture (`spin-gem.png`), and its near-white pixels average (255, 252, 207) on the Boost picture: a cream, not a cold white. The grey look is the rim's falloff.
 - T70-B (no Gem Rush animation runs under reduced motion): done. `tools/playtest/gem-rush-reduced-sweep.cjs` (new, committed) lists every running Gem Rush animation, idle and in a forced big win, on the flat and Boost routes at 390 px. None runs; the check exits 0.
 
+T70-C is done: the sweep now covers the open Paytable and the big-win card on both routes. A control with reduced motion off lists 8 to 14 running animations per state, so the zero result is a real pass.
+T70-D is done: the 3D Gem Rush (`#/gem3d`) joins the sweep, and all twelve states pass (exit 0).
+
 Queue, in order:
-T70-C. The sweep's next surfaces: the big-win banner (`.bw`) and the open Paytable under reduced motion. Premise: a looping animation in either. Check: extend `tools/playtest/gem-rush-reduced-sweep.cjs` to open the banner and the Paytable, and exit 0.
+T70-E. The lobby tile's shimmer under reduced motion (`.art.art-boost img[src*="tile-gem-rush"]`, `gr-tile-shimmer-boost`, with its `!important` filter). Premise: whether the tile's shimmer stops. Check: the tile's computed animation name under `reducedMotion: 'reduce'` on the lobby, in a new lobby section of the sweep or beside it, and exit 0.
 
 Vision, round seventy (after the queue):
-T70-D. The 3D Gem Rush (`#/gem3d`) is not in the reduced-motion sweep. Premise: whether its drum or its plaque keeps a loop under reduced motion. Check: add the route to the sweep and read the list.
-T70-E. The lobby tile's shimmer under reduced motion (`.art.art-boost img[src*="tile-gem-rush"]`, `gr-tile-shimmer-boost`, with its `!important` filter). Premise: whether the tile's shimmer stops. Check: the tile's computed animation name under `reducedMotion: 'reduce'` on the lobby.
+T70-F. The star win's card (`.bw.star-card`) under reduced motion: its teal crest and rays. Premise: whether any star-card animation loops. Check: add a star card to the sweep's banner state and read the list.
+T70-G. The Auto spins setup dialog under reduced motion (`.modal.pm-modal`): premise: whether its setup loops. Check: open Auto spins in the sweep and read the list on both routes.
 
 ### Vision (round sixty-eight, 2026-11-30; round sixty-seven is closed. RN (the full guard: its reels check now expects base Gem Rush's 101% payout), RO and RP are done. VB (Boost's big-win crest is copper, `crest-gem-boost.webp`), VC (Boost's coin shower is amber, a CSS filter on the shower's canvas, with no change to `js/fx.js`) and VL (Boost's SPIN glint is copper light, `spin-sheen-boost.webp`) are done. VK (the TOTAL BET rim on Boost) and VM (the crown flare) are decided with no change: the rim is already copper (round fifty-seven, MF), and the crown is gold on both routes, so a copper flare would dull it. VF and VG were already done when checked. Round sixty-eight's queue is T68-A; the rest are Vision.)
 Queue, in order (all four decided below, with no change):
