@@ -1013,6 +1013,8 @@ Where the weight is now, for the next pass (no queue item yet):
 
 The queue is empty. The next pass takes one of these with its check first, or the Vision list.
 
+T83-A (the HD reel sprites, lossy or not) is decided with no change (2026-11-30). The HD route's symbols are full-size 384 px sprites of 35 to 68 KB each (`assets/symbols-3d/webp/*.webp`). A lossy re-encode of the amethyst saves 44 to 49 KB, but over its visible pixels (alpha above 200) it differs from the lossless source by a mean of 4.7 to 5.0 levels, a 99th percentile of 37, and peaks above 120 (quality 90 and 95). That is far beyond the limits the flat pictures passed, and it matches round forty-two's decision that lossy gems soften their facets. The sprites stay lossless.
+
 Vision, round seventy-three (after the queue):
 T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
 T73-D. The auto pill's ring during a run, under reduced motion: the pill looks idle, and the SPIN carries the state (T73-A). Premise: whether the pill needs a static cue too. Check: a 2x look at the pill with a run on and reduced motion.
