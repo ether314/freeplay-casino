@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby's dice are smaller pictures on 3x screens
+
+- **The change**: on a 3x screen the lobby's dice draw from 288-pixel copies (6.2 to 7.1 KB) instead of the 384-pixel ones (8.4 to 9.7 KB). 1x and 2x screens are unchanged.
+- **The effect**: the dice are drawn 258 to 327 pixels there, so the copy reads 0.88 to 1.12 times that, against 1.17 to 1.49 times before. Each die is 2 to 2.5 KB lighter.
+- **Checked**: `tools/assets/die-288.py` measures each copy at 258 and 327 pixels against its PNG render (41 to 42 dB). The lobby probe on six 3x screens reads the copy each one fetches.
+- **Not checked**: how the dice look on a real 3x screen.
+
 ## Art lane: the Hold and Win coin is a smaller picture on the narrowest 3x phones
 
 - **The change**: on a 3x screen 360 pixels wide or less, the Hold and Win coin draws from the 144-pixel face (6.0 KB) instead of the 192-pixel one (8.1 KB). The 390-pixel phone and the wider screens are unchanged.

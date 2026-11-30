@@ -43,7 +43,7 @@ export const artBlackjack = () => h('div', { class: 'art art-bj' }, h('div', { c
 // Art lane, 2026-11-29: this replaced the flat SVG die with its pips drawn in code.
 // the dice are drawn at 186 to 327 device px at 3x and about 190 at 2x: the 192 px copy serves 2x, the 384 px copy 3x (round one hundred and fifty, PM).
 // The 1x candidate (src) is the 128 px copy: a 1x lobby draws a die at 86 to 109 device px (art lane, round 187, item JO; tools/assets/die-128.py).
-const die = (cls, face) => h('img', { class: 'die ' + cls, src: `assets/dice/die-${face}-128.webp`, srcset: `assets/dice/die-${face}-192.webp 2x, assets/dice/die-${face}.webp 3x`, alt: '', 'aria-hidden': 'true', draggable: 'false', loading: 'lazy' });
+const die = (cls, face) => h('img', { class: 'die ' + cls, src: `assets/dice/die-${face}-128.webp`, srcset: `assets/dice/die-${face}-192.webp 2x, assets/dice/die-${face}-288.webp 3x`, alt: '', 'aria-hidden': 'true', draggable: 'false', loading: 'lazy' });
 export const artDice = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 5), die('r', 3));
 // one die, for Dice Climb: the game rolls one six-sided die each time (art lane, 2026-11-24; the two-die tile was the wrong picture)
 export const artOneDie = () => h('div', { class: 'art art-dice art-one' }, h('div', { class: 'art-rays' }), die('c', 4));
