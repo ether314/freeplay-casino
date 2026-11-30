@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby's crown, coin, ruby and emerald symbols are sharp on 1x screens
+
+- **The change**: on a 1x desktop or tablet, the lobby's crown, coin, ruby and emerald symbols draw from a 192-pixel copy instead of the 144-pixel one. Their 2x and 3x copies are unchanged, and so are diamond and seven, which were sharp enough at 144 pixels.
+- **The effect**: the four symbols were drawn at 107 to 129 pixels from 144-pixel copies that measured 33 to 37 dB against the source (the bar is 39 dB). They now measure 47 to 51 dB. A 1x desktop lobby fetches about 31 KiB more pictures after a scroll (368 KiB to 398 KiB). On a screen without WebGL, the flat hero's crown and coin also take the 192-pixel copies.
+- **Checked**: `tools/assets/sym-1x-psnr.py` passes for all six symbols, and `tools/playtest/lobby-symbols.cjs` passes its 92 readings with the 2x and 3x copies unchanged.
+- **Not checked**: how the tiles look on a real 1x screen.
+
 ## Art lane: the lobby's dice on 1x screens are smaller pictures
 
 - **The change**: on a 1x desktop or tablet, the lobby's dice draw from a 128-pixel copy (3.8 to 4.4 KB) instead of the 192-pixel one (5.1 to 5.9 KB). Phones at 2x and 3x are unchanged.
