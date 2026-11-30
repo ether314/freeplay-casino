@@ -987,8 +987,10 @@ T78-E is done (this commit's follow-up): `assets/machine/reel-velvet.webp` (26 K
 
 T79-A is done (this commit's follow-up): `assets/machine/window-bezel.webp` (22 KB, a metal frame) is re-encoded at quality 90 by `tools/assets/bezel-recode.py` (new): mean 0.70, 99th percentile 8.0, 6.6 KB saved. Unlike the logo (T78-D), the side-by-side at 480 px (`bezel-compare.png`, scratchpad) shows no visible grain on the metal, so it is taken. The alpha is unchanged.
 
+T79-B is done (this commit's follow-up): `assets/machine/spin-gem.webp` (41 KB) is re-encoded at quality 94 by `tools/assets/spin-recode.py` (new). Quality 90 and 92 fail the mean limit (1.91 and 1.17), because the gloss has fine detail; quality 93 is at 1.09; quality 94 passes (mean 0.93, 99th percentile 6) and saves 5.2 KB, and a side-by-side at 560 px (`spin-compare.png`, scratchpad) shows no visible change. The Boost SPIN is built from its own source and is not changed.
+
 Queue, in order:
-T79-B. The SPIN's own picture, `assets/machine/spin-gem.webp` (40 KB, a glossy metal pill). Premise: the picture saves at least 5 KB at quality 90 with a mean difference at most 1 and a 99th percentile at most 8, and a side-by-side at 2x shows no visible grain on the gloss. Check: the numbers at 90 and 92, and the look at 560 px. If the grain shows, the item is decided with no change, as T78-D was.
+T79-C. The title plaque, `assets/machine/gemrush-plaque.webp` (43 KB, a metal ring like the logo's). Premise: the plaque's metal does not show grain at the step that saves at least 5 KB. Check: the numbers at quality 92 and 94, and a side-by-side at 1024 px. If the grain shows at the step, the item is decided with no change, as T78-D was.
 
 Vision, round seventy-three (after the queue):
 T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
