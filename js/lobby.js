@@ -13,10 +13,10 @@ const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbol
 // but one size for every use means a sprite is fetched once, where two sizes fetched both files), the 384 px one to 3x phones
 // On a 1x screen these four draw at 107 to 129 device px, and their 144 px copies measure 33 to 37 dB against the source (the bar is 39 dB).
 // Their 192 px copies measure 48 to 52 dB, so at 1x they take the 192 px copy (art lane, round 189, item KO; tools/assets/sym-1x-psnr.py).
-// Their 2x and 3x candidates are the copies they had before. Diamond and seven measure 40 dB or more at 144 px, so they keep the srcset.
+// Their 1x candidate is a 128 px copy (round 201, item HV: 1.10 to 1.35 times on every 1x lobby screen, 95 to 116 device px); their 2x and 3x candidates are the copies they had before. Diamond and seven measure 40 dB or more at 144 px, so they keep the srcset.
 const SHARP_AT_1X = new Set(['crown', 'coin', 'ruby', 'emerald']);
 const sym3 = (n, cls = '', sizes = '130px') => SHARP_AT_1X.has(n)
-  ? h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}-192.webp`, srcset: `assets/symbols-3d/webp/${n}-288.webp 2x, assets/symbols-3d/webp/${n}.webp 3x`, alt: '', loading: 'lazy', draggable: 'false' })
+  ? h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}-128.webp`, srcset: `assets/symbols-3d/webp/${n}-128.webp 1x, assets/symbols-3d/webp/${n}-288.webp 2x, assets/symbols-3d/webp/${n}.webp 3x`, alt: '', loading: 'lazy', draggable: 'false' })
   : h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
 // The flat hero's sprite gems are the fallback for a device that does not run the 3D hero. A device that will (WebGL and enough memory) hides
 // them once the 3D hero starts (scene.css, `.hero-card.has3d .hero-gems`), so it does not download them at all (art lane, round 186, item JK:
