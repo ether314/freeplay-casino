@@ -3,11 +3,11 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
-## Art lane: the play dice's faces are smaller on 2x phones
+## Art lane: the play dice's faces are smaller pictures
 
-- **The change**: on phones at 2x, the rolled dice faces on the dice screen are drawn from 256-pixel pictures (about 5 KB each) instead of 384-pixel ones (about 8 KB each). Phones at 3x and larger screens are unchanged.
-- **The effect**: about 15 KB less per dice page on those phones. Each face is drawn at 1.16 times its size instead of 1.75 times.
-- **Checked**: at the faces' drawn size the 256-pixel set measures 41 dB or more (the bar is 39 dB). `tools/playtest/play-dice.cjs` passes its four readings.
+- **The change**: the rolled dice faces on the Chuck-a-Luck table draw from a smaller picture for their box: 192 pixels on phones (at 2x and 3x) and on a 1x desktop, 256 pixels on a 2x desktop or tablet. Before, every face was a 384-pixel picture.
+- **The effect**: a dice page downloads 26 to 31 KB of faces, where it downloaded 46 KB. Each face is drawn at 1.1 to 1.6 times its box (before: 1.75 to 2.1 times).
+- **Checked**: at each box's device size the copies measure 40.8 dB or more at 180 pixels and 43 dB at 110 and 120 pixels (the bar is 39 dB). `tools/playtest/play-dice.cjs` passes its fifteen readings on five screens.
 - **Not checked**: how the faces look on a real phone.
 
 ## Art lane: the big-win ribbon is a smaller picture on 2x phones

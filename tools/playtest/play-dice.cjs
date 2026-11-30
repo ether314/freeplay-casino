@@ -1,4 +1,4 @@
-// The play dice's faces (art lane, round 184, item HK). js/dice-faces.js swaps each rolled `.ck-die` box for its face picture: the 256 px
+// The play dice's faces on the Chuck-a-Luck boxes (art lane, round 184, item HK; round 185, item IJ). js/dice-faces.js swaps each rolled `.ck-die` box for its face picture: the 256 px
 // copy (face-N-256.webp) on a phone at 2x, the 384 px file otherwise. The check injects two boxes with glyphs on the dice route (as a roll
 // sets them), lets the page swap them, and reads each face's file and its drawn device size. A face under 0.9 times is soft and fails; over
 // 1.5 times is reported (bytes only). Before HK the 2x phone drew the 384 px face at 1.75 times.
@@ -14,7 +14,7 @@ try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = requ
 const ROOT = path.resolve(__dirname, '..', '..');
 const SOFT = 0.9;
 const OVER = 1.5;
-const SCREENS = [['320 by 568 at 2x', 320, 568, 2], ['390 by 844 at 3x', 390, 844, 3]];
+const SCREENS = [['320 by 568 at 2x', 320, 568, 2], ['390 by 844 at 3x', 390, 844, 3], ['768 by 1024 at 2x', 768, 1024, 2], ['1280 by 800 at 2x', 1280, 800, 2], ['1280 by 800 at 1x', 1280, 800, 1]];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 
 const server = http.createServer((req, res) => {
@@ -32,10 +32,10 @@ server.listen(0, '127.0.0.1', async () => {
     const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dpr });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    await page.goto(`${base}#/dice`, { waitUntil: 'load' });
+    await page.goto(`${base}#/chuckaluck`, { waitUntil: 'load' });
     await page.waitForTimeout(2500);
-    // two boxes with the glyphs a roll sets (faces 2 and 5), as the watcher in js/dice-faces.js swaps them
-    await page.evaluate(() => { const host = document.querySelector('.stage') || document.body; for (const f of [2, 5]) { const d = document.createElement('div'); d.className = 'ck-die'; d.textContent = String.fromCodePoint(0x2680 + f - 1); host.appendChild(d); } });
+    // the first two of the game's own dice boxes get the glyphs a roll sets (faces 2 and 5); the watcher in js/dice-faces.js swaps them
+    await page.evaluate(() => { const boxes = [...document.querySelectorAll('.ck-dice .ck-die')].slice(0, 2); [2, 5].forEach((f, i) => { if (boxes[i]) boxes[i].textContent = String.fromCodePoint(0x2680 + f - 1); }); });
     await page.waitForTimeout(1200);
     const faces = await page.evaluate(async () => {
       const dpr = window.devicePixelRatio || 1;

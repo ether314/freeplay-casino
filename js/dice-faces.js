@@ -17,17 +17,22 @@ export function faceOf(text) {
 // The first face on a page starts the other five downloading, so a roll shows its face at once. Without this, each face's first
 // roll left its box blank for the picture's round trip: about 0.6 s a face on Fast 3G, measured by tools/playtest/dice-blank.cjs
 // (round one hundred and forty-five, RD). Six small files, once per page, and only on pages that show dice.
-// A phone at 2x draws a face about 220 device px wide: the 256 px copies (face-N-256.webp, tools/assets/dice-face-256.py, art lane round 184,
-// item HK) are 41 dB or more at that size and about 40 percent smaller than the 384 px files. Other screens keep the 384 px files.
-const faceUrl = (n) => {
-  const small = window.matchMedia('(max-width: 480px) and (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx)').matches;
-  return `assets/dice/face-${n}${small ? '-256' : ''}.webp`;
+// The copy for a die box, by the box's own device width (art lane, round 185, item IJ). The Chuck-a-Luck box is 60 CSS px on a phone (120
+// device px at 2x, 180 at 3x) and 110 on a desktop or tablet (220 at 2x, 110 at 1x). 192 px serves the 3x phone (face-N-192.webp,
+// tools/assets/dice-face-sizes.py, 40.8 dB at 180 px); 256 px serves the rest up to 260 device px (face-N-256.webp, tools/assets/dice-face-256.py,
+// 43 dB at 110 and 120 px); 384 px above that. A box not yet laid out gets 384, the largest, which is never soft.
+const copyFor = (el) => {
+  const w = el && el.getBoundingClientRect ? el.getBoundingClientRect().width : 0;
+  if (!w) return 384;
+  const d = w * (window.devicePixelRatio || 1);
+  return d <= 200 ? 192 : d <= 260 ? 256 : 384;
 };
+const faceUrl = (n, px) => `assets/dice/face-${n}${px === 384 ? '' : '-' + px}.webp`;
 let facesPreloaded = false;
-function preloadFaces() {
+function preloadFaces(px) {
   if (facesPreloaded) return;
   facesPreloaded = true;
-  for (let n = 1; n <= 6; n++) new Image().src = faceUrl(n);
+  for (let n = 1; n <= 6; n++) new Image().src = faceUrl(n, px);
 }
 
 // Swaps one .ck-die box to show its die face. Idempotent: a box that already shows the right face is left alone.
@@ -35,10 +40,11 @@ function swap(el) {
   const face = faceOf(el.textContent.trim());
   if (!face) return;
   if (el.dataset.face === String(face) && el.firstElementChild && el.firstElementChild.tagName === 'IMG') return;
-  preloadFaces();
+  const px = copyFor(el);
+  preloadFaces(px);
   const img = document.createElement('img');
   img.className = 'die-face';
-  img.src = faceUrl(face);
+  img.src = faceUrl(face, px);
   img.alt = '';
   img.draggable = false;
   el.dataset.face = String(face);
