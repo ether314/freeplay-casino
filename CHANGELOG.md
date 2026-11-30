@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush labels stay at 11 px on a short desktop screen
+
+- **The cause**: the Gem Rush machines' zoom on a short desktop screen also shrank their labels: BALANCE, WIN and TOTAL BET drew at 7.2 to 7.7 px at 720 and 800 px high, the Turbo and Auto spins labels at 9.1 to 9.8 px, and the reel line at 9.8 px.
+- **The change**: the labels are set larger inside the same zoom bands, so they draw at 11 px: 13.8 px at 0.8, 15.8 px at 0.7 and 17 px at 0.65 (for the reel line, the 3D machine's bare cabinet is matched too). The label boxes keep their places.
+- **Checked**: `tools/ui/small-text.cjs` at 1280 by 720 and 800 px now finds no label on the Gem Rush routes under 11 px, and `tools/playtest/gem-rush-short-desktop.cjs` passes at all five sizes (the SPIN still in view).
+- **Not changed**: the phone, and the taller desktop windows.
+
 ## Art lane: the Pretty Girls and Sin screens' labels stay at 11 px on a short desktop screen
 
 - **The cause**: the zoom that brings the SPIN into view on a short desktop screen also shrank the labels. On the Pretty Girls and Sin screens BALANCE, WIN and TOTAL BET drew at 7.7 to 8.8 px, and Turbo and Auto spins at 9.8 to 11.2 px.
