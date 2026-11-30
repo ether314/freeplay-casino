@@ -1167,6 +1167,13 @@ Round one hundred and forty-one (2026-11-30): the portrait tablet, the rest of t
 - NE (DECIDED 2026-11-30, measured, no change): `tools/playtest/tile-art.cjs --width=768`: 0 findings on 280 tiles.
 - Round one hundred and forty-one is closed: NA to NE are decided. The queue is empty.
 
+Round one hundred and forty-two (2026-11-30): the first-load weight and the assets' bytes. Four items, each measured:
+- OA (DECIDED 2026-11-30, measured, no change): the cold first load at 390 px (`weight.cjs`, the ten art-touched routes and the lobby): all within budget. The heaviest is Gem Rush HD at 1,419 KB (budget 1,600), the lobby at 1,041 KB (budget 1,120), Vault Rush at 1,172 KB (budget 1,250), Gem Rush 3D at 957 KB (1,100), the flat Gem Rush at 703 KB (770); the other five are 264 to 302 KB (620).
+- OB (DECIDED 2026-11-30, a saving not taken): the hero's coin (`assets/3d/coin-gold.glb`, 156 KB, no textures; `tools/assets/coin.py`). Its 3,650 vertices split into 2,426 for the gold (the disc and the two rim tori at 80 by 10 segments) and 1,224 for the ₿ emblem. Tori at 48 by 8 would save about 35 KB, roughly 3 percent of the lobby's first load. Not taken: the reeded rim is part of the coin's look, the coin is also imported by `symbols-studio.py`, and a rebuild changes both. Recorded as a candidate for a later pass with a visual check.
+- OC (DECIDED 2026-11-30, premise false, no change): the HD Gem Rush's SPIN picture (`spin-gem-784.webp`, 75 KB). At 390 px and 3x the button draws at 301 by 66 CSS px, which is 903 by 198 device px; the 784 px file is already a little smaller than that, so it is the needed size.
+- OD (DECIDED 2026-11-30, a repo note, no change): `assets/3d/crown.glb` (761 KB), `star.glb` (526 KB) and `bars.glb` (246 KB) are referenced by no code, page or tool, so no route downloads them. They are 1.5 MB of the repo's art files. Kept, since the art lane owns them and their generator is not traced; a later pass can remove them after checking that no Blender script builds from them.
+- Round one hundred and forty-two is closed: OA to OD are decided. The queue is empty.
+
 Whole-lobby smoke (2026-11-30, after this session's zoom, label and hero changes): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` (`smoke-all.txt`, scratchpad): all 281 routes report no errors, with the clicks counted per route. Recorded here as the lane's standing whole-lobby run.
 
 Round one hundred and forty (2026-11-30): the portrait tablet (768 by 1024 px), which no check in the lane had covered. Five items, each measured:
