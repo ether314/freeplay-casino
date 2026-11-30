@@ -82,20 +82,25 @@ server.listen(0, '127.0.0.1', async () => {
     // No coin value may be wider than its coin. A clone of one real coin carries each tier's value at the default bet (₿5.00: the base top
     // is 10 times the bet, the tiers are 20, 50 and 150 times it), so every tier is measured whether or not the board shows it. Values at
     // a higher bet are printed but not failed: at 320 px a 37 px coin cannot show ₿1500.00 or more legibly (art lane, round-sixty-seven RP).
-    const measure = (values) => page.evaluate((list) => {
+    // the coin fit (js/coin-fit.js) runs on the page's own mutations, so each clone waits two frames before its value is read: a read taken
+    // straight after the append would measure the clone before the fit had sized it (and the clone copies a real cell's fitted size, so
+    // that is cleared first)
+    const measure = (values) => page.evaluate(async (list) => {
       const real = document.querySelector('.hw-cell:has(.amt)'); // a cell with a coin (an empty cell has no value)
       if (!real) return [];
-      return list.map(([cls, txt]) => {
+      const out = [];
+      for (const [cls, txt] of list) {
         const cell = real.cloneNode(true);
         cell.className = 'hw-cell ' + cls;
         cell.querySelector('.jp')?.remove();
-        const amt = cell.querySelector('.amt'); amt.textContent = txt;
+        const amt = cell.querySelector('.amt'); amt.textContent = txt; amt.style.fontSize = '';
         real.parentNode.appendChild(cell);
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         const r = document.createRange(); r.selectNodeContents(amt);
-        const out = { text: txt, tier: cls || 'base', text_w: Math.round(r.getBoundingClientRect().width), coin_w: Math.round(cell.querySelector('.hw-coin').getBoundingClientRect().width) };
+        out.push({ text: txt, tier: cls || 'base', text_w: Math.round(r.getBoundingClientRect().width), coin_w: Math.round(cell.querySelector('.hw-coin').getBoundingClientRect().width) });
         cell.remove();
-        return out;
-      });
+      }
+      return out;
     }, values);
     const fit = await measure([['', '₿50.00'], ['jp-mini', '₿100.00'], ['jp-minor', '₿250.00'], ['jp-major', '₿750.00']]);
     const higher = await measure([['jp-mini', '₿1000.00'], ['jp-minor', '₿2500.00'], ['jp-major', '₿1500.00'], ['jp-major', '₿7500.00']]);
