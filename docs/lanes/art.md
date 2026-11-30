@@ -1199,12 +1199,12 @@ Round one hundred and fifty-nine (2026-11-30): the verification that the shared 
 - UD (Vision, deferred): the instanced coin (PV, TZ): done when the coin is next regenerated.
 Round one hundred and fifty-nine is closed: UA and UB pass, UC is attributed to the stale baseline (the owner's re-baseline in REVIEW.md), UD waits for the coin. Round one hundred and sixty is written above.
 Round one hundred and sixty (2026-11-30): the looks the sweeps cannot judge (the 2x Blackjack card, the win heap and the big-win card after this session's copies), and the instanced coin. Items:
-- VB (Vision, STARTED): the Blackjack tile at 1280 by 800 and 2x, read by eye (the 256 px card copy, SZ). Premise to measure: the card reads as sharp as the 330 px copy did. Check: a screenshot of the tile and a read.
+- VB (DONE 2026-11-30, the look holds at 1280 by 800 and 2x): the Blackjack tile read by eye with the 256 px card copy: the two cards' faces, the suit pips, the chip stack and the edges are sharp.
 - VA (Vision): the instanced coin (PV, TZ): one face mesh with two nodes (the second turned 180 degrees about X), written with `tools/assets/quantize-glb.py`'s writer. Premise: about 16 KB less raw, and the frozen hero (`hero-static.cjs`) at 40 dB or more against the current coin. Check: the bytes and the hero's PSNR.
 - VC (Vision): the big-win card at 1280 by 800 and 2x and at 390 by 844 and 3x, forced by a big win (`tools/playtest/forcewin.cjs` or the machine check's win), read by eye: the crest (384 original), the ribbon (1024), the coin heap (the 140 and 72 copies). Premise: the heap and the crest read clean. Check: screenshots and a read.
 - VD (Vision): the Hold and Win board's base coin at 1x and 2x, read by eye (the static probe: the 128 and 192 copies, SZ and OZ). Premise: sharp at both. Check: the probe's screenshot and a read.
 - VE (Vision): the copies summary at the top of this file (QH) against the files on disk after round one hundred and sixty: every name in it exists and the rule named is in `css/scene.css`, `css/app.css`, `js/lobby.js`, `js/games/slots.js` or `js/games/gem3d.js`. Check: a script that greps each name.
-Started now: VB, measured first (the Blackjack tile at 2x).
+Started now: VC, read by eye (the big-win card at 1280 by 800 and 2x, and at 390 by 844 and 3x, forced by a win).
 
 
 Round one hundred and fifty-eight (2026-11-30): the copies for the 2x screens that the 1x work left open. Items:
