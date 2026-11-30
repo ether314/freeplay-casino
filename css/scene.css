@@ -322,6 +322,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .machine-gem-rush .btn-spin { overflow: hidden; }
 .machine-gem-rush .btn-spin::after { content: ''; position: absolute; top: -30%; bottom: -30%; left: -45%; width: 42%; background: url('../assets/machine/spin-sheen.webp') center / 100% 100% no-repeat; transform: rotate(18deg); filter: blur(2px); mix-blend-mode: screen; opacity: 0.6; pointer-events: none; z-index: 2; animation: gr-spin-sheen 5s ease-in-out infinite; }
 @keyframes gr-spin-sheen { 0%, 55% { left: -45%; } 100% { left: 120%; } }
+/* Boost's SPIN glint is copper light, not white: the same glint tinted by tools/assets/gemrush-boost-sheen.py (art lane, round-sixty-seven item VL) */
+.stage.machine-gem-rush.boost .btn-spin::after { background-image: url('../assets/machine/spin-sheen-boost.webp'); }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .btn-spin::after { display: none; } }
 /* during an auto run the SPIN sheen crosses slower (9 s, not 5 s), so the button reads calmer (art lane, round-three item F) */
 .stage.machine-gem-rush .cabinet.auto-on .btn-spin::after { animation-duration: 9s; }

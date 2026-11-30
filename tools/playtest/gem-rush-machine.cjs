@@ -1691,6 +1691,9 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!plaqueRL && plaqueRL.includes('gemrush-plaque-boost'), `Gem Rush Boost's title plaque ring is copper (border-image ${String(plaqueRL).slice(-50)})`);
     const spinYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinYD && spinYD.includes('spin-gem-boost.webp'), `Gem Rush Boost's SPIN is copper (background ${spinYD})`);
+    // VL (round-sixty-seven item VL): the SPIN's sweeping glint is copper light on Boost, the base keeps the white one
+    const sheenVL = await page.evaluate(() => getComputedStyle(document.querySelector('.stage.machine-gem-rush.boost .btn-spin'), '::after').backgroundImage);
+    check(sheenVL.includes('spin-sheen-boost.webp'), `Gem Rush Boost's SPIN glint is copper light (background ${sheenVL.slice(-50)})`);
     await page.goto(base + '#/slots', { waitUntil: 'load' });
     await page.reload({ waitUntil: 'load' });
     await page.waitForSelector('.machine-gem-rush .btn-spin', { timeout: 15000 });
