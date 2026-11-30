@@ -899,7 +899,9 @@ T68-G. The Turbo pill's on state on Boost (`.pm-turbo[aria-pressed="true"]`): pr
 T68-H. The TOTAL BET value (₿5.00) is gold on Boost: premise: whether it reads against the copper bet disc. Check: `node tools/ui/audit.cjs contrast --ids slotsboost` clean at 390 px, and a 2x look at the cell.
 T68-I. The Boost Paytable's footer note (the muted line under the table): premise: whether its contrast falls under 4.5:1 on the copper-tinted dialog. Check: `node tools/ui/audit.cjs contrast --ids slotsboost` reports nothing for the dialog, and the note's computed colour is read.
 
-Next: T68-E, the first Vision item, moved into the queue with its check when it starts.
+T68-E is done (719a3485, shipped with this note). Its premise named a star row, but the Paytable's table has eight rows and no star row: the star pays are a note under a gold rule (`.modal .paytable.gem-paytable > p:nth-of-type(2)`, css/scene.css line 730). On Boost that gold rule read gold beside the copper title, top row and halo, so the Boost dialog now takes a copper rule, `#ff9650`, through `.modal:has(.paytable.gem-paytable.gem-boost)`. The star's teal text is unchanged. Check: section 14 reads the rule on the Boost dialog, exit 0 with all checks passing.
+
+Next: T68-F, the big-win banner's rays, premise first. If the rays are off-palette, the fix needs a games-lane hook, which is cross-lane and logged when it is made.
 
 ### Vision (round sixty-seven, 2026-11-29; round sixty-six is closed: RK (the stage crystals) is decided with no change (the crystals are gems), RL (the copper plaque ring) is done, and RM (the tile's ring picture) is decided with no change (the CSS hue turn already gives the copper ring; a picture would need a lobby.js hook and a masked crown). The queue is the standing items the notes list for every run, which were not done yet: the full asset guard on the shipped commit, the newest-game tile review, and the Hold & Win board at 320 px.)
 Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not visible.

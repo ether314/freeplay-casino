@@ -38,6 +38,10 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked:** `tools/playtest/progress-check.cjs` (43 of 43; the cap tests now check that an old cap is dropped, that 500 rounds leave bets open, and that the setter is gone). `tools/playtest/features.cjs` (all pass). `tools/playtest/gem-rush-machine.cjs` (all pass). `tools/playtest/smoke.cjs` on slots, gem3d, dice, blackjack and coinpusher with `SMOKE_STRICT=1`: no page errors.
 - **Not checked:** the settings dialog at 320 px (`tools/ui/audit.cjs` was not run), and a real phone.
 
+## Art lane: Gem Rush Boost's Paytable note has a copper rule
+
+- **Note rule**: the rule beside the Paytable's star note is copper on Gem Rush Boost, as its title, top row and halo are. The star's teal text is unchanged, and the base keeps its gold rule.
+
 ## Art lane: Gem Rush Boost's SPIN glint and coin shower are warm
 
 - **SPIN glint**: the glint that sweeps across Boost's SPIN is copper light, not white. The base keeps its white glint.
