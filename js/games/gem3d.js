@@ -37,7 +37,9 @@ const flatImg = (name) => h('img', { src: `assets/symbols/${name}.svg`, alt: LAB
 // runs, and the drum's own copies are not always still cached when the Paytable opens.
 export const spriteIcon = (base, alt) => {
   const css = window.matchMedia('(max-width: 480px)').matches ? 52 : 68;
-  const size = css * (window.devicePixelRatio || 1) > 170 ? 288 : 192;
+  // 192 px serves up to 210 device px (0.9 times at 213): a sideways 3x icon draws 204 device px, where the 192 px copy is 0.94 times and the
+  // 288 px set (288 KiB) was over the paytable's 200 KiB budget (art lane, round 197, item GP)
+  const size = css * (window.devicePixelRatio || 1) > 210 ? 288 : 192;
   return h('img', { class: 'pt-sprite', src: `${base}-${size}.webp`, alt, draggable: 'false' });
 };
 const paytableIcon = (name, sprites) =>

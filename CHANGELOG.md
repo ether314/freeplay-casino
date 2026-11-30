@@ -31,6 +31,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: `tools/assets/coin-spin-640.py` measures every frame at its drawn size: the worst frame measures 40.1 dB (the bar is 39 dB).
 - **Not checked**: how the flight looks on a real 2x screen.
 
+## Art lane: the SPIN button and the paytable icons are sharper or lighter on short and sideways windows
+
+- **The change**: on a 2x window 568 pixels wide and 320 high (a short browser window), the Gem Rush SPIN button draws from its 904-pixel face instead of the 384-pixel one. On a sideways phone at 3x, the paytable icons draw from their 192-pixel set (154 KB) instead of the 288-pixel one (288 KB), which fits the paytable's budget.
+- **The effect**: the SPIN button on that window measured 0.41 times its face (soft) and now 0.97 times. The paytable icons on a sideways 3x phone read 0.94 times their copy, where 288 pixels was 1.41 times: slightly softer icons, a third of the download.
+- **Checked**: `tools/playtest/spin-faces.cjs` passes its 20 faces, and `tools/playtest/paytable-sprites.cjs` passes its 10 paytables within the budget.
+- **Not checked**: how the paytable icons look on a real sideways phone.
+
 ## Art lane: the coin piles are sharper in a short window at 1x
 
 - **The change**: on a 1x window under 500 pixels high, the Gem Rush gold and Boost medium and small coin heaps draw from the 80-pixel copy instead of the 56- and 40-pixel ones (the 1x desktop keeps its copies).
