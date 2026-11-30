@@ -1033,6 +1033,20 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round one hundred and five (2026-11-30): the two Gem Rush routes at the other sizes
+Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
+Round one hundred and four is closed: V103-F shipped as `1d75cad1`, V104-A's Person-only question is in `REVIEW.md` (`b7e27c67`), and V104-B to E are decided with no change, V104-D and E included (the real forced crown win and the Lucky 7's colour).
+
+Vision (round one hundred and five; the queue was empty, so these come from looking at the routes at sizes the earlier rounds did not screenshot, with each premise checked on a screenshot before it starts):
+- V105-A (DECIDED 2026-11-30, no change): the flat route at 1440 × 900 in the 0.8 zoom band (`r100-slots-1440x900.png`, scratchpad). The machine is proportionate: the plaque, the reels, the controls and the crystals sit in balance, and the stage has room above the plaque. The only thing near the edge is the "For adults (18+)" footer, which is page layout (the ui lane's), not art.
+- V105-B (DECIDED 2026-11-30, no change): the 3D route at 390 px (`r100-gem3d-390x844.png`, scratchpad). The drum symbols are bright and read on the dark navy window (the 3D 7s are clearly red with gold), and the rows are cut at the window edges as drums are. The dim flat 7 (V104-E) is a flat-route effect of the purple reel, not a 3D one.
+- V105-C (DECIDED 2026-11-30, no change): the "WILD" caption under the 3D crown at 390 px (`v105c-wild.png`, scratchpad, at three times). It is part of the crown picture, and it reads as WILD at that size. Measured: its darkest strokes are about 8 to 1 against the gold band, which is legible; the Paytable also says the crown is wild.
+- V105-D (candidate): the 3D drum's top and bottom partial rows at 390 px (the cut symbols above and below the window). Premise to measure: whether the cut rows read as drum or as clutter, in a crop at 2 device pixels.
+- V105-E (candidate): the Gem Rush Boost route at 1440 × 900 (zoom 0.8): the copper frame and the copper SPIN at that size. Premise to measure with a screenshot, as V105-A did for the flat route.
+
+Queue, in order:
+- V105-C is decided with no change (above). Next: V105-D (the 3D drum's cut rows at 390 px, a crop at 2 device pixels), premise measured when it starts.
+
 ### Round one hundred and four (2026-11-30): the win glows against the washes
 Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
 Round one hundred and three is closed: V103-D shipped as `f1effe9e` (three wash colours told apart, a games-lane change logged in `cross-lane.md`), and V103-F shipped as `1d75cad1` (the star burst's teal halo); V103-A, B, C and E are decided with no change.
