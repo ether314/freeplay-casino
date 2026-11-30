@@ -31,6 +31,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: `tools/assets/coin-spin-640.py` measures every frame at its drawn size: the worst frame measures 40.1 dB (the bar is 39 dB).
 - **Not checked**: how the flight looks on a real 2x screen.
 
+## Art lane: the small landscape window is sharper at 1x
+
+- **The change**: on a 1x window under 500 pixels high (a short browser window), the Gem Rush SPIN button draws from its 560-pixel face and the five-coin TOTAL BET stack from a 56-pixel copy, and the slot symbols draw from their 192-pixel copies on windows 500 pixels wide and more. The base SPIN face is also rebuilt from its origin, a little sharper, on 2x phones and sideways phones.
+- **The effect**: the SPIN button on that window measured 30.7 dB (the Gem Rush and Boost faces) and now 40.6 and 41.0 dB. The stack measured 36.9 dB and now 39.8 dB, and the symbols 35.6 to 37.4 dB, now 49 to 52 dB. A window that size loads about 12 KB more pictures.
+- **Checked**: `tools/playtest/route-raster-list.cjs` with `SCREENS=land1x` measures each copy at its drawn size (the bar is 39 dB), and `tools/assets/spin-560-origin.py` and `tools/assets/coin-stack-56.py` write their copies only when they pass.
+- **Not checked**: how a short window looks on a real screen.
+
 ## Art lane: the Gem Rush logo is sharper on sideways phones
 
 - **The change**: a phone held sideways at 3x (844 by 390 CSS pixels) draws the Gem Rush logo from a 896-pixel copy (42 KB) instead of the 640-pixel one (27 KB). A phone held upright, and every other screen, is unchanged.

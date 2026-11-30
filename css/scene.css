@@ -347,6 +347,8 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost.webp'); }
 /* the boost face on a 1x screen: the 192 px copy is 42.6 and 40.4 dB at the 97 and 138 device px the button is drawn at, where the 256 px face is 2.6 and 1.9 times them (art lane, round 190, item KS; tools/assets/spin-boost-192.py) */
 @media (max-resolution: 1.49dppx) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-192.webp'); } }
+/* a 1x window under 500 px high (a small landscape window) draws the button about 466 device px wide, where the 192 px faces measure 30.7 dB; the 560 px faces measure 40.6 and 41.1 dB there (art lane, round 194, item FV) */
+@media (max-resolution: 1.49dppx) and (max-height: 500px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-560.webp'); } .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-560.webp'); } }
 /* a 2x tablet portrait (481 to 900 CSS px wide) draws the button about 277 device px wide: the 256 px faces measure 37.2 and 36.5 dB there, the 384 px faces 40.7 and 40.4 dB (art lane, round 192, item EP; tools/assets/spin-384.py). A 2x desktop (1024 CSS px and wider) keeps the 256 px faces */
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 481px) and (max-width: 900px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-384.webp'); } .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-384.webp'); } }
 @media (min-resolution: 2.5dppx) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-904.webp'); } }
@@ -648,6 +650,8 @@ html .hl-calls { margin-top: 12px; }
    The cell's own ::before is free; the amount and the stepper are unchanged. */
 .machine-gem-rush .hud-cell.bet { position: relative; }
 .machine-gem-rush .hud-cell.bet::before { content: ''; position: absolute; left: 2px; top: 2px; width: 30px; height: 30px; background: image-set(url('../assets/machine/coin-stack-40.webp') 1x, url('../assets/machine/coin-stack-96.webp') 2x, url('../assets/machine/coin-stack-128.webp') 3x) center / contain no-repeat; pointer-events: none; }
+/* a 1x window under 500 px high draws the five-coin stack 30 device px wide: the 40 px copy measures 36.9 dB there, the 56 px copy 39.8 dB (art lane, round 194, item FV; tools/assets/coin-stack-56.py) */
+@media (max-resolution: 1.49dppx) and (max-height: 500px) { .machine-gem-rush .hud-cell.bet::before { background-image: url('../assets/machine/coin-stack-56.webp'); } }
 /* The TOTAL BET stack shows one coin on the low bets and three on the middle ones (art lane, round-sixty-one item PV): slots.js sets stack-1 and stack-3 on the cell; the five-coin stack is the default */
 .machine-gem-rush .hud-cell.bet.stack-1::before { background-image: image-set(url('../assets/machine/coin-stack-1-40.webp') 1x, url('../assets/machine/coin-stack-1-80.webp') 2x); }
 .machine-gem-rush .hud-cell.bet.stack-3::before { background-image: image-set(url('../assets/machine/coin-stack-3-40.webp') 1x, url('../assets/machine/coin-stack-3-80.webp') 2x); }
