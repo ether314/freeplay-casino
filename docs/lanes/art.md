@@ -880,6 +880,12 @@ PD. DONE 2026-11-29 (round forty-six), without an asset: the bulb ring is an SVG
 PG. DONE 2026-11-29 (round forty-six): the 3D frame's bulb ring takes the same filter, since the 3D cabinet has the `star-win` class (OM). Section 11 reads it (check passes).
 PE. DECIDED 2026-11-29, covered by EC: the turning stars already glow teal (`.machine-gem-rush .strip img.win[data-sym="star"]` in `css/scene.css`, EC, checked in section 13). A separate faint trail would add a second teal glow to a symbol that already has one, so no change.
 
+### Vision (round sixty-nine, 2026-11-30; round sixty-eight is closed: T68-A to T68-D and T68-F to T68-I are decided with no change, and T68-E is done (719a3485). Round sixty-nine's queue is empty; its items are premise-first Vision entries, written below.)
+Decided, round sixty-nine, premise first:
+- T69-A (the landing dust): no change. The dust is cream on both routes (`rgba(255, 240, 200, 0.35)`, `css/scene.css` line 673), a neutral warm white, not gold or cold.
+- T69-B (the auto-spin summary's gold rule): no change. The rule is the shared `.honest` gold of `css/app.css` line 91, which every game uses.
+Next: round sixty-nine's queue is empty. Its first item comes from the base Gem Rush surfaces (not Boost), premise first, and is moved into the queue with its check when it starts.
+
 ### Vision (round sixty-eight, 2026-11-30; round sixty-seven is closed. RN (the full guard: its reels check now expects base Gem Rush's 101% payout), RO and RP are done. VB (Boost's big-win crest is copper, `crest-gem-boost.webp`), VC (Boost's coin shower is amber, a CSS filter on the shower's canvas, with no change to `js/fx.js`) and VL (Boost's SPIN glint is copper light, `spin-sheen-boost.webp`) are done. VK (the TOTAL BET rim on Boost) and VM (the crown flare) are decided with no change: the rim is already copper (round fifty-seven, MF), and the crown is gold on both routes, so a copper flare would dull it. VF and VG were already done when checked. Round sixty-eight's queue is T68-A; the rest are Vision.)
 Queue, in order (all four decided below, with no change):
 T68-A. Queue: the SPIN's pressed state on Boost. Premise to check first: whether a pressed Boost SPIN shows its copper picture, or the base's gold pressed state shows through. Check: section 14 of `tools/playtest/gem-rush-machine.cjs` holds the mouse on `.stage.machine-gem-rush.boost .btn-spin` and reads its background, plus a 2x look at the pressed SPIN. The outcome is written here.
@@ -901,7 +907,11 @@ T68-I. The Boost Paytable's footer note (the muted line under the table): premis
 
 T68-E is done (719a3485, shipped with this note). Its premise named a star row, but the Paytable's table has eight rows and no star row: the star pays are a note under a gold rule (`.modal .paytable.gem-paytable > p:nth-of-type(2)`, css/scene.css line 730). On Boost that gold rule read gold beside the copper title, top row and halo, so the Boost dialog now takes a copper rule, `#ff9650`, through `.modal:has(.paytable.gem-paytable.gem-boost)`. The star's teal text is unchanged. Check: section 14 reads the rule on the Boost dialog, exit 0 with all checks passing.
 
-Next: T68-F, the big-win banner's rays, premise first. If the rays are off-palette, the fix needs a games-lane hook, which is cross-lane and logged when it is made.
+Decided 2026-11-30, round sixty-eight's last four items, premise first:
+- T68-F: no change. The big-win banner's rays carry the symbol's colour (`WIN_WASH` in `js/games/slots.js`), a per-symbol identity that the routes share. A crown win's rays are violet on both routes, as the base's crown wash is, so a copper crown on Boost would change what a crown win means. Checked on screen at 390 px, 2x (`t68f-crown.png`, session scratchpad).
+- T68-G: no change. Turbo's on state on Boost is a brighter copper (`.pm-btn.on`, from `rgb(255, 240, 224)` to `rgb(255, 192, 138)`) against the off copper. The first read set only `aria-pressed`, which is not the game's state (the game sets both, `js/games/playmode.js` lines 82 and 83); the real click reads differ.
+- T68-H: no change. The ₿5.00 value sits on the cell's dark panel, not the copper disc (`vk-slotsboost.png`), and reads clearly.
+- T68-I: no change. The Paytable's footer note (`.honest`, pale gold text on a dark tint) has high contrast. The contrast audit does not open the Paytable, so the note was read by hand. `.honest` is the shared return note of every game (`css/app.css` line 91), so Boost's dialog keeps it.
 
 ### Vision (round sixty-seven, 2026-11-29; round sixty-six is closed: RK (the stage crystals) is decided with no change (the crystals are gems), RL (the copper plaque ring) is done, and RM (the tile's ring picture) is decided with no change (the CSS hue turn already gives the copper ring; a picture would need a lobby.js hook and a masked crown). The queue is the standing items the notes list for every run, which were not done yet: the full asset guard on the shipped commit, the newest-game tile review, and the Hold & Win board at 320 px.)
 Usage this pass (2026-11-29): five-hour figure not visible; weekly figure not visible.
