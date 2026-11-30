@@ -67,6 +67,8 @@ def source_for(rel, screen):
         return "assets/machine/blackjack-card.png", rel
     m = re.match(r"assets/machine/spin-gem(-boost)?(?:-(\d+))?\.webp$", rel)  # the SPIN faces: the 560 and 904 copies come from larger renders
     if m:
+        if m.group(1) and m.group(2) == "904":
+            return None, None  # measured by tools/assets/spin-904-origin.py against its origin (the warmed 960 px render), round 192 item EN
         if m.group(1):
             return "assets/machine/spin-gem-boost-784.webp", rel
         return {"784": "assets/machine/spin-gem-784.png", "904": "assets/machine/spin-gem-960.png"}.get(m.group(2) or "", "assets/machine/spin-gem.png"), rel
