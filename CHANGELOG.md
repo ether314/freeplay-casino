@@ -94,6 +94,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: the reel at 390 by 844 and 3x read by eye (sharp); `tools/playtest/gem3d-result.cjs` passes (a spin pays at 390 px).
 - **Not checked**: the frame rate on an older phone (in `REVIEW.md`, with the rest of the 3D stages).
 
+## Art lane: the lobby's coin is drawn with one face instead of two
+
+- **The change**: the hero's gold coin is stored with its face once and drawn twice (the back is the same face turned over), so the coin file is 75 KB instead of 98 KB.
+- **The effect**: the lobby's hero downloads 23 KB less after the page is idle.
+- **Checked**: the coin's region of the hero at 67.8 dB against the previous coin (the card's border is CSS and moves over time, so the whole-card figure is not the test); `tools/assets/check-hero-orbit.cjs` at 390 and 1280 px: no frame touches a visible edge.
+- **Not checked**: the coin on a real phone.
+
 ## Art lane: the hero's 3D models are smaller
 
 - **The change**: the gold coin and the two gems on the lobby's hero are stored with quantized vertex data (`KHR_mesh_quantization`), so the coin is 97 KB instead of 156 KB and each gem is 7 KB instead of 12 KB. The shapes and the shading are the same.
