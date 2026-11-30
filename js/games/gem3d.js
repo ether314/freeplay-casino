@@ -30,11 +30,16 @@ const circ = (a, b) => {
 const flatImg = (name) => h('img', { src: `assets/symbols/${name}.svg`, alt: LABEL[name] || name, draggable: 'false' });
 // The paytable icon matches the reel: a rendered sprite when the game has one (cfg.sprites), otherwise the flat art.
 // The sprites are the lossless WebP copies (assets/symbols-3d/webp/, from tools/assets/tile-sprites.sh): the same 384 px image at about a third of the bytes of the PNGs, which stay the source.
-// A sprite icon takes the 192 or 288 px copy the drum draws from (art lane, round one hundred and seventy-nine, item DU): the 144 px copies
-// fall under the 39 dB bar at these sizes, and the 384 px file made every paytable open fetch a second set of about 470 KiB. The icon is 52 CSS px
-// on a phone and 68 otherwise, so the browser picks the copy for that width times the density.
-export const spriteIcon = (base, alt) =>
-  h('img', { class: 'pt-sprite', src: `${base}-192.webp`, srcset: `${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`, sizes: '(max-width: 480px) 52px, 68px', alt, draggable: 'false' });
+// A sprite icon takes a 192 or 288 px copy (art lane, round one hundred and seventy-nine, items DU and EG): the 144 px copies fall under the
+// 39 dB bar at these sizes, and the 384 px file made every paytable open fetch a second set of about 470 KiB. The copy is chosen by the icon's
+// drawn size (52 CSS px on a phone, 68 otherwise, times the density): 192 px up to 170 device px (156 on a phone at 3x, 136 on a desktop at 2x),
+// 288 px above that (204 on a desktop at 3x). It is not chosen by the image cache: a srcset with sizes picked different copies on different
+// runs, and the drum's own copies are not always still cached when the Paytable opens.
+export const spriteIcon = (base, alt) => {
+  const css = window.matchMedia('(max-width: 480px)').matches ? 52 : 68;
+  const size = css * (window.devicePixelRatio || 1) > 170 ? 288 : 192;
+  return h('img', { class: 'pt-sprite', src: `${base}-${size}.webp`, alt, draggable: 'false' });
+};
 const paytableIcon = (name, sprites) =>
   sprites?.[name]
     ? spriteIcon(`assets/symbols-3d/webp/${sprites[name]}`, LABEL[name] || name)
