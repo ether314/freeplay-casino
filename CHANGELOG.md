@@ -94,6 +94,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: the reel at 390 by 844 and 3x read by eye (sharp); `tools/playtest/gem3d-result.cjs` passes (a spin pays at 390 px).
 - **Not checked**: the frame rate on an older phone (in `REVIEW.md`, with the rest of the 3D stages).
 
+## Art lane: the WIN counter's coin heap is sharp on 3x phones
+
+- **The change**: on a phone at 3x pixels, a big win's coin heap is drawn from a copy at its own size, not from the 2x copy that was drawn soft. The new copies are lossless and 3 to 11 KB each, and only a 3x phone's big win fetches one.
+- **Checked**: against the picture's source at the drawn size, the new copies measure 64 to 67 dB; the copies they replace measured 34 to 36 dB. The browser fetches the 3x copy on a 3x phone and the 2x copy on desktops (`tools/playtest/heap-copies.cjs`).
+- **Not changed**: the copies on 1x and 2x screens are about three times the drawn size, but they measure sharp (44 to 48 dB), so they stay.
+
 ## Art lane: the WIN counter's coin heap reads gold, not brown
 
 - **The change**: the dark plate behind the heap is smaller, so it no longer dims the heap's bottom-right corner. The coins are about 5 levels brighter there on a big win.
