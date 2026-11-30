@@ -48,6 +48,9 @@ def density(screen):
 
 def source_for(rel, screen):
     """(source path, copy path) for a lobby picture, or (None, None) when no source is kept."""
+    m = re.match(r"assets/symbols-3d/webp/(seven-gem)(?:-\d+)?\.webp$", rel)  # the Gem Rush 7 has a deliberate sheen (gemrush-seven-rest.py): its reference is the 384 px WebP the page ships (round 193, item ES)
+    if m:
+        return "assets/symbols-3d/webp/seven-gem.webp", rel
     m = re.match(r"assets/symbols-3d/webp/([a-z]+)(?:-\d+)?\.webp$", rel)
     if m:
         return f"assets/symbols-3d/{m.group(1)}.png", rel

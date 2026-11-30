@@ -3,6 +3,27 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Blackjack lobby card is sharp on 1x screens
+
+- **The change**: on a 1x desktop, the lobby's Blackjack card body draws from a 136-pixel copy (5.4 KB) instead of the 128-pixel one (5.0 KB). 2x and 3x screens are unchanged.
+- **The effect**: the body is drawn at 135.7 by 180.1 device pixels there, and the 128-pixel copy measured 38.9 dB (the bar is 39 dB). The 136-pixel copy measures 49.6 dB.
+- **Checked**: `tools/assets/blackjack-136.py` measures the copy at the body's drawn box, and `tools/playtest/blackjack-card-body.cjs` confirms the 1x screen fetches it at 1.00 times its box.
+- **Not checked**: how the card looks on a real 1x screen.
+
+## Art lane: the big-win crest is a smaller picture on 1x screens
+
+- **The change**: on a 1x screen, the Gem Rush and Gem Rush Boost big-win banners draw their winged crest from a 256-pixel copy (9.7 KB) instead of the 384-pixel one (14.7 KB). 2x and 3x screens are unchanged.
+- **The effect**: about 5 KB less per big win on a 1x desktop. The crest is drawn at 170 pixels there, and the 384-pixel copy was 2.3 times that.
+- **Checked**: `tools/assets/bigwin-crest-psnr.py` measures each copy at the crest's drawn size: the 256-pixel copies measure 42.7 dB (gold) and 41.5 dB (Boost), above the 39 dB bar. `tools/playtest/bigwin-crest.cjs` confirms which copy each screen fetches.
+- **Not checked**: how the crest looks on a real 1x screen.
+
+## Art lane: the SPIN button is sharp on 2x tablets and landscape phones
+
+- **The change**: on a 2x screen between 481 and 900 CSS pixels wide (a tablet held upright, and a phone held sideways), the Gem Rush and Gem Rush Boost SPIN buttons draw from a 384-pixel face (16 KB) instead of the 256-pixel one (10 KB). 2x desktops and 2x phones are unchanged.
+- **The effect**: the button is drawn at 277 device pixels there, and the 256-pixel faces measured 37.2 dB (Gem Rush) and 36.5 dB (Boost), under the 39 dB bar. The 384-pixel faces measure 40.7 and 40.4 dB. A tablet or sideways phone loads about 6.5 KB more per face.
+- **Checked**: `tools/assets/spin-384.py` measures each face against its origin, and `tools/playtest/spin-faces.cjs` passes its 16 faces.
+- **Not checked**: how the button looks on a real tablet or a sideways phone.
+
 ## Art lane: the SPIN faces on 3x phones are sharper
 
 - **The change**: the two 904-pixel SPIN faces for 3x phones (Gem Rush and Gem Rush Boost) are rebuilt from their origin render, at WebP quality 92, instead of a re-encode of a file that was already encoded.
