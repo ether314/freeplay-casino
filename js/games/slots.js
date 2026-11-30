@@ -91,7 +91,7 @@ const spriteImg = (file, alt, sym) => {
   // (the bar is 39 dB): they take the 192 px copy there, as the lobby's symbols do (art lane, round 191, item EL; tools/assets/sym-1x-psnr.py).
   // The 1x rule is first, so it wins on a 1x screen wider than a phone; the other screens keep the sizes below.
   const bands = '(max-width: 600px) 57px, (min-width: 901px) and (max-height: 740px) 95px, (min-width: 901px) and (max-height: 800px) 103px, (min-width: 901px) and (max-height: 900px) 117px, (max-width: 900px) 125px, 146px';
-  const sizes = SHARP_AT_1X.has(file) ? `(min-width: 601px) and (max-resolution: 1.49dppx) 190px, ${bands}` : bands;
+  const sizes = SHARP_AT_1X.has(file) ? `(min-width: 500px) and (max-resolution: 1.49dppx) 190px, ${bands}` : bands;
   return h('img', { src: `${base}-288.webp`, srcset: `${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`, sizes, alt, draggable: 'false', 'data-sym': sym });
 };
 
