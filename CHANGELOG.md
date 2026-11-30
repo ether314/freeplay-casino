@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Blackjack lobby card is sharp on 1x screens
+
+- **The change**: on a 1x desktop, the lobby's Blackjack card body draws from a 136-pixel copy (5.4 KB) instead of the 128-pixel one (5.0 KB). 2x and 3x screens are unchanged.
+- **The effect**: the body is drawn at 135.7 by 180.1 device pixels there, and the 128-pixel copy measured 38.9 dB (the bar is 39 dB). The 136-pixel copy measures 49.6 dB.
+- **Checked**: `tools/assets/blackjack-136.py` measures the copy at the body's drawn box, and `tools/playtest/blackjack-card-body.cjs` confirms the 1x screen fetches it at 1.00 times its box.
+- **Not checked**: how the card looks on a real 1x screen.
+
 ## Art lane: the big-win crest is a smaller picture on 1x screens
 
 - **The change**: on a 1x screen, the Gem Rush and Gem Rush Boost big-win banners draw their winged crest from a 256-pixel copy (9.7 KB) instead of the 384-pixel one (14.7 KB). 2x and 3x screens are unchanged.
