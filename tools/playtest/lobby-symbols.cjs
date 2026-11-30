@@ -17,6 +17,8 @@ const SOFT = 0.9;
 const OVER = 1.5;
 const SCREENS = [
   ['390 by 844 at 3x, scrolled', 390, 844, 3, true],
+  ['320 by 568 at 2x, scrolled', 320, 568, 2, true],
+  ['768 by 1024 at 2x', 768, 1024, 2, false],
   ['1280 by 800 at 1x', 1280, 800, 1, false],
   ['1280 by 800 at 2x', 1280, 800, 2, false],
 ];
