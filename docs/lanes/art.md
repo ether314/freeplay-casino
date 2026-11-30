@@ -1013,6 +1013,13 @@ Where the weight is now, for the next pass (no queue item yet):
 
 The queue is empty. The next pass takes one of these with its check first, or the Vision list.
 
+Vision, round eighty-two (after the queue; each has its premise check first):
+V82-A. The bet stepper on the 3D machine (`gem3d`) at 390 px: its copper or gold discs against the 3D frame. Premise: the 3D stepper matches the flat machine's. Check: a 2x look at both at 390 px.
+V82-B. The Boost win line at 320 px: its copper bar and its text fit one line. Premise: the text does not wrap at 320 px. Check: a 2x look at a forced win on `slotsboost` at 320 px.
+V82-C. The lobby tile art at 2.5 device pixels for the base and Boost tiles: whether the tile picture is the sharp one. Premise: the tile's `srcset` picks the larger file at 2.5×. Check: the computed `background-image` or `src` at `deviceScaleFactor: 2.5` on the lobby.
+V82-D. The paytable's Boost copper halo (UZ) on the gem images at 2.5 device pixels: its filter may be lost on the sprite's scaled picture. Premise: the `drop-shadow` is applied at 2.5×. Check: the computed `filter` on a Boost paytable image at 2.5×.
+V82-E. The TOTAL BET cell at 320 px with a three-digit bet (₿50.00 at the top bet): whether the value and the coin stack fit the cell. Premise: the value fits. Check: a 2x look at 320 px with the bet at ₿50.00, which takes the minus and plus clicks.
+
 T83-A (the HD reel sprites, lossy or not) is decided with no change (2026-11-30). The HD route's symbols are full-size 384 px sprites of 35 to 68 KB each (`assets/symbols-3d/webp/*.webp`). A lossy re-encode of the amethyst saves 44 to 49 KB, but over its visible pixels (alpha above 200) it differs from the lossless source by a mean of 4.7 to 5.0 levels, a 99th percentile of 37, and peaks above 120 (quality 90 and 95). That is far beyond the limits the flat pictures passed, and it matches round forty-two's decision that lossy gems soften their facets. The sprites stay lossless.
 
 Vision, round seventy-three (after the queue):
