@@ -1044,7 +1044,8 @@ Vision (round one hundred and nine; the queue was empty, so this takes the one l
 
 Queue, in order:
 - V109-C (DECIDED 2026-11-30, no change): the girls machine at 390 px (`r109-girls-390.png`, scratchpad). The portrait medallions are colour-coded and read on the dark reel; the silver medallions contrast with it. The repeated white-robed girls are the reel strip's repeats, by design.
-- Round one hundred and nine is closed with V109-A and V109-C decided and V109-B done. The art lane's own surfaces (the lobby hero, the Gem Rush reels, the sin stages, the girls reels) are checked. The owner's answers to the two `REVIEW.md` questions (the creative direction and the crown's glow) are the next steps. Both are person-only and never block the lane.
+- Round one hundred and nine is closed with V109-A and V109-C decided and V109-B done. The art lane's own surfaces checked so far: the lobby hero (V109-B, shipped), the Gem Rush reels, the sin stages and the girls reels. The owner's answers to the two `REVIEW.md` questions (the creative direction and the crown's glow) are person-only and never block the lane.
+- V110-A (NEXT, queued 2026-11-30): the lobby's tile art, which is the art lane's (`js/lobby.js` tile pictures, `assets/bg-*.svg`, `assets/machine/tile-*`, `assets/dice/`). The lobby has 146 routes, 287 links and a page 87,642 px tall at 390 px (`r109-lobby-full.png`, scratchpad, a full-page capture after a scroll that builds every tile; the tiles are built when they come into view). Method: crop the tiles in bands of about 1,500 px, read each picture at its shown size, and write one line per tile: fine, or the defect with its measured number. Check for each defect the screenshot that proves it, and only then change its file. Start with the first band (the tiles at the top of the lobby).
 
 ### Round one hundred and eight (2026-11-30): the smallest phone, 320 px
 Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
