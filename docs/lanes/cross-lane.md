@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-30 | art | `css/scene.css` (desktop screens at 2 device pixels per pixel, 601 px and wider, get `assets/machine/stage-gem-2x.webp` for the Gem Rush stage; other screens unchanged) | round-ninety-three item T93-A (no blocked item) | 096122f0
 2026-11-30 | art | `js/games/slots.js` and `js/games/gem3d.js` (the one-cell note, "N wins on one cell": a no-break space between the count and "wins", so a wrapped line does not split them at 390 px; nothing else changed) | round-ninety item V90-A (no blocked item) | 52b6f68c
 2026-11-30 | art | `js/games/slots.js` and `js/games/gem3d.js` (`describe`: a no-break space between a win's count and its name, so the win line does not split "4×" from "Ruby" when it wraps at 320 px; nothing else changed) | round-eighty item V82-B (no blocked item) | e2e0fea6
 2026-11-29 | art | `css/app.css` (`.hw-cell[class*="jp-"] .hw-coin .amt` takes clamp(9px, 3vw, 13px), so a jackpot coin's value at the default bet fits its coin at 320 and 390 px; base coins unchanged) and `tools/playtest/vaultrush-bonus.cjs` (measures each tier's value against its coin) | round-sixty-seven item RP (no blocked item) | a8c0dc93
