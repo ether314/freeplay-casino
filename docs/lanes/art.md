@@ -1038,14 +1038,14 @@ T85-A is decided with no change (`t85a-gem3d-1280.png`): the 3D machine at 1280 
 T85-B is decided with no change (`t85b-paytable-1280.png`): the Boost Paytable at 1280 px has the copper title glow, the copper crown row, and the copper rule on the star note, with the teal star text. The star note is one teal (`rgb(120, 240, 255)`, opacity 1, no running animation); the second line looked dimmer only in the capture.
 
 Queue, in order:
-(none; the next item is the first Vision item below)
+(none)
 
 Vision, round eighty-five (each has its premise check first):
 V85-A is decided with no change (`v85a-win-1280.png`): with a forced big win on `slotsboost` at 1280 px, the WIN cell has its copper glow, a small copper coin pile beside the copper ₿750.00, and the figure reads clearly.
-V85-B. The lobby's Gem Rush tiles at 1280 px (base and Boost together): the ENTER pills' copper and gold side by side. Premise: the two pills read as one family. Check: a look at the lobby at 1280 px and the two pills' computed backgrounds.
-V85-C. The Hold and Win board at 1280 px is the vault route (not the Gem Rush lane's): a cross-check only. Premise: its coins' values fit at desktop width (the lane's known limit is at 320 and 390 px). Check: `WIDTH=1280` on `tools/playtest/vaultrush-bonus.cjs` is not run here; note it for the vault owner.
-V85-D. The Turbo and Auto pills at 1280 px during a run on Boost: their two states at desktop width. Premise: the states read apart. Check: a look at `slotsboost` at 1280 px with a run on.
-V85-E. The Gem Rush base's title plaque at 1280 px beside the 3D machine's plaque: the same plaque picture (`gemrush-plaque.webp`) in both. Premise: the two plaques match in size and ring. Check: the computed border-image and box size of both at 1280 px.
+V85-B is decided with no change (`v85b-lobby-1280.png`): the base's ENTER pill is a cream-to-gold gradient with a brown rim (`rgb(107, 69, 16)`), and Boost's is a cream-to-copper gradient with a copper-brown rim (`rgb(122, 58, 20)`). Both are 91 × 42 px with the same dark text, so they read as one family, with Boost a shade more copper.
+V85-C is not run here: the Hold and Win board is the vault route, which this lane does not own. Its coin values at 1280 px are for the vault owner to check with `WIDTH=1280 node tools/playtest/vaultrush-bonus.cjs`.
+V85-D is decided with no change (`v85d-pills-1280.png`): with Turbo on and a run on, Turbo is a bright amber-orange with its gold ring and Auto is copper, so the two states read apart at desktop width too.
+V85-E is decided with no change: at 1280 px the base's and the 3D machine's plaques have the same border-image (`gemrush-plaque.webp`, slice 57, width 18 px) and the same box (334 × 98 px).
 
 ### Round eighty-four (2026-11-30)
 Queue, in order:
