@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the SPIN button is sharp on 2x tablets and landscape phones
+
+- **The change**: on a 2x screen between 481 and 900 CSS pixels wide (a tablet held upright, and a phone held sideways), the Gem Rush and Gem Rush Boost SPIN buttons draw from a 384-pixel face (16 KB) instead of the 256-pixel one (10 KB). 2x desktops and 2x phones are unchanged.
+- **The effect**: the button is drawn at 277 device pixels there, and the 256-pixel faces measured 37.2 dB (Gem Rush) and 36.5 dB (Boost), under the 39 dB bar. The 384-pixel faces measure 40.7 and 40.4 dB. A tablet or sideways phone loads about 6.5 KB more per face.
+- **Checked**: `tools/assets/spin-384.py` measures each face against its origin, and `tools/playtest/spin-faces.cjs` passes its 16 faces.
+- **Not checked**: how the button looks on a real tablet or a sideways phone.
+
 ## Art lane: the SPIN faces on 3x phones are sharper
 
 - **The change**: the two 904-pixel SPIN faces for 3x phones (Gem Rush and Gem Rush Boost) are rebuilt from their origin render, at WebP quality 92, instead of a re-encode of a file that was already encoded.

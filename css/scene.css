@@ -345,6 +345,8 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost.webp'); }
 /* the boost face on a 1x screen: the 192 px copy is 42.6 and 40.4 dB at the 97 and 138 device px the button is drawn at, where the 256 px face is 2.6 and 1.9 times them (art lane, round 190, item KS; tools/assets/spin-boost-192.py) */
 @media (max-resolution: 1.49dppx) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-192.webp'); } }
+/* a 2x tablet portrait (481 to 900 CSS px wide) draws the button about 277 device px wide: the 256 px faces measure 37.2 and 36.5 dB there, the 384 px faces 40.7 and 40.4 dB (art lane, round 192, item EP; tools/assets/spin-384.py). A 2x desktop (1024 CSS px and wider) keeps the 256 px faces */
+@media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 481px) and (max-width: 900px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-384.webp'); } .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-384.webp'); } }
 @media (min-resolution: 2.5dppx) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-904.webp'); } }
 @media (min-resolution: 2.5dppx) and (orientation: landscape) and (max-height: 500px) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-560.webp'); } }
 /* a phone at 2x (480 px wide or less) draws the SPIN about 235 CSS px wide, 470 device px: the 256 px base copy was 0.54 times that (upscaled
