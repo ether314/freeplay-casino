@@ -1033,6 +1033,16 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round eighty-seven (2026-11-30)
+The lane's own UI audits, run on all 280 routes (the Gem Rush routes are among them):
+- `node tools/ui/name-check.cjs`: exit 0, 0 mismatches (279 headings compared; 9 by containment, for example "Vault Rush 3D" for the tile "Vault Rush").
+- `node tools/ui/title-check.cjs`: exit 0, 0 mismatches (280 game titles name their game).
+- `node tools/ui/return-text.cjs`: exit 0, 0 mismatches (240 routes with a header return; 219 body returns checked). The Boost route's "102% return" matches its note.
+- `node tools/ui/title-sizes.cjs`: exit 0; at 390 and 1280 px the game titles use at most two sizes. The Gem Rush routes have no `.game-head h1` (their title is the plaque), which the tool lists as "without a visible title".
+- `node tools/ui/fold-check.cjs`: exit 1, 22 folds, but none of them is a Gem Rush route (slots, slotsboost, gem3d and gemhd are not listed). The 22 are other lanes' games: baccarat, baccaratboost, boostdice, dice, diceduel, diceduelboost, dragontiger, dragontigerboost, keno, kenoboost, lottery, mines, minesboost, roulette, rouletteboost, sicbo, sicboboost, threecard, threecardboost, topdie, topdieboost and wheel. Their main action buttons sit below 844 px. Those are the owning lanes' files, so this lane changes none of them; the audit's output is in the session scratchpad (`t87-fold.txt`).
+
+T87-A is done: the Gem Rush routes pass the five checks above, and the fold findings are other lanes' routes.
+
 ### Round eighty-six (2026-11-30)
 V86-A is decided with no change: the Boost route's first paints (`v86a-t80.png`, `v86a-t250.png`) are the page's dark ground at 80 ms (mean brightness 17), and the stage is built by 250 ms (mean 69 against 72 settled). No unstyled stage shows at any point; the build is the normal load.
 V86-B is decided with no change (`v86b-tile-early.png`): the Boost lobby tile's art is built 60 ms after it scrolls in (its brightness 75 against 77 once settled), so no blank placeholder shows.
