@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Pretty Girls and Sin screens' labels stay at 11 px on a short desktop screen
+
+- **The cause**: the zoom that brings the SPIN into view on a short desktop screen also shrank the labels. On the Pretty Girls and Sin screens BALANCE, WIN and TOTAL BET drew at 7.7 to 8.8 px, and Turbo and Auto spins at 9.8 to 11.2 px.
+- **The change**: the labels are set larger in the same zoom bands, so they draw at 11 px: 13.8 px at 0.8 and 15.8 px at 0.7 (and the Turbo and Auto spins labels at 15.8 px in the 0.7 band). The stat row keeps its boxes.
+- **Checked**: at 1280 by 800 and 1280 by 720 px, read at 2x (the stat row and the controls, `am-girls-counter.png` and `am-pm-720.png`, scratchpad). The shared text counter (`tools/ui/small-text.cjs`, which now measures text as drawn) finds no label of these two screens under 11 px at either size.
+- **Not changed**: the Gem Rush, Vault Rush, Marble Race, Crash, Coin Pusher and Lucky Wheel labels, which still draw under 11 px on the short desktop screens (listed in `REVIEW.md`; the art lane tests them next).
+
 ## Art lane: the Crash Bet button is in view at 1280 by 720
 
 - **The cause**: on a desktop window 720 px high, the Crash and Crash Boost screens put their Bet button 7 px below the window's bottom edge (its bottom at 727 px).
