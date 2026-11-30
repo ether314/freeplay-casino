@@ -1159,6 +1159,14 @@ Round one hundred and thirty-six (2026-11-30): the queue is empty after round on
 - JE (DECIDED 2026-11-30, premise false, no change): the Hold & Win jackpot names at 1920 by 1080 (`je-names.cjs`, scratchpad): every name sits inside its 217 px plaque (12 px), and the values fit at 15 px.
 - Round one hundred and thirty-six is closed: JA to JE are decided, none needs a change.
 
+Round one hundred and thirty-eight (2026-11-30): the accessibility checks after this round's zoom and label changes. Five items, each measured:
+- LE (DECIDED 2026-11-30, measured, no change): visible images without an alt attribute, on every route at 1280 by 800 px, excluding aria-hidden art (`le-alt.cjs`, scratchpad): 0 on 281 routes. The art pictures carry their alt text or are hidden as decoration.
+- LF (DECIDED 2026-11-30, measured, no change): `tools/ui/audit.cjs keyboard` after this round's zoom and label changes (run in the background with the wait): "KEYBOARD: clean (281 screens)".
+- LG (DECIDED 2026-11-30, by reasoning, no run): the contrast audit. No colour changed this round, and no label crossed the large-text size (18.66 px), so the thresholds that apply are the same as in the last clean run (round one hundred and sixteen). Not rerun.
+- LH (DECIDED 2026-11-30, measured, no change): `tools/ui/focus-return.cjs`: 294 dialogs opened and closed by Escape, none not opened, and focus returned to its opener in all of them.
+- LI (DECIDED 2026-11-30, measured, no change): `tools/ui/name-check.cjs` (280 tiles against their headings: 271 exact, 9 by containment, 0 mismatches) and `tools/ui/title-check.cjs` (280 game titles naming their game, 0 mismatches).
+- Round one hundred and thirty-eight is closed: LE to LI are decided, none needs a change. The queue is empty.
+
 Round one hundred and thirty-seven (2026-11-30): five premise-first items, each measured before any change:
 - KA (DECIDED 2026-11-30, by reading the code, no change): the lobby hero's orbit respects reduced motion. `js/hero3d.js` line 95 sets the orbit's amplitude to 0 when `reducedMotion()` is on (`const k = reducedMotion() ? 0 : 1`), so the diamond and the ruby hold still. Not probed in a browser; the code path is the check.
 - KB (Vision, started): the Crash curve's own animation (the bubble and the curve's glow) under reduced motion. Premise to measure: the curve's glow or pulse runs under `prefers-reduced-motion: reduce`. Check: a probe of the Crash panel's animated elements' names and durations under reduce (as in `coinpop-motion.cjs`), during a climb.
