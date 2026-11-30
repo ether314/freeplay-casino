@@ -16,7 +16,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const CONTROL = process.argv.includes('--control');
 const SOFT = CONTROL ? 2.0 : 0.9;
 const OVER = 1.5;
-const SIZES = [[320, 568, 2], [390, 844, 3], [1280, 800, 1], [1280, 800, 2]];
+const SIZES = [[320, 568, 2], [375, 667, 2], [390, 844, 2], [360, 740, 3], [390, 844, 3], [1280, 800, 1], [1280, 800, 2]];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 
 const server = http.createServer((req, res) => {
