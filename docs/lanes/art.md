@@ -911,12 +911,21 @@ Decided 2026-11-30, round sixty-nine's last four items:
 T70-C is done: the sweep now covers the open Paytable and the big-win card on both routes. A control with reduced motion off lists 8 to 14 running animations per state, so the zero result is a real pass.
 T70-D is done: the 3D Gem Rush (`#/gem3d`) joins the sweep, and all twelve states pass (exit 0).
 
-Queue, in order:
-T70-E. The lobby tile's shimmer under reduced motion (`.art.art-boost img[src*="tile-gem-rush"]`, `gr-tile-shimmer-boost`, with its `!important` filter). Premise: whether the tile's shimmer stops. Check: the tile's computed animation name under `reducedMotion: 'reduce'` on the lobby, in a new lobby section of the sweep or beside it, and exit 0.
+T70-E is decided with no change: under reduced motion both lobby tiles read `animation: none` (the Boost tile's `gr-tile-shimmer-boost` and the base tile's `gr-tile-shimmer` both stop), and without it they loop (read with the lobby tiles scrolled into view, the tile art is built when it nears the screen).
+T70-F is done: the star-win card joins the sweep's states, with zero running on all routes.
+T70-G is done: the Auto spins setup dialog joins the sweep (opened by its button; no spin starts), with zero running on all routes. The sweep is now 18 states: three routes by six states.
 
-Vision, round seventy (after the queue):
-T70-F. The star win's card (`.bw.star-card`) under reduced motion: its teal crest and rays. Premise: whether any star-card animation loops. Check: add a star card to the sweep's banner state and read the list.
-T70-G. The Auto spins setup dialog under reduced motion (`.modal.pm-modal`): premise: whether its setup loops. Check: open Auto spins in the sweep and read the list on both routes.
+### Round seventy-one (2026-11-30)
+The queue is empty. Its first item is written here, with its check.
+
+Queue, in order:
+U1. The sweep's end states look right: under reduced motion the big-win card and the star card show their final state with no flicker. Premise: the card's first frame and its last differ only by the settle. Check: a screenshot at 0 ms and at 1.5 s under reduced motion on `slotsboost`; the two match.
+
+Vision, round seventy-one (after the queue):
+U2. Boost's Auto spins setup dialog: its title and rules may be gold on the copper stage. Premise: a 2x look at the dialog on `slotsboost`, and the title's computed colour. Check: the playtest reads the title's colour on the Boost setup, and the look is written here.
+U3. The Boost star card at 1280 px (its teal crest on the copper stage). Premise: a look. Check: a 2x look at `slotsboost`'s star card at 1280 px.
+U4. The big-win card's TAP TO CONTINUE plate pulses once (`gr-tap-pulse`, a finite animation the sweep does not count). Premise: whether it stops under reduced motion. Check: read its animation name under reduced motion on the card.
+U5. The title plaque's copper ring (RL) at 320 px on the base and on Boost. Premise: whether the ring's border-image renders at 320 px. Check: a 2x look at 320 px on both routes.
 
 ### Vision (round sixty-eight, 2026-11-30; round sixty-seven is closed. RN (the full guard: its reels check now expects base Gem Rush's 101% payout), RO and RP are done. VB (Boost's big-win crest is copper, `crest-gem-boost.webp`), VC (Boost's coin shower is amber, a CSS filter on the shower's canvas, with no change to `js/fx.js`) and VL (Boost's SPIN glint is copper light, `spin-sheen-boost.webp`) are done. VK (the TOTAL BET rim on Boost) and VM (the crown flare) are decided with no change: the rim is already copper (round fifty-seven, MF), and the crown is gold on both routes, so a copper flare would dull it. VF and VG were already done when checked. Round sixty-eight's queue is T68-A; the rest are Vision.)
 Queue, in order (all four decided below, with no change):

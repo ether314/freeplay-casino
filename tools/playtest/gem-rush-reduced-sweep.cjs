@@ -59,7 +59,24 @@ server.listen(0, '127.0.0.1', async () => {
       });
       await page.waitForTimeout(1200);
       const banner = await page.evaluate(RUNNING);
-      for (const [state, list] of [['idle', idle], ['a forced big win', win], ['the open Paytable', paytable], ['the big-win card', banner]]) {
+      // a win of stars alone: the card takes the star-card class and its teal crest and rays (round seventy T70-F)
+      await page.evaluate(() => {
+        document.querySelectorAll('.bw').forEach((x) => x.remove());
+        const el = document.createElement('div');
+        el.className = 'bw star-card gem-tier';
+        el.innerHTML = '<div class="bw-rays"></div><div class="bw-glow"></div><div class="bw-inner"><div class="bw-title">MEGA WIN</div><div class="bw-amount">₿80.00</div><div class="bw-sub">Stars</div></div>';
+        document.body.append(el);
+      });
+      await page.waitForTimeout(1200);
+      const star = await page.evaluate(RUNNING);
+      // the Auto spins setup (round seventy T70-G): its button opens the setup, and no spin starts until the setup is confirmed
+      await page.evaluate(() => { document.querySelectorAll('.bw').forEach((x) => x.remove()); document.querySelector('.pm-auto')?.click(); });
+      await page.waitForSelector('.modal.pm-modal', { timeout: 8000 });
+      await page.waitForTimeout(1200);
+      const autoSetup = await page.evaluate(RUNNING);
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(400);
+      for (const [state, list] of [['idle', idle], ['a forced big win', win], ['the open Paytable', paytable], ['the big-win card', banner], ['the star-win card', star], ['the Auto spins setup', autoSetup]]) {
         const ok = list.length === 0;
         if (!ok) bad++;
         console.log(`${ok ? 'ok  ' : 'FAIL'} ${route} in ${state} under reduced motion: ${list.length} running${list.length ? ' (' + list.slice(0, 8).join('; ') + ')' : ''}`);
