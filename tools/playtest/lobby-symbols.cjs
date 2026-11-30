@@ -12,6 +12,14 @@ let chromium;
 try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/node22/lib/node_modules/playwright')); }
 
 const ROOT = path.resolve(__dirname, '..', '..');
+const { execFileSync } = require('child_process');
+// a die under 0.9 times is judged by the lane's PSNR (tools/assets/dice-copy-psnr.py, Lanczos at the drawn size), not by a browser's scaling
+const dicePsnr = (file, drawn) => {
+  const face = /die-(\d)-192\.webp$/.exec(file)?.[1];
+  if (!face) return NaN;
+  const out = execFileSync('python3', [path.join(ROOT, 'tools', 'assets', 'dice-copy-psnr.py'), '--face', face, '--size', String(drawn)], { cwd: ROOT, encoding: 'utf8' });
+  return Number(/PSNR ([0-9.]+)/.exec(out)?.[1]);
+};
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const SOFT = 0.9;
 const OVER = 1.5;
@@ -44,7 +52,7 @@ server.listen(0, '127.0.0.1', async () => {
       for (let y = 0; y < 6; y++) { await page.evaluate(() => window.scrollBy(0, 700)); await page.waitForTimeout(400); }
       await page.waitForTimeout(1000);
     }
-    const rows = await page.evaluate(async () => {
+    const { rows, dice } = await page.evaluate(async () => {
       const dpr = window.devicePixelRatio || 1;
       const out = [];
       for (const img of document.querySelectorAll('img.sym3d')) {
@@ -54,7 +62,16 @@ server.listen(0, '127.0.0.1', async () => {
         const probe = new Image(); probe.src = src; await probe.decode();
         out.push({ file: src.split('/').pop(), fileW: probe.naturalWidth, drawn: Math.round(r.width * dpr) });
       }
-      return out;
+      const dice = [];
+      for (const img of document.querySelectorAll('img.die')) {
+        const r = img.getBoundingClientRect();
+        if (r.width < 2) continue;
+        const src = img.currentSrc || img.src;
+        const probe = new Image(); probe.src = src; await probe.decode();
+        const drawn = Math.round(r.width * dpr);
+        dice.push({ file: src.split('/').pop(), fileW: probe.naturalWidth, drawn });
+      }
+      return { rows: out, dice };
     });
     await page.close();
     if (errors.length) { fails++; console.log(`${label}: page errors ${errors.join(' | ')}  FAIL`); }
@@ -66,6 +83,16 @@ server.listen(0, '127.0.0.1', async () => {
       if (soft) fails++;
       const note = ratio > OVER ? ' (over-sized, bytes only)' : '';
       console.log(`${label}: ${r.file} at ${r.fileW} px for ${r.drawn} device px, ${ratio.toFixed(2)} times${note}  ${soft ? 'FAIL' : 'ok'}`);
+    }
+    for (const d of dice) {
+      readings++;
+      const ratio = d.fileW / d.drawn;
+      const under = ratio < SOFT;
+      if (under) d.psnr = dicePsnr(d.file, d.drawn);
+      const ok = !under || d.psnr >= 39;
+      if (!ok) fails++;
+      const why = under ? `, under 0.9: PSNR ${d.psnr.toFixed(2)} dB at the drawn size (bar 39)` : '';
+      console.log(`${label}: die ${d.file} at ${d.fileW} px for ${d.drawn} device px, ${ratio.toFixed(2)} times${why}  ${ok ? 'ok' : 'FAIL'}`);
     }
   }
   console.log(`\n${readings} symbol pictures, ${fails} failing. Soft below ${SOFT} times; over-sized above ${OVER} times is reported only.`);
