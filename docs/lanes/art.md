@@ -1014,7 +1014,7 @@ Where the weight is now, for the next pass (no queue item yet):
 The queue is empty. The next pass takes one of these with its check first, or the Vision list.
 
 Vision, round eighty-two (after the queue; each has its premise check first):
-V82-A. The bet stepper on the 3D machine (`gem3d`) at 390 px: its copper or gold discs against the 3D frame. Premise: the 3D stepper matches the flat machine's. Check: a 2x look at both at 390 px.
+V82-A is decided with no change (2026-11-30, `v82a-gem3d.png`): the 3D machine's stepper discs have the same computed background and brown ring (`rgb(138, 82, 0)`) as the flat machine's, and the look at 390 px, 2x, matches; the stack and the value sit the same way.
 V82-B. The Boost win line at 320 px: its copper bar and its text fit one line. Premise: the text does not wrap at 320 px. Check: a 2x look at a forced win on `slotsboost` at 320 px.
 V82-C. The lobby tile art at 2.5 device pixels for the base and Boost tiles: whether the tile picture is the sharp one. Premise: the tile's `srcset` picks the larger file at 2.5×. Check: the computed `background-image` or `src` at `deviceScaleFactor: 2.5` on the lobby.
 V82-D. The paytable's Boost copper halo (UZ) on the gem images at 2.5 device pixels: its filter may be lost on the sprite's scaled picture. Premise: the `drop-shadow` is applied at 2.5×. Check: the computed `filter` on a Boost paytable image at 2.5×.
