@@ -1,5 +1,5 @@
 // The 3D drums' paytable pictures (art lane, round one hundred and seventy-nine, item DU). For each drum route (Vault Rush 3D and Gem Rush
-// 3D HD) at a phone (390 by 844, 3x) and a desktop (1280 by 800, 2x), this opens the Paytable after the drum has mounted, then reads each
+// 3D HD) at a phone (390 by 844, 3x), a desktop (1280 by 800, 2x), a small phone (320 by 568, 2x) and a 1x desktop (1280 by 800, 1x; round 188, item KK), this opens the Paytable after the drum has mounted, then reads each
 // `img.pt-sprite`: its drawn device size against the decoded width of the file the browser chose. A picture under 0.9 times its drawn size
 // is soft and fails. A picture over 1.5 times is over-sized: reported, not a failure. Any fetch of the 384 px file during the Paytable fails
 // (that is the regression DU fixed: the drum loads the 192 and 288 px copies, and a paytable that fetched the 384 px set added about 470 KiB).
@@ -20,7 +20,7 @@ const SOFT = CONTROL ? 2.0 : 0.9;
 const OVER = 1.5; // reported only: over-size is bytes or decode work, not sharpness (as reel-bands.cjs reports it)
 const BUDGET_KIB = 200; // one copy set: the 192 px set is about 177 KiB; the 384 px set is about 470 KiB
 const ROUTES = ['vaultrush', 'gemhd'];
-const VIEWPORTS = [[390, 844, 3], [1280, 800, 2], [320, 568, 2]];
+const VIEWPORTS = [[390, 844, 3], [1280, 800, 2], [320, 568, 2], [1280, 800, 1]]; // the 1x desktop was added in round 188 (item KK)
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const SYMBOL_FILE = /symbols-3d\/webp\/([a-z]+)(?:-(\d+))?\.webp$/;
 
