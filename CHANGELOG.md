@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Crash Bet button is in view at 1280 by 720
+
+- **The cause**: on a desktop window 720 px high, the Crash and Crash Boost screens put their Bet button 7 px below the window's bottom edge (its bottom at 727 px).
+- **The change**: those screens zoom to 0.9 on desktop widths at 760 px high and less. The Bet now ends at 663 px. Taller windows are unchanged: the Bet was already in view at 768 px and up.
+- **Checked**: `tools/playtest/fold-desktop.cjs` at 1280 by 720 px no longer lists Crash or Crash Boost (15 routes left below the fold there, down from 17). The screen was read by eye at 1280 by 720 px: the curve panel, the chips, the bet row and the Bet button are all in view.
+- **Not checked**: the screen at heights between 720 and 768 px.
+
 ## Art lane: the Marble Race's FINISH label is bigger
 
 - **The cause**: the FINISH label on the marble track's finish strip was 13 px on the game's canvas. On a short desktop screen the stage is zoomed to 0.75, so the label was about 10 px on screen (10.8 px at 1280 by 800), under the 11 px size the lane checks.
