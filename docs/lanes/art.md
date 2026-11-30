@@ -985,8 +985,10 @@ T78-D is decided with no change (2026-11-30, `logo-compare.png`): `assets/machin
 
 T78-E is done (this commit's follow-up): `assets/machine/reel-velvet.webp` (26 KB) is re-encoded at quality 90 by `tools/assets/velvet-recode.py` (new). Quality 88 and below flatten the velvet's fine grain (quality 86 falls to 2.7 KB), and quality 88 also fails the mean limit (1.11), so 90 is taken: mean 0.94, 99th percentile 4, 14.8 KB saved. A side-by-side (`velvet-compare.png`, scratchpad) keeps the grain. Cold load: `slots` 699 KB, `slotsboost` 703 KB, both within budget (`slots` 770).
 
+T79-A is done (this commit's follow-up): `assets/machine/window-bezel.webp` (22 KB, a metal frame) is re-encoded at quality 90 by `tools/assets/bezel-recode.py` (new): mean 0.70, 99th percentile 8.0, 6.6 KB saved. Unlike the logo (T78-D), the side-by-side at 480 px (`bezel-compare.png`, scratchpad) shows no visible grain on the metal, so it is taken. The alpha is unchanged.
+
 Queue, in order:
-T79-A. The window bezel, `assets/machine/window-bezel.webp` (22 KB, a metal frame like the logo). Premise: the metal shows grain at a re-encode step that saves 5 KB or more, as the logo did at quality 92. Check: the numbers at quality 90 and 92, and the side-by-side at 1024 px. If the grain shows, the item is decided with no change, as T78-D was.
+T79-B. The SPIN's own picture, `assets/machine/spin-gem.webp` (40 KB, a glossy metal pill). Premise: the picture saves at least 5 KB at quality 90 with a mean difference at most 1 and a 99th percentile at most 8, and a side-by-side at 2x shows no visible grain on the gloss. Check: the numbers at 90 and 92, and the look at 560 px. If the grain shows, the item is decided with no change, as T78-D was.
 
 Vision, round seventy-three (after the queue):
 T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
