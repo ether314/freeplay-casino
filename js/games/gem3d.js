@@ -484,7 +484,8 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
   });
 
   // ------------------------------------------------------------------------------------------
-  const describe = (w) => (w.type === 'scatter' ? `${w.count} Stars` : `${w.count}× ${LABEL[w.symbol]}`);
+  // the count and its name stay on one line when the win line wraps (a no-break space, art lane round-eighty item V82-B)
+  const describe = (w) => (w.type === 'scatter' ? `${w.count} Stars` : `${w.count}× ${LABEL[w.symbol]}`);
 
   /** Plays one round. Resolves { spun, bet, total, feature } so an Auto run can decide whether to keep going. */
   async function spin({ auto = false } = {}) {
