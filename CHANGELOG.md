@@ -3,13 +3,6 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
-## Art lane: the lobby's symbol tiles are smaller pictures on sideways and short windows
-
-- **The change**: on a phone held sideways, or a window under 500 pixels high, the lobby's coin, crown, ruby and emerald tiles take 192 and 288 pixel copies instead of 288 and 384, and on the sideways 3x window the other symbols take the 288 pixel copy instead of the 384 one. Desktop and portrait screens are unchanged.
-- **The effect**: the tiles are drawn at about 84 CSS pixels there (168 device pixels at 2x, 252 at 3x). The sideways 2x coin and crown are 15 and 19 KB lighter, and the sideways 3x symbols 10 to 24 KB lighter each. Each changed copy reads 1.11 to 1.14 times, so none is soft.
-- **Checked**: `tools/playtest/lobby-raster-list.cjs` with `SCREENS=land`, `short1x` and `short2x`, read by `tools/assets/lobby-raster-psnr.py`. Every symbol copy measures 41.9 dB or more at its drawn size. The Gem Rush tiles, the recorded grain limit, are the only copies under 39 dB.
-- **Not checked**: how the tiles look on a real sideways phone.
-
 ## Art lane: the Hold and Win coin is a smaller picture on short windows
 
 - **The change**: on a 2x window 481 to 600 pixels wide and under 500 high (568 by 320), the coin draws from the 192-pixel face (8.1 KB) instead of the 256-pixel one (11.4 KB). On a 1x window 600 pixels wide or less and under 500 high, it draws from the 96-pixel face (4.0 KB) instead of the 144-pixel one (6.0 KB). The sideways phone and the desktops are unchanged.
