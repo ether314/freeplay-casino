@@ -23,7 +23,8 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const CONTROL = process.argv.includes('--control');
 const BAR = CONTROL ? 1.5 : 0.9;
 const OVER = 1.5;
-const ROUTES = ['vaultrush', 'gemhd', 'gem3d', 'vaultboost'];
+// DRUM_ROUTES=vaultrush,gem3d runs a part of the list (two parts can run side by side: each prints its own totals)
+const ROUTES = (process.env.DRUM_ROUTES || 'vaultrush,gemhd,gem3d,vaultboost').split(',').map((r) => r.trim()).filter(Boolean);
 const VIEWPORTS = [
   [390, 844, 3], [844, 390, 3], [320, 568, 2], [768, 1024, 2], [1280, 800, 2], [1920, 1080, 2],
 ];
