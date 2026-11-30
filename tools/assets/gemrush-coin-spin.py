@@ -1,5 +1,7 @@
 # Gem Rush coin turning (art lane, 2026-11-29): the win coin of gemrush-coin.py, rendered at eight Y-turns, 45 degrees apart, as a frame
-# sequence for one WebP strip (assets/machine/coin-spin.webp, 8 frames of 256 px). The coin flight steps through them, so the coin turns over.
+# sequence for one WebP strip (assets/machine/coin-spin.webp, 8 frames of 128 px: 1024 x 128; round one hundred and fifty, PN. The coin is drawn at
+# 40 CSS px, so 128 px frames read at 3x and are 1.6 times at 2x; the 256 px frames were 3.2 and 2.1 times. The packed strip in the repo was resampled
+# from its 256 px frames, because the frames are not kept; a rerun packs 128 px frames from these renders). The coin flight steps through them, so the coin turns over.
 # Run from the repo root:  blender -b --python tools/assets/gemrush-coin-spin.py -- /path/to/frames     (then pack with the strip step in docs/lanes/art.md)
 # Blender 4.0 (apt: blender). Deterministic.
 import math
