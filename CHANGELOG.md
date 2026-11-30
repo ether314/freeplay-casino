@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the 3D reels use textures their size on a phone
+
+- **The change**: the Gem Rush 3D reels draw their symbols into textures sized to the reel: 192 pixels on a phone (the reel is about 171 device pixels there), 288 pixels on a desktop of up to 300 device pixels a reel and 384 pixels above that. They were 384 pixels everywhere.
+- **The effect**: on a phone each symbol texture is a quarter of the memory it was, so the reels take less graphics memory and upload faster; the symbols look the same.
+- **Checked**: the reel at 390 by 844 and 3x read by eye (sharp); `tools/playtest/gem3d-result.cjs` passes (a spin pays at 390 px).
+- **Not checked**: the frame rate on an older phone (in `REVIEW.md`, with the rest of the 3D stages).
+
 ## Art lane: the hero's 3D models are smaller
 
 - **The change**: the gold coin and the two gems on the lobby's hero are stored with quantized vertex data (`KHR_mesh_quantization`), so the coin is 97 KB instead of 156 KB and each gem is 7 KB instead of 12 KB. The shapes and the shading are the same.
