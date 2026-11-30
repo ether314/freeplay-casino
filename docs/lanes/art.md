@@ -1033,6 +1033,19 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round ninety (2026-11-30)
+T90-A is decided with no change: `node tools/ui/small-text.cjs --below 11` finds no text under 11 px on the Gem Rush routes at 390 px. Its 12 small elements are on the pickbox routes (`sc-symbol`), which are not the lane's.
+
+Vision, round ninety (each has its premise check first):
+V90-A. The Boost win line at 390 px with three wins and the one-cell note: its height, and whether the copper bar's padding holds the text. Premise: the line stays within three lines and the padding is intact. Check: a forced line on `slotsboost` at 390 px (the playtest's long-line check does this at 320 px).
+V90-B. The Paytable's star note at 320 px (the teal text, the copper rule): whether the note fits without clipping. Premise: the note's last line is visible above the Close bar. Check: the note's position against the Close bar at 320 px, and a 2x look.
+V90-C. The stage's crystal glow on Boost at 2.5 device pixels: whether the backdrop picture (`stage-gem-portrait.webp`, 780 px wide) is sharp at its shown width. Premise: the shown width at 2.5× is at most 780 px. Check: the picture's shown width at 390 px × 2.5 against its 780 px.
+V90-D. The HD machine (`gemhd`) at 2.5 device pixels: whether its 384 px symbol sprites are sharp at their shown size. Premise: the shown sprite size at 2.5× is at most 384 px. Check: the sprite's shown width at 390 px × 2.5 against 384 px.
+V90-E. The Gem Rush big-win banner's title at 2.5 device pixels on the base and on Boost: the title is text, so its sharpness is the font's. Premise: no raster title. Check: the title is a text node, and its font-face is loaded (no fallback) at 2.5×.
+
+Queue, in order:
+V90-A is started below.
+
 ### Round eighty-eight (2026-11-30)
 T88-A is decided with no change: the WIN figure's count-up does not jitter, because the figure is tabular (`app.css` line 306, `.hud-val, .win-amount { font-variant-numeric: tabular-nums }`), and so is the win tag (`css/scene.css` line 622). The digits keep their width as they count.
 T88-B is done: `assets/machine/gemrush-frame-boost.webp` (52 KB, the Boost bronze frame) is re-encoded at quality 92 by `tools/assets/boost-frame-recode.py` (new): mean 0.77, 99th percentile 8.0, 11.6 KB saved, alpha unchanged, and a side-by-side at 624 px shows no visible change (the same limits and the same step as the base frame, T78-C).
