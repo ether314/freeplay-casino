@@ -987,8 +987,18 @@ T78-E is done (this commit's follow-up): `assets/machine/reel-velvet.webp` (26 K
 
 T79-A is done (this commit's follow-up): `assets/machine/window-bezel.webp` (22 KB, a metal frame) is re-encoded at quality 90 by `tools/assets/bezel-recode.py` (new): mean 0.70, 99th percentile 8.0, 6.6 KB saved. Unlike the logo (T78-D), the side-by-side at 480 px (`bezel-compare.png`, scratchpad) shows no visible grain on the metal, so it is taken. The alpha is unchanged.
 
+T79-B is done (this commit's follow-up): `assets/machine/spin-gem.webp` (41 KB) is re-encoded at quality 94 by `tools/assets/spin-recode.py` (new). Quality 90 and 92 fail the mean limit (1.91 and 1.17), because the gloss has fine detail; quality 93 is at 1.09; quality 94 passes (mean 0.93, 99th percentile 6) and saves 5.2 KB, and a side-by-side at 560 px (`spin-compare.png`, scratchpad) shows no visible change. The Boost SPIN is built from its own source and is not changed.
+
+T79-C is decided with no change: the title plaque (`gemrush-plaque.webp`, 43 KB) fails the limits at every step. At quality 92 the mean difference is 2.80 and the 99th percentile 12; at 94, 2.69 and 12, saving 4.2 KB. Its metal ring has too much detail to re-encode.
+T79-D is decided with no change: the reel symbols (`assets/symbols-3d/webp/*-192.webp`) are lossless, and a lossless re-encode at method 6 saves about 0.3 KB each (ruby 20.9 to 20.7 KB; crown 26.2 to 25.9 KB), so there is nothing to take.
+
+Round seventy-nine is closed: T79-A and T79-B are done (6.6 KB and 5.2 KB smaller, with the scripts in `tools/assets/`), and T79-C and T79-D are decided with no change.
+
+### Round eighty (2026-11-30)
+T80-A is done (this commit's follow-up), in two parts. `assets/machine/spin-gem-boost-784.webp` (76 KB, the 2.5 device-pixel copy) is re-encoded at quality 94 by `tools/assets/boost-spin-recode.py` (new): mean 0.93, 99th percentile 6, 10.8 KB saved; quality 92 fails the mean limit (1.27). A side-by-side at 784 px (`boost-spin-compare.png`, scratchpad) shows no visible change. `assets/machine/spin-gem-boost.webp` (41 KB, the 1x copy) is decided with no change: at 94 it saves 4.0 KB, below the 5 KB bar, and at 92 its mean is 1.17.
+
 Queue, in order:
-T79-B. The SPIN's own picture, `assets/machine/spin-gem.webp` (40 KB, a glossy metal pill). Premise: the picture saves at least 5 KB at quality 90 with a mean difference at most 1 and a 99th percentile at most 8, and a side-by-side at 2x shows no visible grain on the gloss. Check: the numbers at 90 and 92, and the look at 560 px. If the grain shows, the item is decided with no change, as T78-D was.
+T81-A. The whole asset guard's weight and asset steps on the routes this round changed (the slot routes, the Boost route and the lobby). Premise: no route is over its budget, and every referenced picture exists after the re-encodes and the new scripts. Check: `node tools/assets/weight.cjs --budget=-:1120,slots:770 slots slotsboost` and `node tools/assets/check-assets.cjs` both exit 0, and the results are written here.
 
 Vision, round seventy-three (after the queue):
 T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
