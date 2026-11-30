@@ -307,7 +307,7 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 .stage.machine-gem-rush.boost .plaque { border-image: url('../assets/machine/gemrush-plaque-boost.webp') 57 / 18px stretch; }
 /* the title: "GEM RUSH" as Blender-rendered beveled gold (tools/assets/gemrush-logo.py) is the logo's background; the text stays in the page
    for screen readers and is transparent, so the picture is what shows */
-.machine-gem-rush .logo { width: 5.6em; max-width: 100%; height: auto; aspect-ratio: 1024 / 256; background: url('../assets/machine/logo-gem-rush.webp') center / contain no-repeat; -webkit-background-clip: border-box; background-clip: border-box; color: transparent; -webkit-text-stroke: 0; line-height: 0; overflow: visible; filter: drop-shadow(0 4px 0 rgba(60, 30, 0, 0.8)) drop-shadow(0 0 14px rgba(247, 201, 72, 0.5)); }
+.machine-gem-rush .logo { width: 5.6em; max-width: 100%; height: auto; aspect-ratio: 1024 / 256; background: image-set(url('../assets/machine/logo-gem-rush.webp') 1x, url('../assets/machine/logo-gem-rush.webp') 2x, url('../assets/machine/logo-gem-rush-640.webp') 3x) center / contain no-repeat; -webkit-background-clip: border-box; background-clip: border-box; color: transparent; -webkit-text-stroke: 0; line-height: 0; overflow: visible; filter: drop-shadow(0 4px 0 rgba(60, 30, 0, 0.8)) drop-shadow(0 0 14px rgba(247, 201, 72, 0.5)); }
 /* the reel window: a Blender-rendered violet velvet (tools/assets/gemrush-velvet.py) behind the symbols */
 .machine-gem-rush .reels { background: url('../assets/machine/reel-velvet.webp') center / cover, #170c42; }
 /* the reel-top light bar (2026-11-29): warm lamps along the top of the reel window, as if lit from above (tools/assets/gemrush-lightbar.py). The reels' own ::before is free: the glass is on .reels-wrap */
@@ -645,7 +645,7 @@ html .hl-calls { margin-top: 12px; }
 /* the bet's coin stack (art lane, 2026-11-29): a small stack of gold coins at the TOTAL BET cell's top-left corner (tools/assets/gemrush-stack.py).
    The cell's own ::before is free; the amount and the stepper are unchanged. */
 .machine-gem-rush .hud-cell.bet { position: relative; }
-.machine-gem-rush .hud-cell.bet::before { content: ''; position: absolute; left: 2px; top: 2px; width: 30px; height: 30px; background: image-set(url('../assets/machine/coin-stack-40.webp') 1x, url('../assets/machine/coin-stack-80.webp') 2x) center / contain no-repeat; pointer-events: none; }
+.machine-gem-rush .hud-cell.bet::before { content: ''; position: absolute; left: 2px; top: 2px; width: 30px; height: 30px; background: image-set(url('../assets/machine/coin-stack-40.webp') 1x, url('../assets/machine/coin-stack-96.webp') 2x, url('../assets/machine/coin-stack-128.webp') 3x) center / contain no-repeat; pointer-events: none; }
 /* The TOTAL BET stack shows one coin on the low bets and three on the middle ones (art lane, round-sixty-one item PV): slots.js sets stack-1 and stack-3 on the cell; the five-coin stack is the default */
 .machine-gem-rush .hud-cell.bet.stack-1::before { background-image: image-set(url('../assets/machine/coin-stack-1-40.webp') 1x, url('../assets/machine/coin-stack-1-80.webp') 2x); }
 .machine-gem-rush .hud-cell.bet.stack-3::before { background-image: image-set(url('../assets/machine/coin-stack-3-40.webp') 1x, url('../assets/machine/coin-stack-3-80.webp') 2x); }

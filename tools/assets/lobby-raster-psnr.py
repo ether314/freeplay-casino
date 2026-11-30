@@ -86,6 +86,13 @@ def source_for(rel, screen):
         copy = f"assets/machine/crest-gem{'-boost' if boost else ''}-{CREST_COPY[density(screen)]}.webp"
         source = "assets/machine/crest-gem-boost.webp" if boost else "assets/machine/crest-gem.png"
         return source, copy
+    # the machine pictures (round 193, item EU): a copy named <base>-<size>.webp takes <base>.png when the repo keeps that render
+    m = re.match(r"assets/machine/coin-stack-([13])(?:-\d+)?\.webp$", rel)  # the one- and three-coin tiers have their own 256 px WebP (round 193, EU)
+    if m:
+        return f"assets/machine/coin-stack-{m.group(1)}.webp", rel
+    m = re.match(r"assets/machine/([a-z][a-z0-9-]*?)((?:-\d+)*)\.webp$", rel)
+    if m and os.path.exists(f"assets/machine/{m.group(1)}.png"):
+        return f"assets/machine/{m.group(1)}.png", rel
     return None, None
 
 
