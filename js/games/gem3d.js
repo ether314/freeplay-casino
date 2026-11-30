@@ -523,7 +523,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
       } else {
         const shown = result.wins.slice(0, 3).map(describe).join(' · ');
         const oneCell = mostWinsOneCell(result.wins); // a cell that several wins pay through says so (round-forty-one item KD)
-        kit.winLines.textContent = shown + (result.wins.length > 3 ? ` · +${result.wins.length - 3} more` : '') + (oneCell >= 2 ? ` · ${oneCell} wins on one cell` : '');
+        kit.winLines.textContent = shown + (result.wins.length > 3 ? ` · +${result.wins.length - 3} more` : '') + (oneCell >= 2 ? ` · ${oneCell}\u00a0wins on one cell` : '');
         kit.winLines.classList.toggle('star', result.wins.every((w) => w.type === 'scatter')); // a win of stars alone sets its line in the star's teal (round-forty-four OR)
         const mult = result.total / bet;
         if (mult >= 10) {
