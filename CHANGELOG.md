@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the big-win crest is a smaller picture on 1x screens
+
+- **The change**: on a 1x screen the big-win banner's crest draws from a 192-pixel copy (6.6 KB) instead of the 256-pixel one (9.7 KB), for the gold and the Boost banners. 2x and 3x screens are unchanged.
+- **The effect**: the crest is drawn 170 pixels wide at most on 1x screens, so the copy reads 1.13 times that, against 1.51 times before. The gold copy measures 39.7 dB at 170 pixels and the Boost copy 41.8 dB.
+- **Checked**: `tools/assets/gemrush-crest-192.py` measures each copy at 170 pixels against its source. `tools/playtest/bigwin-crest.cjs` on the 1x screens (1280 by 800 and 568 by 320) reads the copy each one fetches and its drawn width.
+- **Not checked**: how the banner looks on a real 1x screen.
+
 ## Art lane: the lobby's sharp symbols are smaller pictures on 1x screens
 
 - **The change**: on a 1x screen the lobby's coin, crown, ruby and emerald draw from 128-pixel copies, lossless, instead of 192-pixel ones. The coin is 10.4 KB (was 18.7 KB) and the crown 12.7 KB (was 26.2 KB). 2x and 3x screens are unchanged.
