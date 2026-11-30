@@ -1,9 +1,9 @@
-// The play screens' die faces (js/dice-faces.js): loads a route that shows .ck-die boxes at 390 px and 3x, and reports
+// The play screens' die faces (js/dice-faces.js): loads a route that shows .ck-die boxes at 390 px and 3x (WIDTH and HEIGHT set another size), and reports
 // each die-face picture's drawn size and every assets/dice/ response with its bytes. It exits 1 when a face is served as a
 // PNG (the faces must be the WebP copies, face-N.webp, which tools/assets/dice-webp.py makes).
 //
-// Usage: node tools/playtest/dice-faces.cjs                 (routes chuckaluck and threefaces)
-//        ROUTES=chuckaluck,sicbo node tools/playtest/dice-faces.cjs
+// Usage: node tools/playtest/dice-faces.cjs                 (routes chuckaluck and threefaces, at 390 by 844)
+//        ROUTES=chuckaluck,sicbo WIDTH=1920 HEIGHT=1080 node tools/playtest/dice-faces.cjs
 // Chuck-a-luck shows its three dice on load; the other routes show their dice after a roll, so a route with no
 // .ck-die box at load is reported as "no dice on load" and does not fail the check.
 const http = require('http');
@@ -13,6 +13,8 @@ const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..', '..');
 const routes = (process.env.ROUTES || 'chuckaluck,threefaces').split(',');
+const width = Number(process.env.WIDTH || 390);
+const height = Number(process.env.HEIGHT || 844);
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg' };
 
 const server = http.createServer((req, res) => {
@@ -31,7 +33,7 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch();
   let failed = false;
   for (const id of routes) {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+    const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 3 });
     const page = await ctx.newPage();
     const imgs = [];
     page.on('response', async (r) => {

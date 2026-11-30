@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: a die's face is ready before the first roll
+
+- **The change**: the play screens' six die faces start downloading when the first face shows, so the rest are in the browser's cache before a roll needs them. Before, each face's first roll left its die box blank for about 0.6 seconds on Fast 3G (most of it the connection's round trip). Now a face appears at once (`js/dice-faces.js`).
+- **The effect**: on Fast 3G, a face appears within one frame of the roll, not after about 0.6 seconds. The six small files (about 46 KB in all) load once on a page that shows dice. The lobby and the other pages do not load them.
+- **Checked**: `tools/playtest/dice-blank.cjs` (new): the blank time for each face in a cold browser on Fast 3G, 596 to 676 ms before the change and about 10 ms after. `tools/playtest/dice-faces.cjs` passes (every face is a WebP). Chuck-a-luck at 1920 by 1080 draws its boxes at 110 CSS px, so the 384 px face is enough there.
+- **Not checked**: whether a person notices the change on a real phone.
+
 ## Art lane: the play screens' dice are WebP too
 
 - **The change**: the six top faces that the play screens' dice show (`assets/dice/face-1.webp` to `face-6.webp`, about 6 to 9 KB each) replace the PNGs of 93 to 104 KB. A roll on Chuck-a-luck, Sic Bo and the other dice games loads one of them, so the faces download about 6 KB instead of 93 KB. The faces look the same: the colour error is 41 to 44 dB and the alpha is unchanged.
