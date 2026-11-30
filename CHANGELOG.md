@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the 3D reels load smaller symbol pictures
+
+- **The change**: the 3D reel symbols (Gem Rush 3D, Gem Rush 3D HD and Vault Rush 3D) load the 192-pixel copy of each picture on phones and 1x screens and the 288-pixel copy on 2x desktops, where they loaded the 384-pixel file. The drawn size is the same as before.
+- **The effect**: a 390 by 844 phone at 3x downloads 172 KiB of symbol pictures on the Vault Rush 3D reels, not 486 KiB; a 1280 by 800 desktop at 2x downloads 322 KiB, not 486 KiB.
+- **Checked**: each copy against the 384-pixel file at its size: 48.9 to 55.9 dB for the nine symbols at 192 and 288 pixels (the bar is 39 dB). `tools/playtest/gem-rush-machine.cjs` passes all its checks. The Vault Rush 3D route has no page errors at 390 by 844 and 3x or at 1280 by 800 and 2x.
+- **Not checked**: how the reels look on a real phone, and the landscape phone, where the reel is drawn larger than its 384-pixel texture (0.86 times) as before.
+
 ## Art lane: the symbols are smaller pictures on 1x and phone screens
 
 - **The change**: the gem symbols in the lobby and on the Gem Rush reels load a 144-pixel picture of 4 to 8 KB on 1x screens and on 2x phones, where they were 192- or 288-pixel pictures (8 to 45 KB). The 288 and 384 pixel pictures still load on the screens that need them.
