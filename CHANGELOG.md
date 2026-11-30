@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the 3D paytables reuse the reel pictures
+
+- **The change**: the Paytable's symbol pictures on the 3D drums (Gem Rush 3D, Gem Rush 3D HD and Vault Rush 3D) load the same size of picture the drum already uses, from the 192- or 288-pixel copies, where they loaded the 384-pixel files.
+- **The effect**: on a phone, opening the Paytable downloads nothing extra. On a desktop it downloads 0 to 154 KiB, where it downloaded 469 KiB before this change. (The 469 KiB appeared with the previous change to the drum's pictures, which had left the Paytable on the 384-pixel files.)
+- **Checked**: `tools/playtest/paytable-sprites.cjs`: each picture is 1.23 times its drawn size on a phone and 1.41 to 2.12 times on a desktop (never under 0.9). No Paytable fetches the 384-pixel set. `tools/playtest/gem-rush-machine.cjs` is not part of this check.
+- **Not checked**: how the Paytable icons look on a real phone or desktop.
+
 ## Art lane: the 3D reels stay sharp when a phone turns
 
 - **The change**: when a phone turns from portrait to landscape, the 3D reels (Gem Rush 3D, Gem Rush 3D HD and Vault Rush 3D) load the symbol picture for the new size. Before, a turned Vault Rush reel kept the 192-pixel picture from portrait and drew it about 2.3 times larger.
