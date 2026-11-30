@@ -1040,12 +1040,12 @@ Round one hundred and four is closed: V103-F shipped as `1d75cad1`, V104-A's Per
 Vision (round one hundred and five; the queue was empty, so these come from looking at the routes at sizes the earlier rounds did not screenshot, with each premise checked on a screenshot before it starts):
 - V105-A (DECIDED 2026-11-30, no change): the flat route at 1440 × 900 in the 0.8 zoom band (`r100-slots-1440x900.png`, scratchpad). The machine is proportionate: the plaque, the reels, the controls and the crystals sit in balance, and the stage has room above the plaque. The only thing near the edge is the "For adults (18+)" footer, which is page layout (the ui lane's), not art.
 - V105-B (DECIDED 2026-11-30, no change): the 3D route at 390 px (`r100-gem3d-390x844.png`, scratchpad). The drum symbols are bright and read on the dark navy window (the 3D 7s are clearly red with gold), and the rows are cut at the window edges as drums are. The dim flat 7 (V104-E) is a flat-route effect of the purple reel, not a 3D one.
-- V105-C (candidate): the "WILD" caption under the 3D crown at 390 px is small (about 8 to 10 CSS px) and may be below legible size. Premise to measure: the caption's height in the 3D crown picture, at 390 px.
+- V105-C (DECIDED 2026-11-30, no change): the "WILD" caption under the 3D crown at 390 px (`v105c-wild.png`, scratchpad, at three times). It is part of the crown picture, and it reads as WILD at that size. Measured: its darkest strokes are about 8 to 1 against the gold band, which is legible; the Paytable also says the crown is wild.
 - V105-D (candidate): the 3D drum's top and bottom partial rows at 390 px (the cut symbols above and below the window). Premise to measure: whether the cut rows read as drum or as clutter, in a crop at 2 device pixels.
 - V105-E (candidate): the Gem Rush Boost route at 1440 × 900 (zoom 0.8): the copper frame and the copper SPIN at that size. Premise to measure with a screenshot, as V105-A did for the flat route.
 
 Queue, in order:
-- V105-C (next: the WILD caption at 390 px, premise measured when it starts)
+- V105-C is decided with no change (above). Next: V105-D (the 3D drum's cut rows at 390 px, a crop at 2 device pixels), premise measured when it starts.
 
 ### Round one hundred and four (2026-11-30): the win glows against the washes
 Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
