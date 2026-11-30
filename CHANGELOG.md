@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the play dice's faces are smaller on 2x phones
+
+- **The change**: on phones at 2x, the rolled dice faces on the dice screen are drawn from 256-pixel pictures (about 5 KB each) instead of 384-pixel ones (about 8 KB each). Phones at 3x and larger screens are unchanged.
+- **The effect**: about 15 KB less per dice page on those phones. Each face is drawn at 1.16 times its size instead of 1.75 times.
+- **Checked**: at the faces' drawn size the 256-pixel set measures 41 dB or more (the bar is 39 dB). `tools/playtest/play-dice.cjs` passes its four readings.
+- **Not checked**: how the faces look on a real phone.
+
 ## Art lane: the big-win ribbon is a smaller picture on 2x phones
 
 - **The change**: on phones at 2x, the big-win banner's ribbon is drawn from a 640-pixel copy (4 KB) instead of the 1280-pixel copy (9 KB). Phones at 3x, and desktops, are unchanged.

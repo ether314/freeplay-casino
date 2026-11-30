@@ -17,11 +17,17 @@ export function faceOf(text) {
 // The first face on a page starts the other five downloading, so a roll shows its face at once. Without this, each face's first
 // roll left its box blank for the picture's round trip: about 0.6 s a face on Fast 3G, measured by tools/playtest/dice-blank.cjs
 // (round one hundred and forty-five, RD). Six small files, once per page, and only on pages that show dice.
+// A phone at 2x draws a face about 220 device px wide: the 256 px copies (face-N-256.webp, tools/assets/dice-face-256.py, art lane round 184,
+// item HK) are 41 dB or more at that size and about 40 percent smaller than the 384 px files. Other screens keep the 384 px files.
+const faceUrl = (n) => {
+  const small = window.matchMedia('(max-width: 480px) and (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx)').matches;
+  return `assets/dice/face-${n}${small ? '-256' : ''}.webp`;
+};
 let facesPreloaded = false;
 function preloadFaces() {
   if (facesPreloaded) return;
   facesPreloaded = true;
-  for (let n = 1; n <= 6; n++) new Image().src = `assets/dice/face-${n}.webp`;
+  for (let n = 1; n <= 6; n++) new Image().src = faceUrl(n);
 }
 
 // Swaps one .ck-die box to show its die face. Idempotent: a box that already shows the right face is left alone.
@@ -32,7 +38,7 @@ function swap(el) {
   preloadFaces();
   const img = document.createElement('img');
   img.className = 'die-face';
-  img.src = `assets/dice/face-${face}.webp`;
+  img.src = faceUrl(face);
   img.alt = '';
   img.draggable = false;
   el.dataset.face = String(face);
