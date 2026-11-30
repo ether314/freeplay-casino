@@ -38,6 +38,10 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked:** `tools/playtest/progress-check.cjs` (43 of 43; the cap tests now check that an old cap is dropped, that 500 rounds leave bets open, and that the setter is gone). `tools/playtest/features.cjs` (all pass). `tools/playtest/gem-rush-machine.cjs` (all pass). `tools/playtest/smoke.cjs` on slots, gem3d, dice, blackjack and coinpusher with `SMOKE_STRICT=1`: no page errors.
 - **Not checked:** the settings dialog at 320 px (`tools/ui/audit.cjs` was not run), and a real phone.
 
+## Art lane: the Hold & Win jackpot plaques are bevelled
+
+- **The four jackpot plaques** (MINI, MINOR, MAJOR, GRAND) have a light top edge, a shaded lower edge and a soft shadow, so they match the minted coins. The values and colours are unchanged.
+
 ## Art lane: Hold & Win coin values fit their coins
 
 - **Long values** such as ₿100.00 on a plain coin, and ₿1,500.00 and up on a jackpot coin, no longer run over the edge of their coin at phone widths. A value that fits keeps its normal size, and the amount is the same. At 320 px the larger values are smaller now, so they fit; they are small on the narrowest phones.
