@@ -918,14 +918,37 @@ T70-G is done: the Auto spins setup dialog joins the sweep (opened by its button
 ### Round seventy-one (2026-11-30)
 The queue is empty. Its first item is written here, with its check.
 
+U1 is decided with no change (2026-11-30): under reduced motion the big-win card is static. Its frame at 30 ms and its frame at 1.5 s on `slotsboost` are identical (mean difference 0, no pixel over 0), so no settle or flicker shows.
+
+U3 is decided with no change (2026-11-30, `u3-star-1280-tone.png`): with the real teal tone, the star card on Boost keeps its teal rays and its TAP TO CONTINUE plate. Its copper crest matches the base's gold crest, and the base crest is not teal either, so the crest is the game's family colour, not a teal breach. The gold STARS line is the base's.
+U4 is decided with no change: the TAP TO CONTINUE plate's pulse does not run under reduced motion. The sweep now counts any running animation inside a win card, and the cards read zero on all routes, so the once-only pulse is already off.
+
 Queue, in order:
-U1. The sweep's end states look right: under reduced motion the big-win card and the star card show their final state with no flicker. Premise: the card's first frame and its last differ only by the settle. Check: a screenshot at 0 ms and at 1.5 s under reduced motion on `slotsboost`; the two match.
+U5. The title plaque's copper ring (RL) at 320 px on the base and on Boost. Premise: whether the ring's border-image renders at 320 px. Check: a 2x look at 320 px on both routes.
 
 Vision, round seventy-one (after the queue):
 U2 is decided with no change (2026-11-30, `u2-auto-slotsboost.png`): the Auto spins setup is the shared dialog of `js/games/playmode.js`, used by every machine, so its gold title (a gradient text), its selected chips and its shared `.honest` note stay gold. The Gem Rush parts of Boost (the pills, the stage, the Paytable) are the copper ones, as T69-B decided for the shared return note.
 U3. The Boost star card at 1280 px (its teal crest on the copper stage). Premise: a look. Check: a 2x look at `slotsboost`'s star card at 1280 px.
-U4. The big-win card's TAP TO CONTINUE plate pulses once (`gr-tap-pulse`, a finite animation the sweep does not count). Premise: whether it stops under reduced motion. Check: read its animation name under reduced motion on the card.
-U5. The title plaque's copper ring (RL) at 320 px on the base and on Boost. Premise: whether the ring's border-image renders at 320 px. Check: a 2x look at 320 px on both routes.
+U4 is decided above. U5 is decided with no change (2026-11-30, `u5-plaque-slotsboost-320.png`): at 320 px the Boost plaque's copper ring renders in full (`gemrush-plaque-boost.webp`, border-image slice 57, width 18 px), with the ruby and emerald bezels at its corners, and the base's gold ring renders the same way (`u5-plaque-slots-320.png`).
+
+Round seventy-one is closed: U1, U2, U3, U4 and U5 are decided, with no change needed.
+
+### Round seventy-two (2026-11-30)
+Queue, in order:
+T72-A. The Boost Paytable's top prize amount (`.modal .paytable.gem-paytable tbody tr:first-child td:last-child`, colour `#ffe27a`, from `css/scene.css` line 804) is gold on the copper top row. Premise: whether the gold reads as a copper row's own colour or as the base's gold left over. Check: the computed colour and the row's background on `slotsboost`, and a 2x look at the Paytable's top row.
+
+T72-A is decided with no change (2026-11-30, `t72a-top-slotsboost.png`): the top prize (`×26550.79`) is the base's emphasis gold (`rgb(255, 226, 122)`, weight 800), and it reads clearly on the copper-tinted top row. Its multipliers stay white, so the biggest number is the one that stands out.
+T72-B is decided with no change: the header's text is `rgb(217, 207, 191)` on both routes, a neutral cream that is not gold.
+T72-C is decided with no change: the multiplier text is `rgb(255, 250, 242)` on both routes, a neutral white.
+T72-D is decided with no change: the Close button is the shared gold button (`rgb(43, 23, 0)` text, a gold gradient, a `rgb(107, 69, 16)` border) on both routes, as the shared dialog's buttons are (the same reasoning as U2).
+
+T72-E is decided with no change (2026-11-30, `t72e-title-slotsboost.png`): at 320 px the Boost title wraps to two lines, and its copper glow is not clipped (the title's overflow is visible, with a scroll width of 252 px equal to its client width of 252 px). The base title's glow reads the same way.
+
+Round seventy-two is closed: T72-A to T72-E are decided, with no change needed.
+
+### Round seventy-three (2026-11-30)
+Queue, in order:
+T73-A. The Gem Rush Boost's auto-spins button (`.pm-auto`) when a run is on: its ring (`gr-auto-ring-boost`) is the copper one. Premise: whether the ring's colour on the copper stage reads as the active state of the pill beside the on-state of Turbo. Check: the ring's computed box-shadow and a 2x look with a run on, on `slotsboost`.
 
 ### Vision (round sixty-eight, 2026-11-30; round sixty-seven is closed. RN (the full guard: its reels check now expects base Gem Rush's 101% payout), RO and RP are done. VB (Boost's big-win crest is copper, `crest-gem-boost.webp`), VC (Boost's coin shower is amber, a CSS filter on the shower's canvas, with no change to `js/fx.js`) and VL (Boost's SPIN glint is copper light, `spin-sheen-boost.webp`) are done. VK (the TOTAL BET rim on Boost) and VM (the crown flare) are decided with no change: the rim is already copper (round fifty-seven, MF), and the crown is gold on both routes, so a copper flare would dull it. VF and VG were already done when checked. Round sixty-eight's queue is T68-A; the rest are Vision.)
 Queue, in order (all four decided below, with no change):

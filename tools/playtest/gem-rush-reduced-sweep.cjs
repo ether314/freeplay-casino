@@ -21,8 +21,9 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 });
 
-// a running animation counts when its name is a Gem Rush one, or when it loops (infinite) inside the stage, the big-win card or a dialog
-const RUNNING = `(() => document.getAnimations().filter((a) => a.playState === 'running' && (/^(gr-|bulbs|idleglow|shimmer|bw-)/.test(a.animationName || '') || (a.effect && a.effect.getComputedTiming().iterations === Infinity && a.effect.target && a.effect.target.closest && a.effect.target.closest('.stage, .bw, .modal')))).map((a) => {
+// a running animation counts when its name is a Gem Rush one, when it loops (infinite) inside the stage or a dialog, or when it runs at all
+// inside the big-win card (a finite pulse there, such as the TAP TO CONTINUE plate, must stop too)
+const RUNNING = `(() => document.getAnimations().filter((a) => a.playState === 'running' && (/^(gr-|bulbs|idleglow|shimmer|bw-)/.test(a.animationName || '') || (a.effect && a.effect.target && a.effect.target.closest && (a.effect.target.closest('.bw') || (a.effect.getComputedTiming().iterations === Infinity && a.effect.target.closest('.stage, .modal')))))).map((a) => {
   const el = a.effect && a.effect.target;
   const where = el ? (el.className && el.className.baseVal === undefined ? String(el.className) : el.tagName).toString().slice(0, 40) : 'none';
   return a.animationName + (a.effect && a.effect.pseudoElement ? a.effect.pseudoElement : '') + ' on ' + where;
