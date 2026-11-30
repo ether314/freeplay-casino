@@ -3,6 +3,14 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Vault Rush and Marble Race buttons are in view on a short desktop screen
+
+- **The cause**: on a desktop screen 800 px high or less, the Vault Rush SPIN (its bottom at 978 px at full size) and the Marble Race's Start race button (927 px) sat below the fold.
+- **The change**: Vault Rush and Vault Rush Boost zoom to 0.75 from 761 to 920 px high. The SPIN now ends at 763 px, in view at 768 and 800 px high. The Hold & Win board is zoomed with the stage, so its coin values are a quarter smaller on those screens. The Marble Race zooms to 0.8 from 761 to 920 px high and to 0.75 up to 760 px high (its Start race button ends at 759 px and 717 px).
+- **Checked**: the Hold & Win board check (`tools/playtest/vaultrush-bonus.cjs`) at 1280 by 844 px, with the zoom: the board showed after 15 spins, nothing runs past the board's edges, and the page does not scroll sideways. The default-bet coin values read 36 to 47 px on 93 px coins. `tools/playtest/fold-desktop.cjs` at 1280 by 800 px no longer lists Vault Rush, Vault Rush Boost or Marble Race (8 routes left, down from 10).
+- **Not changed, and the cost**: at 1280 by 720 px the Vault Rush screens are not zoomed. A 720 px window would need about 0.65, which leaves the bonus values too small to read, so the SPIN stays below the fold there. The marble track is about 20 percent smaller on these screens.
+- **Not checked**: a real phone, and the board at heights other than 844 px.
+
 ## Art lane: the Lucky Wheel's Spin is in view on a short desktop screen
 
 - **The cause**: on a desktop screen 800 px high or less, the Lucky Wheel screen is taller than the window, so the Spin button sat below the fold (its bottom at 849 px at 1280 by 800).
