@@ -947,8 +947,17 @@ T72-E is decided with no change (2026-11-30, `t72e-title-slotsboost.png`): at 32
 Round seventy-two is closed: T72-A to T72-E are decided, with no change needed.
 
 ### Round seventy-three (2026-11-30)
+T73-A is done (42c4db6b, shipped with this note). The auto pill's ring is a decoration: an active run is carried by the SPIN, which reads STOP (`js/games/playmode.js` lines 88 to 92: the text, the `is-stop` class and the `Stop auto spins` label). On Boost the STOP was the copper picture cut to a corner, because the picture rule outranked play.css's red (the computed `background-image` stayed `spin-gem-boost.webp`, `t73a-stop-slotsboost.png`). `.stage.machine-gem-rush.boost .btn-spin.is-stop` in `css/scene.css` sets the same red as play.css. Check: section 14 of `tools/playtest/gem-rush-machine.cjs` reads it (exit 0, all checks pass). The auto ring's decision: the state is not motion-only, so the ring stays.
+
+T73-B is decided with no change (2026-11-30): the STOP label is 28 px (Cinzel, weight 400, on both 320 and 390 px), which is large text under WCAG, so the threshold is 3:1. The label sits between the red gradient's 42% and 72% stops, which are darker than the `#ff4d62` midpoint, so white on it is at least about 3.2:1 and probably nearer 4:1. Premise not met.
+
 Queue, in order:
-T73-A. The Gem Rush Boost's auto-spins button (`.pm-auto`) when a run is on: its ring (`gr-auto-ring-boost`) is the copper one. Premise: whether the ring's colour on the copper stage reads as the active state of the pill beside the on-state of Turbo. Check: the ring's computed box-shadow and a 2x look with a run on, on `slotsboost`.
+T73-C. The STOP's disabled state (`.btn-spin.is-stop:disabled`, dimmed) on Boost. Premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`, decided here with the look's file name.
+
+Vision, round seventy-three (after the queue):
+T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
+T73-D. The auto pill's ring during a run, under reduced motion: the pill looks idle, and the SPIN carries the state (T73-A). Premise: whether the pill needs a static cue too. Check: a 2x look at the pill with a run on and reduced motion.
+T73-E. Turbo on and Auto on together during a run: premise: whether Turbo's on copper and Auto's ring read as two different states. Check: a 2x look with both on, on `slotsboost`.
 
 ### Vision (round sixty-eight, 2026-11-30; round sixty-seven is closed. RN (the full guard: its reels check now expects base Gem Rush's 101% payout), RO and RP are done. VB (Boost's big-win crest is copper, `crest-gem-boost.webp`), VC (Boost's coin shower is amber, a CSS filter on the shower's canvas, with no change to `js/fx.js`) and VL (Boost's SPIN glint is copper light, `spin-sheen-boost.webp`) are done. VK (the TOTAL BET rim on Boost) and VM (the crown flare) are decided with no change: the rim is already copper (round fifty-seven, MF), and the crown is gold on both routes, so a copper flare would dull it. VF and VG were already done when checked. Round sixty-eight's queue is T68-A; the rest are Vision.)
 Queue, in order (all four decided below, with no change):

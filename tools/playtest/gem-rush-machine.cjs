@@ -1697,6 +1697,11 @@ server.listen(0, '127.0.0.1', async () => {
     // VL (round-sixty-seven item VL): the SPIN's sweeping glint is copper light on Boost, the base keeps the white one
     const sheenVL = await page.evaluate(() => getComputedStyle(document.querySelector('.stage.machine-gem-rush.boost .btn-spin'), '::after').backgroundImage);
     check(sheenVL.includes('spin-sheen-boost.webp'), `Gem Rush Boost's SPIN glint is copper light (background ${sheenVL.slice(-50)})`);
+    // T73-A (round-seventy-three item T73-A): Boost's STOP (an auto run's SPIN) is the red gradient, as the other machines' are, not the copper picture
+    await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush.boost .btn-spin'); b.classList.add('is-stop'); });
+    const stopT73 = await page.evaluate(() => getComputedStyle(document.querySelector('.stage.machine-gem-rush.boost .btn-spin')).backgroundImage);
+    await page.evaluate(() => document.querySelector('.stage.machine-gem-rush.boost .btn-spin').classList.remove('is-stop'));
+    check(stopT73.includes('radial-gradient') && stopT73.includes('255, 77, 98') && !stopT73.includes('spin-gem-boost'),`Gem Rush Boost's STOP is the red gradient, not the copper SPIN picture (background ${stopT73.slice(0, 80)})`);
     // VC (round-sixty-seven item VC): Boost's coin shower is amber, not gold, and the star's teal shower keeps its colour. Stand-in canvases read the filters
     const showers = await page.evaluate(() => {
       const gold = document.createElement('canvas'); gold.className = 'fx-canvas';
