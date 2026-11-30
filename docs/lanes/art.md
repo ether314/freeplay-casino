@@ -1040,7 +1040,7 @@ Queue, in order:
 (none)
 
 Vision, round ninety-one (each has its premise check first):
-V91-A. The stage backdrop at 1280 px (desktop): its `cover` scale on a wide stage, and whether the desktop picture is upscaled as much as the phone's 1.55× (V90-C). Premise: the desktop upscale stays within 1.25×. Check: the stage's displayed size at 1280 px × 2.5 against the backdrop's source size.
+V91-A is decided with no change, with the facts recorded. At 1280 px the backdrop is `stage-gem.webp` (1280 × 800), shown in a 1004 × 862 CSS box with `cover`: 1.08× at 1 device pixel, 2.15× at 2 (common on retina screens), 2.69× at 2.5. A 2× crop of the left crystal (`v91a-desk-2x.png`) shows smooth translucent edges with no pixel stepping, so the soft glass reads as designed. Upscaling cannot add detail; a true 2× backdrop would need a Blender re-render at 2560 × 1600 and a look, and is left as a later art item if the owner wants it.
 V91-C. The busy SPIN (`.btn-spin:disabled`, "…") at 320 px on Boost: the dimmed copper and the dark dots at the narrowest width. Premise: the dots and the dimmed picture read at 320 px. Check: a 2x look at 320 px, and the dots' computed colour against the dimmed copper.
 V91-D. The lobby ENTER pills' text at 2.5 device pixels (the pill text is text, in the loaded Cinzel face). Premise: the text is sharp and the face is loaded. Check: `document.fonts.check` on the pill's font at 2.5×.
 V91-E. The TOTAL BET steppers' minus and plus glyphs at 2.5 device pixels. Premise: the glyphs are text or SVG and stay sharp. Check: a 2x-2.5× look at the stepper, and the glyph's element type.
