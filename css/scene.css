@@ -324,6 +324,8 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 @keyframes gr-spin-sheen { 0%, 55% { left: -45%; } 100% { left: 120%; } }
 /* Boost's SPIN glint is copper light, not white: the same glint tinted by tools/assets/gemrush-boost-sheen.py (art lane, round-sixty-seven item VL) */
 .stage.machine-gem-rush.boost .btn-spin::after { background-image: url('../assets/machine/spin-sheen-boost.webp'); }
+/* Boost's STOP is the same red as the other machines' (play.css, .btn-spin.is-stop), not the copper SPIN picture: the STOP's gradient is a whole background, so the picture rules give way to it (art lane, round-seventy-three item T73-A) */
+.stage.machine-gem-rush.boost .btn-spin.is-stop { background: radial-gradient(ellipse at 50% 18%, #ff9aa6 0%, #ff4d62 42%, #c42b3d 72%, #8c1226 100%); }
 /* Boost's coin shower is amber, not gold: the shower's canvas is tinted while the Boost stage is on the page (art lane, round-sixty-seven item VC). The star's teal shower is not tinted */
 body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rotate(-18deg) saturate(1.1); }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .btn-spin::after { display: none; } }
