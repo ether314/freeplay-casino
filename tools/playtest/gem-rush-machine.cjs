@@ -884,7 +884,7 @@ server.listen(0, '127.0.0.1', async () => {
       check(scatterTags.length === 1 && /\d/.test(scatterTags[0]), `a scatter win tags its middle star with its amount (${scatterTags.join(', ') || 'no tags'})`);
       // ID (round-thirty-nine item ID): the line under the reels names the stars of a star win (the count, as "3 Stars"; the amount is on the tag)
       const starLine = await page.$eval('.machine-gem-rush .win-lines', (el) => el.textContent || '').catch(() => '');
-      check(/\d+ Star/i.test(starLine), `the line under the reels names a star win's stars ("${starLine}")`);
+      check(/\d+[  ]Star/i.test(starLine), `the line under the reels names a star win's stars ("${starLine}")`); // the count and its name are joined by a no-break space (round-eighty V82-B)
       // DE (round-thirty-four item DE): the scatter tag has a teal rim, not the gold of a line tag
       const scatterRim = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .win-tag.scatter'); return tg ? getComputedStyle(tg).boxShadow : null; });
       check(!!scatterRim && scatterRim.includes('120, 240, 255') && !scatterRim.includes('255, 214, 90'), `a scatter tag has a teal rim, not the line tag's gold (box-shadow: ${scatterRim})`);
