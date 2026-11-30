@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Marble Race's FINISH label is bigger
+
+- **The cause**: the FINISH label on the marble track's finish strip was 13 px on the game's canvas. On a short desktop screen the stage is zoomed to 0.75, so the label was about 10 px on screen (10.8 px at 1280 by 800), under the 11 px size the lane checks.
+- **The change**: the label is 16 px on the canvas. On screen it is about 12 px at 1280 by 720, 13 px at 1280 by 800 and 15.6 px at 390 by 844. Its colour and place do not change.
+- **Checked**: read at 2x at 1280 by 720, 1280 by 800 and 390 px: the label clears the checkered finish strip (`finish-1280x720.png`, scratchpad). Its letters measure about 6 to 1 against the dark track behind them.
+- **Not checked**: the label while a marble crosses the line, and a real phone.
+
 ## Art lane: the 3D Gem Rush machines' SPIN is in view at 1280 by 720
 
 - **The cause**: at 720 px high the two 3D Gem Rush machines (Gem Rush 3D and Gem Rush 3D HD) put their SPIN at 737 and 727 px, below a 720 px window. The machines' zoom (0.7 up to 800 px high) was not enough at that height.

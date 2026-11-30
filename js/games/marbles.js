@@ -193,7 +193,9 @@ export function mount(root) {
     g.fillStyle = 'rgba(255, 226, 138, 0.25)';
     g.fillRect(0, FINISH_Y - 2, W, 4);
     g.fillStyle = '#ffe28a';
-    g.font = "13px 'Lilita One', Impact, system-ui, sans-serif";
+    // the label is 16 px on the canvas (art lane, round one hundred and twenty-five, item ZE): at 13 px it was about 10 px on screen on a short desktop
+    // screen, where the stage is zoomed to 0.75
+    g.font = "16px 'Lilita One', Impact, system-ui, sans-serif";
     g.textAlign = 'right';
     g.fillText('FINISH', W - 8, FINISH_Y - 6);
 
