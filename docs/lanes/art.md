@@ -951,8 +951,36 @@ T73-A is done (42c4db6b, shipped with this note). The auto pill's ring is a deco
 
 T73-B is decided with no change (2026-11-30): the STOP label is 28 px (Cinzel, weight 400, on both 320 and 390 px), which is large text under WCAG, so the threshold is 3:1. The label sits between the red gradient's 42% and 72% stops, which are darker than the `#ff4d62` midpoint, so white on it is at least about 3.2:1 and probably nearer 4:1. Premise not met.
 
+T73-C is decided with no change (2026-11-30, `t73c-disabled-stop.png`): the disabled STOP is a dimmed, desaturated red (`saturate(0.6) brightness(0.85)`) with a three-dot "…", which reads as a busy button that is stopping, not a broken one.
+T73-D is decided with no change: an active run is carried by the SPIN, which reads STOP, and STOP is a static red under reduced motion (T73-A). The auto pill needs no static cue of its own.
+T73-E is decided with no change (`t73e-pair.png`): with Turbo and Auto both on, Turbo is a bright orange-gold fill with a gold ring, and Auto is copper with its pulse, so the two read as different states. The gold ring is Turbo's on-state cue, and copper on the copper stage would weaken it.
+
+Round seventy-four: T74-A is decided with no change. At 2.5 device pixels per pixel the SPIN's `-784` picture rules give way to the STOP red on both routes (the computed background is the `radial-gradient` on `slots` and on `slotsboost`). T74-B (the base STOP at 2.5 device pixels) is the same read, so it is decided too.
+
+Round seventy-five: T75-A is decided with no change (`t75a-focus-slotsboost.png`). A Tab to the SPIN shows a 3 px pale gold focus ring (`rgb(248, 223, 156)`, offset 3 px) outside the pill, which reads clearly against the indigo surround. T75-E is decided with no change: the 3D machine's STOP is the red gradient (`t75e-gem3d-stop.png`).
+
+T75-B is decided with no change (`t75b-busy-spin.png`): the busy SPIN is the copper picture dimmed (`saturate(0.5) brightness(0.8)`) with dark "…" dots, which reads as a control that is busy, not a broken one.
+
+### Round seventy-six (2026-11-30)
+T76-A is decided with no change (`t76a-hud-slotsboost.png`): on Boost the BALANCE (₿100.00) and TOTAL BET (₿5.00) values stay gold, as the base's do, and the WIN figure takes the copper with its glow. WIN is the one figure that lights up on a win, so it takes the Boost metal; the money figures keep the gold on both routes, as T68-H decided.
+
+T76-B is decided with no change (`t76b-bet1.png`): at a ₿1 bet the TOTAL BET stack is one coin, and its copper filter (`hue-rotate(-14deg) saturate(1.2)`) reads copper on the copper stage.
+T76-C is decided with no change (`t76c-tile-320.png`): at 320 px the Boost tile's ENTER pill fits on one line in copper, the BOOSTED badge is bronze, the title and the description fit, and there is no sideways scroll.
+T76-D is decided with no change from the desktop capture (`t69h-slotsboost-1280.png`): the stage's edges are red and copper, with no base purple showing.
+
+Round seventy-six is closed. Round seventy-seven: its queue is empty, and its first item is written here, with its check.
+
+T77-A is decided with no change (2026-11-30, `t77a-paytable-320.png`): at 320 px the Boost Paytable is 288 px wide with no sideways scroll, its copper top row shows, and `node tools/ui/dialog-widows.cjs` exits 0 (0 one-word last lines in 602 paragraphs). The star note's copper rule sits below the fold in that frame; it was read earlier at `rgb(255, 150, 80)`. The Close bar floats over the scrolling text, as the dialog's design intends.
+
+Round seventy-seven is closed.
+
+### Round seventy-eight (2026-11-30)
+T78-A is decided with no change: the cold-load weight of the two slot routes is within budget (`slots` 748 KB against 770 KB, `slotsboost` 742 KB), with 22 KB of headroom on `slots` at the time (`node tools/assets/weight.cjs --budget=-:1120,slots:770 slots slotsboost`).
+
+T78-B is done (this commit). `assets/machine/stage-gem-portrait.webp`, the largest picture on the flat machine's cold load (78 KB of its 547 KB of images), is re-encoded at WebP quality 88 by `tools/assets/stage-recode.py` (new), which checks the difference before it writes: mean 0.78 levels of 255, 99th percentile 6, and 18.8 KB smaller. Side by side (`stage-compare.png`, session scratchpad) the two match at this size; up close the reflection shows a faint grain from the dithering. That trade is accepted, and it can be reverted with `git revert` of this commit. Cold load: `slots` 748 to 741 KB (budget 770), `slotsboost` 742 to 718 KB.
+
 Queue, in order:
-T73-C. The STOP's disabled state (`.btn-spin.is-stop:disabled`, dimmed) on Boost. Premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`, decided here with the look's file name.
+T78-C. The base route's second-largest picture, `assets/machine/gemrush-frame.webp` (50 KB), at the same quality. Premise: a quality-88 re-encode saves at least 8 KB with a mean difference under 1 level and a 99th percentile under 8. Check: the numbers from `tools/assets/stage-recode.py`'s method on this picture, and a side-by-side look (`stage-compare.png` style) before it is written.
 
 Vision, round seventy-three (after the queue):
 T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
