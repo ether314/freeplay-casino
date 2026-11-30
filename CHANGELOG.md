@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the 3D reels stay sharp when the window is resized
+
+- **The change**: when a desktop window is resized, the 3D reels (Gem Rush 3D, Gem Rush 3D HD and Vault Rush 3D) load the symbol picture for the new reel size. Before, a window made wider kept the smaller picture, so the reels drew it up to about 1.2 times its size.
+- **The effect**: the Vault Rush 3D reel at 1920 by 1080 and 2x draws the 384-pixel picture at 1.23 times its reel, where it drew the 288-pixel picture at 0.92 times (soft).
+- **Checked**: `tools/playtest/drum-textures.cjs`: each drum at 1280 by 800 and 2x, then resized to 1920 by 1080 and to 1024 by 768, draws a picture at least 0.9 times its reel, and no page errors. `tools/playtest/gem-rush-machine.cjs` passes all its checks.
+- **Not checked**: how the reels look in a real window.
+
 ## Art lane: the 3D paytables reuse the reel pictures
 
 - **The change**: the Paytable's symbol pictures on the 3D drums (Gem Rush 3D, Gem Rush 3D HD and Vault Rush 3D) load the same size of picture the drum already uses, from the 192- or 288-pixel copies, where they loaded the 384-pixel files.
