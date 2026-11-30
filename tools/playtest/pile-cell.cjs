@@ -6,6 +6,7 @@
 //
 // Usage: node tools/playtest/pile-cell.cjs                       (the three screens of round 197: 844 by 390 at 3x and 2x, 568 by 320 at 1x)
 //        SCREENS=default node tools/playtest/pile-cell.cjs       (the portrait phone at 3x, the desktop at 2x and 1x, as rounds 193 and 194)
+//        SCREENS=short2x node tools/playtest/pile-cell.cjs      (the short 2x window, 568 by 320 at 2x: round 199, item GY)
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -15,6 +16,8 @@ try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = requ
 const ROOT = path.resolve(__dirname, '..', '..');
 const SCREENS = process.env.SCREENS === 'default'
   ? [['390 by 844 at 3x', 390, 844, 3], ['1280 by 800 at 2x', 1280, 800, 2], ['1280 by 800 at 1x', 1280, 800, 1]]
+  : process.env.SCREENS === 'short2x'
+  ? [['568 by 320 at 2x', 568, 320, 2]]
   : [['844 by 390 at 3x', 844, 390, 3], ['844 by 390 at 2x', 844, 390, 2], ['568 by 320 at 1x', 568, 320, 1]];
 const CLASSES = [['gold pile-l', 'pile-l', false], ['gold pile-m', 'pile-m', false], ['gold pile-s', 'pile-s', false], ['teal pile-m', 'pile-m', true], ['teal pile-s', 'pile-s', true]];
 const PCT = { 'pile-l': 0.38, 'pile-m': 0.30, 'pile-s': 0.20 };
