@@ -22,6 +22,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **The cause**: on a desktop window 720 px high, the Crash and Crash Boost screens put their Bet button 7 px below the window's bottom edge (its bottom at 727 px).
 - **The change**: those screens zoom to 0.9 on desktop widths at 760 px high and less. The Bet now ends at 663 px. Taller windows are unchanged: the Bet was already in view at 768 px and up.
 - **Checked**: `tools/playtest/fold-desktop.cjs` at 1280 by 720 px no longer lists Crash or Crash Boost (15 routes left below the fold there, down from 17). The screen was read by eye at 1280 by 720 px: the curve panel, the chips, the bet row and the Bet button are all in view.
+- **The labels**: RECENT, AUTO CASH OUT and BET drew at 9.9 px in that zoom. They now draw at 11 px (12.3 px in the zoom), and their boxes stay inside their rows (checked by eye at 1280 by 720 px).
 - **Not checked**: the screen at heights between 720 and 768 px.
 
 ## Art lane: the Marble Race's FINISH label is bigger
@@ -43,6 +44,8 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **The cause**: on a desktop screen 800 px high or less, the Vault Rush SPIN (its bottom at 978 px at full size) and the Marble Race's Start race button (927 px) sat below the fold.
 - **The change**: Vault Rush and Vault Rush Boost zoom to 0.75 from 761 to 920 px high. The SPIN now ends at 763 px, in view at 768 and 800 px high. The Hold & Win board is zoomed with the stage, so its coin values are a quarter smaller on those screens. The Marble Race zooms to 0.8 from 761 to 920 px high and to 0.75 up to 760 px high (its Start race button ends at 759 px and 717 px).
 - **Checked**: the Hold & Win board check (`tools/playtest/vaultrush-bonus.cjs`) at 1280 by 844 px, with the zoom: the board showed after 15 spins, nothing runs past the board's edges, and the page does not scroll sideways. The default-bet coin values read 36 to 47 px on 93 px coins. `tools/playtest/fold-desktop.cjs` at 1280 by 800 px no longer lists Vault Rush, Vault Rush Boost or Marble Race (8 routes left, down from 10).
+- **The Marble Race labels**: the subtitle, BACK A MARBLE and the hint drew at 8 to 10 px in the zoom. They now draw at 11 px in both bands, with a line height of 1 so the Start race button stays in view (it ends at 716 px at 720 high).
+- **The bottom bar's labels**: BALANCE, WIN, TOTAL BET and the Turbo and Auto spins labels drew at 8 to 10.5 px in the zoom. They now draw at 11 px at 800 px high (the SPIN stays where it was, 763 px). The Hold & Win board's own labels are not changed.
 - **Not changed, and the cost**: at 1280 by 720 px the Vault Rush screens are not zoomed. A 720 px window would need about 0.65, which leaves the bonus values too small to read, so the SPIN stays below the fold there. The marble track is about 20 percent smaller on these screens.
 - **Not checked**: a real phone, and the board at heights other than 844 px.
 
@@ -51,6 +54,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **The cause**: on a desktop screen 800 px high or less, the Lucky Wheel screen is taller than the window, so the Spin button sat below the fold (its bottom at 849 px at 1280 by 800).
 - **The change**: the screen is zoomed to 0.85 from 761 to 920 px high and to 0.8 up to 760 px high, on desktop widths only. The Spin now ends at 735 px at 1280 by 800, and 697 px at 1280 by 720. The price: the wheel is about 17 percent smaller on those screens (289 px, down from 350 px at 1280 by 800), and its labels stay legible.
 - **Checked**: the Spin is in view at 1280 by 720, 1280 by 800, 1366 by 768 and 1440 by 900; 1920 by 1080 is unchanged. `tools/playtest/fold-desktop.cjs` now lists 10 routes below the fold at 1280 by 800 px, down from 12 (the Lucky Wheel is gone). The screen was read by eye at 1280 by 800.
+- **The labels**: the 102 percent line and the hint under the Spin draw at 11 px in the 0.8 band now. Still small at 720 high: the pay table's headers (8.8 px) and one bet-row label (8.8 px). They sit above the Spin, and a larger table would push the Spin below the window, so they are left (a cost, recorded in the art lane's notes).
 - **Not changed**: the phone. At 390 by 844 px the Spin sits below the fold, as before (the phone item in `REVIEW.md`).
 
 ## Art lane: the seven Sin screens' SPIN is in view on a short desktop screen
@@ -64,6 +68,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 - **The change**: the tray at the bottom left of the Coin Pusher shelf, where coins fall past the edge, has a wood frame: a lit top lip and a dark inner edge, in the backdrop's wood colours. Before, it was a flat brown-to-indigo gradient with no edge, so it read as a separate block beside the cabinet.
 - **The Drop a coin button**: on a short desktop screen (up to 920 px high, from 901 px wide) the Coin Pusher is zoomed to 0.85, so the button sits at 667 to 718 px instead of 769 to 829 px. At 1280 by 800 it was half cut, and at 1366 by 768 it was below the fold. The check is `tools/playtest/coinpusher-short-desktop.cjs` (new): all four short desktop sizes pass, and 1920 by 1080 and the phone are not zoomed.
+- **The label**: PUSHED OFF drew at 9.4 px in the zoom and now draws at 11 px (the label box grows to fit).
 - **Not changed**: the coins, the shelf, the plate and the physics. Only the tray's drawing changes (four rectangles, drawn before the coins).
 - **Checked**: read at 390 by 844 px by eye (the tray now reads as a framed bin on the cabinet) and at 1280 by 800 px (the same canvas, the same rim). Not checked: how the tray feels on a real phone (the owner's item in `REVIEW.md` stays open).
 
