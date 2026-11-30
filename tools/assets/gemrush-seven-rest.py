@@ -1,4 +1,4 @@
-# Gem Rush's Lucky 7 at rest, with a soft glint (art lane, round one hundred and six, item V106-B). The 7 on the reels at rest had a
+# Gem Rush's Lucky 7 at rest, with a soft glint (art lane, round one hundred and six, item V106-D). The 7 on the reels at rest had a
 # uniform dark red face with no highlight, while the gems beside it have glints (V101-C). The win picture has the full glint
 # (tools/assets/gemrush-seven-shine.py); this makes the resting picture a gentler version of the same sheen, with no glow behind, so
 # the 7 reads as polished at rest. Only Gem Rush's reels use it: slots.js GEM_SPRITES maps seven to `seven-gem`, and the other games
