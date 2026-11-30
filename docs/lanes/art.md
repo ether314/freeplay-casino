@@ -896,7 +896,9 @@ T69-I. The base Gem Rush at 320 px: whether the title plaque, the tagline and th
 T69-J. The Boost title plaque's copper ring at 1280 px (RL): premise: whether the ring reads at desktop width as well as at phone width. Check: a look at `#/slotsboost` at 1280 px, the plaque cropped at 2x.
 T69-K. The base Gem Rush's Paytable at 390 px: the crown row's gold tint and the star note's gold rule against the purple dialog. Premise: whether both read as the same gold. Check: a 2x look at the Paytable, and the computed rule colours on `slots`.
 
-Next: T69-G, the first Vision item. It is moved into the queue with its check when it starts.
+T69-G is decided with no change (2026-11-30, `t69g-gem3d-390.png`): the 3D Gem Rush at 390 px reads as the same machine as the flat one. It has the same plaque (`gemrush-plaque.webp`), the same tagline plate and the same gold frame, and its drum symbols keep the flat machine's gems and gold.
+
+Next: T69-H, Boost at 1280 px, premise first. It is moved into the queue with its check when it starts.
 
 ### Vision (round sixty-eight, 2026-11-30; round sixty-seven is closed. RN (the full guard: its reels check now expects base Gem Rush's 101% payout), RO and RP are done. VB (Boost's big-win crest is copper, `crest-gem-boost.webp`), VC (Boost's coin shower is amber, a CSS filter on the shower's canvas, with no change to `js/fx.js`) and VL (Boost's SPIN glint is copper light, `spin-sheen-boost.webp`) are done. VK (the TOTAL BET rim on Boost) and VM (the crown flare) are decided with no change: the rim is already copper (round fifty-seven, MF), and the crown is gold on both routes, so a copper flare would dull it. VF and VG were already done when checked. Round sixty-eight's queue is T68-A; the rest are Vision.)
 Queue, in order (all four decided below, with no change):
