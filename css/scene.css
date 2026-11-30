@@ -709,6 +709,8 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: lin
 .machine-gem-rush .reels-wrap:has(> .reels.wash)::before { animation: gr-glass-flash 2.1s ease-out; }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .reels-wrap:has(> .reels.wash)::before { animation: none; } }
 /* the Gem Rush lobby tile carries the crest as a small corner mark, top right (art lane, round-four item M): a CSS mark on the tile's own ::before, so lobby.js is unchanged */
+/* the Boost tile's corner mark is the copper crest, as the Boost card's is (art lane, round one hundred and two, item V102-E): the tile's frame turns copper by a filter on its picture, which does not reach this ::before */
+.art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost.webp'); }
 .art-machine:has(> img[src*="tile-gem-rush"])::before { content: ''; position: absolute; top: 9%; right: 9%; width: 24%; aspect-ratio: 1; background: url('../assets/machine/crest-gem.webp') center / contain no-repeat; filter: drop-shadow(0 0 4px rgba(255, 214, 90, 0.7)); z-index: 3; pointer-events: none; }
 /* while Turbo is on, its bolt flickers in a stepped pulse, so the pill reads as live (art lane, round-five item P); reduced motion keeps it still */
 @keyframes gr-bolt { 0% { opacity: 1; } 50% { opacity: 0.45; } }
