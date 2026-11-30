@@ -947,8 +947,10 @@ T72-E is decided with no change (2026-11-30, `t72e-title-slotsboost.png`): at 32
 Round seventy-two is closed: T72-A to T72-E are decided, with no change needed.
 
 ### Round seventy-three (2026-11-30)
+T73-A is done (42c4db6b, shipped with this note). The auto pill's ring is a decoration: an active run is carried by the SPIN, which reads STOP (`js/games/playmode.js` lines 88 to 92: the text, the `is-stop` class and the `Stop auto spins` label). On Boost the STOP was the copper picture cut to a corner, because the picture rule outranked play.css's red (the computed `background-image` stayed `spin-gem-boost.webp`, `t73a-stop-slotsboost.png`). `.stage.machine-gem-rush.boost .btn-spin.is-stop` in `css/scene.css` sets the same red as play.css. Check: section 14 of `tools/playtest/gem-rush-machine.cjs` reads it (exit 0, all checks pass). The auto ring's decision: the state is not motion-only, so the ring stays.
+
 Queue, in order:
-T73-A. The Gem Rush Boost's auto-spins button (`.pm-auto`) when a run is on: its ring (`gr-auto-ring-boost`) is the copper one. Premise: whether the ring's colour on the copper stage reads as the active state of the pill beside the on-state of Turbo. Check: the ring's computed box-shadow and a 2x look with a run on, on `slotsboost`.
+T73-B. The STOP label's contrast: white on the red gradient, at the label's size. Premise: the ratio falls under 3:1 for the label's size. Check: the label's computed font size and weight, the ratio against the gradient's midpoint (`#ff4d62`), and a 2x look at STOP on `slotsboost`.
 
 ### Vision (round sixty-eight, 2026-11-30; round sixty-seven is closed. RN (the full guard: its reels check now expects base Gem Rush's 101% payout), RO and RP are done. VB (Boost's big-win crest is copper, `crest-gem-boost.webp`), VC (Boost's coin shower is amber, a CSS filter on the shower's canvas, with no change to `js/fx.js`) and VL (Boost's SPIN glint is copper light, `spin-sheen-boost.webp`) are done. VK (the TOTAL BET rim on Boost) and VM (the crown flare) are decided with no change: the rim is already copper (round fifty-seven, MF), and the crown is gold on both routes, so a copper flare would dull it. VF and VG were already done when checked. Round sixty-eight's queue is T68-A; the rest are Vision.)
 Queue, in order (all four decided below, with no change):
