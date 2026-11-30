@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the big-win ribbon is a smaller picture on 2x phones
+
+- **The change**: on phones at 2x, the big-win banner's ribbon is drawn from a 640-pixel copy (4 KB) instead of the 1280-pixel copy (9 KB). Phones at 3x, and desktops, are unchanged.
+- **The effect**: about 5 KB less per big win on those phones. The ribbon is drawn at 1.03 times its size instead of 2.06 times.
+- **Checked**: at the ribbon's drawn size, the 640-pixel copy measures 41 dB against the source (the bar is 39 dB). `tools/playtest/bigwin-ribbon.cjs` passes its four readings. The Gem Rush route passes the smoke test.
+- **Not checked**: how the banner looks on a real phone.
+
 ## Art lane: the SPIN button's picture is smaller on 3x phones
 
 - **The change**: the 904-pixel SPIN pictures for 3x phones (Gem Rush and Gem Rush Boost) are re-encoded at WebP quality 92.
