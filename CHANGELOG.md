@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the SPIN faces on 3x phones are sharper
+
+- **The change**: the two 904-pixel SPIN faces for 3x phones (Gem Rush and Gem Rush Boost) are rebuilt from their origin render, at WebP quality 92, instead of a re-encode of a file that was already encoded.
+- **The effect**: the Gem Rush face measures 40.5 dB at its drawn size (it was 39.0 dB) and the Boost face 40.0 dB (it was 38.6 dB against the same origin). A 3x phone loads about 10 KB more for the two faces.
+- **Checked**: `tools/assets/spin-904-origin.py` measures each face against its origin at 902 device pixels (the bar is 39 dB), and `tools/playtest/spin-faces.cjs` passes its 16 faces.
+- **Not checked**: how the button looks on a real 3x phone.
+
 ## Art lane: the slot symbols are sharper on 1x screens
 
 - **The change**: on a 1x desktop or tablet, the Gem Rush slot symbols amethyst, emerald, ruby and topaz (and crown on the boost machine) draw from a 192-pixel copy instead of the 144-pixel one. 2x and 3x screens are unchanged, and so are the bars, diamond and star, which were sharp enough at 144 pixels.
