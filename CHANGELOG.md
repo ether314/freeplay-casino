@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Hold and Win coins are a smaller picture
+
+- **The change**: the base coins on the Vault Rush Hold and Win board show a 192-pixel picture of 8 KB, not a 384-pixel one of 13 KB. The coins are drawn at about 160 to 175 device pixels, so the old picture was more than twice their size.
+- **The effect**: the board's coin picture is 5 KB lighter, and it takes a quarter of the memory to draw.
+- **Checked**: the coin's size from the real stylesheet at four widths; the picture against its source at the drawn size (40 dB); `tools/playtest/vaultrush-result.cjs` passes.
+- **Not checked**: the board played through (the bonus check needs a long run); the coins on a real phone.
+
 ## Art lane: the big-win coin heap is smaller pictures
 
 - **The change**: the coin heap on the WIN counter, which shows on a big win, is made of smaller copies: 2 to 5 KB each, instead of 11 to 21 KB. The heap is drawn small (about 50 to 166 device pixels), so the old 512-pixel pictures were three to ten times that size.
