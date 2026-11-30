@@ -24,6 +24,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: `tools/assets/spin-384.py` measures each face against its origin, and `tools/playtest/spin-faces.cjs` passes its 16 faces.
 - **Not checked**: how the button looks on a real tablet or a sideways phone.
 
+## Art lane: the Hold and Win coin is sharper on small 2x phones
+
+- **The change**: phones up to 390 pixels wide at 2x draw the Hold and Win coin from the 128-pixel face (4.8 KB) instead of the 96-pixel one (3.9 KB). 3x phones and desktops are unchanged.
+- **The effect**: on a 375 by 667 phone at 2x the coin is drawn at 91 device pixels, and the 96-pixel face measured 38.4 dB there (the bar is 39 dB). The 128-pixel face measures 40.3 dB. About 0.9 KB more per coin on those phones.
+- **Checked**: `tools/assets/coin-faces-psnr.py` measures each screen's face against the shipped 384-pixel face (nine rows, all pass), and `tools/playtest/coin-faces.cjs` passes its nine sizes.
+- **Not checked**: how the coin looks on a real small phone.
+
 ## Art lane: the SPIN faces on 3x phones are sharper
 
 - **The change**: the two 904-pixel SPIN faces for 3x phones (Gem Rush and Gem Rush Boost) are rebuilt from their origin render, at WebP quality 92, instead of a re-encode of a file that was already encoded.
