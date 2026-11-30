@@ -1038,10 +1038,10 @@ T90-A is decided with no change: `node tools/ui/small-text.cjs --below 11` finds
 
 Vision, round ninety (each has its premise check first):
 V90-A is done (52b6f68c, a cross-lane change for the games lane, logged). At 390 px the Boost line is three lines in its copper bar, with 5 px padding and no sideways scroll, but "3" ended one line and "wins on one cell" began the next. The one-cell note now joins its count with a no-break space, in `js/games/slots.js` and `js/games/gem3d.js`, and the playtest check accepts either space (`/2[ \u00a0]wins on one cell/`). The Gem Rush check passes (all checks pass).
-V90-B. The Paytable's star note at 320 px (the teal text, the copper rule): whether the note fits without clipping. Premise: the note's last line is visible above the Close bar. Check: the note's position against the Close bar at 320 px, and a 2x look.
-V90-C. The stage's crystal glow on Boost at 2.5 device pixels: whether the backdrop picture (`stage-gem-portrait.webp`, 780 px wide) is sharp at its shown width. Premise: the shown width at 2.5× is at most 780 px. Check: the picture's shown width at 390 px × 2.5 against its 780 px.
-V90-D. The HD machine (`gemhd`) at 2.5 device pixels: whether its 384 px symbol sprites are sharp at their shown size. Premise: the shown sprite size at 2.5× is at most 384 px. Check: the sprite's shown width at 390 px × 2.5 against 384 px.
-V90-E. The Gem Rush big-win banner's title at 2.5 device pixels on the base and on Boost: the title is text, so its sharpness is the font's. Premise: no raster title. Check: the title is a text node, and its font-face is loaded (no fallback) at 2.5×.
+V90-B is decided with no change (`v90b-note-320.png`): scrolled to the bottom at 320 px, the star note reads in full (four teal lines with the copper rule), its bottom 188 px above the Close bar, with no overlap and no sideways scroll.
+V90-C is decided with no change, with a trade-off recorded for the owner: the backdrop (`stage-gem-portrait.webp`, 780 × 1200) is `cover` on a 358 × 742 CSS px stage, so at 2.5 device pixels it is shown at about 1205 × 1855 device px, a 1.55× upscale. The scene is soft glass and glow, so the upscale softens it rather than breaking it. A 2.5× copy would add well over the `slots` headroom (66 KB under its 770 KB budget), so it is not made here.
+V90-D is reframed, not measured here: the HD machine (`gemhd`, "Gem Rush 3D HD") draws its symbols as WebGL textures on canvas drums (two canvases on the page, no DOM sprite images), so the premise as written does not apply. Its question is the drum texture's sharpness at 2.5×, which needs a look at the drum itself; that is left for a later pass.
+V90-E is decided with no change: the banner and plaque titles are text, and the Cinzel face is loaded on the Boost route at 2.5× (`document.fonts.check('26px Cinzel')` is true; the face's status is `loaded`), so there is no fallback face.
 
 Queue, in order:
 V90-A is started below.
