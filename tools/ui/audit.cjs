@@ -7,6 +7,7 @@
 //   node tools/ui/audit.cjs --ids keno,roulette   only these game screens (the lobby checks still run)
 //   node tools/ui/audit.cjs --ids keno --widths 320,360,390   check a fix at in-between widths too
 //   node tools/ui/audit.cjs --quick               lobby and dialogs only
+//   node tools/ui/audit.cjs check --control --ids penalty   a red child placed 7px past the gutter must be flagged on each screen (exit 0 only if it is)
 //   node tools/ui/audit.cjs --report FILE         also write the report to FILE and end it with "DONE exit=N" (for background runs)
 //   node tools/ui/audit.cjs contrast --report FILE  text under WCAG AA on the pixels behind it, at 390 and 1280 px (about 3 min)
 //   node tools/ui/audit.cjs keyboard --report FILE  every control reached with Tab, each with a focus style (about 2 min)
@@ -22,7 +23,8 @@
 // What the check measures:
 //   overflow  the page scrolls sideways (lobby at six widths, each game screen at 320 and 390 px)
 //   tap       a button or link smaller than 44 px on a 390 px phone
-//   gutter    the game column or the lobby's hero sits less than 16 px from a viewport edge, at phone widths up to 533 px
+//   gutter    the game column or the lobby's hero sits less than 16 px from a viewport edge, at phone widths up to 533 px; and no visible box
+//             with paint or text of its own passes the gutter on either side at 390 px (childGutterOf), so a panel bled past the column is seen
 //   widow     an odds row (.ck-pays, .kn-pays) or a pick row (.lt-picks, .mb-picks) with three or more picks leaves one alone on its last row, at widths up to 768 px
 //   stat      an arcade stat value (.mg-stat strong: Score, Time, Best) wraps onto a second line or is wider than its tile, at phone widths up to 480 px
 //   dialog    "Your numbers" or a Paytable that runs past the screen or clips a cell
@@ -42,6 +44,7 @@ const TAP_WIDTH = 390;
 const MIN_TAP = 44;
 const GUTTER = 16; // the phone side gutter in the goal; the page's side padding is clamp(16px, 3vw, 28px) (css/app.css)
 const GUTTER_MAX_WIDTH = 533; // at 533 px and below, 3vw is under 16px, so the gutter is 16px
+const CHILD_GUTTER_WIDTH = Number(process.env.CHILD_GUTTER_WIDTH) || 390; // childGutterOf runs at this width (set CHILD_GUTTER_WIDTH=320 for the narrow sweep; its finds are recorded in the lane notes)
 const WIDOW_MAX_WIDTH = 768; // the two-column odds rule (css/app.css) applies at 768 px and below
 const STAT_MAX_WIDTH = 480; // the one-line stat value rule (css/app.css) applies at 480 px and below
 const WORKERS = 8;
@@ -191,6 +194,32 @@ async function gutterOf(page) {
   });
 }
 
+// the visible boxes with paint or text of their own that pass the gutter on either side, at phone widths: a panel or pitch bled past the column. The column test above
+// never saw the penalty pitch, which ran 7px past each side at 390 px. A box reaching both edges is a full-bleed wrapper and is skipped, and so are hidden,
+// screen-reader-only and decorative boxes. Returns up to three, each with its name and its extent.
+async function childGutterOf(page, gutter) {
+  return page.evaluate((G) => {
+    const W = innerWidth;
+    const out = [];
+    for (const el of document.querySelectorAll('body *')) {
+      if (out.length >= 3) break;
+      if (el.closest('[aria-hidden="true"], .sr, .skip-link, svg, canvas, [data-gutter-ignore]')) continue;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.pointerEvents === 'none') continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8 || r.right <= 0 || r.left >= W) continue;
+      if (r.left <= 0.5 && r.right >= W - 0.5) continue; // full bleed
+      if (r.left >= G - 1.5 && r.right <= W - G + 1.5) continue; // inside the gutter, to within 1.5px: a sub-pixel rounding at 390 px is not a bleed
+      const paints = cs.backgroundImage !== 'none' || (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent')
+        || parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth) > 0 || [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+      if (!paints && !['BUTTON', 'IMG', 'INPUT', 'SELECT'].includes(el.tagName)) continue;
+      const cls = typeof el.className === 'string' ? el.className.trim().split(/\s+/).filter(Boolean).slice(0, 2).join('.') : '';
+      out.push(`${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}${cls ? '.' + cls : ''} ${Math.round(r.left)} to ${Math.round(r.right)}px`);
+    }
+    return out;
+  }, gutter);
+}
+
 // the odds rows (.ck-pays) and the pick rows (.lt-picks, .mb-picks), with three or more items: a last row of one item under rows of two or more. Items are grouped into rows by
 // vertical overlap, not by their top edge (pills of different heights in one row are centred, so their tops differ). The odd last pill
 // of a two-column box spans both columns on purpose, so it is not a widow.
@@ -242,6 +271,7 @@ async function statsOf(page) {
 async function check(browser, base) {
   const findings = [];
   const accepted = {};
+  const control = { seen: 0, hit: 0 }; // --control: a red child placed 7px past the gutter on each game screen, and how many of those the child check flagged
   const add = (kind, where, detail) => findings.push(`${kind.padEnd(8)} ${where.padEnd(24)} ${detail}`);
 
   // lobby: sideways scroll at every width, then the "Your numbers" dialog on the two phone widths
@@ -256,6 +286,7 @@ async function check(browser, base) {
     if (w <= GUTTER_MAX_WIDTH) {
       const g = await gutterOf(page);
       if (g !== null && g < GUTTER - 0.5) add('gutter', `lobby@${w}`, `${g}px from the edge, the goal is ${GUTTER}px`);
+      if (w === CHILD_GUTTER_WIDTH) for (const d of await childGutterOf(page, GUTTER)) add('gutter', `lobby@${w}`, `${d} past the ${GUTTER}px gutter`);
     }
     const lobbyCopy = await page.evaluate(measureCopy);
     if (lobbyCopy) add('copy', `lobby@${w}`, lobbyCopy);
@@ -293,7 +324,7 @@ async function check(browser, base) {
     }
     await page.close();
   }));
-  if (opt.quick) return { findings, accepted, screens: 0 };
+  if (opt.quick) return { findings, accepted, screens: 0, control };
 
   const probe = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   let ids = await gameIds(probe, base);
@@ -319,6 +350,20 @@ async function check(browser, base) {
       if (w <= GUTTER_MAX_WIDTH) {
         const g = await gutterOf(page);
         if (g !== null && g < GUTTER - 0.5) add('gutter', `${id}@${w}`, `${g}px from the edge, the goal is ${GUTTER}px`);
+        if (w === CHILD_GUTTER_WIDTH && opt.control) {
+          await page.evaluate(() => {
+            const col = (document.querySelector('.game, .hero') || document.body).getBoundingClientRect().left;
+            const d = document.createElement('div');
+            d.id = 'gutter-control';
+            d.style.cssText = `position:fixed;top:0;left:${col - 7}px;width:120px;height:20px;z-index:99999;background:#f00`;
+            document.body.appendChild(d);
+          });
+          control.seen++;
+        }
+        if (w === CHILD_GUTTER_WIDTH) for (const d of await childGutterOf(page, GUTTER)) {
+          if (d.startsWith('div#gutter-control')) control.hit++;
+          else add('gutter', `${id}@${w}`, `${d} past the ${GUTTER}px gutter`);
+        }
       }
       if (w <= WIDOW_MAX_WIDTH) {
         for (const d of await widowsOf(page)) add('widow', `${id}@${w}`, d);
@@ -345,7 +390,7 @@ async function check(browser, base) {
       }
     });
   }));
-  return { findings, accepted, screens: ids.length };
+  return { findings, accepted, screens: ids.length, control };
 }
 
 async function shots(browser, base) {
@@ -881,12 +926,14 @@ server.listen(0, '127.0.0.1', async () => {
       code = findings.length ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else if (mode === 'check') {
-      const { findings, accepted, screens } = await check(browser, base);
+      const { findings, accepted, screens, control } = await check(browser, base);
       const lines = [...findings].sort(); // a copy: the known-limit lines below must not count as findings
       for (const k of KNOWN_LIMITS) if (accepted[k.sel]) lines.push(`known    ${k.sel.padEnd(24)} x${accepted[k.sel]}  ${k.why}`);
+      const controlOk = !opt.control || (control.seen > 0 && control.hit === control.seen);
+      if (opt.control) lines.push(controlOk ? `CONTROL: a child 7px past the gutter was flagged on all ${control.seen} screens` : `CONTROL: missed on ${control.seen - control.hit} of ${control.seen} screens`);
       lines.push(findings.length ? `AUDIT: ${findings.length} finding(s) on ${screens} game screens and the lobby` : `AUDIT: clean (${screens} game screens and the lobby)`);
       lines.forEach((l) => console.log(l));
-      code = findings.length ? 1 : 0;
+      code = (findings.length || !controlOk) ? 1 : 0;
       if (opt.report && opt.report !== true) fs.writeFileSync(String(opt.report), lines.join('\n') + `\nDONE exit=${code}\n`);
     } else {
       throw new Error(`unknown mode "${mode}" (use check, list, shots, contrast, keyboard, centre, gap, pills, source or all)`);
