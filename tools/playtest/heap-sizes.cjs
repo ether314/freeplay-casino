@@ -15,7 +15,7 @@ try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = requ
 const ROOT = path.resolve(__dirname, '..', '..');
 const SOFT = 0.9;
 const OVER = 1.5;
-const SCREENS = [['320 by 568 at 2x', 320, 568, 2], ['390 by 844 at 3x', 390, 844, 3]];
+const SCREENS = [['320 by 568 at 2x', 320, 568, 2], ['390 by 844 at 3x', 390, 844, 3], ['1280 by 800 at 2x', 1280, 800, 2]];
 const PILES = [['pile-l', 0.38], ['pile-m', 0.30], ['pile-s', 0.20]];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const PILE_COPY = /coin-pile-(?:[ms]-)?(\d+)\.webp$/;
