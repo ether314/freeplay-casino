@@ -999,8 +999,9 @@ T80-A is done (this commit's follow-up), in two parts. `assets/machine/spin-gem-
 
 T81-A is done (2026-11-30, on `03430ef3`'s tree). `node tools/assets/weight.cjs --budget=-:1120,slots:770 slots slotsboost` exits 0: `slots` 677 KB (budget 770; it was 748 KB at the start of round seventy-eight), `slotsboost` 696 KB. `node tools/assets/check-assets.cjs` exits 0: 104 paths exist, and the lobby and 283 routes load with no failing request.
 
-Queue, in order:
-T81-B. The full asset guard on the shipped commit, the standing check (`node tools/assets/check-all.cjs --at=HEAD --jobs=2`, in the background with its pid waited on once). Premise: 17 of 17 steps pass, the reels step included, since the re-encodes changed only pictures. Check: the guard's report, read once when it ends, and its verdict written here.
+T81-B is done. The full asset guard on `09910749` (`node tools/assets/check-all.cjs --at=HEAD --jobs=2`, 1683 s) passes all 17 guards: 3d-flat, assets, hero-orbit, reels ("all assertions passed"), bulb-ring, sharpness, sharp-3x, weight ("all 7 measured route(s) within budget"), weight-3x, boards, contrast-320, contrast-768, the three lobby contrast checks and contrast.
+
+The queue is empty. The next item is written in the following pass from the goal, with its check first.
 
 Vision, round seventy-three (after the queue):
 T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
