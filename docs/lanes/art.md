@@ -1028,8 +1028,14 @@ T83-D is decided with no change (`t83d2-gem3d-stop-320.png`): the 3D machine's S
 V83-A is decided with no change (`v83a-turbo-focus.png`): the Turbo pill's keyboard focus ring is the 3 px pale gold outline, offset 3 px, and it stands out on the copper pill and the red stage.
 V83-C is decided with no change: a long three-win line on the 3D machine at 320 px takes three lines (74 px, 23 px line height) and does not scroll sideways.
 
+V83-B is decided with no change (`v83b-chip-focus.png`): a focused chip in the Auto spins setup has the 3 px pale gold ring, offset 3 px, which is clear on the dark dialog.
+V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's focus ring is the 3 px white outline, offset 4 px, which reads against the green frame.
+
+Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
+
+### Round eighty-four (2026-11-30)
 Queue, in order:
-V83-B. The Auto spins setup's chip focus rings on Boost (`.modal.pm-modal` chips). Premise: a focused chip's ring is visible on the dark dialog. Check: a Tab through the setup and a 2x look.
+T84-A. The contrast audit on the three Gem Rush routes after this session's colour changes (the copper rules, the STOP red, the amber note rule, the gold-on-copper figures): `node tools/ui/audit.cjs contrast --ids slots,slotsboost,gem3d --report <scratchpad file>`. Premise: no measured text falls under 4.5:1 (or 3:1 for large text). Check: the audit reports clean, its exit code is 0, and any finding is named here.
 
 Vision, round eighty-three (after the queue):
 V83-B. The Auto spins setup's chip focus rings on Boost (`.modal.pm-modal` chips). Premise: a focused chip's ring is visible on the dark dialog. Check: a Tab through the setup and a 2x look.
