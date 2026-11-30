@@ -22,6 +22,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **The cause**: on a desktop window 720 px high, the Crash and Crash Boost screens put their Bet button 7 px below the window's bottom edge (its bottom at 727 px).
 - **The change**: those screens zoom to 0.9 on desktop widths at 760 px high and less. The Bet now ends at 663 px. Taller windows are unchanged: the Bet was already in view at 768 px and up.
 - **Checked**: `tools/playtest/fold-desktop.cjs` at 1280 by 720 px no longer lists Crash or Crash Boost (15 routes left below the fold there, down from 17). The screen was read by eye at 1280 by 720 px: the curve panel, the chips, the bet row and the Bet button are all in view.
+- **The labels**: RECENT, AUTO CASH OUT and BET drew at 9.9 px in that zoom. They now draw at 11 px (12.3 px in the zoom), and their boxes stay inside their rows (checked by eye at 1280 by 720 px).
 - **Not checked**: the screen at heights between 720 and 768 px.
 
 ## Art lane: the Marble Race's FINISH label is bigger

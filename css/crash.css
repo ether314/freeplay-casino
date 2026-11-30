@@ -45,3 +45,5 @@
    the window (art lane, round one hundred and twenty-seven, item AB). At 0.9 it ends at 663 px. From 761 px high the Bet is in view unzoomed, so this
    band is only 720 px high and less. Phones and screens 761 px high and taller are not changed. */
 @media (min-width: 901px) and (max-height: 760px) { .game.crash { zoom: 0.9; } }
+/* the zoomed labels (RECENT, AUTO CASH OUT, BET) draw at 11 px in that band: 12.3 px at 0.9 (art lane, round one hundred and twenty-eight, item AO) */
+@media (min-width: 901px) and (max-height: 760px) { .game.crash .label { font-size: 12.3px; } }
