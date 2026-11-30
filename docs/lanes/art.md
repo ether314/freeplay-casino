@@ -1024,13 +1024,15 @@ V82-E is decided with no change (`v82e-bet50-320.png`). At ₿50.00 and 320 px t
 T83-B is done with no change: `node tools/ui/audit.cjs --ids slots,slotsboost,gem3d --widths 320,390` exits 0 ("clean, 3 game screens and the lobby"). That covers every layout change this session on the three Gem Rush routes: the STOP rule, the jackpot coin size, the copper crest and glint, the Paytable's copper rule, and the win-line spacing.
 T83-C is decided with no change (`t83c-banner-320.png`): at 320 px the Boost big-win card's copper crest (115 px, the clamp's minimum) sits whole above "MEGA WIN", the title stays on one line, and there is no sideways scroll.
 
+T83-D is decided with no change (`t83d2-gem3d-stop-320.png`): the 3D machine's STOP at 320 px is the red gradient, its label is 86 px in a 235 px button, and it reads clearly. (An earlier capture showed the gold SPIN instead: the game re-applies the button's state after load, so the probe waits 4 s and reads right after setting the state.)
+V83-A is decided with no change (`v83a-turbo-focus.png`): the Turbo pill's keyboard focus ring is the 3 px pale gold outline, offset 3 px, and it stands out on the copper pill and the red stage.
+V83-C is decided with no change: a long three-win line on the 3D machine at 320 px takes three lines (74 px, 23 px line height) and does not scroll sideways.
+
 Queue, in order:
-T83-D. The STOP label on the 3D machine (`#/gem3d`) at 320 px: the label fits its button when the button is in the STOP state. Premise: "STOP" is not clipped and the button's red reads on the 3D frame. Check: a 2x look at gem3d's SPIN in the STOP state at 320 px, and the label's width against the button's.
+V83-B. The Auto spins setup's chip focus rings on Boost (`.modal.pm-modal` chips). Premise: a focused chip's ring is visible on the dark dialog. Check: a Tab through the setup and a 2x look.
 
 Vision, round eighty-three (after the queue):
-V83-A. The Turbo pill's keyboard focus ring on Boost (a Tab to it): the ring sits outside the copper pill, as the SPIN's does (T75-A). Premise: the ring is visible on the indigo surround. Check: a Tab to the pill on `slotsboost` and a 2x look.
 V83-B. The Auto spins setup's chip focus rings on Boost (`.modal.pm-modal` chips). Premise: a focused chip's ring is visible on the dark dialog. Check: a Tab through the setup and a 2x look.
-V83-C. The win line's three-line wrap on the 3D machine at 320 px after the no-break space change (V82-B). Premise: the three-win line still stays within three lines. Check: the playtest's long-line check on `gem3d` at 320 px.
 V83-D. The lobby's Gem Rush tile ENTER pill's focus ring (a Tab to the tile). Premise: the ring is visible on the tile's dark ground. Check: a Tab to the Boost tile and a 2x look at 390 px.
 
 Round eighty-two's Vision list is now decided or done: V82-A (decided), V82-B (done, with a change), V82-C, V82-D and V82-E (decided). The queue is empty; the next pass writes it from the goal, with its check first.
