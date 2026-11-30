@@ -75,6 +75,10 @@ export async function mountHero3D(container) {
 
   const stopFit = fitToContainer(container, renderer, (w, h) => {
     camera.aspect = w / h;
+    // a wide canvas (a phone's, 142 by 81 px) is limited by its height, so the camera comes closer there: the three models fill about 60 percent of it,
+    // not about a third (art lane, round one hundred and thirty-one, item DA). A tall desktop canvas keeps 6.5 units, as before.
+    // a wide canvas also sits the camera lower, so the models sit higher in it: the ruby's swing no longer touches the bottom edge
+    camera.position.set(0, camera.aspect > 1.2 ? 0.15 : 0.25, camera.aspect > 1.2 ? 5.6 : 6.5);
     camera.updateProjectionMatrix();
     // the diamond's glow is strong on a phone, where its glint is lost, and gentle on a desktop, where a strong glow flattens it to a white shape (art lane, 2026-11-25)
     const glow = w < 600 ? 0.6 : 0.15;
