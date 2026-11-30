@@ -175,6 +175,7 @@ server.listen(0, '127.0.0.1', async () => {
       // so it matches its base file
       const baseOf = (src) => src
         .replace(/\/win\/([a-z]+)-win(?:-288)?\.webp$/, (_, name) => `/${name}${m.ext || '.svg'}`)
+        .replace(/\/seven-halo-288\.webp$/, '/seven-gem-288.webp') // the Lucky 7's glow is the resting picture seven-gem (the Gem Rush map)
         .replace(/-halo-288\.webp$/, '-288.webp');
       landed.forEach((col, r) => col.forEach((src, row) => { if (baseOf(src) !== exp.srcs[r][row]) wrong.push(`reel ${r + 1} row ${row + 1}: showed ${src}, expected ${exp.srcs[r][row]}`); }));
       const delta = after - before;
