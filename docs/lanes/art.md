@@ -1039,13 +1039,13 @@ Round one hundred and three is closed: V103-D shipped as `f1effe9e` (three wash 
 
 Vision (round one hundred and four; the queue was empty, so these came from measuring each win picture's glow against its wash):
 - V104-A (DECIDED 2026-11-30, no change; one Person-only question in `REVIEW.md`): the win glows against the washes. Measured (the mean hue of each halo's ring, against the hue of its `WIN_WASH` colour): the ruby, the emerald, the bars, the diamond and the star all match within 1 degree; the amethyst is 8 degrees out and the topaz 12. The two that do not match are the crown (glow 45 degrees, gold; wash 269 degrees, violet; a gap of 136) and the Lucky 7 (glow 36 degrees, gold; wash 344 degrees, crimson; a gap of 52). The crown's win tag and its card rays are violet too (`css/scene.css`, `.cabinet.crown-win .win-tag`), so its gold halo is the one case left of the kind V103-F fixed for the star. The decision is to keep both gold glows: they are the symbols' own gold (the crown's shine is designed as polished gold, and both pictures read well on the reel purple, `v104a-win-pictures.png`, scratchpad), and the violet and the crimson sit as accents on the card, the tag and the reel window. Whether the crown's glow should be violet like its tag is a taste call, so it is a Person-only question in `REVIEW.md`; it never blocks the lane.
-- V104-B (queued, next): the Lucky 7's win tag. The 7 has no tag rule in `css/scene.css` (only the crown and the scatter have one), so its tag takes the default colour. Premise to measure with a forced 7 win at 390 px: the tag's colour against the crimson wash, in a crop.
-- V104-C (candidate): the win tag's counting digits at 390 px against the tag's dark pill (contrast).
+- V104-B (DECIDED 2026-11-30, no change): the Lucky 7's win tag. Read from `css/scene.css` (`.machine-gem-rush .win-tag`): every gem win's tag is the same dark pill with a gold rim, and only the crown (a violet rim, `.cabinet.crown-win .win-tag`) and the scatter (a teal rim) have their own. The 7 is in the default group with the ruby, the bars and the rest, so its tag is consistent with the other gem wins, and a crimson tag would break the group.
+- V104-C (DECIDED 2026-11-30, no change): the win tag's counting digits are `#ffe27a` on the pill `rgba(20, 6, 40, 0.9)`, which is about 15 to 1 contrast (the same colours as the TAP TO CONTINUE pill, V103-C).
 - V104-D (candidate): the Boost route's win pictures: the same halo files, under the Boost stage's CSS hue shift, against the copper wash. Premise to measure with a crop of a Boost crown win.
 - V104-E (candidate): the Lucky 7 at rest on the reels at 390 px: its red face against the reel purple (contrast in a crop).
 
 Queue, in order:
-- V104-B (next: the Lucky 7's win tag at 390 px, premise measured when it starts)
+- V104-B and V104-C are decided with no change (above). Next: V104-D (the Boost route's crown win picture under the Boost stage's CSS hue shift, a crop of a forced Boost crown win at 390 px), premise measured when it starts.
 
 ### Round one hundred and three (2026-11-30): the big-win card at phone width
 Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
