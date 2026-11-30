@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Hold and Win coin is sharp on tablets at 2x
+
+- **The change**: a tablet at 2x draws the Hold and Win coin from a 256-pixel picture (11 KB) instead of the 192-pixel one (8 KB).
+- **The effect**: the coin on a 768 by 1024 tablet at 2x is drawn at 1.2 times its picture, where the 192-pixel picture was drawn at 0.9 times and measured 38.3 dB (under the 39 dB bar). It costs about 3 KB more once per visit.
+- **Checked**: at the coin's drawn size the 256-pixel picture measures 42 dB (the bar is 39 dB). `tools/playtest/coin-faces.cjs` passes its eight screens.
+- **Not checked**: how the coin looks on a real tablet.
+
 ## Art lane: the play dice's faces are smaller pictures
 
 - **The change**: the rolled dice faces on the Chuck-a-Luck table draw from a smaller picture for their box: 192 pixels on phones (at 2x and 3x) and on a 1x desktop, 256 pixels on a 2x desktop or tablet. Before, every face was a 384-pixel picture.
