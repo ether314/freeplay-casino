@@ -1033,6 +1033,18 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round ninety-two (2026-11-30)
+V92-B is decided with no change: the WIN cell's medium heap (`coin-pile-m-boost.webp`, 512 px) is shown as a `30% auto` layer of a 146 CSS px cell, about 44 CSS px, or 110 device px at 2.5×, so the picture is downscaled, not upscaled.
+
+Queue, in order:
+(none)
+
+Vision, round ninety-two (each has its premise check first):
+V92-A. The big-win heap's large size (`coin-pile-boost.webp`) on the WIN cell at 1280 px (desktop), where the cell is wider: its layer size against the 512 px source at 2.5×. Premise: the desktop layer stays at or under 512 device px. Check: the layer's computed size at 1280 px × 2.5 against 512 px.
+V92-C. The Gem Rush Boost's crest on the big-win card at 2.5× (the card's crest is `crest-gem-boost.webp`, 384 px, shown up to 170 CSS px): the 1.1× upscale on desktop (V89-A). Premise: the upscale stays within 1.25×. Check: already arithmetic (V89-A); a 2× look at the crest on desktop to confirm.
+V92-D. The TOTAL BET cell's coin stack at 2.5× (`coin-stack-3.webp` and `-5`, 256 px pictures in a 30 CSS px slot): the downscale is safe. Premise: the stack is downscaled. Check: the stack's shown size at 390 px × 2.5 against 256 px.
+V92-E. The Boost reels' lamp row (the `::after` lamp row, `css/scene.css`) at 2.5×: a CSS gradient, so it is sharp by construction. Premise: no raster. Check: the computed background of the row is a gradient, not a picture.
+
 ### Round ninety-one (2026-11-30)
 Round ninety-one is closed: V91-A to V91-E are decided with no change.
 V91-B is decided with no change (`v91b-drum-3d-390-25.png`): the 3D base drum at 390 px and 2.5 device pixels keeps crisp gems, a crisp crown, seven and gold bars, as the HD drum does (V90-D).
