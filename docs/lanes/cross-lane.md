@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-30 | art | `css/girls.css` (two desktop media rules that zoom `.stage.girls`: 0.8 from 761 to 920 px high, 0.7 up to 760 px high, so the Pretty Girls SPIN button is inside the window at 1280 by 800 and 1366 by 768; phones and screens 921 px high and taller are unchanged; nothing else in the file changes) | art lane's round-one-hundred-and-twenty-two item WB (no blocked item; found by measuring the screen, the SPIN ended at 903 px) | 418b8a82
 2026-11-30 | art | `css/app.css` (one rule after `.jp-plaque.jp-grand`: the Hold & Win jackpot plaques get a light top edge, a shaded lower edge and a soft drop shadow; background, border and value colours unchanged; the win glow on `.jp-plaque.hit` still overrides it) | round-one-hundred-and-twenty item V120-A (no blocked item) | ce3a1f00
 2026-11-30 | art | `css/app.css` (one rule, `.hw-jackpots` columns: `repeat(4, minmax(0, 1fr))` instead of `repeat(4, 1fr)`, so the Hold & Win jackpot strip's Grand plaque stays inside its card at 320 px; nothing else in the file changes) | round-one-hundred-and-twelve item V112-B (no blocked item) | a3d97024
 2026-11-30 | art | `js/main.js` (one import and one call, `startCoinFit()`, beside `startDiceFaces()`; the new helper is `js/coin-fit.js`, art lane's; it sizes the amount of a Hold & Win coin that is wider than its coin; nothing else in main.js changes) | round-one-hundred-and-twelve item V112-A (no blocked item) | 54b6b6d4
