@@ -31,6 +31,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: `tools/assets/coin-spin-640.py` measures every frame at its drawn size: the worst frame measures 40.1 dB (the bar is 39 dB).
 - **Not checked**: how the flight looks on a real 2x screen.
 
+## Art lane: the Gem Rush logo is sharper on sideways phones
+
+- **The change**: a phone held sideways at 3x (844 by 390 CSS pixels) draws the Gem Rush logo from a 896-pixel copy (42 KB) instead of the 640-pixel one (27 KB). A phone held upright, and every other screen, is unchanged.
+- **The effect**: the logo is drawn about 739 device pixels wide there. The 640-pixel copy measured 35.9 dB (the bar is 39 dB), and the 896-pixel copy 39.4 dB. About 15 KB more per load on those phones.
+- **Checked**: `tools/assets/logo-896.py` measures the copy at the drawn width and writes it only when it passes, and the browser fetches it on the sideways phone and the 640-pixel copy upright.
+- **Not checked**: how the logo looks on a real sideways phone.
+
 ## Art lane: the coin piles are smaller pictures on 1x screens
 
 - **The change**: on a 1x desktop, the coin heap that grows with a win draws from a smaller copy, for the gold, teal and Boost machines: 80, 56 and 40 pixels for the large, medium and small heaps (the teal heaps at 72 and 48). 2x and 3x screens are unchanged.
