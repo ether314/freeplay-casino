@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby's sharp symbols are smaller pictures on 1x screens
+
+- **The change**: on a 1x screen the lobby's coin, crown, ruby and emerald draw from 128-pixel copies, lossless, instead of 192-pixel ones. The coin is 10.4 KB (was 18.7 KB) and the crown 12.7 KB (was 26.2 KB). 2x and 3x screens are unchanged.
+- **The effect**: the symbols are drawn at 95 to 116 pixels, so the copy is 1.10 to 1.35 times the drawn size, against 1.66 to 1.80 before. The copies measure 41 to 45 dB at 116 pixels.
+- **Checked**: `tools/assets/symbol-128.py` measures each copy against its PNG render at 116 pixels. `tools/playtest/lobby-raster-list.cjs` on the 1x screens from 320 by 568 to 1920 by 1080, read by `tools/assets/lobby-raster-psnr.py`, shows each screen fetches the copy.
+- **Not checked**: how the symbols look on a real 1x screen.
+
 ## Art lane: the big-win crest is a smaller picture on the narrowest 2x phones
 
 - **The change**: on a 2x phone 360 pixels wide or less, the big-win crest draws from the 256-pixel copy (9.7 KB) instead of the 384-pixel one (14.7 KB). The 390-pixel phone and the 3x screens are unchanged.
