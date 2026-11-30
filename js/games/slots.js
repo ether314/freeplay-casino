@@ -184,7 +184,8 @@ export function mount(root, ctx) {
     controls.busy(true);
     spinning(kit.cabinet, true);
     clearWins(kit, rl);
-    kit.cabinet.classList.remove('crown-win', 'star-win');
+    // the WIN counter's coin heap stays on after its big win, until the next spin clears it (art lane, round 161 WA)
+    kit.cabinet.classList.remove('crown-win', 'star-win', 'pile-s', 'pile-m', 'pile-l');
     kit.winLines.textContent = 'Spinning…';
     kit.winLines.classList.remove('star');
     countUp(winEl, 0, 200);
@@ -245,13 +246,14 @@ export function mount(root, ctx) {
       // a win of stars alone glows the WIN counter teal, as a crown win glows it violet (round-forty-four OE)
       if (gemRush && result.wins.length && result.wins.every((w) => w.type === 'scatter')) kit.cabinet.classList.add('star-win');
       if (gemRush && result.total >= bet * 10) {
-        kit.cabinet.classList.remove('big-win', 'pile-s', 'pile-m');
+        kit.cabinet.classList.remove('big-win', 'pile-s', 'pile-m', 'pile-l');
         void kit.cabinet.offsetWidth; // restart the rumble if one is already running
         kit.cabinet.classList.add('big-win');
         // the coin heap on the WIN counter is sized by the win: small under 30x the bet, medium under 100x, and the large picture from 100x (tools/assets/gemrush-pile.py)
-        const pile = result.total >= bet * 100 ? '' : result.total >= bet * 30 ? 'pile-m' : 'pile-s';
+        const pile = result.total >= bet * 100 ? 'pile-l' : result.total >= bet * 30 ? 'pile-m' : 'pile-s';
         if (pile) kit.cabinet.classList.add(pile);
-        setTimeout(() => kit.cabinet.classList.remove('big-win', 'pile-s', 'pile-m'), 2200);
+        // the rumble ends at 2.2 s; the heap stays until the next spin (the big-win card covers the counter for 3.8 s, so a heap that cleared with the rumble was never seen)
+        setTimeout(() => kit.cabinet.classList.remove('big-win'), 2200);
       }
       countUp(winEl, result.total, p.count);
       if (gemRush) flyCoins(rl, result.wins, winEl);
