@@ -1033,6 +1033,20 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round eighty-five (2026-11-30)
+T85-A is decided with no change (`t85a-gem3d-1280.png`): the 3D machine at 1280 px reads as Gem Rush (the gold slab frame, the crystals, the velvet, the gold drum symbols). The red "hearts" on the drum are the oval ruby sprite (`assets/symbols-3d/webp/ruby.webp`) seen at the drum's angle, with its white facet highlight, not a different symbol.
+T85-B is decided with no change (`t85b-paytable-1280.png`): the Boost Paytable at 1280 px has the copper title glow, the copper crown row, and the copper rule on the star note, with the teal star text. The star note is one teal (`rgb(120, 240, 255)`, opacity 1, no running animation); the second line looked dimmer only in the capture.
+
+Queue, in order:
+(none; the next item is the first Vision item below)
+
+Vision, round eighty-five (each has its premise check first):
+V85-A. The big-win heap on the WIN counter at 1280 px on Boost (a forced big win): the copper heap's size and its place beside the WIN figure. Premise: the heap reads at desktop width. Check: a forced big win on `slotsboost` at 1280 px, and a 2x look at the WIN cell.
+V85-B. The lobby's Gem Rush tiles at 1280 px (base and Boost together): the ENTER pills' copper and gold side by side. Premise: the two pills read as one family. Check: a look at the lobby at 1280 px and the two pills' computed backgrounds.
+V85-C. The Hold and Win board at 1280 px is the vault route (not the Gem Rush lane's): a cross-check only. Premise: its coins' values fit at desktop width (the lane's known limit is at 320 and 390 px). Check: `WIDTH=1280` on `tools/playtest/vaultrush-bonus.cjs` is not run here; note it for the vault owner.
+V85-D. The Turbo and Auto pills at 1280 px during a run on Boost: their two states at desktop width. Premise: the states read apart. Check: a look at `slotsboost` at 1280 px with a run on.
+V85-E. The Gem Rush base's title plaque at 1280 px beside the 3D machine's plaque: the same plaque picture (`gemrush-plaque.webp`) in both. Premise: the two plaques match in size and ring. Check: the computed border-image and box size of both at 1280 px.
+
 ### Round eighty-four (2026-11-30)
 Queue, in order:
 T84-A is done with no change: `node tools/ui/audit.cjs contrast --ids slots,slotsboost,gem3d` exits 0 ("clean, 6 screens at 390 and 1280 px"), so no measured text falls under its threshold after this session's colour changes.
