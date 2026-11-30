@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the big-win coin heap is smaller pictures
+
+- **The change**: the coin heap on the WIN counter, which shows on a big win, is made of smaller copies: 2 to 5 KB each, instead of 11 to 21 KB. The heap is drawn small (about 50 to 166 device pixels), so the old 512-pixel pictures were three to ten times that size.
+- **The effect**: a big win downloads about 6 to 16 KB less for the heap.
+- **Checked**: `tools/playtest/gem-rush-machine.cjs` passes all its checks, including the heap at each size and on Boost and the teal win; the heap pictures compared with their sources at the drawn sizes (36 to 37 dB on a desktop, 30 to 31 dB at the phone's largest size, where the upscale is about 20 percent).
+- **Not checked**: the heap on a real phone during a big win.
+
 ## Art lane: the coin stack and the Gem Rush tile's crest are smaller pictures
 
 - **The change**: the coin stack on the TOTAL BET cell is an 80-pixel picture (2 to 4 KB, was 7 to 17 KB), and the crest on the Gem Rush and Boost lobby tiles is a 224-pixel picture (8 KB, was 15 to 42 KB). Both were drawn at two to four times their size on a 2x screen. The big-win card keeps its larger crest.

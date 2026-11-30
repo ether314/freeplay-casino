@@ -110,7 +110,7 @@ server.listen(0, '127.0.0.1', async () => {
     check(bulbsStill === 'none', 'reduced motion keeps the bulbs still on a big win');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     const pileBg = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.remove('pile-s', 'pile-m'); cab.classList.add('big-win'); const n = getComputedStyle(cab.querySelector('.hud-cell.win')).backgroundImage; cab.classList.remove('big-win'); return n; });
-    check(pileBg.includes('coin-pile.webp'), 'a big win puts the coin heap on the WIN counter');
+    check(/coin-pile(-140)?\.webp/.test(pileBg), 'a big win puts the coin heap on the WIN counter');
     // the heap is sized by the win: the class decides the picture (small under 30x, medium under 100x, the large one from 100x)
     const tiers = await page.evaluate(() => {
       const cab = document.querySelector('.machine-gem-rush .cabinet');
@@ -118,7 +118,7 @@ server.listen(0, '127.0.0.1', async () => {
       const bg = (cls) => { cab.classList.add('big-win', cls); const v = getComputedStyle(cab.querySelector('.hud-cell.win')).backgroundImage; cab.classList.remove('big-win', cls); return v; };
       return { s: bg('pile-s'), m: bg('pile-m'), l: bg('none') };
     });
-    check(tiers.s.includes('coin-pile-s.webp') && tiers.m.includes('coin-pile-m.webp') && tiers.l.includes('coin-pile.webp'), `the coin heap steps up: small, medium and large pictures for the three win sizes (s ${tiers.s.slice(-45)}; m ${tiers.m.slice(-45)}; l ${tiers.l.slice(-45)})`);
+    check(/coin-pile-s(-72)?\.webp/.test(tiers.s) && /coin-pile-m(-112)?\.webp/.test(tiers.m) && /coin-pile(-140)?\.webp/.test(tiers.l), `the coin heap steps up: small, medium and large pictures for the three win sizes (s ${tiers.s.slice(-45)}; m ${tiers.m.slice(-45)}; l ${tiers.l.slice(-45)})`);
     const line = await page.$eval('.machine-gem-rush .win-lines', (el) => el.textContent.trim());
     check(line.length > 0 && !/Spinning/.test(line), `a spin shows its result (last: "${line.slice(0, 60)}")`);
 
@@ -1349,7 +1349,7 @@ server.listen(0, '127.0.0.1', async () => {
       // OI (round-forty-five OI): a five-star win (61 times the bet, so the medium pile) shows the teal pile on the WIN counter
       const pileOI = await page.$eval('.machine-gem-rush .cabinet.star-win .hud-cell.win', (e) => getComputedStyle(e).backgroundImage).catch(() => '');
       check(pileOI.includes('coin-pile-m-teal'), `the WIN counter's pile is the teal one on a win of stars alone (${pileOI.slice(0, 120)})`);
-      check(fs.existsSync(path.join(ROOT, 'assets/machine/coin-pile-s-teal.webp')) && fs.existsSync(path.join(ROOT, 'assets/machine/coin-pile-m-teal.webp')), 'the teal coin piles exist (assets/machine/coin-pile-{s,m}-teal.webp)');
+      check(fs.existsSync(path.join(ROOT, 'assets/machine/coin-pile-s-teal-72.webp')) && fs.existsSync(path.join(ROOT, 'assets/machine/coin-pile-m-teal-112.webp')), 'the teal coin piles exist (assets/machine/coin-pile-{s-72,m-112}-teal)');
     }
     // II (round-thirty-nine item II): the five-star card on Gem Rush 3D says "5 Stars" too
     if (Array.isArray(fiveStars)) {
@@ -1760,7 +1760,7 @@ server.listen(0, '127.0.0.1', async () => {
       const c = document.querySelector('.stage.machine-gem-rush .cabinet'); const w = c?.querySelector('.hud-cell.win'); if (!c || !w) return null;
       c.classList.add('big-win', 'pile-s'); const v = getComputedStyle(w).backgroundImage; c.classList.remove('big-win', 'pile-s'); return v;
     });
-    check(!!heapBaseVA && heapBaseVA.includes('coin-pile-s.webp') && !heapBaseVA.includes('boost'), `the base WIN heap keeps its gold (background ${String(heapBaseVA).slice(-60)})`);
+    check(!!heapBaseVA && /coin-pile-s(-72)?\.webp/.test(heapBaseVA) && !heapBaseVA.includes('boost'), `the base WIN heap keeps its gold (background ${String(heapBaseVA).slice(-60)})`);
     const glowBaseBR = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).animationName : null; });
     check(glowBaseBR === 'idleglow', `the base SPIN keeps its gold idle glow (animation ${glowBaseBR})`);
     const shineBaseBS = await page.evaluate(() => { const p = document.querySelector('.stage.machine-gem-rush .plaque'); return p ? getComputedStyle(p, '::after').backgroundImage : null; });
