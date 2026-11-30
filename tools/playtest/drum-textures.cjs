@@ -76,7 +76,7 @@ server.listen(0, '127.0.0.1', async () => {
   const INSTRUMENT = () => {
     window.__symbolLoads = [];
     const desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
-    Object.defineProperty(HTMLImageElement.prototype, 'src', { configurable: true, get() { return desc.get.call(this); }, set(v) { if (/symbols\//.test(String(v))) window.__symbolLoads.push({ t: performance.now(), v: String(v) }); desc.set.call(this, v); } });
+    Object.defineProperty(HTMLImageElement.prototype, 'src', { configurable: true, get() { return desc.get.call(this); }, set(v) { if (/symbols(-3d)?\//.test(String(v))) window.__symbolLoads.push({ t: performance.now(), v: String(v) }); desc.set.call(this, v); } });
   };
   const watch = async (page, fetched) => {
     await page.addInitScript(INSTRUMENT);
@@ -141,6 +141,43 @@ server.listen(0, '127.0.0.1', async () => {
     const texture = copiesAfter.length ? copiesAfter[copiesAfter.length - 1].size : repicked ? bandOf(stage.css, stage.dpr) : mountSize;
     const mixed = repicked ? `  (texture re-picked after the turn: ${mountSize} px before)` : '  (no new texture after the turn)';
     report(`${label}: stage ${Math.round(stage.css)} CSS px`, key, texture, (stage.css * stage.dpr) / 5, mixed);
+
+    // resized: a desktop window moves through two sizes on one page (1280 by 800 at 2x, then 1920 by 1080, then 1024 by 768). The texture
+    // after each step is read from the drum's own loads (a webp copy's size in its name; a flat SVG takes the band), and a page error fails.
+    {
+      const page2 = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
+      const errors2 = [];
+      page2.on('pageerror', (e) => errors2.push(e.message));
+      await watch(page2, []);
+      await page2.goto(`${base}#/${route}`, { waitUntil: 'load' });
+      await page2.waitForSelector('.scene3d canvas', { timeout: 30000 }).catch(() => {});
+      await page2.waitForTimeout(1500);
+      const stage2 = await stageOf(page2);
+      if (!stage2) {
+        missing++;
+        console.log(`${route} resized: the drum did not mount  FAIL`);
+      } else {
+        let texture2 = bandOf(stage2.css, stage2.dpr);
+        for (const [w, h, dpr] of [[1920, 1080, 2], [1024, 768, 2]]) {
+          const label2 = `${route} resized to ${w} by ${h}, ${dpr}x`;
+          const key2 = `resize:${route}@${w}x${h}@${dpr}x`;
+          const cutPerf2 = await page2.evaluate(() => performance.now());
+          await page2.setViewportSize({ width: w, height: h });
+          await page2.waitForTimeout(2500);
+          const stage3 = await stageOf(page2);
+          const loads2 = await page2.evaluate((t) => window.__symbolLoads.filter((e) => e.t > t).map((e) => e.v), cutPerf2);
+          drums++;
+          if (!stage3) { missing++; console.log(`${label2}: the drum did not mount  FAIL`); continue; }
+          const sizes2 = loads2.map((v) => (/-(\d+)\.webp$/.exec(v) ? Number(/-(\d+)\.webp$/.exec(v)[1]) : /\.webp$/.test(v) ? 384 : null)).filter((s) => s !== null);
+          const tex2 = sizes2.length ? sizes2[sizes2.length - 1] : loads2.length ? bandOf(stage3.css, stage3.dpr) : texture2;
+          const mixed2 = loads2.length ? `  (texture re-picked: ${texture2} px before)` : '  (no new texture)';
+          report(`${label2}: stage ${Math.round(stage3.css)} CSS px`, key2, tex2, (stage3.css * stage3.dpr) / 5, mixed2);
+          texture2 = tex2;
+        }
+        if (errors2.length) { soft++; console.log(`${route} resized: page errors ${errors2.join(' | ')}  FAIL`); }
+      }
+      await page2.close();
+    }
   }
 
   console.log(`\n${drums} drum checks: ${soft} soft (fail), ${known} known limit, ${missing} did not mount, ${over} over-sized. Bar ${BAR} times${CONTROL ? ' (control)' : ''}.`);

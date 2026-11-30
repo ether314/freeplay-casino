@@ -346,6 +346,8 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
 .hw-coin .jp { font-size: clamp(8px, 1.6vw, 11px); letter-spacing: 0.1em; }
 /* a base coin is a minted gold face with a bevelled, reeded rim and a plain centre for its value (tools/assets/hw-coin-face.py, art lane, round one hundred and fifteen, V115-A); the jackpot coins keep their coloured discs */
 .hw-cell:not([class*="jp-"]) .hw-coin { background: image-set(url('../assets/machine/hw-coin-face-128.webp') 1x, url('../assets/machine/hw-coin-face-192.webp') 2x) center / 100% 100% no-repeat; }
+/* the smallest phones (up to 360 px wide, 2x) draw the coin at 73 to 96 device px: the 96 px copy measures 42 dB there (tools/assets/hw-coin-face-96.py, art lane, round 179, DX) */
+@media (max-width: 360px) and (min-resolution: 2dppx) { .hw-cell:not([class*="jp-"]) .hw-coin { background-image: url('../assets/machine/hw-coin-face-96.webp'); } }
 .hw-cell.pop .hw-coin { animation: coinpop 0.5s cubic-bezier(.2, 1.6, .4, 1); }
 @keyframes coinpop { from { transform: scale(0) rotate(-120deg); } to { transform: scale(1) rotate(0); } }
 .hw-cell.jp-mini .hw-coin { background: radial-gradient(circle at 35% 28%, #f0fbff, #5fd0ff 45%, #1f86d0 75%, #0c4f9a); }
