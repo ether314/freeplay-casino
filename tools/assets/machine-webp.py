@@ -22,7 +22,7 @@ DEFAULT = 95
 # pictures written at a width other than their PNG's (art lane, round one hundred and forty-six, SC): the Gem Rush logo is drawn at
 # 269 to 493 device px across the widths checked (tools/playtest/picture-sizes.cjs), so its 1024 px PNG is written at 480 px.
 # The SPIN pill (spin-gem, the base route below 2.5 density) is drawn at 97 to 138 CSS px, so its 560 px PNG is written at 256 px (SE, round 146)
-VARIANTS = {"tile-gem-rush": [("-384", 384), ("-160", 160)], "crest-gem": [("-224", 224), ("-112", 112)], "coin-stack": [("-80", 80), ("-40", 40)], "blackjack-card": [("-128", 128)], "roulette-wheel": [("-256", 256)]}
+VARIANTS = {"tile-gem-rush": [("-384", 384), ("-160", 160)], "crest-gem": [("-224", 224), ("-112", 112)], "coin-stack": [("-80", 80), ("-40", 40)], "blackjack-card": [("-128", 128), ("-256", 256)], "roulette-wheel": [("-256", 256)]}
 WIDTH = {"logo-gem-rush": 480, "spin-gem": 256}
 
 total_png = total_webp = 0

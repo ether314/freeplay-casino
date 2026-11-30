@@ -1191,6 +1191,20 @@ Round one hundred and forty-one (2026-11-30): the portrait tablet, the rest of t
 - NE (DECIDED 2026-11-30, measured, no change): `tools/playtest/tile-art.cjs --width=768`: 0 findings on 280 tiles.
 - Round one hundred and forty-one is closed: NA to NE are decided. The queue is empty.
 
+
+Round one hundred and fifty-nine (2026-11-30): the verification that the shared files this session touched still hold (the whole lobby, the layout), and the open owner question on the fingerprint baseline. Items:
+- UA (Vision, STARTED): the whole-lobby smoke test, `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, after this session's changes to `js/lobby.js`, `js/games/slots.js` and `js/games/gem3d.js`. Premise to measure: no route throws a page error. Check: the exit code and the report (it runs in the background with a progress file; one wait for its exit).
+- UB (Vision): the layout audit on the surfaces whose copies changed (the lobby, the Gem Rush routes, Blackjack, Dice Roll, Gem 3D): `node tools/ui/audit.cjs --ids lobby,slots,slotsboost,gemhd,gem3d,blackjack,dice`. Premise: no copy moved a box or a tap target. Check: exit 0.
+- UC (Vision): the fingerprint baseline (`tools/assets/fingerprint.cjs`, stale since 2026-11-29). The copies of this session move the pictures' pixels on the Gem Rush and lobby routes, so the check fails there by design. Premise to measure: the drift is only in the pictures this session changed. Check: the fingerprint's diff per route. A re-baseline is an owner decision: it goes to REVIEW.md, not into this lane.
+- UD (Vision, deferred): the instanced coin (PV, TZ): done when the coin is next regenerated.
+Started now: UA, the whole-lobby smoke test in the background.
+
+Round one hundred and fifty-eight (2026-11-30): the copies for the 2x screens that the 1x work left open. Items:
+- RZ (DECIDED 2026-11-30, no change): the Roulette wheel at 2x: a 384 px copy is 23 to 31 KB (bigger than the 21 KB 576 original, the wheel is finely detailed) and reads 33 dB at its 360 device px. Recorded; the 576 copy stays at every density.
+- SZ (DONE 2026-11-30, a ui-lane rule changed, logged in `cross-lane.md`): the Blackjack card at 2x was 1.5 times its 330 px copy (220 device px). `assets/machine/blackjack-card-256.webp` (256 px, quality 90, 20.4 KB; against the 330 px source at 220 device px, 48.9 dB) is the 2x tier of the card's `image-set`, with the 128 px copy at 1x and the 330 px copy at 3x (`css/scene.css`). Now 1.16 at 1x and 2x and 1.0 at 3x. `tools/playtest/tile-art.cjs --width=390`: 0 findings on 280 tiles.
+- TZ (Vision): the instanced coin (PV, deferred): its saving is about 16 KB raw, on the hero's only model. Premise measured earlier; to be done when the coin is next regenerated. No change this round.
+Round one hundred and fifty-eight is closed: RZ decided, SZ done, TZ noted. Round one hundred and fifty-nine is written above.
+
 Round one hundred and fifty-seven (2026-11-30): the look of the whole lobby and the Gem Rush cabinet after this session's copies, read by eye at each density, then the next queue. Items:
 - QD (DONE 2026-11-30, the look holds at 390 by 844 and 3x): the lobby's top (the crown icon, the balance, the hero's coin) and three tiles read by eye (the Gem Rush tile's crown, diamond and crest; the Blackjack cards and chips; the Dice Roll dice): all sharp, no copy stands out as softer than its neighbours.
 - QE (DONE 2026-11-30, the look holds at 1x): the lobby's top and its three tiles at 1280 by 800 and 1x read by eye: the 3D coin and the crown, the Gem Rush tile (the 160 px copy: the crown, the diamond and the crest read clean), the Blackjack cards and chips, and the Dice Roll dice. No copy stands out.

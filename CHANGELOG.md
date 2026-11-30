@@ -31,6 +31,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: `tools/playtest/picture-sizes.cjs` at 1280 by 800 and 1x: the crest 1.48 and the stack 1.33 times their drawn size; `tools/playtest/gem-rush-machine.cjs` passes all its checks; `tools/playtest/tile-art.cjs` at 390 px: no findings.
 - **Not checked**: the crest and stacks on a real 1x monitor.
 
+## Art lane: the Blackjack card is smaller on 2x screens
+
+- **The change**: on a 2x screen the lobby's Blackjack card loads a 256-pixel picture of 20 KB, not a 330-pixel one of 36 KB. Retina phones and screens at 3x keep the larger picture.
+- **The effect**: a 2x Blackjack tile downloads about 16 KB less per card picture.
+- **Checked**: `tools/playtest/picture-sizes.cjs` at 1280 by 800 and 2x: 1.16 times its drawn size (was 1.5); at 1x and 3x as before; `tools/playtest/tile-art.cjs` at 390 px: no findings on 280 tiles.
+- **Not checked**: the card on a real 2x tablet.
+
 ## Art lane: the lobby's Gem Rush tile and Blackjack card are smaller on 1x screens
 
 - **The change**: on a screen with one picture pixel per screen pixel, the lobby's Gem Rush tile loads a 160-pixel picture of 7.6 KB, not a 384-pixel one of 30 KB, and each Blackjack card loads a 128-pixel picture of 5 KB, not a 330-pixel one of 36 KB. Retina screens still load the larger pictures.
