@@ -22,6 +22,7 @@ DEFAULT = 95
 # pictures written at a width other than their PNG's (art lane, round one hundred and forty-six, SC): the Gem Rush logo is drawn at
 # 269 to 493 device px across the widths checked (tools/playtest/picture-sizes.cjs), so its 1024 px PNG is written at 480 px.
 # The SPIN pill (spin-gem, the base route below 2.5 density) is drawn at 97 to 138 CSS px, so its 560 px PNG is written at 256 px (SE, round 146)
+VARIANTS = {"tile-gem-rush": [("-384", 384)]}
 WIDTH = {"logo-gem-rush": 480, "spin-gem": 256}
 
 total_png = total_webp = 0
@@ -36,6 +37,13 @@ for src in sorted(glob.glob(os.path.join(MACHINE, "*.png"))):
         # resampled with premultiplied alpha, so the transparent edge of the logo does not fringe
         im = im.convert("RGBa").resize((w, w * im.height // im.width), Image.LANCZOS).convert("RGBA")
     im.save(out, "WEBP", quality=q, method=6)
+    # extra copies at other widths (name, width): the Gem Rush lobby tile is drawn at 154 CSS px, so a 2x screen takes the 384 px copy
+    # and a 3x screen the 576 px one (js/lobby.js gemRushTile, srcset; round one hundred and fifty, PM)
+    for suffix, w in VARIANTS.get(name, []):
+        small = Image.open(src).convert("RGBA")
+        small.load()
+        small = small.convert("RGBa").resize((w, w * small.height // small.width), Image.LANCZOS).convert("RGBA")
+        small.save(os.path.join(MACHINE, name + suffix + ".webp"), "WEBP", quality=q, method=6)
     a, b = os.path.getsize(src), os.path.getsize(out)
     total_png += a
     total_webp += b

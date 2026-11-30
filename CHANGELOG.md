@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby's dice and Gem Rush tile are the right size on 2x screens
+
+- **The change**: on a 2x screen (most laptops and tablets) the lobby's six dice load 192-pixel copies, 5 KB each, and the Gem Rush tile loads a 384-pixel copy of 30 KB. Phones at 3x still load the full copies (384-pixel dice and the 576-pixel tile), so they look as before.
+- **The effect**: a 2x lobby downloads about 35 KB less for the dice and about 33 KB less for the tile, and the pictures are no longer drawn at twice their size.
+- **Checked**: the lobby read at 1280 by 800 and 768 by 1024 at 2x and at 390 by 844 at 3x with `tools/playtest/picture-sizes.cjs`; the dice read by eye at 1280 by 800 and 2x (sharp).
+- **Not checked**: the lobby on a real 2x tablet.
+
 ## Art lane: the 3D reels use textures their size on a phone
 
 - **The change**: the Gem Rush 3D reels draw their symbols into textures sized to the reel: 192 pixels on a phone (the reel is about 171 device pixels there), 288 pixels on a desktop of up to 300 device pixels a reel and 384 pixels above that. They were 384 pixels everywhere.

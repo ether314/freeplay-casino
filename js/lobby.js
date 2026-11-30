@@ -20,7 +20,8 @@ const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW'
 export const artSlots = () => h('div', { class: 'art art-slots art-machine' }, h('div', { class: 'art-rays' }), sym3('ruby', 'l'), sym3('diamond', 'c'), sym3('emerald', 'r'));
 // Gem Rush's tile (art lane, 2026-11-29): the cabinet's gold ring with the crown and the diamond inside (tools/assets/gemrush-tile.py, assets/machine/tile-gem-rush.webp, 576 px, sharp at 3x)
 // the Boost tile is the same picture, warmed in CSS (.art-boost, css/scene.css; art lane round-forty-nine SA)
-const gemRushTile = (extra) => h('div', { class: 'art art-slots art-machine' + extra }, h('div', { class: 'art-rays' }), h('img', { src: 'assets/machine/tile-gem-rush.webp', alt: '', draggable: 'false', loading: 'lazy', style: 'position:relative;z-index:2;height:82%;width:auto;aspect-ratio:1;max-width:82%;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.45));' }));
+// The tile is drawn at 154 CSS px: the 384 px copy serves 1x and 2x screens, and the 576 px copy 3x (art lane, round one hundred and fifty, PM)
+const gemRushTile = (extra) => h('div', { class: 'art art-slots art-machine' + extra }, h('div', { class: 'art-rays' }), h('img', { src: 'assets/machine/tile-gem-rush-384.webp', srcset: 'assets/machine/tile-gem-rush-384.webp 2x, assets/machine/tile-gem-rush.webp 3x', alt: '', draggable: 'false', loading: 'lazy', style: 'position:relative;z-index:2;height:82%;width:auto;aspect-ratio:1;max-width:82%;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.45));' }));
 export const artGemRush = () => gemRushTile('');
 export const artGemRushBoost = () => gemRushTile(' art-boost');
 export const artGem3d = () => h('div', { class: 'art art-slots art-3d' }, h('div', { class: 'art-rays' }), sym3('crown', 'l'), sym3('diamond', 'c'), sym3('seven', 'r'));
@@ -30,7 +31,8 @@ const miniCard3d = (r, suit, red) => h('div', { class: 'mini-card mini-3d' + (re
 export const artBlackjack = () => h('div', { class: 'art art-bj' }, h('div', { class: 'art-rays' }), miniCard3d('A', '♠', false), miniCard3d('K', '♥', true), h('div', { class: 'mini-chips' }, h('i'), h('i'), h('i')));
 // A die showing `face`: the rendered die (assets/dice/die-N.webp, made from die-N.png by the art lane, tools/assets/die.py: a gold-edged ivory die with violet pips).
 // Art lane, 2026-11-29: this replaced the flat SVG die with its pips drawn in code.
-const die = (cls, face) => h('img', { class: 'die ' + cls, src: `assets/dice/die-${face}.webp`, alt: '', 'aria-hidden': 'true', draggable: 'false', loading: 'lazy' });
+// the dice are drawn at 186 to 327 device px at 3x and about 190 at 2x: the 192 px copy serves 1x and 2x, the 384 px copy 3x (round one hundred and fifty, PM)
+const die = (cls, face) => h('img', { class: 'die ' + cls, src: `assets/dice/die-${face}-192.webp`, srcset: `assets/dice/die-${face}-192.webp 2x, assets/dice/die-${face}.webp 3x`, alt: '', 'aria-hidden': 'true', draggable: 'false', loading: 'lazy' });
 export const artDice = () => h('div', { class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 5), die('r', 3));
 // one die, for Dice Climb: the game rolls one six-sided die each time (art lane, 2026-11-24; the two-die tile was the wrong picture)
 export const artOneDie = () => h('div', { class: 'art art-dice art-one' }, h('div', { class: 'art-rays' }), die('c', 4));
