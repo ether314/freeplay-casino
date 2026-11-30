@@ -38,6 +38,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked:** `tools/playtest/progress-check.cjs` (43 of 43; the cap tests now check that an old cap is dropped, that 500 rounds leave bets open, and that the setter is gone). `tools/playtest/features.cjs` (all pass). `tools/playtest/gem-rush-machine.cjs` (all pass). `tools/playtest/smoke.cjs` on slots, gem3d, dice, blackjack and coinpusher with `SMOKE_STRICT=1`: no page errors.
 - **Not checked:** the settings dialog at 320 px (`tools/ui/audit.cjs` was not run), and a real phone.
 
+## Art lane: Gem Rush fits a short desktop screen
+
+- **1280 × 800 and similar**: on desktop screens up to 900 px high the Gem Rush machine is zoomed (to 0.7 up to 800 px high, and 0.8 from 801 to 900 px high), so its SPIN and TOTAL BET row are in view without a scroll. Before, the SPIN sat below a 1280 × 800 screen, and reaching it scrolled the reels under the top bar.
+- **Other screens**: phones and screens above 900 px high look the same as before.
+- **Checked**: `tools/playtest/gem-rush-short-desktop.cjs` passes 12 of 12 (1280 × 800, 1366 × 768, 1280 × 900 and 1440 × 900, on the flat, 3D and Boost machines), and the full Gem Rush machine check passes.
+
 ## Art lane: Gem Rush Boost's STOP is red
 
 - **STOP**: during an auto run, Gem Rush Boost's SPIN turns red and reads STOP, as the other machines' does. Before, it kept the copper SPIN picture, cut to a corner.

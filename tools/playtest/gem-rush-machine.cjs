@@ -222,8 +222,10 @@ server.listen(0, '127.0.0.1', async () => {
     const tagSeq = await page.evaluate(() => { window.__tagObs?.disconnect(); return window.__tagSeq || []; });
     check(new Set(tagSeq).size >= 3 && winTags.every((x) => tagSeq.includes(x)), `the win tag counts up to its amount under motion (${tagSeq.length} readings: ${tagSeq.slice(0, 5).join(' | ')})`);
     // the tag has a gold coin before its amount, drawn in CSS (round-twenty-nine item YE)
-    const coin = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .win-tag'); if (!tg) return null; const c = getComputedStyle(tg, '::before'); return { w: c.width, h: c.height, d: c.display }; });
-    check(!!coin && coin.w === '12px' && coin.h === '12px' && coin.d === 'inline-block', `the win tag has a 12 px gold coin before its amount (${JSON.stringify(coin)})`);
+    // under the short-desktop zoom (css/scene.css, T100-A) computed lengths are in unzoomed px and are snapped to device pixels,
+    // so the coin is read to within 0.05 px rather than as the exact string "12px"
+    const coin = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .win-tag'); if (!tg) return null; const c = getComputedStyle(tg, '::before'); const z = parseFloat(getComputedStyle(document.querySelector('.stage.machine-gem-rush') || document.body).zoom) || 1; return { w: c.width, h: c.height, d: c.display, z }; });
+    check(!!coin && Math.abs(parseFloat(coin.w) - 12) < 0.05 && Math.abs(parseFloat(coin.h) - 12) < 0.05 && coin.d === 'inline-block', `the win tag has a 12 px gold coin before its amount (${JSON.stringify(coin)})`);
     // EE (round-thirty-five item EE): the tag's figures are tabular, so the count does not change the tag's width
     const tabularFig = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .win-tag'); return tg ? getComputedStyle(tg).fontVariantNumeric : null; });
     const payingPop = await page.evaluate(() => { const tg = document.querySelector('.machine-gem-rush .cabinet.winning .win-tag'); return tg ? getComputedStyle(tg).animationDuration : null; });
@@ -512,8 +514,10 @@ server.listen(0, '127.0.0.1', async () => {
     // the title plate has a fine gold edge on desktop (round-seven item AE): measure at 1280 px, then back to the phone width
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.waitForTimeout(200);
-    const plateEdge = await page.$eval('.machine-gem-rush .plaque', (x) => getComputedStyle(x).outlineWidth).catch(() => 'none');
-    check(plateEdge === '1px', `the title plate has a fine gold edge on desktop (outline ${plateEdge})`);
+    // the computed outline is in unzoomed px: at the short-desktop zoom (0.7) it reads 1.42857 px and is drawn 1 device px wide
+    const plateEdge = await page.$eval('.machine-gem-rush .plaque', (x) => ({ w: getComputedStyle(x).outlineWidth, z: parseFloat(getComputedStyle(document.querySelector('.stage.machine-gem-rush') || document.body).zoom) || 1 })).catch(() => null);
+    const edgeDevice = plateEdge ? parseFloat(plateEdge.w) * plateEdge.z : NaN;
+    check(Math.abs(edgeDevice - 1) < 0.05, `the title plate has a fine gold edge on desktop (outline ${plateEdge ? plateEdge.w : 'none'} at zoom ${plateEdge ? plateEdge.z : '?'}: ${edgeDevice.toFixed(2)} device px)`);
     // the reel window has a faint inner vignette on desktop (round-eight item BD)
     const vignette = await page.$eval('.machine-gem-rush .reels', (x) => getComputedStyle(x).boxShadow).catch(() => 'none');
     check(vignette.includes('inset') && vignette.includes('90px'), 'the reel window has an inner vignette on desktop');

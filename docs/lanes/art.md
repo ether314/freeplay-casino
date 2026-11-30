@@ -1033,6 +1033,19 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round one hundred (2026-11-30): the short desktop fit
+Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
+T100-A is done. The REVIEW.md item "Gem Rush at 1280 × 800 after a win" is a layout fault: at 1280 × 800 the SPIN sits at 938 px, below the 800 px viewport, so reaching it scrolls the reels under the sticky top bar. The smallest change that puts the SPIN in view is a zoom on the Gem Rush stage in `css/scene.css` (a ui-lane file, logged in `docs/lanes/cross-lane.md`, commit e963debd): 0.7 on desktop screens up to 800 px high, 0.8 from 801 to 900 px high. Phones and screens above 900 px high are unchanged.
+Measured by `tools/playtest/gem-rush-short-desktop.cjs` (12 of 12 pass; before the zoom, 12 of 12 failed):
+- 1280 × 800 and 1366 × 768: the SPIN ends at 691 px (slots and Boost) and 737 px (3D); the reels top sits at 121 to 212 px, clear of the top bar's 61 px.
+- 1280 × 900 and 1440 × 900: the SPIN ends at 773 px (slots and Boost) and 825 px (3D).
+Rejected: no zoom (the SPIN at 938 px); 0.85 (816 px on the flat machine at 800 px high); 0.8 at 800 px high (the 3D SPIN ends at 825 px); 0.75 (it fits 1280 × 800, but the 3D SPIN ends at 781 px at 1366 × 768). Chosen by these measurements, not by a guess at the screen.
+The zoom changes what computed styles report: under `zoom`, Chrome reads lengths in unzoomed CSS px, so the title plate's 1 px outline reads 1.42857 px at 0.7 (it is drawn 1 device px wide). `tools/playtest/gem-rush-machine.cjs` compared those values as exact strings and failed at 1280 × 800 on the plate's edge and on the win tag's 12 px coin. Both checks now read the stage's zoom and compare the device size (the plate's edge is 1.00 device px; the coin is within 0.05 px of its design size). The design values are unchanged, and the full check passes (`all checks pass`). Scratchpad crops `zoom-probe-800.png` and `zoom-probe-920.png` show the plate's gold rim at 800 and 920 px high.
+Person-only: the REVIEW.md 1280 × 800 item stays unchecked; the owner ticks it after a look at a real screen. The Paytable Close item stays as round ninety-eight recorded it (not reproduced).
+Shell habit (cost a run here): `SCR=… && GITDIR=… && node … & PID=$!` backgrounds the whole `&&` chain, so the variables were empty in the parent shell and the wait's file paths were wrong (the check itself was fine). Set paths before the `&`, and keep the wait's paths inside the same subshell.
+Queue, in order:
+(none: the round one hundred Vision list is written next, and the first item of it starts in the same pass)
+
 ### Round ninety-nine (2026-11-30)
 T99-A is decided with no change: an image-scale audit of the flat Gem Rush route at 1280 px with 2 device pixels per pixel, and at 390 px with 2.5. Every `srcset` symbol takes the smallest candidate at least as large as its device pixels (the 288 or 384 px files at 1280 px, the 192 px files at 390 px), so none is upscaled; the star burst is a 384 px halo on symbols shown at about 146 CSS px, which is a downscale. The background pictures were covered in rounds ninety to ninety-four.
 
