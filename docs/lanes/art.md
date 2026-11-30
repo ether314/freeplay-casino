@@ -1037,8 +1037,16 @@ Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or deci
 T88-A is decided with no change: the WIN figure's count-up does not jitter, because the figure is tabular (`app.css` line 306, `.hud-val, .win-amount { font-variant-numeric: tabular-nums }`), and so is the win tag (`css/scene.css` line 622). The digits keep their width as they count.
 T88-B is done: `assets/machine/gemrush-frame-boost.webp` (52 KB, the Boost bronze frame) is re-encoded at quality 92 by `tools/assets/boost-frame-recode.py` (new): mean 0.77, 99th percentile 8.0, 11.6 KB saved, alpha unchanged, and a side-by-side at 624 px shows no visible change (the same limits and the same step as the base frame, T78-C).
 
+T88-C is decided with no change: the copper heap (`coin-pile-boost.webp`, 21 KB) saves 4.6 KB at quality 90 and 3.4 KB at 92, both under the 5 KB bar.
+T89-A is decided with no change: the TOTAL BET coin stack (`coin-stack.webp`, 17 KB) saves 1.0 to 3.5 KB, and its mean difference is over the 1-level limit at quality 92 and below.
+T89-B is decided with no change: the Boost title plaque (`gemrush-plaque-boost.webp`, 45 KB) has a mean difference of about 2.7 to 3.0 at quality 90 to 94, the same metal result as the base plaque (T79-C).
+
+Round eighty-nine's Vision, by arithmetic (no picture is changed):
+V89-A is decided with no change: the crest picture (384 px) is shown at up to 170 CSS px, so at 2.5 device pixels it needs 425 device px, a 1.1× upscale on the widest desktop; that is within the 1.25× the lane accepts.
+V89-B is decided with no change: the title plaque (480 px) is shown at about 234 CSS px on a phone, 585 device px at 2.5×, a 1.2× upscale, within the same 1.25× limit.
+
 Queue, in order:
-T88-C. The Boost copper heap, `assets/machine/coin-pile-boost.webp` (the large WIN heap, a copper coin pile). Premise: a re-encode at quality 92 saves at least 5 KB with a mean difference at most 1 and a 99th percentile at most 8, and the coins' edges show no new grain. Check: the numbers at 90 and 92, and a side-by-side look at the heap's picture size. If the grain shows, decided with no change, as T78-D was.
+(none; the next pass writes round ninety from the goal, with its check first)
 
 ### Round eighty-seven (2026-11-30)
 The lane's own UI audits, run on all 280 routes (the Gem Rush routes are among them):
