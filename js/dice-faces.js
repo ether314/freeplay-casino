@@ -1,6 +1,7 @@
 // The die faces on the play screens. The games show each roll as one of the Unicode die glyphs (⚀ to ⚅) in a .ck-die box, and
 // most fonts draw those as a plain box, so the dice looked flat. This swaps each glyph for the rendered die in assets/dice/
-// (tools/assets/die.py, Blender): the head-on top face of a gold-edged ivory die, so only the rolled value shows (assets/dice/face-N.png). The games need no change: the page is watched, so a
+// (tools/assets/die.py, Blender): the head-on top face of a gold-edged ivory die, so only the rolled value shows (assets/dice/face-N.webp,
+// the WebP copy of face-N.png: 6 to 9 KB, not 93 to 104 KB; tools/assets/dice-webp.py). The games need no change: the page is watched, so a
 // roll that sets the glyph again is swapped again. Art lane, 2026-11-29, at the owner's request (see docs/lanes/cross-lane.md).
 
 const GLYPH_BASE = 0x2680; // ⚀ is U+2680 (one), ⚅ is U+2685 (six)
@@ -20,7 +21,7 @@ function swap(el) {
   if (el.dataset.face === String(face) && el.firstElementChild && el.firstElementChild.tagName === 'IMG') return;
   const img = document.createElement('img');
   img.className = 'die-face';
-  img.src = `assets/dice/face-${face}.png`;
+  img.src = `assets/dice/face-${face}.webp`;
   img.alt = '';
   img.draggable = false;
   el.dataset.face = String(face);
