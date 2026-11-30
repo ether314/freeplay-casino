@@ -1048,7 +1048,13 @@ V84-C. The coin shower's amber on Boost at 320 px: the canvas filter (`hue-rotat
 V84-D. The bet stepper's copper discs' keyboard focus ring on Boost: the ring is outside the disc, on the navy cell. Premise: the ring is visible on the navy. Check: a Tab to the minus step on `slotsboost` and a 2x look.
 V84-E. The big-win card's copper crest on Boost against the white-wing picture at 1280 px: premise: the crest's white wings read cool beside the copper ring. Check: a look at the card at 1280 px, and the wings' computed colour (the picture's pixels).
 
-Round eighty-four's Vision list is written; the first item is V84-A.
+V84-A is decided with no change (`v84a-close-focus.png`): the Close button's focus ring is the 3 px pale gold outline, offset 3 px, which shows against the dark dialog around the gold button.
+V84-B is decided with no change: white dots on the disabled STOP's dim red (sampled from `t73c-disabled-stop.png`, about `rgb(174, 93, 102)`) give a 4.6:1 ratio, above the 3:1 that large text needs.
+V84-C is decided with no change (`v84c-shower-320.png`): at 320 px the Boost coin shower is amber (the filter `hue-rotate(-18deg) saturate(1.1)` applies to the shower's canvas), and the coins read across the stage.
+V84-D is decided with no change (`v84d-step-focus.png`): the bet stepper's focus ring is the 3 px pale gold outline, offset 3 px, clear against the navy cell.
+V84-E is decided with no change: the crest's white wings average (254.5, 254.1, 252.8), a neutral white with blue within two levels of red and green, so they do not read cold beside the copper ring.
+
+Round eighty-four is closed: T84-A, T84-B and V84-A to V84-E are done or decided, with no change needed.
 
 Vision, round eighty-three (after the queue):
 V83-B. The Auto spins setup's chip focus rings on Boost (`.modal.pm-modal` chips). Premise: a focused chip's ring is visible on the dark dialog. Check: a Tab through the setup and a 2x look.
