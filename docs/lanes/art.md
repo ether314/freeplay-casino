@@ -1033,6 +1033,20 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round one hundred and two (2026-11-30): the other Gem Rush surfaces
+Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
+Round one hundred and one is closed (V101-C shipped as `3f7e92c4`; V101-A, B, D and E decided with no change).
+
+Vision (round one hundred and two; the queue was empty, so these come from the lane goal, each premise measured before it starts):
+- V102-A (DECIDED 2026-11-30, no change): the Gem Rush lobby tile. Premise checked on the tile crop at 1280 × 800 (`r102-tile-crop.png`, scratchpad): the crown and the diamond sit inside the gold frame, the frame's violet is even, and the ruby badge at the top right sits on the frame's corner as an accent. Nothing reads as a defect; the badge is kept (if the owner wants it inside the frame, that is a one-line change to the tile's art).
+- V102-B (queued, next): the Gem Rush Paytable's art. Premise to measure: a crop of the Paytable's gem rows at 390 px and 2 device pixels, to see whether the rows read as the reels' own symbols (the same gems, the same gold).
+- V102-C (candidate): the big-win card's crest. Premise to measure: the card at 390 px in a forced big win (the crest's size and the copper or gold against the card).
+- V102-D (candidate): the WIN heap's amount. Premise to measure: the amount at 0.7 zoom (1280 × 800) against the heap's gold glow, in a crop.
+- V102-E (candidate): the Boost lobby tile, against the Gem Rush tile. Premise to measure: the two tiles side by side at 390 px, for the same frame, the same ruby badge and the same brightness.
+
+Queue, in order:
+- V102-B (next: the Paytable crop at 390 px, measured when it starts)
+
 ### Round one hundred and one (2026-11-30): the phone's stage
 Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
 Round one hundred is closed: T100-A (the short-desktop fit, `fef5310c`) and V100-A (the contact shadows, `ce9cb4e5`) are done, and V100-B to V100-E are decided with no change on the premises under round one hundred.
