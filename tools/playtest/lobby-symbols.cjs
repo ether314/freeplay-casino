@@ -29,6 +29,8 @@ const SCREENS = [
   ['768 by 1024 at 2x', 768, 1024, 2, false],
   ['1280 by 800 at 1x', 1280, 800, 1, false],
   ['1280 by 800 at 2x', 1280, 800, 2, false],
+  ['1024 by 768 at 2x', 1024, 768, 2, false],
+  ['568 by 320 landscape phone at 2x', 568, 320, 2, true],
 ];
 
 const server = http.createServer((req, res) => {
