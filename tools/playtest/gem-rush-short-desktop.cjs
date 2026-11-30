@@ -1,6 +1,6 @@
 // Gem Rush on a short desktop screen (art lane, round one hundred item T100-A; the REVIEW.md item "Gem Rush at 1280 x 800 after a win"):
 // the SPIN and its TOTAL BET row must be in view without a scroll, and the reels must clear the sticky top bar. It reads the flat, 3D and
-// Boost machines at four desktop sizes. Exit 0 when each route fits each size.
+// Boost machines at five desktop sizes (1280 by 720 added in round one hundred and twenty-four, for the 0.65 band). Exit 0 when each route fits each size.
 //
 // Usage: node tools/playtest/gem-rush-short-desktop.cjs   (from the repo root; needs Playwright with Chromium; about a minute)
 const http = require('http');
@@ -20,7 +20,7 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 });
 
-const SIZES = [[1280, 800], [1366, 768], [1280, 900], [1440, 900]];
+const SIZES = [[1280, 720], [1280, 800], [1366, 768], [1280, 900], [1440, 900]];
 const ROUTES = ['slots', 'gem3d', 'slotsboost'];
 
 server.listen(0, '127.0.0.1', async () => {

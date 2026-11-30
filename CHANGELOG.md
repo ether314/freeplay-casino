@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the 3D Gem Rush machines' SPIN is in view at 1280 by 720
+
+- **The cause**: at 720 px high the two 3D Gem Rush machines (Gem Rush 3D and Gem Rush 3D HD) put their SPIN at 737 and 727 px, below a 720 px window. The machines' zoom (0.7 up to 800 px high) was not enough at that height.
+- **The change**: a 0.65 zoom for windows 740 px high or less, on desktop widths. The SPIN now ends at 693 px and 684 px.
+- **The cost**: the flat Gem Rush is zoomed by the same share at 720 px high. Its SPIN was already in view there, so it is only a little smaller.
+- **Checked**: `tools/playtest/gem-rush-short-desktop.cjs` now includes 1280 by 720 and passes at all five sizes. `tools/playtest/fold-desktop.cjs` at 1280 by 720 px no longer lists the 3D machines. The 3D machine was read by eye at that size: the reels, the bet row and the SPIN are in view.
+
 ## Art lane: the Vault Rush and Marble Race buttons are in view on a short desktop screen
 
 - **The cause**: on a desktop screen 800 px high or less, the Vault Rush SPIN (its bottom at 978 px at full size) and the Marble Race's Start race button (927 px) sat below the fold.
