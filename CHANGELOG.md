@@ -40,7 +40,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 ## Art lane: the Gem Rush big-win crest's feathers are ivory
 
-- **The crest**: the winged crest on the big-win card has ivory feathers now, with a soft warm falloff, where before they were flat paper-white. The gold ring, the ruby and the card are unchanged. The Boost card's copper crest changes the same way, and so does the small copy of the crest on the Gem Rush lobby tile.
+- **The crest**: the winged crest on the big-win card has ivory feathers now, with a soft warm falloff, where before they were flat paper-white. The gold ring, the ruby and the card are unchanged. The Boost card's copper crest changes the same way. The small crest on the Gem Rush lobby tile changes too, and the Boost tile's crest is now the copper one, to match its copper frame.
 - **During the glint**: the crest still flashes white at the peak of its shine, as before.
 - **Checked**: `tools/assets/gemrush-crest-fan.py` asserts that the clipped white falls below 10 percent, that nothing outside the feathers changes, and that every shaded feather stays light. The Gem Rush machine check passes.
 
