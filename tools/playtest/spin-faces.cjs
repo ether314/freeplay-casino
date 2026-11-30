@@ -14,7 +14,7 @@ try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = requ
 const ROOT = path.resolve(__dirname, '..', '..');
 const SOFT = 0.9;
 const OVER = 1.5;
-const SCREENS = [['320 by 568 at 2x', 320, 568, 2], ['768 by 1024 at 2x', 768, 1024, 2], ['1024 by 768 at 2x', 1024, 768, 2], ['1280 by 800 at 2x', 1280, 800, 2], ['390 by 844 at 3x', 390, 844, 3], ['844 by 390 landscape at 3x', 844, 390, 3]];
+const SCREENS = [['320 by 568 at 2x', 320, 568, 2], ['768 by 1024 at 2x', 768, 1024, 2], ['1024 by 768 at 2x', 1024, 768, 2], ['1280 by 800 at 2x', 1280, 800, 2], ['390 by 844 at 3x', 390, 844, 3], ['844 by 390 landscape at 3x', 844, 390, 3], ['1280 by 800 at 1x', 1280, 800, 1], ['768 by 1024 at 1x', 768, 1024, 1]];
 const ROUTES = ['slots', 'slotsboost'];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 

@@ -13,6 +13,11 @@ const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbol
 // but one size for every use means a sprite is fetched once, where two sizes fetched both files), the 384 px one to 3x phones
 const sym3 = (n, cls = '', sizes = '130px') =>
   h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
+// The flat hero's sprite gems are the fallback for a device that does not run the 3D hero. A device that will (WebGL and enough memory) hides
+// them once the 3D hero starts (scene.css, `.hero-card.has3d .hero-gems`), so it does not download them at all (art lane, round 186, item JK:
+// the four 288 px copies were fetched on every lobby load and never drawn). If the 3D hero fails, the gems are built then.
+const threeDPlanned = () => webglAvailable() && canAffordHero3D();
+const heroGems = () => [sym3('diamond', 'g1'), sym3('crown', 'g2'), sym3('coin', 'g3'), sym3('seven', 'g4')];
 // the cards in the hero art are decoration: hidden from screen readers, and exempt from the contrast audit like any art
 const miniCard = (r, suit, red) => h('div', { class: 'mini-card' + (red ? ' red' : ''), 'aria-hidden': 'true' }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
 const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW', horses: 'NEW', baccarat: 'NEW', gemstack: 'FREE PLAY', coinpusher: 'FREE PLAY', gembreaker: 'FREE PLAY', pachinko: 'FREE PLAY', gemswap: 'FREE PLAY', penalty: 'FREE PLAY', lottery: 'FREE PLAY', marbles: 'FREE PLAY', bingo: 'FREE PLAY', craps: 'NEW', threecard: 'NEW', pride: 'SIN', greed: 'SIN', wrath: 'SIN', envy: 'SIN', sloth: 'SIN', gluttony: 'SIN', lust: 'SIN', gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW', boostdice: 'BOOSTED', slotsboost: 'BOOSTED', vaultboost: 'BOOSTED', coinflip: 'BOOSTED', wheel: 'BOOSTED', hilo: 'CLASSIC', scratch: 'NEW', plinko: 'NEW', mines: 'NEW', keno: 'NEW', fivecard: 'NEW', pickbox: 'NEW', triple: 'NEW', pickboxboost: 'BOOSTED', twodice: 'NEW', lucky5: 'NEW', tripleboost: 'BOOSTED', reddog: 'NEW', reddogboost: 'BOOSTED', sixsymbols: 'NEW', sixsymbolsboost: 'BOOSTED', twodiceboost: 'BOOSTED', ladder: 'NEW', ladderboost: 'BOOSTED', overunder: 'NEW', overunderboost: 'BOOSTED', lucky5boost: 'BOOSTED', samecolor: 'NEW', sixcount: 'NEW', coinstreak: 'NEW', diceduel: 'NEW', pickthree: 'NEW', doubles: 'NEW', acehunt: 'NEW', suithunt: 'NEW', wildtriple: 'NEW', bellbonus: 'NEW', stardouble: 'NEW', rising: 'NEW', twin: 'NEW', tworeel: 'NEW', tworeelboost: 'BOOSTED', neighbour: 'NEW', alldiff: 'NEW', redfive: 'NEW', faces: 'NEW', redfiveboost: 'BOOSTED', whack: 'FREE PLAY', stack: 'FREE PLAY', memory: 'FREE PLAY', reaction: 'FREE PLAY', aces5: 'NEW', thirteen: 'NEW', hightotal: 'NEW', oddthree: 'NEW', samesuit: 'NEW', over14: 'NEW', lowdice: 'NEW', topcard: 'NEW', pairparity: 'NEW', oddtotal: 'NEW', luckyseven: 'NEW', twinorsuit: 'NEW', tripleheads: 'NEW', majoritycoins: 'NEW', doubleheads: 'NEW', bigdie: 'NEW', odddie: 'NEW', bothbig: 'NEW', eitherbig: 'NEW', justonebig: 'NEW', mixedcoins: 'NEW', loneone: 'NEW', anypair: 'NEW', allsame: 'NEW', doubleace: 'NEW', quadheads: 'NEW', flushthree: 'NEW', loneoneboost: 'BOOSTED', smalldoubles: 'NEW', nosix: 'NEW', dicethirteen: 'NEW', bothblack: 'NEW', pickcoin: 'NEW', pickcard: 'NEW', facepick: 'NEW', twofaces: 'NEW', threefaces: 'NEW', fourfaces: 'NEW', facepickboost: 'BOOSTED', fivefaces: 'NEW', headshigh: 'NEW', headsred: 'NEW', tailseven: 'NEW', aceorking: 'NEW', bothlow: 'NEW', bothhigh: 'NEW', sevenoreleven: 'NEW', samehalf: 'NEW', coinmatch3: 'NEW', exactlytwo: 'NEW', lowthree: 'NEW', dicerun: 'NEW', cardrun: 'NEW', acefirst: 'NEW', starpair: 'NEW', vaultkey: 'NEW', cherryscatter: 'NEW', fourdice: 'NEW', dicerunboost: 'BOOSTED', cardrunboost: 'BOOSTED', acefirstboost: 'BOOSTED', starpairboost: 'BOOSTED', lowthreeboost: 'BOOSTED', vaultkeyboost: 'BOOSTED', cherryscatterboost: 'BOOSTED', fourdiceboost: 'BOOSTED', longestrun: 'NEW', longestrunboost: 'BOOSTED', quadheadsboost: 'BOOSTED', exactlytwoboost: 'BOOSTED', coinmatch3boost: 'BOOSTED', doubleheadsboost: 'BOOSTED', tripleheadsboost: 'BOOSTED', majoritycoinsboost: 'BOOSTED', bigdieboost: 'BOOSTED', odddieboost: 'BOOSTED', bothbigboost: 'BOOSTED', smalldoublesboost: 'BOOSTED', twofacesboost: 'BOOSTED', allsameboost: 'BOOSTED', threefacesboost: 'BOOSTED', sevenorelevenboost: 'BOOSTED', samehalfboost: 'BOOSTED', fourfacesboost: 'BOOSTED', tailsevenboost: 'BOOSTED', oddtotalboost: 'BOOSTED', mixedcoinsboost: 'BOOSTED', headshighboost: 'BOOSTED' , doublesboost: 'BOOSTED', suithuntboost: 'BOOSTED', aceorkingboost: 'BOOSTED', lowdiceboost: 'BOOSTED', headsredboost: 'BOOSTED', justonebigboost: 'BOOSTED', anypairboost: 'BOOSTED', topcardboost: 'BOOSTED', fivefacesboost: 'BOOSTED', bothlowboost: 'BOOSTED', bothhighboost: 'BOOSTED', acehuntboost: 'BOOSTED', hightotalboost: 'BOOSTED', dicethirteenboost: 'BOOSTED', pickthreeboost: 'BOOSTED', nosixboost: 'BOOSTED', eitherbigboost: 'BOOSTED', stardoubleboost: 'BOOSTED', doublepick: 'NEW', doublepickboost: 'BOOSTED', triplepick: 'NEW', triplepickboost: 'BOOSTED', pickrank: 'NEW', pickrankboost: 'BOOSTED', picksuit: 'NEW', picksuitboost: 'BOOSTED', pickcolor: 'NEW', pickcolorboost: 'BOOSTED', rps: 'NEW', rpsboost: 'BOOSTED', plus3: 'NEW', plus3boost: 'BOOSTED', threecolor: 'NEW', threecolorboost: 'BOOSTED', firsttail: 'NEW', firsttailboost: 'BOOSTED', coinpattern: 'NEW', coinpatternboost: 'BOOSTED', walk: 'NEW', walkboost: 'BOOSTED', coinstreakboost: 'BOOSTED', pickcoinboost: 'BOOSTED', pickcardboost: 'BOOSTED', horsesboost: 'BOOSTED', neighbourboost: 'BOOSTED', doubleaceboost: 'BOOSTED', twinboost: 'BOOSTED', samesuitboost: 'BOOSTED', bothblackboost: 'BOOSTED', over14boost: 'BOOSTED', luckysevenboost: 'BOOSTED', thirteenboost: 'BOOSTED', pairparityboost: 'BOOSTED', twinorsuitboost: 'BOOSTED', samecolorboost: 'BOOSTED', oddthreeboost: 'BOOSTED', flushthreeboost: 'BOOSTED', alldiffboost: 'BOOSTED', risingboost: 'BOOSTED', diceduelboost: 'BOOSTED', sixcountboost: 'BOOSTED', facesboost: 'BOOSTED', aces5boost: 'BOOSTED', fivecardboost: 'BOOSTED', dragontigerboost: 'BOOSTED', hiloboost: 'BOOSTED', scratchboost: 'BOOSTED', plinkoboost: 'BOOSTED', kenoboost: 'BOOSTED', minesboost: 'BOOSTED', crashboost: 'BOOSTED', rouletteboost: 'BOOSTED', crapsboost: 'BOOSTED', baccaratboost: 'BOOSTED', sicboboost: 'BOOSTED', threecardboost: 'BOOSTED', repeatrollboost: 'BOOSTED', topdieboost: 'BOOSTED', blackjackboost: 'BOOSTED', diceclimbboost: 'BOOSTED', sumtotenboost: 'BOOSTED', diceraceboost: 'BOOSTED', newhighboost: 'BOOSTED' };
@@ -389,7 +394,7 @@ export function mount(root, ctx) {
           'div',
           { class: 'hero-card' },
           h('div', { class: 'hero-rays' }),
-          h('div', { class: 'hero-gems' }, sym3('diamond', 'g1'), sym3('crown', 'g2'), sym3('coin', 'g3'), sym3('seven', 'g4')),
+          h('div', { class: 'hero-gems' }, ...(threeDPlanned() ? [] : heroGems())),
           h('div', { class: 'hero-3d' }),
           h('div', { class: 'hero-text' }, h('span', { class: 'hero-eyebrow', text: 'MEMBERS’ SALON' }), h('h1', { text: 'Welcome to the House' }), h('p', { text: 'The tables are open, the lights are low, and the house is in no hurry.' })),
         ),
@@ -409,7 +414,7 @@ export function mount(root, ctx) {
   const host = root.querySelector('.hero-3d');
   // The 3D hero is decoration: it starts once the page has loaded and the browser is idle, so the tiles' art gets the connection first, and not at all on Save-Data or 2g (the sprite gems stay).
   let cancelHero = () => {};
-  if (host && webglAvailable() && canAffordHero3D()) {
+  if (host && threeDPlanned()) {
     cancelHero = whenIdle(() =>
       import('./hero3d.js')
         .then((m) => m.mountHero3D(host))
@@ -418,7 +423,15 @@ export function mount(root, ctx) {
           hero = api;
           host.closest('.hero-card')?.classList.add('has3d');
         })
-        .catch((err) => console.error('hero 3D failed', err)),
+        .catch((err) => {
+          // the 3D hero did not start: the sprite gems are the hero after all (their images were not built, so build them now)
+          console.error('hero 3D failed', err);
+          const card = host.closest('.hero-card');
+          if (card && !card.classList.contains('has3d')) {
+            card.classList.add('flat-hero');
+            card.querySelector('.hero-gems')?.replaceChildren(...heroGems());
+          }
+        }),
     );
   } else {
     host?.closest('.hero-card')?.classList.add('flat-hero'); // no 3D coming (Save-Data, 2g, no WebGL): the sprite gems are the hero, see scene.css

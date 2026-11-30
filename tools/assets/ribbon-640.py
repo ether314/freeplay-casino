@@ -11,6 +11,7 @@ Usage: python3 tools/assets/ribbon-640.py     (run from the repo root; needs Pil
 """
 import math
 import os
+import sys
 
 from PIL import Image
 
@@ -41,6 +42,14 @@ def psnr(a, b):
 
 
 def main():
+    # --psnr FILE PX: one reading, "PSNR <dB>": the ribbon copy FILE (in assets/machine/) at PX device px, against the 2240 px copy at that size
+    if "--psnr" in sys.argv:
+        name = sys.argv[sys.argv.index("--psnr") + 1]
+        px = int(sys.argv[sys.argv.index("--psnr") + 2])
+        reference = Image.open(os.path.join(MACHINE, "ribbon-2240.webp")).convert("RGBA")
+        copy = Image.open(os.path.join(MACHINE, name)).convert("RGBA")
+        print(f"PSNR {psnr(over(scaled(reference, px)), over(scaled(copy, px))):.2f}")
+        return 0
     source = Image.open(SOURCE).convert("RGBA")
     scaled(source, 640).save(OUT, "WEBP", quality=95, method=6)
     copy = Image.open(OUT).convert("RGBA")
