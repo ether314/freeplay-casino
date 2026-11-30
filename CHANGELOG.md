@@ -3,6 +3,20 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby's dice on 1x screens are smaller pictures
+
+- **The change**: on a 1x desktop or tablet, the lobby's dice draw from a 128-pixel copy (3.8 to 4.4 KB) instead of the 192-pixel one (5.1 to 5.9 KB). Phones at 2x and 3x are unchanged.
+- **The effect**: about 8 KB less for the six dice on those screens (33 KB before, 25 KB after). Each die is drawn at 1.2 to 1.5 times its picture, where the 192-pixel picture was drawn at 1.8 to 2.2 times.
+- **Checked**: at every drawn size from 86 to 109 device pixels, the 128-pixel copy measures 39.5 dB or more (the bar is 39 dB; `tools/assets/die-128.py`). `tools/playtest/lobby-symbols.cjs` passes its 92 readings, and `tools/ui/audit.cjs --ids lobby` is clean.
+- **Not checked**: how the dice look on a real 1x screen.
+
+## Art lane: the big-win ribbon on a 2x desktop is a smaller picture
+
+- **The change**: a 2x desktop, 901 pixels wide and up, draws the big-win ribbon from the 1280-pixel copy (9 KB) instead of the 2240-pixel copy (20 KB). A 3x desktop keeps the 2240-pixel copy.
+- **The effect**: about 11 KB less per big win on a 2x desktop. The 2240-pixel copy was drawn at 1.50 times its picture. The 1280-pixel copy is drawn at 0.86 times, under the 0.9 ratio, so the lane judges it by PSNR.
+- **Checked**: the 1280-pixel copy measures 42.96 dB at its drawn size (the bar is 39 dB). `tools/playtest/bigwin-ribbon.cjs` passes its seven readings, which include 1280 by 800 at 2x and at 3x.
+- **Not checked**: how the banner looks on a real desktop.
+
 ## Art lane: the Hold and Win coin is sharp on tablets at 2x
 
 - **The change**: a tablet at 2x draws the Hold and Win coin from a 256-pixel picture (11 KB) instead of the 192-pixel one (8 KB).
