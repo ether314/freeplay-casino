@@ -38,6 +38,8 @@ const SMALL = `((below) => {
     const ctm = isSvg && e.getScreenCTM ? e.getScreenCTM() : null;
     const scale = ctm ? Math.hypot(ctm.a, ctm.b) : 1;
     const size = parseFloat(getComputedStyle(e).fontSize) * (isSvg ? scale : 1);
+    // a text set to font-size 0 is drawn as nothing (a closed Pick a Box cell hides its '?' this way, so its gift-box picture shows, css/scratch.css): not visible text
+    if (size === 0) continue;
     if (size < below) out.push({ cls: String(e.getAttribute('class') || e.tagName.toLowerCase()).split(' ')[0].slice(0, 30), text: own.slice(0, 30), size });
   }
   return out;
