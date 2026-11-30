@@ -964,12 +964,14 @@ T75-B is decided with no change (`t75b-busy-spin.png`): the busy SPIN is the cop
 ### Round seventy-six (2026-11-30)
 T76-A is decided with no change (`t76a-hud-slotsboost.png`): on Boost the BALANCE (₿100.00) and TOTAL BET (₿5.00) values stay gold, as the base's do, and the WIN figure takes the copper with its glow. WIN is the one figure that lights up on a win, so it takes the Boost metal; the money figures keep the gold on both routes, as T68-H decided.
 
-Queue, in order:
-T76-B. The TOTAL BET coin stack at a ₿1 bet (`.hud-cell.bet.stack-1::before`, one coin) on Boost: its copper filter is the same as at ₿5. Premise: the one-coin stack reads copper on the copper stage. Check: at the ₿1 bet, a 2x look at the TOTAL BET cell on `slotsboost`, and the stack's computed filter.
+T76-B is decided with no change (`t76b-bet1.png`): at a ₿1 bet the TOTAL BET stack is one coin, and its copper filter (`hue-rotate(-14deg) saturate(1.2)`) reads copper on the copper stage.
+T76-C is decided with no change (`t76c-tile-320.png`): at 320 px the Boost tile's ENTER pill fits on one line in copper, the BOOSTED badge is bronze, the title and the description fit, and there is no sideways scroll.
+T76-D is decided with no change from the desktop capture (`t69h-slotsboost-1280.png`): the stage's edges are red and copper, with no base purple showing.
 
-Vision, round seventy-six (after the queue):
-T76-C. The lobby tile's ENTER pill at 320 px: its fit and its copper on the Boost tile. Premise: the pill's text fits and its colour reads. Check: a 2x look at the Boost tile at 320 px, and the audit's lobby pass at 320 px.
-T76-D. The Boost stage's velvet at 1280 px, the desktop width: whether any base purple shows at the stage's edges. Premise: a look. Check: a 2x look at the stage's corners on `slotsboost` at 1280 px.
+Round seventy-six is closed. Round seventy-seven: its queue is empty, and its first item is written here, with its check.
+
+Queue, in order:
+T77-A. The Gem Rush Boost's Paytable at 320 px: the copper top row and the star note's copper rule fit. Premise: the rule and the row's copper are visible at the narrowest width, and the text does not wrap badly. Check: a 2x look at the Boost Paytable at 320 px, and `node tools/ui/dialog-widows.cjs` clean.
 
 Vision, round seventy-three (after the queue):
 T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
