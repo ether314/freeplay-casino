@@ -21,10 +21,13 @@ export function faceOf(text) {
 // device px at 2x, 180 at 3x) and 110 on a desktop or tablet (220 at 2x, 110 at 1x). 192 px serves the 3x phone (face-N-192.webp,
 // tools/assets/dice-face-sizes.py, 40.8 dB at 180 px); 256 px serves the rest up to 260 device px (face-N-256.webp, tools/assets/dice-face-256.py,
 // 43 dB at 110 and 120 px); 384 px above that. A box not yet laid out gets 384, the largest, which is never soft.
-const copyFor = (el) => {
+// round 208, item IH: the 128 px copies are for faces 1 to 3 (39.4 to 40.4 dB at the 110 px 1x desktop die); faces 4 to 6 measure 38.6 to 39.0 dB
+const HAS_128 = new Set([1, 2, 3]);
+const copyFor = (el, face) => {
   const w = el && el.getBoundingClientRect ? el.getBoundingClientRect().width : 0;
   if (!w) return 384;
   const d = w * (window.devicePixelRatio || 1);
+  if (d <= 130 && HAS_128.has(face)) return 128;
   return d <= 200 ? 192 : d <= 260 ? 256 : 384;
 };
 const faceUrl = (n, px) => `assets/dice/face-${n}${px === 384 ? '' : '-' + px}.webp`;
@@ -32,7 +35,7 @@ let facesPreloaded = false;
 function preloadFaces(px) {
   if (facesPreloaded) return;
   facesPreloaded = true;
-  for (let n = 1; n <= 6; n++) new Image().src = faceUrl(n, px);
+  for (let n = 1; n <= 6; n++) new Image().src = faceUrl(n, px === 128 && !HAS_128.has(n) ? 192 : px);
 }
 
 // Swaps one .ck-die box to show its die face. Idempotent: a box that already shows the right face is left alone.
@@ -40,7 +43,7 @@ function swap(el) {
   const face = faceOf(el.textContent.trim());
   if (!face) return;
   if (el.dataset.face === String(face) && el.firstElementChild && el.firstElementChild.tagName === 'IMG') return;
-  const px = copyFor(el);
+  const px = copyFor(el, face);
   preloadFaces(px);
   const img = document.createElement('img');
   img.className = 'die-face';

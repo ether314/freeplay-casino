@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Chuck-a-Luck dice are smaller pictures on 1x desktops
+
+- **The change**: on a 1x desktop the Chuck-a-Luck dice for faces 1 to 3 draw from 128-pixel faces (2.1 to 2.5 KB) instead of 192-pixel ones (3.75 KB). Faces 4 to 6 and the 2x and 3x screens are unchanged.
+- **The effect**: the die is drawn 110 pixels wide there, so the 128-pixel face reads 1.16 times that, against 1.75 times before.
+- **Checked**: `tools/assets/face-128.py` measures each face at 95 and 110 pixels against its PNG render (39.4 to 41.8 dB for faces 1 to 3, and face 4 at 39.0 dB is left at 192). The route probe on Chuck-a-Luck reads the face each screen fetches.
+- **Not checked**: how the dice look on a real 1x desktop.
+
 ## Art lane: the reel's symbols are smaller on 1x screens and sharper on the short window
 
 - **The change**: on a 1x desktop or tablet the reel's coin-like symbols (ruby, topaz, amethyst, emerald, crown) draw from 128-pixel copies, lossless (10.7 to 12.7 KB), instead of 192-pixel ones (20.5 to 25.5 KB). On the 568 by 320 window at 2x and 3x the symbols now draw from the 192-pixel copy at 2x and the 288-pixel copy at 3x, where a smaller copy was drawn soft before.
