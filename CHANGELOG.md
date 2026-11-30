@@ -3,12 +3,20 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the play screens' dice are WebP too
+
+- **The change**: the six top faces that the play screens' dice show (`assets/dice/face-1.webp` to `face-6.webp`, about 6 to 9 KB each) replace the PNGs of 93 to 104 KB. A roll on Chuck-a-luck, Sic Bo and the other dice games loads one of them, so the faces download about 6 KB instead of 93 KB. The faces look the same: the colour error is 41 to 44 dB and the alpha is unchanged.
+- **The effect**: a Chuck-a-luck roll at 390 px and 3x downloads 6 KB of dice instead of 93 KB (the three boxes share one picture). The lobby's dice are unchanged: their WebP copies came out byte-identical when the same script rewrote them.
+- **Why 384 pixels**: the largest die box is 110 CSS pixels on desktop (330 device pixels at 3x), so 384 is the right size there. At a phone width the box is 60 CSS pixels (180 device pixels at 3x), so the picture is about twice the drawn size. A smaller copy for phones was not made: it would save about 3 KB a face and add a second file to keep.
+- **Checked**: `tools/playtest/dice-faces.cjs` (new) at 390 px and 3x: Chuck-a-luck and Three Faces show the face from the WebP at 6,346 bytes, and the check fails if a face is served as a PNG. The three Chuck-a-luck dice read by eye at 3x (gold edge, ivory face, one violet pip). `tools/assets/unused-assets.cjs`: 286 assets, 0 unmentioned.
+- **Not checked**: the faces on a real phone.
+
 ## Art lane: the lobby's dice pictures are WebP
 
 - **The change**: the six rendered dice that the lobby's Dice tiles show are WebP files (`assets/dice/die-1.webp` to `die-6.webp`, about 8 to 10 KB each) instead of PNGs of 85 to 93 KB each. The pictures look the same: the colour error against the PNGs is about 39 dB, and the edges are unchanged. The PNGs stay in the repo.
 - **The effect**: the lobby's picture downloads at 3x (a phone with a high-density screen) drop from 1,237 KB to 766 KB, so the tiles arrive sooner on a slow connection.
 - **Checked**: `tools/playtest/tile-art.cjs` at 390 and 320 px: no findings; the Sic Bo tile read at 3x.
-- **Not changed**: the play screens' die pictures (`face-N.png`), which are a different set.
+- **Not changed**: the play screens' die pictures (`face-N.png`) were left for the entry above, which changes them too.
 
 ## Art lane: the lobby hero's picture is bigger on a phone
 
