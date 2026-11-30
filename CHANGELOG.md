@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby's dice pictures are WebP
+
+- **The change**: the six rendered dice that the lobby's Dice tiles show are WebP files (`assets/dice/die-1.webp` to `die-6.webp`, about 8 to 10 KB each) instead of PNGs of 85 to 93 KB each. The pictures look the same: the colour error against the PNGs is about 39 dB, and the edges are unchanged. The PNGs stay in the repo.
+- **The effect**: the lobby's picture downloads at 3x (a phone with a high-density screen) drop from 1,237 KB to 766 KB, so the tiles arrive sooner on a slow connection.
+- **Checked**: `tools/playtest/tile-art.cjs` at 390 and 320 px: no findings; the Sic Bo tile read at 3x.
+- **Not changed**: the play screens' die pictures (`face-N.png`), which are a different set.
+
 ## Art lane: the lobby hero's picture is bigger on a phone
 
 - **The change**: on a phone the hero's 3D picture is drawn in a wide, short canvas (142 by 81 px), so the camera comes a little closer there and sits a little lower: 5.6 units out at height 0.15, against 6.5 and 0.25 before. The coin is about 18 percent bigger, and the coin, the diamond and the ruby sit higher in the canvas.
