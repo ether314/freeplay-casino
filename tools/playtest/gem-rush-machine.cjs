@@ -1594,6 +1594,9 @@ server.listen(0, '127.0.0.1', async () => {
     const titleVD = await page.evaluate(() => { const h = document.querySelector('.modal:has(.paytable.gem-paytable.gem-boost) h2'); if (!h) return null; const cs = getComputedStyle(h); return { anim: cs.animationName, filter: cs.filter }; });
     check(!!titleVD && titleVD.anim === 'gr-title-light-boost' && titleVD.filter.includes('255, 160, 90'), `Gem Rush Boost's Paytable title glows copper (animation ${titleVD?.anim}; filter ${String(titleVD?.filter).slice(0, 60)})`);
     // KG (round-fifty-six item KG): the Boost Paytable's top row is copper-tinted
+    // T68-E (round sixty-eight, item T68-E): the star note's rule on Boost's Paytable is copper, as its title, top row and halo are; the star's teal text stays
+    const starRuleE = await page.evaluate(() => { const n = document.querySelector('.modal:has(.paytable.gem-paytable.gem-boost) .paytable.gem-paytable > p:nth-of-type(2)'); return n ? getComputedStyle(n).borderLeftColor : null; });
+    check(starRuleE === 'rgb(255, 150, 80)', `Gem Rush Boost's Paytable star note has a copper rule (border ${starRuleE})`);
     const rowKG = await page.evaluate(() => { const r = document.querySelector('.modal:has(.paytable.gem-paytable.gem-boost) tbody tr:first-child'); return r ? getComputedStyle(r).backgroundImage : null; });
     check(!!rowKG && rowKG.includes('rgba(255, 150, 80'), `Gem Rush Boost's Paytable top row is copper-tinted (background ${String(rowKG).slice(0, 80)})`);
     await page.keyboard.press('Escape');

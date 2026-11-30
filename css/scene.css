@@ -728,6 +728,8 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: lin
 @media (hover: hover) and (pointer: fine) { .machine-gem-rush .reel .strip img:hover { translate: 0 -2px; transition: translate 0.15s ease-out; } }
 /* the Paytable's star note sits under a gold left rule, as the honest note does, so the star rule reads as a rule (art lane, round-seven item AC) */
 .modal .paytable.gem-paytable > p:nth-of-type(2) { border-left: 3px solid #ffd65a; padding-left: 10px; }
+/* Boost's Paytable note keeps its rule copper, as its title, top row and halo are (art lane, round-sixty-eight item T68-E); the star's teal text is unchanged */
+.modal:has(.paytable.gem-paytable.gem-boost) .paytable.gem-paytable > p:nth-of-type(2) { border-left-color: #ff9650; }
 /* the star's pay line takes the star's teal, as its tags and stars do (art lane, round-forty-four OF) */
 .modal .paytable.gem-paytable .star-note { color: #78f0ff; }
 /* the WIN figure stays brighter while the win stands (art lane, round-seven item AD): the cabinet's winning class holds from the win until the next spin, so the glow lingers with the result */
