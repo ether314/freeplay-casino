@@ -989,8 +989,14 @@ T79-A is done (this commit's follow-up): `assets/machine/window-bezel.webp` (22 
 
 T79-B is done (this commit's follow-up): `assets/machine/spin-gem.webp` (41 KB) is re-encoded at quality 94 by `tools/assets/spin-recode.py` (new). Quality 90 and 92 fail the mean limit (1.91 and 1.17), because the gloss has fine detail; quality 93 is at 1.09; quality 94 passes (mean 0.93, 99th percentile 6) and saves 5.2 KB, and a side-by-side at 560 px (`spin-compare.png`, scratchpad) shows no visible change. The Boost SPIN is built from its own source and is not changed.
 
+T79-C is decided with no change: the title plaque (`gemrush-plaque.webp`, 43 KB) fails the limits at every step. At quality 92 the mean difference is 2.80 and the 99th percentile 12; at 94, 2.69 and 12, saving 4.2 KB. Its metal ring has too much detail to re-encode.
+T79-D is decided with no change: the reel symbols (`assets/symbols-3d/webp/*-192.webp`) are lossless, and a lossless re-encode at method 6 saves about 0.3 KB each (ruby 20.9 to 20.7 KB; crown 26.2 to 25.9 KB), so there is nothing to take.
+
+Round seventy-nine is closed: T79-A and T79-B are done (6.6 KB and 5.2 KB smaller, with the scripts in `tools/assets/`), and T79-C and T79-D are decided with no change.
+
+### Round eighty (2026-11-30)
 Queue, in order:
-T79-C. The title plaque, `assets/machine/gemrush-plaque.webp` (43 KB, a metal ring like the logo's). Premise: the plaque's metal does not show grain at the step that saves at least 5 KB. Check: the numbers at quality 92 and 94, and a side-by-side at 1024 px. If the grain shows at the step, the item is decided with no change, as T78-D was.
+T80-A. The Boost SPIN's pictures, `assets/machine/spin-gem-boost.webp` and `spin-gem-boost-784.webp`, the same glossy pill in copper. Premise: at quality 94 (the base SPIN's step) the copper pictures keep their gloss, with a mean difference at most 1 and a 99th percentile at most 8. Check: the numbers at 92 and 94 for both files, and a side-by-side at 560 px and 784 px. If either fails, that file is decided with no change.
 
 Vision, round seventy-three (after the queue):
 T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
