@@ -94,6 +94,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: the reel at 390 by 844 and 3x read by eye (sharp); `tools/playtest/gem3d-result.cjs` passes (a spin pays at 390 px).
 - **Not checked**: the frame rate on an older phone (in `REVIEW.md`, with the rest of the 3D stages).
 
+## Art lane: the big-win banner is sharp on desktop screens
+
+- **The change**: the banner behind the title of a big win has copies at 1280 and 2240 pixels for 2x and 3x screens. On a desktop at 2x the banner was drawn about twice its size from its 1024 pixel copy; it is now drawn from the 2240 pixel copy.
+- **Checked**: at 2x on a desktop the banner measured 37.4 dB against its source at the drawn size before, under the bar; the 2240 copy measures 47.5 dB. Phones at 3x use the 1280 copy (44.4 dB).
+- **Cost**: the 2240 copy is 20 KB and is fetched only on desktops at 2x or more.
+
 ## Art lane: the Gem Rush SPIN buttons are sharp on 3x phones
 
 - **The change**: the SPIN button on a 3x phone is drawn from a 904 px copy of a larger render (960 px, from the same generator), for the gold and the Boost buttons. Before, the 784 px copies were stretched about 15 percent to fill the button.
