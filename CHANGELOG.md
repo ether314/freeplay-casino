@@ -38,6 +38,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked:** `tools/playtest/progress-check.cjs` (43 of 43; the cap tests now check that an old cap is dropped, that 500 rounds leave bets open, and that the setter is gone). `tools/playtest/features.cjs` (all pass). `tools/playtest/gem-rush-machine.cjs` (all pass). `tools/playtest/smoke.cjs` on slots, gem3d, dice, blackjack and coinpusher with `SMOKE_STRICT=1`: no page errors.
 - **Not checked:** the settings dialog at 320 px (`tools/ui/audit.cjs` was not run), and a real phone.
 
+## Art lane: the lobby hero's picture is bigger
+
+- **The coin, the diamond and the ruby** in the lobby's Welcome card are about 20 percent bigger, on a phone and a desktop. The card's layout is unchanged; the picture was the small part of the card.
+- **Checked**: `tools/assets/check-hero-orbit.cjs` passes at 1280, 800, 390 and 320 px: nothing in the picture touches the card's edge as it turns.
+
 ## Art lane: the Gem Rush Lucky 7 has a glint at rest
 
 - **The red 7 on the reels**: at rest the Lucky 7 has a soft glint across its face, as the gems beside it do. Before, its face was flat. The glow is unchanged, and the win picture keeps its full glint. Only the Gem Rush reels change; the 7 in the other games is unchanged.
