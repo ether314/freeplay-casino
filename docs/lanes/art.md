@@ -1033,6 +1033,20 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round one hundred and two (2026-11-30): the other Gem Rush surfaces
+Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
+Round one hundred and one is closed (V101-C shipped as `3f7e92c4`; V101-A, B, D and E decided with no change).
+
+Vision (round one hundred and two; the queue was empty, so these come from the lane goal, each premise measured before it starts):
+- V102-A (DECIDED 2026-11-30, no change): the Gem Rush lobby tile. Premise checked on the tile crop at 1280 × 800 (`r102-tile-crop.png`, scratchpad): the crown and the diamond sit inside the gold frame, the frame's violet is even, and the ruby badge at the top right sits on the frame's corner as an accent. Nothing reads as a defect; the badge is kept (if the owner wants it inside the frame, that is a one-line change to the tile's art).
+- V102-B (queued, next): the Gem Rush Paytable's art. Premise to measure: a crop of the Paytable's gem rows at 390 px and 2 device pixels, to see whether the rows read as the reels' own symbols (the same gems, the same gold).
+- V102-C (candidate): the big-win card's crest. Premise to measure: the card at 390 px in a forced big win (the crest's size and the copper or gold against the card).
+- V102-D (candidate): the WIN heap's amount. Premise to measure: the amount at 0.7 zoom (1280 × 800) against the heap's gold glow, in a crop.
+- V102-E (candidate): the Boost lobby tile, against the Gem Rush tile. Premise to measure: the two tiles side by side at 390 px, for the same frame, the same ruby badge and the same brightness.
+
+Queue, in order:
+- V102-B (next: the Paytable crop at 390 px, measured when it starts)
+
 ### Round one hundred and one (2026-11-30): the phone's stage
 Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
 Round one hundred is closed: T100-A (the short-desktop fit, `fef5310c`) and V100-A (the contact shadows, `ce9cb4e5`) are done, and V100-B to V100-E are decided with no change on the premises under round one hundred.
@@ -1041,11 +1055,11 @@ Vision (round one hundred and one; the queue was empty, so these were written fr
 - V101-A (DECIDED 2026-11-30, no change): the phone's Gem Rush stage shows no crystals. Premise (measured): at 390 × 844 the screenshot `r100-phone-slots-390x844.png` shows the rays and the gradient above and below the cabinet, and no crystal. In the raster `stage-gem-portrait.webp` (780 × 1200) the crystal tops are at about 15 percent of the height and the bases at about 49 percent, so the cabinet hides the whole cluster. Decision (2026-11-30): no change. A re-render cannot show the crystals: at phone widths the cabinet is full width and covers the whole cluster, and the stage's band above it is about 25 CSS px, too small for crystal tips. Showing them would need a layout change (a narrower cabinet, or a crystal band above the controls), which is the ui lane's decision and not an art change. What the phone shows instead is the light rays and the side glows, which read as light (crop `v101a-phone-lower.png`, scratchpad).
 - V101-B (DECIDED 2026-11-30, no change): the Boost stage's floor glows (the warm blobs at its bottom edge) are warm light behind the controls, in the stage's own palette, and they read as light pools rather than smudges (crop `v101b-boost-floor.png`, scratchpad).
 - V101-C (DONE 2026-11-30): the Gem Rush Lucky Seven gets a glint. Premise (measured, crop `v101c-sevens.png` at 2 device pixels): the phone's red 7 has a uniform dark face with a bevel and no highlight, while the gems beside it have specular glints. Change: `tools/assets/gemrush-seven-shine.py` writes `assets/symbols-3d/webp/seven-halo.webp` and `seven-halo-288.webp` with a diagonal sheen over the 7's own shape, the crown's recipe (`gemrush-crown-shine.py`). The glow behind is unchanged: its alpha matches the old ImageMagick recipe at every background point checked (0.09, 0.27 and 0.04 in both files). Scope, checked by grep: only Gem Rush uses `seven-halo` (`js/games/slots.js` line 21, the map from symbol to halo), so the other games' 7s, which read the plain `seven.webp`, do not change. Check: the script asserts that the sheen lifts the face by at least 60 levels; it lifts it by 152. The full Gem Rush machine check runs with it.
-- V101-D (candidate): the desktop floor's reflections under the crystals are blurred blobs with no clear edge. Premise to measure against the raw picture `stage-gem.webp`.
-- V101-E (candidate): the stage's light rays may fade under the zoom at 1280 × 800. Premise to measure: their brightness at 1280 × 800 against 1280 × 920 (no zoom).
+- V101-D (DECIDED 2026-11-30, no change): the floor's reflections under the crystals are blurred because the floor is rough (roughness 0.25 in `tools/assets/gemrush-stage.py`). A sharper reflection would read as a mirror and compete with the cabinet. The raw picture (`stage-gem.webp`, viewed in scratchpad as `stage-gem-view.png`) shows the blur is the intended look, not a defect.
+- V101-E (DECIDED 2026-11-30, no change): the light rays read at 1280 × 800 (zoomed) as they do at 1280 × 920 (unzoomed): the wedges come down from the top and across the reel glass in both screenshots (`r100-slots-1280x800.png`, `r100-slots-1280x920.png`, scratchpad). A first number from a gutter band was confounded (the 920 band held a crystal), and it is not used.
 
 Queue, in order:
-- DONE: V101-C (the Lucky Seven's glint, `gemrush-seven-shine.py`). Next: V101-D (the floor reflections) and V101-E (the rays under the zoom) are candidates, to be premise-checked when they start; the round's queue is otherwise empty.
+- DONE: V101-C (the Lucky Seven's glint, `gemrush-seven-shine.py`, shipped `3f7e92c4`). V101-A, B, D and E are decided with no change (above). Round one hundred and one is closed; the queue is empty, so round one hundred and two's Vision list is next, written from the lane goal with premises measured before any item starts.
 
 ### Round one hundred (2026-11-30): the short desktop fit
 Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
