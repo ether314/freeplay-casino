@@ -24,6 +24,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: `tools/assets/spin-384.py` measures each face against its origin, and `tools/playtest/spin-faces.cjs` passes its 16 faces.
 - **Not checked**: how the button looks on a real tablet or a sideways phone.
 
+## Art lane: the Gem Rush flight coin's picture is smaller on 2x screens
+
+- **The change**: on a 2x screen, the gold coin that flies to the win draws from a 640-pixel strip (18 KB) instead of the 1024-pixel one (28 KB). 1x and 3x screens are unchanged.
+- **The effect**: about 10 KB less per coin flight on a 2x screen. Each frame is drawn at 80 pixels there, and the 1024-pixel strip was 1.6 times that.
+- **Checked**: `tools/assets/coin-spin-640.py` measures every frame at its drawn size: the worst frame measures 40.1 dB (the bar is 39 dB).
+- **Not checked**: how the flight looks on a real 2x screen.
+
 ## Art lane: the Gem Rush logo and the TOTAL BET stack are sharper on 2x and 3x screens
 
 - **The change**: on 3x phones the Gem Rush logo draws from a 640-pixel copy (27 KB) instead of the 480-pixel one (21 KB). On a 2x screen the five-coin TOTAL BET stack (the high bets) draws from a 96-pixel copy (3.9 KB), and on a 3x screen from a 128-pixel copy (5.7 KB), where it drew the 80- and 40-pixel copies.

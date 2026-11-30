@@ -55,7 +55,9 @@ function flyCoins(rl, wins, target) {
     const y0 = r.top + cellH * row + cellH / 2 - 20;
     // the Blender-rendered gold coin turning over: eight frames in one strip (tools/assets/gemrush-coin-spin.py), stepped through during the flight
     const coin = h('div', { class: wins.every((w) => w.type === 'scatter') ? 'gr-coin star' : 'gr-coin', 'aria-hidden': 'true' }); // a win of stars alone flies teal coins (round-forty-four OC)
-    coin.style.backgroundImage = "url('assets/machine/coin-spin.webp')";
+    // the 2x screen takes the 640 px strip (each frame is 80 device px there; the 1024 px strip was 1.6 times that): the 1x and 3x screens keep the
+    // 1024 px strip, the smallest one that holds the bar frame by frame (art lane, round 193, item EV; tools/assets/coin-spin-640.py)
+    coin.style.backgroundImage = "image-set(url('assets/machine/coin-spin.webp') 1x, url('assets/machine/coin-spin-640.webp') 2x, url('assets/machine/coin-spin.webp') 3x)";
     coin.style.backgroundSize = '800% 100%';
     coin.style.backgroundRepeat = 'no-repeat';
     coin.style.left = `${x0}px`;
