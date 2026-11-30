@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby's Gem Rush crest is a smaller picture on cards up to 333 pixels wide
+
+- **The change**: on a 1x screen, when the Gem Rush lobby card is 333 pixels wide or less, the crest draws from a 72-pixel copy (1.9 KB) instead of the 112-pixel one (3.4 KB). Wider cards and 2x and 3x screens are unchanged.
+- **The effect**: on the 568 by 320 window the crest is drawn 60 pixels wide, and the 72-pixel copy reads 1.2 times that (the 112-pixel copy read 1.86 times). The 1x desktop cards read 0.95 to 0.99 times.
+- **Checked**: `tools/assets/crest-gem-72.py` measures each copy at 60 pixels (37.4 and 38.0 dB), and a probe on six screens reads the copy each one fetches.
+- **Not checked**: how the crest looks on a real 1x screen.
+
 ## Art lane: the Hold and Win coin is a smaller picture on short windows
 
 - **The change**: on a 2x window 481 to 600 pixels wide and under 500 high (568 by 320), the coin draws from the 192-pixel face (8.1 KB) instead of the 256-pixel one (11.4 KB). On a 1x window 600 pixels wide or less and under 500 high, it draws from the 96-pixel face (4.0 KB) instead of the 144-pixel one (6.0 KB). The sideways phone and the desktops are unchanged.
