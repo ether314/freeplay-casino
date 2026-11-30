@@ -104,9 +104,14 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     rimL.position.set(6, -2, 8);
     scene.add(rimL);
 
-    // a symbol with a rendered sprite (cfg.sprites) uses the sprite; the rest use their SVG
+    // a symbol with a rendered sprite (cfg.sprites) uses the sprite; the rest use their SVG. The five reels share the stage's width (its
+    // zoomed width, as drawn), so a reel is about a fifth of it: 171 device px on a 390 px phone at 3x, where a 384 px texture is 2.2 times
+    // too large, so a 192 px texture is drawn there; 206 device px at 1280 by 800 and 2x takes 288 (1.4 times); 384 above 300 (art lane,
+    // round one hundred and forty-nine, PH)
+    const reelDevicePx = (sceneEl.getBoundingClientRect().width * (window.devicePixelRatio || 1)) / 5;
+    const spriteSize = reelDevicePx <= 200 ? 192 : reelDevicePx <= 300 ? 288 : 384;
     const texList = await Promise.all(
-      SYMBOLS.map((n) => (cfg.sprites?.[n] ? symbolTexture(THREE, renderer, cfg.sprites[n], 384, 'assets/symbols-3d/webp', 'webp') : symbolTexture(THREE, renderer, n))),
+      SYMBOLS.map((n) => (cfg.sprites?.[n] ? symbolTexture(THREE, renderer, cfg.sprites[n], spriteSize, 'assets/symbols-3d/webp', 'webp') : symbolTexture(THREE, renderer, n, spriteSize))),
     );
     if (!alive) return discard();
     const tex = Object.fromEntries(SYMBOLS.map((n, i) => [n, texList[i]]));
