@@ -79,8 +79,12 @@ function flyCoins(rl, wins, target) {
 // data-sym names the symbol, so the motion for the star and the crown can target them (css/motion.css)
 const spriteImg = (file, alt, sym) => {
   const base = `assets/symbols-3d/webp/${file}`;
-  // the reel cell is drawn at about 57 CSS px on a phone and 146 px on a 1280 px desktop (the sizes say 160, so a 2x desktop takes the 384 px file): the sizes say so, so a 3x phone takes the 192 px copy and a 2x desktop the 288 px one
-  return h('img', { src: `${base}-288.webp`, srcset: `${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`, sizes: '(max-width: 600px) 57px, 160px', alt, draggable: 'false', 'data-sym': sym });
+  // the reel cell's drawn width, by band, so the browser picks the smallest copy that is not upscaled at 2x (art lane, round one hundred and
+  // forty-seven SI). The zoom bands of Gem Rush (css/scene.css, 0.65 to 0.8 at 901 px and wider) shrink the cell, which the browser cannot see:
+  // at 1280 by 800 the cell is 103 CSS px, and the old 160 px sizes picked the 384 px file (1.9 times). Measured: 57 px on a phone,
+  // 95 px at 1280 by 720, 103 px at 1280 by 800 and 1024 by 768, 117 px at 1280 by 900, 125 px on a 768 by 1024 tablet, 146 px at 1920 by 1080
+  const sizes = '(max-width: 600px) 57px, (min-width: 901px) and (max-height: 740px) 95px, (min-width: 901px) and (max-height: 800px) 103px, (min-width: 901px) and (max-height: 900px) 117px, (max-width: 900px) 125px, 146px';
+  return h('img', { src: `${base}-288.webp`, srcset: `${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`, sizes, alt, draggable: 'false', 'data-sym': sym });
 };
 
 // a sin machine's seal (its scatter) rings the chime of its own note, so each sin sounds different; other wins sound as the kit does

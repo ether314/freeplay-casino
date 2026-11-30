@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush reels pick the right size of their symbols
+
+- **The change**: the gem symbols on the Gem Rush reels were drawn from their 384-pixel copies at a 1280 by 800 window and at tablet widths, where the reel cell is about 103 to 125 CSS pixels wide. The browser now picks the 288-pixel or 192-pixel copy there, because the picture's size now follows the zoomed cell (the reel is smaller on shorter windows).
+- **The effect**: a reel symbol downloads 96 KB less at those widths (a 384-pixel copy is about 2.1 times the bytes of a 288-pixel one). The symbols look the same: at the drawn size the two copies differ by 39 to 48 dB.
+- **Checked**: `tools/playtest/gem-rush-machine.cjs` passes all its checks; `tools/playtest/picture-sizes.cjs` at 1280 by 800, 768 by 1024, 1920 by 1080 and 390 by 844 shows no reel symbol over 1.5 times its drawn size; the reel strip read before and after at 1280 by 800 and 2x.
+- **Not checked**: the reels on a real tablet.
+
 ## Art lane: the Boost SPIN pill is a 256 px picture
 
 - **The change**: the copper SPIN of Gem Rush Boost is a 256-pixel WebP of 9.9 KB, not a 560-pixel one of 41 KB, the same change as the base SPIN's. It draws at 97 to 138 CSS pixels wide below 2.5 density, so on a 2x screen it is 0.93 to 1.32 times its drawn size.
