@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the big-win crest is a smaller picture on the narrowest 2x phones
+
+- **The change**: on a 2x phone 360 pixels wide or less, the big-win crest draws from the 256-pixel copy (9.7 KB) instead of the 384-pixel one (14.7 KB). The 390-pixel phone and the 3x screens are unchanged.
+- **The effect**: the crest is drawn 230 to 259 device pixels there. The 256-pixel copy reads 0.99 to 1.11 times, against 1.48 to 1.67 times before.
+- **Checked**: `tools/playtest/bigwin-crest.cjs` on the 320 by 568, 360 by 740 and 390 by 844 screens at 2x and the 390 by 844 screen at 3x, for the slots and the Boost slots, reading the copy each one fetches and its drawn width.
+- **Not checked**: how the banner looks on a real phone.
+
 ## Art lane: the lobby's Gem Rush crest is a smaller picture on cards up to 333 pixels wide
 
 - **The change**: on a 1x screen, when the Gem Rush lobby card is 333 pixels wide or less, the crest draws from a 72-pixel copy (1.9 KB) instead of the 112-pixel one (3.4 KB). Wider cards and 2x and 3x screens are unchanged.
