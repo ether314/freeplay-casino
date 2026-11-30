@@ -54,7 +54,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **The cause**: on a desktop screen 800 px high or less, the Lucky Wheel screen is taller than the window, so the Spin button sat below the fold (its bottom at 849 px at 1280 by 800).
 - **The change**: the screen is zoomed to 0.85 from 761 to 920 px high and to 0.8 up to 760 px high, on desktop widths only. The Spin now ends at 735 px at 1280 by 800, and 697 px at 1280 by 720. The price: the wheel is about 17 percent smaller on those screens (289 px, down from 350 px at 1280 by 800), and its labels stay legible.
 - **Checked**: the Spin is in view at 1280 by 720, 1280 by 800, 1366 by 768 and 1440 by 900; 1920 by 1080 is unchanged. `tools/playtest/fold-desktop.cjs` now lists 10 routes below the fold at 1280 by 800 px, down from 12 (the Lucky Wheel is gone). The screen was read by eye at 1280 by 800.
-- **The labels**: the 102 percent line and the hint under the Spin draw at 11 px in the 0.8 band now. Still small at 720 high: the pay table's headers (8.8 px) and one bet-row label (8.8 px). They sit above the Spin, and a larger table would push the Spin below the window, so they are left (a cost, recorded in the art lane's notes).
+- **The labels**: the 102 percent line, the hint under the Spin, the pay table's headers and the bet label draw at 11 px in the zoom now (they drew at 8.8 to 10.4 px). The larger table moves the Spin from 697 to 701 px at 720 high, and from 735 to 738 px at 800 high, so it stays in view.
 - **Not changed**: the phone. At 390 by 844 px the Spin sits below the fold, as before (the phone item in `REVIEW.md`).
 
 ## Art lane: the seven Sin screens' SPIN is in view on a short desktop screen
