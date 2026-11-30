@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Pretty Girls SPIN is in view on a short desktop screen
+
+- **The cause**: on a desktop screen 800 px high or less, the Pretty Girls stage is taller than the window, so the SPIN button sat below the fold (its top at 829 px at 1280 by 800, and at 1366 by 768). A player had to scroll to spin.
+- **The change**: the stage is zoomed like the Gem Rush machine's short-screen zoom: 0.8 from 761 to 920 px high, 0.7 up to 760 px high. Desktop widths only; phones and screens 921 px high and taller are unchanged. The girls' pictures stay large enough to read (118 px at 1280 by 800, down from 148 px).
+- **Checked**: `tools/playtest/girls-short-desktop.cjs` (new): the SPIN button's bottom edge is inside the window at 1280 by 720, 1280 by 800, 1366 by 768, 1280 by 900, 1440 by 900, and 1920 by 1080, and the phone width is not zoomed. All sizes pass. The 1280 by 800 screen was read by eye.
+- **Not checked**: the sizes between these, and how the screen feels on a real laptop. The phone's bet steppers sit below the fold at 390 by 844 px, as they did before (the SPIN is in view there); that is not changed.
+
 ## UI lane: Gem Breaker and Pachinko keep the title in view on a phone
 
 - **The cause**: the action button (Launch, Drop a ball) sat below the 844 px fold at 390 by 844. Tabbing to it made the browser scroll the page to show it, and the game title went under the top bar. A tap on the board or Space on the page did not scroll.
