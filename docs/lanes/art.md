@@ -1146,6 +1146,14 @@ Round one hundred and thirty-four (2026-11-30): the queue is empty after round o
 - GE (DECIDED 2026-11-30, premise false, no change): the Pretty Girls and Envy lobby tiles at 390 px (`ge-tile-girls-320.png` and `ge-tile-envy-320.png`, scratchpad; the file names say 320, the capture is at 390 px, 2x). Both pictures sit inside their frames with margin and nothing is clipped; the blurbs match the games ("Heroines and a queen" and "Seven Sins · envy machine"). No change.
 - Round one hundred and thirty-four is closed: GA to GE are decided, none needs a change.
 
+Round one hundred and thirty-six (2026-11-30): the queue is empty after round one hundred and thirty-five (HA to HE are decided). Five premise-first items, each measured before any change:
+- JA (Vision, started): the phone hero's canvas is clipped by its card at the top (FA, round one hundred and thirty-three: the canvas sits 12 px above the card's top, so about 15 percent of it is cut). Premise to measure: no model pixel (the coin, the diamond or the ruby) is in that clipped top band, so the canvas could sit at the card's top with no change to the picture. Check: `hero-390.cjs` with the card's overflow made visible for one capture, and the top 15 percent read by eye, then the orbit check with the canvas moved. Files: the hero's placement (`css/app.css`, the ui lane's; a cross-lane change if it lands) and `js/hero3d.js` (art).
+- JB (Vision): Pick a Box at 1920 by 1080, unzoomed. Premise to measure: the six boxes, the pay pills and the prize labels read at the widest desktop. Check: a capture (`fe-shot.cjs`-style, route `pickbox`) and an opened-state capture.
+- JC (Vision): the Pretty Girls at 1920 by 1080, unzoomed (the pictures are 148 to 150 px). Premise to measure: the reels and the stat row read, and the SPIN is in view. Check: a capture and the SPIN's bottom.
+- JD (Vision): the Sin screens at 1920 by 1080, unzoomed (the SPIN ends at 903 px). Premise to measure: the Sin reels, the stat row and the SPIN are in view at the widest desktop. Check: a capture of one Sin screen (pride) and the SPIN's bottom.
+- JE (Vision): the Hold & Win jackpot names at 1920 by 1080 (12 px css, against 15 px values). Premise to measure: the names sit inside their plaques with room at the widest desktop, as at 1280 (XA). Check: `jpnames.cjs` (scratchpad) at 1920 by 1080.
+Started now: JA, measured first.
+
 Round one hundred and thirty-five (2026-11-30): five premise-first items, each measured before any change:
 - HA (Vision, started): the Coin Pusher at 1920 by 1080, unzoomed. Premise to measure: the shelf's coins and the plate read at the full size, and the Drop a coin button sits in view. Check: a capture at 1920 by 1080 and the button's bottom.
 - HB (Vision): the Marble Race at 1920 by 1080, unzoomed. Premise to measure: the track, the picks and the FINISH label (16 px on its canvas) read at full size. Check: a capture and a read by eye.
@@ -1158,8 +1166,6 @@ Round one hundred and thirty-five (2026-11-30): five premise-first items, each m
 - HD (DECIDED 2026-11-30, premise false, no change): the lobby hero at 430 by 932 px. The canvas is 158 by 81 px (on the wide branch of the camera), `check-hero-orbit.cjs 430` passes with no frame of 40 touching an edge, and the picture sits below the card's dotted border (`hd-hero-430.png`, scratchpad). No change.
 - HE (DECIDED 2026-11-30, premise false, no change): the Hold & Win base coins at 1920 by 1080 (a crop of the board check's screenshot, `he-coins-1920.png`, scratchpad). The minted gold faces show their reeded rim and plain centre, and the values (₿2.50, ₿15.00 and ₿5.00) read dark on gold at a glance; the MINI jackpot coin's value reads on its blue disc. No change.
 - Round one hundred and thirty-five is closed: HA to HE are decided, none needs a change. The queue is empty; the next round is written when it runs out.
-
-Round one hundred and thirty-four (2026-11-30): the queue is empty after round one hundred and thirty-three. Five premise-first items, each measured before any change:
 
 Round one hundred and thirty-two (2026-11-30): the phone-width checks after this round's changes, and the standing tile review. Five items, each measured:
 - EA (DONE 2026-11-30, the standing newest-game check, nothing new to read): the game ids in `js/main.js` on `origin/main` against `d316684d` (the last pass): 273 on each, and `comm` finds no id added or removed. No new tile.
