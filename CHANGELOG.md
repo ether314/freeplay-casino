@@ -38,6 +38,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked:** `tools/playtest/progress-check.cjs` (43 of 43; the cap tests now check that an old cap is dropped, that 500 rounds leave bets open, and that the setter is gone). `tools/playtest/features.cjs` (all pass). `tools/playtest/gem-rush-machine.cjs` (all pass). `tools/playtest/smoke.cjs` on slots, gem3d, dice, blackjack and coinpusher with `SMOKE_STRICT=1`: no page errors.
 - **Not checked:** the settings dialog at 320 px (`tools/ui/audit.cjs` was not run), and a real phone.
 
+## Art lane: the Gem Rush Lucky Seven has a glint
+
+- **The red 7**: a diagonal glint now crosses the Lucky Seven's face on the Gem Rush reels, as the crown's gold shine does, so the 7 reads as polished like the gems beside it. Its glow is unchanged. Only the Gem Rush reels show this picture; the 7 in the other games is unchanged.
+- **Checked**: `tools/assets/gemrush-seven-shine.py` asserts that the glint lifts the 7's face by at least 60 levels (it lifts it by 152), and the Gem Rush machine check passes.
+
 ## Art lane: the Gem Rush crystals stand on the floor
 
 - **Contact shadows**: each crystal in the Gem Rush backdrop has a soft dark shadow where its base meets the floor, so the crystals look planted rather than floating. The shadow is darkest at the base and fades within about 12 px. It is on the desktop backdrops (`stage-gem.webp` and the 2x `stage-gem-2x.webp`); the phone backdrop is not changed yet.
