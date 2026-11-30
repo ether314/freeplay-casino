@@ -343,6 +343,8 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 @media (min-resolution: 2.5dppx) and (orientation: landscape) and (max-height: 500px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-560.webp'); } }
 /* Boost's SPIN is copper (art lane, round-fifty-one item YD): its own pictures, at 1x and at 2.5 dppx */
 .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost.webp'); }
+/* the boost face on a 1x screen: the 192 px copy is 42.6 and 40.4 dB at the 97 and 138 device px the button is drawn at, where the 256 px face is 2.6 and 1.9 times them (art lane, round 190, item KS; tools/assets/spin-boost-192.py) */
+@media (max-resolution: 1.49dppx) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-192.webp'); } }
 @media (min-resolution: 2.5dppx) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-904.webp'); } }
 @media (min-resolution: 2.5dppx) and (orientation: landscape) and (max-height: 500px) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-560.webp'); } }
 /* a phone at 2x (480 px wide or less) draws the SPIN about 235 CSS px wide, 470 device px: the 256 px base copy was 0.54 times that (upscaled
