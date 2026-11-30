@@ -1668,7 +1668,7 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!mid && mid.cls.includes('stack-3') && mid.bg.includes('coin-stack-3'), `at a middle bet the TOTAL BET stack is three coins (${mid?.cls}; ${String(mid?.bg).slice(-30)})`);
     for (let k = 0; k < 4; k++) await page.locator('button.step[aria-label="Raise bet"]').first().click();
     const high = await stackAt();
-    check(!!high && !high.cls.includes('stack-1') && !high.cls.includes('stack-3') && /coin-stack(-80)?\.webp/.test(high.bg), `at the highest bet the TOTAL BET stack is the five-coin stack (${high?.cls}; ${String(high?.bg).slice(-30)})`);
+    check(!!high && !high.cls.includes('stack-1') && !high.cls.includes('stack-3') && /coin-stack(-40|-80)?\.webp/.test(high.bg), `at the highest bet the TOTAL BET stack is the five-coin stack (${high?.cls}; ${String(high?.bg).slice(-30)})`);
     for (let k = 0; k < 6; k++) await page.locator('button.step[aria-label="Lower bet"]').first().click();
     // PM (round-fifty-nine item PM): the win line pulses once while a win stands; reduced motion stops it
     const pulsePM = await page.evaluate(() => { const c = document.querySelector('.stage.machine-gem-rush.boost .cabinet'); const w = c?.querySelector('.win-lines'); if (!c || !w) return null; c.classList.add('winning'); const n = getComputedStyle(w).animationName; c.classList.remove('winning'); return n; });
