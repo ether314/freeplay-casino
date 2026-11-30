@@ -99,7 +99,8 @@ server.listen(0, '127.0.0.1', async () => {
     check(rumble === 'gr-rumble', `a big win rumbles the cabinet (animation: ${rumble})`);
     const halo = await page.$eval('.machine-gem-rush .cabinet', (c) => { c.classList.add('big-win'); const n = getComputedStyle(c.querySelector('.plaque')).animationName; c.classList.remove('big-win'); return n; });
     check(halo === 'gr-halo', `a big win flares the plaque halo (animation: ${halo})`);
-    const bezelFlash = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.add('big-win'); const n = getComputedStyle(cab.querySelector('.frame'), '::after').animationName; cab.classList.remove('big-win'); return n; });
+    // the star and crown classes a random opening spin can leave on the cabinet would change the big-win picture: these reads are of a big win on its own
+    const bezelFlash = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.remove('star-win', 'crown-win'); cab.classList.add('big-win'); const n = getComputedStyle(cab.querySelector('.frame'), '::after').animationName; cab.classList.remove('big-win'); return n; });
     check(bezelFlash === 'gr-bezel', `a big win flashes the window bezel (animation: ${bezelFlash})`);
     // the bulbs blink twice as fast on a big win, and stay still under reduced motion (video target; Vision item 3)
     const bulbs = await page.$eval('.machine-gem-rush .cabinet', (cab) => { cab.classList.add('big-win'); const cs = getComputedStyle(cab.querySelector('.frame'), '::before'); const r = [cs.animationName, cs.animationDuration]; cab.classList.remove('big-win'); return r; });
@@ -113,6 +114,7 @@ server.listen(0, '127.0.0.1', async () => {
     // the heap is sized by the win: the class decides the picture (small under 30x, medium under 100x, the large one from 100x)
     const tiers = await page.evaluate(() => {
       const cab = document.querySelector('.machine-gem-rush .cabinet');
+      cab.classList.remove('star-win', 'crown-win'); // the big win's own heap (a star or crown win left by an opening spin would change the picture)
       const bg = (cls) => { cab.classList.add('big-win', cls); const v = getComputedStyle(cab.querySelector('.hud-cell.win')).backgroundImage; cab.classList.remove('big-win', cls); return v; };
       return { s: bg('pile-s'), m: bg('pile-m'), l: bg('none') };
     });
@@ -1770,6 +1772,20 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!plaqueBaseRL && plaqueBaseRL.includes('gemrush-plaque.webp') && !plaqueBaseRL.includes('boost'), `the base title plaque ring keeps its gold (border-image ${String(plaqueBaseRL).slice(-50)})`);
     const spinBaseYD = await page.evaluate(() => { const b = document.querySelector('.stage.machine-gem-rush .btn-spin'); return b ? getComputedStyle(b).backgroundImage : null; });
     check(!!spinBaseYD && spinBaseYD.includes('spin-gem.webp') && !spinBaseYD.includes('boost'), `the base SPIN keeps its gold (background ${spinBaseYD})`);
+    // VB (round-sixty-seven item VB): Boost's big-win crest is the copper picture. The card is appended to the body, so the Boost stage on the page is what selects it.
+    // The check runs on the Boost route: section 14 returns to the base route above, so the route is opened again here
+    await page.goto(base + '#/slotsboost', { waitUntil: 'load' });
+    await page.waitForSelector('.stage.machine-gem-rush.boost', { timeout: 10000 });
+    await page.evaluate(() => {
+      const el = document.createElement('div');
+      el.className = 'bw gem-tier';
+      el.innerHTML = '<div class="bw-rays"></div><div class="bw-glow"></div><div class="bw-inner"><div class="bw-title">MEGA WIN</div><div class="bw-amount">₿80.00</div></div>';
+      document.body.append(el);
+    });
+    await page.waitForTimeout(150);
+    const crestBoost = await page.$eval('.bw.gem-tier .bw-inner', (x) => { const s = getComputedStyle(x, '::after'); return [s.backgroundImage, s.filter]; }).catch(() => ['none', 'none']);
+    await page.evaluate(() => document.querySelectorAll('.bw.gem-tier').forEach((b) => b.remove()));
+    check(crestBoost[0].includes('crest-gem-boost.webp') && crestBoost[1].includes('255, 150, 80'), `Boost's big-win card shows the copper crest (${crestBoost.join(' / ').slice(0, 160)})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);
