@@ -199,6 +199,12 @@ export function mount(root) {
     tray.addColorStop(1, '#140b33');
     g.fillStyle = tray;
     g.fillRect(0, SHELF_Y, EDGE, H - SHELF_Y);
+    // a wood rim round the tray (art lane, round one hundred and twenty-two, item WC), in the backdrop's wood: a lit top lip and a dark inner
+    // edge, so the tray reads as part of the cabinet and not a separate block beside it
+    g.fillStyle = '#9a6a34';
+    g.fillRect(0, SHELF_Y, EDGE, 4);
+    g.fillStyle = '#6a4220';
+    g.fillRect(EDGE - 4, SHELF_Y + 4, 4, H - SHELF_Y - 4);
     for (const f of flashes) {
       g.globalAlpha = Math.max(0, f.life);
       g.fillStyle = '#ffe28a';
