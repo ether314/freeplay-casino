@@ -775,7 +775,7 @@ server.listen(0, '127.0.0.1', async () => {
       const lineBB = await page.$eval('.machine-gem-rush .win-lines', (el) => el.textContent || '').catch(() => '');
       // a quiet win (its total is no more than the bet) shows its Returned line instead, so the check follows the bet
       const bbPaying = sumBB > betBB;
-      check(bbPaying ? lineBB.includes('2 wins on one cell') : lineBB.startsWith('Returned'), `the win line says two wins pay through one cell, or names the quiet return ("${lineBB}")`);
+      check(bbPaying ? /2[ \u00a0]wins on one cell/.test(lineBB) : lineBB.startsWith('Returned'), `the win line says two wins pay through one cell, or names the quiet return ("${lineBB}")`);
       // LD (round-forty-one item LD): a paying line names the wins, not their figures (the figures are on the tags)
       check(!bbPaying || !lineBB.includes('₿'), `a paying win line names the wins and not their figure ("${lineBB}")`);
       // GA (round-thirty-seven item GA): two wins through one cell show a ×2 badge beside the tag, and the tag's figure stays the sum

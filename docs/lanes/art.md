@@ -1033,15 +1033,41 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round ninety-two (2026-11-30)
+Round ninety-two is closed: V92-A to V92-E are decided with no change.
+V92-B is decided with no change: the WIN cell's medium heap (`coin-pile-m-boost.webp`, 512 px) is shown as a `30% auto` layer of a 146 CSS px cell, about 44 CSS px, or 110 device px at 2.5×, so the picture is downscaled, not upscaled.
+
+Queue, in order:
+(none)
+
+Vision, round ninety-two (each has its premise check first):
+V92-A is decided with no change: at 1280 px the large heap's layer is `38% auto` of a 179 CSS px cell, about 68 CSS px, or 170 device px at 2.5×, from a 512 px picture. That is a downscale.
+V92-C is decided with no change: the 1.1× upscale is within 1.25× (V89-A), and the desktop 2× look was taken in U3 (`u3-star-1280-tone.png`), where the crest reads crisp.
+V92-D is decided with no change: the 256 px stack in a 30 CSS px slot is about 75 device px at 2.5×, a downscale.
+V92-E is decided with no change. The premise was wrong: the lamp row is a picture, `lightbar.webp` (1024 × 48 px), stretched over about 300 × 9 CSS px. At 2.5× that is 750 × 22 device px, a downscale on both axes, so it stays sharp.
+
+### Round ninety-one (2026-11-30)
+Round ninety-one is closed: V91-A to V91-E are decided with no change.
+V91-B is decided with no change (`v91b-drum-3d-390-25.png`): the 3D base drum at 390 px and 2.5 device pixels keeps crisp gems, a crisp crown, seven and gold bars, as the HD drum does (V90-D).
+
+Queue, in order:
+(none)
+
+Vision, round ninety-one (each has its premise check first):
+V91-A is decided with no change, with the facts recorded. At 1280 px the backdrop is `stage-gem.webp` (1280 × 800), shown in a 1004 × 862 CSS box with `cover`: 1.08× at 1 device pixel, 2.15× at 2 (common on retina screens), 2.69× at 2.5. A 2× crop of the left crystal (`v91a-desk-2x.png`) shows smooth translucent edges with no pixel stepping, so the soft glass reads as designed. Upscaling cannot add detail; a true 2× backdrop would need a Blender re-render at 2560 × 1600 and a look, and is left as a later art item if the owner wants it.
+V91-C is decided with no change (`v91c-busy-320.png`): the busy SPIN at 320 px is the dimmed copper pill (`saturate(0.5) brightness(0.8)`) with three dark dots (`rgb(58, 32, 0)`), which read clearly; by estimate from the capture the contrast is about 3.4:1, above the 3:1 for large text.
+V91-D is decided with no change: the ENTER label is text in Cinzel, and `document.fonts.check` on its font at 2.5× is true, so it is sharp.
+V91-E is decided with no change: the steppers are buttons whose minus and plus are text characters (`−` and `+`, no SVG, no child elements), which stay sharp at any device ratio.
+
 ### Round ninety (2026-11-30)
 T90-A is decided with no change: `node tools/ui/small-text.cjs --below 11` finds no text under 11 px on the Gem Rush routes at 390 px. Its 12 small elements are on the pickbox routes (`sc-symbol`), which are not the lane's.
 
 Vision, round ninety (each has its premise check first):
-V90-A. The Boost win line at 390 px with three wins and the one-cell note: its height, and whether the copper bar's padding holds the text. Premise: the line stays within three lines and the padding is intact. Check: a forced line on `slotsboost` at 390 px (the playtest's long-line check does this at 320 px).
-V90-B. The Paytable's star note at 320 px (the teal text, the copper rule): whether the note fits without clipping. Premise: the note's last line is visible above the Close bar. Check: the note's position against the Close bar at 320 px, and a 2x look.
-V90-C. The stage's crystal glow on Boost at 2.5 device pixels: whether the backdrop picture (`stage-gem-portrait.webp`, 780 px wide) is sharp at its shown width. Premise: the shown width at 2.5× is at most 780 px. Check: the picture's shown width at 390 px × 2.5 against its 780 px.
-V90-D. The HD machine (`gemhd`) at 2.5 device pixels: whether its 384 px symbol sprites are sharp at their shown size. Premise: the shown sprite size at 2.5× is at most 384 px. Check: the sprite's shown width at 390 px × 2.5 against 384 px.
-V90-E. The Gem Rush big-win banner's title at 2.5 device pixels on the base and on Boost: the title is text, so its sharpness is the font's. Premise: no raster title. Check: the title is a text node, and its font-face is loaded (no fallback) at 2.5×.
+V90-A is done (52b6f68c, a cross-lane change for the games lane, logged). At 390 px the Boost line is three lines in its copper bar, with 5 px padding and no sideways scroll, but "3" ended one line and "wins on one cell" began the next. The one-cell note now joins its count with a no-break space, in `js/games/slots.js` and `js/games/gem3d.js`, and the playtest check accepts either space (`/2[ \u00a0]wins on one cell/`). The Gem Rush check passes (all checks pass).
+V90-B is decided with no change (`v90b-note-320.png`): scrolled to the bottom at 320 px, the star note reads in full (four teal lines with the copper rule), its bottom 188 px above the Close bar, with no overlap and no sideways scroll.
+V90-C is decided with no change, with a trade-off recorded for the owner: the backdrop (`stage-gem-portrait.webp`, 780 × 1200) is `cover` on a 358 × 742 CSS px stage, so at 2.5 device pixels it is shown at about 1205 × 1855 device px, a 1.55× upscale. The scene is soft glass and glow, so the upscale softens it rather than breaking it. A 2.5× copy would add well over the `slots` headroom (66 KB under its 770 KB budget), so it is not made here.
+V90-D is decided with no change (`v90d-drum-hd-390-25.png`): the HD drum (`gemhd`, "Gem Rush 3D HD") is a WebGL texture on canvas, so the premise as written does not apply. Looked at directly at 390 px and 2.5 device pixels, its gems, crown, sevens and stars keep crisp edges and facets; the drum texture is sharp on a phone.
+V90-E is decided with no change: the banner and plaque titles are text, and the Cinzel face is loaded on the Boost route at 2.5× (`document.fonts.check('26px Cinzel')` is true; the face's status is `loaded`), so there is no fallback face.
 
 Queue, in order:
 V90-A is started below.
