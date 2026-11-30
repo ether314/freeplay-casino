@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush reel window is a smaller picture on a 1x desktop
+
+- **The change**: on a desktop screen with one picture pixel per screen pixel (many external monitors), the Gem Rush reel window's velvet is a 768-pixel picture of 57 KB, not a 1024-pixel one of 102 KB. The 1024 copy is still used on 2x screens, where it is drawn at its full size.
+- **The effect**: a 1x desktop downloads 45 KB less for the reel window.
+- **Checked**: the velvet at 1280 by 800, 768 by 1024 and 1920 by 1080 at 1x, 1.05 to 1.49 times its drawn size; against the 1024 source at the drawn sizes, 42 to 44 dB; `tools/playtest/gem-rush-machine.cjs` passes all its checks.
+- **Not checked**: the reel window on a real 1x monitor.
+
 ## Art lane: the Hold and Win coins are a smaller picture
 
 - **The change**: the base coins on the Vault Rush Hold and Win board show a 192-pixel picture of 8 KB, not a 384-pixel one of 13 KB. The coins are drawn at about 160 to 175 device pixels, so the old picture was more than twice their size.
