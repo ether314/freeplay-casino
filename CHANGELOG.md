@@ -68,6 +68,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 - **The change**: the tray at the bottom left of the Coin Pusher shelf, where coins fall past the edge, has a wood frame: a lit top lip and a dark inner edge, in the backdrop's wood colours. Before, it was a flat brown-to-indigo gradient with no edge, so it read as a separate block beside the cabinet.
 - **The Drop a coin button**: on a short desktop screen (up to 920 px high, from 901 px wide) the Coin Pusher is zoomed to 0.85, so the button sits at 667 to 718 px instead of 769 to 829 px. At 1280 by 800 it was half cut, and at 1366 by 768 it was below the fold. The check is `tools/playtest/coinpusher-short-desktop.cjs` (new): all four short desktop sizes pass, and 1920 by 1080 and the phone are not zoomed.
+- **The label**: PUSHED OFF drew at 9.4 px in the zoom and now draws at 11 px (the label box grows to fit).
 - **Not changed**: the coins, the shelf, the plate and the physics. Only the tray's drawing changes (four rectangles, drawn before the coins).
 - **Checked**: read at 390 by 844 px by eye (the tray now reads as a framed bin on the cabinet) and at 1280 by 800 px (the same canvas, the same rim). Not checked: how the tray feels on a real phone (the owner's item in `REVIEW.md` stays open).
 
