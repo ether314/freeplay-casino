@@ -42,7 +42,18 @@ server.listen(0, '127.0.0.1', async () => {
     await spin.waitFor({ state: 'visible' });
     let spins = 0;
     let found = false;
+    // the game's reality check (js/main.js reality()) asks after a set time of play: a player answers "Keep playing", and so does the check. It is
+    // counted and printed, so the prompt is on the record; it is not switched off. A long spin run reaches it (a break offer would stop the run)
+    let realityAnswers = 0;
+    const answerReality = async () => {
+      const keep = page.locator('.modal-backdrop button', { hasText: 'Keep playing' }).first();
+      if ((await keep.count()) === 0) return;
+      await keep.click();
+      realityAnswers++;
+      await page.waitForTimeout(300);
+    };
     while (spins < maxSpins && !found) {
+      await answerReality();
       await spin.click();
       spins++;
       // the board replaces the reels while the bonus runs, and the spin button is off until it ends: poll for the board while the spin plays
@@ -67,7 +78,7 @@ server.listen(0, '127.0.0.1', async () => {
         }, null, { timeout: 60000 });
       }
     }
-    console.log(`spins: ${spins}; Hold & Win board shown: ${found}`);
+    console.log(`spins: ${spins}; Hold & Win board shown: ${found}; reality check answered "Keep playing" ${realityAnswers} time(s)`);
     if (!found) throw new Error(`the Hold & Win board did not show in ${spins} spins`);
     // let the first respin land, then read the board
     await page.waitForTimeout(800);
