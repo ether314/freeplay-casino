@@ -94,6 +94,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: the reel at 390 by 844 and 3x read by eye (sharp); `tools/playtest/gem3d-result.cjs` passes (a spin pays at 390 px).
 - **Not checked**: the frame rate on an older phone (in `REVIEW.md`, with the rest of the 3D stages).
 
+## Art lane: the lobby's Gem Rush crest is sharp on 3x phones
+
+- **The change**: the crest on the Gem Rush and Boost lobby tiles has a 256 px copy for 3x phones, so the crest is no longer stretched from a 224 px copy there. Each copy is about 10 KB and is fetched only on a 3x phone.
+- **Checked**: at 390 by 844 and 3x the crest measured 37.7 dB against its source at the drawn size before the change, under the bar; the new copies measure 39.8 dB (gold) and 42.6 dB (Boost).
+- **Not changed**: the Gem Rush SPIN face is 15 percent larger than its source on a 3x phone; a larger render is the cure, and it is a later item.
+
 ## Art lane: the WIN counter's coin heap is sharp on 3x phones
 
 - **The change**: on a phone at 3x pixels, a big win's coin heap is drawn from a copy at its own size, not from the 2x copy that was drawn soft. The new copies are lossless and 3 to 11 KB each, and only a 3x phone's big win fetches one.
