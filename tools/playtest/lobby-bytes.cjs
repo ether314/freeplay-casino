@@ -36,9 +36,11 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 });
 
+// each file counted once: a picture drawn twice is requested twice, and its bytes are the file's, not the requests'
 const tally = (rows) => {
+  const files = new Map(rows.map((r) => [r.rel, r]));
   const t = {};
-  for (const r of rows) { t[r.kind] = t[r.kind] || { n: 0, bytes: 0 }; t[r.kind].n++; t[r.kind].bytes += r.bytes; }
+  for (const r of files.values()) { t[r.kind] = t[r.kind] || { n: 0, bytes: 0 }; t[r.kind].n++; t[r.kind].bytes += r.bytes; }
   return t;
 };
 const fmt = (t) => ['app JS', 'three.js', 'GLB model', 'pictures', 'CSS', 'fonts', 'other']
