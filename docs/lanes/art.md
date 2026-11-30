@@ -1167,6 +1167,13 @@ Round one hundred and forty-one (2026-11-30): the portrait tablet, the rest of t
 - NE (DECIDED 2026-11-30, measured, no change): `tools/playtest/tile-art.cjs --width=768`: 0 findings on 280 tiles.
 - Round one hundred and forty-one is closed: NA to NE are decided. The queue is empty.
 
+Round one hundred and forty-four (2026-11-30): the lobby's pictures, checked for size against their drawn box at 3x. Items:
+- QA (DECIDED 2026-11-30, premise false, no change): `reel-velvet-1024.webp` (102 KB). The lobby's Gem Rush tile uses it at 2.5 dppx and above (`css/scene.css` line 499, the `.art.art-slots.art-machine` background, `cover`). The tile is 288 to 358 CSS px wide, so at 3x the picture covers about 860 to 1,070 device px, and the 1,024 px file is the drawn size, not an oversize. No change.
+- QB (Vision): `crown.webp` (69 KB) and `tile-gem-rush.webp` (63 KB) in the lobby at 3x. Premise to measure: each picture's natural size against its drawn device size at 3x (the same check as PC). Check: a DOM read of each tile picture's natural and drawn sizes at 390 px, 3x.
+- QC (Vision): the lobby's first-load total at 1x after the dice change (the weight tool at 390 px, budget 1,120 KB), so the saving holds for a visitor without a high-density screen. Check: `weight.cjs -` at 390 px.
+- QD (Vision): the play screens' `face-N.png` (the dice's play-screen faces) against WebP, the same measure as PC. Premise to measure: whether the play screens serve PNG dice and by how many bytes. Check: the dice route's image responses at 390 px, 3x.
+Started now: QB, measured first.
+
 Round one hundred and forty-three (2026-11-30): the lobby's first-load timing, and the tile pictures it waits for. Items:
 - PB (DECIDED 2026-11-30, premise false, no change): the 3D hero delays the first paint. The lobby starts `hero3d.js` only when the browser is idle, after the tiles' art has had the connection (`js/lobby.js`, `whenIdle`), and `tools/assets/paint.cjs --runs=1` (fast3g, cold) gives the lobby a first paint at 2,660 ms, content on screen at 2,613 ms, and the tile pictures decoded at 3,648 ms, with 74 requests. The three.js chunk is not on the path to any of those.
 - PC (Vision): the tile pictures' bytes, the wait the visitor feels (3.6 s on fast3g). Premise to measure: how many bytes of the lobby's first load are tile pictures (`assets/bg-*.svg`, `assets/machine/tile-*`, `assets/dice/`) and whether any tile picture is larger than its drawn size at 390 px (a 2x check). Check: the lobby's image responses by size and each tile's drawn box.
