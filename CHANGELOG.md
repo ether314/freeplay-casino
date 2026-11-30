@@ -38,6 +38,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked:** `tools/playtest/progress-check.cjs` (43 of 43; the cap tests now check that an old cap is dropped, that 500 rounds leave bets open, and that the setter is gone). `tools/playtest/features.cjs` (all pass). `tools/playtest/gem-rush-machine.cjs` (all pass). `tools/playtest/smoke.cjs` on slots, gem3d, dice, blackjack and coinpusher with `SMOKE_STRICT=1`: no page errors.
 - **Not checked:** the settings dialog at 320 px (`tools/ui/audit.cjs` was not run), and a real phone.
 
+## Art lane: the Gem Rush crystals stand on the floor
+
+- **Contact shadows**: each crystal in the Gem Rush backdrop has a soft dark shadow where its base meets the floor, so the crystals look planted rather than floating. The shadow is darkest at the base and fades within about 12 px. It is on the desktop backdrops (`stage-gem.webp` and the 2x `stage-gem-2x.webp`); the phone backdrop is not changed yet.
+- **Smaller pictures**: the two desktop backdrops are also smaller (72 KB to 61 KB at 1x, 77 KB to 63 KB at 2x).
+- **Checked**: `tools/assets/gemrush-contact.py` asserts that the floor under each base is at least 20 percent darker, and that the rest of the picture is unchanged (within a level on average). The Gem Rush machine check passes.
+
 ## Art lane: Gem Rush fits a short desktop screen
 
 - **1280 × 800 and similar**: on desktop screens up to 900 px high the Gem Rush machine is zoomed (to 0.7 up to 800 px high, and 0.8 from 801 to 900 px high), so its SPIN and TOTAL BET row are in view without a scroll. Before, the SPIN sat below a 1280 × 800 screen, and reaching it scrolled the reels under the top bar.
