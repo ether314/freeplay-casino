@@ -13,7 +13,7 @@ const SYMBOLS = ['cherry', 'lemon', 'grape', 'bell', 'bar', 'seven', 'diamond', 
 // Blender-rendered sprites in assets/symbols-3d/, so the reels show the same gold and glass as the lobby tiles.
 const SPRITES = { cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven', diamond: 'diamond', crown: 'crown', coin: 'coin' };
 const LABEL = { cherry: 'Ruby', lemon: 'Topaz', grape: 'Amethyst', bell: 'Emerald', bar: 'Gold bars', seven: 'Lucky 7', diamond: 'Diamond', crown: 'Crown', coin: 'Bonus coin' };
-const img = (name) => h('img', { class: 'pt-sprite', src: `assets/symbols-3d/webp/${SPRITES[name]}.webp`, alt: LABEL[name] || name, draggable: 'false' });
+const img = (name) => gem.spriteIcon(`assets/symbols-3d/webp/${SPRITES[name]}`, LABEL[name] || name);
 
 function paytable(pay = PAYTABLE, name = 'Vault Rush 3D') {
   const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
