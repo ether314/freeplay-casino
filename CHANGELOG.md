@@ -38,6 +38,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked:** `tools/playtest/progress-check.cjs` (43 of 43; the cap tests now check that an old cap is dropped, that 500 rounds leave bets open, and that the setter is gone). `tools/playtest/features.cjs` (all pass). `tools/playtest/gem-rush-machine.cjs` (all pass). `tools/playtest/smoke.cjs` on slots, gem3d, dice, blackjack and coinpusher with `SMOKE_STRICT=1`: no page errors.
 - **Not checked:** the settings dialog at 320 px (`tools/ui/audit.cjs` was not run), and a real phone.
 
+## Art lane: each Gem Rush win has its own colour
+
+- **The win colour**: a win's rays on the big-win card and its wash on the reels take the top symbol's colour. Three of those colours were too alike to tell apart: a Lucky 7 and a ruby were the same red, and the amethyst and the topaz were close to the crown's violet and the gold bars' gold. The Lucky 7 is now a deeper crimson, the amethyst a deeper violet and the topaz an amber orange. The ruby, the crown and the gold bars keep their colours.
+- **Checked**: `tools/assets/win-wash-check.py` asserts that every pair of win colours is at least 20 apart (the closest is now 20.1), and the Gem Rush machine check passes.
+
 ## Art lane: the Gem Rush big-win crest's feathers are ivory
 
 - **The crest**: the winged crest on the big-win card has ivory feathers now, with a soft warm falloff, where before they were flat paper-white. The gold ring, the ruby and the card are unchanged. The Boost card's copper crest changes the same way. The small crest on the Gem Rush lobby tile changes too, and the Boost tile's crest is now the copper one, to match its copper frame.

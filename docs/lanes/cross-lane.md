@@ -7,6 +7,7 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-11-30 | art | `js/games/slots.js` (three values in `WIN_WASH`, the colours that tint a win's rays and the reel wash: the Lucky 7 is a deeper crimson (190, 40, 80), the amethyst a deeper violet (160, 100, 255), the topaz an amber orange (255, 150, 60); nothing else changed; the ruby, the crown and the bars keep theirs) | round-one-hundred-and-three item V103-D (no blocked item; the seven and the ruby were the same colour, Delta E 0) | 8cbd61e0
 2026-11-30 | art | `css/scene.css` (one rule beside the Gem Rush lobby tile's corner-crest rule: the Boost tile's crest is `crest-gem-boost.webp`, the copper one, as its frame is copper; nothing else changed) | round-one-hundred-and-two item V102-E (no blocked item) | 867a691e
 2026-11-30 | art | `css/scene.css` (the Gem Rush stage is zoomed on short desktop screens so its SPIN fits: 0.7 at up to 800 px high, 0.8 from 801 to 900 px high; phones and screens above 900 px high are unchanged) | round-one-hundred item T100-A, the REVIEW.md item "Gem Rush at 1280 x 800 after a win" (no blocked item) | e963debd
 2026-11-30 | art | `css/scene.css` (desktop screens at 2 device pixels per pixel, 601 px and wider, get `assets/machine/stage-gem-2x.webp` for the Gem Rush stage; other screens unchanged) | round-ninety-three item T93-A (no blocked item) | 096122f0
