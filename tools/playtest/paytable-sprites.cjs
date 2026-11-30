@@ -20,7 +20,7 @@ const SOFT = CONTROL ? 2.0 : 0.9;
 const OVER = 1.5; // reported only: over-size is bytes or decode work, not sharpness (as reel-bands.cjs reports it)
 const BUDGET_KIB = 200; // one copy set: the 192 px set is about 177 KiB; the 384 px set is about 470 KiB
 const ROUTES = ['vaultrush', 'gemhd'];
-const VIEWPORTS = [[390, 844, 3], [1280, 800, 2], [320, 568, 2], [1280, 800, 1]]; // the 1x desktop was added in round 188 (item KK)
+const VIEWPORTS = [[390, 844, 3], [1280, 800, 2], [320, 568, 2], [1280, 800, 1], [844, 390, 3]]; // the sideways 3x was added in round 197 (item GP) // the 1x desktop was added in round 188 (item KK)
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const SYMBOL_FILE = /symbols-3d\/webp\/([a-z]+)(?:-(\d+))?\.webp$/;
 
