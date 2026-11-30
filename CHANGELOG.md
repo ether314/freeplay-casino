@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the SPIN pill is a 256 px picture
+
+- **The change**: the Gem Rush SPIN button's gold pill (the base route, on screens below 2.5 density) is a 256-pixel WebP of 9.7 KB, not a 560-pixel one of 35.6 KB. The button draws at 97 to 138 CSS pixels wide, so the smaller file is about as sharp as the old one on a 2x screen (0.93 to 1.32 times its drawn size). On a 1x screen the file is larger than needed (1.85 to 2.65 times), which is kept for now: a smaller copy there would need a CSS change for about 6 KB.
+- **The effect**: a Gem Rush screen downloads 26 KB less for the SPIN.
+- **Checked**: the SPIN read at 1280 by 800 and 2x; `tools/playtest/gem-rush-machine.cjs` passes all its checks.
+- **Not checked**: the SPIN on a real 1x screen.
+
 ## Art lane: the Gem Rush title is a 480 px picture
 
 - **The change**: the Gem Rush title (the 3D gold "GEM RUSH" logo) is a 480-pixel WebP of 21 KB, not a 1024-pixel one of 45 KB. It is drawn at 269 to 493 device pixels across the phone, tablet and desktop widths checked, so the smaller file is never stretched: it reads sharp at 390 px and 3x and at 1920 by 1080 and 2x.

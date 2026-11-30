@@ -20,8 +20,9 @@ MACHINE = os.path.join(HERE, "..", "..", "assets", "machine")
 QUALITY = {"reel-velvet": 95, "stage-gem": 90, "stage-gem-portrait": 90}
 DEFAULT = 95
 # pictures written at a width other than their PNG's (art lane, round one hundred and forty-six, SC): the Gem Rush logo is drawn at
-# 269 to 493 device px across the widths checked (tools/playtest/picture-sizes.cjs), so its 1024 px PNG is written at 480 px
-WIDTH = {"logo-gem-rush": 480}
+# 269 to 493 device px across the widths checked (tools/playtest/picture-sizes.cjs), so its 1024 px PNG is written at 480 px.
+# The SPIN pill (spin-gem, the base route below 2.5 density) is drawn at 97 to 138 CSS px, so its 560 px PNG is written at 256 px (SE, round 146)
+WIDTH = {"logo-gem-rush": 480, "spin-gem": 256}
 
 total_png = total_webp = 0
 for src in sorted(glob.glob(os.path.join(MACHINE, "*.png"))):
