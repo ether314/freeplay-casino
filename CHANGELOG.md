@@ -38,6 +38,11 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked:** `tools/playtest/progress-check.cjs` (43 of 43; the cap tests now check that an old cap is dropped, that 500 rounds leave bets open, and that the setter is gone). `tools/playtest/features.cjs` (all pass). `tools/playtest/gem-rush-machine.cjs` (all pass). `tools/playtest/smoke.cjs` on slots, gem3d, dice, blackjack and coinpusher with `SMOKE_STRICT=1`: no page errors.
 - **Not checked:** the settings dialog at 320 px (`tools/ui/audit.cjs` was not run), and a real phone.
 
+## Art lane: Gem Rush Boost's SPIN glint and coin shower are warm
+
+- **SPIN glint**: the glint that sweeps across Boost's SPIN is copper light, not white. The base keeps its white glint.
+- **Coin shower**: Boost's coin shower is amber, not gold. A win of stars alone keeps its teal shower on every route.
+
 ## Art lane: Gem Rush Boost's big-win crest is copper
 
 - **Crest**: the winged crest on the big-win card is copper on Gem Rush Boost, with its ruby kept red. The base game's crest is unchanged.
