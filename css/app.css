@@ -321,7 +321,8 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
 .dot { width: 16px; height: 16px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.2); transition: background 0.2s, box-shadow 0.2s; }
 .dot.on { background: radial-gradient(circle at 35% 30%, #fff6c8, var(--gold)); box-shadow: 0 0 12px rgba(247, 201, 72, 0.95); }
 .hw-total { font-family: var(--display); font-size: 26px; font-variant-numeric: tabular-nums; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hw-jackpots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+/* minmax(0, 1fr): the four plaques share the card's width, so a long value (the Grand plaque's ₿1,250.00 at 320 px) cannot grow a plaque past the card (art lane, round one hundred and twelve, V112-B); js/coin-fit.js sizes the value to its plaque */
+.hw-jackpots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
 .jp-plaque { display: flex; flex-direction: column; align-items: center; padding: 4px 4px 5px; border-radius: 10px; border: 2px solid rgba(255, 255, 255, 0.3); background: linear-gradient(180deg, #4a3a7a, #241a4a); transition: box-shadow 0.25s, transform 0.25s; }
 .jp-name { font-family: var(--display); font-size: 12px; letter-spacing: 0.12em; color: #fff; }
 .jp-val { font-family: var(--display); font-size: 15px; color: var(--gold2); font-variant-numeric: tabular-nums; }

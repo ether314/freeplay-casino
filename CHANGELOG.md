@@ -42,6 +42,7 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 - **Long values** such as ₿100.00 on a plain coin, and ₿1,500.00 and up on a jackpot coin, no longer run over the edge of their coin at phone widths. A value that fits keeps its normal size, and the amount is the same. At 320 px the larger values are smaller now, so they fit; they are small on the narrowest phones.
 - **Checked**: every coin kind at 320 and 390 px, six values from ₿5.00 to ₿10,000.00, has no value wider than its coin.
+- **Jackpot plaques**: the Grand plaque's value no longer runs past the edge of the card at 320 px; the four plaques share the card's width, and a long value is smaller to fit its plaque.
 
 ## Art lane: the Pick a Box tile shows its boxes
 
