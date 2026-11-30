@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the big-win crest is a smaller picture on 1x screens
+
+- **The change**: on a 1x screen, the Gem Rush and Gem Rush Boost big-win banners draw their winged crest from a 256-pixel copy (9.7 KB) instead of the 384-pixel one (14.7 KB). 2x and 3x screens are unchanged.
+- **The effect**: about 5 KB less per big win on a 1x desktop. The crest is drawn at 170 pixels there, and the 384-pixel copy was 2.3 times that.
+- **Checked**: `tools/assets/bigwin-crest-psnr.py` measures each copy at the crest's drawn size: the 256-pixel copies measure 42.7 dB (gold) and 41.5 dB (Boost), above the 39 dB bar. `tools/playtest/bigwin-crest.cjs` confirms which copy each screen fetches.
+- **Not checked**: how the crest looks on a real 1x screen.
+
 ## Art lane: the SPIN button is sharp on 2x tablets and landscape phones
 
 - **The change**: on a 2x screen between 481 and 900 CSS pixels wide (a tablet held upright, and a phone held sideways), the Gem Rush and Gem Rush Boost SPIN buttons draw from a 384-pixel face (16 KB) instead of the 256-pixel one (10 KB). 2x desktops and 2x phones are unchanged.
