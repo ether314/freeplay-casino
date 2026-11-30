@@ -69,8 +69,7 @@ server.listen(0, '127.0.0.1', async () => {
         } catch (e) { out.push({ src, skipped: true }); continue; }
         out.push({ src: src.replace(location.origin + '/', ''), fileW, drawnDevice: Math.round(box.width * window.devicePixelRatio), ratio: +(fileW / (box.width * window.devicePixelRatio)).toFixed(2) });
       }
-      // A pseudo-element is measured at its parent's box, so one drawn with a negative inset (the Blackjack card's ::before, inset -18 px) reads larger
-      // than it is: its ratio here is an upper bound. CSS background pictures (the art is often a background, and ::before and ::after too): the drawn width is the box, or the
+      // CSS background pictures (the art is often a background, and ::before and ::after too): the drawn width is the box, or the
       // tile's own size when background-size is a length (a repeated pattern). A pseudo-element is drawn in its element's box.
       const urlOf = (v) => { const m = /url\(["']?([^"')]+)["']?\)/.exec(v || ''); return m ? m[1] : null; };
       const seenBg = new Set();
@@ -87,7 +86,9 @@ server.listen(0, '127.0.0.1', async () => {
           if (!u || !/\.(webp|png|jpe?g)(\?|$)/i.test(u)) continue;
           const abs = new URL(u, location.href).href;
           const sizeMatch = /^([\d.]+)px/.exec(ps.backgroundSize || '');
-          const drawnCss = sizeMatch ? +sizeMatch[1] : box.width;
+          // a pseudo-element's resolved width is the box it is drawn in (its own width, or its parent's plus a negative inset), so use it
+          const pseudoW = pseudo ? parseFloat(ps.width) : NaN;
+          const drawnCss = sizeMatch ? +sizeMatch[1] : (pseudo && pseudoW > 0 ? pseudoW : box.width);
           bgs.push({ abs, drawnCss, bg: true });
         }
       }

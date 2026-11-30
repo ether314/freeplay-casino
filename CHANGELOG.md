@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the coin stack and the Gem Rush tile's crest are smaller pictures
+
+- **The change**: the coin stack on the TOTAL BET cell is an 80-pixel picture (2 to 4 KB, was 7 to 17 KB), and the crest on the Gem Rush and Boost lobby tiles is a 224-pixel picture (8 KB, was 15 to 42 KB). Both were drawn at two to four times their size on a 2x screen. The big-win card keeps its larger crest.
+- **The effect**: a Gem Rush screen downloads about 13 KB less for the coin stack, and the lobby about 6 KB less for the crest.
+- **Checked**: `tools/playtest/picture-sizes.cjs` at 390 px and 3x and at 1280 by 800 and 2x: the stack and the crest within 1.5 times at 2x; the tile read at 390 px and 3x (sharp); `tools/playtest/tile-art.cjs` at 390 px: no findings; `tools/playtest/gem-rush-machine.cjs` passes all its checks.
+- **Not checked**: the stack and crest on a real phone.
+
 ## Art lane: the flying coin is a smaller picture
 
 - **The change**: the gold coin that flies to the WIN counter on Gem Rush turns over through a strip of eight 128-pixel frames (1024 by 128, 28 KB), not 256-pixel frames (2048 by 256, 45 KB). The coin is drawn at 40 CSS pixels, so the frames are about right on a 3x screen.
