@@ -20,6 +20,7 @@ import * as progress from './features/progress.js';
 import * as arcadePage from './features/arcade.js';
 import { startAchievements } from './features/achievements.js';
 import { startDiceFaces } from './dice-faces.js';
+import { startCoinFit } from './coin-fit.js';
 
 // A game's code is fetched when its route is first opened, not with the page: the router needs only `mount(root, ctx)`, and the visitor may have left by the time the module arrives.
 const lazy = (url) => ({
@@ -824,6 +825,7 @@ store.subscribe(renderWallet);
 renderWallet();
 startAchievements();
 startDiceFaces();
+startCoinFit();
 route();
 startAmbient();
 
