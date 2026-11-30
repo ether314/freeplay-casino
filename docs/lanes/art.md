@@ -1033,6 +1033,18 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round eighty-six (2026-11-30)
+V86-A is decided with no change: the Boost route's first paints (`v86a-t80.png`, `v86a-t250.png`) are the page's dark ground at 80 ms (mean brightness 17), and the stage is built by 250 ms (mean 69 against 72 settled). No unstyled stage shows at any point; the build is the normal load.
+V86-B is decided with no change (`v86b-tile-early.png`): the Boost lobby tile's art is built 60 ms after it scrolls in (its brightness 75 against 77 once settled), so no blank placeholder shows.
+V86-C is decided with no change: the Boost lobby tile lifts 6 px on hover, and its shadow grows to a brighter green glow (`rgb(80, 240, 160)`). That glow is the shared lobby `.tile:hover` rule (`css/app.css`), not a Boost rule, so it is kept with the other shared tile styles.
+
+Queue, in order:
+(none)
+
+Vision, round eighty-six (each has its premise check first):
+V86-D. The win tag's count-up on Boost at 320 px (the tag's figure while it counts, `.win-tag`): its copper figure and its size at the narrowest width. Premise: the figure is at least 11 px and reads copper. Check: a forced win on `slotsboost` at 320 px mid count-up, and the figure's computed size and colour.
+V86-E. The lobby's Boost tile art at 2.5 device pixels (`tile-gem-rush.webp`, 576 px) against its shown size: whether the tile picture is sharp at 2.5×. Premise: 576 px covers 2.5× the shown width. Check: the same measurement as V82-C on the Boost tile, and a 2x look at the tile's crown.
+
 ### Round eighty-five (2026-11-30)
 T85-A is decided with no change (`t85a-gem3d-1280.png`): the 3D machine at 1280 px reads as Gem Rush (the gold slab frame, the crystals, the velvet, the gold drum symbols). The red "hearts" on the drum are the oval ruby sprite (`assets/symbols-3d/webp/ruby.webp`) seen at the drum's angle, with its white facet highlight, not a different symbol.
 T85-B is decided with no change (`t85b-paytable-1280.png`): the Boost Paytable at 1280 px has the copper title glow, the copper crown row, and the copper rule on the star note, with the teal star text. The star note is one teal (`rgb(120, 240, 255)`, opacity 1, no running animation); the second line looked dimmer only in the capture.
