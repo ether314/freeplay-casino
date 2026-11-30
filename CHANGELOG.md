@@ -31,6 +31,13 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: `tools/assets/coin-spin-640.py` measures every frame at its drawn size: the worst frame measures 40.1 dB (the bar is 39 dB).
 - **Not checked**: how the flight looks on a real 2x screen.
 
+## Art lane: the Hold and Win coin is sharper in a short or sideways window at 1x
+
+- **The change**: on a 1x window under 500 pixels high, the Hold and Win coin draws from a 144-pixel face (6.0 KB) instead of the 128-pixel one (4.8 KB). The 1x desktop keeps its 128-pixel face.
+- **The effect**: the coin on a sideways 1x phone (118 pixels wide) measured 38.8 dB, under the bar, and now 40.0 dB. On the short window the coin is 76 pixels wide, at 42.2 dB.
+- **Checked**: `tools/assets/hw-coin-face-144.py` measures the face at both widths (the bar is 39 dB), and `tools/playtest/coin-faces.cjs` passes its fourteen sizes.
+- **Not checked**: how the coin looks on a real sideways phone.
+
 ## Art lane: the SPIN button and the paytable icons are sharper or lighter on short and sideways windows
 
 - **The change**: on a 2x window 568 pixels wide and 320 high (a short browser window), the Gem Rush SPIN button draws from its 904-pixel face instead of the 384-pixel one. On a sideways phone at 3x, the paytable icons draw from their 192-pixel set (154 KB) instead of the 288-pixel one (288 KB), which fits the paytable's budget.
