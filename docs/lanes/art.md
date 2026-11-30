@@ -1040,12 +1040,12 @@ Round one hundred and seven is closed (V107-A decided: every resting symbol has 
 Vision (round one hundred and eight; the queue was empty, so these come from the 320 px width, the smallest phone the lane checks):
 - V108-A (DECIDED 2026-11-30, no change): both routes at 320 × 568 (`v108a-320.png`, scratchpad). The flat reels read (the gems, the gold bars and the star), and the 3D drums read (the hearts, the gems, the 7s; the 7 on the drum's bottom row is about 25 CSS px and still identifiable). Both fit above the fold, apart from the rules copy, which is the ui lane's.
 - V108-B (DECIDED 2026-11-30, no change): the win tag at 320 px, with a forced crown win on the flat route (`r108-tag-320.png`, scratchpad). The amount pill is about 85 CSS px wide, over a middle cell of about 57 px, so it covers the crown on the win line's middle reel completely and hides parts of the crowns on the reels either side. That is the placement of video target 3 (the amount sits on the middle cell of the winning line), and the owner asked for it; the other reels' win symbols stay visible. Kept as the spec. Recorded as the cost of that spec at phone widths, not a defect.
-- V108-C (candidate): the Paytable at 320 px: the symbol thumbnails' size against the rows' text, and the Lucky 7 row.
+- V108-C (DECIDED 2026-11-30, no change): the Paytable at 320 px (`r108-paytable-320.png`, scratchpad). The thumbnails are small but identifiable, the Lucky 7 row reads, and the value columns are tight: the neighbouring values sit about 5 CSS px apart and do not touch. The Close button sits over the note's last line at rest, because the close is sticky with a fade and the note scrolls beneath it; that is the 2026-11-24 review item, not a new fault.
 - V108-D (candidate): the 3D drum's glass glare, which crosses the symbols at 320 px. Premise to measure: whether the glare hides a 7's face in a settled frame.
 - V108-E (candidate): the flat reel's win picture pop at 320 px: whether a winning symbol's halo is clipped by its cell at this width.
 
 Queue, in order:
-- V108-B is decided with no change (above). Next: V108-C (the Paytable at 320 px: the thumbnails against their rows), premise measured when it starts.
+- V108-B and V108-C are decided with no change (above). Next: V108-D (the 3D drum's glass glare over a settled 7 at 320 px), premise measured when it starts.
 
 ### Round one hundred and seven (2026-11-30): do the resting symbols all glint?
 Usage this pass (2026-11-30): five-hour figure not visible; weekly figure not visible.
