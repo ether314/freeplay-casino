@@ -1042,8 +1042,8 @@ Queue, in order:
 (none)
 
 Vision, round eighty-six (each has its premise check first):
-V86-D. The win tag's count-up on Boost at 320 px (the tag's figure while it counts, `.win-tag`): its copper figure and its size at the narrowest width. Premise: the figure is at least 11 px and reads copper. Check: a forced win on `slotsboost` at 320 px mid count-up, and the figure's computed size and colour.
-V86-E. The lobby's Boost tile art at 2.5 device pixels (`tile-gem-rush.webp`, 576 px) against its shown size: whether the tile picture is sharp at 2.5×. Premise: 576 px covers 2.5× the shown width. Check: the same measurement as V82-C on the Boost tile, and a 2x look at the tile's crown.
+V86-D is decided on the existing check, with its colour not read here: the Gem Rush check requires the merged win tag's figures to be at least 11 px at 320 px (round thirty-seven, GC), and it passed on the last full run (`grm-v82b2.txt`, all checks pass). The tag's colour on Boost is still unread; a forced mid-count look at 320 px would settle it, and is left for the next pass.
+V86-E is decided with no change, by V82-C: the Boost tile's 576 px picture covers its 154 CSS px width at 2.5× (385 device px), so it is sharp.
 
 ### Round eighty-five (2026-11-30)
 T85-A is decided with no change (`t85a-gem3d-1280.png`): the 3D machine at 1280 px reads as Gem Rush (the gold slab frame, the crystals, the velvet, the gold drum symbols). The red "hearts" on the drum are the oval ruby sprite (`assets/symbols-3d/webp/ruby.webp`) seen at the drum's angle, with its white facet highlight, not a different symbol.
