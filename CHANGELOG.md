@@ -94,6 +94,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **Checked**: the reel at 390 by 844 and 3x read by eye (sharp); `tools/playtest/gem3d-result.cjs` passes (a spin pays at 390 px).
 - **Not checked**: the frame rate on an older phone (in `REVIEW.md`, with the rest of the 3D stages).
 
+## Art lane: the WIN counter's coin heap reads gold, not brown
+
+- **The change**: the dark plate behind the heap is smaller, so it no longer dims the heap's bottom-right corner. The coins are about 5 levels brighter there on a big win.
+- **The trade-off**: the gold amount's contrast at its worst pixels on a big win is 4.4:1, down from 5.0:1. The floor for large text is 3:1.
+- **Checked**: `tools/playtest/gem-rush-machine.cjs` exits 0 with 355 checks; `tools/playtest/machine-readouts.cjs --big=1` at 390 and 1280 px passes.
+
 ## Art lane: the WIN counter keeps its coin heap after a big win
 
 - **The change**: the coin heap on the WIN counter after a big win now stays until the next spin. It used to clear 2.2 seconds after the win, while the big-win card still covered the counter (the card stays for 3.8 seconds), so no player saw it.
