@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the coin heaps are sharper on the short window at 2x
+
+- **The change**: on a 2x window 600 CSS pixels wide or less and 500 high or less (568 by 320), the gold, teal and Boost coin heaps draw from the 3x copies (166, 131 and 88 pixels) instead of the 2x copies (140, 112 and 72). The sideways 2x phone and the other screens are unchanged.
+- **The effect**: the large, medium and small gold heaps are drawn at 173.2, 136.7 and 91.2 device pixels there. The 2x copies read 0.79 to 0.82 times, which is soft. The 3x copies read 0.96 times.
+- **Checked**: `tools/playtest/pile-cell.cjs` (`SCREENS=short2x`) gives the drawn widths. `tools/playtest/pile-fetch.cjs` confirms which copy each class fetches on the short 2x window and the sideways 2x phone.
+- **Not checked**: how the heaps look on a real 2x phone held short.
+
 ## Art lane: the Gem Rush logo is a smaller copy on 1x screens
 
 - **The change**: on a 1x screen the Gem Rush logo draws from a 320-pixel copy (11.9 KB) instead of the 480-pixel one (20.9 KB). 2x and 3x screens are unchanged.
