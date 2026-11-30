@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Hold and Win coin is a smaller picture on short windows
+
+- **The change**: on a 2x window 481 to 600 pixels wide and under 500 high (568 by 320), the coin draws from the 192-pixel face (8.1 KB) instead of the 256-pixel one (11.4 KB). On a 1x window 600 pixels wide or less and under 500 high, it draws from the 96-pixel face (4.0 KB) instead of the 144-pixel one (6.0 KB). The sideways phone and the desktops are unchanged.
+- **The effect**: the coin is drawn at about 153 device pixels on the 2x short window and 76 on the 1x one. The 192-pixel face reads 1.13 to 1.54 times there, and the 96-pixel face 1.19 to 1.52 times, so neither is soft. The coin is about 3 KB lighter at 2x and 2 KB at 1x.
+- **Checked**: `tools/playtest/coin-faces.cjs` (20 sizes, 0 failing), with the 481, 520 and 600 pixel widths added. The coin pops for half a second, so its drawn width moves by about 10 percent from one run to the next, and the ratios are given as ranges.
+- **Not checked**: how the coin looks on a real short-window phone.
+
 ## Art lane: the coin heaps are sharper on the short window at 2x
 
 - **The change**: on a 2x window 600 CSS pixels wide or less and 500 high or less (568 by 320), the gold, teal and Boost coin heaps draw from the 3x copies (166, 131 and 88 pixels) instead of the 2x copies (140, 112 and 72). The sideways 2x phone and the other screens are unchanged.
