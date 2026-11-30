@@ -952,6 +952,11 @@ T73-A is done (42c4db6b, shipped with this note). The auto pill's ring is a deco
 Queue, in order:
 T73-B. The STOP label's contrast: white on the red gradient, at the label's size. Premise: the ratio falls under 3:1 for the label's size. Check: the label's computed font size and weight, the ratio against the gradient's midpoint (`#ff4d62`), and a 2x look at STOP on `slotsboost`.
 
+Vision, round seventy-three (after the queue):
+T73-C. The STOP's disabled state ("…", `.btn-spin.is-stop:disabled`, dimmed) on Boost: premise: whether the dimmed red reads as busy and not as a broken button. Check: a 2x look at a disabled STOP on `slotsboost`.
+T73-D. The auto pill's ring during a run, under reduced motion: the pill looks idle, and the SPIN carries the state (T73-A). Premise: whether the pill needs a static cue too. Check: a 2x look at the pill with a run on and reduced motion.
+T73-E. Turbo on and Auto on together during a run: premise: whether Turbo's on copper and Auto's ring read as two different states. Check: a 2x look with both on, on `slotsboost`.
+
 ### Vision (round sixty-eight, 2026-11-30; round sixty-seven is closed. RN (the full guard: its reels check now expects base Gem Rush's 101% payout), RO and RP are done. VB (Boost's big-win crest is copper, `crest-gem-boost.webp`), VC (Boost's coin shower is amber, a CSS filter on the shower's canvas, with no change to `js/fx.js`) and VL (Boost's SPIN glint is copper light, `spin-sheen-boost.webp`) are done. VK (the TOTAL BET rim on Boost) and VM (the crown flare) are decided with no change: the rim is already copper (round fifty-seven, MF), and the crown is gold on both routes, so a copper flare would dull it. VF and VG were already done when checked. Round sixty-eight's queue is T68-A; the rest are Vision.)
 Queue, in order (all four decided below, with no change):
 T68-A. Queue: the SPIN's pressed state on Boost. Premise to check first: whether a pressed Boost SPIN shows its copper picture, or the base's gold pressed state shows through. Check: section 14 of `tools/playtest/gem-rush-machine.cjs` holds the mouse on `.stage.machine-gem-rush.boost .btn-spin` and reads its background, plus a 2x look at the pressed SPIN. The outcome is written here.
