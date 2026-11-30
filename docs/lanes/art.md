@@ -1033,6 +1033,14 @@ V83-D is decided with no change (`v83d-tile-focus.png`): the Boost lobby tile's 
 
 Round eighty-three is closed: T83-B to T83-D and V83-A to V83-D are done or decided, with no change needed.
 
+### Round ninety-seven (2026-11-30): the state of the art queue
+Every Gem Rush picture and surface that the lane can measure has now been checked against its displayed size and device ratio, and each has a decision in these notes. The remaining raster upscales are small: the big-win crest (384 px, about 1.1× at 2.5× on desktop, V89-A), and the phone backdrop (1.55× at 2.5×, a recorded trade-off, V90-C and V96-B). Two things are left that need a person or another lane: the phone backdrop's 2× copy (a budget decision for the owner), and the coin shower's 1× canvas (the feel lane's file, T95-A).
+
+Queue, in order:
+(none)
+
+The next pass should take the owner's direction if one has been written in `REVIEW.md`; otherwise it writes a new goal for the Vision list from the lane's goal (stunning, beautiful, realistic, fun) with a premise check first, and starts it.
+
 ### Round ninety-six (2026-11-30)
 T96-A is decided with no change: at 1280 px and 2 device pixels per pixel the lobby tile is 154 CSS px (308 device px), from a 576 px picture: a downscale.
 V96-B is decided with no change, as a recorded trade-off (it extends V90-C): a 2× phone backdrop would be a 1560 × 2400 picture, far over the `slots` headroom (66 KB under its 770 KB budget), so the 1.55× phone upscale stays, and the owner can choose otherwise.
