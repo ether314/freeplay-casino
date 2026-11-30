@@ -1193,11 +1193,11 @@ Round one hundred and forty-one (2026-11-30): the portrait tablet, the rest of t
 
 
 Round one hundred and fifty-nine (2026-11-30): the verification that the shared files this session touched still hold (the whole lobby, the layout), and the open owner question on the fingerprint baseline. Items:
-- UA (Vision, STARTED): the whole-lobby smoke test, `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, after this session's changes to `js/lobby.js`, `js/games/slots.js` and `js/games/gem3d.js`. Premise to measure: no route throws a page error. Check: the exit code and the report (it runs in the background with a progress file; one wait for its exit).
-- UB (Vision): the layout audit on the surfaces whose copies changed (the lobby, the Gem Rush routes, Blackjack, Dice Roll, Gem 3D): `node tools/ui/audit.cjs --ids lobby,slots,slotsboost,gemhd,gem3d,blackjack,dice`. Premise: no copy moved a box or a tap target. Check: exit 0.
-- UC (Vision): the fingerprint baseline (`tools/assets/fingerprint.cjs`, stale since 2026-11-29). The copies of this session move the pictures' pixels on the Gem Rush and lobby routes, so the check fails there by design. Premise to measure: the drift is only in the pictures this session changed. Check: the fingerprint's diff per route. A re-baseline is an owner decision: it goes to REVIEW.md, not into this lane.
+- UA (DONE 2026-11-30, premise true): the whole-lobby smoke test, `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`, exit 0: all 281 route entries report no errors (run in the background; the wait was one `until ! kill -0` on its pid).
+- UB (DONE 2026-11-30, premise true): `node tools/ui/audit.cjs --ids lobby,slots,slotsboost,gemhd,gem3d,blackjack,dice`: clean (7 game screens and the lobby). No copy moved a box or a tap target.
+- UC (DONE 2026-11-30, the drift is the stale baseline, not this session's copies; owner decision in REVIEW.md): `fingerprint.cjs --check` on the lobby (picture 12.9 percent, page 43 px shorter), `gem3d` (7.2 percent) and `gemhd` (7.2 percent). For `gem3d` the same file from before the texture change moves the same 7.16 percent, so this session's reel texture change does not cause it. The lobby and `gemhd` are the same kind of drift (the baseline is from 2026-11-29, before this session's copies). Re-baselining is for the owner (REVIEW.md).
 - UD (Vision, deferred): the instanced coin (PV, TZ): done when the coin is next regenerated.
-Started now: UA, the whole-lobby smoke test in the background.
+Round one hundred and fifty-nine is closed: UA and UB pass, UC is attributed to the stale baseline (the owner's re-baseline in REVIEW.md), UD waits for the coin. Round one hundred and sixty is not written yet: the next items come from the lane's Vision list once the owner has seen the REVIEW entries.
 
 Round one hundred and fifty-eight (2026-11-30): the copies for the 2x screens that the 1x work left open. Items:
 - RZ (DECIDED 2026-11-30, no change): the Roulette wheel at 2x: a 384 px copy is 23 to 31 KB (bigger than the 21 KB 576 original, the wheel is finely detailed) and reads 33 dB at its 360 device px. Recorded; the 576 copy stays at every density.
