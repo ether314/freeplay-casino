@@ -11,8 +11,13 @@ const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbol
 // the tiles and the hero fallback use lossless WebP copies of the reel sprites (the same image, about a third of the bytes: tools/assets/tile-sprites.sh); the games' 3D reels still load the PNGs
 // three files per sprite: the 144 px copy goes to 1x screens, where a symbol is drawn at about 110 device px (round one hundred and fifty-three, MZ section 3); the 288 px copy goes to screens that need no more than that (`sizes` says how wide the picture is drawn: 130 px at most; the hero's fallback gems are drawn up to 158 px, a little soft at 2x,
 // but one size for every use means a sprite is fetched once, where two sizes fetched both files), the 384 px one to 3x phones
-const sym3 = (n, cls = '', sizes = '130px') =>
-  h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
+// On a 1x screen these four draw at 107 to 129 device px, and their 144 px copies measure 33 to 37 dB against the source (the bar is 39 dB).
+// Their 192 px copies measure 48 to 52 dB, so at 1x they take the 192 px copy (art lane, round 189, item KO; tools/assets/sym-1x-psnr.py).
+// Their 2x and 3x candidates are the copies they had before. Diamond and seven measure 40 dB or more at 144 px, so they keep the srcset.
+const SHARP_AT_1X = new Set(['crown', 'coin', 'ruby', 'emerald']);
+const sym3 = (n, cls = '', sizes = '130px') => SHARP_AT_1X.has(n)
+  ? h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}-192.webp`, srcset: `assets/symbols-3d/webp/${n}-288.webp 2x, assets/symbols-3d/webp/${n}.webp 3x`, alt: '', loading: 'lazy', draggable: 'false' })
+  : h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' });
 // The flat hero's sprite gems are the fallback for a device that does not run the 3D hero. A device that will (WebGL and enough memory) hides
 // them once the 3D hero starts (scene.css, `.hero-card.has3d .hero-gems`), so it does not download them at all (art lane, round 186, item JK:
 // the four 288 px copies were fetched on every lobby load and never drawn). If the 3D hero fails, the gems are built then.
