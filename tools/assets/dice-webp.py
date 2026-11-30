@@ -29,6 +29,11 @@ for src in sorted(glob.glob(os.path.join(DICE, "*.png"))):
     im = Image.open(src).convert("RGBA")
     im.load()
     im.save(out, "WEBP", quality=QUALITY, method=6)
+    if name.startswith("die-"):
+        # the lobby's dice are drawn at 186 to 327 device px at 3x and about 190 at 2x (round one hundred and fifty, PM): a 192 px copy serves
+        # 1x and 2x screens, and the 384 px copy serves 3x (js/lobby.js die(), srcset)
+        small = im.convert("RGBa").resize((192, 192), Image.LANCZOS).convert("RGBA")
+        small.save(os.path.join(DICE, name + "-192.webp"), "WEBP", quality=QUALITY, method=6)
 
     back = Image.open(out).convert("RGBA")
     back.load()

@@ -20,7 +20,7 @@ const LIMIT = 1.5;
 // that one file cannot fit under 1.5 times: the lobby's dice draw at 186 to 327 device px (RA, 2026-11-30) and the play faces at
 // 180 to 330 (RC). A 384 px set serves the largest box at 1.17 times; a 256 px set would fit the smallest but be upscaled 1.28 times
 // on the largest. Decided: keep 384 px, no change.
-const ACCEPTED = [{ match: /^assets\/dice\//, reason: 'die family drawn at 180 to 330 device px; one 384 px set (RA, RC)' },
+const ACCEPTED = [{ match: /^assets\/dice\//, reason: 'die family: 192 px at 1x and 2x (1.0 to 1.1 times, but the smallest four-dice box is 1.55), 384 px at 3x, where the smallest box is 2.06 times (RA, RC, PM)' },
   { match: /^assets\/machine\/spin-gem(-boost)?\.webp$/, reason: 'the SPIN pill (base and Boost) at 1x draws at 97 to 138 device px, where 256 px is 1.85 to 2.65 times; a 144 px copy would fit, but its media query is the ui lane\'s css/scene.css for about 6 KB (SE, not done)' },
   { match: /^assets\/machine\/logo-gem-rush\.webp$/, reason: 'the Gem Rush logo draws at 269 to 493 device px; 480 px never upscales it, and the HD route at 1280 by 800 (2x) is 1.78 times (RS)' }];
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg' };
@@ -69,7 +69,8 @@ server.listen(0, '127.0.0.1', async () => {
         } catch (e) { out.push({ src, skipped: true }); continue; }
         out.push({ src: src.replace(location.origin + '/', ''), fileW, drawnDevice: Math.round(box.width * window.devicePixelRatio), ratio: +(fileW / (box.width * window.devicePixelRatio)).toFixed(2) });
       }
-      // CSS background pictures (the art is often a background, and ::before and ::after too): the drawn width is the box, or the
+      // A pseudo-element is measured at its parent's box, so one drawn with a negative inset (the Blackjack card's ::before, inset -18 px) reads larger
+      // than it is: its ratio here is an upper bound. CSS background pictures (the art is often a background, and ::before and ::after too): the drawn width is the box, or the
       // tile's own size when background-size is a length (a repeated pattern). A pseudo-element is drawn in its element's box.
       const urlOf = (v) => { const m = /url\(["']?([^"')]+)["']?\)/.exec(v || ''); return m ? m[1] : null; };
       const seenBg = new Set();
