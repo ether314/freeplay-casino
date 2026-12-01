@@ -1,7 +1,7 @@
 // The Gem Rush big-win banner's crest (art lane, round 192, item EQ). The gold and Boost banners carry a winged crest drawn by
 // `.bw.gem-tier .bw-inner::after` (css/scene.css): its width is clamp(110px, 36vw, 170px), and its picture is the 384 px crest of
 // assets/machine/crest-gem.webp (gold) or crest-gem-boost.webp (Boost), or the 256 px copy on a 1x screen (a media rule, round 192).
-// On the Gem Rush slots and the Boost slots, at 390 by 844 at 3x, 1280 by 800 at 2x and 1280 by 800 at 1x, this opens a big-win banner the way
+// On the Gem Rush slots and the Boost slots, at 390 by 844 at 3x, 320 by 568 at 2x (round 244, item XU), 1280 by 800 at 2x and 1280 by 800 at 1x, this opens a big-win banner the way
 // js/games/slots.js does (winBanner, then the gem-tier class), and prints the crest's file, its computed box and the device width it is drawn at.
 // tools/assets/bigwin-crest-psnr.py measures each copy at those widths. It is a measurement: it prints and exits 0.
 //
@@ -26,7 +26,7 @@ server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
   for (const route of ['slots', 'slotsboost']) {
-    for (const [label, w, h, dpr] of [['390 by 844 at 3x', 390, 844, 3], ['1280 by 800 at 2x', 1280, 800, 2], ['1280 by 800 at 1x', 1280, 800, 1], ['844 by 390 at 3x', 844, 390, 3], ['568 by 320 at 1x', 568, 320, 1], ['568 by 320 at 2x', 568, 320, 2]]) {  // the short windows were added in round 198 (item GU)  // the sideways 3x was added in round 196 (item GL)
+    for (const [label, w, h, dpr] of [['390 by 844 at 3x', 390, 844, 3], ['1280 by 800 at 2x', 1280, 800, 2], ['1280 by 800 at 1x', 1280, 800, 1], ['844 by 390 at 3x', 844, 390, 3], ['320 by 568 at 2x', 320, 568, 2], ['568 by 320 at 1x', 568, 320, 1], ['568 by 320 at 2x', 568, 320, 2]]) {  // the short windows were added in round 198 (item GU)  // the sideways 3x was added in round 196 (item GL)
       const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dpr });
       const files = [];
       page.on('request', (r) => { if (/crest-gem[^/]*\.webp$/.test(r.url())) files.push(r.url().split('/').pop()); });
