@@ -1273,13 +1273,22 @@ Round two hundred and eleven (2026-12-01; usage: five-hour figure not visible; w
 - JU (DONE 2026-12-01, PASS): `return-text.cjs` (280 routes, 0 mismatches) and `name-check.cjs` (280 tiles, 0 mismatches) exit 0.
 Started now: JQ, measured first (the asset guard, in the background with one wait).
 
+Round two hundred and forty-eight (2026-12-01; usage: five-hour figure not visible; weekly figure not visible): the standing checks the lane owes between picture changes: the lobby's game list (a new game needs a new tile read by eye), and the tile check across the lobby. Codes VT, VU, VV, VW, VX (checked unused). Items:
+- VT (DONE 2026-12-01, PASS): the newest-game tiles, as the standing check: `git diff d316684d HEAD -- js/main.js` adds no `{ id: '` line, so no game was added to the lobby since the last tile pass (d316684d), and there is no new tile to read. The lobby holds 273 game ids, the same as then.
+- VU (DONE 2026-12-01, PASS): `tools/playtest/tile-art.cjs --width=390`: 0 findings on 280 tiles.
+- VV (DECIDED 2026-12-01, no change): VT and VU find nothing to fix, so no tile or picture changes.
+- VW (Check): the totals in one line each, and `check-all.cjs` only if a guarded file changed (none should in this round).
+- VX (Check): the lane's next scheduled standing run: the whole-lobby smoke test and the layout audit are due again after the next picture or reel change, and the notes say which.
+Started now: VX, measured last. The lane's standing checks are current; the next round starts when a picture, a reel or a lobby change ships.
+
 Round two hundred and forty-seven (2026-12-01; usage: five-hour figure not visible; weekly figure not visible): round 246's checks pass. The last picture the lane has not read by eye at the size it draws is the reel glass, a 480 px overlay drawn at about 1464 device px on the 2x desktop (three times its file). Its glare reads as soft light by design, but the thin scratches look soft at that scale. Codes VO, VP, VQ, VR, VS (checked unused). Items:
 - VO (DONE 2026-12-01, a finding): the Gem Rush reels at 1280 by 800 and 2x, read by eye (`glass-gemrush-1280x800-2x.png`, scratchpad): the symbols are crisp, and the glare bands read as soft light, which is what the glass is for. The thin scratches look slightly soft at this scale, because the 480 px overlay is drawn at about three times its file. (The item's wording was: the reel glass at 1280 by 800 and 2x, read by eye.)
 - VP (DECIDED 2026-12-01, the owner's option in REVIEW.md): the 1024 px glass (round 237, YG) reads 47.4 dB in alpha against the 480 px glass and costs 10.13 KB more at quality 85, which is just over the 10 KB limit, so nothing is served; the scratches' softness goes to REVIEW.md with that figure. (The item's wording was: the 1024 px glass against the 480 px glass, and the owner's byte decision.)
 - VQ (Measure, merged into VO): the scratches' width at this scale is not measured with the edge metric, which does not measure scratches (round 240's YX); the by-eye read stands.
 - VR (DONE 2026-12-01, PASS): the open owner items in `REVIEW.md` for the Gem Rush copies (the frames, the plaque, the stage and the glass) are current with the figures in these notes.
-- VS (Check): the totals in one line each, and `check-all.cjs` only if a guarded file changed (none should in this round).
-Started now: VS, measured first (the totals of rounds 246 and 247, read from the notes).
+- VS (DONE 2026-12-01, PASS; the totals): VO, the glass soft at its three times scale; VP, the owner's option in REVIEW.md; VQ, merged into VO; VR, the REVIEW items are current. No picture or guarded file changed in round 247, so `check-all.cjs` was not run. (The item's wording was: the totals in one line each, and `check-all.cjs` only if a guarded file changed.)
+
+Round two hundred and forty-seven is closed: the reel glass is the last picture read by eye at its drawn size, its scratches are soft by a few pixels at three times its file, and the 1024 px option is in REVIEW.md. Round two hundred and forty-eight is written above round two hundred and forty-seven.
 
 Round two hundred and forty-six (2026-12-01; usage: five-hour figure not visible; weekly figure not visible): the games lane's reel chooser (round 241, `js/games/slots.js`) and the frames (rounds 235 and 236) changed the reel routes after the last whole-lobby smoke test (round 229, `UA`'s successor). This round runs the whole-lobby smoke test again, the standing check that every route still loads and shows no page error, and records it. Codes VJ, VK, VL, VM, VN (checked unused). Items:
 - VJ (DONE 2026-12-01, PASS): `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` in the background (one wait): exit 0, and 281 routes report no errors (`vj-smoke.log`, scratchpad). (The item's wording was: the whole-lobby smoke test in the background, with one wait for its exit, exit 0, with the count of routes reporting no errors recorded here.)
