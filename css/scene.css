@@ -268,7 +268,7 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 
 .machine-gem-rush .frame { padding: 0; background: none; border: 24px solid transparent; border-image: url('../assets/machine/gemrush-frame.webp') 98 / 24px stretch; }
 
-.stage.machine-gem-rush.boost .frame { border-image: url('../assets/machine/gemrush-frame-boost.webp') 60 / 24px stretch; }
+.stage.machine-gem-rush.boost .frame { border-image: url('../assets/machine/gemrush-frame-boost.webp') 98 / 24px stretch; }
 /* the title plaque: the Blender-rendered gold plate with four gem bezels (tools/assets/gemrush-plaque.py), also a 9-slice. The dark
    well fills the padding box, inside the ring, so no gradient shows through over the frame. */
 .machine-gem-rush .plaque { padding: 0 26px; background: none; border: 18px solid transparent; border-image: url('../assets/machine/gemrush-plaque.webp') 57 / 18px stretch; }
