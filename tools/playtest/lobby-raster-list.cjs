@@ -21,6 +21,8 @@ const SCREENS = process.env.SCREENS === 'land'
   ? [['568 by 320 at 2x', 568, 320, 2]]
   : process.env.SCREENS === 'wide2x'
   ? [['1920 by 1080 at 2x', 1920, 1080, 2], ['2560 by 1440 at 2x', 2560, 1440, 2]]
+  : process.env.SCREENS === 'wide1x'
+  ? [['1920 by 1080 at 1x', 1920, 1080, 1], ['2560 by 1440 at 1x', 2560, 1440, 1]]
   : [['390 by 844 at 3x', 390, 844, 3], ['1280 by 800 at 1x', 1280, 800, 1], ['1280 by 800 at 2x', 1280, 800, 2]];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2' };
 
