@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby's 3D hero coin reads as gold, and the ruby sparkles
+
+- **The change**: the hero's studio has a soft-box behind and above the gems (`js/hero3d.js`). A gem's table reflects what is behind it, and the studio had only panels in front, so the coin's top and the ruby's facets had nothing to catch.
+- **The effect**: at 390 by 844 and 2x and at 1280 by 800 and 2x, with WebGL on, the coin's top reads as clear gold with a visible ₿ face, and the ruby's facets sparkle. The diamond's top still reads as a pale dome; that is open.
+- **Checked**: `node tools/ui/audit.cjs contrast --ids lobby` is clean at 390 and 1280 px. `node tools/ui/audit.cjs --ids lobby` is clean.
+- **Not checked**: the other lobby tiles that show the coin, and the hero on a device without WebGL (the flat hero does not use this studio).
+
 ## Art lane: the lobby's 3D diamond has a brilliant cut with 16 facets
 
 - **The change**: the diamond in the lobby's 3D hero has 16 sides in its brilliant cut, not 8 (`tools/assets/gem.py`; `assets/3d/gem-diamond.glb` is regenerated, 8.4 KB, from 7.3 KB). The other gems keep 8.

@@ -35,6 +35,7 @@ function heroEnvironment(THREE, renderer) {
   panel(5, 8, 0xffe7b8, 4, [-9, 1, 4]);      // warm fill, left
   panel(5, 8, 0xfff0d0, 3, [9, 1, 2]);       // warm fill, right
   panel(14, 3, 0xffd890, 1.6, [0, -7, 5]);   // warm floor bounce
+  panel(10, 4, 0xfff4dc, 6, [0, 7, -6]);    // a soft-box behind and above the gems: the table reflects it, so the top catches a highlight (art lane, round 251, KS trial)
   const pmrem = new THREE.PMREMGenerator(renderer);
   const texture = pmrem.fromScene(scene, 0.04).texture;
   pmrem.dispose();
