@@ -9,7 +9,7 @@
 //   node tools/ui/audit.cjs --quick               lobby and dialogs only
 //   node tools/ui/audit.cjs check --control --ids penalty   a red child placed 7px past the gutter must be flagged on each screen (exit 0 only if it is)
 //   node tools/ui/audit.cjs --report FILE         also write the report to FILE and end it with "DONE exit=N" (for background runs)
-//   node tools/ui/audit.cjs contrast --report FILE  text under WCAG AA on the pixels behind it, at 390 and 1280 px (about 3 min)
+//   node tools/ui/audit.cjs contrast --report FILE  text under WCAG AA on the pixels behind it, at 390 and 1280 px (about 3 min); --widths 320 checks other widths (viewport 844 px tall under 700 px wide)
 //   node tools/ui/audit.cjs keyboard --report FILE  every control reached with Tab, each with a focus style (about 2 min)
 //   node tools/ui/audit.cjs all --report FILE       check, contrast and keyboard in turn (about eight minutes; run it in the background)
 //   node tools/ui/audit.cjs list                  every game route id, in lobby order
