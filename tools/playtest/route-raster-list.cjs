@@ -32,6 +32,8 @@ const SCREENS = process.env.SCREENS === '2x'
   ? [['1366 by 768 at 1x', 1366, 768, 1], ['1024 by 768 at 1x', 1024, 768, 1]]
   : process.env.SCREENS === 'phone3x'
   ? [['412 by 915 at 3x', 412, 915, 3], ['430 by 932 at 3x', 430, 932, 3]]
+  : process.env.SCREENS === 'small'
+  ? [['360 by 740 at 3x', 360, 740, 3], ['375 by 667 at 2x', 375, 667, 2]]
   : [['390 by 844 at 3x', 390, 844, 3], ['1280 by 800 at 1x', 1280, 800, 1]];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2' };
 
