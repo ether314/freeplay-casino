@@ -6,9 +6,9 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 ## Art lane: the lobby's symbols take smaller copies on 320-pixel 2x phones
 
 - **The change**: on a phone 320 CSS pixels wide at 2x, the lobby's symbols take the 192-pixel copy, not the 288-pixel one. The symbols draw about 190 device pixels there, so the 288-pixel copy was 1.5 times what they need. `js/lobby.js` (`sym3()`) now lists a 192-pixel candidate for every symbol, and the four sharp symbols use width candidates, so their `sizes` applies too. The hero's fallback gems keep their 130-pixel sizes.
-- **The effect**: about 98 KB less per lobby load on a 320 by 568 phone at 2x, from the file sizes (the lazy symbols load as the lobby scrolls). The 360-pixel and wider 2x phones, the 1x screens and the 3x screens take the same copies as before.
+- **The effect**: about 58 KB less per lobby load on a 320 by 568 phone at 2x with WebGL, from the file sizes: crown, coin, diamond and seven draw 190 to 194 device pixels there, and their lazy copies load as the lobby scrolls. Without WebGL the saving is lost: the hero's fallback gems load the 288-pixel copies of the same four sprites first, and the tiles reuse them. The 360-pixel and wider 2x phones, the 1x screens and the 3x screens take the same copies as before.
 - **Checked**: `tools/playtest/lobby-raster-list.cjs` with `SCREENS=narrow2x` draws the 192-pixel copies at 189.4 to 194 device pixels (0.99 to 1.0 times). `node tools/ui/audit.cjs --ids lobby` is clean. The whole-lobby smoke test exits 0 with 281 routes and no errors.
-- **Not checked**: the 192-pixel copies on a real 320 pixel phone. The flat hero gems on a device without WebGL keep the 288-pixel copy until round 249's item JG8 measures them.
+- **Not checked**: the 192-pixel copies on a real 320 pixel phone. On a device without WebGL the flat hero gems are unchanged and keep the 288-pixel copies (round 249, JG8).
 
 ## Art lane: the reel symbols are sharper on the narrowest 2x phones
 
