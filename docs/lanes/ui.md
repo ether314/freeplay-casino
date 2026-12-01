@@ -7460,6 +7460,8 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-01: Laps backlog 926 item 3 done: full `audit all` (`all1326`) exit 0; `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`, no findings. Next full run: laps 929.
+- 2026-12-01: Laps backlog 926 item 2 done: 1280 px lap from `sixsymbols` (six screens, `sixsymbolsboost` to `overunderboost`) read; `audit centre` clean, exit 0; `audit gap` skipped (no css/js/index.html change since `a48ed3c3`); no change. Cursor: `overunderboost`.
 - 2026-12-01: Laps backlog 926 item 1 done: 390 px lap from `lucky5` (six first screens, `tripleboost` to `sixsymbols`) read; `check --ids` clean, exit 0; no change. Cursor: `sixsymbols`.
 - 2026-12-01: Laps backlog 925 item 2 done: 1280 px lap from `fivecard` (six screens, `fivecardboost` to `lucky5`) read; `audit centre` clean, exit 0; `audit gap` skipped (no css/js/index.html change since `a48ed3c3`); no change. Cursor: `lucky5`.
 - 2026-12-01: Laps backlog 925 item 1 done: 390 px lap from `marbles` (six first screens, `lottery` to `fivecard`) read; `check --ids` clean, exit 0; no change. Cursor: `fivecard`.
