@@ -13,7 +13,7 @@ deeper than the band keep the render's colour. The alpha is not changed.
 The depth is the distance from the frame's outside, found by growing the transparent area that touches the image border (numpy only:
 scipy is not installed here). The window cut-out inside the frame is not outside, so its edge keeps the render's colour.
 
-Usage: python3 tools/assets/gemrush-frame-polish.py IN.png OUT.png     (run from the repo root; needs Pillow and numpy)
+Usage: python3 tools/assets/gemrush-frame-polish.py [--profile frame|plaque] IN.png OUT.png     (run from the repo root; needs Pillow and numpy)
 """
 import os
 import sys
@@ -21,16 +21,32 @@ import sys
 import numpy as np
 from PIL import Image
 
-REF = 624  # the frame's size in its 624 px PNG, the reference for the palette's rows
-# (depth in 624 px rows, colour): the rows of gemrush-frame.png, read at column 312 from the top edge (round 234, EA)
-PALETTE = [
-    (0.0, (130, 68, 19)),   # the anti-aliased first row
-    (1.0, (120, 50, 0)),
-    (2.0, (114, 5, 0)),
-    (3.0, (128, 0, 0)),
-    (4.0, (255, 150, 13)),  # the gold row that follows the dark red; the render's own colour is past this depth
-]
-BAND = 5.0  # rows (624 px) the palette covers, the gold row at depth 4 included; deeper pixels keep the render's colour
+# Profiles: the reference size of each picture's PNG, its palette (depth in rows of that size, colour) and the band the palette covers.
+# frame: gemrush-frame.png (624 px), its rows read at column 312 from the top edge (round 234, EA).
+# plaque: gemrush-plaque.png (480 px), its rows read at column 240 from the top edge (round 235, MN): three dark red rows, then the bright row.
+PROFILES = {
+    "frame": {
+        "ref": 624,
+        "band": 5.0,
+        "palette": [
+            (0.0, (130, 68, 19)),   # the anti-aliased first row
+            (1.0, (120, 50, 0)),
+            (2.0, (114, 5, 0)),
+            (3.0, (128, 0, 0)),
+            (4.0, (255, 150, 13)),  # the gold row that follows the dark red; the render's own colour is past this depth
+        ],
+    },
+    "plaque": {
+        "ref": 480,
+        "band": 4.0,
+        "palette": [
+            (0.0, (102, 0, 0)),
+            (1.0, (98, 0, 0)),
+            (2.0, (108, 0, 0)),
+            (3.0, (255, 255, 23)),  # the bright row that follows the dark red
+        ],
+    },
+}
 
 
 def erode(mask):
@@ -78,33 +94,39 @@ def depth_px(alpha, limit):
     return depth
 
 
-def polish(im):
+def polish(im, profile="frame"):
+    prof = PROFILES[profile]
+    palette, band, ref = prof["palette"], prof["band"], prof["ref"]
     rgba = np.asarray(im.convert("RGBA")).astype(float)
     alpha = rgba[..., 3] > 127
-    scale = max(im.size) / REF
-    limit = int(np.ceil(BAND * scale)) + 1
+    scale = max(im.size) / ref
+    limit = int(np.ceil(band * scale)) + 1
     d_px = depth_px(alpha, limit)        # 1 on the outer edge, 0 where the band does not reach
-    d_rows = np.where(d_px > 0, d_px, 1e9) / scale  # the same depth in 624 px rows; unreached pixels are far beyond the band
+    d_rows = np.where(d_px > 0, d_px, 1e9) / scale  # the same depth in the profile's rows; unreached pixels are far beyond the band
     out = rgba.copy()
-    for (r0, col), (r1, _) in zip(PALETTE[:-1], PALETTE[1:]):
-        band = alpha & (d_rows >= r0) & (d_rows < r1) & (d_rows < BAND)
-        out[band, :3] = col
-    last_col = PALETTE[-1][1]
-    band = alpha & (d_rows >= PALETTE[-1][0]) & (d_rows < BAND)
-    out[band, :3] = last_col
+    for (r0, col), (r1, _) in zip(palette[:-1], palette[1:]):
+        band_mask = alpha & (d_rows >= r0) & (d_rows < r1) & (d_rows < band)
+        out[band_mask, :3] = col
+    last_col = palette[-1][1]
+    band_mask = alpha & (d_rows >= palette[-1][0]) & (d_rows < band)
+    out[band_mask, :3] = last_col
     out[..., 3] = rgba[..., 3]
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA")
 
 
 def main(argv):
-    if len(argv) != 2:
-        print(__doc__.strip().splitlines()[-1])
+    profile = "frame"
+    if argv[:1] == ["--profile"] and len(argv) >= 2:
+        profile, argv = argv[1], argv[2:]
+    if len(argv) != 2 or profile not in PROFILES:
+        print("usage: gemrush-frame-polish.py [--profile frame|plaque] IN.png OUT.png")
         return 2
     src, dst = argv
     im = Image.open(src)
-    polished = polish(im)
+    polished = polish(im, profile)
     polished.save(dst)
-    print(f"wrote {os.path.normpath(dst)} ({polished.size[0]} by {polished.size[1]}): the outer {BAND:g} rows of the 624 px frame recoloured")
+    prof = PROFILES[profile]
+    print(f"wrote {os.path.normpath(dst)} ({polished.size[0]} by {polished.size[1]}): the outer {prof['band']:g} rows of the {prof['ref']} px {profile} recoloured")
     return 0
 
 
