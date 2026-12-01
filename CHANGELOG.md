@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby's 3D hero coin is larger on phones
+
+- **The change**: on a phone the 3D hero's canvas is 56 percent by 60 percent of the card, placed at the top right (`css/scene.css`, the `.hero-3d` rule at the 420-pixel container). It was 40 by 34 percent, a 142 by 81 pixel strip where the coin sat on the card's top edge.
+- **The effect**: at 390 by 844 and 2x with WebGL on, the coin is larger and reads as a coin, and the title stays legible.
+- **Checked**: `node tools/ui/audit.cjs --ids lobby` is clean. `node tools/ui/audit.cjs contrast --ids lobby` is clean at 390 and 1280 pixels. Read by eye at 390 and 320 by 568 at 2x.
+- **Not checked**: the tablet width where the 40 percent column applies (KL), and the diamond, which still reads as a pale blob at this size (KI).
+
 ## Art lane: the lobby's symbols take smaller copies on 320-pixel 2x phones
 
 - **The change**: on a phone 320 CSS pixels wide at 2x, the lobby's symbols take the 192-pixel copy, not the 288-pixel one. The symbols draw about 190 device pixels there, so the 288-pixel copy was 1.5 times what they need. `js/lobby.js` (`sym3()`) now lists a 192-pixel candidate for every symbol, and the four sharp symbols use width candidates, so their `sizes` applies too. The hero's fallback gems keep their 130-pixel sizes.
