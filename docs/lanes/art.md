@@ -1274,12 +1274,12 @@ Round two hundred and eleven (2026-12-01; usage: five-hour figure not visible; w
 Started now: JQ, measured first (the asset guard, in the background with one wait).
 
 Round two hundred and sixteen (2026-12-01; usage: five-hour figure not visible; weekly figure not visible): round 215's screenshots pass by eye, including the Blackjack card at 3x, whose 0.81 ratio was decided on PSNR, and the lobby's die at 2x. This round finishes the by-eye checks of the changes still measured only: the Hold and Win coin at 2x sideways, the logo at 1x on a narrow window, the Vault Rush coins on a 360 px phone at 3x, and the reel's symbols on the 1x desktop at 1920 px. Codes LW, LX, LY, MF, MG (the next unused two-letter codes). Items:
-- LW (Visual): the Hold and Win coins at 844 by 390 at 2x (the 256 px face at 0.97 to 1.08 times, the sideways 2x): read the coin face and its value. Check: the face is sharp and the value fits.
+- LW (DONE 2026-12-01, PASS by eye, no change): the Hold and Win coins at 844 by 390 at 2x, forced (`lw-holdwin-844x390-2x.png`, the coin wrap only): the ₿50.00, ₿25.00 and ₿2.50 faces read crisp, and each value sits inside its coin. The header bar over the top row is the sticky page header in the element capture, not an art fault.
 - LX (Visual): the Gem Rush logo at 568 by 320 at 1x (the 320 px copy at 1.86 times, bytes only): read the logo's letters. Check: the letters are sharp at 172 px.
 - LY (Visual): the Hold and Win coins at 360 by 740 at 3x (the 144 px face at 1.12 times, round 203's decision): read the coin face and its value. Check: sharp, and the value fits.
 - MF (Visual): the reel's symbols at 1920 by 1080 at 1x (the 192 px copies at 1.31 times, the 146 px band): read the symbols' edges. Check: sharp.
 - MG (Visual): the lobby's Gem Rush card at 390 by 844 at 3x (the crest's 3x copy, 256 px at 1.01 times): read the crest. Check: its wings and gem read sharp at the phone's card width.
-Started now: LW, measured first (a screenshot, read by eye).
+Started now: LX, measured first (a screenshot, read by eye).
 
 Round two hundred and fourteen (2026-12-01; usage: five-hour figure not visible; weekly figure not visible): round 213's screenshots pass by eye (the banner crest, the 2x lobby crest, Chuck-a-Luck's 128 px faces, the Gem Rush HD paytable and the narrow-phone coin). This round checks the rest by eye: the places where a source limit was decided on the numbers alone. Codes LC, LD, LO, LP, LQ (the next unused two-letter codes). Items:
 - LC (DONE 2026-12-01, PASS by eye, no change): the Hold and Win board at 1280 by 800 at 1x, forced (`lc-holdwin-1280x800-1x.png`): the coins read crisply with their values (₿10.00, ₿5.00, ₿2.50) inside each coin.
