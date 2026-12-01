@@ -39,7 +39,9 @@ export const spriteIcon = (base, alt) => {
   const css = window.matchMedia('(max-width: 480px)').matches ? 52 : 68;
   // 192 px serves up to 210 device px (0.9 times at 213): a sideways 3x icon draws 204 device px, where the 192 px copy is 0.94 times and the
   // 288 px set (288 KiB) was over the paytable's 200 KiB budget (art lane, round 197, item GP)
-  const size = css * (window.devicePixelRatio || 1) > 210 ? 288 : 192;
+  // round 209, item IU: below 140 device px the 144 px copy serves (2.1 times at a 1x desktop's 68 px, bytes only, against 2.8 times for 192; 1.06 times at 2x on a short window)
+  const dev = css * (window.devicePixelRatio || 1);
+  const size = dev > 210 ? 288 : dev > 140 ? 192 : 144;
   return h('img', { class: 'pt-sprite', src: `${base}-${size}.webp`, alt, draggable: 'false' });
 };
 const paytableIcon = (name, sprites) =>
