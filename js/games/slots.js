@@ -98,12 +98,16 @@ const spriteImg = (file, alt, sym) => {
   const SHORT = '(min-width: 500px) and (max-width: 600px) and (max-height: 500px) 90px';
   const PHONE_1X = '(max-resolution: 1.49dppx) and (max-width: 600px) 130px';
   const PHONE_2X = '(max-resolution: 2.49dppx) and (max-width: 600px) 72px';
+  // round 241, item XG (art lane): a 320 CSS px phone at 2x draws the symbols at 43.75 px (87.5 device px), so the 144 px copy was 1.65 times
+  // that. The 96 px copies (tools/assets/symbol-96.py, lossless, 39.5 to 44.7 dB at 88 px) read 1.09 times there. This band comes before the
+  // 2x phone band, so the narrow 2x phones take the 96 px copy and wider 2x phones keep the 144 px copy.
+  const NARROW_2X = '(min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 360px) 44px';
   const sizes = SHARP_AT_1X.has(file)
-    ? `(max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${PHONE_2X}, (min-width: 500px) and (max-resolution: 1.49dppx) 190px, ${bands}`
-    : `${SHORT}, ${PHONE_1X}, ${PHONE_2X}, ${bands}`;
+    ? `(max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, (max-resolution: 1.49dppx) and (min-width: 601px) and (max-width: 900px) and (min-height: 501px) 125px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${PHONE_2X}, (min-width: 500px) and (max-resolution: 1.49dppx) 190px, ${bands}`
+    : `${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${PHONE_2X}, ${bands}`;
   const srcset = SHARP_AT_1X.has(file)
-    ? `${base}-128.webp 128w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`
-    : `${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`;
+    ? `${base}-96.webp 96w, ${base}-128.webp 128w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`
+    : `${base}-96.webp 96w, ${base}-144.webp 144w, ${base}-192.webp 192w, ${base}-288.webp 288w, ${base}.webp 384w`;
   return h('img', { src: `${base}-288.webp`, srcset, sizes, alt, draggable: 'false', 'data-sym': sym });
 };
 
