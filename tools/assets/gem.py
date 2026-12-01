@@ -25,7 +25,7 @@ def brilliant_profile():
 
 me = bpy.data.meshes.new("Gem")
 bm = bmesh.new()
-sides = 8
+sides = 16 if name == "diamond" else 8  # the diamond has twice the facets, so its brilliant cut reads at the hero's size (art lane, round 251, KO)
 rings = []
 for radius, height in brilliant_profile():
     ring = []

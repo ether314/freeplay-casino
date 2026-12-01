@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby's 3D diamond has a brilliant cut with 16 facets
+
+- **The change**: the diamond in the lobby's 3D hero has 16 sides in its brilliant cut, not 8 (`tools/assets/gem.py`; `assets/3d/gem-diamond.glb` is regenerated, 8.4 KB, from 7.3 KB). The other gems keep 8.
+- **The effect**: the diamond's outline and facet lines show at 390 by 844 and 2x, and the desktop diamond has a faceted rim. The coin is unchanged.
+- **Checked**: read by eye at 390 by 844 and 2x, and at 1280 by 800 and 2x, with WebGL on. `node tools/ui/audit.cjs --ids lobby` is clean.
+- **Not checked**: the diamond seen from its table, which still reads as a pale dome in one frame at 390 (KP). Its material is unchanged.
+
 ## Art lane: the lobby's 3D hero coin is larger on phones
 
 - **The change**: on a phone the 3D hero's canvas is 56 percent by 60 percent of the card, placed at the top right (`css/scene.css`, the `.hero-3d` rule at the 420-pixel container). It was 40 by 34 percent, a 142 by 81 pixel strip where the coin sat on the card's top edge.
