@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush cabinet frame is drawn from a 1024-pixel picture, with a smooth corner
+
+- **The change**: the reel frame's picture is 1024 pixels (was 624), and its 9-slice border is 98 pixels (was 60), so the corner keeps its size. The outline is spaced by arc length, which removes the faceted outer corner, and the dark red edge that the GIMP polish gave the old picture is kept. The picture is 38.3 KB, a little under the 39.2 KB it replaces. The Boost frame is unchanged.
+- **The effect**: on a 3x phone the frame draws about 998 pixels wide. The old 624-pixel picture was drawn 1.6 times larger, which made its gold edges soft. The new one is drawn at about its own size.
+- **Checked**: the new picture's outline matches the old frame's outline at 42.8 dB (the alpha, at 624 pixels). At quality 85 it reads 39.9 dB at 998 pixels against its own render. The lower corners of the reel frame at 390 by 844 and 3x read smooth, with the border in place.
+- **Not checked**: the frame at 1280 by 800 and 1x, and on a real phone.
+
 ## Art lane: the Hold and Win coins are sharper on 2x windows wider than 1024 pixels
 
 - **The change**: on a 2x window 481 pixels wide or more, the Hold and Win coins take the 256-pixel face (quality 84, 9.1 KB) at every width. Before, a 2x window wider than 1024 pixels took the 192-pixel face, which is smaller than the coin there. The 256-pixel face is also 2.4 KB smaller than before, from a lower quality that still holds the bar.
