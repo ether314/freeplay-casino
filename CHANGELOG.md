@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the lobby's symbols take smaller copies on 320-pixel 2x phones
+
+- **The change**: on a phone 320 CSS pixels wide at 2x, the lobby's symbols take the 192-pixel copy, not the 288-pixel one. The symbols draw about 190 device pixels there, so the 288-pixel copy was 1.5 times what they need. `js/lobby.js` (`sym3()`) now lists a 192-pixel candidate for every symbol, and the four sharp symbols use width candidates, so their `sizes` applies too. The hero's fallback gems keep their 130-pixel sizes.
+- **The effect**: about 98 KB less per lobby load on a 320 by 568 phone at 2x, from the file sizes (the lazy symbols load as the lobby scrolls). The 360-pixel and wider 2x phones, the 1x screens and the 3x screens take the same copies as before.
+- **Checked**: `tools/playtest/lobby-raster-list.cjs` with `SCREENS=narrow2x` draws the 192-pixel copies at 189.4 to 194 device pixels (0.99 to 1.0 times). `node tools/ui/audit.cjs --ids lobby` is clean. The whole-lobby smoke test exits 0 with 281 routes and no errors.
+- **Not checked**: the 192-pixel copies on a real 320 pixel phone. The flat hero gems on a device without WebGL keep the 288-pixel copy until round 249's item JG8 measures them.
+
 ## Art lane: the reel symbols are sharper on the narrowest 2x phones
 
 - **The change**: the nine reel symbols have 96-pixel lossless copies, which the reel takes on a phone 360 CSS pixels wide or less at 2x, and on the 568 by 320 window at 1x. Before, those screens took the 144-pixel copies, which were 1.65 times the symbol's drawn width on the narrowest 2x phone and read 34 to 37 dB there.
