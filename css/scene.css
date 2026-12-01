@@ -138,7 +138,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 @container (max-width: 420px) {
   .hero-text { max-width: none; }
   /* up and to the right, behind the title, so the body copy stays clear */
-  .hero-3d { opacity: 0.55; width: 40%; height: 34%; top: -6%; bottom: auto; right: -5%; }
+  .hero-3d { opacity: 0.55; width: 56%; height: 60%; top: -10%; bottom: auto; right: -6%; }
 }
 
 /* sound control */
