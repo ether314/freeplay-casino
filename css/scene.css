@@ -4,11 +4,8 @@
 .stage.gem { background: url('../assets/bg-gem.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #6a2fc9 0%, #321a80 40%, #120a38 80%); }
 .stage.vault { background: url('../assets/bg-vault.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #a65a0a 0%, #4a2608 45%, #160a10 85%); }
 
-/* the felt on the card and table games and the roulette board: the illustrated table (assets/bg-table.svg) sits over the plain
-   cloth and under its wooden rail. The 3D blackjack table (.felt.is3d) clears its background, so it is unaffected. */
 .felt, .rt-grid { background: var(--noise), url('../assets/bg-table.svg') center / cover no-repeat padding-box, radial-gradient(ellipse at 50% 30%, #1fb07a, #0c5a40 62%, #073a2a) padding-box, linear-gradient(145deg, #7a4b22, #c8924a 25%, #4a2a10 55%, #b07a38 80%, #5a3414) border-box; }
-/* Text on the felt: the shared --muted and --gold2 are tuned for the dark violet app background and measured 2 to 4.3:1 on the green cloth (check-contrast.cjs), under the 4.5:1 that text needs, so inside
-   a felt they are lighter. Only the custom properties change, and only under .felt: the same variables elsewhere are untouched, and so is every game's own stylesheet. */
+
 .felt { --muted: #f1ecfc; --gold2: #fff0b4; }
 /* Gold buttons: app.css sets their text to #3a2000, which measured 4.17:1 against the darker end of the gradient on a tall button (Hi-Lo's Deal), under the 4.5:1 text needs.
    A slightly darker brown clears it on every gold button; the look barely changes. */
@@ -18,11 +15,9 @@ html .btn-primary { color: #2b1700; }
 .hud .label { color: #f1ecfc; }
 /* The active lobby filter chip is now the brass plate (app.css); its text is dark brown on the brass, which measures above 4.5:1 across the gradient. */
 .filter.on { background: var(--brass); }
-/* The empty-reel placeholder "—" on the single-line slots (Triple Seven, Wild Triple, Bell Bonus, Star Double, Twin Reels and their boosts): the games draw their cream reel cells with an inline `background:#fff8e6`
-   and put the shared pale --muted lavender in them, which is 2.1:1 on cream (check-contrast.cjs --all, the only failing pattern on any of the 146 routes). A deeper violet reads as a placeholder at 5:1. Matching the
-   inline style keeps this to one rule instead of an edit in seven games-lane files. */
+
 [style*="background:#fff8e6"] .muted { color: #6f5f99; }
-/* The lit reel cells of Nudge Reels, Triple Seven, Twin Reels, Bell Bonus, Star Double and Wild Triple (and their Boost screens) are cream too, with a different inline gradient, so the empty-slot dash was the page's pale lavender on cream, 1.32:1 (check-contrast.cjs --all: 34 elements on 12 routes). Same fix, a deeper violet (art lane, cross-lane change 2026-11-29). */
+
 [style*="background:radial-gradient(circle at 30% 24%,#fffdf6"] .muted { color: #5a4a7a; }
 
 /* Plinko's board and Crash's chart: illustrated backdrops (assets/bg-pegs.svg, assets/bg-crash.svg) under a light version of each
@@ -51,10 +46,7 @@ svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a
     radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.8px),
     linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.38) 46%, transparent 62%);
   background-size: 34px 34px, 27px 27px, 41px 41px, 23px 23px, 100% 100%; }
-/* Horse Race runners: a galloping horse and jockey (assets/horse-<n>.svg, from tools/assets/horses.py) in place of the numbered circle. horses.js sets each
-   horse's colour as an inline background, so the figure needs !important; the silks are baked into each SVG in the same lane order as COLOURS there.
-   The lane number stays real text, drawn on the saddlecloth. The figure is wider than the old circle: the winner stops at 92% of the lane, so its nose
-   reaches the finish strip, which is the intent. */
+
 .hr-track .hr-lane .hr-horse { width: 46px; height: 34px; top: 2px; border-radius: 0; box-shadow: none; font-size: 10px; line-height: 1; padding-top: 1px; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
 .hr-track .hr-lane:nth-child(1) .hr-horse { background: radial-gradient(circle at 50% 50%, #fff 0 9px, transparent 10px) no-repeat, url('../assets/horse-1.svg') center / 100% 100% no-repeat !important; }
 .hr-track .hr-lane:nth-child(2) .hr-horse { background: radial-gradient(circle at 50% 50%, #fff 0 9px, transparent 10px) no-repeat, url('../assets/horse-2.svg') center / 100% 100% no-repeat !important; }
@@ -199,9 +191,6 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .sound-more { padding: 6px 12px; font-size: 20px; line-height: 1; border-radius: 99px; }
 .sound-more[aria-expanded='true'] { border-color: rgba(247, 201, 72, 0.7); }
 
-/* Arcade boards (art lane): Gem Catch is a crystal cave, Stack Tower a city at dusk, Whack-a-Gem a fairground booth, Gem Pairs a velvet card table and Quick Draw a desert dusk. The stage is the board's frame, so the picture sits on .mg-stage and the play
-   field is left see-through (Gem Catch's own opaque gradient is cleared). :has() picks the stage by the field inside it; a browser without it keeps the old dark panel.
-   `.mg ...` out-ranks the plain .mg-stage rule in minigames.css whatever the load order. The start overlay is lightened at the edges so the scene shows around its text. */
 .mg:has(.gc-field) .mg-stage { background: url('../assets/bg-catch.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.st-board) .mg-stage { background: url('../assets/bg-stack.svg') center 70% / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.wg-grid) .mg-stage { background: url('../assets/bg-whack.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
@@ -214,14 +203,10 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .mg:has(.gp-grid) .mg-overlay,
 .mg:has(.qd-pad) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.96) 55%, rgba(14, 6, 28, 0.97) 100%); }
 
-/* The number grids (art lane): Mines is a rock face with ore veins showing between the tiles, Keno a marquee, Lucky Numbers a field of clovers. The backdrop replaces only the panel's flat gradient, which stays
-   as the fallback; the cells keep their own colours. Keno and Lucky Numbers have translucent cells with light text, so both pictures stay dark in the middle. The longer selectors beat the games' own sheets. */
 .mn-screen .mn-grid { background: url('../assets/bg-mines.svg') center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
 .kn-screen .kn-board { background: url('../assets/bg-keno.svg') center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
 .lottery .lt-panel { background: url('../assets/bg-lucky.svg') center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }
 
-/* Lobby tiles for the arcade games that now have scenes (art lane): each tile shows the backdrop of the game it opens, with a dark radial gradient as the fallback. The tiles are wide (about 1.7 : 1),
-   so the 3 : 2 scenes show nearly whole and the portrait canvas scenes are cropped to the band that holds their landmark (the peaks, the sun and grid). */
 .art.art-catch { background: url('../assets/bg-catch.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-stack { background: url('../assets/bg-stack.svg') center 70% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-whack { background: url('../assets/bg-whack.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
@@ -233,8 +218,6 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .art.art-keno { background: url('../assets/bg-keno.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #1f9a6a, #0a3a2c 72%); }
 .art.art-lottery { background: url('../assets/bg-lucky.svg') center 38% / cover no-repeat, radial-gradient(circle at 50% 42%, #3a2a7a, #0a0620 72%); }
 
-/* The hero without 3D (art lane): with Save-Data, a 2g connection or no WebGL the lobby keeps its sprite gems (see `.flat-hero` in js/lobby.js). At the laptop width the narrow-card rule in app.css fades them to 0.2 behind the copy,
-   which suits a stand-in for the 3D coin but leaves nothing to look at when it is all there is. Give them the column the 3D coin would have, at full brightness, and a smaller size so they stay clear of the copy (max 60% wide). */
 @container (min-width: 421px) and (max-width: 620px) {
   .hero-card.flat-hero .hero-gems { opacity: 1; width: 40%; right: 6px; }
   .hero-card.flat-hero .hero-gems .g1 { width: 96px; right: 100px; top: 22px; }
@@ -243,39 +226,29 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
   .hero-card.flat-hero .hero-gems .g4 { width: 72px; right: 108px; bottom: 8px; }
 }
 
-/* Player-favoured tiles (art lane): the 22 Boost games, `cat: 'bonus'`, whose return is over 100%, show the same picture as their base game and differ only by the BOOSTED badge. An emerald glow round the gold frame lets a scroll through the lobby pick them out. */
 .tile[data-cat='bonus'] { box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(34, 210, 131, 0.75), 0 0 34px 4px rgba(34, 210, 131, 0.5); }
 .tile[data-cat='bonus']:hover { box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(80, 240, 160, 0.9), 0 0 46px 6px rgba(34, 210, 131, 0.65); }
 
-/* The dice and coin family (art lane): 43 games draw their dice or coins and the one-line message inside `.ck-screen`, an unstyled container, so the pieces sat straight on the page. Give them the lobby tile's crimson velvet tray, in a gold-rimmed panel like the Mines and Keno boards.
-   `.game .ck-screen` out-ranks chuckaluck.css, which loads later. The message under the dice is light text on a dark part of the picture, and the small labels (HOUSE, YOU) take the lighter muted colour the felts use and the picture sits under a 38% dark scrim: on the plain velvet they measured 2.1 to 4.3:1. */
 .game .ck-screen { --muted: #f1ecfc; --gold2: #fff0b4; padding: 20px 16px 18px; border-radius: 22px; background: linear-gradient(rgba(16, 4, 12, 0.38), rgba(16, 4, 12, 0.38)), url('../assets/bg-dice.svg') center / cover no-repeat, linear-gradient(180deg, #3a1030, #1e0818); border: 2px solid rgba(247, 201, 72, 0.4); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45); }
 /* The picture's inner gold rim (bg-dice.svg) ends about 26 px above the frame's bottom edge, and the one-line message sat across it (the Dice Duel
    caption, found at 2x on 2026-11-29). The message gets its own dark plate, so the rim stops behind it and the text reads on a solid colour. */
 .game .ck-screen > .dice-message { background: rgba(16, 4, 12, 0.8); border-radius: 10px; padding: 3px 12px; }
 
-/* Gem Swap (art lane): a reef under the surface behind the gem board, and on its lobby tile. gemswap.css loads after this file and sets the board's own gradient, so `html .gw-board` (one more element
-   than the game's rule) takes the picture, and the old gradient is kept as the fallback behind it. The tile uses `.art.art-gemswap`, which beats the game's `.art-gemswap`. */
 html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }
 .art.art-gemswap { background: url('../assets/bg-swap.svg') center 60% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 
-/* Three newer games whose pieces sat on the bare page (art lane, 2026-11-23): each piece row is framed in a picture box, the way the other games' boards are. Vault Key (and its Boost, which
-   shares the `game vaultkey` root) gets the vault, Cherry Scatter (and its Boost) the gem backdrop of the slots, Longest Run (and its Boost) the velvet tray of the coin games. Each game's own
-   class on the root (`.game.vaultkey`) keeps the rules to these games; the boxes are framed in the lobby's gold. */
 .game.vaultkey .vk-cards, .game.vaultkey .vk-doors { background: url('../assets/bg-vault.svg') center / cover no-repeat, #1a0f3a; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
 .game.cherryscatter .cs-reels { background: url('../assets/bg-gem.svg') center / cover no-repeat, #1a0f3a; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
 .game.longestrun .lr-coins { background: url('../assets/bg-dice.svg') center / cover no-repeat, #2a1260; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
 /* the blank pieces' question marks are set inline (#6a648e on #2a2740, 2.6:1 over the picture): a lighter lavender that is still dim, 5:1. Any game's blank piece: Longest Run's coins, First Tail's and Coin Pattern's tiles, Walk's steps (2026-11-24) */
 .game [style*='color:#6a648e'] { color: #9d96c9 !important; }
-/* Suit Hunt, Ace or King, Top Card, Both Low, Both High and Ace Hunt (and their Boosts, which share the root class): their card spots sat on a bare page, so each spot gets the card family's green felt in a gold-framed box (art lane, 2026-11-23). */
+
 .game.suithunt .hl-slot, .game.aceorking .hl-slot, .game.topcard .hl-slot, .game.bothlow .hl-slot, .game.bothhigh .hl-slot, .game.acehunt .hl-slot { background: url('../assets/bg-table.svg') center / cover no-repeat, #1a4a2e; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 16px; }
 /* the empty card spot is a 2 px dashed outline at 13% white, which is nearly invisible on the felt: a gold dash at 55% and a faint dark fill keep the spot readable */
 .game.suithunt .hl-card.ghost, .game.aceorking .hl-card.ghost, .game.topcard .hl-card.ghost, .game.bothlow .hl-card.ghost, .game.bothhigh .hl-card.ghost, .game.acehunt .hl-card.ghost { border-color: rgba(255, 226, 138, 0.55); background: rgba(0, 0, 0, 0.14); }
-/* Star Double and its Boost (art lane, 2026-11-23): three reels on the bare page, so the reel row gets the slots' gem backdrop in a gold frame, as Cherry Scatter's window does. Scoped to the root class `game stardouble`. */
+
 .game.stardouble .sd-reels { background: url('../assets/bg-gem.svg') center / cover no-repeat, #1a0f3a; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; padding: 12px; }
 
-/* Gem Rush as a machine (art lane, 2026-11-23): the HD Blender sprites on curved drums in a gold slab. Only the base Gem Rush
-   carries `.machine-gem-rush` (slots.js), so the sins and Gem Rush Boost keep their look. */
 .machine-gem-rush .frame, .machine-gem-rush .cabinet.winning .frame { box-shadow: 0 0 0 3px #3a2200, 0 7px 0 #8a5200, 0 13px 0 #3a2200, 0 34px 54px rgba(0, 0, 0, 0.7), 0 0 60px rgba(247, 201, 72, 0.25); }
 .machine-gem-rush .cabinet.winning .frame { box-shadow: 0 0 0 3px #3a2200, 0 7px 0 #8a5200, 0 13px 0 #3a2200, 0 34px 54px rgba(0, 0, 0, 0.7), 0 0 80px rgba(255, 226, 138, 0.6); }
 /* the glass front: every reel column is a curved drum (dark at its edges, a lit band down the middle), and the top and bottom of the window fall away */
@@ -287,80 +260,76 @@ html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repe
 }
 /* the sprites stand off the drum: a soft contact shadow under each one */
 .machine-gem-rush .strip img { filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.5)); }
-/* a winning symbol glints (art lane, 2026-11-29): a gold glow and a lift in brightness, pulsing while it is on a win line. The star and the crown keep their own turns (css/motion.css); reduced motion stops it (css/motion.css, the win rule) */
+
 .machine-gem-rush .strip img.win:not([data-sym="star"]):not([data-sym="crown"]) { animation: gr-win-glint 1.1s ease-in-out infinite; }
 @keyframes gr-win-glint { 0%, 100% { filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.5)) brightness(1); } 50% { filter: drop-shadow(0 0 12px rgba(255, 226, 138, 0.95)) drop-shadow(0 7px 5px rgba(0, 0, 0, 0.5)) brightness(1.3); } }
 /* the reel gaps are grooves between drums, not gold rules */
 .machine-gem-rush .reel + .reel { border-left: 0; box-shadow: inset 2px 0 0 rgba(0, 0, 0, 0.6), inset 3px 0 0 rgba(255, 226, 138, 0.16); }
-/* the gold frame is a 3D ring rendered in Blender (tools/assets/gemrush-frame.py): a 9-slice image, so it stretches to any width
-   and keeps its rounded corners and its bulbs. The slice is the ring's thickness in the render: 60 px at the 624 px render (46 at the old 480 px one; art lane, 2026-11-24), so the frame is 1.2 device px per image px on a 3x phone (tools/playtest/machine-pixels.cjs). */
+
 .machine-gem-rush .frame { padding: 0; background: none; border: 24px solid transparent; border-image: url('../assets/machine/gemrush-frame.webp') 60 / 24px stretch; }
-/* Boost's frame is bronze (art lane, round-fifty item XA): its own picture, since a border-image takes no background blend, and a filter here would also warm the reels */
+
 .stage.machine-gem-rush.boost .frame { border-image: url('../assets/machine/gemrush-frame-boost.webp') 60 / 24px stretch; }
 /* the title plaque: the Blender-rendered gold plate with four gem bezels (tools/assets/gemrush-plaque.py), also a 9-slice. The dark
    well fills the padding box, inside the ring, so no gradient shows through over the frame. */
 .machine-gem-rush .plaque { padding: 0 26px; background: none; border: 18px solid transparent; border-image: url('../assets/machine/gemrush-plaque.webp') 57 / 18px stretch; }
 .machine-gem-rush .plaque::before { inset: 0; border-radius: 0; }
-/* Boost's plaque field is wine, not navy (art lane, round-fifty item XC): the navy is this layer's gradient in app.css, so a gradient here, with the gold ring and the gems untouched */
+
 .stage.machine-gem-rush.boost .plaque::before { background: linear-gradient(180deg, #4a1632, #220919); }
-/* Boost's title plaque ring is copper (art lane, round-sixty-six item RL): the same plate, its gold band shifted to copper (tools/assets/gemrush-boost-pieces.py); the ruby and emerald bezels keep their colour */
+
 .stage.machine-gem-rush.boost .plaque { border-image: url('../assets/machine/gemrush-plaque-boost.webp') 57 / 18px stretch; }
-/* the title: "GEM RUSH" as Blender-rendered beveled gold (tools/assets/gemrush-logo.py) is the logo's background; the text stays in the page
-   for screen readers and is transparent, so the picture is what shows */
+
 .machine-gem-rush .logo { width: 5.6em; max-width: 100%; height: auto; aspect-ratio: 1024 / 256; background: image-set(url('../assets/machine/logo-gem-rush-320.webp') 1x, url('../assets/machine/logo-gem-rush.webp') 2x, url('../assets/machine/logo-gem-rush-640.webp') 3x) center / contain no-repeat; -webkit-background-clip: border-box; background-clip: border-box; color: transparent; -webkit-text-stroke: 0; line-height: 0; overflow: visible; filter: drop-shadow(0 4px 0 rgba(60, 30, 0, 0.8)) drop-shadow(0 0 14px rgba(247, 201, 72, 0.5)); }
-/* a 3x landscape phone draws the logo about 739 device px wide: the 640 px copy measures 35.9 dB there, the 896 px copy 39.4 dB (art lane, round 194, item FR; tools/assets/logo-896.py) */
+
 @media (min-resolution: 2.5dppx) and (orientation: landscape) and (max-height: 500px) { .machine-gem-rush .logo { background-image: url('../assets/machine/logo-gem-rush-896.webp'); } }
 /* the reel window: a Blender-rendered violet velvet (tools/assets/gemrush-velvet.py) behind the symbols */
 .machine-gem-rush .reels { background: url('../assets/machine/reel-velvet.webp') center / cover, #170c42; }
 /* the reel-top light bar (2026-11-29): warm lamps along the top of the reel window, as if lit from above (tools/assets/gemrush-lightbar.py). The reels' own ::before is free: the glass is on .reels-wrap */
 .machine-gem-rush .reels { position: relative; }
 .machine-gem-rush .reels::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: url('../assets/machine/lightbar.webp') center top / 100% 100% no-repeat; z-index: 4; pointer-events: none; opacity: 0.9; }
-/* a 3x phone below 600 px draws the velvet 285 CSS px wide, so the 512 px file would be enlarged 1.67 times there: from 2.5 device pixels per CSS pixel the 768 px
-   copy is used (art lane, 2026-11-24; tools/playtest/machine-pixels.cjs: 1.11 at 3x, and a 2x phone keeps the 512 px file at 0.74 to 1.11) */
+
 @media (min-resolution: 2.5dppx) { .machine-gem-rush .reels { background-image: url('../assets/machine/reel-velvet-768.webp'); } }
-/* on a wide screen the cabinet's reel window is drawn at about 1.5x the 512 px velvet's size (at 1280 px it is 2.9x), so from 600 px the 1024 px copy is used (art lane, 2026-11-24); phones keep the 512 px file, which is only 0.9x there */
+
 @media (min-width: 600px) { .machine-gem-rush .reels { background-image: url('../assets/machine/reel-velvet-1024.webp'); } }
-/* 1x desktop screens (1 device pixel per pixel) get the 768 x 768 velvet (reel-velvet-768.webp, 57 KB, not 102 KB): the 1024 copy was drawn at 2 times its size at 1280 by 800 (art lane, round one hundred and fifty-two, item PZ) */
+
 @media (min-width: 600px) and (max-resolution: 1dppx) { .machine-gem-rush .reels { background-image: url('../assets/machine/reel-velvet-768.webp'); } }
-/* the spin button: a Blender-rendered gold pill (tools/assets/gemrush-spin.py) as its background; the label stays in CSS */
+
 .machine-gem-rush .btn-spin { background: url('../assets/machine/spin-gem.webp') center / 100% 100% no-repeat; border: 0; }
-/* on a 1x screen the button is drawn at 97 device px (a desktop) and about 138 (a tablet): the 192 px face is 42.1 and 39.9 dB at those sizes, where the 256 px face is 44.3 and 42.3 dB and 2.6 and 1.9 times them (art lane, round 189, item KQ; tools/assets/spin-192.py) */
+
 @media (max-resolution: 1.49dppx) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-192.webp'); } }
-/* the SPIN button's sheen (art lane, 2026-11-29): a soft diagonal glint that sweeps across the gold pill every few seconds while it is idle (tools/assets/gemrush-sheen.py); still under reduced motion */
+
 .machine-gem-rush .btn-spin { overflow: hidden; }
 .machine-gem-rush .btn-spin::after { content: ''; position: absolute; top: -30%; bottom: -30%; left: -45%; width: 42%; background: url('../assets/machine/spin-sheen.webp') center / 100% 100% no-repeat; transform: rotate(18deg); filter: blur(2px); mix-blend-mode: screen; opacity: 0.6; pointer-events: none; z-index: 2; animation: gr-spin-sheen 5s ease-in-out infinite; }
 @keyframes gr-spin-sheen { 0%, 55% { left: -45%; } 100% { left: 120%; } }
-/* Boost's SPIN glint is copper light, not white: the same glint tinted by tools/assets/gemrush-boost-sheen.py (art lane, round-sixty-seven item VL) */
+
 .stage.machine-gem-rush.boost .btn-spin::after { background-image: url('../assets/machine/spin-sheen-boost.webp'); }
-/* Boost's STOP is the same red as the other machines' (play.css, .btn-spin.is-stop), not the copper SPIN picture: the STOP's gradient is a whole background, so the picture rules give way to it (art lane, round-seventy-three item T73-A) */
+
 .stage.machine-gem-rush.boost .btn-spin.is-stop { background: radial-gradient(ellipse at 50% 18%, #ff9aa6 0%, #ff4d62 42%, #c42b3d 72%, #8c1226 100%); }
-/* Boost's coin shower is amber, not gold: the shower's canvas is tinted while the Boost stage is on the page (art lane, round-sixty-seven item VC). The star's teal shower is not tinted */
+
 body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rotate(-18deg) saturate(1.1); }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .btn-spin::after { display: none; } }
-/* during an auto run the SPIN sheen crosses slower (9 s, not 5 s), so the button reads calmer (art lane, round-three item F) */
+
 .stage.machine-gem-rush .cabinet.auto-on .btn-spin::after { animation-duration: 9s; }
-/* a 3x phone draws the button 903 device px wide, so from 2.5 device pixels per CSS pixel the 784 px copy is used (art lane, 2026-11-24; 1.15 at 3x, was 1.61) */
+
 @media (min-resolution: 2.5dppx) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-904.webp'); } }
-/* a landscape phone (3 device pixels per pixel, 430 px high or less) draws the SPIN at about 138 CSS px, so the 560 px copy (30 KB, not 75 KB) is 1.35 times its size there (art lane, round one hundred and fifty-six, PP) */
+
 @media (min-resolution: 2.5dppx) and (orientation: landscape) and (max-height: 500px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-560.webp'); } }
-/* Boost's SPIN is copper (art lane, round-fifty-one item YD): its own pictures, at 1x and at 2.5 dppx */
+
 .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost.webp'); }
-/* the boost face on a 1x screen: the 192 px copy is 42.6 and 40.4 dB at the 97 and 138 device px the button is drawn at, where the 256 px face is 2.6 and 1.9 times them (art lane, round 190, item KS; tools/assets/spin-boost-192.py) */
+
 @media (max-resolution: 1.49dppx) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-192.webp'); } }
-/* a 1x window under 500 px high (a small landscape window) draws the button about 466 device px wide, where the 192 px faces measure 30.7 dB; the 560 px faces measure 40.6 and 41.1 dB there (art lane, round 194, item FV) */
+
 @media (max-resolution: 1.49dppx) and (max-height: 500px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-560.webp'); } .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-560.webp'); } }
-/* a 2x tablet portrait (481 to 900 CSS px wide) draws the button about 277 device px wide: the 256 px faces measure 37.2 and 36.5 dB there, the 384 px faces 40.7 and 40.4 dB (art lane, round 192, item EP; tools/assets/spin-384.py). A 2x desktop (1024 CSS px and wider) keeps the 256 px faces */
+
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 481px) and (max-width: 900px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-384.webp'); } .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-384.webp'); } }
-/* a short 2x window (568 by 320 CSS px) zooms the stage to fill it: the button draws about 932 device px, where the 384 px faces read 0.41 times; the 904 px faces read 0.97 times there (art lane, round 197, item GO). The width cap keeps the sideways phone (844 px wide, 276 device px) on the 384 px faces */
+
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (min-width: 481px) and (max-width: 600px) and (max-height: 500px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-904.webp'); } .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-904.webp'); } }
 @media (min-resolution: 2.5dppx) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-904.webp'); } }
 @media (min-resolution: 2.5dppx) and (orientation: landscape) and (max-height: 500px) { .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-560.webp'); } }
-/* a phone at 2x (480 px wide or less) draws the SPIN about 235 CSS px wide, 470 device px: the 256 px base copy was 0.54 times that (upscaled
-   almost twice). The 560 px copy is 1.19 times it (art lane, round 181, item FJ). 2.5x and up keep their own copies above */
+
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 480px) { .machine-gem-rush .btn-spin { background-image: url('../assets/machine/spin-gem-560.webp'); } .stage.machine-gem-rush.boost .btn-spin { background-image: url('../assets/machine/spin-gem-boost-560.webp'); } }
-/* Boost's plaque shine is warm (art lane, round-fifty-five item BS): the same sweep (motion.css's gr-plaque-shine, which reduced motion stops with !important), in a warm cream in place of the base's white */
+
 .stage.machine-gem-rush.boost .plaque::after { background: linear-gradient(105deg, transparent 40%, rgba(255, 214, 184, 0.6) 50%, transparent 60%); }
-/* Boost's SPIN idle glow is copper (art lane, round-fifty-five item BR): its own keyframes, where app.css's idleglow is gold. The disabled SPIN and reduced motion stop it, as the base's do */
+
 @keyframes idleglow-boost { 0%, 100% { box-shadow: 0 7px 0 #6a3210, 0 12px 28px rgba(255, 150, 80, 0.35), inset 0 3px 0 rgba(255, 255, 255, 0.8), inset 0 -6px 12px rgba(140, 60, 20, 0.45); } 50% { box-shadow: 0 7px 0 #6a3210, 0 12px 44px rgba(255, 176, 110, 0.8), inset 0 3px 0 rgba(255, 255, 255, 0.8), inset 0 -6px 12px rgba(140, 60, 20, 0.45); } }
 .stage.machine-gem-rush.boost .btn-spin { animation: idleglow-boost 2.4s ease-in-out infinite; }
 .stage.machine-gem-rush.boost .btn-spin:disabled { animation: none; }
@@ -374,73 +343,67 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 /* the amount is gold text on a dark centre, so its gradient reads (its darkest stops are about 6:1 on this, not 1.3:1 on the bare glow) */
 /* on a big win the WIN cell shows a heap of coins at its bottom right (tools/assets/gemrush-pile.py), over the glow */
 .machine-gem-rush .cabinet.pile-l .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-80.webp') 1x, url('../assets/machine/coin-pile-140.webp') 2x, url('../assets/machine/coin-pile-166.webp') 3x) right -6% bottom -8% / 38% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; }
-/* round 199, GY: on a 2x window 600 CSS px wide or less and 500 px high or less (568 by 320) the heaps draw at 91 to 173 device px. The 2x copies read 0.8 times there and the 3x copies 0.96. The 600 px cap keeps the sideways 2x phone (844 by 390) on its own copies */
+
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 600px) and (max-height: 500px) { .machine-gem-rush .cabinet.pile-l .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-80.webp') 1x, url('../assets/machine/coin-pile-166.webp') 2x, url('../assets/machine/coin-pile-166.webp') 3x) right -6% bottom -8% / 38% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; } }
 /* the small and medium heaps (2026-11-29): a small win shows six coins, a medium one ten; the large heap above is for 100x and up (js/games/slots.js sets the class) */
 /* the Paytable's gems (2026-11-29): a soft gold halo, as the lit reels have, so the gems on the dialog match the machine (js/games/slots.js sets gem-paytable) */
 .paytable.gem-paytable img { filter: drop-shadow(0 0 5px rgba(255, 226, 138, 0.55)) drop-shadow(0 0 2px rgba(255, 240, 190, 0.45)); }
-/* Boost's Paytable gems have an amber halo (art lane, round-fifty-three item UZ): js/games/slots.js adds gem-boost to Boost's paytable body */
+
 .paytable.gem-paytable.gem-boost img { filter: drop-shadow(0 0 5px rgba(255, 160, 90, 0.6)) drop-shadow(0 0 2px rgba(255, 200, 150, 0.5)); }
 .machine-gem-rush .cabinet.pile-s .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-s-40.webp') 1x, url('../assets/machine/coin-pile-s-72.webp') 2x, url('../assets/machine/coin-pile-s-88.webp') 3x) right -6% bottom -8% / 20% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; }
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 600px) and (max-height: 500px) { .machine-gem-rush .cabinet.pile-s .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-s-40.webp') 1x, url('../assets/machine/coin-pile-s-88.webp') 2x, url('../assets/machine/coin-pile-s-88.webp') 3x) right -6% bottom -8% / 20% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; } }
-/* a 1x window under 500 px high draws a medium or small heap 68 and 46 device px, where the desktop's copies were 0.82 and 0.88 times; the 80 px copy takes over (art lane, round 197, item GN) */
+
 @media (max-resolution: 1.49dppx) and (max-height: 500px) { .machine-gem-rush .cabinet.pile-s .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-80.webp') 1x, url('../assets/machine/coin-pile-s-72.webp') 2x, url('../assets/machine/coin-pile-s-88.webp') 3x) right -6% bottom -8% / 20% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; } }
 .machine-gem-rush .cabinet.pile-m .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-m-56.webp') 1x, url('../assets/machine/coin-pile-m-112.webp') 2x, url('../assets/machine/coin-pile-m-131.webp') 3x) right -6% bottom -8% / 30% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; }
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 600px) and (max-height: 500px) { .machine-gem-rush .cabinet.pile-m .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-m-56.webp') 1x, url('../assets/machine/coin-pile-m-131.webp') 2x, url('../assets/machine/coin-pile-m-131.webp') 3x) right -6% bottom -8% / 30% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; } }
-/* a 1x window under 500 px high draws a medium or small heap 68 and 46 device px, where the desktop's copies were 0.82 and 0.88 times; the 80 px copy takes over (art lane, round 197, item GN) */
+
 @media (max-resolution: 1.49dppx) and (max-height: 500px) { .machine-gem-rush .cabinet.pile-m .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-80.webp') 1x, url('../assets/machine/coin-pile-m-112.webp') 2x, url('../assets/machine/coin-pile-m-131.webp') 3x) right -6% bottom -8% / 30% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; } }
-/* a win of stars alone shows the teal coin piles (art lane, round-forty-five OI; tools/assets/gemrush-pile-teal.py): the gold rules above with the teal picture */
+
 .machine-gem-rush .cabinet.star-win.pile-s .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-s-teal-48.webp') 1x, url('../assets/machine/coin-pile-s-teal-72.webp') 2x, url('../assets/machine/coin-pile-s-teal-88.webp') 3x) right -6% bottom -8% / 20% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; }
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 600px) and (max-height: 500px) { .machine-gem-rush .cabinet.star-win.pile-s .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-s-teal-48.webp') 1x, url('../assets/machine/coin-pile-s-teal-88.webp') 2x, url('../assets/machine/coin-pile-s-teal-88.webp') 3x) right -6% bottom -8% / 20% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; } }
 .machine-gem-rush .cabinet.star-win.pile-m .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-m-teal-72.webp') 1x, url('../assets/machine/coin-pile-m-teal-112.webp') 2x, url('../assets/machine/coin-pile-m-teal-131.webp') 3x) right -6% bottom -8% / 30% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; }
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 600px) and (max-height: 500px) { .machine-gem-rush .cabinet.star-win.pile-m .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-m-teal-72.webp') 1x, url('../assets/machine/coin-pile-m-teal-131.webp') 2x, url('../assets/machine/coin-pile-m-teal-131.webp') 3x) right -6% bottom -8% / 30% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; } }
-/* Boost's WIN heaps are copper (art lane, round-fifty-four item VA): the same three sizes as the base, with copper pictures (tools/assets/gemrush-boost-heap.py). A win of stars alone keeps its teal heap (excluded by :not(.star-win)) */
+
 .stage.machine-gem-rush.boost .cabinet.pile-l:not(.star-win) .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-boost-80.webp') 1x, url('../assets/machine/coin-pile-boost-140.webp') 2x, url('../assets/machine/coin-pile-boost-166.webp') 3x) right -6% bottom -8% / 38% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; }
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 600px) and (max-height: 500px) { .stage.machine-gem-rush.boost .cabinet.pile-l:not(.star-win) .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-boost-80.webp') 1x, url('../assets/machine/coin-pile-boost-166.webp') 2x, url('../assets/machine/coin-pile-boost-166.webp') 3x) right -6% bottom -8% / 38% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; } }
 .stage.machine-gem-rush.boost .cabinet.pile-s:not(.star-win) .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-s-boost-40.webp') 1x, url('../assets/machine/coin-pile-s-boost-72.webp') 2x, url('../assets/machine/coin-pile-s-boost-88.webp') 3x) right -6% bottom -8% / 20% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; }
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 600px) and (max-height: 500px) { .stage.machine-gem-rush.boost .cabinet.pile-s:not(.star-win) .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-s-boost-40.webp') 1x, url('../assets/machine/coin-pile-s-boost-88.webp') 2x, url('../assets/machine/coin-pile-s-boost-88.webp') 3x) right -6% bottom -8% / 20% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; } }
-/* a 1x window under 500 px high draws a medium or small heap 68 and 46 device px, where the desktop's copies were 0.82 and 0.88 times; the 80 px copy takes over (art lane, round 197, item GN) */
+
 @media (max-resolution: 1.49dppx) and (max-height: 500px) { .stage.machine-gem-rush.boost .cabinet.pile-s:not(.star-win) .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-boost-80.webp') 1x, url('../assets/machine/coin-pile-s-boost-72.webp') 2x, url('../assets/machine/coin-pile-s-boost-88.webp') 3x) right -6% bottom -8% / 20% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; } }
 .stage.machine-gem-rush.boost .cabinet.pile-m:not(.star-win) .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-m-boost-56.webp') 1x, url('../assets/machine/coin-pile-m-boost-112.webp') 2x, url('../assets/machine/coin-pile-m-boost-131.webp') 3x) right -6% bottom -8% / 30% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; }
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) and (max-width: 600px) and (max-height: 500px) { .stage.machine-gem-rush.boost .cabinet.pile-m:not(.star-win) .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-m-boost-56.webp') 1x, url('../assets/machine/coin-pile-m-boost-131.webp') 2x, url('../assets/machine/coin-pile-m-boost-131.webp') 3x) right -6% bottom -8% / 30% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; } }
-/* a 1x window under 500 px high draws a medium or small heap 68 and 46 device px, where the desktop's copies were 0.82 and 0.88 times; the 80 px copy takes over (art lane, round 197, item GN) */
+
 @media (max-resolution: 1.49dppx) and (max-height: 500px) { .stage.machine-gem-rush.boost .cabinet.pile-m:not(.star-win) .hud-cell.win { background: radial-gradient(ellipse 46% 52% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/coin-pile-boost-80.webp') 1x, url('../assets/machine/coin-pile-m-boost-112.webp') 2x, url('../assets/machine/coin-pile-m-boost-131.webp') 3x) right -6% bottom -8% / 30% auto no-repeat, image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; } }
 /* the stage: a Blender-rendered crystal backdrop (tools/assets/gemrush-stage.py) in place of the gradient, with the centre left dark for the cabinet */
 .stage.machine-gem-rush { background: url('../assets/machine/stage-gem.webp') center / cover no-repeat, #120a38; }
-/* the stage's crystals pulse (art lane, 2026-11-29): the same Blender backdrop, brightened, shows only at the two edges and pulses every six seconds while idle; reduced motion stops it */
+
 .stage.machine-gem-rush { isolation: isolate; }
 .stage.machine-gem-rush::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url('../assets/machine/stage-gem.webp') center / cover no-repeat; filter: brightness(1.7) saturate(1.2); -webkit-mask-image: linear-gradient(90deg, #000 0 20%, transparent 34% 66%, #000 80%); mask-image: linear-gradient(90deg, #000 0 20%, transparent 34% 66%, #000 80%); opacity: 0; pointer-events: none; animation: gr-stage-glow 6s ease-in-out infinite; }
 @keyframes gr-stage-glow { 0%, 100% { opacity: 0; } 50% { opacity: 0.55; } }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush::before { animation: none; opacity: 0; } }
 /* phone widths: the tall crystal backdrop (tools/assets/gemrush-stage.py, portrait) so the crystals still frame the cabinet */
-/* Desktop screens at 2 device pixels per pixel get the 2560 x 1600 backdrop (stage-gem-2x.webp, rendered by tools/assets/gemrush-stage.py hd); 1x screens keep the 1280 x 800 one (art lane, round-ninety-three item T93-A) */
+
 @media (min-width: 601px) and (min-resolution: 2dppx) { .stage.machine-gem-rush { background-image: url('../assets/machine/stage-gem-2x.webp'); } .stage.machine-gem-rush::before { background-image: url('../assets/machine/stage-gem-2x.webp'); } }
-/* Tablets at 2 device pixels per pixel (601 to 920 px wide) get the 1536 x 960 copy (stage-gem-tablet.webp, quality 85): the 2560 x 1600 copy drew at 1.5 to 2.3 times its size there (art lane, round one hundred and forty-seven, item SJ) */
+
 @media (min-width: 601px) and (max-width: 920px) and (min-resolution: 2dppx) { .stage.machine-gem-rush { background-image: url('../assets/machine/stage-gem-tablet.webp'); } .stage.machine-gem-rush::before { background-image: url('../assets/machine/stage-gem-tablet.webp'); } }
-/* The same band on 1x tablets (1 device pixel per pixel or less) gets the 768 x 480 copy (stage-gem-tablet-1x.webp, quality 90): the 1280 x 800 copy drew at 1.5 to 2.3 times its size there (art lane, round one hundred and forty-eight, item TC) */
+
 @media (min-width: 601px) and (max-width: 920px) and (max-resolution: 1dppx) { .stage.machine-gem-rush { background-image: url('../assets/machine/stage-gem-tablet-1x.webp'); } .stage.machine-gem-rush::before { background-image: url('../assets/machine/stage-gem-tablet-1x.webp'); } }
-/* On a short desktop screen the machine is zoomed so its SPIN and TOTAL BET row are in view without a scroll, and the reels clear the sticky top bar: 0.7 up to 800 px high, 0.8 from 801 to 900 px (art lane, round one hundred item T100-A; REVIEW.md, 1280 x 800). The rejected steps: 1 (the SPIN sits at 938 px), 0.85 (816 px on the flat machine at 800 px high), 0.8 for the 800 px step (the 3D SPIN ends at 825 px), 0.75 (it fits 1280 x 800 but not 1366 x 768, where the 3D SPIN ends at 781 px) */
+
 @media (min-width: 901px) and (max-height: 800px) { .stage.machine-gem-rush { zoom: 0.7; } }
 @media (min-width: 901px) and (min-height: 801px) and (max-height: 900px) { .stage.machine-gem-rush { zoom: 0.8; } }
-/* A window 740 px high or less (art lane, round one hundred and twenty-four, item YE): the 3D machines' SPIN ends at 737 px at 0.7, so 720 px high cut it by 17 px.
-   0.65 puts it at 693 px. The flat machine's SPIN was already in view at 0.7, and it is smaller by the same share here too (stated cost). */
+
 @media (min-width: 901px) and (max-height: 740px) { .stage.machine-gem-rush { zoom: 0.65; } }
-/* the zoomed labels of the Gem Rush machines (art lane, round one hundred and twenty-eight, item AN): BALANCE, WIN and TOTAL BET, the Turbo and Auto spins
-   labels and the reel line draw at 11 px in each band: 13.8 px at 0.8, 15.8 px at 0.7 (741 to 800 px high), 16.9 px at 0.65 (740 px high and less). */
+
 @media (min-width: 901px) and (min-height: 801px) and (max-height: 900px) { .stage.machine-gem-rush .label { font-size: 13.8px; } }
 @media (min-width: 901px) and (min-height: 741px) and (max-height: 800px) { .stage.machine-gem-rush .label, .stage.machine-gem-rush .pm-btn span, .game.slots .win-lines, html .game.slots .cabinet.bare .win-lines { font-size: 15.8px; } }
 @media (min-width: 901px) and (max-height: 740px) { .stage.machine-gem-rush .label, .stage.machine-gem-rush .pm-btn span, .game.slots .win-lines, html .game.slots .cabinet.bare .win-lines { font-size: 17px; } }
 @media (max-width: 600px) { .stage.machine-gem-rush { background: linear-gradient(180deg, rgba(18, 10, 56, 0) 34%, rgba(18, 10, 56, 0.97) 64%), url('../assets/machine/stage-gem-portrait.webp') center / cover no-repeat, #120a38; } }
-/* and the pulsing glow layer uses the same portrait on phones (art lane): the landscape picture was cropped to a phone box and fetched for nothing (70 KB of the slots first load) */
+
 @media (max-width: 600px) { .stage.machine-gem-rush::before { background: url('../assets/machine/stage-gem-portrait.webp') center / cover no-repeat; } }
 
-/* Card spots on the bare page (art lane, the board audit of 2026-11-23): twenty card games draw their empty card spots (`.hl-slot`) on the page. Each spot gets the card family's felt (bg-table.svg, the one behind the Five Card tiles) in a gold frame, and its empty card a gold dash, as the games fixed on the same day do.
-   A spot inside a `.felt` table (High-Low's) keeps the table's own picture, which the `:not` leaves alone. Specificity is that of `.game .hl-slot:not(...)`, above the game sheets, which set no background on these spots. */
 .game .hl-slot:not(.felt .hl-slot) { background: url('../assets/bg-table.svg') center / cover no-repeat, #1a4a2e; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 16px; }
 .game .hl-slot:not(.felt .hl-slot) .hl-card.ghost { border-color: rgba(255, 226, 138, 0.55); background: rgba(0, 0, 0, 0.14); }
 
-/* Three mini-games on the bare stage (art lane, the board audit of 2026-11-23; the features lane's games, the pictures are the lane's existing backdrops): Gem Echo gets the slots' gem backdrop, High Striker the fairground booth
-   (it is a fairground game), Lockpick the vault under a 50% dark scrim. Lockpick's own 'Try this code' button sits under the start overlay and showed through it as a ghost behind the title (1.1:1 by the contrast guard, and clutter), so it is hidden while the overlay is up. Each is chosen by the game's own board class with `:has()`, as the arcade stages are, and the old stage gradient stays under it. */
 .mg:has(.ge-grid) .mg-stage { background: url('../assets/bg-gem.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.hs-wrap) .mg-stage { background: url('../assets/bg-whack.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.lp-digit) .mg-stage { background: linear-gradient(rgba(14, 6, 28, 0.5), rgba(14, 6, 28, 0.5)), url('../assets/bg-vault.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
@@ -452,8 +415,7 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 
 /* Marble Race's picker numbers sit on pastel marbles (the audit measured 4.49:1 on the palest one, just under 4.5:1 after the new display face). A darker ink clears it. button.mb-pick outranks marbles.css. */
 button.mb-pick { color: #0b0614; }
-/* The newest games' lobby tiles (art lane, 2026-11-23; the bindings are in js/main.js): Triple Pick shows three dice (the middle one sits higher), Pick a Suit two hearts, Pick a Colour two black cards, Rock Paper Scissors the three hands
-   on gold tokens. Gem Echo's tile is a square of pads, centred: its grid was inset from the tile's edges and ran past the bottom, so its pads were cut and blurred. */
+
 .art-dice .die.c { transform: translateY(-14px) rotate(2deg); z-index: 3; }
 .art.art-echo .ge-tile { inset: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 132px; height: 132px; }
 .art-rl .rps-row { position: relative; z-index: 2; display: flex; gap: 12px; }
@@ -461,10 +423,8 @@ button.mb-pick { color: #0b0614; }
 /* Gem Echo's pads are dim (55%) in the game, which over the gold tile read as out of focus: on the tile they are full strength, with a crisp rim and a shadow. */
 .art.art-echo .ge-pad { opacity: 1; border-color: rgba(255, 255, 255, 0.55); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35); }
 
-/* The base Gem Rush tile is the machine's own look (art lane, 2026-11-24, against the Gem Rush machine): a deeper violet cabinet with the machine's gold frame as an inset ring. CSS only, so the tile adds no bytes to the lobby (the machine's pictures are 0.2 to 1.4 MB, too heavy for a tile). Gem Rush 3D has the same classes with `art-3d`, so it keeps its own tile. */
 .art.art-slots:not(.art-3d) { background: radial-gradient(circle at 50% 42%, #7a3fd0, #3a1880 60%, #170a40 100%); box-shadow: inset 0 0 0 4px #e8c46a, inset 0 0 0 10px rgba(30, 12, 66, 0.7); }
 
-/* Tiles that matched their game's shape (art lane, 2026-11-24): Six Count shows four dice in a row (the tile had two), Coin Streak five coins for five flips. */
 .art.art-dice.art-four .die-row { position: relative; z-index: 2; display: flex; gap: 8px; }
 .art.art-dice.art-four .die-row .die { width: 62px; height: 62px; transform: none; }
 .art.art-vault .streak5 { position: relative; z-index: 2; display: flex; gap: 6px; align-items: center; }
@@ -521,45 +481,36 @@ html .hl-calls { margin-top: 12px; }
 /* Pick a Box (and its boost) and Gem Swap: the line under the box or the board was about 6 to 8px from it at 1280px; it has the 14px
    the other stages have now */
 .game.pickbox .dice-message, .game.gemswap .dice-message { margin-top: 14px; }
-/* Mines: the mine that went off has a red-yellow burst and a pink mark, which measured 2.4:1 (needs 4.5:1). The burst keeps full opacity (the app dims disabled buttons to half, and the rest of a finished round stays dimmed) and its mark takes dark ink. Found by tools/playtest/draws-check.cjs. */
+
 .mn-screen .mn-cell.boom { opacity: 1; }
 .mn-screen .mn-cell.boom .mn-bomb { color: #2a0410; }
 
-/* Mines, after a round: the cells that carry the result (the mines and the safe gems) keep full brightness, and the unrevealed cells stay dimmed as inactive. The disabled fade (app.css, half opacity) put the lost mines and the gems at 2.0 to 2.6:1. Found by tools/playtest/draws-check.cjs. */
 .mn-screen .mn-cell.mine, .mn-screen .mn-cell.safe { opacity: 1; }
 /* Lucky Numbers, after a draw: the numbers drawn but not picked are the result, so they keep full brightness (the fade put them at 2.9:1); the open numbers stay dimmed as inactive. */
 .lt-panel .lt-num.drawn:not(.on) { opacity: 1; }
 /* Mines' safe gem (◆) on the green safe cell: the gold measured 2.8:1 at full brightness, so it takes the dark green ink the Keno hits use. */
 .mn-screen .mn-cell.safe .mn-gem { color: #06240f; }
 
-/* the Gem Rush lobby tile (and Boost's, the same machine) sits on the machine's velvet reel window (art lane, 2026-11-24). It must beat the
-   .art.art-slots:not(.art-3d) rule above, hence the extra class. */
 .art.art-slots.art-machine { background: url('../assets/machine/reel-velvet.webp') center / cover, #170c42; }
-/* on a 3x phone the tile is 352 CSS px wide, so the 512 px copy would be enlarged 2.06 times: from 2.5 device pixels per CSS pixel the 1024 px copy is used
-   (art lane, 2026-11-24; tools/playtest/machine-pixels.cjs --route=-: about 1.03 at 3x). A 2x phone keeps the 512 px file (1.38, the weight trade-off) */
+
 @media (min-resolution: 2.5dppx) { .art.art-slots.art-machine { background-image: url('../assets/machine/reel-velvet-1024.webp'); } }
 
-/* the Roulette tiles' wheel is a Blender render (tools/assets/roulette-wheel.py) in place of the flat CSS wheel: the same size and hover
-   spin, with the picture's own hub and a soft drop shadow (art lane, 2026-11-24) */
 .mini-wheel.mini-wheel-3d { width: 180px; height: 180px; background: url('../assets/machine/roulette-wheel.webp') center / contain no-repeat; border: 0; box-shadow: none; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5)); }
 .mini-wheel.mini-wheel-3d::after { display: none; }
 
 /* Blackjack tile: each card is the 3D card picture (tools/assets/blackjack-cards.py, assets/machine/blackjack-card.webp), which holds the card's body and its soft shadow in an 18 px margin (22 px below). The rank and suit stay text on top; the flat CSS shadow is off so the picture's shadow is the only one. */
 .art.art-bj .mini-card.mini-3d { background: none; box-shadow: none; }
 .art.art-bj .mini-card.mini-3d::before { content: ''; position: absolute; z-index: -1; inset: -18px -18px -22px -18px; background: image-set(url('../assets/machine/blackjack-card-136.webp') 1x, url('../assets/machine/blackjack-card-256.webp') 2x, url('../assets/machine/blackjack-card.webp') 3x) center / 100% 100% no-repeat; }
-/* a soft light across the card's face, from main (art lane, b6c7bb8): kept over the rendered card. Its stacked edge (a box-shadow) is not kept: the rendered card's own edge and shadow do that job, and the rule below would have been overridden anyway. */
+
 .art-bj .mini-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0.06) 100%); }
 
-/* Gem Rush's WIN cell: its gold amount is fill-clipped text, and its darker stops sat on the bronze glow at 2.2:1 for the worst 5 in 100 glyph pixels (needs 3:1 for large text). A soft dark plate under the amount, as the cell's own first background layer, gives the gold something darker to stand on (the amount's own background is its fill, so a plate on the amount would darken the digits). Found by tools/playtest/machine-readouts.cjs. */
 .machine-gem-rush .hud-cell.win { background: radial-gradient(ellipse 56% 62% at 50% 50%, rgba(24, 10, 2, 0.9), rgba(24, 10, 2, 0)), image-set(url('../assets/machine/glow-ring-128.webp') 1x, url('../assets/machine/glow-ring.webp') 2x) center / 100% 100% no-repeat; }
 
-/* Blackjack on a phone: the player's hand label sat in the bottom-left corner, where the centred table message ran underneath it ("HIT OR DOUBLE?" read as "D OR DOUBLE?" at 320 px). At phone widths the label moves to the top-right, beside the dealer's on the top-left, and the message keeps the bottom band. Found in the 320 px check of the table (art lane). */
 @media (max-width: 480px) {
   .felt.is3d .hand-player { left: auto; right: 20px; bottom: auto; top: 14px; text-align: right; }
   .felt.is3d .hand-player .hand-label { display: inline-block; width: max-content; }
 }
 
-/* Sic Bo's lobby tile (three dice, art-dice for their styles) keeps the machine's red velvet, which the dice tray's purple would otherwise cover (art lane, 2026-11-24). */
 .art.art-sicbo { background: radial-gradient(circle at 50% 42%, #7a2a2a, #2a0a0a 72%); }
 
 /* A lobby tile's art is narrow in a multi-column grid (about 254 px at 849 px wide), and the symbols' widths are fixed in px (92 to 124), so the Gem Rush
@@ -572,12 +523,9 @@ html .hl-calls { margin-top: 12px; }
   .art.art-dice.art-four .die-row .die { width: 22cqw; height: 22cqw; }
 }
 
-/* Four coins in a row (Quad Heads, Longest Run): each coin 64 px with a 4 px gap, so the row fits the 282 px picture at 320 px (art lane, 2026-11-24). */
 .art.art-bonus.art-coins4 { gap: 2px; }
 .art.art-bonus.art-coins4 .sym { width: min(64px, 22cqw); }
 
-/* A fan of four or five cards (art lane, 2026-11-24): each card 52 by 76 px, overlapping and fanned out, so five fit a 282 px picture. The rays are the first
-   div, so the first card is nth-of-type(2). The fan's count is its class (art-fan4, art-fan5, set in js/lobby.js). */
 .art.art-fan .mini-card { width: 52px; height: 76px; font-size: 24px; transform-origin: 50% 100%; transition: none; }
 .art.art-fan .mini-card .ms { font-size: 24px; }
 .art.art-fan .mini-card:nth-of-type(n+3) { margin-left: -14px; }
@@ -591,21 +539,15 @@ html .hl-calls { margin-top: 12px; }
 .art.art-fan4 .mini-card:nth-of-type(4) { transform: rotate(3deg); }
 .art.art-fan4 .mini-card:nth-of-type(5) { transform: rotate(9deg); }
 
-/* Narrow lobby tiles (about 300 px of tile or less: the phones and the three-column grid at tablet widths): the picture moves down 10 px (20 px of top padding,
-   the art is border-box), so the NEW and BOOSTED pill at the top-left corner clears the top-left card of a three-card fan and the Lucky Wheel's rim (the
-   badge check, tools/playtest/badge-overlap.cjs, at 320 and 849 px; art lane, 2026-11-24). The tile frame is the container. */
 .tile-frame { container-type: inline-size; }
 /* the Horse Race stack and the roulette wheels fill the picture already, and no badge sits on them: they keep their place */
 @container (max-width: 300px) { .art:not(.art-horses):not(:has(.mini-wheel)) { padding-top: 20px; } }
 
-/* the lobby tiles' symbols at phone widths (art lane, 2026-11-24): on a narrow art box (about 282 px at 320 px wide) three symbols of 92, 112
-   and 92 px overhang it (tile-art.cjs: coinmatch3 and its kin by 7 px). The symbols are capped in the narrow container, the centre one the largest. */
 @container (max-width: 300px) {
   .art img.sym { max-width: 29cqi; }
   .art img.sym.c { max-width: 34cqi; }
 }
 
-/* Two From the Bag's tile (art lane, 2026-11-24): six balls, two red, on a blue backdrop like the three-card felt. The balls are plain CSS. */
 .art.art-bag { background: radial-gradient(circle at 50% 42%, #2a4a8a, #0a1430 72%); }
 .art-bag .bag-row { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 52px); gap: 8px 12px; }
 .art-bag .bag-row i { display: block; width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 6px 10px rgba(0, 0, 0, 0.45); }
@@ -632,356 +574,336 @@ html .hl-calls { margin-top: 12px; }
    edge while the board above them is centred. Both are centred under their stage now (measured at 1280px). */
 .game .bac-road-row, .game .bac-zones, .game .pc-bins { margin-left: auto; margin-right: auto; }
 
-/* the Gem Rush lobby tile's picture (art lane, 2026-11-29): a slow gold shimmer round the cabinet's ring. The tile picture is found by its file
-   name (js/lobby.js artGemRush), so no other tile is touched. Reduced motion turns it off. */
 .art img[src*="tile-gem-rush"] { animation: gr-tile-shimmer 4.5s ease-in-out infinite; }
 @keyframes gr-tile-shimmer { 0%, 100% { filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45)); } 50% { filter: drop-shadow(0 0 10px rgba(255, 226, 138, 0.7)) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45)); } }
 @media (prefers-reduced-motion: reduce) { .art img[src*="tile-gem-rush"] { animation: none; } }
 
-/* the Turbo and Auto spins buttons on Gem Rush (art lane, 2026-11-29): the SPIN button's gold, with a dark label; a pressed Turbo sinks in.
-   Scoped to the machine, so the other slot games keep their own look. */
 .machine-gem-rush .pm-btn { background: linear-gradient(180deg, #fff3b0 0%, #e0b04f 52%, #a9772a 100%); border: 1px solid #8a5200; color: #2a1600; text-shadow: 0 1px 0 rgba(255, 246, 200, 0.6); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #6e4308; }
 .machine-gem-rush .pm-btn:disabled { opacity: 0.55; }
-/* while Auto spins runs (the cabinet's auto-on class, set by playmode.js), the Auto spins pill breathes with a slow gold ring; reduced motion stops it (art lane) */
+
 @keyframes gr-auto-ring { 0%, 100% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #6e4308, 0 0 0 0 rgba(255, 214, 90, 0); } 50% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #6e4308, 0 0 0 4px rgba(255, 214, 90, 0.55); } }
 .stage.machine-gem-rush .cabinet.auto-on .pm-auto { animation: gr-auto-ring 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush .cabinet.auto-on .pm-auto { animation: none; } }
-/* Boost's auto-spin ring is copper (art lane, round-fifty-three item UY): its own keyframes, since the base's are gold and shared */
+
 @keyframes gr-auto-ring-boost { 0%, 100% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #6e4308, 0 0 0 0 rgba(255, 150, 80, 0); } 50% { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #6e4308, 0 0 0 4px rgba(255, 150, 80, 0.6); } }
 .stage.machine-gem-rush.boost .cabinet.auto-on .pm-auto { animation: gr-auto-ring-boost 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush.boost .cabinet.auto-on .pm-auto { animation: none; } }
 .machine-gem-rush .pm-btn[aria-pressed="true"] { box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35); filter: brightness(0.95); }
-/* Boost's Turbo and Auto pills are copper (art lane, round-fifty-one item YF): an off pill a deeper copper, an on pill a brighter one, so the on state still reads apart */
+
 .stage.machine-gem-rush.boost .pm-btn { background: linear-gradient(180deg, #ffe6cc 0%, #f5b77a 52%, #c77a3e 100%); border-color: #6a3210; }
 .stage.machine-gem-rush.boost .pm-btn.on { background: linear-gradient(180deg, #fff0e0, #ffc08a 45%, #f08a3a 55%, #c4621f); border-color: #ffd0a0; }
 
-/* the bet stepper's + and − on Gem Rush (art lane, 2026-11-29): gold discs with a dark sign, as the SPIN button's gold. Sizes are unchanged (css/app.css);
-   the auto-spin dimming (css/play.css) still applies. */
 .machine-gem-rush .step { background: radial-gradient(circle at 35% 28%, #fff3b0 0%, #e0b04f 55%, #a9772a 100%); border: 2px solid #8a5200; color: #3a2000; text-shadow: 0 1px 0 rgba(255, 246, 200, 0.6); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 2px 0 #6e4308; }
 .machine-gem-rush .step:disabled { opacity: 0.5; }
-/* Boost's bet stepper discs are copper (art lane, round-fifty-three item UX): the same lit disc, in copper; the sizes and the tap targets are unchanged */
+
 .stage.machine-gem-rush.boost .step { background: radial-gradient(circle at 35% 28%, #ffe6cc 0%, #f5b77a 55%, #c77a3e 100%); border-color: #6a3210; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 2px 0 #6a3210; }
-/* The TOTAL BET stepper shows a press ring while it is held (art lane, round-fifty-nine item PP): gold on the base, copper on Boost, in the disc's own colour. A disabled stepper does not ring */
+
 .machine-gem-rush .step:active:not(:disabled) { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 0 0 3px rgba(255, 226, 138, 0.55), 0 1px 0 #6e4308; }
 .stage.machine-gem-rush.boost .step:active:not(:disabled) { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 0 0 3px rgba(255, 176, 110, 0.55), 0 1px 0 #6a3210; }
 
-/* the bet's coin stack (art lane, 2026-11-29): a small stack of gold coins at the TOTAL BET cell's top-left corner (tools/assets/gemrush-stack.py).
-   The cell's own ::before is free; the amount and the stepper are unchanged. */
 .machine-gem-rush .hud-cell.bet { position: relative; }
 .machine-gem-rush .hud-cell.bet::before { content: ''; position: absolute; left: 2px; top: 2px; width: 30px; height: 30px; background: image-set(url('../assets/machine/coin-stack-40.webp') 1x, url('../assets/machine/coin-stack-96.webp') 2x, url('../assets/machine/coin-stack-128.webp') 3x) center / contain no-repeat; pointer-events: none; }
-/* a 1x window under 500 px high draws the five-coin stack 30 device px wide: the 40 px copy measures 36.9 dB there, the 56 px copy 39.8 dB (art lane, round 194, item FV; tools/assets/coin-stack-56.py) */
+
 @media (max-resolution: 1.49dppx) and (max-height: 500px) { .machine-gem-rush .hud-cell.bet::before { background-image: url('../assets/machine/coin-stack-56.webp'); } }
-/* The TOTAL BET stack shows one coin on the low bets and three on the middle ones (art lane, round-sixty-one item PV): slots.js sets stack-1 and stack-3 on the cell; the five-coin stack is the default */
+
 .machine-gem-rush .hud-cell.bet.stack-1::before { background-image: image-set(url('../assets/machine/coin-stack-1-40.webp') 1x, url('../assets/machine/coin-stack-1-80.webp') 2x); }
 .machine-gem-rush .hud-cell.bet.stack-3::before { background-image: image-set(url('../assets/machine/coin-stack-3-40.webp') 1x, url('../assets/machine/coin-stack-3-80.webp') 2x); }
-/* Boost's TOTAL BET coin stack is bronze too (art lane, round-fifty item XB): a filter on this pseudo-element only touches its own picture */
+
 .stage.machine-gem-rush.boost .hud-cell.bet::before { filter: hue-rotate(-14deg) saturate(1.2); }
-/* a line win's amount on its middle cell (art lane, video target 3): a small dark plate with a gold rim and gold figures, centred on the cell; tags on one cell stack downward. Reduced motion shows them without the pop. */
+
 .machine-gem-rush .win-tag { position: absolute; transform: translate(-50%, -50%); padding: 2px 7px; border-radius: 999px; background: rgba(20, 6, 40, 0.9); box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.75), 0 2px 6px rgba(0, 0, 0, 0.5); color: #ffe27a; font: 800 12px/1.2 var(--display, system-ui); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; z-index: 3; animation: gr-tag-in 0.35s cubic-bezier(.2, .9, .3, 1.2) both; }
 @keyframes gr-tag-in { from { opacity: 0; transform: translate(-50%, -30%) scale(0.8); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .win-tag { animation: none; } }
-/* the win tag's amount has a gold coin before it (art lane, video target 3; round-twenty-nine item YE): drawn in CSS, no picture, so no weight */
+
 .machine-gem-rush .win-tag::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6c4 0 14%, #f5c542 48%, #9a6410 100%); box-shadow: inset 0 0 0 1px rgba(255, 240, 180, 0.7), 0 0 0 1px rgba(40, 20, 0, 0.7); }
-/* one gold glint crosses each line win's tag as it lands (art lane, round-thirty item ZD): a sweep under motion only, once; reduced motion removes it */
+
 .machine-gem-rush .win-tag { overflow: hidden; }
 .machine-gem-rush .win-tag::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255, 250, 220, 0.75) 50%, transparent 60%); transform: translateX(-120%); animation: gr-tag-shine 0.6s ease-out 0.35s 1 both; }
 @keyframes gr-tag-shine { to { transform: translateX(120%); } }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .win-tag::after { animation: none; display: none; } }
-/* a crown line win's tag takes the violet of the crown's bezel, so the crown reads on the tag too (art lane, round-thirty-one item AD) */
+
 .machine-gem-rush .cabinet.crown-win .win-tag { box-shadow: inset 0 0 0 1px rgba(200, 150, 255, 0.9), 0 2px 6px rgba(0, 0, 0, 0.5), 0 0 12px rgba(200, 150, 255, 0.55); }
-/* a scatter win's tag takes a teal rim, so a star win reads apart from a line win (art lane, round-thirty-four item DE) */
+
 .machine-gem-rush .win-tag.scatter { box-shadow: inset 0 0 0 1px rgba(120, 240, 255, 0.85), 0 2px 6px rgba(0, 0, 0, 0.5), 0 0 10px rgba(120, 240, 255, 0.45); }
-/* a star tag's coin is teal too (round-forty-four OA; OB on Gem Rush 3D, the same rule) */
+
 .machine-gem-rush .win-tag.scatter::before { background: radial-gradient(circle at 35% 30%, #eafeff 0 14%, #78f0ff 48%, #1f6f80 100%); box-shadow: inset 0 0 0 1px rgba(230, 255, 255, 0.7), 0 0 0 1px rgba(0, 30, 40, 0.7); }
-/* the flying coins of a win of stars alone are teal: the gold coin hue-rotated (round-forty-four OC) */
+
 .gr-coin.star { filter: hue-rotate(150deg) drop-shadow(0 0 8px rgba(120, 240, 255, 0.85)); }
-/* a scatter win's star cells glow teal, as its tag does (art lane, round-thirty-five item EC); the stars' turn animates the transform only, so this filter holds */
+
 .machine-gem-rush .strip img.win[data-sym="star"] { filter: drop-shadow(0 0 8px rgba(120, 240, 255, 0.9)); }
-/* the "×2" badge beside a merged tag, when two or more wins pay through its cell (art lane, round-thirty-seven item GA) */
+
 .machine-gem-rush .win-tag-x { position: absolute; transform: translate(0, -50%); padding: 1px 5px; border-radius: 999px; background: #ffd65a; color: #2a1200; font: 800 10px/1.2 var(--display, system-ui); letter-spacing: 0.02em; white-space: nowrap; pointer-events: none; z-index: 3; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
-/* a quiet win's tag is muted, so a return that pays no more than the bet reads apart from a paying win (art lane, round-thirty-three item CD). A filter, not opacity: the tag's entrance animation (gr-tag-in) holds its opacity at 1 */
+
 .machine-gem-rush .cabinet:not(.winning) .win-tag { filter: brightness(0.8) saturate(0.6); }
-/* a quiet win's badge and tag share the muting and a shorter pop (art lane, round-thirty-eight items HA and HB): a quiet return reads as a small thing */
+
 .machine-gem-rush .cabinet:not(.winning) .win-tag-x { filter: brightness(0.8) saturate(0.6); }
 .machine-gem-rush .cabinet:not(.winning) .win-tag { animation-duration: 0.2s; }
-/* the badge pops once as it appears, so the player sees a sum was made (art lane, round-thirty-eight item HG); reduced motion stops it */
+
 .machine-gem-rush .win-tag-x { animation: gr-badge-pop 0.35s cubic-bezier(.2, .9, .3, 1.2) both; }
 @keyframes gr-badge-pop { from { opacity: 0; scale: 0.5; } to { opacity: 1; scale: 1; } }
-/* a star count's badge takes the teal of a star tag (round-thirty-nine item IB) */
+
 .machine-gem-rush .win-tag-x.star { background: #78f0ff; color: #06202a; }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .win-tag-x { animation: none; } }
-/* the reel window's win wash (art lane, Vision item 3): on a line win the window takes an inset glow in the top win's colour (--wash, set by js/games/slots.js),
-   which fades back over two seconds. Reduced motion skips it. */
+
 @property --wash-a { syntax: '<number>'; inherits: true; initial-value: 0; }
 .machine-gem-rush .reels.wash { --wash: 255, 214, 90; --wash-a: 0.5; box-shadow: inset 0 0 60px 6px rgba(var(--wash), var(--wash-a)); animation: gr-wash 2s ease-out both; }
 @keyframes gr-wash { from { --wash-a: 0.5; } to { --wash-a: 0; } }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .reels.wash { animation: none; box-shadow: none; } }
-/* during a big win the stage's crystals pulse quicker (1.2 s, not 6 s), then settle when the cabinet's big-win class clears (art lane, round-three item G); reduced motion stops the pulse as before */
+
 .stage.machine-gem-rush:has(.cabinet.big-win)::before { animation-duration: 1.2s; }
-/* the top lamp bar takes the win's colour during the wash (art lane, Vision item 2): a coloured glow on the lamps, from the same --wash and --wash-a */
+
 .machine-gem-rush .reels.wash::before { filter: drop-shadow(0 0 4px rgba(var(--wash), calc(var(--wash-a) * 1.6))) drop-shadow(0 0 1px rgba(var(--wash), calc(var(--wash-a) * 1.2))); }
-/* while Auto spins runs, the TOTAL BET rim breathes brighter, so the bet cell reads as live (art lane, Vision item 5); reduced motion stops it */
+
 @keyframes gr-rim-live { 0%, 100% { box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.6), inset 0 0 10px rgba(255, 214, 90, 0.18); } 50% { box-shadow: inset 0 0 0 1px rgba(255, 226, 138, 0.95), inset 0 0 14px rgba(255, 214, 90, 0.4); } }
 .stage.machine-gem-rush .cabinet.auto-on .hud-cell.bet::after { animation: gr-rim-live 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush .cabinet.auto-on .hud-cell.bet::after { animation: none; } }
-/* Boost's TOTAL BET rim is copper (art lane, round-fifty-seven item MF), and its auto-run breath is copper too: its own keyframes, since gr-rim-live animates the gold box-shadow */
+
 .stage.machine-gem-rush.boost .hud-cell.bet::after { box-shadow: inset 0 0 0 1px rgba(255, 170, 110, 0.6); }
 @keyframes gr-rim-live-boost { 0%, 100% { box-shadow: inset 0 0 0 1px rgba(255, 170, 110, 0.6), inset 0 0 10px rgba(255, 170, 110, 0.18); } 50% { box-shadow: inset 0 0 0 1px rgba(255, 196, 150, 0.95), inset 0 0 14px rgba(255, 150, 80, 0.4); } }
 .stage.machine-gem-rush.boost .cabinet.auto-on .hud-cell.bet::after { animation: gr-rim-live-boost 2.4s ease-in-out infinite; }
-/* A faint dust puff at each reel's stop (art lane, round-fifty-eight item NF): a radial puff at the reel's foot, fading in and out with the 0.36 s thud. The landing sweep is ::before (motion.css); ::after is free on a thud. Reduced motion hides it */
+
 @keyframes gr-reel-puff { 0% { opacity: 0; transform: scaleX(0.6); } 40% { opacity: 1; } 100% { opacity: 0; transform: scaleX(1.25); } }
 .machine-gem-rush .reel.thud::after { content: ''; position: absolute; left: 8%; right: 8%; bottom: 0; height: 14px; background: radial-gradient(ellipse at 50% 50%, rgba(255, 240, 200, 0.35), transparent 70%); pointer-events: none; animation: gr-reel-puff 0.36s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .reel.thud::after { display: none; } }
-/* A star landing's puff is teal (art lane, round-sixty-two item QG): the star's own colour replaces the gold dust on the reel's foot. The landing sweep stays on ::before (motion.css). Reduced motion hides the puff (above) */
+
 @keyframes gr-star-puff { 0% { opacity: 0; transform: scaleX(0.6); } 40% { opacity: 1; } 100% { opacity: 0; transform: scaleX(1.25); } }
 .machine-gem-rush .reel.thud.star-land::after { background: radial-gradient(ellipse at 50% 50%, rgba(190, 250, 255, 0.7), transparent 70%); animation: gr-star-puff 0.36s ease-out both; }
-/* The WIN figure settles with a short pop when its count-up ends (art lane, round-fifty-eight item NG): the count is 0.9 s (playmode.js, normal) or 0.45 s under Turbo, so the pop waits for it. A span needs inline-block for a transform. Reduced motion stops it */
+
 @keyframes gr-win-pop { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
 .machine-gem-rush .cabinet.winning .hud-cell.win .win-amount { display: inline-block; animation: gr-win-pop 0.5s ease-out 0.9s both; }
 .machine-gem-rush .cabinet.winning:has(.pm-turbo[aria-pressed="true"]) .hud-cell.win .win-amount { animation-delay: 0.45s; }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .cabinet.winning .hud-cell.win .win-amount { animation: none; } }
-/* The win line pulses once when a win stands (art lane, round-fifty-nine item PM): a glow in the line's own colour (currentColor, so gold on a line win, teal on a star win, copper on Boost). Reduced motion stops it */
+
 @keyframes gr-win-line-pulse { 0%, 100% { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); } 50% { text-shadow: 0 0 10px currentColor, 0 1px 0 rgba(0, 0, 0, 0.6); } }
 .machine-gem-rush .cabinet.winning .win-lines { animation: gr-win-line-pulse 0.9s ease-in-out 1; }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .cabinet.winning .win-lines { animation: none; } }
-/* A rare glint crosses the middle gem of the middle reel every nine seconds while the machine is idle (art lane, round-fifty-nine item PR): a brief brightening in the last tenth of the cycle, and the gem's own shadow kept. A winning symbol keeps its win animation (:not(.win)). Reduced motion stops it */
+
 @keyframes gr-idle-glint { 0%, 90% { filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.5)); } 95% { filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.5)) brightness(1.6); } 100% { filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.5)); } }
 .machine-gem-rush .reels .reel:nth-child(3) .strip img:nth-child(3):not(.win) { animation: gr-idle-glint 9s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .reels .reel:nth-child(3) .strip img:nth-child(3):not(.win) { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush.boost .cabinet.auto-on .hud-cell.bet::after { animation: none; } }
-/* on the narrowest phones the bet's coin stack is a little smaller, so it clears the − stepper (art lane, round-ten item DC) */
+
 @media (max-width: 380px) { .machine-gem-rush .hud-cell.bet::before { width: 22px; height: 22px; } }
-/* the bet's coin stack shines once when the bet changes (art lane, round-three item J): a quick bright sweep of the stack, set by a .bumped class from js/games/slots.js; reduced motion keeps it still */
+
 .machine-gem-rush .hud-cell.bet.bumped::before { animation: gr-coin-shine 0.5s ease-out; }
 @keyframes gr-coin-shine { 0% { filter: none; } 40% { filter: brightness(1.7) drop-shadow(0 0 6px rgba(255, 226, 138, 0.9)); } 100% { filter: none; } }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .hud-cell.bet.bumped::before { animation: none; } }
-/* the Auto spins setup dialog's Start button takes the SPIN button's gold while Gem Rush is on the page (art lane, round-four item L); the dialog is appended to the body, so the rule is scoped with :has */
+
 body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { background: linear-gradient(180deg, #fff3b0 0%, #e0b04f 52%, #a9772a 100%); border: 1px solid #8a5200; color: #3a2000; text-shadow: 0 1px 0 rgba(255, 246, 200, 0.6); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #6e4308; }
-/* the reel glass catches the light for the length of the win wash (art lane, round-four item N): a brightness flash on the glass while .reels has the wash class; reduced motion keeps it still */
+
 @keyframes gr-glass-flash { from { filter: brightness(1.35); } to { filter: brightness(1); } }
 .machine-gem-rush .reels-wrap:has(> .reels.wash)::before { animation: gr-glass-flash 2.1s ease-out; }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .reels-wrap:has(> .reels.wash)::before { animation: none; } }
-/* the Gem Rush lobby tile carries the crest as a small corner mark, top right (art lane, round-four item M): a CSS mark on the tile's own ::before, so lobby.js is unchanged */
-/* the Boost tile's corner mark is the copper crest, as the Boost card's is (art lane, round one hundred and two, item V102-E): the tile's frame turns copper by a filter on its picture, which does not reach this ::before */
+
 .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: image-set(url('../assets/machine/crest-gem-boost-112.webp') 1x, url('../assets/machine/crest-gem-boost-224.webp') 2x, url('../assets/machine/crest-gem-boost-256.webp') 3x); }
 .art-machine:has(> img[src*="tile-gem-rush"])::before { content: ''; position: absolute; top: 9%; right: 9%; width: 24%; aspect-ratio: 1; background: image-set(url('../assets/machine/crest-gem-112.webp') 1x, url('../assets/machine/crest-gem-224.webp') 2x, url('../assets/machine/crest-gem-256.webp') 3x) center / contain no-repeat; filter: drop-shadow(0 0 4px rgba(255, 214, 90, 0.7)); z-index: 3; pointer-events: none; }
-/* round 201, HU: the lobby's crest is 24 percent of its card (`.art` is the card's size container, line 568), so on a 1x card 333 px wide or less it takes the 72 px copy: 1.2 times at a 60 px crest, 0.9 at 80 px. Wider cards keep the 112 px copy (tools/assets/crest-gem-72.py) */
+
 @media (max-resolution: 1.49dppx) { @container (max-width: 333px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-72.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-72.webp'); } } }
-/* round 202, IB: at 2x a lobby card 333 CSS px wide or less draws the crest at 118 to 160 device px (0.24 of the card, times 2): the 224 px copy reads 1.40 to 1.90 times there (bytes only), the 144 px copy 0.90 to 1.22 times (tools/assets/lobby-crest-144.py). The 333 px cap keeps wider cards on 224 */
+
 @media (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) { @container (max-width: 333px) { .art-machine.art-boost:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-boost-144.webp'); } .art-machine:has(> img[src*="tile-gem-rush"])::before { background-image: url('../assets/machine/crest-gem-144.webp'); } } }
-/* while Turbo is on, its bolt flickers in a stepped pulse, so the pill reads as live (art lane, round-five item P); reduced motion keeps it still */
+
 @keyframes gr-bolt { 0% { opacity: 1; } 50% { opacity: 0.45; } }
 .machine-gem-rush .pm-turbo[aria-pressed="true"] svg { animation: gr-bolt 0.9s steps(2, jump-none) infinite; }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .pm-turbo[aria-pressed="true"] svg { animation: none; } }
-/* on a win the cells that do not pay dim a little, so the paying ones stand out (art lane, round-five item R); the cabinet's winning class is set by showWins and clears on the next spin */
+
 .machine-gem-rush .cabinet.winning .strip img:not(.win) { opacity: 0.7; transition: opacity 0.35s ease; }
-/* during a big win the title plaque's shine crosses twice as fast (2.5 s, not 5 s), so the title reads as celebrating (art lane, round-five item S); reduced motion keeps it off as before */
+
 .machine-gem-rush .cabinet.big-win .plaque::after { animation-duration: 2.5s; }
-/* during a big win the bottom lamp row dims, so the top row carries the celebration (art lane, round-six item V) */
+
 .machine-gem-rush .cabinet.big-win .reels::after { opacity: 0.35; }
-/* while Auto spins runs the cabinet frame has a steady warm outer glow, so the machine reads as running a set (art lane, round-six item W); it is not motion, so reduced motion keeps it */
+
 .machine-gem-rush .cabinet.auto-on .frame { box-shadow: 0 0 48px rgba(255, 210, 90, 0.32); }
-/* the Turbo state reads at a glance (art lane, round-six item X): on, the pill is brighter with a gold ring; off, it is slightly muted */
+
 .machine-gem-rush .pm-turbo[aria-pressed="true"] { background: linear-gradient(180deg, #fffbe0 0%, #ffd34d 52%, #d9901c 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 0 0 2px rgba(255, 214, 90, 0.6), 0 3px 0 #6e4308; }
 .machine-gem-rush .pm-turbo[aria-pressed="false"] { filter: saturate(0.7) brightness(0.9); }
-/* the big-win card's rays take the top win's colour on Gem Rush (art lane, round-six item Y): --tone is set by winBanner (js/fx.js) from the same table as the reel wash */
+
 .bw.gem-tier .bw-rays { background: repeating-conic-gradient(from 0deg, rgba(var(--tone, 255, 223, 110), 0.5) 0 6deg, transparent 6deg 18deg); }
-/* the TOTAL BET figure glows gold once when the bet changes (art lane, round-seven item AA); reduced motion keeps it still */
+
 .machine-gem-rush .hud-cell.bet.bumped .bet-amount { animation: gr-bet-glow 0.5s ease-out; }
 @keyframes gr-bet-glow { 0% { text-shadow: 0 0 0 rgba(255, 226, 138, 0); } 40% { text-shadow: 0 0 12px rgba(255, 226, 138, 0.9); } 100% { text-shadow: 0 0 0 rgba(255, 226, 138, 0); } }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .hud-cell.bet.bumped .bet-amount { animation: none; } }
-/* on a fine pointer (a mouse) a reel symbol lifts 2 px under the cursor, so the reels feel touchable (art lane, round-seven item AB); the individual translate property does not clash with the settle's transform, and touch screens are unchanged */
+
 @media (hover: hover) and (pointer: fine) { .machine-gem-rush .reel .strip img:hover { translate: 0 -2px; transition: translate 0.15s ease-out; } }
-/* the Paytable's star note sits under a gold left rule, as the honest note does, so the star rule reads as a rule (art lane, round-seven item AC) */
+
 .modal .paytable.gem-paytable > p:nth-of-type(2) { border-left: 3px solid #ffd65a; padding-left: 10px; }
-/* Boost's Paytable note keeps its rule copper, as its title, top row and halo are (art lane, round-sixty-eight item T68-E); the star's teal text is unchanged */
+
 .modal:has(.paytable.gem-paytable.gem-boost) .paytable.gem-paytable > p:nth-of-type(2) { border-left-color: #ff9650; }
-/* the star's pay line takes the star's teal, as its tags and stars do (art lane, round-forty-four OF) */
+
 .modal .paytable.gem-paytable .star-note { color: #78f0ff; }
-/* the WIN figure stays brighter while the win stands (art lane, round-seven item AD): the cabinet's winning class holds from the win until the next spin, so the glow lingers with the result */
+
 .machine-gem-rush .cabinet.winning .hud-cell.win .win-amount { filter: drop-shadow(0 0 14px rgba(247, 201, 72, 0.9)); }
-/* the WIN figure of a win of stars alone is the star's teal, as its tag, coins and glow are (art lane, round-forty-five PF) */
-/* the WIN figure of a win of stars alone is teal (PF, round forty-five; fixed round fifty-one YE). Its text is a gradient clipped to the text (app.css `.win-amount`), so a teal colour alone never showed: the figure takes a teal gradient and a teal glow */
+
 .machine-gem-rush .cabinet.star-win .hud-cell.win .win-amount { background: linear-gradient(180deg, #f2feff 0%, #a8f6ff 34%, #3fc4e0 54%, #b8f8ff 70%, #1f7d99 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 10px rgba(120, 240, 255, 0.7)); }
-/* Boost's WIN figure is copper (art lane, round-fifty-one item YE), on the same gradient-clipped text; a star win and a crown win keep their own */
+
 .stage.machine-gem-rush.boost .cabinet:not(.star-win):not(.crown-win) .hud-cell.win .win-amount { background: linear-gradient(180deg, #fff2e0 0%, #ffc58a 34%, #d9803a 54%, #ffd0a0 70%, #9a4a16 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 10px rgba(255, 150, 80, 0.55)); }
-/* Boost's WIN figure glows copper while a win stands (art lane, round-fifty-six item KF): the figure's copper glow above outranks the base's winning glow, so this rule repeats it at the winning size, more specific than that rule */
+
 .stage.machine-gem-rush.boost .cabinet.winning:not(.star-win):not(.crown-win) .hud-cell.win .win-amount { filter: drop-shadow(0 0 14px rgba(255, 150, 80, 0.9)); }
-/* on desktop the title plate has a fine gold edge, so it frames the cabinet at the bigger size (art lane, round-seven item AE); an outline, so the plate's own shadow is unchanged */
+
 @media (min-width: 900px) { .machine-gem-rush .plaque { outline: 1px solid rgba(255, 214, 90, 0.6); outline-offset: 3px; } }
-/* while Auto spins runs, the TOTAL BET label carries a small gold padlock (art lane, round-eight item BA): an inline SVG, so the locked bet reads as locked */
+
 .machine-gem-rush .cabinet.auto-on .hud-cell.bet .label::after { content: ''; display: inline-block; width: 9px; height: 11px; margin-left: 6px; vertical-align: -1px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 11'%3E%3Cpath d='M2 5V3.5a2.5 2.5 0 0 1 5 0V5' fill='none' stroke='%23ffe27a' stroke-width='1.4'/%3E%3Crect x='0.7' y='5' width='7.6' height='5.3' rx='1' fill='%23ffe27a'/%3E%3C/svg%3E") center / contain no-repeat; }
-/* the SPIN sheen dims while SPIN is disabled (a spin is running), so the button reads as not ready (art lane, round-eight item BB) */
+
 .machine-gem-rush .btn-spin:disabled::after { opacity: 0.15; }
-/* on desktop the reel window has a faint inner vignette, so its centre reads brighter than its edges (art lane, round-eight item BD); the win wash, when it runs, takes the box-shadow for its own moment */
+
 @media (min-width: 900px) { .machine-gem-rush .reels { box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.45); } }
-/* the Gem Rush paytable's rows rise in one after another as the dialog opens (art lane, round-nine item CB); reduced motion keeps them still */
+
 @keyframes gr-row-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .modal .paytable.gem-paytable tr { animation: gr-row-in 0.4s ease-out both; }
 .modal .paytable.gem-paytable tr:nth-child(2) { animation-delay: 0.04s; } .modal .paytable.gem-paytable tr:nth-child(3) { animation-delay: 0.08s; } .modal .paytable.gem-paytable tr:nth-child(4) { animation-delay: 0.12s; } .modal .paytable.gem-paytable tr:nth-child(5) { animation-delay: 0.16s; } .modal .paytable.gem-paytable tr:nth-child(6) { animation-delay: 0.2s; } .modal .paytable.gem-paytable tr:nth-child(7) { animation-delay: 0.24s; } .modal .paytable.gem-paytable tr:nth-child(8) { animation-delay: 0.28s; } .modal .paytable.gem-paytable tr:nth-child(9) { animation-delay: 0.32s; }
 @media (prefers-reduced-motion: reduce) { .modal .paytable.gem-paytable tr { animation: none; } }
-/* while Auto spins runs, a few gold specks drift slowly across the stage behind the cabinet (art lane, round-nine item CD); they are CSS dots on the stage's own ::after, and reduced motion stops the drift */
+
 .stage.machine-gem-rush::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background-image: radial-gradient(circle, rgba(255, 226, 138, 0.85) 1px, transparent 2px), radial-gradient(circle, rgba(255, 240, 190, 0.6) 1px, transparent 2px); background-size: 70px 70px, 110px 110px; background-position: 0 0, 35px 55px; }
 .stage.machine-gem-rush:has(.cabinet.auto-on)::after { opacity: 0.8; animation: gr-dust 9s linear infinite; }
 @keyframes gr-dust { from { background-position: 0 0, 35px 55px; } to { background-position: 70px 140px, 145px 165px; } }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush:has(.cabinet.auto-on)::after { animation: none; } }
-/* on the Gem Rush card the title keeps one line down to 320 px (art lane, round-ten item DA): a smaller minimum size on the tagged card only, so MEGA WIN does not wrap onto the ribbon */
+
 .bw.gem-tier .bw-title { font-size: clamp(38px, 13vw, 140px); }
-/* the Gem Rush paytable keeps its symbol pictures at the narrowest phones (art lane, round-ten item DD): the ui lane hides the first column at 360 px so the boosted machines' prizes fit; the gem pictures are this paytable's point, so their column comes back here, smaller */
+
 @media (max-width: 360px) { .paytable.gem-paytable th:first-child, .paytable.gem-paytable td:first-child { display: table-cell; } .paytable.gem-paytable td:first-child img { width: 28px; height: 28px; } }
-/* on the narrowest phones the reel symbols keep clear of the window's bezel: the bezel is a fixed 9 px, and at 320 px it covered the edge of the right-hand column (art lane, round-ten item DE) */
+
 @media (max-width: 360px) { .machine-gem-rush .strip img { padding: 17%; } }
-/* on desktop the HUD cells (BALANCE, WIN, TOTAL BET) start at the top of their row, so their labels and figures line up across it; the WIN cell is shorter than the bet box and was sitting 3 px high (art lane, round-eleven item EC). Phones keep the grid as it was. */
+
 @media (min-width: 600px) { .machine-gem-rush .hud-cell { align-self: flex-start; } }
-/* while an infinite Auto run goes on, the status bar carries a slow gold sweep (art lane, round-thirteen item GB): the run has no end count, so the bar keeps moving; reduced motion stops it */
+
 .machine-gem-rush .pm-status.endless { position: relative; overflow: hidden; }
 .machine-gem-rush .pm-status.endless::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; background: linear-gradient(90deg, transparent, rgba(255, 226, 138, 0.28), transparent); animation: gr-endless-sweep 2.8s linear infinite; pointer-events: none; }
 @keyframes gr-endless-sweep { from { left: -40%; } to { left: 110%; } }
-/* after a win of stars alone (the cabinet's star-win, until the next spin) the endless status sweep is teal (art lane, round-forty-five OJ) */
+
 .machine-gem-rush .cabinet.star-win .pm-status.endless::after { background: linear-gradient(90deg, transparent, rgba(120, 240, 255, 0.3), transparent); }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .pm-status.endless::after { animation: none; display: none; } }
-/* while a run is on, its Stop button pulses a slow red ring, so the way out reads as the control to use (art lane, round-thirteen item GC); reduced motion stops the pulse */
+
 @keyframes gr-stop-ring { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 111, 126, 0); } 50% { box-shadow: 0 0 0 5px rgba(255, 111, 126, 0.45); } }
 .machine-gem-rush .pm-status:not([hidden]) .pm-stop { animation: gr-stop-ring 1.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .pm-status:not([hidden]) .pm-stop { animation: none; } }
-/* the Infinite spin chip carries a gold infinity mark, so the choice reads as a lifted spin limit (art lane, round-thirteen item GD); scoped to the Gem Rush setup */
+
 body:has(.stage.machine-gem-rush) .modal.pm-modal .pm-opt.pm-endless::after { content: '∞'; margin-left: 5px; font-size: 1.15em; line-height: 1; color: #8a5200; }
-/* the Gem Rush Auto spins setup leaves room under its summary for the Start and Cancel bar, which overlaps the dialog's bottom padding at phone widths (art lane, round-thirteen item GE) */
+
 body:has(.stage.machine-gem-rush) .modal.pm-modal .pm-setup { padding-bottom: 64px; }
-/* an infinite Auto run starts with one warm flare on the cabinet frame (art lane, round-fourteen item HA): the frame's shadow swells once and settles into the steady auto glow; keyed by :has, so it runs once per run; reduced motion skips it */
+
 @keyframes gr-endless-flare { 0% { box-shadow: 0 0 0 0 rgba(255, 210, 90, 0); } 35% { box-shadow: 0 0 80px 18px rgba(255, 226, 138, 0.7); } 100% { box-shadow: 0 0 48px rgba(255, 210, 90, 0.32); } }
 .machine-gem-rush .cabinet:has(.pm-status.endless) .frame { animation: gr-endless-flare 1.1s ease-out 1; }
 @media (prefers-reduced-motion: reduce) { .machine-gem-rush .cabinet:has(.pm-status.endless) .frame { animation: none; } }
-/* the crown row of the Gem Rush paytable, the wild, carries a faint gold tint so it reads first (art lane, round-fourteen item HB) */
+
 .modal .paytable.gem-paytable tbody tr:first-child { background: linear-gradient(90deg, rgba(255, 214, 90, 0.16), rgba(255, 214, 90, 0.04)); }
-/* the big-win amount glows in the card's rays colour (art lane, round-fourteen item HC): a drop-shadow from --tone, so a crown win glows violet; the amount's own outline is unchanged */
+
 .bw.gem-tier .bw-amount { filter: drop-shadow(0 0 14px rgba(var(--tone, 255, 214, 90), 0.8)); }
-/* while Turbo is on, the top lamp row brightens, so the faster spins read on the machine (art lane, round-fourteen item HD); a brightness, not motion, so reduced motion does not change it */
+
 .machine-gem-rush .cabinet:has(.pm-turbo[aria-pressed="true"]) .reels::before { filter: brightness(1.3) drop-shadow(0 0 2px rgba(255, 236, 160, 0.6)); }
-/* the cabinet's bulbs brighten on a finite Auto run's last spin, so the close of the run shows (art lane, round-fifteen item IA); a brightness, not motion */
+
 .machine-gem-rush .cabinet.closing .frame::before { filter: brightness(1.35); }
-/* while an Auto run is on the bet is locked, so the TOTAL BET figure steps down a little, reading as fixed (art lane, round-fifteen item IB); the figure is large text, kept above the contrast threshold */
+
 .machine-gem-rush .cabinet.auto-on .hud-cell.bet .bet-amount { opacity: 0.8; }
-/* the TAP TO CONTINUE plate pulses once when the Gem Rush card appears, so the way to dismiss it is noticed (art lane, round-fifteen item ID); it runs once, and reduced motion keeps the plate still */
+
 @keyframes gr-tap-pulse { 0% { box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.5), 0 0 0 0 rgba(255, 214, 90, 0); } 40% { box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.9), 0 0 0 5px rgba(255, 214, 90, 0.4); } 100% { box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.5), 0 0 0 0 rgba(255, 214, 90, 0); } }
 .bw.gem-tier .bw-amount::after { animation: gr-tap-pulse 1.4s ease-out 0.8s 1 both; }
 @media (prefers-reduced-motion: reduce) { .bw.gem-tier .bw-amount::after { animation: none; } }
-/* on desktop the Gem Rush Auto setup's Start button is larger, so the dialog's main action reads at a glance (art lane, round-fifteen item IE) */
+
 @media (min-width: 900px) { body:has(.stage.machine-gem-rush) .modal.pm-modal .btn-primary { font-size: 19px; min-width: 170px; padding-top: 12px; padding-bottom: 12px; } }
-/* the no-limit summary of an infinite Auto run is set apart by a gold rule, as the paytable's star note is (art lane, round-sixteen item JA) */
+
 body:has(.stage.machine-gem-rush) .modal.pm-modal .pm-summary.pm-summary-endless { border-left: 3px solid #ffd65a; padding-left: 10px; }
-/* the crown's five-of-a-kind figure, the biggest prize in the Gem Rush paytable, is bolder and gold (art lane, round-sixteen item JB) */
+
 .modal .paytable.gem-paytable tbody tr:first-child td:last-child { font-weight: 800; color: #ffe27a; }
-/* Boost's Paytable top row is copper-tinted (art lane, round-fifty-six item KG): the base's gold tint, on the Boost dialog only (its gem-boost class, UZ) */
+
 .modal:has(.paytable.gem-paytable.gem-boost) tbody tr:first-child { background: linear-gradient(90deg, rgba(255, 150, 80, 0.2), rgba(255, 150, 80, 0.05)); }
-/* Boost's stage rays are copper (art lane, round-fifty-six item KH): the same repeating cone, in copper in place of app.css's gold (`.stage .rays`); the rotation is unchanged */
+
 .stage.machine-gem-rush.boost .rays { background: repeating-conic-gradient(from 0deg, rgba(255, 170, 110, 0.18) 0 5deg, transparent 5deg 16deg); }
-/* a spinning reel has a 2 px gold edge, so the motion reads from the frame (art lane, round-sixteen item JD); the streak is unchanged */
+
 .machine-gem-rush .reel.spinning::after { box-shadow: inset 0 0 0 2px rgba(255, 214, 90, 0.45); }
-/* the big-win card's ribbon takes a soft glow in the win's colour (art lane, round-sixteen item JE): one picture, so the glow is the whole ribbon's, not its ends' */
+
 .bw.gem-tier .bw-inner::before { filter: drop-shadow(0 0 12px rgba(var(--tone, 255, 214, 90), 0.7)); }
-/* a gold underline on the WIN cell while the win stands, so the result has a place on the bar (art lane, round-seventeen item KC); and the stage's crystals brighten a step on a big win (item KE) */
+
 .machine-gem-rush .cabinet.winning .hud-cell.win { position: relative; }
 .machine-gem-rush .cabinet.winning .hud-cell.win::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: -5px; height: 2px; background: #ffd65a; pointer-events: none; }
 .stage.machine-gem-rush:has(.cabinet.big-win)::before { filter: brightness(2.1) saturate(1.2); }
-/* the crystal backdrop of a win of stars alone is teal (art lane, round-forty-seven PH): a hue filter, after the big-win rule so a star big win keeps its brightness */
+
 .stage.machine-gem-rush:has(.cabinet.star-win)::before { filter: hue-rotate(150deg) brightness(1.7) saturate(1.2); }
 .stage.machine-gem-rush:has(.cabinet.star-win.big-win)::before { filter: hue-rotate(150deg) brightness(2.1) saturate(1.2); }
-/* on the Gem Rush screen the toasts (achievements, notices) sit under the header, not over SPIN at the bottom (art lane, round-twenty-three item RB); the toast has pointer-events none, so nothing is blocked */
+
 body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: balance; }
-/* the 3D Gem Rush machines (their cabinet is bare) keep SPIN above the fold at 390 by 844 px: an empty note row is not shown, and the tagline sits a little smaller and closer (art lane, round-twenty-five item TB) */
+
 .machine-gem-rush .cabinet.bare .pm-note:empty { display: none; }
 .machine-gem-rush .cabinet.bare .win-lines { font-size: 15px; margin-top: 8px; }
 .machine-gem-rush .cabinet.bare .win-lines { padding: 3px 16px; }
 .machine-gem-rush .cabinet.bare .pm-tools { margin-top: 6px; }
 .machine-gem-rush .cabinet.bare .hud { margin-top: 6px; padding-top: 10px; padding-bottom: 10px; }
-/* the big-win card's winged crest (art lane, video target 1): on a Gem Rush win the banner is tagged .gem-tier (js/games/slots.js), and the crest rises above the title. Reduced motion shows it without the rise. */
-/* Boost's big-win crest is copper with its ruby kept red. The card is appended to the body, not the stage, so the rule asks for the Boost stage on the page (art lane, round-sixty-seven item VB; assets/machine/crest-gem-boost.webp) */
+
 body:has(.stage.machine-gem-rush.boost) .bw.gem-tier .bw-inner::after { background-image: url('../assets/machine/crest-gem-boost.webp'); filter: drop-shadow(0 0 12px rgba(255, 150, 80, 0.6)); }
 .bw.gem-tier .bw-inner::after { content: ''; position: absolute; left: 50%; top: 0; width: clamp(110px, 36vw, 170px); aspect-ratio: 1; transform: translate(-50%, -62%); background: url('../assets/machine/crest-gem.webp') center / contain no-repeat; filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); z-index: 2; pointer-events: none; animation: gr-crest-in 0.6s cubic-bezier(.2, .9, .3, 1.2) both, gr-crest-glint 3s ease-in-out 0.6s infinite; }
-/* on a 1x screen the crest is drawn at 170 device px at most (a desktop), where the 384 px copy is 2.3 times its box: the 256 px copies measure 42.7 dB at 170 px and are 9.7 KB against 14.7 KB (art lane, round 192, item EQ; tools/playtest/bigwin-crest.cjs) */
+
 @media (max-resolution: 1.49dppx) { .bw.gem-tier .bw-inner::after { background-image: url('../assets/machine/crest-gem-192.webp'); } }
 @media (max-resolution: 1.49dppx) { body:has(.stage.machine-gem-rush.boost) .bw.gem-tier .bw-inner::after { background-image: url('../assets/machine/crest-gem-boost-192.webp'); } }
-/* round 202, ID: the 1x banner crest takes the 192 px copies (1.13 times at its 170 px widest, 1.75 at 110 px; tools/assets/gemrush-crest-192.py) */
-/* round 201, HY: a 2x phone 360 CSS px wide or less draws the big-win crest at 230 to 259 device px (the banner's crest is clamp(110px, 36vw, 170px)): the 384 px crest reads 1.48 to 1.67 times there, the 256 px crest 0.99 to 1.11 times (tools/playtest/bigwin-crest.cjs). The 390 px phone keeps the 384 px crest (1.37 times) */
+
 @media (max-width: 360px) and (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) { .bw.gem-tier .bw-inner::after { background-image: url('../assets/machine/crest-gem-256.webp'); } }
 @media (max-width: 360px) and (min-resolution: 1.5dppx) and (max-resolution: 2.49dppx) { body:has(.stage.machine-gem-rush.boost) .bw.gem-tier .bw-inner::after { background-image: url('../assets/machine/crest-gem-boost-256.webp'); } }
 @keyframes gr-crest-glint { 0%, 100% { filter: drop-shadow(0 0 12px rgba(255, 214, 90, 0.55)); } 50% { filter: drop-shadow(0 0 22px rgba(255, 236, 160, 0.9)) brightness(1.12); } }
-.bw.gem-tier .bw-amount::after { content: 'TAP TO CONTINUE'; display: table; margin: 16px auto 0; padding: 4px 12px; border-radius: 999px; background: rgba(7, 4, 26, 0.82); box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.5); font: 700 12px/1 var(--display, system-ui); letter-spacing: 0.24em; color: #ffe27a; -webkit-text-stroke: 0; text-shadow: none; } /* the Gem Rush card says it can be tapped away (art lane, Vision item 4) */
+.bw.gem-tier .bw-amount::after { content: 'TAP TO CONTINUE'; display: table; margin: 16px auto 0; padding: 4px 12px; border-radius: 999px; background: rgba(7, 4, 26, 0.82); box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.5); font: 700 12px/1 var(--display, system-ui); letter-spacing: 0.24em; color: #ffe27a; -webkit-text-stroke: 0; text-shadow: none; }
 @keyframes gr-crest-in { from { opacity: 0; transform: translate(-50%, -40%) scale(0.6); } to { opacity: 1; transform: translate(-50%, -62%) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .bw.gem-tier .bw-inner::after { animation: none; } }
-/* the win line as a pill (art lane, video target 2): the prompt under the reels sits in a dark-red plate with a gold rim and gold figures, as the video's tumble-win pill does */
+
 .machine-gem-rush .win-lines { display: table; margin: 12px auto 4px; max-width: min(92%, 560px); padding: 5px 16px; border-radius: 22px; background: linear-gradient(180deg, #6a1224 0%, #2c0612 100%); box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.7), inset 0 1px 0 rgba(255, 214, 90, 0.25), 0 2px 6px rgba(0, 0, 0, 0.5); color: #ffe27a; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
-/* on a phone at 360 px or less the win line is 14 px, so a long line of several wins stays within two lines (art lane, round-forty-one item LE) */
+
 @media (max-width: 360px) { .machine-gem-rush .win-lines { font-size: 13px; padding: 4px 12px; } }
-/* the bet cell's gold rim (art lane, Vision item 3): a thin gold line drawn 2px outside the cell, so the layout does not move. Inside the cell
-   its top edge ran through the TOTAL BET label's box and the audit's contrast check failed on the gold pixels behind the label (UI lane, 2026-11-29);
-   outside, the line sits clear of the label. The inner glow is dropped for the same reason.
-   A plain CSS rim, not a border-image from glow-ring.webp: that picture's glow sits outside its frame, so slicing it is fiddly for a 1 px line. */
+
 .machine-gem-rush .hud-cell.bet::after { content: ''; position: absolute; inset: -2px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(255, 214, 90, 0.6); pointer-events: none; }
 
-/* the Gem Rush paytable's title (art lane, 2026-11-29): a warm gold glow behind the title, as the cabinet's plaque has (the paytable body carries gem-paytable). */
 .modal:has(.paytable.gem-paytable) h2 { filter: drop-shadow(0 0 8px rgba(255, 226, 138, 0.6)); animation: gr-title-light 1.1s ease-out 0.15s both; }
-/* the paytable title takes one warm light pulse as it opens (art lane, round-four item O; a pulse of the existing glow, not a travelling sweep); reduced motion keeps it still */
+
 @keyframes gr-title-light { 0% { filter: drop-shadow(0 0 14px rgba(255, 240, 180, 1)) brightness(1.5); } 100% { filter: drop-shadow(0 0 8px rgba(255, 226, 138, 0.6)); } }
 @media (prefers-reduced-motion: reduce) { .modal:has(.paytable.gem-paytable) h2 { animation: none; } }
-/* Boost's Paytable title glow is copper (art lane, round-fifty-four item VD): the base's entry animation animates `filter` and holds its gold end state (fill both), so Boost has its own keyframes, not just a static filter */
+
 @keyframes gr-title-light-boost { 0% { filter: drop-shadow(0 0 14px rgba(255, 210, 160, 1)) brightness(1.5); } 100% { filter: drop-shadow(0 0 8px rgba(255, 160, 90, 0.6)); } }
 .modal:has(.paytable.gem-paytable.gem-boost) h2 { filter: drop-shadow(0 0 8px rgba(255, 160, 90, 0.6)); animation: gr-title-light-boost 1.1s ease-out 0.15s both; }
 @media (prefers-reduced-motion: reduce) { .modal:has(.paytable.gem-paytable.gem-boost) h2 { animation: none; } }
 
-/* the reel window's bottom lamp row (art lane, 2026-11-29): the top lamp picture, flipped, along the bottom edge, so the reels are lit from both edges
-   (tools/assets/gemrush-lightbar.py). The reels' ::after is free: the top bar is ::before. */
 .machine-gem-rush .reels::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: url('../assets/machine/lightbar.webp') center bottom / 100% 100% no-repeat; transform: scaleY(-1); z-index: 4; pointer-events: none; opacity: 0.9; }
-/* Boost's bottom lamp row is copper (art lane, round-sixty-one item PW): the same lamps (lightbar.webp, hue 40 degrees and full value) turned to copper with a hue filter. The row has no filter state of its own (the top bar's states are on ::before) */
+
 .stage.machine-gem-rush.boost .reels::after { filter: hue-rotate(-18deg) saturate(1.2); }
-/* while Auto spins runs, a soft glint travels along the top lamp bar, so the lamps seem to light in turn (art lane, Vision item 5); reduced motion keeps the lamps still */
+
 @keyframes gr-lamp-chase { from { background-position: 0 0, center top; } to { background-position: 100% 0, center top; } }
 .stage.machine-gem-rush .cabinet.auto-on .reels::before { background: linear-gradient(90deg, rgba(255, 236, 160, 0) 0%, rgba(255, 236, 160, 0.85) 50%, rgba(255, 236, 160, 0) 100%) 0 0 / 28% 100% no-repeat, url('../assets/machine/lightbar.webp') center top / 100% 100% no-repeat; animation: gr-lamp-chase 2.2s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .stage.machine-gem-rush .cabinet.auto-on .reels::before { animation: none; } }
-/* the card's second line for a win of stars alone, "5 Stars" (art lane, round-thirty-nine item IE) */
+
 .bw .bw-sub { font: 800 14px/1.2 var(--display, system-ui); letter-spacing: 0.2em; text-transform: uppercase; color: #ffe27a; margin-top: 6px; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
-/* a win of stars alone glows the WIN counter teal, as a crown win glows it violet; a crown win that also pays keeps the violet (art lane, round-forty-four OE) */
+
 .machine-gem-rush .cabinet.star-win:not(.crown-win) .hud-cell.win { box-shadow: 0 0 22px rgba(120, 240, 255, 0.6); border-radius: 16px; }
-/* a win of stars alone sets its win line in the star's teal (art lane, round-forty-four OR) */
+
 .machine-gem-rush .win-lines.star { color: #78f0ff; }
-/* Boost's win line is copper-rimmed (art lane, round-fifty-two item QX): a rust plate and a copper rim; a win of stars alone keeps its teal text */
+
 .stage.machine-gem-rush.boost .win-lines { background: linear-gradient(180deg, #7a3416 0%, #34140a 100%); box-shadow: inset 0 0 0 1px rgba(255, 170, 110, 0.75), inset 0 1px 0 rgba(255, 190, 130, 0.25), 0 2px 6px rgba(0, 0, 0, 0.5); }
 .stage.machine-gem-rush.boost .win-lines:not(.star) { color: #ffc58a; }
-/* a star tag's glint is teal, not gold (art lane, round-forty-five QB) */
+
 .machine-gem-rush .win-tag.scatter::after { background: linear-gradient(105deg, transparent 40%, rgba(190, 250, 255, 0.75) 50%, transparent 60%); }
-/* the TAP TO CONTINUE pill of a win of stars alone is teal (art lane, round-forty-five PA): winBanner gives the card star-card when it has a subtitle (js/fx.js); later than the gold gem-tier rule, so it wins */
+
 /* the pulse of a star card's pill is teal too: its own keyframes, since the gold pulse fills the box shadow while it runs */
 @keyframes gr-tap-pulse-star { 0% { box-shadow: inset 0 0 0 1px rgba(120, 240, 255, 0.5), 0 0 0 0 rgba(120, 240, 255, 0); } 40% { box-shadow: inset 0 0 0 1px rgba(120, 240, 255, 0.9), 0 0 0 5px rgba(120, 240, 255, 0.4); } 100% { box-shadow: inset 0 0 0 1px rgba(120, 240, 255, 0.5), 0 0 0 0 rgba(120, 240, 255, 0); } }
 .bw.star-card .bw-amount::after { box-shadow: inset 0 0 0 1px rgba(120, 240, 255, 0.6), 0 0 14px rgba(120, 240, 255, 0.35); color: #78f0ff; animation: gr-tap-pulse-star 1.4s ease-out 0.8s 1 both; }
 @media (prefers-reduced-motion: reduce) { .bw.star-card .bw-amount::after { animation: none; } }
-/* the bulb ring of a win of stars alone is teal (art lane, round-forty-six PD, PG): the ring is an SVG on the frame's ::before, transparent everywhere but the bulbs, so a hue filter tints only them; the 3D machine takes it too (the same class) */
+
 .machine-gem-rush .cabinet.star-win .frame::before { filter: hue-rotate(150deg) saturate(1.15); }
-/* Boost's bulbs are copper (art lane, round-fifty-two item QY): their own ring pictures, one per frame size as the base's are (tools/assets/gemrush-ring.py). A hue turn cannot colour a cream bulb, so the picture carries the copper. The closing flash and a win of stars alone's teal are written out again, since these rules would override the base's */
+
 .stage.machine-gem-rush.boost .frame::before { background-image: url('../assets/machine/bulb-ring-boost.svg'); filter: drop-shadow(0 0 4px #ff9a4a); }
 @media (min-width: 410px) { .stage.machine-gem-rush.boost .frame::before { background-image: url('../assets/machine/bulb-ring-boost-mid.svg'); } }
 @media (min-width: 510px) { .stage.machine-gem-rush.boost .frame::before { background-image: url('../assets/machine/bulb-ring-boost-wide.svg'); } }
 .stage.machine-gem-rush.boost .cabinet.closing .frame::before { filter: brightness(1.35); }
-/* The Auto pill flashes on a finite run's last spin (art lane, round-fifty-nine item PQ, a 'closing' cabinet): a brighter pill with a soft glow in the disc's colour. A filter, not a box-shadow, so the auto-run ring's keyframes (box-shadow) do not replace it */
+
 .machine-gem-rush .cabinet.closing .pm-auto { filter: brightness(1.25) drop-shadow(0 0 6px rgba(255, 226, 138, 0.8)); }
 .stage.machine-gem-rush.boost .cabinet.closing .pm-auto { filter: brightness(1.25) drop-shadow(0 0 6px rgba(255, 176, 110, 0.8)); }
 .stage.machine-gem-rush.boost .cabinet.star-win .frame::before { filter: hue-rotate(150deg) saturate(1.15); }
-/* the sparks of a landing star cell are teal on a win of stars alone (art lane, round-forty-seven PI): the burst's spark (css/app.css) with the star's teal in the same radial gradient */
+
 .machine-gem-rush .cabinet.star-win .spark { background: radial-gradient(circle, #fff 0 25%, #78f0ff 55%, transparent 75%); }
-/* Gem Rush Boost's stage is warm, not violet (art lane, round-forty-eight RA): the stage's own picture is blended over a warm red-gold, so the Boost machine reads apart from the base at a glance; the reels are unchanged. The ::before layer is near-transparent here, so the blend is on the stage itself */
+
 .stage.machine-gem-rush.boost { background-color: rgb(205, 105, 55); background-blend-mode: overlay; }
-/* Gem Rush Boost's lobby tile is warm (art lane, round-forty-nine SA): the same picture with a warm turn; !important, since the tile's img has an inline filter for its drop shadow */
-/* Boost's tile picture is warmed (SA) and its shimmer is copper (art lane, round-fifty-five item BQ). SA's !important filter pinned the picture and beat the shimmer animation, which is dead on Boost (the probe read one filter a second apart). The hue turn now rides in the copper keyframes; under reduced motion the static filter keeps it with !important, since the picture's inline filter would beat a plain rule */
+
 .art.art-boost img[src*="tile-gem-rush"] { animation: gr-tile-shimmer-boost 4.5s ease-in-out infinite; }
-/* The Boost tile's ENTER pill is copper (art lane, round-sixty-one item PX): a light copper gradient, so the dark label keeps its contrast; only that tile's pill changes */
+
 .tile:has(.art-boost) .tile-play { background: linear-gradient(180deg, #ffd9b0 0%, #f0a060 55%, #c97a40 100%); border-color: #7a3a14; }
 @keyframes gr-tile-shimmer-boost { 0%, 100% { filter: hue-rotate(-12deg) saturate(1.25) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45)); } 50% { filter: hue-rotate(-12deg) saturate(1.25) drop-shadow(0 0 10px rgba(255, 160, 90, 0.7)) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45)); } }
 @media (prefers-reduced-motion: reduce) { .art.art-boost img[src*="tile-gem-rush"] { animation: none; filter: hue-rotate(-12deg) saturate(1.25) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45)) !important; } }
-/* the BOOSTED badge on Gem Rush's Boost tile is bronze (art lane, round-fifty-two item QZ): a rust plate, a copper rim and copper text. Only that tile has the art-boost class, so no other tile's badge changes */
+
 .tile-frame:has(> .art-boost) > .badge { background: linear-gradient(180deg, #8a4220, #3e1a08); border-color: #e09a5a; color: #ffe0c0; }
-/* The BOOSTED badge on Gem Rush's Boost tile pulses once when the tile first shows (art lane, round-sixty-four item QT). Reduced motion stops it */
+
 @keyframes gr-badge-once { 0% { transform: scale(1); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); } 40% { transform: scale(1.12); box-shadow: 0 0 14px rgba(255, 170, 110, 0.85), 0 2px 6px rgba(0, 0, 0, 0.5); } 100% { transform: scale(1); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); } }
 .tile-frame:has(> .art-boost) > .badge { animation: gr-badge-once 0.8s ease-out 1; }
 @media (prefers-reduced-motion: reduce) { .tile-frame:has(> .art-boost) > .badge { animation: none; } }
-/* Gem Rush Boost's reel velvet is warm too (art lane, round-forty-nine SD): the velvet picture over a red-brown, with overlay, as the stage is (RA) */
+
 .stage.machine-gem-rush.boost .reels { background-color: rgb(200, 60, 55); background-blend-mode: overlay; }
