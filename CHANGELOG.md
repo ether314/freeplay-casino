@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the reel symbols are sharper on the narrowest 2x phones
+
+- **The change**: the nine reel symbols have 96-pixel lossless copies, which the reel takes on a phone 360 CSS pixels wide or less at 2x, and on the 568 by 320 window at 1x. Before, those screens took the 144-pixel copies, which were 1.65 times the symbol's drawn width on the narrowest 2x phone and read 34 to 37 dB there.
+- **The effect**: on a 320 CSS pixel phone at 2x the symbols draw 87.5 device pixels from a 96-pixel copy (1.09 times), at 39.5 to 44.7 dB, where the old copy read 34 to 37 dB. The 390 pixel phone and the 568 by 320 window at 2x keep their copies.
+- **Checked**: `tools/assets/symbol-96.py` measures each copy at 88 device pixels (39.5 dB or more for all nine). The network log shows the 96-pixel copies fetched at 320 by 568 and 2x and at 568 by 320 and 1x, and the 144-pixel copies at 390 by 844 and 2x.
+- **Not checked**: the reel on a real 320 pixel phone. The lobby's symbols are unchanged.
+
 ## Art lane: the Gem Rush cabinet frames are drawn from 1024-pixel pictures, with smooth corners
 
 - **The change**: the reel frame's picture is 1024 pixels (was 624), and its 9-slice border is 98 pixels (was 60), so the corner keeps its size. The outline is spaced by arc length, which removes the faceted outer corner, and the dark red edge that the GIMP polish gave the old picture is kept. The picture is 38.3 KB, a little under the 39.2 KB it replaces. The Boost frame is the same change: its bronze picture is 1024 pixels at quality 85 (37.3 KB, a little under the 39.9 KB it replaces), with the border at 98 pixels.
