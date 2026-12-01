@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Hold and Win coins are sharper on 2x windows wider than 1024 pixels
+
+- **The change**: on a 2x window 481 pixels wide or more, the Hold and Win coins take the 256-pixel face (quality 84, 9.1 KB) at every width. Before, a 2x window wider than 1024 pixels took the 192-pixel face, which is smaller than the coin there. The 256-pixel face is also 2.4 KB smaller than before, from a lower quality that still holds the bar.
+- **The effect**: on a 2x window 1920 pixels wide the coin draws 250 pixels wide, and the 192-pixel face read 0.77 times that and measured 37.0 dB. The 256-pixel face reads 1.02 times and measures 39.4 dB there.
+- **Checked**: `tools/assets/hw-coin-face-256.py` measures the face at 171, 213 and 250 pixels against its 384-pixel master (41.0, 40.3 and 39.4 dB). A forced bonus board at 768 by 1024 and 1920 by 1080, at 2x, read by eye: the coins are sharp and every value fits.
+- **Not checked**: how the coins look on a real 2x display.
+
 ## Art lane: the Chuck-a-Luck dice are smaller pictures on 1x desktops
 
 - **The change**: on a 1x desktop the Chuck-a-Luck dice for faces 1 to 3 draw from 128-pixel faces (2.1 to 2.5 KB) instead of 192-pixel ones (3.75 KB). Faces 4 to 6 and the 2x and 3x screens are unchanged.
