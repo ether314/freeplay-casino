@@ -25,6 +25,8 @@ const SCREENS = process.env.SCREENS === 'land'
   ? [['1920 by 1080 at 1x', 1920, 1080, 1], ['2560 by 1440 at 1x', 2560, 1440, 1]]
   : process.env.SCREENS === 'phone3x'
   ? [['412 by 915 at 3x', 412, 915, 3], ['430 by 932 at 3x', 430, 932, 3]]
+  : process.env.SCREENS === 'tablet2x'
+  ? [['820 by 1180 at 2x', 820, 1180, 2], ['1024 by 1366 at 2x', 1024, 1366, 2]]
   : [['390 by 844 at 3x', 390, 844, 3], ['1280 by 800 at 1x', 1280, 800, 1], ['1280 by 800 at 2x', 1280, 800, 2]];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2' };
 
