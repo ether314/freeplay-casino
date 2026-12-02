@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush desktop stage has depth
+
+- **The change**: on desktop, the stage behind the Gem Rush cabinet has a glossy floor, so the crystals reflect in it; a warm pool of light on the floor; a violet glow on the back wall behind the cabinet; a thin lit line where the wall meets the floor; and two faint light shafts from above. A GIMP bloom pass makes the lit crystals and the halo glow softly. The phone stage is unchanged.
+- **The effect**: at 1280 by 800, the stage has depth where it was one flat violet plane with a hard horizon. The cabinet and the controls sit where they did.
+- **Checked**: `check-contrast.cjs slots` and `--width=1280 slots gemhd gem3d` are clean (19 text elements each, none under the threshold); `check-sharpness.cjs --dpr=2 slots` is clean; `audit.cjs --ids slots` is clean; the Gem Rush and 3D routes at 390 px read by eye.
+- **Not checked**: the tablet copies at 768 and 1024 px by eye; the desktop weight budget.
+
 ## Art lane: the lobby's 3D hero coin reads as gold, and the ruby sparkles
 
 - **The change**: the hero's studio has a soft-box behind and above the gems (`js/hero3d.js`). A gem's table reflects what is behind it, and the studio had only panels in front, so the coin's top and the ruby's facets had nothing to catch.
