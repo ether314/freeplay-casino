@@ -10795,3 +10795,42 @@ Next: UI-V35-1.
 - 2026-12-02: UI-V35-2 reviewed (search and filter row at 1280): the search field is a 360 px row under the chips, left aligned, matching the chip widths. A full-width field would read as a form. No change.
 - 2026-12-02: UI-V35-3 reviewed (top bar at 1024 by 768): one row, every control fits, the hero, daily and progress cards line up. No change.
 - 2026-12-02: UI-V35-4 and 5 not needed (no CSS changed). Section UI-V35 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V36 from the Vision list.
+
+## Section UI-V36: accessibility names and the hero at phone width (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. `headings.cjs` at 390 px: clean, 281 routes, one title heading each. Done (exit 0).
+2. `sr-names.cjs` at 390 px: clean, 281 routes, every visible control has a name (exit 0). Done. The first run after a worker restart was killed (exit 137); the rerun in the background passed.
+3. The gem overlap on the 390 px hero (a pink gem across the top of the dotted frame): measured. On the lobby the hero is the 3D canvas (`threeDPlanned()`, js/hero3d.js), so the flat `.hero-gems` rules do not apply there. The overlap is in the art lane's file; it is already handed over in cross-lane.md (section 2026-12-02, the 3D gem handover). No change in the ui lane.
+4. Ship: notes only (no CSS changed).
+
+## Section UI-V37: the pages a returning player reads (Vision, five new items)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. The Progress page (`#/progress`) at 1280 by 800 read by eye, screenshot in the scratchpad. Check: a written list of up to three issues; any single-rule fix in app.css, then `audit.cjs --ids progress --widths 1280` exit 0.
+2. The Arcade page (`#/arcade`) at 390 by 844 read by eye, the sort headers and the checkbox row. Check: a written reading; no change without a decision.
+3. The chip history inside Progress at 390 px: one card per row, no sideways scroll. Check: `audit.cjs --ids progress --widths 390` exit 0.
+4. The "Your numbers" dialog at 320 px: the figures wrap without clipping. Check: `dialog-widows.cjs` exit 0 and a screenshot read by eye.
+5. Ship with `ship.cjs --smoke dice,slots,progress` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V37-1.
+- 2026-12-02: UI-V37-1 reviewed (Progress at 1280x800): three notes, none a single-rule fix: the dimmed "Claim 30 XP" is the disabled state (0 of 10 rounds); the two bottom cards differ in height with their content; the chest list is long in one column. No change.
+- 2026-12-02: UI-V37-3 found 3 audit findings at 320 and 390 px: (a) a dollar amount in the achievement and weekly copy (features lane's files; a cross-lane copy change, logged in cross-lane.md); (b) the Arcade sort headers 36 and 42 px wide at 390 px, under 44 px. Fixed: `.pg-page .arcade-sort { min-width: 44px }` in the phone block of app.css.
+- 2026-12-02: UI-V37-4 PASS: dialog-widows exit 0 (294 dialogs, 602 paragraphs, 0 one-word last lines).
+- 2026-12-02: UI-V37-3 re-run after the fixes: `audit.cjs --ids progress,arcade --widths 320,390` clean.
+- 2026-12-02: UI-V37-2 Arcade at 390: covered by the audit above (clean); no change.
+- 2026-12-02: Section UI-V37 items 1 to 4 done; item 5 ships this change with the smoke test. Weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-V38: a full layout audit after the progress and copy changes (UI-V30 to V37)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Full default layout audit (`audit.cjs --report <scratchpad>/v38-full.txt`, background, lane-waiting). Check: exit 0 and DONE; any finding fixed or recorded as a limit with its reason.
+2. Contrast audit (`audit.cjs contrast --report <scratchpad>/v38-contrast.txt`, background) after the progress card's new two-column layout. Check: exit 0.
+3. Keyboard audit on the lobby and the progress page after the card change. Check: exit 0.
+4. Whole-lobby smoke (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, background with PROGRESS). Check: every route "errors": "none".
+5. Ship with `ship.cjs --smoke <routes>` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V38-1.

@@ -959,6 +959,7 @@ body .bac-zone-odds { text-wrap: balance; }
 /* UI-V15-2: the progress and arcade pages' small links, sort headers and the arcade's "Play today's pick" button: the hit area is 44 px tall at phone widths; the padding that makes it is cancelled by a matching negative margin, so the layout does not move (page heights unchanged) */
 @media (max-width: 768px) {
   .pg-page td a, .pg-page p a, .pg-page .arcade-sort { padding: 15px 4px; margin: -15px -4px; }
+  .pg-page .arcade-sort { min-width: 44px; } /* UI-V37-5: the sort headers were 36 and 42 px wide at 390 px, under the 44 px tap target */
   .pg-page a.arcade-play-pick { padding-block: 15px; margin-block: -15px; }
 }
 /* UI-V16-1: on the Arcade page the two action buttons, "Clear recent scores" and "Default order", sat flush with no gap at 1280 px: an 8 px gap between them */
