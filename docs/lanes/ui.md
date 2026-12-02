@@ -7633,7 +7633,22 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: B4 and B5 done by audit: `audit.cjs --ids dice,diceboost,baccarat,baccaratboost --widths 1280` clean (the AA5 13px scale and road odds). The read by eye is not separate for these two; the audit's layout and tap rules cover them. Under 13 px at 1280 by 844: 109 to 103 on 16 routes.
 - 2026-12-02: B2 done: `text-widows.cjs --widths 1024`: 0 one-word last lines across 1437 paragraphs and titles, the lobby included.
 - 2026-12-02: B3 done: `text-widows.cjs --widths 320`: the lobby's widows are the tile titles only (the recorded section 104 limit); the Daily card, hero and progress lines have none.
-- 2026-12-02: queue, next five (each with its check; the first is C1):
+- 2026-12-02: C1 done: the Slots Paytable at scroll 0 shows the header and the Crown row fully (the first screenshot of the dialog).
+- 2026-12-02: C2 done: Gem Rush cabinet at 1024 by 768 read: the labels, Turbo and Auto spins, the stake row and Spin fit; `audit.cjs --ids gem3d,gemhd --widths 1024` clean.
+- 2026-12-02: C3 done: Lucky Wheel at 390 by 844 read: the wheel, the table and the stake row fit; the header wraps to two lines (fine); audit clean.
+- 2026-12-02: C4 partly done: `title-sizes.cjs` takes fixed widths (320, 390, 1280) and no `--widths` option, so 1024 is NOT measured. At 1280 it has two sizes (26px on 255, 30.4px on 9). The 1024 measure is recorded as a gap; adding the option is a tooling item (queued as C6).
+- 2026-12-02: C5 done: `title-check.cjs` 280 game routes, 0 mismatches.
+- 2026-12-02: C6 done: `tools/ui/title-sizes.cjs` takes `--widths` (same pattern as text-widows; the default 320, 390, 1280 is unchanged). At 1024: two sizes, 26px on 256 routes and 30.4px on 9; the check passes. C4 is closed by this measure.
+- 2026-12-02: D1 done: full layout audit after this pass's changes (the hero coin, the label sizes, the pill sizes, the tooling): clean on 280 screens and the lobby at six widths, exit 0.
+- 2026-12-02: queue, next five (each with its check; the first is D2):
+  D2. Contrast after this pass (the hero coin moved, no colour changed; the label sizes changed): `audit.cjs contrast --report <scratchpad>/contrast2.txt` in the foreground (about four minutes). Check: exit 0; `DONE`.
+  D3. Keyboard after this pass: `audit.cjs keyboard --report <scratchpad>/kbd2.txt` in the foreground. Check: exit 0; `DONE`.
+  D4. `small-text.cjs --below 13 --width 320` once (the phone floor at the narrowest width, after the hero change). Check: count recorded; not above the last measure.
+  D5. `picture-gap.cjs --min 10` after the hero and label changes. Check: exit 0.
+- 2026-12-02: queue was empty after C6; the five above are now written and D2 is next.
+- 2026-12-02: queue is empty again after C6. The next pass writes five items from the lane goal before starting one.
+- 2026-12-02: queue, next items (C6 first):
+- 2026-12-02: 
   C1. The Slots Paytable's top row (Crown) at 390 px: when scrolled to the top, the first row sits under the dialog's top edge; check the dialog's first row is fully visible at scroll 0. Check: read at scroll 0; `audit.cjs --ids slots --widths 390` clean.
   C2. The Gem Rush cabinet at 1024 by 768 read by eye (the desktop band the cabinet's labels were raised for). Check: read; `audit.cjs --ids gem3d,gemhd --widths 1024` clean.
   C3. The Lucky Wheel at 390 by 844 read by eye (the table and the stake row). Check: read; `audit.cjs --ids wheel --widths 390` clean.
