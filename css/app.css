@@ -832,7 +832,7 @@ body .bac-zone-odds { text-wrap: balance; }
   body .bac-zone-odds { font-size: 13px; }
   body .pc-label { font-size: 13px; }
   body .wheel-table th { font-size: 13px; }
-  body .dice-scale { font-size: 12px; }
+  body .dice-scale { font-size: 13px; }
 }
 /* the lobby tile badges (NEW, BOOSTED, FREE PLAY) are 10px on desktop; 11px on phones, still inside the tile frame */
 @media (max-width: 480px) { .badge { font-size: 11px; } }

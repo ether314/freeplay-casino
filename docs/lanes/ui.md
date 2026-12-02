@@ -1546,11 +1546,17 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit.cjs gap` once (it is not part of `all`).
 3. **The full `audit all` and the `gap` audit are done 2026-11-29.** `all`: `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`, no findings (background, one wait, report read). `gap`: `GAP: clean (280 screens at 1280 px; 248 with a line under a stage, 32 with no line)`, `DONE exit=0`. The next run is due after laps 154.
 
+## Laps backlog 936 (2026-12-02: the laps continue from `starpair`, the cursor the 1280 px lap printed; take them in order)
+
+1. **Review lap at 390 px from `starpair`.** Check, as written: `shots --after starpair --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with `audit centre` on the six.
+3. **No full audit in this block.** Laps 936 is 0 mod 3 (936 = 3 × 312). The next full run is laps 938 (938 = 3 × 312 + 2).
+
 ## Laps backlog 935 (2026-12-02: the laps continue from `bothhigh`, the cursor the 1280 px lap printed; take them in order)
 
-1. **Full audit, alone (laps 935 is 3 × 311 + 2, so the full run is due).** Run `node tools/ui/audit.cjs all --report <scratchpad>/audit935.txt` in the foreground with a `timeout` of about 590 seconds. Any finding is fixed in `css/app.css` or recorded here with its reason before the next item.
-2. **Review lap at 390 px from `bothhigh`.** Check, as written: `shots --after bothhigh --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0.
-3. **Review lap at 1280 px from the cursor item 2 leaves.** Check: the same bar at desktop width, with `audit centre` on the six.
+1. **Full audit, alone (laps 935 is 3 × 311 + 2, so the full run is due).** DONE 2026-12-02: `ALL: clean` (layout 280 screens, contrast 564, keyboard 281, arcade HUD 9 routes), exit 0, in the foreground. Run `node tools/ui/audit.cjs all --report <scratchpad>/audit935.txt` with a `timeout` of about 590 seconds.
+2. **Review lap at 390 px from `bothhigh`.** DONE 2026-12-02 (coinmatch3, dicerun, exactlytwo, lowthree, samehalf, sevenoreleven): clean, no change; `check` exit 0. The printed cursor is `dicerun`. Check, as written: `shots --after bothhigh --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the same six exits 0.
+3. **Review lap at 1280 px from the cursor item 2 leaves.** DONE 2026-12-02 (acefirst, acefirstboost, cardrun, cardrunboost, dicerunboost, starpair): clean, no change; `audit centre` exit 0. The printed cursor is `starpair`. Check: the same bar at desktop width, with `audit centre` on the six.
 
 ## Laps backlog 934 (2026-12-02: the laps continue from `pickcardboost`, the cursor the 1280 px lap printed; take them in order)
 
@@ -7508,6 +7514,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-02: Laps 935 done: full `audit all` clean (exit 0); 390 px `bothhigh` to `dicerun` and 1280 px `dicerun` to `starpair`: twelve screens read, clean. Laps 936 written.
 - 2026-12-02: Laps 934 done (390 px `pickcardboost` to `fivefaces`, 1280 px `fivefaces` to `bothhigh`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 935 written (full audit is item 1).
 - 2026-12-02: Laps 933 items 1 and 2 done (390 px `flushthree` to `dicethirteenboost`, 1280 px `dicethirteenboost` to `pickcardboost`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 934 written.
 - 2026-12-02: Laps 932 done: full `audit all` clean (exit 0); 390 px `odddie` to `anypair` and 1280 px `anypair` to `flushthree`: twelve screens read, clean. Laps 933 written.
@@ -9930,3 +9937,4 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-11-22: earlier sweeps of 91, 99, 122, 130, 135 and 140 screens at 320px and 390px were clean after the fixes above.
 - 2026-12-02: Item UI-T320 done (Vision item, check: `text-widows.cjs` at 320 px lists no game-screen title, `title-sizes.cjs` at 320/390/1280 px has two sizes or fewer). `css/app.css`: game titles are 22px at 360 px and under (was 26px), the four "Boost" widows fixed. `tools/ui/title-sizes.cjs` now measures 320 px too. Audit clean on the four routes at 320 and 390 px. Rejected: a wider title column (the header's back link takes the room). Remaining 320 px widows are lobby tile titles, the recorded limit (section 104).
 - 2026-12-02: Item UI-T13 done (check: `small-text.cjs --below 13` at 390 px, Keno routes gone from the list; audit clean on keno, kenoboost, dice, slots at 320 and 390 px). `css/app.css`: `.kn-pay` 13px at 480 px and under (was 12px). 50 to 36 small elements at 390 px. Rejected: raising every 12px class site-wide (the remaining 36 are in the dice and card screens, each needing its own row check; left for a later item).
+- 2026-12-02: Item UI-T13b done: `.dice-scale` 13px at 768 px and under (was 12px; `css/app.css`, the phone block beside the other 13px labels). Audit clean on boostdice, dice, diceboost, diceduel at 320 and 390 px. Small text under 13 px at 390 px: 34 to 30. Left (next item): 30 spans at 12px on the catch, echo, reaction, stack and memory screens, and two hand labels.

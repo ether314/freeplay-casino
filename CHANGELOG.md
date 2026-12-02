@@ -9,6 +9,10 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **The effect**: subtle, by design. The edges are a little darker; the centre and the cabinet are not changed.
 - **Checked**: `check-contrast.cjs --width=1280 slots gemhd gem3d` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches (phone widths).
 - **Not checked**: the tablet copies were re-made from the new 2x and read by eye at 768 and 1024 px in the earlier round, not again.
+## UI lane: the dice scale's 0, 50 and 100 labels are 13px on phones
+
+- The chance scale under the dice bar read 12px on phones, the last 12px text on the dice screens. It is 13px at 768 px and under. Layout audit clean at 320 and 390 px on Dice, Dice Boost, Dice Duel and Dice Duel Boost. Visible text under 13px at 390 px falls from 34 to 30 elements.
+
 ## UI lane: the Keno pay pills are 13px on phones
 
 - The seven pay pills under the Keno board and Keno Boost board were 12px, the smallest text on the phone screens. They are 13px at phone widths. Layout audit clean at 320 and 390 px on Keno and Keno Boost; visible text under 13px on phones falls from 50 elements to 36.
