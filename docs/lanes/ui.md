@@ -10718,3 +10718,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
 
 Next: UI-V31-1.
+- 2026-12-02: UI-V31-1 reviewed (lobby at 960x800, `$S/v31-960.png`): the two-column progress card has no clash; the buttons sit under their columns and the hero row lines up. No change.
+- 2026-12-02: UI-V31-2 and 4 PASS: `audit.cjs --ids lobby --widths 768,900,1024` clean (exit 0), covering the 900 px edge and the 1024 px tap targets.
+- 2026-12-02: UI-V31-3 PASS: lobby keyboard audit clean (exit 0, DONE): tab order still reaches every control.
+- 2026-12-02: UI-V31-5 notes-only ship. Section UI-V31 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V32 from the Vision list.
