@@ -17,6 +17,8 @@
 .wheel-table th, .wheel-table td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--line); }
 .wheel-table th { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .wheel-table td:last-child, .wheel-table th:last-child { text-align: right; }
+/* the 256 px reflow check (UI-V7): the three columns' padding and header tracking tightened below 290 px so the table fits its column */
+@media (max-width: 289px) { .wheel-table th, .wheel-table td { padding: 6px 4px; } .wheel-table th { letter-spacing: 0.04em; } }
 
 /* lobby art for the three Player-favoured games */
 .art-bonus { background: radial-gradient(circle at 50% 42%, #f0a516, #7a3b00 70%); }

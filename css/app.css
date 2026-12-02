@@ -708,7 +708,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .pg-level { white-space: nowrap; }
 }
 /* below 290 px (the 256 px reflow check) the level may wrap, so it stays inside the card */
-@media (max-width: 289px) { .pg-level { white-space: normal; } }
+@media (max-width: 289px) { .pg-level { white-space: normal; } body .dice-roll { min-width: 0; padding-left: 12px; padding-right: 12px; } }
 /* the progress card's "Today's pick" link is inline, so at 1024 px the first action button ran onto its line with no gap: the link takes its own line */
 .pg-card a.pg-pick { display: flex; align-items: center; min-height: 44px; text-wrap: pretty; }
 /* the progress card's two wide buttons: their two lines are balanced, so no single word is left alone on the second line */
