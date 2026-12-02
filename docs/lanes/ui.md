@@ -7671,7 +7671,13 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: H5 done: the search placeholder 'Search games' reads at 600 px; there is no Clear control to check.
 - 2026-12-02: H6 done: the Whack-a-Gem card at 600 px read: the stat boxes fit, Start centred.
 - 2026-12-02: H7 done: the play-money page at 600 px read after the copy change: the bullets wrap inside the card, the footer and button fit.
-- 2026-12-02: queue is empty after H7. The next pass writes five new items from the lane goal before it starts one.
+- 2026-12-02: I4 done: the lobby filters at 900 by 800 read: all five chips on one row, the search field 360 px and left-aligned with them (the desktop size, not stretched; the 481 to 899 px full-width rule does not reach 900 px). Audit clean at 900.
+- 2026-12-02: queue (five items, each with its check; I1 is next):
+  I1. The lobby hero at 900 by 800 read by eye (the 3D canvas at the first desktop width). Check: read; `audit.cjs --ids lobby --widths 900` clean.
+  I2. 'Your numbers' at 900 by 800 read by eye. Check: read; `focus-return.cjs` exit 0.
+  I3. The Keno board at 600 by 844 read by eye (the 2-column tile band of the board). Check: read; `audit.cjs --ids keno --widths 600` clean.
+  I5. The lobby tiles' PLAY line at 1024 read by eye (the two-column tile band at 1024). Check: read; `audit.cjs --ids lobby --widths 1024` clean.
+- 2026-12-02: queue was empty after H7. The next pass writes five new items from the lane goal before it starts one.
 - 2026-12-02: queue (five items, each with its check; H3 is next):
   H3. The Daily card and progress panel at 481 to 899 px read by eye after H1 (the same column as the filters). Check: read; `audit.cjs --ids lobby --widths 480,600,768` clean.
   H4. The lobby tile grid's last row at 600 px (the tiles now share the H1 column): count the lone tile on the last row and record it against the Known limits line. Check: the count is recorded; `audit.cjs --ids lobby --widths 600` clean.
