@@ -47,7 +47,7 @@ const SMALL = `((below) => {
     if (size === 0) continue;
     if (size < below) {
       const owner = (el) => (el && (String(el.getAttribute && el.getAttribute('class') || '').split(' ')[0] || (el.tagName || '').toLowerCase())).slice(0, 30);
-      out.push({ cls: String(e.getAttribute('class') || e.tagName.toLowerCase()).split(' ')[0].slice(0, 30), parent: owner(e.parentElement), text: own.slice(0, 30), size });
+      out.push({ cls: String(e.getAttribute('class') || e.tagName.toLowerCase()).split(' ')[0].slice(0, 30), parent: owner(e.parentElement), text: own.slice(0, 30), size, css: parseFloat(getComputedStyle(e).fontSize), zoom: isSvg ? 1 : zoom });
     }
   }
   return out;
@@ -84,7 +84,7 @@ const SMALL = `((below) => {
     }
   }
   if (process.argv.includes('--list')) {
-    for (const r of rows) for (const it of r.items) console.log(`LIST ${r.id.padEnd(20)} ${it.cls.padEnd(14)} in ${it.parent.padEnd(18)} ${it.size.toFixed(1).padStart(5)}px ${JSON.stringify(it.text)}`);
+    for (const r of rows) for (const it of r.items) console.log(`LIST ${r.id.padEnd(20)} ${it.cls.padEnd(14)} in ${it.parent.padEnd(18)} ${it.size.toFixed(1).padStart(5)}px (css ${it.css.toFixed(1)} x zoom ${it.zoom.toFixed(2)}) ${JSON.stringify(it.text)}`);
   }
   const worst = rows.filter((r) => r.items.length).sort((a, b2) => b2.items.length - a.items.length).slice(0, 8);
   console.log(`text elements under ${BELOW}px at ${WIDTH} px: ${total} across ${rows.filter((r) => r.items.length).length} of ${ids.length} routes`);
