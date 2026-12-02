@@ -10476,3 +10476,17 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V18-4 done, no change: exactly one searchbox is named "Search games" at 390 px.
 - 2026-12-02: UI-V18-5 started: the full default layout audit in the background.
 - 2026-12-02: UI-V18-5 done: the full default layout audit after UI-V18: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V18 closed. Next: write section UI-V19 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V19: the tablet band and the top bar's order (2026-12-02; take them in order)
+1. **Lobby at 768 by 1024, read by eye**: a screenshot of the lobby in the tablet portrait band. Check: a recorded reading; no change without a decision.
+2. **Dice's Roll button shows a focus ring at 390 px**: focused by Tab, the button's outline is at least 2 px. Check: headless, the computed outline width.
+3. **Tab order across the top bar**: from the skip link, the next controls are the balance pill, the session pill (hidden on phones; check at 1280), the sound toggle, the sound options, and "Your numbers", in that order on screen. Check: headless at 1280, the focus visit order's x positions are non-decreasing.
+4. **The "..." menu opens and Escape closes it**: the sound options button's panel closes on Escape and focus returns to the button. Check: headless at 1280, Escape then the focused element.
+5. **Full default layout audit after UI-V19**: `node tools/ui/audit.cjs --report FILE` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V19 written; UI-V19-1 started.
+- 2026-12-02: UI-V19-1 read at 768 by 1024 (`lobby-768.png`, scratchpad): "Your numbers" sits on a second row under the sound and menu buttons. That is the two-row bar section 23 item 2 decided on 2026-11-24 (nothing clipped, 36 to 40 px buttons). The art lane's note in cross-lane.md asks about the same wrap; decision: keep it, no change. Recorded in cross-lane.md.
+- 2026-12-02: UI-V19-2 done, no change: at 390 px a Tab to Dice's Roll button shows a solid 3 px outline.
+- 2026-12-02: UI-V19-3 done, no change: at 1280 px the Tab order is skip link, brand, Sound on, the sound options, Your numbers, then the games (x positions 8, 28, 921, 1072, 1132). Left to right.
+- 2026-12-02: UI-V19-4 done, no change: at 1280 px Escape closes the sound options and focus is on their button.
+- 2026-12-02: UI-V19-5 started: the full default layout audit in the background.
