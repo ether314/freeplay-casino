@@ -10354,3 +10354,17 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V11-3 done, no change: the sound toggle reads `aria-pressed` true, then false, then true across two clicks; its label reads "Sound on", "Sound off", and its title says what the next click does.
 - 2026-12-02: UI-V11-4 read at 320 by 568 (`lobby-320.png`, scratchpad): the top bar, the "Your numbers" strip, the hero copy and the daily card fit. The white gem at the top right of the hero looks cut by the card's top edge. The lobby shows the 3D hero there (`threeDPlanned()`), so the gem is the art lane's canvas (`js/hero3d.js`), not an HTML element. A CSS nudge on `.hero-gems .g2` did nothing and was reverted. Handed to the art lane in cross-lane.md; no change in the ui lane.
 - 2026-12-02: UI-V11-5 done: the full keyboard audit after UI-V11: clean on 281 screens (the lobby and 280 routes), exit 0, report ends in DONE. Section UI-V11 closed. Next: write section UI-V12 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V12: the next five checks (2026-12-02; take them in order)
+1. **Lobby filter chips at 320 px**: every chip's box sits inside the viewport, and no chip is cut at the right edge; the chips that wrap do so on whole chips. Check: headless at 320 px, every `.filter` box inside 0 to 320 px.
+2. **The play-money page at 390 px by eye**: the page linked from the footer is read in a screenshot. Check: a recorded reading; no change without a decision.
+3. **Enter and Space on the main action**: on Dice Roll, focusing the Roll button and pressing Enter changes the session chip (a round is played). Check: headless, one Enter, the `.net` text changes.
+4. **The lobby tile's ENTER label has a visible focus ring when its tile is focused**: the tile outline (3 px white) covers it. Check: already measured in UI-V10-3; re-check the `.tile-play` text is inside the tile's box at 320 px.
+5. **Full layout audit after UI-V12**: `node tools/ui/audit.cjs` in the background with `--report`. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V12 written; UI-V12-1 started.
+- 2026-12-02: UI-V12-1 done, no change: the five lobby filter chips sit inside the viewport at 320 and 390 px, none cut, each 44 px tall.
+- 2026-12-02: UI-V12-2 read by eye at 390 by 844 (`play-money-390.png`, scratchpad): the card, the bullets and the return button fit with even spacing. No change.
+- 2026-12-02: UI-V12-3 done, no change: on Dice Roll, focusing the Roll button and pressing Enter plays a round (the chip goes from ₿0.00 to −₿5.00).
+- 2026-12-02: UI-V12-4 done, no change: at 320 px every ENTER label (`.tile-play`) of the first 40 tiles sits inside its tile.
+- 2026-12-02: UI-V12-5 started: the full default layout audit in the background.
