@@ -10763,3 +10763,5 @@ Weekly figure: not visible; five-hour figure: not visible.
 3. Changelog entry added under the UI lane heading.
 4. Remaining UI-V34 items (a Paytable read at 1280, the hover state of a tile, and the filter chips' rows at 320 px) are in the queue for the next section.
 5. Ship with `ship.cjs --smoke dice,slots,lobby`.
+- 2026-12-02: UI-V34-4 reviewed (Gem Rush Paytable at 1280x800, `$S/v34-paytable-1280.png`): columns align, values right-aligned, Close bottom right, the Star note balanced. No layout change. A content question (Topaz and Ruby "×0" for three of a kind) is passed to the games lane in cross-lane.md.
+- 2026-12-02: UI-V34-3 and 5 remain in the queue for the next section (the tile hover state; the filter chips at 320 px).
