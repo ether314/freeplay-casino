@@ -10585,3 +10585,4 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Run `node tools/ui/picture-gap.cjs --min 10`. Check: exit 0.
 
 Next: UI-V23-1.
+- 2026-12-02: UI-V23-1 measured: landscape-check at 844x390 and 667x375, 562 screens: sideways 0, Close out of reach 0 (590 dialogs), main action below the viewport 528 and two lobby rows. The 528 are the recorded landscape limits (the script header and section 101, V2); the lobby rows are the decided first-tile position. No change. Exit 1 is from those printed rows only.

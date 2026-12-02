@@ -100,6 +100,11 @@ Each has its check; take the first one with no block.
 1. (DECIDED 2026-12-02, premise false, no change) The Paytable's symbol icons at 2x: the crop (`win/paytable-icons.png`, scratchpad) shows crisp facets and a clean glow on the crown, diamond, 7, gold bars and the gems. Original item: read the icon crop for softness on the crown, the diamond and the ruby. Check: a 2x crop read by eye; `check-sharpness.cjs --dpr=2 --width=1280 slots` still reads clean (the icons come from the symbol files). Files: `assets/symbols-3d/webp/` (the copy the Paytable draws), `tools/assets/gem.py`.
 2. (DECIDED 2026-12-02, no change: the note stays) The Star pays anywhere but has no row or icon in the Paytable. Decision: keep the text note under the table, which already gives the Star's pays (3 to 5 of a kind). The alternative, a star row, is a games-lane table change, and no check shows a player is misled without it. Original item: in the Paytable (the note under the table explains it in text). Decide: add a star icon row (a table change in the games lane's file) or keep the note only. Record the choice and the alternative. Files: `js/games/slots.js` (games lane), `assets/symbols/` (the star). Check: the Paytable at 390 and 1280 px with the row, if added, reads without a widow (`dialog-widows.cjs`).
 
+### Section (2026-12-02, scheduled run 23:11; the Gem Rush Paytable at 390 by 844, 3x: `win/paytable-phone.png`, scratchpad)
+
+1. (DECIDED 2026-12-02, no change) The Paytable's symbol icons at 390 px, 3x: crisp, with facets and glow (the crown, diamond, 7, gold bars and gems).
+2. (HANDED TO UI 2026-12-02) On the phone Paytable the Close button sits over the last line of the "Long-run return" note, so the note's final words are cut off. A layout rule in the dialog's CSS (the ui lane's). Reported in `docs/lanes/cross-lane.md`.
+
 ### Section (2026-12-02, scheduled run 22:12; a portrait tablet look at Gem Rush, 768 by 1024)
 
 1. (DECIDED 2026-12-02, no change) The stage at 768 by 1024 (`tablet768/slots.png`, scratchpad): the crystals at the sides are cropped by the card's edges and the cabinet is centred over the warm stubs. The crop is the backdrop's framing, a normal look for a tablet, so it stays.
