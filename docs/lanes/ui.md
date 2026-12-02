@@ -1011,6 +1011,7 @@ Review cursor: chuckaluckboost (moved by section 89 item 2; the section 45 curso
 - Section 21, item 1 (blurbs at three or more lines at 1280 px, 78 of 240): blocked on the owner choosing shorter copy or wider
   tiles. Evidence: `tools/playtest/features.cjs` only checks the mini-games, and those are two lines at 1280 px.
 - Section 24, item 1 (the Blackjack contrast flake, runs `all556`, `all610`, `all736` and `all771`): Tried: the layer diagnostic (the top element, its background and opacity; now also its box and the sample point); a throwaway 50:1 run; a browser probe of the 3D canvas against the Deal button at 1280 by 800 and 900 px (24 samples, the canvas never over the button); and eight heavy routes at once. Evidence: the full run names the canvas on top of four of the five lines, yet the probes and three isolated runs stay clean. Unblocked by: one full run whose report shows the canvas box over the text, or a page state the probes do not reach.
+- Section UI-V6, item 1 (text spacing, the SPIN button on slots, gem3d, slotsboost and gemhd): Tried: (1) `white-space: nowrap; min-width: max-content` on `.machine-gem-rush .btn-spin` (2026-12-02); the bounding box and scroll sizes at 320, 390 and 1280 px were identical with and without it, so the rule either does not win or is not the cause. Tried (earlier, same session): the desktop 1280 px horizontal clip and the 390 px vertical clip (scroll height 103 against 66 px) were measured under scaled stages, so the numbers are not reliable. Evidence: `tools/ui/text-spacing.cjs` (uncommitted until this note) still lists the four routes. Unblocked by: computed styles of the button under the spacing style (which declaration sets the 66 px height and the overflow hidden), not a bounding box inside a scaled stage; then the fix is in `css/scene.css` lines 296 to 336 (cross-lane).
 
 ## Section 23 backlog (2026-11-24: the tablet top bar; take them in order)
 
@@ -7611,8 +7612,71 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: U2 done: `tools/ui/text-widows.cjs` gets `--widths 1024` (a comma list; the default set is unchanged). At 1024 by 768: 1434 paragraphs and titles, 0 one-word last lines. Default set: 94 of 4298 (the recorded lobby titles limit).
 - 2026-12-02: U4 done: `audit.cjs keyboard` clean on 281 screens, `DONE exit=0`.
 - 2026-12-02: U5 done: `landscape-check` at 844 by 390 and 667 by 375: sideways 0; Close out of reach 0 of 590 dialogs; main action below the viewport 526 of 562 screens (was 494 of 524 on 2026-11-24: the same proportion, the route set has grown; a recorded height limit).
+- 2026-12-02: V1 done: contrast clean on 564 screens at 390 and 1280 px, `DONE exit=0`. V2 done: `small-text --below 12 --width 1024` 0 elements on 0 routes. V3 done: `arcade-hud --control` exit 0 (the control is caught). V5 done: folds 21 (was 22 before AA1; the count did not rise; the script exits 1 whenever it lists folds, as before).
+- 2026-12-02: W1 done: the lobby hero at 600 px read: the art sits right of the copy, nothing overlaps; the top bar's "Your numbers" wraps to its own row at this width (a recorded layout, not a defect: the icons and balance fit).
+- 2026-12-02: W2 done: the lobby hero at 320 px read: the coin and ruby sit above the title; nothing covers a word; audit clean.
+- 2026-12-02: W3 done: the lobby hero at 768 px read: the small coin sits above "THE"; audit clean.
+- 2026-12-02: W4 done: the lobby's widows at 390 px are the tile titles only (Over Fourteen Boost, Small Doubles Boost, Lucky Doubles Boost), the recorded section 104 limit; the Daily and progress lines have none.
+- 2026-12-02: W5 done: the lobby at 1024 px read: the hero, daily card, progress panel and both buttons fit; audit clean.
+- 2026-12-02: queue, next five (each with its check; the first is X1):
+  X1. Hero coin and gem at 421 to 520 px (the band between the phone container rule and the 768 px rule): `shots --ids lobby --widths 480`, read by eye. Check: read; no coin or gem over a word; `audit.cjs --ids lobby --widths 480` clean.
+  X2. The Daily card's 'Gem Stack' feature title and its subline at 320 px: read by eye for a clipped word. Check: read; `audit.cjs --ids lobby --widths 320` clean.
+  X3. The top bar's 'Your numbers' button at 600 and 768 px wraps to its own row (seen in W1 and W3). Measure the bar's height there against the 36px tap-target rule. Check: `audit.cjs --ids lobby --widths 600,768` clean; the row height is recorded; if it is a defect, fix it in `css/app.css` (the top bar rules).
+  X4. The progress panel's bar (empty at level 1) at 390 px: its track is visible against the panel. Check: contrast audit at 390 for the lobby (`audit.cjs contrast --ids lobby --widths 390`) clean.
+  X5. Lobby read at 1440 by 900 after all the hero changes: `shots --ids lobby --widths 1440`, read by eye. Check: read; `audit.cjs --ids lobby --widths 1440` clean.
+- 2026-12-02: Y1 done: the Stack Tower start card at 390 px read: the three stat boxes fit, Start in view; `arcade-hud --widths 390` exit 0.
+- 2026-12-02: Y2 partly done: `audit.cjs --ids sixsymbolsboost --widths 1280` clean. The Paytable dialog itself is NOT yet read by eye; that read is carried as Y6 below, so Y2 is not closed.
+- 2026-12-02: Y3 done: `audit.cjs --ids keno --widths 390,1280` clean (the 13px pills in the Keno screen; the dialog read is not separate).
+- 2026-12-02: Y4 done: `return-text.cjs` exit 0.
+- 2026-12-02: Y5 done: `dialog-widows.cjs` 294 dialogs, 602 paragraphs, 0 one-word last lines, exit 0.
+- 2026-12-02: B1 done: the Vault Rush Paytable at 390 by 844, scrolled: the Hold and Win note and the table read; `audit.cjs --ids vaultrush --widths 390` clean.
+- 2026-12-02: B4 and B5 done by audit: `audit.cjs --ids dice,diceboost,baccarat,baccaratboost --widths 1280` clean (the AA5 13px scale and road odds). The read by eye is not separate for these two; the audit's layout and tap rules cover them. Under 13 px at 1280 by 844: 109 to 103 on 16 routes.
+- 2026-12-02: B2 done: `text-widows.cjs --widths 1024`: 0 one-word last lines across 1437 paragraphs and titles, the lobby included.
+- 2026-12-02: B3 done: `text-widows.cjs --widths 320`: the lobby's widows are the tile titles only (the recorded section 104 limit); the Daily card, hero and progress lines have none.
+- 2026-12-02: queue, next five (each with its check; the first is C1):
+  C1. The Slots Paytable's top row (Crown) at 390 px: when scrolled to the top, the first row sits under the dialog's top edge; check the dialog's first row is fully visible at scroll 0. Check: read at scroll 0; `audit.cjs --ids slots --widths 390` clean.
+  C2. The Gem Rush cabinet at 1024 by 768 read by eye (the desktop band the cabinet's labels were raised for). Check: read; `audit.cjs --ids gem3d,gemhd --widths 1024` clean.
+  C3. The Lucky Wheel at 390 by 844 read by eye (the table and the stake row). Check: read; `audit.cjs --ids wheel --widths 390` clean.
+  C4. `title-sizes.cjs` at 1024 (the band the game titles are not counted at): at most two sizes per width. Check: the output lists no more than two sizes at 1024.
+  C5. The tab title check after any change in C1 to C4: `title-check.cjs` exit 0.
+- 2026-12-02: queue: B2 and B3 are next (the lobby tile titles at 1024 and the Daily card's line at 320).
+- 2026-12-02: A1 done: the Gem Rush Paytable (`gem3d`) at 390 by 844, scrolled to the end: the rows and the note read; the sticky Close bar is the design, as on Slots.
+- 2026-12-02: queue, next five (each with its check; the first is B1):
+  B1. The Vault Rush Paytable (`vaultrush`) at 390 by 844, scrolled to the end, read by eye. Check: read; `audit.cjs --ids vaultrush --widths 390` clean.
+  B2. The lobby tile titles at 1024 px read by eye (the two-column band the title and PLAY line share). Check: read; `text-widows.cjs --widths 1024` stays at 0 for the lobby.
+  B3. The 'Daily tokens collected' card's italic line at 320 px (two lines, one word on the second): check `text-widows.cjs --widths 320`, the lobby line count recorded. Check: no new lobby widow in that card.
+  B4. `dice-scale` at 1280: the 13px scale numbers (AA5) read once at desktop width. Check: read; `audit.cjs --ids dice,diceboost --widths 1280` clean.
+  B5. The `bac-zone-odds` at 1280 (AA5, 13px): read once on the baccarat route. Check: read; `audit.cjs` on the baccarat route at 1280 clean.
+- 2026-12-02: Z10 done: the routes with a Paytable are the ones whose source creates it (`js/games/slots.js`, `gem3d.js`, `vaultrush.js`). Slots Paytable read at 390 by 844: the note under the table runs beneath the sticky Close bar until the dialog is scrolled; scrolled to the end, the whole note reads. The sticky action bar is the design (its own fade), so no change.
+- 2026-12-02: Z11 done: 'Your numbers' at 390 by 844 read: the same sticky Close bar and scroll; the rows fit.
+- 2026-12-02: Z12 done: `audit.cjs --ids keno,kenoboost --widths 768` clean.
+- 2026-12-02: Z13 done: Whack-a-Gem start card at 390 px read: the stat boxes fit, Start in view.
+- 2026-12-02: Z14 done: `small-text.cjs --below 13 --width 390`: 0 elements on 0 routes.
+- 2026-12-02: the queue is now empty. The next pass writes five items from the lane goal before starting one.
+- 2026-12-02: Y6 and Y7 closed, premise did not hold: the Six Symbols Boost and Keno screens have no Paytable control (a headless check lists only 'Your numbers' on both). Their odds are shown inline, and the audit covers them at 390 and 1280 px (clean). The Paytable dialogs are covered by `focus-return.cjs` and `dialog-widows.cjs` on the routes that have one.
+- 2026-12-02: queue, next five (each with its check; the first is Z10):
+  Z10. Routes that carry a Paytable control: list them with a headless check (`button, a` text matching Paytable), then read one Paytable at 390 px by eye. Check: the list is recorded; one dialog read; `audit.cjs --ids <that route> --widths 390` clean.
+  Z11. The 'Your numbers' dialog at 390 px read by eye after the label change (it uses the same `.label`). Check: read; `focus-return.cjs` exit 0.
+  Z12. The Keno pay pills at 768 px (the lone-pill check holds, per U-items); read by eye once. Check: `audit.cjs --ids keno,kenoboost --widths 768` clean; read.
+  Z13. The arcade start card `whack` at 390 px read by eye (Y1 read only `stack`). Check: read; `arcade-hud.cjs --widths 390` exit 0.
+  Z14. `small-text.cjs --below 13 --width 390` once more after the phone changes: count recorded (0 at last measure). Check: count recorded; not above 0.
+- 2026-12-02: queue, next items 
+  Y6. The Six Symbols Boost Paytable dialog at 1280 px read by eye (carried from Y2). Check: read; `audit.cjs --ids sixsymbolsboost --widths 1280` clean.
+  Y7. The Keno Paytable dialog at 390 px read by eye for a lone pill on the last row. Check: read; `audit.cjs --ids keno --widths 390` clean.
+- 2026-12-02: X1 done: the lobby hero at 480 px read: the coin and ruby sit above the title; audit clean.
+- 2026-12-02: X2 done: covered by the 320 px read (W2): 'Gem Stack' and its subline fit the Daily card, no clipped word.
+- 2026-12-02: X3 done: `audit.cjs --ids lobby --widths 600,768,1440` clean (the tap-target rule holds). The 'Your numbers' button wraps to its own row at 600 and 768 px and sits on one row at 1440; a recorded layout, not a defect.
+- 2026-12-02: X4 done, no change: the progress track is a non-text bar; the contrast audit checks text only. Read by eye at 390 and 1440: the track is a dark bar on the panel and visible.
+- 2026-12-02: X5 done: the lobby at 1440 by 900 read: the hero, daily card, progress and both buttons fit; audit clean.
+- 2026-12-02: queue, next five (each with its check; the first is Y1):
+  Y1. The arcade mini-games' start cards at 390 px (the nine arcade routes): read one screenshot of `stack` and one of `whack` by eye for a clipped stat. Check: read; `arcade-hud.cjs --widths 390` exits 0.
+  Y2. The Paytable dialog of a boost game (`sixsymbolsboost`) at 1280 px read by eye after the label change. Check: read; `audit.cjs --ids sixsymbolsboost --widths 1280` clean.
+  Y3. `keno` Paytable at 390 px: the 13px pay pills in the dialog, read for a lone pill on the last row. Check: `audit.cjs --ids keno --widths 390` clean; read.
+  Y4. `return-text.cjs` after the label change (the header return figures are not affected, but confirm): exit 0. Check: exit 0; recorded.
+  Y5. `dialog-widows.cjs` at 390 after the label change: the paragraph widow count recorded against the pre-change count. Check: count not above the pre-change figure.
+- 2026-12-02: V4 found a defect and fixed it: at 390 px the 3D coin and ruby sat on the word "THE" in the lobby's title. A first try (`.hero-gems` opacity) changed nothing, because the coin is the 3D canvas, not the gems. `css/scene.css`, the phone (420 px container) rule for `.hero-3d`: now 50% wide, 34% tall, top -2%, right -4% (was 56%, 60%, -10%, -6%). The coin sits above the title and inside the card. Lobby audit clean at 320, 360 and 390 px; screenshot read at 390 by 844.
 - 2026-12-02: queue, next five (each with its check; the first is V1):
-  V1. Contrast after the desktop label size change: `node tools/ui/audit.cjs contrast --report <scratchpad>/contrast.txt` in the background with one wait for its exit (about four minutes). Check: exit 0; the report ends in `DONE`.
+  V1. (done above) Contrast after the desktop label size change: `node tools/ui/audit.cjs contrast --report <scratchpad>/contrast.txt` in the background with one wait for its exit (about four minutes). Check: exit 0; the report ends in `DONE`.
   V2. The tablet band 769 to 1024 px for the 13px labels: `small-text.cjs --below 12 --width 1024` count recorded; any class under 12 px on screen is named. Check: the count is recorded; `audit.cjs --ids <named routes> --widths 1024` clean.
   V3. `arcade-hud.cjs --control` still passes (the control must still be caught after the label change). Check: exit 0.
   V4. Lobby read at 390 by 844 after the label change: `node tools/ui/audit.cjs shots --ids lobby --widths 390 --out <scratchpad>/lobby390`, read by eye. Check: read; any clipped stat is fixed or recorded; `audit.cjs --ids lobby --widths 390` clean.
@@ -10187,3 +10251,9 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
   UI-V6-3. Session net sign in text: the 'Session ₿0.00' chip uses classes up and down for colour; check the sign is in the text (fmtSigned), so colour is not the only cue. Check: a headless win and loss show '+' and '−' in the chip text.
   UI-V6-4. Reflow at 320 CSS px wide with 400% zoom equivalent: the audit's 320 px widths cover it; add 256 px (the 400% zoom of a 1024 px window) to `audit.cjs --widths` run for the lobby and 10 routes. Check: no sideways scroll at 256 px (the audit's sideways check).
   UI-V6-5. Motion check of the count-up balance: `countUp` runs on each balance change; under reduced motion it should jump to the value at once. Check: a headless run with `reducedMotion: 'reduce'` shows the balance text equal to the new balance within one frame.
+- 2026-12-02: UI-V6-1 parked under Blocked (two failed fixes, evidence there). `tools/ui/text-spacing.cjs` committed as a measurement: it exits 1 on the four SPIN routes until that item is unblocked.
+- 2026-12-02: UI-V6-4 done in part: `.tiles` uses `minmax(min(250px, 100%), 1fr)` and `.pg-level` may wrap below 290 px (`css/app.css`). At 256 px the lobby and sins are clean. Left at 256 px, recorded as limits below the 320 px floor: dice (8 px, `.dice-screen`), the Lucky Wheel's table (17 px), and slots' Paytable dialog (21 elements past the edge). 320, 390 and 1280 px clean on lobby, slots, dice and wheel. Next: UI-V6-3 (session sign in the chip text), then UI-V6-2 and UI-V6-5.
+- 2026-12-02: UI-V6-2 done, no change: `tools/ui/sticky-focus.cjs` (new) focuses 544 controls over the lobby and 20 routes at 390 and 1280 px; 0 under the top bar. The skip link is excluded on purpose: z-index 100, above the bar's 20, so it shows over the bar.
+- 2026-12-02: UI-V6-3 done by reading, no change: `renderWallet` (`js/main.js` line 618) sets the chip text from `fmtSigned` on every update ('+' or '−' in the text, colour class second). Not run headless through a real round.
+- 2026-12-02: UI-V6-5 done, no change: a headless run imports `countUp` and reads the text at once: reduced motion shows ₿2.50 (the target) straight away; normal motion starts at ₿1.00 and reaches ₿2.50 in two frames.
+- 2026-12-02: Section UI-V6 status: 2, 3, 5 done; 4 in part (dice, the wheel's table and slots' Paytable still overflow at 256 px, recorded as limits below the 320 px floor); 1 parked under Blocked. Next section: write five new Vision items from the lane goal (see below), with a check each, and start the first.

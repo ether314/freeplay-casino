@@ -76,6 +76,12 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: the lobby and the progress card hold at 256 px wide
+
+- **The change**: the lobby's game tiles use `minmax(min(250px, 100%), 1fr)`, so at 256 CSS px a tile fits the 224 px column instead of running 10 px past the edge. Below 290 px the profile level may wrap, so it stays inside its card. At 290 px and wider, and at 320 px and up, nothing changes.
+- **How it was checked**: `audit.cjs --widths 256` on the lobby, sins and slots is clean for sideways scroll on the lobby and sins. Dice, the Lucky Wheel's table and slots' Paytable dialog still run past the edge at 256 px; recorded as a limit below the 320 px reflow floor. `audit.cjs --widths 320,390,1280` on lobby, slots, dice and wheel is clean.
+- **Not checked**: the 256 px run covers ten routes, not the whole list.
+
 ## UI lane: the sin machines' Turbo and Auto spins text is larger on short desktop screens
 
 - On desktop screens 761 to 920 pixels tall, the sin machines' Turbo and Auto spins text is larger (about 12px on screen, up from 11px). Layout checked at 1280 by 844: nothing clips.
