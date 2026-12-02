@@ -832,7 +832,7 @@ body .bac-zone-odds { text-wrap: balance; }
   body .bac-zone-odds { font-size: 13px; }
   body .pc-label { font-size: 13px; }
   body .wheel-table th { font-size: 13px; }
-  body .dice-scale { font-size: 12px; }
+  body .dice-scale { font-size: 13px; }
 }
 /* the lobby tile badges (NEW, BOOSTED, FREE PLAY) are 10px on desktop; 11px on phones, still inside the tile frame */
 @media (max-width: 480px) { .badge { font-size: 11px; } }
@@ -919,3 +919,8 @@ body .bac-zone-odds { text-wrap: balance; }
 
 /* tablets and small laptops: the top bar's buttons are at least 36px tall (they were 34px for the menu button at 1024 px) */
 @media (min-width: 561px) and (max-width: 1100px) { .topbar .icon-btn { min-height: 36px; } }
+/* Keno's pay pills were 12px, the smallest text on the phone screens (small-text.cjs --below 13: 50 elements, 7 each on keno and kenoboost).
+   At phone widths they are 13px; the pills keep their rows (the audit's lone-pill check covers .kn-pays). */
+@media (max-width: 480px) {
+  body .kn-pay { font-size: 13px; }
+}

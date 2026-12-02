@@ -110,6 +110,10 @@ fp = fl.node_tree.nodes['Principled BSDF']
 fp.inputs['Base Color'].default_value = (0.04, 0.02, 0.1, 1.0)
 fp.inputs['Roughness'].default_value = 0.25
 fp.inputs['Metallic'].default_value = 0.2
+# 2026-12-02 (art lane, Vision "stage depth"): the desktop floor is glossy, so the shards reflect in it. The phone stage keeps 0.25.
+DESK = not PORTRAIT
+if DESK:
+    fp.inputs['Roughness'].default_value = 0.08
 floor.data.materials.append(fl)
 
 # the world: a near-black violet room
@@ -135,6 +139,56 @@ def point(name, loc, energy, color):
 point('LeftGlow', (-4.0, -1.5, 1.5), 260, (1.0, 0.4, 0.7))
 point('RightGlow', (4.2, -1.5, 1.5), 260, (0.5, 1.0, 0.7))
 point('Haze', (0.0, 4.0, 3.0), 120, (1.0, 0.8, 0.5))
+
+# 2026-12-02, desktop only (DESK): the stage gets depth where the flat plane had none.
+#   - a warm pool of light on the floor, straight below the centre (the cabinet covers most of it, the edges show the gold)
+#   - a violet halo on the back wall behind the cabinet, aimed along +Y (a spot's default is -Z; x = 90 turns it to +Y)
+#   - a thin glowing strip where the wall meets the floor, so the horizon is a line of light, not a hard edge
+#   - two faint light shafts from above, a volume cone (no shadow, low density)
+if DESK:
+    def spot(name, loc, rot, energy, color, size_deg, blend):
+        data = bpy.data.lights.new(name, 'SPOT')
+        data.energy = energy
+        data.color = color
+        data.spot_size = math.radians(size_deg)
+        data.spot_blend = blend
+        data.shadow_soft_size = 1.5
+        obj = bpy.data.objects.new(name, data)
+        obj.location = loc
+        obj.rotation_euler = rot
+        bpy.context.collection.objects.link(obj)
+        return obj
+
+    spot('FloorPool', (0.0, -0.5, 9.0), (0.0, 0.0, 0.0), 900, (1.0, 0.72, 0.38), 75, 0.7)
+    spot('WallHalo', (0.0, -7.0, 3.0), (math.radians(90), 0.0, 0.0), 4500, (0.75, 0.45, 1.0), 42, 0.9)
+
+    bpy.ops.mesh.primitive_plane_add(size=1.0, location=(0.0, 8.95, -2.1), rotation=(math.radians(90), 0.0, 0.0))
+    strip = bpy.context.active_object
+    strip.scale = (60.0, 0.14, 1.0)   # the plane lies in local XY; after the x-rotation local Y is world Z, the strip's height
+    sm = bpy.data.materials.new('HorizonStrip')
+    sm.use_nodes = True
+    sp = sm.node_tree.nodes['Principled BSDF']
+    sp.inputs['Base Color'].default_value = (0.1, 0.02, 0.15, 1.0)
+    sp.inputs['Emission Color'].default_value = (0.75, 0.4, 0.95, 1.0)
+    sp.inputs['Emission Strength'].default_value = 0.7
+    strip.data.materials.append(sm)
+
+    # the shafts: a closed cone, wide at the top, filled with a very thin gold volume (density 0.05); it blocks no light and casts no shadow
+    bpy.ops.mesh.primitive_cone_add(vertices=40, radius1=0.25, radius2=4.5, depth=15.0, location=(0.0, 1.0, 4.5))
+    shaft = bpy.context.active_object
+    shaft.name = 'Shafts'
+    vm = bpy.data.materials.new('Shafts')
+    vm.use_nodes = True
+    vt = vm.node_tree
+    vt.nodes.clear()
+    out = vt.nodes.new('ShaderNodeOutputMaterial')
+    vol = vt.nodes.new('ShaderNodeVolumePrincipled')
+    vol.inputs['Color'].default_value = (1.0, 0.8, 0.5, 1.0)
+    vol.inputs['Density'].default_value = 0.05
+    vol.inputs['Anisotropy'].default_value = 0.35
+    vt.links.new(vol.outputs['Volume'], out.inputs['Volume'])
+    shaft.data.materials.append(vm)
+    shaft.hide_render = False
 
 # the camera looks straight on, a little above the floor, with a long lens so the shards keep their shape
 cam_data = bpy.data.cameras.new('Camera')
