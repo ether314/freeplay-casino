@@ -796,7 +796,7 @@ app.append(
 
 const ctx = { store, games: GAMES, ensurePlayable };
 let current = null;
-function route() {
+function route(moveFocus = false) {
   current?.unmount?.();
   view.replaceChildren();
   const id = location.hash.replace(/^#\//, '');
@@ -811,11 +811,14 @@ function route() {
   setTrack(trackFor(game ? game.id : '', TRACK_FOR[game ? game.id : page ? (page === arcadePage || page === lobby.playMoney ? 'lobby' : 'progress') : 'lobby']));
   window.scrollTo(0, 0);
   // a change of screen leaves no focused control: focus moves to the new screen's heading, or to the screen (section 110)
-  const target = view.querySelector('h1') || view;
-  if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
-  target.focus({ preventScroll: true });
+  // on the first load focus stays where it is, so the first Tab reaches the skip link (section UI-V4-3); a route change moves it
+  if (moveFocus) {
+    const target = view.querySelector('h1') || view;
+    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }
 }
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => route(true));
 // the first control on the page: a keyboard player can skip the header and reach the first game tile (or the screen)
 document.getElementById('skip-link')?.addEventListener('click', () => {
   if (!view.hasAttribute('tabindex')) view.tabIndex = -1;
