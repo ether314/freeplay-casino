@@ -10639,3 +10639,17 @@ Next: UI-V26-1.
 - 2026-12-02: UI-V26-3 FIXED THE CHECK, not the sign: session-sign failed one run with 0 plus and 40 minus and 0 mismatches. The chip shows the session's net, so a plus needs enough wins to lift the net above zero; the loop also stopped at the first round where both signs had been seen. Decision: the loop now plays until ten signed rounds are read (cap 40), and the pass rule is no mismatch with at least ten signed rounds, so a run of only pluses still tests the plus sign. The minus sign is exercised only when a run shows one. Rejected: a fixed bet that forces a win (it would hide the net-sign behaviour the check exists to test). Last run: plus 10, minus 0, mismatches 0, exit 0.
 - 2026-12-02: UI-V26-4 PASS: focus-return exit 0, 294 dialogs closed by Escape, 0 focus losses.
 - 2026-12-02: Section UI-V26 items 1 to 4 done. Item 5: notes and tools/ui/session-sign.cjs shipped (no app file changed, so no smoke run). Weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-V27: the blocked SPIN text (UI-V6-1), diagnosed by computed style
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+Why this section: UI-V6-1 is blocked on the four SPIN routes (slots, gem3d, slotsboost, gemhd) because the two earlier fixes measured identically under scaled stages. The next try reads the computed style of the clipped element, not its bounding box, so the scale does not decide the answer.
+
+1. Under WCAG 1.4.12 spacing (line-height 1.5, letter-spacing 0.12em, word-spacing 0.16em, paragraph spacing 2em) on slots at 390 px, read the computed `overflow`, `white-space`, `width` and `height` of the SPIN label and each ancestor up to the button. Check: a written list naming the element that clips the text, with its computed values, in the notes.
+2. Make the smallest CSS change to that element in css/app.css (or css/scene.css, the lane's own files). Check: `text-spacing.cjs` on the four SPIN routes exits 0.
+3. Run `audit.cjs --ids slots,gem3d,slotsboost,gemhd --widths 320,390` after item 2. Check: exit 0.
+4. If items 1 to 3 do not clear it after two tries, park UI-V6-1 under Blocked with the evidence, and take Vision item UI-V27-4 instead.
+5. Ship with `ship.cjs --smoke dice,slots,gem3d` if css changed. Check: exit 0.
+
+Next: UI-V27-1.
