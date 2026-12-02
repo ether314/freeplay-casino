@@ -10835,3 +10835,4 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Ship with `ship.cjs --smoke <routes>` if CSS changed; otherwise a notes-only ship. Check: exit 0.
 
 Next: UI-V38-1.
+- 2026-12-02: UI-V38-1 PASS: full default layout audit clean (280 game screens and the lobby), exit 0, DONE.
