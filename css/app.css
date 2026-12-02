@@ -834,6 +834,10 @@ body .bac-zone-odds { text-wrap: balance; }
   body .wheel-table th { font-size: 13px; }
   body .dice-scale { font-size: 13px; }
 }
+/* the same three labels were 12px on desktop at zoom 1.0 (AA5): 13px, as on phones */
+@media (min-width: 769px) {
+  body .bac-zone-odds, body .pc-label, body .dice-scale { font-size: 13px; }
+}
 /* the lobby tile badges (NEW, BOOSTED, FREE PLAY) are 10px on desktop; 11px on phones, still inside the tile frame */
 @media (max-width: 480px) { .badge { font-size: 11px; } }
 /* the toast on phones: it is centred with left: 50% and no width, so on a 320 px screen it had 160 px and wrapped into a tall oval over the
