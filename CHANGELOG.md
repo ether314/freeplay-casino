@@ -3,6 +3,10 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## UI lane: the Crown Wild Triple Boost odds pill no longer starts a line with a dot
+
+- On phones, the "Three cherries · 17.94:1" pill wrapped so its line began with a stray middle dot. The dot now stays with "Three cherries" (a no-break space before it), on the base and the boost.
+
 ## Art lane: the lobby's 3D hero coin reads as gold, and the ruby sparkles
 
 - **The change**: the hero's studio has a soft-box behind and above the gems (`js/hero3d.js`). A gem's table reflects what is behind it, and the studio had only panels in front, so the coin's top and the ruby's facets had nothing to catch.
