@@ -3,6 +3,20 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush medium and small win heaps have sparkles too
+
+- **The change**: the medium and small gold heaps behind the WIN amount glint on their coin tops, as the large heap does, so every size of the win heap matches. Made in GIMP from each heap's own picture.
+- **The effect**: small; the heaps' layout and the WIN amount are unchanged.
+- **Checked**: `check-sharpness.cjs --dpr=3 slots`, `check-contrast.cjs slots` and `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots` matches.
+- **Not checked**: the medium and small heaps on a real big win, by eye at 3x.
+
+## Art lane: the Gem Rush Boost big-win heap has sparkles on its coins
+
+- **The change**: the Boost version of the big-win gold heap has the same small sparkles as the gold one, so the Boost win glints too. Made in GIMP from the Boost heap's own picture.
+- **The effect**: small; the heap's layout and the WIN amount are unchanged.
+- **Checked**: `check-sharpness.cjs --dpr=3 slotsboost`, `check-contrast.cjs slotsboost` and `audit.cjs --ids slotsboost` clean; the 3x copy read by eye.
+- **Not checked**: a live Boost big win on a real phone.
+
 ## Art lane: the Gem Rush plaque's corner gems glint
 
 - **The change**: each of the four corner gems on the GEM RUSH plaque has a small glint at its centre, made in GIMP (`tools/assets/gimp/plaque-glint.sh`). The gold frame is unchanged.
@@ -58,6 +72,14 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: the Vault stages' labels are larger on short desktop screens
+
+- On desktop screens 761 to 920 pixels tall, the Vault Rush cabinets' BALANCE, WIN and TOTAL BET labels and their Turbo and Auto spins text are larger (about 12px on screen, up from 11px). Layout checked at 1280 by 844: nothing clips.
+
+## UI lane: the Pretty Girls stage's labels are larger on short desktop screens
+
+- On desktop screens 761 to 920 pixels tall, the Pretty Girls cabinet's BALANCE, WIN and TOTAL BET labels and its Turbo and Auto spins text are larger (about 12px on screen, up from 11px). Layout checked at 1280 by 844: nothing clips.
+
 ## UI lane: the Lucky Wheel's table is larger on short desktop screens
 
 - On desktop screens 761 to 920 pixels tall, the Lucky Wheel's table headers and cells are larger (about 12.75px on screen, up from about 11.9px). Layout checked at 1280 by 844: the table and the stake row fit.
