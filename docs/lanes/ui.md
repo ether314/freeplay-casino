@@ -10552,3 +10552,22 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Run tools/ui/focus-return.cjs. Check: exit 0.
 
 Next: UI-V22-1.
+- 2026-12-02: UI-V21-4 reading corrected: the earlier probe counted every `tbody tr`, and the filter hides rows with `r.hidden`, so its 9 → 9 was a probe bug, not a filter bug. Proven by UI-V22-1.
+- 2026-12-02: UI-V22-1 PASS: tools/ui/arcfilter.cjs seeds one play with the store's recordArcade, then ticks the box: 9 → 8 visible rows, count line "8 of 9 mini-games", seeded row hidden; unticked restores 9. 1280 and 390 px.
+- 2026-12-02: UI-V22-2 decision: the filter is a per-visit choice and is not saved. A reload shows it unticked (checked in the same tool). Rejected: saving it to localStorage (a filter that survives a reload hides games from a player who forgot it was on).
+- 2026-12-02: UI-V22-3 PASS: title-check 280/280, name-check 280 tiles 0 mismatches.
+- 2026-12-02: UI-V22-4 PASS: small-text --below 11 at 390 px, 0 text under 11 px on 280 routes.
+- 2026-12-02: UI-V22-5 PASS: focus-return 294 dialogs closed by Escape, 0 focus losses.
+- 2026-12-02: Section UI-V22 closed. Weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-V23: more checks on the lobby and the game screens
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Run `node tools/ui/landscape-check.cjs` (844 by 390 and 667 by 375). Check: no sideways scroll; record the button-height count as a measurement.
+2. Run `node tools/ui/fold-check.cjs` at 390 by 844. Check: each game whose main action sits below the fold is named in the notes with the reason; fix any stage gap outside 8 to 24 px.
+3. Run `node tools/ui/text-widows.cjs` at 390, 1280 and 320 px. Check: no new one-word last line in a game's hint; record the count.
+4. Run `node tools/ui/return-text.cjs --lobby`. Check: exit 0 (every lobby tile's "N% return" matches its note).
+5. Run `node tools/ui/picture-gap.cjs --min 10`. Check: exit 0.
+
+Next: UI-V23-1.
