@@ -10428,3 +10428,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 5. **Full default layout audit after UI-V16**: `node tools/ui/audit.cjs --report FILE` in the background. Check: exit 0, report ends in DONE.
 - 2026-12-02: Section UI-V16 written; UI-V16-1 started.
 - 2026-12-02: UI-V16-1 done (`css/app.css`, the Arcade's action buttons): read at 1280 by 800 (`arcade-1280.png`, scratchpad). The two buttons "Clear recent scores" and "Default order" sat flush with no gap. Now an 8 px gap (`.pg-page .arcade-clear { margin-right: 8px }`). The rest of the page reads cleanly. Phone heights unchanged (progress 8011, arcade 2250 px); the small-control count stays 0.
+- 2026-12-02: UI-V16-2 done, no change: on `#/progress` at 1280 px a focused game link shows a solid 3 px outline.
+- 2026-12-02: UI-V16-3 done, no change: Escape closes "Your numbers" and focus is on its button.
+- 2026-12-02: UI-V16-4 done, no change: at 390 px the first Tab focuses the skip link; Enter moves focus to the first game tile (Gem Rush).
+- 2026-12-02: UI-V16-5 started: the full default layout audit in the background.
