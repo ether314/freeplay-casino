@@ -7659,7 +7659,13 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: F3 done: the top bar at 320 px read (W2): the balance pill and the three icons on one row; audit clean.
 - 2026-12-02: F4 done: the Dice header's return line at 1024 px read: '1 to 100 · 96% return' on one line.
 - 2026-12-02: F5 done: Keno at 390 px read: 'Quick pick' and 'Clear' full-size and legible; audit clean.
-- 2026-12-02: queue is empty after F5. The next pass writes five new items from the lane goal before it starts one.
+- 2026-12-02: G1 done: full layout audit after the shared `js/main.js` row change: clean, 280 screens and the lobby, exit 0.
+- 2026-12-02: queue, next five (each with its check; G2 is next):
+  G2. The lobby's Daily card and progress panel at 600 px read by eye after the label change. Check: read; `audit.cjs --ids lobby --widths 600` clean.
+  G3. The Paytable dialogs of the three games that have one (`slots`, `gem3d`, `vaultrush`) at 320 px, scrolled to the end, read once. Check: read; `audit.cjs --ids slots,gem3d,vaultrush --widths 320` clean.
+  G4. The arcade start cards at 1024 px read by eye (`stack`). Check: read; `arcade-hud.cjs --widths 1024` exit 0 (done in E2 for the numbers).
+  G5. The footer's play-money line and links at 390 px read by eye. Check: read; `audit.cjs --ids lobby --widths 390` clean.
+- 2026-12-02:  The next pass writes five new items from the lane goal before it starts one.
 
 
   F3. The top bar at 320 px read by eye (the balance pill and the three icons on one row). Check: read; `audit.cjs --ids lobby --widths 320` clean.
