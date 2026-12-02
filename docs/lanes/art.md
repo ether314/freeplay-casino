@@ -38,6 +38,15 @@ in `tools/assets/`. How to add art for a game, with the mistakes already made: `
 Status (2026-11-24): all three "Done when" rules are checked: new assets are referenced by the games; every lane asset has a screenshot named `asset-<name>.png` (`tools/playtest/asset-shots.cjs` made the 35 missing ones); every model's source script is in `tools/assets/`. Status (2026-11-22): the "Done when" floor was met: the HD symbols, the lobby coin, the backdrops, the girls and the GIMP
 pass. That is a floor, not a finish line. The lane keeps going from the standing queue below (see `CLAUDE.md`).
 
+## Stage depth (2026-12-02: the POPULAR tile, Gem Rush, the desktop stage)
+
+- Chosen: `slots` (Gem Rush), the lobby's POPULAR tile (`js/lobby.js` BADGE). Its desktop stage was one flat violet wall, a hard horizon and a plain floor.
+- Done: `tools/assets/gemrush-stage.py` (Blender 4.0.2, desktop only, the phone scene is unchanged): a glossy floor (roughness 0.08, the shards reflect), a warm floor pool, a violet wall halo, a glowing horizon strip, two faint light shafts (a volume cone). Then `tools/assets/gimp/stage-bloom.sh` (new; GIMP 2.10 Screen bloom at 35 percent, radius 24 at 1280 px and 48 at 2560), then the existing `stage-grade.sh`, then WebP: `stage-gem.webp` (q90), `stage-gem-2x.webp` (q80), the contact shadows once (`gemrush-contact.py`), and the tablet copies resized from the 2x (`stage-gem-tablet.webp`, `-1x.webp`, q85). The desktop stage files are smaller than before (50 KB and 55 KB against 61 KB and 63 KB).
+- Decision: the phone stage (`stage-gem-portrait.webp`) is not re-rendered. Its 72 KB is the phone first-load budget's margin; a richer copy would have broken the budget. Rejected: a bigger shaft density (it went grainy); a neon horizon at strength 3 (it read as a tube).
+- Checks: `check-contrast.cjs slots` and `--width=1280 slots gemhd gem3d` clean (19 text elements, 0 under); `check-sharpness.cjs --dpr=2 slots` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check`: `slots` (phone) unchanged, `gemhd` and `gem3d` moved (their desktop stage), read at 390 px and accepted, then `--update gemhd gem3d`.
+- Not checked: the desktop shot by eye at 1024 and 768 (the tablet copies); the weight budget at desktop width (the phone budget is measured at 390 px, and the phone stage did not change).
+- Next in this lane: the tablet read at 768 px, then the bloom's effect on the lobby tile (it does not use the stage).
+
 ## Open queue (the standing queue)
 - Cleared 2026-12-01 (round 217, MJ): XA, the in-cell jackpot names at 390 px. It was unblocked by YA (2026-11-30: a forced jackpot cell with the game's own markup, read by eye at 390 px and 2x, `ya-jackpot-390.png`). Nothing is open here.
 - Cleared 2026-12-01 (round 249, JG2): the lobby's symbol pictures on 2x phones 320 px wide and narrower take the 192 px copy (`sym3` in `js/lobby.js`, commit 03a138ec). The round 186 block was probably a copy the page had already loaded (round 249, JG4 and JG8); the items are in round 249, JG3 to JG8.
