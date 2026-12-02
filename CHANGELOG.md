@@ -103,6 +103,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 
 - On desktop screens wider than 768 pixels, the Keno pay pills (for example "10 hits · 1,144,860.51×") are 13px, up from 12px, the size phones already used. The pills keep their two rows; checked at 768, 1024 and 1280 px on Keno and Keno Boost, and the Keno screen was read at 1280 by 800.
 
+## UI lane: the Pachinko bins, baccarat road odds and dice scale are larger on desktop screens
+
+- On desktop screens wider than 768 pixels, the Pachinko bin labels, the baccarat road odds ("pays 0.95 to 1") and the dice scale numbers are 13px, up from 12px, the size phones already used. Full layout audit clean at six widths (280 screens and the lobby); the Pachinko screen was read at 1280 by 800.
+
 ## UI lane: the Gem Rush cabinet's labels are larger on shorter desktop screens
 
 - On desktop screens 741 to 800 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels, its Turbo and Auto spins text and its win lines are larger (about 12.6px on screen, up from about 11px). Layout checked at 1280 by 800: nothing clips.
