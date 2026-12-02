@@ -1,0 +1,25 @@
+; A soft dark vignette on the Gem Rush desktop stage (art lane, 2026-12-02): the picture's corners fall a little into the dark, so the
+; eye goes to the cabinet. The same method as velvet-vignette.scm, with an ellipse at 92 percent of the picture (the stage is
+; wide, so the corners are most of it), feathered by a third of its width, and a black fill at the given opacity on a new layer
+; merged down. Run through stage-vignette.sh. Deterministic: fixed geometry.
+(define (stage-vignette in-path out-path opacity)
+  (let* ((image (car (gimp-file-load RUN-NONINTERACTIVE in-path in-path)))
+         (w (car (gimp-image-width image)))
+         (h (car (gimp-image-height image)))
+         (drawable (car (gimp-image-get-active-drawable image)))
+         (layer (car (gimp-layer-new image w h RGBA-IMAGE "vignette" 100 LAYER-MODE-NORMAL)))
+         (inset-x (* w 0.04))
+         (inset-y (* h 0.04)))
+    (gimp-image-insert-layer image layer 0 -1)
+    (gimp-layer-add-alpha layer)
+    (gimp-image-select-ellipse image CHANNEL-OP-REPLACE inset-x inset-y (- w (* 2 inset-x)) (- h (* 2 inset-y)))
+    (gimp-selection-invert image)
+    (gimp-selection-feather image (/ w 3))
+    (gimp-context-set-foreground '(0 0 0))
+    (gimp-drawable-fill layer FILL-TRANSPARENT)
+    (gimp-edit-fill layer FILL-FOREGROUND)
+    (gimp-selection-none image)
+    (gimp-layer-set-opacity layer opacity)
+    (gimp-image-merge-visible-layers image CLIP-TO-IMAGE)
+    (file-png-save RUN-NONINTERACTIVE image (car (gimp-image-get-active-drawable image)) out-path out-path 0 9 0 0 0 0 0)
+    (gimp-image-delete image)))

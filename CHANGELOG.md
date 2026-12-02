@@ -7,6 +7,12 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 
 - The Score, Time and Best labels on the arcade games (Catch, Echo, Memory and the rest) were 12px. They are 13px. The stat boxes still fit their values (`tools/ui/arcade-hud.cjs` clean at 320 and 390 px). Visible text under 13px at 390 px falls from 30 to 4 elements.
 
+## Art lane: the Gem Rush desktop stage's edges fall a little into the dark
+
+- **The change**: the desktop stage behind the cabinet has a soft dark vignette (GIMP, `tools/assets/gimp/stage-vignette.sh`), so the corners fall away and the cabinet reads more clearly. The phone stage is unchanged.
+- **The effect**: subtle, by design. The edges are a little darker; the centre and the cabinet are not changed.
+- **Checked**: `check-contrast.cjs --width=1280 slots gemhd gem3d` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches (phone widths).
+- **Not checked**: the tablet copies were re-made from the new 2x and read by eye at 768 and 1024 px in the earlier round, not again.
 ## UI lane: the dice scale's 0, 50 and 100 labels are 13px on phones
 
 - The chance scale under the dice bar read 12px on phones, the last 12px text on the dice screens. It is 13px at 768 px and under. Layout audit clean at 320 and 390 px on Dice, Dice Boost, Dice Duel and Dice Duel Boost. Visible text under 13px at 390 px falls from 34 to 30 elements.
