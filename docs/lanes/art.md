@@ -63,7 +63,9 @@ Each has its check; take the first one with no block.
 2. The stage's crystal shards get a GIMP rim light on their top edges, a thin warm line (a Screen layer on the shard pixels only). Check: `check-sharpness.cjs --dpr=2 slots` clean; read at 1280 px by eye; the reel window unchanged in the fingerprint.
 3. The phone stage (`stage-gem-portrait.webp`) gets the same floor reflections, if the file grows under 8 KB (the phone budget margin). Check: `weight.cjs --width=390 --dpr=2 slots` still under 770 KB; read at 390 px.
 4. The TOTAL BET coin stack (`assets/machine/coin-stack.webp`): a gold sheen on its top coin, a GIMP pass. Check: the bet cell read at 390 px at 2x; `check-sharpness.cjs` clean.
-5. The Gem Rush lobby tile: a faint ring of light on the tile's outer edge, timed with its existing shimmer (CSS in `css/scene.css`, art lane's own tile rule). Check: `tile-art.cjs` and `tile-sharp.cjs` clean at 390 and 320 px.
+5. DROPPED 2026-12-02, premise checked: the Gem Rush tile already has a gold shimmer on its ring (`gr-tile-shimmer`, and `gr-tile-shimmer-boost` on Boost, `css/scene.css` lines 577 and 897). The ring light the item asked for is there. Was: The Gem Rush lobby tile: a faint ring of light on the tile's outer edge, timed with its existing shimmer (CSS in `css/scene.css`, art lane's own tile rule). Check: `tile-art.cjs` and `tile-sharp.cjs` clean at 390 and 320 px.
+
+Next: item 1 (the wash behind the clusters, a desktop re-render through the full chain; about 25 minutes of CPU, so start it in the background with the wait rule).
 
 Blocked: the caustic pools (see the stage round above). Not taken again without a re-lit floor.
 
