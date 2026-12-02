@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush phone stage has soft gem-coloured light pools on its floor
+
+The phone's Gem Rush stage now shows a teal pool of light under the left crystal cluster and a rose one under the right, on the floor's top edge, as the crystals' light would fall. The wall and the horizon are unchanged.
+
 # Changelog
 
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
