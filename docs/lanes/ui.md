@@ -7649,6 +7649,12 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: D3 done: keyboard clean (`DONE exit=0`) after this pass.
 - 2026-12-02: D4 done: `small-text --below 13 --width 320`: 74 elements on 2 routes, the recorded wheel limit (UI-T320), not above it.
 - 2026-12-02: D5 done: `picture-gap.cjs --min 10` exit 0.
+- 2026-12-02: E1 done: the pick-row games (chuckaluck, facepick, fivefaces, fourfaces, lottery, marbles, pickcard, pickcoin, pickthree, symbols, threefaces, twodice, twofaces) at 900 and 1024 px: `audit.cjs` clean (13 screens), so the lone-pill rule holds above 768 px too.
+- 2026-12-02: queue, next items (each with its check; E2 is next):
+  E2. Arcade stat boxes at 1024 px (the band the arcade check does not reach): `arcade-hud.cjs --widths 1024`. Check: exit 0; no overflow or null text.
+  E3. The Paytable copy at every width: `return-text.cjs --paytable` exit 0 after the label change. Check: exit 0.
+  E4. The lobby's filter chips and search at 390 px read by eye once. Check: read; `audit.cjs --ids lobby --widths 390` clean.
+  E5. The Daily card and progress panel at 1280 read by eye after the label change. Check: read; `audit.cjs --ids lobby --widths 1280` clean.
 - 2026-12-02: queue is empty after D5; the next pass writes five items from the lane goal before it starts one.
 - 2026-12-02: queue was empty after C6; the five above are now written and D2 is next.
 - 2026-12-02: queue is empty again after C6. The next pass writes five items from the lane goal before starting one.
