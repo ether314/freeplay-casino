@@ -10765,3 +10765,24 @@ Weekly figure: not visible; five-hour figure: not visible.
 3. Changelog entry added under the UI lane heading.
 4. Remaining UI-V34 items (a Paytable read at 1280, the hover state of a tile, and the filter chips' rows at 320 px) are in the queue for the next section.
 5. Ship with `ship.cjs --smoke dice,slots,lobby`.
+- 2026-12-02: UI-V34-4 reviewed (Gem Rush Paytable at 1280x800, `$S/v34-paytable-1280.png`): columns align, values right-aligned, Close bottom right, the Star note balanced. No layout change. A content question (Topaz and Ruby "×0" for three of a kind) is passed to the games lane in cross-lane.md.
+- 2026-12-02: UI-V34-3 and 5 remain in the queue for the next section (the tile hover state; the filter chips at 320 px).
+- 2026-12-02: UI-V34-3 reviewed (tile hover at 1280, `$S/v34-hover.png`): the tile lifts with its gold frame, and the title, blurb and ENTER fit. No change.
+- 2026-12-02: UI-V34-5 covered: the lobby audit at 320 px is clean; the ragged filter-chip rows at 320 px were accepted in section 3 (2026-11-23). No change.
+- 2026-12-02: Section UI-V34 closed (items 1 and 2 changed the lobby's heading spacing; items 3 to 5 reviewed, no change). Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V35 from the Vision list.
+
+## Section UI-V35: the dialogs and the search at desktop width (Vision)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Read "Your numbers" at 1280 by 800 (screenshot the dialog). Check: a written reading; any single-rule fix in app.css, with `audit.cjs --ids lobby --widths 1280` exit 0.
+2. Read the lobby's search field and filter row at 1280 by 800 (a screenshot of the first 200 px below the progress card). Check: a written reading; no change without a decision.
+3. Read the top bar at 1024 by 768 (the tablet band's two rows, section 23). Check: a written reading; the decision in section 23 stands unless a row clips.
+4. `audit.cjs keyboard --ids lobby` after any change. Check: exit 0.
+5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V35-1.
+- 2026-12-02: UI-V35-1 reviewed ("Your numbers" at 1280 by 800): figures align in two columns, the note sits apart, and "Your limits" passes under the sticky Close, which is the recorded scroll cue. No change.
+- 2026-12-02: UI-V35-2 reviewed (search and filter row at 1280): the search field is a 360 px row under the chips, left aligned, matching the chip widths. A full-width field would read as a form. No change.
+- 2026-12-02: UI-V35-3 reviewed (top bar at 1024 by 768): one row, every control fits, the hero, daily and progress cards line up. No change.
+- 2026-12-02: UI-V35-4 and 5 not needed (no CSS changed). Section UI-V35 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V36 from the Vision list.
