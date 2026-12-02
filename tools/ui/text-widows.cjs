@@ -21,7 +21,11 @@ const srv = http.createServer((q, r) => {
 });
 const ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
-const JOBS = [{ w: 390, routes: true }, { w: 1280, routes: true }, { w: 320, routes: true, titles: true }];
+// --widths 1024 (a comma list) replaces the default set with routes at those widths, for the tablet band (UI lane, U2).
+const widthArg = process.argv.indexOf('--widths');
+const JOBS = widthArg > -1
+  ? process.argv[widthArg + 1].split(',').map((w) => ({ w: Number(w), routes: true }))
+  : [{ w: 390, routes: true }, { w: 1280, routes: true }, { w: 320, routes: true, titles: true }];
 
 // Page code: the widows in the screen's own text (not a dialog).
 const WIDOWS = `(() => {
