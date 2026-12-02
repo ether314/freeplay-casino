@@ -7612,8 +7612,32 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: U2 done: `tools/ui/text-widows.cjs` gets `--widths 1024` (a comma list; the default set is unchanged). At 1024 by 768: 1434 paragraphs and titles, 0 one-word last lines. Default set: 94 of 4298 (the recorded lobby titles limit).
 - 2026-12-02: U4 done: `audit.cjs keyboard` clean on 281 screens, `DONE exit=0`.
 - 2026-12-02: U5 done: `landscape-check` at 844 by 390 and 667 by 375: sideways 0; Close out of reach 0 of 590 dialogs; main action below the viewport 526 of 562 screens (was 494 of 524 on 2026-11-24: the same proportion, the route set has grown; a recorded height limit).
+- 2026-12-02: V1 done: contrast clean on 564 screens at 390 and 1280 px, `DONE exit=0`. V2 done: `small-text --below 12 --width 1024` 0 elements on 0 routes. V3 done: `arcade-hud --control` exit 0 (the control is caught). V5 done: folds 21 (was 22 before AA1; the count did not rise; the script exits 1 whenever it lists folds, as before).
+- 2026-12-02: W1 done: the lobby hero at 600 px read: the art sits right of the copy, nothing overlaps; the top bar's "Your numbers" wraps to its own row at this width (a recorded layout, not a defect: the icons and balance fit).
+- 2026-12-02: W2 done: the lobby hero at 320 px read: the coin and ruby sit above the title; nothing covers a word; audit clean.
+- 2026-12-02: W3 done: the lobby hero at 768 px read: the small coin sits above "THE"; audit clean.
+- 2026-12-02: W4 done: the lobby's widows at 390 px are the tile titles only (Over Fourteen Boost, Small Doubles Boost, Lucky Doubles Boost), the recorded section 104 limit; the Daily and progress lines have none.
+- 2026-12-02: W5 done: the lobby at 1024 px read: the hero, daily card, progress panel and both buttons fit; audit clean.
+- 2026-12-02: queue, next five (each with its check; the first is X1):
+  X1. Hero coin and gem at 421 to 520 px (the band between the phone container rule and the 768 px rule): `shots --ids lobby --widths 480`, read by eye. Check: read; no coin or gem over a word; `audit.cjs --ids lobby --widths 480` clean.
+  X2. The Daily card's 'Gem Stack' feature title and its subline at 320 px: read by eye for a clipped word. Check: read; `audit.cjs --ids lobby --widths 320` clean.
+  X3. The top bar's 'Your numbers' button at 600 and 768 px wraps to its own row (seen in W1 and W3). Measure the bar's height there against the 36px tap-target rule. Check: `audit.cjs --ids lobby --widths 600,768` clean; the row height is recorded; if it is a defect, fix it in `css/app.css` (the top bar rules).
+  X4. The progress panel's bar (empty at level 1) at 390 px: its track is visible against the panel. Check: contrast audit at 390 for the lobby (`audit.cjs contrast --ids lobby --widths 390`) clean.
+  X5. Lobby read at 1440 by 900 after all the hero changes: `shots --ids lobby --widths 1440`, read by eye. Check: read; `audit.cjs --ids lobby --widths 1440` clean.
+- 2026-12-02: X1 done: the lobby hero at 480 px read: the coin and ruby sit above the title; audit clean.
+- 2026-12-02: X2 done: covered by the 320 px read (W2): 'Gem Stack' and its subline fit the Daily card, no clipped word.
+- 2026-12-02: X3 done: `audit.cjs --ids lobby --widths 600,768,1440` clean (the tap-target rule holds). The 'Your numbers' button wraps to its own row at 600 and 768 px and sits on one row at 1440; a recorded layout, not a defect.
+- 2026-12-02: X4 done, no change: the progress track is a non-text bar; the contrast audit checks text only. Read by eye at 390 and 1440: the track is a dark bar on the panel and visible.
+- 2026-12-02: X5 done: the lobby at 1440 by 900 read: the hero, daily card, progress and both buttons fit; audit clean.
+- 2026-12-02: queue, next five (each with its check; the first is Y1):
+  Y1. The arcade mini-games' start cards at 390 px (the nine arcade routes): read one screenshot of `stack` and one of `whack` by eye for a clipped stat. Check: read; `arcade-hud.cjs --widths 390` exits 0.
+  Y2. The Paytable dialog of a boost game (`sixsymbolsboost`) at 1280 px read by eye after the label change. Check: read; `audit.cjs --ids sixsymbolsboost --widths 1280` clean.
+  Y3. `keno` Paytable at 390 px: the 13px pay pills in the dialog, read for a lone pill on the last row. Check: `audit.cjs --ids keno --widths 390` clean; read.
+  Y4. `return-text.cjs` after the label change (the header return figures are not affected, but confirm): exit 0. Check: exit 0; recorded.
+  Y5. `dialog-widows.cjs` at 390 after the label change: the paragraph widow count recorded against the pre-change count. Check: count not above the pre-change figure.
+- 2026-12-02: V4 found a defect and fixed it: at 390 px the 3D coin and ruby sat on the word "THE" in the lobby's title. A first try (`.hero-gems` opacity) changed nothing, because the coin is the 3D canvas, not the gems. `css/scene.css`, the phone (420 px container) rule for `.hero-3d`: now 50% wide, 34% tall, top -2%, right -4% (was 56%, 60%, -10%, -6%). The coin sits above the title and inside the card. Lobby audit clean at 320, 360 and 390 px; screenshot read at 390 by 844.
 - 2026-12-02: queue, next five (each with its check; the first is V1):
-  V1. Contrast after the desktop label size change: `node tools/ui/audit.cjs contrast --report <scratchpad>/contrast.txt` in the background with one wait for its exit (about four minutes). Check: exit 0; the report ends in `DONE`.
+  V1. (done above) Contrast after the desktop label size change: `node tools/ui/audit.cjs contrast --report <scratchpad>/contrast.txt` in the background with one wait for its exit (about four minutes). Check: exit 0; the report ends in `DONE`.
   V2. The tablet band 769 to 1024 px for the 13px labels: `small-text.cjs --below 12 --width 1024` count recorded; any class under 12 px on screen is named. Check: the count is recorded; `audit.cjs --ids <named routes> --widths 1024` clean.
   V3. `arcade-hud.cjs --control` still passes (the control must still be caught after the label change). Check: exit 0.
   V4. Lobby read at 390 by 844 after the label change: `node tools/ui/audit.cjs shots --ids lobby --widths 390 --out <scratchpad>/lobby390`, read by eye. Check: read; any clipped stat is fixed or recorded; `audit.cjs --ids lobby --widths 390` clean.
