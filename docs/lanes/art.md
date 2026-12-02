@@ -3269,3 +3269,4 @@ to the end of `## Done log` in `art-done.md` and add a line here.
 - Crown tint on the window bezel (2026-11-24, from main): `gr-bezel-crown` in `css/motion.css`, checked by `gem-rush-machine.cjs`
 - Crown tint on the WIN counter (2026-11-24, from main): a violet glow on `.hud-cell.win`; contrast clean across 492 screens
 - Gem Rush bulb ring (2026-11-24): the bulbs sit round the outside of the cabinet at 390 to 1280 px (`tools/playtest/bulb-ring.cjs`); the ring's edge sat 9 px inside the gold, the picture was letterboxed, and the narrow picture ran to 600 px
+- art lane (2026-12-02, round fifteen weight run): `weight.cjs --width=390 --dpr=2` on gemhd 1070 KB (budget 1600), gem3d 910 KB (1100), the lobby 818 KB (1120), slots 552 KB (770), slotsboost 545 KB (no budget listed). All within budget; no change.
