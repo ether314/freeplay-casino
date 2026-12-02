@@ -83,9 +83,9 @@ Each has its check; take the first one with no block.
 
 ### Vision (round six, 2026-12-02; round five is closed)
 
-1. The Gem Rush reel symbols: the seven's face gets a faint gold sheen (`symbols` seven sprite, `assets/symbols-3d/seven.png` if it has a PNG source; else its WebP copies). Check: `check-sharpness.cjs --dpr=3 slots` clean; `check-reels.cjs` still passes; the reels read at 390 px by eye.
+1. DROPPED 2026-12-02, premise checked: the seven already has a diagonal sheen and a warm halo (`tools/assets/gemrush-seven-shine.py`, round 101). Was: The Gem Rush reel symbols: the seven's face gets a faint gold sheen (`symbols` seven sprite, `assets/symbols-3d/seven.png` if it has a PNG source; else its WebP copies). Check: `check-sharpness.cjs --dpr=3 slots` clean; `check-reels.cjs` still passes; the reels read at 390 px by eye.
 2. The desktop stage's top edge (round two, item 5 from before): a thin warm line where the back wall meets the title sign's halo. Check: `check-contrast.cjs --width=1280 slots` clean; read at 1280 px by eye.
-3. The WIN cell's background glow (`glow-ring.webp`, 1x and 2x): a second, fainter ring behind the first, one GIMP pass. Check: `check-sharpness.cjs --dpr=2 slots` clean; the WIN cell read at 390 px by eye.
+3. DROPPED 2026-12-02, premise checked: `glow-ring.png` is one soft radial bloom (read at 300 px), so a second, fainter ring would only widen it, not refine a ring. Was: The WIN cell's background glow (`glow-ring.webp`, 1x and 2x): a second, fainter ring behind the first, one GIMP pass. Check: `check-sharpness.cjs --dpr=2 slots` clean; the WIN cell read at 390 px by eye.
 
 ### Vision (round five, 2026-12-02; round four is done)
 
@@ -101,7 +101,7 @@ Each has its check; take the first one with no block.
 
 Fingerprint note (2026-12-02): `fingerprint.cjs --check slotsboost` moves with the Boost heap change AND without it (checked with the four Boost files restored to the previous commit); the WIN cell at idle shows no heap, so the move comes from other lanes' merges on that route. Not re-baselined here; the owner of that change should baseline it.
 
-Round four is done. Round five is closed (item 1 done, 2 and 3 dropped on their premises). Round six, item 1 is next (below). Next: round five (write it, or take round two item 5, the desktop stage's top edge). Round two, item 5 is open (the desktop stage's top edge).
+Round four is done. Round five is closed (item 1 done, 2 and 3 dropped on their premises). Round six: items 1 and 3 dropped on their premises; item 2 is open (it needs a re-render). The backlog is thin: the next run starts with a fresh look at the 1280 and 390 px screens (`tools/assets/shot.cjs`) to write round seven from what is weakest, not from the old lists. Next: round five (write it, or take round two item 5, the desktop stage's top edge). Round two, item 5 is open (the desktop stage's top edge).
 
 Lobby fingerprint (2026-12-02): `fingerprint.cjs --check -` moves with the tile change AND without it (checked with the tile stashed): the first screen's day-dependent content (the feature card) and other lanes' merges move it. Not re-baselined here; the tile sits below the first screen.
 
