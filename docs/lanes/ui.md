@@ -9907,3 +9907,4 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-11-22: audit tool and ship tool added. First full audit: 142 screens, 15 findings (14 Paytable button rows 8px past the
   dialog edge at 390px; Star Pair tiles 20px past the edge at 320px). Fixed in `css/app.css`; audit clean.
 - 2026-11-22: earlier sweeps of 91, 99, 122, 130, 135 and 140 screens at 320px and 390px were clean after the fixes above.
+- 2026-12-02: Item UI-T320 done (Vision item, check: `text-widows.cjs` at 320 px lists no game-screen title, `title-sizes.cjs` at 320/390/1280 px has two sizes or fewer). `css/app.css`: game titles are 22px at 360 px and under (was 26px), the four "Boost" widows fixed. `tools/ui/title-sizes.cjs` now measures 320 px too. Audit clean on the four routes at 320 and 390 px. Rejected: a wider title column (the header's back link takes the room). Remaining 320 px widows are lobby tile titles, the recorded limit (section 104).
