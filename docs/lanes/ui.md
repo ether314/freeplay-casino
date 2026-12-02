@@ -10753,3 +10753,13 @@ Next: UI-V33-1.
 - 2026-12-02: UI-V33-1 measured (daily title, 22 px): at 960 and 1280 px the lines are "Daily tokens" 168 px and "collected" 136 px, 81% of the first line; the rule (under half) is not met. No change.
 - 2026-12-02: UI-V33-2 reviewed: the hero gem clears the title text at 1280 px (the text ends near 500 px, the gem starts near 620 px). No change.
 - 2026-12-02: UI-V33-3 and 4 not needed (no CSS changed). UI-V33-5 notes-only ship. Section UI-V33 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V34 from the Vision list.
+
+## Section UI-V34: spacing and the first screens (Vision, from the lobby review)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Measured the gap between the progress card and "The Gaming Floor" heading: 14 px at 390 and 1280 px. Done (measurement above).
+2. Decision: 24 px at every width (`.lobby > .section-head { margin-top: 24px }`, app.css). Rejected: a 14 px gap with a larger heading (it changes the heading's size, which the lobby's type scale sets elsewhere). Check: gap 24 px at both widths; `audit.cjs --ids lobby` exit 0 (all widths). Done.
+3. Changelog entry added under the UI lane heading.
+4. Remaining UI-V34 items (a Paytable read at 1280, the hover state of a tile, and the filter chips' rows at 320 px) are in the queue for the next section.
+5. Ship with `ship.cjs --smoke dice,slots,lobby`.
