@@ -76,6 +76,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: the lobby's progress card uses the desktop width
+
+From 900 px wide, the "Your progress" card lays its lines in two columns under the level and XP bar, instead of filling a full-width card with lines in its left half. Phone widths and the Progress page are unchanged.
+
 ## UI lane: the sound panel's volume slider is a 44 px tap target
 
 - **The change**: the Volume slider in the Music, effects and volume panel was 16 px tall, the browser's default. Its box is now 44 px, so the whole row takes a tap or a click; the track stays centred and the width is unchanged.

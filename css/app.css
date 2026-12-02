@@ -718,6 +718,13 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 .pg-card .btn { text-wrap: balance; } /* a full 44px tap row, so the "Today's pick" link is easy to hit on a phone */
 /* the two buttons under the progress card are inline, so they touched at 1440 px: a gap to the right and below */
 .pg-card a.pg-open { margin: 0 10px 8px 0; }
+/* UI-V30-2: on a desktop the lobby's progress card spans the whole width while its lines fill the left half (1280 px).
+   Two columns under the level and the XP bar use the width; the DOM order, and so the tab order, is unchanged. */
+@media (min-width: 900px) {
+  .lobby > .pg-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-items: start; }
+  .lobby > .pg-card > .pg-card-top, .lobby > .pg-card > .pg-bar { grid-column: 1 / -1; }
+  .lobby > .pg-card > .pg-open { justify-self: start; }
+}
 /* the slot tagline under the reels wraps onto two or three lines: balanced, so no single word is left on the last line */
 .win-lines { text-wrap: balance; }
 /* the picture above a game's mode buttons (Over or Under, Coin Flip, Mines, Dragon Tiger, Dice Roll) sat flush on them; a 10px gap */

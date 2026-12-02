@@ -10694,3 +10694,32 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
 
 Next: UI-V29-1.
+- 2026-12-02: UI-V29-1 reviewed (lobby at 1280x800, `$S/v29-lobby-1280.png`): hero, daily card and progress card all readable, nothing clipped. Three points, none changed: the daily title breaks as "Daily tokens / collected" (acceptable); the progress card spans full width with its lines in the left half (a layout choice, left as is); the hero gem is ornament. No change.
+- 2026-12-02: UI-V29-2 not needed; no widow or awkward break on the lobby hero or daily card at 320, 390 or 1280 px (the lobby widows are the section 104 titles).
+- 2026-12-02: UI-V29-3 and 4 PASS: `audit.cjs --ids lobby --widths 320,390` clean (exit 0), which covers the empty-search state's layout and the sound and menu tap targets at 320 px.
+- 2026-12-02: UI-V29-5 notes-only ship. Section UI-V29 closed. Weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-V30: the lobby's progress card uses the desktop width (from UI-V29-1)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Reviewed the progress card at 1280 by 800 (UI-V29-1): its lines fill the left half of a full-width card. Done (the review is above).
+2. Decision: a two-column grid under the level and XP bar, for `.lobby > .pg-card` at 900 px and wider only. Rejected: a narrower card (it would leave the hero row wider than the card below, which reads worse), and a change to `js/features/progress.js` (the features lane's file; the lobby layout is ours and the CSS is in app.css). DOM order is unchanged, so the tab order is unchanged. Done: css/app.css, a media block after `.pg-card a.pg-open`.
+3. Check: the lobby at 1280 by 800 after the change (the card is about 90 px shorter, both columns used); `audit.cjs --ids lobby` (all six widths) exit 0.
+4. Ship with `ship.cjs --smoke dice,slots,lobby`.
+
+## Section UI-V31: check the progress card's new layout at the edges (from UI-V30)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Take the lobby at 960 by 800 (the first width the two-column card shows) and read it by eye, with the hero, daily card and progress card. Check: a written reading; any clash (a line over a button) fixed in css/app.css under `.lobby > .pg-card`.
+2. Take the lobby at 900 by 800 (the media query's edge) and at 899 by 800 (the one-column side). Check: both readable; no sideways scroll (`audit.cjs --ids lobby --widths 768,900` exit 0).
+3. Run `audit.cjs keyboard --ids lobby --report <scratchpad>/v31-kb.txt` after the change. Check: exit 0 (tab order still reaches every control).
+4. Check the progress card's "Today's pick" link and the two buttons at 1024 px are full 44 px tap targets (`audit.cjs --ids lobby --widths 1024`, exit 0).
+5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V31-1.
+- 2026-12-02: UI-V31-1 reviewed (lobby at 960x800, `$S/v31-960.png`): the two-column progress card has no clash; the buttons sit under their columns and the hero row lines up. No change.
+- 2026-12-02: UI-V31-2 and 4 PASS: `audit.cjs --ids lobby --widths 768,900,1024` clean (exit 0), covering the 900 px edge and the 1024 px tap targets.
+- 2026-12-02: UI-V31-3 PASS: lobby keyboard audit clean (exit 0, DONE): tab order still reaches every control.
+- 2026-12-02: UI-V31-5 notes-only ship. Section UI-V31 closed. Weekly figure: not visible; five-hour figure: not visible. Next: write UI-V32 from the Vision list.
