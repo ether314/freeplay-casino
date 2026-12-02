@@ -10439,3 +10439,17 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 - 2026-12-02: UI-V16-4 done, no change: at 390 px the first Tab focuses the skip link; Enter moves focus to the first game tile (Gem Rush).
 - 2026-12-02: UI-V16-5 started: the full default layout audit in the background.
 - 2026-12-02: UI-V16-5 done: the full default layout audit after UI-V16: clean on 280 game screens and the lobby, exit 0, report ends in DONE. Section UI-V16 closed. Next: write section UI-V17 from the lane goal, each item with its check, and start the first.
+- 2026-12-02: weekly figure: not visible; five-hour figure: not visible (still no usage display in this session).
+
+## Section UI-V17: reading the pages and the lobby's controls (2026-12-02; take them in order)
+1. **Play money at 1280 by 800, read by eye**: a screenshot of `#/play-money`. Check: a recorded reading; no change without a decision.
+2. **"Your numbers" at 390 by 844, read by eye**: a screenshot of the dialog. Check: a recorded reading; no change without a decision.
+3. **Arrow keys move between the filter tabs**: on the lobby, focusing the All games tab and pressing Right selects the next tab and focuses it. Check: headless, the `aria-selected` tab after one Right.
+4. **A hovered lobby tile does not move its neighbours**: at 1280 px, the lobby's second tile keeps its box when the first is hovered. Check: headless, the second tile's rectangle before and during the hover.
+5. **Full default layout audit after UI-V17**: `node tools/ui/audit.cjs --report FILE` in the background. Check: exit 0, report ends in DONE.
+- 2026-12-02: Section UI-V17 written; UI-V17-1 started.
+- 2026-12-02: UI-V17-1 read at 1280 by 800 (`pm-1280.png`, scratchpad): the card and its bullets read well. One line ends on "top-up." alone (the second bullet at 1280 px). Tried: `text-wrap: pretty` on `.pm-page li`; the line counts did not change (1,2,1,1,1 before and after), so it was taken out. Decision: accept it. The widow check counts paragraphs and hints, not list items, and a 13-word bullet with a hyphenated last word is not a fault a player would see as broken.
+- 2026-12-02: UI-V17-2 read at 390 by 844 (`yn-390.png`, scratchpad): the rows, values and the sticky Close read cleanly. The closing paragraph runs under the sticky Close row and fades out: that is the scroll cue section 43 decided for these dialogs. No change.
+- 2026-12-02: UI-V17-3 done, no change: Right on the All games tab selects Slots and focuses it.
+- 2026-12-02: UI-V17-4 done, no change: hovering the first lobby tile leaves the second tile's box at 479, 327, 321 by 287 px.
+- 2026-12-02: UI-V17-5 started: the full default layout audit in the background.
