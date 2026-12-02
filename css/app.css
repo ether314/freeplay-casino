@@ -86,7 +86,7 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
-.label { font-size: 12px; letter-spacing: 0.16em; color: var(--muted); font-weight: 800; }
+.label { font-size: 13px; letter-spacing: 0.16em; color: var(--muted); font-weight: 800; }
 .hint { text-align: center; color: var(--muted); font-size: 13px; margin: 16px auto 0; max-width: 640px; }
 .honest { border-left: 3px solid var(--gold); padding: 8px 12px; background: rgba(247, 201, 72, 0.08); border-radius: 6px; color: var(--gold2); font-size: 14px; }
 .gold-text { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
