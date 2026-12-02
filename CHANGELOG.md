@@ -96,6 +96,10 @@ On phones the light shaft's top cap showed as a warm blob above the GEM RUSH sig
 
 - On desktop screens wider than 768 pixels, the small uppercase labels on every game screen (BET, WIN CHANCE, MULTIPLIER, PAYOUT ON WIN and the like) are 13px, up from 12px. Phone widths already used 13px. Layout checked on the full audit at six widths (280 screens and the lobby, clean), the text-widow and fold scans are unchanged, and the dice screen was read at 1280 by 800.
 
+## UI lane: the reel and sin screens have a title heading for screen readers
+
+- The cabinet plaque that carries each slot, Gem Rush, Vault Rush, sin and Girls screen's title is marked as a level-1 heading. Nothing changes on screen. A screen reader now finds the screen's title on those 14 routes.
+
 ## UI lane: the Tab key reaches the 'Skip to games' link first
 
 - On first load, the first Tab press now reaches the 'Skip to games' link, which was skipped before because focus sat on the lobby heading. Pressing Enter on it moves focus to the first game tile. Moving focus on a route change (a tile or a tab) is unchanged.

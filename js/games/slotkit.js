@@ -75,7 +75,7 @@ export function buildStage({ title, tagline, theme = 'gem', bare = false, reelsE
   const cabinet = h(
     'div',
     { class: 'cabinet' + (bare ? ' bare' : '') },
-    h('div', { class: 'plaque' }, h('span', { class: 'logo', text: title })),
+    h('div', { class: 'plaque', role: 'heading', 'aria-level': '1' }, h('span', { class: 'logo', text: title })),
     h('div', { class: 'frame' }, reelsWrap),
     winLines,
     tools,
