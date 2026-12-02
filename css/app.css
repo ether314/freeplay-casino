@@ -501,6 +501,9 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 @media (min-width: 481px) and (max-width: 899px) {
   .filters { display: grid; grid-template-columns: 1fr 1fr; }
   .filters > .filter:first-child { grid-column: 1 / -1; }
+  /* the filter bar and the search field fill the column like the tiles below (their parent sized them to content: the chips ended
+     at 418 px and the search at 378 px while the tiles ran to 582 px at 600 px wide; UI lane, H1) */
+  .filters, body .game-search { width: 100%; }
 }
 .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 90; pointer-events: none; padding: 10px 20px; border-radius: 99px; background: linear-gradient(180deg, #34161d, #140a0d); border: 1px solid rgba(227, 180, 94, 0.6); font-weight: 800; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); animation: fadein 0.2s; }
 .toast.out { opacity: 0; transition: opacity 0.4s; }
