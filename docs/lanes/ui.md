@@ -10693,3 +10693,7 @@ Weekly figure: not visible; five-hour figure: not visible.
 5. Ship with `ship.cjs --smoke dice,slots,lobby` if CSS changed; otherwise a notes-only ship. Check: exit 0.
 
 Next: UI-V29-1.
+- 2026-12-02: UI-V29-1 reviewed (lobby at 1280x800, `$S/v29-lobby-1280.png`): hero, daily card and progress card all readable, nothing clipped. Three points, none changed: the daily title breaks as "Daily tokens / collected" (acceptable); the progress card spans full width with its lines in the left half (a layout choice, left as is); the hero gem is ornament. No change.
+- 2026-12-02: UI-V29-2 not needed; no widow or awkward break on the lobby hero or daily card at 320, 390 or 1280 px (the lobby widows are the section 104 titles).
+- 2026-12-02: UI-V29-3 and 4 PASS: `audit.cjs --ids lobby --widths 320,390` clean (exit 0), which covers the empty-search state's layout and the sound and menu tap targets at 320 px.
+- 2026-12-02: UI-V29-5 notes-only ship. Section UI-V29 closed. Weekly figure: not visible; five-hour figure: not visible.
