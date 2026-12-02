@@ -1546,10 +1546,16 @@ Laps 3 are recorded in the log. Since then: the phone lap from `cherryscatterboo
 2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with the same measures first, and `audit centre` on the six. Then `audit.cjs gap` once (it is not part of `all`).
 3. **The full `audit all` and the `gap` audit are done 2026-11-29.** `all`: `ALL: clean (layout 280 screens, contrast 564 screens, keyboard 281 screens, arcade HUD 9 routes)`, `DONE exit=0`, no findings (background, one wait, report read). `gap`: `GAP: clean (280 screens at 1280 px; 248 with a line under a stage, 32 with no line)`, `DONE exit=0`. The next run is due after laps 154.
 
+## Laps backlog 946 (2026-12-02: the laps continue from `gemhd`, the cursor the 1280 px lap printed; take them in order)
+
+1. **Review lap at 390 px from `gemhd`.** Check, as written: `shots --after gemhd --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the six routes the shots print exits 0.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with `audit centre` on the six it actually shot.
+3. **No full audit in this block.** Laps 946 is 1 mod 3 (946 = 3 × 315 + 1). The next full run is laps 947 (947 = 3 × 315 + 2).
+
 ## Laps backlog 945 (2026-12-02: the laps continue from `crash`, the cursor the 1280 px lap printed; take them in order)
 
-1. **Review lap at 390 px from `crash`.** Check, as written: `shots --after crash --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the six routes the shots print exits 0.
-2. **Review lap at 1280 px from the cursor item 1 leaves.** Check: the same bar at desktop width, with `audit centre` on the six it actually shot.
+1. **Review lap at 390 px from `crash`.** DONE 2026-12-02 (crashboost, slotsboost, vaultboost, pride, greed, wrath): clean, no change; `check` exit 0. The printed cursor is `wrath`. Check, as written: `shots --after crash --count 6 --widths 390 --out <scratchpad>`; each first screen read; `check --ids` on the six routes the shots print exits 0.
+2. **Review lap at 1280 px from the cursor item 1 leaves.** DONE 2026-12-02 (envy, sloth, gluttony, lust, girls, gemhd): clean, no change; `audit centre` exit 0. The printed cursor is `gemhd`. Check: the same bar at desktop width, with `audit centre` on the six it actually shot.
 3. **No full audit in this block.** Laps 945 is 0 mod 3 (945 = 3 × 315). The next full run is laps 947 (947 = 3 × 315 + 2).
 
 ## Laps backlog 944 (2026-12-02: the laps continue from `rollflipboost`, the cursor the 1280 px lap printed; take them in order)
@@ -7568,6 +7574,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-02: Laps 945 done (390 px `crash` to `wrath`, 1280 px `wrath` to `gemhd`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 946 written (cursor `gemhd`).
 - 2026-12-02: Laps 944 done: full `audit all` clean (exit 0); 390 px `rollflipboost` to `letitrideboost` and 1280 px `letitrideboost` to `crash`: twelve screens read, clean; `check` and `audit centre` exit 0. Laps 945 written (cursor `crash`).
 - 2026-12-02: Laps 943 done (390 px `vaultrush` to `sumtotenboost`, 1280 px `sumtotenboost` to `rollflipboost`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 944 written (full audit is item 1, cursor `rollflipboost`).
 - 2026-12-02: Laps 942 done (390 px `wheel` to `strike`, 1280 px `strike` to `vaultrush`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 943 written (cursor `vaultrush`).
