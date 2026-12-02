@@ -9969,3 +9969,14 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
   5. Vision: `tools/ui/small-text.cjs` gets a `--width` option so the 320, 390, 768 and 1280 checks are one command (shared tooling; keep the existing options working).
 - 2026-12-02: Section UI-T13 item 1 (768 px): `.kn-pay` 13px up to 768 px (was 480 px). `small-text.cjs` gets `--width N` (default 390; the old runs are unchanged). At 768 px: 88 small elements before, 74 after. The 74 left are the two roulette wheels' SVG numbers (37 per route, 12.9px after scale, `js/games/roulette.js` and its SVG). Next (item 1b): size the wheel numbers at 768 px, check with `small-text.cjs --below 13 --width 768` and `audit.cjs --ids roulette,rouletteboost --widths 768`.
 - 2026-12-02: Section UI-T13 item 1b done: roulette wheel numbers SVG font 7.4 to 8 (`js/games/roulette.js`, cross-lane line added). Small text under 13 px: 0 elements on all routes at 390 px and at 768 px (was 88 at 768 px at the start of item 1). Audit clean on roulette and rouletteboost at 320, 390, 768 px. Screenshot read at 390 px.
+- 2026-12-02: Measured for the next section: small text under 13 px at 320 px: 74 elements, all the roulette wheels' numbers (11.5px, the wheel is smaller at 320). At 1280 px: 435 elements on 271 of 280 routes, mostly `label` at 11px (332), `wheel` (21 on its route), `marbles`, `boostdice`, `dice`, `keno` (kn-pay 12px), `pachinko`, `gem3d`.
+
+## Section UI-T320: roulette wheel numbers at 320 px (next)
+1. Measure: `node tools/ui/small-text.cjs --below 13 --width 320` (expect 74, all roulette and rouletteboost). Decide the size from the wheel's own scale: the number labels in `js/games/roulette.js` are SVG units, so raise the unit size only if 320 px clears (no two numbers touch on the screenshot at 320 px). Record the decision and the alternative rejected (a larger wheel, which changes the layout).
+2. Check: the small-text count at 320 px is 0 or the rest is recorded; `audit.cjs --ids roulette,rouletteboost --widths 320` clean; a screenshot at 320 by 568 read by eye.
+3. Ship: `node tools/lane/ship.cjs --smoke roulette,rouletteboost,dice,slots,keno`, with a cross-lane line for `js/games/roulette.js`.
+
+## Section UI-T1280: desktop small text (after UI-T320)
+1. Find the `label` rule: `node tools/ui/small-text.cjs --below 13 --width 1280` lists 332 `label` elements at 11px. Find which screens and which rule sets them (probe the route with the same `SMALL` measurement, as in `tools/ui/small-text.cjs`). Pick the largest class first.
+2. Fix one class per item, at 1280 px only, so phone sizes stay as they are. Check: the count drops, `audit.cjs --ids <routes> --widths 1280` clean (the audit is run per route; use the routes the probe names).
+3. Vision: `small-text.cjs --below 13 --width 1024` (tablet landscape), after the 1280 items are done.
