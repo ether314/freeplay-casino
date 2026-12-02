@@ -10585,3 +10585,20 @@ Weekly figure: not visible; five-hour figure: not visible.
 
 Next: UI-V23-1.
 - 2026-12-02: UI-V23-1 measured: landscape-check at 844x390 and 667x375, 562 screens: sideways 0, Close out of reach 0 (590 dialogs), main action below the viewport 528 and two lobby rows. The 528 are the recorded landscape limits (the script header and section 101, V2); the lobby rows are the decided first-tile position. No change. Exit 1 is from those printed rows only.
+- 2026-12-02: UI-V23-2 measured: fold-check at 390x844: 280 routes, 262 action buttons measured, 20 folds (the same decided folds as section 25; the Deal and Spin buttons below the fold are the recorded layout), 101 stages measured, 0 gaps outside 8 to 24 px. No change.
+- 2026-12-02: UI-V23-3 baseline: text-widows at 320 px: 4299 paragraphs and titles measured, 94 one-word last lines; the three lobby titles are the recorded limit (section 104). The 94 are the baseline for the next run: any rise on a game screen is a regression.
+- 2026-12-02: UI-V23-4 PASS: return-text --lobby, 254 tiles state a return, 239 compared with the header, 0 mismatches.
+- 2026-12-02: UI-V23-5 PASS: picture-gap --min 10: 100 pictures measured, 0 closer than 10 px.
+- 2026-12-02: Section UI-V23 closed. Weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-V24: bring the 320 px one-word last lines down on game screens
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Group the 94 one-word last lines from `text-widows.cjs` at 320 px by class (hint, paragraph, title) and by route. Check: a table in the notes with counts per class; no change to files.
+2. Fix the largest class that is a single CSS rule shared by several games (for example a hint's `text-wrap: balance`) in the lane's own CSS. Check: the count of that class falls; `text-widows.cjs` on the other classes is unchanged.
+3. Run `dialog-widows.cjs` after item 2. Check: exit 0.
+4. Run `audit.cjs --ids <touched routes> --widths 320,390`. Check: exit 0.
+5. Ship with `ship.cjs --smoke <touched routes plus two untouched>`. Check: exit 0.
+
+Next: UI-V24-1.
