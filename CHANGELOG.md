@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush desktop stage's edges fall a little into the dark
+
+- **The change**: the desktop stage behind the cabinet has a soft dark vignette (GIMP, `tools/assets/gimp/stage-vignette.sh`), so the corners fall away and the cabinet reads more clearly. The phone stage is unchanged.
+- **The effect**: subtle, by design. The edges are a little darker; the centre and the cabinet are not changed.
+- **Checked**: `check-contrast.cjs --width=1280 slots gemhd gem3d` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches (phone widths).
+- **Not checked**: the tablet copies were re-made from the new 2x and read by eye at 768 and 1024 px in the earlier round, not again.
+
 ## Art lane: the Gem Rush desktop stage has depth
 
 - **The change**: on desktop, the stage behind the Gem Rush cabinet has a glossy floor, so the crystals reflect in it; a warm pool of light on the floor; a violet glow on the back wall behind the cabinet; a thin lit line where the wall meets the floor; and two faint light shafts from above. A GIMP bloom pass makes the lit crystals and the halo glow softly. The phone stage is unchanged.
