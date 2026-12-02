@@ -7604,6 +7604,7 @@ Superseded 2026-11-25: this block repeats laps 53 items 1 and 2 (the 390 px lap 
 ## Log (one line per pass)
 
 - weekly figure: not visible; five-hour figure: not visible (this session has no usage display to read, so it works as usual; it stops at 98% only once a figure is visible).
+- 2026-12-02: Z6 checked and closed: the girls labels are already 15px in the 761 to 920 band (the Z6 premise was out of date). The sin stages' `pm-btn span` (Turbo, Auto spins) were 14px CSS (11.2px on screen): `css/sins.css` line 28 now sets them to 15px in the 761 to 920 band. Under 12 px at 1280 by 844: 22 to 8 on 3 routes. Audit clean on envy, greed, lust, pride, gluttony, sloth, wrath at 1280; sloth screenshot at 1280 by 800 read: nothing clips. Left under 12: coinpusher and marbles (`muted`/`hint`/`label` at 11px on their stat rows, other lanes' stages), and the wheel's header and footer (`muted`/`hint`, 11px on screen).
 - 2026-12-02: Laps 950 done (full audit exit 0; 390 px `nudge` to `twodiceboost`, 1280 px `twodiceboost` to `samecolor`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 951 written (cursor `samecolor`, no full audit).
 - 2026-12-02: Laps 949 done (390 px `penalty` to `triple`, 1280 px `triple` to `nudge`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 950 written (full audit is item 1, cursor `nudge`).
 - 2026-12-02: Laps 948 done (390 px `sicboboost` to `crapsboost`, 1280 px `crapsboost` to `penalty`): twelve screens read, clean; `check` and `audit centre` exit 0. Laps 949 written (cursor `penalty`).
