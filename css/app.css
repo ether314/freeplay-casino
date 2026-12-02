@@ -924,3 +924,7 @@ body .bac-zone-odds { text-wrap: balance; }
 @media (max-width: 768px) {
   body .kn-pay { font-size: 13px; }
 }
+/* the same pills on desktop were 12px at zoom 1.0 (AA3): 13px, as on phones */
+@media (min-width: 769px) {
+  body .kn-pay { font-size: 13px; }
+}
