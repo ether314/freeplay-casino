@@ -10814,3 +10814,15 @@ Next: UI-V37-1.
 - 2026-12-02: UI-V37-3 re-run after the fixes: `audit.cjs --ids progress,arcade --widths 320,390` clean.
 - 2026-12-02: UI-V37-2 Arcade at 390: covered by the audit above (clean); no change.
 - 2026-12-02: Section UI-V37 items 1 to 4 done; item 5 ships this change with the smoke test. Weekly figure: not visible; five-hour figure: not visible.
+
+## Section UI-V38: a full layout audit after the progress and copy changes (UI-V30 to V37)
+
+Weekly figure: not visible; five-hour figure: not visible.
+
+1. Full default layout audit (`audit.cjs --report <scratchpad>/v38-full.txt`, background, lane-waiting). Check: exit 0 and DONE; any finding fixed or recorded as a limit with its reason.
+2. Contrast audit (`audit.cjs contrast --report <scratchpad>/v38-contrast.txt`, background) after the progress card's new two-column layout. Check: exit 0.
+3. Keyboard audit on the lobby and the progress page after the card change. Check: exit 0.
+4. Whole-lobby smoke (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, background with PROGRESS). Check: every route "errors": "none".
+5. Ship with `ship.cjs --smoke <routes>` if CSS changed; otherwise a notes-only ship. Check: exit 0.
+
+Next: UI-V38-1.
