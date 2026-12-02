@@ -3,6 +3,13 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush logo has a soft shadow under its letters
+
+- **The change**: the GEM RUSH logo has a soft dark shadow under its gold letters, so the title lifts off the violet behind it. Made in GIMP (`tools/assets/gimp/logo-shadow.sh`) and carried into its copies.
+- **The effect**: subtle; the shadow shows as a soft dark line under the letters on the violet.
+- **Checked**: `check-sharpness.cjs --dpr=2 slots` and `check-contrast.cjs slots` clean; `audit.cjs --ids slots` clean; `fingerprint.cjs --update gem3d` (the logo moved on purpose).
+- **Not checked**: the logo at 3x on a real phone, by eye.
+
 ## Art lane: a soft gold sheen along the Gem Rush lobby tile's frame
 
 - **The change**: the top bar of the Gem Rush lobby tile's gold frame has a soft sheen, made in GIMP (`tools/assets/gimp/tile-frame-glint.sh`), cut to the frame's own shape so the transparent corners stay empty.
@@ -44,6 +51,10 @@ long-run averages. "Exact" means every outcome was enumerated; "simulated" means
 - **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
 - **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
 - **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: the Gem Rush cabinet's labels are larger on short desktop screens
+
+- On desktop screens 801 to 900 pixels tall, the Gem Rush cabinet's BALANCE, WIN and TOTAL BET labels and its Turbo and Auto spins text are larger (they read about 12px, up from 11px). Layout checked at 1280 by 844: nothing clips.
+
 ## UI lane: the sin machines' labels are larger on short desktop screens
 
 - The BALANCE, WIN and TOTAL BET labels on the seven sin machines are larger on desktop screens 761 to 920 pixels tall (they read about 12px, up from 11px). Layout checked on the sin screens at 1280 by 844: nothing clips.
