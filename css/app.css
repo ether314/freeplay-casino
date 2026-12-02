@@ -921,6 +921,6 @@ body .bac-zone-odds { text-wrap: balance; }
 @media (min-width: 561px) and (max-width: 1100px) { .topbar .icon-btn { min-height: 36px; } }
 /* Keno's pay pills were 12px, the smallest text on the phone screens (small-text.cjs --below 13: 50 elements, 7 each on keno and kenoboost).
    At phone widths they are 13px; the pills keep their rows (the audit's lone-pill check covers .kn-pays). */
-@media (max-width: 480px) {
+@media (max-width: 768px) {
   body .kn-pay { font-size: 13px; }
 }

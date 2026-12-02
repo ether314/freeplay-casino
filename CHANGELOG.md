@@ -3,6 +3,31 @@
 Every merge adds an entry here: what changed, how it was checked, and what has not been checked. Return figures are
 long-run averages. "Exact" means every outcome was enumerated; "simulated" means a Monte Carlo run, with its noise stated.
 
+## Art lane: the Gem Rush crystals have a thin warm edge
+
+- **The change**: each crystal shard on the desktop stage has a thin warm gold rim along its inner edge, so the cut glass reads as polished rather than flat. The rim comes from the shards' own silhouette (a mask rendered from the same scene), so nothing outside the crystals changes. The phone stage is unchanged.
+- **The effect**: the two outer crystal clusters' edges are crisper and warmer at 1280 px; the rest of the stage is the same.
+- **Checked**: `check-contrast.cjs --width=1280 slots gemhd gem3d` clean; `audit.cjs --ids slots` clean; `check-sharpness.cjs --dpr=2 slots` clean; `fingerprint.cjs --check slots gemhd gem3d` matches (phone widths).
+- **Not checked**: the 2x copy's rim by eye.
+
+## Art lane: the TOTAL BET coin stack has a soft sheen on its top coin
+
+- **The change**: a soft white sheen across the top coin of the Gem Rush TOTAL BET stack, made in GIMP (`tools/assets/gimp/stack-sheen.sh`), so the coins read as polished metal rather than a flat disc. The stack's copies are regenerated from the same source.
+- **The effect**: subtle, the most visible at the 256 px master; the small icon at the bet cell's corner shows it faintly.
+- **Checked**: `check-contrast.cjs slots` and `audit.cjs --ids slots` are clean; `fingerprint.cjs --check slots gemhd gem3d` matches; the bet cell read at 390 px.
+- **Not checked**: the one-coin and three-coin stacks (their copies have no PNG source in the repo, so they keep the old look).
+## UI lane: the roulette wheel's numbers are larger
+
+- The numbers round the European Roulette and Roulette Boost wheels are about 8% larger (SVG font 7.4 to 8). They were 12.9px at 768 px. Visible text under 13px is now zero on every route at 390 and 768 px. Checked by screenshot at 390 px: the numbers read, none touch.
+
+## UI lane: the Keno pay pills are 13px on tablets too
+
+- The Keno pay pills are 13px up to 768 px (was up to 480 px), so the tablet screens have no 12px Keno text. Visible text under 13px at 768 px on Keno and Keno Boost is gone (the roulette wheel's numbers are the one left, recorded).
+
+## UI lane: no visible text under 13px on phones
+
+- The blackjack hand labels on the 3D felt are 13px on phones (were 12px). With the Keno, dice scale and arcade stat changes, no text on any of the 280 routes at 390 px is under 13px.
+
 ## UI lane: the arcade stat labels are 13px
 
 - The Score, Time and Best labels on the arcade games (Catch, Echo, Memory and the rest) were 12px. They are 13px. The stat boxes still fit their values (`tools/ui/arcade-hud.cjs` clean at 320 and 390 px). Visible text under 13px at 390 px falls from 30 to 4 elements.
